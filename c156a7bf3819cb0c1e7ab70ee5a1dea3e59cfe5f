@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d15fd67f_ba0f5dd3",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1030,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-11T14:06:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "591d6428_2975f349",
+      "range": {
+        "startLine": 1030,
+        "startChar": 9,
+        "endLine": 1030,
+        "endChar": 17
+      },
+      "revId": "c156a7bf3819cb0c1e7ab70ee5a1dea3e59cfe5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50ed2aae_0abc6539",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-11-09T20:02:36Z",
       "side": 1,
       "message": "just --dev ?",
+      "range": {
+        "startLine": 764,
+        "startChar": 0,
+        "endLine": 764,
+        "endChar": 16
+      },
+      "revId": "c156a7bf3819cb0c1e7ab70ee5a1dea3e59cfe5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2a7b24c_458625e9",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-11T14:06:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50ed2aae_0abc6539",
       "range": {
         "startLine": 764,
         "startChar": 0,
