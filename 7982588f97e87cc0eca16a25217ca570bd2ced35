@@ -16,6 +16,184 @@
       "message": "PTAL",
       "revId": "7982588f97e87cc0eca16a25217ca570bd2ced35",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1808aac4_b4c60c3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-11-11T17:22:46Z",
+      "side": 1,
+      "message": "Thanks! I suppose we found another case after https://android-review.googlesource.com/c/platform/external/perfetto/+/1862793/comments/fc280bda_50c83a83",
+      "revId": "7982588f97e87cc0eca16a25217ca570bd2ced35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8d0ca6d_fb7a65cf",
+        "filename": "include/perfetto/ext/base/small_vector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-11-11T17:22:46Z",
+      "side": 1,
+      "message": "Can we reset this to \u0026inline_storage_ instead? There is a case where this currently matters (self move assignment) and even if we change that, it\u0027d be less surprising anyway?",
+      "range": {
+        "startLine": 43,
+        "startChar": 4,
+        "endLine": 43,
+        "endChar": 27
+      },
+      "revId": "7982588f97e87cc0eca16a25217ca570bd2ced35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff53c164_059ed501",
+        "filename": "include/perfetto/ext/base/small_vector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-11-11T17:22:46Z",
+      "side": 1,
+      "message": "noexcept (std::is_nothrow_move_constructible\u003cT\u003e::value)",
+      "range": {
+        "startLine": 47,
+        "startChar": 35,
+        "endLine": 47,
+        "endChar": 43
+      },
+      "revId": "7982588f97e87cc0eca16a25217ca570bd2ced35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71be723c_19876e4c",
+        "filename": "include/perfetto/ext/base/small_vector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-11-11T17:22:46Z",
+      "side": 1,
+      "message": "noexcept (std::is_nothrow_move_constructible\u003cT\u003e::value)",
+      "range": {
+        "startLine": 69,
+        "startChar": 46,
+        "endLine": 69,
+        "endChar": 54
+      },
+      "revId": "7982588f97e87cc0eca16a25217ca570bd2ced35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "540de473_7da7e45f",
+        "filename": "include/perfetto/ext/base/small_vector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-11-11T17:22:46Z",
+      "side": 1,
+      "message": "Just a matter of personal preference: I usually try to define the move constructor in terms of the move assignment (the opposite of what we do here).\n\nThis avoids an explicit call to the destructor of this (which I find weird, again, personal preference).",
+      "range": {
+        "startLine": 69,
+        "startChar": 15,
+        "endLine": 69,
+        "endChar": 24
+      },
+      "revId": "7982588f97e87cc0eca16a25217ca570bd2ced35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08937d2c_f05c8687",
+        "filename": "include/perfetto/ext/base/small_vector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-11-11T17:22:46Z",
+      "side": 1,
+      "message": "In case of self assignment, this will assign nullptr to begin_ and end_, but will leave end_of_storage_ to where it is.\n\ncapacity() will be broken, in this case, I believe.",
+      "range": {
+        "startLine": 70,
+        "startChar": 4,
+        "endLine": 70,
+        "endChar": 25
+      },
+      "revId": "7982588f97e87cc0eca16a25217ca570bd2ced35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf2de4ea_e67fe54c",
+        "filename": "include/perfetto/ext/base/small_vector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-11-11T17:22:46Z",
+      "side": 1,
+      "message": "Personal preference (feel free to disagree): I would define the copy constructor in terms of the copy assignment, to avoid a manual call to the destructor.",
+      "range": {
+        "startLine": 89,
+        "startChar": 15,
+        "endLine": 89,
+        "endChar": 24
+      },
+      "revId": "7982588f97e87cc0eca16a25217ca570bd2ced35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18985725_18388050",
+        "filename": "include/perfetto/ext/base/small_vector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-11-11T17:22:46Z",
+      "side": 1,
+      "message": "std::vector::at() checks for index to be in bounds and throws an exception.\n\nThis behaves differently. If you don\u0027t want to throw an exception, can we avoid defining at()?",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 0
+      },
+      "revId": "7982588f97e87cc0eca16a25217ca570bd2ced35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
