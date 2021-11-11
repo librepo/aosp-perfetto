@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "539395d1_0d6349b6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1165283
+      },
+      "writtenOn": "2021-11-11T19:40:37Z",
+      "side": 1,
+      "message": "Might be worth being a little more explicit (something about updating the \u0027launcher\u0027 definition)",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 6
+      },
+      "revId": "4fe87b97abde417a0355297e5bb032960fc03ceb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8bc3ad15_0fc57632",
         "filename": "/COMMIT_MSG",
         "patchSetId": 12
