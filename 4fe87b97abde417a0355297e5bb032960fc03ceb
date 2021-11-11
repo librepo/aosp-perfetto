@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bc3ad15_0fc57632",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1165283
+      },
+      "writtenOn": "2021-11-11T19:39:35Z",
+      "side": 1,
+      "message": "Commit message needs updating",
+      "range": {
+        "startLine": 9,
+        "startChar": 3,
+        "endLine": 9,
+        "endChar": 6
+      },
+      "revId": "4fe87b97abde417a0355297e5bb032960fc03ceb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ee1e1af_37858fc9",
+        "filename": "test/trace_processor/parsing/android_multiuser_switch.textproto",
+        "patchSetId": 12
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1165283
+      },
+      "writtenOn": "2021-11-11T19:39:35Z",
+      "side": 1,
+      "message": "Does this need updating, to match the systemui?\n(and below)\nIn your previous patch you made it match the new systemui entry you put in.",
+      "range": {
+        "startLine": 26,
+        "startChar": 16,
+        "endLine": 26,
+        "endChar": 20
+      },
+      "revId": "4fe87b97abde417a0355297e5bb032960fc03ceb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13461787_99c6a307",
+        "filename": "test/trace_processor/parsing/android_multiuser_switch.textproto",
+        "patchSetId": 12
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1165283
+      },
+      "writtenOn": "2021-11-11T19:39:35Z",
+      "side": 1,
+      "message": "Remind me: what does this pid represent (as opposed to 2609)?",
+      "range": {
+        "startLine": 72,
+        "startChar": 11,
+        "endLine": 72,
+        "endChar": 15
+      },
+      "revId": "4fe87b97abde417a0355297e5bb032960fc03ceb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
