@@ -59,6 +59,8 @@ SchedEventTracker::SchedEventTracker(TraceProcessorContext* context)
   }
   sched_waking_id_ = context->storage->InternString(waking_descriptor->name);
 
+  waker_utid_id_ = context->storage->InternString("waker_utid");
+
   // Pre-allocate space for 128 CPUs, which should be enough for most hosts.
   // It's OK if this number is too small, the vector will be grown on-demand.
   pending_sched_per_cpu_.reserve(128);
@@ -318,7 +320,11 @@ void SchedEventTracker::PushSchedWakingCompact(uint32_t cpu,
   auto* instants = context_->storage->mutable_instant_table();
   auto ref_type_id = context_->storage->InternString(
       GetRefTypeStringMap()[static_cast<size_t>(RefType::kRefUtid)]);
-  instants->Insert({ts, sched_waking_id_, wakee_utid, ref_type_id});
+  tables::InstantTable::Id id =
+      instants->Insert({ts, sched_waking_id_, wakee_utid, ref_type_id}).id;
+
+  context_->args_tracker->AddArgsTo(id).AddArg(
+      waker_utid_id_, Variadic::UnsignedInteger(curr_utid));
 }
 
 void SchedEventTracker::FlushPendingEvents() {
