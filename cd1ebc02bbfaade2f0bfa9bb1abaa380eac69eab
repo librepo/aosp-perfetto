@@ -22,6 +22,30 @@
       },
       "revId": "cd1ebc02bbfaade2f0bfa9bb1abaa380eac69eab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea8541c1_0d220769",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 1
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-11-12T10:19:35Z",
+      "side": 1,
+      "message": "Managed to fix it, apparently align-items is available for grid layouts as well",
+      "parentUuid": "1f2d2f78_8a000d46",
+      "range": {
+        "startLine": 566,
+        "startChar": 4,
+        "endLine": 566,
+        "endChar": 18
+      },
+      "revId": "cd1ebc02bbfaade2f0bfa9bb1abaa380eac69eab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
