@@ -673,6 +673,58 @@ TEST_F(PerfettoTest, TreeHuggerOnly(TestBatteryTracing)) {
   ASSERT_TRUE(has_battery_packet);
 }
 
+// Tests battery counters from sysfs on Linux.
+TEST_F(PerfettoTest, TreeHuggerOnly(TestLinuxBatteryTracing)) {
+  base::TestTaskRunner task_runner;
+
+  TestHelper helper(&task_runner);
+  helper.StartServiceIfRequired();
+
+#if PERFETTO_BUILDFLAG(PERFETTO_START_DAEMONS)
+  ProbesProducerThread probes(TEST_PRODUCER_SOCK_NAME);
+  probes.Connect();
+#else
+  base::ignore_result(TEST_PRODUCER_SOCK_NAME);
+#endif
+
+  helper.ConnectConsumer();
+  helper.WaitForConsumerConnect();
+
+  TraceConfig trace_config;
+  trace_config.add_buffers()->set_size_kb(128);
+  trace_config.set_duration_ms(3000);
+
+  auto* ds_config = trace_config.add_data_sources()->mutable_config();
+  ds_config->set_name("linux.sysfs_power");
+  ds_config->set_target_buffer(0);
+
+  helper.StartTracing(trace_config);
+  helper.WaitForTracingDisabled();
+
+  helper.ReadData();
+  helper.WaitForReadData();
+
+  const auto& packets = helper.trace();
+  ASSERT_GT(packets.size(), 0u);
+
+  bool has_battery_packet = false;
+  bool has_battery_capacity = false;
+
+  for (const auto& packet : packets) {
+    if (!packet.has_battery())
+      continue;
+    has_battery_packet = true;
+    if (packet.battery().has_capacity_percent())
+      has_battery_capacity = true;
+
+    EXPECT_GE(packet.battery().capacity_percent(), 0.f);
+    EXPECT_LE(packet.battery().capacity_percent(), 100.f);
+  }
+
+  ASSERT_TRUE(has_battery_capacity);
+  ASSERT_TRUE(has_battery_packet);
+}
+
 TEST_F(PerfettoTest, TestFakeProducer) {
   base::TestTaskRunner task_runner;
 
