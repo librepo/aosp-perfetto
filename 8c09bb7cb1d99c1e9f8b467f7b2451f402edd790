@@ -68,6 +68,24 @@
       "message": "Nit: `onmouseup` seems unused. We could delete it.",
       "revId": "8c09bb7cb1d99c1e9f8b467f7b2451f402edd790",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78537057_c481df3a",
+        "filename": "ui/src/frontend/track_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-11-12T14:00:59Z",
+      "side": 1,
+      "message": "Sorry, that\u0027s wrong. Never mind.",
+      "parentUuid": "392855f8_d382329c",
+      "revId": "8c09bb7cb1d99c1e9f8b467f7b2451f402edd790",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
