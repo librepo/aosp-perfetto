@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a919ea1_669031ad",
+        "filename": "src/trace_processor/metrics/sql/android/java_heap_stats.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-12T11:58:37Z",
+      "side": 1,
+      "message": "nit: just IIF(reachable, self_size, 0) (and similar below)",
+      "range": {
+        "startLine": 31,
+        "startChar": 5,
+        "endLine": 31,
+        "endChar": 59
+      },
+      "revId": "8974ed00a10fbbb0f140197c8785f961aaf6c8f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
