@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f13dfa1_2f9af2c8",
+        "filename": "src/traced/probes/common/battery_info.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2021-11-12T06:13:23Z",
+      "side": 1,
+      "message": "Moving this into an anonymous namespace makes it hard to test.\nAs an alternative, we can make it a nested class (with the shortcoming that the class name is long).",
+      "parentUuid": "b101aac7_266be8db",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 11
+      },
+      "revId": "1d53f3943b07a06b450661990efe6e63292234d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c27bdaa9_7f1045da",
@@ -58,6 +82,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58e15f17_862c5593",
+        "filename": "src/traced/probes/common/battery_info.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2021-11-12T06:13:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c27bdaa9_7f1045da",
+      "revId": "1d53f3943b07a06b450661990efe6e63292234d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e62d72dd_a06769d2",
@@ -71,6 +113,30 @@
       "writtenOn": "2021-11-09T09:09:51Z",
       "side": 1,
       "message": "imho we should have a dedicated config.\nWe don\u0027t need anything as fancy, I think the only argument should be the battery_poll_ms and we should leave all the rest as default.\n\nI would probably do:\n\n1. In this CL, don\u0027t have any config at all (just the data source name to enable/disable), hardcode a battery_poll_ms.\n\n2. In a followup, if you want, add a dedicated config proto with the poll ms",
+      "range": {
+        "startLine": 55,
+        "startChar": 39,
+        "endLine": 55,
+        "endChar": 63
+      },
+      "revId": "1d53f3943b07a06b450661990efe6e63292234d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1979c33b_466eced4",
+        "filename": "src/traced/probes/power/linux_power_sysfs_data_source.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2021-11-12T06:13:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e62d72dd_a06769d2",
       "range": {
         "startLine": 55,
         "startChar": 39,
