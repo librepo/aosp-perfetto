@@ -291,8 +291,19 @@ TrackEventTracker::ResolveDescriptorTrack(
   if (reservation_it == reserved_descriptor_tracks_.end())
     return base::nullopt;
 
-  auto resolved_track = ResolveDescriptorTrackImpl(uuid, reservation_it->second,
-                                                   descendent_uuids);
+  auto trusted_pid = context_->process_tracker->GetTrustedPid(uuid);
+  auto& reservation = reservation_it->second;
+  if (reservation.tid) {
+    reservation.tid = context_->process_tracker->ResolveNamespacedTid(
+        trusted_pid, *reservation.tid);
+  }
+  if (reservation.pid) {
+    reservation.pid = context_->process_tracker->ResolveNamespacedTid(
+        trusted_pid, *reservation.pid);
+  }
+
+  auto resolved_track =
+      ResolveDescriptorTrackImpl(uuid, reservation, descendent_uuids);
   resolved_descriptor_tracks_[uuid] = resolved_track;
   return resolved_track;
 }
@@ -394,7 +405,6 @@ TrackEventTracker::ResolveDescriptorTrackImpl(
       upid = context_->process_tracker->StartNewProcess(
           base::nullopt, base::nullopt, *reservation.pid, kNullStringId,
           ThreadNamePriority::kTrackDescriptor);
-
       descriptor_uuids_by_upid_[upid] = uuid;
     }
     return ResolvedDescriptorTrack::Process(upid, false /* is_counter */,
