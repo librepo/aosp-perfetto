@@ -16,6 +16,58 @@
       "message": "Sorry, I haven\u0027t used Catapult so I don\u0027t know how this looks like. Do you have a screenshot with the feature in Catapult?",
       "revId": "8c09bb7cb1d99c1e9f8b467f7b2451f402edd790",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7e8cdae_0cba12e1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-11-12T13:54:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "027fd0cd_1ff6b988",
+      "revId": "8c09bb7cb1d99c1e9f8b467f7b2451f402edd790",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "665d9512_617f839b",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 1069,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-11-12T13:54:52Z",
+      "side": 1,
+      "message": "Nit: for consistency, can we not have `,` in the last element of an enumeration?",
+      "revId": "8c09bb7cb1d99c1e9f8b467f7b2451f402edd790",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "392855f8_d382329c",
+        "filename": "ui/src/frontend/track_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-11-12T13:54:52Z",
+      "side": 1,
+      "message": "Nit: `onmouseup` seems unused. We could delete it.",
+      "revId": "8c09bb7cb1d99c1e9f8b467f7b2451f402edd790",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
