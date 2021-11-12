@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "027fd0cd_1ff6b988",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-11-12T11:26:27Z",
+      "side": 1,
+      "message": "Sorry, I haven\u0027t used Catapult so I don\u0027t know how this looks like. Do you have a screenshot with the feature in Catapult?",
+      "revId": "8c09bb7cb1d99c1e9f8b467f7b2451f402edd790",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
