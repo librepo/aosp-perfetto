@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56569fd0_ce76ec68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-12T14:25:57Z",
+      "side": 1,
+      "message": "The code LGTM, I have a question on the test (how will it possibly work on android? shoduln\u0027t we fake the data?).\nAlso note that the CI is red with some gn check failing (seems easy to fix).\n",
+      "revId": "bd559ab235613bb19b824a96d64e90d9446a6e6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcba590e_821d8717",
+        "filename": "src/traced/probes/power/linux_power_sysfs_data_source.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-12T14:25:57Z",
+      "side": 1,
+      "message": "FYI base::StringToInt64 (in string_utils.h) does also this. but not a huge deal.",
+      "revId": "bd559ab235613bb19b824a96d64e90d9446a6e6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be32462c_33ce5052",
+        "filename": "src/traced/probes/power/linux_power_sysfs_data_source.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-12T14:25:57Z",
+      "side": 1,
+      "message": "I think you don\u0027t need any of this logic (the one guarded by should_emit...) nor the INCR_STATE_CLEARED. IIUC none of this uses any interning / incremental state, each snapshots seems independent.",
+      "range": {
+        "startLine": 151,
+        "startChar": 2,
+        "endLine": 151,
+        "endChar": 26
+      },
+      "revId": "bd559ab235613bb19b824a96d64e90d9446a6e6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57b50a65_afc7eb8b",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-12T14:25:57Z",
+      "side": 1,
+      "message": "how does this work on other OSes? Shouldn\u0027t we fake something somewhere to rpevent that this actually pokes at sysfs?",
+      "range": {
+        "startLine": 720,
+        "startChar": 0,
+        "endLine": 720,
+        "endChar": 56
+      },
+      "revId": "bd559ab235613bb19b824a96d64e90d9446a6e6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
