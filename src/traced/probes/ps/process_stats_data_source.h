@@ -17,13 +17,14 @@
 #ifndef SRC_TRACED_PROBES_PS_PROCESS_STATS_DATA_SOURCE_H_
 #define SRC_TRACED_PROBES_PS_PROCESS_STATS_DATA_SOURCE_H_
 
+#include <array>
 #include <limits>
 #include <memory>
 #include <set>
 #include <unordered_map>
-#include <vector>
 
 #include "perfetto/base/flat_set.h"
+#include "perfetto/ext/base/optional.h"
 #include "perfetto/ext/base/scoped_file.h"
 #include "perfetto/ext/base/weak_ptr.h"
 #include "perfetto/ext/tracing/core/basic_types.h"
@@ -106,6 +107,12 @@ class ProcessStatsDataSource : public ProbesDataSource {
   void WriteThread(int32_t tid, int32_t tgid, const char* optional_name);
   void WriteProcessOrThread(int32_t pid);
   std::string ReadProcStatusEntry(const std::string& buf, const char* key);
+
+  constexpr static size_t kMaxNamespacedTidSize = 8;
+  using NamespacedTid = std::array<int32_t, kMaxNamespacedTidSize>;
+  // Reads the thread IDs in each non-root level of PID namespace from
+  // /proc/tid/status.
+  NamespacedTid ReadNamespacedTid(int32_t tid);
 
   // Functions for periodically sampling process stats/counters.
   static void Tick(base::WeakPtr<ProcessStatsDataSource>);
