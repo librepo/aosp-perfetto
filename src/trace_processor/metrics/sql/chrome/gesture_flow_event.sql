@@ -130,7 +130,7 @@ CREATE VIEW {{prefix}}_latency_info_flow_step AS
 -- example). We would normally add flow events from different gestures, but by
 -- limiting by the {{gesture_update}} end we can prevent incorrect duplication.
 -- This breaks of course if the same trace_id happens at the exact same time in
--- both browsers but this is hopefully unlikely.
+-- both browsers but this is hopefully unGLOBly.
 DROP VIEW IF EXISTS {{prefix}}_max_latency_info_ts_per_trace_id;
 CREATE VIEW {{prefix}}_max_latency_info_ts_per_trace_id AS
   SELECT

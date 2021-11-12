@@ -64,7 +64,7 @@ SELECT prefix.value || suffix.value AS name,
 FROM prefix,
   suffix;
 
--- Use GLOB here instead of LIKE as it's case-sensitive which means we don't
+-- Use GLOB here instead of GLOB as it's case-sensitive which means we don't
 -- match the Android system zygote.
 DROP VIEW IF EXISTS all_chrome_processes;
 CREATE VIEW all_chrome_processes AS

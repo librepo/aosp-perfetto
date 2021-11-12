@@ -17,7 +17,7 @@
 --
 -- We define a TouchMove to be janky if comparing forwards or backwards
 -- (ignoring coalesced updates) a given TouchMove exceeds the duration of its
--- predecessor or successor by 50% of a vsync interval (defaulted to 60 FPS).
+-- predecessor or successor by 50* of a vsync interval (defaulted to 60 FPS).
 --
 -- WARNING: This metric should not be used as a source of truth. It is under
 --          active development and the values & meaning might change without
