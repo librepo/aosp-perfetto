@@ -88,7 +88,7 @@ class StringPool {
   // Iterator over the strings in the pool.
   class Iterator {
    public:
-    Iterator(const StringPool*);
+    explicit Iterator(const StringPool*);
 
     explicit operator bool() const;
     Iterator& operator++();
@@ -107,8 +107,8 @@ class StringPool {
   ~StringPool();
 
   // Allow std::move().
-  StringPool(StringPool&&);
-  StringPool& operator=(StringPool&&);
+  StringPool(StringPool&&) noexcept;
+  StringPool& operator=(StringPool&&) noexcept;
 
   // Disable implicit copy.
   StringPool(const StringPool&) = delete;
@@ -117,6 +117,8 @@ class StringPool {
   Id InternString(base::StringView str) {
     if (str.data() == nullptr)
       return Id::Null();
+
+    fprintf(f_, "%.*s\n", static_cast<int>(str.size()), str.data());  // DNS
 
     auto hash = str.Hash();
     auto id_it = string_index_.find(hash);
@@ -154,6 +156,7 @@ class StringPool {
 
  private:
   using StringHash = uint64_t;
+  FILE* f_ = fopen("/s/trace_strings", "w");
 
   struct Block {
     explicit Block(size_t size)
