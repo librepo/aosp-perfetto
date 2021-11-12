@@ -24,6 +24,7 @@
 #include <vector>
 
 #include "perfetto/base/flat_set.h"
+#include "perfetto/ext/base/optional.h"
 #include "perfetto/ext/base/scoped_file.h"
 #include "perfetto/ext/base/weak_ptr.h"
 #include "perfetto/ext/tracing/core/basic_types.h"
@@ -73,6 +74,9 @@ class ProcessStatsDataSource : public ProbesDataSource {
   // Virtual for testing.
   virtual base::ScopedDir OpenProcDir();
   virtual std::string ReadProcPidFile(int32_t pid, const std::string& file);
+  virtual std::string ReadProcTaskFile(int32_t pid,
+                                       int32_t tid,
+                                       const std::string& file);
   virtual base::ScopedDir OpenProcTaskDir(int32_t pid);
 
  private:
@@ -106,6 +110,7 @@ class ProcessStatsDataSource : public ProbesDataSource {
   void WriteThread(int32_t tid, int32_t tgid, const char* optional_name);
   void WriteProcessOrThread(int32_t pid);
   std::string ReadProcStatusEntry(const std::string& buf, const char* key);
+  std::vector<int32_t> ReadNamespacedTid(int32_t tid, int32_t tgid);
 
   // Functions for periodically sampling process stats/counters.
   static void Tick(base::WeakPtr<ProcessStatsDataSource>);
