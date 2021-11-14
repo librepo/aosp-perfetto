@@ -1,0 +1,215 @@
+/*
+ * Copyright (C) 2021 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+#include "perfetto/ext/base/flat_hash_map.h"
+
+#include <functional>
+#include <random>
+#include <set>
+#include <unordered_map>
+
+#include "test/gtest_and_gmock.h"
+
+namespace perfetto {
+namespace base {
+namespace {
+
+TEST(FlatHashMapTest, VsUnorderedMap) {
+  std::unordered_map<int, int> umap;
+  FlatHashMap<int, int> fmap;
+  std::minstd_rand0 rng(0);
+
+  for (int repetitions = 0; repetitions < 3; repetitions++) {
+    std::set<int> keys_copy;
+
+    // Insert 10k random elements.
+    const int kRange = 10000;
+    for (int i = 0; i < kRange; i++) {
+      int key = static_cast<int>(rng()) % kRange;
+      keys_copy.insert(key);
+      int value = key * 2;
+      bool inserted_u = umap.insert({key, value}).second;
+      bool inserted_f = fmap.Insert(key, value);
+      ASSERT_EQ(inserted_u, inserted_f);
+      ASSERT_EQ(umap.size(), fmap.size());
+      int* res = fmap.Find(key);
+      ASSERT_NE(res, nullptr);
+      ASSERT_EQ(*res, value);
+    }
+
+    // Look them up.
+    for (int key : keys_copy) {
+      int* res = fmap.Find(key);
+      ASSERT_NE(res, nullptr);
+      ASSERT_EQ(*res, key * 2);
+      ASSERT_EQ(umap.size(), fmap.size());
+    }
+
+    // Erase some random elements.
+    for (int key : keys_copy) {
+      auto op = rng() % 4;
+
+      if (op < 2) {
+        // With a 50% chance, erase the key.
+        bool erased_u = umap.erase(key) > 0;
+        bool erased_f = fmap.Erase(key);
+        ASSERT_EQ(erased_u, erased_f);
+      } else if (op == 3) {
+        // With a 25% chance, re-insert the same key (should fail).
+        umap.insert({key, 0});
+        ASSERT_FALSE(fmap.Insert(key, 0));
+      } else {
+        // With a 25% chance, insert a new key.
+        umap.insert({key + kRange, (key + kRange) * 2});
+        ASSERT_TRUE(fmap.Insert(key + kRange, (key + kRange) * 2));
+      }
+
+      ASSERT_EQ(umap.size(), fmap.size());
+    }
+
+    // Re-look up keys. Note some of them might be deleted by the loop above.
+    for (int k : keys_copy) {
+      for (int i = 0; i < 2; i++) {
+        const int key = k + kRange * i;
+        int* res = fmap.Find(key);
+        if (umap.count(key)) {
+          ASSERT_NE(res, nullptr);
+          ASSERT_EQ(*res, key * 2);
+        } else {
+          ASSERT_EQ(res, nullptr);
+        }
+      }
+    }
+
+    fmap.Clear();
+    umap.clear();
+    ASSERT_EQ(fmap.size(), 0u);
+
+    for (int key : keys_copy)
+      ASSERT_EQ(fmap.Find(key), nullptr);
+  }
+}
+
+struct Key {
+  static int instances;
+
+  explicit Key(int v) : val(v) {}
+  ~Key() { instances--; }
+  Key(Key&& other) noexcept {
+    val = other.val;
+    other.val = -1;
+  }
+  bool operator==(const Key& other) { return val == other.val; }
+  int val = 0;
+  int id = instances++;
+};
+
+struct Value {
+  static int instances;
+
+  explicit Value(int v) : val(v) {}
+  ~Value() { instances--; }
+  Value(Value&& other) noexcept {
+    val = other.val;
+    other.val = -1;
+  }
+  Value(const Value&) = delete;
+  int val = 0;
+  int id = instances++;
+};
+
+struct Hasher {
+  size_t operator()(const Key& k) const { return static_cast<size_t>(k.val); }
+};
+
+int Key::instances = 0;
+int Value::instances = 0;
+
+TEST(FlatHashMapTest, NonTrivialKeyValues) {
+  FlatHashMap<Key, Value, Hasher> fmap;
+  for (int iteration = 0; iteration < 3; iteration++) {
+    const int kNum = 10;
+    for (int i = 0; i < kNum; i++) {
+      ASSERT_TRUE(fmap.Insert(Key(i), Value(i * 2)));
+      Value* value = fmap.Find(Key(i));
+      ASSERT_NE(value, nullptr);
+      ASSERT_EQ(value->val, i * 2);
+      ASSERT_EQ(Key::instances, i + 1);
+      ASSERT_EQ(Value::instances, i + 1);
+    }
+
+    ASSERT_TRUE(fmap.Erase(Key(1)));
+    ASSERT_TRUE(fmap.Erase(Key(5)));
+    ASSERT_TRUE(fmap.Erase(Key(9)));
+
+    ASSERT_EQ(Key::instances, kNum - 3);
+    ASSERT_EQ(Value::instances, kNum - 3);
+
+    FlatHashMap<Key, Value, Hasher> fmap2(std::move(fmap));
+    ASSERT_EQ(fmap.size(), 0u);
+    ASSERT_EQ(fmap2.size(), static_cast<size_t>(kNum - 3));
+
+    ASSERT_EQ(Key::instances, kNum - 3);
+    ASSERT_EQ(Value::instances, kNum - 3);
+
+    // Ensure the moved-from map is usable.
+    fmap.Insert(Key(1), Value(-1));
+    fmap.Insert(Key(5), Value(-5));
+    fmap.Insert(Key(9), Value(-9));
+    ASSERT_EQ(Key::instances, (kNum - 3) + 3);
+    ASSERT_EQ(Value::instances, (kNum - 3) + 3);
+
+    fmap2.Clear();
+    ASSERT_EQ(fmap2.size(), 0u);
+    ASSERT_EQ(fmap.size(), 3u);
+    ASSERT_EQ(Key::instances, 3);
+    ASSERT_EQ(Value::instances, 3);
+    ASSERT_EQ(fmap.Find(Key(1))->val, -1);
+    ASSERT_EQ(fmap.Find(Key(5))->val, -5);
+    ASSERT_EQ(fmap.Find(Key(9))->val, -9);
+
+    fmap = std::move(fmap2);
+    ASSERT_EQ(Key::instances, 0);
+    ASSERT_EQ(Value::instances, 0);
+    ASSERT_EQ(fmap.size(), 0u);
+  }
+}
+
+TEST(FlatHashMapTest, FillWithTombstones) {
+  FlatHashMap<Key, Value, Hasher> fmap;
+  fmap.set_load_limit_pct(100);
+
+  for (int rep = 0; rep < 3; rep++) {
+    for (int i = 0; i < 1024; i++)
+      ASSERT_TRUE(fmap.Insert(Key(i), Value(i)));
+
+    ASSERT_EQ(fmap.size(), 1024u);
+    ASSERT_EQ(Key::instances, 1024);
+    ASSERT_EQ(Value::instances, 1024);
+
+    // Erase all entries.
+    for (int i = 0; i < 1024; i++)
+      ASSERT_TRUE(fmap.Erase(Key(i)));
+
+    ASSERT_EQ(fmap.size(), 0u);
+    ASSERT_EQ(Key::instances, 0);
+    ASSERT_EQ(Value::instances, 0);
+  }
+}
+
+}  // namespace
+}  // namespace base
+}  // namespace perfetto
