@@ -21,12 +21,19 @@
 #include <utility>
 
 #include "perfetto/base/task_runner.h"
+#include "perfetto/base/time.h"
 #include "perfetto/ext/base/crash_keys.h"
 #include "perfetto/ext/base/utils.h"
 #include "perfetto/ext/ipc/service.h"
 #include "perfetto/ext/ipc/service_descriptor.h"
 
 #include "protos/perfetto/ipc/wire_protocol.gen.h"
+
+// TODO(primiano): temporary for investigating b/191600928. Remove in Jan 2022
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) || \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+#include <sys/ioctl.h>
+#endif
 
 // TODO(primiano): put limits on #connections/uid and req. queue (b/69093705).
 
@@ -38,7 +45,11 @@ namespace {
 constexpr base::SockFamily kHostSockFamily =
     kUseTCPSocket ? base::SockFamily::kInet : base::SockFamily::kUnix;
 
+// TODO(primiano): temporary for investigating b/191600928. Remove in Jan 2022.
 base::CrashKey g_crash_key_uid("ipc_uid");
+base::CrashKey g_crash_key_tx_b("ipc_tx_boot");
+base::CrashKey g_crash_key_tx_m("ipc_tx_mono");
+base::CrashKey g_crash_key_tx_qlen("ipc_tx_qlen");
 
 uid_t GetPosixPeerUid(base::UnixSocket* sock) {
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
@@ -262,6 +273,17 @@ void HostImpl::SendFrame(ClientConnection* client, const Frame& frame, int fd) {
   auto scoped_key = g_crash_key_uid.SetScoped(static_cast<int64_t>(peer_uid));
 
   std::string buf = BufferedFrameDeserializer::Serialize(frame);
+
+  auto crash_key_b = g_crash_key_tx_b.SetScoped(base::GetBootTimeS().count());
+  auto crash_key_w = g_crash_key_tx_m.SetScoped(base::GetWallTimeS().count());
+
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) || \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+  int32_t tx_queue_len = 0;
+  ioctl(client->sock->fd(), TIOCOUTQ, &tx_queue_len);
+  auto crash_key_qlen = g_crash_key_tx_qlen.SetScoped(tx_queue_len);
+#endif
+  base::ignore_result(g_crash_key_tx_qlen);
 
   // When a new Client connects in OnNewClientConnection we set a timeout on
   // Send (see call to SetTxTimeout).
