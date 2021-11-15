@@ -79,6 +79,30 @@
       },
       "revId": "bd559ab235613bb19b824a96d64e90d9446a6e6b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9be071ad_8c19ad3b",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2021-11-15T08:11:55Z",
+      "side": 1,
+      "message": "This is a TreeHuggerOnly() trick that it runs on PERFETTO_ANDROID_BUILD only. Similar to the android.power data source test above, I suppose this runs on an environment that has sysfs available (or am I making a wrong assumption?)\n\nIf that runs on an emulator that doesn\u0027t emulate battery in sysfs, this test will fail. Then we shouldn\u0027t ship this test. I will remove this test and have it in Chrome OS tests on real devices.",
+      "parentUuid": "57b50a65_afc7eb8b",
+      "range": {
+        "startLine": 720,
+        "startChar": 0,
+        "endLine": 720,
+        "endChar": 56
+      },
+      "revId": "bd559ab235613bb19b824a96d64e90d9446a6e6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
