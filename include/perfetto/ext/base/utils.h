@@ -161,6 +161,16 @@ AlignedUniquePtr<T> AlignedAllocTyped(size_t n_membs) {
       static_cast<TU*>(AlignedAlloc(alignof(TU), sizeof(TU) * n_membs)));
 }
 
+// A RAII wrapper to invoke a function when leaving a function/scope.
+class OnScopeExit {
+ public:
+  explicit OnScopeExit(std::function<void()> f) : f_(std::move(f)) {}
+  ~OnScopeExit() { f_(); }
+
+ private:
+  std::function<void()> const f_;
+};
+
 }  // namespace base
 }  // namespace perfetto
 
