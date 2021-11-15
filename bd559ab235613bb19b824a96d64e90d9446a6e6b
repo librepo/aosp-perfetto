@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "defb1859_085201a6",
+        "filename": "src/traced/probes/power/linux_power_sysfs_data_source.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2021-11-15T10:19:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be32462c_33ce5052",
+      "range": {
+        "startLine": 151,
+        "startChar": 2,
+        "endLine": 151,
+        "endChar": 26
+      },
+      "revId": "bd559ab235613bb19b824a96d64e90d9446a6e6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57b50a65_afc7eb8b",
@@ -95,6 +119,30 @@
       "side": 1,
       "message": "This is a TreeHuggerOnly() trick that it runs on PERFETTO_ANDROID_BUILD only. Similar to the android.power data source test above, I suppose this runs on an environment that has sysfs available (or am I making a wrong assumption?)\n\nIf that runs on an emulator that doesn\u0027t emulate battery in sysfs, this test will fail. Then we shouldn\u0027t ship this test. I will remove this test and have it in Chrome OS tests on real devices.",
       "parentUuid": "57b50a65_afc7eb8b",
+      "range": {
+        "startLine": 720,
+        "startChar": 0,
+        "endLine": 720,
+        "endChar": 56
+      },
+      "revId": "bd559ab235613bb19b824a96d64e90d9446a6e6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4face366_1d8d5531",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2021-11-15T10:19:21Z",
+      "side": 1,
+      "message": "We concluded that this test is not a good place for exercising the data source. I will do it in the Chrome OS test.",
+      "parentUuid": "9be071ad_8c19ad3b",
       "range": {
         "startLine": 720,
         "startChar": 0,
