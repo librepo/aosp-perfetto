@@ -39,6 +39,30 @@
       },
       "revId": "8974ed00a10fbbb0f140197c8785f961aaf6c8f4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00caee2e_463a2b10",
+        "filename": "src/trace_processor/metrics/sql/android/java_heap_stats.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-11-15T11:20:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a919ea1_669031ad",
+      "range": {
+        "startLine": 31,
+        "startChar": 5,
+        "endLine": 31,
+        "endChar": 59
+      },
+      "revId": "8974ed00a10fbbb0f140197c8785f961aaf6c8f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
