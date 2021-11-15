@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a11d6a7_f0779fe4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-15T11:28:19Z",
+      "side": 1,
+      "message": "Thanks for fixing this.\n\nSo the only downside of this is that it will work only with newer versions of trace processor. (for the RPC / trace_processor --httpd workflow)\n\nI think we have two ways forward.\n\n1. Having a fallback in TS so we can deal with older version if the arg is not there.\n\n2. Bumping the TRACE_PROCESSOR_CURRENT_API_VERSION so it will show a message( but then we need to update the prebuilt so people download the latest version when they run tools/trace_processor)\n\n\n1 might be easier tbh",
+      "revId": "896b4b5bb92a2566e09b7aba2a71106766ee5b75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
