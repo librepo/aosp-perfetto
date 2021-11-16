@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a930a982_ad6a87e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-16T17:20:59Z",
+      "side": 1,
+      "message": "Having this logic in a dedicated file, which mangles the config before it gets to the data source, seems very unideal. It\u0027s too hard to debug and reason about.\n\nCan we have this logic directly in ftrace_config_muxer.cc, where we reason about ftrace evnts?",
+      "revId": "ed29116b1f3a6504e8b6769e4a0433455de0da1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
