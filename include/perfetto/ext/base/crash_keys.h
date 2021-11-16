@@ -130,12 +130,12 @@ class CrashKey {
     return ScopedClear(this);
   }
 
+  void Register();
+
   int64_t int_value() const { return int_value_; }
   size_t ToString(char* dst, size_t len);
 
  private:
-  void Register();
-
   std::atomic<bool> registered_;
   Type type_;
   const char* const name_;
