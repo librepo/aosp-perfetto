@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "056f99ef_7aba8e97",
+        "filename": "include/perfetto/ext/base/small_vector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-16T11:37:26Z",
+      "side": 1,
+      "message": "Self move assignment is not possible, the if (this \u003d\u003d that) applies only to copy assignment, the compiler errors if you try to self \u003d std::move(self);\nAnyways, not a big deal adding it.",
+      "parentUuid": "b8d0ca6d_fb7a65cf",
+      "range": {
+        "startLine": 43,
+        "startChar": 4,
+        "endLine": 43,
+        "endChar": 27
+      },
+      "revId": "7982588f97e87cc0eca16a25217ca570bd2ced35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff53c164_059ed501",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-11-11T17:22:46Z",
       "side": 1,
       "message": "noexcept (std::is_nothrow_move_constructible\u003cT\u003e::value)",
+      "range": {
+        "startLine": 47,
+        "startChar": 35,
+        "endLine": 47,
+        "endChar": 43
+      },
+      "revId": "7982588f97e87cc0eca16a25217ca570bd2ced35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51cae3e3_8bcc618d",
+        "filename": "include/perfetto/ext/base/small_vector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-16T11:37:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff53c164_059ed501",
       "range": {
         "startLine": 47,
         "startChar": 35,
@@ -127,6 +175,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0af5cac9_3646ec0d",
+        "filename": "include/perfetto/ext/base/small_vector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-16T11:37:26Z",
+      "side": 1,
+      "message": "discussed offline, imoh that\u0027s trickier because when you invoke the assignment ctor, that assumes that \"this\" is in a good initial state, which is not the case in a ctor.",
+      "parentUuid": "540de473_7da7e45f",
+      "range": {
+        "startLine": 69,
+        "startChar": 15,
+        "endLine": 69,
+        "endChar": 24
+      },
+      "revId": "7982588f97e87cc0eca16a25217ca570bd2ced35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2365a4df_fd08dbdf",
+        "filename": "include/perfetto/ext/base/small_vector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-16T11:37:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71be723c_19876e4c",
+      "range": {
+        "startLine": 69,
+        "startChar": 46,
+        "endLine": 69,
+        "endChar": 54
+      },
+      "revId": "7982588f97e87cc0eca16a25217ca570bd2ced35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08937d2c_f05c8687",
@@ -140,6 +236,30 @@
       "writtenOn": "2021-11-11T17:22:46Z",
       "side": 1,
       "message": "In case of self assignment, this will assign nullptr to begin_ and end_, but will leave end_of_storage_ to where it is.\n\ncapacity() will be broken, in this case, I believe.",
+      "range": {
+        "startLine": 70,
+        "startChar": 4,
+        "endLine": 70,
+        "endChar": 25
+      },
+      "revId": "7982588f97e87cc0eca16a25217ca570bd2ced35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "213401a3_d4366136",
+        "filename": "include/perfetto/ext/base/small_vector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-16T11:37:26Z",
+      "side": 1,
+      "message": "I couldn\u0027t find any authoritative reference but the feeling I am getting from mixed sources that while self-copy-assignment is something to deal with, self-move it\u0027s not (the compiler errors/warns on that even).\nBut then I can find counter-example of code that does if (*this \u003d\u003d other) return *this here and there.",
+      "parentUuid": "08937d2c_f05c8687",
       "range": {
         "startLine": 70,
         "startChar": 4,
@@ -173,6 +293,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5755614_3bc4e62c",
+        "filename": "include/perfetto/ext/base/small_vector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-16T11:37:26Z",
+      "side": 1,
+      "message": "Same as above, then you have to think about the current state of |this| not being defined",
+      "parentUuid": "cf2de4ea_e67fe54c",
+      "range": {
+        "startLine": 89,
+        "startChar": 15,
+        "endLine": 89,
+        "endChar": 24
+      },
+      "revId": "7982588f97e87cc0eca16a25217ca570bd2ced35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18985725_18388050",
@@ -186,6 +330,30 @@
       "writtenOn": "2021-11-11T17:22:46Z",
       "side": 1,
       "message": "std::vector::at() checks for index to be in bounds and throws an exception.\n\nThis behaves differently. If you don\u0027t want to throw an exception, can we avoid defining at()?",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 0
+      },
+      "revId": "7982588f97e87cc0eca16a25217ca570bd2ced35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b5ad3a2_7845064a",
+        "filename": "include/perfetto/ext/base/small_vector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-16T11:37:26Z",
+      "side": 1,
+      "message": "I was going to say \"but we (Google) don\u0027t build with exceptions\". But then seems STL aborts instead.\nAgreed, removed at()",
+      "parentUuid": "18985725_18388050",
       "range": {
         "startLine": 128,
         "startChar": 0,
