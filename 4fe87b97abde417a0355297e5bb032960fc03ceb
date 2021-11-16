@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9755c7f2_83416328",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1321491
+      },
+      "writtenOn": "2021-11-16T19:56:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "539395d1_0d6349b6",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 6
+      },
+      "revId": "4fe87b97abde417a0355297e5bb032960fc03ceb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8bc3ad15_0fc57632",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f0976da_c7bdfca4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1321491
+      },
+      "writtenOn": "2021-11-16T19:56:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bc3ad15_0fc57632",
+      "range": {
+        "startLine": 9,
+        "startChar": 3,
+        "endLine": 9,
+        "endChar": 6
+      },
+      "revId": "4fe87b97abde417a0355297e5bb032960fc03ceb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ee1e1af_37858fc9",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-11-11T19:39:35Z",
       "side": 1,
       "message": "Does this need updating, to match the systemui?\n(and below)\nIn your previous patch you made it match the new systemui entry you put in.",
+      "range": {
+        "startLine": 26,
+        "startChar": 16,
+        "endLine": 26,
+        "endChar": 20
+      },
+      "revId": "4fe87b97abde417a0355297e5bb032960fc03ceb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bf405a1_a6e8d79a",
+        "filename": "test/trace_processor/parsing/android_multiuser_switch.textproto",
+        "patchSetId": 12
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1321491
+      },
+      "writtenOn": "2021-11-16T19:56:53Z",
+      "side": 1,
+      "message": "Yes, it needs to match. Fixed.",
+      "parentUuid": "3ee1e1af_37858fc9",
       "range": {
         "startLine": 26,
         "startChar": 16,
