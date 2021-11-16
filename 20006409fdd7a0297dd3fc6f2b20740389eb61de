@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8350672_879e690b",
+        "filename": "include/perfetto/ext/base/utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-11-16T10:28:45Z",
+      "side": 1,
+      "message": "Due to type erasure, std::function might have a non zero runtime cost. Have you considered using a template instead? \n\nTo make it as easy to use we would need a helper function, something like this:\n\ntemplate \u003ctypename Func\u003e\nclass OnScopeExitWrapper {\n public:\n  explicit OnScopeExitWrapper(Func f) : f_(std::move(f)) {}\n  ~OnScopeExitWrapper() { f_(); }\n\n private:\n  Func const f_;\n};  \n\ntemplate \u003ctypename Func\u003e\nOnScopeExitWrapper\u003cFunc\u003e OnScopeExit(Func f) {\n  return OnScopeExitWrapper\u003cFunc\u003e(std::move(f));\n}\n\n//usage\n\nauto on_return \u003d OnScopeExit([]{ ... })",
+      "range": {
+        "startLine": 171,
+        "startChar": 2,
+        "endLine": 171,
+        "endChar": 15
+      },
+      "revId": "20006409fdd7a0297dd3fc6f2b20740389eb61de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
