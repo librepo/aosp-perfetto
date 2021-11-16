@@ -131,6 +131,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "139ed5e2_6703550d",
+        "filename": "include/perfetto/ext/base/small_vector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-11-16T12:10:43Z",
+      "side": 1,
+      "message": "Sorry, I don\u0027t see this change",
+      "parentUuid": "51cae3e3_8bcc618d",
+      "range": {
+        "startLine": 47,
+        "startChar": 35,
+        "endLine": 47,
+        "endChar": 43
+      },
+      "revId": "7982588f97e87cc0eca16a25217ca570bd2ced35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "71be723c_19876e4c",
         "filename": "include/perfetto/ext/base/small_vector.h",
         "patchSetId": 4
@@ -225,6 +249,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6dd0e1cd_9248acf3",
+        "filename": "include/perfetto/ext/base/small_vector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-11-16T12:10:43Z",
+      "side": 1,
+      "message": "Sorry, I don\u0027t see this change",
+      "parentUuid": "2365a4df_fd08dbdf",
+      "range": {
+        "startLine": 69,
+        "startChar": 46,
+        "endLine": 69,
+        "endChar": 54
+      },
+      "revId": "7982588f97e87cc0eca16a25217ca570bd2ced35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "08937d2c_f05c8687",
         "filename": "include/perfetto/ext/base/small_vector.h",
         "patchSetId": 4
@@ -260,6 +308,30 @@
       "side": 1,
       "message": "I couldn\u0027t find any authoritative reference but the feeling I am getting from mixed sources that while self-copy-assignment is something to deal with, self-move it\u0027s not (the compiler errors/warns on that even).\nBut then I can find counter-example of code that does if (*this \u003d\u003d other) return *this here and there.",
       "parentUuid": "08937d2c_f05c8687",
+      "range": {
+        "startLine": 70,
+        "startChar": 4,
+        "endLine": 70,
+        "endChar": 25
+      },
+      "revId": "7982588f97e87cc0eca16a25217ca570bd2ced35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "551e17c7_c85ce790",
+        "filename": "include/perfetto/ext/base/small_vector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-11-16T12:10:43Z",
+      "side": 1,
+      "message": "Yeah, I don\u0027t have an authoritative source either. It looks good to me as it is.",
+      "parentUuid": "213401a3_d4366136",
       "range": {
         "startLine": 70,
         "startChar": 4,
@@ -354,6 +426,30 @@
       "side": 1,
       "message": "I was going to say \"but we (Google) don\u0027t build with exceptions\". But then seems STL aborts instead.\nAgreed, removed at()",
       "parentUuid": "18985725_18388050",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 0
+      },
+      "revId": "7982588f97e87cc0eca16a25217ca570bd2ced35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "888a55a5_60177333",
+        "filename": "include/perfetto/ext/base/small_vector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-11-16T12:10:43Z",
+      "side": 1,
+      "message": "I still see this",
+      "parentUuid": "9b5ad3a2_7845064a",
       "range": {
         "startLine": 128,
         "startChar": 0,

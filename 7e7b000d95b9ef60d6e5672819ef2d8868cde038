@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75f9ffb8_dbfd3fc7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-11-16T12:10:43Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "7e7b000d95b9ef60d6e5672819ef2d8868cde038",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7a3ea6e_181b5443",
+        "filename": "include/perfetto/ext/base/small_vector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-11-16T12:10:43Z",
+      "side": 1,
+      "message": "I believe you recently introduced AlignedFree",
+      "range": {
+        "startLine": 42,
+        "startChar": 6,
+        "endLine": 42,
+        "endChar": 10
+      },
+      "revId": "7e7b000d95b9ef60d6e5672819ef2d8868cde038",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f129641_7bf9b96c",
+        "filename": "include/perfetto/ext/base/small_vector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-11-16T12:10:43Z",
+      "side": 1,
+      "message": "This will correctly set capacity() \u003d\u003d 0.\n\nHowever, the code in the move constructor code doesn\u0027t know how to handle the case where capacity \u003c kInlineSize (we have a PERFETTO_DCHECK).\n\nI don\u0027t believe it\u0027s currently possible to hit that code path after the destructor, but, with this pattern of manually calling the destructor (which, I admit, I\u0027m not very familiar with), I\u0027m slightly worried that it might happen with some future changes.\n\nI.e.:\n\n1. the rest of the class assumes the invariant capacity() \u003e\u003d kInlineSize\n2. the destructor breaks this invariant. I would normally be fine with that, since after the destructor, I expect the object to be unused.\n3. Here instead we reuse the object after the destructor sometimes.\n\nIs this ok because we\u0027re always guaranteed to call the constructor immediately after manually calling the destructor?\n\nAgain, there\u0027s no problem with this currently (no change required), I just want to hear your thoughts on how to maintain a class where we manually call the destructor.",
+      "range": {
+        "startLine": 43,
+        "startChar": 4,
+        "endLine": 43,
+        "endChar": 46
+      },
+      "revId": "7e7b000d95b9ef60d6e5672819ef2d8868cde038",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba520fcf_0577f220",
+        "filename": "include/perfetto/ext/base/small_vector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-11-16T12:10:43Z",
+      "side": 1,
+      "message": "destroy",
+      "range": {
+        "startLine": 58,
+        "startChar": 32,
+        "endLine": 58,
+        "endChar": 40
+      },
+      "revId": "7e7b000d95b9ef60d6e5672819ef2d8868cde038",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71e05f2b_e92c57ba",
+        "filename": "include/perfetto/ext/base/small_vector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-11-16T12:10:43Z",
+      "side": 1,
+      "message": "I believe you recently introduced AlignedFree",
+      "range": {
+        "startLine": 167,
+        "startChar": 6,
+        "endLine": 167,
+        "endChar": 10
+      },
+      "revId": "7e7b000d95b9ef60d6e5672819ef2d8868cde038",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
