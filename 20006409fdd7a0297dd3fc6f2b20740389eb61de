@@ -22,6 +22,30 @@
       },
       "revId": "20006409fdd7a0297dd3fc6f2b20740389eb61de",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21296d83_7ee2220b",
+        "filename": "include/perfetto/ext/base/utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-16T10:49:48Z",
+      "side": 1,
+      "message": "\u003e Have you considered using a template instead? \n\nThat was my initial attempt, but then I realized that would have made the callsite more complex to write because requires explicit specialization.\nUnless I use a wrapper function as you suggested .. but then I didn\u0027t want to bother. Templates are never my 1st choice.\n\nUpdated now.",
+      "parentUuid": "e8350672_879e690b",
+      "range": {
+        "startLine": 171,
+        "startChar": 2,
+        "endLine": 171,
+        "endChar": 15
+      },
+      "revId": "20006409fdd7a0297dd3fc6f2b20740389eb61de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
