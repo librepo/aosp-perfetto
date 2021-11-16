@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e38ef99_4b12aaf7",
+        "filename": "src/trace_processor/storage/stats.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-11-16T19:23:20Z",
+      "side": 1,
+      "message": "strike these two words, I think 😊",
+      "range": {
+        "startLine": 195,
+        "startChar": 7,
+        "endLine": 195,
+        "endChar": 17
+      },
+      "revId": "c6575abc6b19013d2e61b18a17ecc47955f97ce6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62a94965_0b07bfb6",
+        "filename": "src/trace_processor/storage/stats.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-11-16T19:23:20Z",
+      "side": 1,
+      "message": "maybe instead: \"You may need a newer version of trace processor / Perfetto UI to parse them.\"",
+      "range": {
+        "startLine": 195,
+        "startChar": 42,
+        "endLine": 196,
+        "endChar": 46
+      },
+      "revId": "c6575abc6b19013d2e61b18a17ecc47955f97ce6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
