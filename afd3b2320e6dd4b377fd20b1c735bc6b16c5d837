@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abd7bfd2_4ae4b20c",
+        "filename": "src/trace_processor/importers/ftrace/rss_stat_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-16T14:51:15Z",
+      "side": 1,
+      "message": "I\u0027d add a\n```\nusing FtraceEvent \u003d protos::pbzero::FtraceEvent;\n```\nto make these if checks a bit nicer.",
+      "range": {
+        "startLine": 65,
+        "startChar": 13,
+        "endLine": 65,
+        "endChar": 40
+      },
+      "revId": "afd3b2320e6dd4b377fd20b1c735bc6b16c5d837",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "081e2a45_f9b5715a",
+        "filename": "src/trace_processor/importers/ftrace/rss_stat_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-16T14:51:15Z",
+      "side": 1,
+      "message": "Please add PERFETTO_DFATAL in the else branch to make sure we don\u0027t accidentually end up with other messages here.",
+      "range": {
+        "startLine": 74,
+        "startChar": 53,
+        "endLine": 75,
+        "endChar": 3
+      },
+      "revId": "afd3b2320e6dd4b377fd20b1c735bc6b16c5d837",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
