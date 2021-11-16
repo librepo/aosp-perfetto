@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "741621b5_e2b618fe",
+        "filename": "src/traced/probes/ftrace/ftrace_config_compat.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-16T14:49:25Z",
+      "side": 1,
+      "message": "It\u0027s not clear to me why we\u0027re wrapping this class in a unique_ptr?",
+      "range": {
+        "startLine": 21,
+        "startChar": 9,
+        "endLine": 32,
+        "endChar": 0
+      },
+      "revId": "026c0d3efab7ab669731d6d1ad820de96b34262c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "12cde007_0df6a7cc",
         "filename": "src/traced/probes/ftrace/ftrace_config_compat.cc",
         "patchSetId": 2
