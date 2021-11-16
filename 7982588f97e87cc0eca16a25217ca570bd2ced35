@@ -153,6 +153,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efd53c34_04b11a25",
+        "filename": "include/perfetto/ext/base/small_vector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-16T13:38:07Z",
+      "side": 1,
+      "message": "Hmm you are right sorry. I lost a patchset on the way. I think it happened as I  switched between laptop and workstation :/",
+      "parentUuid": "139ed5e2_6703550d",
+      "range": {
+        "startLine": 47,
+        "startChar": 35,
+        "endLine": 47,
+        "endChar": 43
+      },
+      "revId": "7982588f97e87cc0eca16a25217ca570bd2ced35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71be723c_19876e4c",
@@ -261,6 +285,30 @@
       "side": 1,
       "message": "Sorry, I don\u0027t see this change",
       "parentUuid": "2365a4df_fd08dbdf",
+      "range": {
+        "startLine": 69,
+        "startChar": 46,
+        "endLine": 69,
+        "endChar": 54
+      },
+      "revId": "7982588f97e87cc0eca16a25217ca570bd2ced35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd27a622_0d224fe0",
+        "filename": "include/perfetto/ext/base/small_vector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-16T13:38:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6dd0e1cd_9248acf3",
       "range": {
         "startLine": 69,
         "startChar": 46,
@@ -450,6 +498,30 @@
       "side": 1,
       "message": "I still see this",
       "parentUuid": "9b5ad3a2_7845064a",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 0
+      },
+      "revId": "7982588f97e87cc0eca16a25217ca570bd2ced35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8d83a9d_b1f494e5",
+        "filename": "include/perfetto/ext/base/small_vector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-16T13:38:07Z",
+      "side": 1,
+      "message": "as above, this got lost in the lost patchset. re-removed",
+      "parentUuid": "888a55a5_60177333",
       "range": {
         "startLine": 128,
         "startChar": 0,
