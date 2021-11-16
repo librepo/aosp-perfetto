@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12cde007_0df6a7cc",
+        "filename": "src/traced/probes/ftrace/ftrace_config_compat.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2021-11-16T13:08:19Z",
+      "side": 1,
+      "message": "Given this is a mutation, should likely not be called CheckConfig. MaybeChangeConfig (or something better that also indicates the config can change)?",
+      "range": {
+        "startLine": 37,
+        "startChar": 25,
+        "endLine": 37,
+        "endChar": 36
+      },
+      "revId": "026c0d3efab7ab669731d6d1ad820de96b34262c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
