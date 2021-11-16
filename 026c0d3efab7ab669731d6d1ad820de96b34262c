@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5629ea3_1d563efa",
+        "filename": "src/traced/probes/ftrace/ftrace_config_compat.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1499410
+      },
+      "writtenOn": "2021-11-16T16:02:56Z",
+      "side": 1,
+      "message": "We want to return a nullptr in the case where creating the ftrace_procfs instance fails.",
+      "parentUuid": "741621b5_e2b618fe",
+      "range": {
+        "startLine": 21,
+        "startChar": 9,
+        "endLine": 32,
+        "endChar": 0
+      },
+      "revId": "026c0d3efab7ab669731d6d1ad820de96b34262c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12cde007_0df6a7cc",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-11-16T13:08:19Z",
       "side": 1,
       "message": "Given this is a mutation, should likely not be called CheckConfig. MaybeChangeConfig (or something better that also indicates the config can change)?",
+      "range": {
+        "startLine": 37,
+        "startChar": 25,
+        "endLine": 37,
+        "endChar": 36
+      },
+      "revId": "026c0d3efab7ab669731d6d1ad820de96b34262c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dc4c581_932ce7f5",
+        "filename": "src/traced/probes/ftrace/ftrace_config_compat.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1499410
+      },
+      "writtenOn": "2021-11-16T16:02:56Z",
+      "side": 1,
+      "message": "Change to UpdateConfig()",
+      "parentUuid": "12cde007_0df6a7cc",
       "range": {
         "startLine": 37,
         "startChar": 25,
