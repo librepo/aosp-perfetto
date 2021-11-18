@@ -1,0 +1,366 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f065f6c_2a3ca21f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-18T14:27:14Z",
+      "side": 1,
+      "message": "Thanks for writing this - some comments below.",
+      "revId": "000b256f43c0bf9b8cf3b7b8d0d50f2a05f9ae0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d0fc191_f43caa4b",
+        "filename": "include/perfetto/ext/base/flat_hash_map.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-18T14:27:14Z",
+      "side": 1,
+      "message": "Here and below: DCHECK that capacity is a power of 2?",
+      "range": {
+        "startLine": 55,
+        "startChar": 76,
+        "endLine": 56,
+        "endChar": 63
+      },
+      "revId": "000b256f43c0bf9b8cf3b7b8d0d50f2a05f9ae0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "906a53df_2c33f06d",
+        "filename": "include/perfetto/ext/base/flat_hash_map.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-18T14:27:14Z",
+      "side": 1,
+      "message": "nit: Quadratic",
+      "range": {
+        "startLine": 66,
+        "startChar": 69,
+        "endLine": 66,
+        "endChar": 78
+      },
+      "revId": "000b256f43c0bf9b8cf3b7b8d0d50f2a05f9ae0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92fcb30f_15527cee",
+        "filename": "include/perfetto/ext/base/flat_hash_map.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-18T14:27:14Z",
+      "side": 1,
+      "message": "A comment here about why we\u0027re calling Clear (to make sure destructors are called) would make things a bit clearer.",
+      "range": {
+        "startLine": 93,
+        "startChar": 3,
+        "endLine": 94,
+        "endChar": 29
+      },
+      "revId": "000b256f43c0bf9b8cf3b7b8d0d50f2a05f9ae0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f12875f_cc3a772e",
+        "filename": "include/perfetto/ext/base/flat_hash_map.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-18T14:27:14Z",
+      "side": 1,
+      "message": "Why are we not updating load_limit and load_limit_pct?",
+      "range": {
+        "startLine": 102,
+        "startChar": 24,
+        "endLine": 104,
+        "endChar": 48
+      },
+      "revId": "000b256f43c0bf9b8cf3b7b8d0d50f2a05f9ae0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c107f53_97131da4",
+        "filename": "include/perfetto/ext/base/flat_hash_map.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-18T14:27:14Z",
+      "side": 1,
+      "message": "Is this not just other \u003d FlatHashMap()?",
+      "range": {
+        "startLine": 104,
+        "startChar": 48,
+        "endLine": 107,
+        "endChar": 53
+      },
+      "revId": "000b256f43c0bf9b8cf3b7b8d0d50f2a05f9ae0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35e32882_e11efc7b",
+        "filename": "include/perfetto/ext/base/flat_hash_map.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-18T14:27:14Z",
+      "side": 1,
+      "message": "DCHECK that idx \u003c capacity_?",
+      "range": {
+        "startLine": 128,
+        "startChar": 48,
+        "endLine": 129,
+        "endChar": 69
+      },
+      "revId": "000b256f43c0bf9b8cf3b7b8d0d50f2a05f9ae0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb55a80b_6b2755bf",
+        "filename": "include/perfetto/ext/base/flat_hash_map.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-18T14:27:14Z",
+      "side": 1,
+      "message": "A comment explaining why |insertion_slot \u003d\u003d slot_not_found| would be good.",
+      "range": {
+        "startLine": 131,
+        "startChar": 33,
+        "endLine": 132,
+        "endChar": 59
+      },
+      "revId": "000b256f43c0bf9b8cf3b7b8d0d50f2a05f9ae0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d509067_a46af5d1",
+        "filename": "include/perfetto/ext/base/flat_hash_map.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-18T14:27:14Z",
+      "side": 1,
+      "message": "DCHECK that we cannot have tag_idx \u003d\u003d kTombstone \u0026\u0026 AppendOnly?",
+      "range": {
+        "startLine": 135,
+        "startChar": 7,
+        "endLine": 136,
+        "endChar": 49
+      },
+      "revId": "000b256f43c0bf9b8cf3b7b8d0d50f2a05f9ae0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "113907cb_8ec695e6",
+        "filename": "include/perfetto/ext/base/flat_hash_map.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-18T14:27:14Z",
+      "side": 1,
+      "message": "I think a comment describing what is happening here would be helpful.",
+      "range": {
+        "startLine": 130,
+        "startChar": 41,
+        "endLine": 144,
+        "endChar": 7
+      },
+      "revId": "000b256f43c0bf9b8cf3b7b8d0d50f2a05f9ae0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6e333e1_b90db097",
+        "filename": "include/perfetto/ext/base/flat_hash_map.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-18T14:27:14Z",
+      "side": 1,
+      "message": "Feel it\u0027s clearer to use insertion_slot directly below - it shouldn\u0027t make any lines below wrap as they\u0027re already short.",
+      "range": {
+        "startLine": 148,
+        "startChar": 43,
+        "endLine": 149,
+        "endChar": 38
+      },
+      "revId": "000b256f43c0bf9b8cf3b7b8d0d50f2a05f9ae0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82c8acc9_5b20de91",
+        "filename": "include/perfetto/ext/base/flat_hash_map.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-18T14:27:14Z",
+      "side": 1,
+      "message": "Why not do this always?",
+      "range": {
+        "startLine": 182,
+        "startChar": 5,
+        "endLine": 184,
+        "endChar": 48
+      },
+      "revId": "000b256f43c0bf9b8cf3b7b8d0d50f2a05f9ae0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "470e9638_f5202bb4",
+        "filename": "include/perfetto/ext/base/flat_hash_map.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-18T14:27:14Z",
+      "side": 1,
+      "message": "Won\u0027t this be a problem if value is not default initializable?",
+      "range": {
+        "startLine": 186,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 3
+      },
+      "revId": "000b256f43c0bf9b8cf3b7b8d0d50f2a05f9ae0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9152063_ed099d80",
+        "filename": "include/perfetto/ext/base/flat_hash_map.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-18T14:27:14Z",
+      "side": 1,
+      "message": "I\u0027d dcheck here that new_capacity \u003e\u003d old_capactity",
+      "range": {
+        "startLine": 254,
+        "startChar": 0,
+        "endLine": 255,
+        "endChar": 24
+      },
+      "revId": "000b256f43c0bf9b8cf3b7b8d0d50f2a05f9ae0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a5b042b_222b450f",
+        "filename": "include/perfetto/ext/base/flat_hash_map.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-18T14:27:14Z",
+      "side": 1,
+      "message": "HashToTag?",
+      "range": {
+        "startLine": 288,
+        "startChar": 24,
+        "endLine": 288,
+        "endChar": 35
+      },
+      "revId": "000b256f43c0bf9b8cf3b7b8d0d50f2a05f9ae0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ec76cbf_3c97f65d",
+        "filename": "include/perfetto/ext/base/flat_hash_map.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-18T14:27:14Z",
+      "side": 1,
+      "message": "Feel like we should just compute this every time rather than storing it - it\u0027s just one instruction to compute and it will prevent us needing to maintain this everywhere.",
+      "range": {
+        "startLine": 299,
+        "startChar": 31,
+        "endLine": 300,
+        "endChar": 69
+      },
+      "revId": "000b256f43c0bf9b8cf3b7b8d0d50f2a05f9ae0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
