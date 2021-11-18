@@ -1282,8 +1282,8 @@ util::Status TraceProcessorMain(int argc, char** argv) {
     t_load = base::GetWallTimeNs() - t_load_start;
 
     double t_load_s = static_cast<double>(t_load.count()) / 1E9;
-    PERFETTO_ILOG("Trace loaded: %.2f MB (%.1f MB/s)", size_mb,
-                  size_mb / t_load_s);
+    PERFETTO_ILOG("Trace loaded: %.2f MB (%.1f MB/s, %.2f s)", size_mb,
+                  size_mb / t_load_s, t_load_s);
 
     RETURN_IF_ERROR(PrintStats());
   }
