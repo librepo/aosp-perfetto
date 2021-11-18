@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47b8e828_4616b820",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-18T10:12:28Z",
+      "side": 1,
+      "message": "Sorry for the delay on this. \nYes this is perfect!\n\nThanks Kalesh",
+      "revId": "f8e9199c57ebe1ce2c4dc01c23faac2b6a7a816b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
