@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ba141c6_80860023",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2015,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-18T10:10:11Z",
+      "side": 0,
+      "message": "so I think we still need something here to deal with the case of long-traces with periodic write_into_file (the realistic case is traceur, although that one doesn\u0027t use the filter, which is probably what causes problem here).\n\nWhat I\u0027d do here to amortize this cost is something like:\n\nif (!memory_cleanup_pending_) {\n  memory_cleanup_pending_ \u003d true;\n  PostDelayedTask([weak_this] {\n    if (!weak_this) return;\n    MaybeReleaseMemory();\n    memory_cleanup_pending_ \u003d false;\n  });\n}",
+      "range": {
+        "startLine": 2010,
+        "startChar": 36,
+        "endLine": 2015,
+        "endChar": 0
+      },
+      "revId": "f32b6ac45880108dee6eaa9e585aa8c6217607cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
