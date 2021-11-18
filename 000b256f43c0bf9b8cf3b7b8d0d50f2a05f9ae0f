@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6839dfff_4e88533e",
+        "filename": "include/perfetto/ext/base/flat_hash_map.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-18T15:09:53Z",
+      "side": 1,
+      "message": "Both Insert and FindInternal do. Don\u0027t want to do that on every step because:\n1. the capacity is very unlikely to change midway through.\n2. This will add a dcheck per-probe (not per insertion) which might make debug builds too much of a pain (perf-wise)",
+      "parentUuid": "3d0fc191_f43caa4b",
+      "range": {
+        "startLine": 55,
+        "startChar": 76,
+        "endLine": 56,
+        "endChar": 63
+      },
+      "revId": "000b256f43c0bf9b8cf3b7b8d0d50f2a05f9ae0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "906a53df_2c33f06d",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-11-18T14:27:14Z",
       "side": 1,
       "message": "nit: Quadratic",
+      "range": {
+        "startLine": 66,
+        "startChar": 69,
+        "endLine": 66,
+        "endChar": 78
+      },
+      "revId": "000b256f43c0bf9b8cf3b7b8d0d50f2a05f9ae0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c56c6c08_29fc5f5d",
+        "filename": "include/perfetto/ext/base/flat_hash_map.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-18T15:09:53Z",
+      "side": 1,
+      "message": "Thanks. Removed as the name of the class says it all. it was a stale comment.",
+      "parentUuid": "906a53df_2c33f06d",
       "range": {
         "startLine": 66,
         "startChar": 69,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f32c898_eff943e2",
+        "filename": "include/perfetto/ext/base/flat_hash_map.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-18T15:09:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92fcb30f_15527cee",
+      "range": {
+        "startLine": 93,
+        "startChar": 3,
+        "endLine": 94,
+        "endChar": 29
+      },
+      "revId": "000b256f43c0bf9b8cf3b7b8d0d50f2a05f9ae0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f12875f_cc3a772e",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-11-18T14:27:14Z",
       "side": 1,
       "message": "Why are we not updating load_limit and load_limit_pct?",
+      "range": {
+        "startLine": 102,
+        "startChar": 24,
+        "endLine": 104,
+        "endChar": 48
+      },
+      "revId": "000b256f43c0bf9b8cf3b7b8d0d50f2a05f9ae0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "129e362d_032eda54",
+        "filename": "include/perfetto/ext/base/flat_hash_map.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-18T15:09:53Z",
+      "side": 1,
+      "message": "Oh well spotted. Fixed.",
+      "parentUuid": "4f12875f_cc3a772e",
       "range": {
         "startLine": 102,
         "startChar": 24,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c434bc14_83f0a092",
+        "filename": "include/perfetto/ext/base/flat_hash_map.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-18T15:09:53Z",
+      "side": 1,
+      "message": "Ah almost, you are right:\n\nit\u0027s really new (\u0026other) FlatHashMap();\n\ncan\u0027t do other \u003d FlatHashMap as that would invoke the destructor, but that won\u0027t work because we moved the storage away.",
+      "parentUuid": "9c107f53_97131da4",
+      "range": {
+        "startLine": 104,
+        "startChar": 48,
+        "endLine": 107,
+        "endChar": 53
+      },
+      "revId": "000b256f43c0bf9b8cf3b7b8d0d50f2a05f9ae0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35e32882_e11efc7b",
@@ -146,6 +266,30 @@
       "writtenOn": "2021-11-18T14:27:14Z",
       "side": 1,
       "message": "DCHECK that idx \u003c capacity_?",
+      "range": {
+        "startLine": 128,
+        "startChar": 48,
+        "endLine": 129,
+        "endChar": 69
+      },
+      "revId": "000b256f43c0bf9b8cf3b7b8d0d50f2a05f9ae0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c8933b8_23ad1e86",
+        "filename": "include/perfetto/ext/base/flat_hash_map.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-18T15:09:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35e32882_e11efc7b",
       "range": {
         "startLine": 128,
         "startChar": 48,
@@ -179,6 +323,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5efbfbb_c3d0413c",
+        "filename": "include/perfetto/ext/base/flat_hash_map.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-18T15:09:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb55a80b_6b2755bf",
+      "range": {
+        "startLine": 131,
+        "startChar": 33,
+        "endLine": 132,
+        "endChar": 59
+      },
+      "revId": "000b256f43c0bf9b8cf3b7b8d0d50f2a05f9ae0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d509067_a46af5d1",
@@ -192,6 +360,30 @@
       "writtenOn": "2021-11-18T14:27:14Z",
       "side": 1,
       "message": "DCHECK that we cannot have tag_idx \u003d\u003d kTombstone \u0026\u0026 AppendOnly?",
+      "range": {
+        "startLine": 135,
+        "startChar": 7,
+        "endLine": 136,
+        "endChar": 49
+      },
+      "revId": "000b256f43c0bf9b8cf3b7b8d0d50f2a05f9ae0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8cfda6d_23a79de0",
+        "filename": "include/perfetto/ext/base/flat_hash_map.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-18T15:09:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d509067_a46af5d1",
       "range": {
         "startLine": 135,
         "startChar": 7,
@@ -225,6 +417,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7619f8a3_67d91740",
+        "filename": "include/perfetto/ext/base/flat_hash_map.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-18T15:09:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "113907cb_8ec695e6",
+      "range": {
+        "startLine": 130,
+        "startChar": 41,
+        "endLine": 144,
+        "endChar": 7
+      },
+      "revId": "000b256f43c0bf9b8cf3b7b8d0d50f2a05f9ae0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6e333e1_b90db097",
@@ -238,6 +454,30 @@
       "writtenOn": "2021-11-18T14:27:14Z",
       "side": 1,
       "message": "Feel it\u0027s clearer to use insertion_slot directly below - it shouldn\u0027t make any lines below wrap as they\u0027re already short.",
+      "range": {
+        "startLine": 148,
+        "startChar": 43,
+        "endLine": 149,
+        "endChar": 38
+      },
+      "revId": "000b256f43c0bf9b8cf3b7b8d0d50f2a05f9ae0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12930354_e028d590",
+        "filename": "include/perfetto/ext/base/flat_hash_map.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-18T15:09:53Z",
+      "side": 1,
+      "message": "True. Done.",
+      "parentUuid": "c6e333e1_b90db097",
       "range": {
         "startLine": 148,
         "startChar": 43,
@@ -271,6 +511,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed8ff82e_56ca09e8",
+        "filename": "include/perfetto/ext/base/flat_hash_map.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-18T15:09:53Z",
+      "side": 1,
+      "message": "Yeah no good reason other than trying to minimize some codegen. Removed, it makes everything easier to reason about.",
+      "parentUuid": "82c8acc9_5b20de91",
+      "range": {
+        "startLine": 182,
+        "startChar": 5,
+        "endLine": 184,
+        "endChar": 48
+      },
+      "revId": "000b256f43c0bf9b8cf3b7b8d0d50f2a05f9ae0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "470e9638_f5202bb4",
@@ -284,6 +548,30 @@
       "writtenOn": "2021-11-18T14:27:14Z",
       "side": 1,
       "message": "Won\u0027t this be a problem if value is not default initializable?",
+      "range": {
+        "startLine": 186,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 3
+      },
+      "revId": "000b256f43c0bf9b8cf3b7b8d0d50f2a05f9ae0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9696eaf_244703aa",
+        "filename": "include/perfetto/ext/base/flat_hash_map.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-18T15:09:53Z",
+      "side": 1,
+      "message": "Yes, if value is not default initializable, then you cannot use operator[] and you\u0027ll get a compilation error.\nIf Value is not default initializable, the code will still compile if you don\u0027t use this operator (because this is a header).\n\nThis is the same that happens with std::{unordered_,}map I think.",
+      "parentUuid": "470e9638_f5202bb4",
       "range": {
         "startLine": 186,
         "startChar": 0,
@@ -317,6 +605,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f5c005b_44a9e6b5",
+        "filename": "include/perfetto/ext/base/flat_hash_map.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-18T15:09:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9152063_ed099d80",
+      "range": {
+        "startLine": 254,
+        "startChar": 0,
+        "endLine": 255,
+        "endChar": 24
+      },
+      "revId": "000b256f43c0bf9b8cf3b7b8d0d50f2a05f9ae0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a5b042b_222b450f",
@@ -340,6 +652,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16bcbb4e_7d03c2a7",
+        "filename": "include/perfetto/ext/base/flat_hash_map.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-18T15:09:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a5b042b_222b450f",
+      "range": {
+        "startLine": 288,
+        "startChar": 24,
+        "endLine": 288,
+        "endChar": 35
+      },
+      "revId": "000b256f43c0bf9b8cf3b7b8d0d50f2a05f9ae0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ec76cbf_3c97f65d",
@@ -353,6 +689,30 @@
       "writtenOn": "2021-11-18T14:27:14Z",
       "side": 1,
       "message": "Feel like we should just compute this every time rather than storing it - it\u0027s just one instruction to compute and it will prevent us needing to maintain this everywhere.",
+      "range": {
+        "startLine": 299,
+        "startChar": 31,
+        "endLine": 300,
+        "endChar": 69
+      },
+      "revId": "000b256f43c0bf9b8cf3b7b8d0d50f2a05f9ae0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0917a38f_15de944c",
+        "filename": "include/perfetto/ext/base/flat_hash_map.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-18T15:09:53Z",
+      "side": 1,
+      "message": "hmm it\u0027s a std::min + a std::max, a multiplication and a division (+ a memory reference) on every insertion. I\u0027d like to avoid it, too many branches.",
+      "parentUuid": "9ec76cbf_3c97f65d",
       "range": {
         "startLine": 299,
         "startChar": 31,
