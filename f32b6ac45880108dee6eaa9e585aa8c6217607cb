@@ -22,6 +22,30 @@
       },
       "revId": "f32b6ac45880108dee6eaa9e585aa8c6217607cb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9faf5c7_e70abc25",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2015,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-11-18T14:13:37Z",
+      "side": 0,
+      "message": "You\u0027re right, we still need something for the write_into_file case.\n\nLet me take a step back and see if I can remove most of the memory allocations instead.\n\nThanks!",
+      "parentUuid": "4ba141c6_80860023",
+      "range": {
+        "startLine": 2010,
+        "startChar": 36,
+        "endLine": 2015,
+        "endChar": 0
+      },
+      "revId": "f32b6ac45880108dee6eaa9e585aa8c6217607cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
