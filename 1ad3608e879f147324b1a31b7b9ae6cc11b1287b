@@ -45,6 +45,30 @@
       },
       "revId": "1ad3608e879f147324b1a31b7b9ae6cc11b1287b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68ed0733_42170bac",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2300,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-11-19T17:01:27Z",
+      "side": 1,
+      "message": "The only meaningful case I see is in [DisableTracingNotifyConsumerAndFlushFile()](https://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/tracing/core/tracing_service_impl.cc;l\u003d1600;drc\u003d4d59d2eea6b38fd64ed37d640d02b5d161d66594).\n\nNow that I look at that code, I think there\u0027s a problem: DisableTracingNotifyConsumerAndFlushFile() expects ReadBuffers() to read the whole buffer and flush the file before returning.\n\nLet me fix the problem, and thanks for pointing this out.",
+      "parentUuid": "d5cfc394_11cf48da",
+      "range": {
+        "startLine": 2300,
+        "startChar": 8,
+        "endLine": 2300,
+        "endChar": 45
+      },
+      "revId": "1ad3608e879f147324b1a31b7b9ae6cc11b1287b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
