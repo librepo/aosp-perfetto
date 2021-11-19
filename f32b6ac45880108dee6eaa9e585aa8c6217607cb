@@ -46,6 +46,30 @@
       },
       "revId": "f32b6ac45880108dee6eaa9e585aa8c6217607cb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cd0ef05_b9189ef2",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2015,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-11-19T15:57:23Z",
+      "side": 0,
+      "message": "Alright, the previous patch should limit memory allocations to 1Mbytes. This shouldn\u0027t be necessary anymore.",
+      "parentUuid": "c9faf5c7_e70abc25",
+      "range": {
+        "startLine": 2010,
+        "startChar": 36,
+        "endLine": 2015,
+        "endChar": 0
+      },
+      "revId": "f32b6ac45880108dee6eaa9e585aa8c6217607cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
