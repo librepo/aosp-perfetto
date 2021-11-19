@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4deea94e_ca1ddd11",
+        "filename": "ui/src/assets/typefaces.scss",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-19T17:16:05Z",
+      "side": 1,
+      "message": "good point, I forgot to remove that, that change was useless.",
+      "parentUuid": "a1e6cf0c_5d32f0d3",
+      "revId": "8b08762a629a59d3489dfacbd87d16709f327108",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3250a88_4261cabb",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-11-19T15:21:34Z",
       "side": 1,
       "message": "This was here before but worth mentioning:\n\nI think `font-display` can only be used within @font-face: https://www.w3.org/TR/css-fonts-4/#descdef-font-face-font-display\nso this line is uneccessary.",
+      "revId": "8b08762a629a59d3489dfacbd87d16709f327108",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bfc8ead_4040202a",
+        "filename": "ui/src/assets/typefaces.scss",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-19T17:16:05Z",
+      "side": 1,
+      "message": "Leaving for now, but will try to remove in another cl. I agree this doeen\u0027t make much sense.",
+      "parentUuid": "e3250a88_4261cabb",
       "revId": "8b08762a629a59d3489dfacbd87d16709f327108",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
