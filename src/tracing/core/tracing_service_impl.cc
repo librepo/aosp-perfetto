@@ -2070,17 +2070,24 @@ bool TracingServiceImpl::ReadBuffers(TracingSessionID tsid,
   }
 
   // This is a rough threshold to determine how much to read from the buffer in
-  // each task. This is to avoid executing a single huge sending task for too
-  // long and risk to hit the watchdog. This is *not* an upper bound: we just
-  // stop accumulating new packets and PostTask *after* we cross this threshold.
-  // This constant essentially balances the PostTask and IPC overhead vs the
-  // responsiveness of the service. An extremely small value will cause one IPC
-  // and one PostTask for each slice but will keep the service extremely
-  // responsive. An extremely large value will batch the send for the full
-  // buffer in one large task, will hit the blocking send() once the socket
-  // buffers are full and hang the service for a bit (until the consumer
-  // catches up).
-  static constexpr size_t kApproxBytesPerTask = 32768;
+  // each task. This is *not* an upper bound: we just stop accumulating new
+  // packets and PostTask *after* we cross this threshold.
+  //
+  // This is there for two reasons:
+  // * For the IPC case, we want a small value (32K) to avoid executing a single
+  //   huge sending task for too long and risk hitting the watchdog. It
+  //   essentially balances the PostTask and IPC overhead vs the responsiveness
+  //   of the service. An extremely small value will cause one IPC and one
+  //   PostTask for each slice but will keep the service extremely responsive.
+  //   An extremely large value will batch the send for the full buffer in one
+  //   large task, will hit the blocking send() once the socket buffers are full
+  //   and hang the service for a bit (until the consumer catches up).
+  // * For the write_into_file case, we can use a bigger value (1M). It still
+  //   needs to be limited because filtering (if enabled) creates a copy of all
+  //   the data read in one task on malloc memory. Using too much memory (and
+  //   scudo) will trigger the watchdog (and it's not a good idea anyway).
+  const size_t approx_bytes_per_task =
+      tracing_session->write_into_file ? 1024 * 1024 : 32768;
   bool did_hit_threshold = false;
 
   // TODO(primiano): Extend the ReadBuffers API to allow reading only some
@@ -2138,8 +2145,7 @@ bool TracingServiceImpl::ReadBuffers(TracingSessionID tsid,
       // Append the packet (inclusive of the trusted uid) to |packets|.
       packets_bytes += packet.size();
       total_slices += packet.slices().size();
-      did_hit_threshold = packets_bytes >= kApproxBytesPerTask &&
-                          !tracing_session->write_into_file;
+      did_hit_threshold = packets_bytes >= approx_bytes_per_task;
       packets.emplace_back(std::move(packet));
     }  // for(packets...)
   }    // for(buffers...)
@@ -2232,7 +2238,7 @@ bool TracingServiceImpl::ReadBuffers(TracingSessionID tsid,
     const size_t max_iovecs = total_slices + packets.size();
 
     size_t num_iovecs = 0;
-    bool stop_writing_into_file = tracing_session->write_period_ms == 0;
+    bool immediately_stop_writing_into_file = false;
     std::unique_ptr<struct iovec[]> iovecs(new struct iovec[max_iovecs]);
     size_t num_iovecs_at_last_packet = 0;
     uint64_t bytes_about_to_be_written = 0;
@@ -2253,7 +2259,7 @@ bool TracingServiceImpl::ReadBuffers(TracingSessionID tsid,
       if (tracing_session->bytes_written_into_file +
               bytes_about_to_be_written >=
           max_size) {
-        stop_writing_into_file = true;
+        immediately_stop_writing_into_file = true;
         num_iovecs = num_iovecs_at_last_packet;
         break;
       }
@@ -2272,7 +2278,7 @@ bool TracingServiceImpl::ReadBuffers(TracingSessionID tsid,
       ssize_t wr_size = PERFETTO_EINTR(writev(fd, &iovecs[i], iov_batch_size));
       if (wr_size <= 0) {
         PERFETTO_PLOG("writev() failed");
-        stop_writing_into_file = true;
+        immediately_stop_writing_into_file = true;
         break;
       }
       total_wr_size += static_cast<size_t>(wr_size);
@@ -2280,11 +2286,21 @@ bool TracingServiceImpl::ReadBuffers(TracingSessionID tsid,
 
     tracing_session->bytes_written_into_file += total_wr_size;
 
-    PERFETTO_DLOG("Draining into file, written: %" PRIu64 " KB, stop: %d",
-                  (total_wr_size + 1023) / 1024, stop_writing_into_file);
-    if (stop_writing_into_file) {
+    PERFETTO_DLOG("Draining into file, written: %" PRIu64 " KB, has_more: %d",
+                  (total_wr_size + 1023) / 1024, has_more);
+    if (!immediately_stop_writing_into_file && has_more) {
+      auto weak_this = weak_ptr_factory_.GetWeakPtr();
+      task_runner_->PostTask(
+          [weak_this, tsid] {
+            if (weak_this)
+              weak_this->ReadBuffers(tsid, nullptr);
+          });
+      return true;
+    }
+    if (immediately_stop_writing_into_file || tracing_session->write_period_ms == 0) {
       // Ensure all data was written to the file before we close it.
       base::FlushFile(fd);
+      PERFETTO_DLOG("Done writing into file");
       tracing_session->write_into_file.reset();
       tracing_session->write_period_ms = 0;
       if (tracing_session->state == TracingSession::STARTED)
