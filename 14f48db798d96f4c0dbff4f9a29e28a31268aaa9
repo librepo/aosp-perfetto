@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "344c2e35_0049d617",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-11-19T15:58:14Z",
+      "side": 1,
+      "message": "Not sure if we still want to do this. Otherwise I can just drop it.",
+      "revId": "14f48db798d96f4c0dbff4f9a29e28a31268aaa9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
