@@ -16,6 +16,23 @@
       "message": "Is the `font-family` assigned twice here to have a fallback?\nIf that\u0027s the case, would it be more clear to put both fonts on one line, to know which one is first in the ordering?",
       "revId": "8b08762a629a59d3489dfacbd87d16709f327108",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3250a88_4261cabb",
+        "filename": "ui/src/assets/typefaces.scss",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-11-19T15:21:34Z",
+      "side": 1,
+      "message": "This was here before but worth mentioning:\n\nI think `font-display` can only be used within @font-face: https://www.w3.org/TR/css-fonts-4/#descdef-font-face-font-display\nso this line is uneccessary.",
+      "revId": "8b08762a629a59d3489dfacbd87d16709f327108",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
