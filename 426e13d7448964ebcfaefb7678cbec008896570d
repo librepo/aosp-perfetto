@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "874d3ef4_8d0aaa0d",
+        "filename": "ui/src/assets/sidebar.scss",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-11-19T12:41:24Z",
+      "side": 1,
+      "message": "What\u0027s this change is about?",
+      "range": {
+        "startLine": 45,
+        "startChar": 8,
+        "endLine": 47,
+        "endChar": 9
+      },
+      "revId": "426e13d7448964ebcfaefb7678cbec008896570d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
