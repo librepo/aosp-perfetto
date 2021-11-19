@@ -22,6 +22,30 @@
       },
       "revId": "426e13d7448964ebcfaefb7678cbec008896570d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cc8ce81_020e2016",
+        "filename": "ui/src/assets/sidebar.scss",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-19T14:22:11Z",
+      "side": 1,
+      "message": "Nothing major, the \"AUTOPUSH\" green label was being truncated and it bothered me :)",
+      "parentUuid": "874d3ef4_8d0aaa0d",
+      "range": {
+        "startLine": 45,
+        "startChar": 8,
+        "endLine": 47,
+        "endChar": 9
+      },
+      "revId": "426e13d7448964ebcfaefb7678cbec008896570d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
