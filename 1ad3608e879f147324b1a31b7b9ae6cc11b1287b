@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3ee5a7d_9726cb99",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2090,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-19T16:15:27Z",
+      "side": 1,
+      "message": "I\u0027d structure this as 32 * 1024 given you have the other constant in that way.",
+      "range": {
+        "startLine": 2090,
+        "startChar": 55,
+        "endLine": 2090,
+        "endChar": 60
+      },
+      "revId": "1ad3608e879f147324b1a31b7b9ae6cc11b1287b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5cfc394_11cf48da",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2300,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-19T16:15:27Z",
+      "side": 1,
+      "message": "Do you have sense of when this write_period_ms \u003d\u003d 0? I know is just copied from the existing code but I don\u0027t understand when this would happen.",
+      "range": {
+        "startLine": 2300,
+        "startChar": 8,
+        "endLine": 2300,
+        "endChar": 45
+      },
+      "revId": "1ad3608e879f147324b1a31b7b9ae6cc11b1287b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
