@@ -64,9 +64,9 @@ If omitted traces won't be shareable.
 
 ### Code samples
 
-See https://jsfiddle.net/primiano/1hd0a4wj/68/ (also mirrored on
-[this GitHub gist](https://gist.github.com/primiano/e164868b617844ef8fa4770eb3b323b9)
-)
+See [this JS fiddle](https://jsfiddle.net/oct14/zhm4tbyc/18/) (also mirrored on
+[this GitHub gist](https://gist.github.com/octaviantu/0fa8464aa0bdd0666341061e08eba648)
+).
 
 Googlers: take a look at the
 [existing examples in the internal codesearch](http://go/perfetto-ui-deeplink-cs)
