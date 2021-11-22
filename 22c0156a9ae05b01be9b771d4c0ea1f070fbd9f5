@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f59c448_22dc81ee",
+        "filename": "ui/src/controller/record_config_types.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-11-22T16:12:22Z",
+      "side": 1,
+      "message": "The naming of these is a bit confusing. Since they are validators, not real configs.\n\nAlso maybe instead of the two consts per object, we could just have a single, e.g.\n\n  export const recordConfigValidator \u003d record({\n    mode: ...\n  });\n\nSame for namedRecordConfig(Validator).",
+      "revId": "22c0156a9ae05b01be9b771d4c0ea1f070fbd9f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea14f6cd_c101faac",
+        "filename": "ui/src/controller/validators.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-11-22T16:12:22Z",
+      "side": 1,
+      "message": "There is still a type check on |this.validators| in that they need to convert to a RecordValidatedType correctly, right? i.e. it\u0027s not possible for you to pass an object as |validators| that has non-validator properties, correct?",
+      "range": {
+        "startLine": 141,
+        "startChar": 11,
+        "endLine": 143,
+        "endChar": 45
+      },
+      "revId": "22c0156a9ae05b01be9b771d4c0ea1f070fbd9f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e1a6340_7469dda5",
+        "filename": "ui/src/controller/validators.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-11-22T16:12:22Z",
+      "side": 1,
+      "message": "For now this just supports empty arrays as default value, right? Maybe mention this 😊",
+      "revId": "22c0156a9ae05b01be9b771d4c0ea1f070fbd9f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "331c59bd_4d1d98cb",
+        "filename": "ui/src/controller/validators_unittest.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-11-22T16:12:22Z",
+      "side": 1,
+      "message": "It\u0027d be good to test a nested \"record\", I think",
+      "revId": "22c0156a9ae05b01be9b771d4c0ea1f070fbd9f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
