@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48a407cd_963a6df2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1804584
+      },
+      "writtenOn": "2021-11-22T14:20:59Z",
+      "side": 1,
+      "message": "It seems I\u0027m not allowed to do dry runs or commit. Please kindly do for me. TIA.",
+      "revId": "715528ea109f8b98cecd82b9ebbad27d8b19a79d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
