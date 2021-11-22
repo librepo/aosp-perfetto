@@ -104,7 +104,7 @@
         padding-bottom: var(--sidebar-padding-bottom);
 
         >section {
-            @include transition();
+            transition();
             padding: 20px 0;
             max-height: 80px;
             .section-header {
@@ -124,7 +124,7 @@
                     font-weight: 500;
                 }
                 >h2 {
-                    @include transition();
+                    transition();
                     color: rgba(255, 255, 255, 0.5);
                     font-size: 12px;
                     margin-top: 8px;
@@ -149,7 +149,7 @@
 
         .section-content {
             pointer-events: none;
-            @include transition();
+            transition();
             opacity: 0;
             color: #b4b7ba;
             a {
@@ -161,7 +161,7 @@
                 padding: 0;
             }
             li {
-                @include transition();
+                transition();
                 a {
                     line-height: 24px;
                     font-size: 14px;
@@ -183,7 +183,6 @@
                         margin-left: 10px;
                         border-radius: 50%;
                         border: 2px solid #b4b7ba;
-                        border-color: #b4b7ba transparent #b4b7ba transparent;
                         animation: pending-spinner 1.25s linear infinite;
                       }
                       @keyframes pending-spinner {
