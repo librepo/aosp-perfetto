@@ -96,8 +96,6 @@
   backface-visibility: hidden;
   -webkit-transform: translateZ(0);
   transform: translateZ(0);
-  transition: -webkit-transform .25s ease-out;
-  transition: transform .25s ease-out;
   transition: transform .25s ease-out,-webkit-transform .25s ease-out;
 }
 
