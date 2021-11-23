@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "153198b6_4e84403e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-23T09:48:41Z",
+      "side": 1,
+      "message": "I like the overall idea and the end result, but would like somebody who knows more typescript than myself (hjd@) to look at this.\n\nSome comments on the template magic would help TBH.",
+      "revId": "85f9b946e51da55930e832282d08d46562202cf6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c055cd24_bb6f5581",
+        "filename": "ui/src/controller/validators.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-23T09:48:41Z",
+      "side": 1,
+      "message": "out of curiosity, what does the \"Atomic\" part in the name stands for?\nWhen I read atomic it makes me think to std::atomic, but that\u0027s clearly unrelated here.",
+      "range": {
+        "startLine": 58,
+        "startChar": 15,
+        "endLine": 58,
+        "endChar": 21
+      },
+      "revId": "85f9b946e51da55930e832282d08d46562202cf6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b92ef6f5_d4e19f7a",
+        "filename": "ui/src/controller/validators.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-23T09:48:41Z",
+      "side": 1,
+      "message": "can you give some examples in the comment of what Key and T are supposed to be / how this is supposed to be used?\nThis is all very obscure to me (But I like the final result)",
+      "range": {
+        "startLine": 117,
+        "startChar": 22,
+        "endLine": 118,
+        "endChar": 76
+      },
+      "revId": "85f9b946e51da55930e832282d08d46562202cf6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
