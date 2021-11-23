@@ -677,10 +677,51 @@ class TracingServiceImpl : public TracingService {
   void ScrapeSharedMemoryBuffers(TracingSession*, ProducerEndpointImpl*);
   void PeriodicClearIncrementalStateTask(TracingSessionID, bool post_next_only);
   TraceBuffer* GetBufferByID(BufferID);
-  bool ReadBuffers(TracingSessionID, TracingSession*, ConsumerEndpointImpl*);
+
   // Returns true if `*tracing_session` is waiting for a trigger that hasn't
   // happened.
-  static bool IsWaitingForTrigger(TracingSession*);
+  static bool IsWaitingForTrigger(TracingSession* tracing_session);
+
+  struct PacketsAndCounts {
+    std::vector<TracePacket> packets;
+    size_t packets_bytes = 0;  // SUM(slice.size() for each slice in |packets|).
+    size_t total_slices = 0;   // SUM(#slices in |packets|).
+  };
+
+  // Emits some metadata trace packets for `*tracing_session` into
+  // `*packets_and_counts`.
+  void EmitMetadataPackets(TracingSession* tracing_session,
+                           PacketsAndCounts* packets_and_counts);
+
+  // Reads the buffers from `*tracing_session` into `*packets_and_counts`.
+  //
+  // When `packets_and_counts->packets_bytes` exceeds `threshold` stops (so
+  // `threshold` is not a strict upper bound).
+  //
+  // Returns true if there is more data to read (because `threshold` has been
+  // exceeded), false otherwise.
+  bool EmitReadBuffers(TracingSession* tracing_session,
+                       PacketsAndCounts* packets_and_counts,
+                       size_t threshold);
+
+  // Emits some statistics trace packets for `*tracing_session` into
+  // `*packets_and_counts`. `has_more` should be true if the tracing session
+  // buffers are not empty (i.e. if the last EmitReadBuffers returned true).
+  void EmitStatsPackets(TracingSession* tracing_session,
+                        PacketsAndCounts* packets_and_counts,
+                        bool has_more);
+
+  // If `*tracing_session` has a filter, applies it to `*packets`. Doesn't
+  // change the number of `*packets`, only their content.
+  void FilterPackets(TracingSession* tracing_session,
+                     std::vector<TracePacket>* packets);
+  // If `*tracing_session` is configured to write into a file, writes
+  // ``packets_and_counts` into the file.
+  //
+  // Returns true if the file should be closed (because it's full or there has
+  // been an error), false otherwise.
+  bool WriteIntoFile(TracingSession* tracing_session,
+                     PacketsAndCounts* packets_and_counts);
   void OnStartTriggersTimeout(TracingSessionID tsid);
   void MaybeLogUploadEvent(const TraceConfig&,
                            PerfettoStatsdAtom atom,
