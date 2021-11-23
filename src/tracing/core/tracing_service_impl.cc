@@ -501,7 +501,8 @@ void TracingServiceImpl::DisconnectConsumer(ConsumerEndpointImpl* consumer) {
   PERFETTO_DCHECK(consumers_.count(consumer));
 
   // TODO(primiano) : Check that this is safe (what happens if there are
-  // ReadBuffers() calls posted in the meantime? They need to become noop).
+  // ReadBuffersIntoConsumer/ReadBuffersIntoFile calls posted in the meantime?
+  // They need to become noop).
   if (consumer->tracing_session_id_)
     FreeBuffers(consumer->tracing_session_id_);  // Will also DisableTracing().
   consumers_.erase(consumer);
@@ -629,9 +630,10 @@ base::Status TracingServiceImpl::EnableTracing(ConsumerEndpointImpl* consumer,
       cfg.write_into_file()) {
     // We don't support this usecase because there are subtle assumptions which
     // break around TracingServiceEvents and windowed sorting (i.e. if we don't
-    // drain the events in ReadBuffers because we are waiting for STOP_TRACING,
-    // we can end up queueing up a lot of TracingServiceEvents and emitting them
-    // wildy out of order breaking windowed sorting in trace processor).
+    // drain the events in ReadBuffersIntoFile because we are waiting for
+    // STOP_TRACING, we can end up queueing up a lot of TracingServiceEvents and
+    // emitting them wildy out of order breaking windowed sorting in trace
+    // processor).
     MaybeLogUploadEvent(
         cfg, PerfettoStatsdAtom::kTracedEnableTracingStopTracingWriteIntoFile);
     return PERFETTO_SVC_ERR(
@@ -1121,13 +1123,13 @@ base::Status TracingServiceImpl::StartTracing(TracingSessionID tsid) {
       false /* snapshot_clocks */);
 
   // Periodically snapshot clocks, stats, sync markers while the trace is
-  // active. The snapshots are emitted on the future ReadBuffers() calls, which
-  // means that:
+  // active. The snapshots are emitted on the future ReadBuffersInto*() calls,
+  // which means that:
   //  (a) If we're streaming to a file (or to a consumer) while tracing, we
   //      write snapshots periodically into the trace.
-  //  (b) If ReadBuffers() is only called after tracing ends, we emit the latest
-  //      snapshot into the trace. For clock snapshots, we keep track of the
-  //      snapshot recorded at the beginning of the session
+  //  (b) If ReadBuffersInto*() is only called after tracing ends, we emit the
+  //      latest snapshot into the trace. For clock snapshots, we keep track of
+  //      the snapshot recorded at the beginning of the session
   //      (initial_clock_snapshot above), as well as the most recent sampled
   //      snapshots that showed significant new drift between different clocks.
   //      The latter clock snapshots are sampled periodically and at lifecycle
@@ -1312,7 +1314,7 @@ void TracingServiceImpl::DisableTracing(TracingSessionID tsid,
       tracing_session->data_source_stop_timeout_ms());
 
   // Deliberately NOT removing the session from |tracing_session_|, it's still
-  // needed to call ReadBuffers(). FreeBuffers() will erase() the session.
+  // needed to call ReadBuffersInto*(). FreeBuffers() will erase() the session.
 }
 
 void TracingServiceImpl::NotifyDataSourceStarted(
@@ -2001,7 +2003,47 @@ bool TracingServiceImpl::ReadBuffersIntoConsumer(
   if (IsWaitingForTrigger(tracing_session))
     return false;
 
-  return ReadBuffers(tsid, tracing_session, &consumer);
+  PacketsAndCounts packets_and_counts;
+  // Just an educated guess to avoid trivial expansions.
+  packets_and_counts.packets.reserve(1024);
+
+  EmitMetadataPackets(tracing_session, &packets_and_counts);
+
+  // This is a rough threshold to determine how much to read from the buffer in
+  // each task. This is to avoid executing a single huge sending task for too
+  // long and risk to hit the watchdog. This is *not* an upper bound: we just
+  // stop accumulating new packets and PostTask *after* we cross this threshold.
+  // This constant essentially balances the PostTask and IPC overhead vs the
+  // responsiveness of the service. An extremely small value will cause one IPC
+  // and one PostTask for each slice but will keep the service extremely
+  // responsive. An extremely large value will batch the send for the full
+  // buffer in one large task, will hit the blocking send() once the socket
+  // buffers are full and hang the service for a bit (until the consumer
+  // catches up).
+  static constexpr size_t kApproxBytesPerTask = 32768;
+
+  const bool has_more = EmitReadBuffers(tracing_session, &packets_and_counts,
+                                        kApproxBytesPerTask);
+
+  EmitStatsPackets(tracing_session, &packets_and_counts, has_more);
+
+  FilterPackets(tracing_session, &packets_and_counts.packets);
+
+  if (has_more) {
+    auto weak_consumer = consumer.weak_ptr_factory_.GetWeakPtr();
+    auto weak_this = weak_ptr_factory_.GetWeakPtr();
+    task_runner_->PostTask([weak_this, weak_consumer, tsid] {
+      if (!weak_this || !weak_consumer)
+        return;
+      weak_this->ReadBuffersIntoConsumer(tsid, *weak_consumer.get());
+    });
+  }
+
+  // Keep this as tail call, just in case the consumer re-enters.
+  consumer.consumer_->OnTraceData(std::move(packets_and_counts.packets),
+                                  has_more);
+
+  return true;
 }
 
 bool TracingServiceImpl::ReadBuffersIntoFile(TracingSessionID tsid) {
@@ -2021,7 +2063,45 @@ bool TracingServiceImpl::ReadBuffersIntoFile(TracingSessionID tsid) {
   if (IsWaitingForTrigger(tracing_session))
     return false;
 
-  return ReadBuffers(tsid, tracing_session, nullptr);
+  // Speculative fix for the memory watchdog crash in b/195145848. This function
+  // uses the heap extensively and might need a M_PURGE. window.gc() is back.
+  // TODO(primiano): if this fixes the crash we might want to coalesce the purge
+  // and throttle it.
+  auto on_ret = base::OnScopeExit([] { base::MaybeReleaseAllocatorMemToOS(); });
+
+  PacketsAndCounts packets_and_counts;
+  // Just an educated guess to avoid trivial expansions.
+  packets_and_counts.packets.reserve(1024);
+
+  EmitMetadataPackets(tracing_session, &packets_and_counts);
+  EmitReadBuffers(tracing_session, &packets_and_counts,
+                  std::numeric_limits<size_t>::max());
+  EmitStatsPackets(tracing_session, &packets_and_counts, /*has_more=*/false);
+
+  FilterPackets(tracing_session, &packets_and_counts.packets);
+
+  bool stop_writing_into_file =
+      WriteIntoFile(tracing_session, &packets_and_counts);
+
+  if (stop_writing_into_file || tracing_session->write_period_ms == 0) {
+    // Ensure all data was written to the file before we close it.
+    base::FlushFile(*tracing_session->write_into_file);
+    tracing_session->write_into_file.reset();
+    tracing_session->write_period_ms = 0;
+    if (tracing_session->state == TracingSession::STARTED)
+      DisableTracing(tsid);
+    return true;
+  }
+
+  auto weak_this = weak_ptr_factory_.GetWeakPtr();
+  task_runner_->PostDelayedTask(
+      [weak_this, tsid] {
+        if (weak_this)
+          weak_this->ReadBuffersIntoFile(tsid);
+      },
+      tracing_session->delay_to_next_write_period_ms());
+
+  return true;
 }
 
 bool TracingServiceImpl::IsWaitingForTrigger(TracingSession* tracing_session) {
@@ -2033,31 +2113,17 @@ bool TracingServiceImpl::IsWaitingForTrigger(TracingSession* tracing_session) {
   if (!tracing_session->config.trigger_config().triggers().empty() &&
       tracing_session->received_triggers.empty() &&
       !tracing_session->seized_for_bugreport) {
-    PERFETTO_DLOG(
-        "ReadBuffers(): tracing session has not received a trigger yet.");
+    PERFETTO_DLOG("Tracing session has not received a trigger yet.");
     return true;
   }
   return false;
 }
 
-// Note: when this is called to write into a file passed when starting tracing
-// |consumer| will be == nullptr (as opposite to the case of a consumer asking
-// to send the trace data back over IPC).
-bool TracingServiceImpl::ReadBuffers(TracingSessionID tsid,
-                                     TracingSession* tracing_session,
-                                     ConsumerEndpointImpl* consumer) {
-  PERFETTO_DCHECK_THREAD(thread_checker_);
-  PERFETTO_CHECK(tracing_session != nullptr);
-
-  // Speculative fix for the memory watchdog crash in b/195145848. This function
-  // uses the heap extensively and might need a M_PURGE. window.gc() is back.
-  // TODO(primiano): if this fixes the crash we might want to coalesce the purge
-  // and throttle it.
-  auto on_ret = base::OnScopeExit([] { base::MaybeReleaseAllocatorMemToOS(); });
-
-  std::vector<TracePacket> packets;
-  packets.reserve(1024);  // Just an educated guess to avoid trivial expansions.
-
+void TracingServiceImpl::EmitMetadataPackets(
+    TracingSession* tracing_session,
+    PacketsAndCounts* packets_and_counts) {
+  std::vector<TracePacket>& packets = packets_and_counts->packets;
+  const size_t prev_packets_size = packets.size();
   if (!tracing_session->initial_clock_snapshot.empty()) {
     EmitClockSnapshot(tracing_session,
                       std::move(tracing_session->initial_clock_snapshot),
@@ -2088,33 +2154,19 @@ bool TracingServiceImpl::ReadBuffers(TracingSessionID tsid,
   if (!tracing_session->config.builtin_data_sources().disable_service_events())
     EmitLifecycleEvents(tracing_session, &packets);
 
-  size_t packets_bytes = 0;  // SUM(slice.size() for each slice in |packets|).
-  size_t total_slices = 0;   // SUM(#slices in |packets|).
-
   // Add up size for packets added by the Maybe* calls above.
-  for (const TracePacket& packet : packets) {
-    packets_bytes += packet.size();
-    total_slices += packet.slices().size();
+  for (size_t i = prev_packets_size; i < packets.size(); i++) {
+    packets_and_counts->packets_bytes += packets[i].size();
+    packets_and_counts->total_slices += packets[i].slices().size();
   }
+}
 
-  // This is a rough threshold to determine how much to read from the buffer in
-  // each task. This is to avoid executing a single huge sending task for too
-  // long and risk to hit the watchdog. This is *not* an upper bound: we just
-  // stop accumulating new packets and PostTask *after* we cross this threshold.
-  // This constant essentially balances the PostTask and IPC overhead vs the
-  // responsiveness of the service. An extremely small value will cause one IPC
-  // and one PostTask for each slice but will keep the service extremely
-  // responsive. An extremely large value will batch the send for the full
-  // buffer in one large task, will hit the blocking send() once the socket
-  // buffers are full and hang the service for a bit (until the consumer
-  // catches up).
-  static constexpr size_t kApproxBytesPerTask = 32768;
-  bool did_hit_threshold = false;
-
-  // TODO(primiano): Extend the ReadBuffers API to allow reading only some
-  // buffers, not all of them in one go.
-  for (size_t buf_idx = 0;
-       buf_idx < tracing_session->num_buffers() && !did_hit_threshold;
+bool TracingServiceImpl::EmitReadBuffers(TracingSession* tracing_session,
+                                         PacketsAndCounts* packets_and_counts,
+                                         const size_t threshold) {
+  // TODO(primiano): Extend the API to allow reading only some buffers, not all
+  // of them in one go.
+  for (size_t buf_idx = 0; buf_idx < tracing_session->num_buffers();
        buf_idx++) {
     auto tbuf_iter = buffers_.find(tracing_session->buffers_index[buf_idx]);
     if (tbuf_iter == buffers_.end()) {
@@ -2123,7 +2175,7 @@ bool TracingServiceImpl::ReadBuffers(TracingSessionID tsid,
     }
     TraceBuffer& tbuf = *tbuf_iter->second;
     tbuf.BeginRead();
-    while (!did_hit_threshold) {
+    for (;;) {
       TracePacket packet;
       TraceBuffer::PacketSequenceProperties sequence_properties{};
       bool previous_packet_dropped;
@@ -2164,17 +2216,22 @@ bool TracingServiceImpl::ReadBuffers(TracingSessionID tsid,
       packet.AddSlice(std::move(slice));
 
       // Append the packet (inclusive of the trusted uid) to |packets|.
-      packets_bytes += packet.size();
-      total_slices += packet.slices().size();
-      did_hit_threshold = packets_bytes >= kApproxBytesPerTask &&
-                          !tracing_session->write_into_file;
-      packets.emplace_back(std::move(packet));
+      packets_and_counts->packets_bytes += packet.size();
+      packets_and_counts->total_slices += packet.slices().size();
+      packets_and_counts->packets.emplace_back(std::move(packet));
+      if (packets_and_counts->packets_bytes >= threshold) {
+        return true;
+      }
     }  // for(packets...)
   }    // for(buffers...)
+  return false;
+}
 
-  const bool has_more = did_hit_threshold;
-
-  size_t prev_packets_size = packets.size();
+void TracingServiceImpl::EmitStatsPackets(TracingSession* tracing_session,
+                                          PacketsAndCounts* packets_and_counts,
+                                          bool has_more) {
+  std::vector<TracePacket>& packets = packets_and_counts->packets;
+  const size_t prev_packets_size = packets.size();
   if (!tracing_session->config.builtin_data_sources()
            .disable_service_events()) {
     // We don't bother snapshotting clocks here because we wouldn't be able to
@@ -2190,8 +2247,8 @@ bool TracingServiceImpl::ReadBuffers(TracingSessionID tsid,
   // Only emit the stats when there is no more trace data is available to read.
   // That way, any problems that occur while reading from the buffers are
   // reflected in the emitted stats. This is particularly important for use
-  // cases where ReadBuffers is only ever called after the tracing session is
-  // stopped.
+  // cases where ReadBuffersInto* is only ever called after the tracing session
+  // is stopped.
   if (!has_more && tracing_session->should_emit_stats) {
     EmitStats(tracing_session, &packets);
     tracing_session->should_emit_stats = false;
@@ -2199,14 +2256,13 @@ bool TracingServiceImpl::ReadBuffers(TracingSessionID tsid,
 
   // Add sizes of packets emitted by the EmitLifecycleEvents + EmitStats.
   for (size_t i = prev_packets_size; i < packets.size(); ++i) {
-    packets_bytes += packets[i].size();
-    total_slices += packets[i].slices().size();
+    packets_and_counts->packets_bytes += packets[i].size();
+    packets_and_counts->total_slices += packets[i].slices().size();
   }
+}
 
-  // +-------------------------------------------------------------------------+
-  // | NO MORE CHANGES TO |packets| AFTER THIS POINT.                          |
-  // +-------------------------------------------------------------------------+
-
+void TracingServiceImpl::FilterPackets(TracingSession* tracing_session,
+                                       std::vector<TracePacket>* packets) {
   // If the tracing session specified a filter, run all packets through the
   // filter and replace them with the filter results.
   // The process below mantains the cardinality of input packets. Even if an
@@ -2219,7 +2275,7 @@ bool TracingServiceImpl::ReadBuffers(TracingSessionID tsid,
     // by the earlier call to SetFilterRoot() in EnableTracing().
     PERFETTO_DCHECK(trace_filter.root_msg_index() != 0);
     std::vector<protozero::MessageFilter::InputSlice> filter_input;
-    for (auto it = packets.begin(); it != packets.end(); ++it) {
+    for (auto it = packets->begin(); it != packets->end(); ++it) {
       const auto& packet_slices = it->slices();
       filter_input.clear();
       filter_input.resize(packet_slices.size());
@@ -2245,104 +2301,76 @@ bool TracingServiceImpl::ReadBuffers(TracingSessionID tsid,
 
     }  // for (packet)
   }    // if (trace_filter)
+}
 
-  // If the caller asked us to write into a file by setting
-  // |write_into_file| == true in the trace config, drain the packets read
-  // (if any) into the given file descriptor.
-  if (tracing_session->write_into_file) {
-    const uint64_t max_size = tracing_session->max_file_size_bytes
-                                  ? tracing_session->max_file_size_bytes
-                                  : std::numeric_limits<size_t>::max();
-
-    // When writing into a file, the file should look like a root trace.proto
-    // message. Each packet should be prepended with a proto preamble stating
-    // its field id (within trace.proto) and size. Hence the addition below.
-    const size_t max_iovecs = total_slices + packets.size();
-
-    size_t num_iovecs = 0;
-    bool stop_writing_into_file = false;
-    std::unique_ptr<struct iovec[]> iovecs(new struct iovec[max_iovecs]);
-    size_t num_iovecs_at_last_packet = 0;
-    uint64_t bytes_about_to_be_written = 0;
-    for (TracePacket& packet : packets) {
-      std::tie(iovecs[num_iovecs].iov_base, iovecs[num_iovecs].iov_len) =
-          packet.GetProtoPreamble();
-      bytes_about_to_be_written += iovecs[num_iovecs].iov_len;
-      num_iovecs++;
-      for (const Slice& slice : packet.slices()) {
-        // writev() doesn't change the passed pointer. However, struct iovec
-        // take a non-const ptr because it's the same struct used by readv().
-        // Hence the const_cast here.
-        char* start = static_cast<char*>(const_cast<void*>(slice.start));
-        bytes_about_to_be_written += slice.size;
-        iovecs[num_iovecs++] = {start, slice.size};
-      }
-
-      if (tracing_session->bytes_written_into_file +
-              bytes_about_to_be_written >=
-          max_size) {
-        stop_writing_into_file = true;
-        num_iovecs = num_iovecs_at_last_packet;
-        break;
-      }
-
-      num_iovecs_at_last_packet = num_iovecs;
-    }
-    PERFETTO_DCHECK(num_iovecs <= max_iovecs);
-    int fd = *tracing_session->write_into_file;
-
-    uint64_t total_wr_size = 0;
-
-    // writev() can take at most IOV_MAX entries per call. Batch them.
-    constexpr size_t kIOVMax = IOV_MAX;
-    for (size_t i = 0; i < num_iovecs; i += kIOVMax) {
-      int iov_batch_size = static_cast<int>(std::min(num_iovecs - i, kIOVMax));
-      ssize_t wr_size = PERFETTO_EINTR(writev(fd, &iovecs[i], iov_batch_size));
-      if (wr_size <= 0) {
-        PERFETTO_PLOG("writev() failed");
-        stop_writing_into_file = true;
-        break;
-      }
-      total_wr_size += static_cast<size_t>(wr_size);
-    }
-
-    tracing_session->bytes_written_into_file += total_wr_size;
-
-    PERFETTO_DLOG("Draining into file, written: %" PRIu64 " KB, stop: %d",
-                  (total_wr_size + 1023) / 1024, stop_writing_into_file);
-    if (stop_writing_into_file || tracing_session->write_period_ms == 0) {
-      // Ensure all data was written to the file before we close it.
-      base::FlushFile(fd);
-      tracing_session->write_into_file.reset();
-      tracing_session->write_period_ms = 0;
-      if (tracing_session->state == TracingSession::STARTED)
-        DisableTracing(tsid);
-      return true;
-    }
-
-    auto weak_this = weak_ptr_factory_.GetWeakPtr();
-    task_runner_->PostDelayedTask(
-        [weak_this, tsid] {
-          if (weak_this)
-            weak_this->ReadBuffersIntoFile(tsid);
-        },
-        tracing_session->delay_to_next_write_period_ms());
-    return true;
-  }  // if (tracing_session->write_into_file)
-
-  if (has_more) {
-    auto weak_consumer = consumer->weak_ptr_factory_.GetWeakPtr();
-    auto weak_this = weak_ptr_factory_.GetWeakPtr();
-    task_runner_->PostTask([weak_this, weak_consumer, tsid] {
-      if (!weak_this || !weak_consumer)
-        return;
-      weak_this->ReadBuffersIntoConsumer(tsid, *weak_consumer.get());
-    });
+bool TracingServiceImpl::WriteIntoFile(TracingSession* tracing_session,
+                                       PacketsAndCounts* packets_and_counts) {
+  if (!tracing_session->write_into_file) {
+    return false;
   }
 
-  // Keep this as tail call, just in case the consumer re-enters.
-  consumer->consumer_->OnTraceData(std::move(packets), has_more);
-  return true;
+  const uint64_t max_size = tracing_session->max_file_size_bytes
+                                ? tracing_session->max_file_size_bytes
+                                : std::numeric_limits<size_t>::max();
+
+  // When writing into a file, the file should look like a root trace.proto
+  // message. Each packet should be prepended with a proto preamble stating
+  // its field id (within trace.proto) and size. Hence the addition below.
+  const size_t max_iovecs =
+      packets_and_counts->total_slices + packets_and_counts->packets.size();
+
+  size_t num_iovecs = 0;
+  bool stop_writing_into_file = false;
+  std::unique_ptr<struct iovec[]> iovecs(new struct iovec[max_iovecs]);
+  size_t num_iovecs_at_last_packet = 0;
+  uint64_t bytes_about_to_be_written = 0;
+  for (TracePacket& packet : packets_and_counts->packets) {
+    std::tie(iovecs[num_iovecs].iov_base, iovecs[num_iovecs].iov_len) =
+        packet.GetProtoPreamble();
+    bytes_about_to_be_written += iovecs[num_iovecs].iov_len;
+    num_iovecs++;
+    for (const Slice& slice : packet.slices()) {
+      // writev() doesn't change the passed pointer. However, struct iovec
+      // takes a non-const ptr because it's the same struct used by readv().
+      // Hence the const_cast here.
+      char* start = static_cast<char*>(const_cast<void*>(slice.start));
+      bytes_about_to_be_written += slice.size;
+      iovecs[num_iovecs++] = {start, slice.size};
+    }
+
+    if (tracing_session->bytes_written_into_file + bytes_about_to_be_written >=
+        max_size) {
+      stop_writing_into_file = true;
+      num_iovecs = num_iovecs_at_last_packet;
+      break;
+    }
+
+    num_iovecs_at_last_packet = num_iovecs;
+  }
+  PERFETTO_DCHECK(num_iovecs <= max_iovecs);
+  int fd = *tracing_session->write_into_file;
+
+  uint64_t total_wr_size = 0;
+
+  // writev() can take at most IOV_MAX entries per call. Batch them.
+  constexpr size_t kIOVMax = IOV_MAX;
+  for (size_t i = 0; i < num_iovecs; i += kIOVMax) {
+    int iov_batch_size = static_cast<int>(std::min(num_iovecs - i, kIOVMax));
+    ssize_t wr_size = PERFETTO_EINTR(writev(fd, &iovecs[i], iov_batch_size));
+    if (wr_size <= 0) {
+      PERFETTO_PLOG("writev() failed");
+      stop_writing_into_file = true;
+      break;
+    }
+    total_wr_size += static_cast<size_t>(wr_size);
+  }
+
+  tracing_session->bytes_written_into_file += total_wr_size;
+
+  PERFETTO_DLOG("Draining into file, written: %" PRIu64 " KB, stop: %d",
+                (total_wr_size + 1023) / 1024, stop_writing_into_file);
+
+  return stop_writing_into_file;
 }
 
 void TracingServiceImpl::FreeBuffers(TracingSessionID tsid) {
@@ -2874,11 +2902,11 @@ void TracingServiceImpl::OnStartTriggersTimeout(TracingSessionID tsid) {
     PERFETTO_DLOG("Disabling TracingSession %" PRIu64
                   " since no triggers activated.",
                   tsid);
-    // No data should be returned from ReadBuffers() regardless of if we
+    // No data should be returned from ReadBuffersInto*() regardless of if we
     // call FreeBuffers() or DisableTracing(). This is because in
     // STOP_TRACING we need this promise in either case, and using
     // DisableTracing() allows a graceful shutdown. Consumers can follow
-    // their normal path and check the buffers through ReadBuffers() and
+    // their normal path and check the buffers through ReadBuffersInto*() and
     // the code won't hang because the tracing session will still be
     // alive just disabled.
     DisableTracing(tsid);
@@ -3343,7 +3371,7 @@ bool TracingServiceImpl::MaybeSaveTraceForBugreport(
     // If we are stealing a write_into_file session, add a marker that explains
     // why the trace has been stolen rather than creating an empty file. This is
     // only for write_into_file traces. A similar code path deals with the case
-    // of reading-back a seized trace from IPC in ReadBuffers().
+    // of reading-back a seized trace from IPC in ReadBuffersIntoConsumer().
     if (!max_session->config.builtin_data_sources().disable_service_events()) {
       std::vector<TracePacket> packets;
       EmitSeizedForBugreportLifecycleEvent(&packets);
