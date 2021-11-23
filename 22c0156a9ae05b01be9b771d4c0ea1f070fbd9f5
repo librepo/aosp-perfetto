@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a6f0c03_4e1c9b95",
+        "filename": "ui/src/controller/record_config_types.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-11-23T08:50:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f59c448_22dc81ee",
+      "revId": "22c0156a9ae05b01be9b771d4c0ea1f070fbd9f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea14f6cd_c101faac",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-11-22T16:12:22Z",
       "side": 1,
       "message": "There is still a type check on |this.validators| in that they need to convert to a RecordValidatedType correctly, right? i.e. it\u0027s not possible for you to pass an object as |validators| that has non-validator properties, correct?",
+      "range": {
+        "startLine": 141,
+        "startChar": 11,
+        "endLine": 143,
+        "endChar": 45
+      },
+      "revId": "22c0156a9ae05b01be9b771d4c0ea1f070fbd9f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72bf5f23_a7670b8a",
+        "filename": "ui/src/controller/validators.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-11-23T08:50:15Z",
+      "side": 1,
+      "message": "This was actually not the case because I haven\u0027t been able to figure out how to do it at first, but now this is changed - as a result, using this.validators[k] as a Validator now does not even require a type cast and guaranteed to work by type checking",
+      "parentUuid": "ea14f6cd_c101faac",
       "range": {
         "startLine": 141,
         "startChar": 11,
@@ -58,6 +100,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6288f388_eb72828d",
+        "filename": "ui/src/controller/validators.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-11-23T08:50:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e1a6340_7469dda5",
+      "revId": "22c0156a9ae05b01be9b771d4c0ea1f070fbd9f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "331c59bd_4d1d98cb",
@@ -71,6 +131,24 @@
       "writtenOn": "2021-11-22T16:12:22Z",
       "side": 1,
       "message": "It\u0027d be good to test a nested \"record\", I think",
+      "revId": "22c0156a9ae05b01be9b771d4c0ea1f070fbd9f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62612fd1_4ee36ec8",
+        "filename": "ui/src/controller/validators_unittest.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-11-23T08:50:15Z",
+      "side": 1,
+      "message": "Last test had a bit of that already, but added some more assertions just to make it clear",
+      "parentUuid": "331c59bd_4d1d98cb",
       "revId": "22c0156a9ae05b01be9b771d4c0ea1f070fbd9f5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
