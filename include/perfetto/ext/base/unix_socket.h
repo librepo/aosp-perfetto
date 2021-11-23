@@ -171,6 +171,7 @@ class UnixSocketRaw {
 #endif
   SockFamily family_ = SockFamily::kUnix;
   SockType type_ = SockType::kStream;
+  uint32_t tx_timeout_ms_ = 0;
 };
 
 // A non-blocking UNIX domain socket. Allows also to transfer file descriptors.
@@ -303,10 +304,9 @@ class PERFETTO_EXPORT UnixSocket {
 
   void SetTxTimeout(uint32_t timeout_ms) {
     PERFETTO_CHECK(sock_raw_.SetTxTimeout(timeout_ms));
+    tx_timeout_ = timeout_ms;
   }
-  void SetRxTimeout(uint32_t timeout_ms) {
-    PERFETTO_CHECK(sock_raw_.SetRxTimeout(timeout_ms));
-  }
+
   // Returns true is the message was queued, false if there was no space in the
   // output buffer, in which case the client should retry or give up.
   // If any other error happens the socket will be shutdown and
@@ -403,6 +403,7 @@ class PERFETTO_EXPORT UnixSocket {
   UnixSocketRaw sock_raw_;
   State state_ = State::kDisconnected;
   SockPeerCredMode peer_cred_mode_ = SockPeerCredMode::kDefault;
+  uint32_t tx_timeout_ = 0;
 
 #if !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
   uid_t peer_uid_ = kInvalidUid;
