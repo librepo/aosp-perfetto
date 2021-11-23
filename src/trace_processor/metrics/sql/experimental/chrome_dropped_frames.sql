@@ -50,12 +50,44 @@ DROP VIEW IF EXISTS chrome_dropped_frames_event;
 CREATE VIEW chrome_dropped_frames_event AS
 SELECT
   'slice' AS track_type,
-  'Dropped Frames' AS track_name,
+  'Dropped Frames ## SUMMARY' AS track_name,
   ts,
   0 AS dur,
   'Dropped Frame' AS slice_name
 FROM dropped_frames_with_process_info
-GROUP BY ts;
+GROUP BY ts
+UNION
+SELECT
+  'slice' AS track_type,
+  'Dropped Frames ## ' || process_name || process_id AS track_name,
+  -- 'Dropped Frames' AS track_name,
+  ts,
+  0 AS dur,
+  'Dropped Frame' AS slice_name
+FROM dropped_frames_with_process_info
+GROUP BY ts
+;
+
+-- DROP VIEW IF EXISTS chrome_dropped_frames_event;
+-- CREATE VIEW chrome_dropped_frames_event2 AS
+-- SELECT
+--   'slice' AS track_type,
+--   'Dropped Frames ## ' || process_name || process_id AS track_name,
+--   -- 'Dropped Frames' AS track_name,
+--   ts,
+--   0 AS dur,
+--   'Dropped Frame' AS slice_name
+-- FROM dropped_frames_with_process_info
+-- GROUP BY ts;
+-- UNION
+-- SELECT
+--   'slice' AS track_type,
+--   'Dropped Frames ## Summary ## All processes' AS track_name,
+--   ts,
+--   0 AS dur,
+--   'Dropped Frame' AS slice_name
+-- FROM dropped_frames_with_process_info
+-- GROUP BY ts;
 
 -- Create the dropped frames metric output.
 DROP VIEW IF EXISTS chrome_dropped_frames_output;

@@ -419,6 +419,17 @@ class TrackDecider {
   }
 
   async addAnnotationTracks(): Promise<void> {
+    const groupAnnotationTracks: AddTrackArgs[] = []
+
+    // Track names in the form of "[group_name] ## [track_name]" will be put into
+    // a track group.
+    const groupNameSeparator = "##";
+
+    // Track names in the form of "[group_name] ##SUMMARY [track_name]" will be
+    // designated the summary track of the track group. If there are multiple summary
+    // tracks, the last one encountered will be used as the summary track.
+    const groupSummaryTrackPrefix = "SUMMARY";
+
     const sliceResult = await this.engine.query(`
     SELECT id, name, upid FROM annotation_slice_track`);
 
@@ -428,23 +439,90 @@ class TrackDecider {
       upid: NUM,
     });
 
+    // map group names to uuid.
+    const groupNameToId = new Map<string, string>();
+
+    // map group uuid to the uuid of the summary track.
+    const groupIdToSummaryId = new Map<string, string>();
+
     for (; sliceIt.valid(); sliceIt.next()) {
       const id = sliceIt.id;
       const name = sliceIt.name;
       const upid = sliceIt.upid;
-      this.tracksToAdd.push({
+
+      const groupSeparatorIndex = name.indexOf(groupNameSeparator);
+      const isGroupable = (groupSeparatorIndex >= 0);
+
+      var trackId = undefined;
+      var trackGroupId = upid === 0 ? SCROLLING_TRACK_GROUP : this.upidToUuid.get(upid);
+      var trackName = name;
+      var trackList = this.tracksToAdd;
+      if (isGroupable) {
+        trackList = groupAnnotationTracks;
+
+        // Extract the group name from the track name
+        const groupName = name.substring(0, groupSeparatorIndex).trim();
+
+        // Assign a uuid for this group, unless this group has been previously encountered.
+        if (!groupNameToId.has(groupName)) {
+          groupNameToId.set(groupName, uuidv4());
+        }
+
+        // Extract the track name
+        trackName = name.substring(groupSeparatorIndex+groupNameSeparator.length).trim();
+        trackGroupId = groupNameToId.get(groupName) || '';
+        //// IF THIS IS A SUMMARY TRACK
+        //// Allocate uuid for the summary track.
+
+        // If this group already has a known summary track
+        if (!groupIdToSummaryId.has(trackGroupId) &&
+             trackName.indexOf(groupSummaryTrackPrefix) == 0) {
+          trackId = uuidv4();
+          groupIdToSummaryId.set(trackGroupId, trackId);
+          //trackGroupId = undefined;
+        }
+      }
+
+      trackList.push({
+        id: trackId,
         engineId: this.engineId,
         kind: SLICE_TRACK_KIND,
-        name,
+        name: trackName,
         trackKindPriority: TrackDecider.inferTrackKindPriority(name),
-        trackGroup: upid === 0 ? SCROLLING_TRACK_GROUP :
-                                 this.upidToUuid.get(upid),
+        trackGroup: trackGroupId,
         config: {
           maxDepth: 0,
           namespace: 'annotation',
           trackId: id,
         },
       });
+    }
+
+    // IF A GROUPNAME doesn't have a summary track.
+    // USE the first track in that group as a replacement.
+    for (const track of groupAnnotationTracks) {
+      // If there is a trackGroup without an explicitly defined summary track,
+      // use the first track in the group as a summary replacement.
+      if (track.trackGroup && !groupIdToSummaryId.has(track.trackGroup)) {
+        track.id = uuidv4();
+        groupIdToSummaryId.set(track.trackGroup, track.id);
+        // track.trackGroup = undefined;
+      }
+
+      this.tracksToAdd.push(track);
+    }
+
+    for (const [groupName, groupId] of groupNameToId) {
+      var summaryTrackId = groupIdToSummaryId.get(groupId)!;
+
+      const addGroup = Actions.addTrackGroup({
+        engineId: this.engineId,
+        summaryTrackId: summaryTrackId,
+        name: groupName,
+        id: groupId,
+        collapsed: true,
+      });
+      this.addTrackGroupActions.push(addGroup);
     }
 
     const counterResult = await this.engine.query(`
@@ -1141,6 +1219,7 @@ class TrackDecider {
     await this.addGpuFreqTracks();
     await this.addGlobalCounterTracks();
     await this.addCpuPerfCounterTracks();
+    await this.addAnnotationTracks();
     await this.groupGlobalIonTracks();
 
     // Create the per-process track groups. Note that this won't necessarily
@@ -1162,7 +1241,6 @@ class TrackDecider {
     await this.addThreadSliceTracks();
     await this.addThreadCpuSampleTracks();
     await this.addLogsTrack();
-    await this.addAnnotationTracks();
 
     this.addTrackGroupActions.push(
         Actions.addTracks({tracks: this.tracksToAdd}));
