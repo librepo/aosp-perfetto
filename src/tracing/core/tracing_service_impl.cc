@@ -2068,12 +2068,18 @@ bool TracingServiceImpl::ReadBuffersIntoFile(TracingSessionID tsid) {
   // and throttle it.
   auto on_ret = base::OnScopeExit([] { base::MaybeReleaseAllocatorMemToOS(); });
 
-  bool has_more;
-  std::vector<TracePacket> packets = ReadBuffers(
-      tracing_session, std::numeric_limits<size_t>::max(), &has_more);
+  // ReadBuffers() can allocate memory internally, for filtering. By limiting
+  // the data that ReadBuffers() reads to kWriteIntoChunksSize per iteration,
+  // we limit the amount of memory used on each iteration.
+  bool has_more = true;
+  bool stop_writing_into_file = false;
+  do {
+    std::vector<TracePacket> packets =
+        ReadBuffers(tracing_session, kWriteIntoFileChunkSize, &has_more);
 
-  bool stop_writing_into_file =
-      WriteIntoFile(tracing_session, std::move(packets));
+    stop_writing_into_file = WriteIntoFile(tracing_session, std::move(packets));
+  } while (has_more && !stop_writing_into_file);
+
   if (stop_writing_into_file || tracing_session->write_period_ms == 0) {
     // Ensure all data was written to the file before we close it.
     base::FlushFile(tracing_session->write_into_file.get());
