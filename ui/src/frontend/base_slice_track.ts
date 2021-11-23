@@ -14,10 +14,7 @@
 
 import {assertExists} from '../base/logging';
 import {Actions} from '../common/actions';
-import {
-  cropText,
-  drawIncompleteSliceWithCurrentFill
-} from '../common/canvas_utils';
+import {cropText, drawIncompleteSlice} from '../common/canvas_utils';
 import {colorCompare, colorToStr, GRAY_COLOR} from '../common/colorizer';
 import {NUM, QueryResult} from '../common/query_result';
 import {SelectionKind} from '../common/state';
