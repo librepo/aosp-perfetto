@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "21fc72c1_a4b1d6a6",
+        "filename": "ui/src/controller/validators.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-11-23T10:11:25Z",
+      "side": 1,
+      "message": "Atomic here is used as an opposite of compound, or \"indivisible\". Happy to change the naming to something else if you have better suggestion, looking online it doesn\u0027t look like it\u0027s a common terminology",
+      "parentUuid": "c055cd24_bb6f5581",
+      "range": {
+        "startLine": 58,
+        "startChar": 15,
+        "endLine": 58,
+        "endChar": 21
+      },
+      "revId": "85f9b946e51da55930e832282d08d46562202cf6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b92ef6f5_d4e19f7a",
         "filename": "ui/src/controller/validators.ts",
         "patchSetId": 2
@@ -54,6 +78,30 @@
       "writtenOn": "2021-11-23T09:48:41Z",
       "side": 1,
       "message": "can you give some examples in the comment of what Key and T are supposed to be / how this is supposed to be used?\nThis is all very obscure to me (But I like the final result)",
+      "range": {
+        "startLine": 117,
+        "startChar": 22,
+        "endLine": 118,
+        "endChar": 76
+      },
+      "revId": "85f9b946e51da55930e832282d08d46562202cf6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "698c571c_5ceea449",
+        "filename": "ui/src/controller/validators.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-11-23T10:11:25Z",
+      "side": 1,
+      "message": "So the point of `Key` parameter was just to pass something to `Record`, and the point of using `Record` is to constrain the values of the record to be validators. It turns out you can simplify that to just using Record\u003cstring, Validator\u003cunknown\u003e\u003e, which I\u0027ve done.\n\nType T should be handled by type inference in most situations, but I\u0027ve added a comment describing what it is.",
+      "parentUuid": "b92ef6f5_d4e19f7a",
       "range": {
         "startLine": 117,
         "startChar": 22,
