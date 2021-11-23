@@ -89,6 +89,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e13173ae_a3040872",
+        "filename": "ui/src/controller/validators.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-11-23T11:52:06Z",
+      "side": 1,
+      "message": "Yup, that works",
+      "parentUuid": "e8957731_728ef0bf",
+      "range": {
+        "startLine": 58,
+        "startChar": 15,
+        "endLine": 58,
+        "endChar": 21
+      },
+      "revId": "85f9b946e51da55930e832282d08d46562202cf6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b92ef6f5_d4e19f7a",
