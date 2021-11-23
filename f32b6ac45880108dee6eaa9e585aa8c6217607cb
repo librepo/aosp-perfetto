@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04b0a816_198f70bf",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 4
+      },
+      "lineNbr": 758,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-23T09:52:25Z",
+      "side": 0,
+      "message": "what happened to this?",
+      "range": {
+        "startLine": 758,
+        "startChar": 0,
+        "endLine": 758,
+        "endChar": 56
+      },
+      "revId": "f32b6ac45880108dee6eaa9e585aa8c6217607cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5825ba6b_e0ef40a6",
+        "filename": "ui/src/assets/sidebar.scss",
+        "patchSetId": 4
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-23T09:52:25Z",
+      "side": 0,
+      "message": "what happened here?",
+      "range": {
+        "startLine": 186,
+        "startChar": 0,
+        "endLine": 186,
+        "endChar": 78
+      },
+      "revId": "f32b6ac45880108dee6eaa9e585aa8c6217607cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
