@@ -2011,7 +2011,7 @@ bool TracingServiceImpl::ReadBuffers(TracingSessionID tsid,
   // uses the heap extensively and might need a M_PURGE. window.gc() is back.
   // TODO(primiano): if this fixes the crash we might want to coalesce the purge
   // and throttle it.
-  auto on_ret = base::OnScopeExit([] { base::MaybeReleaseAllocatorMemToOS(); });
+  base::OnScopeExit on_ret([] { base::MaybeReleaseAllocatorMemToOS(); });
 
   std::vector<TracePacket> packets;
   packets.reserve(1024);  // Just an educated guess to avoid trivial expansions.

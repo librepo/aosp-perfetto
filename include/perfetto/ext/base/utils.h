@@ -162,20 +162,14 @@ AlignedUniquePtr<T> AlignedAllocTyped(size_t n_membs) {
 }
 
 // A RAII wrapper to invoke a function when leaving a function/scope.
-template <typename Func>
-class OnScopeExitWrapper {
+class OnScopeExit {
  public:
-  explicit OnScopeExitWrapper(Func f) : f_(std::move(f)) {}
-  ~OnScopeExitWrapper() { f_(); }
+  explicit OnScopeExit(std::function<void()> f) : f_(std::move(f)) {}
+  ~OnScopeExit() { f_(); }
 
  private:
-  Func const f_;
+  std::function<void()> const f_;
 };
-
-template <typename Func>
-PERFETTO_WARN_UNUSED_RESULT OnScopeExitWrapper<Func> OnScopeExit(Func f) {
-  return OnScopeExitWrapper<Func>(std::move(f));
-}
 
 }  // namespace base
 }  // namespace perfetto
