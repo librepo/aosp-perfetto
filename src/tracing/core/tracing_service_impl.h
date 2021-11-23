@@ -711,10 +711,11 @@ class TracingServiceImpl : public TracingService {
                         PacketsAndCounts* packets_and_counts,
                         bool has_more);
 
-  // If `*tracing_session` has a filter, applies it to `*packets`. Doesn't
-  // change the number of `*packets`, only their content.
+  // If `*tracing_session` has a filter, applies it to `*packets_and_counts`.
+  // Doesn't change the number of `*packets`, only their content and their
+  // slices.
   void FilterPackets(TracingSession* tracing_session,
-                     std::vector<TracePacket>* packets);
+                     PacketsAndCounts* packets_and_counts);
   // If `*tracing_session` is configured to write into a file, writes
   // ``packets_and_counts` into the file.
   //

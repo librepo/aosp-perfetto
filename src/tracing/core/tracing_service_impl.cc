@@ -2027,7 +2027,7 @@ bool TracingServiceImpl::ReadBuffersIntoConsumer(
 
   EmitStatsPackets(tracing_session, &packets_and_counts, has_more);
 
-  FilterPackets(tracing_session, &packets_and_counts.packets);
+  FilterPackets(tracing_session, &packets_and_counts);
 
   if (has_more) {
     auto weak_consumer = consumer.weak_ptr_factory_.GetWeakPtr();
@@ -2086,7 +2086,7 @@ bool TracingServiceImpl::ReadBuffersIntoFile(TracingSessionID tsid) {
       EmitStatsPackets(tracing_session, &packets_and_counts,
                        /*has_more=*/false);
     }
-    FilterPackets(tracing_session, &packets_and_counts.packets);
+    FilterPackets(tracing_session, &packets_and_counts);
     stop_writing_into_file =
         WriteIntoFile(tracing_session, &packets_and_counts);
     packets_and_counts = {};
@@ -2271,45 +2271,51 @@ void TracingServiceImpl::EmitStatsPackets(TracingSession* tracing_session,
 }
 
 void TracingServiceImpl::FilterPackets(TracingSession* tracing_session,
-                                       std::vector<TracePacket>* packets) {
+                                       PacketsAndCounts* packets_and_counts) {
   // If the tracing session specified a filter, run all packets through the
   // filter and replace them with the filter results.
   // The process below mantains the cardinality of input packets. Even if an
   // entire packet is filtered out, we emit a zero-sized TracePacket proto. That
   // makes debugging and reasoning about the trace stats easier.
   // This place swaps the contents of each |packets| entry in place.
-  if (tracing_session->trace_filter) {
-    auto& trace_filter = *tracing_session->trace_filter;
-    // The filter root shoud be reset from protos.Trace to protos.TracePacket
-    // by the earlier call to SetFilterRoot() in EnableTracing().
-    PERFETTO_DCHECK(trace_filter.root_msg_index() != 0);
-    std::vector<protozero::MessageFilter::InputSlice> filter_input;
-    for (auto it = packets->begin(); it != packets->end(); ++it) {
-      const auto& packet_slices = it->slices();
-      filter_input.clear();
-      filter_input.resize(packet_slices.size());
-      ++tracing_session->filter_input_packets;
-      tracing_session->filter_input_bytes += it->size();
-      for (size_t i = 0; i < packet_slices.size(); ++i)
-        filter_input[i] = {packet_slices[i].start, packet_slices[i].size};
-      auto filtered_packet = trace_filter.FilterMessageFragments(
-          &filter_input[0], filter_input.size());
+  if (!tracing_session->trace_filter) {
+    return;
+  }
 
-      // Replace the packet in-place with the filtered one (unless failed).
-      *it = TracePacket();
-      if (filtered_packet.error) {
-        ++tracing_session->filter_errors;
-        PERFETTO_DLOG("Trace packet filtering failed @ packet %" PRIu64,
-                      tracing_session->filter_input_packets);
-        continue;
-      }
-      tracing_session->filter_output_bytes += filtered_packet.size;
-      AppendOwnedSlicesToPacket(std::move(filtered_packet.data),
-                                filtered_packet.size, kMaxTracePacketSliceSize,
-                                &*it);
+  packets_and_counts->packets_bytes = 0;
+  packets_and_counts->total_slices = 0;
 
-    }  // for (packet)
-  }    // if (trace_filter)
+  protozero::MessageFilter& trace_filter = *tracing_session->trace_filter;
+  // The filter root shoud be reset from protos.Trace to protos.TracePacket
+  // by the earlier call to SetFilterRoot() in EnableTracing().
+  PERFETTO_DCHECK(trace_filter.root_msg_index() != 0);
+  std::vector<protozero::MessageFilter::InputSlice> filter_input;
+  for (TracePacket& packet : packets_and_counts->packets) {
+    const auto& packet_slices = packet.slices();
+    filter_input.clear();
+    filter_input.resize(packet_slices.size());
+    ++tracing_session->filter_input_packets;
+    tracing_session->filter_input_bytes += packet.size();
+    for (size_t i = 0; i < packet_slices.size(); ++i)
+      filter_input[i] = {packet_slices[i].start, packet_slices[i].size};
+    auto filtered_packet = trace_filter.FilterMessageFragments(
+        &filter_input[0], filter_input.size());
+
+    // Replace the packet in-place with the filtered one (unless failed).
+    packet = TracePacket();
+    if (filtered_packet.error) {
+      ++tracing_session->filter_errors;
+      PERFETTO_DLOG("Trace packet filtering failed @ packet %" PRIu64,
+                    tracing_session->filter_input_packets);
+      continue;
+    }
+    tracing_session->filter_output_bytes += filtered_packet.size;
+    AppendOwnedSlicesToPacket(std::move(filtered_packet.data),
+                              filtered_packet.size, kMaxTracePacketSliceSize,
+                              &packet);
+    packets_and_counts->packets_bytes += packet.size();
+    packets_and_counts->total_slices += packet.slices().size();
+  }
 }
 
 bool TracingServiceImpl::WriteIntoFile(TracingSession* tracing_session,
