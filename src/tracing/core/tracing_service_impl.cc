@@ -2030,7 +2030,8 @@ bool TracingServiceImpl::ReadBuffersIntoConsumer(
   std::vector<TracePacket> packets =
       EmitReadBuffers(tracing_session, kApproxBytesPerTask, &has_more);
 
-  MaybeFilterPackets(tracing_session, &packets);
+  MaybeFilterPackets(tracing_session, packets.begin(), packets.end(),
+                     std::numeric_limits<size_t>::max());
 
   if (has_more) {
     auto weak_consumer = consumer->weak_ptr_factory_.GetWeakPtr();
@@ -2075,9 +2076,21 @@ bool TracingServiceImpl::ReadBuffersIntoFile(TracingSessionID tsid) {
   std::vector<TracePacket> packets = EmitReadBuffers(
       tracing_session, std::numeric_limits<size_t>::max(), &has_more);
 
-  MaybeFilterPackets(tracing_session, &packets);
+  bool stop_writing_into_file = false;
+  for (auto it = packets.begin();
+       it != packets.end() && !stop_writing_into_file;) {
+    auto next_it = MaybeFilterPackets(tracing_session, it, packets.end(),
+                                      kFilterChunkSize);
+    stop_writing_into_file = WriteIntoFile(tracing_session, it, next_it);
 
-  bool stop_writing_into_file = WriteIntoFile(tracing_session, &packets);
+    // Reset the TracePackets already written to free their memory.
+    for (auto free_it = it; free_it != next_it; free_it++) {
+      *free_it = TracePacket();
+    }
+
+    it = next_it;
+  }
+
   if (stop_writing_into_file || tracing_session->write_period_ms == 0) {
     // Ensure all data was written to the file before we close it.
     base::FlushFile(tracing_session->write_into_file.get());
@@ -2255,8 +2268,11 @@ std::vector<TracePacket> TracingServiceImpl::EmitReadBuffers(
   return packets;
 }
 
-void TracingServiceImpl::MaybeFilterPackets(TracingSession* tracing_session,
-                                            std::vector<TracePacket>* packets) {
+std::vector<TracePacket>::iterator TracingServiceImpl::MaybeFilterPackets(
+    TracingSession* tracing_session,
+    std::vector<TracePacket>::iterator packets_begin,
+    std::vector<TracePacket>::iterator packets_end,
+    size_t threshold) {
   // If the tracing session specified a filter, run all packets through the
   // filter and replace them with the filter results.
   // The process below mantains the cardinality of input packets. Even if an
@@ -2264,14 +2280,15 @@ void TracingServiceImpl::MaybeFilterPackets(TracingSession* tracing_session,
   // makes debugging and reasoning about the trace stats easier.
   // This place swaps the contents of each |packets| entry in place.
   if (!tracing_session->trace_filter) {
-    return;
+    return packets_end;
   }
-  protozero::MessageFilter& trace_filter = *tracing_session->trace_filter;
+  size_t output_size = 0;
+  auto& trace_filter = *tracing_session->trace_filter;
   // The filter root shoud be reset from protos.Trace to protos.TracePacket
   // by the earlier call to SetFilterRoot() in EnableTracing().
   PERFETTO_DCHECK(trace_filter.root_msg_index() != 0);
   std::vector<protozero::MessageFilter::InputSlice> filter_input;
-  for (auto it = packets->begin(); it != packets->end(); ++it) {
+  for (auto it = packets_begin; it != packets_end; ++it) {
     const auto& packet_slices = it->slices();
     filter_input.clear();
     filter_input.resize(packet_slices.size());
@@ -2291,14 +2308,21 @@ void TracingServiceImpl::MaybeFilterPackets(TracingSession* tracing_session,
       continue;
     }
     tracing_session->filter_output_bytes += filtered_packet.size;
+    output_size += filtered_packet.size;
     AppendOwnedSlicesToPacket(std::move(filtered_packet.data),
                               filtered_packet.size, kMaxTracePacketSliceSize,
                               &*it);
+    if (output_size >= threshold) {
+      return std::next(it);
+    }
   }
+  return packets_end;
 }
 
-bool TracingServiceImpl::WriteIntoFile(TracingSession* tracing_session,
-                                       std::vector<TracePacket>* packets) {
+bool TracingServiceImpl::WriteIntoFile(
+    TracingSession* tracing_session,
+    std::vector<TracePacket>::iterator packets_begin,
+    std::vector<TracePacket>::iterator packets_end) {
   if (!tracing_session->write_into_file) {
     return false;
   }
@@ -2307,20 +2331,22 @@ bool TracingServiceImpl::WriteIntoFile(TracingSession* tracing_session,
                                 : std::numeric_limits<size_t>::max();
 
   size_t total_slices = 0;
-  for (const TracePacket& packet : *packets) {
-    total_slices += packet.slices().size();
+  for (auto it = packets_begin; it != packets_end; it++) {
+    total_slices += it->slices().size();
   }
   // When writing into a file, the file should look like a root trace.proto
   // message. Each packet should be prepended with a proto preamble stating
   // its field id (within trace.proto) and size. Hence the addition below.
-  const size_t max_iovecs = total_slices + packets->size();
+  const size_t max_iovecs =
+      total_slices + size_t(std::distance(packets_begin, packets_end));
 
   size_t num_iovecs = 0;
   bool stop_writing_into_file = false;
   std::unique_ptr<struct iovec[]> iovecs(new struct iovec[max_iovecs]);
   size_t num_iovecs_at_last_packet = 0;
   uint64_t bytes_about_to_be_written = 0;
-  for (TracePacket& packet : *packets) {
+  for (auto it = packets_begin; it != packets_end; it++) {
+    TracePacket& packet = *it;
     std::tie(iovecs[num_iovecs].iov_base, iovecs[num_iovecs].iov_len) =
         packet.GetProtoPreamble();
     bytes_about_to_be_written += iovecs[num_iovecs].iov_len;
