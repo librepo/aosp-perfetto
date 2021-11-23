@@ -188,6 +188,9 @@ void Watchdog::Start() {
 }
 
 void Watchdog::SetMemoryLimit(uint64_t bytes, uint32_t window_ms) {
+  // Before setting a new (potentially lower) memory limit, ask the allocator to
+  // release memory to the OS.
+  base::MaybeReleaseAllocatorMemToOS();
   // Update the fields under the lock.
   std::lock_guard<std::mutex> guard(mutex_);
 
