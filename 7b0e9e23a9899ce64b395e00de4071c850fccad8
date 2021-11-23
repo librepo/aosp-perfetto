@@ -16,6 +16,23 @@
       "message": "Please take a look.",
       "revId": "7b0e9e23a9899ce64b395e00de4071c850fccad8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61cd6ea3_129413b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-23T10:20:34Z",
+      "side": 1,
+      "message": "I updated this a bit.\nDo you mind pointing this to \n\nhttps://gistcdn.rawgit.org/primiano/e164868b617844ef8fa4770eb3b323b9/1d9aa2bf52cf903709ea7dd4d583fd2d07d7a255/open_with_perfetto_ui.html\n\nand \n\nhttps://gist.github.com/primiano/e164868b617844ef8fa4770eb3b323b9\n\n\nI made also the #reopen thing work.",
+      "revId": "7b0e9e23a9899ce64b395e00de4071c850fccad8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
