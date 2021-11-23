@@ -2074,14 +2074,29 @@ bool TracingServiceImpl::ReadBuffersIntoFile(TracingSessionID tsid) {
   packets_and_counts.packets.reserve(1024);
 
   EmitMetadataPackets(tracing_session, &packets_and_counts);
-  EmitReadBuffers(tracing_session, &packets_and_counts,
-                  std::numeric_limits<size_t>::max());
-  EmitStatsPackets(tracing_session, &packets_and_counts, /*has_more=*/false);
 
-  FilterPackets(tracing_session, &packets_and_counts.packets);
+  // This is a rough threshold to determine how much to read from the buffer in
+  // each iteration. The amount of data read from the buffers controls how much
+  // memory is allocated during each iteration (for filtering and trusted data).
+  // This effectively limits the amount of memory allocated in each iteration.
+  static constexpr size_t kApproxBytesPerIteration = 1024 * 1024;
 
-  bool stop_writing_into_file =
-      WriteIntoFile(tracing_session, &packets_and_counts);
+  bool stop_writing_into_file = false;
+  bool has_more = false;
+  do {
+    // Just an educated guess to avoid trivial expansions.
+    packets_and_counts.packets.reserve(1024);
+    has_more = EmitReadBuffers(tracing_session, &packets_and_counts,
+                               kApproxBytesPerIteration);
+    if (!has_more) {
+      EmitStatsPackets(tracing_session, &packets_and_counts,
+                       /*has_more=*/false);
+    }
+    FilterPackets(tracing_session, &packets_and_counts.packets);
+    stop_writing_into_file =
+        WriteIntoFile(tracing_session, &packets_and_counts);
+    packets_and_counts = {};
+  } while (!stop_writing_into_file && has_more);
 
   if (stop_writing_into_file || tracing_session->write_period_ms == 0) {
     // Ensure all data was written to the file before we close it.
