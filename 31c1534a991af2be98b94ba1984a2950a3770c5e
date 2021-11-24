@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57e4f011_b08885ff",
+        "filename": "protos/perfetto/common/perf_events.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-11-24T16:20:44Z",
+      "side": 1,
+      "message": "Should we explain what the default is if unspecified?",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 0
+      },
+      "revId": "31c1534a991af2be98b94ba1984a2950a3770c5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
