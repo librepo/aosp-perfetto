@@ -30,8 +30,6 @@ function slice(startS: number, durationS: number): Slice {
     subTitle: '',
     baseColor: GRAY_500,
     color: GRAY_500,
-    x: 42,
-    w: 42,
   };
 }
 
