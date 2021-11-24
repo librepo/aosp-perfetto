@@ -16,26 +16,28 @@ import("../../../gn/perfetto.gni")
 import("../../../gn/perfetto_component.gni")
 import("../../../gn/test.gni")
 
-perfetto_component("http") {
-  deps = [
-    "..:base",
-    "..:unix_socket",
-    "../../../gn:default_deps",
-  ]
-  public_deps = [
-    "../../../include/perfetto/base",
-    "../../../include/perfetto/ext/base/http",
-  ]
-  sources = [ "http_server.cc" ]
-}
+if (enable_perfetto_ipc) {
+  perfetto_component("http") {
+    deps = [
+      "..:base",
+      "..:unix_socket",
+      "../../../gn:default_deps",
+    ]
+    public_deps = [
+      "../../../include/perfetto/base",
+      "../../../include/perfetto/ext/base/http",
+    ]
+    sources = [ "http_server.cc" ]
+  }
 
-perfetto_unittest_source_set("unittests") {
-  testonly = true
-  deps = [
-    ":http",
-    "..:test_support",
-    "../../../gn:default_deps",
-    "../../../gn:gtest_and_gmock",
-  ]
-  sources = [ "http_server_unittest.cc" ]
+  perfetto_unittest_source_set("unittests") {
+    testonly = true
+    deps = [
+      ":http",
+      "..:test_support",
+      "../../../gn:default_deps",
+      "../../../gn:gtest_and_gmock",
+    ]
+    sources = [ "http_server_unittest.cc" ]
+  }
 }
