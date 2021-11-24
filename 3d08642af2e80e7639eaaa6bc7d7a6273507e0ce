@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3771d72_d5d96c31",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-24T22:19:12Z",
+      "side": 1,
+      "message": "the problem is that it would have to take both is_blocking_with_timeout and tx_timeout_ms, which makes the one call site a bit harder to read imho.",
+      "parentUuid": "1b0c9ac4_636c4d54",
+      "range": {
+        "startLine": 432,
+        "startChar": 25,
+        "endLine": 432,
+        "endChar": 28
+      },
+      "revId": "3d08642af2e80e7639eaaa6bc7d7a6273507e0ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c6d1d55_b58e1a81",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57b5d6d9_cb63805c",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-24T22:19:12Z",
+      "side": 1,
+      "message": "Yeah I think that was a bad name, I always get very confused. but who knows where else this is used now (time.h is a public header).\nMaybe we could:\n- Rename this to GetMonoTimeMs()\n- Keep an alias (i.e. inline GetWallTime() { return GetMonoTime(); })\n- Add a deprecated comment (butt keep getwalltime around forever)\n\nSo at least we fix readability in our codebase.\nFeel free to drop a patch for that.",
+      "parentUuid": "6c6d1d55_b58e1a81",
+      "range": {
+        "startLine": 435,
+        "startChar": 27,
+        "endLine": 435,
+        "endChar": 40
+      },
+      "revId": "3d08642af2e80e7639eaaa6bc7d7a6273507e0ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cee7ec5b_a9bd9cf9",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-11-24T12:43:17Z",
       "side": 1,
       "message": "This assumes that poll timeout refers to CLOCK_MONOTONIC. AFAICT it does, but I couldn\u0027t find any reference to this in the linux or bsd manpage.\n\nI\u0027m curious if you know more about this.",
+      "range": {
+        "startLine": 440,
+        "startChar": 40,
+        "endLine": 440,
+        "endChar": 50
+      },
+      "revId": "3d08642af2e80e7639eaaa6bc7d7a6273507e0ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c704214d_ec599f38",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-24T22:19:12Z",
+      "side": 1,
+      "message": "As a matter of facts I think poll() uses MONOTONIC, but I don\u0027t think matters too much functionally. The important thing is that now_ms and start_ms use the same clock\n\npoll() takes a relative timeout, what we pass here is the \"remaining delta\".\n\nLet\u0027s imagine for  moment that poll internally uses BOOTTIME.\n\nImagine that:\n\nMONO\u003dBOOT\u003d0  start_ms \u003d 0\ntimeout\u003d30, so deadline_ms \u003d 30,000\n\nafter 10 seconds:\nMONO\u003dBOOT\u003d10,000\n\nnow imagine the device at this point sleeps for 60 seconds.\nFor sure poll won\u0027t wake up the device in the middle of the suspend (that would require a CAP_WAKE or whatever is called).\n\n\nwhen we wake up\nMONO\u003d10,000\nBOOT\u003d70,000\n\nat this point poll will wake up because the original 30s expired.\nEven if we do another loop iteration, now we will return false because we passed the deadline.\n\nin other words, because we use MONO, poll can, in the worst case, use a slower clock (BOOT) but that is by definition longer than mono.\n\nIt would be problematic if instead we wanted to do timeouts based on BOOT but poll used MONO. In that case a poll() timeout might have not necessarily meant reaching the deadline\n\n\n... I think (time is hard, plz doublecheck what I wrote, I am never too sure.)",
+      "parentUuid": "cee7ec5b_a9bd9cf9",
       "range": {
         "startLine": 440,
         "startChar": 40,
