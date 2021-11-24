@@ -16,6 +16,92 @@
       "message": "ptal, thanks!",
       "revId": "f838f8fb7c826453e900f6bffe84f172fb42ea06",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b8c2f66_6eebbba5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-24T22:07:18Z",
+      "side": 1,
+      "message": "I am bit conflicted on this.\nOn one side it solves the typing problem.\nOTOH I feel maybe we should just be pragmatic and call them _x or x_internal or something similar.\nIn the end if people want to do clever things they can always cast it baxk, we can\u0027t avoid it.\n\nMaybe just naming it differently is enough, and keeps the code easier to reason about?",
+      "revId": "f838f8fb7c826453e900f6bffe84f172fb42ea06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9aed60bb_d85d72ab",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-24T22:07:18Z",
+      "side": 1,
+      "message": "imho this part of the sentence makes it harder to read",
+      "range": {
+        "startLine": 143,
+        "startChar": 3,
+        "endLine": 143,
+        "endChar": 55
+      },
+      "revId": "f838f8fb7c826453e900f6bffe84f172fb42ea06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c85c40e2_be510788",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-24T22:07:18Z",
+      "side": 1,
+      "message": "can this be ToInternal, AsInternal, CastInternal or similar.\nAdd looks like \"this adds slices\", which does not.",
+      "range": {
+        "startLine": 156,
+        "startChar": 5,
+        "endLine": 156,
+        "endChar": 16
+      },
+      "revId": "f838f8fb7c826453e900f6bffe84f172fb42ea06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b952d001_5e98d9b0",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-24T22:07:18Z",
+      "side": 1,
+      "message": "can this be:\n\nconst intSlice \u003d slice as AddInternal\u003cT[\u0027slice\u0027]\u003e;\nintSlice.x \u003d -1,\nintSlice.w \u003d -1\nreturn intSlice;\n?",
+      "range": {
+        "startLine": 563,
+        "startChar": 4,
+        "endLine": 566,
+        "endChar": 36
+      },
+      "revId": "f838f8fb7c826453e900f6bffe84f172fb42ea06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
