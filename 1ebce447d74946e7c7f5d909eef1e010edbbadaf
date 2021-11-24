@@ -16,6 +16,52 @@
       "message": "ptal, thanks!",
       "revId": "1ebce447d74946e7c7f5d909eef1e010edbbadaf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bb0254f_96a5cfb3",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-24T21:39:13Z",
+      "side": 1,
+      "message": "out of curiosity what happens if min \u003d max (hence the diff is 0)?",
+      "range": {
+        "startLine": 396,
+        "startChar": 20,
+        "endLine": 396,
+        "endChar": 61
+      },
+      "revId": "1ebce447d74946e7c7f5d909eef1e010edbbadaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb489ec4_15672f88",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-24T21:39:13Z",
+      "side": 1,
+      "message": "maybe drop this path of the commentary?",
+      "range": {
+        "startLine": 443,
+        "startChar": 4,
+        "endLine": 443,
+        "endChar": 47
+      },
+      "revId": "1ebce447d74946e7c7f5d909eef1e010edbbadaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
