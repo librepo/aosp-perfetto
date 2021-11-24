@@ -16,6 +16,46 @@
       "message": "I wonder somewhat if we should have a separate buildflag for this, but Primiano would now best. So leaving that to him to +2.",
       "revId": "2a59e8a02a653a0a7f2f54ba231c4c9e69ff6460",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afa4d7ad_7385347c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-11-24T11:47:11Z",
+      "side": 1,
+      "message": "Thanks for fixing this!",
+      "revId": "2a59e8a02a653a0a7f2f54ba231c4c9e69ff6460",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c518731e_02f8a76d",
+        "filename": "src/base/http/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-11-24T11:47:11Z",
+      "side": 1,
+      "message": "nit: Another common pattern for this is:\n\nhttps://source.corp.google.com/android/external/perfetto/src/ipc/BUILD.gn;l\u003d23?q\u003dsrc%2Fipc%2FBUILD.gn\u0026sq\u003dpackage:android$%20f:external%2Fperfetto\n\n(e.g. just assert enable_perfetto_ipc since nothing in this file should be included if !enable_perfetto_ipc).",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 19,
+        "endChar": 23
+      },
+      "revId": "2a59e8a02a653a0a7f2f54ba231c4c9e69ff6460",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
