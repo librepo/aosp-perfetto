@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "466fc585_1ff576fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-11-24T11:36:15Z",
+      "side": 1,
+      "message": "I wonder somewhat if we should have a separate buildflag for this, but Primiano would now best. So leaving that to him to +2.",
+      "revId": "2a59e8a02a653a0a7f2f54ba231c4c9e69ff6460",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
