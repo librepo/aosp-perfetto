@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6aef54af_f4461c00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-11-24T12:43:17Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "3d08642af2e80e7639eaaa6bc7d7a6273507e0ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b0c9ac4_636c4d54",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-11-24T12:43:17Z",
+      "side": 1,
+      "message": "Optional: I\u0027d prefer this do be a member function that takes a deadline param instead of a lambda, but I guess that\u0027s just a personal preference.",
+      "range": {
+        "startLine": 432,
+        "startChar": 25,
+        "endLine": 432,
+        "endChar": 28
+      },
+      "revId": "3d08642af2e80e7639eaaa6bc7d7a6273507e0ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c6d1d55_b58e1a81",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-11-24T12:43:17Z",
+      "side": 1,
+      "message": "Unrelated to this CL, I just wanted to hear your thoughts: should this be called GetMonotonicTimeMs()? WallTime makes me think of CLOCK_REALTIME.\n\nAgain, no need to do anything on this cl.",
+      "range": {
+        "startLine": 435,
+        "startChar": 27,
+        "endLine": 435,
+        "endChar": 40
+      },
+      "revId": "3d08642af2e80e7639eaaa6bc7d7a6273507e0ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cee7ec5b_a9bd9cf9",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-11-24T12:43:17Z",
+      "side": 1,
+      "message": "This assumes that poll timeout refers to CLOCK_MONOTONIC. AFAICT it does, but I couldn\u0027t find any reference to this in the linux or bsd manpage.\n\nI\u0027m curious if you know more about this.",
+      "range": {
+        "startLine": 440,
+        "startChar": 40,
+        "endLine": 440,
+        "endChar": 50
+      },
+      "revId": "3d08642af2e80e7639eaaa6bc7d7a6273507e0ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
