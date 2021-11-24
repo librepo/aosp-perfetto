@@ -16,6 +16,52 @@
       "message": "ptal, thanks!",
       "revId": "227fa7201adf817adf15e3f35feeca3fbe0694a9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "851946c8_02bb81b5",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-24T21:57:03Z",
+      "side": 1,
+      "message": "nit: by?\n\n(also where is this handled?)",
+      "range": {
+        "startLine": 64,
+        "startChar": 5,
+        "endLine": 64,
+        "endChar": 7
+      },
+      "revId": "227fa7201adf817adf15e3f35feeca3fbe0694a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bd376e7_8955612b",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-24T21:57:03Z",
+      "side": 1,
+      "message": "typo: search",
+      "range": {
+        "startLine": 97,
+        "startChar": 56,
+        "endLine": 97,
+        "endChar": 63
+      },
+      "revId": "227fa7201adf817adf15e3f35feeca3fbe0694a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
