@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee615bcc_9a778623",
+        "filename": "src/websocket_bridge/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-25T17:18:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "315874af_1d39fc54",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 20
+      },
+      "revId": "92f1eae0940f31eec167ade21eb3725685a8f0c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66d1fe67_90093292",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5084cb3d_affc1406",
+        "filename": "src/websocket_bridge/websocket_bridge.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-25T17:18:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66d1fe67_90093292",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 79
+      },
+      "revId": "92f1eae0940f31eec167ade21eb3725685a8f0c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca35a326_2242a276",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-11-25T17:10:51Z",
       "side": 1,
       "message": "trace_processor in the cloud? :P\n\nSlightly more seriously what is the \u0027a\u0027 for?",
+      "range": {
+        "startLine": 180,
+        "startChar": 21,
+        "endLine": 180,
+        "endChar": 24
+      },
+      "revId": "92f1eae0940f31eec167ade21eb3725685a8f0c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "408df3df_46fb1a9d",
+        "filename": "src/websocket_bridge/websocket_bridge.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-25T17:18:09Z",
+      "side": 1,
+      "message": "look don\u0027t ask me, cna\u0027t remember 😄 I might have called the class something different and then refactored it. Ahh I think before it was \"ADB WebSocket\".\nBut then I realized I wanted this also for traced, not just for adb. \n\nAnyhow, renamed.",
+      "parentUuid": "ca35a326_2242a276",
       "range": {
         "startLine": 180,
         "startChar": 21,
