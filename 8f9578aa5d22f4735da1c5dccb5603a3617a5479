@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7eb2e5ea_785572db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-25T11:45:04Z",
+      "side": 1,
+      "message": "LG with some small comments",
+      "revId": "8f9578aa5d22f4735da1c5dccb5603a3617a5479",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b469ae6a_0cff81dc",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2021,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-25T11:45:04Z",
+      "side": 1,
+      "message": "I\u0027d remove the seized_for_bugreport check from within IsWaitingForTrigger, and move it here, so this becomes:\n \n if (IsWaitingForTrigger(...) \u0026\u0026 !seized_for_bugreport)\n \n The only other place that uses it (above) doens\u0027t need the check, because already has a \"if (seized)\" check before\n \n This makes the IsWaitingForTrigger() less surprising",
+      "range": {
+        "startLine": 2021,
+        "startChar": 6,
+        "endLine": 2021,
+        "endChar": 25
+      },
+      "revId": "8f9578aa5d22f4735da1c5dccb5603a3617a5479",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b66b2ad_1a7417d1",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2035,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-25T11:45:04Z",
+      "side": 1,
+      "message": "remove this one.",
+      "range": {
+        "startLine": 2034,
+        "startChar": 49,
+        "endLine": 2035,
+        "endChar": 44
+      },
+      "revId": "8f9578aa5d22f4735da1c5dccb5603a3617a5479",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6baa8ca9_15315655",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2050,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-25T11:45:04Z",
+      "side": 1,
+      "message": "just make this a DCHECK, CHECK it\u0027s a waste of binary size.\nIf tracing_session is null, the code will crash few lines below anyways.",
+      "range": {
+        "startLine": 2050,
+        "startChar": 2,
+        "endLine": 2050,
+        "endChar": 16
+      },
+      "revId": "8f9578aa5d22f4735da1c5dccb5603a3617a5479",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
