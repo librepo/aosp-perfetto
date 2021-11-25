@@ -16,6 +16,24 @@
       "message": "Hmm I kind of can\u0027t really pick which I like better.\n\nhttps://screenshot.googleplex.com/C3NrcACUhXrEQ9L\n\nhttps://screenshot.googleplex.com/9SKbMTg7QwYXbbX\n\nBut that also means I\u0027m not really very picky on this decision.\n\nTo be honest I think spaces isn\u0027t the right way to show these indentations there should be something horizontal denoting indentation. Like same indentation level has the same row color. Or perhaps borders on the cells when indentation increases. Or coloring the cells as a percentage of their parent.\n\nBut the spaces were temporary so if you prefer flat aggregations seems fine to me.\n\n",
       "revId": "79d7eebbc848e3eb3ec10733974f82ed2c665faa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "642fd2b7_826cf847",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-11-25T11:20:15Z",
+      "side": 1,
+      "message": "Yeah, it would definitely make sense to make a pass over the UI to figure out what is the best way to represent something visually - this is just one thing that I wanted to change more as a way to get acquainted with the code more.",
+      "parentUuid": "6180dd2f_47a08646",
+      "revId": "79d7eebbc848e3eb3ec10733974f82ed2c665faa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
