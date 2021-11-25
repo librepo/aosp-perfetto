@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dab566bb_67d207a8",
+        "filename": "src/profiling/memory/java_hprof_producer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2021-11-25T10:35:19Z",
+      "side": 1,
+      "message": "Doing work in this constructor creates this disconnect between continuous vs non-continuous dump, and it means client code needs to decide.\n\nIs there a reason why this is not part of SendSignal (and centralize the decision making)? (also, think minimizing constructor work makes for more intuitive code)",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 16
+      },
+      "revId": "fa8a3f256f9e7536fd1bc558fc2341616fce5572",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
