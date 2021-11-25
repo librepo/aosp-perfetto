@@ -16,6 +16,23 @@
       "message": "pta(nother)l",
       "revId": "fe6041280309efffa0536a79fd1a31876b837016",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4aa36bb1_530c3f01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-25T13:22:30Z",
+      "side": 1,
+      "message": "still LG! thnks",
+      "revId": "fe6041280309efffa0536a79fd1a31876b837016",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

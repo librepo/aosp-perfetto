@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eca98948_688bac27",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-25T13:22:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3b721cbb_3c406b2d",
+      "range": {
+        "startLine": 396,
+        "startChar": 20,
+        "endLine": 396,
+        "endChar": 61
+      },
+      "revId": "1ebce447d74946e7c7f5d909eef1e010edbbadaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb489ec4_15672f88",
