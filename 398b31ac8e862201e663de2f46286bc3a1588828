@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b8915ef_90e4851c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-25T14:48:22Z",
+      "side": 1,
+      "message": "Oh also can you please update the documentation (can be found in the docs folder) to include a reference to this new column?\n\nThe specific file to update is in docs/contributing/common-tasks.md (i.e. https://perfetto.dev/docs/contributing/common-tasks#adding-new-derived-events)",
+      "revId": "398b31ac8e862201e663de2f46286bc3a1588828",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97807ffb_6ad230b4",
