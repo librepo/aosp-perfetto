@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3b721cbb_3c406b2d",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-11-25T13:19:52Z",
+      "side": 1,
+      "message": "Bit conflicted about this, I made it \u003c\u003d and added this note:\n    \n    // maxDepth \u003d\u003d\u003d minDepth only makes sense if track is empty which on the\n    // one hand isn\u0027t very useful (and so maybe should be an error) on the\n    // other hand I can see it happening if someone does:\n    // minDepth \u003d min(slices.depth); maxDepth \u003d max(slices.depth);\n    // and slices is empty, so we treat that as flat.\n    \nand changed setLayout to throw if minDepth \u003e maxDepth but maybe it would be better to throw if minDepth \u003d\u003d\u003d maxDepth?",
+      "parentUuid": "4bb0254f_96a5cfb3",
+      "range": {
+        "startLine": 396,
+        "startChar": 20,
+        "endLine": 396,
+        "endChar": 61
+      },
+      "revId": "1ebce447d74946e7c7f5d909eef1e010edbbadaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cb489ec4_15672f88",
         "filename": "ui/src/frontend/base_slice_track.ts",
         "patchSetId": 11
@@ -54,6 +78,30 @@
       "writtenOn": "2021-11-24T21:39:13Z",
       "side": 1,
       "message": "maybe drop this path of the commentary?",
+      "range": {
+        "startLine": 443,
+        "startChar": 4,
+        "endLine": 443,
+        "endChar": 47
+      },
+      "revId": "1ebce447d74946e7c7f5d909eef1e010edbbadaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a04d082_97a1df85",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-11-25T13:19:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb489ec4_15672f88",
       "range": {
         "startLine": 443,
         "startChar": 4,
