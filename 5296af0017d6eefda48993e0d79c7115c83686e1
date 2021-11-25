@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "714790c6_21053d67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-11-25T12:55:39Z",
+      "side": 1,
+      "message": "This is really awesome, thank you! 😊 I left a couple of small nits but otherwise lgtm 👍",
+      "revId": "5296af0017d6eefda48993e0d79c7115c83686e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba5357c5_4a0d2268",
+        "filename": "ui/src/controller/validators.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-11-25T12:55:39Z",
+      "side": 1,
+      "message": "It might be nice to create new specific subclass of Error that you could throw here instead (e.g. ValidatorError or something) that way people easier for people to only catch these intentional exceptions and not hide some random javascript error from elsewhere",
+      "revId": "5296af0017d6eefda48993e0d79c7115c83686e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6151a85_340a32e9",
+        "filename": "ui/src/controller/validators.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-11-25T12:55:39Z",
+      "side": 1,
+      "message": "nit: missing space (but if this is just the formatter being weird thats fine)",
+      "range": {
+        "startLine": 106,
+        "startChar": 59,
+        "endLine": 106,
+        "endChar": 61
+      },
+      "revId": "5296af0017d6eefda48993e0d79c7115c83686e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc80e835_5764f487",
+        "filename": "ui/src/controller/validators_unittest.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-11-25T12:55:39Z",
+      "side": 1,
+      "message": "nit: For these kind of tests you can also write using expect().toThrow():\n\n  test(\u0027validator ensures presence of required fields\u0027, () \u003d\u003e {\n    const t \u003d () \u003d\u003e {\n      runValidator(point, {});\n    };\n    expect(t).toThrow(\u0027id\u0027);\n    // or expect(t).toThrow(ValidatorError);\n  });\n  \nwhich might be a bit nicer, up to you though.",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 30
+      },
+      "revId": "5296af0017d6eefda48993e0d79c7115c83686e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
