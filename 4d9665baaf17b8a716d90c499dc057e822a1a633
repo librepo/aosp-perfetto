@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4ee957c_44915121",
+        "filename": "src/profiling/memory/java_hprof_producer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-11-25T15:43:14Z",
+      "side": 1,
+      "message": "out of curiosity, have you had a chance to time the length of a pass on a typical android device? I\u0027d roughly guess it\u0027s 1-10ms, but wondering if you looked at the length of the pass as part of this work.\n\nNo need to do anything if not.",
+      "range": {
+        "startLine": 45,
+        "startChar": 4,
+        "endLine": 45,
+        "endChar": 21
+      },
+      "revId": "4d9665baaf17b8a716d90c499dc057e822a1a633",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
