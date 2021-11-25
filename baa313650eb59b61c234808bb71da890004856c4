@@ -39,6 +39,30 @@
       },
       "revId": "baa313650eb59b61c234808bb71da890004856c4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e31e54e3_7dd02e28",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-11-25T13:46:02Z",
+      "side": 1,
+      "message": "\u003e This just makes the codebase inconsistent, because we use pointers all over the place (even just within this file)\n\nMakes sense, done.",
+      "parentUuid": "44ff02e2_c9f298f5",
+      "range": {
+        "startLine": 297,
+        "startChar": 31,
+        "endLine": 297,
+        "endChar": 53
+      },
+      "revId": "baa313650eb59b61c234808bb71da890004856c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
