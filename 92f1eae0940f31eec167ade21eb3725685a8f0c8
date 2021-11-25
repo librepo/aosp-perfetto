@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3db87560_3f7c644e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-11-25T17:10:51Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "92f1eae0940f31eec167ade21eb3725685a8f0c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "315874af_1d39fc54",
+        "filename": "src/websocket_bridge/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-11-25T17:10:51Z",
+      "side": 1,
+      "message": "nit:",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 20
+      },
+      "revId": "92f1eae0940f31eec167ade21eb3725685a8f0c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66d1fe67_90093292",
+        "filename": "src/websocket_bridge/websocket_bridge.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-11-25T17:10:51Z",
+      "side": 1,
+      "message": "Do you want/need to check for the failure here?\n\n  auto sock_raw \u003d ...;\n  if (!sock_raw) {\n    PERFETTO_ELOG(\"...\");\n    return;\n  }\n  \netc",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 79
+      },
+      "revId": "92f1eae0940f31eec167ade21eb3725685a8f0c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca35a326_2242a276",
+        "filename": "src/websocket_bridge/websocket_bridge.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-11-25T17:10:51Z",
+      "side": 1,
+      "message": "trace_processor in the cloud? :P\n\nSlightly more seriously what is the \u0027a\u0027 for?",
+      "range": {
+        "startLine": 180,
+        "startChar": 21,
+        "endLine": 180,
+        "endChar": 24
+      },
+      "revId": "92f1eae0940f31eec167ade21eb3725685a8f0c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
