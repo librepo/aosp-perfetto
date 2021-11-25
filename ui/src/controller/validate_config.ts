@@ -259,15 +259,8 @@ export function validateRecordConfig(v: ObjectValidator): RecordConfig {
     procStatsPeriodMs: v.number('procStatsPeriodMs', 1000),
 
     chromeCategoriesSelected: v.stringArray('chromeCategoriesSelected'),
+    enabledChromePresets: v.stringArray('enabledChromePresets'),
 
-    chromeLogs: v.boolean('chromeLogs'),
-    taskScheduling: v.boolean('taskScheduling'),
-    ipcFlows: v.boolean('ipcFlows'),
-    jsExecution: v.boolean('jsExecution'),
-    webContentRendering: v.boolean('webContentRendering'),
-    uiRendering: v.boolean('uiRendering'),
-    inputEvents: v.boolean('inputEvents'),
-    navigationAndLoading: v.boolean('navigationAndLoading'),
     chromeHighOverheadCategoriesSelected:
         v.stringArray('chromeHighOverheadCategoriesSelected'),
     symbolizeKsyms: v.boolean('symbolizeKsyms'),

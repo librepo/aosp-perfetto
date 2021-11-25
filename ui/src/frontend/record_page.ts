@@ -39,6 +39,7 @@ import {
 import {AdbOverWebUsb} from '../controller/adb';
 import {createEmptyRecordConfig} from '../controller/validate_config';
 
+import {presets} from './chrome_presets';
 import {globals} from './globals';
 import {createPage, PageAttrs} from './pages';
 import {
@@ -659,46 +660,20 @@ function AndroidSettings(cssClass: string) {
 function ChromeSettings(cssClass: string) {
   return m(
       `.record-section${cssClass}`,
-      CompactProbe({
-        title: 'Task scheduling',
-        setEnabled: (cfg, val) => cfg.taskScheduling = val,
-        isEnabled: (cfg) => cfg.taskScheduling,
-      }),
-      CompactProbe({
-        title: 'IPC flows',
-        setEnabled: (cfg, val) => cfg.ipcFlows = val,
-        isEnabled: (cfg) => cfg.ipcFlows
-      }),
-      CompactProbe({
-        title: 'Javascript execution',
-        setEnabled: (cfg, val) => cfg.jsExecution = val,
-        isEnabled: (cfg) => cfg.jsExecution
-      }),
-      CompactProbe({
-        title: 'Web content rendering, layout and compositing',
-        setEnabled: (cfg, val) => cfg.webContentRendering = val,
-        isEnabled: (cfg) => cfg.webContentRendering
-      }),
-      CompactProbe({
-        title: 'UI rendering & surface compositing',
-        setEnabled: (cfg, val) => cfg.uiRendering = val,
-        isEnabled: (cfg) => cfg.uiRendering
-      }),
-      CompactProbe({
-        title: 'Input events',
-        setEnabled: (cfg, val) => cfg.inputEvents = val,
-        isEnabled: (cfg) => cfg.inputEvents
-      }),
-      CompactProbe({
-        title: 'Navigation & Loading',
-        setEnabled: (cfg, val) => cfg.navigationAndLoading = val,
-        isEnabled: (cfg) => cfg.navigationAndLoading
-      }),
-      CompactProbe({
-        title: 'Chrome Logs',
-        setEnabled: (cfg, val) => cfg.chromeLogs = val,
-        isEnabled: (cfg) => cfg.chromeLogs
-      }),
+      presets.map(p => CompactProbe({
+                    title: p.title,
+                    setEnabled: (cfg, val) => {
+                      if (val && !cfg.enabledChromePresets.includes(p.key)) {
+                        cfg.enabledChromePresets.push(p.key);
+                      } else if (!val) {
+                        const index = cfg.enabledChromePresets.indexOf(p.key);
+                        if (index !== -1) {
+                          cfg.enabledChromePresets.splice(index);
+                        }
+                      }
+                    },
+                    isEnabled: (cfg) => cfg.enabledChromePresets.includes(p.key)
+                  })),
       ChromeCategoriesSelection());
 }
 

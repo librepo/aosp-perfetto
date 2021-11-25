@@ -130,8 +130,7 @@ max_file_size_bytes: 43
 
 test('ChromeConfig', () => {
   const config = createEmptyRecordConfig();
-  config.ipcFlows = true;
-  config.jsExecution = true;
+  config.enabledChromePresets.push('ipcFlows', 'jsExecution');
   config.mode = 'STOP_WHEN_FULL';
   const result =
       TraceConfig.decode(genConfigProto(config, {os: 'C', name: 'Chrome'}));
@@ -196,8 +195,7 @@ test('ChromeMemoryConfig', () => {
 
 test('ChromeConfigRingBuffer', () => {
   const config = createEmptyRecordConfig();
-  config.ipcFlows = true;
-  config.jsExecution = true;
+  config.enabledChromePresets.push('ipcFlows', 'jsExectution');
   config.mode = 'RING_BUFFER';
   const result =
       TraceConfig.decode(genConfigProto(config, {os: 'C', name: 'Chrome'}));
@@ -223,8 +221,7 @@ test('ChromeConfigRingBuffer', () => {
 
 test('ChromeConfigLongTrace', () => {
   const config = createEmptyRecordConfig();
-  config.ipcFlows = true;
-  config.jsExecution = true;
+  config.enabledChromePresets.push('ipcFlows', 'jsExectution');
   config.mode = 'RING_BUFFER';
   const result =
       TraceConfig.decode(genConfigProto(config, {os: 'C', name: 'Chrome'}));

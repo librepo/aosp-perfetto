@@ -544,14 +544,7 @@ export interface RecordConfig {
   chromeCategoriesSelected: string[];
   chromeHighOverheadCategoriesSelected: string[];
 
-  chromeLogs: boolean;
-  taskScheduling: boolean;
-  ipcFlows: boolean;
-  jsExecution: boolean;
-  webContentRendering: boolean;
-  uiRendering: boolean;
-  inputEvents: boolean;
-  navigationAndLoading: boolean;
+  enabledChromePresets: string[];
 
   symbolizeKsyms: boolean;
 }
