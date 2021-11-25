@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7514931f_910ca37a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-25T11:14:39Z",
+      "side": 1,
+      "message": "LGTM with a comment",
+      "revId": "baa313650eb59b61c234808bb71da890004856c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44ff02e2_c9f298f5",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-25T11:14:39Z",
+      "side": 1,
+      "message": "can you just take a pointer here?\nTBH I am not a fan of the latest relaxing of the style guide \"you can pass a non-const reference\", that makes the code way harder to read IMHO.\n\nMy big problem with references is that when you pass them dereferencing things that are originally pointers, if the pointer is null, it masquerades the bug making it harder to debug (because you are looking at code that makes it look like the ref cannot be null, but you can still pass a null and hit a crash in the code that uses  the reference. It would be different if TakeReference(*nullptr) did cause a crash at that dereference point, but it doesn\u0027t really)\n\n\nIf the goal is really \"document this cannot be null\" just add a comment or a DCHECK.\nThis just makes the codebase inconsistent, because we use pointers all over the place (even just within this file)",
+      "range": {
+        "startLine": 297,
+        "startChar": 31,
+        "endLine": 297,
+        "endChar": 53
+      },
+      "revId": "baa313650eb59b61c234808bb71da890004856c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
