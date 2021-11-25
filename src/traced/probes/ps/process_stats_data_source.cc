@@ -17,9 +17,13 @@
 #include "src/traced/probes/ps/process_stats_data_source.h"
 
 #include <stdlib.h>
+#include <sys/stat.h>
+#include <sys/types.h>
+#include <unistd.h>
 
 #include <algorithm>
 #include <utility>
+#include <vector>
 
 #include "perfetto/base/task_runner.h"
 #include "perfetto/base/time.h"
@@ -76,6 +80,25 @@ inline int ToInt(const std::string& str) {
 
 inline uint32_t ToU32(const char* str) {
   return static_cast<uint32_t>(strtol(str, nullptr, 10));
+}
+
+std::vector<int32_t> ToIntTuple(const std::string& str) {
+  std::vector<int32_t> result;
+  for (base::StringSplitter ss(str, '\t'); ss.Next();)
+    result.push_back(ToInt(ss.cur_token()));
+  return result;
+}
+
+std::string ReadProcTaskFile(int32_t pid,
+                             int32_t tid,
+                             const std::string& file) {
+  std::string contents;
+  contents.reserve(4096);
+  if (!base::ReadFile("/proc/" + std::to_string(pid) + "/task/" +
+                          std::to_string(tid) + "/" + file,
+                      &contents))
+    return "";
+  return contents;
 }
 
 }  // namespace
@@ -238,6 +261,26 @@ void ProcessStatsDataSource::WriteProcessOrThread(int32_t pid) {
   }
 }
 
+std::vector<int32_t> ProcessStatsDataSource::ReadNamespacedTid(int32_t tid,
+                                                               int32_t tgid) {
+  // If a process has entered a PID namespace, NSpid shows the mapping in
+  // the status file like: NSpid:  28971   2
+  // NStgid: 28971   2
+  // which denotes that the thread (or process) 28971 in the root PID namespace
+  // has PID = 2 in the child PID namespace. This information can be read from
+  // the NSpid entry in /proc/<tgid>/task/<tid>/status.
+  std::string proc_status_root = ReadProcTaskFile(
+      static_cast<int32_t>(tgid), static_cast<int32_t>(tid), "status");
+  if (proc_status_root.empty())
+    return {tid};
+  std::string nspid = ReadProcStatusEntry(proc_status_root, "NSpid:");
+  if (nspid.empty())
+    return {tid};
+  auto nspid_values = ToIntTuple(nspid);
+  PERFETTO_DCHECK(!nspid_values.empty());
+  return nspid_values;
+}
+
 void ProcessStatsDataSource::WriteProcess(int32_t pid,
                                           const std::string& proc_status) {
   PERFETTO_DCHECK(ToInt(ReadProcStatusEntry(proc_status, "Tgid:")) == pid);
@@ -246,6 +289,10 @@ void ProcessStatsDataSource::WriteProcess(int32_t pid,
   proc->set_ppid(ToInt(ReadProcStatusEntry(proc_status, "PPid:")));
   // Uid will have multiple entries, only return first (real uid).
   proc->set_uid(ToInt(ReadProcStatusEntry(proc_status, "Uid:")));
+  auto pid_in_namespace = ReadNamespacedTid(pid, pid);
+  if (pid_in_namespace.size() > 1) {
+    proc->set_pid_in_namespace(pid_in_namespace.back());
+  }
 
   std::string cmdline = ReadProcPidFile(pid, "cmdline");
   if (!cmdline.empty()) {
@@ -271,6 +318,10 @@ void ProcessStatsDataSource::WriteThread(int32_t tid,
   thread->set_tgid(tgid);
   if (optional_name)
     thread->set_name(optional_name);
+  auto tid_in_namespace = ReadNamespacedTid(tid, tgid);
+  if (tid_in_namespace.size() > 1) {
+    thread->set_tid_in_namespace(tid_in_namespace.back());
+  }
   seen_pids_.insert(tid);
 }
 
