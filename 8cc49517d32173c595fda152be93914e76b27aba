@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d35381d_5d625b22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-11-25T13:57:23Z",
+      "side": 1,
+      "message": "Thanks! The flow curves jump a bit when zooming in and out and when the arrowheads appear / disappear (and the curve shifts a little), but I found it to be really hard to notice unless one really looks for that. ",
+      "revId": "8cc49517d32173c595fda152be93914e76b27aba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
