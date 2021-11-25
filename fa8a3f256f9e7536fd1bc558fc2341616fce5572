@@ -22,6 +22,30 @@
       },
       "revId": "fa8a3f256f9e7536fd1bc558fc2341616fce5572",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c18018ab_336a4434",
+        "filename": "src/profiling/memory/java_hprof_producer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-11-25T11:52:44Z",
+      "side": 1,
+      "message": "\u003e also, think minimizing constructor work makes for more intuitive code\n\nMakes sense, I moved it away from the constructor, thanks.\n\n\u003e Doing work in this constructor creates this disconnect between continuous vs non-continuous dump, and it means client code needs to decide.\n\u003e Is there a reason why this is not part of SendSignal\n\nIf we want to call CollectPids exclusively from SendSignal, we would need to handle 4 cases:\n1. Non-continuous dump\n2. Continuous dump, scan_pids_only_on_start \u003d\u003d false\n3. Continuous dump, scan_pids_only_on_start \u003d\u003d true, first time the function is called\n4. Continuous dump, scan_pids_only_on_start \u003d\u003d true, other times\n\nIn particular, detecting 3 vs 4 requires adding state.\n\nI find it clearer to have two separate calls",
+      "parentUuid": "dab566bb_67d207a8",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 16
+      },
+      "revId": "fa8a3f256f9e7536fd1bc558fc2341616fce5572",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
