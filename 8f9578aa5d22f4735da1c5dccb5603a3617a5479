@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cf8d4ca_246ce66f",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2021,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-11-25T13:47:13Z",
+      "side": 1,
+      "message": "That\u0027s a good idea, done, thanks!",
+      "parentUuid": "b469ae6a_0cff81dc",
+      "range": {
+        "startLine": 2021,
+        "startChar": 6,
+        "endLine": 2021,
+        "endChar": 25
+      },
+      "revId": "8f9578aa5d22f4735da1c5dccb5603a3617a5479",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b66b2ad_1a7417d1",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54ee0278_cd6ec740",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2035,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-11-25T13:47:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b66b2ad_1a7417d1",
+      "range": {
+        "startLine": 2034,
+        "startChar": 49,
+        "endLine": 2035,
+        "endChar": 44
+      },
+      "revId": "8f9578aa5d22f4735da1c5dccb5603a3617a5479",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6baa8ca9_15315655",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-11-25T11:45:04Z",
       "side": 1,
       "message": "just make this a DCHECK, CHECK it\u0027s a waste of binary size.\nIf tracing_session is null, the code will crash few lines below anyways.",
+      "range": {
+        "startLine": 2050,
+        "startChar": 2,
+        "endLine": 2050,
+        "endChar": 16
+      },
+      "revId": "8f9578aa5d22f4735da1c5dccb5603a3617a5479",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f74fdb9b_769e3a08",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2050,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-11-25T13:47:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6baa8ca9_15315655",
       "range": {
         "startLine": 2050,
         "startChar": 2,
