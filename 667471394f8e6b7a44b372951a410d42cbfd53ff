@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b87249c4_ed4aa4b3",
+        "filename": "ui/src/frontend/analyze_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-11-26T13:19:45Z",
+      "side": 1,
+      "message": "Yeah that\u0027s something that I\u0027ve noticed as well. I assume that\u0027s probably because textarea element is replaced by Mithril due to state updates? I haven\u0027t looked into it further, filing a bug SGTM",
+      "parentUuid": "2e26e8e9_e9213bcd",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 49
+      },
+      "revId": "667471394f8e6b7a44b372951a410d42cbfd53ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9c55a5c_94b10411",
