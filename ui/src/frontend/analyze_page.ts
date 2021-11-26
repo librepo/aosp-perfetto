@@ -49,9 +49,31 @@ class QueryInput implements m.ClassComponent {
       event.preventDefault();
       const whitespace = ' '.repeat(TAB_SPACES);
       const {selectionStart, selectionEnd} = target;
-      target.value = target.value.substring(0, selectionStart) + whitespace +
-          target.value.substring(selectionEnd);
-      target.selectionEnd = selectionStart + TAB_SPACES;
+      const lastLineBreak = target.value.lastIndexOf('\n', selectionEnd);
+
+      if (lastLineBreak < selectionStart) {
+        // Selection does not contain line breaks, therefore is on a single
+        // line. In this case, replace the selection with spaces.
+        target.value = target.value.substring(0, selectionStart) + whitespace +
+            target.value.substring(selectionEnd);
+        target.selectionEnd = selectionStart + TAB_SPACES;
+      } else {
+        // Multi-line selection. Insert some tabulating spaces at the beginning
+        // of each line of selection.
+        const firstLineBreak = target.value.lastIndexOf('\n', selectionStart);
+
+        // If no line break is found (selection begins at the first line),
+        // replacementStart would have the correct value of 0.
+        const replacementStart = firstLineBreak + 1;
+        const lines =
+            target.value.substring(replacementStart, selectionEnd).split('\n');
+        target.value = target.value.substring(0, replacementStart) +
+            whitespace + lines.join('\n' + whitespace) +
+            target.value.substring(selectionEnd);
+
+        // Put the caret at the new position of selection end.
+        target.selectionEnd = selectionEnd + TAB_SPACES * lines.length;
+      }
     }
   }
 
