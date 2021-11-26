@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2632cfc0_81682d94",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903245
+      },
+      "writtenOn": "2021-11-26T00:08:32Z",
+      "side": 1,
+      "message": "PTAL at the updated patch 2. Thank you.",
+      "revId": "1abc9146907eb2620bcbdc0688d3dcd86726a0e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
