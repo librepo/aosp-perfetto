@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e26e8e9_e9213bcd",
+        "filename": "ui/src/frontend/analyze_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-11-26T13:17:48Z",
+      "side": 1,
+      "message": "Note this was broken before, but I noticed while playing with this that ctrl-Z does not work across a \"tab\" key press. Do we need to do something to insert it into the edit tree?\n\nSince this is also true of the old behaviour not blocking, perhaps we should file a bug?",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 49
+      },
+      "revId": "667471394f8e6b7a44b372951a410d42cbfd53ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9c55a5c_94b10411",
+        "filename": "ui/src/frontend/analyze_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-11-26T13:17:48Z",
+      "side": 1,
+      "message": "This keyDown function isn\u0027t super large but its getting there so might be nice to have a dedicated function to make it more readable?\n\nif (lastLineBreak \u003c selectionStart) {\n  // insert space\n} else {\n  IndentSelectedLines(target)\n}",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 0
+      },
+      "revId": "667471394f8e6b7a44b372951a410d42cbfd53ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
