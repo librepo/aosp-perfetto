@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "576eba90_26a7ca61",
+        "filename": "ui/src/frontend/analyze_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-11-26T17:02:02Z",
+      "side": 1,
+      "message": "Any unit tests for these parts of the UI? Probably not right?",
+      "revId": "889d9a924c20a88305e1c82ab9a4273e664c0410",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
