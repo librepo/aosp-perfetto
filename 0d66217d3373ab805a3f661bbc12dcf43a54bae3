@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6900005_9e126466",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2248,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-11-28T12:55:30Z",
+      "side": 0,
+      "message": "This comment seems valuable to still keep around.",
+      "range": {
+        "startLine": 2243,
+        "startChar": 0,
+        "endLine": 2248,
+        "endChar": 68
+      },
+      "revId": "0d66217d3373ab805a3f661bbc12dcf43a54bae3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
