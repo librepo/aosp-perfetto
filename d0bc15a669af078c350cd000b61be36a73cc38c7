@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1980b4ac_83f32e61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-29T11:42:22Z",
+      "side": 1,
+      "message": "LGTM also it\u0027s consistent with dremel.\nWould be nice if somewhere somehow we made it clear that the behavior is slightly different. So that if you select something by accident it tells you it\u0027s running only a subquery.",
+      "revId": "d0bc15a669af078c350cd000b61be36a73cc38c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
