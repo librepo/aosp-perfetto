@@ -16,6 +16,24 @@
       "message": "Any unit tests for these parts of the UI? Probably not right?",
       "revId": "889d9a924c20a88305e1c82ab9a4273e664c0410",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e799798b_df45c8f2",
+        "filename": "ui/src/frontend/analyze_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-11-29T10:43:41Z",
+      "side": 1,
+      "message": "I\u0027ll look into testing this logic, but will submit the CL not to keep the code in broken state",
+      "parentUuid": "576eba90_26a7ca61",
+      "revId": "889d9a924c20a88305e1c82ab9a4273e664c0410",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
