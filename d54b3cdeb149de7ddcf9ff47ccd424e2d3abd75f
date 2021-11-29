@@ -16,6 +16,23 @@
       "message": "Please take a look.",
       "revId": "d54b3cdeb149de7ddcf9ff47ccd424e2d3abd75f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "660ce90a_63aa54ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-11-29T12:07:46Z",
+      "side": 1,
+      "message": "lgtm, apologies for the delay",
+      "revId": "d54b3cdeb149de7ddcf9ff47ccd424e2d3abd75f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
