@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ed86c5d_c3177840",
+        "filename": "ui/src/common/pivot_table_query_generator_unittest.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-11-30T15:06:42Z",
+      "side": 1,
+      "message": "nit: Quick comment on how we normalize? Something like.\n\n// Normalize the string by removing redundant whitespace characters.\n// For any amount of whitespace characters (\\s) replace it with a single space.",
+      "range": {
+        "startLine": 26,
+        "startChar": 27,
+        "endLine": 26,
+        "endChar": 30
+      },
+      "revId": "ac67ed24a897c77b6193674825302ba966e3456b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
