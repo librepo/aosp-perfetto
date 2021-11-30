@@ -14,7 +14,7 @@
 
 import {searchSegment} from '../../base/binary_search';
 import {assertTrue} from '../../base/logging';
-import {hueForCpu} from '../../common/colorizer';
+import {HashEverythingColorizer, palette30} from '../../common/colorizer2';
 import {checkerboardExcept} from '../../frontend/checkerboard';
 import {globals} from '../../frontend/globals';
 import {NewTrackArgs, Track} from '../../frontend/track';
@@ -68,6 +68,8 @@ class CpuFreqTrack extends Track<Config, Data> {
     const endPx = timeScale.timeToPx(visibleWindowTime.end);
     const zeroY = MARGIN_TOP + RECT_HEIGHT;
 
+    const colorizer = new HashEverythingColorizer(palette30);
+
     // Quantize the Y axis to quarters of powers of tens (7.5K, 10K, 12.5K).
     let yMax = data.maximumValue;
     const kUnits = ['', 'K', 'M', 'G', 'T', 'E'];
@@ -80,13 +82,14 @@ class CpuFreqTrack extends Track<Config, Data> {
     const yLabel = `${num} ${kUnits[unitGroup + 1]}Hz`;
 
     // Draw the CPU frequency graph.
-    const hue = hueForCpu(this.config.cpu);
-    let saturation = 45;
+    colorizer.clear();
+    colorizer.setCpu(this.config.cpu);
+    let color = colorizer.getColor();
     if (globals.state.hoveredUtid !== -1) {
-      saturation = 0;
+      color = color.grayscale;
     }
-    ctx.fillStyle = `hsl(${hue}, ${saturation}%, 70%)`;
-    ctx.strokeStyle = `hsl(${hue}, ${saturation}%, 55%)`;
+    ctx.fillStyle = color.muted.hex;
+    ctx.strokeStyle = color.hex;
 
     const calculateX = (timestamp: number) => {
       return Math.floor(timeScale.timeToPx(timestamp));
@@ -162,8 +165,8 @@ class CpuFreqTrack extends Track<Config, Data> {
     if (this.hoveredValue !== undefined && this.hoveredTs !== undefined) {
       let text = `${this.hoveredValue.toLocaleString()}kHz`;
 
-      ctx.fillStyle = `hsl(${hue}, 45%, 75%)`;
-      ctx.strokeStyle = `hsl(${hue}, 45%, 45%)`;
+      ctx.fillStyle = color.muted.hex;
+      ctx.strokeStyle = color.hex;
 
       const xStart = Math.floor(timeScale.timeToPx(this.hoveredTs));
       const xEnd = this.hoveredTsEnd === undefined ?
