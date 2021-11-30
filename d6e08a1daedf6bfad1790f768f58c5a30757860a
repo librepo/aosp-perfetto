@@ -34,6 +34,24 @@
       "parentUuid": "2aaf87b9_2b79d15a",
       "revId": "d6e08a1daedf6bfad1790f768f58c5a30757860a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1df45b92_3cdb6874",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-30T12:09:17Z",
+      "side": 1,
+      "message": "\u003e This is not search input - this is query editor.\n\u003e We change value programmatically for Tab to insert spaces and indent/dedent multiline selection\n\nAhh I see. LGTM\n\n\n\u003e (Probably better solution would be to swap to proper code editor, e.g. CodeMirror, but this CL should be a decent stopgap measure)\n\nAdding a new (heavy) dependency for \"edit a sql query\" (which is really a niche feature) is really overkill IMHO. Every dependency comes with extra size, security risks, slowdowns, surprises (will it work with serviceworker? Will it depend on extra CDN features? Will it start injecting random hooks into some other elements?)\n \nWe are not a SQL engine frontend ;)",
+      "parentUuid": "f0765bb5_8fff21d1",
+      "revId": "d6e08a1daedf6bfad1790f768f58c5a30757860a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
