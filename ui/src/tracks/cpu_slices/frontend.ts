@@ -17,6 +17,7 @@ import {assertTrue} from '../../base/logging';
 import {Actions} from '../../common/actions';
 import {cropText, drawDoubleHeadedArrow} from '../../common/canvas_utils';
 import {colorForThread} from '../../common/colorizer';
+import {HashEverythingColorizer, palette30} from '../../common/colorizer2';
 import {timeToString} from '../../common/time';
 import {checkerboardExcept} from '../../frontend/checkerboard';
 import {globals} from '../../frontend/globals';
@@ -85,6 +86,7 @@ class CpuSliceTrack extends Track<Config, Data> {
 
     const [, rawEndIdx] = searchSegment(data.starts, visibleWindowTime.end);
     const endIdx = rawEndIdx === -1 ? data.starts.length : rawEndIdx;
+    const colorizer = new HashEverythingColorizer(palette30);
 
     for (let i = startIdx; i < endIdx; i++) {
       const tStart = data.starts[i];
@@ -101,20 +103,25 @@ class CpuSliceTrack extends Track<Config, Data> {
       const isHovering = globals.state.hoveredUtid !== -1;
       const isThreadHovered = globals.state.hoveredUtid === utid;
       const isProcessHovered = globals.state.hoveredPid === pid;
-      const color = colorForThread(threadInfo);
+
+      colorizer.clear();
+      if (threadInfo && threadInfo.pid) {
+        colorizer.setPid(threadInfo.pid);
+      } else if (threadInfo && threadInfo.tid) {
+        colorizer.setTid(threadInfo.tid);
+      }
+      let color = colorizer.getColor();
+
       if (isHovering && !isThreadHovered) {
-        if (!isProcessHovered) {
-          color.l = 90;
-          color.s = 0;
+        if (isProcessHovered) {
+          color = color.lighter.lighter;
         } else {
-          color.l = Math.min(color.l + 30, 80);
-          color.s -= 20;
+          color = color.grayscale;
         }
       } else {
-        color.l = Math.min(color.l + 10, 60);
-        color.s -= 20;
+        color = color.lighter;
       }
-      ctx.fillStyle = `hsl(${color.h}, ${color.s}%, ${color.l}%)`;
+      ctx.fillStyle = color.hex;
       ctx.fillRect(rectStart, MARGIN_TOP, rectWidth, RECT_HEIGHT);
 
       // Don't render text when we have less than 5px to play with.
