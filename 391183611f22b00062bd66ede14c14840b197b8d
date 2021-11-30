@@ -16,6 +16,23 @@
       "message": "ptal, thanks!",
       "revId": "391183611f22b00062bd66ede14c14840b197b8d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7ecf1e0_afeb1a21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-30T12:15:59Z",
+      "side": 1,
+      "message": "Uh nice.\nOut of curiosity, don\u0027t we need an arm version of GN + ninja + toolchains?\nOr they happen to magically work via Rosetta?",
+      "revId": "391183611f22b00062bd66ede14c14840b197b8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
