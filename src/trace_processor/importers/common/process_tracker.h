@@ -92,6 +92,14 @@ class ProcessTracker {
   // Virtual for testing.
   virtual UniqueTid UpdateThread(uint32_t tid, uint32_t tgid);
 
+  void UpdateTrustedPid(uint32_t trusted_pid, uint64_t uuid);
+  uint32_t GetTrustedPid(uint64_t uuid);
+
+  base::Optional<uint32_t> ResolveNamespacedProcessTree(uint32_t pid,
+                                                        uint32_t tid,
+                                                        size_t ns_level);
+  uint32_t ResolveNamespacedTid(uint64_t track_uuid, uint32_t tid);
+
   // Called when a task_newtask without the CLONE_THREAD flag is observed.
   // This force the tracker to start both a new UTID and a new UPID.
   UniquePid StartNewProcess(base::Optional<int64_t> timestamp,
@@ -162,6 +170,13 @@ class ProcessTracker {
   // Called when the trace was fully loaded.
   void NotifyEndOfFile();
 
+  void UpdateNamespacedProcess(uint32_t ppid,
+                               uint32_t pid,
+                               std::vector<uint32_t> nspid);
+  void UpdateNamespacedThread(uint32_t pid,
+                              uint32_t tid,
+                              std::vector<uint32_t> nstid);
+
  private:
   // Returns the utid of a thread having |tid| and |pid| as the parent process.
   // pid == base::nullopt matches all processes.
@@ -206,6 +221,22 @@ class ProcessTracker {
 
   // A mapping from utid to the priority of a thread name source.
   std::vector<ThreadNamePriority> thread_name_priorities_;
+
+  // A mapping from trusted pid to track id.
+  std::vector<std::pair<uint32_t, uint64_t>> track_trusted_pids_;
+
+  struct NamespacedThread {
+    uint32_t tid;
+    std::vector<uint32_t> nstid;
+  };
+  struct NamespacedProcess {
+    uint32_t ppid;
+    uint32_t pid;
+    std::vector<uint32_t> nspid;
+    std::vector<NamespacedThread> threads;
+    std::vector<uint32_t> child_processes;
+  };
+  std::unordered_map<uint32_t, NamespacedProcess> namespaced_processes_;
 };
 
 }  // namespace trace_processor

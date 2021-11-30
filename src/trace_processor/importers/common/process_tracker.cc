@@ -220,6 +220,111 @@ UniqueTid ProcessTracker::UpdateThread(uint32_t tid, uint32_t pid) {
   return utid;
 }
 
+void ProcessTracker::UpdateTrustedPid(uint32_t trusted_pid, uint64_t uuid) {
+  track_trusted_pids_.emplace_back(trusted_pid, uuid);
+}
+
+uint32_t ProcessTracker::GetTrustedPid(uint64_t uuid) {
+  auto it = find_if(
+      track_trusted_pids_.cbegin(), track_trusted_pids_.cend(),
+      [&](const std::pair<uint32_t, uint64_t>& e) { return e.second == uuid; });
+  if (it != track_trusted_pids_.cend())
+    return it->first;
+  return 0;
+}
+
+base::Optional<uint32_t> ProcessTracker::ResolveNamespacedProcessTree(
+    uint32_t pid,
+    uint32_t tid_ns_local,
+    size_t ns_level) {
+  auto process_it = namespaced_processes_.find(pid);
+  if (process_it == namespaced_processes_.end())
+    return base::nullopt;  // Failed to resolve.
+  const auto& process = process_it->second;
+  PERFETTO_DCHECK(process.nspid.size() > ns_level);
+  auto pid_local = process.nspid[ns_level];
+  if (pid_local == tid_ns_local)
+    return pid;
+
+  // Find out all root tids with tgid == |trusted_pid|.
+  for (const auto& thread : process.threads) {
+    PERFETTO_DCHECK(thread.nstid.size() > ns_level);
+    auto tid_local = thread.nstid[ns_level];
+    if (tid_local == tid_ns_local)
+      return thread.tid;
+  }
+  // Try resolving in the child processes.
+  // TODO Handle nested PID namespace.
+  for (const auto& child : process.child_processes) {
+    auto child_it = namespaced_processes_.find(child);
+    if (child_it == namespaced_processes_.end())
+      continue;
+
+    auto root_level_tid =
+        ResolveNamespacedProcessTree(child, tid_ns_local, ns_level);
+    if (root_level_tid)
+      return *root_level_tid;
+  }
+
+  return base::nullopt;
+}
+
+uint32_t ProcessTracker::ResolveNamespacedTid(uint64_t track_uuid,
+                                              uint32_t tid) {
+  auto trusted_pid = GetTrustedPid(track_uuid);
+  // trusted_pid is 0 if traced runs in a pid namespace. In this case, we can't
+  // resolve the child pid to root pid.
+  if (trusted_pid == 0)
+    return tid;
+
+  // The main thread running in the root pid namespace.
+  if (trusted_pid == tid)
+    return trusted_pid;
+
+  auto process_it = namespaced_processes_.find(trusted_pid);
+  if (process_it == namespaced_processes_.end())
+    return tid;  // Failed to resolve.
+  auto ns_level = process_it->second.nspid.size() - 1;
+
+  auto root_level_tid =
+      ResolveNamespacedProcessTree(trusted_pid, tid, ns_level);
+  if (root_level_tid)
+    return *root_level_tid;
+
+  // If not found, it can be that the process produces track events for another
+  // process. We can assume that both processes are in the same namespace, or
+  // thread with tid is in a nested namespace.
+  // This needs iterating over processes sharing with the same parent or
+  // grand-parent processes until it sees the init process in the namespace.
+  auto parent_it = namespaced_processes_.find(process_it->second.ppid);
+  while (parent_it != namespaced_processes_.end()) {
+    auto& parent = parent_it->second;
+
+    for (auto sibling_pid : parent.child_processes) {
+      if (sibling_pid == process_it->second.pid)
+        continue;
+      auto sibling_it = namespaced_processes_.find(sibling_pid);
+      if (sibling_it == namespaced_processes_.end())
+        continue;
+      auto sibling = sibling_it->second;
+      auto sibling_root_level_tid =
+          ResolveNamespacedProcessTree(sibling_pid, tid, ns_level);
+      if (sibling_root_level_tid)
+        return *sibling_root_level_tid;
+    }
+
+    // Parent is already the init process.
+    if (parent.nspid.back() == 1)
+      break;
+    // Go upward a level.
+    process_it = parent_it;
+    parent_it = namespaced_processes_.find(process_it->second.ppid);
+  }
+
+  // If resolution fails, return tid.
+  return tid;
+}
+
 UniquePid ProcessTracker::StartNewProcess(base::Optional<int64_t> timestamp,
                                           base::Optional<uint32_t> parent_tid,
                                           uint32_t pid,
@@ -472,6 +577,23 @@ ArgsTracker::BoundInserter ProcessTracker::AddArgsTo(UniquePid upid) {
 
 void ProcessTracker::NotifyEndOfFile() {
   args_tracker_.Flush();
+}
+
+void ProcessTracker::UpdateNamespacedProcess(uint32_t ppid,
+                                             uint32_t pid,
+                                             std::vector<uint32_t> nspid) {
+  PERFETTO_DCHECK(namespaced_processes_.find(pid) ==
+                  namespaced_processes_.end());
+  namespaced_processes_[pid] = {ppid, pid, std::move(nspid), {}, {}};
+}
+
+void ProcessTracker::UpdateNamespacedThread(uint32_t pid,
+                                            uint32_t tid,
+                                            std::vector<uint32_t> nstid) {
+  PERFETTO_DCHECK(namespaced_processes_.find(pid) !=
+                  namespaced_processes_.end());
+  auto& process = namespaced_processes_[pid];
+  process.threads.push_back({tid, std::move(nstid)});
 }
 
 }  // namespace trace_processor

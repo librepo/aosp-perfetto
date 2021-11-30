@@ -8334,7 +8334,7 @@ message ProcessStats {
 message ProcessTree {
   // Representation of a thread.
   message Thread {
-    // The thread id (as per gettid())
+    // The thread ID (as per gettid()) in the root PID namespace.
     optional int32 tid = 1;
 
     // Thread group id (i.e. the PID of the process, == TID of the main thread)
@@ -8342,11 +8342,17 @@ message ProcessTree {
 
     // The name of the thread.
     optional string name = 2;
+
+    // The thread ID (as per gettid() called from the thread). If the thread
+    // runs in a PID namespace, this is list of thread IDs in each level of PID
+    // namespace as in the NSpid entry of /proc/<pid>/task/tid/status.
+    repeated int32 nstid = 4 [packed = true];
   }
 
   // Representation of a process.
   message Process {
-    // The UNIX process ID, aka thread group ID (as per getpid()).
+    // The UNIX process ID, aka thread group ID (as per getpid()) in the root
+    // PID namespace.
     optional int32 pid = 1;
 
     // The parent process ID, as per getppid().
@@ -8363,6 +8369,12 @@ message ProcessTree {
 
     // The uid for the process, as per /proc/pid/status.
     optional int32 uid = 5;
+
+    // The UNIX process ID, aka thread group ID (as per getpid() called from the
+    // process). If the process runs in a PID namespace, this is list of process
+    // IDs in each level of PID namespace as in the NSpid entry of
+    // /proc/<pid>/status.
+    repeated int32 nspid = 6 [packed = true];
   }
 
   // List of processes and threads in the client. These lists are incremental
@@ -9056,7 +9068,7 @@ message UiState {
 // See the [Buffers and Dataflow](/docs/concepts/buffers.md) doc for details.
 //
 // Next reserved id: 14 (up to 15).
-// Next id: 79.
+// Next id: 80.
 message TracePacket {
   // The timestamp of the TracePacket.
   // By default this timestamps refers to the trace clock (CLOCK_BOOTTIME on
@@ -9177,6 +9189,8 @@ message TracePacket {
   oneof optional_trusted_packet_sequence_id {
     uint32 trusted_packet_sequence_id = 10;
   }
+
+  oneof optional_trusted_pid { int32 trusted_pid = 79; }
 
   // Incrementally emitted interned data, valid only on the packet's sequence
   // (packets with the same |trusted_packet_sequence_id|). The writer will
