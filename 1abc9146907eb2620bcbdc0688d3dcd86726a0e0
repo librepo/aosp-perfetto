@@ -16,6 +16,46 @@
       "message": "PTAL at the updated patch 2. Thank you.",
       "revId": "1abc9146907eb2620bcbdc0688d3dcd86726a0e0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dacce779_35ef3999",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-11-30T12:27:08Z",
+      "side": 1,
+      "message": "lgtm w/ one nit, apologies for the delay",
+      "revId": "1abc9146907eb2620bcbdc0688d3dcd86726a0e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c99483a_8c99ec62",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-11-30T12:27:08Z",
+      "side": 1,
+      "message": "nit: in TypeScript it can be nicer to write this as:\n\n  const groupId \u003d groupNameToIds.get(groupName);\n  if (groupId) {\n    trackGroupId \u003d groupId.id;\n  } else {\n    // ...\n  }\n  \nthat way you don\u0027t need the ! in `groupNameToIds.get(groupName)!` (TS isn\u0027t smart enough to work out that if map.has(foo) then map.get(foo) will return  something defined)",
+      "range": {
+        "startLine": 453,
+        "startChar": 0,
+        "endLine": 454,
+        "endChar": 59
+      },
+      "revId": "1abc9146907eb2620bcbdc0688d3dcd86726a0e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
