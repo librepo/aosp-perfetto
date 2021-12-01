@@ -695,6 +695,7 @@ base::Optional<int> PerfettoCmd::ParseCmdlineAndMaybeDaemonize(int argc,
   }
 
   if (save_to_incidentd_ && !ignore_guardrails_ &&
+      triggers_to_activate_.empty() &&
       (trace_config_->duration_ms() == 0 &&
        trace_config_->trigger_config().trigger_timeout_ms() == 0)) {
     PERFETTO_ELOG("Can't trace indefinitely when tracing to Incidentd.");
