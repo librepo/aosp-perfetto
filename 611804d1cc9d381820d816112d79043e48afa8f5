@@ -16,6 +16,23 @@
       "message": "I don\u0027t have access to dry runs and can\u0027t commit.",
       "revId": "611804d1cc9d381820d816112d79043e48afa8f5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2748e97_2b46ca1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-12-01T19:45:42Z",
+      "side": 1,
+      "message": "I no longer work on Perfetto.",
+      "revId": "611804d1cc9d381820d816112d79043e48afa8f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
