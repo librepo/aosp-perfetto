@@ -79,6 +79,7 @@ function onKeyUp(e: Event) {
   if (mode === COMMAND && key === 'Enter') {
     globals.dispatch(Actions.executeQuery(
         {engineId: '0', queryId: 'command', query: txt.value}));
+    globals.dispatch(Actions.setCurrentTab({tab: 'query_result'}));
   }
 }
 
