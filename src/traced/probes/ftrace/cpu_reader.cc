@@ -72,18 +72,18 @@ struct EventHeader {
   uint32_t time_delta : 27;
 };
 
-bool ReadIntoString(const uint8_t* start,
-                    const uint8_t* end,
+// Reads a string from `start` until the first '\0' byte or until fixed_len
+// characters have been read. If non-empty, appends it to `*out` as field
+// `field_id`.
+void ReadIntoString(const uint8_t* start,
+                    size_t fixed_len,
                     uint32_t field_id,
                     protozero::Message* out) {
-  for (const uint8_t* c = start; c < end; c++) {
-    if (*c != '\0')
-      continue;
-    out->AppendBytes(field_id, reinterpret_cast<const char*>(start),
-                     static_cast<uintptr_t>(c - start));
-    return true;
+  size_t len = strnlen(reinterpret_cast<const char*>(start), fixed_len);
+  if (len == 0) {
+    return;
   }
-  return false;
+  out->AppendBytes(field_id, reinterpret_cast<const char*>(start), len);
 }
 
 bool ReadDataLoc(const uint8_t* start,
@@ -109,7 +109,7 @@ bool ReadDataLoc(const uint8_t* start,
     PERFETTO_DFATAL("Buffer overflowed.");
     return false;
   }
-  ReadIntoString(string_start, string_end, field.proto_field_id, message);
+  ReadIntoString(string_start, len, field.proto_field_id, message);
   return true;
 }
 
@@ -752,12 +752,14 @@ bool CpuReader::ParseField(const Field& field,
       ReadIntoVarInt<int64_t>(field_start, field_id, message);
       return true;
     case kFixedCStringToString:
-      // TODO(hjd): Add AppendMaxLength string to protozero.
-      return ReadIntoString(field_start, field_start + field.ftrace_size,
-                            field_id, message);
+      // TODO(hjd): Kernel-dive to check this how size:0 char fields work.
+      ReadIntoString(field_start, field.ftrace_size, field_id, message);
+      return true;
     case kCStringToString:
       // TODO(hjd): Kernel-dive to check this how size:0 char fields work.
-      return ReadIntoString(field_start, end, field_id, message);
+      ReadIntoString(field_start, static_cast<size_t>(end - field_start),
+                     field_id, message);
+      return true;
     case kStringPtrToString: {
       uint64_t n = 0;
       // The ftrace field may be 8 or 4 bytes and we need to copy it into the
