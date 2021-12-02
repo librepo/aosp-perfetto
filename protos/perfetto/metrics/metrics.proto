@@ -21,6 +21,7 @@ package perfetto.protos;
 import "protos/perfetto/metrics/android/batt_metric.proto";
 import "protos/perfetto/metrics/android/cpu_metric.proto";
 import "protos/perfetto/metrics/android/camera_metric.proto";
+import "protos/perfetto/metrics/android/camera_unagg_metric.proto";
 import "protos/perfetto/metrics/android/display_metrics.proto";
 import "protos/perfetto/metrics/android/dma_heap_metric.proto";
 import "protos/perfetto/metrics/android/dvfs_metric.proto";
@@ -94,7 +95,7 @@ message TraceAnalysisStats {
 
 // Root message for all Perfetto-based metrics.
 //
-// Next id: 40
+// Next id: 41
 message TraceMetrics {
   reserved 4, 10, 13, 14, 16, 19;
 
@@ -195,6 +196,11 @@ message TraceMetrics {
 
   // Metrics for dynamic voltage and frequency scaling.
   optional AndroidDvfsMetric android_dvfs = 39;
+
+  // Metrics for the Camera team.
+  // Note: this generates a lot of data so should not be requested unless it
+  // is clear that this data is necessary.
+  optional AndroidCameraUnaggregatedMetric android_camera_unagg = 40;
 
   // Demo extensions.
   extensions 450 to 499;
