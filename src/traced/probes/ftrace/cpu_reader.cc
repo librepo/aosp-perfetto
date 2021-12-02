@@ -72,10 +72,15 @@ struct EventHeader {
   uint32_t time_delta : 27;
 };
 
-bool ReadIntoString(const uint8_t* start,
-                    const uint8_t* end,
-                    uint32_t field_id,
-                    protozero::Message* out) {
+// Reads a zero-terminated string from `start` (inclusive) to `end` (excluded)
+// and appends it to the message `*out` as field `field_id`.
+//
+// Expects the string between `start` and `end` to be zero-terminated: if the
+// '\0' byte is not found, returns false without adding anything to `*out`.
+bool ReadCstringIntoString(const uint8_t* start,
+                           const uint8_t* end,
+                           uint32_t field_id,
+                           protozero::Message* out) {
   for (const uint8_t* c = start; c < end; c++) {
     if (*c != '\0')
       continue;
@@ -84,6 +89,19 @@ bool ReadIntoString(const uint8_t* start,
     return true;
   }
   return false;
+}
+
+// Reads a (optionally zero terminated) string from `start` (inclusive) to `end`
+// (excluded) and appends that to the message `*out` as field `field_id`.
+void ReadFixedCstringIntoString(const uint8_t* start,
+                                size_t fixed_len,
+                                uint32_t field_id,
+                                protozero::Message* out) {
+  size_t len = strnlen(reinterpret_cast<const char*>(start), fixed_len);
+  if (len == 0) {
+    return;
+  }
+  out->AppendBytes(field_id, reinterpret_cast<const char*>(start), len);
 }
 
 bool ReadDataLoc(const uint8_t* start,
@@ -109,7 +127,8 @@ bool ReadDataLoc(const uint8_t* start,
     PERFETTO_DFATAL("Buffer overflowed.");
     return false;
   }
-  ReadIntoString(string_start, string_end, field.proto_field_id, message);
+  ReadCstringIntoString(string_start, string_end, field.proto_field_id,
+                        message);
   return true;
 }
 
@@ -752,12 +771,15 @@ bool CpuReader::ParseField(const Field& field,
       ReadIntoVarInt<int64_t>(field_start, field_id, message);
       return true;
     case kFixedCStringToString:
+      // Fixed size strings might not always be zero-terminated in case of
+      // kernel bugs (b/205763418).
       // TODO(hjd): Add AppendMaxLength string to protozero.
-      return ReadIntoString(field_start, field_start + field.ftrace_size,
-                            field_id, message);
+      ReadFixedCstringIntoString(field_start, field.ftrace_size, field_id,
+                                 message);
+      return true;
     case kCStringToString:
       // TODO(hjd): Kernel-dive to check this how size:0 char fields work.
-      return ReadIntoString(field_start, end, field_id, message);
+      return ReadCstringIntoString(field_start, end, field_id, message);
     case kStringPtrToString: {
       uint64_t n = 0;
       // The ftrace field may be 8 or 4 bytes and we need to copy it into the
