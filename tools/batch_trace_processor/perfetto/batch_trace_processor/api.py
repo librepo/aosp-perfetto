@@ -122,3 +122,6 @@ class BatchTraceProcessor:
   def __exit__(self, _, __, ___):
     self.close()
     return False
+
+  def __del__(self):
+    self.close()
