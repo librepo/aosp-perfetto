@@ -16,6 +16,24 @@
       "message": "Discussed offline, IMHO I\u0027d just keep one function (ReadIntoString) and change slightly its behavior to be: \"if the string is null terminated, stop at \\0 (excluded), otherwise copy until |end|\"\n\nUnless I am missing something.\nhjd@?",
       "revId": "704c16d1a0f70d4c62f309a35f6fa16c8189d42b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dbd1400_87a29ce4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-12-02T19:10:34Z",
+      "side": 1,
+      "message": "Today ReadIntoString is used in three cases:\n\n1. for char [XX] with a fixed size.\n2. for simple char [] without a fixed size. I think there can only be one of these per event, because its size extends until the end of the event. On my kernel it\u0027s only used by `ftrace:print` and `ftrace:raw_data`\n3. for __data_loc char []. There can be many null-terminated strings for each event. Each field has an offset and size. At the end of the known fields, there will be the strings (pointed by the offset and size above).\n\nI previously only changed 1. I have now also changed 2 and 3.",
+      "parentUuid": "c9e37f78_614b65d0",
+      "revId": "704c16d1a0f70d4c62f309a35f6fa16c8189d42b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
