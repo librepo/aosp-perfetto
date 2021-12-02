@@ -33,6 +33,24 @@
       "message": "Uh nice.\nOut of curiosity, don\u0027t we need an arm version of GN + ninja + toolchains?\nOr they happen to magically work via Rosetta?",
       "revId": "391183611f22b00062bd66ede14c14840b197b8d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd9b41ee_4aca1bee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-12-02T14:01:07Z",
+      "side": 1,
+      "message": "This seemed sufficient (surprisingly) I imagine the native ARM binaries would be more efficient. I\u0027ll add the ones the Chrome toolchain bots make to install_build_deps in a follow up CL",
+      "parentUuid": "c7ecf1e0_afeb1a21",
+      "revId": "391183611f22b00062bd66ede14c14840b197b8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
