@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9e37f78_614b65d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-12-02T16:27:10Z",
+      "side": 1,
+      "message": "Discussed offline, IMHO I\u0027d just keep one function (ReadIntoString) and change slightly its behavior to be: \"if the string is null terminated, stop at \\0 (excluded), otherwise copy until |end|\"\n\nUnless I am missing something.\nhjd@?",
+      "revId": "704c16d1a0f70d4c62f309a35f6fa16c8189d42b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
