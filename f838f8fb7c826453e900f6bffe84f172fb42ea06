@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5acaf39_0d0c3505",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-12-02T14:39:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9aed60bb_d85d72ab",
+      "range": {
+        "startLine": 143,
+        "startChar": 3,
+        "endLine": 143,
+        "endChar": 55
+      },
+      "revId": "f838f8fb7c826453e900f6bffe84f172fb42ea06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c85c40e2_be510788",
@@ -81,6 +105,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bc1cc20_551d3a22",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-12-02T14:39:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c85c40e2_be510788",
+      "range": {
+        "startLine": 156,
+        "startChar": 5,
+        "endLine": 156,
+        "endChar": 16
+      },
+      "revId": "f838f8fb7c826453e900f6bffe84f172fb42ea06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b952d001_5e98d9b0",
@@ -94,6 +142,30 @@
       "writtenOn": "2021-11-24T22:07:18Z",
       "side": 1,
       "message": "can this be:\n\nconst intSlice \u003d slice as AddInternal\u003cT[\u0027slice\u0027]\u003e;\nintSlice.x \u003d -1,\nintSlice.w \u003d -1\nreturn intSlice;\n?",
+      "range": {
+        "startLine": 563,
+        "startChar": 4,
+        "endLine": 566,
+        "endChar": 36
+      },
+      "revId": "f838f8fb7c826453e900f6bffe84f172fb42ea06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "282fc203_c8f627bd",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-12-02T14:39:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b952d001_5e98d9b0",
       "range": {
         "startLine": 563,
         "startChar": 4,
