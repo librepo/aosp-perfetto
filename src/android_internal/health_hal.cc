@@ -16,39 +16,51 @@
 
 #include "src/android_internal/health_hal.h"
 
+#include <variant>
+
+#include <android/binder_manager.h>
+#include <aidl/android/hardware/health/IHealth.h>
 #include <android/hardware/health/2.0/IHealth.h>
 #include <healthhalutils/HealthHalUtils.h>
 
 namespace perfetto {
 namespace android_internal {
 
+using HidlHealth = ::android::hardware::health::V2_0::IHealth;
+using ::aidl::android::hardware::health::IHealth;
 using ::android::hardware::Return;
-using ::android::hardware::health::V2_0::IHealth;
 using ::android::hardware::health::V2_0::Result;
+using ::std::string_literals::operator""s;
 
 namespace {
 
-android::sp<IHealth> g_svc;
+using HealthService = std::variant<
+    std::monostate, android::sp<HidlHealth>, std::shared_ptr<IHealth>>;
+HealthService g_svc{std::monostate};
 
 void ResetService() {
-  g_svc = ::android::hardware::health::V2_0::get_health_service();
+  auto aidl_name = IHealth::descriptor + "/default"s;
+  if (AServiceManager_isDeclared(aidl_name.c_str())) {
+    ndk::SpAIBinder binder(AServiceManager_waitForService(aidl_name.c_str()));
+    auto aidl_service = IHealth::fromBinder(binder);
+    if (aidl_service != nullptr) {
+      g_svc = aidl_service;
+      return;
+    }
+  }
+  auto hidl_service = ::android::hardware::health::V2_0::get_health_service();
+  if (hidl_service != nullptr) {
+    g_svc = hidl_service;
+  }
 }
 
-}  // namespace
-
-bool GetBatteryCounter(BatteryCounter counter, int64_t* value) {
-  *value = 0;
-  if (!g_svc)
-    ResetService();
-
-  if (!g_svc)
-    return false;
-
-  // The Android VNDK documentation states that for blocking services, the
+bool GetBatteryCounterHidl(BatteryCounter counter, int64_t* value) {
+  // The Android HIDL documentation states that for blocking services, the
   // caller blocks until the reply is received and the callback is called inline
   // in the same thread.
   // See https://source.android.com/devices/architecture/hidl/threading .
 
+  android::sp<HidlHealth> svc = std::get<android::sp<HidlHealth>>(g_svc);
   Return<void> ret;
   Result res = Result::UNKNOWN_ERROR;
   switch (counter) {
@@ -56,7 +68,7 @@ bool GetBatteryCounter(BatteryCounter counter, int64_t* value) {
       break;
 
     case BatteryCounter::kCharge:
-      ret = g_svc->getChargeCounter(
+      ret = svc->getChargeCounter(
           [&res, value](Result hal_res, int32_t hal_value) {
             res = hal_res;
             *value = hal_value;
@@ -64,7 +76,7 @@ bool GetBatteryCounter(BatteryCounter counter, int64_t* value) {
       break;
 
     case BatteryCounter::kCapacityPercent:
-      ret = g_svc->getCapacity([&res, value](Result hal_res, int32_t hal_value) {
+      ret = svc->getCapacity([&res, value](Result hal_res, int32_t hal_value) {
         res = hal_res;
         *value = hal_value;
       });
@@ -72,14 +84,14 @@ bool GetBatteryCounter(BatteryCounter counter, int64_t* value) {
 
     case BatteryCounter::kCurrent:
       ret =
-          g_svc->getCurrentNow([&res, value](Result hal_res, int32_t hal_value) {
+          svc->getCurrentNow([&res, value](Result hal_res, int32_t hal_value) {
             res = hal_res;
             *value = hal_value;
           });
       break;
 
     case BatteryCounter::kCurrentAvg:
-      ret = g_svc->getCurrentAverage(
+      ret = svc->getCurrentAverage(
           [&res, value](Result hal_res, int32_t hal_value) {
             res = hal_res;
             *value = hal_value;
@@ -87,10 +99,67 @@ bool GetBatteryCounter(BatteryCounter counter, int64_t* value) {
       break;
   }  // switch(counter)
 
-  if (ret.isDeadObject())
-    g_svc.reset();
+  if (ret.isDeadObject()) {
+    svc.reset();
+    g_svc = std::monostate;
+  }
 
   return ret.isOk() && res == Result::SUCCESS;
+}
+
+bool GetBatteryCounterAidl(BatteryCounter counter, int64_t* value) {
+  android::sp<HidlHealth> svc = std::get<std::shared_ptr<IHealth>>(g_svc);
+  ndk::ScopedAStatus status;
+  int32_t value32;
+
+  switch (counter) {
+    case BatteryCounter::kUnspecified:
+      return false;
+
+    case BatteryCounter::kCharge:
+      status = svc->getChargeCounterUah(&value32);
+      break;
+
+    case BatteryCounter::kCapacityPercent:
+      status = svc->getCapacity(&value32);
+      break;
+
+    case BatteryCounter::kCurrent:
+      status = svc->getCurrentNowMicroamps(&value32);
+      break;
+
+    case BatteryCounter::kCurrentAvg:
+      status = svc->getCurrentAverageMicroamps(&value32);
+      break;
+  }  // switch(counter)
+
+  if (status.isOk()) {
+    *value = value32;
+    return true;
+  }
+
+  if (status.getStatus() == STATUS_DEAD_OBJECT) {
+    svc.clear();
+    g_svc = std::monostate;
+  }
+
+  return false;
+}
+
+}  // namespace
+
+bool GetBatteryCounter(BatteryCounter counter, int64_t* value) {
+  *value = 0;
+  if (std::holds_alternative<std::monostate>(g_svc))
+    ResetService();
+
+  if (std::holds_alternative<std::monostate>(g_svc))
+    return false;
+
+  if (std::holds_alternative<std::shared_ptr<IHealth>>(g_svc)) {
+    return GetBatteryCounterAidl(counter, value);
+  }
+  return GetBatteryCounterHidl(counter, value);
 }
 
 }  // namespace android_internal
