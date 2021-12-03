@@ -22,6 +22,29 @@
       },
       "revId": "3df1b0c2747bedd915016eeefc2e310abbef856f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a610efe3_c9690722",
+        "filename": "CHANGELOG",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-12-03T18:06:31Z",
+      "side": 1,
+      "message": "We should change this to LIKE being banned and switched to GLOB.",
+      "range": {
+        "startLine": 32,
+        "startChar": 68,
+        "endLine": 35,
+        "endChar": 0
+      },
+      "revId": "3df1b0c2747bedd915016eeefc2e310abbef856f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
