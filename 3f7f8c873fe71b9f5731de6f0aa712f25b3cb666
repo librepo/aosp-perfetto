@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "018aea66_7547fdfe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-12-03T12:06:21Z",
+      "side": 1,
+      "message": "Thanks a lot. LGTM with some minor comments. TIL strnlen",
+      "revId": "3f7f8c873fe71b9f5731de6f0aa712f25b3cb666",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8353b7cc_61df5050",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-12-03T12:06:21Z",
+      "side": 1,
+      "message": "TIL strnlen()",
+      "range": {
+        "startLine": 82,
+        "startChar": 15,
+        "endLine": 82,
+        "endChar": 22
+      },
+      "revId": "3f7f8c873fe71b9f5731de6f0aa712f25b3cb666",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdfcf0e1_20a6de68",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-12-03T12:06:21Z",
+      "side": 1,
+      "message": "do we need this? For debugging purposes the existence of a zero-lengh proto field might help debug kernel subtleties (vs omitting it)",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 3
+      },
+      "revId": "3f7f8c873fe71b9f5731de6f0aa712f25b3cb666",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "813576a4_eba1ffd5",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-12-03T12:06:21Z",
+      "side": 1,
+      "message": "at this point make this \"string_start + len \u003e end\" and remove the string_end above?",
+      "range": {
+        "startLine": 108,
+        "startChar": 31,
+        "endLine": 108,
+        "endChar": 41
+      },
+      "revId": "3f7f8c873fe71b9f5731de6f0aa712f25b3cb666",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2cfddef_e4cb7ddd",
+        "filename": "src/traced/probes/ftrace/proto_translation_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-12-03T12:06:21Z",
+      "side": 1,
+      "message": "Can you link the b/ for posterity?",
+      "revId": "3f7f8c873fe71b9f5731de6f0aa712f25b3cb666",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
