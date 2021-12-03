@@ -16,21 +16,38 @@
 
 #include "src/android_internal/health_hal.h"
 
+#include <android/binder_manager.h>
+#include <aidl/android/hardware/health/IHealth.h>
 #include <android/hardware/health/2.0/IHealth.h>
 #include <healthhalutils/HealthHalUtils.h>
+#include <health-shim/shim.h>
 
 namespace perfetto {
 namespace android_internal {
 
-using ::android::hardware::health::V2_0::IHealth;
-using ::android::hardware::health::V2_0::Result;
+using HidlHealth = ::android::hardware::health::V2_0::IHealth;
+using ::aidl::android::hardware::health::HealthShim;
+using ::aidl::android::hardware::health::IHealth;
+using ::android::hardware::health::V2_0::get_health_service;
+using ::std::string_literals::operator""s;
 
 namespace {
 
-android::sp<IHealth> g_svc;
+std::shared_ptr<IHealth> g_svc;
 
 void ResetService() {
-  g_svc = ::android::hardware::health::V2_0::get_health_service();
+  auto aidl_name = IHealth::descriptor + "/default"s;
+  if (AServiceManager_isDeclared(aidl_name.c_str())) {
+    ndk::SpAIBinder binder(AServiceManager_waitForService(aidl_name.c_str()));
+    g_svc = IHealth::fromBinder(binder);
+    if (g_svc != nullptr) {
+      return;
+    }
+  }
+  android::sp<HidlHealth> hidl_health = get_health_service();
+  if (hidl_health != nullptr) {
+    g_svc = ndk::SharedRefBase::make<HealthShim>(hidl_health);
+  }
 }
 
 }  // namespace
@@ -48,46 +65,39 @@ bool GetBatteryCounter(BatteryCounter counter, int64_t* value) {
   // in the same thread.
   // See https://source.android.com/devices/architecture/hidl/threading .
 
-  Result res;
+  ndk::ScopedAStatus status;
+  int32_t value32;
+
   switch (counter) {
     case BatteryCounter::kUnspecified:
-      res = Result::NOT_FOUND;
-      break;
+      return false;
 
     case BatteryCounter::kCharge:
-      g_svc->getChargeCounter([&res, value](Result hal_res, int32_t hal_value) {
-        res = hal_res;
-        *value = hal_value;
-      });
+      status = g_svc->getChargeCounterUah(&value32);
       break;
 
     case BatteryCounter::kCapacityPercent:
-      g_svc->getCapacity([&res, value](Result hal_res, int64_t hal_value) {
-        res = hal_res;
-        *value = hal_value;
-      });
+      status = g_svc->getCapacity(&value32);
       break;
 
     case BatteryCounter::kCurrent:
-      g_svc->getCurrentNow([&res, value](Result hal_res, int32_t hal_value) {
-        res = hal_res;
-        *value = hal_value;
-      });
+      status = g_svc->getCurrentNowMicroamps(&value32);
       break;
 
     case BatteryCounter::kCurrentAvg:
-      g_svc->getCurrentAverage(
-          [&res, value](Result hal_res, int32_t hal_value) {
-            res = hal_res;
-            *value = hal_value;
-          });
+      status = g_svc->getCurrentAverageMicroamps(&value32);
       break;
   }  // switch(counter)
 
-  if (res == Result::CALLBACK_DIED)
-    g_svc.clear();
+  if (status.isOk()) {
+    *value = value32;
+    return true;
+  }
 
-  return res == Result::SUCCESS;
+  if (status.getStatus() == STATUS_DEAD_OBJECT) {
+    g_svc.reset();
+  }
+  return false;
 }
 
 }  // namespace android_internal
