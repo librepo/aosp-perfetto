@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27d4ffa0_7f734cfb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-12-03T18:09:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5665845_6011a26f",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 35
+      },
+      "revId": "3df1b0c2747bedd915016eeefc2e310abbef856f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a610efe3_c9690722",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-12-03T18:06:31Z",
       "side": 1,
       "message": "We should change this to LIKE being banned and switched to GLOB.",
+      "range": {
+        "startLine": 32,
+        "startChar": 68,
+        "endLine": 35,
+        "endChar": 0
+      },
+      "revId": "3df1b0c2747bedd915016eeefc2e310abbef856f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c97e1199_297a306c",
+        "filename": "CHANGELOG",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-12-03T18:09:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a610efe3_c9690722",
       "range": {
         "startLine": 32,
         "startChar": 68,
