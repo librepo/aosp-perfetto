@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3fff5c8_52f9f793",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-12-03T15:01:58Z",
+      "side": 1,
+      "message": "Can you please run `git cl format` to make sure the formatting of this patch is correct?\n\n(you may need to install depot_tools as described here - https://perfetto.dev/docs/contributing/getting-started#code-reviews)",
+      "revId": "0264d684a4c75dd8f7180c30b6e26e39e3ac14da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4e2a6d4_af58951c",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-12-03T15:01:58Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be necessary",
+      "range": {
+        "startLine": 309,
+        "startChar": 5,
+        "endLine": 310,
+        "endChar": 31
+      },
+      "revId": "0264d684a4c75dd8f7180c30b6e26e39e3ac14da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bf4971c_5a2fbac3",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1594,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-12-03T15:01:58Z",
+      "side": 1,
+      "message": "static_cast\u003cint\u003e",
+      "range": {
+        "startLine": 1594,
+        "startChar": 6,
+        "endLine": 1594,
+        "endChar": 9
+      },
+      "revId": "0264d684a4c75dd8f7180c30b6e26e39e3ac14da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a574d1f_0cf5909a",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1596,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-12-03T15:01:58Z",
+      "side": 1,
+      "message": "nit: can we have a space before and after this line for clarity?",
+      "range": {
+        "startLine": 1595,
+        "startChar": 78,
+        "endLine": 1596,
+        "endChar": 40
+      },
+      "revId": "0264d684a4c75dd8f7180c30b6e26e39e3ac14da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a85e4355_9ae9db97",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1605,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-12-03T15:01:58Z",
+      "side": 1,
+      "message": "nit: here and below: base::StringView is not necessary.",
+      "range": {
+        "startLine": 1605,
+        "startChar": 53,
+        "endLine": 1605,
+        "endChar": 76
+      },
+      "revId": "0264d684a4c75dd8f7180c30b6e26e39e3ac14da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4392e470_29a7824a",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1610,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-12-03T15:01:58Z",
+      "side": 1,
+      "message": "nit: this can just be:\n  context_-\u003eargs_tracker-\u003eAddArgsTo(*id).AddArg(cpu_key,\n      Variadic::UnsignedInteger(cpu))\n      .AddArg(len_key,\n      Variadic::UnsignedInteger(evt.len()));",
+      "range": {
+        "startLine": 1606,
+        "startChar": 78,
+        "endLine": 1610,
+        "endChar": 44
+      },
+      "revId": "0264d684a4c75dd8f7180c30b6e26e39e3ac14da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c76ed443_440a0498",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-12-03T15:01:58Z",
+      "side": 1,
+      "message": "nit: all fields should end in an underscore",
+      "range": {
+        "startLine": 224,
+        "startChar": 69,
+        "endLine": 225,
+        "endChar": 50
+      },
+      "revId": "0264d684a4c75dd8f7180c30b6e26e39e3ac14da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b1d230d_11e3e3ec",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-12-03T15:01:58Z",
+      "side": 1,
+      "message": "nit: can we use an unordered_map here instead of a map - unordered_map is usually faster.",
+      "range": {
+        "startLine": 225,
+        "startChar": 7,
+        "endLine": 225,
+        "endChar": 10
+      },
+      "revId": "0264d684a4c75dd8f7180c30b6e26e39e3ac14da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
