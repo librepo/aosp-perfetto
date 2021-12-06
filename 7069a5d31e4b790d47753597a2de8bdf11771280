@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "433a5e61_bb82bc38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-12-06T16:12:57Z",
+      "side": 1,
+      "message": "LGTM % nit thanks!",
+      "revId": "7069a5d31e4b790d47753597a2de8bdf11771280",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfd79881_e9556c17",
+        "filename": "src/trace_processor/storage/trace_storage.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-12-06T16:12:57Z",
+      "side": 1,
+      "message": "nit:\n    auto kv \u003d stats_[key].indexed_values.find(index);\n    if (kv !\u003d stats_[key].indexed_values.end()) {\n      return kv-\u003esecond;\n    }\n    return base::nullopt;",
+      "range": {
+        "startLine": 260,
+        "startChar": 66,
+        "endLine": 268,
+        "endChar": 17
+      },
+      "revId": "7069a5d31e4b790d47753597a2de8bdf11771280",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
