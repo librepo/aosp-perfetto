@@ -26,6 +26,10 @@ import {MetricResult} from '../common/metric_data';
 import {CurrentSearchResults, SearchSummary} from '../common/search_data';
 import {CallsiteInfo, State} from '../common/state';
 import {fromNs, toNs} from '../common/time';
+import {
+  SampleRecordConsumer
+} from '../controller/recordingv2/sample_record_consumer';
+import {TargetFactory} from '../controller/recordingv2/target_factory';
 
 import {Analytics, initAnalytics} from './analytics';
 import {FrontendLocalState} from './frontend_local_state';
@@ -196,6 +200,8 @@ class Globals {
   private _hasFtrace?: boolean = undefined;
   private _jobStatus?: Map<ConversionJobName, ConversionJobStatus> = undefined;
   private _router?: Router = undefined;
+  private _sampleRecordConsumer?: SampleRecordConsumer = undefined;
+  private _targetFactory?: TargetFactory = undefined;
 
   // TODO(hjd): Remove once we no longer need to update UUID on redraw.
   private _publishRedraw?: () => void = undefined;
@@ -226,6 +232,8 @@ class Globals {
     this._testing =
         self.location && self.location.search.indexOf('testing=1') >= 0;
     this._logging = initAnalytics();
+    this._sampleRecordConsumer = new SampleRecordConsumer();
+    this._targetFactory = new TargetFactory();
 
     // TODO(hjd): Unify trackDataStore, queryResults, overviewStore, threads.
     this._trackDataStore = new Map<string, {}>();
@@ -243,6 +251,14 @@ class Globals {
     this._flamegraphDetails = {};
     this._cpuProfileDetails = {};
     this.engines.clear();
+  }
+
+  get targetFactory(): TargetFactory {
+    return assertExists(this._targetFactory);
+  }
+
+  get sampleRecordConsumer(): SampleRecordConsumer {
+    return assertExists(this._sampleRecordConsumer);
   }
 
   get router(): Router {

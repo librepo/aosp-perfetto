@@ -16,6 +16,7 @@
 import {produce} from 'immer';
 import * as m from 'mithril';
 
+import {assertExists} from '../base/logging';
 import {Actions} from '../common/actions';
 import {featureFlags} from '../common/feature_flags';
 import {MeminfoCounters, VmstatCounters} from '../common/protos';
@@ -1284,12 +1285,18 @@ async function addAndroidDevice() {
   // After the user has selected a device with the chrome UI, it will be
   // available when listing all the available device from WebUSB. Therefore,
   // we update the list of available devices.
-  await updateAvailableAdbDevices(device.serialNumber);
+  await updateAvailableAdbDevices(device);
 }
 
-export async function updateAvailableAdbDevices(
-    preferredDeviceSerial?: string) {
+export async function updateAvailableAdbDevices(device?: USBDevice) {
+
   const devices = await new AdbOverWebUsb().getPairedDevices();
+
+  //HACK for testing - TODO(octaviant) remove
+  if(!device && devices.length > 0) {
+      device = devices[0];
+  }
+  //end of HACK
 
   let recordingTarget: AdbRecordingTarget|undefined = undefined;
 
@@ -1302,7 +1309,8 @@ export async function updateAvailableAdbDevices(
       // connection, from adb_record_controller
       availableAdbDevices.push(
           {name: d.productName, serial: d.serialNumber, os: 'Q'});
-      if (preferredDeviceSerial && preferredDeviceSerial === d.serialNumber) {
+      if (device && device.serialNumber &&
+          device.serialNumber === d.serialNumber) {
         recordingTarget = availableAdbDevices[availableAdbDevices.length - 1];
       }
     }
@@ -1310,6 +1318,17 @@ export async function updateAvailableAdbDevices(
 
   globals.dispatch(
       Actions.setAvailableAdbDevices({devices: availableAdbDevices}));
+  if (device) {
+    console.log('in updateAvailableAdbDevices, there is a device: ' + assertExists(recordingTarget as unknown as AdbRecordingTarget).serial);
+    // the recording target should always exist when a new device was added
+    if(RECORDING_BY_WEBSOCKET.get()) {
+        globals.targetFactory.registerAndroidWebsocketTarget(
+            assertExists(recordingTarget as unknown as AdbRecordingTarget), device);
+    } else {
+        globals.targetFactory.registerAndroidWebusbTarget(
+            assertExists(recordingTarget as unknown as AdbRecordingTarget), device);
+    }
+  }
   selectAndroidDeviceIfAvailable(availableAdbDevices, recordingTarget);
   globals.rafScheduler.scheduleFullRedraw();
   return availableAdbDevices;
@@ -1335,7 +1354,6 @@ function selectAndroidDeviceIfAvailable(
     if (!deviceConnected || connectedDeviceDisconnected) {
       recordingTarget = availableAdbDevices[0];
     }
-
     globals.dispatch(Actions.setRecordingTarget({target: recordingTarget}));
     return;
   }
@@ -1476,4 +1494,11 @@ export const RecordPage = createPage({
         globals.state.recordingInProgress ? m('.hider') : [],
         m('.record-container', RecordHeader(), recordMenu(routePage), pages));
   }
+});
+
+export const RECORDING_BY_WEBSOCKET = featureFlags.register({
+  id: 'recordWebsocket',
+  name: 'Record with websocket',
+  description: 'Record with webusb',
+  defaultValue: true
 });

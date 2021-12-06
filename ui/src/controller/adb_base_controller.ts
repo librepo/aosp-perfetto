@@ -49,6 +49,7 @@ export abstract class AdbBaseConsumerPort extends RpcConsumerPort {
   }
 
   async handleCommand(method: string, params: Uint8Array) {
+    console.log('in adb_base_controller.handleCommand');
     try {
       if (method === 'FreeBuffers') {
         // When we finish tracing, we disconnect the adb device interface.

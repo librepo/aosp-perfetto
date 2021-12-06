@@ -929,9 +929,11 @@ void FindPathFromRoot(TraceStorage* storage,
           path->nodes.back().depth = depth + 1;
           path->nodes.back().parent_id = path_id;
         }
-        PathFromRoot::Node* new_output_tree_node = &path->nodes[native_it->second];
+        PathFromRoot::Node* new_output_tree_node =
+            &path->nodes[native_it->second];
 
-        new_output_tree_node->size += storage->heap_graph_object_table().native_size()[row];
+        new_output_tree_node->size +=
+            storage->heap_graph_object_table().native_size()[row];
         new_output_tree_node->count++;
       }
     }

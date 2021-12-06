@@ -430,7 +430,7 @@ export class SelectionController extends Controller<'main'> {
       queryWaker = `select utid, cpu from sched where utid =
       (select utid from raw where name = '${event}' and ts = ${wakeupTs})
       and ts < ${wakeupTs} and ts + dur >= ${wakeupTs};`;
-      wakerResult =  await this.args.engine.query(queryWaker);
+      wakerResult = await this.args.engine.query(queryWaker);
     }
     if (wakerResult.numRows() === 0) {
       return undefined;
