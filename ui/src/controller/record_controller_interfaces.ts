@@ -31,6 +31,7 @@ export abstract class RpcConsumerPort {
   abstract handleCommand(methodName: string, requestData: Uint8Array): void;
 
   sendMessage(data: ConsumerPortResponse) {
+    console.log('XXX sending message from: ' + this.constructor.name);
     this.consumerPortListener.onConsumerPortResponse(data);
   }
 
