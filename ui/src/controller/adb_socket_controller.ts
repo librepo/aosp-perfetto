@@ -192,6 +192,7 @@ export class AdbSocketConsumerPort extends AdbBaseConsumerPort {
   }
 
   handleReceivedData(newData: Uint8Array) {
+    console.log('in adb_socket_controller.handleReceivedData');
     if (this.incompleteSizeHeader() && this.canCompleteSizeHeader(newData)) {
       const newDataBytesToRead =
           WIRE_PROTOCOL_HEADER_SIZE - this.incomingBufferLen;
