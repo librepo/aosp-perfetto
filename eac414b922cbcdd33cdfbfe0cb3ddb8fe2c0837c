@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24ca5cca_1cd1e19e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2021-12-07T02:09:30Z",
+      "side": 1,
+      "message": "primiano@, note this behavioral change. Transaction failures will no longer crash perfetto. Please check if this is okay. If not, I can also make it crash on transaction failures.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 55
+      },
+      "revId": "eac414b922cbcdd33cdfbfe0cb3ddb8fe2c0837c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4286c18_22247736",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2021-12-07T02:09:30Z",
+      "side": 1,
+      "message": "primiano@, please confirm that this is your intention to check CALLBACK_DIED.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 18
+      },
+      "revId": "eac414b922cbcdd33cdfbfe0cb3ddb8fe2c0837c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
