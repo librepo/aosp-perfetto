@@ -39,6 +39,30 @@
       },
       "revId": "c2fcb0af3ea2d5ab228b307b2cbf258f05a7db28",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5369662_f4453c16",
+        "filename": "src/trace_processor/metrics/sql/android/android_netperf.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1872738
+      },
+      "writtenOn": "2021-12-07T15:17:00Z",
+      "side": 1,
+      "message": "Thanks for the remind. I updated the SQL to fetch from counter table.",
+      "parentUuid": "d2daef2e_80dc77e2",
+      "range": {
+        "startLine": 16,
+        "startChar": 31,
+        "endLine": 28,
+        "endChar": 0
+      },
+      "revId": "c2fcb0af3ea2d5ab228b307b2cbf258f05a7db28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
