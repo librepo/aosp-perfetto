@@ -62,6 +62,23 @@
       "message": "waiting on CL:1884456",
       "revId": "eac414b922cbcdd33cdfbfe0cb3ddb8fe2c0837c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f81c4db_7fab395e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-12-07T10:02:26Z",
+      "side": 1,
+      "message": "Can I ask what\u0027s the deal with libhealthshim? Can we avoid adding yet another dependency? If this is talking either to HAL or AIDL, why can\u0027t we jave both code paths in the same way we don in https://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/android_internal/power_stats.cc\n\n?",
+      "revId": "eac414b922cbcdd33cdfbfe0cb3ddb8fe2c0837c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
