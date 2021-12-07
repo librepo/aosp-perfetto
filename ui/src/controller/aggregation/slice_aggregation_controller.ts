@@ -21,14 +21,6 @@ import {
 import {Area, Sorting} from '../../common/state';
 import {toNs} from '../../common/time';
 import {PIVOT_TABLE_FLAG} from '../../frontend/keyboard_event_handler';
-import {
-  ASYNC_SLICE_TRACK_KIND,
-  Config as AsyncSliceConfig
-} from '../../tracks/async_slices/common';
-import {
-  Config as SliceConfig,
-  SLICE_TRACK_KIND
-} from '../../tracks/chrome_slices/common';
 import {globals} from '../globals';
 
 import {AggregationController} from './aggregation_controller';
@@ -66,10 +58,12 @@ export class SliceAggregationController extends AggregationController {
       const track = globals.state.tracks[trackId];
       // Track will be undefined for track groups.
       if (track !== undefined) {
-        if (track.kind === SLICE_TRACK_KIND) {
+        // XXX(hjd): SLICE_TRACK_KIND
+        if (track.kind === 'hello') {
           selectedTrackIds.push((track.config as SliceConfig).trackId);
         }
-        if (track.kind === ASYNC_SLICE_TRACK_KIND) {
+        // XXX(hjd): ASYNC_SLICE_TRACK_KIND
+        if (track.kind === 'hello') {
           const config = track.config as AsyncSliceConfig;
           for (const id of config.trackIds) {
             selectedTrackIds.push(id);
