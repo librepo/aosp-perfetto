@@ -97,6 +97,24 @@
       "parentUuid": "6c70a5e9_a4668471",
       "revId": "eac414b922cbcdd33cdfbfe0cb3ddb8fe2c0837c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd4c8dbe_3a9b702c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-12-07T21:01:18Z",
+      "side": 1,
+      "message": "See my previous comment above on \"why do we need a dependency on libhealthshim?\"",
+      "parentUuid": "78ccd6aa_b2e59889",
+      "revId": "eac414b922cbcdd33cdfbfe0cb3ddb8fe2c0837c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
