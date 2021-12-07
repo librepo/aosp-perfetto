@@ -16,6 +16,23 @@
       "message": "ptal, thanks!",
       "revId": "d70fa809e1b181171fdba8247a65ba2d486a9f8f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cfb7147_f64a617d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-12-07T14:50:10Z",
+      "side": 1,
+      "message": "Yeah not ideal but also very pragmatic. In the end the async points right now are not those many.\nThanks! LGTM",
+      "revId": "d70fa809e1b181171fdba8247a65ba2d486a9f8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
