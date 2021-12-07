@@ -17,23 +17,11 @@ import {Draft} from 'immer';
 import {assertExists, assertTrue} from '../base/logging';
 import {randomColor} from '../common/colorizer';
 import {RecordConfig} from '../controller/record_config_types';
-import {TRACKS_V2_FLAG} from '../controller/track_decider';
-import {ACTUAL_FRAMES_SLICE_TRACK_KIND} from '../tracks/actual_frames/common';
-import {ASYNC_SLICE_TRACK_KIND} from '../tracks/async_slices/common';
 import {COUNTER_TRACK_KIND} from '../tracks/counter/common';
-import {DEBUG_SLICE_TRACK_KIND} from '../tracks/debug_slices/common';
-import {
-  EXPECTED_FRAMES_SLICE_TRACK_KIND
-} from '../tracks/expected_frames/common';
 import {HEAP_PROFILE_TRACK_KIND} from '../tracks/heap_profile/common';
 import {
   PERF_SAMPLES_PROFILE_TRACK_KIND
 } from '../tracks/perf_samples_profile/common';
-import {
-  PROCESS_SCHEDULING_TRACK_KIND
-} from '../tracks/process_scheduling/common';
-import {PROCESS_SUMMARY_TRACK} from '../tracks/process_summary/common';
-
 import {createEmptyState} from './empty_state';
 import {DEFAULT_VIEWING_OPTION, PERF_SAMPLES_KEY} from './flamegraph_util';
 import {
@@ -66,17 +54,17 @@ import {toNs} from './time';
 type StateDraft = Draft<State>;
 
 const highPriorityTrackOrder = [
-  PROCESS_SCHEDULING_TRACK_KIND,
-  PROCESS_SUMMARY_TRACK,
-  EXPECTED_FRAMES_SLICE_TRACK_KIND,
-  ACTUAL_FRAMES_SLICE_TRACK_KIND
+  // PROCESS_SCHEDULING_TRACK_KIND,
+  // PROCESS_SUMMARY_TRACK,
+  // EXPECTED_FRAMES_SLICE_TRACK_KIND,
+  // ACTUAL_FRAMES_SLICE_TRACK_KIND
 ];
 
 const lowPriorityTrackOrder = [
   PERF_SAMPLES_PROFILE_TRACK_KIND,
   HEAP_PROFILE_TRACK_KIND,
   COUNTER_TRACK_KIND,
-  ASYNC_SLICE_TRACK_KIND
+  // ASYNC_SLICE_TRACK_KIND
 ];
 
 export interface AddTrackArgs {
@@ -257,8 +245,7 @@ export const StateActions = {
         this.addTrack(state, {
           id: trackId,
           engineId: args.engineId,
-          kind: TRACKS_V2_FLAG.get() ? 'DebugSliceTrackV2' :
-                                       DEBUG_SLICE_TRACK_KIND,
+          kind: 'DebugSliceTrackV2',
           name: args.name,
           trackKindPriority: TrackKindPriority.ORDINARY,
           trackGroup: SCROLLING_TRACK_GROUP,

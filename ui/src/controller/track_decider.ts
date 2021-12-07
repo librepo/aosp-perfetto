@@ -29,33 +29,14 @@ import {
   STR_NULL,
 } from '../common/query_result';
 import {SCROLLING_TRACK_GROUP, TrackKindPriority} from '../common/state';
-import {ACTUAL_FRAMES_SLICE_TRACK_KIND} from '../tracks/actual_frames/common';
 import {ANDROID_LOGS_TRACK_KIND} from '../tracks/android_log/common';
-import {ASYNC_SLICE_TRACK_KIND} from '../tracks/async_slices/common';
-import {SLICE_TRACK_KIND} from '../tracks/chrome_slices/common';
 import {COUNTER_TRACK_KIND} from '../tracks/counter/common';
 import {CPU_FREQ_TRACK_KIND} from '../tracks/cpu_freq/common';
 import {CPU_PROFILE_TRACK_KIND} from '../tracks/cpu_profile/common';
-import {CPU_SLICE_TRACK_KIND} from '../tracks/cpu_slices/common';
-import {
-  EXPECTED_FRAMES_SLICE_TRACK_KIND
-} from '../tracks/expected_frames/common';
 import {HEAP_PROFILE_TRACK_KIND} from '../tracks/heap_profile/common';
 import {
   PERF_SAMPLES_PROFILE_TRACK_KIND
 } from '../tracks/perf_samples_profile/common';
-import {
-  PROCESS_SCHEDULING_TRACK_KIND
-} from '../tracks/process_scheduling/common';
-import {PROCESS_SUMMARY_TRACK} from '../tracks/process_summary/common';
-import {THREAD_STATE_TRACK_KIND} from '../tracks/thread_state/common';
-
-export const TRACKS_V2_FLAG = featureFlags.register({
-  id: 'tracksV2',
-  name: 'Tracks V2',
-  description: 'Show tracks built on top of the Track V2 API.',
-  defaultValue: true,
-});
 
 const MEM_DMA_COUNTER_NAME = 'mem.dma_heap';
 const MEM_DMA = 'mem.dma_buffer';
@@ -142,7 +123,7 @@ class TrackDecider {
   async addCpuSchedulingTracks(): Promise<void> {
     const cpus = await this.engine.getCpus();
     for (const cpu of cpus) {
-      const kind = TRACKS_V2_FLAG.get() ? 'SchedTrackV2' : CPU_SLICE_TRACK_KIND;
+      const kind = 'SchedTrackV2';
       this.tracksToAdd.push({
         engineId: this.engineId,
         kind,
@@ -239,8 +220,7 @@ class TrackDecider {
       const rawTrackIds = it.trackIds;
       const trackIds = rawTrackIds.split(',').map(v => Number(v));
       const maxDepth = it.maxDepth;
-      const kind =
-          TRACKS_V2_FLAG.get() ? 'AsyncSliceTrackV2' : ASYNC_SLICE_TRACK_KIND;
+      const kind = 'AsyncSliceTrackV2';
       const track = {
         engineId: this.engineId,
         kind,
@@ -449,6 +429,7 @@ class TrackDecider {
       const id = sliceIt.id;
       const name = sliceIt.name;
       const upid = sliceIt.upid;
+<<<<<<< HEAD
       const groupName = sliceIt.group_name;
 
       let trackId = undefined;
@@ -471,9 +452,7 @@ class TrackDecider {
           });
         }
       }
-      const kind =
-          TRACKS_V2_FLAG.get() ? 'GenericSliceTrackV2' : SLICE_TRACK_KIND;
-
+      const kind = 'GenericSliceTrackV2';
       this.tracksToAdd.push({
         id: trackId,
         engineId: this.engineId,
@@ -484,8 +463,7 @@ class TrackDecider {
         config: {
           maxDepth: 0,
           namespace: 'annotation',
-          trackId: !TRACKS_V2_FLAG.get() ? id : undefined,
-          sqlTrackId: TRACKS_V2_FLAG.get() ? id : undefined,
+          sqlTrackId: id,
         },
       });
     }
@@ -724,8 +702,7 @@ class TrackDecider {
     `);
       const maxDepth = depthResult.firstRow({depth: NUM}).depth;
 
-      const kind =
-          TRACKS_V2_FLAG.get() ? 'AsyncSliceTrackV2' : ASYNC_SLICE_TRACK_KIND;
+      const kind = 'AsyncSliceTrackV2';
       const name = TrackDecider.getTrackName(
           {name: trackName, upid, pid, processName, kind});
       this.tracksToAdd.push({
@@ -787,8 +764,7 @@ class TrackDecider {
       `);
       const maxDepth = depthResult.firstRow({depth: NUM}).depth;
 
-      const kind = TRACKS_V2_FLAG.get() ? 'ActualFramesSliceTrackTypesV2' :
-                                          ACTUAL_FRAMES_SLICE_TRACK_KIND;
+      const kind = 'ActualFramesSliceTrackTypesV2';
       const name = TrackDecider.getTrackName(
           {name: trackName, upid, pid, processName, kind});
       this.tracksToAdd.push({
@@ -851,8 +827,7 @@ class TrackDecider {
       `);
       const maxDepth = depthResult.firstRow({depth: NUM}).depth;
 
-      const kind = TRACKS_V2_FLAG.get() ? 'AsyncSliceTrackV2' :
-                                          EXPECTED_FRAMES_SLICE_TRACK_KIND;
+      const kind = 'AsyncSliceTrackV2';
       const name = TrackDecider.getTrackName(
           {name: trackName, upid, pid, processName, kind});
       this.tracksToAdd.push({
@@ -915,28 +890,16 @@ class TrackDecider {
 
       const uuid = this.getUuid(utid, upid);
 
-      const kind = SLICE_TRACK_KIND;
       const name = TrackDecider.getTrackName(
           {name: trackName, utid, tid, threadName, kind});
-      if (TRACKS_V2_FLAG.get()) {
-        this.tracksToAdd.push({
-          engineId: this.engineId,
-          kind: 'GenericSliceTrackV2',
-          name,
-          trackGroup: uuid,
-          trackKindPriority,
-          config: {sqlTrackId: trackId},
-        });
-      } else {
-        this.tracksToAdd.push({
-          engineId: this.engineId,
-          kind,
-          name,
-          trackGroup: uuid,
-          trackKindPriority,
-          config: {trackId, maxDepth, tid, isThreadSlice: onlyThreadSlice === 1}
-        });
-      }
+      this.tracksToAdd.push({
+        engineId: this.engineId,
+        kind: 'GenericSliceTrackV2',
+        name,
+        trackGroup: uuid,
+        trackKindPriority,
+        config: {sqlTrackId: trackId},
+      });
     }
   }
 
@@ -1170,6 +1133,7 @@ class TrackDecider {
         const summaryTrackId = uuidv4();
 
         const pidForColor = pid || tid || upid || utid || 0;
+        // TODO(hjd): PROCESS_SCHEDULING_TRACK_KIND : PROCESS_SUMMARY_TRACK;
         const kind =
             hasSched ? PROCESS_SCHEDULING_TRACK_KIND : PROCESS_SUMMARY_TRACK;
 
