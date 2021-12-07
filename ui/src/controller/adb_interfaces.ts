@@ -12,6 +12,15 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+export interface DeviceWrapper {
+  connect(): Promise<void>;
+  deviceDisconnected(): boolean;
+  socket(path: string): Promise<AdbStream>;
+  send(cmd: CmdType, arg0: number, arg1: number, data?: Uint8Array|string):
+      Promise<void>;
+  deleteStream(streamId: number): void;
+  disconnect(): Promise<void>;
+}
 
 export interface Adb {
   connect(device: USBDevice): Promise<void>;
