@@ -24,7 +24,7 @@ import {NewTrackArgs} from '../../frontend/track';
 import {TrackButton, TrackButtonAttrs} from '../../frontend/track_panel';
 import {trackRegistry} from '../../frontend/track_registry';
 
-// Nothign to extend really.
+// Nothing to extend really.
 interface DebugSliceTrackTypes extends NamedSliceTrackTypes {}
 
 export class DebugSliceTrack extends NamedSliceTrack<DebugSliceTrackTypes> {
