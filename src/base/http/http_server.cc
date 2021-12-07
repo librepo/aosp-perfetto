@@ -467,7 +467,9 @@ void HttpServerConnection::SendResponseHeaders(
   for (const char* hdr : headers) {
     if (strlen(hdr) == 0)
       continue;
-    has_connection_header |= strncasecmp(hdr, "connection:", 11) == 0;
+    StringView hdr_sv = (hdr);
+    has_connection_header |=
+        hdr_sv.substr(0, 11).CaseInsensitiveEq("connection:");
     append(hdr);
     append("\r\n");
   }
