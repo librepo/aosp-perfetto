@@ -139,7 +139,8 @@ export abstract class BaseSliceTrack<T extends BaseSliceTrackTypes =
 
   // TODO(hjd): Remove.
   drawSchedLatencyArrow(
-      _: CanvasRenderingContext2D, _selectedSlice?: T['slice']): void {}
+      _: CanvasRenderingContext2D,
+      _selectedSlice?: CastInternal<T['slice']>): void {}
 
   constructor(args: NewTrackArgs) {
     super(args);
