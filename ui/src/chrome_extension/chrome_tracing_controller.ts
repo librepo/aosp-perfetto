@@ -41,6 +41,7 @@ export class ChromeTracingController extends RpcConsumerPort {
   private api: ProtocolProxyApi.ProtocolApi;
   private devtoolsSocket: DevToolsSocket;
   private lastBufferUsageEvent: Protocol.Tracing.BufferUsageEvent|undefined;
+  private tracingSessionOngoing = false;
 
   constructor(port: chrome.runtime.Port) {
     super({
@@ -180,8 +181,15 @@ export class ChromeTracingController extends RpcConsumerPort {
   }
 
   async disableTracing() {
-    await this.api.Tracing.end();
+    await this.endTracing();
     this.sendMessage({type: 'DisableTracingResponse'});
+  }
+
+  async endTracing() {
+    if (this.tracingSessionOngoing) {
+      await this.api.Tracing.end();
+    }
+    this.tracingSessionOngoing = false;
   }
 
   getTraceStats() {
@@ -253,16 +261,18 @@ export class ChromeTracingController extends RpcConsumerPort {
         bufferUsageReportingInterval: 200
       };
 
+      const traceConfig = TraceConfig.decode(traceConfigProto);
       if (browserSupportsPerfettoConfig()) {
         const configEncoded = base64Encode(traceConfigProto);
         await this.api.Tracing.start(
             {perfettoConfig: configEncoded, ...requestParams});
+        this.tracingSessionOngoing = true;
+        setTimeout(() => this.endTracing(), traceConfig.durationMs);
       } else {
         console.log(
             'Used Chrome version is too old to support ' +
             'perfettoConfig parameter. Using chrome config only instead.');
 
-        const traceConfig = TraceConfig.decode(traceConfigProto);
         if (hasSystemDataSourceConfig(traceConfig)) {
           this.sendErrorMessage(
               'System tracing is not supported by this Chrome version. Choose' +
