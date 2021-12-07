@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f27e9f2f_32d134e3",
+        "filename": "docs/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-12-07T23:44:13Z",
+      "side": 1,
+      "message": "Do we really want * here? seems like we can just leave at default owners?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "ef94651e88ca33b85ef1f9f1e4f90da0eb42eaa3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0653b06c_8f81be47",
+        "filename": "ui/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-12-07T23:44:13Z",
+      "side": 1,
+      "message": "Should we also add ddrone here given he\u0027s contributing significantly to the UI nowadays?",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 76
+      },
+      "revId": "ef94651e88ca33b85ef1f9f1e4f90da0eb42eaa3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
