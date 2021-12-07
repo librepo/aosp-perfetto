@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "45f639fc_c14c5e81",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2021-12-07T22:55:07Z",
+      "side": 1,
+      "message": "primiano@ ping?",
+      "parentUuid": "24ca5cca_1cd1e19e",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 55
+      },
+      "revId": "eac414b922cbcdd33cdfbfe0cb3ddb8fe2c0837c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f4286c18_22247736",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2021-12-07T02:09:30Z",
       "side": 1,
       "message": "primiano@, please confirm that this is your intention to check CALLBACK_DIED.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 18
+      },
+      "revId": "eac414b922cbcdd33cdfbfe0cb3ddb8fe2c0837c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5719ec88_57642832",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2021-12-07T22:55:07Z",
+      "side": 1,
+      "message": "primiano@ ping?",
+      "parentUuid": "f4286c18_22247736",
       "range": {
         "startLine": 17,
         "startChar": 0,
@@ -113,6 +161,24 @@
       "side": 1,
       "message": "See my previous comment above on \"why do we need a dependency on libhealthshim?\"",
       "parentUuid": "78ccd6aa_b2e59889",
+      "revId": "eac414b922cbcdd33cdfbfe0cb3ddb8fe2c0837c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66952bb2_7179e181",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2021-12-07T22:55:07Z",
+      "side": 1,
+      "message": "The shim wraps a HIDL object to AIDL, so from the clients perspective it is easier to read IMO. \n\nIt would work without libhealthshim, but the code would be much more complicated like powerstats that you are linking to (that you need to deal with two things which are mostly identical).\n\nhttps://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/android_internal/power_stats.cc",
+      "parentUuid": "2f81c4db_7fab395e",
       "revId": "eac414b922cbcdd33cdfbfe0cb3ddb8fe2c0837c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
