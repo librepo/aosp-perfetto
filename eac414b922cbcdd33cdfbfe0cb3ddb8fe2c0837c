@@ -181,6 +181,24 @@
       "parentUuid": "2f81c4db_7fab395e",
       "revId": "eac414b922cbcdd33cdfbfe0cb3ddb8fe2c0837c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfe65878_1469bd47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2021-12-07T22:57:33Z",
+      "side": 1,
+      "message": "Also, we\u0027ll have to add the dependency to libbinder_ndk and android.hardware.health-V1-ndk anyways.",
+      "parentUuid": "66952bb2_7179e181",
+      "revId": "eac414b922cbcdd33cdfbfe0cb3ddb8fe2c0837c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
