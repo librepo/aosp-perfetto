@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cddc3123_8a24175f",
+        "filename": "src/base/file_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-12-07T11:28:57Z",
+      "side": 0,
+      "message": "this was causing a test failure. I checked on MSDN and the reference example (https://docs.microsoft.com/en-us/windows/win32/fileio/listing-the-files-in-a-directory) doesn\u0027t have this.",
+      "range": {
+        "startLine": 257,
+        "startChar": 40,
+        "endLine": 257,
+        "endChar": 61
+      },
+      "revId": "496f94a1281c8430d4657b6df90b72fcbcc0b3c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
