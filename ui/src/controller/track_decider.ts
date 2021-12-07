@@ -922,7 +922,7 @@ class TrackDecider {
       if (TRACKS_V2_FLAG.get()) {
         this.tracksToAdd.push({
           engineId: this.engineId,
-          kind: 'GenericSliceTrack',
+          kind: 'GenericSliceTrackV2',
           name,
           trackGroup: uuid,
           trackKindPriority,
