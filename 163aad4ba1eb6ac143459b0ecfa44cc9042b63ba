@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d27e3d1_5b6853ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-12-07T12:15:56Z",
+      "side": 1,
+      "message": "Thanks for fixing this. We should probably invest in some windows CI.",
+      "revId": "163aad4ba1eb6ac143459b0ecfa44cc9042b63ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de5b2f59_1ee75b5b",
+        "filename": "src/base/http/http_server.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-12-07T12:15:56Z",
+      "side": 1,
+      "message": "Constructing a StringView internally does a strlen(), so this is a bit redundant.\n\nMaybe\n\n```\nStringView hdr_sv(hdr);\nif (hdr_sv.empty())\n  continue\n```",
+      "range": {
+        "startLine": 468,
+        "startChar": 4,
+        "endLine": 470,
+        "endChar": 30
+      },
+      "revId": "163aad4ba1eb6ac143459b0ecfa44cc9042b63ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58d49ce6_58002f18",
+        "filename": "src/trace_processor/timestamped_trace_piece.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-12-07T12:15:56Z",
+      "side": 1,
+      "message": "why only clang? gcc should support that, right?",
+      "range": {
+        "startLine": 84,
+        "startChar": 4,
+        "endLine": 84,
+        "endChar": 47
+      },
+      "revId": "163aad4ba1eb6ac143459b0ecfa44cc9042b63ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
