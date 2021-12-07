@@ -78,6 +78,10 @@ void WSBridge::Main(int, char**) {
   srv.AddAllowedOrigin("http://localhost:10000");
   srv.AddAllowedOrigin("http://127.0.0.1:10000");
   srv.AddAllowedOrigin("https://ui.perfetto.dev");
+  // start of HACK
+  srv.AddAllowedOrigin("https://primiano.users.x20web.corp.google.com");
+  srv.AddAllowedOrigin("null");
+  // end of HACK
 
   srv.Start(kWebsocketPort);
   PERFETTO_LOG("[WSBridge] Listening on 127.0.0.1:%d", kWebsocketPort);
