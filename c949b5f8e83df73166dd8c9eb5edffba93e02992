@@ -34,6 +34,24 @@
       "parentUuid": "cdf0b967_8c29bc24",
       "revId": "c949b5f8e83df73166dd8c9eb5edffba93e02992",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bc1a075_155a49a1",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 2
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-12-07T11:22:19Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "2d7cd199_9d86cd87",
+      "revId": "c949b5f8e83df73166dd8c9eb5edffba93e02992",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
