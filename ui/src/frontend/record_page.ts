@@ -1130,10 +1130,8 @@ function RecordingNotes() {
       notes.push(msgLinux);
       break;
     case 'C':
-      if (!globals.state.extensionInstalled) notes.push(msgChrome);
-      break;
     case 'CrOS':
-      if (!globals.state.extensionInstalled) notes.push(msgChrome);
+      if (!globals.extensionPort) notes.push(msgChrome);
       break;
     default:
   }
@@ -1149,7 +1147,7 @@ function RecordingSnippet() {
 
   // We don't need commands to start tracing on chrome
   if (isChromeTarget(target)) {
-    return globals.state.extensionInstalled ?
+    return globals.extensionPort ?
         m('div',
           m('label',
             `To trace Chrome from the Perfetto UI you just have to press
@@ -1210,7 +1208,7 @@ function recordingButtons() {
         globals.state.recordConfig.mode !== 'LONG_TRACE') {
       buttons.push(start);
     }
-  } else if (isChromeTarget(target) && state.extensionInstalled) {
+  } else if (isChromeTarget(target) && globals.extensionPort) {
     buttons.push(start);
   }
   return m('.button', buttons);
