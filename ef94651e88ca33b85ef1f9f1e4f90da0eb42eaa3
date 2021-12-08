@@ -45,6 +45,30 @@
       },
       "revId": "ef94651e88ca33b85ef1f9f1e4f90da0eb42eaa3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "138c6fa8_3328baa5",
+        "filename": "ui/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-12-08T12:16:21Z",
+      "side": 1,
+      "message": "+1 ddrone is the best owner for the Chrome specific bits",
+      "parentUuid": "0653b06c_8f81be47",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 76
+      },
+      "revId": "ef94651e88ca33b85ef1f9f1e4f90da0eb42eaa3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
