@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fccdf57_160e318d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2021-12-09T17:17:50Z",
+      "side": 1,
+      "message": "Please take a look at the Perfetto CI failure. You probably have to add the new sql file to a BUILD.gn somewhere.",
+      "revId": "01235b90a29d3acaa50f2c624571a2c0447abde2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1da26239_bff37983",
