@@ -6760,6 +6760,15 @@ message ChromeFrameReporter {
 
   // The id of layer_tree_host that the frame has been produced for.
   optional uint64 layer_tree_host_id = 11;
+
+  // Setting outlier ranks if they are found.
+  optional uint64 begin_impl_frame_to_send_begin_main_frame_rank = 12;
+  optional uint64 send_begin_main_frame_to_commit_rank = 13;
+  optional uint64 commit_rank = 14;
+  optional uint64 end_commit_to_activation_rank = 15;
+  optional uint64 activation_rank = 16;
+  optional uint64 end_activate_to_submit_compositor_rank = 17;
+  optional uint64 submit_compositor_frame_to_presentation_compositor_rank = 18;
 }
 
 // End of protos/perfetto/trace/track_event/chrome_frame_reporter.proto
