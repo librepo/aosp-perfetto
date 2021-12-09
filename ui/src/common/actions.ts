@@ -103,7 +103,6 @@ function clearTraceState(state: StateDraft) {
   const recordConfig = state.recordConfig;
   const recordingTarget = state.recordingTarget;
   const fetchChromeCategories = state.fetchChromeCategories;
-  const extensionInstalled = state.extensionInstalled;
   const availableAdbDevices = state.availableAdbDevices;
   const chromeCategories = state.chromeCategories;
   const newEngineMode = state.newEngineMode;
@@ -113,7 +112,6 @@ function clearTraceState(state: StateDraft) {
   state.recordConfig = recordConfig;
   state.recordingTarget = recordingTarget;
   state.fetchChromeCategories = fetchChromeCategories;
-  state.extensionInstalled = extensionInstalled;
   state.availableAdbDevices = availableAdbDevices;
   state.chromeCategories = chromeCategories;
   state.newEngineMode = newEngineMode;
@@ -733,10 +731,6 @@ export const StateActions = {
   cancelRecording(state: StateDraft, _: {}): void {
     state.recordingInProgress = false;
     state.recordingCancelled = true;
-  },
-
-  setExtensionAvailable(state: StateDraft, args: {available: boolean}): void {
-    state.extensionInstalled = args.available;
   },
 
   updateBufferUsage(state: StateDraft, args: {percentage: number}): void {

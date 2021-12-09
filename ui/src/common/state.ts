@@ -416,7 +416,6 @@ export interface State {
    */
   recordingInProgress: boolean;
   recordingCancelled: boolean;
-  extensionInstalled: boolean;
   recordingTarget: RecordingTarget;
   availableAdbDevices: AdbRecordingTarget[];
   lastRecordingError?: string;

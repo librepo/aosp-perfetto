@@ -22,6 +22,9 @@ import {
   Typed
 } from './consumer_port_types';
 import {Consumer, RpcConsumerPort} from './record_controller_interfaces';
+import Port = chrome.runtime.Port;
+import {globals} from '../frontend/globals';
+import {Actions} from '../common/actions';
 
 export interface ChromeExtensionError extends Typed {
   error: string;
@@ -71,30 +74,29 @@ export function isGetCategoriesResponse(obj: unknown):
 // See https://developer.chrome.com/extensions/messaging#simple
 
 export class ChromeExtensionConsumerPort extends RpcConsumerPort {
-  private extensionPort: MessagePort;
-
-  constructor(extensionPort: MessagePort, consumer: Consumer) {
+  constructor(private extensionPort: Port, consumer: Consumer) {
     super(consumer);
-    this.extensionPort = extensionPort;
-    this.extensionPort.onmessage = this.onExtensionMessage.bind(this);
+    extensionPort.onMessage.addListener((message: ChromeExtensionMessage) => {
+      this.onExtensionMessage(message);
+    });
   }
 
-  onExtensionMessage(message: {data: ChromeExtensionMessage}) {
-    if (isError(message.data)) {
-      this.sendErrorMessage(message.data.error);
+  onExtensionMessage(message: ChromeExtensionMessage) {
+    if (isError(message)) {
+      this.sendErrorMessage(message.error);
       return;
     }
-    if (isStatus(message.data)) {
-      this.sendStatus(message.data.status);
+    if (isStatus(message)) {
+      this.sendStatus(message.status);
       return;
     }
 
     // In this else branch message.data will be a ConsumerPortResponse.
-    if (isReadBuffersResponse(message.data) && message.data.slices) {
-      const slice = message.data.slices[0].data as unknown as string;
-      message.data.slices[0].data = binaryDecode(slice);
+    if (isReadBuffersResponse(message) && message.slices) {
+      const slice = message.slices[0].data as unknown as string;
+      message.slices[0].data = binaryDecode(slice);
     }
-    this.sendMessage(message.data);
+    this.sendMessage(message);
   }
 
   handleCommand(method: string, requestData: Uint8Array): void {
