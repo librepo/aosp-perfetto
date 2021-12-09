@@ -46,6 +46,7 @@ import {
   isLinuxTarget,
   RecordingTarget
 } from '../common/state';
+import {globals as frontendGlobals} from '../frontend/globals';
 import {publishBufferUsage, publishTrackData} from '../frontend/publish';
 
 import {AdbOverWebUsb} from './adb';
@@ -610,7 +611,6 @@ export function toPbtxt(configBuffer: Uint8Array): string {
 export class RecordController extends Controller<'main'> implements Consumer {
   private app: App;
   private config: RecordConfig|null = null;
-  private readonly extensionPort: MessagePort;
   private recordingInProgress = false;
   private consumerPort: ConsumerPort;
   private traceBuffer: Uint8Array[] = [];
@@ -625,11 +625,10 @@ export class RecordController extends Controller<'main'> implements Consumer {
   // char, it is the 'targetOS'
   private controllerPromises = new Map<string, Promise<RpcConsumerPort>>();
 
-  constructor(args: {app: App, extensionPort: MessagePort}) {
+  constructor(args: {app: App}) {
     super('main');
     this.app = args.app;
     this.consumerPort = ConsumerPort.create(this.rpcImpl.bind(this));
-    this.extensionPort = args.extensionPort;
   }
 
   run() {
@@ -637,8 +636,8 @@ export class RecordController extends Controller<'main'> implements Consumer {
     // of posting a custom extension message to retrieve the category list.
     if (this.app.state.fetchChromeCategories && !this.fetchedCategories) {
       this.fetchedCategories = true;
-      if (this.app.state.extensionInstalled) {
-        this.extensionPort.postMessage({method: 'GetCategories'});
+      if (frontendGlobals.extensionPort) {
+        frontendGlobals.extensionPort.postMessage({method: 'GetCategories'});
       }
       globals.dispatch(Actions.setFetchChromeCategories({fetch: false}));
     }
@@ -808,8 +807,8 @@ export class RecordController extends Controller<'main'> implements Consumer {
         new Promise<RpcConsumerPort>(async (resolve, _) => {
           let controller: RpcConsumerPort|undefined = undefined;
           if (isChromeTarget(target)) {
-            controller =
-                new ChromeExtensionConsumerPort(this.extensionPort, this);
+            controller = new ChromeExtensionConsumerPort(
+                frontendGlobals.extensionPort, this);
           } else if (isAdbTarget(target)) {
             this.onStatus(`Please allow USB debugging on device.
                  If you press cancel, reload the page.`);

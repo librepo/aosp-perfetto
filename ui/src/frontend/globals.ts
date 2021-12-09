@@ -33,6 +33,7 @@ import {PivotTableHelper} from './pivot_table_helper';
 import {RafScheduler} from './raf_scheduler';
 import {Router} from './router';
 import {ServiceWorkerController} from './service_worker_controller';
+import Port = chrome.runtime.Port;
 
 type Dispatch = (action: DeferredAction) => void;
 type TrackDataStore = Map<string, {}>;
@@ -196,6 +197,7 @@ class Globals {
   private _hasFtrace?: boolean = undefined;
   private _jobStatus?: Map<ConversionJobName, ConversionJobStatus> = undefined;
   private _router?: Router = undefined;
+  private _extensionPort?: Port = undefined;
 
   // TODO(hjd): Remove once we no longer need to update UUID on redraw.
   private _publishRedraw?: () => void = undefined;
@@ -243,6 +245,14 @@ class Globals {
     this._flamegraphDetails = {};
     this._cpuProfileDetails = {};
     this.engines.clear();
+  }
+
+  get extensionPort(): Port|undefined {
+    return this._extensionPort;
+  }
+
+  set extensionPort(port: Port|undefined) {
+    this._extensionPort = port;
   }
 
   get router(): Router {
