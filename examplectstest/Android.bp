@@ -1,0 +1,27 @@
+cc_test {
+  name: "CtsExampleCrashTestCases",
+  srcs: [
+    "example_crash_test_cts.cc",
+  ],
+  test_suites: [
+    "cts",
+    "vts10",
+    "general-tests",
+  ],
+  compile_multilib: "both",
+  multilib: {
+    lib32: {
+        suffix: "32",
+    },
+    lib64: {
+        suffix: "64",
+    },
+  },
+  stl: "libc++_static",
+  //defaults: [
+  //  "perfetto_defaults",
+  //],
+  strip: {
+    none: true,
+  }
+}
