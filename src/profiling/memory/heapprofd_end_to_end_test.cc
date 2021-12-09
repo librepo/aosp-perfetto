@@ -312,6 +312,9 @@ void __attribute__((constructor(1024))) RunAccurateMalloc() {
 
   // Wait around so we can verify it did't crash.
   for (;;) {
+    // Do not just busy-loop. Also, the compiler can get confused with an empty
+    // for loop here (b/209967541).
+    sleep(1);
   }
 }
 
@@ -351,6 +354,9 @@ void __attribute__((noreturn)) RunAccurateMallocWithVforkCommon() {
 
   // Wait around so we can verify it did't crash.
   for (;;) {
+    // Do not just busy-loop. Also, the compiler can get confused with an empty
+    // for loop here (b/209967541).
+    sleep(1);
   }
 }
 
@@ -387,6 +393,9 @@ void __attribute__((constructor(1024))) RunAccurateSample() {
 
   // Wait around so we can verify it did't crash.
   for (;;) {
+    // Do not just busy-loop. Also, the compiler can get confused with an empty
+    // for loop here (b/209967541).
+    sleep(1);
   }
 }
 
@@ -493,6 +502,9 @@ void __attribute__((constructor(1024))) RunCustomLifetime() {
 
   // Wait around so we can verify it didn't crash.
   for (;;) {
+    // Do not just busy-loop. Also, the compiler can get confused with an empty
+    // for loop here (b/209967541).
+    sleep(1);
   }
 }
 
