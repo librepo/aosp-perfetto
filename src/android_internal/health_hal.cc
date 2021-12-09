@@ -64,15 +64,16 @@ bool GetBatteryCounter(BatteryCounter counter, int64_t* value) {
       break;
 
     case BatteryCounter::kCapacityPercent:
-      ret = g_svc->getCapacity([&res, value](Result hal_res, int32_t hal_value) {
-        res = hal_res;
-        *value = hal_value;
-      });
+      ret =
+          g_svc->getCapacity([&res, value](Result hal_res, int32_t hal_value) {
+            res = hal_res;
+            *value = hal_value;
+          });
       break;
 
     case BatteryCounter::kCurrent:
-      ret =
-          g_svc->getCurrentNow([&res, value](Result hal_res, int32_t hal_value) {
+      ret = g_svc->getCurrentNow(
+          [&res, value](Result hal_res, int32_t hal_value) {
             res = hal_res;
             *value = hal_value;
           });
