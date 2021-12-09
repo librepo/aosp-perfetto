@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07ef622b_2198ac82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2021-12-09T11:10:42Z",
+      "side": 1,
+      "message": "There is UI diff test failure. I may need to update the baseline screenshots.",
+      "revId": "13640983e34757043e4133cd9feb29d318fab6dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
