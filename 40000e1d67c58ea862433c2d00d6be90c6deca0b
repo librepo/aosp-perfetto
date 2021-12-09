@@ -16,6 +16,24 @@
       "message": "Thanks! There is a bit of potential problem with using setTimeout (e.g. starting time-limited session and then cancelling it manually will still result in the timeout callback firing). The main problem is that it might not be the right place to enforce the time limit.\n\nEric, should the tracing service in Chrome respect the passed tracing duration?",
       "revId": "40000e1d67c58ea862433c2d00d6be90c6deca0b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "affb9e41_4accb693",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-12-09T15:25:01Z",
+      "side": 1,
+      "message": "Not sure if Chrome should support this. There hasn\u0027t been a need for it in the past, and I\u0027m not entirely sure where would be the best place to support this. Probably in the client library.. but since that depends on refactorings in Chrome...\n\nI\u0027d probably say keep it in the extension for now, but maybe harden the extension for cancellation / manual stopping and make sure that the timeout callback is \"cancelled\" (invalidated somehow) as well, e.g. by incrementing a session_id and binding that into the cancellation callback / passing it to endTracing(), or similar.",
+      "parentUuid": "91388aba_f7767732",
+      "revId": "40000e1d67c58ea862433c2d00d6be90c6deca0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
