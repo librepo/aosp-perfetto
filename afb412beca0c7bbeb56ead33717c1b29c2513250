@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34e464a5_d5f90228",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-12-09T11:25:57Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "afb412beca0c7bbeb56ead33717c1b29c2513250",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d304841_d103c292",
+        "filename": "Android.bp",
+        "patchSetId": 6
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-12-09T11:25:57Z",
+      "side": 1,
+      "message": "Just checking, is it okay to mix libbinder and libbinder-ndk ?\nI am fine to use the internal one for now, and then I can convert all usages to -ndk. Or maybe there a reason why this should use the -ndk variant (in which case I am fine)",
+      "range": {
+        "startLine": 641,
+        "startChar": 0,
+        "endLine": 642,
+        "endChar": 24
+      },
+      "revId": "afb412beca0c7bbeb56ead33717c1b29c2513250",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13d592ae_1c62e3f2",
+        "filename": "src/android_internal/health_hal.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-12-09T11:25:57Z",
+      "side": 1,
+      "message": "hmm this is c++17, we build most of our code with c++11 *. TBH I a confused on why the CI didn\u0027t fail here. Can we avoid this?\n\n\n[*] If you ask, it\u0027s  is because various part of our codebase get built and linked by various other projects outside of our control (gpu drivers, chrome, v8, ...), some of them are still on c++11.\nI am pretty sure that this particular source file is not part of the our amalgamated SDK, but if we really want to go here we need to do something like [1]. But I\u0027d keep that as a last resort option TBH.\n\n\n[1] https://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/base/BUILD.gn;l\u003d233?q\u003d%22:c%2B%2B17%22%20f:perfetto",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 18
+      },
+      "revId": "afb412beca0c7bbeb56ead33717c1b29c2513250",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "897ff157_21b3181f",
+        "filename": "src/android_internal/health_hal.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-12-09T11:25:57Z",
+      "side": 1,
+      "message": "as above, this is c++14. Just wrap the thing below in a std::string(\"/default\") ?",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 42
+      },
+      "revId": "afb412beca0c7bbeb56ead33717c1b29c2513250",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75e11dc1_de2430df",
+        "filename": "src/android_internal/health_hal.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-12-09T11:25:57Z",
+      "side": 1,
+      "message": "is this blocking? How long does this wait for? What happens if the service is not there?\n\nIf the health hal isn\u0027t there, we shouldn\u0027t stall the trace start, as that will cause to delay recording of other data sources (e.g. ftrace).\n\nCan this be some method that does \"if it\u0027s there, return it immediately, if not, bail out?\" (something like TryGet? does aidl have that?)",
+      "range": {
+        "startLine": 44,
+        "startChar": 27,
+        "endLine": 44,
+        "endChar": 57
+      },
+      "revId": "afb412beca0c7bbeb56ead33717c1b29c2513250",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
