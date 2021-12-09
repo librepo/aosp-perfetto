@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91388aba_f7767732",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-12-09T15:09:19Z",
+      "side": 1,
+      "message": "Thanks! There is a bit of potential problem with using setTimeout (e.g. starting time-limited session and then cancelling it manually will still result in the timeout callback firing). The main problem is that it might not be the right place to enforce the time limit.\n\nEric, should the tracing service in Chrome respect the passed tracing duration?",
+      "revId": "40000e1d67c58ea862433c2d00d6be90c6deca0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
