@@ -156,6 +156,30 @@
       },
       "revId": "afb412beca0c7bbeb56ead33717c1b29c2513250",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77fad5d5_f8e55c5f",
+        "filename": "src/android_internal/health_hal.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2021-12-09T23:50:09Z",
+      "side": 1,
+      "message": "Also, L43 checks if it is declared, which means the HAL must be served. So if it is not there, waitForService() will block. This is like the HIDL behavior (the isDeclared() check is inside getService() inside get_health_service())\n\nYou can change it in a separate CL, but I would like to keep its current behavior like HIDL since I don\u0027t own Perfetto and I am not familiar with Perfetto enough.",
+      "parentUuid": "b9615f07_bb1deb9d",
+      "range": {
+        "startLine": 44,
+        "startChar": 27,
+        "endLine": 44,
+        "endChar": 57
+      },
+      "revId": "afb412beca0c7bbeb56ead33717c1b29c2513250",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
