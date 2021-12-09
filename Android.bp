@@ -853,6 +853,8 @@ cc_library_static {
         "com.android.art.debug",
     ],
     min_sdk_version: "S",
+    host_supported: true,
+    vendor_available: true,
 }
 
 // GN: //src/perfetto_cmd:perfetto
