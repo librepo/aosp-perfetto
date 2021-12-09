@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f022e6b_795db8af",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-12-09T10:42:31Z",
+      "side": 1,
+      "message": "static const char kChromeBinary[] \u003d \"/chrome\";",
+      "range": {
+        "startLine": 312,
+        "startChar": 6,
+        "endLine": 312,
+        "endChar": 31
+      },
+      "revId": "3bc965bf4af4886898636b27d211f6736edeabc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
