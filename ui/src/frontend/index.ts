@@ -118,11 +118,6 @@ class FrontendApi {
 
 }
 
-function setExtensionAvailability(available: boolean) {
-  globals.dispatch(Actions.setExtensionAvailable({
-    available,
-  }));
-}
 
 function setupContentSecurityPolicy() {
   // Note: self and sha-xxx must be quoted, urls data: and blob: must not.
@@ -202,7 +197,6 @@ function main() {
   window.addEventListener('unhandledrejection', e => reportError(e));
 
   const controllerChannel = new MessageChannel();
-  const extensionLocalChannel = new MessageChannel();
   const errorReportingChannel = new MessageChannel();
 
   errorReportingChannel.port2.onmessage = (e) =>
@@ -210,7 +204,6 @@ function main() {
 
   const msg: ControllerWorkerInitMessage = {
     controllerPort: controllerChannel.port1,
-    extensionPort: extensionLocalChannel.port1,
     errorReportingPort: errorReportingChannel.port1,
   };
 
@@ -248,11 +241,9 @@ function main() {
       chrome.runtime.connect(EXTENSION_ID) :
       undefined;
 
-  setExtensionAvailability(extensionPort !== undefined);
 
   if (extensionPort) {
     extensionPort.onDisconnect.addListener(_ => {
-      setExtensionAvailability(false);
       // tslint:disable-next-line: no-unused-expression
       void chrome.runtime.lastError;  // Needed to not receive an error log.
     });
@@ -263,14 +254,9 @@ function main() {
             globals.dispatch(Actions.setChromeCategories(message));
             return;
           }
-          extensionLocalChannel.port2.postMessage(message);
         });
+    globals.extensionPort = extensionPort;
   }
-
-  // This forwards the messages from the controller to the extension
-  extensionLocalChannel.port2.onmessage = ({data}) => {
-    if (extensionPort) extensionPort.postMessage(data);
-  };
 
   // Put these variables in the global scope for better debugging.
   (window as {} as {m: {}}).m = m;
