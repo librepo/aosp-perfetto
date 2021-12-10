@@ -146,9 +146,7 @@ export class TrackGroupPanel extends Panel<Attrs> {
                 checkBox) :
               ''),
 
-        this.summaryTrack ? m(TrackContent,
-                              {track: this.summaryTrack},
-                              this.trackGroupState.collapsed ? '' : child) :
+        this.summaryTrack ? m(TrackContent, {track: this.summaryTrack}, child) :
                             null);
   }
 
