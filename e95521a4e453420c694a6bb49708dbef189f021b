@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58c09331_3a17623b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1874250
+      },
+      "writtenOn": "2021-12-10T00:05:12Z",
+      "side": 1,
+      "message": "Oops, I didn\u0027t notice this file is auto-generated. Let me fix.",
+      "revId": "e95521a4e453420c694a6bb49708dbef189f021b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
