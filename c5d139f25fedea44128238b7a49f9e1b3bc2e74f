@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5381c4cc_4d49641e",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 1
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-12-10T13:42:01Z",
+      "side": 0,
+      "message": "What exactly this attribute was breaking? Removing it makes the process labels render incorrectly: https://screenshot.googleplex.com/5QYtfstJnq2mPKN",
+      "range": {
+        "startLine": 544,
+        "startChar": 2,
+        "endLine": 544,
+        "endChar": 21
+      },
+      "revId": "c5d139f25fedea44128238b7a49f9e1b3bc2e74f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
