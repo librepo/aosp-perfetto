@@ -88,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8cf03fa_17430a27",
+        "filename": "src/android_internal/health_hal.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2021-12-10T00:07:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13d592ae_1c62e3f2",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 18
+      },
+      "revId": "afb412beca0c7bbeb56ead33717c1b29c2513250",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "897ff157_21b3181f",
@@ -101,6 +125,30 @@
       "writtenOn": "2021-12-09T11:25:57Z",
       "side": 1,
       "message": "as above, this is c++14. Just wrap the thing below in a std::string(\"/default\") ?",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 42
+      },
+      "revId": "afb412beca0c7bbeb56ead33717c1b29c2513250",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b493aa2_7c302066",
+        "filename": "src/android_internal/health_hal.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2021-12-10T00:07:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "897ff157_21b3181f",
       "range": {
         "startLine": 33,
         "startChar": 0,
