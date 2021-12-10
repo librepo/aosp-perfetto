@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5988b0e1_455cd4b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-12-10T10:47:53Z",
+      "side": 1,
+      "message": "I added a couple of extra files, I need another review :-)",
+      "revId": "e0b339920f9e4f9da5831c8bffe948958b89a467",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
