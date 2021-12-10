@@ -16,6 +16,7 @@
 import {produce} from 'immer';
 import * as m from 'mithril';
 
+import {assertExists} from '../base/logging';
 import {Actions} from '../common/actions';
 import {featureFlags} from '../common/feature_flags';
 import {MeminfoCounters, VmstatCounters} from '../common/protos';
@@ -1284,15 +1285,16 @@ async function addAndroidDevice() {
   // After the user has selected a device with the chrome UI, it will be
   // available when listing all the available device from WebUSB. Therefore,
   // we update the list of available devices.
-  await updateAvailableAdbDevices(device.serialNumber);
+  await updateAvailableAdbDevices(device);
 }
 
-export async function updateAvailableAdbDevices(
-    preferredDeviceSerial?: string) {
+export async function updateAvailableAdbDevices(device?: USBDevice) {
   const devices = await new AdbOverWebUsb().getPairedDevices();
 
   let recordingTarget: AdbRecordingTarget|undefined = undefined;
 
+  const androidTargetFactory =
+      assertExists(globals.targetFactoryRegistry).getAndroidTargetFactory();
   const availableAdbDevices: AdbRecordingTarget[] = [];
   devices.forEach(d => {
     if (d.productName && d.serialNumber) {
@@ -1300,11 +1302,17 @@ export async function updateAvailableAdbDevices(
       // assume it is 'Q'. This can create problems with devices with an old
       // version of perfetto. The os detection should be done after the adb
       // connection, from adb_record_controller
-      availableAdbDevices.push(
-          {name: d.productName, serial: d.serialNumber, os: 'Q'});
-      if (preferredDeviceSerial && preferredDeviceSerial === d.serialNumber) {
+      const adbRecordingTarget = {
+        name: d.productName,
+        serial: d.serialNumber,
+        os: 'Q'
+      } as AdbRecordingTarget;
+      availableAdbDevices.push(adbRecordingTarget);
+      if (device && device.serialNumber &&
+          device.serialNumber === d.serialNumber) {
         recordingTarget = availableAdbDevices[availableAdbDevices.length - 1];
       }
+      androidTargetFactory.registerAndroidWebusbTarget(adbRecordingTarget, d);
     }
   });
 
