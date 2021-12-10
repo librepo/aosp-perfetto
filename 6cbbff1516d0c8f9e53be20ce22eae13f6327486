@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45e77300_4c83d592",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-12-10T13:32:21Z",
+      "side": 1,
+      "message": "I\u0027m not the right person to review, so moving myself down to CC.",
+      "revId": "6cbbff1516d0c8f9e53be20ce22eae13f6327486",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
