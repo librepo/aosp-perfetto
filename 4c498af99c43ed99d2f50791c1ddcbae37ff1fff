@@ -46,6 +46,30 @@
       },
       "revId": "4c498af99c43ed99d2f50791c1ddcbae37ff1fff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29e0f800_672d596d",
+        "filename": "src/trace_processor/metrics/sql/chrome/gesture_jank.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2021-12-10T14:18:20Z",
+      "side": 0,
+      "message": "You are right, it should be removed, i misunderstood your initial comment and thought you\u0027re talking about the new file.",
+      "parentUuid": "933b7ade_907fc654",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 49
+      },
+      "revId": "4c498af99c43ed99d2f50791c1ddcbae37ff1fff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
