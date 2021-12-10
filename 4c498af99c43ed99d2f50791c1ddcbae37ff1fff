@@ -22,6 +22,30 @@
       },
       "revId": "4c498af99c43ed99d2f50791c1ddcbae37ff1fff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "933b7ade_907fc654",
+        "filename": "src/trace_processor/metrics/sql/chrome/gesture_jank.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2021-12-10T13:47:10Z",
+      "side": 0,
+      "message": "We can remove it when we declare a direct dependency on the new file in the internal packages, otherwise the other tables will break as the table it usually depends on will vanish from the file.",
+      "parentUuid": "1d76209a_c1844045",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 49
+      },
+      "revId": "4c498af99c43ed99d2f50791c1ddcbae37ff1fff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
