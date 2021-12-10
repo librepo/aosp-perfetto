@@ -52,6 +52,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b8a26ea_4be5de75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2021-12-10T08:47:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60da6776_1eb5c6d9",
+      "revId": "01235b90a29d3acaa50f2c624571a2c0447abde2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1da26239_bff37983",
@@ -75,6 +93,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5601edb6_4e309c9f",
+        "filename": "src/trace_processor/metrics/sql/chrome/gesture_jank.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2021-12-10T08:47:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1da26239_bff37983",
+      "range": {
+        "startLine": 30,
+        "startChar": 62,
+        "endLine": 30,
+        "endChar": 71
+      },
+      "revId": "01235b90a29d3acaa50f2c624571a2c0447abde2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e29794b_3d75dc3e",
@@ -88,6 +130,30 @@
       "writtenOn": "2021-12-09T17:09:00Z",
       "side": 1,
       "message": "nit: this part describes the jank metric as a whole, probably doesn\u0027t have to be in this file.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 54
+      },
+      "revId": "01235b90a29d3acaa50f2c624571a2c0447abde2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95203050_9e1f39af",
+        "filename": "src/trace_processor/metrics/sql/chrome/sufficient_chrome_processes.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2021-12-10T08:47:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e29794b_3d75dc3e",
       "range": {
         "startLine": 16,
         "startChar": 0,
