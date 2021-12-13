@@ -16,6 +16,7 @@
 import {produce} from 'immer';
 import * as m from 'mithril';
 
+import {assertExists} from '../base/logging';
 import {Actions} from '../common/actions';
 import {featureFlags} from '../common/feature_flags';
 import {MeminfoCounters, VmstatCounters} from '../common/protos';
@@ -1293,6 +1294,8 @@ export async function updateAvailableAdbDevices(
 
   let recordingTarget: AdbRecordingTarget|undefined = undefined;
 
+  const androidTargetFactory =
+      assertExists(globals.targetFactoryRegistry).getAndroidTargetFactory();
   const availableAdbDevices: AdbRecordingTarget[] = [];
   devices.forEach(d => {
     if (d.productName && d.serialNumber) {
@@ -1300,11 +1303,16 @@ export async function updateAvailableAdbDevices(
       // assume it is 'Q'. This can create problems with devices with an old
       // version of perfetto. The os detection should be done after the adb
       // connection, from adb_record_controller
-      availableAdbDevices.push(
-          {name: d.productName, serial: d.serialNumber, os: 'Q'});
+      const adbRecordingTarget = {
+        name: d.productName,
+        serial: d.serialNumber,
+        os: 'Q'
+      } as AdbRecordingTarget;
+      availableAdbDevices.push(adbRecordingTarget);
       if (preferredDeviceSerial && preferredDeviceSerial === d.serialNumber) {
         recordingTarget = availableAdbDevices[availableAdbDevices.length - 1];
       }
+      androidTargetFactory.registerAndroidWebusbTarget(d.serialNumber, d);
     }
   });
 
