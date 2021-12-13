@@ -19,6 +19,7 @@ import {
 } from '../base/string_utils';
 import {Actions} from '../common/actions';
 import {TRACE_SUFFIX} from '../common/constants';
+import {featureFlags} from '../common/feature_flags';
 import {
   AndroidLogConfig,
   AndroidLogId,
@@ -46,6 +47,7 @@ import {
   isLinuxTarget,
   RecordingTarget
 } from '../common/state';
+import {globals as frontendGlobals} from '../frontend/globals';
 import {publishBufferUsage, publishTrackData} from '../frontend/publish';
 
 import {AdbOverWebUsb} from './adb';
@@ -675,7 +677,16 @@ export class RecordController extends Controller<'main'> implements Consumer {
     if (this.app.state.recordingInProgress === this.recordingInProgress) return;
     this.recordingInProgress = this.app.state.recordingInProgress;
 
-    if (this.recordingInProgress) {
+    const recordingTargetV2 = frontendGlobals.targetFactoryRegistry.matchTarget(
+        frontendGlobals.state.recordingTarget);
+    if (RECORDING_V2_FLAG.get() && recordingTargetV2) {
+      if (this.recordingInProgress) {
+        frontendGlobals.recordConsumer.onClickStartTracing(
+            recordingTargetV2, traceConfig);
+      } else {
+        frontendGlobals.recordConsumer.onClickStopTracing();
+      }
+    } else if (this.recordingInProgress) {
       this.startRecordTrace(traceConfig);
     } else {
       this.stopRecordTrace();
@@ -858,3 +869,10 @@ export class RecordController extends Controller<'main'> implements Consumer {
     }
   }
 }
+
+const RECORDING_V2_FLAG = featureFlags.register({
+  id: 'recordingv2',
+  name: 'Recording V2',
+  description: 'Record using V2 interface',
+  defaultValue: true  // TODO flip before making CR
+});
