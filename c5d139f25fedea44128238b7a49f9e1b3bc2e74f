@@ -22,6 +22,30 @@
       },
       "revId": "c5d139f25fedea44128238b7a49f9e1b3bc2e74f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "519e2366_634ad73b",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 1
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-12-13T10:47:57Z",
+      "side": 0,
+      "message": "Ah sorry I didn\u0027t notice this. The issue was that this makes the track-content div (which is used to get the mouse over events) 0-height for summary tracks. This means that we never get hover events for summary tracks. Mostly this was not very noticeable since few of the summary tracks support rollover - however the mem.dma counter track is used as a summary track. On the bug there is an attached trace which shows the issue: https://screenshot.googleplex.com/8EcETHmK5jMThiT\n\nUnfortunately I also just noticed this change actually didn\u0027t fully fix the issue. I also needed to remove the track_shell_title() from .track-content as I planned to to initially: aosp/1910116\n\nIt seems that the `overflow: hidden` also causes issues somehow.",
+      "parentUuid": "5381c4cc_4d49641e",
+      "range": {
+        "startLine": 544,
+        "startChar": 2,
+        "endLine": 544,
+        "endChar": 21
+      },
+      "revId": "c5d139f25fedea44128238b7a49f9e1b3bc2e74f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
