@@ -1,5 +1,5 @@
 --
--- Copyright 2020 The Android Open Source Project
+-- Copyright 2021 The Android Open Source Project
 --
 -- Licensed under the Apache License, Version 2.0 (the "License");
 -- you may not use this file except in compliance with the License.
@@ -14,14 +14,12 @@
 -- limitations under the License.
 --
 
-SELECT RUN_METRIC('chrome/chrome_thread_slice_with_cpu_time.sql')
+SELECT RUN_METRIC('chrome/chrome_thread_slice.sql')
     AS suppress_query_output;
 
 SELECT
   name,
   ts,
   dur,
-  start_cpu_time,
-  end_cpu_time,
-  slice_cpu_time
-FROM chrome_thread_slice_with_cpu_time
+  thread_dur
+FROM chrome_thread_slice
