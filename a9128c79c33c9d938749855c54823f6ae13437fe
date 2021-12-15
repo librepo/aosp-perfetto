@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08c3066d_f849cb30",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-12-15T16:10:55Z",
+      "side": 1,
+      "message": "nit: first line should be \u003c76 chars single sentence that summarizes since it will appear in the git log.\n\nSomething like\n\nImprove CPU time accuracy by using thread_slice.\n\n\nThen optionally a larger paragraph describing before, after, and why.\n\nPreviously we were performing multiple joins with the counter table, afterwards we get the data pre-joined by trace processor. This improves speed as well as accuracy since we know which slice generated which CPU timestamp.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 101
+      },
+      "revId": "a9128c79c33c9d938749855c54823f6ae13437fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aeb5639c_3de15c56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-12-15T16:10:55Z",
+      "side": 1,
+      "message": "Thanks, looks good!",
+      "revId": "a9128c79c33c9d938749855c54823f6ae13437fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89dd85a5_dd79cee9",
+        "filename": "test/trace_processor/chrome/chrome_thread_slice_repeated.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-12-15T16:10:55Z",
+      "side": 1,
+      "message": "nit: don\u0027t change the year unless the file is substantially rewritten.",
+      "range": {
+        "startLine": 2,
+        "startChar": 16,
+        "endLine": 2,
+        "endChar": 17
+      },
+      "revId": "a9128c79c33c9d938749855c54823f6ae13437fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
