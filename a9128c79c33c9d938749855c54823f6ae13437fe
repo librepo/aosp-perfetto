@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2d873622_d4f1cff1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2021-12-15T18:31:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08c3066d_f849cb30",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 101
+      },
+      "revId": "a9128c79c33c9d938749855c54823f6ae13437fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "aeb5639c_3de15c56",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -54,6 +78,30 @@
       "writtenOn": "2021-12-15T16:10:55Z",
       "side": 1,
       "message": "nit: don\u0027t change the year unless the file is substantially rewritten.",
+      "range": {
+        "startLine": 2,
+        "startChar": 16,
+        "endLine": 2,
+        "endChar": 17
+      },
+      "revId": "a9128c79c33c9d938749855c54823f6ae13437fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0841a818_0329c3ab",
+        "filename": "test/trace_processor/chrome/chrome_thread_slice_repeated.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2021-12-15T18:31:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89dd85a5_dd79cee9",
       "range": {
         "startLine": 2,
         "startChar": 16,
