@@ -64,6 +64,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0f7dab4_49d5a742",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-12-15T13:54:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd5228a9_1af03f43",
+      "range": {
+        "startLine": 487,
+        "startChar": 11,
+        "endLine": 487,
+        "endChar": 71
+      },
+      "revId": "05003f69b57a993a37024c8bc0a550ebde48a166",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8344226_8aa13964",
@@ -77,6 +101,30 @@
       "writtenOn": "2021-12-14T16:47:26Z",
       "side": 1,
       "message": "rebase accident?",
+      "range": {
+        "startLine": 82,
+        "startChar": 12,
+        "endLine": 82,
+        "endChar": 17
+      },
+      "revId": "05003f69b57a993a37024c8bc0a550ebde48a166",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9821c763_0cdde01a",
+        "filename": "src/android_internal/health_hal.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-12-15T13:54:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8344226_8aa13964",
       "range": {
         "startLine": 82,
         "startChar": 12,
@@ -110,6 +158,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "775955ae_8d732e5d",
+        "filename": "src/android_internal/tracing_service_proxy.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-12-15T13:54:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47967702_5235ec6b",
+      "range": {
+        "startLine": 40,
+        "startChar": 33,
+        "endLine": 40,
+        "endChar": 46
+      },
+      "revId": "05003f69b57a993a37024c8bc0a550ebde48a166",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0cbdfb62_72efe87e",
@@ -123,6 +195,30 @@
       "writtenOn": "2021-12-14T16:47:26Z",
       "side": 1,
       "message": "ditto (constant)",
+      "range": {
+        "startLine": 63,
+        "startChar": 33,
+        "endLine": 63,
+        "endChar": 46
+      },
+      "revId": "05003f69b57a993a37024c8bc0a550ebde48a166",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c437dada_5d920dd6",
+        "filename": "src/android_internal/tracing_service_proxy.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-12-15T13:54:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cbdfb62_72efe87e",
       "range": {
         "startLine": 63,
         "startChar": 33,
@@ -156,6 +252,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbc5093f_589664d4",
+        "filename": "src/android_internal/tracing_service_proxy.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-12-15T13:54:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "506b5ae7_7786175f",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 51
+      },
+      "revId": "05003f69b57a993a37024c8bc0a550ebde48a166",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f37b52b1_1d5b77dd",
@@ -169,6 +289,30 @@
       "writtenOn": "2021-12-14T16:47:26Z",
       "side": 1,
       "message": "just 128 seems enough. %d can\u0027t be \"that\" long",
+      "range": {
+        "startLine": 85,
+        "startChar": 20,
+        "endLine": 85,
+        "endChar": 24
+      },
+      "revId": "05003f69b57a993a37024c8bc0a550ebde48a166",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7c042d9_e9f0cfa6",
+        "filename": "src/perfetto_cmd/perfetto_cmd_android.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-12-15T13:54:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f37b52b1_1d5b77dd",
       "range": {
         "startLine": 85,
         "startChar": 20,
@@ -202,6 +346,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a652185d_574ccd43",
+        "filename": "test/cts/Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-12-15T13:54:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88a7e974_c39b1ba1",
+      "range": {
+        "startLine": 56,
+        "startChar": 17,
+        "endLine": 56,
+        "endChar": 25
+      },
+      "revId": "05003f69b57a993a37024c8bc0a550ebde48a166",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e3a0064_044c859d",
@@ -215,6 +383,30 @@
       "writtenOn": "2021-12-14T16:47:26Z",
       "side": 1,
       "message": "leftover for testing?",
+      "range": {
+        "startLine": 25,
+        "startChar": 6,
+        "endLine": 29,
+        "endChar": 85
+      },
+      "revId": "05003f69b57a993a37024c8bc0a550ebde48a166",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dca71831_7d34838c",
+        "filename": "test/cts/AndroidTest.xml",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-12-15T13:54:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e3a0064_044c859d",
       "range": {
         "startLine": 25,
         "startChar": 6,
@@ -248,6 +440,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0e515a2_74097c12",
+        "filename": "test/cts/reporter/Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-12-15T13:54:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cadbd64f_18b2161f",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "05003f69b57a993a37024c8bc0a550ebde48a166",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dad0b767_2d0d7804",
@@ -261,6 +477,30 @@
       "writtenOn": "2021-12-14T16:47:26Z",
       "side": 1,
       "message": "2021",
+      "range": {
+        "startLine": 3,
+        "startChar": 17,
+        "endLine": 3,
+        "endChar": 21
+      },
+      "revId": "05003f69b57a993a37024c8bc0a550ebde48a166",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6766f6c2_73f98622",
+        "filename": "test/cts/reporter/AndroidManifest.xml",
+        "patchSetId": 4
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-12-15T13:54:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dad0b767_2d0d7804",
       "range": {
         "startLine": 3,
         "startChar": 17,
@@ -294,6 +534,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "517c400a_f811b793",
+        "filename": "test/cts/reporter/AndroidManifest.xml",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-12-15T13:54:48Z",
+      "side": 1,
+      "message": "In the android.bp, we ask this app to be privileged which means these permissions will be granted. Also, these permissions are available for test apps as well.",
+      "parentUuid": "581a3722_9947729a",
+      "range": {
+        "startLine": 21,
+        "startChar": 54,
+        "endLine": 21,
+        "endChar": 73
+      },
+      "revId": "05003f69b57a993a37024c8bc0a550ebde48a166",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a416e5ab_b43136f6",
@@ -307,6 +571,30 @@
       "writtenOn": "2021-12-14T16:47:26Z",
       "side": 1,
       "message": "leftover? or make it info and more meaningful?",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 36
+      },
+      "revId": "05003f69b57a993a37024c8bc0a550ebde48a166",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39a835f0_e8f51c99",
+        "filename": "test/cts/reporter/src/android/perfetto/cts/uploader/PerfettoReportService.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-12-15T13:54:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a416e5ab_b43136f6",
       "range": {
         "startLine": 48,
         "startChar": 0,
@@ -340,6 +628,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "212c44a3_18f8085a",
+        "filename": "test/cts/reporter_test_cts.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-12-15T13:54:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ae7adb5_7192c98e",
+      "range": {
+        "startLine": 86,
+        "startChar": 49,
+        "endLine": 86,
+        "endChar": 57
+      },
+      "revId": "05003f69b57a993a37024c8bc0a550ebde48a166",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8580cdc6_a914c2b9",
@@ -353,6 +665,30 @@
       "writtenOn": "2021-12-14T16:47:26Z",
       "side": 1,
       "message": "5s total is too optimistic for slow vms.\nCan you use kDefaultTestTimeoutMs, and make this kDefaultTestTimeoutMs / kIterationSLeepMs (500) ?",
+      "range": {
+        "startLine": 88,
+        "startChar": 25,
+        "endLine": 88,
+        "endChar": 27
+      },
+      "revId": "05003f69b57a993a37024c8bc0a550ebde48a166",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05a3a6b7_96e72017",
+        "filename": "test/cts/reporter_test_cts.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-12-15T13:54:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8580cdc6_a914c2b9",
       "range": {
         "startLine": 88,
         "startChar": 25,
