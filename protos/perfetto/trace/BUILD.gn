@@ -83,6 +83,7 @@ perfetto_proto_library("non_minimal_@TYPE@") {
     "../config:@TYPE@",
     "android:@TYPE@",
     "chrome:@TYPE@",
+    "common:@TYPE@",
     "filesystem:@TYPE@",
     "ftrace:@TYPE@",
     "gpu:@TYPE@",

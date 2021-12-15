@@ -22,6 +22,8 @@ source_set("common") {
   sources = [
     "cpu_freq_info.cc",
     "cpu_freq_info.h",
+    "linux_cpu_curr_frequency_sysfs_data_source.cc",
+    "linux_cpu_curr_frequency_sysfs_data_source.h",
   ]
 }
 
