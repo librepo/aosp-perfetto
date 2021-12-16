@@ -22,6 +22,30 @@
       },
       "revId": "2793cd58d7c17cce8f4f5fb33970f83f62574b42",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25743a9f_8f9b1be0",
+        "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_cause_queuing_delay.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-12-16T17:12:33Z",
+      "side": 1,
+      "message": "I actually think this is a bug in my original CL, because if we don\u0027t have base we still want to filter out these events. https://screenshot.googleplex.com/yBBESsnCxabM8Mf\n\nIf you look at the original CL I wrote:\n\n```\nDROP VIEW IF EXISTS blocking_chrome_tasks_without_threadpool;\nCREATE VIEW blocking_chrome_tasks_without_threadpool AS\n  SELECT\n     chrome_process.process_type AS process_name,\n     chrome_thread.canonical_name AS thread_name,\n     slice.*\n  FROM\n    blocking_tasks_no_threadcontroller_active AS slice JOIN\n    thread_track JOIN\n    chrome_thread JOIN\n    chrome_process ON\n    thread_track.id \u003d slice.track_id AND\n    thread_track.utid \u003d chrome_thread.utid AND\n    chrome_thread.upid \u003d chrome_process.upid\n  WHERE\n    slice.name NOT LIKE \"%ThreadPool%\";\n```\n\nWhere I go through all the trouble of joining the thread and process name in, but then don\u0027t use it.\n\nPretty sure I intended that to be `thread_name` NOT LIKE \"%ThreadPool%\"\n\nBut wrote slice.name instead...",
+      "parentUuid": "5f01b1a4_2ae8f213",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 41
+      },
+      "revId": "2793cd58d7c17cce8f4f5fb33970f83f62574b42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
