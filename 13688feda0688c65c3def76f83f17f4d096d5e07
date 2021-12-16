@@ -39,6 +39,30 @@
       },
       "revId": "13688feda0688c65c3def76f83f17f4d096d5e07",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffe8acf1_4b12aea4",
+        "filename": "protos/perfetto/metrics/android/camera_unagg_metric.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-12-16T21:10:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "892af866_403071d3",
+      "range": {
+        "startLine": 27,
+        "startChar": 5,
+        "endLine": 27,
+        "endChar": 16
+      },
+      "revId": "13688feda0688c65c3def76f83f17f4d096d5e07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
