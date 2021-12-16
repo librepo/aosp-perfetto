@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5f0b848_30630d0f",
+        "filename": "src/trace_processor/metrics/sql/android/android_netperf.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-12-16T17:21:09Z",
+      "side": 1,
+      "message": "nit: spaces not tabs",
+      "range": {
+        "startLine": 66,
+        "startChar": 63,
+        "endLine": 70,
+        "endChar": 37
+      },
+      "revId": "442dde9335056c02d595ff104153bab02d58c625",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f1d9fbf_b326fe9c",
+        "filename": "src/trace_processor/metrics/sql/android/android_netperf.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-12-16T17:21:09Z",
+      "side": 1,
+      "message": "Instead of doing this:\n1) I\u0027d create a view doing a\n```\nSELECT DISTINCT dev\nFROM tx_packets\nUNION\nSELECT DISTINCT dev\nFROM rx_packets\n```\n2. Create separate views device_total_ingress_traffic and device_total_egress_traffic\n3. Below, do sub-selects e.g.\n```\n     \u0027rx\u0027, (\n     SELECT AndroidNetworkMetric_Rx(\n        \u0027total\u0027, AndroidNetworkMetric_PacketStatistic(\n          \u0027packets\u0027, rx_pkts,\n          \u0027bytes\u0027, rx_bytes,\n          \u0027first_packet_timestamp_ns\u0027, rx_start_ts,\n          \u0027last_packet_timestamp_ns\u0027, rx_end_ts,\n          \u0027interval_ns\u0027, rx_interval,\n          \u0027data_rate_kbps\u0027, (rx_bytes*8)/(rx_interval/1e9)/1024\n        ),\n        \u0027core\u0027, (\n          SELECT\n            RepeatedField(proto)\n          FROM device_per_core_ingress_traffic\n          WHERE device_per_core_ingress_traffic.dev \u003d device_total_traffic.dev\n        )\n      )\n      FROM device_total_ingress_traffic\n      WHERE device_total_ingress_traffic.dev \u003d device_total_traffic.dev\n      ),\n```\nand similarily for tx\n\nThis should make the code much more readable.",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 13
+      },
+      "revId": "442dde9335056c02d595ff104153bab02d58c625",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
