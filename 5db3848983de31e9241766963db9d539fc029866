@@ -16,6 +16,23 @@
       "message": "PTAL thanks!",
       "revId": "5db3848983de31e9241766963db9d539fc029866",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4bcc37c_ef752abe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1895680
+      },
+      "writtenOn": "2021-12-16T11:24:58Z",
+      "side": 1,
+      "message": "LGTM, the failing CI test looks unrelated to the change but I\u0027m not certain",
+      "revId": "5db3848983de31e9241766963db9d539fc029866",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
