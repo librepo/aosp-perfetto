@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f01b1a4_2ae8f213",
+        "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_cause_queuing_delay.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-12-16T15:02:42Z",
+      "side": 1,
+      "message": "I don\u0027t believe this does what we want it to do.\n\nThis is filtering the slice.name by threadpool, we want to filter based on the thread name",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 41
+      },
+      "revId": "2793cd58d7c17cce8f4f5fb33970f83f62574b42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
