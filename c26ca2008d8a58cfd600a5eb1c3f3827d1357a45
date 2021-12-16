@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef9f449f_dff1152c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2021-12-16T06:31:40Z",
+      "side": 1,
+      "message": "A good start. I tried the change and found the following that needs to be fixed.",
+      "revId": "c26ca2008d8a58cfd600a5eb1c3f3827d1357a45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad4f821b_3be31f95",
+        "filename": "src/traced/probes/common/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2021-12-16T06:31:40Z",
+      "side": 1,
+      "message": "This misses the dependency: \"../../../../protos/perfetto/config:cpp\",",
+      "revId": "c26ca2008d8a58cfd600a5eb1c3f3827d1357a45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd6dabc4_0a0a4800",
+        "filename": "src/traced/probes/common/linux_cpu_curr_frequency_sysfs_data_source.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2021-12-16T06:31:40Z",
+      "side": 1,
+      "message": "Missing implementation of Start() defined in the .h.",
+      "revId": "c26ca2008d8a58cfd600a5eb1c3f3827d1357a45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
