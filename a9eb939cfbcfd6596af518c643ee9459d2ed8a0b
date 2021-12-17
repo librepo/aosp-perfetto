@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5718fb43_6e42fd17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1798295
+      },
+      "writtenOn": "2021-12-17T00:20:51Z",
+      "side": 1,
+      "message": "Hey! I\u0027m finally getting back to this stuff, sorry for the long response time!",
+      "parentUuid": "fcd87ffd_74065dd9",
+      "revId": "a9eb939cfbcfd6596af518c643ee9459d2ed8a0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e371c8d_8014e54a",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-09-21T00:16:15Z",
       "side": 1,
       "message": "The perCetto API is a bit further along than this, and worth a look so we can combine the best of your learnings and ours for the official C API. For example, I ended up with a couple generic functions here to cover several types of event data including instant, counter, debug annotations, track IDs, etc. I think the main issue with percetto is that it does not support Windows. Anything else in there that is missing for your use cases?",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 0
+      },
+      "revId": "a9eb939cfbcfd6596af518c643ee9459d2ed8a0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c73907f_64d87877",
+        "filename": "include/perfetto/tracing/ctrace.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1798295
+      },
+      "writtenOn": "2021-12-17T00:20:51Z",
+      "side": 1,
+      "message": "I\u0027m not attached to this particular API, I think the percetto API itself would work fine. \n\nUnder the hood though it would be nice if it were calling ::PERFETTO_TRACK_EVENT_NAMESPACE::TrackEvent::TraceForCategory, so that the C API layer is really just a thin wrapper around the C++ API. Percetto I think does uses a custom DataSource implementation, and that\u0027s the code that doesn\u0027t work for windows currently. Making it support windows wouldn\u0027t be too much work though. \n\nThe other big thing with percetto would be that it doesn\u0027t support being a shared library, meaning you can\u0027t have libraries call into it and setup their own categories and initialize themselves separately.",
+      "parentUuid": "5e371c8d_8014e54a",
       "range": {
         "startLine": 119,
         "startChar": 0,
