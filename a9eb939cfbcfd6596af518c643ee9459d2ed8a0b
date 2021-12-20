@@ -102,6 +102,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2cbc641a_1cda99ad",
+        "filename": "include/perfetto/tracing/ctrace.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1277133
+      },
+      "writtenOn": "2021-12-20T17:14:27Z",
+      "side": 1,
+      "message": "Last month we got a new API added to perfetto that allows dynamic updates to the trace categories, so that in theory should allow percetto to become a shared library.\n\nI agree it would be nice to make the C API a thinner wrapper, but not at the expense of performance. At the time percetto was implemented, there were reasons that lead to the custom DataSource -- iirc related to the TrackEvent implementation being intertwined with inline C++ macros/templates. Things may have changed though, so this is definitely worth looking into.",
+      "parentUuid": "8c73907f_64d87877",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 0
+      },
+      "revId": "a9eb939cfbcfd6596af518c643ee9459d2ed8a0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b097f7ff_2bafd00b",
         "filename": "include/perfetto/tracing/ctrace.h",
         "patchSetId": 1
