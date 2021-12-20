@@ -915,6 +915,10 @@ export const StateActions = {
     }
   },
 
+  togglePivotTableRedux(state: StateDraft, args: {enabled: boolean}) {
+    state.pivotTableRedux.enabled = args.enabled;
+  },
+
   addNewPivotTable(state: StateDraft, args: {
     name: string,
     pivotTableId: string,
