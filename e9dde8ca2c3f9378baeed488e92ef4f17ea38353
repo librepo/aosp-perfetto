@@ -16,6 +16,23 @@
       "message": "This change is ready for review",
       "revId": "e9dde8ca2c3f9378baeed488e92ef4f17ea38353",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6fdacff_c6dcb0b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-12-21T17:30:50Z",
+      "side": 1,
+      "message": "Perfect, thanks!",
+      "revId": "e9dde8ca2c3f9378baeed488e92ef4f17ea38353",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
