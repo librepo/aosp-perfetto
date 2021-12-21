@@ -40,47 +40,64 @@ export class HttpRpcEngine extends Engine {
 
   rpcSendRequestBytes(data: Uint8Array): void {
     if (!this.requestPending && this.requestQueue.length === 0) {
-      this.beginFetch(data);
+      // There is no in-flight request, immediately start fetching.
+      this.fetch(data);
     } else {
+      // There are in-flight requests, queue request to ensure responses are
+      // delivered in the correct order.
+      //
+      // TODO(yannic): Would it be more efficient to immediately send the
+      // request and only wait for all previous requests to finish before
+      // sending the response back to the caller.
       this.requestQueue.push(data);
     }
   }
 
-  private beginFetch(data: Uint8Array) {
+  private async fetch(data: Uint8Array) {
     assertTrue(!this.requestPending);
     this.requestPending = true;
-    // Deliberately not using fetchWithTimeout() here. These queries can be
-    // arbitrarily long.
-    // Deliberately not setting cache: no-cache. Doing so invalidates also the
-    // CORS pre-flight responses, causing one OPTIONS request for each POST.
-    // no-cache is also useless because trace-processor's replies are already
-    // marked as no-cache and browsers generally already assume that POST
-    // requests are not idempotent.
-    fetch(RPC_URL + 'rpc', {
-      method: 'post',
-      headers: {'Content-Type': 'application/x-protobuf'},
-      body: data,
-    })
-        .then(resp => this.endFetch(resp))
-        .catch(err => this.errorHandler(err));
-  }
 
-  private endFetch(resp: Response) {
-    assertTrue(this.requestPending);
-    if (resp.status !== 200) {
-      throw new Error(`HTTP ${resp.status} - ${resp.statusText}`);
-    }
-    resp.arrayBuffer().then(arrBuf => {
+    try {
+      // Deliberately not using fetchWithTimeout() here. These queries can be
+      // arbitrarily long.
+      // Deliberately not setting cache: no-cache. Doing so invalidates also the
+      // CORS pre-flight responses, causing one OPTIONS request for each POST.
+      // no-cache is also useless because trace-processor's replies are already
+      // marked as no-cache and browsers generally already assume that POST
+      // requests are not idempotent.
+      const response = await fetch(RPC_URL + 'rpc', {
+        method: 'post',
+        headers: {'Content-Type': 'application/x-protobuf'},
+        body: data,
+      });
+      if (response.status !== 200) {
+        this.handleFetchError(
+            `HTTP ${response.status} - ${response.statusText}`);
+        return;
+      }
+
+      const body = await response.arrayBuffer();
       // Note: another request can sneak in via enqueueRequest() between the
       // arrayBuffer() call and this continuation. At this point
       // this.pendingRequest might be set again.
       // If not (the most common case) submit the next queued request, if any.
       this.requestPending = false;
       if (this.requestQueue.length > 0) {
-        this.beginFetch(this.requestQueue.shift()!);
+        // We intentionally don't await the response here!
+        this.fetch(this.requestQueue.shift()!);
       }
-      super.onRpcResponseBytes(new Uint8Array(arrBuf));
-    });
+      super.onRpcResponseBytes(new Uint8Array(body));
+    } catch (error) {
+      // Catch error during fetch or when reading the reponse body fails.
+      this.handleFetchError(`HTTP RPC failed: ${error}`);
+    }
+  }
+
+  private handleFetchError(error: string) {
+    // TODO(yannic): Do we need to set `requestPending` to `false` here?
+    // What should happen to requests that have been queued before this
+    // one failed?
+    this.errorHandler(error);
   }
 
   static async checkConnection(): Promise<HttpRpcState> {
