@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fc6504c_4f08e43c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120679
+      },
+      "writtenOn": "2021-12-22T11:34:48Z",
+      "side": 1,
+      "message": "@primiano, unfortunately the patch didn\u0027t work as expected due to ## complications in macro expansions. Can we please try again? Thanks a lot!",
+      "revId": "93446e5775c011ba7c0d0496f10bc15bc2d492b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
