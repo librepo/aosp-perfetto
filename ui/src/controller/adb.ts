@@ -78,20 +78,22 @@ export class AdbOverWebUsb implements Adb {
   private usbInterfaceNumber?: number;
   private usbReadEndpoint = -1;
   private usbWriteEpEndpoint = -1;
-  private filter = {
+  private static filter = {
     classCode: 255,    // USB vendor specific code
     subclassCode: 66,  // Android vendor specific subclass
     protocolCode: 1    // Adb protocol
   };
 
-  async findDevice() {
+  constructor(private forseInspect = false) {}
+
+  static async findDevice() {
     if (!('usb' in navigator)) {
       throw new Error('WebUSB not supported by the browser (requires HTTPS)');
     }
-    return navigator.usb.requestDevice({filters: [this.filter]});
+    return navigator.usb.requestDevice({filters: [AdbOverWebUsb.filter]});
   }
 
-  async getPairedDevices() {
+  static async getPairedDevices() {
     try {
       return navigator.usb.getDevices();
     } catch (e) {  // WebUSB not available.
@@ -117,6 +119,11 @@ export class AdbOverWebUsb implements Adb {
     this.key = await AdbOverWebUsb.initKey();
 
     await this.dev.open();
+    if (this.forseInspect) {
+      console.log('Resetting the USB device.');
+      await this.dev.reset();  // The reset is done so that we can claim the
+                               // device before adb server can.
+    }
 
     const {configValue, usbInterfaceNumber, endpoints} =
         this.findInterfaceAndEndpoint();
@@ -167,9 +174,9 @@ export class AdbOverWebUsb implements Adb {
     for (const config of this.dev.configurations) {
       for (const interface_ of config.interfaces) {
         for (const alt of interface_.alternates) {
-          if (alt.interfaceClass === this.filter.classCode &&
-              alt.interfaceSubclass === this.filter.subclassCode &&
-              alt.interfaceProtocol === this.filter.protocolCode) {
+          if (alt.interfaceClass === AdbOverWebUsb.filter.classCode &&
+              alt.interfaceSubclass === AdbOverWebUsb.filter.subclassCode &&
+              alt.interfaceProtocol === AdbOverWebUsb.filter.protocolCode) {
             return {
               configValue: config.configurationValue,
               usbInterfaceNumber: interface_.interfaceNumber,
