@@ -1268,7 +1268,7 @@ function recordingLog() {
 async function addAndroidDevice() {
   let device: USBDevice;
   try {
-    device = await new AdbOverWebUsb().findDevice();
+    device = await AdbOverWebUsb.findDevice();
   } catch (e) {
     const err = `No device found: ${e.name}: ${e.message}`;
     console.error(err, e);
@@ -1289,7 +1289,7 @@ async function addAndroidDevice() {
 
 export async function updateAvailableAdbDevices(
     preferredDeviceSerial?: string) {
-  const devices = await new AdbOverWebUsb().getPairedDevices();
+  const devices = await AdbOverWebUsb.getPairedDevices();
 
   let recordingTarget: AdbRecordingTarget|undefined = undefined;
 

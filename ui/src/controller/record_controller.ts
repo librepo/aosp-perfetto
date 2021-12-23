@@ -19,6 +19,7 @@ import {
 } from '../base/string_utils';
 import {Actions} from '../common/actions';
 import {TRACE_SUFFIX} from '../common/constants';
+import {ADB_RESET_DEVICE_FLAG} from '../common/feature_flags';
 import {
   AndroidLogConfig,
   AndroidLogId,
@@ -615,7 +616,7 @@ export class RecordController extends Controller<'main'> implements Consumer {
   private consumerPort: ConsumerPort;
   private traceBuffer: Uint8Array[] = [];
   private bufferUpdateInterval: ReturnType<typeof setTimeout>|undefined;
-  private adb = new AdbOverWebUsb();
+  private adb = new AdbOverWebUsb(ADB_RESET_DEVICE_FLAG.get());
   private recordedTraceSuffix = TRACE_SUFFIX;
   private fetchedCategories = false;
 
