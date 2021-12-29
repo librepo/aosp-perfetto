@@ -35,21 +35,33 @@
 
 namespace perfetto {
 
-// This template provides a way to convert an abstract timestamp into the trace
-// clock timebase in nanoseconds. By specialising this template and defining
-// static ConvertTimestampToTraceTimeNs function in it the user can register
-// additional timestamp types. The return value should specify the clock used by
-// the timestamp as well as its value in nanoseconds.
+// A function for converting an abstract timestamp into a
+// perfetto::TraceTimestamp struct. By specialising this template and defining
+// static ConvertTimestampToTraceTime function in it the user can register
+// additional timestamp types. The return value should specify the
+// clock domain used by the timestamp as well as its value.
 //
-// The users should see the specialisation for uint64_t below as an example.
-// Note that the specialisation should be defined in perfetto namespace.
+// The supported clock domains are the ones described in
+// perfetto.protos.ClockSnapshot, except the clock_id 64, which is reserved for
+// TrackEventIncrementalState::kClockIdIncremental (used internally). If the
+// domain is that of a custom sequence-scoped clock other than
+// TrackEventIncrementalState::kClockIdIncremental (i.e. clock_id in the range
+// [65, 127]) or that of a custom globally-scoped clock (i.e. clock_id in the
+// range [128, MAX]), the user must emit ClockSnapshot packets according to the rules
+// described in perfetto/docs/concepts/clock-sync.md.
+//
+// The timestamp value for the builtin clock domains (i.e. clock_id in the range
+// [1, 63]) should be in nanoseconds. For a custom clock domain (i.e. clock_id
+// in the range [65, MAX], the timestamp value can be in an arbitrary unit, as
+// long as perfetto.protos.ClockSnapshot.unit_multiplier_ns is set accordingly
+// in the clock snapshot.
 template <typename T>
 struct TraceTimestampTraits;
 
 // A pass-through implementation for raw uint64_t nanosecond timestamps.
 template <>
 struct TraceTimestampTraits<uint64_t> {
-  static inline TraceTimestamp ConvertTimestampToTraceTimeNs(
+  static inline TraceTimestamp ConvertTimestampToTraceTime(
       const uint64_t& timestamp) {
     return {internal::TrackEventInternal::GetClockId(), timestamp};
   }
@@ -58,7 +70,7 @@ struct TraceTimestampTraits<uint64_t> {
 // A pass-through implementation for the trace timestamp structure.
 template <>
 struct TraceTimestampTraits<TraceTimestamp> {
-  static inline TraceTimestamp ConvertTimestampToTraceTimeNs(
+  static inline TraceTimestamp ConvertTimestampToTraceTime(
       const TraceTimestamp& timestamp) {
     return timestamp;
   }
@@ -86,7 +98,7 @@ static constexpr bool IsValidNormalTrack() {
 template <typename T,
           typename CanBeConvertedToNsCheck = decltype(
               ::perfetto::TraceTimestampTraits<typename base::remove_cvref_t<
-                  T>>::ConvertTimestampToTraceTimeNs(std::declval<T>())),
+                  T>>::ConvertTimestampToTraceTime(std::declval<T>())),
           typename NotTrackCheck =
               typename std::enable_if<!IsValidNormalTrack<T>()>::type,
           typename NotLambdaCheck =
@@ -239,7 +251,7 @@ class TrackEventDataSource
                                Arguments&&... args) PERFETTO_NO_INLINE {
     TraceForCategoryImpl(instances, category, event_name, type,
                          TrackEventInternal::kDefaultTrack,
-                         TrackEventInternal::GetTimeNs(),
+                         TrackEventInternal::GetTraceTime(),
                          std::forward<Arguments>(args)...);
   }
 
@@ -261,7 +273,7 @@ class TrackEventDataSource
                                Arguments&&... args) PERFETTO_NO_INLINE {
     TraceForCategoryImpl(
         instances, category, event_name, type, std::forward<TrackType>(track),
-        TrackEventInternal::GetTimeNs(), std::forward<Arguments>(args)...);
+        TrackEventInternal::GetTraceTime(), std::forward<Arguments>(args)...);
   }
 
   // Trace point which takes a timestamp, but not track.
@@ -314,7 +326,7 @@ class TrackEventDataSource
                                ValueType value) PERFETTO_ALWAYS_INLINE {
     PERFETTO_DCHECK(type == perfetto::protos::pbzero::TrackEvent::TYPE_COUNTER);
     TraceForCategory(instances, category, /*name=*/nullptr, type, track,
-                     TrackEventInternal::GetTimeNs(), value);
+                     TrackEventInternal::GetTraceTime(), value);
   }
 
   // Trace point with with a timestamp and a counter sample.
@@ -389,15 +401,15 @@ class TrackEventDataSource
     TrackRegistry::Get()->EraseTrack(track);
   }
 
-  // Returns the current trace timestamp in nanoseconds. Note the returned
-  // timebase may vary depending on the platform, but will always match the
-  // timestamps recorded by track events (see GetTraceClockId).
-  static uint64_t GetTraceTimeNs() { return TrackEventInternal::GetTimeNs(); }
+  // // Returns the current trace timestamp in nanoseconds. Note the returned
+  // // timebase may vary depending on the platform, but will always match the
+  // // timestamps recorded by track events (see GetTraceClockId).
+  // static auto GetTraceTime() { return TrackEventInternal::GetTraceTime(); }
 
-  // Returns the type of clock used by GetTraceTimeNs().
-  static constexpr protos::pbzero::BuiltinClock GetTraceClockId() {
-    return TrackEventInternal::GetClockId();
-  }
+  // // Returns the type of clock used by GetTraceTimeNs().
+  // static constexpr protos::pbzero::BuiltinClock GetTraceClockId() {
+  //   return TrackEventInternal::GetClockId();
+  // }
 
  private:
   // Each category has its own enabled/disabled state, stored in the category
@@ -418,7 +430,7 @@ class TrackEventDataSource
 
   template <typename CategoryType,
             typename TrackType = Track,
-            typename TimestampType = uint64_t,
+            typename TimestampType = TraceTimestamp,
             typename TimestampTypeCheck = typename std::enable_if<
                 IsValidTimestamp<TimestampType>()>::type,
             typename TrackTypeCheck =
@@ -445,7 +457,7 @@ class TrackEventDataSource
           }
 
           TraceTimestamp trace_timestamp = ::perfetto::TraceTimestampTraits<
-              TimestampType>::ConvertTimestampToTraceTimeNs(timestamp);
+              TimestampType>::ConvertTimestampToTraceTime(timestamp);
 
           // Make sure incremental state is valid.
           TraceWriterBase* trace_writer = ctx.tls_inst_->trace_writer.get();
@@ -459,7 +471,8 @@ class TrackEventDataSource
           // Write the track descriptor before any event on the track.
           if (track) {
             TrackEventInternal::WriteTrackDescriptorIfNeeded(
-                track, trace_writer, incr_state);
+                track, trace_writer, incr_state,
+                TrackEventInternal::GetTraceTime());
           }
 
           // Write the event itself.
@@ -513,7 +526,8 @@ class TrackEventDataSource
     TrackRegistry::Get()->UpdateTrack(track, std::move(callback));
     Base::template Trace([&](typename Base::TraceContext ctx) {
       TrackEventInternal::WriteTrackDescriptor(
-          track, ctx.tls_inst_->trace_writer.get());
+          track, ctx.tls_inst_->trace_writer.get(), ctx.GetIncrementalState(),
+          TrackEventInternal::GetTraceTime());
     });
   }
 
