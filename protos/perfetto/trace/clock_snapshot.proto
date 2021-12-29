@@ -40,7 +40,8 @@ message ClockSnapshot {
     // Clock IDs have the following semantic:
     // [1, 63]:    Builtin types, see BuiltinClock from
     //             ../common/builtin_clock.proto.
-    // [64, 127]:  User-defined clocks. These clocks are sequence-scoped. They
+    // 64:         Used for incremental clock  (kClockIdIncremental)
+    // [65, 127]:  User-defined clocks. These clocks are sequence-scoped. They
     //             are only valid within the same |trusted_packet_sequence_id|
     //             (i.e. only for TracePacket(s) emitted by the same TraceWriter
     //             that emitted the clock snapshot).
