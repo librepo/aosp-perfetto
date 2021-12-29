@@ -140,6 +140,53 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "12f59413_0195ebfa",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2021-12-29T21:50:47Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "0fa990df_0df2d33f",
+      "range": {
+        "startLine": 325,
+        "startChar": 8,
+        "endLine": 325,
+        "endChar": 22
+      },
+      "revId": "5fdecbaa7babb954552e3663bb8dbb5430c92f4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a164201_165a7f48",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2021-12-29T21:50:47Z",
+      "side": 1,
+      "message": "@eric, why do we need to pass this ?",
+      "range": {
+        "startLine": 348,
+        "startChar": 40,
+        "endLine": 348,
+        "endChar": 59
+      },
+      "revId": "5fdecbaa7babb954552e3663bb8dbb5430c92f4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dc3b2732_f614059c",
         "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
         "patchSetId": 8
@@ -209,6 +256,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "389479c1_490dc686",
+        "filename": "include/perfetto/tracing/internal/track_event_macros.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2021-12-29T21:50:47Z",
+      "side": 1,
+      "message": "Is it possible to avoid this macro ?\n\nGenerally, C++ macros should be used only if nothing else is possible.",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 154,
+        "endChar": 17
+      },
+      "revId": "5fdecbaa7babb954552e3663bb8dbb5430c92f4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cda99f32_09d5a976",
         "filename": "src/tracing/internal/track_event_internal.cc",
         "patchSetId": 8
@@ -220,6 +290,30 @@
       "writtenOn": "2021-01-21T10:53:58Z",
       "side": 1,
       "message": "should we still pass a `uint64_t timestamp_ns` here, given that the code below assumes timestamp.value is in ns?",
+      "range": {
+        "startLine": 355,
+        "startChar": 10,
+        "endLine": 355,
+        "endChar": 24
+      },
+      "revId": "5fdecbaa7babb954552e3663bb8dbb5430c92f4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaf8b7ae_3a55f93c",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2021-12-29T21:50:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cda99f32_09d5a976",
       "range": {
         "startLine": 355,
         "startChar": 10,
@@ -260,6 +354,30 @@
       "writtenOn": "2021-01-21T10:53:58Z",
       "side": 1,
       "message": "nit: {} if this remains multi-line",
+      "range": {
+        "startLine": 395,
+        "startChar": 52,
+        "endLine": 395,
+        "endChar": 53
+      },
+      "revId": "5fdecbaa7babb954552e3663bb8dbb5430c92f4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc4e772a_f5caca4e",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2021-12-29T21:50:47Z",
+      "side": 1,
+      "message": "btw, this if-condition is removed by this CL ( https://android-review.googlesource.com/c/platform/external/perfetto/+/1881708 )",
+      "parentUuid": "6ccf558f_8b4fa5fd",
       "range": {
         "startLine": 395,
         "startChar": 52,
@@ -318,6 +436,30 @@
       "writtenOn": "2021-01-25T17:49:10Z",
       "side": 1,
       "message": "Let\u0027s do the subtraction using nanoseconds first and then divide to get the best precision here.",
+      "range": {
+        "startLine": 412,
+        "startChar": 53,
+        "endLine": 412,
+        "endChar": 68
+      },
+      "revId": "5fdecbaa7babb954552e3663bb8dbb5430c92f4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f344af9_1309691d",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2021-12-29T21:50:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "31e85436_da8f5519",
       "range": {
         "startLine": 412,
         "startChar": 53,

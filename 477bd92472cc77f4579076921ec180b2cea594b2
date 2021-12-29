@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86554fb3_d38fe965",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2021-12-29T21:50:47Z",
+      "side": 0,
+      "message": "It\u0027s bad idea to use C++ lambda in header files. The reason being, they represent a different type and hence different object in every TU (translation unit) that  include the header file.",
+      "range": {
+        "startLine": 476,
+        "startChar": 41,
+        "endLine": 481,
+        "endChar": 9
+      },
+      "revId": "477bd92472cc77f4579076921ec180b2cea594b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
