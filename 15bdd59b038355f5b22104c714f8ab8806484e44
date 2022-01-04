@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d64f03d_77adc6a8",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-04T18:57:16Z",
+      "side": 1,
+      "message": "so the problem in the past with this is that the reset is asynchronous and that await is pure placebo (it doesn\u0027t wait for the full HW reset, it just waits that the OS has sent the command to the USB stack).\n\nSo after this reset you are racing with the USB controller. As a matter of facts on Mac and Windows this was failing consistently on most pcs, on Linux was working fine (maybe by virtue of the USB stack being different on linux).\n\nI don\u0027t know what\u0027s the proper way of dealing with this.\nI think pragmatically we\u0027d have to poll for the descriptor to be available for up to X seconds.\n\n\nI\u0027d much rather make this into a dialog with something like \"Failed to claim the USB device. Press hard reset to steal the deice from ADB\" or something similar, than reintroducing this racy code",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 76
+      },
+      "revId": "15bdd59b038355f5b22104c714f8ab8806484e44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
