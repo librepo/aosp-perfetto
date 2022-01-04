@@ -16,6 +16,23 @@
       "message": "@primiano, unfortunately the patch didn\u0027t work as expected due to ## complications in macro expansions. Can we please try again? Thanks a lot!",
       "revId": "93446e5775c011ba7c0d0496f10bc15bc2d492b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10c4f6eb_5809d0c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-04T11:13:08Z",
+      "side": 1,
+      "message": "Actually this doesn\u0027t work because it does not ignore_result the arguments now. See the errors from the CI.",
+      "revId": "93446e5775c011ba7c0d0496f10bc15bc2d492b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
