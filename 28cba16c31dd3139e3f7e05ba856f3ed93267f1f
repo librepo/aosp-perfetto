@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4eee08c0_1d539dff",
+        "filename": "test/trace_processor/chrome/scroll_jank_cause_queuing_delay_general_validation.out",
+        "patchSetId": 5
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-01-04T19:08:12Z",
+      "side": 1,
+      "message": "Did we figure out why these became perfectly rounded integers? They are averages, its possible it just works out perfectly round but seems suspicious.",
+      "range": {
+        "startLine": 3,
+        "startChar": 9,
+        "endLine": 3,
+        "endChar": 15
+      },
+      "revId": "28cba16c31dd3139e3f7e05ba856f3ed93267f1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
