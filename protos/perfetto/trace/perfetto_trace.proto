@@ -2708,6 +2708,14 @@ message ClockSnapshot {
 
 // End of protos/perfetto/trace/clock_snapshot.proto
 
+// Begin of protos/perfetto/trace/common/cpu_curr_frequency_counters.proto
+
+message CpuCurrFrequencyCounters {
+  optional int64 scaling_cur_frequency = 1;
+}
+
+// End of protos/perfetto/trace/common/cpu_curr_frequency_counters.proto
+
 // Begin of protos/perfetto/common/descriptor.proto
 
 // The protocol compiler can output a FileDescriptorSet containing the .proto
@@ -9193,6 +9201,7 @@ message TracePacket {
     FrameTimelineEvent frame_timeline_event = 76;
     AndroidEnergyEstimationBreakdown android_energy_estimation_breakdown = 77;
     UiState ui_state = 78;
+    CpuCurrFrequencyCounters cpu_curr_frequency = 79;
 
     // Only used in profile packets.
     ProfiledFrameSymbols profiled_frame_symbols = 55;
