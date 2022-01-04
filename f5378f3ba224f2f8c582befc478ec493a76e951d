@@ -16,6 +16,115 @@
       "message": "Please take a look.",
       "revId": "f5378f3ba224f2f8c582befc478ec493a76e951d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e02de141_ac6df1c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-01-04T15:25:25Z",
+      "side": 1,
+      "message": "awesome! Great improvement, couple of small comments. One thing I was wondering was if everything that uses the port could end up in one place, if so that would be really cool and much simpler. ",
+      "revId": "f5378f3ba224f2f8c582befc478ec493a76e951d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74f090b1_c43abcc9",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-01-04T15:25:25Z",
+      "side": 1,
+      "message": "nit: is this out of date now?",
+      "range": {
+        "startLine": 791,
+        "startChar": 22,
+        "endLine": 794,
+        "endChar": 31
+      },
+      "revId": "f5378f3ba224f2f8c582befc478ec493a76e951d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e83fdcd6_473d9659",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-01-04T15:25:25Z",
+      "side": 1,
+      "message": "nit: rather than this could we throw like below if the extension isn\u0027t available? I believe it\u0027s quite hard to get here since (I assume) we only show the UI if the Chrome extension exists but even so it would nice to only have to handle a single error path from this.",
+      "range": {
+        "startLine": 812,
+        "startChar": 15,
+        "endLine": 812,
+        "endChar": 29
+      },
+      "revId": "f5378f3ba224f2f8c582befc478ec493a76e951d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d4fd96d_a5ca5403",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-01-04T15:25:25Z",
+      "side": 1,
+      "message": "nice improvement :) Would it be possible to move all the addListener stuff to one place? I think that could be even simpler. At the moment it\u0027s a bit spread out between here and ChromeExtensionConsumerPort. I think maybe almost everything could end up in ChromeExtensionConsumerPort with maybe just a static method for \u0027hasChromeExtension\u0027 for the to hide/show the UI then we wouldn\u0027t even need the global.",
+      "range": {
+        "startLine": 246,
+        "startChar": 0,
+        "endLine": 257,
+        "endChar": 11
+      },
+      "revId": "f5378f3ba224f2f8c582befc478ec493a76e951d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9061945d_5b3dbb8a",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 1134,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-01-04T15:25:25Z",
+      "side": 1,
+      "message": "nit: This could maybe be a static method (hasChromeExtension or similar) then we might not even need a global for the extensionPort.",
+      "range": {
+        "startLine": 1134,
+        "startChar": 11,
+        "endLine": 1134,
+        "endChar": 32
+      },
+      "revId": "f5378f3ba224f2f8c582befc478ec493a76e951d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
