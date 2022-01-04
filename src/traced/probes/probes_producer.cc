@@ -47,6 +47,7 @@
 #include "src/traced/probes/ps/process_stats_data_source.h"
 #include "src/traced/probes/sys_stats/sys_stats_data_source.h"
 #include "src/traced/probes/system_info/system_info_data_source.h"
+#include "src/traced/probes/common/linux_cpu_curr_frequency_sysfs_data_source.h"
 
 #include "protos/perfetto/config/ftrace/ftrace_config.gen.h"
 #include "protos/perfetto/trace/filesystem/inode_file_map.pbzero.h"
@@ -78,6 +79,7 @@ ProbesDataSource::Descriptor const* const kAllDataSources[]{
     &MetatraceDataSource::descriptor,            //
     &SystemInfoDataSource::descriptor,           //
     &InitialDisplayStateDataSource::descriptor,  //
+    &LinuxCpuCurrFrequencySysfsDataSource::descriptor,      //
 };
 }  // namespace
 
@@ -190,6 +192,8 @@ void ProbesProducer::SetupDataSource(DataSourceInstanceID instance_id,
     data_source = CreateSystemInfoDataSource(session_id, config);
   } else if (config.name() == InitialDisplayStateDataSource::descriptor.name) {
     data_source = CreateInitialDisplayStateDataSource(session_id, config);
+  } else if (config.name() == LinuxCpuCurrFrequencySysfsDataSource::descriptor.name) {
+    data_source = CreateLinuxCpuCurrFrequencySysfsDataSource(session_id, config);
   }
 
   if (!data_source) {
@@ -354,6 +358,16 @@ ProbesProducer::CreateInitialDisplayStateDataSource(
   return std::unique_ptr<ProbesDataSource>(new InitialDisplayStateDataSource(
       task_runner_, config, session_id,
       endpoint_->CreateTraceWriter(buffer_id)));
+}
+
+std::unique_ptr<ProbesDataSource>
+ProbesProducer::CreateLinuxCpuCurrFrequencySysfsDataSource(
+    TracingSessionID session_id,
+    const DataSourceConfig& config) {
+  auto buffer_id = static_cast<BufferID>(config.target_buffer());
+  return std::unique_ptr<ProbesDataSource>(
+      new LinuxCpuCurrFrequencySysfsDataSource(config, task_runner_, session_id,
+                                    endpoint_->CreateTraceWriter(buffer_id)));
 }
 
 void ProbesProducer::StopDataSource(DataSourceInstanceID id) {

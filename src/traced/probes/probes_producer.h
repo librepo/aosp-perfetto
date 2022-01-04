@@ -102,6 +102,9 @@ class ProbesProducer : public Producer, public FtraceController::Observer {
   std::unique_ptr<ProbesDataSource> CreateInitialDisplayStateDataSource(
       TracingSessionID session_id,
       const DataSourceConfig& config);
+  std::unique_ptr<ProbesDataSource> CreateLinuxCpuCurrFrequencySysfsDataSource(
+      TracingSessionID session_id,
+      const DataSourceConfig& config);
   void ActivateTrigger(std::string trigger);
 
   // Calls `cb` when all data sources have been registered.
