@@ -1,0 +1,294 @@
+packet {
+  trusted_uid: 947406
+  clock_snapshot {
+    clocks {
+      clock_id: 6
+      timestamp: 333166912593959
+    }
+    clocks {
+      clock_id: 3
+      timestamp: 333166912593959
+    }
+    primary_trace_clock: BUILTIN_CLOCK_BOOTTIME
+  }
+  trusted_packet_sequence_id: 1
+}
+packet {
+  trusted_uid: 947406
+  clock_snapshot {
+    clocks {
+      clock_id: 6
+      timestamp: 333166912646476
+    }
+    clocks {
+      clock_id: 3
+      timestamp: 333166912646476
+    }
+    primary_trace_clock: BUILTIN_CLOCK_BOOTTIME
+  }
+  trusted_packet_sequence_id: 1
+}
+packet {
+  trusted_uid: 947406
+  trusted_packet_sequence_id: 1
+  synchronization_marker: "\202Gzv\262\215B\272\201\33432mW\240y"
+}
+packet {
+  trusted_uid: 947406
+  trusted_packet_sequence_id: 1
+  trace_config {
+    buffers {
+      size_kb: 1024
+    }
+    data_sources {
+      config {
+        name: "track_event"
+      }
+    }
+  }
+}
+packet {
+  trusted_uid: 947406
+  trusted_packet_sequence_id: 1
+  system_info {
+    utsname {
+      sysname: "Darwin"
+      version: "Darwin Kernel Version 21.2.0: Sun Nov 28 20:28:54 PST 2021; root:xnu-8019.61.5~1/RELEASE_X86_64"
+      release: "21.2.0"
+      machine: "x86_64"
+    }
+    tracing_service_version: "Perfetto v22.1-06094a466 (06094a4661d2b41cd4e739ac45153ce066ebd6ae)"
+  }
+}
+packet {
+  trusted_uid: 947406
+  timestamp: 333166912608275
+  trusted_packet_sequence_id: 1
+  service_event {
+    tracing_started: true
+  }
+}
+packet {
+  trusted_uid: 947406
+  timestamp: 333166913040312
+  trusted_packet_sequence_id: 1
+  service_event {
+    all_data_sources_started: true
+  }
+}
+packet {
+  trusted_uid: 947406
+  timestamp: 333167915346089
+  trusted_packet_sequence_id: 1
+  service_event {
+    tracing_disabled: true
+  }
+}
+packet {
+  trusted_uid: 0
+  timestamp: 333166913355988
+  trusted_packet_sequence_id: 2
+  sequence_flags: 2
+  previous_packet_dropped: true
+  timestamp_clock_id: 3
+  track_descriptor {
+    uuid: 9026284506339422788
+    process {
+      pid: 61056
+      process_name: "Example"
+    }
+  }
+}
+packet {
+  trusted_uid: 0
+  timestamp: 333166913383242
+  trusted_packet_sequence_id: 2
+  sequence_flags: 1
+  timestamp_clock_id: 3
+  trace_packet_defaults {
+    track_event_defaults {
+      track_uuid: 9026284506334348693
+    }
+    timestamp_clock_id: 3
+  }
+}
+packet {
+  trusted_uid: 0
+  timestamp: 333166913387304
+  trusted_packet_sequence_id: 2
+  sequence_flags: 2
+  timestamp_clock_id: 3
+  track_descriptor {
+    uuid: 9026284506334348693
+    thread {
+      pid: 61056
+      tid: 5437393
+      thread_name: ""
+    }
+    parent_uuid: 9026284506339422788
+  }
+}
+packet {
+  trusted_uid: 0
+  timestamp: 333166913416957
+  trusted_packet_sequence_id: 2
+  sequence_flags: 2
+  timestamp_clock_id: 3
+  track_descriptor {
+    uuid: 9026284506339422788
+    process {
+      pid: 61056
+      process_name: "Example"
+    }
+  }
+}
+packet {
+  trusted_uid: 0
+  timestamp: 333166913383242
+  trusted_packet_sequence_id: 2
+  track_event {
+    category_iids: 1
+    type: TYPE_SLICE_BEGIN
+    name_iid: 1
+  }
+  interned_data {
+    event_categories {
+      iid: 1
+      name: "rendering"
+    }
+    event_names {
+      iid: 1
+      name: "DrawGame"
+    }
+  }
+  sequence_flags: 2
+  timestamp_clock_id: 3
+}
+packet {
+  trusted_uid: 0
+  timestamp: 333166913470804
+  trusted_packet_sequence_id: 2
+  track_event {
+    category_iids: 1
+    debug_annotations {
+      name_iid: 1
+      int_value: 1
+    }
+    type: TYPE_SLICE_BEGIN
+    name_iid: 2
+  }
+  interned_data {
+    event_names {
+      iid: 2
+      name: "DrawPlayer"
+    }
+    debug_annotation_names {
+      iid: 1
+      name: "player_number"
+    }
+  }
+  sequence_flags: 2
+  timestamp_clock_id: 3
+}
+packet {
+  trusted_uid: 0
+  timestamp: 333167414155709
+  trusted_packet_sequence_id: 2
+  track_event {
+    type: TYPE_SLICE_END
+  }
+  sequence_flags: 2
+  timestamp_clock_id: 3
+}
+packet {
+  trusted_uid: 0
+  timestamp: 333167414190169
+  trusted_packet_sequence_id: 2
+  track_event {
+    category_iids: 1
+    debug_annotations {
+      name_iid: 1
+      int_value: 2
+    }
+    type: TYPE_SLICE_BEGIN
+    name_iid: 2
+  }
+  sequence_flags: 2
+  timestamp_clock_id: 3
+}
+packet {
+  trusted_uid: 0
+  timestamp: 333167914723456
+  trusted_packet_sequence_id: 2
+  track_event {
+    type: TYPE_SLICE_END
+  }
+  sequence_flags: 2
+  timestamp_clock_id: 3
+}
+packet {
+  trusted_uid: 0
+  timestamp: 333167914743467
+  trusted_packet_sequence_id: 2
+  track_event {
+    type: TYPE_SLICE_END
+  }
+  sequence_flags: 2
+  timestamp_clock_id: 3
+}
+packet {
+  trusted_uid: 0
+  timestamp: 333167914756711
+  trusted_packet_sequence_id: 2
+  sequence_flags: 2
+  timestamp_clock_id: 3
+  track_descriptor {
+    uuid: 11274699343839835806
+    name: "Framerate"
+    parent_uuid: 9026284506339422788
+    counter {
+    }
+  }
+}
+packet {
+  trusted_uid: 0
+  timestamp: 333167914746093
+  trusted_packet_sequence_id: 2
+  track_event {
+    type: TYPE_COUNTER
+    track_uuid: 11274699343839835806
+    counter_value: 120
+  }
+  sequence_flags: 2
+  timestamp_clock_id: 3
+}
+packet {
+  trusted_uid: 947406
+  timestamp: 333167915687301
+  trusted_packet_sequence_id: 1
+  service_event {
+    read_tracing_buffers_completed: true
+  }
+}
+packet {
+  trusted_uid: 947406
+  trusted_packet_sequence_id: 1
+  trace_stats {
+    buffer_stats {
+      bytes_written: 4096
+      chunks_written: 1
+      buffer_size: 1048576
+      bytes_read: 4096
+      chunks_read: 1
+    }
+    producers_connected: 1
+    producers_seen: 1
+    data_sources_registered: 1
+    data_sources_seen: 1
+    tracing_sessions: 1
+    total_buffers: 1
+    chunks_discarded: 0
+    patches_discarded: 0
+    invalid_packets: 0
+  }
+}
