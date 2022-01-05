@@ -37,6 +37,27 @@ perfetto_host_executable("trace_to_text_lite") {
   ]
 }
 
+source_set("trace_to_text_trivial") {
+  sources = [
+    "trace_to_text_trivial.cc",
+    "trace_to_text_trivial.h",
+  ]
+  testonly = true
+  deps = [
+    "../../../protos/perfetto/trace:cpp",
+    "../../../protos/perfetto/trace:descriptor",
+    "../../../protos/perfetto/trace:lite",
+    "../../gn:default_deps",
+    "../../gn:protobuf_full",
+    "../../include/perfetto/tracing",
+    "../../protos/perfetto/common:cpp",
+    "../../protos/perfetto/common:zero",
+    "../../protos/perfetto/trace:zero",
+    "../../protos/perfetto/trace:zero",
+    "../../src/base",
+  ]
+}
+
 source_set("utils") {
   deps = [
     "../../gn:default_deps",
