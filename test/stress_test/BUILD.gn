@@ -14,6 +14,27 @@
 
 import("../../gn/perfetto.gni")
 
+executable("mohit") {
+  testonly = true
+  sources = [ "mohit.cc" ]
+}
+
+
+executable("example") {
+  sources = [ "example.cc",
+              "trace_categories.cc",
+              "trace_categories.h" ]
+  testonly = true
+  deps = [
+    "../../src/tracing:client_api_without_backends",
+    "../../src/tracing:platform_impl",
+    "../../src/tracing:system_backend",
+    "../../src/tracing:in_process_backend",
+    "../../tools/trace_to_text:trace_to_text_trivial",
+  ]
+}
+
+
 executable("stress_test") {
   testonly = true
   sources = [ "stress_test.cc" ]
