@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8f5b12b_1289f801",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-05T19:18:17Z",
+      "side": 1,
+      "message": "A bunch of questions here:\n\n1. What\u0027s the overall goal of this?\n2. directory wise, we already have /examples. Can we avoid having src/examples vs examples?\n3. We actually have already something similar to this in test/client_api_example.cc, what\u0027s the relationship between the two?\n4. We have also some SDK usage examples in examples/sdk/, although they cover explicitly the non-ninja workflow\n\nBut then my question is: who is this for? Who uses the SDK via ninja, outside of chrome?",
+      "revId": "acb5cf820ab044dd0b949ad14d01975a15f334c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
