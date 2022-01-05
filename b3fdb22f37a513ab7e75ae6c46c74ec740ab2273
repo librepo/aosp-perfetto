@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20cb9b90_a034c3fe",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-01-05T21:03:15Z",
+      "side": 1,
+      "message": "nit: take by value so we can accept a moved in str.",
+      "range": {
+        "startLine": 85,
+        "startChar": 32,
+        "endLine": 85,
+        "endChar": 50
+      },
+      "revId": "b3fdb22f37a513ab7e75ae6c46c74ec740ab2273",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcba034b_c6a09900",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-01-05T21:03:15Z",
+      "side": 1,
+      "message": "ToIntVec?",
+      "range": {
+        "startLine": 85,
+        "startChar": 21,
+        "endLine": 85,
+        "endChar": 31
+      },
+      "revId": "b3fdb22f37a513ab7e75ae6c46c74ec740ab2273",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93476b54_ae35fe85",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-01-05T21:03:15Z",
+      "side": 1,
+      "message": "nit: std::move(str) so that StringSplitter takes ownership of the string, and we don\u0027t create copies.",
+      "range": {
+        "startLine": 87,
+        "startChar": 31,
+        "endLine": 87,
+        "endChar": 34
+      },
+      "revId": "b3fdb22f37a513ab7e75ae6c46c74ec740ab2273",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d58a3652_fb4d8309",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-01-05T21:03:15Z",
+      "side": 1,
+      "message": "Should we be using CStringToInt32 from string_utils.h? \n\nhttps://cs.android.com/android/platform/superproject/+/master:external/perfetto/include/perfetto/ext/base/string_utils.h;l\u003d82;drc\u003df4f2b4588ac2d8fd41a1f3d77b3c2d9bd0c4bbcd\n\nMarking resolved since ToInt is defined in this file so seems consistent to use it here, but then we would need to create a string (since cur_token() returns a char* and CStringToInt32 doesn\u0027t need an std::string unlike ToInt).",
+      "range": {
+        "startLine": 88,
+        "startChar": 21,
+        "endLine": 88,
+        "endChar": 26
+      },
+      "revId": "b3fdb22f37a513ab7e75ae6c46c74ec740ab2273",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ed5997e_bfb83cf8",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-01-05T21:03:15Z",
+      "side": 1,
+      "message": "nit: std::move(nspid) since we don\u0027t use it afterwards.",
+      "range": {
+        "startLine": 267,
+        "startChar": 33,
+        "endLine": 267,
+        "endChar": 38
+      },
+      "revId": "b3fdb22f37a513ab7e75ae6c46c74ec740ab2273",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
