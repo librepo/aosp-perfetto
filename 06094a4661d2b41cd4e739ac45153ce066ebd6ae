@@ -1,0 +1,274 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f229072c_a4adedce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-01-05T02:04:18Z",
+      "side": 1,
+      "message": "Thanks for picking this up! I left a few comments below.",
+      "revId": "06094a4661d2b41cd4e739ac45153ce066ebd6ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16931391_864600f6",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-01-05T02:04:18Z",
+      "side": 1,
+      "message": "These two functions are part of the SDK, so we shouldn\u0027t remove them.",
+      "range": {
+        "startLine": 407,
+        "startChar": 17,
+        "endLine": 407,
+        "endChar": 29
+      },
+      "revId": "06094a4661d2b41cd4e739ac45153ce066ebd6ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50925910_252252d3",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-01-05T02:04:18Z",
+      "side": 1,
+      "message": "I think we should use trace_timestamp here too for consistent event ordering.",
+      "range": {
+        "startLine": 475,
+        "startChar": 16,
+        "endLine": 475,
+        "endChar": 50
+      },
+      "revId": "06094a4661d2b41cd4e739ac45153ce066ebd6ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acca500b_003c552c",
+        "filename": "include/perfetto/tracing/internal/track_event_internal.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-01-05T02:04:18Z",
+      "side": 1,
+      "message": "nit: no trailing \u0027_\u0027 please since this is a public field.",
+      "range": {
+        "startLine": 139,
+        "startChar": 28,
+        "endLine": 139,
+        "endChar": 29
+      },
+      "revId": "06094a4661d2b41cd4e739ac45153ce066ebd6ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d27043a_6eb9fbad",
+        "filename": "include/perfetto/tracing/internal/track_event_internal.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-01-05T02:04:18Z",
+      "side": 1,
+      "message": "What\u0027s this for?",
+      "range": {
+        "startLine": 216,
+        "startChar": 18,
+        "endLine": 216,
+        "endChar": 31
+      },
+      "revId": "06094a4661d2b41cd4e739ac45153ce066ebd6ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a96d7416_fd8d1899",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-01-05T02:04:18Z",
+      "side": 1,
+      "message": "nit: kIncrementalTimestamp...",
+      "range": {
+        "startLine": 61,
+        "startChar": 19,
+        "endLine": 61,
+        "endChar": 56
+      },
+      "revId": "06094a4661d2b41cd4e739ac45153ce066ebd6ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47fc911f_0cd7ec33",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-01-05T02:04:18Z",
+      "side": 1,
+      "message": "This should probably check that `timestamp` refers to the incremental clock and isn\u0027t a custom time point passed in by the user.",
+      "range": {
+        "startLine": 344,
+        "startChar": 14,
+        "endLine": 344,
+        "endChar": 32
+      },
+      "revId": "06094a4661d2b41cd4e739ac45153ce066ebd6ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dc2ba95_2e026a57",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-01-05T02:04:18Z",
+      "side": 1,
+      "message": "There\u0027s no guarantee that `timestamp` is in the GetClockId() timebase. Can we use `timestamp` directly instead?",
+      "range": {
+        "startLine": 350,
+        "startChar": 49,
+        "endLine": 350,
+        "endChar": 59
+      },
+      "revId": "06094a4661d2b41cd4e739ac45153ce066ebd6ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9836e4a_9b4dd205",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-01-05T02:04:18Z",
+      "side": 1,
+      "message": "What happens if this relation doesn\u0027t hold? Will the reader get confused since we write an incremental clock as an absolute value?",
+      "range": {
+        "startLine": 395,
+        "startChar": 37,
+        "endLine": 395,
+        "endChar": 39
+      },
+      "revId": "06094a4661d2b41cd4e739ac45153ce066ebd6ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f0b1ef3_459522af",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-01-05T02:04:18Z",
+      "side": 1,
+      "message": "This contradicts the DCHECK above. Which one should change? :)",
+      "range": {
+        "startLine": 421,
+        "startChar": 6,
+        "endLine": 421,
+        "endChar": 29
+      },
+      "revId": "06094a4661d2b41cd4e739ac45153ce066ebd6ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "214fc6b2_721cee32",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1050,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-01-05T02:04:18Z",
+      "side": 1,
+      "message": "nit: Is the track needed here? Seems like we could just emit events on the default thread.",
+      "range": {
+        "startLine": 1050,
+        "startChar": 18,
+        "endLine": 1050,
+        "endChar": 23
+      },
+      "revId": "06094a4661d2b41cd4e739ac45153ce066ebd6ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25ccba09_8517923e",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1055,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-01-05T02:04:18Z",
+      "side": 1,
+      "message": "nit: only use kConstantNamingStyle for compile-time constants. I think these could be replaced with hard-coded numbers since using a real clock doesn\u0027t really add much value here.",
+      "range": {
+        "startLine": 1055,
+        "startChar": 11,
+        "endLine": 1055,
+        "endChar": 29
+      },
+      "revId": "06094a4661d2b41cd4e739ac45153ce066ebd6ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
