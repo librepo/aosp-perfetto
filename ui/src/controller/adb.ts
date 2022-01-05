@@ -24,6 +24,8 @@ const textDecoder = new _TextDecoder();
 export const VERSION_WITH_CHECKSUM = 0x01000000;
 export const VERSION_NO_CHECKSUM = 0x01000001;
 export const DEFAULT_MAX_PAYLOAD_BYTES = 256 * 1024;
+export const ADB_CLAIM_POLLING_PERIOD_MS = 100;
+export const ADB_CLAIM_POLLING_MAX_TRIES = 10;
 
 export enum AdbState {
   DISCONNECTED = 0,
@@ -78,20 +80,22 @@ export class AdbOverWebUsb implements Adb {
   private usbInterfaceNumber?: number;
   private usbReadEndpoint = -1;
   private usbWriteEpEndpoint = -1;
-  private filter = {
+  private static filter = {
     classCode: 255,    // USB vendor specific code
     subclassCode: 66,  // Android vendor specific subclass
     protocolCode: 1    // Adb protocol
   };
 
-  async findDevice() {
+  constructor(private resetDeviceOnConnect = false) {}
+
+  static async findDevice() {
     if (!('usb' in navigator)) {
       throw new Error('WebUSB not supported by the browser (requires HTTPS)');
     }
-    return navigator.usb.requestDevice({filters: [this.filter]});
+    return navigator.usb.requestDevice({filters: [AdbOverWebUsb.filter]});
   }
 
-  async getPairedDevices() {
+  static async getPairedDevices() {
     try {
       return navigator.usb.getDevices();
     } catch (e) {  // WebUSB not available.
@@ -128,7 +132,7 @@ export class AdbOverWebUsb implements Adb {
     console.assert(this.usbReadEndpoint >= 0 && this.usbWriteEpEndpoint >= 0);
 
     await this.dev.selectConfiguration(configValue);
-    await this.dev.claimInterface(usbInterfaceNumber);
+    await this.claimInterface(usbInterfaceNumber, this.dev);
 
     await this.startAuthentication();
 
@@ -136,6 +140,18 @@ export class AdbOverWebUsb implements Adb {
     this.receiveDeviceMessages();
     // The promise will be resolved after the handshake.
     return new Promise<void>((resolve, _) => this.onConnected = resolve);
+  }
+
+  async claimInterface(interfaceNumber: number, device: USBDevice) {
+    if (this.resetDeviceOnConnect) {
+      console.log('Resetting the USB device.');
+      await device.reset();  // The reset is done so that we can claim the
+                             // device before adb server can.
+    }
+    await poll(
+        () => device.claimInterface(interfaceNumber),
+        ADB_CLAIM_POLLING_PERIOD_MS,
+        ADB_CLAIM_POLLING_MAX_TRIES);
   }
 
   async disconnect(): Promise<void> {
@@ -167,9 +183,9 @@ export class AdbOverWebUsb implements Adb {
     for (const config of this.dev.configurations) {
       for (const interface_ of config.interfaces) {
         for (const alt of interface_.alternates) {
-          if (alt.interfaceClass === this.filter.classCode &&
-              alt.interfaceSubclass === this.filter.subclassCode &&
-              alt.interfaceProtocol === this.filter.protocolCode) {
+          if (alt.interfaceClass === AdbOverWebUsb.filter.classCode &&
+              alt.interfaceSubclass === AdbOverWebUsb.filter.subclassCode &&
+              alt.interfaceProtocol === AdbOverWebUsb.filter.protocolCode) {
             return {
               configValue: config.configurationValue,
               usbInterfaceNumber: interface_.interfaceNumber,
@@ -583,6 +599,27 @@ export class AdbMsgImpl implements AdbMsg {
   }
 }
 
+async function sleep(millis: number) {
+  return new Promise(resolve => setTimeout(resolve, millis));
+}
+
+// Calls f, retrying every periodMs if it trows an exception, for max maxRetries
+// times.
+async function poll(
+    f: () => Promise<void>, periodMs: number, maxRetries: number) {
+  let lastError;
+  for (let tries = 1; tries <= maxRetries; tries++) {
+    try {
+      await f();
+      console.debug('Succeded after', tries, 'tries');
+      return;
+    } catch (error) {
+      lastError = error;
+      await sleep(periodMs);
+    }
+  }
+  throw lastError;
+}
 
 function base64StringToArray(s: string) {
   const decoded = atob(s.replace(/-/g, '+').replace(/_/g, '/'));
