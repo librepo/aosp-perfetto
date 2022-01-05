@@ -56,6 +56,30 @@
       },
       "revId": "d691208593e95de12b8e1f790197a7acd546e363",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56fa45d6_f13d1153",
+        "filename": "src/trace_processor/python/perfetto/trace_processor/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-05T13:20:54Z",
+      "side": 1,
+      "message": "AttributeError is correct - added a comment about why this is.",
+      "parentUuid": "23cb3b32_e9086954",
+      "range": {
+        "startLine": 76,
+        "startChar": 15,
+        "endLine": 76,
+        "endChar": 29
+      },
+      "revId": "d691208593e95de12b8e1f790197a7acd546e363",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
