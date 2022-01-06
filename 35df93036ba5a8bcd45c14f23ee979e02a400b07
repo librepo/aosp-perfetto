@@ -16,6 +16,24 @@
       "message": "At some point we\u0027ll have to migrate this to the new structure in aosp/1918377. Since this is behind a feature flag, it might be worth adding to the new structure directly.",
       "revId": "35df93036ba5a8bcd45c14f23ee979e02a400b07",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe48c408_ca18852d",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2022-01-06T12:18:02Z",
+      "side": 1,
+      "message": "Oh, I wasn\u0027t aware of that. Would it solve this problem already?",
+      "parentUuid": "8f137278_fa5efa44",
+      "revId": "35df93036ba5a8bcd45c14f23ee979e02a400b07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
