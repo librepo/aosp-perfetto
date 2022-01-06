@@ -3,6 +3,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e1eb1963_a623e470",
+        "filename": "protos/perfetto/metrics/android/rt_runtime_metric.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2022-01-06T15:16:18Z",
+      "side": 1,
+      "message": "Can you add a comment explaining what this metric is about (RtRuntime is clear if you read the implementation, but not necessarily without doing so)",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 32
+      },
+      "revId": "aa427a4b07ec247344b83311d49ce8bc3ddd6128",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abd2d36d_f021530c",
+        "filename": "protos/perfetto/metrics/android/rt_runtime_metric.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2022-01-06T15:16:18Z",
+      "side": 1,
+      "message": "Can we name this more accurately (e.g. I think RtSlice would capture it better)",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 20
+      },
+      "revId": "aa427a4b07ec247344b83311d49ce8bc3ddd6128",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50a038d0_9a841b14",
+        "filename": "protos/perfetto/metrics/android/rt_runtime_metric.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2022-01-06T15:16:18Z",
+      "side": 1,
+      "message": "Can we name this longest_rt_slices or something so that it is clear it is not the full list?",
+      "range": {
+        "startLine": 36,
+        "startChar": 20,
+        "endLine": 36,
+        "endChar": 29
+      },
+      "revId": "aa427a4b07ec247344b83311d49ce8bc3ddd6128",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "22b99577_198aa14b",
         "filename": "src/trace_processor/metrics/sql/android/android_rt_runtime.sql",
         "patchSetId": 1
@@ -86,6 +155,30 @@
       "side": 1,
       "message": "The intention is to get the max rt runtime in the trace, if it waits on something, it should go to sleep state, and we will consider it as 2 different runtime objects when it wakes again. So, in most cases, we may consider the max rt slice as max rt runtime, the only exception I could think of is a rt task is scheduled out due to another higher prio rt task, but I suppose it does not happen often.",
       "parentUuid": "e2a3048c_93bae9a5",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 45
+      },
+      "revId": "aa427a4b07ec247344b83311d49ce8bc3ddd6128",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e3274d3_35b64089",
+        "filename": "src/trace_processor/metrics/sql/android/android_rt_runtime.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2022-01-06T15:16:18Z",
+      "side": 1,
+      "message": "OK if this is the intent then sounds good, I think we should just name / comment things accordingly to make it clear",
+      "parentUuid": "5603d853_1c9149f9",
       "range": {
         "startLine": 35,
         "startChar": 0,
