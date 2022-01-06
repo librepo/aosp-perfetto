@@ -31,6 +31,7 @@
 #include "protos/perfetto/common/gpu_counter_descriptor.pbzero.h"
 #include "protos/perfetto/trace/ftrace/binder.pbzero.h"
 #include "protos/perfetto/trace/ftrace/cpuhp.pbzero.h"
+#include "protos/perfetto/trace/ftrace/cros_ec.pbzero.h"
 #include "protos/perfetto/trace/ftrace/dmabuf_heap.pbzero.h"
 #include "protos/perfetto/trace/ftrace/dpu.pbzero.h"
 #include "protos/perfetto/trace/ftrace/fastrpc.pbzero.h"
@@ -644,6 +645,10 @@ util::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
       }
       case FtraceEvent::kNetifReceiveSkbFieldNumber: {
         ParseNetifReceiveSkb(cpu, ts, data);
+        break;
+      }
+      case FtraceEvent::kCrosEcSensorhubTimestampFieldNumber: {
+        ParseCrosEcSensorhubTimestamp(ts, data);
         break;
       }
       default:
@@ -1673,6 +1678,21 @@ void FtraceParser::ParseNetifReceiveSkb(uint32_t cpu,
   context_->args_tracker->AddArgsTo(*id)
       .AddArg(cpu_key, Variadic::UnsignedInteger(cpu))
       .AddArg(len_key, Variadic::UnsignedInteger(evt.len()));
+}
+
+void FtraceParser::ParseCrosEcSensorhubTimestamp(int64_t timestamp,
+                                                 protozero::ConstBytes blob) {
+  protos::pbzero::CrosEcSensorhubTimestampFtraceEvent::Decoder evt(blob.data,
+                                                                   blob.size);
+
+  // Push the global counter.
+  TrackId track = context_->track_tracker->InternGlobalCounterTrack(
+      context_->storage->InternString("cros_ec.cros_ec_sensorhub_timestamp"));
+  // Time it took the EC for retrieving the sample (ap time domain).
+  context_->event_tracker->PushCounter(
+      timestamp,
+      static_cast<double>(evt.fifo_timestamp() - evt.current_timestamp()),
+      track);
 }
 
 }  // namespace trace_processor
