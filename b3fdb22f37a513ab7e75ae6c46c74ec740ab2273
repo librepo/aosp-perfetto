@@ -3,6 +3,98 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ac733ba6_7de16fc2",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 8427,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-06T13:43:53Z",
+      "side": 1,
+      "message": "This part of the comment is a bit confusing.\nJust to clarify, if a thread is NOT in a namespace (I mean, is in the root namespace) will this report also the tid itself?\n\nIMHO here we should skip the first entry of NSpid (Which is always \u003d\u003d the Pid: itself if I am not mistaken) and only report the other ones, if present. Otherwise this will waste quite some trace space for no good reason.\n\nWhat I am saying is:\n\nCase A: a process in the root namespace\n\nImagine /proc/XX/status is\n---\nName: foo\nPid: 1234\nNSpid: 1234\n---\n\nHere nstid should be empty.\n\n\nInstead in a case of a process in a ns, imagine /proc/XX/status is:\n$ cat /proc/3227246/status\n---\nName:\tchrome\nPid:\t3227246\nNSpid:\t3227246\t596\t1\n---\n\nnstid should be jut [591, 1]",
+      "range": {
+        "startLine": 8427,
+        "startChar": 7,
+        "endLine": 8427,
+        "endChar": 62
+      },
+      "revId": "b3fdb22f37a513ab7e75ae6c46c74ec740ab2273",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6519a44f_7410034d",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 8430,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-06T13:43:53Z",
+      "side": 1,
+      "message": "TBH packed here might just add annoyances without too many benefits.\nAssuming most processes are within 2 levels of nesting, the size is the same.\n\nIf packed, you have to write:\n1 byte: preamble with field id \n1 byte: the length of the packed array (1 in this case)\n1-4 bytes: the actual value, varint encoded\n\nIf not packed, for each pid you need to write only the preamble and the value.\n\nSo \"packed\" is:\n- larger (by one byte) if you want to write only one value\n- breaks even if you write two values\n- Saves one byte per value only if you write 3 or more values, from the 3rd value and beyond.\n\nIt add some extra annoyance in the decoding and encoding, that\u0027s why I\u0027d avoid it.",
+      "range": {
+        "startLine": 8430,
+        "startChar": 29,
+        "endLine": 8430,
+        "endChar": 44
+      },
+      "revId": "b3fdb22f37a513ab7e75ae6c46c74ec740ab2273",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5160f41b_dde09fea",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 8458,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-06T13:43:53Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 8458,
+        "startChar": 19,
+        "endLine": 8458,
+        "endChar": 24
+      },
+      "revId": "b3fdb22f37a513ab7e75ae6c46c74ec740ab2273",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c36f2b0_74948b20",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-06T13:43:53Z",
+      "side": 1,
+      "message": "what do we use these for out of curiosity?",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 19
+      },
+      "revId": "b3fdb22f37a513ab7e75ae6c46c74ec740ab2273",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "20cb9b90_a034c3fe",
         "filename": "src/traced/probes/ps/process_stats_data_source.cc",
         "patchSetId": 1
@@ -111,6 +203,52 @@
         "startChar": 33,
         "endLine": 267,
         "endChar": 38
+      },
+      "revId": "b3fdb22f37a513ab7e75ae6c46c74ec740ab2273",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c884c31_092d204f",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-06T13:43:53Z",
+      "side": 1,
+      "message": "I think we can just use ReadProcPidFile here.\n\nIIRC /proc/pid/task/tid/status is really nearly the same of /proc/tid/status\n\nThere is a dirty secret about /proc\u003e\nIf you `ls` it only lists processes (i.e. TGID). But then you can use it directly to access threads as well.\n\nExample:\n\n$ ls /proc/3226181/task\n3226181  3226202  3226204  3226211  3226213  3226215  3226218  3226222  3226224  3226333  3226434  3227288  3228578  3228855\n3226194  3226203  3226208  3226212  3226214  3226217  3226221  3226223  3226288  3226363  3227056  3228456  3228579\n\n\n3228579 is a thread but not a process, in fact\n`$ ls /proc | grep 3228579` returns nothing\n\nHOWEVER....\n\n$ cat /proc/3228579/status\nName:\tThreadPoolForeg\nUmask:\t0027\nState:\tS (sleeping)\nTgid:\t3226181\nNgid:\t0\nPid:\t3228579\nPPid:\t3226170\nTracerPid:\t0\nUid:\t158158\t158158\t158158\t158158\nGid:\t89939\t89939\t89939\t89939\nFDSize:\t1024\n...\nNStgid:\t3226181\nNSpid:\t3228579\nNSpgid:\t3226170\nNSsid:\t3224989\n\n/proc is magic 😊",
+      "range": {
+        "startLine": 342,
+        "startChar": 0,
+        "endLine": 353,
+        "endChar": 1
+      },
+      "revId": "b3fdb22f37a513ab7e75ae6c46c74ec740ab2273",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "898082c9_c2f46a28",
+        "filename": "src/traced/probes/ps/process_stats_data_source.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-06T13:43:53Z",
+      "side": 1,
+      "message": "this will create a lot of heap churn, which is particularly bad on android with Scudo. Let\u0027s avoid it.\nCan we have a static array assuming that realistically we won\u0027t have more than 8 nested namespaces?\nGiven that a TID cannot be 0, you just need a std::array\u003cint32_t\u003e, and can stop at the first 0 (so you don\u0027t even need a length)",
+      "range": {
+        "startLine": 113,
+        "startChar": 2,
+        "endLine": 113,
+        "endChar": 23
       },
       "revId": "b3fdb22f37a513ab7e75ae6c46c74ec740ab2273",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
