@@ -52,6 +52,24 @@
       "parentUuid": "c5ebae7b_339da5c0",
       "revId": "acb5cf820ab044dd0b949ad14d01975a15f334c6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9e020b0_cbe3529c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-01-06T10:02:16Z",
+      "side": 1,
+      "message": "Hi Primiano,\n\n1. Overall goal - to have a working example demonstrating how perfetto can be used ( without having to deal with internals of perfetto), an example which is lean,  clean and easy to understand, and which works with the main build system ninja.\n\nThis goal enables new developers to get started with a working example they can understand, and experiment with it, adding more stuff in it, debug the underlying internals of perfetto by figuring out how functions are being called. Change the perfetto\u0027s internal functions and see their effect in this simple_example.cc\n\n\n2. Makes sense. Sure. Will move it back to `examples/sdk`, but not that simple_example.cc doesn\u0027t depend on sdk ( perfetto.h ).. it directly depends on perfetto headers from the repo.. So we will still need to create a new file in examples/sdk directory.\n\n3. I checked `test/client_api_example.cc` earlier. It\u0027s still not as good as `example.cc` because example.cc writes the final output in a usual trace file, which can be understood by new developers. `client_api_example.cc` have gaps from \"end-to-end\" example perspectives. Plus example.cc is way too easy to understand what is it doing because it have self-explaining code.. `client_api_example.cc` might be good for second step of deep diving into perfetto.. but example.cc seems easy enough to be the first step.\n\n4. Yes.. that\u0027s created a target which can be covered by ninja... So that we can have a working example. I didn\u0027t find it easy to build the perfetoo sdk and use existing example.cc with cmake. There were some complicated requirements like installing NDK, a device running Android Pie or newer etc.. which might be a bit overwhelming to start with. if we have a way to just run a ninja command to build example.cc, right after cloning perfetto, it would add much more value for new developers.",
+      "parentUuid": "d7ddbba2_b94c506c",
+      "revId": "acb5cf820ab044dd0b949ad14d01975a15f334c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
