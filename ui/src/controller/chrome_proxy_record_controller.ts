@@ -22,6 +22,12 @@ import {
   Typed
 } from './consumer_port_types';
 import {Consumer, RpcConsumerPort} from './record_controller_interfaces';
+import Port = chrome.runtime.Port;
+import {globals} from '../frontend/globals';
+import {Actions} from '../common/actions';
+import {assertExists} from '../base/logging';
+
+const EXTENSION_ID = 'lfmkphfpdbjijhpomgecfikhfohaoine';
 
 export interface ChromeExtensionError extends Typed {
   error: string;
@@ -71,38 +77,71 @@ export function isGetCategoriesResponse(obj: unknown):
 // See https://developer.chrome.com/extensions/messaging#simple
 
 export class ChromeExtensionConsumerPort extends RpcConsumerPort {
-  private extensionPort: MessagePort;
+  // Port used to communicate with the extension.
+  private static EXTENSION_PORT: Port|undefined;
 
-  constructor(extensionPort: MessagePort, consumer: Consumer) {
+  constructor(consumer: Consumer) {
     super(consumer);
-    this.extensionPort = extensionPort;
-    this.extensionPort.onmessage = this.onExtensionMessage.bind(this);
+    assertExists(ChromeExtensionConsumerPort.EXTENSION_PORT)
+        .onMessage.addListener((message: ChromeExtensionMessage) => {
+          this.onExtensionMessage(message);
+        });
   }
 
-  onExtensionMessage(message: {data: ChromeExtensionMessage}) {
-    if (isError(message.data)) {
-      this.sendErrorMessage(message.data.error);
+  onExtensionMessage(message: ChromeExtensionMessage) {
+    if (isError(message)) {
+      this.sendErrorMessage(message.error);
       return;
     }
-    if (isStatus(message.data)) {
-      this.sendStatus(message.data.status);
+    if (isStatus(message)) {
+      this.sendStatus(message.status);
       return;
     }
 
     // In this else branch message.data will be a ConsumerPortResponse.
-    if (isReadBuffersResponse(message.data) && message.data.slices) {
-      const slice = message.data.slices[0].data as unknown as string;
-      message.data.slices[0].data = binaryDecode(slice);
+    if (isReadBuffersResponse(message) && message.slices) {
+      const slice = message.slices[0].data as unknown as string;
+      message.slices[0].data = binaryDecode(slice);
     }
-    this.sendMessage(message.data);
+    this.sendMessage(message);
   }
 
   handleCommand(method: string, requestData: Uint8Array): void {
     const reqEncoded = binaryEncode(requestData);
-    this.extensionPort.postMessage({method, requestData: reqEncoded});
+    assertExists(ChromeExtensionConsumerPort.EXTENSION_PORT)
+        .postMessage({method, requestData: reqEncoded});
   }
 
   getRecordedTraceSuffix(): string {
     return `${TRACE_SUFFIX}.gz`;
+  }
+
+  static initExtensionPort() {
+    if (!window.chrome && chrome.runtime) {
+      ChromeExtensionConsumerPort.EXTENSION_PORT = undefined;
+      throw Error('The browser does not support the Perfetto extension.');
+    }
+    ChromeExtensionConsumerPort.EXTENSION_PORT =
+        chrome.runtime.connect(EXTENSION_ID);
+    ChromeExtensionConsumerPort.EXTENSION_PORT.onDisconnect.addListener(_ => {
+      // tslint:disable-next-line: no-unused-expression
+      void chrome.runtime.lastError;  // Needed to not receive an error log.
+    });
+    // This forwards the messages from the extension to the controller.
+    ChromeExtensionConsumerPort.EXTENSION_PORT.onMessage.addListener(
+        (message: object, _port: chrome.runtime.Port) => {
+          if (isGetCategoriesResponse(message)) {
+            globals.dispatch(Actions.setChromeCategories(message));
+            return;
+          }
+        });
+  }
+
+  static getExtensionPort(): Port|undefined {
+    return ChromeExtensionConsumerPort.EXTENSION_PORT;
+  }
+
+  static hasExtensionPort(): boolean {
+    return ChromeExtensionConsumerPort.EXTENSION_PORT !== undefined;
   }
 }

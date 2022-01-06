@@ -73,6 +73,8 @@ export const MAX_TIME = 180;
 // 12: Add a field to cache mapping from UI track ID to trace track ID in order
 //     to speed up flow arrows rendering.
 // 13: FlamegraphState changed to support area selection.
+// 14: Removed 'extensionInstalled' boolean from state. It will be replaced by
+// the `extensionPort` global variable.
 export const STATE_VERSION = 13;
 
 export const SCROLLING_TRACK_GROUP = 'ScrollingTracks';
@@ -416,7 +418,6 @@ export interface State {
    */
   recordingInProgress: boolean;
   recordingCancelled: boolean;
-  extensionInstalled: boolean;
   recordingTarget: RecordingTarget;
   availableAdbDevices: AdbRecordingTarget[];
   lastRecordingError?: string;

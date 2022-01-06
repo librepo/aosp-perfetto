@@ -24,7 +24,7 @@ import {State} from '../common/state';
 import {initWasm} from '../common/wasm_engine_proxy';
 import {ControllerWorkerInitMessage} from '../common/worker_messages';
 import {
-  isGetCategoriesResponse
+  ChromeExtensionConsumerPort
 } from '../controller/chrome_proxy_record_controller';
 import {initController} from '../controller/index';
 
@@ -44,8 +44,6 @@ import {CheckHttpRpcConnection} from './rpc_http_dialog';
 import {TraceInfoPage} from './trace_info_page';
 import {maybeOpenTraceFromRoute} from './trace_url_handler';
 import {ViewerPage} from './viewer_page';
-
-const EXTENSION_ID = 'lfmkphfpdbjijhpomgecfikhfohaoine';
 
 class FrontendApi {
   private port: MessagePort;
@@ -118,11 +116,6 @@ class FrontendApi {
 
 }
 
-function setExtensionAvailability(available: boolean) {
-  globals.dispatch(Actions.setExtensionAvailable({
-    available,
-  }));
-}
 
 function setupContentSecurityPolicy() {
   // Note: self and sha-xxx must be quoted, urls data: and blob: must not.
@@ -202,7 +195,6 @@ function main() {
   window.addEventListener('unhandledrejection', e => reportError(e));
 
   const controllerChannel = new MessageChannel();
-  const extensionLocalChannel = new MessageChannel();
   const errorReportingChannel = new MessageChannel();
 
   errorReportingChannel.port2.onmessage = (e) =>
@@ -210,7 +202,6 @@ function main() {
 
   const msg: ControllerWorkerInitMessage = {
     controllerPort: controllerChannel.port1,
-    extensionPort: extensionLocalChannel.port1,
     errorReportingPort: errorReportingChannel.port1,
   };
 
@@ -242,35 +233,7 @@ function main() {
   const frontendApi = new FrontendApi(controllerChannel.port2);
   globals.publishRedraw = () => globals.rafScheduler.scheduleFullRedraw();
 
-  // We proxy messages between the extension and the controller because the
-  // controller's worker can't access chrome.runtime.
-  const extensionPort = window.chrome && chrome.runtime ?
-      chrome.runtime.connect(EXTENSION_ID) :
-      undefined;
-
-  setExtensionAvailability(extensionPort !== undefined);
-
-  if (extensionPort) {
-    extensionPort.onDisconnect.addListener(_ => {
-      setExtensionAvailability(false);
-      // tslint:disable-next-line: no-unused-expression
-      void chrome.runtime.lastError;  // Needed to not receive an error log.
-    });
-    // This forwards the messages from the extension to the controller.
-    extensionPort.onMessage.addListener(
-        (message: object, _port: chrome.runtime.Port) => {
-          if (isGetCategoriesResponse(message)) {
-            globals.dispatch(Actions.setChromeCategories(message));
-            return;
-          }
-          extensionLocalChannel.port2.postMessage(message);
-        });
-  }
-
-  // This forwards the messages from the controller to the extension
-  extensionLocalChannel.port2.onmessage = ({data}) => {
-    if (extensionPort) extensionPort.postMessage(data);
-  };
+  ChromeExtensionConsumerPort.initExtensionPort();
 
   // Put these variables in the global scope for better debugging.
   (window as {} as {m: {}}).m = m;
