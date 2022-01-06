@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ece88c2_0e357d20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-06T13:16:57Z",
+      "side": 1,
+      "message": "Ah, great CL. I have only few minor comments.",
+      "revId": "09f9f6faac0abfbb1486bf4c59567ac88f0339a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e7f9309_8b90ade6",
+        "filename": "protos/perfetto/trace/trace_packet.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-06T13:16:57Z",
+      "side": 1,
+      "message": "can you make this just\n\noptional int32 trusted_pid \u003d 79?\n\nI know that you are just reusing the same model of trusted_id.\n\nThat thing is a hack I introduced in the early days, before switching to protozero. It was to work around some limitation of libprotobuf2 (to tell the difference between an unset uid and 0 in traced). This is completely unnecessary these days.\n\nI didn\u0027t switch back the trusted_uid field because somebody else might be using the old name, but would like to avoid expanding this further :)",
+      "range": {
+        "startLine": 210,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 56
+      },
+      "revId": "09f9f6faac0abfbb1486bf4c59567ac88f0339a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ca7e9f3_40a6b7bf",
@@ -43,6 +83,99 @@
         "startChar": 9,
         "endLine": 75,
         "endChar": 10
+      },
+      "revId": "09f9f6faac0abfbb1486bf4c59567ac88f0339a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9649c325_45ee2dc3",
+        "filename": "src/ipc/host_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-06T13:16:57Z",
+      "side": 1,
+      "message": "For consistency with other parts of the codebase (e.g. unix_socket.h) I think we should return kInvalidPid if this is not supported here, and deal with it elsewhere (will look at the rest of the code and come back here).\nReturning 0 here in the middle is IMHO too surprising.\n\nRe validator: I think Stephen was referring to packet_stream_validator.cc\n\nAFAICT that does not validate the actual UID. Only validates that the producer does not try to set the UID field itself, so prevent double-entries on a trusted field (one from the producer, one from traced).\n\nSpeaking about which,  should add kTrustedPidFieldNumber to that array (kReservedFieldIds) in the validator?\nI think the  big question here is: do we foresee some code path that, in order to deal with older versions of the service, will inject the trusted_pid from the client? TBH seems a bit of a dangerous game, if anything maybe we should introduce a different field an normalize in trace processor.\n\nSO, thinking more, maybe yes we should add that ID to the reserved fields in the validator, and reject packets that contain a PID written by the producer ( unless I am missing something else)",
+      "parentUuid": "caf2bb71_04a04225",
+      "range": {
+        "startLine": 75,
+        "startChar": 9,
+        "endLine": 75,
+        "endChar": 10
+      },
+      "revId": "09f9f6faac0abfbb1486bf4c59567ac88f0339a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7454c56_c47548fa",
+        "filename": "src/ipc/host_impl_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-06T13:16:57Z",
+      "side": 1,
+      "message": "given that all this works only on linux and android, maybe make this entire test\n\n#if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) || \\\n    PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)\n    \n rather than first conditioning !OS_WIN and then further conditioning by linux and android below",
+      "range": {
+        "startLine": 481,
+        "startChar": 0,
+        "endLine": 481,
+        "endChar": 40
+      },
+      "revId": "09f9f6faac0abfbb1486bf4c59567ac88f0339a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "005c06e5_92962a5b",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2138,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-06T13:16:57Z",
+      "side": 1,
+      "message": "maybe this one should be removed and instead accept that we can get kInvalidPid if the pid is unsupported (Adding a comment)",
+      "range": {
+        "startLine": 2137,
+        "startChar": 5,
+        "endLine": 2138,
+        "endChar": 41
+      },
+      "revId": "09f9f6faac0abfbb1486bf4c59567ac88f0339a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b294b87_929b1561",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2164,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-06T13:16:57Z",
+      "side": 1,
+      "message": "and here instead I\u0027d do:\n\n\nif (prop.pid_trusted !\u003d kInvalidPid)\n  packet-\u003eset_pid(pid);  // Not supported on all platforms.",
+      "range": {
+        "startLine": 2163,
+        "startChar": 0,
+        "endLine": 2164,
+        "endChar": 74
       },
       "revId": "09f9f6faac0abfbb1486bf4c59567ac88f0339a7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
