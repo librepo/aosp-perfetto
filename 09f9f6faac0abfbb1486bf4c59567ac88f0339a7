@@ -22,6 +22,30 @@
       },
       "revId": "09f9f6faac0abfbb1486bf4c59567ac88f0339a7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "caf2bb71_04a04225",
+        "filename": "src/ipc/host_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-01-06T10:23:54Z",
+      "side": 1,
+      "message": "trusted_pid works similarly as trusted_uid. TBH I don\u0027t really know what this PacketValidator refers to. There is PacketStreamValidator (was it this class renamed?), but it doesn\u0027t seem to validates kInvalidUid.\n\nOne place that validates kInvalidUid or kInvalidPid (in this patch) is TracingServiceImpl::ReadBuffers(), where it DCHECK()s that the value isn\u0027t -1. 0 is a value that no userspace process should ever have, and returning 0 on non-supported platforms should be fine. Defining another negative invalid value (e.g. std::numeric_limits\u003cint32_t\u003e::min() + 1) should also be OK.\n\n0 also refers to that trusted_pid isn\u0027t supported during runtime: if traced runs in a PID namespace, it will always see peer PID \u003d\u003d 0 from the Unix socket. The kernel also uses 0 as an invalid PID value (for processes trying to peek the root-level PID of its peer). Given this 0 is also OK for an invalid PID value.\n\nReturning optional\u003cint32_t\u003e here doesn\u0027t provide much more value since the return value is passed to ClientInfo::pid_ right away. We need to change to optional\u003cint32_t\u003e all the way to TracingServiceImpl::ReadBuffer() where it sets trusted_pid for the packet.",
+      "parentUuid": "1ca7e9f3_40a6b7bf",
+      "range": {
+        "startLine": 75,
+        "startChar": 9,
+        "endLine": 75,
+        "endChar": 10
+      },
+      "revId": "09f9f6faac0abfbb1486bf4c59567ac88f0339a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
