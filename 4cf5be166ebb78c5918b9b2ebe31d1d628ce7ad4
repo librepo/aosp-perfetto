@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a673c27f_f7846591",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-06T14:41:55Z",
+      "side": 1,
+      "message": "+Daniele: PTAL since Hector is out.",
+      "revId": "4cf5be166ebb78c5918b9b2ebe31d1d628ce7ad4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
