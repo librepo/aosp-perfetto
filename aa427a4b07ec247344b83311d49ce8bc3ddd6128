@@ -22,6 +22,30 @@
       },
       "revId": "aa427a4b07ec247344b83311d49ce8bc3ddd6128",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b44e50ef_ddee91dc",
+        "filename": "src/trace_processor/metrics/sql/android/android_rt_runtime.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1322947
+      },
+      "writtenOn": "2022-01-06T12:50:17Z",
+      "side": 1,
+      "message": "For RT tasks, two values should be the same in most of the cases, so the max scheduling slice for RT should be fine.",
+      "parentUuid": "22b99577_198aa14b",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 45
+      },
+      "revId": "aa427a4b07ec247344b83311d49ce8bc3ddd6128",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
