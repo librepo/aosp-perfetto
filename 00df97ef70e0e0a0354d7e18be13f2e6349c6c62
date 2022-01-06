@@ -1,0 +1,245 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ff7a736_1d6b9987",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-06T18:33:23Z",
+      "side": 1,
+      "message": "Some initial comments but honestly can\u0027t make too much sense out of this. A lot of problems are still unsolved, some code has been moved around but I really cannot see a design or an attempt of shooting in some clear direction here. \n\nThe initial structure in recordingV2 looks intuitively right-ish, but is really really minimal, the bulk of the refactorign is still missing, and there is a mixture of old code calling into/back into this new code.\n\nTHe biggest piece I am missing is that I don\u0027t see a clear separation between ADB, WebUSB and the binary protocol implementation, which is what I was hoping we were solving here.",
+      "revId": "00df97ef70e0e0a0354d7e18be13f2e6349c6c62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8de17f5b_c4525266",
+        "filename": "ui/src/common/recordingV2/android_over_webusb_trace_session.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-06T18:33:23Z",
+      "side": 1,
+      "message": "a lot of the logic here seems not specific to the webusb implementation. \nThis logic seems in common to any case where you have a consumer talking to the binary consumer port (either via webusb or adb-over-websocket)",
+      "revId": "00df97ef70e0e0a0354d7e18be13f2e6349c6c62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36c755e3_c37abd6f",
+        "filename": "ui/src/common/recordingV2/android_over_webusb_trace_session.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-06T18:33:23Z",
+      "side": 1,
+      "message": "I\u0027m honestly struggling a lot to reason about all this code in handleCommand (not just these lines, this is where I stopped).\nThis code seems to be a mixture of:\n\n1. Issuing requests from other parts of the code\n2. Handling the state machine of the connection\n3. Dealing with some webusb state changes (the various deviceDisconnected()) checks\n\nIt\u0027s all extremely brittle, the state is distributed everywhere.\nThere must be a cleaner way to express all this which allows reasoning.",
+      "range": {
+        "startLine": 205,
+        "startChar": 0,
+        "endLine": 207,
+        "endChar": 45
+      },
+      "revId": "00df97ef70e0e0a0354d7e18be13f2e6349c6c62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ba64147_880a0944",
+        "filename": "ui/src/common/recordingV2/android_target_factory.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-06T18:33:23Z",
+      "side": 1,
+      "message": "who is supposed to call this? right now this seems to be called by frontend/record_page.ts which is a bit messy, as that still knows about webusb and android. THat was the difficult part to figure out.\n\nWhat\u0027s the intended design in the end?",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 29
+      },
+      "revId": "00df97ef70e0e0a0354d7e18be13f2e6349c6c62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14e34c41_1c7b0796",
+        "filename": "ui/src/common/recordingV2/record_consumer.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-06T18:33:23Z",
+      "side": 1,
+      "message": "this thing should not know about \"clicks\". but this is just a naming thing.\n\nOverall it\u0027s not clear to me what does RecordConsumer add as it\u0027s designed. Why the caller deosn\u0027t just call target.startTracing itself?",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 21
+      },
+      "revId": "00df97ef70e0e0a0354d7e18be13f2e6349c6c62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d45c24a8_b6bfa7bb",
+        "filename": "ui/src/common/recordingV2/target_factory_registry.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-06T18:33:23Z",
+      "side": 1,
+      "message": "why this one needs to know about the various types of factories?\nWhy don\u0027t we iterate through all factories and invoke a match() method, and they can check if the recordingTarget belongs to them, rather than baking this knowledge here?",
+      "range": {
+        "startLine": 28,
+        "startChar": 8,
+        "endLine": 28,
+        "endChar": 23
+      },
+      "revId": "00df97ef70e0e0a0354d7e18be13f2e6349c6c62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28974837_9a8fdc02",
+        "filename": "ui/src/common/recordingV2/target_factory_registry.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-06T18:33:23Z",
+      "side": 1,
+      "message": "why this is special? (i.e. why do we know about it here)",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 25
+      },
+      "revId": "00df97ef70e0e0a0354d7e18be13f2e6349c6c62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd246e23_6eb6e31f",
+        "filename": "ui/src/common/recordingV2/trace_session.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-06T18:33:23Z",
+      "side": 1,
+      "message": "uh, I am missing something here. How does one know when the session has stopped? How does one know when to get the data?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 22
+      },
+      "revId": "00df97ef70e0e0a0354d7e18be13f2e6349c6c62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e6cb1dc_86777b32",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-06T18:33:23Z",
+      "side": 1,
+      "message": "for my understanding what\u0027s the difference between these concepts?\n\n1. Adb (The interface in adb_interfaces.ts)\n2. AdbOverWebUsb (in adb.ts)\n3. This AdbDeviceWrapper\n\n?\n\nWho is responsible for what?",
+      "range": {
+        "startLine": 392,
+        "startChar": 13,
+        "endLine": 392,
+        "endChar": 29
+      },
+      "revId": "00df97ef70e0e0a0354d7e18be13f2e6349c6c62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f085571d_a3c2f317",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-06T18:33:23Z",
+      "side": 1,
+      "message": "this code seems a duplicate of something that is already up in this file in line 165. What\u0027s the deal here? Who does what?",
+      "range": {
+        "startLine": 481,
+        "startChar": 2,
+        "endLine": 481,
+        "endChar": 30
+      },
+      "revId": "00df97ef70e0e0a0354d7e18be13f2e6349c6c62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dcde843_7415b351",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-06T18:33:23Z",
+      "side": 1,
+      "message": "FWIW I don\u0027t think this code ever worked, the ADB authentication needs to be done doing manual RSA signing (doing the bigint math ourselves), because the ADB protocol doesn\u0027t use a canonical scheme supported by the WebCrypto api.\n\n(but this is the very last issue in this CL)",
+      "range": {
+        "startLine": 645,
+        "startChar": 0,
+        "endLine": 677,
+        "endChar": 3
+      },
+      "revId": "00df97ef70e0e0a0354d7e18be13f2e6349c6c62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
