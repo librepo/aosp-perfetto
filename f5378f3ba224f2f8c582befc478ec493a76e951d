@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b287017_7f593687",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-01-06T15:22:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74f090b1_c43abcc9",
+      "range": {
+        "startLine": 791,
+        "startChar": 22,
+        "endLine": 794,
+        "endChar": 31
+      },
+      "revId": "f5378f3ba224f2f8c582befc478ec493a76e951d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e83fdcd6_473d9659",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-01-04T15:25:25Z",
       "side": 1,
       "message": "nit: rather than this could we throw like below if the extension isn\u0027t available? I believe it\u0027s quite hard to get here since (I assume) we only show the UI if the Chrome extension exists but even so it would nice to only have to handle a single error path from this.",
+      "range": {
+        "startLine": 812,
+        "startChar": 15,
+        "endLine": 812,
+        "endChar": 29
+      },
+      "revId": "f5378f3ba224f2f8c582befc478ec493a76e951d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fe1b0bf_de4b536a",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-01-06T15:22:57Z",
+      "side": 1,
+      "message": "Ok, I\u0027ll check the `window.chrome \u0026\u0026 chrome.runtime` condition and throw an error if it\u0027s not respected.",
+      "parentUuid": "e83fdcd6_473d9659",
       "range": {
         "startLine": 812,
         "startChar": 15,
@@ -106,6 +154,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "570d95dc_faded3fd",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-01-06T15:22:57Z",
+      "side": 1,
+      "message": "In the next revision, I\u0027ve implemented pretty much what you\u0027ve suggested, with the difference that there will be another static initialisation method which is called from here(index.ts):\n```\nChromeExtensionConsumerPort.initExtensionPort();\n```",
+      "parentUuid": "9d4fd96d_a5ca5403",
+      "range": {
+        "startLine": 246,
+        "startChar": 0,
+        "endLine": 257,
+        "endChar": 11
+      },
+      "revId": "f5378f3ba224f2f8c582befc478ec493a76e951d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9061945d_5b3dbb8a",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 5
@@ -117,6 +189,30 @@
       "writtenOn": "2022-01-04T15:25:25Z",
       "side": 1,
       "message": "nit: This could maybe be a static method (hasChromeExtension or similar) then we might not even need a global for the extensionPort.",
+      "range": {
+        "startLine": 1134,
+        "startChar": 11,
+        "endLine": 1134,
+        "endChar": 32
+      },
+      "revId": "f5378f3ba224f2f8c582befc478ec493a76e951d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c44c3f5_d02a9eed",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 1134,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-01-06T15:22:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9061945d_5b3dbb8a",
       "range": {
         "startLine": 1134,
         "startChar": 11,
