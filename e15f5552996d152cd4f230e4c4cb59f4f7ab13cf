@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de6b3397_d6831a77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1798295
+      },
+      "writtenOn": "2022-01-06T23:58:09Z",
+      "side": 1,
+      "message": "This is related to aosp/1938994, and some relevant discussion also exists in ag/16521245.\n\nThere are also other parts of perfetto still using the ClockSnapshot proto, which won\u0027t have this new clock, like how proto_trace_reader.cc uses protos::pbzero::ClockSnapshot::Decoder. I tested reading a proto trace with the trace_processor_shell with the new clock and it seemed to work fine, but I\u0027m not sure if there might be other things that wouldn\u0027t work.\n\n",
+      "revId": "e15f5552996d152cd4f230e4c4cb59f4f7ab13cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
