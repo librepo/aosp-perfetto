@@ -1,0 +1,102 @@
+
+"ts_delta","sender_process_name","sender_thread_name","event_text","upid"
+3.589795,"Browser","CrBrowserMain","Receive blink::mojom::LocalFrameHost::DidAddMessageToConsole",1
+3.589897,"Renderer","CrRendererMain","Receive network::mojom::URLLoaderClient::OnStartLoadingResponseBody",5
+3.590120,"Renderer","Compositor","Receive viz::mojom::CompositorFrameSinkClient::DidReceiveCompositorFrameAck",9
+3.590689,"Browser","CrBrowserMain","Receive blink::mojom::LocalFrameHost::DidAddMessageToConsole",1
+3.590899,"Renderer","CrRendererMain","Receive network::mojom::URLLoaderClient::OnComplete",5
+3.591245,"Renderer","CrRendererMain","Send content::mojom::FrameHost::ResourceLoadComplete",5
+3.591561,"Browser","CrBrowserMain","Receive reply blink::mojom::FrameWidget::DragTargetDragOver",1
+3.591744,"Browser","CrBrowserMain","Receive blink::mojom::LocalFrameHost::DidAddMessageToConsole",1
+3.592400,"Renderer","CrRendererMain","Send autofill::mojom::AutofillDriver::SetFormToBeProbablySubmitted",5
+3.592595,"Browser","CrBrowserMain","Receive blink::mojom::LocalFrameHost::DidAddMessageToConsole",1
+3.592848,"Renderer","CrRendererMain","Send blink::mojom::LocalFrameHost::DidAddMessageToConsole",9
+3.593290,"Renderer","CrRendererMain","Send blink::mojom::LocalFrameHost::DidAddMessageToConsole",9
+3.593446,"Browser","CrBrowserMain","Receive reply blink::mojom::FrameWidget::DragTargetDragOver",1
+3.593531,"Renderer","CrRendererMain","Send reply blink::mojom::FrameWidget::DragTargetDragOver",9
+3.593627,"Browser","CrBrowserMain","Receive blink::mojom::LocalFrameHost::DidAddMessageToConsole",1
+3.594478,"Browser","CrBrowserMain","Receive blink::mojom::LocalFrameHost::DidAddMessageToConsole",1
+3.595329,"Browser","CrBrowserMain","Receive reply blink::mojom::FrameWidget::DragTargetDragOver",1
+3.595526,"Browser","CrBrowserMain","Receive page_load_metrics::mojom::PageLoadMetrics::UpdateTiming",1
+3.596102,"Browser","CrBrowserMain","Receive content::mojom::FrameHost::SubresourceResponseStarted",1
+3.596360,"Browser","CrBrowserMain","Receive content::mojom::FrameHost::ResourceLoadComplete",1
+3.597230,"Browser","CrBrowserMain","Receive autofill::mojom::AutofillDriver::SetFormToBeProbablySubmitted",1
+3.597450,"Browser","CrBrowserMain","Receive blink::mojom::LocalFrameHost::DidAddMessageToConsole",1
+3.598331,"Browser","CrBrowserMain","Receive blink::mojom::LocalFrameHost::DidAddMessageToConsole",1
+3.599214,"Browser","CrBrowserMain","Receive reply blink::mojom::FrameWidget::DragTargetDragOver",1
+3.602635,"Renderer","Compositor","Send viz::mojom::CompositorFrameSink::SubmitCompositorFrame",9
+3.603545,"GPU Process","VizCompositorThread","Receive viz::mojom::CompositorFrameSink::SubmitCompositorFrame",6
+3.604279,"GPU Process","VizCompositorThread","Send viz::mojom::CompositorFrameSinkClient::OnBeginFrame",6
+3.604789,"Renderer","Compositor","Receive viz::mojom::CompositorFrameSinkClient::OnBeginFrame",9
+3.605138,"GPU Process","VizCompositorThread","Send viz::mojom::CompositorFrameSinkClient::DidReceiveCompositorFrameAck",6
+3.606040,"Renderer","Compositor","Receive viz::mojom::CompositorFrameSinkClient::DidReceiveCompositorFrameAck",9
+3.607153,"Renderer","Compositor","Send viz::mojom::CompositorFrameSink::SubmitCompositorFrame",9
+3.610241,"GPU Process","VizCompositorThread","Receive viz::mojom::CompositorFrameSink::SubmitCompositorFrame",6
+3.621328,"GPU Process","VizCompositorThread","Send viz::mojom::CompositorFrameSinkClient::OnBeginFrame",6
+3.621856,"Renderer","Compositor","Receive viz::mojom::CompositorFrameSinkClient::OnBeginFrame",9
+3.622175,"GPU Process","VizCompositorThread","Send viz::mojom::CompositorFrameSinkClient::DidReceiveCompositorFrameAck",6
+3.622271,"Renderer","CrRendererMain","Send performance_manager::mojom::ProcessCoordinationUnit::SetMainThreadTaskLoadIsLow",9
+3.622990,"Renderer","Compositor","Receive viz::mojom::CompositorFrameSinkClient::DidReceiveCompositorFrameAck",9
+3.623065,"Browser","ThreadPoolForegroundWorker","Receive performance_manager::mojom::ProcessCoordinationUnit::SetMainThreadTaskLoadIsLow",1
+3.624120,"Renderer","Compositor","Send viz::mojom::CompositorFrameSink::SubmitCompositorFrame",9
+3.627266,"GPU Process","VizCompositorThread","Receive viz::mojom::CompositorFrameSink::SubmitCompositorFrame",6
+3.638406,"GPU Process","VizCompositorThread","Send viz::mojom::CompositorFrameSinkClient::OnBeginFrame",6
+3.639031,"Renderer","Compositor","Receive viz::mojom::CompositorFrameSinkClient::OnBeginFrame",9
+3.639321,"GPU Process","VizCompositorThread","Send viz::mojom::CompositorFrameSinkClient::DidReceiveCompositorFrameAck",6
+3.640357,"Renderer","Compositor","Receive viz::mojom::CompositorFrameSinkClient::DidReceiveCompositorFrameAck",9
+3.641504,"Renderer","Compositor","Send viz::mojom::CompositorFrameSink::SubmitCompositorFrame",9
+3.644495,"GPU Process","VizCompositorThread","Receive viz::mojom::CompositorFrameSink::SubmitCompositorFrame",6
+3.654639,"GPU Process","VizCompositorThread","Send viz::mojom::CompositorFrameSinkClient::OnBeginFrame",6
+3.655211,"Renderer","Compositor","Receive viz::mojom::CompositorFrameSinkClient::OnBeginFrame",9
+3.655510,"GPU Process","VizCompositorThread","Send viz::mojom::CompositorFrameSinkClient::DidReceiveCompositorFrameAck",6
+3.656476,"Renderer","Compositor","Receive viz::mojom::CompositorFrameSinkClient::DidReceiveCompositorFrameAck",9
+3.657583,"Renderer","Compositor","Send viz::mojom::CompositorFrameSink::SubmitCompositorFrame",9
+3.660529,"GPU Process","VizCompositorThread","Receive viz::mojom::CompositorFrameSink::SubmitCompositorFrame",6
+3.671636,"GPU Process","VizCompositorThread","Send viz::mojom::CompositorFrameSinkClient::OnBeginFrame",6
+3.672189,"Renderer","Compositor","Receive viz::mojom::CompositorFrameSinkClient::OnBeginFrame",9
+3.672492,"GPU Process","VizCompositorThread","Send viz::mojom::CompositorFrameSinkClient::DidReceiveCompositorFrameAck",6
+3.673471,"Renderer","Compositor","Receive viz::mojom::CompositorFrameSinkClient::DidReceiveCompositorFrameAck",9
+3.674735,"Renderer","Compositor","Send viz::mojom::CompositorFrameSink::SubmitCompositorFrame",9
+3.677539,"GPU Process","VizCompositorThread","Receive viz::mojom::CompositorFrameSink::SubmitCompositorFrame",6
+3.688562,"GPU Process","VizCompositorThread","Send viz::mojom::CompositorFrameSinkClient::OnBeginFrame",6
+3.689075,"Renderer","Compositor","Receive viz::mojom::CompositorFrameSinkClient::OnBeginFrame",9
+3.689377,"GPU Process","VizCompositorThread","Send viz::mojom::CompositorFrameSinkClient::DidReceiveCompositorFrameAck",6
+3.690343,"Renderer","Compositor","Receive viz::mojom::CompositorFrameSinkClient::DidReceiveCompositorFrameAck",9
+3.691441,"Renderer","Compositor","Send viz::mojom::CompositorFrameSink::SubmitCompositorFrame",9
+3.691570,"Renderer","CrRendererMain","Send page_load_metrics::mojom::PageLoadMetrics::UpdateTiming",5
+3.693225,"Browser","CrBrowserMain","Receive page_load_metrics::mojom::PageLoadMetrics::UpdateTiming",1
+3.694314,"GPU Process","VizCompositorThread","Receive viz::mojom::CompositorFrameSink::SubmitCompositorFrame",6
+3.703903,"Browser","CrBrowserMain","Send blink::mojom::FrameWidget::DragTargetDrop",1
+3.704371,"GPU Process","VizCompositorThread","Send viz::mojom::CompositorFrameSinkClient::OnBeginFrame",6
+3.704922,"Renderer","CrRendererMain","Receive blink::mojom::FrameWidget::DragTargetDrop",9
+3.705084,"Renderer","Compositor","Receive viz::mojom::CompositorFrameSinkClient::OnBeginFrame",9
+3.705205,"GPU Process","VizCompositorThread","Send viz::mojom::CompositorFrameSinkClient::DidReceiveCompositorFrameAck",6
+3.706305,"Renderer","Compositor","Receive viz::mojom::CompositorFrameSinkClient::DidReceiveCompositorFrameAck",9
+3.706614,"Browser","CrBrowserMain","Send viz::mojom::CompositorFrameSink::SetNeedsBeginFrame",1
+3.707741,"Browser","CrBrowserMain","Send viz::mojom::CompositorFrameSink::DidDeleteSharedBitmap",1
+3.708067,"Browser","CrBrowserMain","Send viz::mojom::CompositorFrameSink::SetNeedsBeginFrame",1
+3.709516,"Browser","CrBrowserMain","Send viz::mojom::FrameSinkManager::InvalidateFrameSinkId",1
+3.710159,"GPU Process","VizCompositorThread","Receive viz::mojom::CompositorFrameSink::SetNeedsBeginFrame",6
+3.710187,"GPU Process","VizCompositorThread","Send viz::mojom::CompositorFrameSinkClient::OnBeginFramePausedChanged",6
+3.710385,"GPU Process","VizCompositorThread","Send viz::mojom::CompositorFrameSinkClient::OnBeginFrame",6
+3.711207,"GPU Process","VizCompositorThread","Receive viz::mojom::CompositorFrameSink::DidDeleteSharedBitmap",6
+3.711373,"GPU Process","VizCompositorThread","Receive viz::mojom::CompositorFrameSink::SetNeedsBeginFrame",6
+3.711823,"GPU Process","VizCompositorThread","Receive viz::mojom::FrameSinkManager::InvalidateFrameSinkId",6
+3.712828,"Browser","CrBrowserMain","Send blink::mojom::FrameWidget::DragSourceEndedAt",1
+3.713041,"Browser","CrBrowserMain","Send blink::mojom::FrameWidget::DragSourceSystemDragEnded",1
+3.713618,"Renderer","CrRendererMain","Send blink::mojom::LocalFrameHost::UpdateUserActivationState",9
+3.714266,"Renderer","CrRendererMain","Send blink::mojom::LocalFrameHost::DidAddMessageToConsole",9
+3.714482,"Browser","CrBrowserMain","Receive blink::mojom::LocalFrameHost::UpdateUserActivationState",1
+3.714868,"Renderer","CrRendererMain","Send blink::mojom::LocalFrameHost::DidAddMessageToConsole",9
+3.715265,"Renderer","CrRendererMain","Send blink::mojom::LocalFrameHost::DidAddMessageToConsole",9
+3.715618,"Browser","CrBrowserMain","Receive blink::mojom::LocalFrameHost::DidAddMessageToConsole",1
+3.715622,"Renderer","CrRendererMain","Send blink::mojom::LocalFrameHost::DidAddMessageToConsole",9
+3.715954,"Renderer","CrRendererMain","Send blink::mojom::LocalFrameHost::DidAddMessageToConsole",9
+3.716252,"Renderer","CrRendererMain","Send blink::mojom::LocalFrameHost::DidAddMessageToConsole",9
+3.716567,"Renderer","CrRendererMain","Send blink::mojom::LocalFrameHost::DidAddMessageToConsole",9
+3.716633,"Browser","CrBrowserMain","Receive blink::mojom::LocalFrameHost::DidAddMessageToConsole",1
+3.716863,"Renderer","CrRendererMain","Send blink::mojom::LocalFrameHost::DidAddMessageToConsole",9
+3.717178,"Renderer","CrRendererMain","Send blink::mojom::LocalFrameHost::DidAddMessageToConsole",9
+3.717475,"Renderer","CrRendererMain","Send blink::mojom::LocalFrameHost::DidAddMessageToConsole",9
+3.717558,"Browser","CrBrowserMain","Receive blink::mojom::LocalFrameHost::DidAddMessageToConsole",1
+3.717755,"Renderer","CrRendererMain","Send blink::mojom::LocalFrameHost::DidAddMessageToConsole",9
