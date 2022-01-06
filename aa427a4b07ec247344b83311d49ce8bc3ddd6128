@@ -70,6 +70,30 @@
       },
       "revId": "aa427a4b07ec247344b83311d49ce8bc3ddd6128",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5603d853_1c9149f9",
+        "filename": "src/trace_processor/metrics/sql/android/android_rt_runtime.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1324603
+      },
+      "writtenOn": "2022-01-06T14:00:14Z",
+      "side": 1,
+      "message": "The intention is to get the max rt runtime in the trace, if it waits on something, it should go to sleep state, and we will consider it as 2 different runtime objects when it wakes again. So, in most cases, we may consider the max rt slice as max rt runtime, the only exception I could think of is a rt task is scheduled out due to another higher prio rt task, but I suppose it does not happen often.",
+      "parentUuid": "e2a3048c_93bae9a5",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 45
+      },
+      "revId": "aa427a4b07ec247344b83311d49ce8bc3ddd6128",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
