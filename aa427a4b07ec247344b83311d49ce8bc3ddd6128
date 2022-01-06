@@ -46,6 +46,30 @@
       },
       "revId": "aa427a4b07ec247344b83311d49ce8bc3ddd6128",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2a3048c_93bae9a5",
+        "filename": "src/trace_processor/metrics/sql/android/android_rt_runtime.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2022-01-06T13:40:40Z",
+      "side": 1,
+      "message": "Hmm why are they the same in most cases? Even if due to the priority the task is not evicted, it might temporarily run out of work to do (e.g. wait on anything).\n\nIf the intention is to compute the total per-thread rt time then we can easily sum the durations and express that.",
+      "parentUuid": "b44e50ef_ddee91dc",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 45
+      },
+      "revId": "aa427a4b07ec247344b83311d49ce8bc3ddd6128",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
