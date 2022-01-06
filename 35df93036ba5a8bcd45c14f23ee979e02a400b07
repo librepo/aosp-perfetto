@@ -34,6 +34,24 @@
       "parentUuid": "8f137278_fa5efa44",
       "revId": "35df93036ba5a8bcd45c14f23ee979e02a400b07",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97fc497c_c31dcf90",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-01-06T14:24:55Z",
+      "side": 1,
+      "message": "No, it won\u0027t solve this bug. It\u0027s still mostly the same logic, just the structure is a bit changed to make the feature more extensible for the upcoming websocket connection.",
+      "parentUuid": "fe48c408_ca18852d",
+      "revId": "35df93036ba5a8bcd45c14f23ee979e02a400b07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
