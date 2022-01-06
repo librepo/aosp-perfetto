@@ -90,6 +90,7 @@ sql_files = [
   "chrome/gesture_jank.sql",
   "chrome/gesture_flow_event.sql",
   "chrome/gesture_flow_event_queuing_delay.sql",
+  "chrome/mojo_messages.sql",
   "chrome/rail_modes.sql",
   "chrome/scroll_jank.sql",
   "chrome/scroll_jank_cause.sql",
