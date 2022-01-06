@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f137278_fa5efa44",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-01-06T09:38:49Z",
+      "side": 1,
+      "message": "At some point we\u0027ll have to migrate this to the new structure in aosp/1918377. Since this is behind a feature flag, it might be worth adding to the new structure directly.",
+      "revId": "35df93036ba5a8bcd45c14f23ee979e02a400b07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
