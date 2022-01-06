@@ -36,6 +36,7 @@
 #include "src/android_stats/statsd_logging_helper.h"
 #include "src/traced/probes/android_log/android_log_data_source.h"
 #include "src/traced/probes/common/cpu_freq_info.h"
+#include "src/traced/probes/common/linux_cpu_curr_frequency_sysfs_data_source.h"
 #include "src/traced/probes/filesystem/inode_file_data_source.h"
 #include "src/traced/probes/ftrace/ftrace_data_source.h"
 #include "src/traced/probes/initial_display_state/initial_display_state_data_source.h"
@@ -67,17 +68,18 @@ constexpr size_t kTracingSharedMemSizeHintBytes = 1024 * 1024;
 constexpr size_t kTracingSharedMemPageSizeHintBytes = 32 * 1024;
 
 ProbesDataSource::Descriptor const* const kAllDataSources[]{
-    &FtraceDataSource::descriptor,               //
-    &ProcessStatsDataSource::descriptor,         //
-    &InodeFileDataSource::descriptor,            //
-    &SysStatsDataSource::descriptor,             //
-    &AndroidPowerDataSource::descriptor,         //
-    &LinuxPowerSysfsDataSource::descriptor,      //
-    &AndroidLogDataSource::descriptor,           //
-    &PackagesListDataSource::descriptor,         //
-    &MetatraceDataSource::descriptor,            //
-    &SystemInfoDataSource::descriptor,           //
-    &InitialDisplayStateDataSource::descriptor,  //
+    &FtraceDataSource::descriptor,                      //
+    &ProcessStatsDataSource::descriptor,                //
+    &InodeFileDataSource::descriptor,                   //
+    &SysStatsDataSource::descriptor,                    //
+    &AndroidPowerDataSource::descriptor,                //
+    &LinuxPowerSysfsDataSource::descriptor,             //
+    &AndroidLogDataSource::descriptor,                  //
+    &PackagesListDataSource::descriptor,                //
+    &MetatraceDataSource::descriptor,                   //
+    &SystemInfoDataSource::descriptor,                  //
+    &InitialDisplayStateDataSource::descriptor,         //
+    &LinuxCpuCurrFrequencySysfsDataSource::descriptor,  //
 };
 }  // namespace
 
@@ -190,6 +192,10 @@ void ProbesProducer::SetupDataSource(DataSourceInstanceID instance_id,
     data_source = CreateSystemInfoDataSource(session_id, config);
   } else if (config.name() == InitialDisplayStateDataSource::descriptor.name) {
     data_source = CreateInitialDisplayStateDataSource(session_id, config);
+  } else if (config.name() ==
+             LinuxCpuCurrFrequencySysfsDataSource::descriptor.name) {
+    data_source =
+        CreateLinuxCpuCurrFrequencySysfsDataSource(session_id, config);
   }
 
   if (!data_source) {
@@ -354,6 +360,17 @@ ProbesProducer::CreateInitialDisplayStateDataSource(
   return std::unique_ptr<ProbesDataSource>(new InitialDisplayStateDataSource(
       task_runner_, config, session_id,
       endpoint_->CreateTraceWriter(buffer_id)));
+}
+
+std::unique_ptr<ProbesDataSource>
+ProbesProducer::CreateLinuxCpuCurrFrequencySysfsDataSource(
+    TracingSessionID session_id,
+    const DataSourceConfig& config) {
+  auto buffer_id = static_cast<BufferID>(config.target_buffer());
+  return std::unique_ptr<ProbesDataSource>(
+      new LinuxCpuCurrFrequencySysfsDataSource(
+          config, task_runner_, session_id,
+          endpoint_->CreateTraceWriter(buffer_id)));
 }
 
 void ProbesProducer::StopDataSource(DataSourceInstanceID id) {
