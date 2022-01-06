@@ -24,9 +24,8 @@ export function initController(init: ControllerWorkerInitMessage) {
   assertTrue(!initialized);
   initialized = true;
   const controllerPort = init.controllerPort;
-  const extensionPort = init.extensionPort;
   controllerPort.onmessage = ({data}) => globals.patchState(data);
-  globals.initialize(new AppController(extensionPort));
+  globals.initialize(new AppController());
 }
 
 

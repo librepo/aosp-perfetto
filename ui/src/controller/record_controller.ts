@@ -610,7 +610,6 @@ export function toPbtxt(configBuffer: Uint8Array): string {
 export class RecordController extends Controller<'main'> implements Consumer {
   private app: App;
   private config: RecordConfig|null = null;
-  private readonly extensionPort: MessagePort;
   private recordingInProgress = false;
   private consumerPort: ConsumerPort;
   private traceBuffer: Uint8Array[] = [];
@@ -625,11 +624,10 @@ export class RecordController extends Controller<'main'> implements Consumer {
   // char, it is the 'targetOS'
   private controllerPromises = new Map<string, Promise<RpcConsumerPort>>();
 
-  constructor(args: {app: App, extensionPort: MessagePort}) {
+  constructor(args: {app: App}) {
     super('main');
     this.app = args.app;
     this.consumerPort = ConsumerPort.create(this.rpcImpl.bind(this));
-    this.extensionPort = args.extensionPort;
   }
 
   run() {
@@ -637,8 +635,9 @@ export class RecordController extends Controller<'main'> implements Consumer {
     // of posting a custom extension message to retrieve the category list.
     if (this.app.state.fetchChromeCategories && !this.fetchedCategories) {
       this.fetchedCategories = true;
-      if (this.app.state.extensionInstalled) {
-        this.extensionPort.postMessage({method: 'GetCategories'});
+      const extensionPort = ChromeExtensionConsumerPort.getExtensionPort();
+      if (extensionPort) {
+        extensionPort.postMessage({method: 'GetCategories'});
       }
       globals.dispatch(Actions.setFetchChromeCategories({fetch: false}));
     }
@@ -788,10 +787,8 @@ export class RecordController extends Controller<'main'> implements Consumer {
 
   // Depending on the recording target, different implementation of the
   // consumer_port will be used.
-  // - Chrome target: This forwards the messages that have to be sent
-  // to the extension to the frontend. This is necessary because this
-  // controller is running in a separate worker, that can't directly send
-  // messages to the extension.
+  // - Chrome target: This communicates with the Chrome extension by
+  // sending/receiving messages.
   // - Android device target: WebUSB is used to communicate using the adb
   // protocol. Actually, there is no full consumer_port implementation, but
   // only the support to start tracing and fetch the file.
@@ -808,8 +805,11 @@ export class RecordController extends Controller<'main'> implements Consumer {
         new Promise<RpcConsumerPort>(async (resolve, _) => {
           let controller: RpcConsumerPort|undefined = undefined;
           if (isChromeTarget(target)) {
-            controller =
-                new ChromeExtensionConsumerPort(this.extensionPort, this);
+            if (!(window.chrome && chrome.runtime)) {
+              throw Error(
+                  'The browser does not support the Perfetto extension.');
+            }
+            controller = new ChromeExtensionConsumerPort(this);
           } else if (isAdbTarget(target)) {
             this.onStatus(`Please allow USB debugging on device.
                  If you press cancel, reload the page.`);
