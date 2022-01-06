@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22b99577_198aa14b",
+        "filename": "src/trace_processor/metrics/sql/android/android_rt_runtime.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2022-01-06T10:08:31Z",
+      "side": 1,
+      "message": "The way this is computed is the length of the maximum scheduling slice (!\u003d length of max rt time for this thread in the trace). Is this intentional (sorry have no context on what you want to measure)?",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 45
+      },
+      "revId": "aa427a4b07ec247344b83311d49ce8bc3ddd6128",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
