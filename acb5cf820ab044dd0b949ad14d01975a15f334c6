@@ -34,6 +34,24 @@
       "parentUuid": "e8f5b12b_1289f801",
       "revId": "acb5cf820ab044dd0b949ad14d01975a15f334c6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7ddbba2_b94c506c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-01-06T09:44:08Z",
+      "side": 1,
+      "message": "Hi Sami, adding ninja files in `examples/sdk` directory won\u0027t work because example.cc includes \"pefetto.h\", which is a combined sdk release header and doesn\u0027t exists in perfetto repo.",
+      "parentUuid": "c5ebae7b_339da5c0",
+      "revId": "acb5cf820ab044dd0b949ad14d01975a15f334c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
