@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea2f91c9_0fd48969",
+        "filename": "protos/perfetto/trace/trace_packet.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-01-07T11:27:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e7f9309_8b90ade6",
+      "range": {
+        "startLine": 210,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 56
+      },
+      "revId": "09f9f6faac0abfbb1486bf4c59567ac88f0339a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ca7e9f3_40a6b7bf",
@@ -112,6 +136,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5626527a_bc6c8bcc",
+        "filename": "src/ipc/host_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-01-07T11:27:51Z",
+      "side": 1,
+      "message": "Done. Added trusted_pid to PacketStreamValidator and unit tests.",
+      "parentUuid": "9649c325_45ee2dc3",
+      "range": {
+        "startLine": 75,
+        "startChar": 9,
+        "endLine": 75,
+        "endChar": 10
+      },
+      "revId": "09f9f6faac0abfbb1486bf4c59567ac88f0339a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7454c56_c47548fa",
@@ -125,6 +173,30 @@
       "writtenOn": "2022-01-06T13:16:57Z",
       "side": 1,
       "message": "given that all this works only on linux and android, maybe make this entire test\n\n#if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) || \\\n    PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)\n    \n rather than first conditioning !OS_WIN and then further conditioning by linux and android below",
+      "range": {
+        "startLine": 481,
+        "startChar": 0,
+        "endLine": 481,
+        "endChar": 40
+      },
+      "revId": "09f9f6faac0abfbb1486bf4c59567ac88f0339a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f84a7d1b_57b8b835",
+        "filename": "src/ipc/host_impl_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-01-07T11:27:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7454c56_c47548fa",
       "range": {
         "startLine": 481,
         "startChar": 0,
@@ -158,6 +230,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c051b474_e106ae0d",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2138,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-01-07T11:27:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "005c06e5_92962a5b",
+      "range": {
+        "startLine": 2137,
+        "startChar": 5,
+        "endLine": 2138,
+        "endChar": 41
+      },
+      "revId": "09f9f6faac0abfbb1486bf4c59567ac88f0339a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b294b87_929b1561",
@@ -171,6 +267,30 @@
       "writtenOn": "2022-01-06T13:16:57Z",
       "side": 1,
       "message": "and here instead I\u0027d do:\n\n\nif (prop.pid_trusted !\u003d kInvalidPid)\n  packet-\u003eset_pid(pid);  // Not supported on all platforms.",
+      "range": {
+        "startLine": 2163,
+        "startChar": 0,
+        "endLine": 2164,
+        "endChar": 74
+      },
+      "revId": "09f9f6faac0abfbb1486bf4c59567ac88f0339a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "453f1cdf_e178b0a4",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2164,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-01-07T11:27:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b294b87_929b1561",
       "range": {
         "startLine": 2163,
         "startChar": 0,
