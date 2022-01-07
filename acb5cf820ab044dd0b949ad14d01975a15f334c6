@@ -88,6 +88,24 @@
       "parentUuid": "b9e020b0_cbe3529c",
       "revId": "acb5cf820ab044dd0b949ad14d01975a15f334c6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdc72731_84a67b74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-07T09:57:05Z",
+      "side": 1,
+      "message": "Yeah I like Sami\u0027s idea. THe actual usage code shouldn\u0027t change, we don\u0027t need two copies. We just need something that builds BOTH with ninja and cmake, with the right header proxying, if needed. Realistically in the way test/client_api_example.cc does it (see teh #ifdef PERFETTO_AMALGAMATED_SDK_TEST)\n\n\u003e For trace to text, I wonder if we should point people to the prebuilt trace-to-text binary instead? \n\nTBH I am very skeptical of what\u0027s the value that that trace_to_text_trivial.cc brings. Why somebody should write their own trace_to_text? That seems more like a \"here\u0027s how to use libprotobuf library\". I am pretty sure that libprotobuf has plenty of examples already.\n\nI\u0027d just remove it, it\u0027s not clear to me what problem that solves.",
+      "parentUuid": "ce7b7050_8b6d8d86",
+      "revId": "acb5cf820ab044dd0b949ad14d01975a15f334c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
