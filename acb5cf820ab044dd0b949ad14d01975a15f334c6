@@ -70,6 +70,24 @@
       "parentUuid": "d7ddbba2_b94c506c",
       "revId": "acb5cf820ab044dd0b949ad14d01975a15f334c6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce7b7050_8b6d8d86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-01-07T04:34:43Z",
+      "side": 1,
+      "message": "I think it\u0027s fine to have a ninja-buildable example app too, but I think it should ideally be the exact same file as example.cc since the code is the same anyway. Also, almost everyone using the SDK is using some other build system than gn anyway, so I think it would confuse more to have two almost identical example files to start from.\n\nOne way to reuse example.cc for ninja would be to have a \"perfetto.h\" forwarding header which includes everything else the example needs.\n\nFor trace to text, I wonder if we should point people to the prebuilt trace-to-text binary instead? Decoding anything non-trivial without using Trace Processor is going to be pretty fiddly, so I don\u0027t think we should encourage people to do that.",
+      "parentUuid": "b9e020b0_cbe3529c",
+      "revId": "acb5cf820ab044dd0b949ad14d01975a15f334c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
