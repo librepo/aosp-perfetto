@@ -156,6 +156,8 @@ class FtraceParser {
                             int64_t timestamp,
                             protozero::ConstBytes);
 
+  void ParseCrosEcSensorhubData(int64_t timestamp, protozero::ConstBytes);
+
   TraceProcessorContext* context_;
   RssStatTracker rss_stat_tracker_;
 
