@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52449177_5ebe2567",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 8427,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-01-07T11:34:12Z",
+      "side": 1,
+      "message": "Done. Updated to skip the first NSpid element.",
+      "parentUuid": "ac733ba6_7de16fc2",
+      "range": {
+        "startLine": 8427,
+        "startChar": 7,
+        "endLine": 8427,
+        "endChar": 62
+      },
+      "revId": "b3fdb22f37a513ab7e75ae6c46c74ec740ab2273",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6519a44f_7410034d",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-01-06T13:43:53Z",
       "side": 1,
       "message": "TBH packed here might just add annoyances without too many benefits.\nAssuming most processes are within 2 levels of nesting, the size is the same.\n\nIf packed, you have to write:\n1 byte: preamble with field id \n1 byte: the length of the packed array (1 in this case)\n1-4 bytes: the actual value, varint encoded\n\nIf not packed, for each pid you need to write only the preamble and the value.\n\nSo \"packed\" is:\n- larger (by one byte) if you want to write only one value\n- breaks even if you write two values\n- Saves one byte per value only if you write 3 or more values, from the 3rd value and beyond.\n\nIt add some extra annoyance in the decoding and encoding, that\u0027s why I\u0027d avoid it.",
+      "range": {
+        "startLine": 8430,
+        "startChar": 29,
+        "endLine": 8430,
+        "endChar": 44
+      },
+      "revId": "b3fdb22f37a513ab7e75ae6c46c74ec740ab2273",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "525b8083_9554df7b",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 8430,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-01-07T11:34:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6519a44f_7410034d",
       "range": {
         "startLine": 8430,
         "startChar": 29,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "530d6c31_8d31602d",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 8458,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-01-07T11:34:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5160f41b_dde09fea",
+      "range": {
+        "startLine": 8458,
+        "startChar": 19,
+        "endLine": 8458,
+        "endChar": 24
+      },
+      "revId": "b3fdb22f37a513ab7e75ae6c46c74ec740ab2273",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c36f2b0_74948b20",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-01-06T13:43:53Z",
       "side": 1,
       "message": "what do we use these for out of curiosity?",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 19
+      },
+      "revId": "b3fdb22f37a513ab7e75ae6c46c74ec740ab2273",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d4e6759_4f68daa9",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-01-07T11:34:12Z",
+      "side": 1,
+      "message": "I think it\u0027s leftover in previous debugging. Will remove it.",
+      "parentUuid": "4c36f2b0_74948b20",
       "range": {
         "startLine": 20,
         "startChar": 0,
@@ -139,6 +235,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9db31dbe_382d79f9",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-01-07T11:34:12Z",
+      "side": 1,
+      "message": "Inlined this function to make it easier to use std::array\u003c\u003e",
+      "parentUuid": "bcba034b_c6a09900",
+      "range": {
+        "startLine": 85,
+        "startChar": 21,
+        "endLine": 85,
+        "endChar": 31
+      },
+      "revId": "b3fdb22f37a513ab7e75ae6c46c74ec740ab2273",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a399adbc_96991f57",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-01-07T11:34:12Z",
+      "side": 1,
+      "message": "Inlined this function to make it easier to use std::array\u003c\u003e",
+      "parentUuid": "20cb9b90_a034c3fe",
+      "range": {
+        "startLine": 85,
+        "startChar": 32,
+        "endLine": 85,
+        "endChar": 50
+      },
+      "revId": "b3fdb22f37a513ab7e75ae6c46c74ec740ab2273",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93476b54_ae35fe85",
@@ -152,6 +296,30 @@
       "writtenOn": "2022-01-05T21:03:15Z",
       "side": 1,
       "message": "nit: std::move(str) so that StringSplitter takes ownership of the string, and we don\u0027t create copies.",
+      "range": {
+        "startLine": 87,
+        "startChar": 31,
+        "endLine": 87,
+        "endChar": 34
+      },
+      "revId": "b3fdb22f37a513ab7e75ae6c46c74ec740ab2273",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ea2a90e_1f669efe",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-01-07T11:34:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93476b54_ae35fe85",
       "range": {
         "startLine": 87,
         "startChar": 31,
@@ -208,6 +376,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0df7b4b2_46feb80b",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-01-07T11:34:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ed5997e_bfb83cf8",
+      "range": {
+        "startLine": 267,
+        "startChar": 33,
+        "endLine": 267,
+        "endChar": 38
+      },
+      "revId": "b3fdb22f37a513ab7e75ae6c46c74ec740ab2273",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c884c31_092d204f",
@@ -231,6 +423,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efd12d42_086d08b0",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-01-07T11:34:12Z",
+      "side": 1,
+      "message": "Done (works like magic!).",
+      "parentUuid": "2c884c31_092d204f",
+      "range": {
+        "startLine": 342,
+        "startChar": 0,
+        "endLine": 353,
+        "endChar": 1
+      },
+      "revId": "b3fdb22f37a513ab7e75ae6c46c74ec740ab2273",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "898082c9_c2f46a28",
@@ -244,6 +460,30 @@
       "writtenOn": "2022-01-06T13:43:53Z",
       "side": 1,
       "message": "this will create a lot of heap churn, which is particularly bad on android with Scudo. Let\u0027s avoid it.\nCan we have a static array assuming that realistically we won\u0027t have more than 8 nested namespaces?\nGiven that a TID cannot be 0, you just need a std::array\u003cint32_t\u003e, and can stop at the first 0 (so you don\u0027t even need a length)",
+      "range": {
+        "startLine": 113,
+        "startChar": 2,
+        "endLine": 113,
+        "endChar": 23
+      },
+      "revId": "b3fdb22f37a513ab7e75ae6c46c74ec740ab2273",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64a51d2e_61dc654f",
+        "filename": "src/traced/probes/ps/process_stats_data_source.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-01-07T11:34:12Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "898082c9_c2f46a28",
       "range": {
         "startLine": 113,
         "startChar": 2,
