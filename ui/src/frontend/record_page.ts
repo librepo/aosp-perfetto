@@ -37,6 +37,9 @@ import {
 } from '../common/state';
 import {AdbOverWebUsb} from '../controller/adb';
 import {
+  ChromeExtensionConsumerPort
+} from '../controller/chrome_proxy_record_controller';
+import {
   createEmptyRecordConfig,
   RecordConfig
 } from '../controller/record_config_types';
@@ -1130,10 +1133,10 @@ function RecordingNotes() {
       notes.push(msgLinux);
       break;
     case 'C':
-      if (!globals.state.extensionInstalled) notes.push(msgChrome);
-      break;
     case 'CrOS':
-      if (!globals.state.extensionInstalled) notes.push(msgChrome);
+      if (!ChromeExtensionConsumerPort.hasExtensionPort()) {
+        notes.push(msgChrome);
+      }
       break;
     default:
   }
@@ -1149,7 +1152,7 @@ function RecordingSnippet() {
 
   // We don't need commands to start tracing on chrome
   if (isChromeTarget(target)) {
-    return globals.state.extensionInstalled ?
+    return ChromeExtensionConsumerPort.hasExtensionPort() ?
         m('div',
           m('label',
             `To trace Chrome from the Perfetto UI you just have to press
@@ -1210,7 +1213,9 @@ function recordingButtons() {
         globals.state.recordConfig.mode !== 'LONG_TRACE') {
       buttons.push(start);
     }
-  } else if (isChromeTarget(target) && state.extensionInstalled) {
+  } else if (
+      isChromeTarget(target) &&
+      ChromeExtensionConsumerPort.hasExtensionPort()) {
     buttons.push(start);
   }
   return m('.button', buttons);

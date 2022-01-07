@@ -70,6 +70,7 @@ export class ChromeTracingController extends RpcConsumerPort {
   handleCommand(methodName: string, requestData: Uint8Array) {
     switch (methodName) {
       case 'EnableTracing':
+        console.log('received EnableTracing');
         this.enableTracing(requestData);
         break;
       case 'FreeBuffers':
