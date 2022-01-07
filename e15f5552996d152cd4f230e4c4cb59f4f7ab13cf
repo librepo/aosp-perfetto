@@ -104,6 +104,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55ea9e3e_9de75a19",
+        "filename": "include/perfetto/base/compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-07T10:18:53Z",
+      "side": 1,
+      "message": "Actually ignore this comment (I wrote before writing the comment below and realizing everything should have been moved to ext/utils.h)",
+      "parentUuid": "d7f5cfb2_3aa9fde4",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 19
+      },
+      "revId": "e15f5552996d152cd4f230e4c4cb59f4f7ab13cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d71b307a_d5fcfc55",
