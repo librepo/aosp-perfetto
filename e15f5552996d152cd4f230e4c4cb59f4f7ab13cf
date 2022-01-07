@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "3815bdd5_ae5c2971",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-07T10:18:00Z",
+      "side": 1,
+      "message": "out of curiosity, how will TP know what\u0027s the TSC frequency? Shouldn\u0027t we save it in the trace somewhere?\n\nIIRC Linux kernel on boot does a calibration and measures the TSC freq, so that\u0027s not just a constant, right?",
+      "range": {
+        "startLine": 11,
+        "startChar": 33,
+        "endLine": 11,
+        "endChar": 59
+      },
+      "revId": "e15f5552996d152cd4f230e4c4cb59f4f7ab13cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "de6b3397_d6831a77",
@@ -14,6 +37,138 @@
       "writtenOn": "2022-01-06T23:58:09Z",
       "side": 1,
       "message": "This is related to aosp/1938994, and some relevant discussion also exists in ag/16521245.\n\nThere are also other parts of perfetto still using the ClockSnapshot proto, which won\u0027t have this new clock, like how proto_trace_reader.cc uses protos::pbzero::ClockSnapshot::Decoder. I tested reading a proto trace with the trace_processor_shell with the new clock and it seemed to work fine, but I\u0027m not sure if there might be other things that wouldn\u0027t work.\n\n",
+      "revId": "e15f5552996d152cd4f230e4c4cb59f4f7ab13cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af83e9a6_5e71e3e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-07T10:18:00Z",
+      "side": 1,
+      "message": "Thanks for this. A bunch of small comments!",
+      "revId": "e15f5552996d152cd4f230e4c4cb59f4f7ab13cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38235afe_c75a61d0",
+        "filename": "include/perfetto/base/compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-07T10:18:00Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be included only \n#if defined(__x86_64) || defined(_M_AMD64) || defined(_M_X64)\n\n(or also i386 if you care about 32-bit intel but ... do we care?)",
+      "range": {
+        "startLine": 97,
+        "startChar": 10,
+        "endLine": 97,
+        "endChar": 19
+      },
+      "revId": "e15f5552996d152cd4f230e4c4cb59f4f7ab13cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7f5cfb2_3aa9fde4",
+        "filename": "include/perfetto/base/compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-07T10:18:00Z",
+      "side": 1,
+      "message": "note, this is already done above. Maybe just move the x86intrin.h in the block above?",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 19
+      },
+      "revId": "e15f5552996d152cd4f230e4c4cb59f4f7ab13cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d71b307a_d5fcfc55",
+        "filename": "include/perfetto/base/compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-07T10:18:00Z",
+      "side": 1,
+      "message": "PERFETTO_RDTSC should be defined only on intel archs.\n\n\nOkay so this is the way I would arrange this code in general:\n\n\nMove this code to include/perfetto/ext/base/utils.h, as there is no need to make all this public (and slow down compilation, this header is very \"hot\")\n\nThen do:\n\n\n#if defined(_M_X64) || defined(__x86_64__) || defined(_M_IX86) || defined(__i386__)\n\n#ifdef _MSC_VER\n#include \u003cintrin.h\u003e\n#elif defined(__GNUC__) || defined(__clang__)\n#include \u003cx86intrin.h\u003e\n#endif\n\n#define PERFETTO_HAS_RDTSC() 1\n#define PERFETTO_RDTSC() __rdtsc()\n\n#else  // other non x86/64 archs\n\n#define PERFETTO_HAS_RDTSC() 0\n\n#endif  // X86 / X86_64 \n\n\nThen in tracing_service do an #if PERFETTO_HAS_RDTSC()",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 34
+      },
+      "revId": "e15f5552996d152cd4f230e4c4cb59f4f7ab13cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d03f31c3_74ad7d92",
+        "filename": "src/trace_processor/importers/proto/proto_trace_reader.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-07T10:18:00Z",
+      "side": 1,
+      "message": "ah yes well spotted. Thanks for the cleanup.\nWell, I guess it was somewhat forced given that the new enum exists only in builtin_clock.proto 😊",
+      "range": {
+        "startLine": 379,
+        "startChar": 25,
+        "endLine": 379,
+        "endChar": 39
+      },
+      "revId": "e15f5552996d152cd4f230e4c4cb59f4f7ab13cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9651c9db_9ab6baa2",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3033,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-07T10:18:00Z",
+      "side": 1,
+      "message": "PERFETTO_HAS_RDTSC() (See other comment)",
+      "range": {
+        "startLine": 3033,
+        "startChar": 4,
+        "endLine": 3033,
+        "endChar": 23
+      },
       "revId": "e15f5552996d152cd4f230e4c4cb59f4f7ab13cf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
