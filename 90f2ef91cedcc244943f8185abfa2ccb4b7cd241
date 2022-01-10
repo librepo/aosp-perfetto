@@ -52,6 +52,24 @@
       "parentUuid": "cca3da2f_48c40c42",
       "revId": "90f2ef91cedcc244943f8185abfa2ccb4b7cd241",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "887c6b20_615641bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-10T11:52:42Z",
+      "side": 1,
+      "message": "Note: I still need to wait that the Android TreeHugger (That tests building perfetto in the android tree) gives a +1.\nWhen it does this CL will be automatically merged by TreeHugger.\n\nAt this point I doubt Android CI will fail if the Perfetto CI passed (Perfetto CI tries way more toolchains)",
+      "parentUuid": "cca3da2f_48c40c42",
+      "revId": "90f2ef91cedcc244943f8185abfa2ccb4b7cd241",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
