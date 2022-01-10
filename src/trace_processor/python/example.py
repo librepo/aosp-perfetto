@@ -15,7 +15,7 @@
 
 import argparse
 
-from perfetto.trace_processor import TraceProcessor
+from perfetto.trace_processor import TraceProcessor, TraceProcessorConfig
 
 
 def main():
@@ -38,12 +38,14 @@ def main():
   if args.address is None and args.file is None:
     raise Exception("You must specify an address or a file path to trace")
   elif args.address is None:
-    tp = TraceProcessor(file_path=args.file, bin_path=args.binary)
+    tp = TraceProcessor(
+        trace=args.file, config=TraceProcessorConfig(bin_path=args.binary))
   elif args.file is None:
-    tp = TraceProcessor(addr=args.address)
+    tp = TraceProcessor(config=TraceProcessorConfig(addr=args.address))
   else:
     tp = TraceProcessor(
-        addr=args.address, file_path=args.file, bin_path=args.binary)
+        trace=args.file,
+        config=TraceProcessorConfig(bin_path=args.binary, addr=args.address))
 
   # Iterate through QueryResultIterator
   res_it = tp.query('select * from slice limit 10')
