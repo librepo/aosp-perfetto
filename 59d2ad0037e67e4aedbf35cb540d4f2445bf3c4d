@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49c39269_c704472f",
+        "filename": "protos/perfetto/trace/ps/process_tree.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-01-10T09:26:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fc32ee7_d78dbeb4",
+      "range": {
+        "startLine": 38,
+        "startChar": 49,
+        "endLine": 38,
+        "endChar": 50
+      },
+      "revId": "59d2ad0037e67e4aedbf35cb540d4f2445bf3c4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11fb74ca_a0ecc9af",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2a51738_bea97202",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-01-10T09:26:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11fb74ca_a0ecc9af",
+      "range": {
+        "startLine": 23,
+        "startChar": 10,
+        "endLine": 23,
+        "endChar": 16
+      },
+      "revId": "59d2ad0037e67e4aedbf35cb540d4f2445bf3c4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e228e07_c883b461",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-01-07T13:28:32Z",
       "side": 1,
       "message": "why static? If this code ever gets called by multiple threads this will do weird things (it doesn\u0027t right now but it\u0027s a weird pattern).\n\nJust make it local. This will be just a stack allocated variable of 8*sizeof(int)",
+      "range": {
+        "startLine": 250,
+        "startChar": 2,
+        "endLine": 250,
+        "endChar": 8
+      },
+      "revId": "59d2ad0037e67e4aedbf35cb540d4f2445bf3c4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a0db864_8b532b6a",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-01-10T09:26:29Z",
+      "side": 1,
+      "message": "Updated to use an out arg for returning the result.",
+      "parentUuid": "4e228e07_c883b461",
       "range": {
         "startLine": 250,
         "startChar": 2,
@@ -112,6 +184,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9796c3a9_1d45202f",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-01-10T09:26:29Z",
+      "side": 1,
+      "message": "We can avoid rereading only for process, not for thread.\n\nNote that we never ReadProdPidFile(tid, \"status\"), and this is the first time we read /proc/tid/status. We can optionally pass |proc_status| and read if Pid !\u003d Tgid. Do you think we want this increased complexity in exchange of saving for the reread of /proc/pid/status?",
+      "parentUuid": "ce0ba30d_99b17b0a",
+      "range": {
+        "startLine": 252,
+        "startChar": 0,
+        "endLine": 253,
+        "endChar": 59
+      },
+      "revId": "59d2ad0037e67e4aedbf35cb540d4f2445bf3c4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c0f54040_8dac3cce",
         "filename": "src/traced/probes/ps/process_stats_data_source.h",
         "patchSetId": 2
@@ -123,6 +219,30 @@
       "writtenOn": "2022-01-07T13:28:32Z",
       "side": 1,
       "message": "nit:plural / +s (NamespaceTids), otherwise seems like an alias to int\n(or if you want TidArray even clearer)",
+      "range": {
+        "startLine": 112,
+        "startChar": 8,
+        "endLine": 112,
+        "endChar": 21
+      },
+      "revId": "59d2ad0037e67e4aedbf35cb540d4f2445bf3c4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "417e57b8_f9af4bb1",
+        "filename": "src/traced/probes/ps/process_stats_data_source.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-01-10T09:26:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0f54040_8dac3cce",
       "range": {
         "startLine": 112,
         "startChar": 8,
