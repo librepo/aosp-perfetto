@@ -16,6 +16,24 @@
       "message": "@Primiano, I think it\u0027s not a problem with my commit why CI failed now... What do you think?\n\n```\n[00:13:07] FAIL ui/tsc/test/ui_integrationtest.js (192.709 s)\n[00:13:07]   android_trace_30s\n[00:13:07]     ✕ load (41452 ms)\n[00:13:07]     ✓ expand_camera (8898 ms)\n[00:13:07]   chrome_rendering_desktop\n[00:13:07]     ✓ load (7167 ms)\n[00:13:07]     ✓ expand_browser_proc (3532 ms)\n[00:13:07]     ✓ select_slice_with_flows (9931 ms)\n[00:13:07]   routing\n[00:13:07]     ✓ open_trace_and_go_back_to_landing_page (10661 ms)\n[00:13:07]     ✓ open_invalid_trace_from_blank_page (3895 ms)\n[00:13:07]     open_two_traces_then_go_back\n[00:13:07]       ✓ open_first_trace_from_url (6842 ms)\n[00:13:07]       ✓ open_second_trace_from_url (7225 ms)\n[00:13:07]       ✓ access_subpage_then_go_back (10794 ms)\n[00:13:07]     start_from_no_trace\n[00:13:07]       ✓ go_to_page_with_no_trace (3511 ms)\n[00:13:07]       ✓ open_trace  (5473 ms)\n[00:13:07]       ✓ refresh (7327 ms)\n[00:13:07]       ✓ open_second_trace (7931 ms)\n[00:13:07]       ✓ go_back_to_first_trace (8552 ms)\n[00:13:07]       ✓ open_invalid_trace (3834 ms)\n[00:13:07]     navigate\n[00:13:07]       ✓ open_trace_from_url (6962 ms)\n[00:13:07]       ✓ navigate_back_and_forward (19040 ms)\n[00:13:07] \n[00:13:07]   ● android_trace_30s › load\n[00:13:07] \n[00:13:07]     waitForPerfettoIdle() failed. Did not reach idle after 30000 ms. Reasons not considered idle: showing progress animation, showing omnibox message, has pending redraws\n[00:13:07] \n[00:13:07]       at Object.\u003canonymous\u003e (../../src/test/perfetto_ui_test_helper.ts:70:9)\n[00:13:07]       at fulfilled (../../../../ui/node_modules/tslib/tslib.js:114:62)\n[00:13:07] \n[00:13:07]   ● android_trace_30s › load\n[00:13:07] \n[00:13:07]     Failed: \"Diff test failed on /ci/ramdisk/src/out/dist/ui-test-artifacts/ui-android_trace_30s_load-diff.png, delta: 207384 pixels\"\n[00:13:07] \n[00:13:07]       at Env.fail (../../../../ui/node_modules/jest-jasmine2/build/jasmine/Env.js:722:61)\n[00:13:07]       at Object.\u003canonymous\u003e (../../src/test/perfetto_ui_test_helper.ts:103:5)\n[00:13:07]       at fulfilled (../../../../ui/node_modules/tslib/tslib.js:114:62)\n```",
       "revId": "90f2ef91cedcc244943f8185abfa2ccb4b7cd241",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cca3da2f_48c40c42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-10T11:51:10Z",
+      "side": 1,
+      "message": "The UI failure seems completely unrelated and a UI test flake.\nI will merge this CL regardless.\nThanks for the work",
+      "parentUuid": "03fef8ec_ef43c645",
+      "revId": "90f2ef91cedcc244943f8185abfa2ccb4b7cd241",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
