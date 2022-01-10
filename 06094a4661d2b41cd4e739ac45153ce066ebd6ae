@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d04692ea_5b724088",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-01-10T19:42:25Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "b21a6e03_21974f45",
+      "range": {
+        "startLine": 407,
+        "startChar": 17,
+        "endLine": 407,
+        "endChar": 29
+      },
+      "revId": "06094a4661d2b41cd4e739ac45153ce066ebd6ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50925910_252252d3",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "Ack",
       "parentUuid": "50925910_252252d3",
+      "range": {
+        "startLine": 475,
+        "startChar": 16,
+        "endLine": 475,
+        "endChar": 50
+      },
+      "revId": "06094a4661d2b41cd4e739ac45153ce066ebd6ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "906cd754_454ceb9c",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-01-10T19:42:25Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "aefc4f5b_f45908a0",
       "range": {
         "startLine": 475,
         "startChar": 16,
@@ -159,6 +207,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b667ca8_a1e912e5",
+        "filename": "include/perfetto/tracing/internal/track_event_internal.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-01-10T19:42:25Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "50278555_0692d3e3",
+      "range": {
+        "startLine": 139,
+        "startChar": 28,
+        "endLine": 139,
+        "endChar": 29
+      },
+      "revId": "06094a4661d2b41cd4e739ac45153ce066ebd6ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d27043a_6eb9fbad",
@@ -172,6 +244,30 @@
       "writtenOn": "2022-01-05T02:04:18Z",
       "side": 1,
       "message": "What\u0027s this for?",
+      "range": {
+        "startLine": 216,
+        "startChar": 18,
+        "endLine": 216,
+        "endChar": 31
+      },
+      "revId": "06094a4661d2b41cd4e739ac45153ce066ebd6ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c92cd66d_737c49b5",
+        "filename": "include/perfetto/tracing/internal/track_event_internal.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-01-10T19:42:25Z",
+      "side": 1,
+      "message": "// static\nuint64_t TrackEventInternal::GetTimeNs() {\n  if (GetClockId() \u003d\u003d protos::pbzero::BUILTIN_CLOCK_BOOTTIME)\n    return static_cast\u003cuint64_t\u003e(perfetto::base::GetBootTimeNs().count());\n  PERFETTO_DCHECK(GetClockId() \u003d\u003d protos::pbzero::BUILTIN_CLOCK_MONOTONIC);\n  return static_cast\u003cuint64_t\u003e(perfetto::base::GetWallTimeNs().count());\n}",
+      "parentUuid": "1d27043a_6eb9fbad",
       "range": {
         "startLine": 216,
         "startChar": 18,
@@ -252,6 +348,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba8d4c35_06775fed",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-01-10T19:42:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47fc911f_0cd7ec33",
+      "range": {
+        "startLine": 344,
+        "startChar": 14,
+        "endLine": 344,
+        "endChar": 32
+      },
+      "revId": "06094a4661d2b41cd4e739ac45153ce066ebd6ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2dc2ba95_2e026a57",
@@ -265,6 +385,30 @@
       "writtenOn": "2022-01-05T02:04:18Z",
       "side": 1,
       "message": "There\u0027s no guarantee that `timestamp` is in the GetClockId() timebase. Can we use `timestamp` directly instead?",
+      "range": {
+        "startLine": 350,
+        "startChar": 49,
+        "endLine": 350,
+        "endChar": 59
+      },
+      "revId": "06094a4661d2b41cd4e739ac45153ce066ebd6ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d4c3e27_4ab6e7ec",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-01-10T19:42:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2dc2ba95_2e026a57",
       "range": {
         "startLine": 350,
         "startChar": 49,
@@ -300,6 +444,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "206be8ad_10ec91ff",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-01-10T19:42:25Z",
+      "side": 1,
+      "message": "Actually I am not sure about this.. From my discussion with Eric, timestamp will always be incremental for a track (example within a thread)..\n\nSo probably we can call \"ResetIncrementalState\" in case this happens ?",
+      "parentUuid": "b9836e4a_9b4dd205",
+      "range": {
+        "startLine": 395,
+        "startChar": 37,
+        "endLine": 395,
+        "endChar": 39
+      },
+      "revId": "06094a4661d2b41cd4e739ac45153ce066ebd6ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9f0b1ef3_459522af",
         "filename": "src/tracing/internal/track_event_internal.cc",
         "patchSetId": 11
@@ -311,6 +479,30 @@
       "writtenOn": "2022-01-05T02:04:18Z",
       "side": 1,
       "message": "This contradicts the DCHECK above. Which one should change? :)",
+      "range": {
+        "startLine": 421,
+        "startChar": 6,
+        "endLine": 421,
+        "endChar": 29
+      },
+      "revId": "06094a4661d2b41cd4e739ac45153ce066ebd6ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "698f54c7_3fa2a934",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-01-10T19:42:25Z",
+      "side": 1,
+      "message": "Removed the DCHECK.. Since the handling of was_cleared looks correct.",
+      "parentUuid": "9f0b1ef3_459522af",
       "range": {
         "startLine": 421,
         "startChar": 6,
@@ -346,6 +538,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3c7b1fa4_7cb8f6f1",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1050,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-01-10T19:42:25Z",
+      "side": 1,
+      "message": "I think `TrackEventInternal::kDefaultTrack` is private.\nThis black-box-integration-test might not have access to it.",
+      "parentUuid": "214fc6b2_721cee32",
+      "range": {
+        "startLine": 1050,
+        "startChar": 18,
+        "endLine": 1050,
+        "endChar": 23
+      },
+      "revId": "06094a4661d2b41cd4e739ac45153ce066ebd6ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "25ccba09_8517923e",
         "filename": "src/tracing/test/api_integrationtest.cc",
         "patchSetId": 11
@@ -357,6 +573,30 @@
       "writtenOn": "2022-01-05T02:04:18Z",
       "side": 1,
       "message": "nit: only use kConstantNamingStyle for compile-time constants. I think these could be replaced with hard-coded numbers since using a real clock doesn\u0027t really add much value here.",
+      "range": {
+        "startLine": 1055,
+        "startChar": 11,
+        "endLine": 1055,
+        "endChar": 29
+      },
+      "revId": "06094a4661d2b41cd4e739ac45153ce066ebd6ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df0dab2d_15d23a18",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1055,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-01-10T19:42:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "25ccba09_8517923e",
       "range": {
         "startLine": 1055,
         "startChar": 11,
