@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bde4f559_e6d73146",
+        "filename": "src/android_internal/tracing_service_proxy.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-10T17:03:46Z",
+      "side": 1,
+      "message": "Changed to waitForService as discussed.",
+      "parentUuid": "7cfba71a_55760b29",
+      "range": {
+        "startLine": 66,
+        "startChar": 44,
+        "endLine": 66,
+        "endChar": 54
+      },
+      "revId": "21c046b9b1452ce5d8cbdba7847319a5d403d428",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db20535a_94f788d9",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-01-06T15:51:15Z",
       "side": 1,
       "message": "{} ? Not sure if this is a struct or a class",
+      "range": {
+        "startLine": 72,
+        "startChar": 26,
+        "endLine": 72,
+        "endChar": 27
+      },
+      "revId": "21c046b9b1452ce5d8cbdba7847319a5d403d428",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "470ab922_18512381",
+        "filename": "src/android_internal/tracing_service_proxy.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-10T17:03:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db20535a_94f788d9",
       "range": {
         "startLine": 72,
         "startChar": 26,
@@ -104,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b33b3848_9742c403",
+        "filename": "test/cts/reporter_test_cts.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-10T17:03:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ba985bb_ce7ae750",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "21c046b9b1452ce5d8cbdba7847319a5d403d428",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8a57e55_3b22b591",
@@ -117,6 +189,30 @@
       "writtenOn": "2022-01-06T15:51:15Z",
       "side": 1,
       "message": "out of curiosity how come you do this in a different thread and then join it? Can\u0027t you just do it in the main test thread?",
+      "range": {
+        "startLine": 79,
+        "startChar": 1,
+        "endLine": 83,
+        "endChar": 26
+      },
+      "revId": "21c046b9b1452ce5d8cbdba7847319a5d403d428",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3f3b8bd_33e53b0b",
+        "filename": "test/cts/reporter_test_cts.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-10T17:03:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8a57e55_3b22b591",
       "range": {
         "startLine": 79,
         "startChar": 1,
