@@ -325,6 +325,12 @@ export interface PivotTableState {
   selectedTrackIds?: number[];
 }
 
+export interface PivotTableReduxState {
+  enabled: boolean;
+  queryId: number;
+  query: string | null;
+}
+
 export interface LoadedConfigNone {
   type: 'NONE';
 }
@@ -384,6 +390,7 @@ export interface State {
   traceConversionInProgress: boolean;
   pivotTableConfig: PivotTableConfig;
   pivotTable: ObjectById<PivotTableState>;
+  pivotTableRedux: PivotTableReduxState;
 
   /**
    * This state is updated on the frontend at 60Hz and eventually syncronised to
