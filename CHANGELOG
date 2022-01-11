@@ -2,7 +2,9 @@ Unreleased:
   Tracing service and probes:
     *
   Trace Processor:
-    *
+    * Fixed a HTTP keepalive bug in trace_processor --httpd. The bug, introduced
+      in v22.0, caused each RPC request to close the connection, effectively
+      defeating the 'Connection: Keep-Alive', after each query made by the UI.
   UI:
     *
   SDK:
