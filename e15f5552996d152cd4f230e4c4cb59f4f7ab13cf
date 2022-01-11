@@ -96,6 +96,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd70ed97_75692078",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-11T18:27:41Z",
+      "side": 1,
+      "message": "\u003e Calibration is definitely the most portable option, and my experience is that it\u0027s accurate enough even when done from userspace. I can add some calibration to perfetto to set the frequency in the system_info proto.\n\nYeah. make sure that it\u0027s done only once (the usual static int tsc_rate \u003d [] {...lambda body...}() or whatever equivalent)\n\nbut then do emit the multiplier in every snapshot, so if we lost a snapshot we can still work out.\n\n\u003e \n\u003e Ideally the frequency would be set on the clocksnapshot itself, via the unit_multiplier_ns.\n\n\nAh very good point, I forgot about that. That sounds like a better idea than sys_info. \n\n\u003e  However, the multiplier would need to be a floating point number (because it\u0027s likely to be something like 1/2.591 on a 2.6GHz processor). You and I had talked about that in the past, and you suggested adding a double version of the multiplier like so:\n\u003e \n\u003e ```\n\u003e oneof {\n\u003e   optional uint64 unit_multiplier_ns \u003d 4;\n\u003e   optional double unit_multiplier_ns_dbl \u003d 5;\n\u003e }\n\u003e ```\n\u003e \n\u003e I could add that, add the frequency as a unit_multiplier_ns_dbl on the clock snapshots, and update the clock snapshot processing accordingly. I think that\u0027s probably the right approach, but let me know what you think.\n\nYeah either that or a divider (but than can you work out the mul + divider? seems a bit of a pain). Maybe a F.P. multiplier is just more pragmatic, yep",
+      "parentUuid": "1f9a14ad_6de1a543",
+      "range": {
+        "startLine": 11,
+        "startChar": 33,
+        "endLine": 11,
+        "endChar": 59
+      },
+      "revId": "e15f5552996d152cd4f230e4c4cb59f4f7ab13cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "de6b3397_d6831a77",
