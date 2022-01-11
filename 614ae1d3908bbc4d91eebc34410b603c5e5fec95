@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0ae60d2_73aab8e3",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-01-11T11:36:07Z",
+      "side": 1,
+      "message": "This also adds a hidden requirement that if we scan all processes on start but not record thread names, the initial scan won\u0027t contain nspid/nstid.",
+      "range": {
+        "startLine": 174,
+        "startChar": 58,
+        "endLine": 174,
+        "endChar": 75
+      },
+      "revId": "614ae1d3908bbc4d91eebc34410b603c5e5fec95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
