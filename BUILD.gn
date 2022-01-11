@@ -91,6 +91,7 @@ if (enable_perfetto_integration_tests) {
     ":perfetto_integrationtests",
     "test:client_api_example",
     "test/stress_test",
+    "examples/sdk:example",
   ]
 }
 
