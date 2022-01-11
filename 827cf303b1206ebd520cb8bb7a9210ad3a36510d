@@ -133,6 +133,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c140092e_0a5e74c1",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-01-11T20:45:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "793fbe91_98da6f6f",
+      "range": {
+        "startLine": 58,
+        "startChar": 8,
+        "endLine": 58,
+        "endChar": 15
+      },
+      "revId": "827cf303b1206ebd520cb8bb7a9210ad3a36510d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89aa23e3_cf861b29",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-01-11T20:45:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7216a7c7_e46a0955",
+      "range": {
+        "startLine": 58,
+        "startChar": 3,
+        "endLine": 58,
+        "endChar": 7
+      },
+      "revId": "827cf303b1206ebd520cb8bb7a9210ad3a36510d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47869bf2_fdf614dc",
@@ -146,6 +194,30 @@
       "writtenOn": "2022-01-11T14:34:21Z",
       "side": 1,
       "message": "I don\u0027t think we can change the TrackEventConfig init code - it\u0027s auto-generated from the proto file. The default value will be 0 -- we\u0027ll just have to handle that case when reading the value from the config object.",
+      "range": {
+        "startLine": 59,
+        "startChar": 22,
+        "endLine": 60,
+        "endChar": 45
+      },
+      "revId": "827cf303b1206ebd520cb8bb7a9210ad3a36510d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73148124_a532e0bf",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-01-11T20:45:40Z",
+      "side": 1,
+      "message": "Makes sense.. Though there used to be option in proto to have a different default value.. something like:\n\noptional int64 x \u003d 1 [default\u003d1000];",
+      "parentUuid": "47869bf2_fdf614dc",
       "range": {
         "startLine": 59,
         "startChar": 22,
@@ -192,6 +264,30 @@
       "writtenOn": "2022-01-11T14:34:21Z",
       "side": 1,
       "message": "// TODO(mohitms): Consider using an absolute microsecond clock for such out-of-order timestamps.",
+      "range": {
+        "startLine": 402,
+        "startChar": 6,
+        "endLine": 403,
+        "endChar": 51
+      },
+      "revId": "827cf303b1206ebd520cb8bb7a9210ad3a36510d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e09094d_a3cdf15e",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-01-11T20:45:40Z",
+      "side": 1,
+      "message": "you meant, default \"nanosecond\" clock, right ?\n\ntimestamp.value is in nanoseconds here.",
+      "parentUuid": "ed9a93a6_7e4f9d52",
       "range": {
         "startLine": 402,
         "startChar": 6,
