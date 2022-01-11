@@ -17,7 +17,9 @@
 #ifndef TRACE_CATEGORIES_H
 #define TRACE_CATEGORIES_H
 
-#include <perfetto.h>
+#include "perfetto.h"
+
+#pragma GCC diagnostic ignored "-Wweak-vtables"
 
 // The set of track event categories that the example is using.
 PERFETTO_DEFINE_CATEGORIES(
