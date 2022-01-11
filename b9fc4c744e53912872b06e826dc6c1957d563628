@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a736db4c_184966f6",
+        "filename": "examples/sdk/trace_categories.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-01-11T13:08:45Z",
+      "side": 0,
+      "message": "It was UB earlier.\n\nC++ Standard §2.1/2 says:\n\nIf a source file that is not empty does not end in a new-line character, or ends in a new-line character immediately preceded by a backslash character, the behavior is undefined.",
+      "revId": "b9fc4c744e53912872b06e826dc6c1957d563628",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
