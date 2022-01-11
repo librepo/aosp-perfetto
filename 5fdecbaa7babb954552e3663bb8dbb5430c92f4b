@@ -279,6 +279,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "45c76cc7_37630735",
+        "filename": "include/perfetto/tracing/internal/track_event_macros.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-01-11T06:06:37Z",
+      "side": 1,
+      "message": "It doesn\u0027t look like anything is using it, so we can avoid adding it.",
+      "parentUuid": "389479c1_490dc686",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 154,
+        "endChar": 17
+      },
+      "revId": "5fdecbaa7babb954552e3663bb8dbb5430c92f4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cda99f32_09d5a976",
         "filename": "src/tracing/internal/track_event_internal.cc",
         "patchSetId": 8
