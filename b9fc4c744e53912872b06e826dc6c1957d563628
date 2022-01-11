@@ -16,6 +16,24 @@
       "message": "It was UB earlier.\n\nC++ Standard §2.1/2 says:\n\nIf a source file that is not empty does not end in a new-line character, or ends in a new-line character immediately preceded by a backslash character, the behavior is undefined.",
       "revId": "b9fc4c744e53912872b06e826dc6c1957d563628",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f1dc86d_d9b8b3f1",
+        "filename": "examples/sdk/trace_categories.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-11T20:21:20Z",
+      "side": 0,
+      "message": "Yep. Also clang should warn (and error) about this. \nI guess we never noticed befere because was only built with cmake, without passing -Weverything.",
+      "parentUuid": "a736db4c_184966f6",
+      "revId": "b9fc4c744e53912872b06e826dc6c1957d563628",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
