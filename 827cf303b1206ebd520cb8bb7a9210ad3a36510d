@@ -296,6 +296,30 @@
       },
       "revId": "827cf303b1206ebd520cb8bb7a9210ad3a36510d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f09c7d61_fc027a1f",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-01-11T21:04:51Z",
+      "side": 1,
+      "message": "Correct, it\u0027s in nanoseconds. I was suggesting that we add a TODO to consider emitting it in microseconds instead, like the delta timestamps 😊 In its current impl, most timestamps will be microsec precision, except when they come out of order, in which case they get nanosec precision. That seems a bit inconsistent, thus the suggested TODO comment 😊",
+      "parentUuid": "2e09094d_a3cdf15e",
+      "range": {
+        "startLine": 402,
+        "startChar": 6,
+        "endLine": 403,
+        "endChar": 51
+      },
+      "revId": "827cf303b1206ebd520cb8bb7a9210ad3a36510d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
