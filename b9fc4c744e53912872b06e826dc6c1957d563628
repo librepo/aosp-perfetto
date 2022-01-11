@@ -34,6 +34,24 @@
       "parentUuid": "a736db4c_184966f6",
       "revId": "b9fc4c744e53912872b06e826dc6c1957d563628",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "604135f2_e24bb839",
+        "filename": "examples/sdk/trace_categories.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-01-11T20:36:36Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "6f1dc86d_d9b8b3f1",
+      "revId": "b9fc4c744e53912872b06e826dc6c1957d563628",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

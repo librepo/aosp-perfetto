@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d052cc3_280d9020",
+        "filename": "BUILD.gn",
+        "patchSetId": 18
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-01-11T20:36:36Z",
+      "side": 1,
+      "message": "Done. did it manually.",
+      "parentUuid": "8b63d865_2070087b",
+      "range": {
+        "startLine": 94,
+        "startChar": 5,
+        "endLine": 94,
+        "endChar": 6
+      },
+      "revId": "549ac142dcb01a23d41968059fe93ed02c8d3b21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b18c0a3_611a8524",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-01-11T20:21:20Z",
       "side": 1,
       "message": "this is too generic as a target name. this name makes it to the executable name (out/xxx/example).\nCall it sdk_example? or sdk_gn_example ?",
+      "range": {
+        "startLine": 17,
+        "startChar": 12,
+        "endLine": 17,
+        "endChar": 19
+      },
+      "revId": "549ac142dcb01a23d41968059fe93ed02c8d3b21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff7e2de7_f0cff4c2",
+        "filename": "examples/sdk/BUILD.gn",
+        "patchSetId": 18
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-01-11T20:36:36Z",
+      "side": 1,
+      "message": "Done.\n\nThough it would be have been better if ninja would have been accepting full path..\n\nlike : \"tools/ninja -C out/default example/sdk/example\"",
+      "parentUuid": "1b18c0a3_611a8524",
       "range": {
         "startLine": 17,
         "startChar": 12,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c330eca_b417f05b",
+        "filename": "examples/sdk/BUILD.gn",
+        "patchSetId": 18
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-01-11T20:36:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7ca5cbe_fcae22b1",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 6
+      },
+      "revId": "549ac142dcb01a23d41968059fe93ed02c8d3b21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e2648f7_3e45cf25",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-01-11T20:21:20Z",
       "side": 1,
       "message": "this won\u0027t work on Windows though. I think that\u0027s the reason why that was local. \nAlso .bin seems very unnecessary here, why do we need another extension?",
+      "range": {
+        "startLine": 72,
+        "startChar": 15,
+        "endLine": 72,
+        "endChar": 20
+      },
+      "revId": "549ac142dcb01a23d41968059fe93ed02c8d3b21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8e9f029_129ac965",
+        "filename": "examples/sdk/example.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-01-11T20:36:36Z",
+      "side": 1,
+      "message": "Oh.. \"pftrace\" is actually an extension ?\n\nGot it now :-)\n\nThanks.",
+      "parentUuid": "3e2648f7_3e45cf25",
       "range": {
         "startLine": 72,
         "startChar": 15,
