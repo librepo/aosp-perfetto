@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b11b6d78_17ff96a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-11T15:37:07Z",
+      "side": 1,
+      "message": "Needs a re-review because of CHANGELOG addition.",
+      "revId": "cb8e0ff1ea62834ecf2007fbbb74edc4c0767b9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

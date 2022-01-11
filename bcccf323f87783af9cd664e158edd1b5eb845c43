@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a53c42c6_8ce0027d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-11T15:37:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e128f326_c6aeb7a9",
+      "range": {
+        "startLine": 9,
+        "startChar": 5,
+        "endLine": 9,
+        "endChar": 7
+      },
+      "revId": "bcccf323f87783af9cd664e158edd1b5eb845c43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c131b935_7035b557",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-01-11T12:51:31Z",
       "side": 1,
       "message": "what\u0027s unique_port? is like auto_port? (as in automatically picks an available port?)",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 13
+      },
+      "revId": "bcccf323f87783af9cd664e158edd1b5eb845c43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50a36bde_001d40ef",
+        "filename": "src/trace_processor/python/perfetto/trace_processor/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-11T15:37:07Z",
+      "side": 1,
+      "message": "Yes that\u0027s correct. This already existed before - this is just a port of it.",
+      "parentUuid": "c131b935_7035b557",
       "range": {
         "startLine": 40,
         "startChar": 2,
