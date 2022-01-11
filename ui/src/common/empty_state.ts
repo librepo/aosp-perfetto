@@ -102,5 +102,6 @@ export function createEmptyState(): State {
 
     fetchChromeCategories: false,
     chromeCategories: undefined,
+    favoriteSlices: new Set<number>(),
   };
 }

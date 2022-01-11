@@ -425,6 +425,8 @@ export interface State {
   fetchChromeCategories: boolean;
   chromeCategories: string[]|undefined;
   analyzePageQuery?: string;
+
+  favoriteSlices: Set<number>;
 }
 
 export const defaultTraceTime = {
