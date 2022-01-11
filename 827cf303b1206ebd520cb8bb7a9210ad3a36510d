@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6836a76f_6d0ee677",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-01-11T14:34:21Z",
+      "side": 1,
+      "message": "Thanks Mohit! A few more comments, and also resolving/replying on some of the older comment threads. There are a few smaller open issues that we should address before landing this 😊\n\nPrimiarly I\u0027m wondering if we are happy changing all TrackEvent users to microsecond granularity without a way for them to opt out of that.",
+      "revId": "827cf303b1206ebd520cb8bb7a9210ad3a36510d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23636576_1a22c316",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-01-11T14:34:21Z",
+      "side": 1,
+      "message": "I wonder if we should reserve a few more clock IDs for client library use. For example, if we want a microsecond absolute clock in the future, we\u0027d then need an ID for it that the embedder can\u0027t already be using.\n\nMaybe we could reserve the clock IDs 64-73 (by changing the comments here), that\u0027d give us 10 IDs to play with.\n\nSami, WDYT?",
+      "range": {
+        "startLine": 55,
+        "startChar": 16,
+        "endLine": 55,
+        "endChar": 26
+      },
+      "revId": "827cf303b1206ebd520cb8bb7a9210ad3a36510d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96dbadfc_06b37b02",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-01-11T14:34:21Z",
+      "side": 1,
+      "message": "Let\u0027s add a note on the unit for kClockIdIncremental:\n\nFor TrackEventIncrementalState::kClockIdIncremental, the unit of the timestamp supplied in TraceTimestamp is in nanoseconds, but the timestamps will be written in the unit configured in kIncrementalTimestampUnitMultiplier (to be made configurable via the TraceConfig in the future).",
+      "range": {
+        "startLine": 57,
+        "startChar": 24,
+        "endLine": 57,
+        "endChar": 25
+      },
+      "revId": "827cf303b1206ebd520cb8bb7a9210ad3a36510d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "097c5599_0d4c2cf8",
+        "filename": "include/perfetto/tracing/internal/track_event_internal.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-01-11T14:34:21Z",
+      "side": 1,
+      "message": "add: converted into microseconds",
+      "range": {
+        "startLine": 138,
+        "startChar": 21,
+        "endLine": 138,
+        "endChar": 22
+      },
+      "revId": "827cf303b1206ebd520cb8bb7a9210ad3a36510d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7216a7c7_e46a0955",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-01-11T14:34:21Z",
+      "side": 1,
+      "message": "nit: TODO",
+      "range": {
+        "startLine": 58,
+        "startChar": 3,
+        "endLine": 58,
+        "endChar": 7
+      },
+      "revId": "827cf303b1206ebd520cb8bb7a9210ad3a36510d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "793fbe91_98da6f6f",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-01-11T14:34:21Z",
+      "side": 1,
+      "message": "username is fine, but you could also reference this related bug instead: b/168311581\n\ni.e.:\n\n  // TODO(b/168311581): Move it ...",
+      "range": {
+        "startLine": 58,
+        "startChar": 8,
+        "endLine": 58,
+        "endChar": 15
+      },
+      "revId": "827cf303b1206ebd520cb8bb7a9210ad3a36510d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47869bf2_fdf614dc",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-01-11T14:34:21Z",
+      "side": 1,
+      "message": "I don\u0027t think we can change the TrackEventConfig init code - it\u0027s auto-generated from the proto file. The default value will be 0 -- we\u0027ll just have to handle that case when reading the value from the config object.",
+      "range": {
+        "startLine": 59,
+        "startChar": 22,
+        "endLine": 60,
+        "endChar": 45
+      },
+      "revId": "827cf303b1206ebd520cb8bb7a9210ad3a36510d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "421bffe7_79cc9683",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-01-11T14:34:21Z",
+      "side": 1,
+      "message": "Could we DCHECK here that timestamp.clock_id is the expected reference clock for incremental timestamps (i.e. equals GetClockId())?",
+      "range": {
+        "startLine": 343,
+        "startChar": 0,
+        "endLine": 343,
+        "endChar": 50
+      },
+      "revId": "827cf303b1206ebd520cb8bb7a9210ad3a36510d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed9a93a6_7e4f9d52",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-01-11T14:34:21Z",
+      "side": 1,
+      "message": "// TODO(mohitms): Consider using an absolute microsecond clock for such out-of-order timestamps.",
+      "range": {
+        "startLine": 402,
+        "startChar": 6,
+        "endLine": 403,
+        "endChar": 51
+      },
+      "revId": "827cf303b1206ebd520cb8bb7a9210ad3a36510d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

@@ -22,6 +22,30 @@
       },
       "revId": "477bd92472cc77f4579076921ec180b2cea594b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88b8d825_3fadac75",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-01-11T14:34:21Z",
+      "side": 0,
+      "message": "Good thought :) It\u0027s a bit more nuanced though: These lambdas are actually inlined by the compiler -- only their body appears in the assembly. The body is still duplicated per callsite, so you\u0027re right. But that duplication is intentional, as it\u0027s often cheaper than adding in another function call (in runtime overhead but also sometimes even in terms of binary size).\n\nWe make quite heavy use of (compiler-inlined) lambdas as a way for us to inject custom per-callsite code from the macro instantiation site cheaply.",
+      "parentUuid": "86554fb3_d38fe965",
+      "range": {
+        "startLine": 476,
+        "startChar": 41,
+        "endLine": 481,
+        "endChar": 9
+      },
+      "revId": "477bd92472cc77f4579076921ec180b2cea594b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

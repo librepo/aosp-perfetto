@@ -77,6 +77,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "41efdb6d_9afe53ad",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-01-11T14:34:21Z",
+      "side": 1,
+      "message": "Was this addressed with TrackEventIncrementalState::kClockIdIncremental?",
+      "parentUuid": "576b31a5_7fb7a445",
+      "range": {
+        "startLine": 47,
+        "startChar": 54,
+        "endLine": 47,
+        "endChar": 56
+      },
+      "revId": "5fdecbaa7babb954552e3663bb8dbb5430c92f4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "18a8aae2_74b845b1",
         "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
         "patchSetId": 8
@@ -88,6 +112,30 @@
       "writtenOn": "2021-01-21T10:53:58Z",
       "side": 1,
       "message": "nit: add \"custom\"",
+      "range": {
+        "startLine": 51,
+        "startChar": 26,
+        "endLine": 51,
+        "endChar": 27
+      },
+      "revId": "5fdecbaa7babb954552e3663bb8dbb5430c92f4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b1b8608_26a79a0a",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-01-11T14:34:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18a8aae2_74b845b1",
       "range": {
         "startLine": 51,
         "startChar": 26,
@@ -111,6 +159,24 @@
       "writtenOn": "2021-01-21T10:53:58Z",
       "side": 1,
       "message": "nit: add blank line before",
+      "revId": "5fdecbaa7babb954552e3663bb8dbb5430c92f4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "992f8c34_380fc063",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-01-11T14:34:21Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "e34b49bf_760f9a0b",
       "revId": "5fdecbaa7babb954552e3663bb8dbb5430c92f4b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -162,6 +228,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d12f7295_d4e3eaaf",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-01-11T14:34:21Z",
+      "side": 1,
+      "message": "Addressed, I believe.",
+      "parentUuid": "12f59413_0195ebfa",
+      "range": {
+        "startLine": 325,
+        "startChar": 8,
+        "endLine": 325,
+        "endChar": 22
+      },
+      "revId": "5fdecbaa7babb954552e3663bb8dbb5430c92f4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a164201_165a7f48",
@@ -175,6 +265,30 @@
       "writtenOn": "2021-12-29T21:50:47Z",
       "side": 1,
       "message": "@eric, why do we need to pass this ?",
+      "range": {
+        "startLine": 348,
+        "startChar": 40,
+        "endLine": 348,
+        "endChar": 59
+      },
+      "revId": "5fdecbaa7babb954552e3663bb8dbb5430c92f4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d14b450_00a76989",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-01-11T14:34:21Z",
+      "side": 1,
+      "message": "Looks like you managed to get rid of it? It may have been needed because there was no overload without the lambda.",
+      "parentUuid": "2a164201_165a7f48",
       "range": {
         "startLine": 348,
         "startChar": 40,
@@ -208,6 +322,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c2e253c_2e01e044",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-01-11T14:34:21Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "dc3b2732_f614059c",
+      "range": {
+        "startLine": 651,
+        "startChar": 16,
+        "endLine": 651,
+        "endChar": 30
+      },
+      "revId": "5fdecbaa7babb954552e3663bb8dbb5430c92f4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f344722d_bbb76990",
@@ -231,6 +369,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3caacc7c_4b954398",
+        "filename": "include/perfetto/tracing/internal/track_event_internal.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-01-11T14:34:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f344722d_bbb76990",
+      "range": {
+        "startLine": 120,
+        "startChar": 36,
+        "endLine": 120,
+        "endChar": 53
+      },
+      "revId": "5fdecbaa7babb954552e3663bb8dbb5430c92f4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59f93954_fc234da9",
@@ -244,6 +406,30 @@
       "writtenOn": "2021-01-21T10:53:58Z",
       "side": 1,
       "message": "What is this for? 😊",
+      "range": {
+        "startLine": 134,
+        "startChar": 8,
+        "endLine": 134,
+        "endChar": 49
+      },
+      "revId": "5fdecbaa7babb954552e3663bb8dbb5430c92f4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c20a585_86473a22",
+        "filename": "include/perfetto/tracing/internal/track_event_macros.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-01-11T14:34:21Z",
+      "side": 1,
+      "message": "Resolved.",
+      "parentUuid": "59f93954_fc234da9",
       "range": {
         "startLine": 134,
         "startChar": 8,
@@ -391,6 +577,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a6c60d17_ec2014e6",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-01-11T14:34:21Z",
+      "side": 1,
+      "message": "Still not sure about this -- Sami, any concerns changing everyone to microsecond granularity? Do we need some opt-in for this? If we do, maybe we should just make it configurable through the TraceConfig from the start?",
+      "parentUuid": "dfd52a0a_37f73868",
+      "revId": "5fdecbaa7babb954552e3663bb8dbb5430c92f4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6ccf558f_8b4fa5fd",
         "filename": "src/tracing/internal/track_event_internal.cc",
         "patchSetId": 8
@@ -471,6 +675,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf4d1cf6_3a724d9a",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-01-11T14:34:21Z",
+      "side": 1,
+      "message": "I think we still need to update the comment on TraceTimestamp in the header. Added a comment there.",
+      "parentUuid": "cf0cf5fd_90e3a430",
+      "revId": "5fdecbaa7babb954552e3663bb8dbb5430c92f4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31e85436_da8f5519",
@@ -531,6 +753,30 @@
       "writtenOn": "2021-01-25T17:49:10Z",
       "side": 1,
       "message": "Did the output change here somehow? I think we might need to make the console exporter convert incremental timestamps back to absolute ones (or alternatively turn off incremental timestamps when there\u0027s an interceptor active).",
+      "range": {
+        "startLine": 3354,
+        "startChar": 32,
+        "endLine": 3354,
+        "endChar": 34
+      },
+      "revId": "5fdecbaa7babb954552e3663bb8dbb5430c92f4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c110322_9758857a",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3354,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-01-11T14:34:21Z",
+      "side": 1,
+      "message": "Please address -- we need to make sure the console exporter handles the incremental timestamps correctly.",
+      "parentUuid": "c3b331b8_fba2698f",
       "range": {
         "startLine": 3354,
         "startChar": 32,
