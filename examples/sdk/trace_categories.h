@@ -17,7 +17,22 @@
 #ifndef TRACE_CATEGORIES_H
 #define TRACE_CATEGORIES_H
 
-#include <perfetto.h>
+// This source file can be built in two ways:
+// 1. As part of the regular GN build, against standard includes.
+// 2. To test that the amalgmated SDK works, against the perfetto.h source.
+#ifdef PERFETTO_AMALGAMATED_SDK_TEST
+#include "perfetto.h"
+#else
+#include "perfetto/tracing/core/trace_config.h"
+#include "perfetto/tracing/tracing.h"
+#include "perfetto/tracing/track_event.h"
+#include "protos/perfetto/trace/track_event/process_descriptor.gen.h"
+#endif
+
+// This is because old gcc compiler used in CI doesn't support 'weak-vtables'.
+#pragma GCC diagnostic ignored "-Wunknown-warning-option"
+// 'PERFETTO_DEFINE_CATEGORIES' is not allowed to used in headers.
+#pragma GCC diagnostic ignored "-Wweak-vtables"
 
 // The set of track event categories that the example is using.
 PERFETTO_DEFINE_CATEGORIES(
