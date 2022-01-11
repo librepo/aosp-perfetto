@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca812158_da60d27a",
+        "filename": "protos/perfetto/trace/common/cpu_curr_frequency.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-01-11T09:27:20Z",
+      "side": 1,
+      "message": "I don\u0027t think protos/perfetto/trace/common/ the right place for this proto. protos/perfetto/trace/sys_stats/ looks like a better location (plus the build config will be simpler).",
+      "revId": "d19b4e38b4e25598bd629e402fe6209f85e15247",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03be80fd_82357fd2",
+        "filename": "protos/perfetto/trace/common/cpu_curr_frequency.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-01-11T09:27:20Z",
+      "side": 1,
+      "message": "I think we have 2 options:\n\n1. make this part of sys_stats.proto. Then you don\u0027t need to container message CpuCurrFrequency.\n2. Make this a separate proto file as it currently is. But we need to find better names for the container message |CpuCurrFrequency| and |ScalingCurFrequency|. This is redundant.\n\nmessage SysStatsCpuFreq {\n  message CpuFreq {\n    optional uint32 cpu_id \u003d 1;\n    optional uint32 freq \u003d 2; /* in Hz */\n  }\n  \n  repeated CpuFreq cpu_freq \u003d 1;\n}\n\nIt\u0027s still redundant, but removes the terms that the proto reader might not be interested in (e.g. Scaling, Current).\n\nThe proto definition looks better if message CpuFreq is part of message SysStats, but we will add complexity to SysStatsDataSource.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 57
+      },
+      "revId": "d19b4e38b4e25598bd629e402fe6209f85e15247",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
