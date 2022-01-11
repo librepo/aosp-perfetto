@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f9a14ad_6de1a543",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1798295
+      },
+      "writtenOn": "2022-01-11T18:21:56Z",
+      "side": 1,
+      "message": "Calibration is definitely the most portable option, and my experience is that it\u0027s accurate enough even when done from userspace. I can add some calibration to perfetto to set the frequency in the system_info proto.\n\nIdeally the frequency would be set on the clocksnapshot itself, via the unit_multiplier_ns.  However, the multiplier would need to be a floating point number (because it\u0027s likely to be something like 1/2.591 on a 2.6GHz processor). You and I had talked about that in the past, and you suggested adding a double version of the multiplier like so:\n\n```\noneof {\n  optional uint64 unit_multiplier_ns \u003d 4;\n  optional double unit_multiplier_ns_dbl \u003d 5;\n}\n```\n\nI could add that, add the frequency as a unit_multiplier_ns_dbl on the clock snapshots, and update the clock snapshot processing accordingly. I think that\u0027s probably the right approach, but let me know what you think.",
+      "parentUuid": "d0830e73_1a5086a9",
+      "range": {
+        "startLine": 11,
+        "startChar": 33,
+        "endLine": 11,
+        "endChar": 59
+      },
+      "revId": "e15f5552996d152cd4f230e4c4cb59f4f7ab13cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "de6b3397_d6831a77",
