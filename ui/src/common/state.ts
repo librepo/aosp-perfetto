@@ -20,6 +20,7 @@ import {
   SubQueryAttrs,
   TableAttrs
 } from './pivot_table_common';
+import {SliceDetails} from '../frontend/globals';
 
 /**
  * A plain js object, holding objects of type |Class| keyed by string id.
@@ -272,7 +273,7 @@ export interface ThreadStateSelection {
   id: number;
 }
 
-type Selection =
+export type Selection =
     (NoteSelection|SliceSelection|CounterSelection|HeapProfileSelection|
      CpuProfileSampleSelection|ChromeSliceSelection|ThreadStateSelection|
      AreaSelection|PerfSamplesSelection)&{trackId?: string};
@@ -340,6 +341,11 @@ export interface LoadedConfigNamed {
 
 export type LoadedConfig =
     LoadedConfigNone|LoadedConfigAutomatic|LoadedConfigNamed;
+
+export interface FavoriteSliceInfo {
+  selection: Selection|null;
+  slice: SliceDetails;
+}
 
 export interface State {
   // tslint:disable-next-line:no-any
@@ -425,6 +431,8 @@ export interface State {
   fetchChromeCategories: boolean;
   chromeCategories: string[]|undefined;
   analyzePageQuery?: string;
+
+  favoriteSlices: Map<number, FavoriteSliceInfo>;
 }
 
 export const defaultTraceTime = {
