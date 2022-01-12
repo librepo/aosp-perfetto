@@ -34,6 +34,24 @@
       "parentUuid": "c1c8e088_21edf6b2",
       "revId": "c9fc2b232a7625a77ca112dc4c06fa5d822b6084",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9844568_2614aad3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-12T12:09:36Z",
+      "side": 1,
+      "message": "\u003e In this case I would like the behavior of checkbox to stick for the next restart, but not sure what would be a mechanism to disable it if someone clicked it to check it out and wants to go back.\n\nMake sure that the livereload DIV is always on (so you can untick the checkbox) and just make it change color when a change is detected.\n\n\u003e That\u0027s why I think flags are better because they already provide mechanism for turning things on and off.\n\nYeah but would be nice for the flags page to not grow without control. I don\u0027t want to start the trend of every possible thing when there are two choices is a flag, or will be a mess. Also that is realistically relevant to very very few people that develop the UI.\n\nOkay maybe we can compromise it this way: register the flag only if the window.location.host \u003d\u003d \u0027localhost:10000\u0027 is localhost, so we don\u0027t pollute the flag in production, where you certainly don\u0027t need that flag.",
+      "parentUuid": "337d3b43_402fffa7",
+      "revId": "c9fc2b232a7625a77ca112dc4c06fa5d822b6084",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
