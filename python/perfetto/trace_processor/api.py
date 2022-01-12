@@ -13,12 +13,11 @@
 # limitations under the License.
 
 import dataclasses as dc
-from enum import unique
 from urllib.parse import urlparse
 from typing import BinaryIO, Callable, Generator, List, Optional, Tuple, Union
 
+from perfetto.trace_processor import loader as l
 from perfetto.trace_processor.http import TraceProcessorHttp
-from perfetto.trace_processor.loader import get_loader
 from perfetto.trace_processor.protos import ProtoFactory
 from perfetto.trace_processor.shell import load_shell
 
@@ -36,29 +35,31 @@ class TraceProcessorException(Exception):
 
 @dc.dataclass
 class TraceProcessorConfig:
+  ReadDescriptorFn = Callable[[], bytes]
+  ParseFileFn = Callable[[TraceProcessorHttp, str], TraceProcessorHttp]
+  GetShellPathFn = Callable[[str], None]
+  GetFreePortFn = Callable[[bool], Tuple[str, str]]
+
   bin_path: Optional[str]
   unique_port: bool
   verbose: bool
 
-  read_tp_descriptor: Callable[[], bytes]
-  read_metrics_descriptor: Callable[[], bytes]
-  parse_file: Callable[[TraceProcessorHttp, str], TraceProcessorHttp]
-  get_shell_path: Callable[[str], None]
-  get_free_port: Callable[[bool], Tuple[str, str]]
+  read_tp_descriptor: ReadDescriptorFn
+  read_metrics_descriptor: ReadDescriptorFn
+  parse_file: ParseFileFn
+  get_shell_path: GetShellPathFn
+  get_free_port: GetFreePortFn
 
   def __init__(
       self,
       bin_path: Optional[str] = None,
       unique_port: bool = True,
       verbose: bool = False,
-      read_tp_descriptor: Callable[[], bytes] = get_loader().read_tp_descriptor,
-      read_metrics_descriptor: Callable[[], bytes] = get_loader(
-      ).read_metrics_descriptor,
-      parse_file: Callable[[TraceProcessorHttp, str],
-                           TraceProcessorHttp] = get_loader().parse_file,
-      get_shell_path: Callable[[str], None] = get_loader().get_shell_path,
-      get_free_port: Callable[[bool], Tuple[str, str]] = get_loader(
-      ).get_free_port):
+      read_tp_descriptor: ReadDescriptorFn = l.read_tp_descriptor,
+      read_metrics_descriptor: ReadDescriptorFn = l.read_metrics_descriptor,
+      parse_file: ParseFileFn = l.parse_file,
+      get_shell_path: GetShellPathFn = l.get_shell_path,
+      get_free_port: GetFreePortFn = l.get_free_port):
     self.bin_path = bin_path
     self.unique_port = unique_port
     self.verbose = verbose

@@ -18,7 +18,6 @@ from concurrent.futures.thread import ThreadPoolExecutor
 import dataclasses as dc
 import multiprocessing
 from typing import Any, Callable, Dict, Optional, Tuple, Union, List
-from numpy.lib.npyio import load
 
 import pandas as pd
 
