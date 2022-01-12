@@ -14,11 +14,10 @@
 # limitations under the License.
 """Contains classes for BatchTraceProcessor API."""
 
-from concurrent.futures.thread import ThreadPoolExecutor
+import concurrent.futures as cf
 import dataclasses as dc
 import multiprocessing
 from typing import Any, Callable, Dict, Optional, Tuple, Union, List
-from numpy.lib.npyio import load
 
 import pandas as pd
 
@@ -38,11 +37,13 @@ class BatchLoadableTrace:
 class BatchTraceProcessorConfig:
   TraceProvider = Callable[[str], List[
       Union[LoadableTrace, BatchLoadableTrace]]]
+  ExecutorFactory = Callable[[List[BatchLoadableTrace]], Optional[
+      cf.ThreadPoolExecutor]]
 
   tp_config: TraceProcessorConfig
 
-  query_executor: Optional[ThreadPoolExecutor]
-  load_executor: Optional[ThreadPoolExecutor]
+  create_query_executor: ExecutorFactory
+  create_load_executor: ExecutorFactory
 
   trace_provider: TraceProvider
 
@@ -52,28 +53,38 @@ class BatchTraceProcessorConfig:
         'Passed a string to batch trace processor constructor without '
         'a trace provider being registered.')
 
-  def __init__(self,
-               tp_config: TraceProcessorConfig = TraceProcessorConfig(),
-               query_executor: Optional[ThreadPoolExecutor] = None,
-               load_executor: Optional[ThreadPoolExecutor] = None,
-               trace_provider: TraceProvider = __default_trace_provider):
+  _DEFAULT_CONFIG = {
+      'tp_config': TraceProcessorConfig(),
+      'create_query_executor': lambda _: None,
+      'create_load_executor': lambda _: None,
+      'trace_provider': __default_trace_provider,
+  }
+
+  try:
+    # This is the only place in batch trace processor which should import
+    # from a "vendor" namespace - the purpose of this code is to allow
+    # for users to set their own "default" config for batch trace processor
+    # without needing to specify the config in every place when batch trace
+    # processor is used.
+    from .vendor import DEFAULT_BATCH_TP_CONFIG
+    DEFAULT_CONFIG = DEFAULT_BATCH_TP_CONFIG
+  except ModuleNotFoundError:
+    DEFAULT_CONFIG = _DEFAULT_CONFIG
+
+  def __init__(
+      self,
+      tp_config: TraceProcessorConfig = DEFAULT_CONFIG['tp_config'],
+      create_query_executor: ExecutorFactory = DEFAULT_CONFIG[
+          'create_query_executor'],
+      create_load_executor: ExecutorFactory = DEFAULT_CONFIG[
+          'create_load_executor'],
+      trace_provider: TraceProvider = DEFAULT_CONFIG['trace_provider']):
     self.tp_config = tp_config
 
-    self.query_executor = query_executor
-    self.load_executor = load_executor
+    self.create_query_executor = create_query_executor
+    self.create_load_executor = create_load_executor
 
     self.trace_provider = trace_provider
-
-    try:
-      # This is the only place in batch trace processor which should import
-      # from a "vendor" namespace - the purpose of this code is to allow
-      # for users to set their own "default" config for batch trace processor
-      # without needing to specify the config in every place when batch
-      # trace processor is used.
-      from .vendor import override_batch_tp_config
-      override_batch_tp_config(self)
-    except ModuleNotFoundError:
-      pass
 
 
 class BatchTraceProcessor:
@@ -133,9 +144,10 @@ class BatchTraceProcessor:
 
     # As trace processor is completely CPU bound, it makes sense to just
     # max out the CPUs available.
-    query_executor = config.query_executor or ThreadPoolExecutor(
-        max_workers=multiprocessing.cpu_count())
-    load_exectuor = config.load_executor or query_executor
+    query_executor = config.create_query_executor(
+        batch_traces) or cf.ThreadPoolExecutor(
+            max_workers=multiprocessing.cpu_count())
+    load_exectuor = config.create_load_executor(batch_traces) or query_executor
 
     self.tps = None
     self.closed = False
