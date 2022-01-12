@@ -272,7 +272,7 @@ export interface ThreadStateSelection {
   id: number;
 }
 
-type Selection =
+export type Selection =
     (NoteSelection|SliceSelection|CounterSelection|HeapProfileSelection|
      CpuProfileSampleSelection|ChromeSliceSelection|ThreadStateSelection|
      AreaSelection|PerfSamplesSelection)&{trackId?: string};
@@ -425,6 +425,8 @@ export interface State {
   fetchChromeCategories: boolean;
   chromeCategories: string[]|undefined;
   analyzePageQuery?: string;
+
+  favoriteSlices: Map<number, Selection|null>;
 }
 
 export const defaultTraceTime = {

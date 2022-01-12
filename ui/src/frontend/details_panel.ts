@@ -24,6 +24,7 @@ import {ChromeSliceDetailsPanel} from './chrome_slice_panel';
 import {CounterDetailsPanel} from './counter_panel';
 import {CpuProfileDetailsPanel} from './cpu_profile_panel';
 import {DragGestureHandler} from './drag_gesture_handler';
+import {FavoriteSlicesPanel} from './favorite_slices_panel';
 import {FlamegraphDetailsPanel} from './flamegraph_panel';
 import {
   FlowEventsAreaSelectedPanel,
@@ -368,6 +369,14 @@ export class DetailsPanel implements m.ClassComponent {
         key: 'selected_flows',
         name: 'Flow Events',
         vnode: m(FlowEventsAreaSelectedPanel)
+      });
+    }
+
+    if (globals.state.favoriteSlices.size > 0) {
+      detailsPanels.push({
+        key: 'favorite_slices',
+        name: 'Favorite slices',
+        vnode: m(FavoriteSlicesPanel)
       });
     }
 

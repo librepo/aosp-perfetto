@@ -61,6 +61,7 @@ import {
   VisibleState,
 } from './state';
 import {toNs} from './time';
+import {globals} from "../frontend/globals";
 
 type StateDraft = Draft<State>;
 
@@ -887,6 +888,15 @@ export const StateActions = {
 
   setHighlightedFlowLeftId(state: StateDraft, args: {flowId: number}) {
     state.focusedFlowIdLeft = args.flowId;
+  },
+
+  setFavoriteSlice(
+      state: StateDraft, args: {sliceId: number, isFavorite: boolean}) {
+    if (args.isFavorite) {
+      state.favoriteSlices.set(args.sliceId, globals.state.currentSelection);
+    } else {
+      state.favoriteSlices.delete(args.sliceId);
+    }
   },
 
   setHighlightedFlowRightId(state: StateDraft, args: {flowId: number}) {

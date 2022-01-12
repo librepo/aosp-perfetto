@@ -15,7 +15,7 @@
 import {Actions} from '../common/actions';
 import {featureFlags} from '../common/feature_flags';
 import {DEFAULT_PIVOT_TABLE_ID} from '../common/pivot_table_common';
-import {Area} from '../common/state';
+import {Area, Selection} from '../common/state';
 
 import {Flow, globals} from './globals';
 import {toggleHelp} from './help_modal';
@@ -48,7 +48,7 @@ export function handleKey(e: KeyboardEvent, down: boolean) {
     }
   }
   if (down && 'f' === key) {
-    findCurrentSelection();
+    findCurrentSelection(globals.state.currentSelection);
   }
   if (down && 'b' === key && (e.ctrlKey || e.metaKey)) {
     globals.dispatch(Actions.toggleSidebar({}));
@@ -173,7 +173,10 @@ function moveByFocusedFlow(direction: Direction) {
 }
 
 function findTimeRangeOfSelection(): {startTs: number, endTs: number} {
-  const selection = globals.state.currentSelection;
+  return findTimeRangeOfSelection1(globals.state.currentSelection);
+}
+
+export function findTimeRangeOfSelection1(selection: Selection|null): {startTs: number, endTs: number} {
   let startTs = -1;
   let endTs = -1;
   if (selection === null) {
@@ -232,11 +235,11 @@ function lockSliceSpan(persistent = false) {
   }
 }
 
-function findCurrentSelection() {
-  const selection = globals.state.currentSelection;
-  if (selection === null) return;
-
-  const range = findTimeRangeOfSelection();
+export function findCurrentSelection(selection: Selection|null) {
+  if (selection === null) {
+    return;
+  }
+  const range = findTimeRangeOfSelection1(selection);
   if (range.startTs !== -1 && range.endTs !== -1) {
     horizontalScrollAndZoomToRange(range.startTs, range.endTs);
   }
