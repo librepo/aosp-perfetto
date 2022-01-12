@@ -13,12 +13,11 @@
 # limitations under the License.
 
 import dataclasses as dc
-from enum import unique
 from urllib.parse import urlparse
 from typing import BinaryIO, Callable, Generator, List, Optional, Tuple, Union
 
+from perfetto.trace_processor import loader as l
 from perfetto.trace_processor.http import TraceProcessorHttp
-from perfetto.trace_processor.loader import get_loader
 from perfetto.trace_processor.protos import ProtoFactory
 from perfetto.trace_processor.shell import load_shell
 
@@ -36,29 +35,56 @@ class TraceProcessorException(Exception):
 
 @dc.dataclass
 class TraceProcessorConfig:
+  ReadDescriptorFn = Callable[[], bytes]
+  ParseFileFn = Callable[[TraceProcessorHttp, str], TraceProcessorHttp]
+  GetShellPathFn = Callable[[str], None]
+  GetFreePortFn = Callable[[bool], Tuple[str, str]]
+
   bin_path: Optional[str]
   unique_port: bool
   verbose: bool
 
-  read_tp_descriptor: Callable[[], bytes]
-  read_metrics_descriptor: Callable[[], bytes]
-  parse_file: Callable[[TraceProcessorHttp, str], TraceProcessorHttp]
-  get_shell_path: Callable[[str], None]
-  get_free_port: Callable[[bool], Tuple[str, str]]
+  read_tp_descriptor: ReadDescriptorFn
+  read_metrics_descriptor: ReadDescriptorFn
+  parse_file: ParseFileFn
+  get_shell_path: GetShellPathFn
+  get_free_port: GetFreePortFn
+
+  _DEFAULT_CONFIG = {
+      'bin_path': None,
+      'unique_port': True,
+      'vebose': False,
+      'read_tp_descriptor': l.get_loader().read_tp_descriptor,
+      'read_metrics_descriptor': l.get_loader().read_metrics_descriptor,
+      'read_metrics_descriptor': l.get_loader().read_metrics_descriptor,
+      'parse_file': l.get_loader().parse_file,
+      'get_shell_path': l.get_loader().get_shell_path,
+      'get_free_port': l.get_loader().get_free_port,
+  }
+
+  try:
+    # This is the only place in trace processor which should import
+    # from a "vendor" namespace - the purpose of this code is to allow
+    # for users to set their own "default" config for trace processor
+    # without needing to specify the config in every place when trace
+    # processor is used.
+    from .vendor import DEFAULT_TP_CONFIG
+    DEFAULT_CONFIG = DEFAULT_TP_CONFIG
+  except ModuleNotFoundError:
+    DEFAULT_CONFIG = _DEFAULT_CONFIG
 
   def __init__(
       self,
-      bin_path: Optional[str] = None,
-      unique_port: bool = True,
-      verbose: bool = False,
-      read_tp_descriptor: Callable[[], bytes] = get_loader().read_tp_descriptor,
-      read_metrics_descriptor: Callable[[], bytes] = get_loader(
-      ).read_metrics_descriptor,
-      parse_file: Callable[[TraceProcessorHttp, str],
-                           TraceProcessorHttp] = get_loader().parse_file,
-      get_shell_path: Callable[[str], None] = get_loader().get_shell_path,
-      get_free_port: Callable[[bool], Tuple[str, str]] = get_loader(
-      ).get_free_port):
+      bin_path: Optional[str] = DEFAULT_CONFIG['bin_path'],
+      unique_port: bool = DEFAULT_CONFIG['unique_port'],
+      verbose: bool = DEFAULT_CONFIG['vebose'],
+      read_tp_descriptor: ReadDescriptorFn = DEFAULT_CONFIG[
+          'read_tp_descriptor'],
+      read_metrics_descriptor: ReadDescriptorFn = DEFAULT_CONFIG[
+          'read_metrics_descriptor'],
+      parse_file: ParseFileFn = DEFAULT_CONFIG['parse_file'],
+      get_shell_path: GetShellPathFn = DEFAULT_CONFIG['get_shell_path'],
+      get_free_port: GetFreePortFn = DEFAULT_CONFIG['get_free_port']):
     self.bin_path = bin_path
     self.unique_port = unique_port
     self.verbose = verbose
@@ -68,17 +94,6 @@ class TraceProcessorConfig:
     self.parse_file = parse_file
     self.get_shell_path = get_shell_path
     self.get_free_port = get_free_port
-
-    try:
-      # This is the only place in trace processor which should import
-      # from a "vendor" namespace - the purpose of this code is to allow
-      # for users to set their own "default" config for trace processor
-      # without needing to specify the config in every place when trace
-      # processor is used.
-      from .vendor import override_default_tp_config
-      return override_default_tp_config(self)
-    except ModuleNotFoundError:
-      pass
 
 
 class TraceProcessor:
@@ -261,10 +276,7 @@ class TraceProcessor:
         return TraceProcessorHttp(
             p.netloc if p.netloc else p.path, protos=protos)
 
-      url, self.subprocess = load_shell(
-          bin_path=config.bin_path,
-          unique_port=config.unique_port,
-          verbose=config.verbose)
+      url, self.subprocess = load_shell(config)
       return TraceProcessorHttp(url, protos=protos)
 
     if trace and file_path:
