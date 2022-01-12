@@ -16,6 +16,24 @@
       "message": "LGTM, can we just wait that go/perfetto-autoroller is green again before landing? SHould be as soon as https://chromium-review.googlesource.com/c/v8/v8/+/3380850 lands and rolls into chromium.",
       "revId": "6add0400f732c3903facbba334163e7ae1edfec7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "673666c3_9ee65846",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-01-12T13:09:51Z",
+      "side": 1,
+      "message": "Sure. I\u0027ll check the autoroller before landing this change.",
+      "parentUuid": "4baade7f_03e83183",
+      "revId": "6add0400f732c3903facbba334163e7ae1edfec7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
