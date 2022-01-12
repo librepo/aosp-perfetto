@@ -46,6 +46,93 @@
       },
       "revId": "614ae1d3908bbc4d91eebc34410b603c5e5fec95",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92989789_63148710",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-12T12:55:04Z",
+      "side": 1,
+      "message": "ahh now I understand what you meant.\nOkay actually I\u0027d add here a\n\nstd::string proc_status \u003d ReadProcPidFile(tid, \"status\");\nand pass that\n\nyes, will be a cost whenenver we do pollling, even on android. BUt I prefer that to have to remember another subtletly. But it\u0027s okay because it only affects polling, which is already somewhat expensive (we are still talking about ms overall, not the end of hte world).\n\nSorry for the double round on this, I didn\u0027t fully understand until this point.",
+      "parentUuid": "70d45d11_2f42d9a3",
+      "range": {
+        "startLine": 174,
+        "startChar": 58,
+        "endLine": 174,
+        "endChar": 75
+      },
+      "revId": "614ae1d3908bbc4d91eebc34410b603c5e5fec95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d143fa1_bac801ac",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-12T12:55:04Z",
+      "side": 1,
+      "message": "can you out[0] \u003d 0 (or std::fill(begin, end, 0)) so we don\u0027t have to rely on the caller remembering to clear this?",
+      "range": {
+        "startLine": 251,
+        "startChar": 1,
+        "endLine": 251,
+        "endChar": 2
+      },
+      "revId": "614ae1d3908bbc4d91eebc34410b603c5e5fec95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbdeb450_72e1ba7b",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-12T12:55:04Z",
+      "side": 1,
+      "message": "micro nit, the \\n is out of order here.\n\nIt should be\n\nthread-\u003eset_name\n\\n\n// optionally ....\nTidArray...",
+      "revId": "614ae1d3908bbc4d91eebc34410b603c5e5fec95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0c98fff_42522a3c",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-12T12:55:04Z",
+      "side": 1,
+      "message": "just for (int32_t tid : nstid) ?",
+      "range": {
+        "startLine": 317,
+        "startChar": 6,
+        "endLine": 317,
+        "endChar": 56
+      },
+      "revId": "614ae1d3908bbc4d91eebc34410b603c5e5fec95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
