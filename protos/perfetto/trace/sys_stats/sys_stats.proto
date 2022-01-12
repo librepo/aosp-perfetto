@@ -103,4 +103,14 @@ message SysStats {
 
   // One entry per device.
   repeated DevfreqValue devfreq = 10;
+
+  // Cpu scaling current frequency from
+  // /sys/devices/system/cpu/cpu*/cpufreq/cpuinfo_cur_freq in Hz.
+  message ScalingCurFreqValue {
+    optional uint32 cpu_id = 1;
+    optional uint64 value = 2;
+  };
+
+  // One entry per cpu.
+  repeated ScalingCurFreqValue scaling_cur_freq = 11;
 }
