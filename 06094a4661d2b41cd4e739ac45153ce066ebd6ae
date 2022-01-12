@@ -328,6 +328,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c9eff051_c23f3bc1",
+        "filename": "include/perfetto/tracing/internal/track_event_internal.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-01-12T05:45:55Z",
+      "side": 1,
+      "message": "GetTimeNs calls perfetto::base::GetBootTimeNs and not the function you\u0027re adding, so I don\u0027t think anyone is using this code.",
+      "parentUuid": "66845cbd_7bbef9bf",
+      "range": {
+        "startLine": 216,
+        "startChar": 18,
+        "endLine": 216,
+        "endChar": 31
+      },
+      "revId": "06094a4661d2b41cd4e739ac45153ce066ebd6ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a96d7416_fd8d1899",
         "filename": "src/tracing/internal/track_event_internal.cc",
         "patchSetId": 11

@@ -619,6 +619,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "11b9733f_db1d8de5",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-01-12T05:45:55Z",
+      "side": 1,
+      "message": "I could be convinced of either direction, but let\u0027s err on the side of caution and keep emitting nanoseconds and add a microsecond option as a follow-up.",
+      "parentUuid": "a6c60d17_ec2014e6",
+      "revId": "5fdecbaa7babb954552e3663bb8dbb5430c92f4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6ccf558f_8b4fa5fd",
         "filename": "src/tracing/internal/track_event_internal.cc",
         "patchSetId": 8
