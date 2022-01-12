@@ -18,20 +18,18 @@ import subprocess
 import time
 from urllib import request, error
 
-from perfetto.trace_processor.loader import get_loader
 
-
-def load_shell(bin_path, unique_port, verbose):
-  shell_path = get_loader().get_shell_path(bin_path=bin_path)
-  port, url = get_loader().get_free_port(unique_port=unique_port)
+def load_shell(config):
+  shell_path = config.get_shell_path(bin_path=config.bin_path)
+  port, url = config.get_free_port(unique_port=config.unique_port)
   p = subprocess.Popen([shell_path, '-D', '--http-port', port],
                        stdout=subprocess.DEVNULL,
-                       stderr=None if verbose else subprocess.DEVNULL)
+                       stderr=None if config.verbose else subprocess.DEVNULL)
 
   while True:
     try:
       if p.poll() != None:
-        if unique_port:
+        if config.unique_port:
           raise Exception(
               "Random port allocation failed, please file a bug at https://goto.google.com/perfetto-bug"
           )
