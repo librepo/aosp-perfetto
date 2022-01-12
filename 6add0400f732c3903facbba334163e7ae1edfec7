@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4baade7f_03e83183",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-12T12:45:04Z",
+      "side": 1,
+      "message": "LGTM, can we just wait that go/perfetto-autoroller is green again before landing? SHould be as soon as https://chromium-review.googlesource.com/c/v8/v8/+/3380850 lands and rolls into chromium.",
+      "revId": "6add0400f732c3903facbba334163e7ae1edfec7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
