@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09399e6d_0df2b7f3",
+        "filename": "examples/sdk/example.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-01-12T10:41:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7cc8e5de_ef20130a",
+      "revId": "e7a02b77bd5cdaaf51258ae23514d11a9a1e6211",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dbe99531_01b23d85",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-01-12T00:57:42Z",
       "side": 1,
       "message": "There\u0027s a third configuration which is what we suggest most people (i.e., not Perfetto devs) use: CMake. I think we\u0027ll need a separate macro either in BUILD.gn or CMakeLists.txt to make sure that keeps working.\n\nSee here for the CMake build instructions: https://cs.android.com/android/platform/superproject/+/master:external/perfetto/examples/sdk/README.md",
+      "range": {
+        "startLine": 23,
+        "startChar": 7,
+        "endLine": 23,
+        "endChar": 36
+      },
+      "revId": "e7a02b77bd5cdaaf51258ae23514d11a9a1e6211",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2d1012d_3259eef4",
+        "filename": "examples/sdk/trace_categories.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-01-12T10:41:03Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "dbe99531_01b23d85",
       "range": {
         "startLine": 23,
         "startChar": 7,
