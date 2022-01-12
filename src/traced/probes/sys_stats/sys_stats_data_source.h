@@ -84,6 +84,7 @@ class SysStatsDataSource : public ProbesDataSource {
   void ReadVmstat(protos::pbzero::SysStats* sys_stats);
   void ReadStat(protos::pbzero::SysStats* sys_stats);
   void ReadDevfreq(protos::pbzero::SysStats* sys_stats);
+  void ReadScalingCurFreq(protos::pbzero::SysStats* sys_stats);
   size_t ReadFile(base::ScopedFile*, const char* path);
 
   base::TaskRunner* const task_runner_;
@@ -103,6 +104,7 @@ class SysStatsDataSource : public ProbesDataSource {
   uint32_t stat_ticks_ = 0;
   uint32_t stat_enabled_fields_ = 0;
   uint32_t devfreq_ticks_ = 0;
+  uint32_t scaling_cur_freq_ticks_ = 0;
   bool devfreq_error_logged_ = false;
 
   base::WeakPtrFactory<SysStatsDataSource> weak_factory_;  // Keep last.

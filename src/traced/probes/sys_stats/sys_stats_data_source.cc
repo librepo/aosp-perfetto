@@ -139,14 +139,16 @@ SysStatsDataSource::SysStatsDataSource(base::TaskRunner* task_runner,
     stat_enabled_fields_ |= 1ul << static_cast<uint32_t>(*counter);
   }
 
-  std::array<uint32_t, 4> periods_ms{};
-  std::array<uint32_t, 4> ticks{};
+  std::array<uint32_t, 5> periods_ms{};
+  std::array<uint32_t, 5> ticks{};
   static_assert(periods_ms.size() == ticks.size(), "must have same size");
 
   periods_ms[0] = ClampTo10Ms(cfg.meminfo_period_ms(), "meminfo_period_ms");
   periods_ms[1] = ClampTo10Ms(cfg.vmstat_period_ms(), "vmstat_period_ms");
   periods_ms[2] = ClampTo10Ms(cfg.stat_period_ms(), "stat_period_ms");
   periods_ms[3] = ClampTo10Ms(cfg.devfreq_period_ms(), "devfreq_period_ms");
+  periods_ms[4] =
+      ClampTo10Ms(cfg.devfreq_period_ms(), "scaling_cur_freq_period_ms");
 
   tick_period_ms_ = 0;
   for (uint32_t ms : periods_ms) {
@@ -169,6 +171,7 @@ SysStatsDataSource::SysStatsDataSource(base::TaskRunner* task_runner,
   vmstat_ticks_ = ticks[1];
   stat_ticks_ = ticks[2];
   devfreq_ticks_ = ticks[3];
+  scaling_cur_freq_ticks_ = ticks[4];
 }
 
 void SysStatsDataSource::Start() {
@@ -212,6 +215,9 @@ void SysStatsDataSource::ReadSysStats() {
   if (devfreq_ticks_ && tick_ % devfreq_ticks_ == 0)
     ReadDevfreq(sys_stats);
 
+  if (scaling_cur_freq_ticks_ && tick_ % scaling_cur_freq_ticks_ == 0)
+    ReadScalingCurFreq(sys_stats);
+
   sys_stats->set_collection_end_timestamp(
       static_cast<uint64_t>(base::GetBootTimeNs().count()));
 
@@ -232,6 +238,39 @@ void SysStatsDataSource::ReadDevfreq(protos::pbzero::SysStats* sys_stats) {
       devfreq->set_key(name);
       devfreq->set_value(value);
     }
+  }
+}
+
+void SysStatsDataSource::ReadScalingCurFreq(
+    protos::pbzero::SysStats* sys_stats) {
+  const char* base_dir = "/sys/devices/system/cpu";
+  base::ScopedDir cpu_dir(opendir(base_dir));
+  if (!cpu_dir) {
+    PERFETTO_PLOG("Failed to opendir(%s)", base_dir);
+    return;
+  }
+  while (struct dirent* dir_ent = readdir(*cpu_dir)) {
+    if (dir_ent->d_type != DT_DIR)
+      continue;
+    std::string dir_name(dir_ent->d_name);
+    if (!base::StartsWith(dir_name, "cpu"))
+      continue;
+    auto maybe_cpu_index =
+        base::StringToUInt32(base::StripPrefix(dir_name, "cpu"));
+    // There are some directories (cpufreq, cpuidle) which should be skipped.
+    if (!maybe_cpu_index.has_value())
+      continue;
+    uint32_t cpu_index = maybe_cpu_index.value();
+    base::StackString<256> scaling_cur_freq_path(
+        "%s/cpu%u/cpufreq/scaling_cur_freq", base_dir, cpu_index);
+    // if scaling_cur_freq does not exist
+    std::string buf;
+    if (!base::ReadFile(scaling_cur_freq_path.c_str(), &buf))
+      continue;
+    auto* scaling_cur_freq_proto = sys_stats->add_scaling_cur_freq();
+    scaling_cur_freq_proto->set_cpu_id(cpu_index);
+    auto value = base::StringToUInt64(base::StripSuffix(buf.c_str(), "\n"));
+    scaling_cur_freq_proto->set_value(*value);
   }
 }
 
