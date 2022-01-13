@@ -16,6 +16,23 @@
       "message": "I think this should be okay. There might need to be follow up since perfetto has a copy of the original frame data structure. Let me know if there needs to be some other kind of change.",
       "revId": "d2ff1792ff30c523a3d1693af05a48f14b1e0bca",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1da3e68a_d01c26e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-13T17:15:57Z",
+      "side": 1,
+      "message": "+ddiproietto who now owns heap prof",
+      "revId": "d2ff1792ff30c523a3d1693af05a48f14b1e0bca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
