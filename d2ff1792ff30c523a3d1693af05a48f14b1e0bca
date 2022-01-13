@@ -33,6 +33,23 @@
       "message": "+ddiproietto who now owns heap prof",
       "revId": "d2ff1792ff30c523a3d1693af05a48f14b1e0bca",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c07ebdf4_c7df8c82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1019050
+      },
+      "writtenOn": "2022-01-13T17:46:03Z",
+      "side": 1,
+      "message": "By the way, the perfetto test failure are because the system does not understand topics. If you tell me how to run them locally, I can verify that none of those tests are failing.",
+      "revId": "d2ff1792ff30c523a3d1693af05a48f14b1e0bca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
