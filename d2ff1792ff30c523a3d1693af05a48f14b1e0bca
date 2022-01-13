@@ -91,6 +91,30 @@
       },
       "revId": "d2ff1792ff30c523a3d1693af05a48f14b1e0bca",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65536a09_bf0ba0c1",
+        "filename": "src/profiling/perf/unwinding.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1019050
+      },
+      "writtenOn": "2022-01-13T21:49:32Z",
+      "side": 1,
+      "message": "Is there a reason you don\u0027t use [[clang::no_destroy]] for these cases?\n\nI\u0027m assuming there is, so I modified this to follow the perfetto convention.",
+      "parentUuid": "7937d47b_1e374668",
+      "range": {
+        "startLine": 418,
+        "startChar": 2,
+        "endLine": 418,
+        "endChar": 83
+      },
+      "revId": "d2ff1792ff30c523a3d1693af05a48f14b1e0bca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
