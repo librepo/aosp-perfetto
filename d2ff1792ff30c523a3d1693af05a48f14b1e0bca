@@ -50,6 +50,47 @@
       "message": "By the way, the perfetto test failure are because the system does not understand topics. If you tell me how to run them locally, I can verify that none of those tests are failing.",
       "revId": "d2ff1792ff30c523a3d1693af05a48f14b1e0bca",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a09c03b2_83ceb43b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-01-13T18:37:38Z",
+      "side": 1,
+      "message": "The build system for our standalone build takes system/unwinding from its repo (https://cs.android.com/android/platform/superproject/+/master:external/perfetto/tools/install-build-deps;l\u003d216;drc\u003d28a197a63a0e1747bf4198c6afea927e402679b5) and checks it out in `buildtools/android-unwinding`\n\nI manually applied r.android.com/1907090 and it seems to be ok (except the other comment that I left).\n\nImmediately after this patch is submitted, we\u0027re going to have to update https://cs.android.com/android/platform/superproject/+/master:external/perfetto/tools/install-build-deps;l\u003d216;drc\u003d28a197a63a0e1747bf4198c6afea927e402679b5 with the new master commit id (I\u0027ll take care of it).\n\nI haven\u0027t found a way to do it atomically.",
+      "parentUuid": "c07ebdf4_c7df8c82",
+      "revId": "d2ff1792ff30c523a3d1693af05a48f14b1e0bca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7937d47b_1e374668",
+        "filename": "src/profiling/perf/unwinding.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-01-13T18:37:38Z",
+      "side": 1,
+      "message": "This seems to trigger -Wexit-time-destructors, which is enabled in perfetto standalone builds.\n\nHow about:\n\n#include \"perfetto/ext/base/no_destructor.h\"\n\n[...]\n\nstatic base::NoDestructor\u003cstd::shared_ptr\u003cunwindstack::MapInfo\u003e\u003e kernel_map_info(unwindstack::MapInfo::Create(0, 0, 0, 0, \"kernel\"));\n\n[...]\n\nframe.map_info \u003d kernel_map_info.ref();",
+      "range": {
+        "startLine": 418,
+        "startChar": 2,
+        "endLine": 418,
+        "endChar": 83
+      },
+      "revId": "d2ff1792ff30c523a3d1693af05a48f14b1e0bca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
