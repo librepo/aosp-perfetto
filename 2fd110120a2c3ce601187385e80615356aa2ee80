@@ -16,6 +16,92 @@
       "message": "Thanks!",
       "revId": "2fd110120a2c3ce601187385e80615356aa2ee80",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "927fefa2_5b86ed65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-13T17:45:54Z",
+      "side": 1,
+      "message": "+2 with some final comments",
+      "revId": "2fd110120a2c3ce601187385e80615356aa2ee80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a92252d_f70f3ecf",
+        "filename": "python/BUILD",
+        "patchSetId": 11
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-13T17:45:54Z",
+      "side": 1,
+      "message": "out of curiosity why do we need two deps? can\u0027t we just have one module that provides both instances (for tp and batch tp)?",
+      "range": {
+        "startLine": 82,
+        "startChar": 29,
+        "endLine": 82,
+        "endChar": 47
+      },
+      "revId": "2fd110120a2c3ce601187385e80615356aa2ee80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "441f08e1_668a006d",
+        "filename": "python/perfetto/batch_trace_processor/api.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-13T17:45:54Z",
+      "side": 1,
+      "message": "are you really sure that you don\u0027t want to create an instance and just assume it will always have static methods? An instance might come handy at some point (even just to cache things).\n\nUp to you, I am fine both ways.",
+      "range": {
+        "startLine": 97,
+        "startChar": 21,
+        "endLine": 97,
+        "endChar": 38
+      },
+      "revId": "2fd110120a2c3ce601187385e80615356aa2ee80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3730db30_05f45bf3",
+        "filename": "python/perfetto/trace_processor/platform.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-13T17:45:54Z",
+      "side": 1,
+      "message": "2022",
+      "range": {
+        "startLine": 2,
+        "startChar": 16,
+        "endLine": 2,
+        "endChar": 20
+      },
+      "revId": "2fd110120a2c3ce601187385e80615356aa2ee80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

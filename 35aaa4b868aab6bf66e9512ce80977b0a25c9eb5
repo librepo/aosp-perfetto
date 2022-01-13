@@ -457,6 +457,30 @@
       },
       "revId": "35aaa4b868aab6bf66e9512ce80977b0a25c9eb5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91cb1200_7d34c292",
+        "filename": "python/perfetto/trace_processor/io.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-13T17:45:54Z",
+      "side": 1,
+      "message": "Is it? get_free_port in platform.py seems still the same",
+      "parentUuid": "85bcb92f_06e40eee",
+      "range": {
+        "startLine": 71,
+        "startChar": 6,
+        "endLine": 71,
+        "endChar": 19
+      },
+      "revId": "35aaa4b868aab6bf66e9512ce80977b0a25c9eb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
