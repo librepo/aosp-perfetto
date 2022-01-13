@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54a5f08f_6029c648",
+        "filename": "python/perfetto/batch_trace_processor/io.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-13T14:21:10Z",
+      "side": 1,
+      "message": "Delegate",
+      "range": {
+        "startLine": 18,
+        "startChar": 25,
+        "endLine": 18,
+        "endChar": 27
+      },
+      "revId": "35aaa4b868aab6bf66e9512ce80977b0a25c9eb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b4a616b_93183a4d",
+        "filename": "python/perfetto/batch_trace_processor/io.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-13T14:21:10Z",
+      "side": 1,
+      "message": "add a comment saying this is expected to return a thread pool executor (can you annotate the return type like args?)",
+      "range": {
+        "startLine": 21,
+        "startChar": 6,
+        "endLine": 21,
+        "endChar": 27
+      },
+      "revId": "35aaa4b868aab6bf66e9512ce80977b0a25c9eb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e7d9dc4_813cd6fa",
+        "filename": "python/perfetto/batch_trace_processor/io.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-13T14:21:10Z",
+      "side": 1,
+      "message": "just pass num_traces",
+      "range": {
+        "startLine": 21,
+        "startChar": 28,
+        "endLine": 21,
+        "endChar": 45
+      },
+      "revId": "35aaa4b868aab6bf66e9512ce80977b0a25c9eb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58262cc3_2cdec27f",
+        "filename": "python/perfetto/trace_processor/api.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-13T14:21:10Z",
+      "side": 1,
+      "message": "add a comment saying this is rewritten internally by copybara, so the AOSP code makes magically more sense when reading it.",
+      "range": {
+        "startLine": 44,
+        "startChar": 41,
+        "endLine": 44,
+        "endChar": 42
+      },
+      "revId": "35aaa4b868aab6bf66e9512ce80977b0a25c9eb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19d3a416_4081f4c1",
+        "filename": "python/perfetto/trace_processor/api.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-13T14:21:10Z",
+      "side": 1,
+      "message": "why this is not above, so here you can just do io: TraceProcessorIo and rewrite only one thing in copybara?",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 17
+      },
+      "revId": "35aaa4b868aab6bf66e9512ce80977b0a25c9eb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "862d4962_4d7d35d9",
+        "filename": "python/perfetto/trace_processor/io.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-13T14:21:10Z",
+      "side": 1,
+      "message": "delegate",
+      "range": {
+        "startLine": 32,
+        "startChar": 20,
+        "endLine": 32,
+        "endChar": 22
+      },
+      "revId": "35aaa4b868aab6bf66e9512ce80977b0a25c9eb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0903873b_f2134e68",
+        "filename": "python/perfetto/trace_processor/io.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-13T14:21:10Z",
+      "side": 1,
+      "message": "just get_resource(file_name), relative to the project root? and fold both metrics and descriptor into this one?",
+      "range": {
+        "startLine": 35,
+        "startChar": 6,
+        "endLine": 35,
+        "endChar": 24
+      },
+      "revId": "35aaa4b868aab6bf66e9512ce80977b0a25c9eb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4808d317_a3acf36e",
+        "filename": "python/perfetto/trace_processor/io.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-13T14:21:10Z",
+      "side": 1,
+      "message": "probably not worth changing this, if it goes away. if this stays, should be really only open_file",
+      "range": {
+        "startLine": 45,
+        "startChar": 6,
+        "endLine": 45,
+        "endChar": 16
+      },
+      "revId": "35aaa4b868aab6bf66e9512ce80977b0a25c9eb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cb98858_c204b265",
+        "filename": "python/perfetto/trace_processor/io.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-13T14:21:10Z",
+      "side": 1,
+      "message": "IIUC in future this should have a add_default_resolvers()",
+      "revId": "35aaa4b868aab6bf66e9512ce80977b0a25c9eb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "229f4ba7_d8c4cd04",
+        "filename": "python/perfetto/trace_processor/io.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-13T14:21:10Z",
+      "side": 1,
+      "message": "maybe it\u0027s too late, but this really should have been:\n\nget_bind_addr(port) and return a tuple (addr, port)\n\nwhere port\u003d0 means \"pick a random one\" and port !\u003d 0 means \"just return addr, port\"\n\nThe fact that it returns port and \"addr:port\" hurts my eyes :P",
+      "range": {
+        "startLine": 71,
+        "startChar": 6,
+        "endLine": 71,
+        "endChar": 19
+      },
+      "revId": "35aaa4b868aab6bf66e9512ce80977b0a25c9eb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
