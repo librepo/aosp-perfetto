@@ -481,6 +481,30 @@
       },
       "revId": "35aaa4b868aab6bf66e9512ce80977b0a25c9eb5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39451721_ffd2dc8e",
+        "filename": "python/perfetto/trace_processor/io.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-13T18:08:21Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "91cb1200_7d34c292",
+      "range": {
+        "startLine": 71,
+        "startChar": 6,
+        "endLine": 71,
+        "endChar": 19
+      },
+      "revId": "35aaa4b868aab6bf66e9512ce80977b0a25c9eb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

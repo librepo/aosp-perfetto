@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a838d6fe_bbbb19d7",
+        "filename": "python/BUILD",
+        "patchSetId": 11
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-13T18:08:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a92252d_f70f3ecf",
+      "range": {
+        "startLine": 82,
+        "startChar": 29,
+        "endLine": 82,
+        "endChar": 47
+      },
+      "revId": "2fd110120a2c3ce601187385e80615356aa2ee80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "441f08e1_668a006d",
@@ -81,6 +105,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "578f575d_47fde5da",
+        "filename": "python/perfetto/batch_trace_processor/api.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-13T18:08:21Z",
+      "side": 1,
+      "message": "Fair point. Changing to instance.",
+      "parentUuid": "441f08e1_668a006d",
+      "range": {
+        "startLine": 97,
+        "startChar": 21,
+        "endLine": 97,
+        "endChar": 38
+      },
+      "revId": "2fd110120a2c3ce601187385e80615356aa2ee80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3730db30_05f45bf3",
@@ -94,6 +142,30 @@
       "writtenOn": "2022-01-13T17:45:54Z",
       "side": 1,
       "message": "2022",
+      "range": {
+        "startLine": 2,
+        "startChar": 16,
+        "endLine": 2,
+        "endChar": 20
+      },
+      "revId": "2fd110120a2c3ce601187385e80615356aa2ee80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1265a58e_6328c00d",
+        "filename": "python/perfetto/trace_processor/platform.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-13T18:08:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3730db30_05f45bf3",
       "range": {
         "startLine": 2,
         "startChar": 16,
