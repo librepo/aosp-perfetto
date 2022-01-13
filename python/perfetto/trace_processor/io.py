@@ -19,18 +19,18 @@ import subprocess
 import tempfile
 from urllib import request
 
+# Limit parsing file to 32MB to maintain parity with the UI
+MAX_BYTES_LOADED = 32 * 1024 * 1024
 
-# This class contains all functions that first try to use a vendor to fulfil
-# their function
-class LoaderStandalone:
-  # Limit parsing file to 32MB to maintain parity with the UI
-  MAX_BYTES_LOADED = 32 * 1024 * 1024
+# URL to download script to run trace_processor
+SHELL_URL = 'http://get.perfetto.dev/trace_processor'
 
-  # URL to download script to run trace_processor
-  SHELL_URL = 'http://get.perfetto.dev/trace_processor'
+# Default port that trace_processor_shell runs on
+TP_PORT = '9001'
 
-  # Default port that trace_processor_shell runs on
-  TP_PORT = '9001'
+
+class TraceProcessorIo:
+  """Abstracts IO operations which can vary based on environment."""
 
   def read_tp_descriptor():
     ws = os.path.dirname(__file__)
@@ -47,7 +47,7 @@ class LoaderStandalone:
       f_size = os.path.getsize(file_path)
       bytes_read = 0
       while (bytes_read < f_size):
-        chunk = f.read(LoaderStandalone.MAX_BYTES_LOADED)
+        chunk = f.read(MAX_BYTES_LOADED)
         tp_http.parse(chunk)
         bytes_read += len(chunk)
     tp_http.notify_eof()
@@ -58,7 +58,7 @@ class LoaderStandalone:
     # trace_processor
     if bin_path is None:
       with tempfile.NamedTemporaryFile(delete=False) as file:
-        req = request.Request(LoaderStandalone.SHELL_URL)
+        req = request.Request(SHELL_URL)
         with request.urlopen(req) as req:
           file.write(req.read())
       subprocess.check_output(['chmod', '+x', file.name])
@@ -70,21 +70,10 @@ class LoaderStandalone:
 
   def get_free_port(unique_port):
     if not unique_port:
-      return LoaderStandalone.TP_PORT, f'localhost:{LoaderStandalone.TP_PORT}'
+      return TP_PORT, f'localhost:{TP_PORT}'
     free_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     free_socket.bind(('', 0))
     free_socket.listen(5)
     port = free_socket.getsockname()[1]
     free_socket.close()
     return str(port), f"localhost:{str(port)}"
-
-
-# Return vendor class if it exists before falling back on LoaderStandalone
-# TODO(lalitm): remove this after migrating all consumers to
-# TraceProcessorConfig.
-def get_loader():
-  try:
-    from .loader_vendor import LoaderVendor
-    return LoaderVendor
-  except ModuleNotFoundError:
-    return LoaderStandalone
