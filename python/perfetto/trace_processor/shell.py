@@ -13,17 +13,17 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-import os
 import subprocess
 import time
 from urllib import request, error
 
-from perfetto.trace_processor.loader import get_loader
+from perfetto.trace_processor.platform import PlatformDelegate
 
 
-def load_shell(bin_path, unique_port, verbose):
-  shell_path = get_loader().get_shell_path(bin_path=bin_path)
-  port, url = get_loader().get_free_port(unique_port=unique_port)
+def load_shell(bin_path: str, unique_port: bool, verbose: bool,
+               platform_delegate: PlatformDelegate):
+  shell_path = platform_delegate.get_shell_path(bin_path=bin_path)
+  port, url = platform_delegate.get_free_port(unique_port=unique_port)
   p = subprocess.Popen([shell_path, '-D', '--http-port', port],
                        stdout=subprocess.DEVNULL,
                        stderr=None if verbose else subprocess.DEVNULL)
