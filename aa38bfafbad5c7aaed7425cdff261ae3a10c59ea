@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5b33ba6_1d200adb",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 1319,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-01-13T12:29:14Z",
+      "side": 1,
+      "message": "IMHO scaling_cur_freq_period_ms doesn\u0027t provide a good abstraction:\n1. The \"scaling_cur\" part is part of the implementation detail. The user is interested in that this provides cpu frequency info.\n2. The name \"scaling_cur_freq_period_ms\" doesn\u0027t make it clear this is CPU frequency.\n\nYou may put the detail in comments like devfreq_period_ms to let readers of this file know that the CPU frequency is read from /sys/devices/system/cpu/...",
+      "range": {
+        "startLine": 1319,
+        "startChar": 18,
+        "endLine": 1319,
+        "endChar": 44
+      },
+      "revId": "aa38bfafbad5c7aaed7425cdff261ae3a10c59ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68db03a1_50e36c13",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-01-13T12:29:14Z",
+      "side": 1,
+      "message": "scaling_cur_freq_period_ms()?",
+      "range": {
+        "startLine": 151,
+        "startChar": 22,
+        "endLine": 151,
+        "endChar": 39
+      },
+      "revId": "aa38bfafbad5c7aaed7425cdff261ae3a10c59ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5261cd40_2733a437",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-01-13T12:29:14Z",
+      "side": 1,
+      "message": "Most code in this method should be moved to cpu_freq_info.cc and reuse the logic in that file. This method should call the method from cpu_freq_info.cc and write the proto message.",
+      "revId": "aa38bfafbad5c7aaed7425cdff261ae3a10c59ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
