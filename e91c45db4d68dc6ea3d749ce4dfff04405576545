@@ -16,6 +16,305 @@
       "message": "Still writing some unittests and integration tests but wanted to get the ball rolling here. PTAL thanks!",
       "revId": "e91c45db4d68dc6ea3d749ce4dfff04405576545",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71f91749_0dc52de8",
+        "filename": "python/perfetto/trace_processor/resolver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-14T18:06:06Z",
+      "side": 1,
+      "message": "2022",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 20
+      },
+      "revId": "e91c45db4d68dc6ea3d749ce4dfff04405576545",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad34c95c_66348f68",
+        "filename": "python/perfetto/trace_processor/resolver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-14T18:06:06Z",
+      "side": 1,
+      "message": "TraceAddressResolver or TraceUriResolver?\n\n(URI honestly gives a bit more clues vs addr. I checked on https://en.wikipedia.org/wiki/Uniform_Resource_Identifier and URI does NOT imply the \u0027//\u0027 part)",
+      "range": {
+        "startLine": 23,
+        "startChar": 6,
+        "endLine": 23,
+        "endChar": 19
+      },
+      "revId": "e91c45db4d68dc6ea3d749ce4dfff04405576545",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95ac0573_357dd315",
+        "filename": "python/perfetto/trace_processor/resolver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-14T18:06:06Z",
+      "side": 1,
+      "message": "+ \"a string (e.g. \u0027ants:trace_id\u003d1234\u0027)\"",
+      "range": {
+        "startLine": 24,
+        "startChar": 30,
+        "endLine": 24,
+        "endChar": 31
+      },
+      "revId": "e91c45db4d68dc6ea3d749ce4dfff04405576545",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc73acd0_51d766b3",
+        "filename": "python/perfetto/trace_processor/resolver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-14T18:06:06Z",
+      "side": 1,
+      "message": "TBH it\u0027s a bit unclear what\u0027s devices in this example.\n(I know it\u0027s the \"blueline,redfin\"....) but people won\u0027t get it without our backgroudn conversion.\n\nProbably a better example would be:\n\nbuild_branch, trace_id\n\nor \n\ndate_from, date_until,  (although this is more for the batched case)",
+      "range": {
+        "startLine": 33,
+        "startChar": 25,
+        "endLine": 33,
+        "endChar": 32
+      },
+      "revId": "e91c45db4d68dc6ea3d749ce4dfff04405576545",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dfe3c26_0481f1ab",
+        "filename": "python/perfetto/trace_processor/resolver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-14T18:06:06Z",
+      "side": 1,
+      "message": "resolve_one?\n\nAlso how come this has no argument? where does the id come from?",
+      "range": {
+        "startLine": 38,
+        "startChar": 10,
+        "endLine": 38,
+        "endChar": 24
+      },
+      "revId": "e91c45db4d68dc6ea3d749ce4dfff04405576545",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dece92cf_7fd01030",
+        "filename": "python/perfetto/trace_processor/resolver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-14T18:06:06Z",
+      "side": 1,
+      "message": "imho it\u0027s easier to read and reason about if this is:\n\nfrom_trace_address(str) and this takes care also of the prefix: stripping, less stages where variables are mangled.",
+      "range": {
+        "startLine": 99,
+        "startChar": 6,
+        "endLine": 99,
+        "endChar": 19
+      },
+      "revId": "e91c45db4d68dc6ea3d749ce4dfff04405576545",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a2c2fbf_237eee27",
+        "filename": "python/perfetto/trace_processor/resolver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-14T18:06:06Z",
+      "side": 1,
+      "message": "make it clear where it comes from, possibly with a more concrete example, like:\n\nandroid_ci:day\u003d2021-01-01;devices\u003dblueline,crosshatch\n\nThis is converted to a dict of the form\n...",
+      "range": {
+        "startLine": 103,
+        "startChar": 4,
+        "endLine": 103,
+        "endChar": 31
+      },
+      "revId": "e91c45db4d68dc6ea3d749ce4dfff04405576545",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8a5b72b_8b9f01c8",
+        "filename": "python/perfetto/trace_processor/resolver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-14T18:06:06Z",
+      "side": 1,
+      "message": "uh why raise?",
+      "range": {
+        "startLine": 114,
+        "startChar": 4,
+        "endLine": 114,
+        "endChar": 9
+      },
+      "revId": "e91c45db4d68dc6ea3d749ce4dfff04405576545",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80622aed_1273d273",
+        "filename": "python/perfetto/trace_processor/resolver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-14T18:06:06Z",
+      "side": 1,
+      "message": "_trace_address_to_dict  (or if you want you can return both the prefix and the dict, so you call it just once)",
+      "range": {
+        "startLine": 117,
+        "startChar": 4,
+        "endLine": 117,
+        "endChar": 21
+      },
+      "revId": "e91c45db4d68dc6ea3d749ce4dfff04405576545",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c737e7d3_02c47b56",
+        "filename": "python/perfetto/trace_processor/resolver_impl.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-14T18:06:06Z",
+      "side": 1,
+      "message": "2022",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 20
+      },
+      "revId": "e91c45db4d68dc6ea3d749ce4dfff04405576545",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c78fca0d_d14a31c4",
+        "filename": "python/perfetto/trace_processor/resolver_impl.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-14T18:06:06Z",
+      "side": 1,
+      "message": "isn\u0027t this just TraceReference, List[TraceReference]  ?",
+      "range": {
+        "startLine": 21,
+        "startChar": 27,
+        "endLine": 21,
+        "endChar": 54
+      },
+      "revId": "e91c45db4d68dc6ea3d749ce4dfff04405576545",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6cdc3bc_6bfd0925",
+        "filename": "python/perfetto/trace_processor/resolver_impl.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-14T18:06:06Z",
+      "side": 1,
+      "message": "isn\u0027t this exposed at the API level? Why is this in \"impl\" and not in its own file?",
+      "range": {
+        "startLine": 40,
+        "startChar": 6,
+        "endLine": 40,
+        "endChar": 22
+      },
+      "revId": "e91c45db4d68dc6ea3d749ce4dfff04405576545",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e5dbd41_b2c9a259",
+        "filename": "python/perfetto/trace_processor/resolver_impl.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-14T18:06:06Z",
+      "side": 1,
+      "message": "this could do the args splitting, so you process the address only in one place rather than in two stages (1 to split prefix, 2 to tokenize args)",
+      "range": {
+        "startLine": 89,
+        "startChar": 25,
+        "endLine": 89,
+        "endChar": 45
+      },
+      "revId": "e91c45db4d68dc6ea3d749ce4dfff04405576545",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
