@@ -33,6 +33,23 @@
       "message": "TBH not sure it\u0027s the right time for this.\nI\u0027m going to move everything over to a websocket very soon: https://android-review.googlesource.com/c/platform/external/perfetto/+/1883831",
       "revId": "12cd3786a18762798316a548f4cbff39c374d5d8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f25e9caa_02163c37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-01-14T08:57:55Z",
+      "side": 1,
+      "message": "(Move myself to CC).\nSorry, I am not the right person to review this.",
+      "revId": "12cd3786a18762798316a548f4cbff39c374d5d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
