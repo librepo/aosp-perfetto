@@ -49,9 +49,7 @@
 
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
 using uid_t = unsigned int;
-#if !PERFETTO_BUILDFLAG(PERFETTO_COMPILER_GCC)
-using pid_t = unsigned int;
-#endif
+using pid_t = signed int;
 #if defined(_WIN64)
 using ssize_t = int64_t;
 #else
