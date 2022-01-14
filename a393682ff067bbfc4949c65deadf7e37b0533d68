@@ -1,0 +1,170 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b297f6e_51fbe008",
+        "filename": "protos/perfetto/config/sys_stats/sys_stats_config.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-01-14T11:31:58Z",
+      "side": 1,
+      "message": "This needs a comment explaining what this field is.",
+      "revId": "a393682ff067bbfc4949c65deadf7e37b0533d68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77555710_cc3ca208",
+        "filename": "src/traced/probes/common/cpu_freq_info.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-01-14T11:31:58Z",
+      "side": 1,
+      "message": "Use member initialization instead of assignment in the constructor body.",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 31
+      },
+      "revId": "a393682ff067bbfc4949c65deadf7e37b0533d68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89cf5a14_2a8c499d",
+        "filename": "src/traced/probes/common/cpu_freq_info.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-01-14T11:31:58Z",
+      "side": 1,
+      "message": "This creates a lot of heap alloc/dealloc operations.",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 33
+      },
+      "revId": "a393682ff067bbfc4949c65deadf7e37b0533d68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8790b2f5_748c398e",
+        "filename": "src/traced/probes/common/cpu_freq_info.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-01-14T11:31:58Z",
+      "side": 1,
+      "message": "I think we should use another container for snapshots of CPU current frequencies: reading available and boost frequencies done in the constructor reads the \"static\" data for the CPU and is done once. It also needs stable order. Using std::set is expensive, but since it\u0027s done once we are not too concerned about it.\n\nPolling CPU current frequencies is done regularly (and the user may also configure a small polling interval). Using std::set creates a heap churn. We need to use a container that reduces heap operations.",
+      "range": {
+        "startLine": 21,
+        "startChar": 10,
+        "endLine": 21,
+        "endChar": 13
+      },
+      "revId": "a393682ff067bbfc4949c65deadf7e37b0533d68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46b26bed_cd51e88a",
+        "filename": "src/traced/probes/common/cpu_freq_info.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-01-14T11:31:58Z",
+      "side": 1,
+      "message": "style nit: comments should be written in complete sentences.",
+      "revId": "a393682ff067bbfc4949c65deadf7e37b0533d68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bef79d5a_f0a63a97",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-01-14T11:31:58Z",
+      "side": 1,
+      "message": "I think we can now std::make_unique\u003cCpuFreqInfo\u003e(), no?",
+      "range": {
+        "startLine": 329,
+        "startChar": 6,
+        "endLine": 329,
+        "endChar": 21
+      },
+      "revId": "a393682ff067bbfc4949c65deadf7e37b0533d68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7355db20_68a1d3f1",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-01-14T11:31:58Z",
+      "side": 1,
+      "message": "nit: private data member name should end in underscore.",
+      "range": {
+        "startLine": 259,
+        "startChar": 24,
+        "endLine": 259,
+        "endChar": 49
+      },
+      "revId": "a393682ff067bbfc4949c65deadf7e37b0533d68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2331bcd_6f3d9a33",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-01-14T11:31:58Z",
+      "side": 1,
+      "message": "Please set up fake data in CpuFreqInfoForTesting and add a unit test in this file to exercise the feature.",
+      "revId": "a393682ff067bbfc4949c65deadf7e37b0533d68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
