@@ -16,8 +16,6 @@
 
 #include "src/traced/probes/common/cpu_freq_info.h"
 
-#include <set>
-
 #include "perfetto/ext/base/file_utils.h"
 #include "perfetto/ext/base/string_splitter.h"
 #include "perfetto/ext/base/string_utils.h"
@@ -26,10 +24,8 @@ namespace perfetto {
 
 namespace {
 
-using CpuAndFreq = std::pair</* cpu */ uint32_t, /* freq */ uint32_t>;
-
 // Reads space-separated CPU frequencies from a sysfs file.
-void ReadAndAppendFreqs(std::set<CpuAndFreq>* freqs,
+void ReadAndAppendFreqs(std::set<CpuFreqInfo::CpuAndFreq>* freqs,
                         uint32_t cpu_index,
                         const std::string& sys_cpu_freqs) {
   base::StringSplitter entries(sys_cpu_freqs, ' ');
@@ -43,13 +39,14 @@ void ReadAndAppendFreqs(std::set<CpuAndFreq>* freqs,
 }  // namespace
 
 CpuFreqInfo::CpuFreqInfo(std::string cpu_dir_path) {
-  base::ScopedDir cpu_dir(opendir(cpu_dir_path.c_str()));
+  cpu_dir_path_ = cpu_dir_path;
+  base::ScopedDir cpu_dir(opendir(cpu_dir_path_.c_str()));
   if (!cpu_dir) {
-    PERFETTO_PLOG("Failed to opendir(%s)", cpu_dir_path.c_str());
+    PERFETTO_PLOG("Failed to opendir(%s)", cpu_dir_path_.c_str());
     return;
   }
   // Accumulate cpu and freqs into a set to ensure stable order.
-  std::set<CpuAndFreq> freqs;
+  std::set<CpuFreqInfo::CpuAndFreq> freqs;
   while (struct dirent* dir_ent = readdir(*cpu_dir)) {
     if (dir_ent->d_type != DT_DIR)
       continue;
@@ -64,11 +61,11 @@ CpuFreqInfo::CpuFreqInfo(std::string cpu_dir_path) {
     uint32_t cpu_index = maybe_cpu_index.value();
     ReadAndAppendFreqs(
         &freqs, cpu_index,
-        ReadFile(cpu_dir_path + "/cpu" + std::to_string(cpu_index) +
+        ReadFile(cpu_dir_path_ + "/cpu" + std::to_string(cpu_index) +
                  "/cpufreq/scaling_available_frequencies"));
     ReadAndAppendFreqs(
         &freqs, cpu_index,
-        ReadFile(cpu_dir_path + "/cpu" + std::to_string(cpu_index) +
+        ReadFile(cpu_dir_path_ + "/cpu" + std::to_string(cpu_index) +
                  "/cpufreq/scaling_boost_frequencies"));
   }
 
@@ -116,6 +113,34 @@ std::string CpuFreqInfo::ReadFile(std::string path) {
   if (!base::ReadFile(path, &contents))
     return "";
   return contents;
+}
+
+std::set<CpuFreqInfo::CpuAndFreq> CpuFreqInfo::GetCpuCurrFreq() {
+  base::ScopedDir cpu_dir(opendir(cpu_dir_path_.c_str()));
+  std::set<CpuFreqInfo::CpuAndFreq> freqs;
+  while (struct dirent* dir_ent = readdir(*cpu_dir)) {
+    if (dir_ent->d_type != DT_DIR)
+      continue;
+    std::string dir_name(dir_ent->d_name);
+    if (!base::StartsWith(dir_name, "cpu"))
+      continue;
+    auto maybe_cpu_index =
+        base::StringToUInt32(base::StripPrefix(dir_name, "cpu"));
+    // There are some directories (cpufreq, cpuidle) which should be skipped.
+    if (!maybe_cpu_index.has_value())
+      continue;
+    uint32_t cpu_index = maybe_cpu_index.value();
+
+    std::string buf(ReadFile(cpu_dir_path_ + "/cpu" +
+                             std::to_string(cpu_index) +
+                             "/cpufreq/scaling_cur_freq"));
+    if (buf.empty())
+      continue;
+    freqs.insert({cpu_index,
+                  base::StringToUInt32(base::StripSuffix(buf, "\n")).value()});
+  }
+
+  return freqs;
 }
 
 }  // namespace perfetto

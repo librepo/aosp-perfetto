@@ -18,6 +18,7 @@
 #define SRC_TRACED_PROBES_COMMON_CPU_FREQ_INFO_H_
 
 #include <map>
+#include <set>
 #include <string>
 #include <vector>
 
@@ -35,7 +36,12 @@ class CpuFreqInfo {
   Range GetFreqs(uint32_t cpu);
   uint32_t GetCpuFreqIndex(uint32_t cpu, uint32_t freq);
 
+  using CpuAndFreq = std::pair</* cpu */ uint32_t, /* freq */ uint32_t>;
+  std::set<CpuAndFreq> GetCpuCurrFreq();
+
  private:
+  // local copy for cpu dir path from constructor parameter
+  std::string cpu_dir_path_;
   // All frequencies of all CPUs, ordered by CPU and frequency. Includes a guard
   // at the end.
   std::vector<uint32_t> frequencies_;
