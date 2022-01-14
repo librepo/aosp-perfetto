@@ -765,3 +765,16 @@ button.query-ctrl {
 .allow-white-space {
   white-space: pre
 }
+
+.menu {
+  position: absolute;
+  background-color: white;
+
+  &.closed {
+    display: none;
+  }
+
+  &.open {
+    display: block;
+  }
+}

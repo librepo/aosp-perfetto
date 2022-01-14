@@ -60,7 +60,49 @@ interface PivotTableAttrs {
   helper?: PivotTableHelper;
 }
 
+interface PopupMenuItem {
+  text: string;
+  callback: () => void;
+}
+
+interface PopupMenuButtonAttrs {
+  icon: string;
+  items: PopupMenuItem[];
+}
+
+class PopupMenuButton implements m.ClassComponent<PopupMenuButtonAttrs> {
+  popupShown = false;
+
+  view(vnode: m.Vnode<PopupMenuButtonAttrs, this>) {
+    return m(
+        '.dropdown',
+        m('i.material-icons',
+          {
+            onclick: () => {
+              this.popupShown = !this.popupShown;
+              globals.rafScheduler.scheduleFullRedraw();
+            }
+          },
+          vnode.attrs.icon),
+        m(this.popupShown ? '.menu.opened' : '.menu.closed',
+          vnode.attrs.items.map(
+              item =>
+                  m('button',
+                    {
+                      onclick: () => {
+                        item.callback();
+                        // Hide the menu item after the action has been invoked
+                        this.popupShown = false;
+                        globals.rafScheduler.scheduleFullRedraw();
+                      }
+                    },
+                    item.text))));
+  }
+}
+
 class PivotTableHeader implements m.ClassComponent<PivotTableHeaderAttrs> {
+  popupShown = false;
+
   view(vnode: m.Vnode<PivotTableHeaderAttrs>) {
     const {helper} = vnode.attrs;
     const pivotTableId = helper.pivotTableId;
@@ -76,43 +118,49 @@ class PivotTableHeader implements m.ClassComponent<PivotTableHeaderAttrs> {
         sortIcon =
             column.order === 'DESC' ? 'arrow_drop_down' : 'arrow_drop_up';
       }
-      cols.push(m(
-          'td',
-          {
-            class: pivotTable.isLoadingQuery ? 'disabled' : '',
-            draggable: !pivotTable.isLoadingQuery,
-            ondragstart: (e: DragEvent) => {
-              helper.selectedColumnOnDrag(e, isPivot, column.index);
+      const cellContents = [m('span', column.name)];
+      if (!isPivot) {
+        if (sortIcon !== undefined) {
+          cellContents.push(m(PopupMenuButton, {
+            icon: sortIcon,
+            items: [{
+              text: 'Change sorting',
+              callback: () => {
+                if (!pivotTable.isLoadingQuery) {
+                  helper.togglePivotTableAggregationSorting(column.index);
+                  helper.queryPivotTableChanges();
+                }
+              }
+            }]
+          }));
+          if (resp.totalAggregations !== undefined) {
+            cellContents.push(
+                m('.total-aggregation',
+                  `(${resp.totalAggregations[column.name]})`));
+          }
+        }
+      }
+      cols.push(
+          m('td',
+            {
+              class: pivotTable.isLoadingQuery ? 'disabled' : '',
+              draggable: !pivotTable.isLoadingQuery,
+              ondragstart: (e: DragEvent) => {
+                helper.selectedColumnOnDrag(e, isPivot, column.index);
+              },
+              ondrop: (e: DragEvent) => {
+                helper.removeHighlightFromDropLocation(e);
+                helper.selectedColumnOnDrop(e, isPivot, column.index);
+                helper.queryPivotTableChanges();
+              },
+              ondragenter: (e: DragEvent) => {
+                helper.highlightDropLocation(e, isPivot);
+              },
+              ondragleave: (e: DragEvent) => {
+                helper.removeHighlightFromDropLocation(e);
+              }
             },
-            ondrop: (e: DragEvent) => {
-              helper.removeHighlightFromDropLocation(e);
-              helper.selectedColumnOnDrop(e, isPivot, column.index);
-              helper.queryPivotTableChanges();
-            },
-            ondragenter: (e: DragEvent) => {
-              helper.highlightDropLocation(e, isPivot);
-            },
-            ondragleave: (e: DragEvent) => {
-              helper.removeHighlightFromDropLocation(e);
-            }
-          },
-          column.name,
-          (!isPivot && sortIcon !== undefined ?
-               m('i.material-icons',
-                 {
-                   onclick: () => {
-                     if (!pivotTable.isLoadingQuery) {
-                       helper.togglePivotTableAggregationSorting(column.index);
-                       helper.queryPivotTableChanges();
-                     }
-                   }
-                 },
-                 sortIcon) :
-               null),
-          (!isPivot && resp.totalAggregations !== undefined ?
-               m('.total-aggregation',
-                 `(${resp.totalAggregations[column.name]})`) :
-               null)));
+            cellContents));
     }
     return m('tr', cols);
   }
