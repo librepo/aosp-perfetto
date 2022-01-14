@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "362e32db_62fa2d17",
+        "filename": "python/perfetto/trace_processor/resolver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-14T20:50:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71f91749_0dc52de8",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 20
+      },
+      "revId": "e91c45db4d68dc6ea3d749ce4dfff04405576545",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad34c95c_66348f68",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-01-14T18:06:06Z",
       "side": 1,
       "message": "TraceAddressResolver or TraceUriResolver?\n\n(URI honestly gives a bit more clues vs addr. I checked on https://en.wikipedia.org/wiki/Uniform_Resource_Identifier and URI does NOT imply the \u0027//\u0027 part)",
+      "range": {
+        "startLine": 23,
+        "startChar": 6,
+        "endLine": 23,
+        "endChar": 19
+      },
+      "revId": "e91c45db4d68dc6ea3d749ce4dfff04405576545",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c053f0e9_ed1ff09e",
+        "filename": "python/perfetto/trace_processor/resolver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-14T20:50:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad34c95c_66348f68",
       "range": {
         "startLine": 23,
         "startChar": 6,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c389bd2_08127043",
+        "filename": "python/perfetto/trace_processor/resolver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-14T20:50:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95ac0573_357dd315",
+      "range": {
+        "startLine": 24,
+        "startChar": 30,
+        "endLine": 24,
+        "endChar": 31
+      },
+      "revId": "e91c45db4d68dc6ea3d749ce4dfff04405576545",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc73acd0_51d766b3",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-01-14T18:06:06Z",
       "side": 1,
       "message": "TBH it\u0027s a bit unclear what\u0027s devices in this example.\n(I know it\u0027s the \"blueline,redfin\"....) but people won\u0027t get it without our backgroudn conversion.\n\nProbably a better example would be:\n\nbuild_branch, trace_id\n\nor \n\ndate_from, date_until,  (although this is more for the batched case)",
+      "range": {
+        "startLine": 33,
+        "startChar": 25,
+        "endLine": 33,
+        "endChar": 32
+      },
+      "revId": "e91c45db4d68dc6ea3d749ce4dfff04405576545",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebe43650_c73ee507",
+        "filename": "python/perfetto/trace_processor/resolver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-14T20:50:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc73acd0_51d766b3",
       "range": {
         "startLine": 33,
         "startChar": 25,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8b9bd50_42b7596e",
+        "filename": "python/perfetto/trace_processor/resolver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-14T20:50:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3dfe3c26_0481f1ab",
+      "range": {
+        "startLine": 38,
+        "startChar": 10,
+        "endLine": 38,
+        "endChar": 24
+      },
+      "revId": "e91c45db4d68dc6ea3d749ce4dfff04405576545",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dece92cf_7fd01030",
@@ -146,6 +266,30 @@
       "writtenOn": "2022-01-14T18:06:06Z",
       "side": 1,
       "message": "imho it\u0027s easier to read and reason about if this is:\n\nfrom_trace_address(str) and this takes care also of the prefix: stripping, less stages where variables are mangled.",
+      "range": {
+        "startLine": 99,
+        "startChar": 6,
+        "endLine": 99,
+        "endChar": 19
+      },
+      "revId": "e91c45db4d68dc6ea3d749ce4dfff04405576545",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c296730e_df597030",
+        "filename": "python/perfetto/trace_processor/resolver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-14T20:50:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dece92cf_7fd01030",
       "range": {
         "startLine": 99,
         "startChar": 6,
@@ -179,6 +323,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54f9cfe4_e9fa5c76",
+        "filename": "python/perfetto/trace_processor/resolver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-14T20:50:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a2c2fbf_237eee27",
+      "range": {
+        "startLine": 103,
+        "startChar": 4,
+        "endLine": 103,
+        "endChar": 31
+      },
+      "revId": "e91c45db4d68dc6ea3d749ce4dfff04405576545",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8a5b72b_8b9f01c8",
@@ -192,6 +360,30 @@
       "writtenOn": "2022-01-14T18:06:06Z",
       "side": 1,
       "message": "uh why raise?",
+      "range": {
+        "startLine": 114,
+        "startChar": 4,
+        "endLine": 114,
+        "endChar": 9
+      },
+      "revId": "e91c45db4d68dc6ea3d749ce4dfff04405576545",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b20a4b88_3ed63e59",
+        "filename": "python/perfetto/trace_processor/resolver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-14T20:50:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8a5b72b_8b9f01c8",
       "range": {
         "startLine": 114,
         "startChar": 4,
@@ -225,6 +417,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dced0af_0af5ffdb",
+        "filename": "python/perfetto/trace_processor/resolver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-14T20:50:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80622aed_1273d273",
+      "range": {
+        "startLine": 117,
+        "startChar": 4,
+        "endLine": 117,
+        "endChar": 21
+      },
+      "revId": "e91c45db4d68dc6ea3d749ce4dfff04405576545",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c737e7d3_02c47b56",
@@ -238,6 +454,30 @@
       "writtenOn": "2022-01-14T18:06:06Z",
       "side": 1,
       "message": "2022",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 20
+      },
+      "revId": "e91c45db4d68dc6ea3d749ce4dfff04405576545",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "146644b7_0ad3ebff",
+        "filename": "python/perfetto/trace_processor/resolver_impl.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-14T20:50:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c737e7d3_02c47b56",
       "range": {
         "startLine": 1,
         "startChar": 16,
@@ -271,6 +511,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d5c0c0a_e083978b",
+        "filename": "python/perfetto/trace_processor/resolver_impl.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-14T20:50:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c78fca0d_d14a31c4",
+      "range": {
+        "startLine": 21,
+        "startChar": 27,
+        "endLine": 21,
+        "endChar": 54
+      },
+      "revId": "e91c45db4d68dc6ea3d749ce4dfff04405576545",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6cdc3bc_6bfd0925",
@@ -294,6 +558,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58de725b_a271e7d3",
+        "filename": "python/perfetto/trace_processor/resolver_impl.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-14T20:50:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6cdc3bc_6bfd0925",
+      "range": {
+        "startLine": 40,
+        "startChar": 6,
+        "endLine": 40,
+        "endChar": 22
+      },
+      "revId": "e91c45db4d68dc6ea3d749ce4dfff04405576545",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e5dbd41_b2c9a259",
@@ -307,6 +595,30 @@
       "writtenOn": "2022-01-14T18:06:06Z",
       "side": 1,
       "message": "this could do the args splitting, so you process the address only in one place rather than in two stages (1 to split prefix, 2 to tokenize args)",
+      "range": {
+        "startLine": 89,
+        "startChar": 25,
+        "endLine": 89,
+        "endChar": 45
+      },
+      "revId": "e91c45db4d68dc6ea3d749ce4dfff04405576545",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0222b640_feeabe9d",
+        "filename": "python/perfetto/trace_processor/resolver_impl.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-14T20:50:01Z",
+      "side": 1,
+      "message": "It has to be in two different places because we want to give the resolvers flexibility to handle strings differently.",
+      "parentUuid": "6e5dbd41_b2c9a259",
       "range": {
         "startLine": 89,
         "startChar": 25,
