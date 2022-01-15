@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca8470b3_0f15ff3b",
+        "filename": "python/perfetto/trace_processor/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-15T01:30:46Z",
+      "side": 1,
+      "message": "The type checking makes sure this is the case afaik?",
+      "parentUuid": "681523b5_a7e585c5",
+      "range": {
+        "startLine": 328,
+        "startChar": 11,
+        "endLine": 328,
+        "endChar": 23
+      },
+      "revId": "3385eb39552be622160347889157485e12c7f2ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b99934a_94a70746",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-01-14T21:25:53Z",
       "side": 1,
       "message": "I think this should really be \"operate on multiple traces\"\n\nthe problem here is not just \"loading\"",
+      "range": {
+        "startLine": 336,
+        "startChar": 34,
+        "endLine": 336,
+        "endChar": 66
+      },
+      "revId": "3385eb39552be622160347889157485e12c7f2ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d8697ce_c523206e",
+        "filename": "python/perfetto/trace_processor/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-15T01:30:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b99934a_94a70746",
       "range": {
         "startLine": 336,
         "startChar": 34,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4222660f_9e4d0948",
+        "filename": "python/perfetto/trace_processor/path_resolver.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-15T01:30:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67704288_f6925699",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 20
+      },
+      "revId": "3385eb39552be622160347889157485e12c7f2ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3fa962cb_34fdccc0",
@@ -104,6 +176,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5f0e279_893993bf",
+        "filename": "python/perfetto/util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-15T01:30:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fa962cb_34fdccc0",
+      "revId": "3385eb39552be622160347889157485e12c7f2ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d946d1e_9d8c05a1",
@@ -117,6 +207,30 @@
       "writtenOn": "2022-01-14T21:25:53Z",
       "side": 1,
       "message": "2022",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 20
+      },
+      "revId": "3385eb39552be622160347889157485e12c7f2ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e074d723_d20ffdfe",
+        "filename": "python/test/resolver_unittest.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-15T01:30:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d946d1e_9d8c05a1",
       "range": {
         "startLine": 1,
         "startChar": 16,
