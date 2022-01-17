@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40c66289_fb8c0f5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-17T22:51:52Z",
+      "side": 1,
+      "message": "+octaviant to sign off on the UI side of things given that Hector is out until Feb.",
+      "revId": "1073ff00bd9a8a081133b2da770cbe82660950a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
