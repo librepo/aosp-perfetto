@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "46f644f5_eb7c0a91",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 6
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-18T15:18:02Z",
+      "side": 1,
+      "message": "\u003e Currently the popup button is generic component that can be used anywhere \n\nYeah but this styling seems very specific to the pivot table.\n\n\u003eat the cost having to move it back to the root \n\nTBH unless they will turn out to be all identical, I think every component (e.g. the pivot table) have its own .dropdown, as the styling of the dropdown belong to the parent component that launches the popup, not the popup itself",
+      "parentUuid": "d91dc0f2_3392ef4c",
+      "range": {
+        "startLine": 769,
+        "startChar": 0,
+        "endLine": 769,
+        "endChar": 11
+      },
+      "revId": "4edcb4394f2af3f14a8e9f02ce232228355da341",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d59cfae1_27c54928",
         "filename": "ui/src/assets/common.scss",
         "patchSetId": 6
