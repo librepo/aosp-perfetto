@@ -16,6 +16,24 @@
       "message": "Seems fair I guess though I have little context here 😄 \n\nWas this really the Lint tool adding a reviewer? Since when does that happen? 😊",
       "revId": "85aab891ed41278cdb22b37b4eb6e4dc3ecbda4e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce2fb196_08197d68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-01-18T12:14:55Z",
+      "side": 1,
+      "message": "Thanks.\n\nSorry, this CL was not really for review(I\u0027m trying to test the timeout).\nIt seems like Lint is very proactive :).",
+      "parentUuid": "35111a00_ee6424fb",
+      "revId": "85aab891ed41278cdb22b37b4eb6e4dc3ecbda4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
