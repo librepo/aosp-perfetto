@@ -39,6 +39,30 @@
       },
       "revId": "288cc53b28b9c49fc913775d4711d7824b4c4548",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee061779_ae6340a9",
+        "filename": "test/cts/heapprofd_test_cts.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-01-18T11:14:32Z",
+      "side": 1,
+      "message": "Makes sense, thanks!",
+      "parentUuid": "a75bcdf2_8740a10b",
+      "range": {
+        "startLine": 320,
+        "startChar": 51,
+        "endLine": 320,
+        "endChar": 52
+      },
+      "revId": "288cc53b28b9c49fc913775d4711d7824b4c4548",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
