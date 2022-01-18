@@ -1,0 +1,285 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5eb72896_d2957638",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-18T14:28:38Z",
+      "side": 1,
+      "message": "Thanks! played around, looks great. some comments.",
+      "revId": "4edcb4394f2af3f14a8e9f02ce232228355da341",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54f90b4d_799f1937",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 6
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-18T14:28:38Z",
+      "side": 1,
+      "message": "hmm why in the root scope? isn\u0027t this something that belongs more to the pivot table?",
+      "range": {
+        "startLine": 769,
+        "startChar": 0,
+        "endLine": 769,
+        "endChar": 11
+      },
+      "revId": "4edcb4394f2af3f14a8e9f02ce232228355da341",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d59cfae1_27c54928",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 6
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-18T14:28:38Z",
+      "side": 1,
+      "message": "can we have something more specific here? I can see that somebody might reuse \"menu\" as a sub-class somehwere else.\n\nRoot-level things should be a bit more specific to avoid collisions.\nMaybe .popup-menu ?",
+      "range": {
+        "startLine": 774,
+        "startChar": 1,
+        "endLine": 774,
+        "endChar": 5
+      },
+      "revId": "4edcb4394f2af3f14a8e9f02ce232228355da341",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50483942_3def607e",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 6
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-18T14:28:38Z",
+      "side": 1,
+      "message": "this should be transparen, so  the parent\u0027s (.menu) colour is the only thing we need to change.",
+      "range": {
+        "startLine": 792,
+        "startChar": 16,
+        "endLine": 792,
+        "endChar": 21
+      },
+      "revId": "4edcb4394f2af3f14a8e9f02ce232228355da341",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a2a3b66_3a2a7f08",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 6
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-18T14:28:38Z",
+      "side": 1,
+      "message": "#111, imho #000 is too much contrast.",
+      "range": {
+        "startLine": 793,
+        "startChar": 11,
+        "endLine": 793,
+        "endChar": 16
+      },
+      "revId": "4edcb4394f2af3f14a8e9f02ce232228355da341",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e74ea93f_c9632bf6",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 6
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-18T14:28:38Z",
+      "side": 1,
+      "message": ".8rem (or 12px) seems a bit too big (bigger than the pivot table font itself)",
+      "range": {
+        "startLine": 794,
+        "startChar": 15,
+        "endLine": 794,
+        "endChar": 19
+      },
+      "revId": "4edcb4394f2af3f14a8e9f02ce232228355da341",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02a4d79a_f892369f",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 6
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-18T14:28:38Z",
+      "side": 1,
+      "message": "line-height: 1 so stays more compact",
+      "revId": "4edcb4394f2af3f14a8e9f02ce232228355da341",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8c192bc_a0ee0549",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 6
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-18T14:28:38Z",
+      "side": 1,
+      "message": "#c7d0db (we used somewhere else for shell accents)",
+      "range": {
+        "startLine": 801,
+        "startChar": 19,
+        "endLine": 801,
+        "endChar": 22
+      },
+      "revId": "4edcb4394f2af3f14a8e9f02ce232228355da341",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f75646af_12cb2fee",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-18T14:28:38Z",
+      "side": 1,
+      "message": "\u0027Change\u0027 here (and below) is redundant.\nInstead you want to togle this between \u0027Sort ^\u0027 and \u0027Sort V\u0027  (figure out the right unicode chars for up and down arrows)",
+      "range": {
+        "startLine": 84,
+        "startChar": 19,
+        "endLine": 84,
+        "endChar": 33
+      },
+      "revId": "4edcb4394f2af3f14a8e9f02ce232228355da341",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62199521_3e506e98",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-18T14:28:38Z",
+      "side": 1,
+      "message": "remove Change to. People will figure if you just say \"MAX\" \"MIN\" \"COUNT\"",
+      "range": {
+        "startLine": 99,
+        "startChar": 21,
+        "endLine": 99,
+        "endChar": 32
+      },
+      "revId": "4edcb4394f2af3f14a8e9f02ce232228355da341",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcd13835_ba83632a",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-18T14:28:38Z",
+      "side": 1,
+      "message": "small note: at the css level the highlight is a good idea but too subtle. Can you make it a bit stronger?\n\nAlso maybe it should highlight the border-left (or right, depending on how\u0027s implemented) not the whole thing",
+      "range": {
+        "startLine": 131,
+        "startChar": 23,
+        "endLine": 131,
+        "endChar": 54
+      },
+      "revId": "4edcb4394f2af3f14a8e9f02ce232228355da341",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03075fc4_ead28cfa",
+        "filename": "ui/src/frontend/popup_menu.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-18T14:28:38Z",
+      "side": 1,
+      "message": "copyright header missing",
+      "revId": "4edcb4394f2af3f14a8e9f02ce232228355da341",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbd2c2dd_d7955483",
+        "filename": "ui/src/frontend/popup_menu.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-18T14:28:38Z",
+      "side": 1,
+      "message": "can you only add the handler when showPopup and thenr emove it once it\u0027s hidden?\nMakes code easier to debug (as opposed to have N handlers, and not being sure if they do something or noop)",
+      "range": {
+        "startLine": 26,
+        "startChar": 3,
+        "endLine": 26,
+        "endChar": 52
+      },
+      "revId": "4edcb4394f2af3f14a8e9f02ce232228355da341",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
