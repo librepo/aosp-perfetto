@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21ac98c4_43c72259",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-18T22:58:19Z",
+      "side": 1,
+      "message": "LGTM % nits.",
+      "revId": "df9b277e25d3c933598e506a75c0a6818d763407",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "868b5e4e_4d311421",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-18T22:58:19Z",
+      "side": 1,
+      "message": "nit: remove this line",
+      "range": {
+        "startLine": 375,
+        "startChar": 0,
+        "endLine": 376,
+        "endChar": 79
+      },
+      "revId": "df9b277e25d3c933598e506a75c0a6818d763407",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfefd0f1_0d730123",
+        "filename": "test/test_helper.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-18T22:58:19Z",
+      "side": 1,
+      "message": "Make this a constant somewhere?",
+      "range": {
+        "startLine": 253,
+        "startChar": 61,
+        "endLine": 253,
+        "endChar": 67
+      },
+      "revId": "df9b277e25d3c933598e506a75c0a6818d763407",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
