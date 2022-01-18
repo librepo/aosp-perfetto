@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaf7f761_845ce32e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-01-18T15:01:29Z",
+      "side": 1,
+      "message": "Also changed the icon of button opening popup menu to be static since it now does not change the sorting directly",
+      "revId": "0ed63b7df8bd1cdf6c2bcf51fa3237cc8e805283",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
