@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35111a00_ee6424fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-01-18T12:10:25Z",
+      "side": 1,
+      "message": "Seems fair I guess though I have little context here 😄 \n\nWas this really the Lint tool adding a reviewer? Since when does that happen? 😊",
+      "revId": "85aab891ed41278cdb22b37b4eb6e4dc3ecbda4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
