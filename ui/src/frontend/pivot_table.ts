@@ -26,6 +26,7 @@ import {Panel} from './panel';
 import {
   PivotTableHelper,
 } from './pivot_table_helper';
+import {PopupMenuButton} from './popup_menu';
 
 interface ExpandableCellAttrs {
   pivotTableId: string;
@@ -76,43 +77,61 @@ class PivotTableHeader implements m.ClassComponent<PivotTableHeaderAttrs> {
         sortIcon =
             column.order === 'DESC' ? 'arrow_drop_down' : 'arrow_drop_up';
       }
-      cols.push(m(
-          'td',
-          {
-            class: pivotTable.isLoadingQuery ? 'disabled' : '',
-            draggable: !pivotTable.isLoadingQuery,
-            ondragstart: (e: DragEvent) => {
-              helper.selectedColumnOnDrag(e, isPivot, column.index);
-            },
-            ondrop: (e: DragEvent) => {
-              helper.removeHighlightFromDropLocation(e);
-              helper.selectedColumnOnDrop(e, isPivot, column.index);
-              helper.queryPivotTableChanges();
-            },
-            ondragenter: (e: DragEvent) => {
-              helper.highlightDropLocation(e, isPivot);
-            },
-            ondragleave: (e: DragEvent) => {
-              helper.removeHighlightFromDropLocation(e);
+      const cellContents = [m('span', column.name)];
+      if (!isPivot) {
+        if (sortIcon !== undefined) {
+          const items = [{
+            text: 'Change sorting',
+            callback: () => {
+              if (!pivotTable.isLoadingQuery) {
+                helper.togglePivotTableAggregationSorting(column.index);
+                helper.queryPivotTableChanges();
+              }
             }
-          },
-          column.name,
-          (!isPivot && sortIcon !== undefined ?
-               m('i.material-icons',
-                 {
-                   onclick: () => {
-                     if (!pivotTable.isLoadingQuery) {
-                       helper.togglePivotTableAggregationSorting(column.index);
-                       helper.queryPivotTableChanges();
-                     }
-                   }
-                 },
-                 sortIcon) :
-               null),
-          (!isPivot && resp.totalAggregations !== undefined ?
-               m('.total-aggregation',
-                 `(${resp.totalAggregations[column.name]})`) :
-               null)));
+          }];
+
+          for (const agg of helper.availableAggregations) {
+            if (agg === column.aggregation) {
+              continue;
+            }
+
+            items.push({
+              text: `Change to ${agg}`,
+              callback: () => {
+                helper.changeAggregation(column.index, agg);
+                helper.queryPivotTableChanges();
+              }
+            });
+          }
+          cellContents.push(m(PopupMenuButton, {icon: sortIcon, items}));
+          if (resp.totalAggregations !== undefined) {
+            cellContents.push(
+                m('.total-aggregation',
+                  `(${resp.totalAggregations[column.name]})`));
+          }
+        }
+      }
+      cols.push(
+          m('td',
+            {
+              class: pivotTable.isLoadingQuery ? 'disabled' : '',
+              draggable: !pivotTable.isLoadingQuery,
+              ondragstart: (e: DragEvent) => {
+                helper.selectedColumnOnDrag(e, isPivot, column.index);
+              },
+              ondrop: (e: DragEvent) => {
+                helper.removeHighlightFromDropLocation(e);
+                helper.selectedColumnOnDrop(e, isPivot, column.index);
+                helper.queryPivotTableChanges();
+              },
+              ondragenter: (e: DragEvent) => {
+                helper.highlightDropLocation(e, isPivot);
+              },
+              ondragleave: (e: DragEvent) => {
+                helper.removeHighlightFromDropLocation(e);
+              }
+            },
+            cellContents));
     }
     return m('tr', cols);
   }
