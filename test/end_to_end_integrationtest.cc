@@ -298,13 +298,7 @@ static void VerifyBugreportTraceContents() {
 
 // Defining this macro out-of-line works around C/C++'s macro rules (see
 // https://stackoverflow.com/questions/26284393/nested-operator-in-c-preprocessor).
-#define DisableTest(x) DISABLED_##x
-
-#if PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD)
-#define TreeHuggerOnly(x) x
-#else
-#define TreeHuggerOnly(x) DisableTest(x)
-#endif
+// #define DisableTest(x) DISABLED_##x
 
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
 #define AndroidOnly(x) x
@@ -323,7 +317,7 @@ static void VerifyBugreportTraceContents() {
 #endif
 
 // TODO(b/73453011): reenable on more platforms (including standalone Android).
-TEST_F(PerfettoTest, TreeHuggerOnly(TestFtraceProducer)) {
+TEST_F(PerfettoTest, TestFtraceProducer) {
   base::TestTaskRunner task_runner;
 
   TestHelper helper(&task_runner);
@@ -369,7 +363,7 @@ TEST_F(PerfettoTest, TreeHuggerOnly(TestFtraceProducer)) {
 }
 
 // TODO(b/73453011): reenable on more platforms (including standalone Android).
-TEST_F(PerfettoTest, TreeHuggerOnly(TestFtraceFlush)) {
+TEST_F(PerfettoTest, TestFtraceFlush) {
   base::TestTaskRunner task_runner;
 
   TestHelper helper(&task_runner);
@@ -383,10 +377,14 @@ TEST_F(PerfettoTest, TreeHuggerOnly(TestFtraceFlush)) {
   helper.ConnectConsumer();
   helper.WaitForConsumerConnect();
 
-  const uint32_t kTestTimeoutMs = 30000;
+  // Wait for the traced_probes service to connect. We want to start tracing
+  // only after it connects, otherwise we'll start a tracing session with 0
+  // producers connected (which is valid but not what we want here).
+  helper.WaitForDataSourceConnected("linux.ftrace");
+
   TraceConfig trace_config;
   trace_config.add_buffers()->set_size_kb(32);
-  trace_config.set_duration_ms(kTestTimeoutMs);
+  trace_config.set_duration_ms(kDefaultTestTimeoutMs);
 
   auto* ds_config = trace_config.add_data_sources()->mutable_config();
   ds_config->set_name("linux.ftrace");
@@ -397,21 +395,23 @@ TEST_F(PerfettoTest, TreeHuggerOnly(TestFtraceFlush)) {
 
   helper.StartTracing(trace_config);
 
+  // Wait for traced_probes to start.
+  helper.WaitFor([&] { return ftrace_procfs_->IsTracingEnabled(); }, "ftrace");
+
   // Do a first flush just to synchronize with the producer. The problem here
   // is that, on a Linux workstation, the producer can take several seconds just
-  // to get to the point where ftrace is ready. We use the flush ack as a
+  // to get to the point where it is fully ready. We use the flush ack as a
   // synchronization point.
-  helper.FlushAndWait(kTestTimeoutMs);
+  helper.FlushAndWait(kDefaultTestTimeoutMs);
 
-  EXPECT_TRUE(ftrace_procfs_->IsTracingEnabled());
   const char kMarker[] = "just_one_event";
   EXPECT_TRUE(ftrace_procfs_->WriteTraceMarker(kMarker));
 
   // This is the real flush we are testing.
-  helper.FlushAndWait(kTestTimeoutMs);
+  helper.FlushAndWait(kDefaultTestTimeoutMs);
 
   helper.DisableTracing();
-  helper.WaitForTracingDisabled(kTestTimeoutMs);
+  helper.WaitForTracingDisabled(kDefaultTestTimeoutMs);
 
   helper.ReadData();
   helper.WaitForReadData();
@@ -427,7 +427,7 @@ TEST_F(PerfettoTest, TreeHuggerOnly(TestFtraceFlush)) {
   ASSERT_EQ(marker_found, 1);
 }
 
-TEST_F(PerfettoTest, TreeHuggerOnly(TestKmemActivity)) {
+TEST_F(PerfettoTest, TestKmemActivity) {
   using C = protos::gen::VmstatCounters;
 
   base::TestTaskRunner task_runner;
@@ -636,8 +636,8 @@ TEST_F(PerfettoTest, MAYBE_KernelAddressSymbolization) {
   ASSERT_GT(symbols_parsed, 100);
 }
 
-// TODO(b/73453011): reenable on more platforms (including standalone Android).
-TEST_F(PerfettoTest, TreeHuggerOnly(TestBatteryTracing)) {
+// TODO linux only DNS
+TEST_F(PerfettoTest, TestBatteryTracing) {
   base::TestTaskRunner task_runner;
 
   TestHelper helper(&task_runner);
@@ -1528,8 +1528,7 @@ TEST_F(PerfettoCmdlineTest, NoSanitizers(StopTracingTrigger)) {
 
 // Dropbox on the commandline client only works on android builds. So disable
 // this test on all other builds.
-TEST_F(PerfettoCmdlineTest,
-       NoSanitizers(TreeHuggerOnly(NoDataNoFileWithoutTrigger))) {
+TEST_F(PerfettoCmdlineTest, NoSanitizers(NoDataNoFileWithoutTrigger)) {
   // See |message_count| and |message_size| in the TraceConfig above.
   constexpr size_t kMessageCount = 11;
   constexpr size_t kMessageSize = 32;
