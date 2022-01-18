@@ -765,3 +765,40 @@ button.query-ctrl {
 .allow-white-space {
   white-space: pre
 }
+
+.dropdown {
+  display: inline-block;
+  position: relative;
+}
+
+.menu {
+  position: absolute;
+  background-color: white;
+  right: 0;
+  box-shadow: 0 0 4px 0 #999;
+
+  &.closed {
+    display: none;
+  }
+
+  &.open {
+    display: block;
+  }
+
+  button {
+    border-radius: 0;
+    margin: 0;
+    height: auto;
+    background: white;
+    color: black;
+    font-size: 14px;
+    padding: 0.4em 1em;
+    white-space: nowrap;
+    width: 100%;
+    text-align: right;
+
+    &:hover {
+      background: #ccc;
+    }
+  }
+}
