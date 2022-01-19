@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1900a27a_082b142d",
+        "filename": "src/trace_processor/metrics/sql/chrome/gesture_jank.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-19T20:29:26Z",
+      "side": 1,
+      "message": "Drive-by: you can simplify this repetition by using a WINDOW clause (search for WINDOW clause here: https://www.sqlite.org/windowfunctions.html)",
+      "range": {
+        "startLine": 201,
+        "startChar": 16,
+        "endLine": 201,
+        "endChar": 52
+      },
+      "revId": "c6d06e9fde534aa7dea2499780b08b5cf51651b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
