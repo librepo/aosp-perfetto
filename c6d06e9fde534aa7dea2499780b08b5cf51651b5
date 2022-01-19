@@ -22,6 +22,30 @@
       },
       "revId": "c6d06e9fde534aa7dea2499780b08b5cf51651b5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d83fcb0_cdb651f2",
+        "filename": "src/trace_processor/metrics/sql/chrome/gesture_jank.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-01-19T22:04:44Z",
+      "side": 1,
+      "message": "Thanks for the comment, done.",
+      "parentUuid": "1900a27a_082b142d",
+      "range": {
+        "startLine": 201,
+        "startChar": 16,
+        "endLine": 201,
+        "endChar": 52
+      },
+      "revId": "c6d06e9fde534aa7dea2499780b08b5cf51651b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
