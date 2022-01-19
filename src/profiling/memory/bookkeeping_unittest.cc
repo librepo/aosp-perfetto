@@ -16,6 +16,7 @@
 
 #include "src/profiling/memory/bookkeeping.h"
 
+#include "perfetto/heap_profile.h"
 #include "test/gtest_and_gmock.h"
 
 namespace perfetto {
@@ -211,6 +212,22 @@ TEST(BookkeepingTest, ReplaceAlloc) {
   EXPECT_EQ(hd.GetSizeForTesting(stack(), DummyBuildIds(stack().size())), 0u);
   EXPECT_EQ(hd.GetSizeForTesting(stack2(), DummyBuildIds(stack2().size())), 2u);
   ASSERT_EQ(hd.GetTimestampForTesting(), 100 * (sequence_number - 1));
+}
+
+TEST(BookkeepingTest, NoAllocId) {
+  uint64_t sequence_number = 1;
+  GlobalCallstackTrie c;
+  HeapTracker hd(&c, false);
+
+  hd.RecordMalloc(stack(), DummyBuildIds(stack().size()), HEAPPROFD_NO_ALLOC_ID,
+                  5, 5, sequence_number, 100 * sequence_number);
+  sequence_number++;
+  hd.RecordMalloc(stack2(), DummyBuildIds(stack2().size()),
+                  HEAPPROFD_NO_ALLOC_ID, 2, 2, sequence_number,
+                  100 * sequence_number);
+  sequence_number++;
+  EXPECT_EQ(hd.GetSizeForTesting(stack(), DummyBuildIds(stack().size())), 5u);
+  EXPECT_EQ(hd.GetSizeForTesting(stack2(), DummyBuildIds(stack2().size())), 2u);
 }
 
 TEST(BookkeepingTest, OutOfOrder) {

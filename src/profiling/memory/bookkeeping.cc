@@ -25,6 +25,7 @@
 #include "perfetto/base/logging.h"
 #include "perfetto/ext/base/file_utils.h"
 #include "perfetto/ext/base/scoped_file.h"
+#include "perfetto/heap_profile.h"
 #include "src/profiling/common/callstack_trie.h"
 
 namespace perfetto {
@@ -53,37 +54,44 @@ void HeapTracker::RecordMalloc(
     }
   }
 
-  auto it = allocations_.find(address);
-  if (it != allocations_.end()) {
-    Allocation& alloc = it->second;
-    PERFETTO_DCHECK(alloc.sequence_number != sequence_number);
-    if (alloc.sequence_number < sequence_number) {
-      // As we are overwriting the previous allocation, the previous allocation
-      // must have been freed.
-      //
-      // This makes the sequencing a bit incorrect. We are overwriting this
-      // allocation, so we prentend both the alloc and the free for this have
-      // already happened at committed_sequence_number_, while in fact the free
-      // might not have happened until right before this operation.
-
-      if (alloc.sequence_number > committed_sequence_number_) {
-        // Only count the previous allocation if it hasn't already been
-        // committed to avoid double counting it.
-        AddToCallstackAllocations(timestamp, alloc);
-      }
-
-      SubtractFromCallstackAllocations(alloc);
-      GlobalCallstackTrie::Node* node = callsites_->CreateCallsite(frames);
-      alloc.sample_size = sample_size;
-      alloc.alloc_size = alloc_size;
-      alloc.sequence_number = sequence_number;
-      alloc.SetCallstackAllocations(MaybeCreateCallstackAllocations(node));
-    }
-  } else {
+  if (address == HEAPPROFD_NO_ALLOC_ID) {
     GlobalCallstackTrie::Node* node = callsites_->CreateCallsite(frames);
-    allocations_.emplace(address,
-                         Allocation(sample_size, alloc_size, sequence_number,
-                                    MaybeCreateCallstackAllocations(node)));
+    AddToCallstackAllocations(
+        timestamp, Allocation(sample_size, alloc_size, sequence_number,
+                              MaybeCreateCallstackAllocations(node)));
+  } else {
+    auto it = allocations_.find(address);
+    if (it != allocations_.end()) {
+      Allocation& alloc = it->second;
+      PERFETTO_DCHECK(alloc.sequence_number != sequence_number);
+      if (alloc.sequence_number < sequence_number) {
+        // As we are overwriting the previous allocation, the previous allocation
+        // must have been freed.
+        //
+        // This makes the sequencing a bit incorrect. We are overwriting this
+        // allocation, so we prentend both the alloc and the free for this have
+        // already happened at committed_sequence_number_, while in fact the free
+        // might not have happened until right before this operation.
+
+        if (alloc.sequence_number > committed_sequence_number_) {
+          // Only count the previous allocation if it hasn't already been
+          // committed to avoid double counting it.
+          AddToCallstackAllocations(timestamp, alloc);
+        }
+
+        SubtractFromCallstackAllocations(alloc);
+        GlobalCallstackTrie::Node* node = callsites_->CreateCallsite(frames);
+        alloc.sample_size = sample_size;
+        alloc.alloc_size = alloc_size;
+        alloc.sequence_number = sequence_number;
+        alloc.SetCallstackAllocations(MaybeCreateCallstackAllocations(node));
+      }
+    } else {
+      GlobalCallstackTrie::Node* node = callsites_->CreateCallsite(frames);
+      allocations_.emplace(address,
+                           Allocation(sample_size, alloc_size, sequence_number,
+                                      MaybeCreateCallstackAllocations(node)));
+    }
   }
 
   RecordOperation(sequence_number, {address, timestamp});
@@ -115,6 +123,10 @@ void HeapTracker::CommitOperation(uint64_t sequence_number,
     committed_timestamp_ = operation.timestamp;
 
   uint64_t address = operation.allocation_address;
+
+  // No need to do anything: this has been already processed in RecordMalloc().
+  if (address == HEAPPROFD_NO_ALLOC_ID)
+    return;
 
   // We will see many frees for addresses we do not know about.
   auto leaf_it = allocations_.find(address);
