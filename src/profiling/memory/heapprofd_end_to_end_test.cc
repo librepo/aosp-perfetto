@@ -508,6 +508,80 @@ void __attribute__((constructor(1024))) RunCustomLifetime() {
   }
 }
 
+void __attribute__((constructor(1024))) RunNoAllocId() {
+  const char* a0 = getenv("HEAPPROFD_TESTING_RUN_NO_ALLOC_ID");
+  if (a0 == nullptr)
+    return;
+
+  static std::atomic<bool> initialized{false};
+  static uint32_t heap_id =
+      AHeapProfile_registerHeap(AHeapInfo_setEnabledCallback(
+          AHeapInfo_create("test"),
+          [](void*, const AHeapProfileEnableCallbackInfo*) {
+            initialized = true;
+          },
+          nullptr));
+
+  ChildFinishHandshake();
+
+  // heapprofd_client needs malloc to see the signal.
+  while (!initialized)
+    AllocateAndFree(1);
+  // We call the callback before setting enabled=true on the heap, so we
+  // wait a bit for the assignment to happen.
+  usleep(100000);
+  if (!AHeapProfile_reportAllocation(heap_id, HEAPPROFD_NO_ALLOC_ID, 10u))
+    PERFETTO_FATAL("Expected allocation to be sampled.");
+  if (!AHeapProfile_reportAllocation(heap_id, HEAPPROFD_NO_ALLOC_ID, 15u))
+    PERFETTO_FATAL("Expected allocation to be sampled.");
+  if (!AHeapProfile_reportAllocation(heap_id, HEAPPROFD_NO_ALLOC_ID, 15u))
+    PERFETTO_FATAL("Expected allocation to be sampled.");
+
+  // Wait around so we can verify it did't crash.
+  for (;;) {
+    // Call sleep, otherwise an empty busy loop is undefined behavior:
+    // http://en.cppreference.com/w/cpp/language/memory_model#Progress_guarantee
+    sleep(1);
+  }
+}
+
+void __attribute__((constructor(1024))) RunNoAllocIdSample() {
+  const char* a0 = getenv("HEAPPROFD_TESTING_RUN_NO_ALLOC_ID_SAMPLE");
+  if (a0 == nullptr)
+    return;
+
+  static std::atomic<bool> initialized{false};
+  static uint32_t heap_id =
+      AHeapProfile_registerHeap(AHeapInfo_setEnabledCallback(
+          AHeapInfo_create("test"),
+          [](void*, const AHeapProfileEnableCallbackInfo*) {
+            initialized = true;
+          },
+          nullptr));
+
+  ChildFinishHandshake();
+
+  // heapprofd_client needs malloc to see the signal.
+  while (!initialized)
+    AllocateAndFree(1);
+  // We call the callback before setting enabled=true on the heap, so we
+  // wait a bit for the assignment to happen.
+  usleep(100000);
+  if (!AHeapProfile_reportSample(heap_id, HEAPPROFD_NO_ALLOC_ID, 10u))
+    PERFETTO_FATAL("Expected allocation to be sampled.");
+  if (!AHeapProfile_reportSample(heap_id, HEAPPROFD_NO_ALLOC_ID, 15u))
+    PERFETTO_FATAL("Expected allocation to be sampled.");
+  if (!AHeapProfile_reportSample(heap_id, HEAPPROFD_NO_ALLOC_ID, 15u))
+    PERFETTO_FATAL("Expected allocation to be sampled.");
+
+  // Wait around so we can verify it did't crash.
+  for (;;) {
+    // Call sleep, otherwise an empty busy loop is undefined behavior:
+    // http://en.cppreference.com/w/cpp/language/memory_model#Progress_guarantee
+    sleep(1);
+  }
+}
+
 class TraceProcessorTestHelper : public TestHelper {
  public:
   explicit TraceProcessorTestHelper(base::TestTaskRunner* task_runner)
@@ -1760,6 +1834,78 @@ TEST_P(HeapprofdEndToEnd, NativeProfilingActiveAtProcessExit) {
   EXPECT_EQ(profile_packets, 1u);
   EXPECT_GT(samples, 0u);
   EXPECT_GT(total_allocated, 0u);
+}
+
+TEST_P(HeapprofdEndToEnd, NoAllocIdCustomReport) {
+  if (allocator_mode() != AllocatorMode::kCustom)
+    GTEST_SKIP();
+
+  base::Subprocess child({"/proc/self/exe"});
+  child.args.posix_argv0_override_for_testing = "heapprofd_continuous_malloc";
+  child.args.env.push_back("HEAPPROFD_TESTING_RUN_NO_ALLOC_ID=1");
+  StartAndWaitForHandshake(&child);
+
+  const uint64_t pid = static_cast<uint64_t>(child.pid());
+
+  TraceConfig trace_config = MakeTraceConfig([pid](HeapprofdConfig* cfg) {
+    cfg->set_sampling_interval_bytes(1);
+    cfg->add_pid(pid);
+    cfg->add_heaps("test");
+  });
+
+  auto helper = Trace(trace_config);
+  WRITE_TRACE(helper->full_trace());
+  PrintStats(helper.get());
+  KillAssertRunning(&child);
+
+  ValidateOnlyPID(helper.get(), pid);
+
+  size_t total_alloc = 0;
+  for (const protos::gen::TracePacket& packet : helper->trace()) {
+    for (const auto& dump : packet.profile_packet().process_dumps()) {
+      for (const auto& sample : dump.samples()) {
+        total_alloc += sample.self_allocated();
+        EXPECT_EQ(sample.self_freed(), 0u);
+      }
+    }
+  }
+  EXPECT_EQ(total_alloc, 40u);
+}
+
+TEST_P(HeapprofdEndToEnd, NoAllocIdCustomReportSample) {
+  if (allocator_mode() != AllocatorMode::kCustom)
+    GTEST_SKIP();
+
+  base::Subprocess child({"/proc/self/exe"});
+  child.args.posix_argv0_override_for_testing = "heapprofd_continuous_malloc";
+  child.args.env.push_back("HEAPPROFD_TESTING_RUN_NO_ALLOC_ID_SAMPLE=1");
+  StartAndWaitForHandshake(&child);
+
+  const uint64_t pid = static_cast<uint64_t>(child.pid());
+
+  TraceConfig trace_config = MakeTraceConfig([pid](HeapprofdConfig* cfg) {
+    cfg->set_sampling_interval_bytes(1);
+    cfg->add_pid(pid);
+    cfg->add_heaps("test");
+  });
+
+  auto helper = Trace(trace_config);
+  WRITE_TRACE(helper->full_trace());
+  PrintStats(helper.get());
+  KillAssertRunning(&child);
+
+  ValidateOnlyPID(helper.get(), pid);
+
+  size_t total_alloc = 0;
+  for (const protos::gen::TracePacket& packet : helper->trace()) {
+    for (const auto& dump : packet.profile_packet().process_dumps()) {
+      for (const auto& sample : dump.samples()) {
+        total_alloc += sample.self_allocated();
+        EXPECT_EQ(sample.self_freed(), 0u);
+      }
+    }
+  }
+  EXPECT_EQ(total_alloc, 40u);
 }
 
 // Disable these tests when running with sanitizers. They (double) fork and that

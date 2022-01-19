@@ -59,6 +59,7 @@
 #ifndef SRC_PROFILING_MEMORY_INCLUDE_PERFETTO_HEAP_PROFILE_H_
 #define SRC_PROFILING_MEMORY_INCLUDE_PERFETTO_HEAP_PROFILE_H_
 
+#include <stdint.h>
 #include <stdlib.h>
 
 #include <cinttypes>
@@ -74,6 +75,8 @@
 
 // Maximum size of heap name, including NUL-byte.
 #define HEAPPROFD_HEAP_NAME_SZ 64
+
+#define HEAPPROFD_NO_ALLOC_ID UINT64_C(0xffffffffffffffff)
 
 #ifdef __cplusplus
 extern "C" {
@@ -146,7 +149,8 @@ uint32_t AHeapProfile_registerHeap(AHeapInfo* _Nullable info);
 //
 // The |alloc_id| needs to be a unique identifier for the allocation, and can
 // can be used in AHeapProfile_reportFree to report the allocation has been
-// freed.
+// freed. If a unique identfier is unknown and the allocation will never be
+// reported as freed, HEAPPROFD_NO_ALLOC_ID can be used.
 //
 // If a profiling session is active, this function decides whether the reported
 // allocation should be sampled. If the allocation is sampled, it will be
@@ -158,6 +162,11 @@ bool AHeapProfile_reportAllocation(uint32_t heap_id,
                                    uint64_t size);
 
 // Reports a sample of |size| on the given |heap_id|.
+//
+// The |alloc_id| needs to be a unique identifier for the allocation, and can
+// can be used in AHeapProfile_reportFree to report the allocation has been
+// freed. If a unique identfier is unknown and the allocation will never be
+// reported as freed, HEAPPROFD_NO_ALLOC_ID can be used.
 //
 // If a profiling session is active, this function associates the sample with
 // the current callstack in the profile.
