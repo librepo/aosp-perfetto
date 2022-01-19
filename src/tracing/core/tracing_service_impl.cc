@@ -59,6 +59,7 @@
 #include "perfetto/ext/base/string_utils.h"
 #include "perfetto/ext/base/temp_file.h"
 #include "perfetto/ext/base/utils.h"
+#include "perfetto/ext/base/uuid.h"
 #include "perfetto/ext/base/version.h"
 #include "perfetto/ext/base/watchdog.h"
 #include "perfetto/ext/tracing/core/basic_types.h"
@@ -1496,9 +1497,15 @@ void TracingServiceImpl::ActivateTriggers(
           if (tracing_session.state != TracingSession::CONFIGURED)
             break;
 
-          PERFETTO_DLOG("Triggering '%s' on tracing session %" PRIu64
-                        " with duration of %" PRIu32 "ms.",
-                        iter->name().c_str(), tsid, iter->stop_delay_ms());
+          base::Uuid uuid(tracing_session.config.trace_uuid_lsb(),
+                          tracing_session.config.trace_uuid_msb());
+          PERFETTO_LOG(
+              "Trace trigger: trigger_name=\"%s\" trace_name=\"%s\" "
+              "trace_uuid=%s tsid=%" PRIu64 " dur_ms=%" PRIu32,
+              iter->name().c_str(),
+              tracing_session.config.unique_session_name().c_str(),
+              uuid.ToPrettyString().c_str(), tsid, iter->stop_delay_ms());
+
           MaybeLogUploadEvent(tracing_session.config,
                               PerfettoStatsdAtom::kTracedTriggerStartTracing,
                               iter->name());
