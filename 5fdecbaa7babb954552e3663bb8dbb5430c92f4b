@@ -123,6 +123,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54a5c7d0_f70e84a7",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-01-20T13:45:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bde19db7_ff6b6c68",
+      "range": {
+        "startLine": 47,
+        "startChar": 54,
+        "endLine": 47,
+        "endChar": 56
+      },
+      "revId": "5fdecbaa7babb954552e3663bb8dbb5430c92f4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18a8aae2_74b845b1",
@@ -582,6 +606,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaaf4a76_1379aa6a",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-01-20T13:45:59Z",
+      "side": 1,
+      "message": "Now since we need the `TraceTimestamp` in NewTracePacket, we won\u0027t be able to use uint64_t.",
+      "parentUuid": "aaf8b7ae_3a55f93c",
+      "range": {
+        "startLine": 355,
+        "startChar": 10,
+        "endLine": 355,
+        "endChar": 24
+      },
+      "revId": "5fdecbaa7babb954552e3663bb8dbb5430c92f4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfd52a0a_37f73868",
@@ -631,6 +679,24 @@
       "side": 1,
       "message": "I could be convinced of either direction, but let\u0027s err on the side of caution and keep emitting nanoseconds and add a microsecond option as a follow-up.",
       "parentUuid": "a6c60d17_ec2014e6",
+      "revId": "5fdecbaa7babb954552e3663bb8dbb5430c92f4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9eb38ea_9339db15",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-01-20T13:45:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11b9733f_db1d8de5",
       "revId": "5fdecbaa7babb954552e3663bb8dbb5430c92f4b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -731,6 +797,24 @@
       "side": 1,
       "message": "I think we still need to update the comment on TraceTimestamp in the header. Added a comment there.",
       "parentUuid": "cf0cf5fd_90e3a430",
+      "revId": "5fdecbaa7babb954552e3663bb8dbb5430c92f4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2cbe6f9_9684e8a8",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-01-20T13:45:59Z",
+      "side": 1,
+      "message": "This won\u0027t be required since there is no special handling for the unit of kClockIdIncremental.",
+      "parentUuid": "cf4d1cf6_3a724d9a",
       "revId": "5fdecbaa7babb954552e3663bb8dbb5430c92f4b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },

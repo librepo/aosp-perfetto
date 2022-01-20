@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1178f093_8ab73adf",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-01-20T13:45:59Z",
+      "side": 1,
+      "message": "[128, MAX] is reserved already. Do we need to change that ?\nI think we cannot change it, because what if an existing perfetto client is already using clock_id 66 for user_defined clock ?\n\n\n    // Clock IDs have the following semantic:\n    // [1, 63]:    Builtin types, see BuiltinClock from\n    //             ../common/builtin_clock.proto.\n    // 64:         Used for incremental clock  (kClockIdIncremental)\n    // [65, 127]:  User-defined clocks. These clocks are sequence-scoped. They\n    //             are only valid within the same |trusted_packet_sequence_id|\n    //             (i.e. only for TracePacket(s) emitted by the same TraceWriter\n    //             that emitted the clock snapshot).\n    // [128, MAX]: Reserved for future use. The idea is to allow global clock\n    //             IDs and setting this ID to hash(full_clock_name) \u0026 ~127.\n    optional uint32 clock_id \u003d 1;",
+      "parentUuid": "88625089_c0a404b3",
+      "range": {
+        "startLine": 55,
+        "startChar": 16,
+        "endLine": 55,
+        "endChar": 26
+      },
+      "revId": "827cf303b1206ebd520cb8bb7a9210ad3a36510d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96dbadfc_06b37b02",
@@ -88,6 +112,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a95dd14_7423a226",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-01-20T13:45:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96dbadfc_06b37b02",
+      "range": {
+        "startLine": 57,
+        "startChar": 24,
+        "endLine": 57,
+        "endChar": 25
+      },
+      "revId": "827cf303b1206ebd520cb8bb7a9210ad3a36510d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "097c5599_0d4c2cf8",
@@ -101,6 +149,30 @@
       "writtenOn": "2022-01-11T14:34:21Z",
       "side": 1,
       "message": "add: converted into microseconds",
+      "range": {
+        "startLine": 138,
+        "startChar": 21,
+        "endLine": 138,
+        "endChar": 22
+      },
+      "revId": "827cf303b1206ebd520cb8bb7a9210ad3a36510d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfdb5d97_251925e3",
+        "filename": "include/perfetto/tracing/internal/track_event_internal.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-01-20T13:45:59Z",
+      "side": 1,
+      "message": "Not required now. [ even earlier, this was tracked in nano seconds only ( as suffix of the variable ].",
+      "parentUuid": "097c5599_0d4c2cf8",
       "range": {
         "startLine": 138,
         "startChar": 21,
@@ -277,6 +349,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1817bd3a_10df24da",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-01-20T13:45:59Z",
+      "side": 1,
+      "message": "Need to debug this more,  but the unit tests are failing after adding this DCHECK.",
+      "parentUuid": "421bffe7_79cc9683",
+      "range": {
+        "startLine": 343,
+        "startChar": 0,
+        "endLine": 343,
+        "endChar": 50
+      },
+      "revId": "827cf303b1206ebd520cb8bb7a9210ad3a36510d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91de6401_b84a0b2d",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-01-20T13:45:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "421bffe7_79cc9683",
+      "range": {
+        "startLine": 343,
+        "startChar": 0,
+        "endLine": 343,
+        "endChar": 50
+      },
+      "revId": "827cf303b1206ebd520cb8bb7a9210ad3a36510d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ed9a93a6_7e4f9d52",
         "filename": "src/tracing/internal/track_event_internal.cc",
         "patchSetId": 14
@@ -346,6 +466,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9631b4e1_66765a10",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-01-20T13:45:59Z",
+      "side": 1,
+      "message": "not required now since we are emitting nano seconds in incremental clock as well.",
+      "parentUuid": "f09c7d61_fc027a1f",
+      "range": {
+        "startLine": 402,
+        "startChar": 6,
+        "endLine": 403,
+        "endChar": 51
+      },
+      "revId": "827cf303b1206ebd520cb8bb7a9210ad3a36510d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f696be85_86e413b0",
@@ -359,6 +503,30 @@
       "writtenOn": "2022-01-12T05:45:55Z",
       "side": 1,
       "message": "Unused?",
+      "range": {
+        "startLine": 1049,
+        "startChar": 0,
+        "endLine": 1050,
+        "endChar": 29
+      },
+      "revId": "827cf303b1206ebd520cb8bb7a9210ad3a36510d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45a94b39_0818f320",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1050,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-01-20T13:45:59Z",
+      "side": 1,
+      "message": "Done.. My bad.",
+      "parentUuid": "f696be85_86e413b0",
       "range": {
         "startLine": 1049,
         "startChar": 0,
