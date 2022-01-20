@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ad32a0b_65340cd7",
+        "filename": "src/profiling/memory/include/perfetto/heap_profile.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1651277
+      },
+      "writtenOn": "2022-01-20T19:02:09Z",
+      "side": 1,
+      "message": "So you have changed this from nullptr value. Can we assume that this value is large enough that it doesn\u0027t conflict with any real address or real ID? Also any reason not having this as null? Is null being used?",
+      "range": {
+        "startLine": 79,
+        "startChar": 39,
+        "endLine": 79,
+        "endChar": 57
+      },
+      "revId": "2ff86a93e157e5dde79bc1ba49860ae3509a786b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
