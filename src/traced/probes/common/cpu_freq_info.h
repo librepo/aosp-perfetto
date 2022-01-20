@@ -35,7 +35,12 @@ class CpuFreqInfo {
   Range GetFreqs(uint32_t cpu);
   uint32_t GetCpuFreqIndex(uint32_t cpu, uint32_t freq);
 
+  std::vector<uint32_t> cpuCurrFreq;
+  void ReadCpuCurrFreq();
+
  private:
+  // A local copy for cpu dir path from constructor parameter.
+  std::string cpu_dir_path_;
   // All frequencies of all CPUs, ordered by CPU and frequency. Includes a guard
   // at the end.
   std::vector<uint32_t> frequencies_;
