@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "571890ed_2c8feee1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-01-20T11:39:47Z",
+      "side": 1,
+      "message": "Really appreciate you taking a second look and tidying up this metric.",
+      "revId": "2d9c715496b3de802c8e300106024eb92078fc68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de61d4fd_330c66aa",
+        "filename": "src/trace_processor/metrics/sql/chrome/gesture_jank.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-01-20T11:39:47Z",
+      "side": 1,
+      "message": "nit: unintentional addition?",
+      "range": {
+        "startLine": 51,
+        "startChar": 27,
+        "endLine": 51,
+        "endChar": 43
+      },
+      "revId": "2d9c715496b3de802c8e300106024eb92078fc68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4d83a3c_0b1e1eef",
+        "filename": "src/trace_processor/metrics/sql/chrome/gesture_jank.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-01-20T11:39:47Z",
+      "side": 1,
+      "message": "nit: reflow comment (first line could have more text)",
+      "range": {
+        "startLine": 212,
+        "startChar": 0,
+        "endLine": 214,
+        "endChar": 38
+      },
+      "revId": "2d9c715496b3de802c8e300106024eb92078fc68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef998e3f_ed6a2856",
+        "filename": "src/trace_processor/metrics/sql/chrome/gesture_jank.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-01-20T11:39:47Z",
+      "side": 1,
+      "message": "nit: new line \n\nNote: Logic is inside the isJankyFrame function found in jank_utilities.sql.",
+      "revId": "2d9c715496b3de802c8e300106024eb92078fc68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a2e7f46_5753f111",
+        "filename": "src/trace_processor/metrics/sql/chrome/jank_utilities.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-01-20T11:39:47Z",
+      "side": 1,
+      "message": "I don\u0027t think so? 😄",
+      "range": {
+        "startLine": 2,
+        "startChar": 13,
+        "endLine": 2,
+        "endChar": 17
+      },
+      "revId": "2d9c715496b3de802c8e300106024eb92078fc68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4636bad6_ed3c7d41",
+        "filename": "src/trace_processor/metrics/sql/chrome/jank_utilities.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-01-20T11:39:47Z",
+      "side": 1,
+      "message": "nit: remove extra space at end of the line.",
+      "range": {
+        "startLine": 20,
+        "startChar": 78,
+        "endLine": 20,
+        "endChar": 79
+      },
+      "revId": "2d9c715496b3de802c8e300106024eb92078fc68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82384893_0c1d197d",
+        "filename": "src/trace_processor/metrics/sql/chrome/jank_utilities.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-01-20T11:39:47Z",
+      "side": 1,
+      "message": "nit: wording.\n\ndetermines if its janky by more then 0.5 of a frame (Note a small number is added ...)",
+      "range": {
+        "startLine": 19,
+        "startChar": 3,
+        "endLine": 20,
+        "endChar": 67
+      },
+      "revId": "2d9c715496b3de802c8e300106024eb92078fc68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13a1927a_76ea0b99",
+        "filename": "src/trace_processor/metrics/sql/chrome/jank_utilities.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-01-20T11:39:47Z",
+      "side": 1,
+      "message": "Perhaps a\n\nIsTsInSlice(slice_start, slice_end, ts)\n\nfunction would make it clearer what we\u0027re checking?\n\nyour call.",
+      "range": {
+        "startLine": 40,
+        "startChar": 3,
+        "endLine": 42,
+        "endChar": 43
+      },
+      "revId": "2d9c715496b3de802c8e300106024eb92078fc68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
