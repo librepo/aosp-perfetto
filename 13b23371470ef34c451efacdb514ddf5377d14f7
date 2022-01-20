@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54116ccd_8d288fa5",
+        "filename": "ui/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-01-20T11:41:33Z",
+      "side": 1,
+      "message": "Nit: `ui/run-integrationtests` for consistency with the other instructions.",
+      "revId": "13b23371470ef34c451efacdb514ddf5377d14f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
