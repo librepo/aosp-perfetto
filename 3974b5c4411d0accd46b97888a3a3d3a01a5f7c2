@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1385ae6e_36c9b245",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1902326
+      },
+      "writtenOn": "2022-01-20T21:19:35Z",
+      "side": 1,
+      "message": "The Trusty team is currently working on building out support for tracing the Trusty TEE. Since this process is likely going to take some time, I\u0027ve put together this metric that allows us to display the Trusty kworker events in the Android kernel in a simplified, filtered view. This isn\u0027t a long term solution, but it should make it easier for users to identify when Trusty is running on which CPUs in order to better correlate time spent in Trusty with other system-level and app-level trace events.\n\nI want to get feedback on this from the Perfetto team, and ideally upstream this (or something similar to it) until we are able to build out more complete tracing support in Trusty. The questions I have currently are:\n\n* Is using a trace-based metric an appropriate way to create these customized Trusty tracks? Metrics are the only method I saw in the Perfetto docs for creating new tracks, but if there\u0027s a different way of doing this that is preferred please let me know!\n* Does it make sense to write automated tests for this metric? It looks like the tests for metrics only verifies the metric output, but the `trusty_workqueues` metric is empty (at least currently, that can be changed if necessary).",
+      "revId": "3974b5c4411d0accd46b97888a3a3d3a01a5f7c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
