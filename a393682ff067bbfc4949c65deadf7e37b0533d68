@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf335a33_9a4e48fa",
+        "filename": "protos/perfetto/config/sys_stats/sys_stats_config.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-01-20T23:53:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b297f6e_51fbe008",
+      "revId": "a393682ff067bbfc4949c65deadf7e37b0533d68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77555710_cc3ca208",
