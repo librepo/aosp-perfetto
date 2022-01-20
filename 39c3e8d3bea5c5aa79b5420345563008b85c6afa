@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a6f56db_b6112ceb",
+        "filename": "src/trace_processor/metrics/sql/chrome/gesture_jank.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-01-20T16:04:13Z",
+      "side": 1,
+      "message": "This is missing the END of the case statement. causing the test failures.",
+      "revId": "39c3e8d3bea5c5aa79b5420345563008b85c6afa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edacab95_8e68ea5c",
+        "filename": "src/trace_processor/metrics/sql/chrome/gesture_jank.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-01-20T16:04:13Z",
+      "side": 1,
+      "message": "nit: remove extra space at end of line.",
+      "range": {
+        "startLine": 209,
+        "startChar": 71,
+        "endLine": 209,
+        "endChar": 72
+      },
+      "revId": "39c3e8d3bea5c5aa79b5420345563008b85c6afa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
