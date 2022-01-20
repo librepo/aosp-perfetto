@@ -16,6 +16,24 @@
       "message": "LGTM. Would you prefer we make this configurable through the proto config as well?",
       "revId": "cb2be74db558ab1909154f032094c41f5afba824",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b371585_1c008191",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2022-01-20T21:32:51Z",
+      "side": 1,
+      "message": "Thanks! I think for now this will be sufficient; let\u0027s not make it more complex",
+      "parentUuid": "bf7c4ef5_6b232370",
+      "revId": "cb2be74db558ab1909154f032094c41f5afba824",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
