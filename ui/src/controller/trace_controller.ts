@@ -111,6 +111,7 @@ const METRICS = [
   'android_camera',
   'chrome_dropped_frames',
   'trace_metadata',
+  'trusty_workqueues',
 ];
 const FLAGGED_METRICS: Array<[Flag, string]> = METRICS.map(m => {
   const id = `forceMetric${m}`;
