@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce162954_af29db33",
+        "filename": "src/perfetto_cmd/perfetto_cmd_android.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-20T20:46:12Z",
+      "side": 1,
+      "message": "note I just changed this, copy/paste from above. (don\u0027t bother factoring it in, eventually only this will survive)",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 64
+      },
+      "revId": "6a1557fe394ab08417df7588f58410387f7132dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
