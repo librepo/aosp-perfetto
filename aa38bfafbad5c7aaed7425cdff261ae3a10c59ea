@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1302faa_95cdff5a",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 1319,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-01-20T23:53:14Z",
+      "side": 1,
+      "message": "Renamed it to `cpu_curr_freq_period_ms`, hope this makes sense.",
+      "parentUuid": "a5b33ba6_1d200adb",
+      "range": {
+        "startLine": 1319,
+        "startChar": 18,
+        "endLine": 1319,
+        "endChar": 44
+      },
+      "revId": "aa38bfafbad5c7aaed7425cdff261ae3a10c59ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68db03a1_50e36c13",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a25abd0b_af91ae16",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-01-20T23:53:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "68db03a1_50e36c13",
+      "range": {
+        "startLine": 151,
+        "startChar": 22,
+        "endLine": 151,
+        "endChar": 39
+      },
+      "revId": "aa38bfafbad5c7aaed7425cdff261ae3a10c59ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5261cd40_2733a437",
@@ -60,6 +108,24 @@
       "writtenOn": "2022-01-13T12:29:14Z",
       "side": 1,
       "message": "Most code in this method should be moved to cpu_freq_info.cc and reuse the logic in that file. This method should call the method from cpu_freq_info.cc and write the proto message.",
+      "revId": "aa38bfafbad5c7aaed7425cdff261ae3a10c59ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63375ad6_35bda6ce",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-01-20T23:53:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5261cd40_2733a437",
       "revId": "aa38bfafbad5c7aaed7425cdff261ae3a10c59ea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

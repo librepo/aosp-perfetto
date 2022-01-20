@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89be0e0f_7d6154af",
+        "filename": "src/traced/probes/common/cpu_freq_info.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-01-20T23:53:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77555710_cc3ca208",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 31
+      },
+      "revId": "a393682ff067bbfc4949c65deadf7e37b0533d68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89cf5a14_2a8c499d",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-01-14T11:31:58Z",
       "side": 1,
       "message": "This creates a lot of heap alloc/dealloc operations.",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 33
+      },
+      "revId": "a393682ff067bbfc4949c65deadf7e37b0533d68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6581a5c8_1ce709b7",
+        "filename": "src/traced/probes/common/cpu_freq_info.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-01-20T23:53:14Z",
+      "side": 1,
+      "message": "See my comment #21",
+      "parentUuid": "89cf5a14_2a8c499d",
       "range": {
         "startLine": 118,
         "startChar": 0,
@@ -87,6 +135,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7ddb429_f8c9291c",
+        "filename": "src/traced/probes/common/cpu_freq_info.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-01-20T23:53:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8790b2f5_748c398e",
+      "range": {
+        "startLine": 21,
+        "startChar": 10,
+        "endLine": 21,
+        "endChar": 13
+      },
+      "revId": "a393682ff067bbfc4949c65deadf7e37b0533d68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "315d9838_58da9848",
+        "filename": "src/traced/probes/common/cpu_freq_info.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-01-20T23:53:14Z",
+      "side": 1,
+      "message": "Now I am using vector, and the container will be resized based on the number of cpus in the constructor",
+      "parentUuid": "8790b2f5_748c398e",
+      "range": {
+        "startLine": 21,
+        "startChar": 10,
+        "endLine": 21,
+        "endChar": 13
+      },
+      "revId": "a393682ff067bbfc4949c65deadf7e37b0533d68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46b26bed_cd51e88a",
@@ -100,6 +196,42 @@
       "writtenOn": "2022-01-14T11:31:58Z",
       "side": 1,
       "message": "style nit: comments should be written in complete sentences.",
+      "revId": "a393682ff067bbfc4949c65deadf7e37b0533d68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdfca16b_f1145f9a",
+        "filename": "src/traced/probes/common/cpu_freq_info.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-01-20T23:53:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46b26bed_cd51e88a",
+      "revId": "a393682ff067bbfc4949c65deadf7e37b0533d68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bd44818_7c268060",
+        "filename": "src/traced/probes/common/cpu_freq_info.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-01-20T23:53:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46b26bed_cd51e88a",
       "revId": "a393682ff067bbfc4949c65deadf7e37b0533d68",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -129,6 +261,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "85e3361d_99dfbfef",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-01-20T23:53:14Z",
+      "side": 1,
+      "message": "Not sure, actually I followed the implementation in `src/traced/probes/ps/process_stats_data_source_unittest.cc`",
+      "parentUuid": "bef79d5a_f0a63a97",
+      "range": {
+        "startLine": 329,
+        "startChar": 6,
+        "endLine": 329,
+        "endChar": 21
+      },
+      "revId": "a393682ff067bbfc4949c65deadf7e37b0533d68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7355db20_68a1d3f1",
         "filename": "src/traced/probes/sys_stats/sys_stats_data_source_unittest.cc",
         "patchSetId": 9
@@ -140,6 +296,30 @@
       "writtenOn": "2022-01-14T11:31:58Z",
       "side": 1,
       "message": "nit: private data member name should end in underscore.",
+      "range": {
+        "startLine": 259,
+        "startChar": 24,
+        "endLine": 259,
+        "endChar": 49
+      },
+      "revId": "a393682ff067bbfc4949c65deadf7e37b0533d68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8bc9f3f_2fed55e3",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-01-20T23:53:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7355db20_68a1d3f1",
       "range": {
         "startLine": 259,
         "startChar": 24,
