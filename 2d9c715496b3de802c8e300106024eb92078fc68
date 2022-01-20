@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "441f9036_899df036",
+        "filename": "src/trace_processor/metrics/sql/chrome/gesture_jank.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-01-20T15:16:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de61d4fd_330c66aa",
+      "range": {
+        "startLine": 51,
+        "startChar": 27,
+        "endLine": 51,
+        "endChar": 43
+      },
+      "revId": "2d9c715496b3de802c8e300106024eb92078fc68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4d83a3c_0b1e1eef",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-01-20T11:39:47Z",
       "side": 1,
       "message": "nit: reflow comment (first line could have more text)",
+      "range": {
+        "startLine": 212,
+        "startChar": 0,
+        "endLine": 214,
+        "endChar": 38
+      },
+      "revId": "2d9c715496b3de802c8e300106024eb92078fc68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1ebc66d_b635d08d",
+        "filename": "src/trace_processor/metrics/sql/chrome/gesture_jank.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-01-20T15:16:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4d83a3c_0b1e1eef",
       "range": {
         "startLine": 212,
         "startChar": 0,
@@ -81,6 +129,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a4b6651_c752bf6f",
+        "filename": "src/trace_processor/metrics/sql/chrome/gesture_jank.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-01-20T15:16:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef998e3f_ed6a2856",
+      "revId": "2d9c715496b3de802c8e300106024eb92078fc68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a2e7f46_5753f111",
@@ -94,6 +160,30 @@
       "writtenOn": "2022-01-20T11:39:47Z",
       "side": 1,
       "message": "I don\u0027t think so? 😄",
+      "range": {
+        "startLine": 2,
+        "startChar": 13,
+        "endLine": 2,
+        "endChar": 17
+      },
+      "revId": "2d9c715496b3de802c8e300106024eb92078fc68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcdac72c_fbb82704",
+        "filename": "src/trace_processor/metrics/sql/chrome/jank_utilities.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-01-20T15:16:13Z",
+      "side": 1,
+      "message": "Done :D",
+      "parentUuid": "6a2e7f46_5753f111",
       "range": {
         "startLine": 2,
         "startChar": 13,
@@ -140,6 +230,54 @@
       "writtenOn": "2022-01-20T11:39:47Z",
       "side": 1,
       "message": "nit: wording.\n\ndetermines if its janky by more then 0.5 of a frame (Note a small number is added ...)",
+      "range": {
+        "startLine": 19,
+        "startChar": 3,
+        "endLine": 20,
+        "endChar": 67
+      },
+      "revId": "2d9c715496b3de802c8e300106024eb92078fc68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88b46868_97879a45",
+        "filename": "src/trace_processor/metrics/sql/chrome/jank_utilities.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-01-20T15:16:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4636bad6_ed3c7d41",
+      "range": {
+        "startLine": 20,
+        "startChar": 78,
+        "endLine": 20,
+        "endChar": 79
+      },
+      "revId": "2d9c715496b3de802c8e300106024eb92078fc68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c341da94_51f66f18",
+        "filename": "src/trace_processor/metrics/sql/chrome/jank_utilities.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-01-20T15:16:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82384893_0c1d197d",
       "range": {
         "startLine": 19,
         "startChar": 3,
