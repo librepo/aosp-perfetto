@@ -55,6 +55,7 @@ perfetto_proto_library("@TYPE@") {
     "task_names.proto",
     "thread_time_in_state_metric.proto",
     "trace_quality.proto",
+    "android_trusty_workqueues.proto",
     "unsymbolized_frames.proto",
   ]
 }
