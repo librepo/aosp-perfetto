@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "866cff0f_21f503f5",
+        "filename": "src/trace_processor/metrics/sql/chrome/gesture_jank.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-01-20T16:18:46Z",
+      "side": 1,
+      "message": "I don\u0027t know how I managed to fat finger this, thanks though !",
+      "parentUuid": "4a6f56db_b6112ceb",
+      "revId": "39c3e8d3bea5c5aa79b5420345563008b85c6afa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "edacab95_8e68ea5c",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-01-20T16:04:13Z",
       "side": 1,
       "message": "nit: remove extra space at end of line.",
+      "range": {
+        "startLine": 209,
+        "startChar": 71,
+        "endLine": 209,
+        "endChar": 72
+      },
+      "revId": "39c3e8d3bea5c5aa79b5420345563008b85c6afa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "624fe074_9e774a62",
+        "filename": "src/trace_processor/metrics/sql/chrome/gesture_jank.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-01-20T16:18:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "edacab95_8e68ea5c",
       "range": {
         "startLine": 209,
         "startChar": 71,
