@@ -22,6 +22,23 @@
       },
       "revId": "3317945bea3556c1cc33e589bc856ec33b966605",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0fca087_084169ba",
+        "filename": "src/tracing/track_event_state_tracker.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-01-20T14:44:50Z",
+      "side": 1,
+      "message": "including it to access `TrackEventIncrementalState::kClockIdIncremental`...\n\nThough it doesn\u0027t look seem fair to include such a large header just for this constant.\nQn: what should be a better approach ? Should we define kClockIdIncremental in some light weight public header instead ?",
+      "revId": "3317945bea3556c1cc33e589bc856ec33b966605",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
