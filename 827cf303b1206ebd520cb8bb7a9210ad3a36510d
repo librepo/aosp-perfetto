@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cfecd487_52d3d378",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-01-21T17:03:50Z",
+      "side": 1,
+      "message": "Hmm. Maybe we can just forbid user-provided custom clocks entirely for now. Then we can get back to this (maybe by implementing a getter to return the next free ID like Sami suggests) when we have figured out how counters (thread timestamps etc.) will work.\n\nTo do this, let\u0027s modify the comment above to something like:\n\n// The supported clock domains are the ones described in\n// perfetto.protos.ClockSnapshot. However, custom clock IDs (\u003e\u003d64) are \n// reserved for internal use by the SDK for the time being.\n\nAnd remove the rest of that paragraph.\n\nThe unit paragraph can then also be simplified for now, and we can update it later when we add support for configuring kIncrementalTimestampUnitMultiplier:\n\n// The timestamp value should be in nanoseconds regardless of the clock domain.\n\nIt\u0027s probably worth enforcing this somewhere, e.g. by DCHECK-ing the timestamps passed into NewTracePacket() have clock_id \u003c\u003d 64.",
+      "parentUuid": "1178f093_8ab73adf",
+      "range": {
+        "startLine": 55,
+        "startChar": 16,
+        "endLine": 55,
+        "endChar": 26
+      },
+      "revId": "827cf303b1206ebd520cb8bb7a9210ad3a36510d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "96dbadfc_06b37b02",
         "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
         "patchSetId": 14
@@ -480,6 +504,30 @@
       "side": 1,
       "message": "not required now since we are emitting nano seconds in incremental clock as well.",
       "parentUuid": "f09c7d61_fc027a1f",
+      "range": {
+        "startLine": 402,
+        "startChar": 6,
+        "endLine": 403,
+        "endChar": 51
+      },
+      "revId": "827cf303b1206ebd520cb8bb7a9210ad3a36510d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e17991e5_11f5852a",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-01-21T17:03:50Z",
+      "side": 1,
+      "message": "Let\u0027s add a comment nevertheless to consider using kIncrementalTimestampUnitMultiplier here as well, so we don\u0027t forget :)",
+      "parentUuid": "9631b4e1_66765a10",
       "range": {
         "startLine": 402,
         "startChar": 6,

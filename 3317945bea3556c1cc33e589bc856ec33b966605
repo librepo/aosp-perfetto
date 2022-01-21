@@ -3,6 +3,63 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b4891cd0_f2ca1af0",
+        "filename": "include/perfetto/tracing/track_event_state_tracker.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-01-21T17:03:50Z",
+      "side": 1,
+      "message": "nit: \"Current absolute timestamp of the incremental clock\" probably suffices",
+      "range": {
+        "startLine": 83,
+        "startChar": 7,
+        "endLine": 85,
+        "endChar": 26
+      },
+      "revId": "3317945bea3556c1cc33e589bc856ec33b966605",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48611186_2b152403",
+        "filename": "protos/perfetto/trace/clock_snapshot.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-01-21T17:03:50Z",
+      "side": 1,
+      "message": "There\u0027s no need to change this comment :)\n\nThe SDK is a \"user\" (producer) on this level, so \"User-defined clocks\" is the right comment here. There can be other producers, which don\u0027t use the SDK but write this proto format directly, and these may choose to use clock 64 for another purpose.",
+      "revId": "3317945bea3556c1cc33e589bc856ec33b966605",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd3f7e5a_e9b19303",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-01-21T17:03:50Z",
+      "side": 1,
+      "message": "nit: please wrap the comment regularly (no need for the indent), to follow the style of other TODOs in the code base. Example: https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/include/perfetto/base/compiler.h;l\u003d123?q\u003dtodo%20f:perfetto%20-f:proto",
+      "revId": "3317945bea3556c1cc33e589bc856ec33b966605",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a1b4b005_da4ac392",
         "filename": "src/tracing/internal/track_event_internal.cc",
         "patchSetId": 18
@@ -26,6 +83,173 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3f85c5ae_4005423c",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-01-21T17:03:50Z",
+      "side": 1,
+      "message": "As discussed, it seems we expect clock_id \u003d\u003d kIncrementalClockId here. Let\u0027s DCHECK for that for documentation purposes.",
+      "parentUuid": "a1b4b005_da4ac392",
+      "range": {
+        "startLine": 332,
+        "startChar": 2,
+        "endLine": 332,
+        "endChar": 57
+      },
+      "revId": "3317945bea3556c1cc33e589bc856ec33b966605",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "870514ce_f5ad9c67",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 971,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-01-21T17:03:50Z",
+      "side": 1,
+      "message": "Could we simplify the timestamp tracking here a little, since we only have two trace events? (see some comments below to make the current code behave correctly -- you could ignore some of them then)\n\nMaybe we could just check that:\n(1) there is a ClockSnapshot with a kIncrementalClockId clock that is_incremental(),\n(2) there is a TracePacketDefaults which sets the timestamp_clock_id to kIncrementalClockId\n(3) that the two trace events\u0027 packets don\u0027t specify timestamp_clock_id and their timestamps are positive and smaller than the difference between \"now\" and the value of the clock from (1)\n\nWe can probably ignore actually computing the right timestamps and tracking the packet_sequence_id for this test.",
+      "revId": "3317945bea3556c1cc33e589bc856ec33b966605",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb312623_a1648528",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 973,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-01-21T17:03:50Z",
+      "side": 1,
+      "message": "I don\u0027t think we need to track this since all packets are on the same sequence, see line 1035:\n\n   // Make sure we only see track events on one sequence.",
+      "range": {
+        "startLine": 973,
+        "startChar": 0,
+        "endLine": 973,
+        "endChar": 53
+      },
+      "revId": "3317945bea3556c1cc33e589bc856ec33b966605",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0904b8b3_d41c4a05",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 986,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-01-21T17:03:50Z",
+      "side": 1,
+      "message": "Can we also check that the TracePacketDefaults sets the timestamp_clock_id to kIncrementalClockId?",
+      "range": {
+        "startLine": 986,
+        "startChar": 0,
+        "endLine": 986,
+        "endChar": 54
+      },
+      "revId": "3317945bea3556c1cc33e589bc856ec33b966605",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cde45019_bfe75897",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 996,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-01-21T17:03:50Z",
+      "side": 1,
+      "message": "Let\u0027s check the clock_id is the one we expect:\n\nEXPECT_EQ(clock.clock_id(), kIncrementalClockId);",
+      "revId": "3317945bea3556c1cc33e589bc856ec33b966605",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99ffd924_45d5742f",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1004,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-01-21T17:03:50Z",
+      "side": 1,
+      "message": "(ignore in favor of comment on line 971 😊)\n\nNot sure if this makes sense. I think instead we should probably check the timestamp_clock_id instead, e.g.\n\n  \u0026\u0026 (!packet.has_timestamp_clock_id() || packet.timestamp_clock_id() \u003d\u003d kIncrementalClockId)",
+      "range": {
+        "startLine": 1004,
+        "startChar": 10,
+        "endLine": 1004,
+        "endChar": 24
+      },
+      "revId": "3317945bea3556c1cc33e589bc856ec33b966605",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c4fb605_12ba7a4a",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1008,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-01-21T17:03:50Z",
+      "side": 1,
+      "message": "(ignore in favor of comment on line 971 😊)\n\nWe should avoid having individual packets with absolute timestamps update the reference timestamp for the delta clock.\n\nThat is, you will probably have to track a separate timestamp inside the loop body and outside, something like this:\n\n  last_incremental_clock_timestamp \u003d 0;\n  for (packet) {\n    absolute_timestamp \u003d 0;\n    if (packet doesn\u0027t use the incremental timestamp_clock_id) {\n      EXPECT_GT(packet.timestamp(), 0);\n      absolute_timestamp \u003d packet.timestamp();\n    } else {\n      EXPECT_GT(last_incremental_clock_timestamp, 0);\n      last_incremental_clock_timestamp +\u003d packet.timestamp();\n      absolute_timestamp \u003d last_incremental_clock_timestamp;\n    }\n    if (absolute_timestamp !\u003d 0) {\n      ...\n    }\n  }\n\n(You may not need the has_timestamp bool anymore then.)",
+      "range": {
+        "startLine": 1008,
+        "startChar": 8,
+        "endLine": 1008,
+        "endChar": 26
+      },
+      "revId": "3317945bea3556c1cc33e589bc856ec33b966605",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c29394b_8bcfbc37",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-01-21T17:03:50Z",
+      "side": 1,
+      "message": "I\u0027m surprised that this doesn\u0027t work on Apple/Win too. \n\nThis shouldn\u0027t really behave any differently there apart from using the MONOTONIC clock as reference clock in the ClockSnapshot.\n\nCan we make this work? 😊",
+      "revId": "3317945bea3556c1cc33e589bc856ec33b966605",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a0fca087_084169ba",
         "filename": "src/tracing/track_event_state_tracker.cc",
         "patchSetId": 18
@@ -37,6 +261,41 @@
       "writtenOn": "2022-01-20T14:44:50Z",
       "side": 1,
       "message": "including it to access `TrackEventIncrementalState::kClockIdIncremental`...\n\nThough it doesn\u0027t look seem fair to include such a large header just for this constant.\nQn: what should be a better approach ? Should we define kClockIdIncremental in some light weight public header instead ?",
+      "revId": "3317945bea3556c1cc33e589bc856ec33b966605",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ad11eb0_664fc86e",
+        "filename": "src/tracing/track_event_state_tracker.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-01-21T17:03:50Z",
+      "side": 1,
+      "message": "This is fine I think. This is a tracing impl file, so it\u0027s allowed to include the header. We could split it into smaller ones at some point.. but this constant alone probably doesn\u0027t justify it.",
+      "parentUuid": "a0fca087_084169ba",
+      "revId": "3317945bea3556c1cc33e589bc856ec33b966605",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab903866_5752be52",
+        "filename": "src/tracing/track_event_state_tracker.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-01-21T17:03:50Z",
+      "side": 1,
+      "message": "I think it would be more \"correct\" to check:\n\n  if (!packet.has_timestamp_clock_id())\n\nsince explicitly setting the clock_id to 0 would theoretically override the default value (even if it\u0027s an invalid clock_id :P).",
       "revId": "3317945bea3556c1cc33e589bc856ec33b966605",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
