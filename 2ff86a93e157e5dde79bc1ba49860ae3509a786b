@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eee5539a_ee3482d5",
+        "filename": "src/profiling/memory/bookkeeping.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-01-21T00:36:55Z",
+      "side": 1,
+      "message": "Good idea, thanks. I added a comment.",
+      "parentUuid": "4f0018d6_bbf457a4",
+      "range": {
+        "startLine": 57,
+        "startChar": 39,
+        "endLine": 57,
+        "endChar": 40
+      },
+      "revId": "2ff86a93e157e5dde79bc1ba49860ae3509a786b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ad32a0b_65340cd7",
@@ -61,6 +85,30 @@
       "side": 1,
       "message": "Also is this an issue for mainline compatibility?",
       "parentUuid": "3ad32a0b_65340cd7",
+      "range": {
+        "startLine": 79,
+        "startChar": 39,
+        "endLine": 79,
+        "endChar": 57
+      },
+      "revId": "2ff86a93e157e5dde79bc1ba49860ae3509a786b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86d05655_e0e431d2",
+        "filename": "src/profiling/memory/include/perfetto/heap_profile.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-01-21T00:36:55Z",
+      "side": 1,
+      "message": "\u003e Also is this an issue for mainline compatibility?\n\nThe choice of 0xff...ff vs nullptr doesn\u0027t matter for mainline compatibility.\n\nLet\u0027s discuss mainline compatibility on the bug.\n\n\u003e So you have changed this from nullptr value. Can we assume that this value is large enough that it doesn\u0027t conflict with any real address or real ID?\n\nWell, it\u0027s hard for this address to be used because it\u0027s very unaligned (the last bit is 1).\n\n\u003e Also any reason not having this as null? Is null being used?\n\nNot sure if 0xff...ff or nullptr is better.\n\nAfter discussing it with primiano@ we concluded that while nullptr has special meaning for malloc already, we might want to reserve that for future use.\n\nWhat do you think?\n\nThanks!",
+      "parentUuid": "67cd5e5b_7fab4b85",
       "range": {
         "startLine": 79,
         "startChar": 39,
