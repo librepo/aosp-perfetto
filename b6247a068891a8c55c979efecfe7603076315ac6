@@ -1,0 +1,170 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca1b1050_6e2101ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-21T14:29:56Z",
+      "side": 1,
+      "message": "sorry for the long delay.\nHad a look, would probably do some minor tweaks:\n- okay with the idea of separating the two paths\n- It seems that EmitReadBuffers shuould really do the filtering as well\n- Not fully convinced about the WriteFile being separated from ReadBuffersIntoFIle, but maybe there is a good reason I didn\u0027t figure",
+      "revId": "b6247a068891a8c55c979efecfe7603076315ac6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3669a08_488292dd",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2006,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-21T14:29:56Z",
+      "side": 1,
+      "message": "this needs an OnScopeExit(MaybeReleaseAllocatorMemToOS) as well right?",
+      "revId": "b6247a068891a8c55c979efecfe7603076315ac6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49042b6d_9bf819cd",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2023,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-21T14:29:56Z",
+      "side": 1,
+      "message": "TBH it really feels that FilterPackets should be done within EmitReadBuffers.\nIs there ever a case when we want to EmitReadBuffers without filtering? I don\u0027t think so.\nThis also allows to move the scoped-releaseme into one place",
+      "range": {
+        "startLine": 2023,
+        "startChar": 0,
+        "endLine": 2023,
+        "endChar": 43
+      },
+      "revId": "b6247a068891a8c55c979efecfe7603076315ac6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f27c55e0_90bb758b",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2070,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-21T14:29:56Z",
+      "side": 1,
+      "message": "should we std::move() them here (and take just a Vector without ref in WriteIntoFile)?",
+      "range": {
+        "startLine": 2070,
+        "startChar": 64,
+        "endLine": 2070,
+        "endChar": 71
+      },
+      "revId": "b6247a068891a8c55c979efecfe7603076315ac6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec6f9cbd_297a0860",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2070,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-21T14:29:56Z",
+      "side": 1,
+      "message": "why this function and WriteIntoFile are split? Can WriteIntoFile be just be embedded here? Is there an advantage for splitting them? It\u0027s more hops to follow when reading the code and there isn\u0027t a very clear separation (you figure out the stop_writing there, but then do the rest of the logic here: what\u0027s the conceptual boundary?)",
+      "range": {
+        "startLine": 2070,
+        "startChar": 32,
+        "endLine": 2070,
+        "endChar": 45
+      },
+      "revId": "b6247a068891a8c55c979efecfe7603076315ac6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d79e29f_69dd74f3",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2110,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-21T14:29:56Z",
+      "side": 1,
+      "message": "can you *has_more \u003d false as very first statement?\nIf at any point somebody refactors this code and early returns, has_more will be undefined, because the callers don\u0027t initialize it either",
+      "revId": "b6247a068891a8c55c979efecfe7603076315ac6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "249c326b_a2bd40c6",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2156,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-21T14:29:56Z",
+      "side": 1,
+      "message": "since you are here, plz remove this. turned out we never needed this. things are already complicated enough 😊",
+      "range": {
+        "startLine": 2155,
+        "startChar": 2,
+        "endLine": 2156,
+        "endChar": 23
+      },
+      "revId": "b6247a068891a8c55c979efecfe7603076315ac6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "462d9533_c0f27694",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2241,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-21T14:29:56Z",
+      "side": 1,
+      "message": "call this Maybe (MaybeFilterPackets) just to signify it does only if trace_fitler is set.",
+      "range": {
+        "startLine": 2241,
+        "startChar": 25,
+        "endLine": 2241,
+        "endChar": 38
+      },
+      "revId": "b6247a068891a8c55c979efecfe7603076315ac6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
