@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "589d63a7_03b628ed",
+        "filename": "protos/perfetto/trace/android/camera_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1874250
+      },
+      "writtenOn": "2022-01-21T00:41:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00306f17_6a24a638",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "b6d51866165bdef9d313d3c2d75702183e6e0a05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70b635dd_2db36ba9",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-01-21T00:15:45Z",
       "side": 1,
       "message": "mind adding some small comment on what these are?",
+      "range": {
+        "startLine": 25,
+        "startChar": 18,
+        "endLine": 25,
+        "endChar": 28
+      },
+      "revId": "b6d51866165bdef9d313d3c2d75702183e6e0a05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57d19d2d_40a3f1bb",
+        "filename": "protos/perfetto/trace/android/camera_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1874250
+      },
+      "writtenOn": "2022-01-21T00:41:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70b635dd_2db36ba9",
       "range": {
         "startLine": 25,
         "startChar": 18,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5434e324_c83cb275",
+        "filename": "protos/perfetto/trace/android/camera_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1874250
+      },
+      "writtenOn": "2022-01-21T00:41:41Z",
+      "side": 1,
+      "message": "Luckily we\u0027re using CLOCK_BOOTTIME already. Updated the comments.",
+      "parentUuid": "41aff55d_01ce72e1",
+      "range": {
+        "startLine": 33,
+        "startChar": 17,
+        "endLine": 33,
+        "endChar": 36
+      },
+      "revId": "b6d51866165bdef9d313d3c2d75702183e6e0a05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "157b3f8a_301b84c9",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-01-21T00:15:45Z",
       "side": 1,
       "message": "can this be AndroidCamera... (unless you predict will be the same for CrOS)?",
+      "range": {
+        "startLine": 151,
+        "startChar": 4,
+        "endLine": 151,
+        "endChar": 39
+      },
+      "revId": "b6d51866165bdef9d313d3c2d75702183e6e0a05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3f44e45_3120c5f0",
+        "filename": "protos/perfetto/trace/trace_packet.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1874250
+      },
+      "writtenOn": "2022-01-21T00:41:41Z",
+      "side": 1,
+      "message": "Updated to AndroidCameraFrameEvent. I think some of the fields make reference to the Android Camera2 api, so it\u0027s unlikely this will be the same for CrOS.",
+      "parentUuid": "157b3f8a_301b84c9",
       "range": {
         "startLine": 151,
         "startChar": 4,
