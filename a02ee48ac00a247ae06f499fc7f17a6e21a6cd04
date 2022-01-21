@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3136e12f_6768cb20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-01-21T21:52:23Z",
+      "side": 1,
+      "message": "Very excited, thanks for pushing this forward!\n\nOne feature request from my side — could we extract the logic for determining top-level events and their names into a dedicated helper view (chrome_top_level_events, maybe?) and just make jank metric import and use it?\n\nThis is something that is going to be very useful in a range of situations, in particular this is something that I encountered myself quite a few times (both in power traceathlon and looking at some test traces).",
+      "revId": "a02ee48ac00a247ae06f499fc7f17a6e21a6cd04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9116033d_a2574060",
         "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_cause_queuing_delay.sql",
         "patchSetId": 4
