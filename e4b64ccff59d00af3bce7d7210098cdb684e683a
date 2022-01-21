@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4967d77_1077e2b3",
+        "filename": "src/traced/probes/common/cpu_freq_info_for_testing.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-01-21T22:53:09Z",
+      "side": 1,
+      "message": "Should I move these predefined variables to .h file, so that we can avoid directly compare these \"pristine value\" in the unit test?",
+      "revId": "e4b64ccff59d00af3bce7d7210098cdb684e683a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
