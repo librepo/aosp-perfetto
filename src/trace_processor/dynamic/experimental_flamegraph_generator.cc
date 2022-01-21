@@ -83,12 +83,17 @@ ExperimentalFlamegraphGenerator::InputValues GetFlamegraphInputValues(
     return c.col_idx == static_cast<uint32_t>(T::ColumnIndex::focus_str) &&
            c.op == FilterOp::kEq;
   };
+  auto view_types_fn = [](const Constraint& c) {
+    return c.col_idx == static_cast<uint32_t>(T::ColumnIndex::view_type) &&
+           c.op == FilterOp::kEq;
+  };
 
   auto ts_it = std::find_if(cs.begin(), cs.end(), ts_fn);
   auto upid_it = std::find_if(cs.begin(), cs.end(), upid_fn);
   auto upid_group_it = std::find_if(cs.begin(), cs.end(), upid_group_fn);
   auto profile_type_it = std::find_if(cs.begin(), cs.end(), profile_type_fn);
   auto focus_str_it = std::find_if(cs.begin(), cs.end(), focus_str_fn);
+  auto view_types_it = std::find_if(cs.begin(), cs.end(), view_types_fn);
 
   // We should always have valid iterators here because BestIndex should only
   // allow the constraint set to be chosen when we have an equality constraint
@@ -128,9 +133,15 @@ ExperimentalFlamegraphGenerator::InputValues GetFlamegraphInputValues(
 
   std::string focus_str =
       focus_str_it != cs.end() ? focus_str_it->value.AsString() : "";
+
+  std::unordered_set<std::string> view_types;
+  for (base::StringSplitter sp(*upid_group, ','); sp.Next();) {
+    view_types.insert(sp.cur_token());
+  }
+
   return ExperimentalFlamegraphGenerator::InputValues{
-      profile_type, ts,         std::move(time_constraints),
-      upid,         upid_group, focus_str};
+      profile_type, ts,        std::move(time_constraints), upid, upid_group,
+      focus_str,    view_types};
 }
 
 class Matcher {
@@ -222,10 +233,10 @@ std::unique_ptr<tables::ExperimentalFlamegraphNodesTable> FocusTable(
       continue;
     }
     auto& cumulatives = node_to_cumulatives[i];
-    cumulatives.size += in->size()[i];
-    cumulatives.count += in->count()[i];
-    cumulatives.alloc_size += in->alloc_size()[i];
-    cumulatives.alloc_count += in->alloc_count()[i];
+    cumulatives.size += *in->size()[i];
+    cumulatives.count += *in->count()[i];
+    cumulatives.alloc_size += *in->alloc_size()[i];
+    cumulatives.alloc_count += *in->alloc_count()[i];
 
     auto parent_id = in->parent_id()[i];
     if (parent_id.has_value()) {
@@ -338,7 +349,7 @@ std::unique_ptr<Table> ExperimentalFlamegraphGenerator::ComputeTable(
   } else if (values.profile_type == ProfileType::kPerf) {
     table = BuildNativeCallStackSamplingFlamegraph(
         context_->storage.get(), values.upid, values.upid_group,
-        values.time_constraints);
+        values.time_constraints, values.view_types);
   }
   if (!values.focus_str.empty()) {
     table =

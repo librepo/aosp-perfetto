@@ -17,6 +17,8 @@
 #ifndef SRC_TRACE_PROCESSOR_IMPORTERS_PROTO_FLAMEGRAPH_CONSTRUCTION_ALGORITHMS_H_
 #define SRC_TRACE_PROCESSOR_IMPORTERS_PROTO_FLAMEGRAPH_CONSTRUCTION_ALGORITHMS_H_
 
+#include <unordered_set>
+
 #include "src/trace_processor/storage/trace_storage.h"
 
 namespace perfetto {
@@ -38,7 +40,8 @@ BuildNativeCallStackSamplingFlamegraph(
     TraceStorage* storage,
     base::Optional<UniquePid> upid,
     base::Optional<std::string> upid_group,
-    const std::vector<TimeConstraints>& time_constraints);
+    const std::vector<TimeConstraints>& time_constraints,
+    const std::unordered_set<std::string>& view_types);
 }  // namespace trace_processor
 }  // namespace perfetto
 

@@ -43,6 +43,14 @@ struct FlamegraphTableAndMergedCallsites {
   std::vector<uint32_t> callsite_to_merged_callsite;
 };
 
+struct AggregationDimension {
+  std::string dimension;
+  int64_t value;
+  bool operator<(const AggregationDimension& o) const {
+    return std::tie(dimension, value) < std::tie(o.dimension, o.value);
+  }
+};
+
 std::vector<MergedCallsite> GetMergedCallsites(TraceStorage* storage,
                                                uint32_t callstack_row) {
   const tables::StackProfileCallsiteTable& callsites_tbl =
@@ -274,11 +282,53 @@ BuildFlamegraphTableHeapSizeAndCount(
   return tbl;
 }
 
+static void AggregateDimension(
+    uint32_t added_idx,
+    std::string added_view_type,
+    uint32_t aggregated_idx,
+    std::string aggregated_view_type,
+    std::map<uint32_t, std::map<std::string, int64_t>>& id_to_dimensions) {
+  auto added_dimension = AggregationDimension{added_view_type, added_idx};
+  auto aggregated_dimension =
+      AggregationDimension{aggregated_view_type, aggregated_idx};
+  auto total_size = 0;
+  if (id_to_dimensions.count(added_idx) &&
+      id_to_dimensions[added_idx].count(added_view_type)) {
+    total_size += id_to_dimensions[added_idx][added_view_type];
+  }
+  if (id_to_dimensions.count(aggregated_idx) &&
+      id_to_dimensions[aggregated_idx].count(aggregated_view_type)) {
+    total_size += id_to_dimensions[aggregated_idx][aggregated_view_type];
+  }
+
+  if (id_to_dimensions.count(aggregated_idx)) {
+    id_to_dimensions[aggregated_idx][aggregated_view_type] = total_size;
+  } else {
+    std::map<std::string, int64_t> dimensions;
+    dimensions[aggregated_view_type] = total_size;
+    id_to_dimensions[aggregated_idx] = dimensions;
+  }
+}
+
+static void Append(std::string base, const std::string& addition) {
+  if (!base.empty()) {
+    base.append(",");
+  }
+  base.append(addition);
+}
+
 static std::unique_ptr<tables::ExperimentalFlamegraphNodesTable>
 BuildFlamegraphTableCallstackSizeAndCount(
+    TraceStorage* storage,
     std::unique_ptr<tables::ExperimentalFlamegraphNodesTable> tbl,
     const std::vector<uint32_t>& callsite_to_merged_callsite,
-    const Table& filtered) {
+    const Table& filtered,
+    const std::vector<std::string>& view_types) {
+  std::string types =
+      std::accumulate(view_types.begin(), view_types.end(), std::string(""));
+
+  std::map<uint32_t, std::map<std::string, int64_t>> id_to_dimensions;
+
   for (auto it = filtered.IterateRows(); it; it.Next()) {
     int64_t callsite_id =
         it.Get(static_cast<uint32_t>(
@@ -290,9 +340,29 @@ BuildFlamegraphTableCallstackSizeAndCount(
 
     uint32_t merged_idx =
         callsite_to_merged_callsite[static_cast<unsigned long>(callsite_id)];
-    tbl->mutable_size()->Set(merged_idx, tbl->size()[merged_idx] + 1);
-    tbl->mutable_count()->Set(merged_idx, tbl->count()[merged_idx] + 1);
+
+    std::string node_view;
+    for (auto const& view_type : view_types) {
+      //      AggregationDimension aggregationDimension;
+      int64_t dimension_value;
+      if (view_type == "size") {
+        dimension_value = tbl->size()[merged_idx] + 1;
+      } else if (view_type == "count") {
+        dimension_value = tbl->count()[merged_idx] + 1;
+      }
+
+      if (id_to_dimensions.count(merged_idx)) {
+        id_to_dimensions[merged_idx][view_type] = dimension_value;
+      } else {
+        std::map<std::string, int64_t> dimensions;
+        dimensions[view_type] = dimension_value;
+        id_to_dimensions[merged_idx] = dimensions;
+      }
+    }
+
     tbl->mutable_ts()->Set(merged_idx, ts);
+    tbl->mutable_node_view()->Set(merged_idx,
+                                  storage->InternString(node_view.c_str()));
   }
 
   // BACKWARD PASS:
@@ -300,23 +370,76 @@ BuildFlamegraphTableCallstackSizeAndCount(
   for (int64_t i = tbl->row_count() - 1; i >= 0; --i) {
     auto idx = static_cast<uint32_t>(i);
 
-    tbl->mutable_cumulative_size()->Set(
-        idx, tbl->cumulative_size()[idx] + tbl->size()[idx]);
-    tbl->mutable_cumulative_count()->Set(
-        idx, tbl->cumulative_count()[idx] + tbl->count()[idx]);
+    for (auto const& view_type : view_types) {
+      AggregateDimension(idx, view_type, idx, "cummulative_" + view_type,
+                         id_to_dimensions);
+      //      if (view_type == "size") {
+      //        auto self_dimension = AggregationDimension{"size", idx};
+      //        auto cum_dimension = AggregationDimension{"cumulative_size",
+      //        idx}; auto total_size = id_to_dimensions.count(self_dimension)
+      //                              ? id_to_dimensions[self_dimension]
+      //                              : 0;
+      //        +id_to_dimensions.count(cum_dimension)
+      //            ? id_to_dimensions[cum_dimension]
+      //            : 0;
+      //        id_to_dimensions.emplace(
+      //            AggregationDimension{"cumulative_size", idx}, total_size);
+      //      } else if (view_type == "count") {
+      //        auto self_dimension = AggregationDimension{"count", idx};
+      //        auto cum_dimension = AggregationDimension{"cumulative_count",
+      //        idx}; auto total_size = id_to_dimensions.count(self_dimension)
+      //                              ? id_to_dimensions[self_dimension]
+      //                              : 0;
+      //        +id_to_dimensions.count(cum_dimension)
+      //            ? id_to_dimensions[cum_dimension]
+      //            : 0;
+      //        id_to_dimensions.emplace(
+      //            AggregationDimension{"cumulative_count", idx}, total_size);
+      //      }
+    }
+
+    //    tbl->mutable_cumulative_size()->Set(
+    //        idx, tbl->cumulative_size()[idx] + tbl->size()[idx]);
+    //    tbl->mutable_cumulative_count()->Set(
+    //        idx, tbl->cumulative_count()[idx] + tbl->count()[idx]);
 
     auto parent = tbl->parent_id()[idx];
     if (parent) {
       uint32_t parent_idx = *tbl->id().IndexOf(
           tables::ExperimentalFlamegraphNodesTable::Id(*parent));
-      tbl->mutable_cumulative_size()->Set(
-          parent_idx,
-          tbl->cumulative_size()[parent_idx] + tbl->cumulative_size()[idx]);
-      tbl->mutable_cumulative_count()->Set(
-          parent_idx,
-          tbl->cumulative_count()[parent_idx] + tbl->cumulative_count()[idx]);
+
+      for (auto const& view_type : view_types) {
+        std::string cummulative_view_type = "cummulative_" + view_type;
+        AggregateDimension(idx, cummulative_view_type, parent_idx,
+                           cummulative_view_type, id_to_dimensions);
+      }
+
+      //      tbl->mutable_cumulative_size()->Set(
+      //          parent_idx,
+      //          tbl->cumulative_size()[parent_idx] +
+      //          tbl->cumulative_size()[idx]);
+      //      tbl->mutable_cumulative_count()->Set(
+      //          parent_idx,
+      //          tbl->cumulative_count()[parent_idx] +
+      //          tbl->cumulative_count()[idx]);
     }
   }
+
+  std::string node_view, cummulative_view, view_type;
+
+  for (auto const& it_one : id_to_dimensions) {
+    for (auto const& it_two : it_one.second) {
+      uint64_t idx = it_one.first;
+      std::string view_type = it_two.first;
+      uint64_t view_value = it_two.second;
+
+      Append(node_view, std::to_string(view_value));
+      Append(view_type, view_type);
+      Append(cummulative_view,
+             std::to_string(it_one.second.at("cumulative" + view_type)));
+    }
+  }
+
   return tbl;
 }
 
@@ -428,8 +551,8 @@ BuildNativeCallStackSamplingFlamegraph(
       BuildFlamegraphTableTreeStructure(storage, upid, upid_group,
                                         default_timestamp, profile_type);
   return BuildFlamegraphTableCallstackSizeAndCount(
-      std::move(table_and_callsites.tbl),
-      table_and_callsites.callsite_to_merged_callsite, filtered);
+      storage, std::move(table_and_callsites.tbl),
+      table_and_callsites.callsite_to_merged_callsite, filtered, view_types);
 }
 
 }  // namespace trace_processor

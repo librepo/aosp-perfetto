@@ -291,7 +291,10 @@ PERFETTO_TP_TABLE(PERFETTO_TP_HEAP_PROFILE_ALLOCATION_DEF);
   C(base::Optional<ExperimentalFlamegraphNodesTable::Id>, parent_id)      \
   C(base::Optional<StringPool::Id>, source_file)                          \
   C(base::Optional<uint32_t>, line_number)                                \
-  C(base::Optional<StringPool::Id>, upid_group)
+  C(base::Optional<StringPool::Id>, upid_group)                           \
+  C(StringPool::Id, node_view)                                            \
+  C(StringPool::Id, cumulative_view)                                      \
+  C(StringPool::Id, view_type)
 
 PERFETTO_TP_TABLE(PERFETTO_TP_EXPERIMENTAL_FLAMEGRAPH_NODES);
 

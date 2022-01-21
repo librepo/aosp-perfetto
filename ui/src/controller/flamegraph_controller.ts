@@ -390,6 +390,7 @@ export class FlamegraphController extends Controller<'main'> {
     /*
      * TODO(octaviant) this branching should be eliminated for simplicity.
      */
+    const views = 'size,alloc_size,count,alloc_count';
     if (type === 'perf') {
       let upidConditional = `upid = ${upids[0]}`;
       if (upids.length > 1) {
@@ -402,7 +403,7 @@ export class FlamegraphController extends Controller<'main'> {
           size, alloc_size, count, alloc_count, source_file, line_number
           from experimental_flamegraph
           where profile_type = '${type}' and ${startNs} <= ts and ts <= ${
-              endNs} and ${upidConditional}
+              endNs} and ${upidConditional} and view_types = ${views}
           ${focusRegexConditional}`);
     }
     return this.cache.getTableName(
