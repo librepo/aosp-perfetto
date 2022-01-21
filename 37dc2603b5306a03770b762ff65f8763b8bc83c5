@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "294d8cc1_451a21a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-21T18:27:07Z",
+      "side": 1,
+      "message": "lg with some small comments / curiosities.\nThanks!",
+      "revId": "37dc2603b5306a03770b762ff65f8763b8bc83c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99af8260_a994866a",
+        "filename": "ui/src/frontend/track_group_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-21T18:27:07Z",
+      "side": 1,
+      "message": "out of curiosity why not just h1.track-title ? is there a special semantic about className here?",
+      "range": {
+        "startLine": 133,
+        "startChar": 39,
+        "endLine": 133,
+        "endChar": 49
+      },
+      "revId": "37dc2603b5306a03770b762ff65f8763b8bc83c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
