@@ -23,6 +23,7 @@
 #include <array>
 #include <bitset>
 #include <limits>
+#include <set>
 #include <utility>
 
 #include "perfetto/base/task_runner.h"
@@ -72,14 +73,17 @@ const ProbesDataSource::Descriptor SysStatsDataSource::descriptor = {
     /*flags*/ Descriptor::kFlagsNone,
 };
 
-SysStatsDataSource::SysStatsDataSource(base::TaskRunner* task_runner,
-                                       TracingSessionID session_id,
-                                       std::unique_ptr<TraceWriter> writer,
-                                       const DataSourceConfig& ds_config,
-                                       OpenFunction open_fn)
+SysStatsDataSource::SysStatsDataSource(
+    base::TaskRunner* task_runner,
+    TracingSessionID session_id,
+    std::unique_ptr<TraceWriter> writer,
+    const DataSourceConfig& ds_config,
+    std::unique_ptr<CpuFreqInfo> cpu_freq_info,
+    OpenFunction open_fn)
     : ProbesDataSource(session_id, &descriptor),
       task_runner_(task_runner),
       writer_(std::move(writer)),
+      cpu_freq_info_(std::move(cpu_freq_info)),
       weak_factory_(this) {
   ns_per_user_hz_ = 1000000000ull / static_cast<uint64_t>(sysconf(_SC_CLK_TCK));
 
@@ -139,14 +143,16 @@ SysStatsDataSource::SysStatsDataSource(base::TaskRunner* task_runner,
     stat_enabled_fields_ |= 1ul << static_cast<uint32_t>(*counter);
   }
 
-  std::array<uint32_t, 4> periods_ms{};
-  std::array<uint32_t, 4> ticks{};
+  std::array<uint32_t, 5> periods_ms{};
+  std::array<uint32_t, 5> ticks{};
   static_assert(periods_ms.size() == ticks.size(), "must have same size");
 
   periods_ms[0] = ClampTo10Ms(cfg.meminfo_period_ms(), "meminfo_period_ms");
   periods_ms[1] = ClampTo10Ms(cfg.vmstat_period_ms(), "vmstat_period_ms");
   periods_ms[2] = ClampTo10Ms(cfg.stat_period_ms(), "stat_period_ms");
   periods_ms[3] = ClampTo10Ms(cfg.devfreq_period_ms(), "devfreq_period_ms");
+  periods_ms[4] =
+      ClampTo10Ms(cfg.cpu_curr_freq_period_ms(), "cpu_curr_freq_period_ms");
 
   tick_period_ms_ = 0;
   for (uint32_t ms : periods_ms) {
@@ -169,6 +175,7 @@ SysStatsDataSource::SysStatsDataSource(base::TaskRunner* task_runner,
   vmstat_ticks_ = ticks[1];
   stat_ticks_ = ticks[2];
   devfreq_ticks_ = ticks[3];
+  cpu_curr_freq_ticks_ = ticks[4];
 }
 
 void SysStatsDataSource::Start() {
@@ -212,6 +219,9 @@ void SysStatsDataSource::ReadSysStats() {
   if (devfreq_ticks_ && tick_ % devfreq_ticks_ == 0)
     ReadDevfreq(sys_stats);
 
+  if (cpu_curr_freq_ticks_ && tick_ % cpu_curr_freq_ticks_ == 0)
+    ReadCpuCurrFreq(sys_stats);
+
   sys_stats->set_collection_end_timestamp(
       static_cast<uint64_t>(base::GetBootTimeNs().count()));
 
@@ -232,6 +242,16 @@ void SysStatsDataSource::ReadDevfreq(protos::pbzero::SysStats* sys_stats) {
       devfreq->set_key(name);
       devfreq->set_value(value);
     }
+  }
+}
+
+void SysStatsDataSource::ReadCpuCurrFreq(protos::pbzero::SysStats* sys_stats) {
+  cpu_freq_info_->ReadCpuCurrFreq();
+
+  for (uint32_t i = 0; i < cpu_freq_info_->cpuCurrFreq.size(); i++) {
+    auto* cpu_curr_freq_proto = sys_stats->add_cpu_curr_freq();
+    cpu_curr_freq_proto->set_cpu_id(i);
+    cpu_curr_freq_proto->set_value(cpu_freq_info_->cpuCurrFreq[i]);
   }
 }
 
