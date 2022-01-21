@@ -130,9 +130,7 @@ export class TrackGroupPanel extends Panel<Attrs> {
             m('i.material-icons',
               this.trackGroupState.collapsed ? EXPAND_DOWN : EXPAND_UP)),
           m('h1',
-            {
-              title: name,
-            },
+            {title: name, className: 'track-title'},
             name,
             ('namespace' in this.summaryTrackState.config) &&
                 m('span.chip', 'metric')),
