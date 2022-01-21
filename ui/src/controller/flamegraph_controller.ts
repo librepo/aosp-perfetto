@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {assertExists} from '../base/logging';
 import {Actions} from '../common/actions';
 import {Engine} from '../common/engine';
 import {
@@ -304,13 +305,10 @@ export class FlamegraphController extends Controller<'main'> {
         IFNULL(IFNULL(DEMANGLE(name), name), '[NULL]') as name,
         IFNULL(parent_id, -1) as parentHash,
         depth,
-        cumulative_size as cumulativeSize,
-        cumulative_alloc_size as cumulativeAllocSize,
-        cumulative_count as cumulativeCount,
-        cumulative_alloc_count as cumulativeAllocCount,
+        self_view as selfView,
+        cumulative_view as cumulativeView,
+        view_type as viewType,
         map_name as mapping,
-        size,
-        count,
         IFNULL(source_file, '') as sourceFile,
         IFNULL(line_number, -1) as lineNumber
         from ${tableName} ${orderBy}`);
@@ -322,23 +320,31 @@ export class FlamegraphController extends Controller<'main'> {
       name: STR,
       parentHash: NUM,
       depth: NUM,
-      cumulativeSize: NUM,
-      cumulativeAllocSize: NUM,
-      cumulativeCount: NUM,
-      cumulativeAllocCount: NUM,
+      selfView: STR,
+      cumulativeView: STR,
+      viewType: STR,
       mapping: STR,
       sourceFile: STR,
-      lineNumber: NUM,
-      size: NUM,
-      count: NUM,
+      lineNumber: NUM
     });
     for (let i = 0; it.valid(); ++i, it.next()) {
       const hash = it.hash;
       let name = it.name;
       const parentHash = it.parentHash;
       const depth = it.depth;
-      const totalSize = it[totalColumnName];
-      const selfSize = it[selfColumnName];
+
+      const view_types = it.viewType.split(',');
+      const self_views = it.selfView.split(',');
+      const cumulative_views = it.cumulativeView.split(',');
+
+      let selfSize, totalSize;
+      for (let i = 0; i < view_types.length; i++) {
+        if (view_types[i] === totalColumnName) {
+          selfSize = parseInt(self_views[i]);
+          totalSize = parseInt(cumulative_views[i]);
+        }
+      }
+
       const mapping = it.mapping;
       const highlighted = focusRegex !== '' &&
           name.toLocaleLowerCase().includes(focusRegex.toLocaleLowerCase());
@@ -363,11 +369,11 @@ export class FlamegraphController extends Controller<'main'> {
 
       flamegraphData.push({
         id: i,
-        totalSize,
+        totalSize: assertExists(totalSize),
         depth,
         parentId,
         name,
-        selfSize,
+        selfSize: assertExists(selfSize),
         mapping,
         merged: false,
         highlighted,
@@ -390,6 +396,7 @@ export class FlamegraphController extends Controller<'main'> {
     /*
      * TODO(octaviant) this branching should be eliminated for simplicity.
      */
+    const views = 'size,alloc_size,count,alloc_count';
     if (type === 'perf') {
       let upidConditional = `upid = ${upids[0]}`;
       if (upids.length > 1) {
@@ -397,12 +404,11 @@ export class FlamegraphController extends Controller<'main'> {
             `upid_group = '${FlamegraphController.serializeUpidGroup(upids)}'`;
       }
       return this.cache.getTableName(
-          `select id, name, map_name, parent_id, depth, cumulative_size,
-          cumulative_alloc_size, cumulative_count, cumulative_alloc_count,
-          size, alloc_size, count, alloc_count, source_file, line_number
+          `select id, name, map_name, parent_id, depth, source_file, line_number,
+          self_view, cumulative_view, view_type
           from experimental_flamegraph
           where profile_type = '${type}' and ${startNs} <= ts and ts <= ${
-              endNs} and ${upidConditional}
+              endNs} and ${upidConditional} and view_types = ${views}
           ${focusRegexConditional}`);
     }
     return this.cache.getTableName(

@@ -997,10 +997,9 @@ HeapGraphTracker::BuildFlamegraph(const int64_t current_ts,
       alloc_row.name =
           context_->storage->InternString("ERROR: INCOMPLETE GRAPH");
       alloc_row.map_name = java_mapping;
-      alloc_row.count = 1;
-      alloc_row.cumulative_count = 1;
-      alloc_row.size = 1;
-      alloc_row.cumulative_size = 1;
+      StringId base_count = context_->storage->InternString("1,1");
+      alloc_row.self_view = base_count;
+      alloc_row.cumulative_view = base_count;
       alloc_row.parent_id = base::nullopt;
       tbl->Insert(alloc_row);
       return tbl;
@@ -1045,12 +1044,17 @@ HeapGraphTracker::BuildFlamegraph(const int64_t current_ts,
     alloc_row.depth = depth;
     alloc_row.name = node.class_name_id;
     alloc_row.map_name = java_mapping;
-    alloc_row.count = static_cast<int64_t>(node.count);
-    alloc_row.cumulative_count =
-        static_cast<int64_t>(node_to_cumulative_count[i]);
-    alloc_row.size = static_cast<int64_t>(node.size);
-    alloc_row.cumulative_size =
-        static_cast<int64_t>(node_to_cumulative_size[i]);
+
+    std::string self_view_str =
+        std::to_string(node.count) + "," + std::to_string(node.size);
+    alloc_row.self_view = context_->storage->InternString(
+        {self_view_str.c_str(), self_view_str.size()});
+    std::string cumulative_view_str =
+        std::to_string(node_to_cumulative_count[i]) + "," +
+        std::to_string(node_to_cumulative_size[i]);
+    alloc_row.cumulative_view = context_->storage->InternString(
+        {cumulative_view_str.c_str(), cumulative_view_str.size()});
+
     alloc_row.parent_id = parent_id;
     node_to_id[i] = tbl->Insert(alloc_row).id;
   }
