@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c9f0231_c953c765",
+        "filename": "src/trace_processor/metrics/sql/android/trusty_workqueues.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-21T18:15:32Z",
+      "side": 1,
+      "message": "Please don\u0027t query the raw table in metrics. If you have an ftrace event you care about, please parse it into one of the other \"real\" trace processor tables.\n\nThe raw table is really only intended for debugging and legacy trace conversion.\n\nHere\u0027s an example change where we parse a new ftrace event - https://android-review.googlesource.com/c/platform/external/perfetto/+/1290645",
+      "range": {
+        "startLine": 10,
+        "startChar": 10,
+        "endLine": 14,
+        "endChar": 0
+      },
+      "revId": "2e0438805c1fb807879a802effa355702205b2c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
