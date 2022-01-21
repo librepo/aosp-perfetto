@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e8cbf3f_8268efb5",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2006,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-01-21T16:04:56Z",
+      "side": 1,
+      "message": "I don\u0027t think we need that. This is explicitly called out in the commit message. The original bug where we were using too much memory could only be triggered in the ReadBuffersIntoFile() codepath.",
+      "parentUuid": "a3669a08_488292dd",
+      "revId": "b6247a068891a8c55c979efecfe7603076315ac6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49042b6d_9bf819cd",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-01-21T14:29:56Z",
       "side": 1,
       "message": "TBH it really feels that FilterPackets should be done within EmitReadBuffers.\nIs there ever a case when we want to EmitReadBuffers without filtering? I don\u0027t think so.\nThis also allows to move the scoped-releaseme into one place",
+      "range": {
+        "startLine": 2023,
+        "startChar": 0,
+        "endLine": 2023,
+        "endChar": 43
+      },
+      "revId": "b6247a068891a8c55c979efecfe7603076315ac6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bcbf444_78236d65",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2023,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-01-21T16:04:56Z",
+      "side": 1,
+      "message": "FilterPackets() cannot be part of EmitReadBuffers(). This is the whole point of this commit: having separate EmitReadBuffers() and FilterPackets() allows us to have r.android.com/1900398 later.",
+      "parentUuid": "49042b6d_9bf819cd",
       "range": {
         "startLine": 2023,
         "startChar": 0,
@@ -104,6 +146,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e1f2ceb_51e9b4a2",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2070,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-01-21T16:04:56Z",
+      "side": 1,
+      "message": "I don\u0027t have a strong opinion here. r.android.com/1900398 is going to change that anyway, so I\u0027d like to minimize the changes here.",
+      "parentUuid": "f27c55e0_90bb758b",
+      "range": {
+        "startLine": 2070,
+        "startChar": 64,
+        "endLine": 2070,
+        "endChar": 71
+      },
+      "revId": "b6247a068891a8c55c979efecfe7603076315ac6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82554d5d_5dbb981b",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2070,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-01-21T16:04:56Z",
+      "side": 1,
+      "message": "Two reasons:\n\n* Having a separate WriteIntoFile() is required to implement r.android.com/1900398 later\n* I feel like these functions are just a little bit too long and this is hurting readability.",
+      "parentUuid": "ec6f9cbd_297a0860",
+      "range": {
+        "startLine": 2070,
+        "startChar": 32,
+        "endLine": 2070,
+        "endChar": 45
+      },
+      "revId": "b6247a068891a8c55c979efecfe7603076315ac6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d79e29f_69dd74f3",
@@ -117,6 +207,24 @@
       "writtenOn": "2022-01-21T14:29:56Z",
       "side": 1,
       "message": "can you *has_more \u003d false as very first statement?\nIf at any point somebody refactors this code and early returns, has_more will be undefined, because the callers don\u0027t initialize it either",
+      "revId": "b6247a068891a8c55c979efecfe7603076315ac6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d0f3f5c_4609b9f3",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2110,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-01-21T16:04:56Z",
+      "side": 1,
+      "message": "Good idea, done.",
+      "parentUuid": "3d79e29f_69dd74f3",
       "revId": "b6247a068891a8c55c979efecfe7603076315ac6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -144,6 +252,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce157c90_b3ea9b4a",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2156,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-01-21T16:04:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "249c326b_a2bd40c6",
+      "range": {
+        "startLine": 2155,
+        "startChar": 2,
+        "endLine": 2156,
+        "endChar": 23
+      },
+      "revId": "b6247a068891a8c55c979efecfe7603076315ac6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "462d9533_c0f27694",
@@ -157,6 +289,30 @@
       "writtenOn": "2022-01-21T14:29:56Z",
       "side": 1,
       "message": "call this Maybe (MaybeFilterPackets) just to signify it does only if trace_fitler is set.",
+      "range": {
+        "startLine": 2241,
+        "startChar": 25,
+        "endLine": 2241,
+        "endChar": 38
+      },
+      "revId": "b6247a068891a8c55c979efecfe7603076315ac6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d30d1fe_0c042c2e",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2241,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-01-21T16:04:56Z",
+      "side": 1,
+      "message": "Good idea, done, thanks.",
+      "parentUuid": "462d9533_c0f27694",
       "range": {
         "startLine": 2241,
         "startChar": 25,

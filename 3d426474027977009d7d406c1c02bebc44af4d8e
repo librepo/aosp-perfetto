@@ -22,6 +22,30 @@
       },
       "revId": "3d426474027977009d7d406c1c02bebc44af4d8e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54e944ff_8fab5d07",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-01-21T16:04:56Z",
+      "side": 1,
+      "message": "In general I think it\u0027s fine, to omit names, but in this case the function comment references the param by name, so I think it\u0027s clearer to keep it.",
+      "parentUuid": "1508d5c7_57663a20",
+      "range": {
+        "startLine": 683,
+        "startChar": 50,
+        "endLine": 683,
+        "endChar": 65
+      },
+      "revId": "3d426474027977009d7d406c1c02bebc44af4d8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
