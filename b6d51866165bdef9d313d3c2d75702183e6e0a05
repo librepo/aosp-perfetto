@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ef1f0da_2e7987c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-21T00:15:45Z",
+      "side": 1,
+      "message": "Looks great. Just some small  issues.\n\nP.S. You need to run tools/gen_all out/xxx to regenerate the merged protos and build files. \n\nSee https://perfetto.dev/docs/contributing/common-tasks",
+      "revId": "b6d51866165bdef9d313d3c2d75702183e6e0a05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00306f17_6a24a638",
+        "filename": "protos/perfetto/trace/android/camera_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-21T00:15:45Z",
+      "side": 1,
+      "message": "nit: 2022",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "b6d51866165bdef9d313d3c2d75702183e6e0a05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70b635dd_2db36ba9",
+        "filename": "protos/perfetto/trace/android/camera_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-21T00:15:45Z",
+      "side": 1,
+      "message": "mind adding some small comment on what these are?",
+      "range": {
+        "startLine": 25,
+        "startChar": 18,
+        "endLine": 25,
+        "endChar": 28
+      },
+      "revId": "b6d51866165bdef9d313d3c2d75702183e6e0a05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41aff55d_01ce72e1",
+        "filename": "protos/perfetto/trace/android/camera_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-21T00:15:45Z",
+      "side": 1,
+      "message": "what\u0027s the clock domain for all these timestamps?\nCLOCK_BOOTTIME? CLOCK_MONOTONIC?\n\n(bootime would be preferred as it\u0027s in sync with the trace. mono is possible but can have some issues soon after resume, because the two are misaligned and the syncing clocksnapshot is eventually consistent but can\u0027t guarantee that we grab a snapshot before anything else happens in the system after resume)",
+      "range": {
+        "startLine": 33,
+        "startChar": 17,
+        "endLine": 33,
+        "endChar": 36
+      },
+      "revId": "b6d51866165bdef9d313d3c2d75702183e6e0a05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "157b3f8a_301b84c9",
+        "filename": "protos/perfetto/trace/trace_packet.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-21T00:15:45Z",
+      "side": 1,
+      "message": "can this be AndroidCamera... (unless you predict will be the same for CrOS)?",
+      "range": {
+        "startLine": 151,
+        "startChar": 4,
+        "endLine": 151,
+        "endChar": 39
+      },
+      "revId": "b6d51866165bdef9d313d3c2d75702183e6e0a05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
