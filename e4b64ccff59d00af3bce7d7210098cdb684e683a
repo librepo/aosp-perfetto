@@ -3,6 +3,63 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d4b1f5e0_4080f008",
+        "filename": "src/traced/probes/common/cpu_freq_info.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-01-22T04:19:12Z",
+      "side": 1,
+      "message": "This places a hidden requirement: the largest cpu_id is fixed. I think we can remove this requirement by using struct CpuFreq { uint32_t cpu_id; uint32_t value; }; in the vector.\n\nThe assumption can be broken if we enable/disable CPUs at runtime.",
+      "revId": "e4b64ccff59d00af3bce7d7210098cdb684e683a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f701992_02f5ce39",
+        "filename": "src/traced/probes/common/cpu_freq_info.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-01-22T04:19:12Z",
+      "side": 1,
+      "message": "This can cause index out of bound (and a security bug) if we:\n1. start with fewer CPU cores (e.g. cpu0, cpu2).\n2. instantiate this class.\n3. enable more CPU cores (e.g. cpu4, cpu6).\n(Note: CPU index can be non-contiguous when we disable hyperthreading).\n\nWe can use cpu_id and frequency to avoid this problem.",
+      "revId": "e4b64ccff59d00af3bce7d7210098cdb684e683a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f1ed4a7_865b6e51",
+        "filename": "src/traced/probes/common/cpu_freq_info.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-01-22T04:19:12Z",
+      "side": 1,
+      "message": "Let\u0027s do this:\nstruct CpuCurrFreq {\n  uint32_t cpu_id;\n  uint32_t value;\n};\nconst std::vector\u003cCpuCurrFreq\u003e\u0026 ReadCpuCurrFreq();\n(Note that we return a const ref, this allows us to reuse the same vector instance from the private member variable, and clear() each time we call this function).",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 25
+      },
+      "revId": "e4b64ccff59d00af3bce7d7210098cdb684e683a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e4967d77_1077e2b3",
         "filename": "src/traced/probes/common/cpu_freq_info_for_testing.cc",
         "patchSetId": 11
@@ -14,6 +71,24 @@
       "writtenOn": "2022-01-21T22:53:09Z",
       "side": 1,
       "message": "Should I move these predefined variables to .h file, so that we can avoid directly compare these \"pristine value\" in the unit test?",
+      "revId": "e4b64ccff59d00af3bce7d7210098cdb684e683a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6f10efe_729d5c61",
+        "filename": "src/traced/probes/common/cpu_freq_info_for_testing.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-01-22T04:19:12Z",
+      "side": 1,
+      "message": "This is test-only code, and I think it\u0027s OK. It\u0027ll be good if you use a cleaner way to do this, but I don\u0027t think we should block this bug on this.",
+      "parentUuid": "e4967d77_1077e2b3",
       "revId": "e4b64ccff59d00af3bce7d7210098cdb684e683a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
