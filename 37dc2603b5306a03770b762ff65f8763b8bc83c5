@@ -39,6 +39,30 @@
       },
       "revId": "37dc2603b5306a03770b762ff65f8763b8bc83c5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8ce4e00_47dd2fec",
+        "filename": "ui/src/frontend/track_group_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-01-22T12:27:15Z",
+      "side": 1,
+      "message": "No reason, just keep forgetting that the standard way to add class is to use the \".classname\" syntax (I guess in my mind that\u0027s a syntax for querying, not generation). Changed to \"h1.track-title\"",
+      "parentUuid": "99af8260_a994866a",
+      "range": {
+        "startLine": 133,
+        "startChar": 39,
+        "endLine": 133,
+        "endChar": 49
+      },
+      "revId": "37dc2603b5306a03770b762ff65f8763b8bc83c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

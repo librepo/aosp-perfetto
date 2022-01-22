@@ -22,6 +22,30 @@
       },
       "revId": "551d6727405540d3a2c0864d5593830164fc3a8e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cded67bd_4ea432bc",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-01-22T12:27:15Z",
+      "side": 0,
+      "message": "Oh that\u0027s a good point, this actually happens because bottom panels also reside in .panels div. Restored.",
+      "parentUuid": "0f5ad321_2714970e",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 22
+      },
+      "revId": "551d6727405540d3a2c0864d5593830164fc3a8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
