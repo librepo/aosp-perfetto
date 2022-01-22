@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0ef80b58_1de5f531",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-01-22T04:25:04Z",
+      "side": 1,
+      "message": "Please update the commit message with a one-line summary and more descriptive message of what this change does.",
+      "revId": "e4b64ccff59d00af3bce7d7210098cdb684e683a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d4b1f5e0_4080f008",
         "filename": "src/traced/probes/common/cpu_freq_info.cc",
         "patchSetId": 11
