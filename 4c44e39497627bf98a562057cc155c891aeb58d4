@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6217279b_8aef7437",
+        "filename": "src/trace_processor/metrics/sql/android/android_cuj_surfaceflinger_tables.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-24T18:40:34Z",
+      "side": 1,
+      "message": "You should probably just use process.name not cmdline - name is much more likely to exist.",
+      "range": {
+        "startLine": 4,
+        "startChar": 30,
+        "endLine": 5,
+        "endChar": 50
+      },
+      "revId": "4c44e39497627bf98a562057cc155c891aeb58d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be92b430_174e4c6c",
+        "filename": "src/trace_processor/metrics/sql/android/android_cuj_surfaceflinger_tables.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-24T18:40:34Z",
+      "side": 1,
+      "message": "Any reason why this is a table? Seems like you only use this once?",
+      "range": {
+        "startLine": 6,
+        "startChar": 8,
+        "endLine": 11,
+        "endChar": 0
+      },
+      "revId": "4c44e39497627bf98a562057cc155c891aeb58d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66cd2f4b_a74e2bae",
+        "filename": "src/trace_processor/metrics/sql/android/android_sysui_cuj.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-24T18:40:34Z",
+      "side": 1,
+      "message": "How will these tables be used in this metric? Is that happening in a followup?",
+      "range": {
+        "startLine": 451,
+        "startChar": 0,
+        "endLine": 453,
+        "endChar": 67
+      },
+      "revId": "4c44e39497627bf98a562057cc155c891aeb58d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
