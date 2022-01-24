@@ -363,6 +363,24 @@
       "message": "Please set up fake data in CpuFreqInfoForTesting and add a unit test in this file to exercise the feature.",
       "revId": "a393682ff067bbfc4949c65deadf7e37b0533d68",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65e2a4a9_33247d5f",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-01-24T20:10:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f2331bcd_6f3d9a33",
+      "revId": "a393682ff067bbfc4949c65deadf7e37b0533d68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
