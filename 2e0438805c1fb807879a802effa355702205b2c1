@@ -22,6 +22,30 @@
       },
       "revId": "2e0438805c1fb807879a802effa355702205b2c1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9df739c4_023dcdef",
+        "filename": "src/trace_processor/metrics/sql/android/trusty_workqueues.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1902326
+      },
+      "writtenOn": "2022-01-24T22:16:16Z",
+      "side": 1,
+      "message": "Looking at the existing tables, it looks like `sched_slice` should have the information I want, however it does not appear to have rows for the slices I\u0027m interested in. I suspect this is because `sched_slice` is built from the ftrace `workqueue_*` events rather than the `sched_*` events. Would it make sense to add the data from the workqueue events into `sched_slice`? I believe I know how I would then retrieve that data in the metric SQL query.\n\nMy only concern is that I\u0027m not sure if this fits with what data is expected to appear in `sched_slice`, i.e. if it\u0027s intended to only be built from `sched_*` events, then this would break that assumption. The only other option I can think of is to create a whole new table to capture the CPU for workqueue slices, but that seems like overkill since I would expect there to already be a table that could track that data. Please let me know if there\u0027s a better approach that I\u0027m missing, though!",
+      "parentUuid": "9c9f0231_c953c765",
+      "range": {
+        "startLine": 10,
+        "startChar": 10,
+        "endLine": 14,
+        "endChar": 0
+      },
+      "revId": "2e0438805c1fb807879a802effa355702205b2c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
