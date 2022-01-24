@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae2e03bd_78d81bd1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-01-24T07:17:51Z",
+      "side": 1,
+      "message": "Nice, thanks for pushing this forward!",
+      "revId": "3317945bea3556c1cc33e589bc856ec33b966605",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4891cd0_f2ca1af0",
@@ -54,6 +71,24 @@
       "writtenOn": "2022-01-21T17:03:50Z",
       "side": 1,
       "message": "nit: please wrap the comment regularly (no need for the indent), to follow the style of other TODOs in the code base. Example: https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/include/perfetto/base/compiler.h;l\u003d123?q\u003dtodo%20f:perfetto%20-f:proto",
+      "revId": "3317945bea3556c1cc33e589bc856ec33b966605",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0a6ac3e_737b48cf",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-01-24T07:17:51Z",
+      "side": 1,
+      "message": "Also, I don\u0027t think the point about proto3 is entirely relevant since TrackEventConfig is proto2, although the SDK doesn\u0027t use the standard protobuf-generated C++ bindings, which is another reason we don\u0027t support default values for things like this. It\u0027s probably most straightforward just to check if the setting is there in TrackEventInternal::EnableTracing and fall back to a reasonable default if not.",
+      "parentUuid": "dd3f7e5a_e9b19303",
       "revId": "3317945bea3556c1cc33e589bc856ec33b966605",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -250,6 +285,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8e98ece1_4fd71a79",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1090,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-01-24T07:17:51Z",
+      "side": 1,
+      "message": "nit: kInstantEvent1Time (same below)",
+      "range": {
+        "startLine": 1090,
+        "startChar": 21,
+        "endLine": 1090,
+        "endChar": 40
+      },
+      "revId": "3317945bea3556c1cc33e589bc856ec33b966605",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a0fca087_084169ba",
         "filename": "src/tracing/track_event_state_tracker.cc",
         "patchSetId": 18
@@ -296,6 +354,52 @@
       "writtenOn": "2022-01-21T17:03:50Z",
       "side": 1,
       "message": "I think it would be more \"correct\" to check:\n\n  if (!packet.has_timestamp_clock_id())\n\nsince explicitly setting the clock_id to 0 would theoretically override the default value (even if it\u0027s an invalid clock_id :P).",
+      "revId": "3317945bea3556c1cc33e589bc856ec33b966605",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed91b1bf_897fdda9",
+        "filename": "src/tracing/track_event_state_tracker.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-01-24T07:17:51Z",
+      "side": 1,
+      "message": "Let\u0027s add a TODO here for supporting the unit multiplier too.",
+      "range": {
+        "startLine": 60,
+        "startChar": 48,
+        "endLine": 60,
+        "endChar": 57
+      },
+      "revId": "3317945bea3556c1cc33e589bc856ec33b966605",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63675a89_cc60c1e1",
+        "filename": "src/tracing/track_event_state_tracker.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-01-24T07:17:51Z",
+      "side": 1,
+      "message": "Maybe we should leave a TODO somewhere near here to also support incremental clocks other than the one default one. I don\u0027t think it\u0027s a particularly important use case, but still better to have a reminder about it.",
+      "range": {
+        "startLine": 179,
+        "startChar": 2,
+        "endLine": 179,
+        "endChar": 5
+      },
       "revId": "3317945bea3556c1cc33e589bc856ec33b966605",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
