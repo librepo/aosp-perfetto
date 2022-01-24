@@ -31,14 +31,16 @@ struct TimeConstraints {
 std::unique_ptr<tables::ExperimentalFlamegraphNodesTable>
 BuildNativeHeapProfileFlamegraph(TraceStorage* storage,
                                  UniquePid upid,
-                                 int64_t timestamp);
+                                 int64_t timestamp,
+                                 const std::vector<std::string>& view_types);
 
 std::unique_ptr<tables::ExperimentalFlamegraphNodesTable>
 BuildNativeCallStackSamplingFlamegraph(
     TraceStorage* storage,
     base::Optional<UniquePid> upid,
     base::Optional<std::string> upid_group,
-    const std::vector<TimeConstraints>& time_constraints);
+    const std::vector<TimeConstraints>& time_constraints,
+    const std::vector<std::string>& view_types);
 }  // namespace trace_processor
 }  // namespace perfetto
 

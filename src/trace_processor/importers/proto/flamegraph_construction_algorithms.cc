@@ -196,11 +196,46 @@ static FlamegraphTableAndMergedCallsites BuildFlamegraphTableTreeStructure(
   return {std::move(tbl), callsite_to_merged_callsite};
 }
 
+static void AggregateDimension(
+    uint32_t added_idx,
+    std::string added_view_type,
+    uint32_t aggregated_idx,
+    std::string aggregated_view_type,
+    std::map<uint32_t, std::map<std::string, int64_t>>& id_to_dimensions) {
+  auto total_size = 0;
+  if (id_to_dimensions.count(added_idx) &&
+      id_to_dimensions[added_idx].count(added_view_type)) {
+    total_size += id_to_dimensions[added_idx][added_view_type];
+  }
+  if (id_to_dimensions.count(aggregated_idx) &&
+      id_to_dimensions[aggregated_idx].count(aggregated_view_type)) {
+    total_size += id_to_dimensions[aggregated_idx][aggregated_view_type];
+  }
+
+  if (id_to_dimensions.count(aggregated_idx)) {
+    id_to_dimensions[aggregated_idx][aggregated_view_type] = total_size;
+  } else {
+    std::map<std::string, int64_t> dimensions;
+    dimensions[aggregated_view_type] = total_size;
+    id_to_dimensions[aggregated_idx] = dimensions;
+  }
+}
+
+static void Append(std::string base, const std::string& addition) {
+  if (!base.empty()) {
+    base.append(",");
+  }
+  base.append(addition);
+}
+
 static std::unique_ptr<tables::ExperimentalFlamegraphNodesTable>
 BuildFlamegraphTableHeapSizeAndCount(
     std::unique_ptr<tables::ExperimentalFlamegraphNodesTable> tbl,
     const std::vector<uint32_t>& callsite_to_merged_callsite,
-    const Table& filtered) {
+    const Table& filtered,
+    const std::vector<std::string>& view_types) {
+  std::map<uint32_t, std::map<std::string, int64_t>> id_to_dimensions;
+
   for (auto it = filtered.IterateRows(); it; it.Next()) {
     int64_t size =
         it.Get(static_cast<uint32_t>(
@@ -223,17 +258,29 @@ BuildFlamegraphTableHeapSizeAndCount(
     // zero it in proto_trace_parser.cc.
     // As such, we cannot depend on count == 0 to imply size == 0, so we check
     // for both of them separately.
-    if (size > 0) {
-      tbl->mutable_alloc_size()->Set(merged_idx,
-                                     tbl->alloc_size()[merged_idx] + size);
-    }
-    if (count > 0) {
-      tbl->mutable_alloc_count()->Set(merged_idx,
-                                      tbl->alloc_count()[merged_idx] + count);
-    }
 
-    tbl->mutable_size()->Set(merged_idx, tbl->size()[merged_idx] + size);
-    tbl->mutable_count()->Set(merged_idx, tbl->count()[merged_idx] + count);
+    std::string self_view;
+    for (auto const& view_type : view_types) {
+      if ((view_type == "alloc_size" && size == 0) ||
+          (view_type == "alloc_count" && count == 0)) {
+        continue;
+      }
+
+      int64_t added_dimension = 0;
+      if (view_type == "size" || view_type == "alloc_size") {
+        added_dimension = size;
+      } else if (view_type == "count" || view_type == "alloc_count") {
+        added_dimension = count;
+      }
+
+      if (id_to_dimensions.count(merged_idx)) {
+        id_to_dimensions[merged_idx][view_type] += added_dimension;
+      } else {
+        std::map<std::string, int64_t> dimensions;
+        dimensions[view_type] = added_dimension;
+        id_to_dimensions[merged_idx] = dimensions;
+      }
+    }
   }
 
   // BACKWARD PASS:
@@ -241,33 +288,21 @@ BuildFlamegraphTableHeapSizeAndCount(
   for (int64_t i = tbl->row_count() - 1; i >= 0; --i) {
     auto idx = static_cast<uint32_t>(i);
 
-    tbl->mutable_cumulative_size()->Set(
-        idx, tbl->cumulative_size()[idx] + tbl->size()[idx]);
-    tbl->mutable_cumulative_count()->Set(
-        idx, tbl->cumulative_count()[idx] + tbl->count()[idx]);
-
-    tbl->mutable_cumulative_alloc_size()->Set(
-        idx, tbl->cumulative_alloc_size()[idx] + tbl->alloc_size()[idx]);
-    tbl->mutable_cumulative_alloc_count()->Set(
-        idx, tbl->cumulative_alloc_count()[idx] + tbl->alloc_count()[idx]);
+    for (auto const& view_type : view_types) {
+      AggregateDimension(idx, view_type, idx, "cummulative_" + view_type,
+                         id_to_dimensions);
+    }
 
     auto parent = tbl->parent_id()[idx];
     if (parent) {
       uint32_t parent_idx = *tbl->id().IndexOf(
           tables::ExperimentalFlamegraphNodesTable::Id(*parent));
-      tbl->mutable_cumulative_size()->Set(
-          parent_idx,
-          tbl->cumulative_size()[parent_idx] + tbl->cumulative_size()[idx]);
-      tbl->mutable_cumulative_count()->Set(
-          parent_idx,
-          tbl->cumulative_count()[parent_idx] + tbl->cumulative_count()[idx]);
 
-      tbl->mutable_cumulative_alloc_size()->Set(
-          parent_idx, tbl->cumulative_alloc_size()[parent_idx] +
-                          tbl->cumulative_alloc_size()[idx]);
-      tbl->mutable_cumulative_alloc_count()->Set(
-          parent_idx, tbl->cumulative_alloc_count()[parent_idx] +
-                          tbl->cumulative_alloc_count()[idx]);
+      for (auto const& view_type : view_types) {
+        std::string cummulative_view_type = "cummulative_" + view_type;
+        AggregateDimension(idx, cummulative_view_type, parent_idx,
+                           cummulative_view_type, id_to_dimensions);
+      }
     }
   }
 
@@ -276,9 +311,13 @@ BuildFlamegraphTableHeapSizeAndCount(
 
 static std::unique_ptr<tables::ExperimentalFlamegraphNodesTable>
 BuildFlamegraphTableCallstackSizeAndCount(
+    TraceStorage* storage,
     std::unique_ptr<tables::ExperimentalFlamegraphNodesTable> tbl,
     const std::vector<uint32_t>& callsite_to_merged_callsite,
-    const Table& filtered) {
+    const Table& filtered,
+    const std::vector<std::string>& view_types) {
+  std::map<uint32_t, std::map<std::string, int64_t>> id_to_dimensions;
+
   for (auto it = filtered.IterateRows(); it; it.Next()) {
     int64_t callsite_id =
         it.Get(static_cast<uint32_t>(
@@ -290,9 +329,21 @@ BuildFlamegraphTableCallstackSizeAndCount(
 
     uint32_t merged_idx =
         callsite_to_merged_callsite[static_cast<unsigned long>(callsite_id)];
-    tbl->mutable_size()->Set(merged_idx, tbl->size()[merged_idx] + 1);
-    tbl->mutable_count()->Set(merged_idx, tbl->count()[merged_idx] + 1);
+
+    std::string self_view;
+    for (auto const& view_type : view_types) {
+      if (id_to_dimensions.count(merged_idx)) {
+        id_to_dimensions[merged_idx][view_type] += 1;
+      } else {
+        std::map<std::string, int64_t> dimensions;
+        dimensions[view_type] = 1;
+        id_to_dimensions[merged_idx] = dimensions;
+      }
+    }
+
     tbl->mutable_ts()->Set(merged_idx, ts);
+    tbl->mutable_self_view()->Set(merged_idx,
+                                  storage->InternString(self_view.c_str()));
   }
 
   // BACKWARD PASS:
@@ -300,30 +351,46 @@ BuildFlamegraphTableCallstackSizeAndCount(
   for (int64_t i = tbl->row_count() - 1; i >= 0; --i) {
     auto idx = static_cast<uint32_t>(i);
 
-    tbl->mutable_cumulative_size()->Set(
-        idx, tbl->cumulative_size()[idx] + tbl->size()[idx]);
-    tbl->mutable_cumulative_count()->Set(
-        idx, tbl->cumulative_count()[idx] + tbl->count()[idx]);
+    for (auto const& view_type : view_types) {
+      AggregateDimension(idx, view_type, idx, "cummulative_" + view_type,
+                         id_to_dimensions);
+    }
 
     auto parent = tbl->parent_id()[idx];
     if (parent) {
       uint32_t parent_idx = *tbl->id().IndexOf(
           tables::ExperimentalFlamegraphNodesTable::Id(*parent));
-      tbl->mutable_cumulative_size()->Set(
-          parent_idx,
-          tbl->cumulative_size()[parent_idx] + tbl->cumulative_size()[idx]);
-      tbl->mutable_cumulative_count()->Set(
-          parent_idx,
-          tbl->cumulative_count()[parent_idx] + tbl->cumulative_count()[idx]);
+
+      for (auto const& view_type : view_types) {
+        std::string cummulative_view_type = "cummulative_" + view_type;
+        AggregateDimension(idx, cummulative_view_type, parent_idx,
+                           cummulative_view_type, id_to_dimensions);
+      }
     }
   }
+
+  std::string self_view, cummulative_view, view_type;
+
+  for (auto const& it_one : id_to_dimensions) {
+    for (auto const& it_two : it_one.second) {
+      std::string current_type = it_two.first;
+      int64_t current_value = it_two.second;
+
+      Append(self_view, std::to_string(current_value));
+      Append(view_type, current_type);
+      Append(cummulative_view,
+             std::to_string(it_one.second.at("cumulative" + current_type)));
+    }
+  }
+
   return tbl;
 }
 
 std::unique_ptr<tables::ExperimentalFlamegraphNodesTable>
 BuildNativeHeapProfileFlamegraph(TraceStorage* storage,
                                  UniquePid upid,
-                                 int64_t timestamp) {
+                                 int64_t timestamp,
+                                 const std::vector<std::string>& view_types) {
   const tables::HeapProfileAllocationTable& allocation_tbl =
       storage->heap_profile_allocation_table();
   // PASS OVER ALLOCATIONS:
@@ -339,7 +406,7 @@ BuildNativeHeapProfileFlamegraph(TraceStorage* storage,
                                         profile_type);
   return BuildFlamegraphTableHeapSizeAndCount(
       std::move(table_and_callsites.tbl),
-      table_and_callsites.callsite_to_merged_callsite, filtered);
+      table_and_callsites.callsite_to_merged_callsite, filtered, view_types);
 }
 
 std::unique_ptr<tables::ExperimentalFlamegraphNodesTable>
@@ -347,7 +414,8 @@ BuildNativeCallStackSamplingFlamegraph(
     TraceStorage* storage,
     base::Optional<UniquePid> upid,
     base::Optional<std::string> upid_group,
-    const std::vector<TimeConstraints>& time_constraints) {
+    const std::vector<TimeConstraints>& time_constraints,
+    const std::vector<std::string>& view_types) {
   // 1.Extract required upids from input.
   std::unordered_set<UniquePid> upids;
   if (upid) {
@@ -428,8 +496,8 @@ BuildNativeCallStackSamplingFlamegraph(
       BuildFlamegraphTableTreeStructure(storage, upid, upid_group,
                                         default_timestamp, profile_type);
   return BuildFlamegraphTableCallstackSizeAndCount(
-      std::move(table_and_callsites.tbl),
-      table_and_callsites.callsite_to_merged_callsite, filtered);
+      storage, std::move(table_and_callsites.tbl),
+      table_and_callsites.callsite_to_merged_callsite, filtered, view_types);
 }
 
 }  // namespace trace_processor

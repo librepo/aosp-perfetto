@@ -17,6 +17,8 @@
 #ifndef SRC_TRACE_PROCESSOR_DYNAMIC_EXPERIMENTAL_FLAMEGRAPH_GENERATOR_H_
 #define SRC_TRACE_PROCESSOR_DYNAMIC_EXPERIMENTAL_FLAMEGRAPH_GENERATOR_H_
 
+#include <unordered_set>
+
 #include "src/trace_processor/importers/proto/flamegraph_construction_algorithms.h"
 #include "src/trace_processor/sqlite/db_sqlite_table.h"
 
@@ -39,6 +41,7 @@ class ExperimentalFlamegraphGenerator
     base::Optional<UniquePid> upid;
     base::Optional<std::string> upid_group;
     std::string focus_str;
+    std::vector<std::string> view_types;
   };
 
   explicit ExperimentalFlamegraphGenerator(TraceProcessorContext* context);

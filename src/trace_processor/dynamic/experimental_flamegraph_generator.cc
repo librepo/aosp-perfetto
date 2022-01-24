@@ -16,7 +16,9 @@
 
 #include "src/trace_processor/dynamic/experimental_flamegraph_generator.h"
 
+#include <sstream>
 #include <unordered_set>
+#include <vector>
 
 #include "perfetto/ext/base/string_splitter.h"
 #include "perfetto/ext/base/string_utils.h"
@@ -83,12 +85,17 @@ ExperimentalFlamegraphGenerator::InputValues GetFlamegraphInputValues(
     return c.col_idx == static_cast<uint32_t>(T::ColumnIndex::focus_str) &&
            c.op == FilterOp::kEq;
   };
+  auto view_types_fn = [](const Constraint& c) {
+    return c.col_idx == static_cast<uint32_t>(T::ColumnIndex::view_type) &&
+           c.op == FilterOp::kEq;
+  };
 
   auto ts_it = std::find_if(cs.begin(), cs.end(), ts_fn);
   auto upid_it = std::find_if(cs.begin(), cs.end(), upid_fn);
   auto upid_group_it = std::find_if(cs.begin(), cs.end(), upid_group_fn);
   auto profile_type_it = std::find_if(cs.begin(), cs.end(), profile_type_fn);
   auto focus_str_it = std::find_if(cs.begin(), cs.end(), focus_str_fn);
+  auto view_types_it = std::find_if(cs.begin(), cs.end(), view_types_fn);
 
   // We should always have valid iterators here because BestIndex should only
   // allow the constraint set to be chosen when we have an equality constraint
@@ -128,9 +135,17 @@ ExperimentalFlamegraphGenerator::InputValues GetFlamegraphInputValues(
 
   std::string focus_str =
       focus_str_it != cs.end() ? focus_str_it->value.AsString() : "";
+
+  std::vector<std::string> view_types;
+  std::string view_types_str =
+      view_types_it != cs.end() ? view_types_it->value.AsString() : "";
+  for (base::StringSplitter sp(view_types_str, ','); sp.Next();) {
+    view_types.emplace_back(sp.cur_token());
+  }
+
   return ExperimentalFlamegraphGenerator::InputValues{
-      profile_type, ts,         std::move(time_constraints),
-      upid,         upid_group, focus_str};
+      profile_type, ts,        std::move(time_constraints), upid, upid_group,
+      focus_str,    view_types};
 }
 
 class Matcher {
@@ -195,12 +210,33 @@ std::vector<FocusedState> ComputeFocusedState(
   return focused;
 }
 
-struct CumulativeCounts {
-  int64_t size;
-  int64_t count;
-  int64_t alloc_size;
-  int64_t alloc_count;
+struct CumulativeViews {
+  std::vector<int64_t> self_views;
+  std::vector<int64_t> cumulative_views;
 };
+
+std::vector<std::int64_t> StringToInt64Vector(const std::string& s) {
+  std::stringstream test(s);
+  std::string view_type;
+  std::vector<std::int64_t> view_types;
+
+  while (std::getline(test, view_type, '_')) {
+    view_types.push_back(std::stoi(view_type));
+  }
+  return view_types;
+}
+
+base::StringView Int64VectorToStringView(const std::vector<std::int64_t>& vi) {
+  std::string s;
+  for (size_t i = 0; i < vi.size(); i++) {
+    if (i > 0) {
+      s += ',';
+    }
+    s += std::to_string(vi[i]);
+  }
+  return {s.c_str(), s.size()};
+}
+
 std::unique_ptr<tables::ExperimentalFlamegraphNodesTable> FocusTable(
     TraceStorage* storage,
     std::unique_ptr<ExperimentalFlamegraphNodesTable> in,
@@ -215,26 +251,30 @@ std::unique_ptr<tables::ExperimentalFlamegraphNodesTable> FocusTable(
           storage->mutable_string_pool(), nullptr));
 
   // Recompute cumulative counts
-  std::vector<CumulativeCounts> node_to_cumulatives(in->row_count());
+  std::vector<CumulativeViews> node_to_cumulatives(in->row_count());
   for (int64_t idx = in->row_count() - 1; idx >= 0; --idx) {
     auto i = static_cast<uint32_t>(idx);
     if (focused_state[i] == FocusedState::kNotFocused) {
       continue;
     }
     auto& cumulatives = node_to_cumulatives[i];
-    cumulatives.size += in->size()[i];
-    cumulatives.count += in->count()[i];
-    cumulatives.alloc_size += in->alloc_size()[i];
-    cumulatives.alloc_count += in->alloc_count()[i];
+    std::vector<int64_t> self_views =
+        StringToInt64Vector(storage->GetString(in->self_view()[i]).c_str());
+    std::vector<int64_t> cumulative_views =
+        StringToInt64Vector(storage->GetString(in->view_type()[i]).c_str());
+    for (size_t k = 0; k < self_views.size(); ++k) {
+      cumulatives.self_views[k] += self_views[k];
+      cumulatives.cumulative_views[k] += cumulative_views[k];
+    }
 
     auto parent_id = in->parent_id()[i];
     if (parent_id.has_value()) {
       auto& parent_cumulatives =
           node_to_cumulatives[*in->id().IndexOf(*parent_id)];
-      parent_cumulatives.size += cumulatives.size;
-      parent_cumulatives.count += cumulatives.count;
-      parent_cumulatives.alloc_size += cumulatives.alloc_size;
-      parent_cumulatives.alloc_count += cumulatives.alloc_count;
+      for (size_t k = 0; k < self_views.size(); ++k) {
+        parent_cumulatives.self_views[k] += self_views[k];
+        parent_cumulatives.cumulative_views[k] += cumulative_views[k];
+      }
     }
   }
 
@@ -260,16 +300,11 @@ std::unique_ptr<tables::ExperimentalFlamegraphNodesTable> FocusTable(
     alloc_row.depth = in->depth()[i];
     alloc_row.name = in->name()[i];
     alloc_row.map_name = in->map_name()[i];
-    alloc_row.count = in->count()[i];
-    alloc_row.size = in->size()[i];
-    alloc_row.alloc_count = in->alloc_count()[i];
-    alloc_row.alloc_size = in->alloc_size()[i];
 
-    const auto& cumulative = node_to_cumulatives[i];
-    alloc_row.cumulative_count = cumulative.count;
-    alloc_row.cumulative_size = cumulative.size;
-    alloc_row.cumulative_alloc_count = cumulative.alloc_count;
-    alloc_row.cumulative_alloc_size = cumulative.alloc_size;
+    alloc_row.self_view = storage->InternString(
+        Int64VectorToStringView(node_to_cumulatives[i].self_views));
+    alloc_row.cumulative_view = storage->InternString(
+        Int64VectorToStringView(node_to_cumulatives[i].self_views));
     node_to_id[i] = tbl->Insert(alloc_row).id;
   }
   return tbl;
@@ -333,12 +368,12 @@ std::unique_ptr<Table> ExperimentalFlamegraphGenerator::ComputeTable(
     auto* tracker = HeapGraphTracker::GetOrCreate(context_);
     table = tracker->BuildFlamegraph(values.ts, *values.upid);
   } else if (values.profile_type == ProfileType::kNative) {
-    table = BuildNativeHeapProfileFlamegraph(context_->storage.get(),
-                                             *values.upid, values.ts);
+    table = BuildNativeHeapProfileFlamegraph(
+        context_->storage.get(), *values.upid, values.ts, values.view_types);
   } else if (values.profile_type == ProfileType::kPerf) {
     table = BuildNativeCallStackSamplingFlamegraph(
         context_->storage.get(), values.upid, values.upid_group,
-        values.time_constraints);
+        values.time_constraints, values.view_types);
   }
   if (!values.focus_str.empty()) {
     table =

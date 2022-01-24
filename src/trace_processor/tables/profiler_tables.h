@@ -280,18 +280,13 @@ PERFETTO_TP_TABLE(PERFETTO_TP_HEAP_PROFILE_ALLOCATION_DEF);
   C(uint32_t, depth)                                                      \
   C(StringPool::Id, name)                                                 \
   C(StringPool::Id, map_name)                                             \
-  C(int64_t, count)                                                       \
-  C(int64_t, cumulative_count)                                            \
-  C(int64_t, size)                                                        \
-  C(int64_t, cumulative_size)                                             \
-  C(int64_t, alloc_count)                                                 \
-  C(int64_t, cumulative_alloc_count)                                      \
-  C(int64_t, alloc_size)                                                  \
-  C(int64_t, cumulative_alloc_size)                                       \
   C(base::Optional<ExperimentalFlamegraphNodesTable::Id>, parent_id)      \
   C(base::Optional<StringPool::Id>, source_file)                          \
   C(base::Optional<uint32_t>, line_number)                                \
-  C(base::Optional<StringPool::Id>, upid_group)
+  C(base::Optional<StringPool::Id>, upid_group)                           \
+  C(StringPool::Id, self_view)                                            \
+  C(StringPool::Id, cumulative_view)                                      \
+  C(StringPool::Id, view_type)
 
 PERFETTO_TP_TABLE(PERFETTO_TP_EXPERIMENTAL_FLAMEGRAPH_NODES);
 
