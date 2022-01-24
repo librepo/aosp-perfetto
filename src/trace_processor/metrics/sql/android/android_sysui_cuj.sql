@@ -449,6 +449,9 @@ FROM android_sysui_cuj_frames f
 JOIN android_sysui_cuj_jank_causes jc USING (frame_number)
 GROUP BY track_type, track_name, ts, dur;
 
+-- Calculate Surfaceflinger CUJ metrics
+SELECT RUN_METRIC('android/android_cuj_surfaceflinger_tables.sql');
+
 DROP VIEW IF EXISTS android_sysui_cuj_output;
 CREATE VIEW android_sysui_cuj_output AS
 SELECT
