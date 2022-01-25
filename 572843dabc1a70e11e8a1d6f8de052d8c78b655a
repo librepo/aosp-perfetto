@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dafa7a2e_d1663790",
+        "filename": "docs/contributing/build-instructions.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1841918
+      },
+      "writtenOn": "2022-01-25T11:38:13Z",
+      "side": 1,
+      "message": "The previous version of this file went straight from gn args -\u003e ninja. As far as I am aware, `gn gen` is always required (it\u0027s mentioned later in the building for windows section)",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 24
+      },
+      "revId": "572843dabc1a70e11e8a1d6f8de052d8c78b655a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
