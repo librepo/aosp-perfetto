@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f5f463c_d6efb4c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-25T18:34:34Z",
+      "side": 1,
+      "message": "I\u0027d defer to Primiano on this.",
+      "revId": "8ad77e8abd3b41dd28ac5d8b05c61a20cdcab1b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
