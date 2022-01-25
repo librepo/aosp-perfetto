@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b65c6c7c_7be62a5e",
+        "filename": "src/traced/probes/common/cpu_freq_info.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-01-25T04:04:39Z",
+      "side": 1,
+      "message": "nit: can we use emplace_back() and don\u0027t need to construct |fci| here?",
+      "revId": "cddb748be6bb0cb331d1e835d1b0e577744d58a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a11ea14_511957a4",
+        "filename": "src/traced/probes/common/cpu_freq_info.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-01-25T04:04:39Z",
+      "side": 1,
+      "message": "nit: cpu_curr_freq_ for variable names.",
+      "range": {
+        "startLine": 56,
+        "startChar": 27,
+        "endLine": 56,
+        "endChar": 39
+      },
+      "revId": "cddb748be6bb0cb331d1e835d1b0e577744d58a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2e62bb4_93ccf16c",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-01-25T04:04:39Z",
+      "side": 1,
+      "message": "nit: const auto\u0026",
+      "range": {
+        "startLine": 252,
+        "startChar": 7,
+        "endLine": 252,
+        "endChar": 12
+      },
+      "revId": "cddb748be6bb0cb331d1e835d1b0e577744d58a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
