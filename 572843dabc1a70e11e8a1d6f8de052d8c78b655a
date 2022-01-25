@@ -22,6 +22,30 @@
       },
       "revId": "572843dabc1a70e11e8a1d6f8de052d8c78b655a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd7b87e9_658e87f6",
+        "filename": "docs/contributing/build-instructions.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-25T17:44:47Z",
+      "side": 1,
+      "message": "AFAIK gn args shoulda always also do `gn gen` before returning? OTOH, this doesn\u0027t hurt and make errors more obvious so fine to include TBH.",
+      "parentUuid": "dafa7a2e_d1663790",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 24
+      },
+      "revId": "572843dabc1a70e11e8a1d6f8de052d8c78b655a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
