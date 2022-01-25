@@ -9,7 +9,7 @@ Perfetto can be built both from the Android tree (AOSP) and standalone.
 Standalone builds are meant only for local testing and are not shipped.
 Due to the reduced dependencies, the standalone workflow is faster to iterate on
 and the suggested way to work on Perfetto, unless you are working on code that
-has non-NDK depedencies into Android internals. Profilers and internal HAL/AIDL
+has non-NDK dependencies into Android internals. Profilers and internal HAL/AIDL
 dependencies will not be built in the standalone build.
 
 If you are chromium contributor, AOSP is still the place you should send CLs to.
@@ -67,6 +67,14 @@ See the [Build Configurations](#build-configurations) and
 
 TIP: If you are a chromium developer and have depot_tools installed you can
 avoid the `tools/` prefix below and just use gn/ninja from depot_tools.
+
+Once the GN arguments are set, generate the ninja files with:
+
+```bash
+tools/gn gen out/android
+```
+
+Now you can build targets directly using ninja.
 
 #### Build native C/C++ targets
 
