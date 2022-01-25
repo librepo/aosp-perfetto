@@ -23,6 +23,13 @@ import {
 import {createEmptyState} from '../common/empty_state';
 import {Engine} from '../common/engine';
 import {MetricResult} from '../common/metric_data';
+import {
+  targetFactoryRegistry
+} from '../common/recordingV2/android_webusb_target_factory';
+import {RecordConsumer} from '../common/recordingV2/record_consumer';
+import {
+  TargetFactoryRegistry
+} from '../common/recordingV2/target_factory_registry';
 import {CurrentSearchResults, SearchSummary} from '../common/search_data';
 import {CallsiteInfo, State} from '../common/state';
 import {fromNs, toNs} from '../common/time';
@@ -196,6 +203,7 @@ class Globals {
   private _hasFtrace?: boolean = undefined;
   private _jobStatus?: Map<ConversionJobName, ConversionJobStatus> = undefined;
   private _router?: Router = undefined;
+  private _targetFactoryRegistry: targetFactoryRegistry = undefined;
 
   // TODO(hjd): Remove once we no longer need to update UUID on redraw.
   private _publishRedraw?: () => void = undefined;
@@ -242,7 +250,12 @@ class Globals {
     this._threadStateDetails = {};
     this._flamegraphDetails = {};
     this._cpuProfileDetails = {};
+    this._targetFactoryRegistry = new TargetFactoryRegistry();
     this.engines.clear();
+  }
+
+  get targetFactoryRegistry(): targetFactoryRegistry {
+    return assertExists(this._targetFactoryRegistry);
   }
 
   get router(): Router {

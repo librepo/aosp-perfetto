@@ -42,7 +42,6 @@ import {
   TableAttrs
 } from './pivot_table_common';
 import {
-  AdbRecordingTarget,
   Area,
   CallsiteInfo,
   EngineMode,
@@ -104,7 +103,6 @@ function clearTraceState(state: StateDraft) {
   const recordingTarget = state.recordingTarget;
   const fetchChromeCategories = state.fetchChromeCategories;
   const extensionInstalled = state.extensionInstalled;
-  const availableAdbDevices = state.availableAdbDevices;
   const chromeCategories = state.chromeCategories;
   const newEngineMode = state.newEngineMode;
 
@@ -114,7 +112,6 @@ function clearTraceState(state: StateDraft) {
   state.recordingTarget = recordingTarget;
   state.fetchChromeCategories = fetchChromeCategories;
   state.extensionInstalled = extensionInstalled;
-  state.availableAdbDevices = availableAdbDevices;
   state.chromeCategories = chromeCategories;
   state.newEngineMode = newEngineMode;
 }
@@ -749,11 +746,6 @@ export const StateActions = {
 
   setFetchChromeCategories(state: StateDraft, args: {fetch: boolean}): void {
     state.fetchChromeCategories = args.fetch;
-  },
-
-  setAvailableAdbDevices(
-      state: StateDraft, args: {devices: AdbRecordingTarget[]}): void {
-    state.availableAdbDevices = args.devices;
   },
 
   setOmnibox(state: StateDraft, args: OmniboxState): void {

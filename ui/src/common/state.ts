@@ -418,7 +418,6 @@ export interface State {
   recordingCancelled: boolean;
   extensionInstalled: boolean;
   recordingTarget: RecordingTarget;
-  availableAdbDevices: AdbRecordingTarget[];
   lastRecordingError?: string;
   recordingStatus?: string;
 
@@ -476,17 +475,6 @@ export function hasActiveProbes(config: RecordConfig) {
     return true;
   }
   return config.chromeHighOverheadCategoriesSelected.length > 0;
-}
-
-export function getDefaultRecordingTargets(): RecordingTarget[] {
-  return [
-    {os: 'Q', name: 'Android Q+'},
-    {os: 'P', name: 'Android P'},
-    {os: 'O', name: 'Android O-'},
-    {os: 'C', name: 'Chrome'},
-    {os: 'CrOS', name: 'Chrome OS (system trace)'},
-    {os: 'L', name: 'Linux desktop'}
-  ];
 }
 
 export function getBuiltinChromeCategoryList(): string[] {

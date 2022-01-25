@@ -98,7 +98,6 @@ export function createEmptyState(): State {
     recordingCancelled: false,
     extensionInstalled: false,
     recordingTarget: recordTargetStore.getValidTarget(),
-    availableAdbDevices: [],
 
     fetchChromeCategories: false,
     chromeCategories: undefined,

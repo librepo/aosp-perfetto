@@ -19,8 +19,8 @@ import * as m from 'mithril';
 import {Actions} from '../common/actions';
 import {featureFlags} from '../common/feature_flags';
 import {MeminfoCounters, VmstatCounters} from '../common/protos';
+import {Target} from '../common/recordingV2/target';
 import {
-  AdbRecordingTarget,
   getBuiltinChromeCategoryList,
   getDefaultRecordingTargets,
   hasActiveProbes,
@@ -35,7 +35,6 @@ import {
   RecordingTarget,
   RecordMode
 } from '../common/state';
-import {AdbOverWebUsb} from '../controller/adb';
 import {
   createEmptyRecordConfig,
   RecordConfig
@@ -808,20 +807,17 @@ function RecordHeader() {
 function RecordingPlatformSelection() {
   if (globals.state.recordingInProgress) return [];
 
-  const availableAndroidDevices = globals.state.availableAdbDevices;
   const recordingTarget = globals.state.recordingTarget;
 
   const targets = [];
-  for (const {os, name} of getDefaultRecordingTargets()) {
-    targets.push(m('option', {value: os}, name));
+  let selectedIndex = 0;
+  for (const [i, target] of globals.targetFactoryRegistry.listTargets()
+           .entries) {
+    targets.push(m('option', target.name));
+    if (target.name === recordingTarget.name) {
+      selectedIndex = i;
+    }
   }
-  for (const d of availableAndroidDevices) {
-    targets.push(m('option', {value: d.serial}, d.name));
-  }
-
-  const selectedIndex = isAdbTarget(recordingTarget) ?
-      targets.findIndex(node => node.attrs.value === recordingTarget.serial) :
-      targets.findIndex(node => node.attrs.value === recordingTarget.os);
 
   return m(
       '.target',
@@ -849,24 +845,23 @@ function RecordingPlatformSelection() {
             ...targets),
           ),
       m('.chip',
-        {onclick: addAndroidDevice},
+        {onclick: globals.targetFactoryRegistry.connectNewTarget},
         m('button', 'Add ADB Device'),
         m('i.material-icons', 'add')));
 }
 
 // |target| can be the TargetOs or the android serial.
-function onTargetChange(target: string) {
-  const recordingTarget: RecordingTarget =
-      globals.state.availableAdbDevices.find(d => d.serial === target) ||
-      getDefaultRecordingTargets().find(t => t.os === target) ||
-      getDefaultRecordingTargets()[0];
+function onTargetChange(targetName: string) {
+  const recordingTarget: Target =
+      globals.targetFactoryRegistry.listTargets().filter(
+          target => target.getName() === targetName);
 
-  if (isChromeTarget(recordingTarget)) {
-    globals.dispatch(Actions.setFetchChromeCategories({fetch: true}));
-  }
+  // if (isChromeTarget(recordingTarget)) {
+  //   globals.dispatch(Actions.setFetchChromeCategories({fetch: true}));
+  // }
 
-  globals.dispatch(Actions.setRecordingTarget({target: recordingTarget}));
-  recordTargetStore.save(target);
+  // globals.dispatch(Actions.setRecordingTarget({target: recordingTarget}));
+  // recordTargetStore.save(target);
   globals.rafScheduler.scheduleFullRedraw();
 }
 
@@ -1265,7 +1260,7 @@ function recordingLog() {
 // The connection must be done in the frontend. After it, the serial ID will
 // be inserted in the state, and the worker will be able to connect to the
 // correct device.
-async function addAndroidDevice() {
+/*async function addAndroidDevice() {
   let device: USBDevice;
   try {
     device = await new AdbOverWebUsb().findDevice();
@@ -1285,14 +1280,17 @@ async function addAndroidDevice() {
   // available when listing all the available device from WebUSB. Therefore,
   // we update the list of available devices.
   await updateAvailableAdbDevices(device.serialNumber);
-}
+}*/
 
-export async function updateAvailableAdbDevices(
+
+/*export async function updateAvailableAdbDevices(
     preferredDeviceSerial?: string) {
   const devices = await new AdbOverWebUsb().getPairedDevices();
 
   let recordingTarget: AdbRecordingTarget|undefined = undefined;
 
+  const androidTargetFactory =
+      assertExists(globals.targetFactoryRegistry).getAndroidTargetFactory();
   const availableAdbDevices: AdbRecordingTarget[] = [];
   devices.forEach(d => {
     if (d.productName && d.serialNumber) {
@@ -1300,11 +1298,16 @@ export async function updateAvailableAdbDevices(
       // assume it is 'Q'. This can create problems with devices with an old
       // version of perfetto. The os detection should be done after the adb
       // connection, from adb_record_controller
-      availableAdbDevices.push(
-          {name: d.productName, serial: d.serialNumber, os: 'Q'});
+      const adbRecordingTarget = {
+        name: d.productName,
+        serial: d.serialNumber,
+        os: 'Q'
+      } as AdbRecordingTarget;
+      availableAdbDevices.push(adbRecordingTarget);
       if (preferredDeviceSerial && preferredDeviceSerial === d.serialNumber) {
         recordingTarget = availableAdbDevices[availableAdbDevices.length - 1];
       }
+      androidTargetFactory.registerAndroidWebusbTarget(d.serialNumber, d);
     }
   });
 
@@ -1313,8 +1316,9 @@ export async function updateAvailableAdbDevices(
   selectAndroidDeviceIfAvailable(availableAdbDevices, recordingTarget);
   globals.rafScheduler.scheduleFullRedraw();
   return availableAdbDevices;
-}
+}*/
 
+/*
 function selectAndroidDeviceIfAvailable(
     availableAdbDevices: AdbRecordingTarget[],
     recordingTarget?: RecordingTarget) {
@@ -1347,6 +1351,7 @@ function selectAndroidDeviceIfAvailable(
         Actions.setRecordingTarget({target: getDefaultRecordingTargets()[0]}));
   }
 }
+*/
 
 function recordMenu(routePage: string) {
   const target = globals.state.recordingTarget;

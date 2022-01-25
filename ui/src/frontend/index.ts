@@ -38,7 +38,7 @@ import {HomePage} from './home_page';
 import {initLiveReloadIfLocalhost} from './live_reload';
 import {MetricsPage} from './metrics_page';
 import {postMessageHandler} from './post_message_handler';
-import {RecordPage, updateAvailableAdbDevices} from './record_page';
+import {RecordPage} from './record_page';
 import {Router} from './router';
 import {CheckHttpRpcConnection} from './rpc_http_dialog';
 import {TraceInfoPage} from './trace_info_page';
@@ -309,15 +309,6 @@ function onCssLoaded() {
   CheckHttpRpcConnection();
   initLiveReloadIfLocalhost();
 
-  updateAvailableAdbDevices();
-  try {
-    navigator.usb.addEventListener(
-        'connect', () => updateAvailableAdbDevices());
-    navigator.usb.addEventListener(
-        'disconnect', () => updateAvailableAdbDevices());
-  } catch (e) {
-    console.error('WebUSB API not supported');
-  }
   installFileDropHandler();
 
   // Handles the initial ?trace_id=a0b1c2 or ?s=permalink or ?url=... cases.
