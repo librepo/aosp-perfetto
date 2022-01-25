@@ -16,6 +16,29 @@
       "message": "I\u0027d defer to Primiano on this.",
       "revId": "8ad77e8abd3b41dd28ac5d8b05c61a20cdcab1b8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8bb707a_7a654542",
+        "filename": "ui/src/controller/search_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-25T19:01:08Z",
+      "side": 1,
+      "message": "instead of this magic (if it\u0027s a number search the slice id) can we do prefixes, like gmail search?\nSo if you type id:1234 (or slice_id:12345) we do query explicitly for sliceId\u003d1234 ?\nNot a huge fun of this magic. THe slice id is not surfaced anywhere, this will surprise pretty much everybody",
+      "range": {
+        "startLine": 260,
+        "startChar": 8,
+        "endLine": 260,
+        "endChar": 64
+      },
+      "revId": "8ad77e8abd3b41dd28ac5d8b05c61a20cdcab1b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
