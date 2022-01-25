@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efa62d80_e2efb531",
+        "filename": "src/traced/probes/common/cpu_freq_info.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-01-25T19:48:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b65c6c7c_7be62a5e",
+      "revId": "cddb748be6bb0cb331d1e835d1b0e577744d58a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a11ea14_511957a4",
@@ -41,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60cbe0d7_fa7b700c",
+        "filename": "src/traced/probes/common/cpu_freq_info.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-01-25T19:48:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9a11ea14_511957a4",
+      "range": {
+        "startLine": 56,
+        "startChar": 27,
+        "endLine": 56,
+        "endChar": 39
+      },
+      "revId": "cddb748be6bb0cb331d1e835d1b0e577744d58a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2e62bb4_93ccf16c",
@@ -54,6 +96,30 @@
       "writtenOn": "2022-01-25T04:04:39Z",
       "side": 1,
       "message": "nit: const auto\u0026",
+      "range": {
+        "startLine": 252,
+        "startChar": 7,
+        "endLine": 252,
+        "endChar": 12
+      },
+      "revId": "cddb748be6bb0cb331d1e835d1b0e577744d58a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56a2bdf8_1ed72c0f",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-01-25T19:48:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c2e62bb4_93ccf16c",
       "range": {
         "startLine": 252,
         "startChar": 7,
