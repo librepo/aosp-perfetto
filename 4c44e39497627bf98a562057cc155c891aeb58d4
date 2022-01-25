@@ -3,6 +3,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2c791b9b_c025c859",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2022-01-25T15:50:53Z",
+      "side": 1,
+      "message": "I\u0027d recommend adding a few high-level UTs that check if the SF frame times are extracted correctly. The queries here are a bit tricky and will likely require a few iterations",
+      "range": {
+        "startLine": 9,
+        "startChar": 6,
+        "endLine": 9,
+        "endChar": 39
+      },
+      "revId": "4c44e39497627bf98a562057cc155c891aeb58d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d21690e7_81a45727",
+        "filename": "src/trace_processor/metrics/sql/android/android_cuj_surfaceflinger_tables.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2022-01-25T15:50:53Z",
+      "side": 1,
+      "message": "add to the BUILD file",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "4c44e39497627bf98a562057cc155c891aeb58d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a06ec124_df0be9d6",
+        "filename": "src/trace_processor/metrics/sql/android/android_cuj_surfaceflinger_tables.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2022-01-25T15:50:53Z",
+      "side": 1,
+      "message": "nit: should we also prefix the tables here with android_sysui_cuj (to align with the existing scripts)?",
+      "range": {
+        "startLine": 2,
+        "startChar": 21,
+        "endLine": 2,
+        "endChar": 31
+      },
+      "revId": "4c44e39497627bf98a562057cc155c891aeb58d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6217279b_8aef7437",
         "filename": "src/trace_processor/metrics/sql/android/android_cuj_surfaceflinger_tables.sql",
         "patchSetId": 1
@@ -49,6 +118,121 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ca715b13_3379e15b",
+        "filename": "src/trace_processor/metrics/sql/android/android_cuj_surfaceflinger_tables.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2022-01-25T15:50:53Z",
+      "side": 1,
+      "message": "I don\u0027t think this script is well suited for SF - it fetches things like doFrame slices, render thread, etc. I guess you are interested only in GPU completion and the main thread slices? If so then maybe just query for them explicitly here? Alternatively, extract the part that\u0027s relevant for SF and app processes to a separate script?",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 43
+      },
+      "revId": "4c44e39497627bf98a562057cc155c891aeb58d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13af7aee_40335ab8",
+        "filename": "src/trace_processor/metrics/sql/android/android_cuj_surfaceflinger_tables.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2022-01-25T15:50:53Z",
+      "side": 1,
+      "message": "is this needed?",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 31,
+        "endChar": 80
+      },
+      "revId": "4c44e39497627bf98a562057cc155c891aeb58d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a180984_96b6572e",
+        "filename": "src/trace_processor/metrics/sql/android/android_cuj_surfaceflinger_tables.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2022-01-25T15:50:53Z",
+      "side": 1,
+      "message": "seems this is no longer present in traces - https://screenshot.googleplex.com/BTWksa2mjEB35Jn",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 49
+      },
+      "revId": "4c44e39497627bf98a562057cc155c891aeb58d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d52530c2_ff068fa9",
+        "filename": "src/trace_processor/metrics/sql/android/android_cuj_surfaceflinger_tables.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2022-01-25T15:50:53Z",
+      "side": 1,
+      "message": "Note that this table is created by android_surfaceflinger.sql so you\u0027re implicitly depending on it being executed before\n\nSame for tables from android_sysui_cuj",
+      "range": {
+        "startLine": 38,
+        "startChar": 5,
+        "endLine": 38,
+        "endChar": 25
+      },
+      "revId": "4c44e39497627bf98a562057cc155c891aeb58d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b308dbea_38a16681",
+        "filename": "src/trace_processor/metrics/sql/android/android_cuj_surfaceflinger_tables.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2022-01-25T15:50:53Z",
+      "side": 1,
+      "message": "could this be sf_actual_frame_timeline_slice?",
+      "range": {
+        "startLine": 48,
+        "startChar": 5,
+        "endLine": 48,
+        "endChar": 32
+      },
+      "revId": "4c44e39497627bf98a562057cc155c891aeb58d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "66cd2f4b_a74e2bae",
         "filename": "src/trace_processor/metrics/sql/android/android_sysui_cuj.sql",
         "patchSetId": 1
@@ -60,6 +244,30 @@
       "writtenOn": "2022-01-24T18:40:34Z",
       "side": 1,
       "message": "How will these tables be used in this metric? Is that happening in a followup?",
+      "range": {
+        "startLine": 451,
+        "startChar": 0,
+        "endLine": 453,
+        "endChar": 67
+      },
+      "revId": "4c44e39497627bf98a562057cc155c891aeb58d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64756da9_e9436d73",
+        "filename": "src/trace_processor/metrics/sql/android/android_sysui_cuj.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2022-01-25T15:50:53Z",
+      "side": 1,
+      "message": "Not sure I would invoke this script here since android_sysui_cuj is run at UI startup time.\n\nEventually we will have to make decision if we want the new root causes to be surfaced in the UI or not, but for now I think we can iterate faster if root causing happens in the pipelines only.",
+      "parentUuid": "66cd2f4b_a74e2bae",
       "range": {
         "startLine": 451,
         "startChar": 0,
