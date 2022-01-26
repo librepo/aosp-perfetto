@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e237216_baa43cbf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-26T18:18:02Z",
+      "side": 1,
+      "message": "LGTM % a couple of nits.",
+      "revId": "607e8f6246ac8dd7d7c1993ac0f91c1c09dfaf11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41857fc5_ec134ba9",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1770,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-26T18:18:02Z",
+      "side": 1,
+      "message": "You don\u0027t need to do this - you can just always call End and rely on slice_tracker doing the right thing if the event was not started.",
+      "range": {
+        "startLine": 1770,
+        "startChar": 6,
+        "endLine": 1770,
+        "endChar": 42
+      },
+      "revId": "607e8f6246ac8dd7d7c1993ac0f91c1c09dfaf11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac28257e_dda34111",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1773,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-26T18:18:02Z",
+      "side": 1,
+      "message": "Please do not forge timestamps in the past. This breaks a lot of assumptions in TP and cause subtle problems. Just use timestamp to end the slice and let me know if this breaks something.",
+      "range": {
+        "startLine": 1773,
+        "startChar": 0,
+        "endLine": 1773,
+        "endChar": 56
+      },
+      "revId": "607e8f6246ac8dd7d7c1993ac0f91c1c09dfaf11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
