@@ -64,6 +64,12 @@ class PERFETTO_EXPORT Iterator {
   // Returns the status of the iterator.
   util::Status Status();
 
+  //
+  uint32_t PrevStmtsWithoutOutputCount();
+
+  //
+  uint32_t PrevStmtsWithOutputCount();
+
  private:
   friend class QueryResultSerializer;
 

@@ -731,14 +731,10 @@ base::Status ComputeMetrics(TraceProcessor* tp,
       return base::ErrStatus("Unknown metric %s", name.c_str());
 
     const auto& sql_metric = *metric_it;
-    for (const auto& outer : base::SplitString(sql_metric.sql, ";\n")) {
-      for (const auto& query : base::SplitString(outer, ";\r\n")) {
-        PERFETTO_DLOG("Executing query: %s", query.c_str());
-        auto prep_it = tp->ExecuteQuery(query);
-        prep_it.Next();
-        RETURN_IF_ERROR(prep_it.Status());
-      }
-    }
+    PERFETTO_DLOG("Executing query: %s", sql_metric.sql.c_str());
+    auto prep_it = tp->ExecuteQuery(sql_metric.sql);
+    prep_it.Next();
+    RETURN_IF_ERROR(prep_it.Status());
 
     auto output_query =
         "SELECT * FROM " + sql_metric.output_table_name.value() + ";";
