@@ -31,6 +31,15 @@ namespace trace_processor {
 class IteratorImpl;
 
 // Iterator returning SQL rows satisfied by a query.
+//
+// Example usage:
+// auto sql = "select name, ifnull(cat, "[NULL]") from slice";
+// for (auto it = tp.ExecuteQuery(sql); it.Next();)
+//   for (uint32_t i = 0; i < it.ColumnCount(); ++i) {
+//     printf("%s ", it.Get(i).AsString());
+//   }
+//   printf("\n");
+// }
 class PERFETTO_EXPORT Iterator {
  public:
   explicit Iterator(std::unique_ptr<IteratorImpl>);
@@ -60,6 +69,14 @@ class PERFETTO_EXPORT Iterator {
   // Returns the number of columns in this iterator's query. Can be called
   // even before calling |Next()|.
   uint32_t ColumnCount();
+
+  // Returns the number of statements which produced no output rows in provided
+  // SQL prior to the statement being iterated by this Iterator.
+  uint32_t PrevStmtsWithoutOutputCount();
+
+  // Returns the number of statements which produced output rows in provided SQL
+  // prior to the statement being iterated by this Iterator.
+  uint32_t PrevStmtsWithOutputCount();
 
   // Returns the status of the iterator.
   util::Status Status();
