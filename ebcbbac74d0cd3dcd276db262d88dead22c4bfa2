@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2ac9f9d7_f62516a0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-26T19:49:17Z",
+      "side": 1,
+      "message": "Yeah they might be a bit hairy but the end result is worth it :D",
+      "parentUuid": "1fd00f06_f63946bf",
+      "range": {
+        "startLine": 9,
+        "startChar": 56,
+        "endLine": 9,
+        "endChar": 72
+      },
+      "revId": "ebcbbac74d0cd3dcd276db262d88dead22c4bfa2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "64a75d39_975c6937",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -81,6 +105,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52ba97ad_177f2867",
+        "filename": "src/trace_processor/containers/row_map.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-26T19:49:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "262c75ca_4d20481e",
+      "range": {
+        "startLine": 45,
+        "startChar": 3,
+        "endLine": 46,
+        "endChar": 12
+      },
+      "revId": "ebcbbac74d0cd3dcd276db262d88dead22c4bfa2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18c5a3dd_0680a820",
@@ -94,6 +142,30 @@
       "writtenOn": "2022-01-25T12:12:18Z",
       "side": 1,
       "message": "such a cliffhanger, we\u0027ll never know what an index is :)",
+      "range": {
+        "startLine": 48,
+        "startChar": 59,
+        "endLine": 48,
+        "endChar": 62
+      },
+      "revId": "ebcbbac74d0cd3dcd276db262d88dead22c4bfa2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4ade914_9cbfb69a",
+        "filename": "src/trace_processor/containers/row_map.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-26T19:49:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18c5a3dd_0680a820",
       "range": {
         "startLine": 48,
         "startChar": 59,
