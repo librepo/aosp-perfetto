@@ -16,6 +16,24 @@
       "message": "Hey so this is not really a review at all\nWhat I did here:\nPatchset 1: I just squashed all your CLs in one without touching them, to get a visual diff of everything e2e\n\nPatchset 2: I drafted how I\u0027d split things. (Obviously I didn\u0027t test it, I don\u0027t know if it works, there might be some things here and there to fix).\n\nOverall my impression is:\n- I really like and am more and more convicned of your approach of splitting ReadBuffersIntoFile/Consumer, because the differencies bubble up instead of being hidden inside.\n\n- I think we can really minimize the divergency points, so both functions have veery little copy-pasted code to maintain in 2 places.",
       "revId": "7dc5fa5b29277a55a4572d6dcabe426577492f95",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53f89cef_e8de60e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-26T00:34:23Z",
+      "side": 1,
+      "message": "In case it\u0027s not clear, this CL is meant to be thrown away, it\u0027s really just a way to share my draft/notes. If we were in the office I\u0027d have just shared my screen ;)",
+      "parentUuid": "0e9bf4bd_ea178d59",
+      "revId": "7dc5fa5b29277a55a4572d6dcabe426577492f95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
