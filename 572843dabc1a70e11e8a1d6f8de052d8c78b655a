@@ -46,6 +46,30 @@
       },
       "revId": "572843dabc1a70e11e8a1d6f8de052d8c78b655a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d2a7254_8b81ba12",
+        "filename": "docs/contributing/build-instructions.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-26T00:51:59Z",
+      "side": 1,
+      "message": "yep gn args defo runs gen",
+      "parentUuid": "cd7b87e9_658e87f6",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 24
+      },
+      "revId": "572843dabc1a70e11e8a1d6f8de052d8c78b655a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
