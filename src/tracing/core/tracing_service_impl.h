@@ -81,6 +81,11 @@ class TracingServiceImpl : public TracingService {
       128 * 1024 - 512;  // This is ipc::kIPCBufferSize - 512, see assertion in
                          // tracing_integration_test.cc and b/195065199
 
+  // This is a rough threshold to determine how much to filter on each
+  // iteration. Since filtering allocates memory, this limits the amount of
+  // memory allocated.
+  static constexpr size_t kFilterChunkSize = 1024 * 1024ul;
+
   // The implementation behind the service endpoint exposed to each producer.
   class ProducerEndpointImpl : public TracingService::ProducerEndpoint {
    public:
@@ -681,10 +686,37 @@ class TracingServiceImpl : public TracingService {
   void ScrapeSharedMemoryBuffers(TracingSession*, ProducerEndpointImpl*);
   void PeriodicClearIncrementalStateTask(TracingSessionID, bool post_next_only);
   TraceBuffer* GetBufferByID(BufferID);
-  bool ReadBuffers(TracingSessionID, TracingSession*, ConsumerEndpointImpl*);
+
   // Returns true if `*tracing_session` is waiting for a trigger that hasn't
   // happened.
-  static bool IsWaitingForTrigger(TracingSession*);
+  static bool IsWaitingForTrigger(TracingSession* tracing_session);
+
+  // Reads the buffers for the given tracing session returns them (along with
+  // some metadata packets) into the output vector<TracePacket>.
+  //
+  // The function stops when the cumulative size of the return packets exceeds
+  // `threshold` (so it's not a strict upper bound) and returns true, or when
+  // there are no more packets (and returns false).
+  bool ReadBuffers(TracingSession*,
+                   size_t threshold,
+                   std::vector<TracePacket>*);
+
+  // If `*tracing_session` has a filter, applies it to the range
+  // [`packets_begin`, `packets_end`).
+  //
+  // Stops when the output is bigger than `threshold` (so it's not a strict
+  // upper bound).
+  //
+  // Returns an iterator to the first packet that hasn't been filtered (or
+  // `packets_end` if all packets have been filtered).
+  void MaybeFilterPackets(TracingSession*, std::vector<TracePacket>*);
+
+  // If `*tracing_session` is configured to write into a file, writes the passed
+  // packets into the file.
+  //
+  // Returns true if the file should be closed (because it's full or there has
+  // been an error), false otherwise.
+  bool WriteIntoFile(TracingSession*, std::vector<TracePacket>);
   void OnStartTriggersTimeout(TracingSessionID tsid);
   void MaybeLogUploadEvent(const TraceConfig&,
                            PerfettoStatsdAtom atom,
