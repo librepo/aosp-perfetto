@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b0619f1_4d46c4c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1902326
+      },
+      "writtenOn": "2022-01-26T19:28:07Z",
+      "side": 1,
+      "message": "I was finally able to get the local presubmit checks running, so formatting issues should be resolved now.",
+      "revId": "20d39c432dc0c69708c134532e61bdc34f419525",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
