@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9eaf21a9_507c72ab",
+        "filename": "src/traced/probes/common/cpu_freq_info.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-01-26T03:33:06Z",
+      "side": 1,
+      "message": "Sorry I didn\u0027t make it clear. We can add a constructor to CpuCurrFreq like\n\nCpuCurrFreq(uint32_t _cpu_id, uint32_t _value) : cpu_id(_cpu_id), value(_value) {}\n\nWe can just do\n\ncpu_curr_freq_.emplace_back(cpu_id, freq.value())\n\nwithout constructing |cfi| at line 125 and assign the member data at line 151, 152.",
+      "parentUuid": "efa62d80_e2efb531",
+      "revId": "cddb748be6bb0cb331d1e835d1b0e577744d58a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9a11ea14_511957a4",
         "filename": "src/traced/probes/common/cpu_freq_info.h",
         "patchSetId": 13
