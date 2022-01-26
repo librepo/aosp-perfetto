@@ -33,6 +33,24 @@
       "message": "Discussed offline, I gave a stab to this in aosp/1960839 to figure out what I really wanted 😊. To be clear, that CL is a throwaway CL, it\u0027s just a way to share my notes/drafts. See the various \"TODO discuss this n there\"\n\nI think TL;DR our discussion still holds:\n\n- I and am more and more convicned of your approach of splitting ReadBuffersIntoFile/Consumer, because the differencies bubble up instead of being hidden inside.\n\n- I still would like to minimize the divergency points between the two, to reduce the risk of somebody updating only one of them in future.\n\n- I think that is actualy possible. I tried to move code around and seems to fit well, keeps things simple but makes the two I/O and IPC code paths easier to reason about.",
       "revId": "01a16990b3eed6aae78e04a698d883056bfaf146",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35799858_f601fd48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-01-26T19:12:08Z",
+      "side": 1,
+      "message": "Great, thanks for taking another look.\n\nI tried reducing the divergence by keeping the filtering into ReadBuffers and by limiting the amount of data we read (instead of the amount of data we filter) in patch 3.",
+      "parentUuid": "a04f847e_4e0f69ce",
+      "revId": "01a16990b3eed6aae78e04a698d883056bfaf146",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
