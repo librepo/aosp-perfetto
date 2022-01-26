@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed267b5a_04c94580",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-26T12:08:11Z",
+      "side": 1,
+      "message": "Changes in the protos and traced_probes LGTM % 1 comment.\nWill leave the TP changes to Lalit or Ilkos.",
+      "revId": "5b2788a5087be82b7f6b5e08df3e870a7d90bc6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4b7f590_c1813001",
+        "filename": "src/trace_processor/types/tcp_state.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-26T12:08:11Z",
+      "side": 1,
+      "message": "plz add a comment referring to the kernel sources where these come from.\nA question: is this a stable ABI? Is this subjected to change across kernel versions? If yes at some point you\u0027ll have to add some code in TP that looks at the kernel versions and matches the enum.\n\nBut at very least make it clear where this comes from (I think /include/trace/events/tcp.h / https://github.com/torvalds/linux/commit/d7b850a7dedf163fbfdb7aa20226d8aff2836338)",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 4
+      },
+      "revId": "5b2788a5087be82b7f6b5e08df3e870a7d90bc6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
