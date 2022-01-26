@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "632fa213_491626fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1935745
+      },
+      "writtenOn": "2022-01-26T01:48:42Z",
+      "side": 1,
+      "message": "As requested in https://github.com/google/perfetto/issues/236.",
+      "revId": "90067240375687eadb2465ea6d4c940ebf6772eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
