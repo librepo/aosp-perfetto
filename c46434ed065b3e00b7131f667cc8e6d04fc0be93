@@ -35,6 +35,46 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f0b2d81_3dfb2929",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-26T19:00:09Z",
+      "side": 1,
+      "message": "Not opposed to something like this - we\u0027ve done this in the past for Android. Just please use the _unagg suffix to make clear it\u0027s not a \"real\" metric and a dump of unaggregated data. Also some comments throughout would be helpful :) ",
+      "revId": "c46434ed065b3e00b7131f667cc8e6d04fc0be93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa54e00f_a280ba6c",
+        "filename": "protos/perfetto/metrics/chrome/all_chrome_metrics.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-26T19:00:09Z",
+      "side": 1,
+      "message": "Can we suffix this with _unagg? that\u0027s the convention we\u0027ve used in Android metrics for cases which are more \"debugging output\" more than real metrics. Also can you add a comment here about what this message contains and roughly how bit it would be?",
+      "range": {
+        "startLine": 42,
+        "startChar": 30,
+        "endLine": 42,
+        "endChar": 50
+      },
+      "revId": "c46434ed065b3e00b7131f667cc8e6d04fc0be93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50f7b64c_cf8854a8",
