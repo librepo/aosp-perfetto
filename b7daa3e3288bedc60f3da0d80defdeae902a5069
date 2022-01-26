@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32e947c3_0afc2e25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-01-26T12:40:02Z",
+      "side": 1,
+      "message": "Also really happy to see that this didn\u0027t need a change in the diff tests, which means this bug likely didn\u0027t have a huge effect.",
+      "revId": "b7daa3e3288bedc60f3da0d80defdeae902a5069",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b72eca9_0abd0b6c",
+        "filename": "src/trace_processor/metrics/sql/chrome/gesture_flow_event.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-01-26T12:40:02Z",
+      "side": 1,
+      "message": "This should be {{prefix}}_trace_id\n\nso its either\n\nscroll_trace_id\nor\ntouch_trace_id\n\nHere and below.",
+      "range": {
+        "startLine": 70,
+        "startChar": 20,
+        "endLine": 70,
+        "endChar": 35
+      },
+      "revId": "b7daa3e3288bedc60f3da0d80defdeae902a5069",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
