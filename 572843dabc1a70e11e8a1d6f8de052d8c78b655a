@@ -70,6 +70,30 @@
       },
       "revId": "572843dabc1a70e11e8a1d6f8de052d8c78b655a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bbc42a7_6f3d3b69",
+        "filename": "docs/contributing/build-instructions.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1841918
+      },
+      "writtenOn": "2022-01-26T09:52:14Z",
+      "side": 1,
+      "message": "Oh really? Interesting, when I ran through the instructions it didn\u0027t work for me - running ninja failed until I ran `gn gen`. Maybe something else was wrong? I\u0027ll do a fresh checkout and try again and see what was going on.",
+      "parentUuid": "6d2a7254_8b81ba12",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 24
+      },
+      "revId": "572843dabc1a70e11e8a1d6f8de052d8c78b655a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
