@@ -56,8 +56,10 @@ def check(path):
       continue
 
     if 'like' in line.casefold():
+      sys.stderr.write('in file -->' + os.path.basename(path))
       sys.stderr.write(
-          'LIKE is banned in trace processor metrics. Prefer GLOB instead.')
+          '--> LIKE is banned in trace processor metrics. Prefer GLOB instead.'
+          + os.linesep)
       errors += 1
 
   return errors
