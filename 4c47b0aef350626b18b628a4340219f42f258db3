@@ -34,6 +34,24 @@
       "parentUuid": "16636e6b_d261dd91",
       "revId": "4c47b0aef350626b18b628a4340219f42f258db3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8055ec4_3d535488",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-26T22:40:31Z",
+      "side": 1,
+      "message": "Ha fun, to be honest the real issue is that the read_tracing_buffers_completed is already broken today in the case of IPC, I just found. If the ReadBuffer is split across multiple IPCs the current code  in master (I didn\u0027t look at your new code in the CL yet) will store the time after the first ReadBuffers task while in reality I think we really wanted the last one.\n\nSo my theory is that, regardless of your CLs, that code should have been within the \"if (!has_more) \" statement.\n\nLalit, let\u0027s recheck this offline tomorrow, this has implications on when TP will call NotifyReadBufferEvent. I am 90% sure we really want to see the read_tracing_buffers_completed after the last packet of the last task of ReadBuffer.\n\nIn practice I don\u0027t think that bug it matters today (before Daniele CLs) because:\n- It affects only read over IPC\n- That code path in Trace Processor (and the doc that lalit linked) is really relevant only for the case of write_into_file\n\n\nTL;DR I think the current code in master is fine... but more by lucky accident 😊",
+      "parentUuid": "6b128d96_013420e3",
+      "revId": "4c47b0aef350626b18b628a4340219f42f258db3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
