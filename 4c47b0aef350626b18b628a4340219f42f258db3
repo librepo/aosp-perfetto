@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16636e6b_d261dd91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-26T20:38:15Z",
+      "side": 1,
+      "message": "\u003e  N.B. by calling ReadBuffers() more often, the code calls SnapshotLifecyleEvent(kReadTracingBuffersCompletedFieldNumber) more often, which slightly changes the result.\n\nThis might be a problem: trace processor sorting is based on this lifecycle events. I think in theory, you should still be ok because we look for flushes but ideally can we move this lifecycle event after a full batch of writing to file (i.e. after the loop?)",
+      "revId": "4c47b0aef350626b18b628a4340219f42f258db3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
