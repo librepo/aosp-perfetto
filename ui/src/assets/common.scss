@@ -696,6 +696,10 @@ button.query-ctrl {
   user-select: none;
 }
 
+.pivot-table-redux {
+  user-select: text;
+}
+
 .pivot-table-editor-container {
   font: inherit;
   width: 670px;

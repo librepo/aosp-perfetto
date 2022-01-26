@@ -20,6 +20,7 @@ import {
   SubQueryAttrs,
   TableAttrs
 } from './pivot_table_common';
+import {ColumnType} from './query_result';
 
 /**
  * A plain js object, holding objects of type |Class| keyed by string id.
@@ -325,6 +326,13 @@ export interface PivotTableState {
   selectedTrackIds?: number[];
 }
 
+export interface PivotTableReduxState {
+  enabled: boolean;
+  queryId: number;
+  query: string|null;
+  queryResult: ColumnType[][]|null;
+}
+
 export interface LoadedConfigNone {
   type: 'NONE';
 }
@@ -384,6 +392,7 @@ export interface State {
   traceConversionInProgress: boolean;
   pivotTableConfig: PivotTableConfig;
   pivotTable: ObjectById<PivotTableState>;
+  pivotTableRedux: PivotTableReduxState;
 
   /**
    * This state is updated on the frontend at 60Hz and eventually syncronised to
