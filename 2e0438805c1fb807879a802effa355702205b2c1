@@ -46,6 +46,30 @@
       },
       "revId": "2e0438805c1fb807879a802effa355702205b2c1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94832b6e_353d7537",
+        "filename": "src/trace_processor/metrics/sql/android/trusty_workqueues.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1902326
+      },
+      "writtenOn": "2022-01-26T00:29:37Z",
+      "side": 1,
+      "message": "I ended up discussing this with @lalitm in gchat and we determined that the best way to capture the CPU for each slice without needing to join on the `raw` table is to capture the CPU from the workqueue ftrace event as an arg. I\u0027ve updated the SQL accordingly and so no longer need to access the `raw` table.",
+      "parentUuid": "9df739c4_023dcdef",
+      "range": {
+        "startLine": 10,
+        "startChar": 10,
+        "endLine": 14,
+        "endChar": 0
+      },
+      "revId": "2e0438805c1fb807879a802effa355702205b2c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
