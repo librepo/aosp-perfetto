@@ -94,6 +94,30 @@
       },
       "revId": "572843dabc1a70e11e8a1d6f8de052d8c78b655a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd075a14_4abfef20",
+        "filename": "docs/contributing/build-instructions.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1841918
+      },
+      "writtenOn": "2022-01-26T09:54:50Z",
+      "side": 1,
+      "message": "Ah, I see the issue. I remember now - when I did the checkout, I followed the example build instructions using out/android as the target, but then decided I didn\u0027t want an android build, just a local one so I manually copied the args file to out/linux, modified it, and then had to run `gn gen`. I didn\u0027t realize that `gn args` did anything other than generate the args file (that wasn\u0027t obvious to me), in hindsight it makes sense why nothing was generated.\n\nSo put this one down as human error! That\u0027ll teach me to do something nonstandard.",
+      "parentUuid": "2bbc42a7_6f3d3b69",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 24
+      },
+      "revId": "572843dabc1a70e11e8a1d6f8de052d8c78b655a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
