@@ -36,11 +36,18 @@ class TraceProcessorImpl;
 
 class IteratorImpl {
  public:
+  struct StmtWithMetadata {
+    ScopedStmt stmt;
+    uint32_t column_count = 0;
+    uint32_t prev_stmts_with_output = 0;
+    uint32_t prev_stmts_without_output = 0;
+    bool is_stmt_done = true;
+  };
+
   IteratorImpl(TraceProcessorImpl* impl,
                sqlite3* db,
-               ScopedStmt,
-               uint32_t column_count,
-               util::Status,
+               base::Status,
+               StmtWithMetadata,
                uint32_t sql_stats_row);
   ~IteratorImpl();
 
@@ -56,42 +63,46 @@ class IteratorImpl {
     if (!called_next_) {
       RecordFirstNextInSqlStats();
       called_next_ = true;
+
+      // TODO(lalitm): write a comment about why we're just returning here.
+      return !stmt_with_metadata_.is_stmt_done;
     }
 
     if (!status_.ok())
       return false;
 
-    int ret = sqlite3_step(*stmt_);
+    int ret = sqlite3_step(*stmt_with_metadata_.stmt);
     if (PERFETTO_UNLIKELY(ret != SQLITE_ROW && ret != SQLITE_DONE)) {
-      status_ = util::ErrStatus("%s", sqlite3_errmsg(db_));
+      status_ = base::ErrStatus("%s (errcode %d)", sqlite3_errmsg(db_), ret);
       return false;
     }
     return ret == SQLITE_ROW;
   }
 
   SqlValue Get(uint32_t col) {
+    sqlite3_stmt* stmt = *stmt_with_metadata_.stmt;
     auto column = static_cast<int>(col);
-    auto col_type = sqlite3_column_type(*stmt_, column);
+    auto col_type = sqlite3_column_type(stmt, column);
     SqlValue value;
     switch (col_type) {
       case SQLITE_INTEGER:
         value.type = SqlValue::kLong;
-        value.long_value = sqlite3_column_int64(*stmt_, column);
+        value.long_value = sqlite3_column_int64(stmt, column);
         break;
       case SQLITE_TEXT:
         value.type = SqlValue::kString;
         value.string_value =
-            reinterpret_cast<const char*>(sqlite3_column_text(*stmt_, column));
+            reinterpret_cast<const char*>(sqlite3_column_text(stmt, column));
         break;
       case SQLITE_FLOAT:
         value.type = SqlValue::kDouble;
-        value.double_value = sqlite3_column_double(*stmt_, column);
+        value.double_value = sqlite3_column_double(stmt, column);
         break;
       case SQLITE_BLOB:
         value.type = SqlValue::kBytes;
-        value.bytes_value = sqlite3_column_blob(*stmt_, column);
+        value.bytes_value = sqlite3_column_blob(stmt, column);
         value.bytes_count =
-            static_cast<size_t>(sqlite3_column_bytes(*stmt_, column));
+            static_cast<size_t>(sqlite3_column_bytes(stmt, column));
         break;
       case SQLITE_NULL:
         value.type = SqlValue::kNull;
@@ -101,12 +112,23 @@ class IteratorImpl {
   }
 
   std::string GetColumnName(uint32_t col) {
-    return sqlite3_column_name(stmt_.get(), static_cast<int>(col));
+    return sqlite3_column_name(stmt_with_metadata_.stmt.get(),
+                               static_cast<int>(col));
   }
 
-  uint32_t ColumnCount() { return column_count_; }
+  base::Status Status() { return status_; }
 
-  util::Status Status() { return status_; }
+  uint32_t ColumnCount() { return stmt_with_metadata_.column_count; }
+
+  //
+  uint32_t PrevStmtsWithoutOutputCount() {
+    return stmt_with_metadata_.prev_stmts_without_output;
+  }
+
+  //
+  uint32_t PrevStmtsWithOutputCount() {
+    return stmt_with_metadata_.prev_stmts_with_output;
+  }
 
  private:
   // Dummy function to pass to ScopedResource.
@@ -125,9 +147,8 @@ class IteratorImpl {
 
   ScopedTraceProcessor trace_processor_;
   sqlite3* db_ = nullptr;
-  ScopedStmt stmt_;
-  uint32_t column_count_ = 0;
-  util::Status status_;
+  base::Status status_;
+  StmtWithMetadata stmt_with_metadata_;
 
   uint32_t sql_stats_row_ = 0;
   bool called_next_ = false;

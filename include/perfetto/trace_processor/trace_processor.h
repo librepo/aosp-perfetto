@@ -45,21 +45,20 @@ class PERFETTO_EXPORT TraceProcessor : public TraceProcessorStorage {
 
   // Executes a SQLite query on the loaded portion of the trace. The returned
   // iterator can be used to load rows from the result.
-  virtual Iterator ExecuteQuery(const std::string& sql,
-                                int64_t time_queued = 0) = 0;
+  virtual Iterator ExecuteQuery(const std::string& sql) = 0;
 
   // Registers a metric at the given path which will run the specified SQL.
-  virtual util::Status RegisterMetric(const std::string& path,
+  virtual base::Status RegisterMetric(const std::string& path,
                                       const std::string& sql) = 0;
 
   // Reads the FileDescriptorSet proto message given by |data| and |size| and
   // adds any extensions to the metrics proto to allow them to be available as
   // proto builder functions when computing metrics.
-  virtual util::Status ExtendMetricsProto(const uint8_t* data, size_t size) = 0;
+  virtual base::Status ExtendMetricsProto(const uint8_t* data, size_t size) = 0;
 
   // Behaves exactly as ExtendMetricsProto, except any FileDescriptor with
   // filename matching a prefix in |skip_prefixes| is skipped.
-  virtual util::Status ExtendMetricsProto(
+  virtual base::Status ExtendMetricsProto(
       const uint8_t* data,
       size_t size,
       const std::vector<std::string>& skip_prefixes) = 0;
@@ -68,7 +67,7 @@ class PERFETTO_EXPORT TraceProcessor : public TraceProcessorStorage {
   // successful, the output argument |metrics_proto| will be filled with the
   // proto-encoded bytes for the message TraceMetrics in
   // perfetto/metrics/metrics.proto.
-  virtual util::Status ComputeMetric(
+  virtual base::Status ComputeMetric(
       const std::vector<std::string>& metric_names,
       std::vector<uint8_t>* metrics_proto) = 0;
 
@@ -80,7 +79,7 @@ class PERFETTO_EXPORT TraceProcessor : public TraceProcessorStorage {
   // Computes metrics as the ComputeMetric function above, but instead of
   // producing proto encoded bytes, the output argument |metrics_string| is
   // filled with the metric formatted in the requested |format|.
-  virtual util::Status ComputeMetricText(
+  virtual base::Status ComputeMetricText(
       const std::vector<std::string>& metric_names,
       MetricResultFormat format,
       std::string* metrics_string) = 0;
@@ -110,7 +109,7 @@ class PERFETTO_EXPORT TraceProcessor : public TraceProcessorStorage {
   // Disables "meta-tracing" of trace processor and writes the trace as a
   // sequence of |TracePackets| into |trace_proto| returning the status of this
   // read.
-  virtual util::Status DisableAndReadMetatrace(
+  virtual base::Status DisableAndReadMetatrace(
       std::vector<uint8_t>* trace_proto) = 0;
 
   // Gets all the currently loaded proto descriptors used in metric computation.
