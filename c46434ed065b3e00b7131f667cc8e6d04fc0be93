@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "134a0764_5478f1cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-01-26T17:53:52Z",
+      "side": 1,
+      "message": "+nuskos, altimin, lalitm FYI\n\nThis looks more like a helper SQL script than a metric per se, but I\u0027m happy to allow it since it sounds like a common debugging use case in chrome.\n\nUnless there\u0027s a different plan for such debugging helpers based on trace queries, Lalit?",
+      "revId": "c46434ed065b3e00b7131f667cc8e6d04fc0be93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dd28694_f3dffab6",
+        "filename": "protos/perfetto/metrics/chrome/mojo_messages.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-01-26T17:53:52Z",
+      "side": 1,
+      "message": "nit: add a comment that this is the timestamp of the event relative to the start of the trace, in seconds",
+      "range": {
+        "startLine": 25,
+        "startChar": 20,
+        "endLine": 25,
+        "endChar": 28
+      },
+      "revId": "c46434ed065b3e00b7131f667cc8e6d04fc0be93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea76b82b_b30add21",
+        "filename": "protos/perfetto/metrics/chrome/mojo_messages.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-01-26T17:53:52Z",
+      "side": 1,
+      "message": "nit: I\u0027d call this event_name to match wording elsewhere",
+      "range": {
+        "startLine": 29,
+        "startChar": 20,
+        "endLine": 29,
+        "endChar": 30
+      },
+      "revId": "c46434ed065b3e00b7131f667cc8e6d04fc0be93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad79140c_afbc3c5e",
+        "filename": "src/trace_processor/metrics/sql/chrome/mojo_messages.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-01-26T17:53:52Z",
+      "side": 1,
+      "message": "in seconds",
+      "revId": "c46434ed065b3e00b7131f667cc8e6d04fc0be93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb741453_651d4d1e",
+        "filename": "src/trace_processor/metrics/sql/chrome/mojo_messages.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-01-26T17:53:52Z",
+      "side": 1,
+      "message": "name :)",
+      "range": {
+        "startLine": 22,
+        "startChar": 20,
+        "endLine": 22,
+        "endChar": 24
+      },
+      "revId": "c46434ed065b3e00b7131f667cc8e6d04fc0be93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01038206_f440c6be",
+        "filename": "src/trace_processor/metrics/sql/chrome/mojo_messages.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-01-26T17:53:52Z",
+      "side": 1,
+      "message": "hmm, you should be able to use \"JOIN thread USING(utid)\" and similar for \"process\". I don\u0027t think you need to access internal_* tables for this.",
+      "range": {
+        "startLine": 33,
+        "startChar": 9,
+        "endLine": 33,
+        "endChar": 24
+      },
+      "revId": "c46434ed065b3e00b7131f667cc8e6d04fc0be93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
