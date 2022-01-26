@@ -2269,19 +2269,19 @@ void TracingServiceImpl::MaybeFilterPackets(TracingSession* tracing_session,
   // by the earlier call to SetFilterRoot() in EnableTracing().
   PERFETTO_DCHECK(trace_filter.root_msg_index() != 0);
   std::vector<protozero::MessageFilter::InputSlice> filter_input;
-  for (auto it = packets->begin(); it != packets->end(); ++it) {
-    const auto& packet_slices = it->slices();
+  for (TracePacket& packet : *packets) {
+    const auto& packet_slices = packet.slices();
     filter_input.clear();
     filter_input.resize(packet_slices.size());
     ++tracing_session->filter_input_packets;
-    tracing_session->filter_input_bytes += it->size();
+    tracing_session->filter_input_bytes += packet.size();
     for (size_t i = 0; i < packet_slices.size(); ++i)
       filter_input[i] = {packet_slices[i].start, packet_slices[i].size};
     auto filtered_packet = trace_filter.FilterMessageFragments(
         &filter_input[0], filter_input.size());
 
     // Replace the packet in-place with the filtered one (unless failed).
-    *it = TracePacket();
+    packet = TracePacket();
     if (filtered_packet.error) {
       ++tracing_session->filter_errors;
       PERFETTO_DLOG("Trace packet filtering failed @ packet %" PRIu64,
@@ -2291,7 +2291,7 @@ void TracingServiceImpl::MaybeFilterPackets(TracingSession* tracing_session,
     tracing_session->filter_output_bytes += filtered_packet.size;
     AppendOwnedSlicesToPacket(std::move(filtered_packet.data),
                               filtered_packet.size, kMaxTracePacketSliceSize,
-                              &*it);
+                              &packet);
   }
 }
 
