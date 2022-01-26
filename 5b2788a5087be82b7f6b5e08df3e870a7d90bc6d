@@ -39,6 +39,30 @@
       },
       "revId": "5b2788a5087be82b7f6b5e08df3e870a7d90bc6d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa700c0a_9d4d0970",
+        "filename": "src/trace_processor/types/tcp_state.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1872738
+      },
+      "writtenOn": "2022-01-26T15:33:08Z",
+      "side": 1,
+      "message": "Done. \nTCP states are defined in the protocol (RFC 793). Although the protocol does not define the value of the state itself but I think the protocol states could only be extended but not changed (blame layer show last two changes at 2015 \u0026 2005). I added a check in ftrace_parser.cc to avoid new state in kernel \u0026 then string mapping array out of bound.",
+      "parentUuid": "a4b7f590_c1813001",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 4
+      },
+      "revId": "5b2788a5087be82b7f6b5e08df3e870a7d90bc6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
