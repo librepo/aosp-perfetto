@@ -61,6 +61,14 @@ class PERFETTO_EXPORT Iterator {
   // even before calling |Next()|.
   uint32_t ColumnCount();
 
+  // Returns the number of statements which produced no output rows in provided
+  // SQL prior to the statement being iterated by this Iterator.
+  uint32_t PrevStmtsWithoutOutputCount();
+
+  // Returns the number of statements which produced output rows in provided SQL
+  // prior to the statement being iterated by this Iterator.
+  uint32_t PrevStmtsWithOutputCount();
+
   // Returns the status of the iterator.
   util::Status Status();
 
