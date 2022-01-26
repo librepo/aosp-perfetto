@@ -37,6 +37,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "50f7b64c_cf8854a8",
+        "filename": "protos/perfetto/metrics/chrome/mojo_messages.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-01-26T17:55:33Z",
+      "side": 1,
+      "message": "nit: update year",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "c46434ed065b3e00b7131f667cc8e6d04fc0be93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2dd28694_f3dffab6",
         "filename": "protos/perfetto/metrics/chrome/mojo_messages.proto",
         "patchSetId": 3
