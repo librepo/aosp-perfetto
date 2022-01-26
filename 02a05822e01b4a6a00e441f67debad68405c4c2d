@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7c44316_03cae47c",
+        "filename": "src/trace_processor/importers/systrace/systrace_parser.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-26T19:44:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17cd5e5b_af7b510c",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 36
+      },
+      "revId": "02a05822e01b4a6a00e441f67debad68405c4c2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c797ce7b_74a50488",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-01-26T19:13:14Z",
       "side": 1,
       "message": "2022",
+      "range": {
+        "startLine": 2,
+        "startChar": 16,
+        "endLine": 2,
+        "endChar": 20
+      },
+      "revId": "02a05822e01b4a6a00e441f67debad68405c4c2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d376fa0a_47a7ad0c",
+        "filename": "test/trace_processor/parsing/instant_async_atrace.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-26T19:44:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c797ce7b_74a50488",
       "range": {
         "startLine": 2,
         "startChar": 16,
