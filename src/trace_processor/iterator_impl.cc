@@ -26,15 +26,13 @@ namespace trace_processor {
 
 IteratorImpl::IteratorImpl(TraceProcessorImpl* trace_processor,
                            sqlite3* db,
-                           ScopedStmt stmt,
-                           uint32_t column_count,
-                           util::Status status,
+                           base::Status status,
+                           StmtWithMetadata stmt_with_metadata,
                            uint32_t sql_stats_row)
     : trace_processor_(trace_processor),
       db_(db),
-      stmt_(std::move(stmt)),
-      column_count_(column_count),
       status_(std::move(status)),
+      stmt_with_metadata_(std::move(stmt_with_metadata)),
       sql_stats_row_(sql_stats_row) {}
 
 IteratorImpl::~IteratorImpl() {
@@ -76,8 +74,16 @@ uint32_t Iterator::ColumnCount() {
   return iterator_->ColumnCount();
 }
 
-util::Status Iterator::Status() {
+base::Status Iterator::Status() {
   return iterator_->Status();
+}
+
+uint32_t Iterator::PrevStmtsWithoutOutputCount() {
+  return iterator_->PrevStmtsWithoutOutputCount();
+}
+
+uint32_t Iterator::PrevStmtsWithOutputCount() {
+  return iterator_->PrevStmtsWithOutputCount();
 }
 
 }  // namespace trace_processor

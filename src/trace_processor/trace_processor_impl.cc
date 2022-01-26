@@ -17,14 +17,19 @@
 #include "src/trace_processor/trace_processor_impl.h"
 
 #include <algorithm>
+#include <cctype>
 #include <cinttypes>
+#include <cstring>
 #include <memory>
 
+#include "perfetto/base/compiler.h"
 #include "perfetto/base/logging.h"
 #include "perfetto/base/status.h"
 #include "perfetto/base/time.h"
 #include "perfetto/ext/base/string_splitter.h"
 #include "perfetto/ext/base/string_utils.h"
+#include "perfetto/trace_processor/status.h"
+#include "perfetto/trace_processor/trace_processor.h"
 #include "src/trace_processor/dynamic/ancestor_generator.h"
 #include "src/trace_processor/dynamic/connected_flow_generator.h"
 #include "src/trace_processor/dynamic/descendant_generator.h"
@@ -49,6 +54,7 @@
 #include "src/trace_processor/iterator_impl.h"
 #include "src/trace_processor/sqlite/create_function.h"
 #include "src/trace_processor/sqlite/register_function.h"
+#include "src/trace_processor/sqlite/scoped_db.h"
 #include "src/trace_processor/sqlite/span_join_operator_table.h"
 #include "src/trace_processor/sqlite/sql_stats_table.h"
 #include "src/trace_processor/sqlite/sqlite3_str_split.h"
@@ -738,6 +744,91 @@ void InsertIntoTraceMetricsTable(sqlite3* db, const std::string& metric_name) {
   }
 }
 
+base::Status PrepareStmt(sqlite3* db,
+                         const char* sql,
+                         ScopedStmt& stmt,
+                         const char*& tail) {
+  sqlite3_stmt* raw_stmt = nullptr;
+  int err = sqlite3_prepare_v2(db, sql, -1, &raw_stmt, &tail);
+  stmt.reset(raw_stmt);
+  if (err != SQLITE_OK)
+    return base::ErrStatus("%s (errcode: %d)", sqlite3_errmsg(db), err);
+  return base::OkStatus();
+}
+
+const char* SkipSpaces(const char* str) {
+  while (str && isspace(str[0]))
+    str++;
+  return str;
+}
+
+base::Status StepStmtUntilDone(sqlite3_stmt* stmt) {
+  int err;
+  for (err = sqlite3_step(stmt); err == SQLITE_ROW; err = sqlite3_step(stmt)) {
+  }
+  if (err != SQLITE_DONE) {
+    return base::ErrStatus("%s (errcode: %d)",
+                           sqlite3_errmsg(sqlite3_db_handle(stmt)), err);
+  }
+  return base::OkStatus();
+}
+
+base::Status ProcessSqlForSingleStmt(sqlite3* db,
+                                     const char* rem_sql,
+                                     IteratorImpl::StmtWithMetadata& out,
+                                     const char*& tail) {
+  ScopedStmt scoped_stmt;
+  RETURN_IF_ERROR(PrepareStmt(db, rem_sql, scoped_stmt, tail));
+
+  // The only situation where we'd have an ok status but also no prepared
+  // statement is if the statement of SQL we parsed was a pure comment. In
+  // this case, just continue to the next statement.
+  if (!scoped_stmt)
+    return base::OkStatus();
+
+  // Before stepping into |stmt|, we need to finish iterating through
+  // the previous statement so we don't have two clashing statements (e.g.
+  // SELECT * FROM v and DROP VIEW v) partially stepped into.
+  if (out.stmt) {
+    if (out.is_stmt_done) {
+      out.prev_stmts_without_output++;
+    } else {
+      sqlite3_stmt* stmt = out.stmt.get();
+      if (sqlite3_column_count(stmt) == 1 &&
+          strcmp(sqlite3_column_name(stmt, 0), "suppress_query_output") == 0) {
+        out.prev_stmts_without_output++;
+      } else {
+        out.prev_stmts_with_output++;
+      }
+      RETURN_IF_ERROR(StepStmtUntilDone(out.stmt.get()));
+    }
+    out.stmt.reset();
+  }
+
+  int err = sqlite3_step(scoped_stmt.get());
+  if (err != SQLITE_ROW && err != SQLITE_DONE)
+    return base::ErrStatus("%s (errcode: %d)", sqlite3_errmsg(db), err);
+
+  PERFETTO_DCHECK(!out.stmt);
+  out.stmt = std::move(scoped_stmt);
+  out.is_stmt_done = err == SQLITE_DONE;
+  return base::OkStatus();
+}
+
+base::Status ProcessSql(sqlite3* db,
+                        const std::string& sql,
+                        IteratorImpl::StmtWithMetadata& out) {
+  PERFETTO_TP_TRACE("QUERY_PREPARE");
+  for (const char* rem_sql = sql.c_str(); rem_sql && rem_sql[0];) {
+    const char* tail = nullptr;
+    RETURN_IF_ERROR(ProcessSqlForSingleStmt(db, rem_sql, out, tail));
+    rem_sql = SkipSpaces(tail);
+  }
+  out.column_count =
+      out.stmt ? static_cast<uint32_t>(sqlite3_column_count(*out.stmt)) : 0;
+  return base::OkStatus();
+}
+
 }  // namespace
 
 TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
@@ -908,7 +999,7 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
 
 TraceProcessorImpl::~TraceProcessorImpl() = default;
 
-util::Status TraceProcessorImpl::Parse(TraceBlobView blob) {
+base::Status TraceProcessorImpl::Parse(TraceBlobView blob) {
   bytes_parsed_ += blob.size();
   return TraceProcessorStorageImpl::Parse(std::move(blob));
 }
@@ -981,30 +1072,25 @@ size_t TraceProcessorImpl::RestoreInitialTables() {
 }
 
 Iterator TraceProcessorImpl::ExecuteQuery(const std::string& sql,
-                                          int64_t time_queued) {
-  sqlite3_stmt* raw_stmt;
-  int err;
-  {
-    PERFETTO_TP_TRACE("QUERY_PREPARE");
-    err = sqlite3_prepare_v2(*db_, sql.c_str(), static_cast<int>(sql.size()),
-                             &raw_stmt, nullptr);
-  }
-
-  util::Status status;
-  uint32_t col_count = 0;
-  if (err != SQLITE_OK) {
-    status = util::ErrStatus("%s", sqlite3_errmsg(*db_));
-  } else {
-    col_count = static_cast<uint32_t>(sqlite3_column_count(raw_stmt));
-  }
+                                          const QueryParams&) {
+  PERFETTO_TP_TRACE("QUERY_EXECUTE");
 
   base::TimeNanos t_start = base::GetWallTimeNs();
   uint32_t sql_stats_row =
-      context_.storage->mutable_sql_stats()->RecordQueryBegin(sql, time_queued,
+      context_.storage->mutable_sql_stats()->RecordQueryBegin(sql,
                                                               t_start.count());
 
+  IteratorImpl::StmtWithMetadata stmt_with_metadata;
+  base::Status status = ProcessSql(*db_, sql, stmt_with_metadata);
+
+  // If we have an error, |stmt| should always be null.
+  PERFETTO_DCHECK(status.ok() || !stmt_with_metadata.stmt);
+
+  // If the stmt is not done, |stmt| should always be non-null.
+  PERFETTO_DCHECK(stmt_with_metadata.is_stmt_done || stmt_with_metadata.stmt);
+
   std::unique_ptr<IteratorImpl> impl(new IteratorImpl(
-      this, *db_, ScopedStmt(raw_stmt), col_count, status, sql_stats_row));
+      this, *db_, status, std::move(stmt_with_metadata), sql_stats_row));
   return Iterator(std::move(impl));
 }
 
@@ -1024,7 +1110,7 @@ bool TraceProcessorImpl::IsRootMetricField(const std::string& metric_name) {
   return field_idx != nullptr;
 }
 
-util::Status TraceProcessorImpl::RegisterMetric(const std::string& path,
+base::Status TraceProcessorImpl::RegisterMetric(const std::string& path,
                                                 const std::string& sql) {
   std::string stripped_sql;
   for (base::StringSplitter sp(sql, '\n'); sp.Next();) {
@@ -1041,7 +1127,7 @@ util::Status TraceProcessorImpl::RegisterMetric(const std::string& path,
       [&path](const metrics::SqlMetricFile& m) { return m.path == path; });
   if (it != sql_metrics_.end()) {
     it->sql = stripped_sql;
-    return util::OkStatus();
+    return base::OkStatus();
   }
 
   auto sep_idx = path.rfind('/');
@@ -1050,7 +1136,7 @@ util::Status TraceProcessorImpl::RegisterMetric(const std::string& path,
 
   auto sql_idx = basename.rfind(".sql");
   if (sql_idx == std::string::npos) {
-    return util::ErrStatus("Unable to find .sql extension for metric");
+    return base::ErrStatus("Unable to find .sql extension for metric");
   }
   auto no_ext_name = basename.substr(0, sql_idx);
 
@@ -1082,19 +1168,19 @@ util::Status TraceProcessorImpl::RegisterMetric(const std::string& path,
   }
 
   sql_metrics_.emplace_back(metric);
-  return util::OkStatus();
+  return base::OkStatus();
 }
 
-util::Status TraceProcessorImpl::ExtendMetricsProto(const uint8_t* data,
+base::Status TraceProcessorImpl::ExtendMetricsProto(const uint8_t* data,
                                                     size_t size) {
   return ExtendMetricsProto(data, size, /*skip_prefixes*/ {});
 }
 
-util::Status TraceProcessorImpl::ExtendMetricsProto(
+base::Status TraceProcessorImpl::ExtendMetricsProto(
     const uint8_t* data,
     size_t size,
     const std::vector<std::string>& skip_prefixes) {
-  util::Status status =
+  base::Status status =
       pool_.AddFromFileDescriptorSet(data, size, skip_prefixes);
   if (!status.ok())
     return status;
@@ -1109,27 +1195,27 @@ util::Status TraceProcessorImpl::ExtendMetricsProto(
         std::unique_ptr<metrics::BuildProto::Context>(
             new metrics::BuildProto::Context{this, &pool_, &desc}));
   }
-  return util::OkStatus();
+  return base::OkStatus();
 }
 
-util::Status TraceProcessorImpl::ComputeMetric(
+base::Status TraceProcessorImpl::ComputeMetric(
     const std::vector<std::string>& metric_names,
     std::vector<uint8_t>* metrics_proto) {
   auto opt_idx = pool_.FindDescriptorIdx(".perfetto.protos.TraceMetrics");
   if (!opt_idx.has_value())
-    return util::Status("Root metrics proto descriptor not found");
+    return base::Status("Root metrics proto descriptor not found");
 
   const auto& root_descriptor = pool_.descriptors()[opt_idx.value()];
   return metrics::ComputeMetrics(this, metric_names, sql_metrics_, pool_,
                                  root_descriptor, metrics_proto);
 }
 
-util::Status TraceProcessorImpl::ComputeMetricText(
+base::Status TraceProcessorImpl::ComputeMetricText(
     const std::vector<std::string>& metric_names,
     TraceProcessor::MetricResultFormat format,
     std::string* metrics_string) {
   std::vector<uint8_t> metrics_proto;
-  util::Status status = ComputeMetric(metric_names, &metrics_proto);
+  base::Status status = ComputeMetric(metric_names, &metrics_proto);
   if (!status.ok())
     return status;
   switch (format) {
@@ -1155,7 +1241,7 @@ void TraceProcessorImpl::EnableMetatrace() {
   metatrace::Enable();
 }
 
-util::Status TraceProcessorImpl::DisableAndReadMetatrace(
+base::Status TraceProcessorImpl::DisableAndReadMetatrace(
     std::vector<uint8_t>* trace_proto) {
   protozero::HeapBuffered<protos::pbzero::Trace> trace;
   metatrace::DisableAndReadBuffer([&trace](metatrace::Record* record) {
@@ -1180,7 +1266,7 @@ util::Status TraceProcessorImpl::DisableAndReadMetatrace(
     }
   });
   *trace_proto = trace.SerializeAsArray();
-  return util::OkStatus();
+  return base::OkStatus();
 }
 
 }  // namespace trace_processor
