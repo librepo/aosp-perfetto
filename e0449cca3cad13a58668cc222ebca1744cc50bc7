@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "72d05089_71644feb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-01-27T23:46:19Z",
+      "side": 1,
+      "message": "Do you mean `//perfetto/docs/data-sources/memory-counters.md`? `sys_stats` is described in this file but I don\u0027t think `cpufreq` belongs to this category. Also it does not have the description for `devfreq`",
+      "parentUuid": "f494c037_06c7a36f",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 18
+      },
+      "revId": "e0449cca3cad13a58668cc222ebca1744cc50bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a3d39ec1_aa95b21c",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-01-27T11:42:47Z",
       "side": 1,
       "message": "drop the \"curr_\". Just cpufreq_period_ms ;)",
+      "range": {
+        "startLine": 69,
+        "startChar": 18,
+        "endLine": 69,
+        "endChar": 41
+      },
+      "revId": "e0449cca3cad13a58668cc222ebca1744cc50bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ab1e9e1_81ff1df7",
+        "filename": "protos/perfetto/config/sys_stats/sys_stats_config.proto",
+        "patchSetId": 16
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-01-27T23:46:19Z",
+      "side": 1,
+      "message": "Done, also rename all `cpu_curr_freq` to `cpufreq` in `sys_stats`\nKeep the original name in `cpu_freq_info` to distinguish with other cpu freq property",
+      "parentUuid": "75ee6237_88f56c6f",
       "range": {
         "startLine": 69,
         "startChar": 18,
@@ -137,6 +185,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "63fcf9f2_51dd1de8",
+        "filename": "protos/perfetto/trace/sys_stats/sys_stats.proto",
+        "patchSetId": 16
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-01-27T23:46:19Z",
+      "side": 1,
+      "message": "Suppose user disable hyperthreading while Perfetto is running, cpu1, 3, 5, 7 are disabled so that Perfetto would mistakenly report the value which capture before disabling hyperthreading. To Avoid that we need to keep cleaning the value for all CPUs, then set them based on the value we see in `cpux/cpufreq` every tick. \n\n    for (auto\u0026 v : vec)\n        v \u003d 0\n    for (freq in cpux/cpufreq)\n        vector.resize(max(vec.size(), x)) // still require, but less chance to resize\n        vec[x] \u003d freq\n        \nOr we can clean the vector for every tick then keep resizing.\n    \n    vec.clear()\n    for (freq in cpux/cpufreq) {\n        vector.resize(max(vec.size(), x))\n        vec[x] \u003d freq\n    }\n\nI feel both of ways would cause extra overhead compare to the current implementation, please correct me if I am wrong..\n\nBTW if I understand right hyperthreading config can only be set in BIOS. Just want to discuss the case which CPU mapping is changed at runtime.",
+      "parentUuid": "9d280818_19185bf9",
+      "range": {
+        "startLine": 115,
+        "startChar": 11,
+        "endLine": 115,
+        "endChar": 27
+      },
+      "revId": "e0449cca3cad13a58668cc222ebca1744cc50bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "656ab9a4_01944215",
         "filename": "src/traced/probes/common/cpu_freq_info.cc",
         "patchSetId": 16
@@ -148,6 +220,30 @@
       "writtenOn": "2022-01-27T11:42:47Z",
       "side": 1,
       "message": "just return a vector\u003cuint32_t\u003e, no const, no ref.",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 45
+      },
+      "revId": "e0449cca3cad13a58668cc222ebca1744cc50bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdaf7d3e_6b38f08a",
+        "filename": "src/traced/probes/common/cpu_freq_info.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-01-27T23:46:19Z",
+      "side": 1,
+      "message": "Ching-lin and I have the concern that return a vector would cause more overhead on alloc, copy and dealloc in heap. That is why we return a const reference, the object is kept as a property in CpuFreqInfo class.",
+      "parentUuid": "656ab9a4_01944215",
       "range": {
         "startLine": 125,
         "startChar": 0,
@@ -231,6 +327,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "45b73b22_a0dea507",
+        "filename": "src/traced/probes/common/cpu_freq_info.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-01-27T23:46:19Z",
+      "side": 1,
+      "message": "Please see my comment in #115. Of course this should be a helper function shared with the one in constructor, at least",
+      "parentUuid": "c832c9d9_77bbd0e3",
+      "range": {
+        "startLine": 130,
+        "startChar": 3,
+        "endLine": 144,
+        "endChar": 59
+      },
+      "revId": "e0449cca3cad13a58668cc222ebca1744cc50bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d82956f1_873aa017",
         "filename": "src/traced/probes/common/cpu_freq_info.h",
         "patchSetId": 16
@@ -242,6 +362,30 @@
       "writtenOn": "2022-01-27T11:42:47Z",
       "side": 1,
       "message": "This is C++, not C.\n\nThis should be simply\n\nstruct CpuCurFreq {\n...\n};",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 28
+      },
+      "revId": "e0449cca3cad13a58668cc222ebca1744cc50bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b2ccf92_2f1b519c",
+        "filename": "src/traced/probes/common/cpu_freq_info.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-01-27T23:46:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d82956f1_873aa017",
       "range": {
         "startLine": 38,
         "startChar": 0,
@@ -275,6 +419,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c98a062_ce9bab06",
+        "filename": "src/traced/probes/common/cpu_freq_info.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-01-27T23:46:19Z",
+      "side": 1,
+      "message": "Added a comment for the unit (kHz)",
+      "parentUuid": "dec69571_53bdfeed",
+      "range": {
+        "startLine": 40,
+        "startChar": 13,
+        "endLine": 40,
+        "endChar": 18
+      },
+      "revId": "e0449cca3cad13a58668cc222ebca1744cc50bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60d424be_5b281264",
@@ -288,6 +456,30 @@
       "writtenOn": "2022-01-27T11:42:47Z",
       "side": 1,
       "message": "this is a trivial ctor, inline in the header, otherwise it\u0027s just more binary size for no reason.",
+      "range": {
+        "startLine": 41,
+        "startChar": 50,
+        "endLine": 41,
+        "endChar": 51
+      },
+      "revId": "e0449cca3cad13a58668cc222ebca1744cc50bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25a0040c_34cfd277",
+        "filename": "src/traced/probes/common/cpu_freq_info.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-01-27T23:46:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "60d424be_5b281264",
       "range": {
         "startLine": 41,
         "startChar": 50,
@@ -323,6 +515,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "070181d6_ab1fa5ca",
+        "filename": "src/traced/probes/common/cpu_freq_info.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-01-27T23:46:19Z",
+      "side": 1,
+      "message": "Done, but I have a question.. Generally should the comment be written in a complete sentence?",
+      "parentUuid": "17c76192_f46ee839",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 62
+      },
+      "revId": "e0449cca3cad13a58668cc222ebca1744cc50bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "af72416c_38d7aee6",
         "filename": "src/traced/probes/common/cpu_freq_info.h",
         "patchSetId": 16
@@ -334,6 +550,30 @@
       "writtenOn": "2022-01-27T11:42:47Z",
       "side": 1,
       "message": "sysfs_cpu_path_ or sysfs_cpu_dir_. cpu_dir_path says very little. \"dir\" and \"path\" are also redundant pick one.\n\nI know you copied the name that was in the .cc file. But i never realized that was so bad 😊",
+      "range": {
+        "startLine": 47,
+        "startChar": 14,
+        "endLine": 47,
+        "endChar": 27
+      },
+      "revId": "e0449cca3cad13a58668cc222ebca1744cc50bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b8d661e_70bd22d2",
+        "filename": "src/traced/probes/common/cpu_freq_info.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-01-27T23:46:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "af72416c_38d7aee6",
       "range": {
         "startLine": 47,
         "startChar": 14,
@@ -433,6 +673,30 @@
         "startChar": 27,
         "endLine": 55,
         "endChar": 41
+      },
+      "revId": "e0449cca3cad13a58668cc222ebca1744cc50bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27d7ce27_0031ff23",
+        "filename": "src/traced/probes/common/cpu_freq_info.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-01-27T23:46:19Z",
+      "side": 1,
+      "message": "See my comment above 😄",
+      "parentUuid": "3d27291d_3be45984",
+      "range": {
+        "startLine": 55,
+        "startChar": 14,
+        "endLine": 55,
+        "endChar": 25
       },
       "revId": "e0449cca3cad13a58668cc222ebca1744cc50bc7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
@@ -557,6 +821,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "defa38aa_c2e45dc5",
+        "filename": "src/traced/probes/common/cpu_freq_info_for_testing.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-01-27T23:46:19Z",
+      "side": 1,
+      "message": "Add a comment for the unit in sys_stats_data_source.h",
+      "parentUuid": "b6abb761_b4f5939c",
+      "range": {
+        "startLine": 55,
+        "startChar": 52,
+        "endLine": 55,
+        "endChar": 59
+      },
+      "revId": "e0449cca3cad13a58668cc222ebca1744cc50bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8fdcb64_aa7573ce",
@@ -580,6 +868,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85d34755_ea646bf7",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-01-27T23:46:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d8fdcb64_aa7573ce",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 14
+      },
+      "revId": "e0449cca3cad13a58668cc222ebca1744cc50bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45225478_2e5a226d",
@@ -593,6 +905,30 @@
       "writtenOn": "2022-01-27T11:42:47Z",
       "side": 1,
       "message": "struct unnecesary in c++\n\nAbove is done just to make it clear it comes from a C struct (and even there is redundant TBH).",
+      "range": {
+        "startLine": 249,
+        "startChar": 14,
+        "endLine": 249,
+        "endChar": 20
+      },
+      "revId": "e0449cca3cad13a58668cc222ebca1744cc50bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74cf3954_5f9641b4",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-01-27T23:46:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "45225478_2e5a226d",
       "range": {
         "startLine": 249,
         "startChar": 14,
