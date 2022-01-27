@@ -42,10 +42,11 @@ void ReadAndAppendFreqs(std::set<CpuAndFreq>* freqs,
 
 }  // namespace
 
-CpuFreqInfo::CpuFreqInfo(std::string cpu_dir_path) {
-  base::ScopedDir cpu_dir(opendir(cpu_dir_path.c_str()));
+CpuFreqInfo::CpuFreqInfo(std::string cpu_dir_path)
+    : cpu_dir_path_{cpu_dir_path} {
+  base::ScopedDir cpu_dir(opendir(cpu_dir_path_.c_str()));
   if (!cpu_dir) {
-    PERFETTO_PLOG("Failed to opendir(%s)", cpu_dir_path.c_str());
+    PERFETTO_PLOG("Failed to opendir(%s)", cpu_dir_path_.c_str());
     return;
   }
   // Accumulate cpu and freqs into a set to ensure stable order.
@@ -64,11 +65,11 @@ CpuFreqInfo::CpuFreqInfo(std::string cpu_dir_path) {
     uint32_t cpu_index = maybe_cpu_index.value();
     ReadAndAppendFreqs(
         &freqs, cpu_index,
-        ReadFile(cpu_dir_path + "/cpu" + std::to_string(cpu_index) +
+        ReadFile(cpu_dir_path_ + "/cpu" + std::to_string(cpu_index) +
                  "/cpufreq/scaling_available_frequencies"));
     ReadAndAppendFreqs(
         &freqs, cpu_index,
-        ReadFile(cpu_dir_path + "/cpu" + std::to_string(cpu_index) +
+        ReadFile(cpu_dir_path_ + "/cpu" + std::to_string(cpu_index) +
                  "/cpufreq/scaling_boost_frequencies"));
   }
 
@@ -116,6 +117,43 @@ std::string CpuFreqInfo::ReadFile(std::string path) {
   if (!base::ReadFile(path, &contents))
     return "";
   return contents;
+}
+
+CpuFreqInfo::CpuCurrFreq::CpuCurrFreq(uint32_t _cpu_id, uint32_t _value)
+    : cpu_id(_cpu_id), value(_value) {}
+
+const std::vector<CpuFreqInfo::CpuCurrFreq>& CpuFreqInfo::ReadCpuCurrFreq() {
+  base::ScopedDir cpu_dir(opendir(cpu_dir_path_.c_str()));
+  cpu_curr_freq_.clear();
+  while (struct dirent* dir_ent = readdir(*cpu_dir)) {
+    if (dir_ent->d_type != DT_DIR)
+      continue;
+    std::string dir_name(dir_ent->d_name);
+    if (!base::StartsWith(dir_name, "cpu"))
+      continue;
+    auto maybe_cpu_index =
+        base::StringToUInt32(base::StripPrefix(dir_name, "cpu"));
+    // There are some directories (cpufreq, cpuidle) which should be skipped.
+    if (!maybe_cpu_index.has_value())
+      continue;
+    uint32_t cpu_index = maybe_cpu_index.value();
+
+    // Set 0 for cpus which do not have valid frequency vable.
+    std::string buf(ReadFile(cpu_dir_path_ + "/cpu" +
+                             std::to_string(cpu_index) +
+                             "/cpufreq/scaling_cur_freq"));
+    if (buf.empty())
+      continue;
+
+    auto freq = base::StringToUInt32(base::StripSuffix(buf, "\n"));
+    if (!freq.has_value())
+      continue;
+
+    cpu_curr_freq_.emplace_back(
+        CpuFreqInfo::CpuCurrFreq(cpu_index, freq.value()));
+  }
+
+  return cpu_curr_freq_;
 }
 
 }  // namespace perfetto
