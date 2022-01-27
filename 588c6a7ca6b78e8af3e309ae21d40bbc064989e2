@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb5f6789_5dbedf9e",
+        "filename": "src/trace_processor/iterator_impl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-27T18:35:09Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "ba9f5e9b_cba4f64e",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 0
+      },
+      "revId": "588c6a7ca6b78e8af3e309ae21d40bbc064989e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8351323a_e5de60ce",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-01-27T17:06:06Z",
       "side": 1,
       "message": "plz take pointers for out or inout args. I personally am not a huge fan of the new updates on the style guide. at the call site it\u0027s really not obvious that functions like this alter the passed statement.\n\nAlso we used to do this elsewhere and the inconsistency is even worse. If you see below, you take a sqlite3_stmt* (even though ironically you could take a const\u0026 in one of the two places, but it\u0027s fine)",
+      "range": {
+        "startLine": 128,
+        "startChar": 31,
+        "endLine": 129,
+        "endChar": 49
+      },
+      "revId": "588c6a7ca6b78e8af3e309ae21d40bbc064989e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66629918_2921052b",
+        "filename": "src/trace_processor/sqlite/sqlite_utils.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-27T18:35:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8351323a_e5de60ce",
       "range": {
         "startLine": 128,
         "startChar": 31,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c84e1bc2_3850aa68",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-27T18:35:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "067ac862_2c7d5637",
+      "range": {
+        "startLine": 741,
+        "startChar": 12,
+        "endLine": 741,
+        "endChar": 26
+      },
+      "revId": "588c6a7ca6b78e8af3e309ae21d40bbc064989e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47cd63a7_23275c7d",
@@ -110,6 +182,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d1d511d_602e0d5b",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-27T18:35:09Z",
+      "side": 1,
+      "message": "Because this returns a base::Status. If we inlined this, we\u0027d have to deal with a really confusing loop body where we try and store base::Status instead of just returning errors.",
+      "parentUuid": "47cd63a7_23275c7d",
+      "range": {
+        "startLine": 769,
+        "startChar": 13,
+        "endLine": 769,
+        "endChar": 45
+      },
+      "revId": "588c6a7ca6b78e8af3e309ae21d40bbc064989e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85d45cfc_b859b513",
@@ -123,6 +219,24 @@
       "writtenOn": "2022-01-27T17:06:06Z",
       "side": 1,
       "message": "this deserves a big comment like:\n\n```\n// A sql string can contain several statements. Some of them might be comment only, e.g. \"SELECT 1; /* comment */; SELECT 2;\" Here we process one statement on each iteration. Sqlite\u0027s sqlite_prepare_v2 (wrapped by PrepareStmt) returns on each iteration a pointer to the unprocessed string.\nUnfortunately we cannot call preparestmt and tokenize all statements upfront. The prepare statement makes also semantic checks on the schema. In some cases statements might depend on the execution of previous ones (e.e. CREATE VIEW x; SELECT FROM x; DELETE VIEW x;). Also, unfortunately we need to PrepareStmt to find out if a statement is a comment or a real statement.\n The logic here is the following:\n - We invoke PrepareStmt on each statement.\n - If the statement is a comment we simply skip it.\n - If the statement is valid, we step once to make sure side effects take effect.\n - If we encounter a valid statement afterwards, we step internally through all rows of the previous one.\n  - If not we return an iterator to the last valid statement.\n  \n```",
+      "revId": "588c6a7ca6b78e8af3e309ae21d40bbc064989e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd769012_90a0c30a",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 775,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-27T18:35:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85d45cfc_b859b513",
       "revId": "588c6a7ca6b78e8af3e309ae21d40bbc064989e2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

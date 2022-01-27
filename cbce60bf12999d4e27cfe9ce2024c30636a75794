@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a2b964b6_48781e95",
+        "filename": "include/perfetto/trace_processor/iterator.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-27T18:35:09Z",
+      "side": 1,
+      "message": "Shell needs this to be able to do error handling when multiple queries return outputs.\n\nI think in general it\u0027s fine to allow people to depend on this - we\u0027re exposing this through the RPC interface for the Python API as well.",
+      "parentUuid": "4b612099_db5d9fe0",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 79,
+        "endChar": 38
+      },
+      "revId": "cbce60bf12999d4e27cfe9ce2024c30636a75794",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "da0b8a28_768abe08",
         "filename": "protos/perfetto/trace_processor/trace_processor.proto",
         "patchSetId": 11
@@ -37,6 +61,30 @@
       "writtenOn": "2022-01-27T17:06:06Z",
       "side": 1,
       "message": "small thing but IMHO this is a bit easier to think about if you report:\n\n1: total_statements  (which will be 1 in the most common case of single query)\n2: statements_with_output  (0 \u003c x \u003c\u003d total_statements)",
+      "range": {
+        "startLine": 233,
+        "startChar": 1,
+        "endLine": 239,
+        "endChar": 51
+      },
+      "revId": "cbce60bf12999d4e27cfe9ce2024c30636a75794",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa10f9df_829d404e",
+        "filename": "protos/perfetto/trace_processor/trace_processor.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-27T18:35:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da0b8a28_768abe08",
       "range": {
         "startLine": 233,
         "startChar": 1,
