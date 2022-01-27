@@ -42,12 +42,12 @@ TEST(DbSqliteTable, IdEqCheaperThanOtherEq) {
   auto schema = CreateSchema();
   constexpr uint32_t kRowCount = 1234;
 
-  QueryConstraints id_eq;
+  QueryConstraints id_eq(0);
   id_eq.AddConstraint(0u, SQLITE_INDEX_CONSTRAINT_EQ, 0u);
 
   auto id_cost = DbSqliteTable::EstimateCost(schema, kRowCount, id_eq);
 
-  QueryConstraints a_eq;
+  QueryConstraints a_eq(0);
   a_eq.AddConstraint(1u, SQLITE_INDEX_CONSTRAINT_EQ, 1u);
 
   auto a_cost = DbSqliteTable::EstimateCost(schema, kRowCount, a_eq);
@@ -60,12 +60,12 @@ TEST(DbSqliteTable, IdEqCheaperThatOtherConstraint) {
   auto schema = CreateSchema();
   constexpr uint32_t kRowCount = 1234;
 
-  QueryConstraints id_eq;
+  QueryConstraints id_eq(0);
   id_eq.AddConstraint(0u, SQLITE_INDEX_CONSTRAINT_EQ, 0u);
 
   auto id_cost = DbSqliteTable::EstimateCost(schema, kRowCount, id_eq);
 
-  QueryConstraints a_eq;
+  QueryConstraints a_eq(0);
   a_eq.AddConstraint(1u, SQLITE_INDEX_CONSTRAINT_LT, 1u);
 
   auto a_cost = DbSqliteTable::EstimateCost(schema, kRowCount, a_eq);
@@ -78,12 +78,12 @@ TEST(DbSqliteTable, SingleEqCheaperThanMultipleConstraint) {
   auto schema = CreateSchema();
   constexpr uint32_t kRowCount = 1234;
 
-  QueryConstraints single_eq;
+  QueryConstraints single_eq(0);
   single_eq.AddConstraint(1u, SQLITE_INDEX_CONSTRAINT_EQ, 0u);
 
   auto single_cost = DbSqliteTable::EstimateCost(schema, kRowCount, single_eq);
 
-  QueryConstraints multi_eq;
+  QueryConstraints multi_eq(0);
   multi_eq.AddConstraint(1u, SQLITE_INDEX_CONSTRAINT_EQ, 0u);
   multi_eq.AddConstraint(2u, SQLITE_INDEX_CONSTRAINT_EQ, 1u);
 
@@ -99,13 +99,13 @@ TEST(DbSqliteTable, MultiSortedEqCheaperThanMultiUnsortedEq) {
   auto schema = CreateSchema();
   constexpr uint32_t kRowCount = 1234;
 
-  QueryConstraints sorted_eq;
+  QueryConstraints sorted_eq(0);
   sorted_eq.AddConstraint(2u, SQLITE_INDEX_CONSTRAINT_EQ, 0u);
   sorted_eq.AddConstraint(3u, SQLITE_INDEX_CONSTRAINT_EQ, 0u);
 
   auto sorted_cost = DbSqliteTable::EstimateCost(schema, kRowCount, sorted_eq);
 
-  QueryConstraints unsorted_eq;
+  QueryConstraints unsorted_eq(0);
   unsorted_eq.AddConstraint(3u, SQLITE_INDEX_CONSTRAINT_EQ, 0u);
   unsorted_eq.AddConstraint(4u, SQLITE_INDEX_CONSTRAINT_EQ, 0u);
 
@@ -121,12 +121,12 @@ TEST(DbSqliteTable, MultiSortedEqCheaperThanMultiUnsortedEq) {
 TEST(DbSqliteTable, EmptyTableCosting) {
   auto schema = CreateSchema();
 
-  QueryConstraints id_eq;
+  QueryConstraints id_eq(0);
   id_eq.AddConstraint(0u, SQLITE_INDEX_CONSTRAINT_EQ, 0u);
 
   auto id_cost = DbSqliteTable::EstimateCost(schema, 0, id_eq);
 
-  QueryConstraints a_eq;
+  QueryConstraints a_eq(0);
   a_eq.AddConstraint(1u, SQLITE_INDEX_CONSTRAINT_LT, 1u);
 
   auto a_cost = DbSqliteTable::EstimateCost(schema, 0, a_eq);
@@ -139,14 +139,14 @@ TEST(DbSqliteTable, OrderByOnSortedCheaper) {
   auto schema = CreateSchema();
   constexpr uint32_t kRowCount = 1234;
 
-  QueryConstraints a_qc;
+  QueryConstraints a_qc(0);
   a_qc.AddOrderBy(1u, false);
 
   auto a_cost = DbSqliteTable::EstimateCost(schema, kRowCount, a_qc);
 
   // On an ordered column, the constraint for sorting would get pruned so
   // we would end up with an empty constraint set.
-  QueryConstraints sorted_qc;
+  QueryConstraints sorted_qc(0);
   auto sorted_cost = DbSqliteTable::EstimateCost(schema, kRowCount, sorted_qc);
 
   ASSERT_LT(sorted_cost.cost, a_cost.cost);
