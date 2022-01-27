@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20bf9f45_a13d8487",
+        "filename": "include/perfetto/trace_processor/iterator.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-27T22:42:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e70e5f73_57403d3b",
+      "range": {
+        "startLine": 74,
+        "startChar": 53,
+        "endLine": 75,
+        "endChar": 28
+      },
+      "revId": "a9887f199acf994274dcc8be3e1ca8617b68ddd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7fa7f602_94b38df2",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dbc634d_cee41161",
+        "filename": "include/perfetto/trace_processor/iterator.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-27T22:42:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7fa7f602_94b38df2",
+      "range": {
+        "startLine": 79,
+        "startChar": 19,
+        "endLine": 79,
+        "endChar": 20
+      },
+      "revId": "a9887f199acf994274dcc8be3e1ca8617b68ddd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "281e93cd_c1901499",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-01-27T20:44:39Z",
       "side": 1,
       "message": "imho this reads a bit better if you add a period and say. \n\n\"all but the last will be fully executed by this function before retuning. The last statement will be executed and will yield rows as the caller calls Next() over the returned Iterator\"",
+      "range": {
+        "startLine": 49,
+        "startChar": 50,
+        "endLine": 50,
+        "endChar": 43
+      },
+      "revId": "a9887f199acf994274dcc8be3e1ca8617b68ddd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dcbae3c_3c7567a3",
+        "filename": "include/perfetto/trace_processor/trace_processor.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-27T22:42:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "281e93cd_c1901499",
       "range": {
         "startLine": 49,
         "startChar": 50,
