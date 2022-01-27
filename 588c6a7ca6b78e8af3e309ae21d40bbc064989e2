@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8397da47_83b54960",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-27T17:06:06Z",
+      "side": 1,
+      "message": "ok some comments. I have to admit it looks better.\nThe main thing I am worried is that one day we\u0027ll spend 3 days debbugging some case like SELECT FUNC_WITH_SIDE_EFFECTS(column)...; SELECT something_that_depedns_on_side_effects_that_can_happen_only_after_stepping_all \n\ncan\u0027t think of a good example but TBH makes me a bit nervous. especially when this is all to optimize for the case \"what if the last statement is a comment\"",
+      "revId": "588c6a7ca6b78e8af3e309ae21d40bbc064989e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba9f5e9b_cba4f64e",
+        "filename": "src/trace_processor/iterator_impl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-27T17:06:06Z",
+      "side": 1,
+      "message": "in which case do we hit this?",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 0
+      },
+      "revId": "588c6a7ca6b78e8af3e309ae21d40bbc064989e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8351323a_e5de60ce",
+        "filename": "src/trace_processor/sqlite/sqlite_utils.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-27T17:06:06Z",
+      "side": 1,
+      "message": "plz take pointers for out or inout args. I personally am not a huge fan of the new updates on the style guide. at the call site it\u0027s really not obvious that functions like this alter the passed statement.\n\nAlso we used to do this elsewhere and the inconsistency is even worse. If you see below, you take a sqlite3_stmt* (even though ironically you could take a const\u0026 in one of the two places, but it\u0027s fine)",
+      "range": {
+        "startLine": 128,
+        "startChar": 31,
+        "endLine": 129,
+        "endChar": 49
+      },
+      "revId": "588c6a7ca6b78e8af3e309ae21d40bbc064989e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "067ac862_2c7d5637",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-27T17:06:06Z",
+      "side": 1,
+      "message": "out of curiosity in which case do we need this? I played a bit with sqlite_prepare_v2 and seems to deal fine with whitespaces by its own?",
+      "range": {
+        "startLine": 741,
+        "startChar": 12,
+        "endLine": 741,
+        "endChar": 26
+      },
+      "revId": "588c6a7ca6b78e8af3e309ae21d40bbc064989e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47cd63a7_23275c7d",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-27T17:06:06Z",
+      "side": 1,
+      "message": "out of curiosity why this is not just the body of ExecQuery?",
+      "range": {
+        "startLine": 769,
+        "startChar": 13,
+        "endLine": 769,
+        "endChar": 45
+      },
+      "revId": "588c6a7ca6b78e8af3e309ae21d40bbc064989e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85d45cfc_b859b513",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 775,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-27T17:06:06Z",
+      "side": 1,
+      "message": "this deserves a big comment like:\n\n```\n// A sql string can contain several statements. Some of them might be comment only, e.g. \"SELECT 1; /* comment */; SELECT 2;\" Here we process one statement on each iteration. Sqlite\u0027s sqlite_prepare_v2 (wrapped by PrepareStmt) returns on each iteration a pointer to the unprocessed string.\nUnfortunately we cannot call preparestmt and tokenize all statements upfront. The prepare statement makes also semantic checks on the schema. In some cases statements might depend on the execution of previous ones (e.e. CREATE VIEW x; SELECT FROM x; DELETE VIEW x;). Also, unfortunately we need to PrepareStmt to find out if a statement is a comment or a real statement.\n The logic here is the following:\n - We invoke PrepareStmt on each statement.\n - If the statement is a comment we simply skip it.\n - If the statement is valid, we step once to make sure side effects take effect.\n - If we encounter a valid statement afterwards, we step internally through all rows of the previous one.\n  - If not we return an iterator to the last valid statement.\n  \n```",
+      "revId": "588c6a7ca6b78e8af3e309ae21d40bbc064989e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b612099_db5d9fe0",
+        "filename": "include/perfetto/trace_processor/iterator.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-27T17:06:06Z",
+      "side": 1,
+      "message": "do we really need to expose these publicly? Can\u0027t we leave them in the impl? Do we want people to be able to depend on this?",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 79,
+        "endChar": 38
+      },
+      "revId": "cbce60bf12999d4e27cfe9ce2024c30636a75794",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da0b8a28_768abe08",
+        "filename": "protos/perfetto/trace_processor/trace_processor.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-27T17:06:06Z",
+      "side": 1,
+      "message": "small thing but IMHO this is a bit easier to think about if you report:\n\n1: total_statements  (which will be 1 in the most common case of single query)\n2: statements_with_output  (0 \u003c x \u003c\u003d total_statements)",
+      "range": {
+        "startLine": 233,
+        "startChar": 1,
+        "endLine": 239,
+        "endChar": 51
+      },
+      "revId": "cbce60bf12999d4e27cfe9ce2024c30636a75794",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
