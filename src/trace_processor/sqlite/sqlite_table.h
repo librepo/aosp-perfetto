@@ -363,7 +363,7 @@ class SqliteTable : public sqlite3_vtab {
   std::string name_;
   Schema schema_;
 
-  QueryConstraints qc_cache_;
+  QueryConstraints qc_cache_{0};
   int qc_hash_ = 0;
   int best_index_num_ = 0;
 };
