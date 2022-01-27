@@ -113,6 +113,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9d280818_19185bf9",
+        "filename": "protos/perfetto/trace/sys_stats/sys_stats.proto",
+        "patchSetId": 16
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-27T14:07:53Z",
+      "side": 1,
+      "message": "Well the cpu always know which cpu is which when opening tracefs/per_cpu/xxx.\n\nSo if you disable hyperthreading and you see only cpu0/cpufreq, cpu2/cpufreq, cpu4/cpufreq you\u0027ll report like [1234, 0, 1235, 0, 1236, 0] but don\u0027t lose the notion of which one is cpu0.\n\nTo be clear I am NOT suggesting you blidnly append to a vector as you encounter cpu* folders. I suggest that every time you encounter \"cpux\" you do the following:\n- vector.resize(max(vec.size(), x))\n- vector[x] \u003d value",
+      "parentUuid": "9cf00f64_55383cee",
+      "range": {
+        "startLine": 115,
+        "startChar": 11,
+        "endLine": 115,
+        "endChar": 27
+      },
+      "revId": "e0449cca3cad13a58668cc222ebca1744cc50bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "656ab9a4_01944215",
         "filename": "src/traced/probes/common/cpu_freq_info.cc",
         "patchSetId": 16
@@ -171,6 +195,30 @@
       "side": 1,
       "message": "This assumes that the number of CPUs is fixed during the tracing session, and is incorrect if some CPU becomes offline or online. Or do you think this is not an issue?",
       "parentUuid": "804a81f1_95f020d3",
+      "range": {
+        "startLine": 130,
+        "startChar": 3,
+        "endLine": 144,
+        "endChar": 59
+      },
+      "revId": "e0449cca3cad13a58668cc222ebca1744cc50bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c832c9d9_77bbd0e3",
+        "filename": "src/traced/probes/common/cpu_freq_info.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-27T14:07:53Z",
+      "side": 1,
+      "message": "I think this works even if they change. Just some entries will be 0s",
+      "parentUuid": "b4260caa_f8982dfa",
       "range": {
         "startLine": 130,
         "startChar": 3,
@@ -366,6 +414,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "455e05ea_2197a97e",
+        "filename": "src/traced/probes/common/cpu_freq_info.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-27T14:07:53Z",
+      "side": 1,
+      "message": "Ahhh i see. Hmm okay i buy that.",
+      "parentUuid": "ab44e6c7_036cad91",
+      "range": {
+        "startLine": 55,
+        "startChar": 27,
+        "endLine": 55,
+        "endChar": 41
+      },
+      "revId": "e0449cca3cad13a58668cc222ebca1744cc50bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b4e4736_055ae2cf",
@@ -403,6 +475,30 @@
       "side": 1,
       "message": "It looks like khz (and yes, we need to make the unit clear in proto and also variable naming). uint32_t won\u0027t overflow before see CPU running at terahz clock speed 😊",
       "parentUuid": "0b4e4736_055ae2cf",
+      "range": {
+        "startLine": 55,
+        "startChar": 52,
+        "endLine": 55,
+        "endChar": 59
+      },
+      "revId": "e0449cca3cad13a58668cc222ebca1744cc50bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e4e6909_1aaaeda5",
+        "filename": "src/traced/probes/common/cpu_freq_info_for_testing.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-27T14:07:53Z",
+      "side": 1,
+      "message": "uint32_t overflows at 4 G (4 Billions). 4B \u003d 4GHz (Khz -\u003e Mhz -\u003e Ghz). There are desktop cpus there that run at 4.5 GHz.",
+      "parentUuid": "e2353a6e_3d56ae4a",
       "range": {
         "startLine": 55,
         "startChar": 52,
