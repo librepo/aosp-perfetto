@@ -34,6 +34,24 @@
       "parentUuid": "0f236ced_5312a2a3",
       "revId": "9f5103d1b7abf6792ca052ed769d51d1e15d6991",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fba20849_c395aec5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-01-27T09:45:40Z",
+      "side": 1,
+      "message": "I think vim wraps 50/72 characters automatically for the summary/body if you load the vimrc correctly.",
+      "parentUuid": "87685628_c155328b",
+      "revId": "9f5103d1b7abf6792ca052ed769d51d1e15d6991",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
