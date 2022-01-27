@@ -16,6 +16,24 @@
       "message": "Please wrap the comment body at 72 characters unless its some long URL that can\u0027t be squeezed to 72 chars 😊",
       "revId": "9f5103d1b7abf6792ca052ed769d51d1e15d6991",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87685628_c155328b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-01-27T00:59:51Z",
+      "side": 1,
+      "message": "Done, Just curious is there any tool/bot can help me format the commit message 😄?",
+      "parentUuid": "0f236ced_5312a2a3",
+      "revId": "9f5103d1b7abf6792ca052ed769d51d1e15d6991",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

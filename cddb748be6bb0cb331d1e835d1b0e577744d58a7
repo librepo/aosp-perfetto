@@ -54,6 +54,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "178ffcb1_9b7c4abb",
+        "filename": "src/traced/probes/common/cpu_freq_info.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-01-27T00:59:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9eaf21a9_507c72ab",
+      "revId": "cddb748be6bb0cb331d1e835d1b0e577744d58a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a11ea14_511957a4",
