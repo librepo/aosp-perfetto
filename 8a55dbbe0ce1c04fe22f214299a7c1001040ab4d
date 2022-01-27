@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e62340a_deba2aea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-27T19:48:11Z",
+      "side": 1,
+      "message": "LG but this could have been squashed in the other CL tbh 😊\nNot a big deal but if we have to revert something, makes revert easier to handle",
+      "revId": "8a55dbbe0ce1c04fe22f214299a7c1001040ab4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
