@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5c8c117_4bcd56fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-27T15:15:10Z",
+      "side": 1,
+      "message": "Primiano: need re-LGTM because I had to change some UI stuff",
+      "revId": "fe644787c30b584bdf5e8da34b63466e5393f04f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
