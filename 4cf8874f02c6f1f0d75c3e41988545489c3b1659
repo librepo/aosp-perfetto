@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b67ca3bf_52330906",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-27T19:46:18Z",
+      "side": 1,
+      "message": "Thanks and sorry for the long time/discussions :)",
+      "revId": "4cf8874f02c6f1f0d75c3e41988545489c3b1659",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb0d5836_077db9bc",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-27T19:46:18Z",
+      "side": 1,
+      "message": "no need to change this, but for future IMHO these * add very little information and just add visual noise. Unless something is ambiguous I bet 99.9% people reading this would have figured anyways that you dereference the pointer when reading buffers :)",
+      "range": {
+        "startLine": 689,
+        "startChar": 29,
+        "endLine": 689,
+        "endChar": 30
+      },
+      "revId": "4cf8874f02c6f1f0d75c3e41988545489c3b1659",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
