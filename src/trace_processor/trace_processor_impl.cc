@@ -17,7 +17,6 @@
 #include "src/trace_processor/trace_processor_impl.h"
 
 #include <algorithm>
-#include <cinttypes>
 #include <memory>
 
 #include "perfetto/base/logging.h"
@@ -49,6 +48,7 @@
 #include "src/trace_processor/iterator_impl.h"
 #include "src/trace_processor/sqlite/create_function.h"
 #include "src/trace_processor/sqlite/register_function.h"
+#include "src/trace_processor/sqlite/scoped_db.h"
 #include "src/trace_processor/sqlite/span_join_operator_table.h"
 #include "src/trace_processor/sqlite/sql_stats_table.h"
 #include "src/trace_processor/sqlite/sqlite3_str_split.h"
@@ -738,6 +738,87 @@ void InsertIntoTraceMetricsTable(sqlite3* db, const std::string& metric_name) {
   }
 }
 
+const char* SkipWhitespace(const char* str) {
+  while (str && isspace(str[0]))
+    str++;
+  return str;
+}
+
+void IncrementCountForStmt(sqlite3_stmt* stmt,
+                           IteratorImpl::StmtMetadata& metadata) {
+  // If the stmt is already done, it clearly didn't have any output.
+  if (sqlite_utils::IsStmtDone(stmt)) {
+    metadata.prev_stmts_without_output++;
+    return;
+  }
+
+  // If the statement only has a single column and that column is named
+  // "suppress_query_output", treat it as a statement without output for
+  // accounting purposes. This is done so that embedders (e.g. shell) can
+  // strictly check that only the last query produces output while also
+  // providing an escape hatch for SELECT RUN_METRIC() invocations (which
+  // sadly produce output).
+  if (sqlite3_column_count(stmt) == 1 &&
+      strcmp(sqlite3_column_name(stmt, 0), "suppress_query_output") == 0) {
+    metadata.prev_stmts_without_output++;
+  } else {
+    metadata.prev_stmts_with_output++;
+  }
+}
+
+base::Status PrepareAndStepUntilLastValidStmt(
+    sqlite3* db,
+    const std::string& sql,
+    ScopedStmt& output_stmt,
+    IteratorImpl::StmtMetadata& metadata) {
+  ScopedStmt prev_stmt;
+  for (const char* rem_sql = sql.c_str(); rem_sql && rem_sql[0];) {
+    ScopedStmt cur_stmt;
+    {
+      PERFETTO_TP_TRACE("QUERY_PREPARE");
+      const char* tail = nullptr;
+      RETURN_IF_ERROR(sqlite_utils::PrepareStmt(db, rem_sql, cur_stmt, tail));
+      rem_sql = SkipWhitespace(tail);
+    }
+
+    // The only situation where we'd have an ok status but also no prepared
+    // statement is if the statement of SQL we parsed was a pure comment. In
+    // this case, just continue to the next statement.
+    if (!cur_stmt)
+      continue;
+
+    // Before stepping into |cur_stmt|, we need to finish iterating through
+    // the previous statement so we don't have two clashing statements (e.g.
+    // SELECT * FROM v and DROP VIEW v) partially stepped into.
+    if (prev_stmt) {
+      IncrementCountForStmt(*prev_stmt, metadata);
+      RETURN_IF_ERROR(sqlite_utils::StepStmtUntilDone(*prev_stmt));
+    }
+
+    PERFETTO_DLOG("Executing statement: %s", sqlite3_sql(*cur_stmt));
+
+    // Now step once into |cur_stmt| so that when we prepare the next statment
+    // we will have executed any dependent bytecode in this one.
+    int err = sqlite3_step(*cur_stmt);
+    if (err != SQLITE_ROW && err != SQLITE_DONE)
+      return base::ErrStatus("%s (errcode: %d)", sqlite3_errmsg(db), err);
+
+    // Propogate the current statement to the next iteration.
+    prev_stmt = std::move(cur_stmt);
+  }
+
+  // If we didn't manage to prepare a single statment, that means everything
+  // in the SQL was treated as a comment.
+  if (!prev_stmt)
+    return base::ErrStatus("No valid SQL to run");
+
+  // Update the output statment and column count.
+  output_stmt = std::move(prev_stmt);
+  metadata.column_count =
+      static_cast<uint32_t>(sqlite3_column_count(*output_stmt));
+  return base::OkStatus();
+}
+
 }  // namespace
 
 TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
@@ -981,29 +1062,18 @@ size_t TraceProcessorImpl::RestoreInitialTables() {
 }
 
 Iterator TraceProcessorImpl::ExecuteQuery(const std::string& sql) {
-  sqlite3_stmt* raw_stmt;
-  int err;
-  {
-    PERFETTO_TP_TRACE("QUERY_PREPARE");
-    err = sqlite3_prepare_v2(*db_, sql.c_str(), static_cast<int>(sql.size()),
-                             &raw_stmt, nullptr);
-  }
+  PERFETTO_TP_TRACE("QUERY_EXECUTE");
 
-  base::Status status;
-  uint32_t col_count = 0;
-  if (err != SQLITE_OK) {
-    status = base::ErrStatus("%s", sqlite3_errmsg(*db_));
-  } else {
-    col_count = static_cast<uint32_t>(sqlite3_column_count(raw_stmt));
-  }
-
-  base::TimeNanos t_start = base::GetWallTimeNs();
   uint32_t sql_stats_row =
-      context_.storage->mutable_sql_stats()->RecordQueryBegin(sql,
-                                                              t_start.count());
+      context_.storage->mutable_sql_stats()->RecordQueryBegin(
+          sql, base::GetWallTimeNs().count());
 
+  ScopedStmt stmt;
+  IteratorImpl::StmtMetadata metadata;
+  base::Status status =
+      PrepareAndStepUntilLastValidStmt(*db_, sql, stmt, metadata);
   std::unique_ptr<IteratorImpl> impl(new IteratorImpl(
-      this, *db_, ScopedStmt(raw_stmt), col_count, status, sql_stats_row));
+      this, *db_, status, std::move(stmt), std::move(metadata), sql_stats_row));
   return Iterator(std::move(impl));
 }
 

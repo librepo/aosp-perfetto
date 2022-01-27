@@ -231,6 +231,14 @@ message QueryResult {
     reserved 7;
   }
   repeated CellsBatch batch = 3;
+
+  // The number of statements which produced no output rows in provided
+  // SQL prior to the final statement.
+  optional uint32 prev_stmts_without_output_count = 4;
+
+  // The number of statements which produced output rows in provided SQL prior
+  // to the final statement.
+  optional uint32 prev_stmts_with_output_count = 5;
 }
 
 // Input for the /status endpoint.
