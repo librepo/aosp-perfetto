@@ -89,6 +89,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9cf00f64_55383cee",
+        "filename": "protos/perfetto/trace/sys_stats/sys_stats.proto",
+        "patchSetId": 16
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-01-27T13:28:57Z",
+      "side": 1,
+      "message": "We also have devices that disable hyperthreading. We can see cpu0, 2, 4, 6 for a 4C8T CPU.\n\nAnd if we report a lot of 0s for cpu1, 3, 5, 7, does the UI tell that the CPU doesn\u0027t exist and doesn\u0027t show the track? I think we need to skip 0s during trace import.",
+      "parentUuid": "64bd0edd_57537660",
+      "range": {
+        "startLine": 115,
+        "startChar": 11,
+        "endLine": 115,
+        "endChar": 27
+      },
+      "revId": "e0449cca3cad13a58668cc222ebca1744cc50bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "656ab9a4_01944215",
         "filename": "src/traced/probes/common/cpu_freq_info.cc",
         "patchSetId": 16
@@ -123,6 +147,30 @@
       "writtenOn": "2022-01-27T11:42:47Z",
       "side": 1,
       "message": "you are repeating code and parsing that we do in the ctor and this is unideal.\n\nWhat if instead:\n\n- in the ctor you remember the highest cpu number you saw.\n- Here you simply do\n```\nfor(int cpu \u003d 0; i \u003c\u003d max_cpu_; i++) {\n  open cpu_sys_dir + \"/cpu\" + cpu + \"\"/cpufreq/scaling_cur_freq\".\n  rather than rescanning the dir. It\u0027s also faster as you will avoid doing opendir/readdir on every read cycle.\n  ```\n\n- you can also use max_cpu_ to know upfront what will be the vector size.",
+      "range": {
+        "startLine": 130,
+        "startChar": 3,
+        "endLine": 144,
+        "endChar": 59
+      },
+      "revId": "e0449cca3cad13a58668cc222ebca1744cc50bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4260caa_f8982dfa",
+        "filename": "src/traced/probes/common/cpu_freq_info.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-01-27T13:28:57Z",
+      "side": 1,
+      "message": "This assumes that the number of CPUs is fixed during the tracing session, and is incorrect if some CPU becomes offline or online. Or do you think this is not an issue?",
+      "parentUuid": "804a81f1_95f020d3",
       "range": {
         "startLine": 130,
         "startChar": 3,
@@ -296,6 +344,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ab44e6c7_036cad91",
+        "filename": "src/traced/probes/common/cpu_freq_info.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-01-27T13:28:57Z",
+      "side": 1,
+      "message": "It\u0027s used for reducing heap allocations: the caller just iterates over the vector and then is done with it. We need to allocate/deallocate a vector each time the caller reads the cpu freq values. Using this member data allows us to reduce amortized heap allocation cost to ~0 by returning a const ref to the caller. Is this an over-optimization?",
+      "parentUuid": "f623dee1_284d2b91",
+      "range": {
+        "startLine": 55,
+        "startChar": 27,
+        "endLine": 55,
+        "endChar": 41
+      },
+      "revId": "e0449cca3cad13a58668cc222ebca1744cc50bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0b4e4736_055ae2cf",
         "filename": "src/traced/probes/common/cpu_freq_info_for_testing.cc",
         "patchSetId": 16
@@ -307,6 +379,30 @@
       "writtenOn": "2022-01-27T11:42:47Z",
       "side": 1,
       "message": "plz add something that will check the overflow case (a number \u003e 4.3GHz)",
+      "range": {
+        "startLine": 55,
+        "startChar": 52,
+        "endLine": 55,
+        "endChar": 59
+      },
+      "revId": "e0449cca3cad13a58668cc222ebca1744cc50bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2353a6e_3d56ae4a",
+        "filename": "src/traced/probes/common/cpu_freq_info_for_testing.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-01-27T13:28:57Z",
+      "side": 1,
+      "message": "It looks like khz (and yes, we need to make the unit clear in proto and also variable naming). uint32_t won\u0027t overflow before see CPU running at terahz clock speed 😊",
+      "parentUuid": "0b4e4736_055ae2cf",
       "range": {
         "startLine": 55,
         "startChar": 52,
