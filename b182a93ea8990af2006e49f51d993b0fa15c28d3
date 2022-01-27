@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c30c4d0c_9110bcfe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-27T20:16:47Z",
+      "side": 1,
+      "message": "TBH I don\u0027t know anymore what to expect from Scudo. I\u0027m tempted to keep a call to base::MaybeReleaseAllocatorMemToOS right after each FilterPackets (or each ReadBuffersInto*). I am getting PTSD. Up to you can be convinced either way. I guess as long as we don\u0027t see watchdog firing it\u0027s okay.",
+      "revId": "b182a93ea8990af2006e49f51d993b0fa15c28d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
