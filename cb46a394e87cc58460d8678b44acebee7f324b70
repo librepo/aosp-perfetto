@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "033a6b00_4790886d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-27T20:59:30Z",
+      "side": 1,
+      "message": "Octavian, mind taking a 2ns look to this. added CHANGELOG since last review. Should be safe to land this given the TP binary that supports websocket has been released last month.",
+      "revId": "cb46a394e87cc58460d8678b44acebee7f324b70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
