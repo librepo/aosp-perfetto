@@ -52,6 +52,69 @@
       "parentUuid": "6b128d96_013420e3",
       "revId": "4c47b0aef350626b18b628a4340219f42f258db3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8294b78_1ac9e994",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-27T20:15:05Z",
+      "side": 1,
+      "message": "Thanks, a small comment here, if Lalit agrees.\n\nMy only other open question is: should we wait for the branch point? Could be convinced both ways, leaning towards waiting, but let\u0027s discuss either way.",
+      "revId": "4c47b0aef350626b18b628a4340219f42f258db3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5a75c1a_784f124f",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2073,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-27T20:15:05Z",
+      "side": 1,
+      "message": "can you plz add a comment saying something like \"would be temping to split this across tasks but there is an expectation that ReadBuffersIntoFile will read all available data within the current task to deal with the disable_immediately\u003dtrue code paths.",
+      "range": {
+        "startLine": 2073,
+        "startChar": 57,
+        "endLine": 2073,
+        "endChar": 58
+      },
+      "revId": "4c47b0aef350626b18b628a4340219f42f258db3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b69b2c7e_9724cdef",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2235,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-27T20:15:05Z",
+      "side": 1,
+      "message": "can you add an !*has_more \u0026\u0026 here?\n\nUp to yo if you want to group the `if (!*has_more) {` with the below, and fork on the 2ns level of the if.\n\n\nI thought more and I think this is the way to make this work properly for both IPC and file case.",
+      "range": {
+        "startLine": 2235,
+        "startChar": 5,
+        "endLine": 2235,
+        "endChar": 6
+      },
+      "revId": "4c47b0aef350626b18b628a4340219f42f258db3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
