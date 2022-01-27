@@ -35,13 +35,27 @@ class CpuFreqInfo {
   Range GetFreqs(uint32_t cpu);
   uint32_t GetCpuFreqIndex(uint32_t cpu, uint32_t freq);
 
+  struct CpuCurrFreq {
+    uint32_t cpu_id;
+    // CPU freq from scaling_cur_freq, in kHz.
+    uint32_t value;
+    inline CpuCurrFreq(uint32_t _cpu_id, uint32_t _value)
+        : cpu_id(_cpu_id), value(_value) {}
+  };
+
+  const std::vector<CpuCurrFreq>& ReadCpuCurrFreq();
+
  private:
+  // e.g. /sys/devices/system/cpu
+  std::string sysfs_cpu_path_;
   // All frequencies of all CPUs, ordered by CPU and frequency. Includes a guard
   // at the end.
   std::vector<uint32_t> frequencies_;
   // frequencies_index_[cpu] points to first frequency in frequencies_. Includes
   // a guard at the end.
   std::vector<size_t> frequencies_index_;
+  // Placeholder for CPU current frequency, refresh in ReadCpuCurrFreq()
+  std::vector<CpuCurrFreq> cpu_curr_freq_;
 
   std::string ReadFile(std::string path);
 };
