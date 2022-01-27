@@ -1,0 +1,366 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f494c037_06c7a36f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-27T11:42:47Z",
+      "side": 1,
+      "message": "Can we please add an entry into the CHANGELOG. This is an interesting feature, people will be interested. Summarize it in 1-2 lines there.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 18
+      },
+      "revId": "e0449cca3cad13a58668cc222ebca1744cc50bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3d39ec1_aa95b21c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-27T11:42:47Z",
+      "side": 1,
+      "message": "Thanks for the work here. A bunch of comments.",
+      "revId": "e0449cca3cad13a58668cc222ebca1744cc50bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75ee6237_88f56c6f",
+        "filename": "protos/perfetto/config/sys_stats/sys_stats_config.proto",
+        "patchSetId": 16
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-27T11:42:47Z",
+      "side": 1,
+      "message": "drop the \"curr_\". Just cpufreq_period_ms ;)",
+      "range": {
+        "startLine": 69,
+        "startChar": 18,
+        "endLine": 69,
+        "endChar": 41
+      },
+      "revId": "e0449cca3cad13a58668cc222ebca1744cc50bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64bd0edd_57537660",
+        "filename": "protos/perfetto/trace/sys_stats/sys_stats.proto",
+        "patchSetId": 16
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-27T11:42:47Z",
+      "side": 1,
+      "message": "CpufreqValue.\n\nTBH I wonder if this should be just `repeated uint64 cpufreq_value` where the cpuid is implicit  in the array cardinality. It reduces the #bytes you need to serialize this.\nTHe only downside is that it forces you to report all cpus all the time (what if one is offline? but then we could report 0)\n\nAlso what\u0027s the unit of this. Hz? MHz? Khz?",
+      "range": {
+        "startLine": 115,
+        "startChar": 11,
+        "endLine": 115,
+        "endChar": 27
+      },
+      "revId": "e0449cca3cad13a58668cc222ebca1744cc50bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "656ab9a4_01944215",
+        "filename": "src/traced/probes/common/cpu_freq_info.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-27T11:42:47Z",
+      "side": 1,
+      "message": "just return a vector\u003cuint32_t\u003e, no const, no ref.",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 45
+      },
+      "revId": "e0449cca3cad13a58668cc222ebca1744cc50bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "804a81f1_95f020d3",
+        "filename": "src/traced/probes/common/cpu_freq_info.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-27T11:42:47Z",
+      "side": 1,
+      "message": "you are repeating code and parsing that we do in the ctor and this is unideal.\n\nWhat if instead:\n\n- in the ctor you remember the highest cpu number you saw.\n- Here you simply do\n```\nfor(int cpu \u003d 0; i \u003c\u003d max_cpu_; i++) {\n  open cpu_sys_dir + \"/cpu\" + cpu + \"\"/cpufreq/scaling_cur_freq\".\n  rather than rescanning the dir. It\u0027s also faster as you will avoid doing opendir/readdir on every read cycle.\n  ```\n\n- you can also use max_cpu_ to know upfront what will be the vector size.",
+      "range": {
+        "startLine": 130,
+        "startChar": 3,
+        "endLine": 144,
+        "endChar": 59
+      },
+      "revId": "e0449cca3cad13a58668cc222ebca1744cc50bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d82956f1_873aa017",
+        "filename": "src/traced/probes/common/cpu_freq_info.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-27T11:42:47Z",
+      "side": 1,
+      "message": "This is C++, not C.\n\nThis should be simply\n\nstruct CpuCurFreq {\n...\n};",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 28
+      },
+      "revId": "e0449cca3cad13a58668cc222ebca1744cc50bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dec69571_53bdfeed",
+        "filename": "src/traced/probes/common/cpu_freq_info.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-27T11:42:47Z",
+      "side": 1,
+      "message": "unclear what\u0027s the unit here. Hz? Mhz? If it\u0027s hz you are guaranteed overflow as you get close to 4GHz. But hopefully is MHz",
+      "range": {
+        "startLine": 40,
+        "startChar": 13,
+        "endLine": 40,
+        "endChar": 18
+      },
+      "revId": "e0449cca3cad13a58668cc222ebca1744cc50bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60d424be_5b281264",
+        "filename": "src/traced/probes/common/cpu_freq_info.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-27T11:42:47Z",
+      "side": 1,
+      "message": "this is a trivial ctor, inline in the header, otherwise it\u0027s just more binary size for no reason.",
+      "range": {
+        "startLine": 41,
+        "startChar": 50,
+        "endLine": 41,
+        "endChar": 51
+      },
+      "revId": "e0449cca3cad13a58668cc222ebca1744cc50bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17c76192_f46ee839",
+        "filename": "src/traced/probes/common/cpu_freq_info.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-27T11:42:47Z",
+      "side": 1,
+      "message": "this comment saying nothing interesting (fields are often set form the ctor, no need to say). Instead this is omitting the important bit: this is cpufreq.\nHere I\u0027d just say \"// e.g.  /sys/devices/system/cpu\"",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 62
+      },
+      "revId": "e0449cca3cad13a58668cc222ebca1744cc50bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af72416c_38d7aee6",
+        "filename": "src/traced/probes/common/cpu_freq_info.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-27T11:42:47Z",
+      "side": 1,
+      "message": "sysfs_cpu_path_ or sysfs_cpu_dir_. cpu_dir_path says very little. \"dir\" and \"path\" are also redundant pick one.\n\nI know you copied the name that was in the .cc file. But i never realized that was so bad 😊",
+      "range": {
+        "startLine": 47,
+        "startChar": 14,
+        "endLine": 47,
+        "endChar": 27
+      },
+      "revId": "e0449cca3cad13a58668cc222ebca1744cc50bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d27291d_3be45984",
+        "filename": "src/traced/probes/common/cpu_freq_info.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-27T11:42:47Z",
+      "side": 1,
+      "message": "Similar to above, I wonder if this should be simply a vector\u003cuint32/64_t\u003e.\n\nActually yes. Look at consistency. This is what we do for frequencies_index_.\n\nBut again, I doubt this should be a member field at all.",
+      "range": {
+        "startLine": 55,
+        "startChar": 14,
+        "endLine": 55,
+        "endChar": 25
+      },
+      "revId": "e0449cca3cad13a58668cc222ebca1744cc50bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f623dee1_284d2b91",
+        "filename": "src/traced/probes/common/cpu_freq_info.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-27T11:42:47Z",
+      "side": 1,
+      "message": "why this is cached as a member field?\nJust return a vector on each call. The other 2 are member fields because they never change and we don\u0027t want to re-read them all the time. It\u0027s not the case here though.",
+      "range": {
+        "startLine": 55,
+        "startChar": 27,
+        "endLine": 55,
+        "endChar": 41
+      },
+      "revId": "e0449cca3cad13a58668cc222ebca1744cc50bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b4e4736_055ae2cf",
+        "filename": "src/traced/probes/common/cpu_freq_info_for_testing.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-27T11:42:47Z",
+      "side": 1,
+      "message": "plz add something that will check the overflow case (a number \u003e 4.3GHz)",
+      "range": {
+        "startLine": 55,
+        "startChar": 52,
+        "endLine": 55,
+        "endChar": 59
+      },
+      "revId": "e0449cca3cad13a58668cc222ebca1744cc50bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8fdcb64_aa7573ce",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-27T11:42:47Z",
+      "side": 1,
+      "message": "unused",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 14
+      },
+      "revId": "e0449cca3cad13a58668cc222ebca1744cc50bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45225478_2e5a226d",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-27T11:42:47Z",
+      "side": 1,
+      "message": "struct unnecesary in c++\n\nAbove is done just to make it clear it comes from a C struct (and even there is redundant TBH).",
+      "range": {
+        "startLine": 249,
+        "startChar": 14,
+        "endLine": 249,
+        "endChar": 20
+      },
+      "revId": "e0449cca3cad13a58668cc222ebca1744cc50bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
