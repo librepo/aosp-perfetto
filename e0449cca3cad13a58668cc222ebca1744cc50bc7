@@ -511,6 +511,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9cd47336_2a01296a",
+        "filename": "src/traced/probes/common/cpu_freq_info_for_testing.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-01-27T14:34:06Z",
+      "side": 1,
+      "message": "From https://github.com/torvalds/linux/blob/master/Documentation/admin-guide/pm/cpufreq.rst:\n\n\"scaling_cur_freq\nCurrent frequency of all of the CPUs belonging to this policy (in kHz).\"\n\nIt\u0027s already in kHz. So in this case \"3698200\" isn\u0027t 3.96 MHz, but 3.96 GHz. (And we should add this comment to the test case).\n\nA 4.5GHz CPU shows up as 4500000. That\u0027s why we will only overflow on a CPU running at terahz (also hopefully running Perfetto on it).",
+      "parentUuid": "7e4e6909_1aaaeda5",
+      "range": {
+        "startLine": 55,
+        "startChar": 52,
+        "endLine": 55,
+        "endChar": 59
+      },
+      "revId": "e0449cca3cad13a58668cc222ebca1744cc50bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d8fdcb64_aa7573ce",
         "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
         "patchSetId": 16
