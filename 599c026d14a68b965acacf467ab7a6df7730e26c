@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cd6c1ba_0ebc611a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1935856
+      },
+      "writtenOn": "2022-01-28T21:56:21Z",
+      "side": 1,
+      "message": "I find this UI feature really handy when exploring complicated traces where arguments are used for things like IDs that relate various sets of slices.",
+      "revId": "599c026d14a68b965acacf467ab7a6df7730e26c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
