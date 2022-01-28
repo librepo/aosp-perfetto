@@ -1,6 +1,8 @@
 Unreleased:
   Tracing service and probes:
-    *
+    * Added "cpufreq_period_ms" in data source "linux.sys_stats" to poll
+      /sys/devices/system/cpu/cpu*/cpufreq/scaling_cur_freq periodically for
+      current frequency of CPUs in kHz.
   Trace Processor:
     *
   UI:
