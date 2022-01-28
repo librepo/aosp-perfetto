@@ -23,7 +23,10 @@
 
 -- Provides the {{prefix}}_jank table which gives us all the {{gesture_update}}
 -- events we care about and labels them janky or not.
+
 SELECT RUN_METRIC('chrome/{{prefix}}_jank.sql');
+
+SELECT RUN_METRIC('chrome/jank_utilities.sql');
 
 -- We get all latency_info that have valid trace_ids, And we make a synthetic
 -- one for the beginning of each {{gesture_update}} event so we can track the
@@ -148,14 +151,9 @@ CREATE VIEW {{prefix}}_max_latency_info_ts_per_trace_id AS
 -- events that aren't contained within the |max_flow_ts| and the beginning of
 -- the {{gesture_update}}. This prevents other processes that share the same
 -- trace_id from inserting events in the middle.
---
--- Note: Must be a TABLE because it uses a window function which can behave
---       strangely in views.
-DROP TABLE IF EXISTS {{prefix}}_latency_info_flow_step_filtered;
-CREATE TABLE {{prefix}}_latency_info_flow_step_filtered AS
+DROP VIEW IF EXISTS {{prefix}}_latency_info_flow_step_filtered;
+CREATE VIEW {{prefix}}_latency_info_flow_step_filtered AS
   SELECT
-    ROW_NUMBER() OVER (ORDER BY
-      flow.{{id_field}} ASC, trace_id ASC, ts ASC) AS row_number,
     *
   FROM
     {{prefix}}_latency_info_flow_step flow JOIN
@@ -167,96 +165,130 @@ CREATE TABLE {{prefix}}_latency_info_flow_step_filtered AS
   ORDER BY flow.{{id_field}} ASC, flow.trace_id ASC, flow.ts ASC;
 
 -- Take all the LatencyInfo.Flow events and within a |trace_id| join it with the
--- previous and nextflows. Some events are 'Unknown' when they don't have a step
--- but occur in the middle of the critical path. Most of these are errors though
--- and we've weeded I think all of them out (citation needed).
+-- previous and nextflows.
 --
 -- Note: Must be a TABLE because it uses a window function which can behave
---       strangely in views.
-DROP TABLE IF EXISTS {{prefix}}_latency_info_flow_null_step_removed;
-CREATE TABLE {{prefix}}_latency_info_flow_null_step_removed AS
+-- strangely in views.
+DROP TABLE IF EXISTS {{prefix}}_latency_info_flow_with_null_step;
+CREATE TABLE {{prefix}}_latency_info_flow_with_null_step AS
   SELECT
-    ROW_NUMBER() OVER (ORDER BY
-      curr.{{id_field}} ASC, curr.trace_id ASC, curr.ts ASC
-    ) AS row_number,
-    curr.id,
-    curr.ts,
-    curr.dur,
-    curr.track_id,
-    curr.trace_id,
-    curr.{{id_field}},
-    curr.avg_vsync_interval,
-    curr.gesture_slice_id,
-    curr.gesture_ts,
-    curr.{{prefix}}_dur,
-    curr.gesture_track_id,
-    curr.jank,
-    curr.ancestor_id,
-    curr.ancestor_ts,
-    curr.ancestor_dur,
-    curr.ancestor_ts + curr.ancestor_dur AS ancestor_end,
-    CASE WHEN curr.step IS NULL THEN
+    id,
+    ts,
+    dur,
+    track_id,
+    trace_id,
+    {{id_field}},
+    avg_vsync_interval,
+    gesture_slice_id,
+    gesture_ts,
+    {{prefix}}_dur,
+    gesture_track_id,
+    jank,
+    ancestor_id,
+    ancestor_ts,
+    ancestor_dur,
+    ancestor_ts + ancestor_dur AS ancestor_end,
+    LAG({{id_field}}) OVER sorted_flows AS prev_{{id_field}},
+    LAG(trace_id) OVER sorted_flows AS prev_trace_id,
+    LAG(step) OVER sorted_flows AS prev_step,
+    LEAD({{id_field}}) OVER sorted_flows AS next_{{id_field}},
+    LEAD(trace_id) OVER sorted_flows AS next_trace_id,
+    step
+  FROM {{prefix}}_latency_info_flow_step_filtered
+  WINDOW sorted_flows AS (ORDER BY
+      {{id_field}} ASC, trace_id ASC, ts ASC)
+  ORDER BY {{id_field}} ASC, trace_id ASC, ts ASC;
+
+-- Some events are 'Unknown' when they don't have a step but occur in the 
+-- middle of the critical path. Most of these are errors though and we've
+-- weeded I think all of them out (citation needed).
+DROP VIEW IF EXISTS {{prefix}}_latency_info_flow_null_step_removed;
+CREATE VIEW {{prefix}}_latency_info_flow_null_step_removed AS
+  SELECT
+    id,
+    ts,
+    dur,
+    track_id,
+    trace_id,
+    {{id_field}},
+    avg_vsync_interval,
+    gesture_slice_id,
+    gesture_ts,
+    {{prefix}}_dur,
+    gesture_track_id,
+    jank,
+    ancestor_id,
+    ancestor_ts,
+    ancestor_dur,
+    ancestor_end,
+    CASE WHEN step IS NULL THEN
       CASE WHEN
-          prev.{{id_field}} != curr.{{id_field}} OR
-          prev.trace_id != curr.trace_id OR
-          prev.trace_id IS NULL OR
-          prev.step = 'AsyncBegin' THEN
+          prev_{{id_field}} != {{id_field}} OR
+          prev_trace_id != trace_id OR
+          prev_trace_id IS NULL OR
+          prev_step = 'AsyncBegin' THEN
         'Begin'
       ELSE
         CASE WHEN
-            next.{{id_field}} != curr.{{id_field}} OR
-            next.trace_id != curr.trace_id OR
-            next.trace_id IS NULL THEN
+            next_{{id_field}} != {{id_field}} OR
+            next_trace_id != trace_id OR
+            next_trace_id IS NULL THEN
           'End'
         ELSE
          'Unknown'
         END
       END
-    ELSE curr.step END AS step
-  FROM
-    {{prefix}}_latency_info_flow_step_filtered curr LEFT JOIN
-    {{prefix}}_latency_info_flow_step_filtered prev ON
-      curr.row_number - 1 = prev.row_number LEFT JOIN
-    {{prefix}}_latency_info_flow_step_filtered next ON
-      curr.row_number + 1 = next.row_number
-  ORDER BY curr.{{id_field}} ASC, curr.trace_id ASC, curr.ts ASC;
+    ELSE step END AS step
+  FROM {{prefix}}_latency_info_flow_with_null_step;
 
 -- Now that we've got the steps all named properly we want to join them with the
 -- next step so we can compute the difference between the end of the current
 -- step and the beginning of the next step.
+--
+-- Note: Must be a TABLE because it uses a window function which can behave
+-- strangely in views.
+DROP TABLE IF EXISTS {{prefix}}_flow_event_without_next_ts;
+CREATE TABLE {{prefix}}_flow_event_without_next_ts AS
+  SELECT
+    trace_id,
+    id,
+    ts,
+    dur,
+    track_id,
+    {{id_field}},
+    avg_vsync_interval,
+    gesture_slice_id AS {{prefix}}_slice_id,
+    gesture_ts AS {{prefix}}_ts,
+    {{prefix}}_dur AS {{prefix}}_dur,
+    gesture_track_id AS {{prefix}}_track_id,
+    jank,
+    step,
+    ancestor_id,
+    ancestor_ts,
+    ancestor_dur,
+    ancestor_end,
+    LEAD(id) OVER sorted_flows AS next_id,
+    LEAD(ts) OVER sorted_flows AS next_ts,
+    LEAD(dur) OVER sorted_flows AS next_dur,
+    LEAD(track_id) OVER sorted_flows AS next_track_id,
+    LEAD(trace_id) OVER sorted_flows AS next_trace_id,
+    LEAD(step) OVER sorted_flows AS next_step,
+    LEAD(ancestor_ts) OVER sorted_flows AS next_ancestor_ts
+  FROM
+    {{prefix}}_latency_info_flow_null_step_removed
+  WINDOW sorted_flows AS (ORDER BY
+      {{id_field}} ASC, trace_id ASC, ts ASC)
+  ORDER BY {{id_field}}, trace_id, ts;
+
+
+-- Set the next ancestor timestamp to null if it doesn't belong to
+-- the same {{gesture_update}}
 DROP VIEW IF EXISTS {{prefix}}_flow_event;
 CREATE VIEW {{prefix}}_flow_event AS
   SELECT
-    curr.trace_id,
-    curr.id,
-    curr.ts,
-    curr.dur,
-    curr.track_id,
-    curr.{{id_field}},
-    curr.avg_vsync_interval,
-    curr.gesture_slice_id AS {{prefix}}_slice_id,
-    curr.gesture_ts AS {{prefix}}_ts,
-    curr.{{prefix}}_dur AS {{prefix}}_dur,
-    curr.gesture_track_id AS {{prefix}}_track_id,
-    curr.jank,
-    curr.step,
-    curr.ancestor_id,
-    curr.ancestor_ts,
-    curr.ancestor_dur,
-    curr.ancestor_end,
-    next.id as next_id,
-    next.ts AS next_ts,
-    next.dur AS next_dur,
-    next.track_id AS next_track_id,
-    next.trace_id AS next_trace_id,
-    next.step AS next_step,
-    CASE WHEN next.trace_id = curr.trace_id THEN
-      next.ancestor_ts
-    ELSE
-      NULL
-    END AS maybe_next_ancestor_ts
-  FROM
-    {{prefix}}_latency_info_flow_null_step_removed curr LEFT JOIN
-    {{prefix}}_latency_info_flow_null_step_removed next ON
-    curr.row_number + 1 = next.row_number
-  ORDER BY curr.{{id_field}}, curr.trace_id, curr.ts;
+    *,
+    NextAncestorTs(next_trace_id, trace_id,
+     next_ancestor_ts) AS maybe_next_ancestor_ts
+FROM
+  {{prefix}}_flow_event_without_next_ts
+ORDER BY {{id_field}}, trace_id, ts;

@@ -24,14 +24,14 @@
 --          active development and the values & meaning might change without
 --          notice.
 
+SELECT RUN_METRIC('chrome/jank_utilities.sql');
+
 -- A simple table that checks the time between VSync (this can be used to
 -- determine if we're refreshing at 90 FPS or 60 FPS.
 --
 -- Note: In traces without the "Java" category there will be no VSync
 --       TraceEvents and this table will be empty.
-
-SELECT RUN_METRIC('chrome/jank_utilities.sql');
-
+--
 -- Note: Must be a TABLE because it uses a window function which can behave
 --       strangely in views.
 DROP TABLE IF EXISTS vsync_intervals;

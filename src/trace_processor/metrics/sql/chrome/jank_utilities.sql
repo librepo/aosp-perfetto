@@ -44,3 +44,20 @@ SELECT CREATE_FUNCTION(
         $cur_frame_exact > $neighbour_frame_exact + 0.5 + 1e-9
     END'
 );
+
+
+SELECT CREATE_FUNCTION(
+  -- Function : function takes trace ids of neighbouring slices and returns the
+  -- timestamp of the latter slice if it belongs to the same {{gesture_update}}
+  -- otherwise returns null.
+  'NextAncestorTs(next_trace_id LONG, trace_id LONG, next_ancestor_ts LONG)',
+  -- Returns true if the frame was janky, false otherwise
+  'LONG',
+  'SELECT
+    CASE WHEN
+      $next_trace_id = $trace_id THEN
+        $next_ancestor_ts
+    ELSE
+      NULL
+    END'
+);
