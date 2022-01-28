@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a92359b8_916f5966",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1935856
+      },
+      "writtenOn": "2022-01-28T22:16:13Z",
+      "side": 1,
+      "message": "Pushed a fix to address the MIN_QUANT_NS comment. \n\nAlso note that today happens to be my last day at Jane Street. I pushed a bunch of other patches to release, and other people picking up work on our internal tracing things may submit patches in the future. But I don\u0027t think I\u0027ll respond to any code review myself after this. \n\nPerfectly fine if that means you just don\u0027t accept some or all of the other patches, this one is the most important one. I just wanted to make sure to get all patches you might want to do work to incorporate yourself submitted upstream with a proper Jane Street CLA so that they were clean for you to pick up from an IP perspective.",
+      "revId": "b0c3346edc984ad759a186a4e93319096191052e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

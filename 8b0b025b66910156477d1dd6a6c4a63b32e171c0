@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87300f03_7270c5cf",
+        "filename": "ui/src/tracks/chrome_slices/controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1935856
+      },
+      "writtenOn": "2022-01-28T22:16:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce6354fa_24cc8ba1",
+      "range": {
+        "startLine": 60,
+        "startChar": 10,
+        "endLine": 60,
+        "endChar": 20
+      },
+      "revId": "8b0b025b66910156477d1dd6a6c4a63b32e171c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f310cc5_c4d252c9",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-01-28T15:20:09Z",
       "side": 1,
       "message": "So part of me is  not a huge fan of this TBH, instant events are supposed to be semantically different (i.e. emitted with a different API from the source).\nAt the same time this seems super rare so it\u0027s probably fine.\n\nI guess this is rare enough?",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 7
+      },
+      "revId": "8b0b025b66910156477d1dd6a6c4a63b32e171c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b356916e_f238fe3a",
+        "filename": "ui/src/tracks/chrome_slices/controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1935856
+      },
+      "writtenOn": "2022-01-28T22:16:13Z",
+      "side": 1,
+      "message": "Yah this will only happen in rare situations with long traces and high zoom levels. And previously it would have either not been possible to zoom in that far or Perfetto would have crashed. I\u0027m not sure what else to do here, I agree that it\u0027s not ideal but it\u0027s better than crashing.",
+      "parentUuid": "0f310cc5_c4d252c9",
       "range": {
         "startLine": 138,
         "startChar": 0,
