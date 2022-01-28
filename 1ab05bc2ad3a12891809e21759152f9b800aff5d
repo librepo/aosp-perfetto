@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b13a6243_f681bf20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1935856
+      },
+      "writtenOn": "2022-01-28T21:54:17Z",
+      "side": 1,
+      "message": "I found it helpful for development for it to be possible to run with just http, especially for use in dev tools which host their own local server of Perfetto.",
+      "revId": "1ab05bc2ad3a12891809e21759152f9b800aff5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
