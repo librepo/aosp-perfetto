@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c7ce7ea_e6c3f127",
+        "filename": "include/perfetto/tracing/track_event_state_tracker.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-01-28T18:08:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4891cd0_f2ca1af0",
+      "range": {
+        "startLine": 83,
+        "startChar": 7,
+        "endLine": 85,
+        "endChar": 26
+      },
+      "revId": "3317945bea3556c1cc33e589bc856ec33b966605",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48611186_2b152403",
@@ -54,6 +78,24 @@
       "writtenOn": "2022-01-21T17:03:50Z",
       "side": 1,
       "message": "There\u0027s no need to change this comment :)\n\nThe SDK is a \"user\" (producer) on this level, so \"User-defined clocks\" is the right comment here. There can be other producers, which don\u0027t use the SDK but write this proto format directly, and these may choose to use clock 64 for another purpose.",
+      "revId": "3317945bea3556c1cc33e589bc856ec33b966605",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e28fc086_779030dc",
+        "filename": "protos/perfetto/trace/clock_snapshot.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-01-28T18:08:30Z",
+      "side": 1,
+      "message": "Makes sense.. Thanks.",
+      "parentUuid": "48611186_2b152403",
       "revId": "3317945bea3556c1cc33e589bc856ec33b966605",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -89,6 +131,24 @@
       "side": 1,
       "message": "Also, I don\u0027t think the point about proto3 is entirely relevant since TrackEventConfig is proto2, although the SDK doesn\u0027t use the standard protobuf-generated C++ bindings, which is another reason we don\u0027t support default values for things like this. It\u0027s probably most straightforward just to check if the setting is there in TrackEventInternal::EnableTracing and fall back to a reasonable default if not.",
       "parentUuid": "dd3f7e5a_e9b19303",
+      "revId": "3317945bea3556c1cc33e589bc856ec33b966605",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "164a9ece_daf3f46a",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-01-28T18:08:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0a6ac3e_737b48cf",
       "revId": "3317945bea3556c1cc33e589bc856ec33b966605",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -140,6 +200,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fbf723e_d138ba61",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-01-28T18:08:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f85c5ae_4005423c",
+      "range": {
+        "startLine": 332,
+        "startChar": 2,
+        "endLine": 332,
+        "endChar": 57
+      },
+      "revId": "3317945bea3556c1cc33e589bc856ec33b966605",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "870514ce_f5ad9c67",
@@ -157,6 +241,42 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d5631a1_23af884b",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 971,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-01-28T18:08:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "870514ce_f5ad9c67",
+      "revId": "3317945bea3556c1cc33e589bc856ec33b966605",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05eecc89_9ef7f764",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 971,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-01-28T18:08:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "870514ce_f5ad9c67",
+      "revId": "3317945bea3556c1cc33e589bc856ec33b966605",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb312623_a1648528",
@@ -170,6 +290,30 @@
       "writtenOn": "2022-01-21T17:03:50Z",
       "side": 1,
       "message": "I don\u0027t think we need to track this since all packets are on the same sequence, see line 1035:\n\n   // Make sure we only see track events on one sequence.",
+      "range": {
+        "startLine": 973,
+        "startChar": 0,
+        "endLine": 973,
+        "endChar": 53
+      },
+      "revId": "3317945bea3556c1cc33e589bc856ec33b966605",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aad56178_30c6a8aa",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 973,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-01-28T18:08:30Z",
+      "side": 1,
+      "message": "Line 1035 was after `if (!packet.has_track_event()) continue;` step.. All packets are not in the same sequence. Though track event are.\nLet me think how we can include the clock-snapshot packets and exclude other packet without track events.",
+      "parentUuid": "bb312623_a1648528",
       "range": {
         "startLine": 973,
         "startChar": 0,
@@ -203,6 +347,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "702a02ce_c3a26a82",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 986,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-01-28T18:08:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0904b8b3_d41c4a05",
+      "range": {
+        "startLine": 986,
+        "startChar": 0,
+        "endLine": 986,
+        "endChar": 54
+      },
+      "revId": "3317945bea3556c1cc33e589bc856ec33b966605",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cde45019_bfe75897",
@@ -216,6 +384,24 @@
       "writtenOn": "2022-01-21T17:03:50Z",
       "side": 1,
       "message": "Let\u0027s check the clock_id is the one we expect:\n\nEXPECT_EQ(clock.clock_id(), kIncrementalClockId);",
+      "revId": "3317945bea3556c1cc33e589bc856ec33b966605",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e653cd0d_c2be3591",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 996,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-01-28T18:08:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cde45019_bfe75897",
       "revId": "3317945bea3556c1cc33e589bc856ec33b966605",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -285,6 +471,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ddda6c80_386e3f8e",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-01-28T18:08:30Z",
+      "side": 1,
+      "message": "This is copied from the it\u0027s earlier version ( see line 1017).. hence as of this change, I tried to maintain how it was earlier.",
+      "parentUuid": "6c29394b_8bcfbc37",
+      "revId": "3317945bea3556c1cc33e589bc856ec33b966605",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8e98ece1_4fd71a79",
         "filename": "src/tracing/test/api_integrationtest.cc",
         "patchSetId": 18
@@ -296,6 +500,30 @@
       "writtenOn": "2022-01-24T07:17:51Z",
       "side": 1,
       "message": "nit: kInstantEvent1Time (same below)",
+      "range": {
+        "startLine": 1090,
+        "startChar": 21,
+        "endLine": 1090,
+        "endChar": 40
+      },
+      "revId": "3317945bea3556c1cc33e589bc856ec33b966605",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f56b50c_cf10c13d",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1090,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-01-28T18:08:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e98ece1_4fd71a79",
       "range": {
         "startLine": 1090,
         "startChar": 21,

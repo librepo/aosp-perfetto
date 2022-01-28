@@ -115,6 +115,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ff137bac_64871ccf",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-01-28T18:08:30Z",
+      "side": 1,
+      "message": "Done.. Except the DCHECK(the timestamps passed into NewTracePacket() have clock_id \u003c\u003d 64)... This might have side effects.",
+      "parentUuid": "cfecd487_52d3d378",
+      "range": {
+        "startLine": 55,
+        "startChar": 16,
+        "endLine": 55,
+        "endChar": 26
+      },
+      "revId": "827cf303b1206ebd520cb8bb7a9210ad3a36510d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "96dbadfc_06b37b02",
         "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
         "patchSetId": 14
@@ -528,6 +552,30 @@
       "side": 1,
       "message": "Let\u0027s add a comment nevertheless to consider using kIncrementalTimestampUnitMultiplier here as well, so we don\u0027t forget :)",
       "parentUuid": "9631b4e1_66765a10",
+      "range": {
+        "startLine": 402,
+        "startChar": 6,
+        "endLine": 403,
+        "endChar": 51
+      },
+      "revId": "827cf303b1206ebd520cb8bb7a9210ad3a36510d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "418201ec_9d767182",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-01-28T18:08:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e17991e5_11f5852a",
       "range": {
         "startLine": 402,
         "startChar": 6,
