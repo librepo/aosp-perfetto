@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "395fc994_b098da9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1935856
+      },
+      "writtenOn": "2022-01-28T21:58:20Z",
+      "side": 1,
+      "message": "Totally reasonable if you don\u0027t want to make this UI tweak, but I find it makes Perfetto easier for users who only care about the arguments and not internal Perfetto details.",
+      "revId": "b5c790c0430d6838ddf57c1f07b32f488c34ce0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
