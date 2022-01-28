@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8ca139f_e0b81bb4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-28T15:20:09Z",
+      "side": 1,
+      "message": "This is fun. We were discussing in the internal team chat https://blog.janestreet.com/magic-trace/ just this morning. I literally asked in the chat \"I wonder what the diff is\".\nI guess I got my answer :) Cool stuff.\n\nLG with some minor comments.\n\nOne thing FYI: hjd is in the process of rewriting the whole track/slice logic (aosp/1849514 and the like). As you might have noticed there is quite some duplication of this logic across various tracks which is not ideal.\n We\u0027ll try to preserve this in the rewrite. There is a chance we might accidentally break it. We\u0027ll try not to. If that happens, ping us ;)\n \n ",
+      "revId": "8b0b025b66910156477d1dd6a6c4a63b32e171c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce6354fa_24cc8ba1",
+        "filename": "ui/src/tracks/chrome_slices/controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-28T15:20:09Z",
+      "side": 1,
+      "message": "nit: MIN_QUANT_NS or kMinQuantNs to make it clear is a const (more for below)",
+      "range": {
+        "startLine": 60,
+        "startChar": 10,
+        "endLine": 60,
+        "endChar": 20
+      },
+      "revId": "8b0b025b66910156477d1dd6a6c4a63b32e171c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f310cc5_c4d252c9",
+        "filename": "ui/src/tracks/chrome_slices/controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-28T15:20:09Z",
+      "side": 1,
+      "message": "So part of me is  not a huge fan of this TBH, instant events are supposed to be semantically different (i.e. emitted with a different API from the source).\nAt the same time this seems super rare so it\u0027s probably fine.\n\nI guess this is rare enough?",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 7
+      },
+      "revId": "8b0b025b66910156477d1dd6a6c4a63b32e171c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
