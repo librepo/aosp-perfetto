@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d065a7f1_88567dce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1935856
+      },
+      "writtenOn": "2022-01-28T21:53:20Z",
+      "side": 1,
+      "message": "Totally fine to ignore this patch since it\u0027s an unofficial extension, but I figure the Fuchsia team might actually appreciate it and incorporate it into the official format.",
+      "revId": "0810554eb2870720630ba7247501649ea9463644",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
