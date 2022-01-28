@@ -279,6 +279,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5783ee89_90476663",
+        "filename": "protos/perfetto/trace/sys_stats/sys_stats.proto",
+        "patchSetId": 16
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-01-28T21:56:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2ba46a8e_dba887c1",
+      "range": {
+        "startLine": 115,
+        "startChar": 11,
+        "endLine": 115,
+        "endChar": 27
+      },
+      "revId": "e0449cca3cad13a58668cc222ebca1744cc50bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "656ab9a4_01944215",
@@ -340,6 +364,30 @@
       "side": 1,
       "message": "Ack. But the comment on \"vector\u003cuint32\u003e\" rather freq still holds imho.",
       "parentUuid": "cdaf7d3e_6b38f08a",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 45
+      },
+      "revId": "e0449cca3cad13a58668cc222ebca1744cc50bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78f3c6da_c49cc3a2",
+        "filename": "src/traced/probes/common/cpu_freq_info.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-01-28T21:56:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "03cbbc53_5f69bfda",
       "range": {
         "startLine": 125,
         "startChar": 0,
@@ -459,6 +507,30 @@
       "side": 1,
       "message": "I don\u0027t think you need a helper function. I don\u0027t think you need this code more than once :) Just remember the max cpu id you saw.",
       "parentUuid": "45b73b22_a0dea507",
+      "range": {
+        "startLine": 130,
+        "startChar": 3,
+        "endLine": 144,
+        "endChar": 59
+      },
+      "revId": "e0449cca3cad13a58668cc222ebca1744cc50bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f381f714_c54db977",
+        "filename": "src/traced/probes/common/cpu_freq_info.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-01-28T21:56:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "482504c4_277cafc9",
       "range": {
         "startLine": 130,
         "startChar": 3,
@@ -681,6 +753,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a7d0ae5_dbb72433",
+        "filename": "src/traced/probes/common/cpu_freq_info.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-01-28T21:56:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d5371248_efba336a",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 62
+      },
+      "revId": "e0449cca3cad13a58668cc222ebca1744cc50bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af72416c_38d7aee6",
@@ -860,6 +956,30 @@
       "side": 1,
       "message": "see my reply. Ok to cache this but i\u0027d make it a vector\u003cuint32\u003e for consistency with what we do elsewhere.\n\nAlso not sure what \"placeholder\" means in the comment.",
       "parentUuid": "27d7ce27_0031ff23",
+      "range": {
+        "startLine": 55,
+        "startChar": 14,
+        "endLine": 55,
+        "endChar": 25
+      },
+      "revId": "e0449cca3cad13a58668cc222ebca1744cc50bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d111d340_dc2cd3a6",
+        "filename": "src/traced/probes/common/cpu_freq_info.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-01-28T21:56:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "56a9ea2e_ca938fa1",
       "range": {
         "startLine": 55,
         "startChar": 14,
