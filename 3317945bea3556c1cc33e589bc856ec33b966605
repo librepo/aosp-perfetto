@@ -326,6 +326,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "02556ad7_4a52db96",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 973,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-01-28T18:34:29Z",
+      "side": 1,
+      "message": "It was fixed.",
+      "parentUuid": "aad56178_30c6a8aa",
+      "range": {
+        "startLine": 973,
+        "startChar": 0,
+        "endLine": 973,
+        "endChar": 53
+      },
+      "revId": "3317945bea3556c1cc33e589bc856ec33b966605",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0904b8b3_d41c4a05",
         "filename": "src/tracing/test/api_integrationtest.cc",
         "patchSetId": 18
