@@ -89,6 +89,42 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8772e91a_5b9aaf6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-01-28T17:54:12Z",
+      "side": 1,
+      "message": "Changed ReadBuffers() to deal with this as suggested by Primiano, see other comment",
+      "parentUuid": "cd78b038_f458d1c9",
+      "revId": "4c47b0aef350626b18b628a4340219f42f258db3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38b2434c_1c452201",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-01-28T17:54:12Z",
+      "side": 1,
+      "message": "I\u0027m not totally convinced at this point. I\u0027m fine both ways.",
+      "parentUuid": "e8294b78_1ac9e994",
+      "revId": "4c47b0aef350626b18b628a4340219f42f258db3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5a75c1a_784f124f",
@@ -293,6 +329,30 @@
       "side": 1,
       "message": "I totally agree with what you\u0027re saying and I did say this in my comment\nQuoting:\n\"\n2. You\u0027ve got a custom consumer which is handling all the data from traced and dumping it to a file (since perfetto_cmd just dumps once at the end after disabling tracing).\n\"",
       "parentUuid": "cdba7aa0_02693fbf",
+      "range": {
+        "startLine": 2235,
+        "startChar": 5,
+        "endLine": 2235,
+        "endChar": 6
+      },
+      "revId": "4c47b0aef350626b18b628a4340219f42f258db3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24667c5d_c5a0f4fa",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2235,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-01-28T17:54:12Z",
+      "side": 1,
+      "message": "Great, thanks for explaining.\n\nI\u0027ve added `!*has_more \u0026\u0026`",
+      "parentUuid": "d6d0dc4a_241937ff",
       "range": {
         "startLine": 2235,
         "startChar": 5,
