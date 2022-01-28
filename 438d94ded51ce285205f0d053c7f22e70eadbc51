@@ -16,6 +16,24 @@
       "message": "Okay I am all for splitting CLs but this could be really be done in the very first CL of the series. It\u0027s really an easy to review/reason change 😊\nSame for the \"Costmetic ...\" cl which converts if {} into early outs.",
       "revId": "438d94ded51ce285205f0d053c7f22e70eadbc51",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d362e3f6_d3e41dac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-01-28T12:24:09Z",
+      "side": 1,
+      "message": "Good point, done!",
+      "parentUuid": "b1b7200d_af691154",
+      "revId": "438d94ded51ce285205f0d053c7f22e70eadbc51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
