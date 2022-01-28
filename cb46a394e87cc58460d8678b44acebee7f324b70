@@ -16,6 +16,57 @@
       "message": "Octavian, mind taking a 2ns look to this. added CHANGELOG since last review. Should be safe to land this given the TP binary that supports websocket has been released last month.",
       "revId": "cb46a394e87cc58460d8678b44acebee7f324b70",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "844e7838_1cef5da5",
+        "filename": "ui/src/common/http_rpc_engine.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-01-28T10:20:32Z",
+      "side": 1,
+      "message": "Nit: There seem to be multiple reasons why the websocket would close: http://shortn/_QsFeFwJLe4. Do we want to print the `event.reason` as well?",
+      "revId": "cb46a394e87cc58460d8678b44acebee7f324b70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efe5387a_1519790f",
+        "filename": "ui/src/common/http_rpc_engine.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-01-28T10:20:32Z",
+      "side": 1,
+      "message": "If I am reading this correctly, the `errorHandler` is not instantiated anywhere. How will an error be reported?",
+      "revId": "cb46a394e87cc58460d8678b44acebee7f324b70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abe3b96d_0b0736e4",
+        "filename": "ui/src/common/http_rpc_engine.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-01-28T10:20:32Z",
+      "side": 1,
+      "message": "Nit: Isn\u0027t `while (true)` more clear here?",
+      "revId": "cb46a394e87cc58460d8678b44acebee7f324b70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
