@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b4d1212_a13c2d64",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1812,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-28T12:17:25Z",
+      "side": 1,
+      "message": "You don\u0027t need to do both Begin and end. There\u0027s a method called \"Scoped\" on both slice tracker and async slice tracker to which you can pass \"0\" as a duration - this will do the same as what you do here except clearer :)",
+      "range": {
+        "startLine": 1804,
+        "startChar": 78,
+        "endLine": 1812,
+        "endChar": 1
+      },
+      "revId": "4aa972a2b1ed01280b280dc67e37488e3bb56c50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
