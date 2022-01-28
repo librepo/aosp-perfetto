@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8445230_fec356c7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-28T14:08:27Z",
+      "side": 1,
+      "message": "No I mean //CHANGELOG 😊 (and also docs if we have any about cpufreq)",
+      "parentUuid": "72d05089_71644feb",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 18
+      },
+      "revId": "e0449cca3cad13a58668cc222ebca1744cc50bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a3d39ec1_aa95b21c",
@@ -233,6 +257,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2ba46a8e_dba887c1",
+        "filename": "protos/perfetto/trace/sys_stats/sys_stats.proto",
+        "patchSetId": 16
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-28T14:08:27Z",
+      "side": 1,
+      "message": "1. This was not much about CPU overhead, is about space in the trace size.\n\nTHe current implementation with a nested CpufreqValue requires for each CPU freq:\n\n5 bytes to encode the outer CpufreqValue (it contains the size of the nested submessage), 2 bytes for tag+value of cpu_id (Assuming \u003c 128 cpus),  N bytes for the frequency.\n\nIt\u0027s 7 bytes of *trace* overhead per cpu, compared to having a flat array.\n\n\nAbout the vector resize. It\u0027s really irrelevant, just clear() it. It won\u0027t shrink the size unless you call shrink_to_fix. resize() !\u003d reserve(). It will allocate just once in most implementations.",
+      "parentUuid": "4e3d0502_47325703",
+      "range": {
+        "startLine": 115,
+        "startChar": 11,
+        "endLine": 115,
+        "endChar": 27
+      },
+      "revId": "e0449cca3cad13a58668cc222ebca1744cc50bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "656ab9a4_01944215",
         "filename": "src/traced/probes/common/cpu_freq_info.cc",
         "patchSetId": 16
@@ -268,6 +316,30 @@
       "side": 1,
       "message": "Ching-lin and I have the concern that return a vector would cause more overhead on alloc, copy and dealloc in heap. That is why we return a const reference, the object is kept as a property in CpuFreqInfo class.",
       "parentUuid": "656ab9a4_01944215",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 45
+      },
+      "revId": "e0449cca3cad13a58668cc222ebca1744cc50bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03cbbc53_5f69bfda",
+        "filename": "src/traced/probes/common/cpu_freq_info.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-28T14:08:27Z",
+      "side": 1,
+      "message": "Ack. But the comment on \"vector\u003cuint32\u003e\" rather freq still holds imho.",
+      "parentUuid": "cdaf7d3e_6b38f08a",
       "range": {
         "startLine": 125,
         "startChar": 0,
@@ -363,6 +435,30 @@
       "side": 1,
       "message": "Please see my comment in #115. Of course this should be a helper function shared with the one in constructor, at least",
       "parentUuid": "c832c9d9_77bbd0e3",
+      "range": {
+        "startLine": 130,
+        "startChar": 3,
+        "endLine": 144,
+        "endChar": 59
+      },
+      "revId": "e0449cca3cad13a58668cc222ebca1744cc50bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "482504c4_277cafc9",
+        "filename": "src/traced/probes/common/cpu_freq_info.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-28T14:08:27Z",
+      "side": 1,
+      "message": "I don\u0027t think you need a helper function. I don\u0027t think you need this code more than once :) Just remember the max cpu id you saw.",
+      "parentUuid": "45b73b22_a0dea507",
       "range": {
         "startLine": 130,
         "startChar": 3,
@@ -563,6 +659,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d5371248_efba336a",
+        "filename": "src/traced/probes/common/cpu_freq_info.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-28T14:08:27Z",
+      "side": 1,
+      "message": "Not sure what you mean. Anything that explains concicsely what this is is okay. It doesn\u0027t need to \"look nice in english\". It needs to be concise and allow an engineer to tell what\u0027s going on.",
+      "parentUuid": "070181d6_ab1fa5ca",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 62
+      },
+      "revId": "e0449cca3cad13a58668cc222ebca1744cc50bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "af72416c_38d7aee6",
         "filename": "src/traced/probes/common/cpu_freq_info.h",
         "patchSetId": 16
@@ -716,6 +836,30 @@
       "side": 1,
       "message": "See my comment above 😄",
       "parentUuid": "3d27291d_3be45984",
+      "range": {
+        "startLine": 55,
+        "startChar": 14,
+        "endLine": 55,
+        "endChar": 25
+      },
+      "revId": "e0449cca3cad13a58668cc222ebca1744cc50bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56a9ea2e_ca938fa1",
+        "filename": "src/traced/probes/common/cpu_freq_info.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-28T14:08:27Z",
+      "side": 1,
+      "message": "see my reply. Ok to cache this but i\u0027d make it a vector\u003cuint32\u003e for consistency with what we do elsewhere.\n\nAlso not sure what \"placeholder\" means in the comment.",
+      "parentUuid": "27d7ce27_0031ff23",
       "range": {
         "startLine": 55,
         "startChar": 14,
