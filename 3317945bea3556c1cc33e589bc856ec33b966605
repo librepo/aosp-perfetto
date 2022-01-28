@@ -610,6 +610,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ffdffb4_3e9e73b4",
+        "filename": "src/tracing/track_event_state_tracker.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-01-28T18:45:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab903866_5752be52",
+      "revId": "3317945bea3556c1cc33e589bc856ec33b966605",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed91b1bf_897fdda9",
@@ -623,6 +641,30 @@
       "writtenOn": "2022-01-24T07:17:51Z",
       "side": 1,
       "message": "Let\u0027s add a TODO here for supporting the unit multiplier too.",
+      "range": {
+        "startLine": 60,
+        "startChar": 48,
+        "endLine": 60,
+        "endChar": 57
+      },
+      "revId": "3317945bea3556c1cc33e589bc856ec33b966605",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27a174dd_38710127",
+        "filename": "src/tracing/track_event_state_tracker.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-01-28T18:45:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed91b1bf_897fdda9",
       "range": {
         "startLine": 60,
         "startChar": 48,
