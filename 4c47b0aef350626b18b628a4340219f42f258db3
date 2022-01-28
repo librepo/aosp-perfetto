@@ -253,6 +253,30 @@
       },
       "revId": "4c47b0aef350626b18b628a4340219f42f258db3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdba7aa0_02693fbf",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2235,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-28T13:56:54Z",
+      "side": 1,
+      "message": "Hold on, this case is not feasible today with the way perfetto_cmd works.\nTo avoid that perfetto_cmd first issues a DisableTracing (so no data is added to the buffer) and only then does a ReadBuffer. So it\u0027s guaranteed to converge.\n\nThe issue you describe is possible if a consumer implements the IPC protocol (e.g. GpuInspector does if you enable some special option) AND it happens to be slower at reading over IPC than the write path. In this case though I\u0027d claim the behaviour is WAI.\nIn practice this is unlikely to happen because the IPC bandwidth is typically higher than tracing bandwidth (but, yes, you could build a case where the writer is faster).\n\n\nIf we wanted to be guarantee that a ReadBuffer eventually finishes we\u0027d have to make TraceBUffer even more complex and have the notion of checkpoints/watermarks. BUt IMHO is not worth the complexity. Especially given that on-the-flight reads are not a real thing these days.\n\n\nTL;DR it\u0027s a \"calculated risk\", unlikely to be hit in practice.",
+      "parentUuid": "3ade4027_d1cfcc76",
+      "range": {
+        "startLine": 2235,
+        "startChar": 5,
+        "endLine": 2235,
+        "endChar": 6
+      },
+      "revId": "4c47b0aef350626b18b628a4340219f42f258db3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
