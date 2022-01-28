@@ -69,6 +69,7 @@ function reloadDelayed() {
     const reload =
         rapidReloadFlag.get() || confirm(`${pathsStr}changed, click to reload`);
     lastReloadDialogTime = Date.now();
+    console.log(`reload = ${reload}`);
     if (reload) {
       window.location.reload();
     }

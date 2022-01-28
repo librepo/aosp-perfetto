@@ -293,6 +293,12 @@ button.close {
         td:last-child {
             padding-right: 5px;
         }
+        td.indented:first-child {
+            padding-left: 29px;
+        }
+        td.indented {
+            padding-left: 25px;
+        }
         &:hover {
             background-color: hsl(214, 22%, 90%);
         }
@@ -694,6 +700,10 @@ button.query-ctrl {
 
 .disallow-selection {
   user-select: none;
+}
+
+.pivot-table-redux {
+  user-select: text;
 }
 
 .pivot-table-editor-container {
