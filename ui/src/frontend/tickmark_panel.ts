@@ -13,6 +13,8 @@
 // limitations under the License.
 
 import * as m from 'mithril';
+
+import {SEARCH_COLOR} from '../common/colorizer';
 import {fromNs} from '../common/time';
 
 import {TRACK_SHELL_WIDTH} from './css_constants';
@@ -46,7 +48,7 @@ export class TickmarkPanel extends Panel {
       const rectStart =
           Math.max(timeScale.timeToPx(tStart), 0) + TRACK_SHELL_WIDTH;
       const rectEnd = timeScale.timeToPx(tEnd) + TRACK_SHELL_WIDTH;
-      ctx.fillStyle = '#ffe263';
+      ctx.fillStyle = SEARCH_COLOR;
       ctx.fillRect(
           Math.floor(rectStart),
           0,
