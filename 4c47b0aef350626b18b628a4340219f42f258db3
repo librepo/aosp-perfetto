@@ -229,6 +229,30 @@
       },
       "revId": "4c47b0aef350626b18b628a4340219f42f258db3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ade4027_d1cfcc76",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2235,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-28T12:52:19Z",
+      "side": 1,
+      "message": "For consumer data, we expect we will sort the full trace in any case so I think that\u0027s fine.\n\nRealistically, the only situation where you would hit problems with your example is:\n1. You have a spammy producer\n2. You\u0027ve got a custom consumer which is handling all the data from traced and dumping it to a file (since perfetto_cmd just dumps once at the end after disabling tracing).\n3. You\u0027ve turned on flushing and you expect for trace processor to do incremental sorting \n\nBut at that point, why are you not using write_into_file?\n\nIf you really wanted to support this case, I guess you could add a new event which adds a lifecycle event for each task but doesn\u0027t seem worth it to me tbh.",
+      "parentUuid": "281bdde1_d55733c4",
+      "range": {
+        "startLine": 2235,
+        "startChar": 5,
+        "endLine": 2235,
+        "endChar": 6
+      },
+      "revId": "4c47b0aef350626b18b628a4340219f42f258db3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
