@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d792bf95_6d2b0945",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1935856
+      },
+      "writtenOn": "2022-01-28T21:55:38Z",
+      "side": 1,
+      "message": "This is basically just a bug fix, but this case comes up a lot in magic-trace",
+      "revId": "3677b7715d0922740b005f75356659e4be0be96f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
