@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "deaa55bc_020f5959",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-29T15:14:57Z",
+      "side": 1,
+      "message": "honestly this is unmaintainable. There is an ever increasing number  of features that depend on secure origins (https or localhost). I am not even sure that web workers work without secure origins.\nThis will be doomed to break every time we move some code around.\n\nCan you really not have a self signed certificate?",
+      "range": {
+        "startLine": 11,
+        "startChar": 22,
+        "endLine": 12,
+        "endChar": 34
+      },
+      "revId": "1ab05bc2ad3a12891809e21759152f9b800aff5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b13a6243_f681bf20",
