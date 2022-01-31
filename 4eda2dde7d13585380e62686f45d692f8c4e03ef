@@ -16,6 +16,23 @@
       "message": "I don\u0027t notice any performance issues with the traces I\u0027ve tried it on, and it\u0027s very handy.",
       "revId": "4eda2dde7d13585380e62686f45d692f8c4e03ef",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcc75bb4_0ce4dfe0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-31T11:19:59Z",
+      "side": 1,
+      "message": "I was having a discussion with ddrone about this in a similar CL aosp/1958828\n\nA bunch of thoughts here:\n\n1. The coalesce is likely to affect search performance because I believe prevents the constraint to be passed as is down to our c++ vtable implementation, forcing the constraint to be checked downstream by sqlite (+lalitm)\n\n2. I\u0027d probably make search-by-id explicit (i.e. id:1234 a bit like subject:foo in gmail) rather than automagic\n\n3. If we really want to do for the \"automagic\" option I think I prefer a bit more ddrone\u0027s approach in aosp/1958828 because should be more performant (would be nice if somebody could verify on a large trace though). IIRC a \"slice_id \u003d xxxx\" constraint is O(1) (Because the slice id is really the row number) and the \"slice.name LIKE x\" is something we are going to optimize soon (Actually we should move that to GLOBs as well as they are more performant if we do the planned work)",
+      "revId": "4eda2dde7d13585380e62686f45d692f8c4e03ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
