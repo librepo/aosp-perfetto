@@ -51,6 +51,24 @@
       "parentUuid": "977dbd8c_1a13e2e0",
       "revId": "b5c790c0430d6838ddf57c1f07b32f488c34ce0d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25749b77_c71120fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-01-31T23:10:38Z",
+      "side": 1,
+      "message": "I really like both ideas here — both showing args as a tree and separating args from the random fields of the `slice` table.\n\nMy personal take on the latter is that we should not display them in the UI by default (or at all) — they are useful only when you are trying to debug (something with) an SQL query, and with having a `Slice ID` in the UI, writing on that fairly rare occasion `select * from slice where id \u003d ${ID}` to get to that value doesn\u0027t really make it much harder. I haven\u0027t done anything in the past because I couldn\u0027t easily find the patch to see if it was intentional or not, but this patch makes it easy and shows that r.android.com/1690796 was the patch that added it, and it doesn\u0027t seem to be too intentional to show all of this info. But it might be a separate topic for discussion, so at least making it visually more distinct sounds like a great idea.\n\nI\u0027m excited about tree view as well. I have some minor feedback about the exact details of visualisation, which feel somewhat unfortunate (let me sent you all an email as otherwise sharing a trace and screenshots is a kind of pain), but it should be easy to tweak. My long-term dream here is to allow the user to dynamically collapse nested trees and show a brief summary when collapsed (I believe that DevTools\u0027 inspector does it rather well for JSON objects).",
+      "parentUuid": "9276d360_773fa6b2",
+      "revId": "b5c790c0430d6838ddf57c1f07b32f488c34ce0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
