@@ -16,6 +16,92 @@
       "message": "I find this UI feature really handy when exploring complicated traces where arguments are used for things like IDs that relate various sets of slices.",
       "revId": "599c026d14a68b965acacf467ab7a6df7730e26c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dab8563c_5bb16c7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-31T11:52:32Z",
+      "side": 1,
+      "message": "Some comments below but, as discussed offline, I\u0027d like to wait for Hector to be back here. He is refactoring a lot of this code.\n\nAs you might have realized right now the codebase in a bit of an awkward situation. We used to have controllers split in a dedicated worker, but moved away from that and are in the middle of a refactoring. \n\n\nOverall I like the feature UX wise and having a set is the way to go. Not sure what\u0027s the right way given the current state.",
+      "revId": "599c026d14a68b965acacf467ab7a6df7730e26c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a80c214_9ced39b8",
+        "filename": "ui/src/common/search_data.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-31T11:52:32Z",
+      "side": 1,
+      "message": "two questions here:\n\n1. This is mainly me not being up-to-date. Once upon a time we used to postMessage these across two workers, which required these structures to be serializable (that\u0027s why they are typedarrays or conventional arrays). I am 80% sure it\u0027s not the case anymore after we removed the controller thread, but would be nice if somebody in my team could check that (+octavian)\n\n2. What\u0027s the cardinality of this? Why is this a set?\n\nIn general the idea here is that everything that is an array has the same cardinality, they are really a column-oriented representation of search results. Can\u0027t tell if this is the case for sliceIdSet? But then we have already sliceIds on the top, so what\u0027s the deal with the set here? Seems a dupe?",
+      "range": {
+        "startLine": 25,
+        "startChar": 14,
+        "endLine": 25,
+        "endChar": 25
+      },
+      "revId": "599c026d14a68b965acacf467ab7a6df7730e26c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99a962a0_3c62e45f",
+        "filename": "ui/src/controller/search_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-31T11:52:32Z",
+      "side": 1,
+      "message": "note we are already pushing this few lines above. why duplicating it?",
+      "range": {
+        "startLine": 304,
+        "startChar": 38,
+        "endLine": 304,
+        "endChar": 45
+      },
+      "revId": "599c026d14a68b965acacf467ab7a6df7730e26c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d5a00ee_05b6e750",
+        "filename": "ui/src/tracks/chrome_slices/frontend.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-31T11:52:32Z",
+      "side": 1,
+      "message": "okay I understand this is for fast lookup. But then we should create the set on the receiving end, not send it twice.",
+      "range": {
+        "startLine": 106,
+        "startChar": 52,
+        "endLine": 106,
+        "endChar": 62
+      },
+      "revId": "599c026d14a68b965acacf467ab7a6df7730e26c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
