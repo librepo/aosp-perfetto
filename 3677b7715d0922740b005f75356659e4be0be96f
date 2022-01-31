@@ -16,6 +16,23 @@
       "message": "This is basically just a bug fix, but this case comes up a lot in magic-trace",
       "revId": "3677b7715d0922740b005f75356659e4be0be96f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1bce02b_290a10ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-31T11:45:04Z",
+      "side": 1,
+      "message": "Can you attach any trace that shows the problem here? I am not 100% sure I understand the root cause.\n\nI am a bit worried by the change as-is as that will add another sorting key which is not just a natural column and it might slow down significantly performances on large traces, if it causes the sort to fall back on sqlite\u0027s in-memory full tuple sort.\n\nThere might be a better way to solve this, which doesn\u0027t cause the problem above, but I cannot fully picture the problem in my mind right now. +lalit / +hjd.\n\nWe should probably wait for hjd@ on this one, he is refactoring a lot of code in the slices logic (See his outstanding CLs)",
+      "revId": "3677b7715d0922740b005f75356659e4be0be96f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
