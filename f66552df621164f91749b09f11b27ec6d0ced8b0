@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3dccb8a_c069e0b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1669494
+      },
+      "writtenOn": "2022-01-31T12:47:42Z",
+      "side": 1,
+      "message": "Hi Primiano, could you take a look if this fix looks reasonable to you?",
+      "revId": "f66552df621164f91749b09f11b27ec6d0ced8b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
