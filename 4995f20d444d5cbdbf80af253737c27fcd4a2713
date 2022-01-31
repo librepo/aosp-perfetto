@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "698be974_0006cc09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-31T11:00:31Z",
+      "side": 1,
+      "message": "Okie, looks almost perfect. Few minor comments left. \n\nTL;DR \"auto\" is great but also tricky :P",
+      "revId": "4995f20d444d5cbdbf80af253737c27fcd4a2713",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "610b995a_81e1340f",
+        "filename": "protos/perfetto/trace/sys_stats/sys_stats.proto",
+        "patchSetId": 20
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-31T11:00:31Z",
+      "side": 1,
+      "message": "cpufreq_khz",
+      "range": {
+        "startLine": 110,
+        "startChar": 18,
+        "endLine": 110,
+        "endChar": 25
+      },
+      "revId": "4995f20d444d5cbdbf80af253737c27fcd4a2713",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a74ced02_2cb59400",
+        "filename": "src/traced/probes/common/cpu_freq_info.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-31T11:00:31Z",
+      "side": 1,
+      "message": "this shouldn\u0027t be needed. If it is, plz make it \u003cunistd.h\u003e (we use \u003c\u003e for sytem headers, for clarity).\n\nBut then I don\u0027t see anything here that requires it, so should just be removed.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 19
+      },
+      "revId": "4995f20d444d5cbdbf80af253737c27fcd4a2713",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ffa8b56_425f83f3",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-31T11:00:31Z",
+      "side": 1,
+      "message": "const auto\u0026 cpufreq.\nOtherwise here you will accidentally make a copy, defeating all your optimization we discussed before :)\n\nSee https://godbolt.org/z/48jjYGbEE",
+      "range": {
+        "startLine": 247,
+        "startChar": 2,
+        "endLine": 247,
+        "endChar": 6
+      },
+      "revId": "4995f20d444d5cbdbf80af253737c27fcd4a2713",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
