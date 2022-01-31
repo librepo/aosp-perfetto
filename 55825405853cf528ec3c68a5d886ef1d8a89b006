@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df06ed46_8c94f848",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-31T12:46:00Z",
+      "side": 1,
+      "message": "LGTM % a nit. Feel free to submit once you make the change - sorry about missing this last time!",
+      "revId": "55825405853cf528ec3c68a5d886ef1d8a89b006",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3634b3f5_b790e1ae",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1797,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-31T12:46:00Z",
+      "side": 1,
+      "message": "Sorry for missing this last time - can this string be interned in the constructor given that it\u0027s just a constant?",
+      "range": {
+        "startLine": 1796,
+        "startChar": 70,
+        "endLine": 1797,
+        "endChar": 72
+      },
+      "revId": "55825405853cf528ec3c68a5d886ef1d8a89b006",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
