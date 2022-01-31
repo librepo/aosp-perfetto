@@ -16,6 +16,46 @@
       "message": "Totally fine to ignore this patch since it\u0027s an unofficial extension, but I figure the Fuchsia team might actually appreciate it and incorporate it into the official format.",
       "revId": "0810554eb2870720630ba7247501649ea9463644",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3cea39b_9013e31f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-31T12:42:52Z",
+      "side": 1,
+      "message": "Cool - thanks for the contribution - LGTM % a comment.",
+      "revId": "0810554eb2870720630ba7247501649ea9463644",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d636c01b_14cf9b47",
+        "filename": "src/trace_processor/importers/fuchsia/fuchsia_trace_tokenizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-01-31T12:42:52Z",
+      "side": 1,
+      "message": "Can you please expand this comment to add context about what this is and why you\u0027re doing it?",
+      "range": {
+        "startLine": 247,
+        "startChar": 7,
+        "endLine": 249,
+        "endChar": 32
+      },
+      "revId": "0810554eb2870720630ba7247501649ea9463644",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
