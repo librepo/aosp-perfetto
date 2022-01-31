@@ -137,6 +137,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9771d759_2c47ff72",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-01-31T19:01:58Z",
+      "side": 1,
+      "message": "Resolved.",
+      "parentUuid": "ff137bac_64871ccf",
+      "range": {
+        "startLine": 55,
+        "startChar": 16,
+        "endLine": 55,
+        "endChar": 26
+      },
+      "revId": "827cf303b1206ebd520cb8bb7a9210ad3a36510d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96dbadfc_06b37b02",

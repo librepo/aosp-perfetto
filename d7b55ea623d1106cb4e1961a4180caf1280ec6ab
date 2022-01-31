@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2997cc5d_629c0854",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 955,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-01-31T19:01:58Z",
+      "side": 0,
+      "message": "nit: revert line",
+      "revId": "d7b55ea623d1106cb4e1961a4180caf1280ec6ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

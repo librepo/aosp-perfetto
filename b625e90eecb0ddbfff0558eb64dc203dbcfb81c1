@@ -1,0 +1,233 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bf7488c_a000de6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-01-31T19:01:58Z",
+      "side": 1,
+      "message": "Thanks Mohit! A few last nits and comments, but otherwise this is ready to land I think.\n\nSami, did you want a last pass too?",
+      "revId": "b625e90eecb0ddbfff0558eb64dc203dbcfb81c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaf4806f_25277fdd",
+        "filename": "include/perfetto/tracing/internal/track_event_internal.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-01-31T19:01:58Z",
+      "side": 1,
+      "message": "uber-nit: remove extra whitespace before colon",
+      "range": {
+        "startLine": 47,
+        "startChar": 15,
+        "endLine": 47,
+        "endChar": 16
+      },
+      "revId": "b625e90eecb0ddbfff0558eb64dc203dbcfb81c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c82de812_42f91e46",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-01-31T19:01:58Z",
+      "side": 1,
+      "message": "nit (to avoid confusion in case someone else gets to this): lets remove this part, since it\u0027s not really possible to set custom default values in the TrackEventConfig constructor",
+      "range": {
+        "startLine": 58,
+        "startChar": 45,
+        "endLine": 59,
+        "endChar": 35
+      },
+      "revId": "b625e90eecb0ddbfff0558eb64dc203dbcfb81c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4321ae40_88fb0142",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-01-31T19:01:58Z",
+      "side": 1,
+      "message": "It\u0027s not really an incremental timestamp. You could name this variable differently, or you could make |timestamp| a non-const value param (like it was in the base patch set).",
+      "range": {
+        "startLine": 331,
+        "startChar": 7,
+        "endLine": 331,
+        "endChar": 21
+      },
+      "revId": "b625e90eecb0ddbfff0558eb64dc203dbcfb81c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17693eb9_be019bd2",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 973,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-01-31T19:01:58Z",
+      "side": 1,
+      "message": "nit: let\u0027s name this \"found_incremental_clock\" or similar, since the clock\u0027s presence alone doesn\u0027t tell you that all the timestamps are incremental.",
+      "range": {
+        "startLine": 973,
+        "startChar": 7,
+        "endLine": 973,
+        "endChar": 21
+      },
+      "revId": "b625e90eecb0ddbfff0558eb64dc203dbcfb81c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e7dee01_d4baa894",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 1000,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-01-31T19:01:58Z",
+      "side": 1,
+      "message": "mind adding:\n\n  EXPECT_EQ(clock.clock_id, kClockIdIncremental);",
+      "revId": "b625e90eecb0ddbfff0558eb64dc203dbcfb81c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6efea56_4ba3f645",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 1037,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-01-31T19:01:58Z",
+      "side": 1,
+      "message": "nit: add a comment above this line:\n\n  // Packet uses default (incremental) clock.",
+      "revId": "b625e90eecb0ddbfff0558eb64dc203dbcfb81c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b859bf22_8fb6910f",
+        "filename": "src/tracing/track_event_state_tracker.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-01-31T19:01:58Z",
+      "side": 1,
+      "message": "nit: no need for {} braces if \"if condition\" and \"if body\" both fit on one line each",
+      "range": {
+        "startLine": 53,
+        "startChar": 39,
+        "endLine": 53,
+        "endChar": 41
+      },
+      "revId": "b625e90eecb0ddbfff0558eb64dc203dbcfb81c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f7ca4f3_d960beef",
+        "filename": "src/tracing/track_event_state_tracker.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-01-31T19:01:58Z",
+      "side": 1,
+      "message": "nit: no need for {} braces if \"if condition\" and \"if body\" both fit on one line each",
+      "range": {
+        "startLine": 58,
+        "startChar": 66,
+        "endLine": 58,
+        "endChar": 68
+      },
+      "revId": "b625e90eecb0ddbfff0558eb64dc203dbcfb81c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f25da2a_0326b207",
+        "filename": "src/tracing/track_event_state_tracker.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-01-31T19:01:58Z",
+      "side": 1,
+      "message": "I think this one belongs into the if above. If you see a timestamp for a different clock_id, it should not affect the incremental clock\u0027s timestamp tracking.",
+      "revId": "b625e90eecb0ddbfff0558eb64dc203dbcfb81c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad4f1349_3166aaca",
+        "filename": "src/tracing/track_event_state_tracker.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-01-31T19:01:58Z",
+      "side": 1,
+      "message": "nit: no need for {} braces if \"if condition\" and \"if body\" both fit on one line each",
+      "range": {
+        "startLine": 235,
+        "startChar": 44,
+        "endLine": 235,
+        "endChar": 46
+      },
+      "revId": "b625e90eecb0ddbfff0558eb64dc203dbcfb81c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

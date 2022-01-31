@@ -100,6 +100,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a525eec_96b79cde",
+        "filename": "protos/perfetto/trace/clock_snapshot.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-01-31T19:01:58Z",
+      "side": 1,
+      "message": "Resolved.",
+      "parentUuid": "e28fc086_779030dc",
+      "revId": "3317945bea3556c1cc33e589bc856ec33b966605",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd3f7e5a_e9b19303",
@@ -348,6 +366,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a68e1ebc_80fd175c",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 973,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-01-31T19:01:58Z",
+      "side": 1,
+      "message": "Resolving.",
+      "parentUuid": "02556ad7_4a52db96",
+      "range": {
+        "startLine": 973,
+        "startChar": 0,
+        "endLine": 973,
+        "endChar": 53
+      },
+      "revId": "3317945bea3556c1cc33e589bc856ec33b966605",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0904b8b3_d41c4a05",
@@ -507,6 +549,24 @@
       "side": 1,
       "message": "This is copied from the it\u0027s earlier version ( see line 1017).. hence as of this change, I tried to maintain how it was earlier.",
       "parentUuid": "6c29394b_8bcfbc37",
+      "revId": "3317945bea3556c1cc33e589bc856ec33b966605",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28167f47_c000be9f",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-01-31T19:01:58Z",
+      "side": 1,
+      "message": "Resolved.",
+      "parentUuid": "ddda6c80_386e3f8e",
       "revId": "3317945bea3556c1cc33e589bc856ec33b966605",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -688,6 +748,30 @@
       "writtenOn": "2022-01-24T07:17:51Z",
       "side": 1,
       "message": "Maybe we should leave a TODO somewhere near here to also support incremental clocks other than the one default one. I don\u0027t think it\u0027s a particularly important use case, but still better to have a reminder about it.",
+      "range": {
+        "startLine": 179,
+        "startChar": 2,
+        "endLine": 179,
+        "endChar": 5
+      },
+      "revId": "3317945bea3556c1cc33e589bc856ec33b966605",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bf0b69e_db1eb8cf",
+        "filename": "src/tracing/track_event_state_tracker.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-01-31T19:01:58Z",
+      "side": 1,
+      "message": "Please address :)",
+      "parentUuid": "63675a89_cc60c1e1",
       "range": {
         "startLine": 179,
         "startChar": 2,
