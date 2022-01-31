@@ -16,6 +16,23 @@
       "message": "Totally reasonable if you don\u0027t want to make this UI tweak, but I find it makes Perfetto easier for users who only care about the arguments and not internal Perfetto details.",
       "revId": "b5c790c0430d6838ddf57c1f07b32f488c34ce0d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "977dbd8c_1a13e2e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-31T12:05:44Z",
+      "side": 1,
+      "message": "I quite like the visual effect (https://screenshot.googleplex.com/97WBAukhm2NBams).\n\nAndrew / Alex: thoughts on this?",
+      "revId": "b5c790c0430d6838ddf57c1f07b32f488c34ce0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
