@@ -89,6 +89,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5a58c11a_4003abb4",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-01-31T23:13:00Z",
+      "side": 1,
+      "message": "Actually we need both @timestamp and @incr_stamp in this function. So making the input non-const and updating it won\u0027t help. We need a new variable here.\n\nDo you recommend a better name ?",
+      "parentUuid": "4321ae40_88fb0142",
+      "range": {
+        "startLine": 331,
+        "startChar": 7,
+        "endLine": 331,
+        "endChar": 21
+      },
+      "revId": "b625e90eecb0ddbfff0558eb64dc203dbcfb81c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "17693eb9_be019bd2",
         "filename": "src/tracing/test/api_integrationtest.cc",
         "patchSetId": 22
@@ -203,6 +227,24 @@
       "writtenOn": "2022-01-31T19:01:58Z",
       "side": 1,
       "message": "I think this one belongs into the if above. If you see a timestamp for a different clock_id, it should not affect the incremental clock\u0027s timestamp tracking.",
+      "revId": "b625e90eecb0ddbfff0558eb64dc203dbcfb81c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71f2368d_1596543f",
+        "filename": "src/tracing/track_event_state_tracker.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-01-31T23:13:00Z",
+      "side": 1,
+      "message": "Makes sense. My bad.",
+      "parentUuid": "0f25da2a_0326b207",
       "revId": "b625e90eecb0ddbfff0558eb64dc203dbcfb81c1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
