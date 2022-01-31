@@ -41,6 +41,8 @@ import {
   SubQueryAttrs,
   TableAttrs
 } from './pivot_table_common';
+import {TracingSession} from './recordingV2/recording_target_v2';
+import {RecordingTargetV2} from './recordingV2/target';
 import {
   AdbRecordingTarget,
   Area,
@@ -102,6 +104,7 @@ function clearTraceState(state: StateDraft) {
   const nextId = state.nextId;
   const recordConfig = state.recordConfig;
   const recordingTarget = state.recordingTarget;
+  const recordingTargetV2 = state.recordingTargetV2;
   const fetchChromeCategories = state.fetchChromeCategories;
   const extensionInstalled = state.extensionInstalled;
   const availableAdbDevices = state.availableAdbDevices;
@@ -746,6 +749,16 @@ export const StateActions = {
   setRecordingTarget(state: StateDraft, args: {target: RecordingTarget}): void {
     state.recordingTarget = args.target;
   },
+
+  setRecordingTargetV2(state: StateDraft, args: {target: RecordingTargetV2}):
+      void {
+        state.recordingTargetV2 = args.target;
+      },
+
+  setTracingSession(state: StateDraft, args: {tracingSession: TracingSession}):
+      void {
+        state.tracingSession = args.tracingSession;
+      },
 
   setFetchChromeCategories(state: StateDraft, args: {fetch: boolean}): void {
     state.fetchChromeCategories = args.fetch;

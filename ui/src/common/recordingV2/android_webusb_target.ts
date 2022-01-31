@@ -1,0 +1,54 @@
+// Copyright (C) 2022 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+import {globals} from '../../frontend/globals';
+import {TraceConfig} from '../protos';
+
+import {RecordingTargetV2, TracingSession} from './recording_target_v2';
+import {TracedConsumerConnection} from './traced_consumer_connection';
+
+export class AndroidWebusbTarget extends RecordingTargetV2 {
+  constructor(private usbDevice: USBDevice) {
+    super();
+  }
+
+  getTargetType() {
+    return 'ANDROID';
+  }
+
+  // TODO: fetch the OS from somewhere
+  getTargetOs(): string {
+    return '';
+  }
+
+  getSerialNumber() {
+    return this.usbDevice.serialNumber;
+  }
+
+  canStartTracing(): boolean {
+    return !globals.state.recordingInProgress &&
+        globals.state.recordConfig.mode !== 'LONG_TRACE';
+  }
+
+  createTracingSession(): TracingSession {
+    const traceConfig: TraceConfig = this.genConfig(globals.state.recordConfig);
+    const tracingSession = new TracedConsumerConnection();
+    tracingSession.start(traceConfig);
+    return tracingSession;
+  }
+
+  getName(): string {
+    return 'ANDROID_WEBUSB';
+  }
+}
