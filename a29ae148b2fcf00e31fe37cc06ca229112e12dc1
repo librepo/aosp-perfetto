@@ -16,6 +16,23 @@
       "message": "This is useful in any trace that has absolute time info. See also my extension for absolute time info in the Fuchsia Trace Format.",
       "revId": "a29ae148b2fcf00e31fe37cc06ca229112e12dc1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8b438e5_d53d154d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-31T12:10:56Z",
+      "side": 1,
+      "message": "Let\u0027s wait for Hector on this one. In general \"abs time\" has been a very popular request and hector had thoughts here.\n\nTHere are various things that need to be done at various levels:\n1. Have a way to toggle between:\n  -  \"time since the start of the trace\" (the only time we have today)\n  - Absolute time in trace time (CLOCK_BOOTTIME in 99% of the traces) \n  - Absolute time in CLOCK_REALTIME (requires clock snapshots to be present in the trace)\n2. Show abstime in the brush timeline at the top\n3. Show abstime in the slice details (What you are doing here)\n",
+      "revId": "a29ae148b2fcf00e31fe37cc06ca229112e12dc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
