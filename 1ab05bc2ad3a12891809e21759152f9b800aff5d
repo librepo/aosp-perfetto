@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7c31960_222320ac",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-01-31T11:55:50Z",
+      "side": 1,
+      "message": "I am thinking more about this. Are you sure these are the only places where we hit this issue. If so I could be fine taking this patch, but as I said above, this will break again in future as it\u0027s an untested path.\n\nAre you really sure these are the only places? I would have expected other places to break:\n- The serviceworker registration\n- The WebUSB code for the recording page\n- The \"new Worker\" calls\n\nAFAIK they all require secure origins? (I didn\u0027t try though)",
+      "parentUuid": "deaa55bc_020f5959",
+      "range": {
+        "startLine": 11,
+        "startChar": 22,
+        "endLine": 12,
+        "endChar": 34
+      },
+      "revId": "1ab05bc2ad3a12891809e21759152f9b800aff5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b13a6243_f681bf20",
