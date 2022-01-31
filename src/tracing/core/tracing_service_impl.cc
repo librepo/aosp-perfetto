@@ -1164,6 +1164,12 @@ base::Status TracingServiceImpl::StartTracing(TracingSessionID tsid) {
                   TraceConfig::TriggerConfig::STOP_TRACING &&
               !tracing_session_ptr->received_triggers.empty())
             return;
+          // Skip the FlushAndDisableTracing call in case tracing has already
+          // been disabled. This can for example happen if this delayed task
+          // is executed during application shutdown process.
+          TracingSession* tracing_session = weak_this->GetTracingSession(tsid);
+          if (tracing_session->state == TracingSession::DISABLED)
+            return;
           // In all other cases (START_TRACING or no triggers) we flush
           // after |trace_duration_ms| unconditionally.
           weak_this->FlushAndDisableTracing(tsid);
