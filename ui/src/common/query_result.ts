@@ -218,6 +218,8 @@ class QueryResultImpl implements QueryResult, WritableQueryResult {
   private _numRows = 0;
   private _isComplete = false;
   private _errorInfo: QueryErrorInfo;
+  private _statementCount = 0;
+  private _statementWithOutputCount = 0;
 
   constructor(errorInfo: QueryErrorInfo) {
     this._errorInfo = errorInfo;
@@ -249,6 +251,12 @@ class QueryResultImpl implements QueryResult, WritableQueryResult {
   }
   columns(): string[] {
     return this.columnNames;
+  }
+  statementCount(): number {
+    return this._statementCount;
+  }
+  statementWithOutputCount(): number {
+    return this._statementWithOutputCount;
   }
 
   iter<T extends Row>(spec: T): RowIterator<T> {
@@ -336,6 +344,12 @@ class QueryResultImpl implements QueryResult, WritableQueryResult {
             // numColumns == 0 is  plausible for queries like CREATE TABLE ... .
             assertTrue(parsedBatch.numCells === 0);
           }
+          break;
+        case 4:  // statement_count
+          this._statementCount = reader.uint32();
+          break;
+        case 5:  // statement_with_output_count
+          this._statementWithOutputCount = reader.uint32();
           break;
         default:
           console.warn(`Unexpected QueryResult field ${tag >>> 3}`);
