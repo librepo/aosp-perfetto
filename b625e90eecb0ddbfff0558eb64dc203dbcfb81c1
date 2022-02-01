@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "febb77f1_b42dd400",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-02-01T03:10:13Z",
+      "side": 1,
+      "message": "Yeah, looks good, thanks for persisting! Let\u0027s address the outstanding comments and get this in!",
+      "revId": "b625e90eecb0ddbfff0558eb64dc203dbcfb81c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aaf4806f_25277fdd",
@@ -36,6 +53,29 @@
         "startChar": 15,
         "endLine": 47,
         "endChar": 16
+      },
+      "revId": "b625e90eecb0ddbfff0558eb64dc203dbcfb81c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d2c107c_3cb79caf",
+        "filename": "include/perfetto/tracing/internal/track_event_internal.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-02-01T03:10:13Z",
+      "side": 1,
+      "message": "nit: no space inside \"nanoseconds\"",
+      "range": {
+        "startLine": 102,
+        "startChar": 23,
+        "endLine": 102,
+        "endChar": 24
       },
       "revId": "b625e90eecb0ddbfff0558eb64dc203dbcfb81c1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
@@ -113,6 +153,76 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7a8c03b8_2f439caf",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-02-01T03:10:13Z",
+      "side": 1,
+      "message": "Good point, maybe we can call this something like sequence_timestamp to indicate that it\u0027s meant to be the one the sequence itself is tracking.",
+      "parentUuid": "5a58c11a_4003abb4",
+      "range": {
+        "startLine": 331,
+        "startChar": 7,
+        "endLine": 331,
+        "endChar": 21
+      },
+      "revId": "b625e90eecb0ddbfff0558eb64dc203dbcfb81c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8643c177_419249b4",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-02-01T03:10:13Z",
+      "side": 1,
+      "message": "This is now nanoseconds rather than microseconds, right?",
+      "range": {
+        "startLine": 358,
+        "startChar": 42,
+        "endLine": 358,
+        "endChar": 48
+      },
+      "revId": "b625e90eecb0ddbfff0558eb64dc203dbcfb81c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8907617_7fed3c9f",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-02-01T03:10:13Z",
+      "side": 1,
+      "message": "This is okay for now, but something to check in the future would be the effective code size from comparing passing the timestamp as a reference like this vs. passing it by value. base::TimeTicks is passed by value for this reason, but our timestamp object is bigger however.",
+      "range": {
+        "startLine": 415,
+        "startChar": 4,
+        "endLine": 415,
+        "endChar": 35
+      },
+      "revId": "b625e90eecb0ddbfff0558eb64dc203dbcfb81c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "17693eb9_be019bd2",
         "filename": "src/tracing/test/api_integrationtest.cc",
         "patchSetId": 22
@@ -164,6 +274,52 @@
       "writtenOn": "2022-01-31T19:01:58Z",
       "side": 1,
       "message": "nit: add a comment above this line:\n\n  // Packet uses default (incremental) clock.",
+      "revId": "b625e90eecb0ddbfff0558eb64dc203dbcfb81c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cccd7409_c7441a13",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 1075,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-02-01T03:10:13Z",
+      "side": 1,
+      "message": "kInstantEvent1Time",
+      "range": {
+        "startLine": 1075,
+        "startChar": 21,
+        "endLine": 1075,
+        "endChar": 38
+      },
+      "revId": "b625e90eecb0ddbfff0558eb64dc203dbcfb81c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7cb3267_2911c096",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 1081,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-02-01T03:10:13Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 1081,
+        "startChar": 21,
+        "endLine": 1081,
+        "endChar": 38
+      },
       "revId": "b625e90eecb0ddbfff0558eb64dc203dbcfb81c1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
