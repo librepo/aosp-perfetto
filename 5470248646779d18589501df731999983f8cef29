@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "223e46a1_d02595b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-02-01T18:12:44Z",
+      "side": 1,
+      "message": "Any chance we can make the keys shorter, too? I mean, you probably don\u0027t have more than a few dozen traces in your local storage, right?",
+      "revId": "5470248646779d18589501df731999983f8cef29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b12c86ea_361d193c",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-02-01T18:12:44Z",
+      "side": 1,
+      "message": "nit: duplicate numbers?",
+      "range": {
+        "startLine": 123,
+        "startChar": 62,
+        "endLine": 123,
+        "endChar": 66
+      },
+      "revId": "5470248646779d18589501df731999983f8cef29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
