@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5c1a7b5_5046a4bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-01T18:58:35Z",
+      "side": 1,
+      "message": "tbh it\u0027s a bit of a hassle right now:\n1. it would break existing things\n\n2. We cannot just truncate the UUID beacause in some cases the MSB or LSB (can\u0027t remember which one) is not set (There was some fallback in TP where if the trace doesn\u0027t have a read UUID we generate one hashing the 1st page of the trace, but then IIRC that sets only half uuid)\n\n3. Makes debugging a little bit easier as you can search the UUID in google3 / plx and other tools (assuming everybody else uses the same UUIDs).\n\nI\u0027d leave it for now tbh unless you feel strongly about this.",
+      "parentUuid": "223e46a1_d02595b0",
+      "revId": "5470248646779d18589501df731999983f8cef29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b12c86ea_361d193c",
