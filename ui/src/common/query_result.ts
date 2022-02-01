@@ -337,6 +337,12 @@ class QueryResultImpl implements QueryResult, WritableQueryResult {
             assertTrue(parsedBatch.numCells === 0);
           }
           break;
+        case 4:
+          reader.skipType(tag & 7);
+          break;
+        case 5:
+          reader.skipType(tag & 7);
+          break;
         default:
           console.warn(`Unexpected QueryResult field ${tag >>> 3}`);
           reader.skipType(tag & 7);
