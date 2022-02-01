@@ -34,6 +34,24 @@
       "parentUuid": "f79561bf_6ee23060",
       "revId": "a28312184e6863b635c7074fb4a0d2a4c2d5c029",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cc6b24c_eab9388f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-02-01T14:36:28Z",
+      "side": 1,
+      "message": "Given that Flush expects not to get called for disabled but we can be racy it seems best for flush to validate its assumptions and bail out if false.\n\nKeeps the rest of our code base sane without having to be paranoid and consider not calling flush in some edge cases.",
+      "parentUuid": "f79561bf_6ee23060",
+      "revId": "a28312184e6863b635c7074fb4a0d2a4c2d5c029",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
