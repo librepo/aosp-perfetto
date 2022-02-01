@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb560f6b_59d44f85",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-01T10:12:16Z",
+      "side": 1,
+      "message": "The code looks good but the CI is failing.\nI think you are missing a GN rule from the unittest to the src/traced/probes/common/cpu_freq_info_for_testing.h\n\nYou can check yourself running \"gn check out/xxx\"\n\nShould be easy to fix by adding the missing \"dep\" in the test target.\n\nSee errors in https://ci.perfetto.dev/#!/logs/20220201001713--cls-1924937-23--linux-clang-x86_64-debug",
+      "revId": "e331f36a18ee019ef6334922b4fdba20a02bfb11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
