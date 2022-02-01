@@ -19,6 +19,7 @@ import {
 } from '../base/string_utils';
 import {Actions} from '../common/actions';
 import {TRACE_SUFFIX} from '../common/constants';
+import {RECORDING_V2_FLAG} from '../common/feature_flags';
 import {
   AndroidLogConfig,
   AndroidLogId,
@@ -31,12 +32,13 @@ import {
   HeapprofdConfig,
   JavaContinuousDumpConfig,
   JavaHprofConfig,
+  MeminfoCounters,
   NativeContinuousDumpConfig,
   ProcessStatsConfig,
   SysStatsConfig,
   TraceConfig,
+  VmstatCounters,
 } from '../common/protos';
-import {MeminfoCounters, VmstatCounters} from '../common/protos';
 import {
   AdbRecordingTarget,
   isAdbTarget,
@@ -675,7 +677,8 @@ export class RecordController extends Controller<'main'> implements Consumer {
     if (this.app.state.recordingInProgress === this.recordingInProgress) return;
     this.recordingInProgress = this.app.state.recordingInProgress;
 
-    if (this.recordingInProgress) {
+    if (RECORDING_V2_FLAG.get()) {
+    } else if (this.recordingInProgress) {
       this.startRecordTrace(traceConfig);
     } else {
       this.stopRecordTrace();
