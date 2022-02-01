@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c274a3bd_c9299d32",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2069,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-01T16:42:02Z",
+      "side": 0,
+      "message": "don\u0027t we still need this somewhere (in some common path, maybe ReadBuffers or maybefilter...)?\nTBH I don\u0027t know what to expect from scudo anymore. If we do a bunch of 1MB allocations/free in a bunch of contiguous tasks, will it behave?\n\nMaybe I\u0027d just add a call to aybeReleaseAllocatorMemToOS (without the OnScopeExit) right between \"MaybeFilterPackets\" call and the \"return packets\"?\n\nFrankly I don\u0027t know what to expect anymore ¯\\_(ツ)_/¯ can be convinced both ways, you have looked into this more than myself at this point",
+      "range": {
+        "startLine": 2069,
+        "startChar": 45,
+        "endLine": 2069,
+        "endChar": 73
+      },
+      "revId": "d8712019833e6a7a362e4038c05f8836b34a977d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
