@@ -22,6 +22,30 @@
       },
       "revId": "d8712019833e6a7a362e4038c05f8836b34a977d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0254407_219ad726",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2069,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-02-01T18:33:19Z",
+      "side": 0,
+      "message": "Just my opinion, but I think we don\u0027t need this anymore.\n\nWith the previous CL, out allocation pattern for filtering a 32Mb buffer is:\n\nmalloc(1Mb)\nfree()\nmalloc(1Mb)\nfree()\n.... x32\n\nafter the last free RSS usage is around 6 Mbytes. I think scudo might keep the last 1Mb allocation for a little bit longer, to prevent use after frees, but it won\u0027t keep all of them\n\nBefore the previous CL, our allocation pattern for filtering a 32Mb buffer was:\n\nmalloc(32Mb)\nfree()\n\nscudo kept the whole 32Mb allocation to prevent use after free, until a new allocation/free was made (but we made none).\n\nWe have a 32 Mb watchdog: our memory usage should always stay below 32 Mb. If scudo delays a 32 Mb free and we trigger the watchdog, the problem is not scudo, the problem is the unaccounted 32 Mb allocation (assuming that scudo is smart enough to reuse memory for 1Mb allocations, and based on the above observations, I think it is).\n\nI can be convinced otherwise. In that case let\u0027s change the TODO.\n\nThanks!",
+      "parentUuid": "c274a3bd_c9299d32",
+      "range": {
+        "startLine": 2069,
+        "startChar": 45,
+        "endLine": 2069,
+        "endChar": 73
+      },
+      "revId": "d8712019833e6a7a362e4038c05f8836b34a977d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
