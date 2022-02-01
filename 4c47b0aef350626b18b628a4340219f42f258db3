@@ -125,6 +125,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8eefcd3e_794a626c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-02-01T18:34:52Z",
+      "side": 1,
+      "message": "Discussed offline: we decided to merge this now.",
+      "parentUuid": "38b2434c_1c452201",
+      "revId": "4c47b0aef350626b18b628a4340219f42f258db3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5a75c1a_784f124f",
