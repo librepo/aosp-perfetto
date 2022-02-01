@@ -16,6 +16,24 @@
       "message": "Hey so first of all, thanks a lot for the debugging and the thorough comment. I agree with what you wrote, can see the race when inspecting the code.\nI think this fix might fix the specific issue but I spotted other places which might have the same problem.\nThere are other places that posttask(FlushAndDisableTracing), e.g. the trigger one on line 1545 and MaybeSaveTraceForBugreport.\n\nIn all these cases the issue is the same: the tracing session might be disabled (or even deleted) by other means while we get to the task.\n\nNow, the deleted case is actually fine, because we\u0027d call FlushAndDisable() which then would call Flush() which then would realize that GetTracingSession(tsid) \u003d\u003d nullptr and bail out with a DLOG.\n\nInstead if the session gets only stopped (i.e. disabled) but not deleted, we\u0027d propagate a flush request to the producer, which is borderline correct and can cause odd behavrious in producers, like it\u0027s happening in the chromium case.\n\nNote that you can hit the same issue if you manage to invoke Flush from the consumer IPC port (E.g. from the UI) right in the middle of a disabling request being served. \n\nFor all these cases my theory is that the best place to intercept and deal with this is in TracingServiceImpl::Flush.\n\nIn that code we:\n- check if the session exists already\n- check if the session hasn\u0027t too many flushes pending\n- At that point I think we could check that the state is \u003d\u003d STARTED  and if not reject the request without propagating the flush.\n\n\nStephen, Eric, Daniele: thoughts?",
       "revId": "a28312184e6863b635c7074fb4a0d2a4c2d5c029",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36af7e2e_ca124f7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-02-01T14:26:39Z",
+      "side": 1,
+      "message": "What you suggest makes sense to me Primiano 😊 It also matches what we do in other places, e.g. in PeriodicClearIncrementalStateTask().",
+      "parentUuid": "f79561bf_6ee23060",
+      "revId": "a28312184e6863b635c7074fb4a0d2a4c2d5c029",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
