@@ -1,0 +1,24 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000019999961",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1964551?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "fb44b217_ee31ebc0",
+        "filename": "TEST_MAPPING",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2022-02-01T23:21:57Z",
+      "side": 1,
+      "message": "Invalid JSON data in TEST_MAPPING file. Failed to parse JSON data: {\n  \"presubmit\": [\n    {\n      \"name\": \"CtsPerfettoTestCases\"\n    },\n    // Additional presubmit tests that explicitly exercise\n    // Perfetto\u0027s backend\n    {\n      \"name\": \"libsurfaceflinger_unittest\"\n    }\n  ],\n  \"hwasan-postsubmit\": [\n    {\n      \"name\": \"CtsPerfettoTestCases\"\n    },\n  ],\n}\n",
+      "revId": "4e85210f54c8c95019f0dbf172d3e25393098171",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
