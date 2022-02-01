@@ -13,6 +13,7 @@
 // limitations under the License.
 
 import {assertTrue} from '../base/logging';
+import {PivotTree} from '../controller/pivot_table_redux_controller';
 import {RecordConfig} from '../controller/record_config_types';
 
 import {
@@ -21,6 +22,7 @@ import {
   SubQueryAttrs,
   TableAttrs
 } from './pivot_table_common';
+import {ColumnType} from './query_result';
 
 /**
  * A plain js object, holding objects of type |Class| keyed by string id.
@@ -329,6 +331,32 @@ export interface PivotTableState {
   selectedTrackIds?: number[];
 }
 
+// Auxiliary metadata needed to parse the query result, as well as to render it
+// correctly. Generated together with the text of query and passed without the
+// change to the query response.
+export interface PivotTableReduxQueryMetadata {
+  pivotColumns: string[];
+  aggregationColumns: string[];
+}
+
+export interface PivotTableReduxQuery {
+  text: string;
+  metadata: PivotTableReduxQueryMetadata;
+}
+
+export interface PivotTableReduxResult {
+  rows: ColumnType[][];
+  tree: PivotTree;
+  metadata: PivotTableReduxQueryMetadata;
+}
+
+export interface PivotTableReduxState {
+  enabled: boolean;
+  queryId: number;
+  query: PivotTableReduxQuery|null;
+  queryResult: PivotTableReduxResult|null;
+}
+
 export interface LoadedConfigNone {
   type: 'NONE';
 }
@@ -388,6 +416,7 @@ export interface State {
   traceConversionInProgress: boolean;
   pivotTableConfig: PivotTableConfig;
   pivotTable: ObjectById<PivotTableState>;
+  pivotTableRedux: PivotTableReduxState;
 
   /**
    * This state is updated on the frontend at 60Hz and eventually syncronised to
