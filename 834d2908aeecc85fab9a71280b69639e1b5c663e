@@ -33,6 +33,24 @@
       "message": "Nice to be able to play with this in the UI a bit 😊\n\nA few first questions/comments, some of which may be better explored in your pending doc(s) 😊\n\n(1) The current edit UI is only temporary I presume? (nits:\n - Can we make the labels of the checkboxes in the edit UI click-able too?\n - Can we keep the pivot table state between selecting different details panels and the pivot table v2?\n - How do you select the order of columns? 😊)\n\n(2) The Pivot table itself currently only shows the non-leaf-level rows when you collapse a row. Is this a conscious change? e.g. in the old Pivot table, you\u0027d have rows:\n\n  X      500\n  X  A   300\n  X  B   200\n  \nwhereas in v2, you only get the last two (and the first one appears when you collapse X).\n\n(3) We\u0027ve got this tree object structure now as an interface between controller and frontend. Do we think that all of our use cases can be represented well with this (and don\u0027t explode the tree)?\n - (Btw, I\u0027m having a hard time parsing the tree construction code.. maybe worth some comments 😊)",
       "revId": "834d2908aeecc85fab9a71280b69639e1b5c663e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e1292d5_1aa5e368",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-02-02T15:25:58Z",
+      "side": 1,
+      "message": "I\u0027ve realized that I forgot to upload the latest version with more comments before; hopefully there\u0027s a bit more context to what\u0027s happening in the CL\n\n(1) The current UI is temporary, yes. The order is basically determined by the order in which you click the checkboxes (which I understand is rather silly, but was easier to implement that something more user-friendly; I can continue to work on it in this CL, but probably would be better to send as the first follow-up), with the caveat that \u0027slice\u0027 table columns will always be after other columns\n\n(2) Nope; it does make sense to show the intermediate rows I think, I\u0027ll change that\n\n(3) Most likely the structure would have to be modified somehow. I think it does not make sense to try to future-proof it for all the other usecases right now.\n\nI\u0027ll add more comments to the tree construction code",
+      "parentUuid": "79ccfaed_0531ce7b",
+      "revId": "834d2908aeecc85fab9a71280b69639e1b5c663e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
