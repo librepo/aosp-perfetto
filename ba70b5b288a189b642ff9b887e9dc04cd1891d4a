@@ -1,0 +1,164 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4264351f_e36ab16f",
+        "filename": "ui/src/controller/pivot_table_redux_controller.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-02-02T16:33:08Z",
+      "side": 1,
+      "message": "Should perhaps be a bit more clear (or are errors enough to tell this).\n\nLike will we know without looking at code line numbers that this.lastRow \u003d\u003d\u003d null?\n\nIf not I would suggest\n\nthrow new Error(\u0027this.lastRow \u003d\u003d\u003d null, this should not happen\u0027)\n\nHere and below.",
+      "range": {
+        "startLine": 39,
+        "startChar": 23,
+        "endLine": 39,
+        "endChar": 40
+      },
+      "revId": "ba70b5b288a189b642ff9b887e9dc04cd1891d4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f39c14b5_6ed3c8df",
+        "filename": "ui/src/controller/pivot_table_redux_controller.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-02-02T16:33:08Z",
+      "side": 1,
+      "message": "This line is common with both if/else statements.",
+      "revId": "ba70b5b288a189b642ff9b887e9dc04cd1891d4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c101107a_c78cd22d",
+        "filename": "ui/src/controller/pivot_table_redux_controller.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-02-02T16:33:08Z",
+      "side": 1,
+      "message": "It might read nicer if you do\n```\nlet tree \u003d this.root;\nlet no_last_row \u003d this.lastRow \u003d\u003d\u003d null;\nthis.lastRow \u003d row;\nif (no_last_row) {\n  // DO if as normal\n  return;\n}\n// do statements in the else without the bracket indentation\n```",
+      "revId": "ba70b5b288a189b642ff9b887e9dc04cd1891d4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9af7ad78_87ae1d1e",
+        "filename": "ui/src/controller/pivot_table_redux_controller.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-02-02T16:33:08Z",
+      "side": 1,
+      "message": "nit: other its calls -\u003e its other calls",
+      "range": {
+        "startLine": 136,
+        "startChar": 13,
+        "endLine": 136,
+        "endChar": 28
+      },
+      "revId": "ba70b5b288a189b642ff9b887e9dc04cd1891d4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a56ce7ff_018c1d86",
+        "filename": "ui/src/frontend/pivot_table_redux.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-02-02T16:33:08Z",
+      "side": 1,
+      "message": "return;\n\nand then remove else nesting.",
+      "revId": "ba70b5b288a189b642ff9b887e9dc04cd1891d4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dc85646_6c3c4048",
+        "filename": "ui/src/frontend/pivot_table_redux.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-02-02T16:33:08Z",
+      "side": 1,
+      "message": "Should we rethrow if it isn\u0027t a QueryGeneratorError since we didn\u0027t handle it?",
+      "revId": "ba70b5b288a189b642ff9b887e9dc04cd1891d4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b3b0f04_60d5475d",
+        "filename": "ui/src/frontend/pivot_table_redux_query_generator.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-02-02T16:33:08Z",
+      "side": 1,
+      "message": "this sentence has a lot of negatives.\n\nI believe you are saying\n\n\u0027Presumably neither table names nor columns contain periods, so this should not lead to collisions\u0027\n\nIs that correct?",
+      "range": {
+        "startLine": 56,
+        "startChar": 7,
+        "endLine": 56,
+        "endChar": 77
+      },
+      "revId": "ba70b5b288a189b642ff9b887e9dc04cd1891d4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9739bb3f_7cdd4d61",
+        "filename": "ui/src/frontend/pivot_table_redux_query_generator.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-02-02T16:33:08Z",
+      "side": 1,
+      "message": "Note that even if you have an exaggeration you might need things that aren\u0027t just in thread_slice.\n\nBecause if you were summing dur and thread_dur\n\nI\u0027d expect to see process async slices in dur (but NULL for thread_dur).\n\nSo it will become a case were you need both (slice LEFT JOIN thread_slice USING (id))",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 63
+      },
+      "revId": "ba70b5b288a189b642ff9b887e9dc04cd1891d4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
