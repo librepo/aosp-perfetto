@@ -44,3 +44,16 @@ SELECT CREATE_FUNCTION(
         $cur_frame_exact > $neighbour_frame_exact + 0.5 + 1e-9
     END'
 );
+
+SELECT CREATE_FUNCTION(
+  -- Function : function takes the cur_frame_exact, prev_frame_exact and
+  -- next_frame_exact and returns the value of the jank budget of the frame.
+  -- JankBudget is the amount of time we need to reduce the janky update for it
+  -- to be no longer considered janky.
+  'JankBudgetFrameExact(cur_frame_exact FLOAT, prev_frame_exact FLOAT, ' ||
+  ' next_frame_exact FLOAT)',
+  -- Returns the jank budget
+  'FLOAT',
+  'SELECT CAST(MAX(($cur_frame_exact - $prev_frame_exact), 
+      ($cur_frame_exact - $next_frame_exact)) - 0.5 AS FLOAT)'
+);
