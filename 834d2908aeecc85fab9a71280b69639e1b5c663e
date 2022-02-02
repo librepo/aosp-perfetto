@@ -16,6 +16,23 @@
       "message": "Let me ping the CI bot to send us some links to the build artifacts.",
       "revId": "834d2908aeecc85fab9a71280b69639e1b5c663e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79ccfaed_0531ce7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-02-02T15:05:36Z",
+      "side": 1,
+      "message": "Nice to be able to play with this in the UI a bit 😊\n\nA few first questions/comments, some of which may be better explored in your pending doc(s) 😊\n\n(1) The current edit UI is only temporary I presume? (nits:\n - Can we make the labels of the checkboxes in the edit UI click-able too?\n - Can we keep the pivot table state between selecting different details panels and the pivot table v2?\n - How do you select the order of columns? 😊)\n\n(2) The Pivot table itself currently only shows the non-leaf-level rows when you collapse a row. Is this a conscious change? e.g. in the old Pivot table, you\u0027d have rows:\n\n  X      500\n  X  A   300\n  X  B   200\n  \nwhereas in v2, you only get the last two (and the first one appears when you collapse X).\n\n(3) We\u0027ve got this tree object structure now as an interface between controller and frontend. Do we think that all of our use cases can be represented well with this (and don\u0027t explode the tree)?\n - (Btw, I\u0027m having a hard time parsing the tree construction code.. maybe worth some comments 😊)",
+      "revId": "834d2908aeecc85fab9a71280b69639e1b5c663e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
