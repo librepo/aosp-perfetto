@@ -237,6 +237,9 @@ CREATE VIEW {{prefix}}_jank_maybe_null_prev_and_next AS
 
 -- This just uses prev_jank and next_jank to see if each "update" event is a
 -- jank.
+-- For JankBudget we use the frames_exact of current, previous and next to find the
+-- jank budget in exact frame count. We then multiply by avg_vsync_interna/1e6 to get
+-- the jank budget value in milli seconds (ms).
 DROP VIEW IF EXISTS {{prefix}}_jank;
 CREATE VIEW {{prefix}}_jank AS
   SELECT
@@ -244,6 +247,8 @@ CREATE VIEW {{prefix}}_jank AS
     (next_jank IS NOT NULL AND next_jank) OR
     (prev_jank IS NOT NULL AND prev_jank)
     AS jank,
+    JankBudget(gesture_frames_exact, prev_gesture_frames_exact,
+      next_gesture_frames_exact) * avg_vsync_interval/1e6  AS jank_budget,
     *
   FROM {{prefix}}_jank_maybe_null_prev_and_next
   ORDER BY {{id_field}} ASC, ts ASC;
@@ -274,6 +279,9 @@ CREATE VIEW {{prefix}}_jank_output AS
         SELECT CAST(SUM(dur)/1e6 AS REAL) FROM {{prefix}}_jank WHERE jank
       ),
       'num_{{prefix}}_update_count', COUNT(*),
-      'num_{{prefix}}_update_jank_count', SUM(jank)
+      'num_{{prefix}}_update_jank_count', SUM(jank),
+      '{{prefix}}_jank_budget_ms', (
+        SELECT CAST(SUM(jank_budget) AS REAL) FROM {{prefix}}_jank WHERE jank
+      )
     )
   FROM {{prefix}}_jank;
