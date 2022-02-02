@@ -244,6 +244,8 @@ CREATE VIEW {{prefix}}_jank AS
     (next_jank IS NOT NULL AND next_jank) OR
     (prev_jank IS NOT NULL AND prev_jank)
     AS jank,
+    JankBudgetFrameExact(gesture_frames_exact, prev_gesture_frames_exact,
+      next_gesture_frames_exact) AS jank_budget_frame_exact,
     *
   FROM {{prefix}}_jank_maybe_null_prev_and_next
   ORDER BY {{id_field}} ASC, ts ASC;
@@ -274,6 +276,10 @@ CREATE VIEW {{prefix}}_jank_output AS
         SELECT CAST(SUM(dur)/1e6 AS REAL) FROM {{prefix}}_jank WHERE jank
       ),
       'num_{{prefix}}_update_count', COUNT(*),
-      'num_{{prefix}}_update_jank_count', SUM(jank)
+      'num_{{prefix}}_update_jank_count', SUM(jank),
+      '{{prefix}}_jank_budget_ms', (
+        SELECT CAST(SUM(jank_budget_frame_exact) * 60 / 1e+6
+          AS REAL) FROM {{prefix}}_jank WHERE jank
+      )
     )
   FROM {{prefix}}_jank;
