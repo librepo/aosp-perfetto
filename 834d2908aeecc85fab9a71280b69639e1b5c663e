@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b145489_484bcb0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-02-02T14:07:13Z",
+      "side": 1,
+      "message": "Let me ping the CI bot to send us some links to the build artifacts.",
+      "revId": "834d2908aeecc85fab9a71280b69639e1b5c663e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
