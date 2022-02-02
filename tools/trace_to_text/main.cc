@@ -69,6 +69,10 @@ uint64_t StringToUint64OrDie(const char* str) {
   return number;
 }
 
+bool IsGzipFile(const std::string& filename) {
+  return filename.size() > 3 && filename.substr(filename.size() - 3) == ".gz";
+}
+
 int Main(int argc, char** argv) {
   std::vector<const char*> positional_args;
   Keep truncate_keep = Keep::kAll;
@@ -119,8 +123,10 @@ int Main(int argc, char** argv) {
 
   std::istream* input_stream;
   std::ifstream file_istream;
+  bool is_gzip = false;
   if (positional_args.size() > 1) {
     const char* file_path = positional_args[1];
+    is_gzip = IsGzipFile(file_path);
     file_istream.open(file_path, std::ios_base::in | std::ios_base::binary);
     if (!file_istream.is_open())
       PERFETTO_FATAL("Could not open %s", file_path);
@@ -187,8 +193,9 @@ int Main(int argc, char** argv) {
     return 1;
   }
 
-  if (format == "text")
-    return TraceToText(input_stream, output_stream);
+  if (format == "text") {
+    return TraceToText(input_stream, is_gzip, output_stream) ? 0 : 1;
+  }
 
   if (format == "profile") {
     return perf_profile
