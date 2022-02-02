@@ -51,6 +51,24 @@
       "parentUuid": "79ccfaed_0531ce7b",
       "revId": "834d2908aeecc85fab9a71280b69639e1b5c663e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fa86042_ba932d77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-02-02T18:33:19Z",
+      "side": 1,
+      "message": "I\u0027ve realized that adding clickable labels to checkboxes is a bit more annoying than I\u0027ve thought, so it\u0027s probably better to leave it as it is instead of polishing temporary UI.\n\nI\u0027ve added intermediate rows with aggregate values even if they\u0027re not collapsed and some comments to the tree construction code - although I don\u0027t have a good intuition on which parts of it are hard to follow.",
+      "parentUuid": "1e1292d5_1aa5e368",
+      "revId": "834d2908aeecc85fab9a71280b69639e1b5c663e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "318f1fd5_5f0f2feb",
+        "filename": "ui/src/controller/pivot_table_redux_controller.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-02-02T18:33:19Z",
+      "side": 1,
+      "message": "Updated to more meaningful error messages",
+      "parentUuid": "4264351f_e36ab16f",
+      "range": {
+        "startLine": 39,
+        "startChar": 23,
+        "endLine": 39,
+        "endChar": 40
+      },
+      "revId": "ba70b5b288a189b642ff9b887e9dc04cd1891d4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f39c14b5_6ed3c8df",
@@ -41,6 +65,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8735965_7c07f8ee",
+        "filename": "ui/src/controller/pivot_table_redux_controller.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-02-02T18:33:19Z",
+      "side": 1,
+      "message": "Extracted to outside of if/else",
+      "parentUuid": "f39c14b5_6ed3c8df",
+      "revId": "ba70b5b288a189b642ff9b887e9dc04cd1891d4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c101107a_c78cd22d",
@@ -54,6 +96,24 @@
       "writtenOn": "2022-02-02T16:33:08Z",
       "side": 1,
       "message": "It might read nicer if you do\n```\nlet tree \u003d this.root;\nlet no_last_row \u003d this.lastRow \u003d\u003d\u003d null;\nthis.lastRow \u003d row;\nif (no_last_row) {\n  // DO if as normal\n  return;\n}\n// do statements in the else without the bracket indentation\n```",
+      "revId": "ba70b5b288a189b642ff9b887e9dc04cd1891d4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9503930c_fa1d47bd",
+        "filename": "ui/src/controller/pivot_table_redux_controller.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-02-02T18:33:19Z",
+      "side": 1,
+      "message": "That would change the behaviour: updateEnds called inside expect this.lastRow to be previous one",
+      "parentUuid": "c101107a_c78cd22d",
       "revId": "ba70b5b288a189b642ff9b887e9dc04cd1891d4a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -81,6 +141,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01b1b324_56d1ba66",
+        "filename": "ui/src/controller/pivot_table_redux_controller.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-02-02T18:33:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9af7ad78_87ae1d1e",
+      "range": {
+        "startLine": 136,
+        "startChar": 13,
+        "endLine": 136,
+        "endChar": 28
+      },
+      "revId": "ba70b5b288a189b642ff9b887e9dc04cd1891d4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a56ce7ff_018c1d86",
@@ -94,6 +178,24 @@
       "writtenOn": "2022-02-02T16:33:08Z",
       "side": 1,
       "message": "return;\n\nand then remove else nesting.",
+      "revId": "ba70b5b288a189b642ff9b887e9dc04cd1891d4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26d0888f_3b824045",
+        "filename": "ui/src/frontend/pivot_table_redux.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-02-02T18:33:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a56ce7ff_018c1d86",
       "revId": "ba70b5b288a189b642ff9b887e9dc04cd1891d4a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -115,6 +217,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68385993_5e4ab3c2",
+        "filename": "ui/src/frontend/pivot_table_redux.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-02-02T18:33:19Z",
+      "side": 1,
+      "message": "Probably shouldn\u0027t happen, but does not hurt to handle explicitly - added the clause to rethrow unknown error",
+      "parentUuid": "8dc85646_6c3c4048",
+      "revId": "ba70b5b288a189b642ff9b887e9dc04cd1891d4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b3b0f04_60d5475d",
@@ -128,6 +248,30 @@
       "writtenOn": "2022-02-02T16:33:08Z",
       "side": 1,
       "message": "this sentence has a lot of negatives.\n\nI believe you are saying\n\n\u0027Presumably neither table names nor columns contain periods, so this should not lead to collisions\u0027\n\nIs that correct?",
+      "range": {
+        "startLine": 56,
+        "startChar": 7,
+        "endLine": 56,
+        "endChar": 77
+      },
+      "revId": "ba70b5b288a189b642ff9b887e9dc04cd1891d4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76b52ba3_58a3215c",
+        "filename": "ui/src/frontend/pivot_table_redux_query_generator.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-02-02T18:33:19Z",
+      "side": 1,
+      "message": "Rewrote as follows:\n\n    // None of table and column names used in Perfetto tables contain periods,\n    // so this function should not lead to collisions.",
+      "parentUuid": "7b3b0f04_60d5475d",
       "range": {
         "startLine": 56,
         "startChar": 7,
