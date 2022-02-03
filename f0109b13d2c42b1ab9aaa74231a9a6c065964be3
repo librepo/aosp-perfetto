@@ -16,6 +16,149 @@
       "message": "+Lalit",
       "revId": "f0109b13d2c42b1ab9aaa74231a9a6c065964be3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be1a6eb6_ef1480bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-02-03T10:58:06Z",
+      "side": 1,
+      "message": "A few quick comments on the build file mostly. I can have a pass at the impl later, but Lalit might get to it before me (and is probably better suited for that review too 😊).",
+      "revId": "f0109b13d2c42b1ab9aaa74231a9a6c065964be3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cf181e2_1bd4d676",
+        "filename": "tools/trace_to_text/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-02-03T10:58:06Z",
+      "side": 1,
+      "message": "nit: unittests (to match naming conventions of other test targets)",
+      "range": {
+        "startLine": 28,
+        "startChar": 40,
+        "endLine": 28,
+        "endChar": 49
+      },
+      "revId": "f0109b13d2c42b1ab9aaa74231a9a6c065964be3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "240a0109_915ddc04",
+        "filename": "tools/trace_to_text/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-02-03T10:58:06Z",
+      "side": 1,
+      "message": "Can we simplify this list of dependencies a little, e.g. by depending on \":full\", like the executable above does, and then only add the sources/deps that are needed for .._unittest.cc itself?\n\nThe zlib sources + dependencies should also be part of \"full\", I think, so that the executable above (trace_to_text) also pulls these in?",
+      "revId": "f0109b13d2c42b1ab9aaa74231a9a6c065964be3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d8d8621_d504782f",
+        "filename": "tools/trace_to_text/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-02-03T10:58:06Z",
+      "side": 1,
+      "message": "nit: unittest",
+      "range": {
+        "startLine": 57,
+        "startChar": 19,
+        "endLine": 57,
+        "endChar": 28
+      },
+      "revId": "f0109b13d2c42b1ab9aaa74231a9a6c065964be3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8be99a8b_7ade2685",
+        "filename": "tools/trace_to_text/main.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-02-03T10:58:06Z",
+      "side": 1,
+      "message": "I wonder if we shouldn\u0027t only look at the file name, but also check for the magic header bytes of gzip files, and try to parse those as gzip?\n\nhttps://en.wikipedia.org/wiki/Gzip#:~:text\u003d%22gzip%22%20is%20often%20also%20used,and%20the%20operating%20system%20ID.",
+      "revId": "f0109b13d2c42b1ab9aaa74231a9a6c065964be3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c754549c_c4e61fd5",
+        "filename": "tools/trace_to_text/trace_to_text.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-02-03T10:58:06Z",
+      "side": 1,
+      "message": "nit: end sentence with a period\n\nThough I wonder if we can make this comment a bit more concise / descriptive, e.g.\n\n\"TracePacket descriptor and metadata, used to print a TracePacket proto as a text proto.\"",
+      "range": {
+        "startLine": 133,
+        "startChar": 76,
+        "endLine": 133,
+        "endChar": 80
+      },
+      "revId": "f0109b13d2c42b1ab9aaa74231a9a6c065964be3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "255475e5_8792f98f",
+        "filename": "tools/trace_to_text/trace_to_text.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-02-03T10:58:06Z",
+      "side": 1,
+      "message": "Ah I see you though about this. That said, the protobuf files we read also start with a magic byte sequence, kinda, because we\u0027d expect the first message to be a \"TracePacket\" one in this \"Trace\" message (-\u003e field Id 1, message type): \nhttps://cs.android.com/android/platform/superproject/+/master:external/perfetto/protos/perfetto/trace/trace.proto;l\u003d24?q\u003dtrace.proto%20f:perfetto",
+      "range": {
+        "startLine": 26,
+        "startChar": 50,
+        "endLine": 30,
+        "endChar": 35
+      },
+      "revId": "f0109b13d2c42b1ab9aaa74231a9a6c065964be3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

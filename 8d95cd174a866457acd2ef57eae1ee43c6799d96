@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15d12a3d_a32819cd",
+        "filename": "tools/trace_to_text/trace_to_text.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-02-03T10:58:06Z",
+      "side": 0,
+      "message": "nit: no need to remove this line",
+      "revId": "8d95cd174a866457acd2ef57eae1ee43c6799d96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
