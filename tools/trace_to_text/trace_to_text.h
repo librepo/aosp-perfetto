@@ -22,7 +22,13 @@
 namespace perfetto {
 namespace trace_to_text {
 
-int TraceToText(std::istream* input, std::ostream* output);
+// Returns true in case of success.
+// @is_gzip - true if the input is a gunzip file. We could actually figure this
+// out by reading the first 2 bytes of input stream and compare them with
+// `1f 8b`, but this will have side-effect because in protobuf encoding, there
+// are no such reserved header bytes, and hence these 2 bytes could mean
+// something else in protobuf file.
+bool TraceToText(std::istream* input, bool is_gzip, std::ostream* output);
 
 }  // namespace trace_to_text
 }  // namespace perfetto
