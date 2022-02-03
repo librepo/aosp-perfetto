@@ -93,6 +93,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ea8f8a3_7594d0b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-03T14:51:39Z",
+      "side": 1,
+      "message": "\u003e Primiano - I didn\u0027t fully get the approach you are suggesting.. Can you elaborate a little more ?\n\u003e \n\u003e Also, I didn\u0027t get the \"parallel code path to deal with zlib\" part. In current implementation there are no threads, but yes at a time there could be two instance of z_stream object. Which seem unavoidable to me, because the content of the  \"compressed_packets\" field could be doubly compressed in given gz file (once at file level and second at field level).. Since we are passing the entire file via zlib decompressor, that main instance of z_stream is not avoidable, at the same time, when a TP (TracePacket) is detected to be a compressed-type, we will need another short-lived instance of z_stream.. because we cannot store the content of all compressed_packet in memory, to decompress at the end when main-instance of z_stream is not used anymore.\n\n\nSorry, little misunderstanding here. I didn\u0027t mean \"parallel\" as in \"parallel execution\". I just meant that, IIUC, with this CL we\u0027ll be in a state where there are two distinct code paths to deal with the same problem (compressed traces), one in trace_processor, one in trace_to_text.\n\n\nSee forwarding_trace_parser.h and gzip_trace_parser.h, which today do implement streaming gzip decoding for trace processor.\n\n\nWhat I am asking is: would it make sense to extract the common bits I mentioned above? Maybe TraceToText should be a ChunkedTraceReader.\n\nAlso note that there is also another layer of compression  which might be nice to deal with (but probably as two distinct CLs / workstreams): in-packet compression (See compressed_packets in trace_packet.prot). \n\n\n\u003e unless we are ok with \"writing-a-temporary-decompressed-file\" approach (additional slowness due to disk read/write and additional IO flakiness), 2 instance of z_stream seem unavoidable to me.\n\nWhy should we do this? t2t seems all streaming-based.\n\n\u003e Also zlib standard says it\u0027s ok to have multiple z_stream objects at same time. So it should be fine.\n\nRead above, this is not about multithreading. We don\u0027t have multithreading  and that\u0027s a good thing that I don\u0027t plan to change (for now) :)",
+      "parentUuid": "e05e6910_a0e6aa83",
+      "revId": "f0109b13d2c42b1ab9aaa74231a9a6c065964be3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1cf181e2_1bd4d676",
