@@ -75,6 +75,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e05e6910_a0e6aa83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-02-03T14:23:13Z",
+      "side": 1,
+      "message": "Primiano - I didn\u0027t fully get the approach you are suggesting.. Can you elaborate a little more ?\n\nAlso, I didn\u0027t get the \"parallel code path to deal with zlib\" part. In current implementation there are no threads, but yes at a time there could be two instance of z_stream object. Which seem unavoidable to me, because the content of the  \"compressed_packets\" field could be doubly compressed in given gz file (once at file level and second at field level).. Since we are passing the entire file via zlib decompressor, that main instance of z_stream is not avoidable, at the same time, when a TP (TracePacket) is detected to be a compressed-type, we will need another short-lived instance of z_stream.. because we cannot store the content of all compressed_packet in memory, to decompress at the end when main-instance of z_stream is not used anymore.\n\nunless we are ok with \"writing-a-temporary-decompressed-file\" approach (additional slowness due to disk read/write and additional IO flakiness), 2 instance of z_stream seem unavoidable to me.\n\n\nAlso zlib standard says it\u0027s ok to have multiple z_stream objects at same time. So it should be fine.",
+      "parentUuid": "7d679f8c_58bac5d0",
+      "revId": "f0109b13d2c42b1ab9aaa74231a9a6c065964be3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1cf181e2_1bd4d676",
