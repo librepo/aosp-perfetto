@@ -1928,6 +1928,8 @@ perfetto_filegroup(
         "tools/trace_to_text/proto_full_utils.cc",
         "tools/trace_to_text/proto_full_utils.h",
         "tools/trace_to_text/trace_to_text.cc",
+        "tools/trace_to_text/zlib_decompress.cc",
+        "tools/trace_to_text/zlib_decompress.h",
     ],
 )
 

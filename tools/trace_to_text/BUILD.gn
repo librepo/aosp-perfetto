@@ -25,6 +25,40 @@ perfetto_host_executable("trace_to_text") {
   ]
 }
 
+perfetto_host_executable("trace_to_text_unit_test") {
+  testonly = true
+  deps = [
+    ":gen_cc_trace_descriptor",
+    ":pprofbuilder",
+    ":utils",
+    ":utils",
+    "../../gn:default_deps",
+    "../../gn:default_deps",
+    "../../gn:gtest_and_gmock",
+    "../../gn:protobuf_full",
+    "../../include/perfetto/base",
+    "../../include/perfetto/ext/traced:sys_stats_counters",
+    "../../include/perfetto/protozero",
+    "../../protos/perfetto/trace:zero",
+    "../../src/profiling:deobfuscator",
+    "../../src/profiling/symbolizer",
+    "../../src/profiling/symbolizer:symbolize_database",
+    "../../src/protozero:proto_ring_buffer",
+    "../../src/trace_processor:lib",
+  ]
+  if (enable_perfetto_zlib) {
+    deps += [ "../../gn:zlib" ]
+  }
+  sources = [
+    "proto_full_utils.cc",
+    "proto_full_utils.h",
+    "trace_to_text.cc",
+    "trace_to_text_unit_test.cc",
+    "zlib_decompress.cc",
+    "zlib_decompress.h",
+  ]
+}
+
 # This is just to check that we can build a version of trace_to_text against
 # libprotobuf-lite. This configuration is only used by WASM. Unfortunately,
 # however, the WASM linker is very permissive and failures show up only when
@@ -146,6 +180,8 @@ source_set("full") {
     "proto_full_utils.cc",
     "proto_full_utils.h",
     "trace_to_text.cc",
+    "zlib_decompress.cc",
+    "zlib_decompress.h",
   ]
 }
 
