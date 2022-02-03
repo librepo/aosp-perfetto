@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb5988f1_208374d0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-03T11:03:08Z",
+      "side": 1,
+      "message": "this is fine, those prebuilts get updated every month when we release the SDK, see very last point of https://perfetto.dev/docs/contributing/sdk-releasing",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 0
+      },
+      "revId": "f0109b13d2c42b1ab9aaa74231a9a6c065964be3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "1c9a3178_f07854b2",
@@ -35,6 +58,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d679f8c_58bac5d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-03T11:03:08Z",
+      "side": 1,
+      "message": "I didn\u0027t look fully into the code but one high level comment/proposal: rather than introducing a parallel code path to deal with zlib, wouldn\u0027t it make more sense to extract common bits from TP to:\n\n1. Detect the trace type\n2. Tokenize packets\n3. Deal with (whole and per-packet) compression\n\nWould like to hear Lalit \u0026 Eric feedback before proceeding though, it might not be a great idea for reasons I am not considering.",
+      "revId": "f0109b13d2c42b1ab9aaa74231a9a6c065964be3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1cf181e2_1bd4d676",
@@ -48,6 +88,30 @@
       "writtenOn": "2022-02-03T10:58:06Z",
       "side": 1,
       "message": "nit: unittests (to match naming conventions of other test targets)",
+      "range": {
+        "startLine": 28,
+        "startChar": 40,
+        "endLine": 28,
+        "endChar": 49
+      },
+      "revId": "f0109b13d2c42b1ab9aaa74231a9a6c065964be3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c08710c4_1ffc155d",
+        "filename": "tools/trace_to_text/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-03T11:03:08Z",
+      "side": 1,
+      "message": "instead of introducing yet another unittest target, can this just be part of perfetto_unittests?\n\nToday we ahve just 2 targets:\n1. perfetto_unittests: for all unittestsin the codebase\n2. perfetto_integrationtests: for things that depend on the system (ftrace, sudo chown setup, invoking cmdline etc).",
+      "parentUuid": "1cf181e2_1bd4d676",
       "range": {
         "startLine": 28,
         "startChar": 40,
