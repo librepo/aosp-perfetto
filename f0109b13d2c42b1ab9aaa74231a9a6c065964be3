@@ -240,6 +240,121 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "641c303b_e72a144f",
+        "filename": "tools/trace_to_text/trace_to_text.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-03T17:57:57Z",
+      "side": 1,
+      "message": "Can we use a better name than \"Feed\"? Maybe something like \"PrintPackets\" or similar?",
+      "range": {
+        "startLine": 188,
+        "startChar": 24,
+        "endLine": 188,
+        "endChar": 28
+      },
+      "revId": "f0109b13d2c42b1ab9aaa74231a9a6c065964be3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b2c6beb_e2ed2366",
+        "filename": "tools/trace_to_text/trace_to_text.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-03T17:57:57Z",
+      "side": 1,
+      "message": "Why do we not need to set ok to false?",
+      "range": {
+        "startLine": 196,
+        "startChar": 5,
+        "endLine": 198,
+        "endChar": 51
+      },
+      "revId": "f0109b13d2c42b1ab9aaa74231a9a6c065964be3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a927efba_ed3bfe7d",
+        "filename": "tools/trace_to_text/trace_to_text.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-03T17:57:57Z",
+      "side": 1,
+      "message": "Abstracting this was a good call!",
+      "range": {
+        "startLine": 229,
+        "startChar": 1,
+        "endLine": 255,
+        "endChar": 2
+      },
+      "revId": "f0109b13d2c42b1ab9aaa74231a9a6c065964be3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11ce9900_4556687d",
+        "filename": "tools/trace_to_text/trace_to_text.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-03T17:57:57Z",
+      "side": 1,
+      "message": "It feels like this function is basically doing DecompressTrace from https://source.corp.google.com/aosp-master/external/perfetto/src/trace_processor/read_trace.cc;l\u003d160 except it\u0027s:\n1. Reading bytes incrementally\n2. Printing output incrementally\n\nMaybe we can unify there in some way?",
+      "range": {
+        "startLine": 259,
+        "startChar": 75,
+        "endLine": 284,
+        "endChar": 3
+      },
+      "revId": "f0109b13d2c42b1ab9aaa74231a9a6c065964be3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce49b66b_61ff5961",
+        "filename": "tools/trace_to_text/trace_to_text.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-03T17:57:57Z",
+      "side": 1,
+      "message": "Because a trace is just a sequence of TracePackets, the gzip header can never be the same as the proto file: see GuessTraceType: https://source.corp.google.com/piper///depot/google3/third_party/perfetto/src/trace_processor/forwarding_trace_parser.cc;l\u003d157?q\u003df:perfetto%20guessTraceType\n\nI\u0027d just follow what TraceProcessor does (maybe even reuse GuessTraceType).",
+      "range": {
+        "startLine": 25,
+        "startChar": 35,
+        "endLine": 29,
+        "endChar": 72
+      },
+      "revId": "f0109b13d2c42b1ab9aaa74231a9a6c065964be3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "255475e5_8792f98f",
         "filename": "tools/trace_to_text/trace_to_text.h",
         "patchSetId": 6
@@ -256,6 +371,29 @@
         "startChar": 50,
         "endLine": 30,
         "endChar": 35
+      },
+      "revId": "f0109b13d2c42b1ab9aaa74231a9a6c065964be3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f0c4f20_a6b351e1",
+        "filename": "tools/trace_to_text/zlib_decompress.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-03T17:57:57Z",
+      "side": 1,
+      "message": "Let\u0027s change this as we discussed in chat.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 0
       },
       "revId": "f0109b13d2c42b1ab9aaa74231a9a6c065964be3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
