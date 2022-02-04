@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4e7a3fa4_ad11bed4",
+        "filename": "src/trace_processor/metrics/sql/android/android_sysui_cuj_surfaceflinger.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2022-02-04T16:11:39Z",
+      "side": 1,
+      "message": "nit: add android_sysui_cuj_ prefix for consistency\n\nalso a few tables/views below",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 103
+      },
+      "revId": "7de27dc570ada9b4c9f99a1bef9d25fe912f0694",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a864ae40_5b895c93",
         "filename": "src/trace_processor/metrics/sql/android/android_sysui_cuj_surfaceflinger.sql",
         "patchSetId": 3
@@ -14,6 +37,30 @@
       "writtenOn": "2022-02-04T15:04:07Z",
       "side": 1,
       "message": "This will be a bunch of slices on long traces - probably more than I\u0027d be comfortable with caching. Is there any way we can avoid creating a table here?",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 16
+      },
+      "revId": "7de27dc570ada9b4c9f99a1bef9d25fe912f0694",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cbc419c_73d3a9ed",
+        "filename": "src/trace_processor/metrics/sql/android/android_sysui_cuj_surfaceflinger.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2022-02-04T16:11:39Z",
+      "side": 1,
+      "message": "+1\nSince this won\u0027t run at Perfetto UI startup we can probably switch to VIEWs for the bigger tables and potentially just pay the price of longer execution when running the query in the pipelines",
+      "parentUuid": "a864ae40_5b895c93",
       "range": {
         "startLine": 24,
         "startChar": 0,
@@ -65,6 +112,75 @@
         "startChar": 0,
         "endLine": 124,
         "endChar": 0
+      },
+      "revId": "7de27dc570ada9b4c9f99a1bef9d25fe912f0694",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cdba8c6_76699a45",
+        "filename": "src/trace_processor/metrics/sql/android/android_sysui_cuj_surfaceflinger.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2022-02-04T16:11:39Z",
+      "side": 1,
+      "message": "I\u0027d remove for now since we\u0027ll either use it in the UI (where android_sysui_cuj runs on startup) or in trace processing where our scripts also ensure android_sysui_cuj is always run first.\n\nMy main worry is this will eventually get out of sync between scripts",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 10
+      },
+      "revId": "7de27dc570ada9b4c9f99a1bef9d25fe912f0694",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e044ba9_b8e9c4d4",
+        "filename": "src/trace_processor/metrics/sql/android/android_sysui_cuj_surfaceflinger.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2022-02-04T16:11:39Z",
+      "side": 1,
+      "message": "This will only number the missed frames because of the WHERE clause. I\u0027d just remove it since the vsync id is  better for identifying frames anyway",
+      "range": {
+        "startLine": 217,
+        "startChar": 2,
+        "endLine": 217,
+        "endChar": 56
+      },
+      "revId": "7de27dc570ada9b4c9f99a1bef9d25fe912f0694",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c457b45_6123088b",
+        "filename": "src/trace_processor/metrics/sql/android/android_sysui_cuj_surfaceflinger.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2022-02-04T16:11:39Z",
+      "side": 1,
+      "message": "maybe let\u0027s drop the _unadjusted for now? Are we sure the boundaries will need adjusting in the SF case? I\u0027d expect there\u0027s not that much other stuff happening on the main thread anyway (apart from commit/composite)",
+      "range": {
+        "startLine": 219,
+        "startChar": 14,
+        "endLine": 219,
+        "endChar": 27
       },
       "revId": "7de27dc570ada9b4c9f99a1bef9d25fe912f0694",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
