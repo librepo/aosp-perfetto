@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f65b2051_64c0cb02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-04T15:01:29Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "7cd3da83002e951352953905089c08ebca9557c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "421cf00c_840328cf",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-04T15:01:29Z",
+      "side": 1,
+      "message": "nit: just wrap this in RETURN_IF_ERROR instead of storing result/having the if.",
+      "range": {
+        "startLine": 599,
+        "startChar": 16,
+        "endLine": 599,
+        "endChar": 60
+      },
+      "revId": "7cd3da83002e951352953905089c08ebca9557c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
