@@ -12,20 +12,22 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { assertExists, assertTrue } from '../base/logging';
+import {util} from 'protobufjs';
+
+import {assertExists, assertTrue} from '../base/logging';
 import {
   Actions,
   DeferredAction,
 } from '../common/actions';
-import { cacheTrace } from '../common/cache_manager';
-import { TRACE_MARGIN_TIME_S } from '../common/constants';
-import { Engine } from '../common/engine';
-import { featureFlags, Flag, PERF_SAMPLE_FLAG } from '../common/feature_flags';
-import { HttpRpcEngine } from '../common/http_rpc_engine';
-import { NUM, NUM_NULL, QueryError, STR, STR_NULL } from '../common/query_result';
-import { EngineMode } from '../common/state';
-import { TimeSpan, toNs, toNsCeil, toNsFloor } from '../common/time';
-import { resetEngineWorker, WasmEngineProxy } from '../common/wasm_engine_proxy';
+import {cacheTrace} from '../common/cache_manager';
+import {TRACE_MARGIN_TIME_S} from '../common/constants';
+import {Engine} from '../common/engine';
+import {featureFlags, Flag, PERF_SAMPLE_FLAG} from '../common/feature_flags';
+import {HttpRpcEngine} from '../common/http_rpc_engine';
+import {NUM, NUM_NULL, QueryError, STR, STR_NULL} from '../common/query_result';
+import {EngineMode} from '../common/state';
+import {TimeSpan, toNs, toNsCeil, toNsFloor} from '../common/time';
+import {resetEngineWorker, WasmEngineProxy} from '../common/wasm_engine_proxy';
 import {
   globals as frontendGlobals,
   QuantizedLoad,
@@ -37,7 +39,7 @@ import {
   publishOverviewData,
   publishThreads
 } from '../frontend/publish';
-import { Router } from '../frontend/router';
+import {Router} from '../frontend/router';
 
 import {
   CounterAggregationController
@@ -57,7 +59,7 @@ import {
 import {
   ThreadAggregationController
 } from './aggregation/thread_aggregation_controller';
-import { Child, Children, Controller } from './controller';
+import {Child, Children, Controller} from './controller';
 import {
   CpuProfileController,
   CpuProfileControllerArgs
@@ -70,16 +72,16 @@ import {
   FlowEventsController,
   FlowEventsControllerArgs
 } from './flow_events_controller';
-import { globals } from './globals';
-import { LoadingManager } from './loading_manager';
-import { LogsController } from './logs_controller';
-import { MetricsController } from './metrics_controller';
+import {globals} from './globals';
+import {LoadingManager} from './loading_manager';
+import {LogsController} from './logs_controller';
+import {MetricsController} from './metrics_controller';
 import {
   PivotTableController,
   PivotTableControllerArgs
 } from './pivot_table_controller';
-import { QueryController, QueryControllerArgs } from './query_controller';
-import { SearchController } from './search_controller';
+import {QueryController, QueryControllerArgs} from './query_controller';
+import {SearchController} from './search_controller';
 import {
   SelectionController,
   SelectionControllerArgs
@@ -93,8 +95,10 @@ import {
   TraceHttpStream,
   TraceStream
 } from './trace_stream';
-import { TrackControllerArgs, trackControllerRegistry } from './track_controller';
-import { decideTracks } from './track_decider';
+import {TrackControllerArgs, trackControllerRegistry} from './track_controller';
+import {decideTracks} from './track_decider';
+
+import toArray = util.toArray;
 
 type States = 'init' | 'loading_trace' | 'ready';
 
@@ -647,11 +651,18 @@ export class TraceController extends Controller<States> {
     `);
 
 
+    const availableMetrics = [];
+    const metricsResult = await engine.query('select name from trace_metrics');
+    for (const it = metricsResult.iter({name: STR}); it.valid(); it.next()) {
+      availableMetrics.push(it.name);
+    }
+    globals.dispatch(Actions.setAvailableMetrics({availableMetrics}));
+
+    const availableMetricsSet = new Set<string>(availableMetrics);
     for (const [flag, metric] of FLAGGED_METRICS) {
-      if (!flag.get()) {
+      if (!flag.get() || !availableMetricsSet.has(metric)) {
         continue;
       }
-
 
       this.updateStatus(`Computing ${metric} metric`);
       try {
