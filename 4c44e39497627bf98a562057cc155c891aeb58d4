@@ -47,6 +47,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84f4c944_431a5808",
+        "filename": "src/trace_processor/metrics/sql/android/android_cuj_surfaceflinger_tables.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1841918
+      },
+      "writtenOn": "2022-02-04T12:53:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d21690e7_81a45727",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "4c44e39497627bf98a562057cc155c891aeb58d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a06ec124_df0be9d6",
@@ -60,6 +84,30 @@
       "writtenOn": "2022-01-25T15:50:53Z",
       "side": 1,
       "message": "nit: should we also prefix the tables here with android_sysui_cuj (to align with the existing scripts)?",
+      "range": {
+        "startLine": 2,
+        "startChar": 21,
+        "endLine": 2,
+        "endChar": 31
+      },
+      "revId": "4c44e39497627bf98a562057cc155c891aeb58d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83bf1516_4b86f4a9",
+        "filename": "src/trace_processor/metrics/sql/android/android_cuj_surfaceflinger_tables.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1841918
+      },
+      "writtenOn": "2022-02-04T12:53:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a06ec124_df0be9d6",
       "range": {
         "startLine": 2,
         "startChar": 21,
@@ -93,6 +141,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e824ea0f_d5d69629",
+        "filename": "src/trace_processor/metrics/sql/android/android_cuj_surfaceflinger_tables.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1841918
+      },
+      "writtenOn": "2022-02-04T12:53:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6217279b_8aef7437",
+      "range": {
+        "startLine": 4,
+        "startChar": 30,
+        "endLine": 5,
+        "endChar": 50
+      },
+      "revId": "4c44e39497627bf98a562057cc155c891aeb58d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be92b430_174e4c6c",
@@ -116,6 +188,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09dd5cc6_9c4e42a6",
+        "filename": "src/trace_processor/metrics/sql/android/android_cuj_surfaceflinger_tables.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1841918
+      },
+      "writtenOn": "2022-02-04T12:53:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "be92b430_174e4c6c",
+      "range": {
+        "startLine": 6,
+        "startChar": 8,
+        "endLine": 11,
+        "endChar": 0
+      },
+      "revId": "4c44e39497627bf98a562057cc155c891aeb58d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca715b13_3379e15b",
@@ -129,6 +225,30 @@
       "writtenOn": "2022-01-25T15:50:53Z",
       "side": 1,
       "message": "I don\u0027t think this script is well suited for SF - it fetches things like doFrame slices, render thread, etc. I guess you are interested only in GPU completion and the main thread slices? If so then maybe just query for them explicitly here? Alternatively, extract the part that\u0027s relevant for SF and app processes to a separate script?",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 43
+      },
+      "revId": "4c44e39497627bf98a562057cc155c891aeb58d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0459fec7_5133a1ab",
+        "filename": "src/trace_processor/metrics/sql/android/android_cuj_surfaceflinger_tables.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1841918
+      },
+      "writtenOn": "2022-02-04T12:53:52Z",
+      "side": 1,
+      "message": "Fair enough - my thought here was to minimize duplication, but it\u0027s probably clearer (and less wasted effort) to just inline the required pieces, or put those in a separate query. I\u0027ll do one of those two.",
+      "parentUuid": "ca715b13_3379e15b",
       "range": {
         "startLine": 12,
         "startChar": 0,
@@ -208,6 +328,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6d21a70_4e5554f7",
+        "filename": "src/trace_processor/metrics/sql/android/android_cuj_surfaceflinger_tables.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1841918
+      },
+      "writtenOn": "2022-02-04T12:53:52Z",
+      "side": 1,
+      "message": "Indeed. What do you think the best way to handle these kinds of dependencies? Should I explicitly call in to the other scripts, or better to just inline the particular tables I need and potentially duplicate the effort? I don\u0027t know if trace_processor guarantees a stable ordering of execution.\n\nFor now, I\u0027ll inline this.",
+      "parentUuid": "d52530c2_ff068fa9",
+      "range": {
+        "startLine": 38,
+        "startChar": 5,
+        "endLine": 38,
+        "endChar": 25
+      },
+      "revId": "4c44e39497627bf98a562057cc155c891aeb58d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b308dbea_38a16681",
@@ -221,6 +365,30 @@
       "writtenOn": "2022-01-25T15:50:53Z",
       "side": 1,
       "message": "could this be sf_actual_frame_timeline_slice?",
+      "range": {
+        "startLine": 48,
+        "startChar": 5,
+        "endLine": 48,
+        "endChar": 32
+      },
+      "revId": "4c44e39497627bf98a562057cc155c891aeb58d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d772b2a_aef3af37",
+        "filename": "src/trace_processor/metrics/sql/android/android_cuj_surfaceflinger_tables.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1841918
+      },
+      "writtenOn": "2022-02-04T12:53:52Z",
+      "side": 1,
+      "message": "Yes it should - I actually had written that at one point, I think that edit got lost somewhere.",
+      "parentUuid": "b308dbea_38a16681",
       "range": {
         "startLine": 48,
         "startChar": 5,
@@ -268,6 +436,30 @@
       "side": 1,
       "message": "Not sure I would invoke this script here since android_sysui_cuj is run at UI startup time.\n\nEventually we will have to make decision if we want the new root causes to be surfaced in the UI or not, but for now I think we can iterate faster if root causing happens in the pipelines only.",
       "parentUuid": "66cd2f4b_a74e2bae",
+      "range": {
+        "startLine": 451,
+        "startChar": 0,
+        "endLine": 453,
+        "endChar": 67
+      },
+      "revId": "4c44e39497627bf98a562057cc155c891aeb58d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed509bd7_d49042e3",
+        "filename": "src/trace_processor/metrics/sql/android/android_sysui_cuj.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1841918
+      },
+      "writtenOn": "2022-02-04T12:53:52Z",
+      "side": 1,
+      "message": "OK. I\u0027ll remove this, and then leave it to the individiaul jank queries to call this.",
+      "parentUuid": "64756da9_e9436d73",
       "range": {
         "startLine": 451,
         "startChar": 0,
