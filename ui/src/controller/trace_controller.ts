@@ -647,11 +647,17 @@ export class TraceController extends Controller<States> {
     `);
 
 
+    const availableMetrics = [];
+    const result = await engine.query('select name from trace_metrics');
+    for (const it = result.iter({name: STR}); it.valid(); it.next()) {
+      availableMetrics.push(it.name);
+    }
+    globals.dispatch(Actions.setAvailableMetrics({availableMetrics}));
+
     for (const [flag, metric] of FLAGGED_METRICS) {
-      if (!flag.get()) {
+      if (!flag.get() || !availableMetrics.includes(metric)) {
         continue;
       }
-
 
       this.updateStatus(`Computing ${metric} metric`);
       try {
