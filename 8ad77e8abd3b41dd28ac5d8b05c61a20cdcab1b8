@@ -39,6 +39,30 @@
       },
       "revId": "8ad77e8abd3b41dd28ac5d8b05c61a20cdcab1b8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "897e348d_7459eebe",
+        "filename": "ui/src/controller/search_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-02-04T14:17:22Z",
+      "side": 1,
+      "message": "Sorry for somewhat late response.\n\nI have a couple of points why having \"magic\" instead of explicit specifier is better:\n1. It\u0027s consistent with the fact that search currently considers slice name and string args without any special way to distinguish between two\n2. It\u0027s way more discoverable; people already expect it to be able to search by ID without doing anything extra\n3. Adding a special check for some special prefix that\u0027s used only for ID search is also quite \"magical\" (as in specialized) in terms of implementation. It would make sense to add new prefix if we already had complex search query parsing, but I\u0027m not sure it\u0027s worth it to implement such query parsing for one small convenience.\n\nlmk what you think; in principle I\u0027m not against implementing your suggestion, but this way is a bit better IMO",
+      "parentUuid": "f8bb707a_7a654542",
+      "range": {
+        "startLine": 260,
+        "startChar": 8,
+        "endLine": 260,
+        "endChar": 64
+      },
+      "revId": "8ad77e8abd3b41dd28ac5d8b05c61a20cdcab1b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
