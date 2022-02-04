@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e642c762_c09545b9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1841918
+      },
+      "writtenOn": "2022-02-04T13:18:34Z",
+      "side": 1,
+      "message": "As this is not going to be executed automatically yet, will defer these to a follow up CL but will definitely add some tests.",
+      "parentUuid": "2c791b9b_c025c859",
+      "range": {
+        "startLine": 9,
+        "startChar": 6,
+        "endLine": 9,
+        "endChar": 39
+      },
+      "revId": "4c44e39497627bf98a562057cc155c891aeb58d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d21690e7_81a45727",
@@ -282,6 +306,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c502c03e_3f0476f0",
+        "filename": "src/trace_processor/metrics/sql/android/android_cuj_surfaceflinger_tables.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1841918
+      },
+      "writtenOn": "2022-02-04T13:18:34Z",
+      "side": 1,
+      "message": "I think this can now be removed.",
+      "parentUuid": "13af7aee_40335ab8",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 31,
+        "endChar": 80
+      },
+      "revId": "4c44e39497627bf98a562057cc155c891aeb58d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a180984_96b6572e",
@@ -295,6 +343,30 @@
       "writtenOn": "2022-01-25T15:50:53Z",
       "side": 1,
       "message": "seems this is no longer present in traces - https://screenshot.googleplex.com/BTWksa2mjEB35Jn",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 49
+      },
+      "revId": "4c44e39497627bf98a562057cc155c891aeb58d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "695c258f_c9cc6705",
+        "filename": "src/trace_processor/metrics/sql/android/android_cuj_surfaceflinger_tables.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1841918
+      },
+      "writtenOn": "2022-02-04T13:18:34Z",
+      "side": 1,
+      "message": "I\u0027ve updated the table to track both the commit/composite slices in newer post-T builds, and the old onMessageInvalidate slices from older builds.",
+      "parentUuid": "2a180984_96b6572e",
       "range": {
         "startLine": 32,
         "startChar": 0,
