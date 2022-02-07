@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b820660e_947e77b2",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 20
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-02-07T16:12:11Z",
+      "side": 1,
+      "message": "Nit: I think you should update \u0027STATE_VERSION\u0027",
+      "revId": "c8e9774e6fba32f71676fa67ddd128ab745b0e44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e426111_e2dde801",
+        "filename": "ui/src/controller/pivot_table_redux_controller.ts",
+        "patchSetId": 20
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-02-07T16:12:11Z",
+      "side": 1,
+      "message": "Nit: Can you not name this `state` because it can be confused with `globals.state`?",
+      "revId": "c8e9774e6fba32f71676fa67ddd128ab745b0e44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8389934_3e206c63",
+        "filename": "ui/src/frontend/pivot_table_redux.ts",
+        "patchSetId": 20
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-02-07T16:12:11Z",
+      "side": 1,
+      "message": "Any particular reason why we don\u0027t log this?",
+      "revId": "c8e9774e6fba32f71676fa67ddd128ab745b0e44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f112775_9fa3d222",
+        "filename": "ui/src/frontend/pivot_table_redux.ts",
+        "patchSetId": 20
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-02-07T16:12:11Z",
+      "side": 1,
+      "message": "Nit: empty line above",
+      "revId": "c8e9774e6fba32f71676fa67ddd128ab745b0e44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
