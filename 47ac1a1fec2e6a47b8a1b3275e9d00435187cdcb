@@ -16,6 +16,24 @@
       "message": "Hey folks, this CL is not 100% ready for landing but can I ask some initial comments?\n\nssid/nuskos/chrome folks: in which cases should we use the mangled breakpad ID instead? is that `CASE (spm.name GLOB \u0027*chrome.so\u0027)` enough? too strict? too lax?\n\nall: rather than making the existing build_id too magic, I\u0027d leave it as is and introduce a different column (google_lookup_id) with the semantic \"this is the thing that you should use when querying TSymbol\". WDYT?",
       "revId": "47ac1a1fec2e6a47b8a1b3275e9d00435187cdcb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91487329_cecaab88",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2022-02-07T13:51:20Z",
+      "side": 1,
+      "message": "GLOB: I saw /data/app/~~ikqKJRFnLGyj3XtvCsVUGg\u003d\u003d/com.android.chrome-ChzkCoDOpGubCuvzv68wnQ\u003d\u003d/base.apk!libchromium_android_linker.so and /system/lib64/libwebviewchromium_plat_support.so - I assume we want to match those too?\n\nDifferent column: fine.\n\nOverall: looks good, might be better to keep the existing pipeline code while we diagnose the builds that are not symbolizing? (just because the e2e turnaround would be shorter)",
+      "parentUuid": "5fd220cc_8069d184",
+      "revId": "47ac1a1fec2e6a47b8a1b3275e9d00435187cdcb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
