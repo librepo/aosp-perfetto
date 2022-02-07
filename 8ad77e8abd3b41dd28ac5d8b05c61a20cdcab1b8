@@ -63,6 +63,30 @@
       },
       "revId": "8ad77e8abd3b41dd28ac5d8b05c61a20cdcab1b8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "077a3e1c_fad4e933",
+        "filename": "ui/src/controller/search_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-07T14:10:23Z",
+      "side": 1,
+      "message": "Ok all the points you make are quite valid. I am convinced. thanks 😊",
+      "parentUuid": "897e348d_7459eebe",
+      "range": {
+        "startLine": 260,
+        "startChar": 8,
+        "endLine": 260,
+        "endChar": 64
+      },
+      "revId": "8ad77e8abd3b41dd28ac5d8b05c61a20cdcab1b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
