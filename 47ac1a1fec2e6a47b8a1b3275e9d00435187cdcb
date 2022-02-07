@@ -34,6 +34,24 @@
       "parentUuid": "5fd220cc_8069d184",
       "revId": "47ac1a1fec2e6a47b8a1b3275e9d00435187cdcb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "124dfd83_ad32cd80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-02-07T14:11:39Z",
+      "side": 1,
+      "message": "different column makes sense to me.\n\nGLOB: I can\u0027t speak to the strictness so I\u0027ll leave that to ssid.\n\nThe key here for look ups is we need to make sure it gets ingested for it to be in Terasymbol, wittman@ might be the person to ask about that since they maintain that.\n\nAlso aside do you have an example where you use this metric? I can\u0027t see users of this metric in code search at all. Does anyone use it? Or is it just the UI?",
+      "parentUuid": "91487329_cecaab88",
+      "revId": "47ac1a1fec2e6a47b8a1b3275e9d00435187cdcb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
