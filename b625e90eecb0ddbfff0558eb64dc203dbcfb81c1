@@ -320,6 +320,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "df1ea90f_f4bc51e1",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-02-07T15:33:28Z",
+      "side": 1,
+      "message": ".",
+      "parentUuid": "012a9f56_48c32b8a",
+      "range": {
+        "startLine": 358,
+        "startChar": 42,
+        "endLine": 358,
+        "endChar": 48
+      },
+      "revId": "b625e90eecb0ddbfff0558eb64dc203dbcfb81c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a8907617_7fed3c9f",
         "filename": "src/tracing/internal/track_event_internal.cc",
         "patchSetId": 22
@@ -553,6 +577,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1bb16c5_6a6dd41c",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 1075,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-02-07T15:33:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b2000f3_d1aff2f4",
+      "range": {
+        "startLine": 1075,
+        "startChar": 21,
+        "endLine": 1075,
+        "endChar": 38
+      },
+      "revId": "b625e90eecb0ddbfff0558eb64dc203dbcfb81c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7cb3267_2911c096",
@@ -637,6 +685,30 @@
       "side": 1,
       "message": "They don\u0027t actually (under 80 chars).\n\nDid you mean this:\n\n`if (bool-condition) clock_id \u003d x;`\n\nor\n\nthis:\n\n```\nif (bool-condition)\n  clock_id \u003d x;\n```\n\nbecause the first one takes more than 80 chars to fit in one line.",
       "parentUuid": "b859bf22_8fb6910f",
+      "range": {
+        "startLine": 53,
+        "startChar": 39,
+        "endLine": 53,
+        "endChar": 41
+      },
+      "revId": "b625e90eecb0ddbfff0558eb64dc203dbcfb81c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e6c44a7_8d0e7e89",
+        "filename": "src/tracing/track_event_state_tracker.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-02-07T15:33:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c848836_54d25d3b",
       "range": {
         "startLine": 53,
         "startChar": 39,
