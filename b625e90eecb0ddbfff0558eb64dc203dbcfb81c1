@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7a8441b_ddd02b25",
+        "filename": "include/perfetto/tracing/internal/track_event_internal.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-02-07T15:30:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aaf4806f_25277fdd",
+      "range": {
+        "startLine": 47,
+        "startChar": 15,
+        "endLine": 47,
+        "endChar": 16
+      },
+      "revId": "b625e90eecb0ddbfff0558eb64dc203dbcfb81c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d2c107c_3cb79caf",
@@ -81,6 +105,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4775b561_d6ac0d71",
+        "filename": "include/perfetto/tracing/internal/track_event_internal.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-02-07T15:30:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d2c107c_3cb79caf",
+      "range": {
+        "startLine": 102,
+        "startChar": 23,
+        "endLine": 102,
+        "endChar": 24
+      },
+      "revId": "b625e90eecb0ddbfff0558eb64dc203dbcfb81c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c82de812_42f91e46",
@@ -94,6 +142,30 @@
       "writtenOn": "2022-01-31T19:01:58Z",
       "side": 1,
       "message": "nit (to avoid confusion in case someone else gets to this): lets remove this part, since it\u0027s not really possible to set custom default values in the TrackEventConfig constructor",
+      "range": {
+        "startLine": 58,
+        "startChar": 45,
+        "endLine": 59,
+        "endChar": 35
+      },
+      "revId": "b625e90eecb0ddbfff0558eb64dc203dbcfb81c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f3d862b_e2cc9020",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-02-07T15:30:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c82de812_42f91e46",
       "range": {
         "startLine": 58,
         "startChar": 45,
@@ -175,6 +247,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83fce1f3_4ae228a1",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-02-07T15:30:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a8c03b8_2f439caf",
+      "range": {
+        "startLine": 331,
+        "startChar": 7,
+        "endLine": 331,
+        "endChar": 21
+      },
+      "revId": "b625e90eecb0ddbfff0558eb64dc203dbcfb81c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8643c177_419249b4",
@@ -188,6 +284,30 @@
       "writtenOn": "2022-02-01T03:10:13Z",
       "side": 1,
       "message": "This is now nanoseconds rather than microseconds, right?",
+      "range": {
+        "startLine": 358,
+        "startChar": 42,
+        "endLine": 358,
+        "endChar": 48
+      },
+      "revId": "b625e90eecb0ddbfff0558eb64dc203dbcfb81c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "012a9f56_48c32b8a",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-02-07T15:30:39Z",
+      "side": 1,
+      "message": "Oh yes.. Thanks... Done.",
+      "parentUuid": "8643c177_419249b4",
       "range": {
         "startLine": 358,
         "startChar": 42,
@@ -221,6 +341,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2244ab0_317423ae",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-02-07T15:30:39Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "a8907617_7fed3c9f",
+      "range": {
+        "startLine": 415,
+        "startChar": 4,
+        "endLine": 415,
+        "endChar": 35
+      },
+      "revId": "b625e90eecb0ddbfff0558eb64dc203dbcfb81c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17693eb9_be019bd2",
@@ -234,6 +378,30 @@
       "writtenOn": "2022-01-31T19:01:58Z",
       "side": 1,
       "message": "nit: let\u0027s name this \"found_incremental_clock\" or similar, since the clock\u0027s presence alone doesn\u0027t tell you that all the timestamps are incremental.",
+      "range": {
+        "startLine": 973,
+        "startChar": 7,
+        "endLine": 973,
+        "endChar": 21
+      },
+      "revId": "b625e90eecb0ddbfff0558eb64dc203dbcfb81c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e5af537_05d9df20",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 973,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-02-07T15:30:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17693eb9_be019bd2",
       "range": {
         "startLine": 973,
         "startChar": 7,
@@ -261,6 +429,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bd85690_3496f6e1",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 1000,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-02-07T15:30:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e7dee01_d4baa894",
+      "revId": "b625e90eecb0ddbfff0558eb64dc203dbcfb81c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6efea56_4ba3f645",
@@ -274,6 +460,24 @@
       "writtenOn": "2022-01-31T19:01:58Z",
       "side": 1,
       "message": "nit: add a comment above this line:\n\n  // Packet uses default (incremental) clock.",
+      "revId": "b625e90eecb0ddbfff0558eb64dc203dbcfb81c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b054fee4_a44edeb9",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 1037,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-02-07T15:30:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6efea56_4ba3f645",
       "revId": "b625e90eecb0ddbfff0558eb64dc203dbcfb81c1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -301,6 +505,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40e9dc46_009c9b5a",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 1075,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-02-07T15:30:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cccd7409_c7441a13",
+      "range": {
+        "startLine": 1075,
+        "startChar": 21,
+        "endLine": 1075,
+        "endChar": 38
+      },
+      "revId": "b625e90eecb0ddbfff0558eb64dc203dbcfb81c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b2000f3_d1aff2f4",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 1075,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-02-07T15:30:39Z",
+      "side": 1,
+      "message": "Done.\nSorry. my bad. I understood your previous comment incorrectly.",
+      "parentUuid": "cccd7409_c7441a13",
+      "range": {
+        "startLine": 1075,
+        "startChar": 21,
+        "endLine": 1075,
+        "endChar": 38
+      },
+      "revId": "b625e90eecb0ddbfff0558eb64dc203dbcfb81c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7cb3267_2911c096",
@@ -314,6 +566,30 @@
       "writtenOn": "2022-02-01T03:10:13Z",
       "side": 1,
       "message": "Ditto",
+      "range": {
+        "startLine": 1081,
+        "startChar": 21,
+        "endLine": 1081,
+        "endChar": 38
+      },
+      "revId": "b625e90eecb0ddbfff0558eb64dc203dbcfb81c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a80db035_ed07be9f",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 1081,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-02-07T15:30:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7cb3267_2911c096",
       "range": {
         "startLine": 1081,
         "startChar": 21,
@@ -349,6 +625,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0c848836_54d25d3b",
+        "filename": "src/tracing/track_event_state_tracker.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-02-07T15:30:39Z",
+      "side": 1,
+      "message": "They don\u0027t actually (under 80 chars).\n\nDid you mean this:\n\n`if (bool-condition) clock_id \u003d x;`\n\nor\n\nthis:\n\n```\nif (bool-condition)\n  clock_id \u003d x;\n```\n\nbecause the first one takes more than 80 chars to fit in one line.",
+      "parentUuid": "b859bf22_8fb6910f",
+      "range": {
+        "startLine": 53,
+        "startChar": 39,
+        "endLine": 53,
+        "endChar": 41
+      },
+      "revId": "b625e90eecb0ddbfff0558eb64dc203dbcfb81c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8f7ca4f3_d960beef",
         "filename": "src/tracing/track_event_state_tracker.cc",
         "patchSetId": 22
@@ -360,6 +660,30 @@
       "writtenOn": "2022-01-31T19:01:58Z",
       "side": 1,
       "message": "nit: no need for {} braces if \"if condition\" and \"if body\" both fit on one line each",
+      "range": {
+        "startLine": 58,
+        "startChar": 66,
+        "endLine": 58,
+        "endChar": 68
+      },
+      "revId": "b625e90eecb0ddbfff0558eb64dc203dbcfb81c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e9e56dc_06ac0346",
+        "filename": "src/tracing/track_event_state_tracker.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-02-07T15:30:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f7ca4f3_d960beef",
       "range": {
         "startLine": 58,
         "startChar": 66,
@@ -405,6 +729,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6c2aa9a_39f94b95",
+        "filename": "src/tracing/track_event_state_tracker.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-02-07T15:30:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71f2368d_1596543f",
+      "revId": "b625e90eecb0ddbfff0558eb64dc203dbcfb81c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad4f1349_3166aaca",
@@ -418,6 +760,30 @@
       "writtenOn": "2022-01-31T19:01:58Z",
       "side": 1,
       "message": "nit: no need for {} braces if \"if condition\" and \"if body\" both fit on one line each",
+      "range": {
+        "startLine": 235,
+        "startChar": 44,
+        "endLine": 235,
+        "endChar": 46
+      },
+      "revId": "b625e90eecb0ddbfff0558eb64dc203dbcfb81c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f268f9b6_7dcd11c3",
+        "filename": "src/tracing/track_event_state_tracker.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-02-07T15:30:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad4f1349_3166aaca",
       "range": {
         "startLine": 235,
         "startChar": 44,
