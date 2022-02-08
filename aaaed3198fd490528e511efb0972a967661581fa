@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9bd8636f_0156f9e5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 21
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-02-08T12:27:21Z",
+      "side": 1,
+      "message": "I think I\u0027ll convert the relevant parts to docs on perfetto.dev later, and generally want to work on a doc a little bit more before sharing it.",
+      "parentUuid": "78ed3424_ae992de0",
+      "revId": "aaaed3198fd490528e511efb0972a967661581fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8a2f22ac_48d68980",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 21
@@ -58,6 +76,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cf776d9_f2024953",
+        "filename": "ui/src/controller/pivot_table_redux_controller.ts",
+        "patchSetId": 21
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-02-08T12:27:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d12312e7_ae112bc8",
+      "range": {
+        "startLine": 53,
+        "startChar": 40,
+        "endLine": 53,
+        "endChar": 45
+      },
+      "revId": "aaaed3198fd490528e511efb0972a967661581fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9cd46e6_7e012f3d",
@@ -71,6 +113,24 @@
       "writtenOn": "2022-02-08T09:57:04Z",
       "side": 1,
       "message": "nit: remove extra empty line",
+      "revId": "aaaed3198fd490528e511efb0972a967661581fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bd67f05_d682fc7a",
+        "filename": "ui/src/controller/pivot_table_redux_controller.ts",
+        "patchSetId": 21
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-02-08T12:27:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9cd46e6_7e012f3d",
       "revId": "aaaed3198fd490528e511efb0972a967661581fa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -98,6 +158,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a4cd332_a9484e91",
+        "filename": "ui/src/frontend/pivot_table_redux.ts",
+        "patchSetId": 21
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-02-08T12:27:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0934dc06_3fd9d3a1",
+      "range": {
+        "startLine": 148,
+        "startChar": 44,
+        "endLine": 148,
+        "endChar": 51
+      },
+      "revId": "aaaed3198fd490528e511efb0972a967661581fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "156c94df_079086fe",
@@ -111,6 +195,30 @@
       "writtenOn": "2022-02-08T09:57:04Z",
       "side": 1,
       "message": "nit: period",
+      "range": {
+        "startLine": 161,
+        "startChar": 7,
+        "endLine": 161,
+        "endChar": 10
+      },
+      "revId": "aaaed3198fd490528e511efb0972a967661581fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efe87e4d_66d4334b",
+        "filename": "ui/src/frontend/pivot_table_redux.ts",
+        "patchSetId": 21
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-02-08T12:27:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "156c94df_079086fe",
       "range": {
         "startLine": 161,
         "startChar": 7,
