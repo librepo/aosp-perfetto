@@ -16,6 +16,23 @@
       "message": "Unfortunately I don\u0027t have any way to test this for real. Lalit/Hector, can one of you try?",
       "revId": "b67b66409a0e49c3aa325bc6a1426e33fdbfe5fb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07f2d3cc_13491261",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-02-08T13:06:41Z",
+      "side": 1,
+      "message": "This seems to work fine and everything got built as arm64 when I tried it. The only issue was that I had to swap out buildtools/mac/ninja with a fat binary since the current one is just x86_64.",
+      "revId": "b67b66409a0e49c3aa325bc6a1426e33fdbfe5fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
