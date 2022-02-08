@@ -33,6 +33,24 @@
       "message": "This seems to work fine and everything got built as arm64 when I tried it. The only issue was that I had to swap out buildtools/mac/ninja with a fat binary since the current one is just x86_64.",
       "revId": "b67b66409a0e49c3aa325bc6a1426e33fdbfe5fb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48f929c2_5ec077f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-08T13:09:56Z",
+      "side": 1,
+      "message": "Ahhh right we need an arm64 version of ninja as well, lemme update this.",
+      "parentUuid": "07f2d3cc_13491261",
+      "revId": "b67b66409a0e49c3aa325bc6a1426e33fdbfe5fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
