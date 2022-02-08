@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78ed3424_ae992de0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 21
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-02-08T09:57:04Z",
+      "side": 1,
+      "message": "Should we link to your doc? 😊",
+      "revId": "aaaed3198fd490528e511efb0972a967661581fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a2f22ac_48d68980",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-02-08T09:57:04Z",
+      "side": 1,
+      "message": "A few nits. Thanks for the changes to the tree building, much easier to follow along now 😊 Curious how the query generation will evolve once it gets more complicated 😊",
+      "revId": "aaaed3198fd490528e511efb0972a967661581fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d12312e7_ae112bc8",
+        "filename": "ui/src/controller/pivot_table_redux_controller.ts",
+        "patchSetId": 21
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-02-08T09:57:04Z",
+      "side": 1,
+      "message": "nit: period",
+      "range": {
+        "startLine": 53,
+        "startChar": 40,
+        "endLine": 53,
+        "endChar": 45
+      },
+      "revId": "aaaed3198fd490528e511efb0972a967661581fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9cd46e6_7e012f3d",
+        "filename": "ui/src/controller/pivot_table_redux_controller.ts",
+        "patchSetId": 21
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-02-08T09:57:04Z",
+      "side": 1,
+      "message": "nit: remove extra empty line",
+      "revId": "aaaed3198fd490528e511efb0972a967661581fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0934dc06_3fd9d3a1",
+        "filename": "ui/src/frontend/pivot_table_redux.ts",
+        "patchSetId": 21
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-02-08T09:57:04Z",
+      "side": 1,
+      "message": "nit: period",
+      "range": {
+        "startLine": 148,
+        "startChar": 44,
+        "endLine": 148,
+        "endChar": 51
+      },
+      "revId": "aaaed3198fd490528e511efb0972a967661581fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "156c94df_079086fe",
+        "filename": "ui/src/frontend/pivot_table_redux.ts",
+        "patchSetId": 21
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-02-08T09:57:04Z",
+      "side": 1,
+      "message": "nit: period",
+      "range": {
+        "startLine": 161,
+        "startChar": 7,
+        "endLine": 161,
+        "endChar": 10
+      },
+      "revId": "aaaed3198fd490528e511efb0972a967661581fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
