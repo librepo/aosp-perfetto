@@ -52,6 +52,24 @@
       "parentUuid": "91487329_cecaab88",
       "revId": "47ac1a1fec2e6a47b8a1b3275e9d00435187cdcb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b50676b_b90c43b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-08T10:39:21Z",
+      "side": 1,
+      "message": "\u003e Also aside do you have an example where you use this metric? I can\u0027t see users of this metric in code search at all. Does anyone use it? Or is it just the UI?\n\nAFAICT this is only used by pipelines to extract the set of symbols to be queries. \nSearch internally for\n\\bunsymbolized_frames\\b perfetto -f:perfetto/protos -f:perfetto/src/trace_processor f:\\.(cc|java)$\n\n\n\u003e GLOB: I saw /data/app/~~ikqKJRFnLGyj3XtvCsVUGg\u003d\u003d/com.android.chrome-ChzkCoDOpGubCuvzv68wnQ\u003d\u003d/base.apk!libchromium_android_linker.so and /system/lib64/libwebviewchromium_plat_support.so - I assume we want to match those too?\n\nAh well spotted. TBH the linker.so is going to be used only when starting the process and never again, plat_support should be tiny. But for completeness, yes.\n\n\n\u003e Different column: fine.\n\n\u003e Overall: looks good, might be better to keep the existing pipeline code while we diagnose the builds that are not symbolizing? (just because the e2e turnaround would be shorter)\n\nAck",
+      "parentUuid": "124dfd83_ad32cd80",
+      "revId": "47ac1a1fec2e6a47b8a1b3275e9d00435187cdcb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
