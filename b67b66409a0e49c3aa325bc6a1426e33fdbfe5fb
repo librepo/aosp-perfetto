@@ -51,6 +51,24 @@
       "parentUuid": "07f2d3cc_13491261",
       "revId": "b67b66409a0e49c3aa325bc6a1426e33fdbfe5fb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef308c4e_f47db519",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-08T13:21:35Z",
+      "side": 1,
+      "message": "Ahh right. Ninja seems to have a fat binary, updated in PS2, can you try again?",
+      "parentUuid": "48f929c2_5ec077f5",
+      "revId": "b67b66409a0e49c3aa325bc6a1426e33fdbfe5fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
