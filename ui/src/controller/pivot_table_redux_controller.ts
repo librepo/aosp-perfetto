@@ -115,9 +115,6 @@ export class PivotTableReduxController extends Controller<{}> {
       return;
     }
 
-    const selection = globals.state.currentSelection;
-    const hasSelection = selection !== null;
-
     const pivotTableState = globals.state.pivotTableRedux;
     if (pivotTableState.queryId > this.lastStartedQueryId &&
         pivotTableState.query !== null) {
@@ -143,6 +140,33 @@ export class PivotTableReduxController extends Controller<{}> {
           it.next();
           return row;
         }
+
+        if (!it.valid()) {
+          // Iterator is invalid after creation; means that there are no rows
+          // satisfying filtering criteria. Return an empty tree.
+
+          globals.dispatch(Actions.setPivotStateReduxState({
+            pivotTableState: {
+              queryId: this.lastStartedQueryId,
+              query: null,
+              queryResult: {
+                tree: {
+                  aggregates: [],
+                  isCollapsed: false,
+                  children: new Map(),
+                  rows: [],
+                },
+                metadata: {
+                  pivotColumns: [],
+                  aggregationColumns: [],
+                }
+              },
+              selectionArea: pivotTableState.selectionArea
+            }
+          }));
+          return;
+        }
+
         const treeBuilder = new TreeBuilder(
             query.metadata.pivotColumns.length,
             query.metadata.aggregationColumns.length,
@@ -159,12 +183,19 @@ export class PivotTableReduxController extends Controller<{}> {
               tree: treeBuilder.build(),
               metadata: query.metadata,
             },
-            enabled: true
+            selectionArea: pivotTableState.selectionArea
           }
         }));
       });
     }
 
-    globals.dispatch(Actions.togglePivotTableRedux({enabled: hasSelection}));
+    const selection = globals.state.currentSelection;
+    if (selection !== null && selection.kind === 'AREA') {
+      const enabledArea = globals.state.areas[selection.areaId];
+      globals.dispatch(
+          Actions.togglePivotTableRedux({selectionArea: enabledArea}));
+    } else {
+      globals.dispatch(Actions.togglePivotTableRedux({selectionArea: null}));
+    }
   }
 }
