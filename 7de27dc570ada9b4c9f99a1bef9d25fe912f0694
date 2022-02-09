@@ -120,6 +120,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d3079509_5c6048f2",
+        "filename": "src/trace_processor/metrics/sql/android/android_sysui_cuj_surfaceflinger.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2022-02-09T10:53:24Z",
+      "side": 1,
+      "message": "This does not seem to work correctly - the columns are all mixed up\nhttps://screenshot.googleplex.com/6JWB947b739NJA4\n\nPlease do some manual checks of these queries for a few commit/composite traces",
+      "range": {
+        "startLine": 113,
+        "startChar": 20,
+        "endLine": 113,
+        "endChar": 71
+      },
+      "revId": "7de27dc570ada9b4c9f99a1bef9d25fe912f0694",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "572878a3_d0a916d9",
         "filename": "src/trace_processor/metrics/sql/android/android_sysui_cuj_surfaceflinger.sql",
         "patchSetId": 3
