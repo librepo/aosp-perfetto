@@ -129,6 +129,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d64e02e9_73ba661c",
+        "filename": "src/trace_processor/metrics/sql/android/unsymbolized_frames.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2022-02-09T10:26:25Z",
+      "side": 1,
+      "message": "Having interfaced with it recently, it definitely requires lower case.",
+      "parentUuid": "b2e03ec3_3d6ae802",
+      "revId": "47ac1a1fec2e6a47b8a1b3275e9d00435187cdcb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1686ee7d_9dd57915",
