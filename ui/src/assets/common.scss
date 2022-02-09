@@ -720,6 +720,10 @@ button.query-ctrl {
   &.query-error {
     color: red;
   }
+
+  .empty-result {
+    padding: 10px;
+  }
 }
 
 .pivot-table-editor-container {

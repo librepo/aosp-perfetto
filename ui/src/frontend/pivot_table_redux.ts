@@ -51,12 +51,21 @@ class ColumnSetCheckbox implements m.ClassComponent<ColumnSetCheckboxAttrs> {
 export class PivotTableRedux extends Panel {
   selectedPivotsMap = new ColumnSet();
   selectedAggregations = new ColumnSet();
+  constrainToArea = true;
   editMode = true;
 
   renderCanvas(): void {}
 
   generateQuery(): PivotTableReduxQuery {
-    return generateQuery(this.selectedPivotsMap, this.selectedAggregations);
+    const area = globals.state.pivotTableRedux.selectionArea;
+    if (area === null) {
+      throw new Error('TODO');
+    }
+    return generateQuery(
+        this.selectedPivotsMap,
+        this.selectedAggregations,
+        area,
+        this.constrainToArea);
   }
 
   runQuery() {
@@ -67,7 +76,7 @@ export class PivotTableRedux extends Panel {
         pivotTableState: {
           query,
           queryId: lastPivotTableState.queryId + 1,
-          enabled: true,
+          selectionArea: lastPivotTableState.selectionArea,
           queryResult: null
         }
       }));
@@ -188,8 +197,14 @@ export class PivotTableRedux extends Panel {
     }
 
     const renderedRows: m.Vnode[] = [];
-    this.renderTree(
-        [], state.queryResult.tree, state.queryResult, renderedRows);
+    const tree = state.queryResult.tree;
+
+    if (tree.children.size === 0 && tree.rows.length === 0) {
+      // Empty result, render a special message
+      return m('.empty-result', 'No slices satisfying selected criteria.');
+    }
+
+    this.renderTree([], tree, state.queryResult, renderedRows);
 
     const allColumns = state.queryResult.metadata.pivotColumns.concat(
         state.queryResult.metadata.aggregationColumns);
@@ -203,7 +218,21 @@ export class PivotTableRedux extends Panel {
     try {
       return m(
           'div',
-          m('pre', this.generateQuery()),
+          m('div',
+            m('input', {
+              type: 'checkbox',
+              name: 'constrain-to-selection',
+              checked: this.constrainToArea,
+              onclick: (e: InputEvent) => {
+                const checkbox = e.target as HTMLInputElement;
+                this.constrainToArea = checkbox.checked;
+              }
+            }),
+            m('label',
+              {
+                'for': 'constrain-to-selection',
+              },
+              'Constrain to current time range')),
           m('button.mode-button',
             {
               onclick: () => {

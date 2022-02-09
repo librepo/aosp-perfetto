@@ -327,7 +327,7 @@ export class DetailsPanel implements m.ClassComponent {
       });
     }
 
-    if (globals.state.pivotTableRedux.enabled) {
+    if (globals.state.pivotTableRedux.selectionArea !== null) {
       detailsPanels.push({
         key: 'pivot_table_redux',
         name: 'Pivot Table',
