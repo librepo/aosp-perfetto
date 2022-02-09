@@ -24,7 +24,7 @@ namespace perfetto {
 namespace trace_processor {
 namespace {
 
-std::array<MessageDescriptor, 362> descriptors{{
+std::array<MessageDescriptor, 363> descriptors{{
     {nullptr, 0, {}},
     {nullptr, 0, {}},
     {nullptr, 0, {}},
@@ -3873,6 +3873,19 @@ std::array<MessageDescriptor, 362> descriptors{{
             {"name", ProtoSchemaType::kString},
             {"rc", ProtoSchemaType::kInt32},
             {"skbaddr", ProtoSchemaType::kUint64},
+        },
+    },
+    {
+        "cros_ec_sensorhub_data",
+        6,
+        {
+            {},
+            {"current_time", ProtoSchemaType::kInt64},
+            {"current_timestamp", ProtoSchemaType::kInt64},
+            {"delta", ProtoSchemaType::kInt64},
+            {"ec_fifo_timestamp", ProtoSchemaType::kUint32},
+            {"ec_sensor_num", ProtoSchemaType::kUint32},
+            {"fifo_timestamp", ProtoSchemaType::kInt64},
         },
     },
 }};

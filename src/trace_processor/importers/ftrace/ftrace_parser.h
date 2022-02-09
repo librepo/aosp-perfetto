@@ -157,6 +157,8 @@ class FtraceParser {
                             protozero::ConstBytes);
   void ParseNetDevXmit(uint32_t cpu, int64_t timestamp, protozero::ConstBytes);
 
+  void ParseCrosEcSensorhubData(int64_t timestamp, protozero::ConstBytes);
+
   TraceProcessorContext* context_;
   RssStatTracker rss_stat_tracker_;
 
@@ -196,6 +198,10 @@ class FtraceParser {
   const StringId io_wait_id_;
   const StringId function_id_;
   const StringId waker_utid_id_;
+  const StringId cros_ec_data_id_;
+  const StringId cros_ec_arg_num_id_;
+  const StringId cros_ec_arg_ec_id_;
+  const StringId cros_ec_arg_ap_id_;
 
   struct FtraceMessageStrings {
     // The string id of name of the event field (e.g. sched_switch's id).
