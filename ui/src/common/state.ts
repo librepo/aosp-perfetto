@@ -20,6 +20,10 @@ import {
   SubQueryAttrs,
   TableAttrs
 } from './pivot_table_common';
+import {
+  RecordingTargetV2,
+  TracingSession
+} from './recordingV2/recording_target_v2';
 
 /**
  * A plain js object, holding objects of type |Class| keyed by string id.
@@ -417,6 +421,8 @@ export interface State {
   recordingInProgress: boolean;
   recordingCancelled: boolean;
   extensionInstalled: boolean;
+  recordingTargetV2: RecordingTargetV2;
+  tracingSession?: TracingSession;
   recordingTarget: RecordingTarget;
   availableAdbDevices: AdbRecordingTarget[];
   lastRecordingError?: string;

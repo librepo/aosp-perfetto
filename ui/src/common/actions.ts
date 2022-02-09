@@ -41,6 +41,8 @@ import {
   SubQueryAttrs,
   TableAttrs
 } from './pivot_table_common';
+import {TracingSession} from './recordingV2/recording_target_v2';
+import {RecordingTargetV2} from './recordingV2/recording_target_v2';
 import {
   AdbRecordingTarget,
   Area,
@@ -102,6 +104,8 @@ function clearTraceState(state: StateDraft) {
   const nextId = state.nextId;
   const recordConfig = state.recordConfig;
   const recordingTarget = state.recordingTarget;
+  const recordingTargetV2 = state.recordingTargetV2;
+  const tracingSession = state.tracingSession;
   const fetchChromeCategories = state.fetchChromeCategories;
   const extensionInstalled = state.extensionInstalled;
   const availableAdbDevices = state.availableAdbDevices;
@@ -112,6 +116,8 @@ function clearTraceState(state: StateDraft) {
   state.nextId = nextId;
   state.recordConfig = recordConfig;
   state.recordingTarget = recordingTarget;
+  state.recordingTargetV2 = recordingTargetV2;
+  state.tracingSession = tracingSession;
   state.fetchChromeCategories = fetchChromeCategories;
   state.extensionInstalled = extensionInstalled;
   state.availableAdbDevices = availableAdbDevices;
@@ -735,6 +741,27 @@ export const StateActions = {
     state.recordingCancelled = true;
   },
 
+  startRecordingV2(state: StateDraft, args: {tracingSession: TracingSession}):
+      void {
+        state.recordingInProgress = true;
+        state.lastRecordingError = undefined;
+        state.recordingCancelled = false;
+        state.tracingSession = args.tracingSession;
+      },
+
+  stopRecordingV2(state: StateDraft, _: {}): void {
+    state.recordingInProgress = false;
+    assertExists(state.tracingSession).stop();
+    state.tracingSession = undefined;
+  },
+
+  cancelRecordingV2(state: StateDraft, _: {}): void {
+    state.recordingInProgress = false;
+    state.recordingCancelled = true;
+    assertExists(state.tracingSession).cancel();
+    state.tracingSession = undefined;
+  },
+
   setExtensionAvailable(state: StateDraft, args: {available: boolean}): void {
     state.extensionInstalled = args.available;
   },
@@ -746,6 +773,16 @@ export const StateActions = {
   setRecordingTarget(state: StateDraft, args: {target: RecordingTarget}): void {
     state.recordingTarget = args.target;
   },
+
+  setRecordingTargetV2(state: StateDraft, args: {target: RecordingTargetV2}):
+      void {
+        state.recordingTargetV2 = args.target;
+      },
+
+  setTracingSession(state: StateDraft, args: {tracingSession: TracingSession}):
+      void {
+        state.tracingSession = args.tracingSession;
+      },
 
   setFetchChromeCategories(state: StateDraft, args: {fetch: boolean}): void {
     state.fetchChromeCategories = args.fetch;

@@ -12,6 +12,10 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {RecordingTargetV2} from '../common/recordingV2/recording_target_v2';
+import {
+  TargetFactoryRegistry
+} from '../common/recordingV2/target_factory_registry';
 import {getDefaultRecordingTargets, RecordingTarget} from '../common/state';
 import {
   createEmptyRecordConfig,
@@ -223,3 +227,37 @@ export class RecordTargetStore {
 }
 
 export const recordTargetStore = new RecordTargetStore();
+
+export class RecordTargetStoreV2 {
+  recordTargetOS: string|null;
+
+  constructor() {
+    this.recordTargetOS = null;
+    const savedTarget =
+        window.localStorage.getItem(LOCAL_STORAGE_RECORD_TARGET_OS_KEY);
+    if (typeof savedTarget === 'string') {
+      this.recordTargetOS = savedTarget;
+    }
+  }
+
+  get(): string|null {
+    return this.recordTargetOS;
+  }
+
+  getValidTarget(): RecordingTargetV2 {
+    const validTargets = TargetFactoryRegistry.listTargets();
+    const savedOS = this.get();
+
+    const validSavedTarget =
+        validTargets.find((el) => el.getTargetOs() === savedOS);
+    return validSavedTarget || validTargets[0];
+  }
+
+  save(newTargetOS: string) {
+    window.localStorage.setItem(
+        LOCAL_STORAGE_RECORD_TARGET_OS_KEY, newTargetOS);
+    this.recordTargetOS = newTargetOS;
+  }
+}
+
+export const recordTargetStoreV2 = new RecordTargetStoreV2();

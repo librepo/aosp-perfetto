@@ -15,7 +15,8 @@
 import {createEmptyRecordConfig} from '../controller/record_config_types';
 import {
   autosaveConfigStore,
-  recordTargetStore
+  recordTargetStore,
+  recordTargetStoreV2,
 } from '../frontend/record_config';
 
 import {featureFlags} from './feature_flags';
@@ -98,6 +99,7 @@ export function createEmptyState(): State {
     recordingCancelled: false,
     extensionInstalled: false,
     recordingTarget: recordTargetStore.getValidTarget(),
+    recordingTargetV2: recordTargetStoreV2.getValidTarget(),
     availableAdbDevices: [],
 
     fetchChromeCategories: false,
