@@ -16,6 +16,80 @@
       "message": "Hi Primiano \u0026 Ching-lin,\nThis CL has worked locally to generate cros_ec_sensorhub_data traces, and unit tests have been added. Please help review it.\nThanks!",
       "revId": "c911a331ed0a13d4826eaf87d9db1a61791c6d8c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abd4484e_9b9b6e16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-09T09:54:46Z",
+      "side": 1,
+      "message": "Overall LG but I have some questions",
+      "revId": "c911a331ed0a13d4826eaf87d9db1a61791c6d8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf28b858_32606f87",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1744,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-09T09:54:46Z",
+      "side": 1,
+      "message": "a couple of questions here:\n\n1. What\u0027s the clock domain of this timestamp (CLOCK_BOOTTIME, CLOCK_MONOTONIC)? Note that traces use CLOCK_BOTTIME, so if thisis MONOTONIC you need to use the CLockTracker to translate the clock, or this will diverge the very first time that the device is suspenderd.\n\n2. What\u0027s the difference, at the ftrace level, between the \"current_timestamp\" field and the timestamp of the ftrace event itself? In other worse why here we are using evt.current_timestamp() rather than \"timestamp\"\n\nFor sure timestamp is the time, in CLOCK_BOOTTIME domain, when the ftrace event was added in the kernel buffer (i.e. when the call to trace_cros_etcetc was made in the kernel). What\u0027s current_timestamp?\nI suppose this is like \"time of the HW event\" vs \"time when the kernel saw the event\".",
+      "range": {
+        "startLine": 1744,
+        "startChar": 41,
+        "endLine": 1744,
+        "endChar": 58
+      },
+      "revId": "c911a331ed0a13d4826eaf87d9db1a61791c6d8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7aaea503_e3659f75",
+        "filename": "test/trace_processor/cros_ec/cros_ec_sensorhub_data.textproto",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-09T09:54:46Z",
+      "side": 1,
+      "message": "can we have a folder for \"cros\" in test rather being too specific to cros_ec?\n\ni.e. test/trace_processor/cros/cros_ec_sensorhub_data.textproto",
+      "revId": "c911a331ed0a13d4826eaf87d9db1a61791c6d8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "526f972f_4f23c725",
+        "filename": "test/trace_processor/cros_ec/index",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-09T09:54:46Z",
+      "side": 1,
+      "message": "ditto here (cros vs cros_ec).\nWhat does the EC stand for btw?",
+      "revId": "c911a331ed0a13d4826eaf87d9db1a61791c6d8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
