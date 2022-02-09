@@ -121,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f0c2b289_9aa6fb71",
+        "filename": "src/trace_processor/metrics/sql/android/android_sysui_cuj_surfaceflinger.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1841918
+      },
+      "writtenOn": "2022-02-09T14:54:03Z",
+      "side": 1,
+      "message": "Perhaps I should pre-filter here to the CUJ. That would truncate this table quite a lot, which would also improve the performance on android_sysui_cuj_surfaceflinger_commit_composite_frames as that joins this on itself.",
+      "parentUuid": "4cd4b3fd_08b6b68a",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 16
+      },
+      "revId": "7de27dc570ada9b4c9f99a1bef9d25fe912f0694",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d1c1534_4b1a37c7",
         "filename": "src/trace_processor/metrics/sql/android/android_sysui_cuj_surfaceflinger.sql",
         "patchSetId": 3
@@ -319,6 +343,30 @@
       "writtenOn": "2022-02-04T16:11:39Z",
       "side": 1,
       "message": "maybe let\u0027s drop the _unadjusted for now? Are we sure the boundaries will need adjusting in the SF case? I\u0027d expect there\u0027s not that much other stuff happening on the main thread anyway (apart from commit/composite)",
+      "range": {
+        "startLine": 219,
+        "startChar": 14,
+        "endLine": 219,
+        "endChar": 27
+      },
+      "revId": "7de27dc570ada9b4c9f99a1bef9d25fe912f0694",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ad2770e_293ee7e1",
+        "filename": "src/trace_processor/metrics/sql/android/android_sysui_cuj_surfaceflinger.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1841918
+      },
+      "writtenOn": "2022-02-09T14:54:03Z",
+      "side": 1,
+      "message": "Do you mean just don\u0027t emit the _unadjusted fields, or do you mean use those directly as ts/dur/ts_end and don\u0027t calculate the adjustments? The adjustments here are to avoid double counting jank slices due to the overlapping shared-timeline frames in SF (e.g. https://screenshot.googleplex.com/B8tqrCkuwno5ZKb.png)",
+      "parentUuid": "6c457b45_6123088b",
       "range": {
         "startLine": 219,
         "startChar": 14,
