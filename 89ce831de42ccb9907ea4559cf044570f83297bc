@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8775672f_9f9041c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-09T22:36:03Z",
+      "side": 1,
+      "message": "Just stumbled upon this. A question: is there a way to opt in/out? There should be.\n \nThis will surprise quite a bunch of people if they use ring buffer mode and don\u0027t set the clear_period_ms.\n\nIs anything else taking care of regenerating the seq defaults?\n\n",
+      "revId": "89ce831de42ccb9907ea4559cf044570f83297bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
