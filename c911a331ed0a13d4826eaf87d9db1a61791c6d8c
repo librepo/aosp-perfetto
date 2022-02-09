@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "029a4445_812bbd80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1897647
+      },
+      "writtenOn": "2022-02-09T02:39:36Z",
+      "side": 1,
+      "message": "Hi Primiano \u0026 Ching-lin,\nThis CL has worked locally to generate cros_ec_sensorhub_data traces, and unit tests have been added. Please help review it.\nThanks!",
+      "revId": "c911a331ed0a13d4826eaf87d9db1a61791c6d8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
