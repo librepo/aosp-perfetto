@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32aad1fb_49647696",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1612058
+      },
+      "writtenOn": "2022-02-09T10:24:23Z",
+      "side": 1,
+      "message": "Thanks for the quick review!",
+      "parentUuid": "abd4484e_9b9b6e16",
+      "revId": "c911a331ed0a13d4826eaf87d9db1a61791c6d8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf28b858_32606f87",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-02-09T09:54:46Z",
       "side": 1,
       "message": "a couple of questions here:\n\n1. What\u0027s the clock domain of this timestamp (CLOCK_BOOTTIME, CLOCK_MONOTONIC)? Note that traces use CLOCK_BOTTIME, so if thisis MONOTONIC you need to use the CLockTracker to translate the clock, or this will diverge the very first time that the device is suspenderd.\n\n2. What\u0027s the difference, at the ftrace level, between the \"current_timestamp\" field and the timestamp of the ftrace event itself? In other worse why here we are using evt.current_timestamp() rather than \"timestamp\"\n\nFor sure timestamp is the time, in CLOCK_BOOTTIME domain, when the ftrace event was added in the kernel buffer (i.e. when the call to trace_cros_etcetc was made in the kernel). What\u0027s current_timestamp?\nI suppose this is like \"time of the HW event\" vs \"time when the kernel saw the event\".",
+      "range": {
+        "startLine": 1744,
+        "startChar": 41,
+        "endLine": 1744,
+        "endChar": 58
+      },
+      "revId": "c911a331ed0a13d4826eaf87d9db1a61791c6d8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de5a4f37_73e8c4f4",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1744,
+      "author": {
+        "id": 1612058
+      },
+      "writtenOn": "2022-02-09T10:24:23Z",
+      "side": 1,
+      "message": "1. CLOCK_BOOTTIME: mems_setup will set the clock the iio devices use [1].\n\n2. |evt.current_timestamp()| is the timestamp channel of the iio sample, which will be accessed by iioservice and sensor clients. I used it as the value of the counter because it should be unique among all samples (I\u0027ll check about that. Maybe two different iio devices could generate samples at the exact same time), so that we could map counters with real iio devices. As you said, |timestamp| should be the time when the ftrace was added, but it\u0027s not the time when the sample is generated.\nI believe putting the timestamp in the args should also be able to map counters with real iio devices. It\u0027s just my original thought. Any suggestion?\n\n[1]: https://source.corp.google.com/chromeos_public/src/platform2/mems_setup/configuration.cc;l\u003d142",
+      "parentUuid": "cf28b858_32606f87",
       "range": {
         "startLine": 1744,
         "startChar": 41,
@@ -75,6 +117,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f36edd64_ca0e7cb2",
+        "filename": "test/trace_processor/cros_ec/cros_ec_sensorhub_data.textproto",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1612058
+      },
+      "writtenOn": "2022-02-09T10:24:23Z",
+      "side": 1,
+      "message": "Sure! Done.",
+      "parentUuid": "7aaea503_e3659f75",
+      "revId": "c911a331ed0a13d4826eaf87d9db1a61791c6d8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "526f972f_4f23c725",
@@ -88,6 +148,24 @@
       "writtenOn": "2022-02-09T09:54:46Z",
       "side": 1,
       "message": "ditto here (cros vs cros_ec).\nWhat does the EC stand for btw?",
+      "revId": "c911a331ed0a13d4826eaf87d9db1a61791c6d8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c411aac7_87ad4b29",
+        "filename": "test/trace_processor/cros_ec/index",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1612058
+      },
+      "writtenOn": "2022-02-09T10:24:23Z",
+      "side": 1,
+      "message": "Done.\nEmbedded controller, as Ching-lin said :)",
+      "parentUuid": "526f972f_4f23c725",
       "revId": "c911a331ed0a13d4826eaf87d9db1a61791c6d8c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
