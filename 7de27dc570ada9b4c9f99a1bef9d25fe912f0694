@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f8831a2_e380c78f",
+        "filename": "src/trace_processor/metrics/sql/android/android_sysui_cuj_surfaceflinger.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1841918
+      },
+      "writtenOn": "2022-02-09T14:42:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4e7a3fa4_ad11bed4",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 103
+      },
+      "revId": "7de27dc570ada9b4c9f99a1bef9d25fe912f0694",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a864ae40_5b895c93",
@@ -164,6 +188,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ddaa132_b86f6c3a",
+        "filename": "src/trace_processor/metrics/sql/android/android_sysui_cuj_surfaceflinger.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1841918
+      },
+      "writtenOn": "2022-02-09T14:42:39Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "572878a3_d0a916d9",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 0
+      },
+      "revId": "7de27dc570ada9b4c9f99a1bef9d25fe912f0694",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3cdba8c6_76699a45",
@@ -187,6 +235,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f071e92_aabb7ae6",
+        "filename": "src/trace_processor/metrics/sql/android/android_sysui_cuj_surfaceflinger.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1841918
+      },
+      "writtenOn": "2022-02-09T14:42:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3cdba8c6_76699a45",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 10
+      },
+      "revId": "7de27dc570ada9b4c9f99a1bef9d25fe912f0694",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e044ba9_b8e9c4d4",
@@ -200,6 +272,30 @@
       "writtenOn": "2022-02-04T16:11:39Z",
       "side": 1,
       "message": "This will only number the missed frames because of the WHERE clause. I\u0027d just remove it since the vsync id is  better for identifying frames anyway",
+      "range": {
+        "startLine": 217,
+        "startChar": 2,
+        "endLine": 217,
+        "endChar": 56
+      },
+      "revId": "7de27dc570ada9b4c9f99a1bef9d25fe912f0694",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2df71115_33ef15df",
+        "filename": "src/trace_processor/metrics/sql/android/android_sysui_cuj_surfaceflinger.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1841918
+      },
+      "writtenOn": "2022-02-09T14:42:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6e044ba9_b8e9c4d4",
       "range": {
         "startLine": 217,
         "startChar": 2,
