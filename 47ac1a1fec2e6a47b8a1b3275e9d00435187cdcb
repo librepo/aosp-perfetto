@@ -112,6 +112,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4dba4c7_7c8b3719",
+        "filename": "src/trace_processor/metrics/sql/android/unsymbolized_frames.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-09T10:52:16Z",
+      "side": 1,
+      "message": "Uh can you expand? I am not sure I follow this.",
+      "parentUuid": "ba14dd48_ed6584ab",
+      "revId": "47ac1a1fec2e6a47b8a1b3275e9d00435187cdcb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b2e03ec3_3d6ae802",
@@ -160,6 +178,30 @@
       "writtenOn": "2022-02-08T23:48:50Z",
       "side": 1,
       "message": "i think sometimes chrome library can be monochrome_64.so",
+      "range": {
+        "startLine": 54,
+        "startChar": 30,
+        "endLine": 54,
+        "endChar": 40
+      },
+      "revId": "47ac1a1fec2e6a47b8a1b3275e9d00435187cdcb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c9cfcf7_280dd954",
+        "filename": "src/trace_processor/metrics/sql/android/unsymbolized_frames.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-09T10:52:16Z",
+      "side": 1,
+      "message": "Do we have a list somewhere I can look at?",
+      "parentUuid": "1686ee7d_9dd57915",
       "range": {
         "startLine": 54,
         "startChar": 30,
