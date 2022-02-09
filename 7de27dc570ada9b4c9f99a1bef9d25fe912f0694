@@ -73,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4cd4b3fd_08b6b68a",
+        "filename": "src/trace_processor/metrics/sql/android/android_sysui_cuj_surfaceflinger.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2022-02-09T10:40:05Z",
+      "side": 1,
+      "message": "So I tried this out and just switching to VIEW makes the queries extremely slow so you\u0027d need to optimize these a bit. I\u0027d start with using TABLEs for all the small VIEWS. android_sysui_cuj_surfaceflinger_commit_composite_frames query seems to be expensive too (took \u003e10s for a trace I tried)",
+      "parentUuid": "5cbc419c_73d3a9ed",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 16
+      },
+      "revId": "7de27dc570ada9b4c9f99a1bef9d25fe912f0694",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d1c1534_4b1a37c7",
         "filename": "src/trace_processor/metrics/sql/android/android_sysui_cuj_surfaceflinger.sql",
         "patchSetId": 3
