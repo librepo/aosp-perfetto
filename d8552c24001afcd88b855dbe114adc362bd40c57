@@ -16,6 +16,195 @@
       "message": "Hi Stephen and Alex,\nCan you please review this CL?",
       "revId": "d8552c24001afcd88b855dbe114adc362bd40c57",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7e492ff_056370c2",
+        "filename": "src/trace_processor/metrics/sql/chrome/gesture_jank.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-02-10T17:55:31Z",
+      "side": 1,
+      "message": "This doesn\u0027t explain why we\u0027re doing this, just what it takes.\n\nPerhaps a we could clarify?\n\nJankBudget is the time in ns that we would need to reduce the current gesture (|id|) by for this frame to not be considered janky (I.E. how much faster for IsJankyFrame() to have not returned true).",
+      "range": {
+        "startLine": 241,
+        "startChar": 2,
+        "endLine": 243,
+        "endChar": 31
+      },
+      "revId": "d8552c24001afcd88b855dbe114adc362bd40c57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75674a25_af8be994",
+        "filename": "src/trace_processor/metrics/sql/chrome/gesture_jank.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-02-10T17:55:31Z",
+      "side": 1,
+      "message": "Does this make more sense up above in `{{prefix}}_jank_maybe_null_prev_and_next` where we use IsJankyFrame so its clear we\u0027re doing computations?",
+      "range": {
+        "startLine": 251,
+        "startChar": 0,
+        "endLine": 252,
+        "endChar": 69
+      },
+      "revId": "d8552c24001afcd88b855dbe114adc362bd40c57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a02de7dc_5d77f138",
+        "filename": "src/trace_processor/metrics/sql/chrome/jank_utilities.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-02-10T17:55:31Z",
+      "side": 1,
+      "message": "nit: just duration",
+      "range": {
+        "startLine": 54,
+        "startChar": 5,
+        "endLine": 54,
+        "endChar": 19
+      },
+      "revId": "d8552c24001afcd88b855dbe114adc362bd40c57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54cdd457_d693cd62",
+        "filename": "src/trace_processor/metrics/sql/chrome/jank_utilities.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-02-10T17:55:31Z",
+      "side": 1,
+      "message": "nit: percentage (i.e. 0.75) of vsync interval percentage.",
+      "range": {
+        "startLine": 57,
+        "startChar": 32,
+        "endLine": 57,
+        "endChar": 43
+      },
+      "revId": "d8552c24001afcd88b855dbe114adc362bd40c57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fe9e364_61a1b55c",
+        "filename": "src/trace_processor/metrics/sql/chrome/jank_utilities.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-02-10T17:55:31Z",
+      "side": 1,
+      "message": "0.5 (half a vsync)",
+      "range": {
+        "startLine": 65,
+        "startChar": 45,
+        "endLine": 65,
+        "endChar": 48
+      },
+      "revId": "d8552c24001afcd88b855dbe114adc362bd40c57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a76f4053_d9f6cb26",
+        "filename": "src/trace_processor/metrics/sql/chrome/jank_utilities.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-02-10T17:55:31Z",
+      "side": 1,
+      "message": "This is a bit hard to read could we get some indentation.\n\n```\nSELECT\n  COLAESCE(\n    -- Could be null if next or previous is null.\n    MAX(\n      ($cur_frame_exact - $prev_frame_exact),\n      ($cur_frame_exact - $next_frame_exact)\n    ),\n    -- If one of them is null try both taking the first non-null.\n    ($cur_frame_exact - $prev_frame_exact),\n    ($cur_frame_exact - $next_frame_exact)\n    -- Otherwise return null.\n  ) - 0.5 - 1e-9\n```",
+      "range": {
+        "startLine": 72,
+        "startChar": 6,
+        "endLine": 76,
+        "endChar": 19
+      },
+      "revId": "d8552c24001afcd88b855dbe114adc362bd40c57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34856118_d3358b27",
+        "filename": "test/trace_processor/chrome/touch_jank_synth.out",
+        "patchSetId": 5
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-02-10T17:55:31Z",
+      "side": 1,
+      "message": "(10000000+31333333.35)/((1000/60)*1000000) - (33000000/((1000/60)*1000000)) ~\u003d 0.5000001\n\nChecks out.",
+      "revId": "d8552c24001afcd88b855dbe114adc362bd40c57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1339397_5d0d10ed",
+        "filename": "test/trace_processor/chrome/touch_jank_synth.out",
+        "patchSetId": 5
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-02-10T17:55:31Z",
+      "side": 1,
+      "message": "(33000000-14666666.650000)/((1000/60)*1000000) - (10000000/((1000/60)*1000000) ~\u003d 0.500000001\n\nChecks out.",
+      "revId": "d8552c24001afcd88b855dbe114adc362bd40c57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "329277f3_8c10246c",
+        "filename": "test/trace_processor/chrome/touch_jank_synth.out",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-02-10T17:55:31Z",
+      "side": 1,
+      "message": "(33000000+8333333.350000)/((1000/60)*1000000) - (33000000/((1000/60)*1000000) ~\u003d 0.5000000001\n\nChecks out",
+      "revId": "d8552c24001afcd88b855dbe114adc362bd40c57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
