@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36ce9576_713d975c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1874250
+      },
+      "writtenOn": "2022-02-10T01:13:28Z",
+      "side": 1,
+      "message": "I\u0027m pretty unsure that this is implemented correctly, but my manual testing shows that it seems to work as expected. I\u0027m also little unclear about the need for tokenization prior to parsing, but just implementing ParsePacket seems to work.",
+      "revId": "8a51d288022b97e44dbf96facb5f319902b8563b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
