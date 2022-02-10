@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": true,
       "key": {
         "uuid": "8679f0d4_ccb0c383",
         "filename": "src/profiling/memory/scoped_spinlock.h",
@@ -20,10 +21,10 @@
         "endChar": 60
       },
       "revId": "cdc6a042042efd0a65c24e073e9731baf565d4e7",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "6822dece_536b789c",
         "filename": "src/profiling/memory/scoped_spinlock.h",
@@ -44,10 +45,10 @@
         "endChar": 60
       },
       "revId": "cdc6a042042efd0a65c24e073e9731baf565d4e7",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "32bd04fe_f4eca121",
         "filename": "src/profiling/memory/scoped_spinlock.h",
@@ -67,8 +68,8 @@
         "endChar": 25
       },
       "revId": "cdc6a042042efd0a65c24e073e9731baf565d4e7",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
-  ]
+  ],
+  "submitRequirementResults": []
 }
