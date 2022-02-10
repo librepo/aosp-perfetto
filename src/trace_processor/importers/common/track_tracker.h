@@ -95,7 +95,7 @@ class TrackTracker {
                                 StringId description = StringId::Null(),
                                 StringId unit = StringId::Null());
 
-  // Creaates a counter track for values within perf samples.
+  // Creates a counter track for values within perf samples.
   // The tracks themselves are managed by PerfSampleTracker.
   TrackId CreatePerfCounterTrack(StringId name,
                                  uint32_t perf_session_id,
@@ -112,6 +112,9 @@ class TrackTracker {
   TrackId CreateProcessAsyncTrack(StringId name,
                                   UniquePid upid,
                                   StringId source);
+
+  // Interns a track associated with a particular camera into the storage.
+  TrackId InternCameraFrameTrack(uint32_t camera_id) ;
 
  private:
   struct GpuTrackTuple {
@@ -153,6 +156,7 @@ class TrackTracker {
   std::map<std::pair<StringId, int32_t>, TrackId> irq_counter_tracks_;
   std::map<std::pair<StringId, int32_t>, TrackId> softirq_counter_tracks_;
   std::map<std::pair<StringId, uint32_t>, TrackId> gpu_counter_tracks_;
+  std::map<uint32_t, TrackId> camera_frame_tracks_;
 
   base::Optional<TrackId> chrome_global_instant_track_id_;
   base::Optional<TrackId> trigger_track_id_;

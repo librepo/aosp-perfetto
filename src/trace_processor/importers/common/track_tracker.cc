@@ -16,6 +16,7 @@
 
 #include "src/trace_processor/importers/common/track_tracker.h"
 
+#include "perfetto/ext/base/string_utils.h"
 #include "src/trace_processor/importers/common/args_tracker.h"
 #include "src/trace_processor/importers/common/process_tracker.h"
 
@@ -153,6 +154,18 @@ TrackId TrackTracker::CreateProcessAsyncTrack(StringId name,
                                                  Variadic::String(source));
   }
   return id;
+}
+
+TrackId TrackTracker::InternCameraFrameTrack(uint32_t camera_id) {
+  auto it = camera_frame_tracks_.find(camera_id);
+  if (it != camera_frame_tracks_.end()) {
+    return it->second;
+  }
+  auto* tracks = context_->storage->mutable_track_table();
+  tables::TrackTable::Row row;
+  row.name = context_->storage->InternString(
+      base::StackString<32>("Camera %d Frames", camera_id).string_view());
+  return camera_frame_tracks_[camera_id] = tracks->Insert(row).id;
 }
 
 TrackId TrackTracker::InternLegacyChromeProcessInstantTrack(UniquePid upid) {
