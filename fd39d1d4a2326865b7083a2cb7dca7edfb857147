@@ -51,6 +51,24 @@
       "parentUuid": "21298aed_a572cddc",
       "revId": "fd39d1d4a2326865b7083a2cb7dca7edfb857147",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c82a9374_c5612722",
+        "filename": "ui/src/frontend/pivot_table_redux.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-02-10T13:01:20Z",
+      "side": 1,
+      "message": "The crash seems unrelated since this CL does not change anything about calling renderTree function - I will investigate it though",
+      "parentUuid": "85349d5a_f65aea8e",
+      "revId": "fd39d1d4a2326865b7083a2cb7dca7edfb857147",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
