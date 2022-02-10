@@ -16,6 +16,24 @@
       "message": "Just stumbled upon this. A question: is there a way to opt in/out? There should be.\n \nThis will surprise quite a bunch of people if they use ring buffer mode and don\u0027t set the clear_period_ms.\n\nIs anything else taking care of regenerating the seq defaults?\n\n",
       "revId": "89ce831de42ccb9907ea4559cf044570f83297bc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95ba7e3a_91218902",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-02-10T00:44:21Z",
+      "side": 1,
+      "message": "Good point about the ring buffer mode. The plan was to make this configurable as a follow-up, but if we\u0027re worried about surprising people maybe we can disable this in the interim.\n\nBtw, I think this *just* made it into the latest release this week. We forgot to add it to the changelog here :\\",
+      "parentUuid": "8775672f_9f9041c1",
+      "revId": "89ce831de42ccb9907ea4559cf044570f83297bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
