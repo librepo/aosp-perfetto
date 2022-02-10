@@ -35,6 +35,46 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4f29818_aa9757ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-10T17:52:30Z",
+      "side": 1,
+      "message": "Seems reasonable overall but a few nits (also +1 to not using sstream from Primiano\u0027s comments).",
+      "revId": "8a51d288022b97e44dbf96facb5f319902b8563b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c959f512_c4636178",
+        "filename": "src/trace_processor/importers/proto/android_camera_event_module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-10T17:52:30Z",
+      "side": 1,
+      "message": "nit: the general patten is to pass the pbzero::ConstBytes between methods and instantiate the decoder at the start of the method - please stick to this convention.",
+      "range": {
+        "startLine": 44,
+        "startChar": 3,
+        "endLine": 48,
+        "endChar": 53
+      },
+      "revId": "8a51d288022b97e44dbf96facb5f319902b8563b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eed2367d_13c03a07",
@@ -60,6 +100,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "addaa23c_499251d2",
+        "filename": "src/trace_processor/importers/proto/android_camera_event_module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-10T17:52:30Z",
+      "side": 1,
+      "message": "nit: this function should really live in TrackTracker not here: https://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/trace_processor/importers/common/track_tracker.h?q\u003df:perfetto%20f:track_tracker\n\nIt should also be called InternCameraFrameTrack to match the other methods there.",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 0
+      },
+      "revId": "8a51d288022b97e44dbf96facb5f319902b8563b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d57f3db_0fd21beb",
         "filename": "src/trace_processor/importers/proto/android_camera_event_module.cc",
         "patchSetId": 1
@@ -76,6 +139,29 @@
         "startChar": 0,
         "endLine": 71,
         "endChar": 26
+      },
+      "revId": "8a51d288022b97e44dbf96facb5f319902b8563b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cd41e46_93f5c865",
+        "filename": "src/trace_processor/importers/proto/android_camera_event_module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-10T17:52:30Z",
+      "side": 1,
+      "message": "Please use slice_tracker-\u003eScoped and not insert into the slice table manually.",
+      "range": {
+        "startLine": 68,
+        "startChar": 37,
+        "endLine": 79,
+        "endChar": 22
       },
       "revId": "8a51d288022b97e44dbf96facb5f319902b8563b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
