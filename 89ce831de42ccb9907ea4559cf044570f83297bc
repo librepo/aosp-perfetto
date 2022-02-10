@@ -34,6 +34,24 @@
       "parentUuid": "8775672f_9f9041c1",
       "revId": "89ce831de42ccb9907ea4559cf044570f83297bc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86cbfa65_a61854ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-10T09:03:05Z",
+      "side": 1,
+      "message": "Yeah I wonder if we should revert this and respin v24 (or at least revert it in v24) / reland with an opt-in.\nLet\u0027s discuss on the team chat?",
+      "parentUuid": "95ba7e3a_91218902",
+      "revId": "89ce831de42ccb9907ea4559cf044570f83297bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
