@@ -17,6 +17,7 @@ import {Draft} from 'immer';
 import {assertExists, assertTrue} from '../base/logging';
 import {randomColor} from '../common/colorizer';
 import {RecordConfig} from '../controller/record_config_types';
+import {globals} from '../frontend/globals';
 import {ACTUAL_FRAMES_SLICE_TRACK_KIND} from '../tracks/actual_frames/common';
 import {ASYNC_SLICE_TRACK_KIND} from '../tracks/async_slices/common';
 import {COUNTER_TRACK_KIND} from '../tracks/counter/common';
@@ -46,6 +47,7 @@ import {
   Area,
   CallsiteInfo,
   EngineMode,
+  FavoriteSliceInfo,
   FlamegraphStateViewingOption,
   LoadedConfig,
   LogsPagination,
@@ -889,6 +891,19 @@ export const StateActions = {
 
   setHighlightedFlowLeftId(state: StateDraft, args: {flowId: number}) {
     state.focusedFlowIdLeft = args.flowId;
+  },
+
+  setFavoriteSlice(
+      state: StateDraft, args: {sliceId: number, isFavorite: boolean}) {
+    if (args.isFavorite) {
+      // @ts-ignore
+      state.favoriteSlices[args.sliceId] = {
+        selection: globals.state.currentSelection,
+        slice: globals.sliceDetails
+      };
+    } else {
+      delete state.favoriteSlices[args.sliceId];
+    }
   },
 
   setHighlightedFlowRightId(state: StateDraft, args: {flowId: number}) {

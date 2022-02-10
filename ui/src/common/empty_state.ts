@@ -104,5 +104,6 @@ export function createEmptyState(): State {
     chromeCategories: undefined,
     pivotTableRedux:
         {enabled: false, query: null, queryId: 0, queryResult: null},
+    favoriteSlices: {},
   };
 }

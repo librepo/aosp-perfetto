@@ -15,6 +15,7 @@
 import {assertTrue} from '../base/logging';
 import {PivotTree} from '../controller/pivot_table_redux_controller';
 import {RecordConfig} from '../controller/record_config_types';
+import {SliceDetails} from '../frontend/globals';
 
 import {
   AggregationAttrs,
@@ -278,7 +279,7 @@ export interface ThreadStateSelection {
   id: number;
 }
 
-type Selection =
+export type Selection =
     (NoteSelection|SliceSelection|CounterSelection|HeapProfileSelection|
      CpuProfileSampleSelection|ChromeSliceSelection|ThreadStateSelection|
      AreaSelection|PerfSamplesSelection)&{trackId?: string};
@@ -382,6 +383,11 @@ export interface LoadedConfigNamed {
 export type LoadedConfig =
     LoadedConfigNone|LoadedConfigAutomatic|LoadedConfigNamed;
 
+export interface FavoriteSliceInfo {
+  selection: Selection|null;
+  slice: SliceDetails;
+}
+
 export interface State {
   // tslint:disable-next-line:no-any
   [key: string]: any;
@@ -467,6 +473,8 @@ export interface State {
   fetchChromeCategories: boolean;
   chromeCategories: string[]|undefined;
   analyzePageQuery?: string;
+
+  favoriteSlices: {[id: number]: FavoriteSliceInfo};
 }
 
 export const defaultTraceTime = {
