@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93765faa_dbf22dbd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-02-10T12:55:53Z",
+      "side": 1,
+      "message": "The CL looks reasonable to me, don\u0027t know why it crashes for me though.",
+      "revId": "fd39d1d4a2326865b7083a2cb7dca7edfb857147",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21298aed_a572cddc",
@@ -14,6 +31,24 @@
       "writtenOn": "2022-02-10T12:50:49Z",
       "side": 1,
       "message": "I don\u0027t know if this is related, but trying this out I see crashes:\n\nTo assist with debugging please attach or link to the trace you were viewing.\n\nViewed on: https://storage.googleapis.com\n\nUncaught TypeError: Cannot read properties of undefined (reading \u0027nextKey\u0027)\nTypeError: Cannot read properties of undefined (reading \u0027nextKey\u0027)\n    at PivotTableRedux.renderSectionRow (https://storage.googleapis.com/perfetto-ci-artifacts/20220210115902--cls-1979426-1--ui-clang-x86_64-release/ui/v24.1-2e6785431/frontend_bundle.js:114740:88)\n    at PivotTableRedux.renderTree (https://storage.googleapis.com/perfetto-ci-artifacts/20220210115902--cls-1979426-1--ui-clang-x86_64-release/ui/v24.1-2e6785431/frontend_bundle.js:114767:28)\n    at PivotTableRedux.renderResultsTable (https://storage.googleapis.com/perfetto-ci-artifacts/20220210115902--cls-1979426-1--ui-clang-x86_64-release/ui/v24.1-2e6785431/frontend_bundle.js:114800:14)\n    at PivotTableRedux.renderResultsView (https://storage.googleapis.com/perfetto-ci-artifacts/20220210115902--cls-1979426-1--ui-clang-x86_64-release/ui/v24.1-2e6785431/frontend_bundle.js:114725:26)\n    at PivotTableRedux.view (https://storage.googleapis.com/perfetto-ci-artifacts/20220210115902--cls-1979426-1--ui-clang-x86_64-release/ui/v24.1-2e6785431/frontend_bundle.js:114824:61)\n    at Function.callHook (https://storage.googleapis.com/perfetto-ci-artifacts/20220210115902--cls-1979426-1--ui-clang-x86_64-release/ui/v24.1-2e6785431/frontend_bundle.js:387:16)\n    at updateComponent (https://storage.googleapis.com/perfetto-ci-artifacts/20220210115902--cls-1979426-1--ui-clang-x86_64-release/ui/v24.1-2e6785431/frontend_bundle.js:839:47)\n    at updateNode (https://storage.googleapis.com/perfetto-ci-artifacts/20220210115902--cls-1979426-1--ui-clang-x86_64-release/ui/v24.1-2e6785431/frontend_bundle.js:776:9)\n    at updateNodes (https://storage.googleapis.com/perfetto-ci-artifacts/20220210115902--cls-1979426-1--ui-clang-x86_64-release/ui/v24.1-2e6785431/frontend_bundle.js:659:11)\n    at updateElement (https://storage.googleapis.com/perfetto-ci-artifacts/20220210115902--cls-1979426-1--ui-clang-x86_64-release/ui/v24.1-2e6785431/frontend_bundle.js:834:5)\n\nv24.1-2e6785431 2e6785431cad1aab3fb8c5416ccd6a513f4a677b\nUA: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/98.0.4758.80 Safari/537.36",
+      "revId": "fd39d1d4a2326865b7083a2cb7dca7edfb857147",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85349d5a_f65aea8e",
+        "filename": "ui/src/frontend/pivot_table_redux.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-02-10T12:55:53Z",
+      "side": 1,
+      "message": "Heres the trace if it helps: https://storage.googleapis.com/#!/?s\u003d1d22fc3484a7613c3b11a343b2915cfad3c6e51faef38cbd88e17c5d36eab3",
+      "parentUuid": "21298aed_a572cddc",
       "revId": "fd39d1d4a2326865b7083a2cb7dca7edfb857147",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
