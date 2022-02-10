@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78d78da8_6116ca48",
+        "filename": "ui/src/frontend/details_panel.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-02-10T18:17:48Z",
+      "side": 1,
+      "message": "I didn\u0027t like this at all. I know its the current behaviour but I did the following:\n\n1) area selected a spot.\n2) Saw a slice name I didn\u0027t expect to see\n3) copied the name of the slice and searched for it  in the text bar\n4) Pressed next -\u003e area selection is gone -\u003e pivot table is gone.\n\nWish I could keep a pivot table up somehow.\n\nBut this is the behaviour of the current pivot table for slices, so this isn\u0027t really a requirements just me expressing I eventually would like to be able to keep a pivot table up if I go searching for things.",
+      "revId": "934719a93eaa9ea3995bdd3062271202867f4f32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d8a554d_2162e84f",
+        "filename": "ui/src/frontend/pivot_table_redux_query_generator.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-02-10T18:17:48Z",
+      "side": 1,
+      "message": "Doesn\u0027t seem to constrain to tracks properly: https://screenshot.googleplex.com/9UCKzUU9tTDJeWe\n\nI see events in the aggregation that aren\u0027t on the track I have selected.",
+      "revId": "934719a93eaa9ea3995bdd3062271202867f4f32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
