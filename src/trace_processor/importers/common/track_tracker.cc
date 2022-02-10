@@ -16,6 +16,7 @@
 
 #include "src/trace_processor/importers/common/track_tracker.h"
 
+#include "perfetto/ext/base/string_utils.h"
 #include "src/trace_processor/importers/common/args_tracker.h"
 #include "src/trace_processor/importers/common/process_tracker.h"
 
