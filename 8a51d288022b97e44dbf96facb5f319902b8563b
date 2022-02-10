@@ -16,6 +16,92 @@
       "message": "I\u0027m pretty unsure that this is implemented correctly, but my manual testing shows that it seems to work as expected. I\u0027m also little unclear about the need for tokenization prior to parsing, but just implementing ParsePacket seems to work.",
       "revId": "8a51d288022b97e44dbf96facb5f319902b8563b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da2f708c_37d75834",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-10T16:58:42Z",
+      "side": 1,
+      "message": "Sorry for the delay. Had a pass, few comments, overall looks good.\nI\u0027d ask Lalit to do a pass as he knows more about TP. \nI\u0027m happy with few comments below addressed.",
+      "revId": "8a51d288022b97e44dbf96facb5f319902b8563b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eed2367d_13c03a07",
+        "filename": "src/trace_processor/importers/proto/android_camera_event_module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-10T16:58:42Z",
+      "side": 1,
+      "message": "can we avoid streams? They introduce ridiculous binary size for no reason (see aosp/589153).\n\nFor this case I\u0027d just use base::StackString, see as an example https://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/trace_processor/importers/proto/perf_sample_tracker.cc;l\u003d111?q\u003df:perfetto%20stackstring",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 26
+      },
+      "revId": "8a51d288022b97e44dbf96facb5f319902b8563b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d57f3db_0fd21beb",
+        "filename": "src/trace_processor/importers/proto/android_camera_event_module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-10T16:58:42Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 26
+      },
+      "revId": "8a51d288022b97e44dbf96facb5f319902b8563b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "610aa6a7_6025cff6",
+        "filename": "src/trace_processor/importers/proto/android_camera_event_module.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-10T16:58:42Z",
+      "side": 1,
+      "message": "fwiw if you have many of these I\u0027d consider /perfetto/ext/base/flat_hash_map.h  (see go/perfetto-hashtables ).\nSame below",
+      "range": {
+        "startLine": 58,
+        "startChar": 7,
+        "endLine": 58,
+        "endChar": 20
+      },
+      "revId": "8a51d288022b97e44dbf96facb5f319902b8563b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
