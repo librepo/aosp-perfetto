@@ -145,6 +145,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4f72869d_d506e9ac",
+        "filename": "src/trace_processor/metrics/sql/android/android_sysui_cuj_surfaceflinger.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-10T15:21:01Z",
+      "side": 1,
+      "message": "Yes this is a good idea. Filtering on CUJs will massively reduce the number of slices cached in the table.",
+      "parentUuid": "f0c2b289_9aa6fb71",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 16
+      },
+      "revId": "7de27dc570ada9b4c9f99a1bef9d25fe912f0694",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d1c1534_4b1a37c7",
         "filename": "src/trace_processor/metrics/sql/android/android_sysui_cuj_surfaceflinger.sql",
         "patchSetId": 3
