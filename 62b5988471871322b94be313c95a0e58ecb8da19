@@ -16,6 +16,52 @@
       "message": "Moving to lalitm@, sorry too many things today",
       "revId": "62b5988471871322b94be313c95a0e58ecb8da19",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0595008_fc7b08f5",
+        "filename": "src/trace_processor/util/gzip_utils.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-11T12:50:07Z",
+      "side": 1,
+      "message": "nit: I\u0027d invert the if condition and swap the if/else branches for readability",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 63
+      },
+      "revId": "62b5988471871322b94be313c95a0e58ecb8da19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1168f2f7_38095bdc",
+        "filename": "src/trace_processor/util/gzip_utils.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-11T12:50:07Z",
+      "side": 1,
+      "message": "nit: I\u0027d keep the ifdef inside IsGzipSupported just to minimize the chances of mistakes. I\u0027d just pull that out before the class wide ifdef for GzipDecompressor",
+      "range": {
+        "startLine": 33,
+        "startChar": 63,
+        "endLine": 36,
+        "endChar": 1
+      },
+      "revId": "62b5988471871322b94be313c95a0e58ecb8da19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
