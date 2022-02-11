@@ -75,6 +75,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b41b2d7_892f8c37",
+        "filename": "src/trace_processor/importers/proto/android_camera_event_module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1874250
+      },
+      "writtenOn": "2022-02-11T02:45:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c959f512_c4636178",
+      "range": {
+        "startLine": 44,
+        "startChar": 3,
+        "endLine": 48,
+        "endChar": 53
+      },
+      "revId": "8a51d288022b97e44dbf96facb5f319902b8563b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eed2367d_13c03a07",
@@ -88,6 +112,30 @@
       "writtenOn": "2022-02-10T16:58:42Z",
       "side": 1,
       "message": "can we avoid streams? They introduce ridiculous binary size for no reason (see aosp/589153).\n\nFor this case I\u0027d just use base::StackString, see as an example https://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/trace_processor/importers/proto/perf_sample_tracker.cc;l\u003d111?q\u003df:perfetto%20stackstring",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 26
+      },
+      "revId": "8a51d288022b97e44dbf96facb5f319902b8563b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a9d02e8_748cc7c1",
+        "filename": "src/trace_processor/importers/proto/android_camera_event_module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1874250
+      },
+      "writtenOn": "2022-02-11T02:45:45Z",
+      "side": 1,
+      "message": "Wow, didn\u0027t know this. Fixed.",
+      "parentUuid": "eed2367d_13c03a07",
       "range": {
         "startLine": 59,
         "startChar": 0,
@@ -121,6 +169,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07fec432_dd0b30c3",
+        "filename": "src/trace_processor/importers/proto/android_camera_event_module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1874250
+      },
+      "writtenOn": "2022-02-11T02:45:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "addaa23c_499251d2",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 0
+      },
+      "revId": "8a51d288022b97e44dbf96facb5f319902b8563b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d57f3db_0fd21beb",
@@ -144,6 +216,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a14758f9_ee7d575e",
+        "filename": "src/trace_processor/importers/proto/android_camera_event_module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1874250
+      },
+      "writtenOn": "2022-02-11T02:45:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d57f3db_0fd21beb",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 26
+      },
+      "revId": "8a51d288022b97e44dbf96facb5f319902b8563b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2cd41e46_93f5c865",
@@ -157,6 +253,30 @@
       "writtenOn": "2022-02-10T17:52:30Z",
       "side": 1,
       "message": "Please use slice_tracker-\u003eScoped and not insert into the slice table manually.",
+      "range": {
+        "startLine": 68,
+        "startChar": 37,
+        "endLine": 79,
+        "endChar": 22
+      },
+      "revId": "8a51d288022b97e44dbf96facb5f319902b8563b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c07767f6_3f6ccfd4",
+        "filename": "src/trace_processor/importers/proto/android_camera_event_module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1874250
+      },
+      "writtenOn": "2022-02-11T02:45:45Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem to do quite what I\u0027m hoping for. Camera frames are processed sequentially, but we can have multiple camera frames in flight at any given time. So these slices should overlap in time. The `Scoped` method seems to be attempting to pick a depth for the slice that isn\u0027t quite right, resulting in all the slices visually overlapping in the UI. Whereas when I was leaving the depth unset, the UI seems to have done a reasonable job of spacing out the camera frames.\n\nBefore: https://screenshot.googleplex.com/7sXzUAvoAbJp4nb\nAfter: https://screenshot.googleplex.com/7PU6x65PayZNrVN\n\nCan you help suggest a fix here? Would leaving depth unset be acceptable? Or should I try to fix depth selection for overlapping slices?",
+      "parentUuid": "2cd41e46_93f5c865",
       "range": {
         "startLine": 68,
         "startChar": 37,
