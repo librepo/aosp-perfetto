@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfc003df_31db81a0",
+        "filename": "src/trace_processor/importers/proto/proto_trace_tokenizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-02-11T14:41:01Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "df7c2ec2_257ca5cd",
+      "range": {
+        "startLine": 39,
+        "startChar": 7,
+        "endLine": 39,
+        "endChar": 8
+      },
+      "revId": "b6d2403c2767782206a9fbc07a9431f297a51a6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "096d2f03_e16f492f",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-02-11T12:58:46Z",
       "side": 1,
       "message": "any number of times?",
+      "range": {
+        "startLine": 36,
+        "startChar": 6,
+        "endLine": 36,
+        "endChar": 28
+      },
+      "revId": "b6d2403c2767782206a9fbc07a9431f297a51a6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1ef35c0_01af06de",
+        "filename": "src/trace_processor/util/gzip_utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-02-11T14:41:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "096d2f03_e16f492f",
       "range": {
         "startLine": 36,
         "startChar": 6,
@@ -104,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4621ed30_e8faa232",
+        "filename": "src/trace_processor/util/gzip_utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-02-11T14:41:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e062c8a_812564d3",
+      "range": {
+        "startLine": 80,
+        "startChar": 26,
+        "endLine": 82,
+        "endChar": 54
+      },
+      "revId": "b6d2403c2767782206a9fbc07a9431f297a51a6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "464e7a16_65a32242",
@@ -117,6 +189,30 @@
       "writtenOn": "2022-02-11T12:58:46Z",
       "side": 1,
       "message": "nit: Callback \u003d void(const uint8_t* ptr, size_t size)\n\nThis is a good way of documenting what the expected type of callback should be without forcing the compiler to check it.",
+      "range": {
+        "startLine": 83,
+        "startChar": 21,
+        "endLine": 83,
+        "endChar": 29
+      },
+      "revId": "b6d2403c2767782206a9fbc07a9431f297a51a6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78d64579_861c31f7",
+        "filename": "src/trace_processor/util/gzip_utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-02-11T14:41:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "464e7a16_65a32242",
       "range": {
         "startLine": 83,
         "startChar": 21,
