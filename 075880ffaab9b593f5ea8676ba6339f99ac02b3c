@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d11dd6b_340933fc",
+        "filename": "src/trace_processor/importers/common/track_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-11T12:48:06Z",
+      "side": 1,
+      "message": "nit: please break the assignment and return into two lines; this is not the style we tend to use in Perfetto.",
+      "range": {
+        "startLine": 167,
+        "startChar": 74,
+        "endLine": 168,
+        "endChar": 66
+      },
+      "revId": "075880ffaab9b593f5ea8676ba6339f99ac02b3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

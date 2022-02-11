@@ -289,6 +289,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0bf0983a_791edbb3",
+        "filename": "src/trace_processor/importers/proto/android_camera_event_module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-11T12:48:06Z",
+      "side": 1,
+      "message": "Ah very interesting. So there is generally an expectation in trace processor that overlapping between different slices on a single track is *not* allowed. Your code previously would break that.\n\nTo handle this, we have `AsyncTrackSetTracker` which multiplexes slices among different tracks in trace processor while in the UI, it will still look visually like one track.\n\nThe code to do this would be something like this:\n```\nauto track_set_id \u003d context_-\u003easync_track_set_tracker-\u003eInternGlobalTrackSet(base::StackString\u003c32\u003e(\"Camera %d Frames\", camera_id).string_view());\nauto track_id \u003d context_-\u003easync_track_set_tracker-\u003eScoped(track_set_id, ts, dur);\ncontext_-\u003eslice_tracker-\u003eScoped(ts, track_id, /*category\u003d*/kNullStringId, name, dur);\n```\n\nYou should actually be able to get rid of InternCameraFrameTrack once you do this.",
+      "parentUuid": "c07767f6_3f6ccfd4",
+      "range": {
+        "startLine": 68,
+        "startChar": 37,
+        "endLine": 79,
+        "endChar": 22
+      },
+      "revId": "8a51d288022b97e44dbf96facb5f319902b8563b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "610aa6a7_6025cff6",
         "filename": "src/trace_processor/importers/proto/android_camera_event_module.h",
         "patchSetId": 1
