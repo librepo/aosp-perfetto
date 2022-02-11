@@ -185,6 +185,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3c15f9a3_5583ec64",
+        "filename": "src/trace_processor/metrics/sql/android/unsymbolized_frames.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-02-11T13:21:29Z",
+      "side": 1,
+      "message": "We should only mangle the build_id if the build_id is NOT mangled.\n\nIs it possible to tell here?\n\nI.E. if build_id is 160 bits -\u003e mangle\nif build_id is \u003d\u003d 32 bytes already manged",
+      "range": {
+        "startLine": 32,
+        "startChar": 25,
+        "endLine": 42,
+        "endChar": 10
+      },
+      "revId": "47ac1a1fec2e6a47b8a1b3275e9d00435187cdcb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1686ee7d_9dd57915",
         "filename": "src/trace_processor/metrics/sql/android/unsymbolized_frames.sql",
         "patchSetId": 2
