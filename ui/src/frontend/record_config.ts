@@ -223,3 +223,39 @@ export class RecordTargetStore {
 }
 
 export const recordTargetStore = new RecordTargetStore();
+/*
+
+export class RecordTargetStoreV2 {
+  recordTargetOS: string|null;
+
+  constructor() {
+    this.recordTargetOS = null;
+    const savedTarget =
+        window.localStorage.getItem(LOCAL_STORAGE_RECORD_TARGET_OS_KEY);
+    if (typeof savedTarget === 'string') {
+      this.recordTargetOS = savedTarget;
+    }
+  }
+
+  get(): string|null {
+    return this.recordTargetOS;
+  }
+
+  getValidTarget(): RecordingTargetV2 {
+    const validTargets = TargetFactoryRegistry.listTargets();
+    const savedOS = this.get();
+
+    const validSavedTarget =
+        validTargets.find((el) => el.getTargetOs() === savedOS);
+    return validSavedTarget || validTargets[0];
+  }
+
+  save(newTargetOS: string) {
+    window.localStorage.setItem(
+        LOCAL_STORAGE_RECORD_TARGET_OS_KEY, newTargetOS);
+    this.recordTargetOS = newTargetOS;
+  }
+}
+
+export const recordTargetStoreV2 = new RecordTargetStoreV2();
+*/

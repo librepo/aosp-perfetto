@@ -19,6 +19,7 @@ import {
 } from '../base/string_utils';
 import {Actions} from '../common/actions';
 import {TRACE_SUFFIX} from '../common/constants';
+import {RECORDING_V2_FLAG} from '../common/feature_flags';
 import {
   AndroidLogConfig,
   AndroidLogId,
@@ -31,12 +32,13 @@ import {
   HeapprofdConfig,
   JavaContinuousDumpConfig,
   JavaHprofConfig,
+  MeminfoCounters,
   NativeContinuousDumpConfig,
   ProcessStatsConfig,
   SysStatsConfig,
   TraceConfig,
+  VmstatCounters,
 } from '../common/protos';
-import {MeminfoCounters, VmstatCounters} from '../common/protos';
 import {
   AdbRecordingTarget,
   isAdbTarget,
@@ -544,6 +546,10 @@ export function genConfig(
       protoCfg.dataSources.push(ds);
     }
   }
+
+  console.log(
+      'uiCfg: ' + JSON.stringify(uiCfg) +
+      ', protoCfg: ' + JSON.stringify(protoCfg));
 
   return protoCfg;
 }
