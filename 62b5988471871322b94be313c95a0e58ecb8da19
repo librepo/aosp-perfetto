@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7bd04a0_414dbb4f",
+        "filename": "src/trace_processor/util/gzip_utils.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-02-11T13:57:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0595008_fc7b08f5",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 63
+      },
+      "revId": "62b5988471871322b94be313c95a0e58ecb8da19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1168f2f7_38095bdc",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-02-11T12:50:07Z",
       "side": 1,
       "message": "nit: I\u0027d keep the ifdef inside IsGzipSupported just to minimize the chances of mistakes. I\u0027d just pull that out before the class wide ifdef for GzipDecompressor",
+      "range": {
+        "startLine": 33,
+        "startChar": 63,
+        "endLine": 36,
+        "endChar": 1
+      },
+      "revId": "62b5988471871322b94be313c95a0e58ecb8da19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad77a218_4268128f",
+        "filename": "src/trace_processor/util/gzip_utils.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-02-11T13:57:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1168f2f7_38095bdc",
       "range": {
         "startLine": 33,
         "startChar": 63,
