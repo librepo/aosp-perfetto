@@ -16,6 +16,138 @@
       "message": "moving this to lalitm@",
       "revId": "8289545e79431840663cd75a476478fa4be7bcb4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9eec11dc_b984c0e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-11T12:54:24Z",
+      "side": 1,
+      "message": "LGTM % a few nits.",
+      "revId": "8289545e79431840663cd75a476478fa4be7bcb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "642c98e1_38db3629",
+        "filename": "src/trace_processor/util/gzip_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-11T12:54:24Z",
+      "side": 1,
+      "message": "nit: to feed",
+      "range": {
+        "startLine": 44,
+        "startChar": 30,
+        "endLine": 44,
+        "endChar": 40
+      },
+      "revId": "8289545e79431840663cd75a476478fa4be7bcb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba739786_56d1bb64",
+        "filename": "src/trace_processor/util/gzip_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-11T12:54:24Z",
+      "side": 1,
+      "message": "This is more invalid compressed stream - it\u0027s not necessarily corruption - could just be misuse of the api",
+      "range": {
+        "startLine": 45,
+        "startChar": 9,
+        "endLine": 46,
+        "endChar": 22
+      },
+      "revId": "8289545e79431840663cd75a476478fa4be7bcb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37f1ddc2_fa20d9f2",
+        "filename": "src/trace_processor/util/gzip_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-11T12:54:24Z",
+      "side": 1,
+      "message": "nit: I\u0027d rework this to be consistent with other comments here:\nWe need to call \u0027SetInput\u0027 to feed the next input mem-block and go through the Decompress loop again.",
+      "range": {
+        "startLine": 50,
+        "startChar": 21,
+        "endLine": 51,
+        "endChar": 58
+      },
+      "revId": "8289545e79431840663cd75a476478fa4be7bcb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55147ace_0161f04a",
+        "filename": "src/trace_processor/util/gzip_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-11T12:54:24Z",
+      "side": 1,
+      "message": "nit: this method",
+      "range": {
+        "startLine": 71,
+        "startChar": 69,
+        "endLine": 71,
+        "endChar": 71
+      },
+      "revId": "8289545e79431840663cd75a476478fa4be7bcb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ecded7e_ef93c9ea",
+        "filename": "src/trace_processor/util/gzip_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-11T12:54:24Z",
+      "side": 1,
+      "message": "nit: repeatedly",
+      "range": {
+        "startLine": 72,
+        "startChar": 15,
+        "endLine": 72,
+        "endChar": 30
+      },
+      "revId": "8289545e79431840663cd75a476478fa4be7bcb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
