@@ -337,6 +337,7 @@ export class AdbOverWebUsb implements Adb {
     const res = await this.recvRaw(ADB_MSG_SIZE);
     console.assert(res.status === 'ok');
     const msg = AdbMsgImpl.decodeHeader(res.data!);
+    console.log('Received message: ' + JSON.stringify(msg));
 
     if (msg.dataLen > 0) {
       const resp = await this.recvRaw(msg.dataLen);
@@ -524,6 +525,7 @@ export class AdbMsgImpl implements AdbMsg {
     const msg =
         new AdbMsgImpl(cmd, arg0, arg1, encodedData.length, 0, useChecksum);
     msg.data = encodedData;
+    console.log('Sending message: ' + JSON.stringify(msg));
     return msg;
   }
 

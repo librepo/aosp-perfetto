@@ -19,6 +19,7 @@ import {defer} from '../base/deferred';
 import {assertExists, reportError, setErrorHandler} from '../base/logging';
 import {Actions, DeferredAction, StateActions} from '../common/actions';
 import {createEmptyState} from '../common/empty_state';
+import {RECORDING_V2_FLAG} from '../common/feature_flags';
 import {initializeImmerJs} from '../common/immer_init';
 import {State} from '../common/state';
 import {initWasm} from '../common/wasm_engine_proxy';
@@ -39,6 +40,7 @@ import {initLiveReloadIfLocalhost} from './live_reload';
 import {MetricsPage} from './metrics_page';
 import {postMessageHandler} from './post_message_handler';
 import {RecordPage, updateAvailableAdbDevices} from './record_page';
+import {RecordPageV2} from './record_page_v2';
 import {Router} from './router';
 import {CheckHttpRpcConnection} from './rpc_http_dialog';
 import {TraceInfoPage} from './trace_info_page';
@@ -90,6 +92,7 @@ class FrontendApi {
     }
 
     if (patches.length > 0) {
+      console.log('patches: ' + JSON.stringify(patches));
       this.port.postMessage(patches);
     }
   }
@@ -226,7 +229,7 @@ function main() {
   const router = new Router({
     '/': HomePage,
     '/viewer': ViewerPage,
-    '/record': RecordPage,
+    '/record': RECORDING_V2_FLAG.get() ? RecordPageV2 : RecordPage,
     '/query': AnalyzePage,
     '/flags': FlagsPage,
     '/metrics': MetricsPage,
@@ -309,14 +312,16 @@ function onCssLoaded() {
   CheckHttpRpcConnection();
   initLiveReloadIfLocalhost();
 
-  updateAvailableAdbDevices();
-  try {
-    navigator.usb.addEventListener(
-        'connect', () => updateAvailableAdbDevices());
-    navigator.usb.addEventListener(
-        'disconnect', () => updateAvailableAdbDevices());
-  } catch (e) {
-    console.error('WebUSB API not supported');
+  if (!RECORDING_V2_FLAG.get()) {
+    updateAvailableAdbDevices();
+    try {
+      navigator.usb.addEventListener(
+          'connect', () => updateAvailableAdbDevices());
+      navigator.usb.addEventListener(
+          'disconnect', () => updateAvailableAdbDevices());
+    } catch (e) {
+      console.error('WebUSB API not supported');
+    }
   }
   installFileDropHandler();
 

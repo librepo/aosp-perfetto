@@ -15,7 +15,7 @@
 import {createEmptyRecordConfig} from '../controller/record_config_types';
 import {
   autosaveConfigStore,
-  recordTargetStore
+  recordTargetStore,
 } from '../frontend/record_config';
 
 import {featureFlags} from './feature_flags';
