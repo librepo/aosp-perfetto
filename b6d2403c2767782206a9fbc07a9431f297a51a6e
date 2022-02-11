@@ -16,6 +16,115 @@
       "message": "Moving this to Lalit. I quickly glanced and the shape seems right, but didn\u0027t have time to look into details. Thanks for the improvement Mohit!",
       "revId": "b6d2403c2767782206a9fbc07a9431f297a51a6e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58b2d20a_71b50369",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-11T12:58:46Z",
+      "side": 1,
+      "message": "LGTM % a few nits.",
+      "revId": "b6d2403c2767782206a9fbc07a9431f297a51a6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df7c2ec2_257ca5cd",
+        "filename": "src/trace_processor/importers/proto/proto_trace_tokenizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-11T12:58:46Z",
+      "side": 1,
+      "message": "nit: it\u0027s rarely a good idea to capture all variables: we tend to explicitly list what we\u0027re capturing unless we capture everything/almost everything.",
+      "range": {
+        "startLine": 39,
+        "startChar": 7,
+        "endLine": 39,
+        "endChar": 8
+      },
+      "revId": "b6d2403c2767782206a9fbc07a9431f297a51a6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "096d2f03_e16f492f",
+        "filename": "src/trace_processor/util/gzip_utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-11T12:58:46Z",
+      "side": 1,
+      "message": "any number of times?",
+      "range": {
+        "startLine": 36,
+        "startChar": 6,
+        "endLine": 36,
+        "endChar": 28
+      },
+      "revId": "b6d2403c2767782206a9fbc07a9431f297a51a6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e062c8a_812564d3",
+        "filename": "src/trace_processor/util/gzip_utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-11T12:58:46Z",
+      "side": 1,
+      "message": "Not necessary. It\u0027s overkill + makes the code much readable. Defending against API misuse makes sense but not to this extent",
+      "range": {
+        "startLine": 80,
+        "startChar": 26,
+        "endLine": 82,
+        "endChar": 54
+      },
+      "revId": "b6d2403c2767782206a9fbc07a9431f297a51a6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "464e7a16_65a32242",
+        "filename": "src/trace_processor/util/gzip_utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-11T12:58:46Z",
+      "side": 1,
+      "message": "nit: Callback \u003d void(const uint8_t* ptr, size_t size)\n\nThis is a good way of documenting what the expected type of callback should be without forcing the compiler to check it.",
+      "range": {
+        "startLine": 83,
+        "startChar": 21,
+        "endLine": 83,
+        "endChar": 29
+      },
+      "revId": "b6d2403c2767782206a9fbc07a9431f297a51a6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
