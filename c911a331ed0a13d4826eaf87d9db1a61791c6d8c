@@ -100,6 +100,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1bec17b_e1a3e91a",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1744,
+      "author": {
+        "id": 1612058
+      },
+      "writtenOn": "2022-02-11T03:05:36Z",
+      "side": 1,
+      "message": "We\u0027ll handle this in the next CL.",
+      "parentUuid": "de5a4f37_73e8c4f4",
+      "range": {
+        "startLine": 1744,
+        "startChar": 41,
+        "endLine": 1744,
+        "endChar": 58
+      },
+      "revId": "c911a331ed0a13d4826eaf87d9db1a61791c6d8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7aaea503_e3659f75",
