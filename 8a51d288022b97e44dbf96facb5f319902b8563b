@@ -311,6 +311,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7277825b_17374d1f",
+        "filename": "src/trace_processor/importers/proto/android_camera_event_module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1874250
+      },
+      "writtenOn": "2022-02-11T20:48:44Z",
+      "side": 1,
+      "message": "Great! That seems to work with a small fix to `AsyncTrackSetTracker::Scoped`.",
+      "parentUuid": "0bf0983a_791edbb3",
+      "range": {
+        "startLine": 68,
+        "startChar": 37,
+        "endLine": 79,
+        "endChar": 22
+      },
+      "revId": "8a51d288022b97e44dbf96facb5f319902b8563b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "610aa6a7_6025cff6",
@@ -324,6 +348,30 @@
       "writtenOn": "2022-02-10T16:58:42Z",
       "side": 1,
       "message": "fwiw if you have many of these I\u0027d consider /perfetto/ext/base/flat_hash_map.h  (see go/perfetto-hashtables ).\nSame below",
+      "range": {
+        "startLine": 58,
+        "startChar": 7,
+        "endLine": 58,
+        "endChar": 20
+      },
+      "revId": "8a51d288022b97e44dbf96facb5f319902b8563b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72e77ad1_17321f64",
+        "filename": "src/trace_processor/importers/proto/android_camera_event_module.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1874250
+      },
+      "writtenOn": "2022-02-11T20:48:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "610aa6a7_6025cff6",
       "range": {
         "startLine": 58,
         "startChar": 7,
