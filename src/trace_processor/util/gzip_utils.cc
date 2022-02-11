@@ -23,7 +23,6 @@
 #if PERFETTO_BUILDFLAG(PERFETTO_ZLIB)
 #include <zlib.h>
 #else
-// TODO(mohitms): This is not used anywhere. Should we remove it ?
 struct z_stream_s {};
 #endif
 
@@ -32,6 +31,7 @@ namespace trace_processor {
 namespace util {
 
 #if !PERFETTO_BUILDFLAG(PERFETTO_ZLIB)  // Dummy Implementation
+
 bool IsGzipSupported() {
   return false;
 }
@@ -53,8 +53,7 @@ GzipDecompressor::GzipDecompressor() : z_stream_(new z_stream()) {
   z_stream_->zalloc = nullptr;
   z_stream_->zfree = nullptr;
   z_stream_->opaque = nullptr;
-  // Should we instead use `16 + MAX_WBITS` here to make it more readable ?
-  inflateInit2(z_stream_.get(), 32 + 15);
+  inflateInit2(z_stream_.get(), 16 + MAX_WBITS);
 }
 
 GzipDecompressor::~GzipDecompressor() {
@@ -73,8 +72,8 @@ void GzipDecompressor::SetInput(const uint8_t* data, size_t size) {
   z_stream_->avail_in = static_cast<uInt>(size);
 }
 
-GzipDecompressor::Result GzipDecompressor::Decompress(uint8_t* out,
-                                                      size_t out_size) {
+GzipDecompressor::Result GzipDecompressor::ExtractOutput(uint8_t* out,
+                                                         size_t out_size) {
   if (z_stream_->avail_in == 0)
     return Result{ResultCode::kNeedsMoreInput, 0};
 
@@ -92,7 +91,7 @@ GzipDecompressor::Result GzipDecompressor::Decompress(uint8_t* out,
     case Z_STREAM_END:
       return Result{ResultCode::kEof, out_size - z_stream_->avail_out};
     case Z_BUF_ERROR:
-      return Result{ResultCode::kNoProgress, 0};
+      return Result{ResultCode::kNeedsMoreInput, 0};
     default:
       return Result{ResultCode::kOk, out_size - z_stream_->avail_out};
   }
