@@ -72,6 +72,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a289f22d_3c518bc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-11T13:30:47Z",
+      "side": 1,
+      "message": "Folks unfortunately I ran out of bandwidth for this. Can ask for somebody to adopt this lonely CL? 😊\n\nthanks!",
+      "revId": "47ac1a1fec2e6a47b8a1b3275e9d00435187cdcb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "645e1e71_fd7bd6b2",
