@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f186471d_32b228e3",
+        "filename": "src/trace_processor/util/gzip_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-02-11T14:07:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "642c98e1_38db3629",
+      "range": {
+        "startLine": 44,
+        "startChar": 30,
+        "endLine": 44,
+        "endChar": 40
+      },
+      "revId": "8289545e79431840663cd75a476478fa4be7bcb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba739786_56d1bb64",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-02-11T12:54:24Z",
       "side": 1,
       "message": "This is more invalid compressed stream - it\u0027s not necessarily corruption - could just be misuse of the api",
+      "range": {
+        "startLine": 45,
+        "startChar": 9,
+        "endLine": 46,
+        "endChar": 22
+      },
+      "revId": "8289545e79431840663cd75a476478fa4be7bcb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06dad6fb_424e6564",
+        "filename": "src/trace_processor/util/gzip_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-02-11T14:07:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba739786_56d1bb64",
       "range": {
         "startLine": 45,
         "startChar": 9,
@@ -104,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "494b860a_7c6a6a2b",
+        "filename": "src/trace_processor/util/gzip_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-02-11T14:07:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37f1ddc2_fa20d9f2",
+      "range": {
+        "startLine": 50,
+        "startChar": 21,
+        "endLine": 51,
+        "endChar": 58
+      },
+      "revId": "8289545e79431840663cd75a476478fa4be7bcb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55147ace_0161f04a",
@@ -127,6 +199,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f99ecbb_fb9e5e62",
+        "filename": "src/trace_processor/util/gzip_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-02-11T14:07:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55147ace_0161f04a",
+      "range": {
+        "startLine": 71,
+        "startChar": 69,
+        "endLine": 71,
+        "endChar": 71
+      },
+      "revId": "8289545e79431840663cd75a476478fa4be7bcb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ecded7e_ef93c9ea",
@@ -140,6 +236,30 @@
       "writtenOn": "2022-02-11T12:54:24Z",
       "side": 1,
       "message": "nit: repeatedly",
+      "range": {
+        "startLine": 72,
+        "startChar": 15,
+        "endLine": 72,
+        "endChar": 30
+      },
+      "revId": "8289545e79431840663cd75a476478fa4be7bcb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "686a530d_fc960512",
+        "filename": "src/trace_processor/util/gzip_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-02-11T14:07:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ecded7e_ef93c9ea",
       "range": {
         "startLine": 72,
         "startChar": 15,
