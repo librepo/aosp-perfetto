@@ -57,10 +57,10 @@ class QueryConstraints {
 
   using SqliteString = base::ScopedResource<char*, FreeSqliteString, nullptr>;
 
-  QueryConstraints();
+  explicit QueryConstraints(uint64_t cols_used);
   ~QueryConstraints();
   QueryConstraints(QueryConstraints&&) noexcept;
-  QueryConstraints& operator=(QueryConstraints&&);
+  QueryConstraints& operator=(QueryConstraints&&) noexcept;
 
   // Two QueryConstraints with the same constraint and orderby vectors
   // are equal.
@@ -89,12 +89,15 @@ class QueryConstraints {
 
   std::vector<Constraint>* mutable_constraints() { return &constraints_; }
 
+  uint64_t cols_used() const { return cols_used_; }
+
  private:
   QueryConstraints(const QueryConstraints&) = delete;
   QueryConstraints& operator=(const QueryConstraints&) = delete;
 
   std::vector<OrderBy> order_by_;
   std::vector<Constraint> constraints_;
+  uint64_t cols_used_;
 };
 
 }  // namespace trace_processor
