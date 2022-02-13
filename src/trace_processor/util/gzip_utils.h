@@ -103,6 +103,8 @@ class GzipDecompressor {
   // but without paying the cost of internal memory allocation.
   void Reset();
 
+  static std::vector<uint8_t> DecompressWhole(const uint8_t* data, size_t len);
+
  private:
   std::unique_ptr<z_stream_s> z_stream_;
 };
