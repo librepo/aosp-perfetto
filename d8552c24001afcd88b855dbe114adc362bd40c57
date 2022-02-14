@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "399204d6_d6e31b94",
+        "filename": "src/trace_processor/metrics/sql/chrome/gesture_jank.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-02-14T11:36:29Z",
+      "side": 1,
+      "message": "Yeah fair but someone studying this file doesn\u0027t want to go all the way into jank_utilities I think. And we aren\u0027t going in as detailed here.",
+      "parentUuid": "8ab7b74c_76c7aa27",
+      "range": {
+        "startLine": 241,
+        "startChar": 2,
+        "endLine": 243,
+        "endChar": 31
+      },
+      "revId": "d8552c24001afcd88b855dbe114adc362bd40c57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75674a25_af8be994",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "The reason I added it inside {{prefix}}_jank as we will know that the frame is janky and instead of adding prev_jank_budget/ next_jank_budget to be consistent with prev_jank (next_jank) and have a single column for jank budget.\n\nI don\u0027t have strong preference we can just move it up there and only have jank_budget.",
       "parentUuid": "75674a25_af8be994",
+      "range": {
+        "startLine": 251,
+        "startChar": 0,
+        "endLine": 252,
+        "endChar": 69
+      },
+      "revId": "d8552c24001afcd88b855dbe114adc362bd40c57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb7504f1_bcd70ba9",
+        "filename": "src/trace_processor/metrics/sql/chrome/gesture_jank.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-02-14T11:36:29Z",
+      "side": 1,
+      "message": "yeah okay I can see the argument. It would make sense to have prev/next_jank_budget if we move it up.\n\nMakes sense lets leave it here for now then.",
+      "parentUuid": "c4e2fdf9_6cb304c3",
       "range": {
         "startLine": 251,
         "startChar": 0,
@@ -300,6 +348,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6abcdb0_38c7002b",
+        "filename": "src/trace_processor/metrics/sql/chrome/jank_utilities.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-02-14T11:36:29Z",
+      "side": 1,
+      "message": "In google3 there is an SQL formatter, unsure about over here in android repo.",
+      "parentUuid": "001296f7_0fd169a7",
+      "range": {
+        "startLine": 72,
+        "startChar": 6,
+        "endLine": 76,
+        "endChar": 19
+      },
+      "revId": "d8552c24001afcd88b855dbe114adc362bd40c57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6efcc412_d4406cd6",
@@ -337,6 +409,30 @@
       "side": 1,
       "message": "Yes, for non-janky frames, the output would be negative.\n\nI preferred to have negative values is for a couple of reasons:\n1) This will help in differentiating non-janky frames and ordering in ASC or DESC\n2) Zero would be the same as IsJanky column output and wouldn\u0027t add much to the jank budget to help us find out the frame with the fastest update if we ever plan to use that.\n\nZero is also fine but having an option to do 1), 2) would be nice?\n\nAre there any another reasons we want to clamp to zero?",
       "parentUuid": "6efcc412_d4406cd6",
+      "range": {
+        "startLine": 3,
+        "startChar": 34,
+        "endLine": 3,
+        "endChar": 50
+      },
+      "revId": "d8552c24001afcd88b855dbe114adc362bd40c57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "224ad353_e065b3cd",
+        "filename": "test/trace_processor/chrome/scroll_jank.out",
+        "patchSetId": 5
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-02-14T11:36:29Z",
+      "side": 1,
+      "message": "Yeah I think its fine to leave negative. Its an easy WHERE jank_budget \u003e 0 if you want to restrict it. And its also useful when I was validating it to be able to make sure the numbers made sense.\n\nAnd its a pretty easy MAX(0, jank_budget) to create the clamped value if desired.",
+      "parentUuid": "99d4aceb_d5ea8c19",
       "range": {
         "startLine": 3,
         "startChar": 34,
