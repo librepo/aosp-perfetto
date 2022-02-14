@@ -163,6 +163,29 @@
       },
       "revId": "0d9d03c9af2a46c7814bd6afc0f59b2ddb8bca65",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "848ef4ed_84d86c0c",
+        "filename": "src/trace_processor/metrics/sql/android/android_sysui_cuj_surfaceflinger.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2022-02-14T12:41:42Z",
+      "side": 1,
+      "message": "nit: AS vsync (to align with our other tables)",
+      "range": {
+        "startLine": 212,
+        "startChar": 33,
+        "endLine": 212,
+        "endChar": 45
+      },
+      "revId": "0d9d03c9af2a46c7814bd6afc0f59b2ddb8bca65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

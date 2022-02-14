@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f3ebf39_85f5e308",
+        "filename": "src/trace_processor/metrics/sql/android/android_sysui_cuj_surfaceflinger.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2022-02-14T12:41:42Z",
+      "side": 1,
+      "message": "As discussed the other day - shared timeline clock might be shifted so getting the ts boundaries from it will not give correct results. The source of truth should probably be the slices on the main thread\n\nSee http://go/trace-uuid/c4df77ef-a7b2-b1a0-aa14-59f63b68504d\nhttps://screenshot.googleplex.com/5teHiMgeEXhrHLG\nhttps://screenshot.googleplex.com/43se4EgeJQJYHQv",
+      "range": {
+        "startLine": 96,
+        "startChar": 13,
+        "endLine": 96,
+        "endChar": 47
+      },
+      "revId": "250fe3dff5be0c842d3646269ce5f75128cfcb86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
