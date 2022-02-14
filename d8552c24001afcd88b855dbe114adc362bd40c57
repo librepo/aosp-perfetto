@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ab7b74c_76c7aa27",
+        "filename": "src/trace_processor/metrics/sql/chrome/gesture_jank.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1935608
+      },
+      "writtenOn": "2022-02-14T11:03:25Z",
+      "side": 1,
+      "message": "I wasn\u0027t sure on repeating the comments from the JankBudget method. But yes this should clarify.",
+      "parentUuid": "b7e492ff_056370c2",
+      "range": {
+        "startLine": 241,
+        "startChar": 2,
+        "endLine": 243,
+        "endChar": 31
+      },
+      "revId": "d8552c24001afcd88b855dbe114adc362bd40c57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75674a25_af8be994",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-02-10T17:55:31Z",
       "side": 1,
       "message": "Does this make more sense up above in `{{prefix}}_jank_maybe_null_prev_and_next` where we use IsJankyFrame so its clear we\u0027re doing computations?",
+      "range": {
+        "startLine": 251,
+        "startChar": 0,
+        "endLine": 252,
+        "endChar": 69
+      },
+      "revId": "d8552c24001afcd88b855dbe114adc362bd40c57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4e2fdf9_6cb304c3",
+        "filename": "src/trace_processor/metrics/sql/chrome/gesture_jank.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1935608
+      },
+      "writtenOn": "2022-02-14T11:03:25Z",
+      "side": 1,
+      "message": "The reason I added it inside {{prefix}}_jank as we will know that the frame is janky and instead of adding prev_jank_budget/ next_jank_budget to be consistent with prev_jank (next_jank) and have a single column for jank budget.\n\nI don\u0027t have strong preference we can just move it up there and only have jank_budget.",
+      "parentUuid": "75674a25_af8be994",
       "range": {
         "startLine": 251,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4caf2a8_69d35bd4",
+        "filename": "src/trace_processor/metrics/sql/chrome/jank_utilities.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1935608
+      },
+      "writtenOn": "2022-02-14T11:03:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a02de7dc_5d77f138",
+      "range": {
+        "startLine": 54,
+        "startChar": 5,
+        "endLine": 54,
+        "endChar": 19
+      },
+      "revId": "d8552c24001afcd88b855dbe114adc362bd40c57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54cdd457_d693cd62",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-02-10T17:55:31Z",
       "side": 1,
       "message": "nit: percentage (i.e. 0.75) of vsync interval percentage.",
+      "range": {
+        "startLine": 57,
+        "startChar": 32,
+        "endLine": 57,
+        "endChar": 43
+      },
+      "revId": "d8552c24001afcd88b855dbe114adc362bd40c57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4d6eb2d_33dd8558",
+        "filename": "src/trace_processor/metrics/sql/chrome/jank_utilities.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1935608
+      },
+      "writtenOn": "2022-02-14T11:03:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54cdd457_d693cd62",
       "range": {
         "startLine": 57,
         "startChar": 32,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4b8a277_28162ab9",
+        "filename": "src/trace_processor/metrics/sql/chrome/jank_utilities.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1935608
+      },
+      "writtenOn": "2022-02-14T11:03:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fe9e364_61a1b55c",
+      "range": {
+        "startLine": 65,
+        "startChar": 45,
+        "endLine": 65,
+        "endChar": 48
+      },
+      "revId": "d8552c24001afcd88b855dbe114adc362bd40c57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a76f4053_d9f6cb26",
@@ -156,6 +276,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "001296f7_0fd169a7",
+        "filename": "src/trace_processor/metrics/sql/chrome/jank_utilities.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1935608
+      },
+      "writtenOn": "2022-02-14T11:03:25Z",
+      "side": 1,
+      "message": "Thanks Stephen! This looks neat.\n\nFormatting doesn\u0027t work for sql methods?",
+      "parentUuid": "a76f4053_d9f6cb26",
+      "range": {
+        "startLine": 72,
+        "startChar": 6,
+        "endLine": 76,
+        "endChar": 19
+      },
+      "revId": "d8552c24001afcd88b855dbe114adc362bd40c57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6efcc412_d4406cd6",
@@ -169,6 +313,30 @@
       "writtenOn": "2022-02-11T22:46:08Z",
       "side": 1,
       "message": "I wonder if we want to have negative values here or do we want to clamp them to zero?",
+      "range": {
+        "startLine": 3,
+        "startChar": 34,
+        "endLine": 3,
+        "endChar": 50
+      },
+      "revId": "d8552c24001afcd88b855dbe114adc362bd40c57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99d4aceb_d5ea8c19",
+        "filename": "test/trace_processor/chrome/scroll_jank.out",
+        "patchSetId": 5
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1935608
+      },
+      "writtenOn": "2022-02-14T11:03:25Z",
+      "side": 1,
+      "message": "Yes, for non-janky frames, the output would be negative.\n\nI preferred to have negative values is for a couple of reasons:\n1) This will help in differentiating non-janky frames and ordering in ASC or DESC\n2) Zero would be the same as IsJanky column output and wouldn\u0027t add much to the jank budget to help us find out the frame with the fastest update if we ever plan to use that.\n\nZero is also fine but having an option to do 1), 2) would be nice?\n\nAre there any another reasons we want to clamp to zero?",
+      "parentUuid": "6efcc412_d4406cd6",
       "range": {
         "startLine": 3,
         "startChar": 34,
