@@ -26,6 +26,53 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "083457de_c85986e8",
+        "filename": "src/trace_processor/metrics/sql/android/android_sysui_cuj_surfaceflinger.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2022-02-14T12:08:04Z",
+      "side": 1,
+      "message": "This just selects the SF main thread (not the slices) so should be just a single row\nSame for the main_thread_track",
+      "parentUuid": "09e7cdca_8eb7d130",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 0
+      },
+      "revId": "0d9d03c9af2a46c7814bd6afc0f59b2ddb8bca65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d6b3543_bdb86bf3",
+        "filename": "src/trace_processor/metrics/sql/android/android_sysui_cuj_surfaceflinger.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2022-02-14T12:08:04Z",
+      "side": 1,
+      "message": "android_sysui_cuj_sf_*",
+      "range": {
+        "startLine": 22,
+        "startChar": 21,
+        "endLine": 22,
+        "endChar": 38
+      },
+      "revId": "0d9d03c9af2a46c7814bd6afc0f59b2ddb8bca65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4510c314_cd64ee36",
         "filename": "src/trace_processor/metrics/sql/android/android_sysui_cuj_surfaceflinger.sql",
         "patchSetId": 4
