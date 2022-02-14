@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7520c00_e7e452c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-14T12:29:38Z",
+      "side": 1,
+      "message": "Thanks. LG with a small comment",
+      "revId": "2289bf59df65cc6a6cc45be1cc1a8e74b3a7d8a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5b50433_0bf3abe5",
+        "filename": "src/trace_processor/importers/ftrace/binder_tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-14T12:29:38Z",
+      "side": 1,
+      "message": "Discussed offline, maybe OutstandingTransaction\n\nSent is imho too easy to confuse with \"request\" (as in request/reply)",
+      "range": {
+        "startLine": 71,
+        "startChar": 9,
+        "endLine": 71,
+        "endChar": 24
+      },
+      "revId": "2289bf59df65cc6a6cc45be1cc1a8e74b3a7d8a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
