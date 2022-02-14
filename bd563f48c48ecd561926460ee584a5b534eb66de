@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "127facb8_e5b5c979",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-14T11:53:21Z",
+      "side": 1,
+      "message": "Some more comments - please also look and resolve any pending comments from Primiano/Eric",
+      "revId": "bd563f48c48ecd561926460ee584a5b534eb66de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52b97eda_4720bedc",
+        "filename": "src/trace_processor/util/gzip_utils.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-14T11:53:21Z",
+      "side": 1,
+      "message": "nit: I\u0027d name this DecompressFully and also add a comment here about what this method does.",
+      "range": {
+        "startLine": 106,
+        "startChar": 30,
+        "endLine": 106,
+        "endChar": 45
+      },
+      "revId": "bd563f48c48ecd561926460ee584a5b534eb66de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cec5f882_29a95037",
+        "filename": "tools/trace_to_text/trace_to_text.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-14T11:53:21Z",
+      "side": 1,
+      "message": "nit: please use |variable| instead of @ to distinguish variables",
+      "range": {
+        "startLine": 227,
+        "startChar": 53,
+        "endLine": 231,
+        "endChar": 28
+      },
+      "revId": "bd563f48c48ecd561926460ee584a5b534eb66de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

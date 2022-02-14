@@ -160,6 +160,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "70cad682_227485af",
+        "filename": "tools/trace_to_text/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-14T11:53:21Z",
+      "side": 1,
+      "message": "+1 to Primiano\u0027s suggestion",
+      "parentUuid": "c08710c4_1ffc155d",
+      "range": {
+        "startLine": 28,
+        "startChar": 40,
+        "endLine": 28,
+        "endChar": 49
+      },
+      "revId": "f0109b13d2c42b1ab9aaa74231a9a6c065964be3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "240a0109_915ddc04",
         "filename": "tools/trace_to_text/BUILD.gn",
         "patchSetId": 6
@@ -322,6 +346,30 @@
       "side": 1,
       "message": "In the code before this change also we were just ignoring invalid tokens. Not really stopping the trace-to-text process.",
       "parentUuid": "9b2c6beb_e2ed2366",
+      "range": {
+        "startLine": 196,
+        "startChar": 5,
+        "endLine": 198,
+        "endChar": 51
+      },
+      "revId": "f0109b13d2c42b1ab9aaa74231a9a6c065964be3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a40b91ad_db800a33",
+        "filename": "tools/trace_to_text/trace_to_text.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-14T11:53:21Z",
+      "side": 1,
+      "message": "Right because this just means we\u0027ve run out of packets in the ring buffer - can you make that the comment instead?",
+      "parentUuid": "aa971e2e_410441b7",
       "range": {
         "startLine": 196,
         "startChar": 5,
