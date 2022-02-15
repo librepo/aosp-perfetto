@@ -59,6 +59,8 @@ SELECT
   'Dropped Frame' AS slice_name,
   'Dropped Frames' AS group_name
 FROM dropped_frames_with_process_info
+WHERE (SELECT COUNT(DISTINCT process_id)
+       FROM dropped_frames_with_process_info) > 1
 GROUP BY ts
 UNION ALL
 SELECT
