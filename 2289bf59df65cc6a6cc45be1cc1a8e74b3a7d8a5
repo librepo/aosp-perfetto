@@ -39,6 +39,30 @@
       },
       "revId": "2289bf59df65cc6a6cc45be1cc1a8e74b3a7d8a5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbb02c97_4c2a3519",
+        "filename": "src/trace_processor/importers/ftrace/binder_tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-15T16:04:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5b50433_0bf3abe5",
+      "range": {
+        "startLine": 71,
+        "startChar": 9,
+        "endLine": 71,
+        "endChar": 24
+      },
+      "revId": "2289bf59df65cc6a6cc45be1cc1a8e74b3a7d8a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
