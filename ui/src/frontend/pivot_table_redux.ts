@@ -118,6 +118,16 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
         this.renderResultsTable());
   }
 
+  renderDrillDownCell() {
+    return m('td', m('button',
+      {
+        onclick: () => {
+          console.log('Handle me');
+        }
+      },
+      m('i.material-icons', 'arrow_right')));
+  }
+
   renderSectionRow(
       path: PathItem[], tree: PivotTree,
       result: PivotTableReduxResult): m.Vnode {
@@ -146,6 +156,7 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
       renderedCells.push(m('td', `${value}`));
     }
 
+    renderedCells.push(this.renderDrillDownCell());
     return m('tr', renderedCells);
   }
 
@@ -190,6 +201,7 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
         renderedCells.push(m('td', `${value}`));
       }
 
+      renderedCells.push(this.renderDrillDownCell());
       sink.push(m('tr', renderedCells));
     }
   }
@@ -202,6 +214,7 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
     for (const aggValue of queryResult.tree.aggregates) {
       overallValuesRow.push(m('td', `${aggValue}`));
     }
+    overallValuesRow.push(m('td'));
     return m('tr', overallValuesRow);
   }
 
@@ -225,7 +238,7 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
         state.queryResult.metadata.aggregationColumns);
     return m(
         'table.query-table.pivot-table',
-        m('thead', m('tr', allColumns.map(column => m('td', column)))),
+        m('thead', m('tr', allColumns.map(column => m('td', column)), m('td'))),
         m('tbody', this.renderTotalsRow(state.queryResult), renderedRows));
   }
 
