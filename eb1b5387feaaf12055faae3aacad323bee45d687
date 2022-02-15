@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0173e3f_e9d3336d",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-15T20:11:30Z",
+      "side": 1,
+      "message": "micro nit there should be a \\n before this",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 18
+      },
+      "revId": "eb1b5387feaaf12055faae3aacad323bee45d687",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd00599a_3d3f72a1",
+        "filename": "src/trace_processor/sqlite/query_constraints.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-15T20:11:30Z",
+      "side": 1,
+      "message": "/*num_cols\u003d*/",
+      "range": {
+        "startLine": 121,
+        "startChar": 22,
+        "endLine": 121,
+        "endChar": 25
+      },
+      "revId": "eb1b5387feaaf12055faae3aacad323bee45d687",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b409fa7f_511290a8",
+        "filename": "src/trace_processor/sqlite/query_constraints.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-15T20:11:30Z",
+      "side": 1,
+      "message": "ORDER BY (uppercase) makes the statement clear",
+      "range": {
+        "startLine": 143,
+        "startChar": 16,
+        "endLine": 143,
+        "endChar": 24
+      },
+      "revId": "eb1b5387feaaf12055faae3aacad323bee45d687",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62b2fe30_024a0b80",
+        "filename": "src/trace_processor/sqlite/query_constraints.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-15T20:11:30Z",
+      "side": 1,
+      "message": "imho \u0026outer_splitter.cur_token()[1] is a bit more clear.\n\nThe +1 in the context of something that has a int on the outer level is a bit misleading.",
+      "range": {
+        "startLine": 165,
+        "startChar": 43,
+        "endLine": 165,
+        "endChar": 73
+      },
+      "revId": "eb1b5387feaaf12055faae3aacad323bee45d687",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3242294f_411750e5",
+        "filename": "src/trace_processor/sqlite/query_constraints.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-15T20:11:30Z",
+      "side": 1,
+      "message": "add a comment to explain what this is. Unclear to me up to this point 😊",
+      "range": {
+        "startLine": 60,
+        "startChar": 37,
+        "endLine": 60,
+        "endChar": 46
+      },
+      "revId": "eb1b5387feaaf12055faae3aacad323bee45d687",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
