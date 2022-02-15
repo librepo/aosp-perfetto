@@ -1,0 +1,274 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26683502_97022638",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-15T19:27:56Z",
+      "side": 1,
+      "message": "Getting much closer to landing - another round of nits - hopefully the last!",
+      "revId": "f1fad7338bbcda313f16e7c21c321e8a400f713d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed007d23_2c681f30",
+        "filename": "src/trace_processor/BUILD.gn",
+        "patchSetId": 9
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-15T19:27:56Z",
+      "side": 1,
+      "message": "This needs to moved to the util folder and also surrounded with a \n```\nif (enable_perfetto_zlib) {\n```\nblock",
+      "range": {
+        "startLine": 396,
+        "startChar": 42,
+        "endLine": 397,
+        "endChar": 29
+      },
+      "revId": "f1fad7338bbcda313f16e7c21c321e8a400f713d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "222c6b5d_c1216308",
+        "filename": "src/trace_processor/gzip_utils_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-15T19:27:56Z",
+      "side": 1,
+      "message": "This file should live in the util folder not here.",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 0
+      },
+      "revId": "f1fad7338bbcda313f16e7c21c321e8a400f713d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2b35737_fd0aff9b",
+        "filename": "src/trace_processor/gzip_utils_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-15T19:27:56Z",
+      "side": 1,
+      "message": "nit: TrivialGzipCompress - only the first letter of each \"word\" should be capitalized (even when you have acronyms).",
+      "range": {
+        "startLine": 16,
+        "startChar": 19,
+        "endLine": 16,
+        "endChar": 38
+      },
+      "revId": "f1fad7338bbcda313f16e7c21c321e8a400f713d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0eb53729_b8ee789f",
+        "filename": "src/trace_processor/gzip_utils_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-15T19:27:56Z",
+      "side": 1,
+      "message": "There should be no flakiness based on systems",
+      "range": {
+        "startLine": 72,
+        "startChar": 49,
+        "endLine": 73,
+        "endChar": 78
+      },
+      "revId": "f1fad7338bbcda313f16e7c21c321e8a400f713d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4512952_d72179b8",
+        "filename": "src/trace_processor/gzip_utils_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-15T19:27:56Z",
+      "side": 1,
+      "message": "nit: snake_case should be used for variable names not camelCase",
+      "range": {
+        "startLine": 82,
+        "startChar": 7,
+        "endLine": 82,
+        "endChar": 16
+      },
+      "revId": "f1fad7338bbcda313f16e7c21c321e8a400f713d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ff5b346_f282c28a",
+        "filename": "src/trace_processor/util/gzip_utils.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-15T19:27:56Z",
+      "side": 1,
+      "message": "nit: not needed.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 17
+      },
+      "revId": "f1fad7338bbcda313f16e7c21c321e8a400f713d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7375a891_1ebc9319",
+        "filename": "src/trace_processor/util/gzip_utils.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-15T19:27:56Z",
+      "side": 1,
+      "message": "nit: snake_case",
+      "range": {
+        "startLine": 110,
+        "startChar": 7,
+        "endLine": 110,
+        "endChar": 28
+      },
+      "revId": "f1fad7338bbcda313f16e7c21c321e8a400f713d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98a44c5d_26dbe689",
+        "filename": "tools/trace_to_text/trace_to_text.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-15T19:27:56Z",
+      "side": 1,
+      "message": "nit: move these above Feed - constructors should live together",
+      "range": {
+        "startLine": 162,
+        "startChar": 45,
+        "endLine": 164,
+        "endChar": 66
+      },
+      "revId": "f1fad7338bbcda313f16e7c21c321e8a400f713d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f31f85fb_ed576214",
+        "filename": "tools/trace_to_text/trace_to_text.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-15T19:27:56Z",
+      "side": 1,
+      "message": "nit: camel_case",
+      "range": {
+        "startLine": 268,
+        "startChar": 9,
+        "endLine": 268,
+        "endChar": 30
+      },
+      "revId": "f1fad7338bbcda313f16e7c21c321e8a400f713d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02701d0d_485f749b",
+        "filename": "tools/trace_to_text/trace_to_text.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-15T19:27:56Z",
+      "side": 1,
+      "message": "nit: to make this whole block neater, I\u0027d structure like so:\n```\n    do {\n      ResultCode code \u003d decompressor.FeedAndExtract(buffer.get(), buffer_len,\n                                                    consumer);\n      if (code \u003d\u003d ResultCode::kError || online_trace_to_text.ok())\n        return false;\n      input_reader.Read(buffer.get(), \u0026buffer_len, kMaxMsgSize)\n    } while (input_reader.ok())\n    return input_reader.ok();\n```",
+      "range": {
+        "startLine": 271,
+        "startChar": 52,
+        "endLine": 280,
+        "endChar": 37
+      },
+      "revId": "f1fad7338bbcda313f16e7c21c321e8a400f713d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "963106f6_b1477908",
+        "filename": "tools/trace_to_text/trace_to_text.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-15T19:27:56Z",
+      "side": 1,
+      "message": "nit: restructure to be similar to be previous block.",
+      "range": {
+        "startLine": 281,
+        "startChar": 50,
+        "endLine": 287,
+        "endChar": 58
+      },
+      "revId": "f1fad7338bbcda313f16e7c21c321e8a400f713d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
