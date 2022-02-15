@@ -16,6 +16,24 @@
       "message": "nit: no need to remove this line",
       "revId": "8d95cd174a866457acd2ef57eae1ee43c6799d96",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "070fecb8_5a3afa6c",
+        "filename": "tools/trace_to_text/trace_to_text.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-02-15T18:55:43Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "15d12a3d_a32819cd",
+      "revId": "8d95cd174a866457acd2ef57eae1ee43c6799d96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

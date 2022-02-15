@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "02157e27_04cd9127",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-02-15T18:55:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "eb5988f1_208374d0",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 0
+      },
+      "revId": "f0109b13d2c42b1ab9aaa74231a9a6c065964be3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1c9a3178_f07854b2",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 6
@@ -182,6 +206,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc9241d7_0ef9d6cc",
+        "filename": "tools/trace_to_text/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-02-15T18:55:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70cad682_227485af",
+      "range": {
+        "startLine": 28,
+        "startChar": 40,
+        "endLine": 28,
+        "endChar": 49
+      },
+      "revId": "f0109b13d2c42b1ab9aaa74231a9a6c065964be3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "240a0109_915ddc04",
@@ -195,6 +243,24 @@
       "writtenOn": "2022-02-03T10:58:06Z",
       "side": 1,
       "message": "Can we simplify this list of dependencies a little, e.g. by depending on \":full\", like the executable above does, and then only add the sources/deps that are needed for .._unittest.cc itself?\n\nThe zlib sources + dependencies should also be part of \"full\", I think, so that the executable above (trace_to_text) also pulls these in?",
+      "revId": "f0109b13d2c42b1ab9aaa74231a9a6c065964be3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "536ee0dc_f12bb394",
+        "filename": "tools/trace_to_text/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-02-15T18:55:43Z",
+      "side": 1,
+      "message": "Removed it.",
+      "parentUuid": "240a0109_915ddc04",
       "revId": "f0109b13d2c42b1ab9aaa74231a9a6c065964be3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -222,6 +288,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b534244_2ba7f9a5",
+        "filename": "tools/trace_to_text/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-02-15T18:55:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d8d8621_d504782f",
+      "range": {
+        "startLine": 57,
+        "startChar": 19,
+        "endLine": 57,
+        "endChar": 28
+      },
+      "revId": "f0109b13d2c42b1ab9aaa74231a9a6c065964be3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8be99a8b_7ade2685",
@@ -239,6 +329,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d20c3df1_e8883bfe",
+        "filename": "tools/trace_to_text/main.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-02-15T18:55:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8be99a8b_7ade2685",
+      "revId": "f0109b13d2c42b1ab9aaa74231a9a6c065964be3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c754549c_c4e61fd5",
@@ -252,6 +360,30 @@
       "writtenOn": "2022-02-03T10:58:06Z",
       "side": 1,
       "message": "nit: end sentence with a period\n\nThough I wonder if we can make this comment a bit more concise / descriptive, e.g.\n\n\"TracePacket descriptor and metadata, used to print a TracePacket proto as a text proto.\"",
+      "range": {
+        "startLine": 133,
+        "startChar": 76,
+        "endLine": 133,
+        "endChar": 80
+      },
+      "revId": "f0109b13d2c42b1ab9aaa74231a9a6c065964be3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1fc5a64_7323f589",
+        "filename": "tools/trace_to_text/trace_to_text.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-02-15T18:55:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c754549c_c4e61fd5",
       "range": {
         "startLine": 133,
         "startChar": 76,
@@ -299,6 +431,30 @@
       "side": 1,
       "message": "The input memblock is not really at packet or at packet boundary.\nIt\u0027s just the next chunk of data at arbitrary boundary but correctly sequenced.\n\nCan you suggest a better name for that ?",
       "parentUuid": "641c303b_e72a144f",
+      "range": {
+        "startLine": 188,
+        "startChar": 24,
+        "endLine": 188,
+        "endChar": 28
+      },
+      "revId": "f0109b13d2c42b1ab9aaa74231a9a6c065964be3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d577437_a94556df",
+        "filename": "tools/trace_to_text/trace_to_text.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-02-15T18:55:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82eb1093_57871404",
       "range": {
         "startLine": 188,
         "startChar": 24,
@@ -382,6 +538,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e5bdc1cf_d35f7a5b",
+        "filename": "tools/trace_to_text/trace_to_text.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-02-15T18:55:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a40b91ad_db800a33",
+      "range": {
+        "startLine": 196,
+        "startChar": 5,
+        "endLine": 198,
+        "endChar": 51
+      },
+      "revId": "f0109b13d2c42b1ab9aaa74231a9a6c065964be3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a927efba_ed3bfe7d",
         "filename": "tools/trace_to_text/trace_to_text.cc",
         "patchSetId": 6
@@ -426,6 +606,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d847848_fad1945e",
+        "filename": "tools/trace_to_text/trace_to_text.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-02-15T18:55:43Z",
+      "side": 1,
+      "message": "Actually there is some similarity but a lot of differences as well, the most important are:\n1. read_trace is strongly tied to trace_processor.\n2. In read_trace, \"compressed_packets\" are \"inlined\" into main packet\u0027s stream. However, here we are handling them a little differently ( printing them indented inside \"compressed_packets {\" blocks.\n\nThese are fixable and we can reuse a lot of common code, but as of this CL, we are not introducing any duplicate code..\n\nI will fix the existing issues in another CL. I have planned out the strategy and I will create a proposal doc for that.",
+      "parentUuid": "11ce9900_4556687d",
+      "range": {
+        "startLine": 259,
+        "startChar": 75,
+        "endLine": 284,
+        "endChar": 3
+      },
+      "revId": "f0109b13d2c42b1ab9aaa74231a9a6c065964be3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce49b66b_61ff5961",
@@ -449,6 +653,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56158408_6a8f0f04",
+        "filename": "tools/trace_to_text/trace_to_text.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-02-15T18:55:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce49b66b_61ff5961",
+      "range": {
+        "startLine": 25,
+        "startChar": 35,
+        "endLine": 29,
+        "endChar": 72
+      },
+      "revId": "f0109b13d2c42b1ab9aaa74231a9a6c065964be3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "255475e5_8792f98f",
@@ -462,6 +690,30 @@
       "writtenOn": "2022-02-03T10:58:06Z",
       "side": 1,
       "message": "Ah I see you though about this. That said, the protobuf files we read also start with a magic byte sequence, kinda, because we\u0027d expect the first message to be a \"TracePacket\" one in this \"Trace\" message (-\u003e field Id 1, message type): \nhttps://cs.android.com/android/platform/superproject/+/master:external/perfetto/protos/perfetto/trace/trace.proto;l\u003d24?q\u003dtrace.proto%20f:perfetto",
+      "range": {
+        "startLine": 26,
+        "startChar": 50,
+        "endLine": 30,
+        "endChar": 35
+      },
+      "revId": "f0109b13d2c42b1ab9aaa74231a9a6c065964be3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19e83e54_e07031bd",
+        "filename": "tools/trace_to_text/trace_to_text.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-02-15T18:55:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "255475e5_8792f98f",
       "range": {
         "startLine": 26,
         "startChar": 50,
