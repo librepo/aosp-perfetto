@@ -342,7 +342,7 @@ perfetto_unittest_source_set("unittests") {
   }
 }
 
-source_set("end_to_end_tests") {
+source_set("integrationtests") {
   testonly = true
   deps = [
     ":client",
@@ -359,7 +359,7 @@ source_set("end_to_end_tests") {
     "../../base:test_support",
     "../../trace_processor:lib",
   ]
-  sources = [ "heapprofd_end_to_end_test.cc" ]
+  sources = [ "heapprofd_integrationtest.cc" ]
   if (perfetto_build_with_android) {
     deps += [ ":heapprofd_client_api" ]
   } else {

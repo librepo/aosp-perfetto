@@ -23,22 +23,11 @@ perfetto_integrationtests_targets = [
 if (enable_perfetto_traced_probes) {
   # enable_perfetto_traced_probes implies enable_perfetto_platform_services.
   perfetto_integrationtests_targets += [
-    "src/traced/probes/ftrace:integrationtests",
     "test:integrationtests",
   ]
 }
 
 if (enable_perfetto_heapprofd) {
   perfetto_integrationtests_targets +=
-      [ "src/profiling/memory:end_to_end_tests" ]
-}
-
-# This test requires extra data files that are not easily available in Android
-# builds.
-# TODO(lalitm): looks like they don't work on standalone Android either because
-# run_android_test doesn't push the test data.
-if (enable_perfetto_trace_processor && perfetto_build_standalone &&
-    !is_android) {
-  perfetto_integrationtests_targets +=
-      [ "src/trace_processor:integrationtests" ]
+      [ "src/profiling/memory:integrationtests" ]
 }

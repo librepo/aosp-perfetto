@@ -98,6 +98,18 @@ if (enable_perfetto_integration_tests) {
   ]
 }
 
+# systests are system integration tests to check for breakages due to kernel
+# rolls, SELinux policy changes and the like. See go/perfetto-systests.
+if (enable_perfetto_systests) {
+  import("gn/perfetto_systests.gni")
+  test("perfetto_systests") {
+    deps = perfetto_systests_targets
+  }
+  all_targets += [
+    ":perfetto_systests",
+  ]
+}
+
 if (enable_perfetto_trace_processor_json) {
   test("trace_processor_minimal_smoke_tests") {
     testonly = true

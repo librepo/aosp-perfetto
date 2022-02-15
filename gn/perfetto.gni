@@ -193,6 +193,11 @@ declare_args() {
   enable_perfetto_integration_tests =
       perfetto_build_standalone || perfetto_build_with_android
 
+  # systests are system integration tests to check for breakages due to kernel
+  # rolls, SELinux policy changes and the like. See go/perfetto-systests.
+  enable_perfetto_systests =
+      perfetto_build_standalone || perfetto_build_with_android
+
   enable_perfetto_benchmarks = perfetto_build_standalone && !is_win
 
   enable_perfetto_fuzzers =
@@ -356,3 +361,6 @@ assert(perfetto_force_dlog == "" || perfetto_force_dlog == "on" ||
 # must be set as well. Doesn't make sense to build traced_probes without the
 # rest. traced_probes integration tests depend on traced.
 assert(!enable_perfetto_traced_probes || enable_perfetto_platform_services)
+
+# The system integration targets require traced & probes.
+assert(!enable_perfetto_systests || enable_perfetto_platform_services)

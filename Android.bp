@@ -1751,7 +1751,7 @@ cc_test {
         ":perfetto_src_profiling_common_unwind_support",
         ":perfetto_src_profiling_memory_client",
         ":perfetto_src_profiling_memory_daemon",
-        ":perfetto_src_profiling_memory_end_to_end_tests",
+        ":perfetto_src_profiling_memory_integrationtests",
         ":perfetto_src_profiling_memory_ring_buffer",
         ":perfetto_src_profiling_memory_scoped_spinlock",
         ":perfetto_src_profiling_memory_wire_protocol",
@@ -1789,8 +1789,6 @@ cc_test {
         ":perfetto_src_traced_probes_ftrace_format_parser_format_parser",
         ":perfetto_src_traced_probes_ftrace_ftrace",
         ":perfetto_src_traced_probes_ftrace_ftrace_procfs",
-        ":perfetto_src_traced_probes_ftrace_integrationtests",
-        ":perfetto_src_traced_probes_ftrace_test_support",
         ":perfetto_src_traced_probes_initial_display_state_initial_display_state",
         ":perfetto_src_traced_probes_metatrace_metatrace",
         ":perfetto_src_traced_probes_packages_list_packages_list",
@@ -7424,19 +7422,19 @@ filegroup {
     ],
 }
 
-// GN: //src/profiling/memory:end_to_end_tests
-filegroup {
-    name: "perfetto_src_profiling_memory_end_to_end_tests",
-    srcs: [
-        "src/profiling/memory/heapprofd_end_to_end_test.cc",
-    ],
-}
-
 // GN: //src/profiling/memory:heapprofd_main
 filegroup {
     name: "perfetto_src_profiling_memory_heapprofd_main",
     srcs: [
         "src/profiling/memory/heapprofd.cc",
+    ],
+}
+
+// GN: //src/profiling/memory:integrationtests
+filegroup {
+    name: "perfetto_src_profiling_memory_integrationtests",
+    srcs: [
+        "src/profiling/memory/heapprofd_integrationtest.cc",
     ],
 }
 
@@ -8621,14 +8619,6 @@ filegroup {
     ],
 }
 
-// GN: //src/traced/probes/ftrace:integrationtests
-filegroup {
-    name: "perfetto_src_traced_probes_ftrace_integrationtests",
-    srcs: [
-        "src/traced/probes/ftrace/ftrace_procfs_integrationtest.cc",
-    ],
-}
-
 // GN: //src/traced/probes/ftrace:test_messages_cpp
 genrule {
     name: "perfetto_src_traced_probes_ftrace_test_messages_cpp_gen",
@@ -9136,9 +9126,7 @@ filegroup {
 filegroup {
     name: "perfetto_test_integrationtests",
     srcs: [
-        "test/android_integrationtest.cc",
         "test/cmdline_integrationtest.cc",
-        "test/ftrace_integrationtest.cc",
         "test/traced_integrationtest.cc",
     ],
 }

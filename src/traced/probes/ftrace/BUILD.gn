@@ -88,7 +88,7 @@ perfetto_proto_library("test_messages_@TYPE@") {
 
 # These tests require access to a real ftrace implementation and must
 # run with sudo.
-source_set("integrationtests") {
+source_set("systests") {
   testonly = true
   deps = [
     ":ftrace",
