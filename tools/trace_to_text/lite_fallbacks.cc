@@ -24,9 +24,10 @@
 namespace perfetto {
 namespace trace_to_text {
 
-int TraceToText(std::istream*, std::ostream*) {
+bool TraceToText(std::istream*, std::ostream*) {
   PERFETTO_FATAL(
       "The 'text' command is not available in lite builds of trace_to_text");
+  return false;
 }
 
 }  // namespace trace_to_text
