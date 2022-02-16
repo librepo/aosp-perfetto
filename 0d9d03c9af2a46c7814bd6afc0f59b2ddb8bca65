@@ -95,6 +95,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fac68798_48a303fd",
+        "filename": "src/trace_processor/metrics/sql/android/android_sysui_cuj_surfaceflinger.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1841918
+      },
+      "writtenOn": "2022-02-16T11:18:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d6b3543_bdb86bf3",
+      "range": {
+        "startLine": 22,
+        "startChar": 21,
+        "endLine": 22,
+        "endChar": 38
+      },
+      "revId": "0d9d03c9af2a46c7814bd6afc0f59b2ddb8bca65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4510c314_cd64ee36",
@@ -155,6 +179,30 @@
       "writtenOn": "2022-02-14T12:04:03Z",
       "side": 1,
       "message": "I still have the same concern as before - this is too many slices to put into a table without some pre-filtering on slice name.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 16
+      },
+      "revId": "0d9d03c9af2a46c7814bd6afc0f59b2ddb8bca65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39290c4a_016878ae",
+        "filename": "src/trace_processor/metrics/sql/android/android_sysui_cuj_surfaceflinger.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1841918
+      },
+      "writtenOn": "2022-02-16T11:18:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e765dd9e_b665b059",
       "range": {
         "startLine": 39,
         "startChar": 0,
