@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fb16ecd_83ccd45a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-16T17:21:50Z",
+      "side": 1,
+      "message": "Few more small nits but almost there now!",
+      "revId": "91b5006f447a386d1b9d05160fa62aee0079cefe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97da2c93_dc2acd8c",
+        "filename": "src/trace_processor/util/gzip_utils.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-16T17:21:50Z",
+      "side": 1,
+      "message": "nit: not necessary",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 17
+      },
+      "revId": "91b5006f447a386d1b9d05160fa62aee0079cefe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4f4f3f8_32b2f9ae",
+        "filename": "src/trace_processor/util/gzip_utils_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-16T17:21:50Z",
+      "side": 1,
+      "message": "nit: DecompressGzip",
+      "range": {
+        "startLine": 67,
+        "startChar": 12,
+        "endLine": 67,
+        "endChar": 39
+      },
+      "revId": "91b5006f447a386d1b9d05160fa62aee0079cefe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81868239_736e1d02",
+        "filename": "tools/trace_to_text/lite_fallbacks.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-16T17:21:50Z",
+      "side": 1,
+      "message": "nit: why change?",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 4
+      },
+      "revId": "91b5006f447a386d1b9d05160fa62aee0079cefe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3489fcf7_56db4e3d",
+        "filename": "tools/trace_to_text/lite_fallbacks.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-16T17:21:50Z",
+      "side": 1,
+      "message": "not necessary. PERFETTO_FATAL is marked with noreturn so compiler knows this code is unreachable.",
+      "range": {
+        "startLine": 29,
+        "startChar": 77,
+        "endLine": 30,
+        "endChar": 15
+      },
+      "revId": "91b5006f447a386d1b9d05160fa62aee0079cefe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
