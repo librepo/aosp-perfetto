@@ -112,6 +112,10 @@ void ProtoTraceParser::ParseTracePacketImpl(
     ParseChromeEvents(ts, packet.chrome_events());
   }
 
+  if (packet.has_trace_config()) {
+    ParseTraceConfig(packet.trace_config());
+  }
+
   // TODO(eseckler): Propagate statuses from modules.
   auto& modules = context_->modules_by_field;
   for (uint32_t field_id = 1; field_id < modules.size(); ++field_id) {
@@ -127,10 +131,6 @@ void ProtoTraceParser::ParseTracePacketImpl(
 
   if (packet.has_perfetto_metatrace()) {
     ParseMetatraceEvent(ts, packet.perfetto_metatrace());
-  }
-
-  if (packet.has_trace_config()) {
-    ParseTraceConfig(packet.trace_config());
   }
 }
 

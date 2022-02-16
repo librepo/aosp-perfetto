@@ -67,7 +67,8 @@ FtraceDataSourceConfig EmptyConfig() {
                                 DisabledCompactSchedConfigForTesting(),
                                 {},
                                 {},
-                                false /*symbolize_ksyms*/};
+                                false /*symbolize_ksyms*/,
+                                false /*preserve_all_traces*/};
 }
 
 constexpr uint64_t kNanoInSecond = 1000 * 1000 * 1000;
