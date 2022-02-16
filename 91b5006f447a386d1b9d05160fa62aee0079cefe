@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f881d7c0_8b278591",
+        "filename": "src/trace_processor/util/gzip_utils.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-02-16T21:03:16Z",
+      "side": 1,
+      "message": "Done.\n\nmy bad again. I thought i removed it.",
+      "parentUuid": "97da2c93_dc2acd8c",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 17
+      },
+      "revId": "91b5006f447a386d1b9d05160fa62aee0079cefe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4f4f3f8_32b2f9ae",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-02-16T17:21:50Z",
       "side": 1,
       "message": "nit: DecompressGzip",
+      "range": {
+        "startLine": 67,
+        "startChar": 12,
+        "endLine": 67,
+        "endChar": 39
+      },
+      "revId": "91b5006f447a386d1b9d05160fa62aee0079cefe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b59152a5_cab8862b",
+        "filename": "src/trace_processor/util/gzip_utils_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-02-16T21:03:16Z",
+      "side": 1,
+      "message": "Done..\nMy bad.",
+      "parentUuid": "b4f4f3f8_32b2f9ae",
       "range": {
         "startLine": 67,
         "startChar": 12,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "171bb3d9_bac1aa37",
+        "filename": "tools/trace_to_text/lite_fallbacks.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-02-16T21:03:16Z",
+      "side": 1,
+      "message": "Because we made this change in non-lite TraceToText as well (In previous CL).. It makes more sense for an intermediate utility to return true/false instead of unix exit codes. This was taken care in `int main()` in `main.cc`.\n\nPS : Previous CL broke the \"trace_to_text_lite\", since we didn\u0027t have unit-test to prevent that.",
+      "parentUuid": "81868239_736e1d02",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 4
+      },
+      "revId": "91b5006f447a386d1b9d05160fa62aee0079cefe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3489fcf7_56db4e3d",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-02-16T17:21:50Z",
       "side": 1,
       "message": "not necessary. PERFETTO_FATAL is marked with noreturn so compiler knows this code is unreachable.",
+      "range": {
+        "startLine": 29,
+        "startChar": 77,
+        "endLine": 30,
+        "endChar": 15
+      },
+      "revId": "91b5006f447a386d1b9d05160fa62aee0079cefe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1afc625_029b188b",
+        "filename": "tools/trace_to_text/lite_fallbacks.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-02-16T21:03:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3489fcf7_56db4e3d",
       "range": {
         "startLine": 29,
         "startChar": 77,
