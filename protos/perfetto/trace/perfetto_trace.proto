@@ -466,6 +466,10 @@ message FtraceConfig {
   // TODO(kaleshsingh): implement the logic behind this. Right now this flag
   // does nothing.
   optional bool throttle_rss_stat = 15;
+
+  // Does not clear ftrace buffers before the start of the program, can be
+  // useful gathering boot traces.
+  optional bool preserve_all_traces = 16;
 }
 
 // End of protos/perfetto/config/ftrace/ftrace_config.proto
