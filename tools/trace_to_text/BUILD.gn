@@ -15,6 +15,7 @@
 import("../../gn/perfetto.gni")
 import("../../gn/perfetto_cc_proto_descriptor.gni")
 import("../../gn/perfetto_host_executable.gni")
+import("../../gn/test.gni")
 import("../../gn/wasm.gni")
 
 perfetto_host_executable("trace_to_text") {
@@ -162,4 +163,27 @@ if (enable_perfetto_ui) {
 perfetto_cc_proto_descriptor("gen_cc_trace_descriptor") {
   descriptor_name = "trace.descriptor"
   descriptor_target = "../../protos/perfetto/trace:descriptor"
+}
+
+perfetto_unittest_source_set("unittests") {
+  testonly = true
+  sources = [
+    "trace_to_text.cc",
+    "trace_to_text.h",
+    "trace_to_text_unittest.cc",
+  ]
+  deps = [
+    ":pprofbuilder",
+    ":utils",
+    "../../gn:default_deps",
+    "../../gn:gtest_and_gmock",
+    "../../include/perfetto/base",
+    "../../include/perfetto/ext/traced:sys_stats_counters",
+    "../../include/perfetto/protozero",
+    "../../protos/perfetto/trace:zero",
+    "../../src/profiling:deobfuscator",
+    "../../src/profiling/symbolizer",
+    "../../src/profiling/symbolizer:symbolize_database",
+    "../../src/trace_processor:lib",
+  ]
 }
