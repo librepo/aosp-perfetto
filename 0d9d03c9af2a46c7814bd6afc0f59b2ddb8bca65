@@ -186,6 +186,30 @@
       },
       "revId": "0d9d03c9af2a46c7814bd6afc0f59b2ddb8bca65",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbcd8c1e_80d4bab0",
+        "filename": "src/trace_processor/metrics/sql/android/android_sysui_cuj_surfaceflinger.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1841918
+      },
+      "writtenOn": "2022-02-16T11:13:57Z",
+      "side": 1,
+      "message": "This is `frame_number` to align with jank_query_result, which expects a field of that name. I could change this to vsync and then rename in the query files, but this seems easier. I think I originally had this separately as vsync and used a row_number() as frame_number but you suggested I remove it since I was only enumerating missed frames. I could change this to include all frames and have a column indicating whether it janked or not. WDYT?",
+      "parentUuid": "848ef4ed_84d86c0c",
+      "range": {
+        "startLine": 212,
+        "startChar": 33,
+        "endLine": 212,
+        "endChar": 45
+      },
+      "revId": "0d9d03c9af2a46c7814bd6afc0f59b2ddb8bca65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
