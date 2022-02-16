@@ -258,6 +258,30 @@
       },
       "revId": "0d9d03c9af2a46c7814bd6afc0f59b2ddb8bca65",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83dc15cb_38fdab91",
+        "filename": "src/trace_processor/metrics/sql/android/android_sysui_cuj_surfaceflinger.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2022-02-16T11:30:23Z",
+      "side": 1,
+      "message": "Ah I see. Probably what you have now makes the most sense. Eventually we should probably also switch to vsyncs also for the app frame_numbers (and maybe just rename to vsync) - but that\u0027s something for another day.",
+      "parentUuid": "fbcd8c1e_80d4bab0",
+      "range": {
+        "startLine": 212,
+        "startChar": 33,
+        "endLine": 212,
+        "endChar": 45
+      },
+      "revId": "0d9d03c9af2a46c7814bd6afc0f59b2ddb8bca65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
