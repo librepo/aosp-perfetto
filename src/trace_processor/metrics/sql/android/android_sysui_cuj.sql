@@ -169,57 +169,48 @@ AND parent_id IS NULL;
 DROP TABLE IF EXISTS android_sysui_cuj_frames;
 CREATE TABLE android_sysui_cuj_frames AS
   WITH gcs_to_rt_match AS (
-    -- Match GPU Completion with the last RT slice before it
     SELECT
-      gcs.ts as gcs_ts,
-      gcs.ts_end as gcs_ts_end,
-      gcs.dur as gcs_dur,
-      gcs.idx as idx,
-      MAX(rts.ts) as rts_ts
-    FROM android_sysui_cuj_gpu_completion_slices_in_cuj gcs
-    JOIN android_sysui_cuj_render_thread_slices_in_cuj rts ON rts.ts < gcs.ts
+      rts.ts,
+      CASE
+        WHEN rtfence.name GLOB 'GPU completion fence *'
+          THEN CAST(STR_SPLIT(rtfence.name, ' ', 3) AS INTEGER)
+        WHEN rtfence.name GLOB 'Trace GPU completion fence *'
+          THEN CAST(STR_SPLIT(rtfence.name, ' ', 4) AS INTEGER)
+        ELSE NULL
+      END AS idx
+    FROM android_sysui_cuj_render_thread_slices_in_cuj rts
+    JOIN descendant_slice(rts.id) rtfence ON rtfence.name GLOB '*GPU completion fence*'
     -- dispatchFrameCallbacks might be seen in case of
     -- drawing that happens on RT only (e.g. ripple effect)
     WHERE (rts.name GLOB 'DrawFrame*' OR rts.name = 'dispatchFrameCallbacks')
-    GROUP BY gcs.ts, gcs.ts_end, gcs.dur, gcs.idx
-  ),
-  frame_boundaries AS (
-    -- Match main thread doFrame with RT DrawFrame and optional GPU Completion
-    SELECT
-      mts.ts_adjusted as mts_ts,
-      mts.ts_end as mts_ts_end,
-      mts.ts_end - mts.ts_adjusted as mts_dur,
-      mts.vsync as vsync,
-      MAX(gcs_rt.gcs_ts) as gcs_ts_start,
-      MAX(gcs_rt.gcs_ts_end) as gcs_ts_end
-    FROM android_sysui_cuj_do_frame_slices_in_cuj_adjusted mts
-    JOIN android_sysui_cuj_draw_frame_slices_in_cuj rts
-      ON mts.vsync = rts.vsync
-    LEFT JOIN gcs_to_rt_match gcs_rt ON gcs_rt.rts_ts = rts.ts
-    GROUP BY mts.ts, mts.ts_end, mts.dur
   )
   SELECT
-    ROW_NUMBER() OVER (ORDER BY f.mts_ts) AS frame_number,
-    f.vsync as vsync,
-    f.mts_ts as ts_main_thread_start,
-    f.mts_ts_end as ts_main_thread_end,
-    f.mts_dur AS dur_main_thread,
+    ROW_NUMBER() OVER (ORDER BY mts.ts) AS frame_number,
+    mts.vsync as vsync,
+    MAX(gcs_rt.idx) IS NOT NULL as drew_anything,
+    -- Main thread timings
+    mts.ts_adjusted as ts_main_thread_start,
+    mts.ts_end as ts_main_thread_end,
+    mts.ts_end - mts.ts_adjusted AS dur_main_thread,
+    -- RenderThread timings
     MIN(rts.ts) AS ts_render_thread_start,
     MAX(rts.ts_end) AS ts_render_thread_end,
     SUM(rts.dur) AS dur_render_thread,
-    MAX(gcs_rt.gcs_ts_end) AS ts_frame_end,
-    MAX(gcs_rt.gcs_ts_end) - f.mts_ts AS dur_frame,
-    SUM(gcs_rt.gcs_ts_end - MAX(COALESCE(hwc.ts_end, 0), gcs_rt.gcs_ts)) as dur_gcs,
-    COUNT(DISTINCT(rts.ts)) as draw_frames,
-    COUNT(DISTINCT(gcs_rt.gcs_ts)) as gpu_completions
-  FROM frame_boundaries f
-  JOIN android_sysui_cuj_draw_frame_slices_in_cuj rts
-    ON f.vsync = rts.vsync
-  LEFT JOIN gcs_to_rt_match gcs_rt
-    ON rts.ts = gcs_rt.rts_ts
-  LEFT JOIN android_sysui_cuj_hwc_release_slices_in_cuj hwc USING (idx)
-  GROUP BY f.mts_ts
-  HAVING gpu_completions >= 1;
+    -- HWC and GPU
+    SUM(gcs.ts_end - MAX(COALESCE(hwc.ts_end, 0), gcs.ts)) as dur_gcs,
+    SUM(hwc.dur) as dur_hwc,
+    -- Overall frame timings
+    COALESCE(MAX(gcs.ts_end), MAX(rts.ts_end)) AS ts_frame_end,
+    COALESCE(MAX(gcs.ts_end), MAX(rts.ts_end)) - mts.ts_adjusted AS dur_frame
+    -- Match main thread doFrame with RT DrawFrame and optional GPU Completion
+    FROM android_sysui_cuj_do_frame_slices_in_cuj_adjusted mts
+    JOIN android_sysui_cuj_draw_frame_slices_in_cuj rts
+      ON mts.vsync = rts.vsync
+    LEFT JOIN gcs_to_rt_match gcs_rt ON gcs_rt.ts = rts.ts
+    LEFT JOIN android_sysui_cuj_gpu_completion_slices_in_cuj gcs USING(idx)
+    LEFT JOIN android_sysui_cuj_hwc_release_slices_in_cuj hwc USING (idx)
+    GROUP BY mts.vsync, mts.ts_adjusted, mts.ts_end
+    HAVING drew_anything;
 
 DROP TABLE IF EXISTS android_sysui_cuj_missed_frames;
 CREATE TABLE android_sysui_cuj_missed_frames AS
