@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a1d6fab_ac2e4f92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-16T18:42:34Z",
+      "side": 1,
+      "message": "Some initial comments, looks good overall but I just discovered some interesting conceptual questions (see comments)\nLet me add hjd as he might have suggestions",
+      "revId": "687f9cbbdb9cea7e08cf88b8ce92a9611586cfba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7a91c64_6c58db55",
@@ -43,6 +60,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a7f045b6_7306f2bc",
+        "filename": "include/perfetto/trace_processor/basic_types.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-16T18:42:34Z",
+      "side": 1,
+      "message": "TBH I feel that kTracingStarted was more descriptive. Now when I look at the code you see \"case kDefault\" and go \"okay but what\u0027s the semantic of that?\" and in order to answer I have to follow the decl and come to this file",
+      "range": {
+        "startLine": 115,
+        "startChar": 71,
+        "endLine": 115,
+        "endChar": 79
+      },
+      "revId": "687f9cbbdb9cea7e08cf88b8ce92a9611586cfba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab74d024_cbc5e37f",
+        "filename": "protos/perfetto/config/ftrace/ftrace_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-16T18:42:34Z",
+      "side": 1,
+      "message": "minor naming bikeshed: preserve_ftrace_buffer? Or just preserve_buffer\n\npreserve_all_trace somehow makes it seem it refers to \"other tracing sessions\", which is not the case here.",
+      "range": {
+        "startLine": 70,
+        "startChar": 16,
+        "endLine": 70,
+        "endChar": 35
+      },
+      "revId": "687f9cbbdb9cea7e08cf88b8ce92a9611586cfba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "745c2536_d85485c7",
         "filename": "src/trace_processor/importers/ftrace/ftrace_module_impl.cc",
         "patchSetId": 1
@@ -54,6 +117,30 @@
       "writtenOn": "2022-02-16T17:29:54Z",
       "side": 1,
       "message": "This is so ugly. It\u0027s sad we have to do this. :(\n\n\n@primiano: is there any way we can make this non-data source specific so we don\u0027t have to do this horrible hack?",
+      "range": {
+        "startLine": 73,
+        "startChar": 58,
+        "endLine": 82,
+        "endChar": 3
+      },
+      "revId": "687f9cbbdb9cea7e08cf88b8ce92a9611586cfba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e731b03d_c8a37aa5",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_module_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-16T18:42:34Z",
+      "side": 1,
+      "message": "Hmm TBH the fun thing I just realized is: \"what if you declare 2 linux.ftrace data sources and only one of them says preserve?\". In that case the clear will still happen.\n\nWe could promote that to the upper level, but then I\u0027d just call it \"bool boot_tracing\", so other things can use it as well  in theory. But then would be really just ftrace.\n\nTBH this doesn\u0027t seem too horrible if you ask me. I can be convinced both ways:\n (1) leave this as-is\n (2) Make this TraceConfig.boot_tracing",
+      "parentUuid": "745c2536_d85485c7",
       "range": {
         "startLine": 73,
         "startChar": 58,
@@ -128,6 +215,75 @@
         "startChar": 0,
         "endLine": 117,
         "endChar": 3
+      },
+      "revId": "687f9cbbdb9cea7e08cf88b8ce92a9611586cfba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13f41f3f_34ab1da0",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-16T18:42:34Z",
+      "side": 1,
+      "message": "a bit lukewarm on whether we should do these 2:\n\n1. If somebody picked the wrong clock at boot, and now you change it, this will make the data even harder to reason about.  But then this sort of overloads the semantic which is not just \"preserve_buffer\" but also \"don\u0027t touch settings\" (mostly for naming)\n\n\n2. IIRC SetupBuffer will cause a (partial) clear. Again, in case of boot tracing maybe we should leave this as-is, it\u0027s too late at this point",
+      "range": {
+        "startLine": 502,
+        "startChar": 4,
+        "endLine": 503,
+        "endChar": 29
+      },
+      "revId": "687f9cbbdb9cea7e08cf88b8ce92a9611586cfba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a51d7d13_060d0044",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-16T18:42:34Z",
+      "side": 1,
+      "message": "same naming nit (see previous comment in the proto)",
+      "range": {
+        "startLine": 51,
+        "startChar": 8,
+        "endLine": 51,
+        "endChar": 27
+      },
+      "revId": "687f9cbbdb9cea7e08cf88b8ce92a9611586cfba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8333dc9e_5166c1c5",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-16T18:42:34Z",
+      "side": 1,
+      "message": "out of curiosity why do we need this? THis part is unclear to me",
+      "range": {
+        "startLine": 97,
+        "startChar": 7,
+        "endLine": 97,
+        "endChar": 26
       },
       "revId": "687f9cbbdb9cea7e08cf88b8ce92a9611586cfba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
