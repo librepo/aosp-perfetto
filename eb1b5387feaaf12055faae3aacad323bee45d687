@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dee05e40_abf47cea",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-16T17:46:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0173e3f_e9d3336d",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 18
+      },
+      "revId": "eb1b5387feaaf12055faae3aacad323bee45d687",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd00599a_3d3f72a1",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-02-15T20:11:30Z",
       "side": 1,
       "message": "/*num_cols\u003d*/",
+      "range": {
+        "startLine": 121,
+        "startChar": 22,
+        "endLine": 121,
+        "endChar": 25
+      },
+      "revId": "eb1b5387feaaf12055faae3aacad323bee45d687",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "191a4f80_a9cf2ff9",
+        "filename": "src/trace_processor/sqlite/query_constraints.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-16T17:46:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd00599a_3d3f72a1",
       "range": {
         "startLine": 121,
         "startChar": 22,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c399de7_c8fcac90",
+        "filename": "src/trace_processor/sqlite/query_constraints.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-16T17:46:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b409fa7f_511290a8",
+      "range": {
+        "startLine": 143,
+        "startChar": 16,
+        "endLine": 143,
+        "endChar": 24
+      },
+      "revId": "eb1b5387feaaf12055faae3aacad323bee45d687",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62b2fe30_024a0b80",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d8f1a8b_d4d32a2d",
+        "filename": "src/trace_processor/sqlite/query_constraints.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-16T17:46:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62b2fe30_024a0b80",
+      "range": {
+        "startLine": 165,
+        "startChar": 43,
+        "endLine": 165,
+        "endChar": 73
+      },
+      "revId": "eb1b5387feaaf12055faae3aacad323bee45d687",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3242294f_411750e5",
@@ -106,6 +202,30 @@
       "writtenOn": "2022-02-15T20:11:30Z",
       "side": 1,
       "message": "add a comment to explain what this is. Unclear to me up to this point 😊",
+      "range": {
+        "startLine": 60,
+        "startChar": 37,
+        "endLine": 60,
+        "endChar": 46
+      },
+      "revId": "eb1b5387feaaf12055faae3aacad323bee45d687",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "359a4a7a_b114b61d",
+        "filename": "src/trace_processor/sqlite/query_constraints.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-16T17:46:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3242294f_411750e5",
       "range": {
         "startLine": 60,
         "startChar": 37,
