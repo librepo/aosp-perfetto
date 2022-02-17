@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56dedf45_0af37756",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-02-17T17:44:59Z",
+      "side": 1,
+      "message": "Thanks! Please wait for Perfetto CI bot to run before submitting incase some of the test screenshots need updating.",
+      "revId": "4b883531ef4ee1176281ec6f320f0119c01a42ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
