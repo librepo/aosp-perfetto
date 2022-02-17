@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7aeb4938_f2df6270",
+        "filename": "ui/src/base/string_utils.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-02-17T16:34:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24a7352f_423598d2",
+      "revId": "ed03ff858007da9ea03d5b189f14620dfbb4ed72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e2c42ab_dd08f065",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-02-17T16:04:12Z",
       "side": 1,
       "message": "When you go to the drill down if you go back to the pivot table (without selecting anything) you lose the pivot table configuration.\n\nThis seems less then ideal? I can\u0027t see where the pivot table gets cleared when you click the drill down but lets fix that so the pivot table stays configured.\n\n\nconfigure: https://screenshot.googleplex.com/8t4j55VvS6emmhV\n\nClick drilldown: https://screenshot.googleplex.com/6nSJcNJzGDBbXAK\n\ngo back to pivot table: https://screenshot.googleplex.com/3RPEUMDVQjCk3QJ\n\nNothing is configured: https://screenshot.googleplex.com/8tM93axTtFuqUiV",
+      "revId": "ed03ff858007da9ea03d5b189f14620dfbb4ed72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58411689_5665185e",
+        "filename": "ui/src/frontend/pivot_table_redux.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-02-17T16:34:14Z",
+      "side": 1,
+      "message": "Yeah, I\u0027m working on it in a separate CL: it\u0027s an instance of more generic problem that the state is lost if you switch panels",
+      "parentUuid": "0e2c42ab_dd08f065",
       "revId": "ed03ff858007da9ea03d5b189f14620dfbb4ed72",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
