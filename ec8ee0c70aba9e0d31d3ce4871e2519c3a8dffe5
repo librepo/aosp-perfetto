@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e49c113_19d115de",
+        "filename": "src/trace_processor/metrics/sql/android/android_sysui_cuj.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-18T14:09:23Z",
+      "side": 1,
+      "message": "4e6 might be nicer to read?",
+      "range": {
+        "startLine": 35,
+        "startChar": 20,
+        "endLine": 35,
+        "endChar": 27
+      },
+      "revId": "ec8ee0c70aba9e0d31d3ce4871e2519c3a8dffe5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
