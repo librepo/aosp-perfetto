@@ -62,6 +62,7 @@ import "protos/perfetto/trace/ftrace/systrace.proto";
 import "protos/perfetto/trace/ftrace/task.proto";
 import "protos/perfetto/trace/ftrace/tcp.proto";
 import "protos/perfetto/trace/ftrace/thermal.proto";
+import "protos/perfetto/trace/ftrace/trusty.proto";
 import "protos/perfetto/trace/ftrace/vmscan.proto";
 import "protos/perfetto/trace/ftrace/workqueue.proto";
 import "protos/perfetto/trace/ftrace/generic.proto";
@@ -460,5 +461,9 @@ message FtraceEvent {
     CrosEcSensorhubDataFtraceEvent cros_ec_sensorhub_data = 364;
     NapiGroReceiveEntryFtraceEvent napi_gro_receive_entry = 365;
     NapiGroReceiveExitFtraceEvent napi_gro_receive_exit = 366;
+    TrustySmcFtraceEvent trusty_smc = 367;
+    TrustySmcDoneFtraceEvent trusty_smc_done = 368;
+    TrustyStdCall32FtraceEvent trusty_std_call32 = 369;
+    TrustyStdCall32DoneFtraceEvent trusty_std_call32_done = 370;
   }
 }
