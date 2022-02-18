@@ -22,6 +22,30 @@
       },
       "revId": "ec8ee0c70aba9e0d31d3ce4871e2519c3a8dffe5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0a60283_a21370ab",
+        "filename": "src/trace_processor/metrics/sql/android/android_sysui_cuj.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2022-02-18T16:39:52Z",
+      "side": 1,
+      "message": "Yeah it would definitely be nicer :) but we have so many numbers in millions in this script I think it\u0027s better to leave this as is and replace them all separately",
+      "parentUuid": "2e49c113_19d115de",
+      "range": {
+        "startLine": 35,
+        "startChar": 20,
+        "endLine": 35,
+        "endChar": 27
+      },
+      "revId": "ec8ee0c70aba9e0d31d3ce4871e2519c3a8dffe5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
