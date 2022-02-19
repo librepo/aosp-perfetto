@@ -21,6 +21,7 @@
 #include <cinttypes>
 #include <functional>
 #include <iostream>
+#include <memory>
 #include <unordered_set>
 #include <vector>
 
@@ -667,6 +668,7 @@ struct CommandLineOptions {
   bool force_full_sort = false;
   std::string metatrace_path;
   bool dev = false;
+  bool no_ftrace_raw = false;
 };
 
 void PrintUsage(char** argv) {
@@ -737,6 +739,7 @@ CommandLineOptions ParseCommandLineOptions(int argc, char** argv) {
     OPT_HTTP_PORT,
     OPT_METRIC_EXTENSION,
     OPT_DEV,
+    OPT_NO_FTRACE_RAW,
   };
 
   static const option long_options[] = {
@@ -757,6 +760,7 @@ CommandLineOptions ParseCommandLineOptions(int argc, char** argv) {
       {"http-port", required_argument, nullptr, OPT_HTTP_PORT},
       {"metric-extension", required_argument, nullptr, OPT_METRIC_EXTENSION},
       {"dev", no_argument, nullptr, OPT_DEV},
+      {"no-ftrace-raw", no_argument, nullptr, OPT_NO_FTRACE_RAW},
       {nullptr, 0, nullptr, 0}};
 
   bool explicit_interactive = false;
@@ -850,6 +854,11 @@ CommandLineOptions ParseCommandLineOptions(int argc, char** argv) {
 
     if (option == OPT_DEV) {
       command_line_options.dev = true;
+      continue;
+    }
+
+    if (option == OPT_NO_FTRACE_RAW) {
+      command_line_options.no_ftrace_raw = true;
       continue;
     }
 
@@ -1285,6 +1294,7 @@ base::Status TraceProcessorMain(int argc, char** argv) {
   config.sorting_mode = options.force_full_sort
                             ? SortingMode::kForceFullSort
                             : SortingMode::kDefaultHeuristics;
+  config.ingest_ftrace_in_raw_table = !options.no_ftrace_raw;
 
   std::vector<MetricExtension> metric_extensions;
   RETURN_IF_ERROR(ParseMetricExtensionPaths(
@@ -1292,6 +1302,11 @@ base::Status TraceProcessorMain(int argc, char** argv) {
 
   for (const auto& extension : metric_extensions) {
     config.skip_builtin_metric_paths.push_back(extension.virtual_path());
+  }
+
+  {
+    base::SleepMicroseconds(1000 * 1000);
+    std::unique_ptr<std::string> str(new std::string());
   }
 
   std::unique_ptr<TraceProcessor> tp = TraceProcessor::CreateInstance(config);
