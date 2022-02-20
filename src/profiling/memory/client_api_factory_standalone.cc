@@ -51,19 +51,26 @@ namespace {
 
 base::UnixSocketRaw* g_client_sock;
 
+bool MonitorFdOnce() {
+  char buf[1];
+  ssize_t r = g_client_sock->Receive(buf, sizeof(buf));
+  if (r == 0) {
+    PERFETTO_ELOG("Server disconneced.");
+    return false;
+  }
+  if (r < 0) {
+    PERFETTO_PLOG("Receive failed.");
+    return true;
+  }
+  AHeapProfile_initSession(malloc, free);
+  return true;
+}
+
 void MonitorFd() {
-  g_client_sock->DcheckIsBlocking(true);
   for (;;) {
-    char buf[1];
-    ssize_t r = g_client_sock->Receive(buf, sizeof(buf));
-    if (r >= 1) {
-      AHeapProfile_initSession(malloc, free);
-    } else if (r == 0) {
-      PERFETTO_ELOG("Server disconneced.");
+    bool cont = MonitorFdOnce();
+    if (!cont)
       break;
-    } else {
-      PERFETTO_PLOG("Receive failed.");
-    }
   }
 }
 
@@ -101,6 +108,13 @@ void StartHeapprofdIfStatic() {
       PERFETTO_PLOG("waitpid");
 
     *g_client_sock = std::move(cli_sock);
+
+    const char* w = getenv("PERFETTO_PROFILING_WAIT_SOCKET_CONNECT");
+    if (w && strcmp(w, "1") == 0) {
+      g_client_sock->DcheckIsBlocking(true);
+      MonitorFdOnce();
+    }
+
     std::thread th(MonitorFd);
     th.detach();
     return;
