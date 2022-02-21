@@ -43,7 +43,7 @@ base::Optional<bool> g_is_old_atrace_for_testing{};
 
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
 // Args should include "atrace" for argv[0].
-bool ExecvAtrace(const std::vector<std::string>& args) {
+bool ExecvAtrace(const std::vector<std::string>& args, std::string* output) {
   int status = 1;
 
   std::vector<char*> argv;
@@ -55,6 +55,11 @@ bool ExecvAtrace(const std::vector<std::string>& args) {
 
   // Create the pipe for the child process to return stderr.
   base::Pipe err_pipe = base::Pipe::Create(base::Pipe::kRdNonBlock);
+  // Optionally create the pipe for the child process to return stdout.
+  base::Pipe out_pipe;
+  if (output) {
+    out_pipe = base::Pipe::Create(base::Pipe::kRdNonBlock);
+  }
 
   pid_t pid = fork();
   PERFETTO_CHECK(pid >= 0);
@@ -73,7 +78,7 @@ bool ExecvAtrace(const std::vector<std::string>& args) {
       _exit(1);
     }
 
-    if ((dup2(null_fd, STDOUT_FILENO) == -1)) {
+    if ((dup2(out_pipe.wr ? *out_pipe.wr : null_fd, STDOUT_FILENO) == -1)) {
       const char kError[] = "Unable to duplicate stdout fd";
       base::ignore_result(write(*err_pipe.wr, kError, sizeof(kError)));
       _exit(1);
@@ -99,23 +104,31 @@ bool ExecvAtrace(const std::vector<std::string>& args) {
     _exit(1);
   }
 
-  // Close the write end of the pipe.
+  // Close the write end of the pipes.
   err_pipe.wr.reset();
+  out_pipe.wr.reset();
 
   // Collect the output from child process.
   char buffer[4096];
   std::string error;
 
   // Get the read end of the pipe.
-  constexpr uint8_t kFdCount = 1;
+  enum {
+    kPollStdErr = 0,
+    kPollStdOut = 1,
+    kFdCount = 2,
+  };
   struct pollfd fds[kFdCount]{};
-  fds[0].fd = *err_pipe.rd;
-  fds[0].events = POLLIN;
+  fds[kPollStdErr].fd = *err_pipe.rd;
+  fds[kPollStdErr].events = POLLIN;
+  fds[kPollStdOut].fd = *out_pipe.rd;
+  fds[kPollStdOut].events = POLLIN;
 
   // Store the start time of atrace and setup the timeout.
   constexpr auto timeout = base::TimeMillis(20000);
   auto start = base::GetWallTimeMs();
-  for (;;) {
+  bool stop_reading_fds = false;
+  while (!stop_reading_fds) {
     // Check if we are below the timeout and update the select timeout to
     // the time remaining.
     auto now = base::GetWallTimeMs();
@@ -145,18 +158,36 @@ bool ExecvAtrace(const std::vector<std::string>& args) {
       break;
     }
 
-    // Data is available to be read from the fd.
-    int64_t count = PERFETTO_EINTR(read(*err_pipe.rd, buffer, sizeof(buffer)));
-    if (ret < 0 && errno == EAGAIN) {
-      continue;
-    } else if (count < 0) {
-      error.append("Error while reading atrace stderr");
-      break;
-    } else if (count == 0) {
-      // EOF so we can exit this loop.
-      break;
+    for (unsigned int i = 0; i < kFdCount; i++) {
+      if (!(fds[i].revents & (POLLIN | POLLHUP))) {
+        continue;
+      }
+      fds[i].revents = 0;
+
+      int64_t count = PERFETTO_EINTR(read(fds[i].fd, buffer, sizeof(buffer)));
+      if (count < 0 && errno != EAGAIN) {
+        error.append("Error while reading atrace stderr/stdout");
+        fds[i].fd = -1;
+      } else if (count == 0) {
+        // EOF
+        fds[i].fd = -1;
+      } else {
+        if (i == kPollStdErr) {
+          error.append(buffer, static_cast<size_t>(count));
+        } else if (i == kPollStdOut) {
+          if (output) {
+            output->append(buffer, static_cast<size_t>(count));
+          }
+        }
+      }
     }
-    error.append(buffer, static_cast<size_t>(count));
+
+    stop_reading_fds = true;
+    for (unsigned int i = 0; i < kFdCount; i++) {
+      if (fds[i].fd != -1) {
+        stop_reading_fds = false;
+      }
+    }
   }
 
   // Wait until the child process exits fully.
@@ -172,11 +203,11 @@ bool ExecvAtrace(const std::vector<std::string>& args) {
 
 }  // namespace
 
-bool RunAtrace(const std::vector<std::string>& args) {
+bool RunAtrace(const std::vector<std::string>& args, std::string* output) {
   if (g_run_atrace_for_testing)
-    return g_run_atrace_for_testing(args);
+    return g_run_atrace_for_testing(args, output);
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
-  return ExecvAtrace(args);
+  return ExecvAtrace(args, output);
 #else
   PERFETTO_LOG("Atrace only supported on Android.");
   return false;
