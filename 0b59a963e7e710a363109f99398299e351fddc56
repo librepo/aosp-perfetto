@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2bcc3bd_3bb361d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-21T12:39:16Z",
+      "side": 1,
+      "message": "LG with some comemnts",
+      "revId": "0b59a963e7e710a363109f99398299e351fddc56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "587feee2_788d0ab2",
+        "filename": "src/trace_processor/db/compare.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-21T12:39:16Z",
+      "side": 1,
+      "message": "this will likely cause a build failure saying \"Glob can be defined as noreturn\".\n\nmaybe \"hide\" it behind a if (value !\u003d pattern)?",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 16
+      },
+      "revId": "0b59a963e7e710a363109f99398299e351fddc56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce074c21_a44b0041",
+        "filename": "src/trace_processor/db/compare.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-21T12:39:16Z",
+      "side": 1,
+      "message": "why this here? It doesn\u0027t seem used anywhere in this file. Maybe move to the .cc file where this is used so we don\u0027t leak sqlite3.h includes through headers?",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 20
+      },
+      "revId": "0b59a963e7e710a363109f99398299e351fddc56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
