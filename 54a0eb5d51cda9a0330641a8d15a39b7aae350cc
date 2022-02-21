@@ -1,0 +1,256 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5495ae49_8cc8a358",
+        "filename": "adb",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-02-21T11:44:12Z",
+      "side": 1,
+      "message": "nit:file looks left over from something",
+      "revId": "54a0eb5d51cda9a0330641a8d15a39b7aae350cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4496f11_54ba5254",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 17
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-02-21T11:44:12Z",
+      "side": 1,
+      "message": "Two values in this enum have the same number, is that on purpose?",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 16
+      },
+      "revId": "54a0eb5d51cda9a0330641a8d15a39b7aae350cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52d9493c_5d205d8d",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 17
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-02-21T11:44:12Z",
+      "side": 1,
+      "message": "nit: this.streams is already a Map",
+      "range": {
+        "startLine": 132,
+        "startChar": 4,
+        "endLine": 132,
+        "endChar": 12
+      },
+      "revId": "54a0eb5d51cda9a0330641a8d15a39b7aae350cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79bb64c9_e2654e62",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 17
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-02-21T11:44:12Z",
+      "side": 1,
+      "message": "nit: assertTrue as Primiano mentions in doc",
+      "revId": "54a0eb5d51cda9a0330641a8d15a39b7aae350cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cc1c6d1_06945955",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 17
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-02-21T11:44:12Z",
+      "side": 1,
+      "message": "The logic for handling connection is split between here and AdbOverWebusbStream which causes some confusion and difficulties. For example there is some logic to handle message queueing when AdbStreamState.WAITING_INITIAL_OKAY in AdbOverWebusbStream - but that can\u0027t ever happen since the code does:\n\n  this.state \u003d AdbStreamState.CONNECTED;\n  this.onConnect();\n\nand onconnect is what triggers the resolve.\n\nIt might be better to either:\na) have the connection either completely handled in this class (i.e. this object keeps a map from connectionId to deferred\u003cAdbOverWebusbStream\u003e for all the streams in WAITING_INITIAL_OKAY the state, this keeps AdbOverWebusbStream as simple as possible and moves the complexity into AdbConnectionOverWebUsb).\nb) move all the connection logic into AdbOverWebusbStream (specifically it would handle the rejection/resolve call itself).\n\nEither way means you don\u0027t have to keep looking backwards and forwards between AdbOverWebusbStream and AdbConnectionOverWebUsb to follow the code which I think would be an improvement.",
+      "range": {
+        "startLine": 277,
+        "startChar": 0,
+        "endLine": 283,
+        "endChar": 7
+      },
+      "revId": "54a0eb5d51cda9a0330641a8d15a39b7aae350cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "115677fd_e7f2847b",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 17
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-02-21T11:44:12Z",
+      "side": 1,
+      "message": "The relationship between setClosed(), onClose(), and, close() does not seem that clear to me. Which are called in which situations?",
+      "range": {
+        "startLine": 417,
+        "startChar": 0,
+        "endLine": 417,
+        "endChar": 15
+      },
+      "revId": "54a0eb5d51cda9a0330641a8d15a39b7aae350cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de9176ee_21bc3462",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 17
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-02-21T11:44:12Z",
+      "side": 1,
+      "message": "nit: assertThat as Primiano explains in doc",
+      "range": {
+        "startLine": 444,
+        "startChar": 0,
+        "endLine": 444,
+        "endChar": 42
+      },
+      "revId": "54a0eb5d51cda9a0330641a8d15a39b7aae350cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ea62256_7a4760ae",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 17
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-02-21T11:44:12Z",
+      "side": 1,
+      "message": "nit: throw rather than console.error",
+      "range": {
+        "startLine": 455,
+        "startChar": 0,
+        "endLine": 456,
+        "endChar": 74
+      },
+      "revId": "54a0eb5d51cda9a0330641a8d15a39b7aae350cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7cfc9da_b8c1e44d",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb_back.ts",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-02-21T11:44:12Z",
+      "side": 1,
+      "message": "nit: not sure this was supposed to be uploaded",
+      "revId": "54a0eb5d51cda9a0330641a8d15a39b7aae350cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8322a234_cf112d95",
+        "filename": "ui/src/common/recordingV2/adb_stream.ts",
+        "patchSetId": 17
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-02-21T11:44:12Z",
+      "side": 1,
+      "message": "Lets remove this (i.e. a parent class for both WebUsb \u0026 WebSocket adb ByteStreams) for now until we get to the point where we\u0027re adding WebSocket and it\u0027s clear we need it.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 2
+      },
+      "revId": "54a0eb5d51cda9a0330641a8d15a39b7aae350cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67472ec4_191bf39b",
+        "filename": "ui/src/common/recordingV2/android_webusb_target_factory.ts",
+        "patchSetId": 17
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-02-21T11:44:12Z",
+      "side": 1,
+      "message": "We should also check the that this device has the adb interface here and if not surface an error.",
+      "revId": "54a0eb5d51cda9a0330641a8d15a39b7aae350cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ab3cb32_f281f987",
+        "filename": "ui/src/frontend/record_page_v2.ts",
+        "patchSetId": 17
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-02-21T11:44:12Z",
+      "side": 1,
+      "message": "This seems unfortunate, ideally the code here should not know/care if the target type is Chrome/Android/Microwave etc. As I see it there are two issues:\n\n1. How to match up a string (from the dropdown) with a concrete object for that device.\n2. How to customise the UI for the given device (e.g. show Chrome categories for Chrome devices etc).\n\nRegarding 1. it seems like we can either a) have an id method on the concreate device object which returns",
+      "range": {
+        "startLine": 853,
+        "startChar": 0,
+        "endLine": 863,
+        "endChar": 3
+      },
+      "revId": "54a0eb5d51cda9a0330641a8d15a39b7aae350cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

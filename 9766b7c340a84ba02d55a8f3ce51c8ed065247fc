@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c79d6b89_ffd77085",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-02-21T11:44:12Z",
+      "side": 1,
+      "message": "This is duplicated elsewhere.",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 4
+      },
+      "revId": "9766b7c340a84ba02d55a8f3ce51c8ed065247fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2a98f90_7d28d5a2",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-02-21T11:44:12Z",
+      "side": 1,
+      "message": "not sure I follow this",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 5
+      },
+      "revId": "9766b7c340a84ba02d55a8f3ce51c8ed065247fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bed5da5_33ef67f6",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-02-21T11:44:12Z",
+      "side": 1,
+      "message": "nit: private",
+      "range": {
+        "startLine": 262,
+        "startChar": 0,
+        "endLine": 262,
+        "endChar": 3
+      },
+      "revId": "9766b7c340a84ba02d55a8f3ce51c8ed065247fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61cc2b5d_97ca2fef",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-02-21T11:44:12Z",
+      "side": 1,
+      "message": "assertThat as in Primiano\u0027s doc",
+      "range": {
+        "startLine": 298,
+        "startChar": 0,
+        "endLine": 298,
+        "endChar": 18
+      },
+      "revId": "9766b7c340a84ba02d55a8f3ce51c8ed065247fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e21c02dc_42f94ef8",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-02-21T11:44:12Z",
+      "side": 1,
+      "message": "dito",
+      "range": {
+        "startLine": 308,
+        "startChar": 0,
+        "endLine": 308,
+        "endChar": 21
+      },
+      "revId": "9766b7c340a84ba02d55a8f3ce51c8ed065247fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdd9880f_f555bd70",
+        "filename": "ui/src/common/recordingV2/android_webusb_target_factory.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-02-21T11:44:12Z",
+      "side": 1,
+      "message": "This is duplicated between here and AdbConnectionOverWebUsb, could they be extracted to a common place? Also looks like there is some similar looking code for iterating through the interfaces that could be DRYed up.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 0
+      },
+      "revId": "9766b7c340a84ba02d55a8f3ce51c8ed065247fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
