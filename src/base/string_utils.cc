@@ -205,9 +205,14 @@ std::string ReplaceAll(std::string str,
   return str;
 }
 
-std::string TrimLeading(const std::string& str) {
-  size_t idx = str.find_first_not_of(' ');
-  return idx == std::string::npos ? str : str.substr(idx);
+StringView TrimLeading(StringView str) {
+  const char* data = str.data();
+  size_t size = str.size();
+  while (size != 0 && *data == ' ') {
+    size--;
+    data++;
+  }
+  return StringView(data, size);
 }
 
 size_t SprintfTrunc(char* dst, size_t dst_size, const char* fmt, ...) {
