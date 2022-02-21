@@ -83,6 +83,8 @@ class FtraceDataSource : public ProbesDataSource {
   FtraceMetadata* mutable_metadata() { return &metadata_; }
   TraceWriter* trace_writer() { return writer_.get(); }
 
+  static void FillDataSourceInfo(DataSourceDescriptor*);
+
  private:
   // Hands out internal pointers to callbacks.
   FtraceDataSource(const FtraceDataSource&) = delete;

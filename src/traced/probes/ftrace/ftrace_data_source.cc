@@ -16,9 +16,16 @@
 
 #include "src/traced/probes/ftrace/ftrace_data_source.h"
 
+#include "perfetto/ext/base/string_splitter.h"
+#include "perfetto/ext/base/string_utils.h"
+#include "perfetto/ext/base/string_view.h"
+#include "perfetto/protozero/scattered_heap_buffer.h"
+#include "perfetto/tracing/core/data_source_descriptor.h"
+#include "src/traced/probes/ftrace/atrace_wrapper.h"
 #include "src/traced/probes/ftrace/cpu_reader.h"
 #include "src/traced/probes/ftrace/ftrace_controller.h"
 
+#include "protos/perfetto/common/ftrace_descriptor.pbzero.h"
 #include "protos/perfetto/trace/ftrace/ftrace_event_bundle.pbzero.h"
 #include "protos/perfetto/trace/ftrace/ftrace_stats.pbzero.h"
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
@@ -44,6 +51,36 @@ FtraceDataSource::FtraceDataSource(
 FtraceDataSource::~FtraceDataSource() {
   if (controller_weak_)
     controller_weak_->RemoveDataSource(this);
+}
+
+// static
+void FtraceDataSource::FillDataSourceInfo(DataSourceDescriptor* dsd) {
+  ProbesDataSource::FillDataSourceInfo(dsd);
+
+  protozero::HeapBuffered<perfetto::protos::pbzero::FtraceDescriptor> ftd;
+
+  std::string output;
+  bool res = RunAtrace({"atrace", "--list_categories"}, &output);
+  if (res) {
+    for (base::StringSplitter ss(std::move(output), '\n'); ss.Next();) {
+      base::StringView line(ss.cur_token(), ss.cur_token_size());
+      size_t pos = line.find(" - ");
+      base::StringView name =
+          base::TrimLeading(base::StringView(line.data(), pos));
+      base::StringView desc(line.data() + pos + 3, line.size() - pos - 3);
+
+      perfetto::protos::pbzero::FtraceDescriptor::AtraceCategory* cat =
+          ftd->add_atrace_categories();
+      cat->set_name(name.data(), name.size());
+      cat->set_description(desc.data(), desc.size());
+    }
+  } else {
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+    PERFETTO_ELOG("Failed to run atrace --list_categories");
+#endif
+  }
+
+  dsd->set_ftrace_descriptor_raw(ftd.SerializeAsString());
 }
 
 void FtraceDataSource::Initialize(
