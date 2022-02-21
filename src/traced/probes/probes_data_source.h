@@ -53,6 +53,8 @@ class ProbesDataSource {
         "its own implementation.");
   }
 
+  static void FillDataSourceInfo(DataSourceDescriptor*) {}
+
   const TracingSessionID tracing_session_id;
   const Descriptor* const descriptor;
   bool started = false;  // Set by probes_producer.cc.

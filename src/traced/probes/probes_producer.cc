@@ -32,6 +32,7 @@
 #include "perfetto/ext/tracing/ipc/producer_ipc_client.h"
 #include "perfetto/tracing/core/data_source_config.h"
 #include "perfetto/tracing/core/data_source_descriptor.h"
+#include "perfetto/tracing/core/forward_decls.h"
 #include "perfetto/tracing/core/trace_config.h"
 #include "src/android_stats/statsd_logging_helper.h"
 #include "src/traced/probes/android_log/android_log_data_source.h"
@@ -264,15 +265,19 @@ ProbesProducer::CreateDataSource<InitialDisplayStateDataSource>(
 using ProbesDataSourceFactoryFunc = std::unique_ptr<ProbesDataSource> (
     ProbesProducer::*)(TracingSessionID, const DataSourceConfig&);
 
+using ProbesDataSourceFillDescriptorFunc = void (*)(DataSourceDescriptor*);
+
 struct RegisteredProbesDataSource {
   const ProbesDataSource::Descriptor* descriptor;
   ProbesDataSourceFactoryFunc factory_func;
+  ProbesDataSourceFillDescriptorFunc fill_descriptor_func;
 };
 
 template <typename T>
 static constexpr RegisteredProbesDataSource Ds() {
   return RegisteredProbesDataSource{&T::descriptor,
-                                    &ProbesProducer::CreateDataSource<T>};
+                                    &ProbesProducer::CreateDataSource<T>,
+                                    &T::FillDataSourceInfo};
 }
 
 static const RegisteredProbesDataSource kAllDataSources[] = {
@@ -304,6 +309,7 @@ void ProbesProducer::OnConnect() {
     using Flags = ProbesDataSource::Descriptor::Flags;
     if (ds.descriptor->flags & Flags::kHandlesIncrementalState)
       proto_desc.set_handles_incremental_state_clear(true);
+    ds.fill_descriptor_func(&proto_desc);
     endpoint_->RegisterDataSource(proto_desc);
   }
 
