@@ -16,9 +16,16 @@
 
 #include "src/traced/probes/ftrace/ftrace_data_source.h"
 
+#include "perfetto/ext/base/string_splitter.h"
+#include "perfetto/ext/base/string_utils.h"
+#include "perfetto/ext/base/string_view.h"
+#include "perfetto/ext/base/subprocess.h"
+#include "perfetto/protozero/scattered_heap_buffer.h"
+#include "perfetto/tracing/core/data_source_descriptor.h"
 #include "src/traced/probes/ftrace/cpu_reader.h"
 #include "src/traced/probes/ftrace/ftrace_controller.h"
 
+#include "protos/perfetto/common/ftrace_descriptor.pbzero.h"
 #include "protos/perfetto/trace/ftrace/ftrace_event_bundle.pbzero.h"
 #include "protos/perfetto/trace/ftrace/ftrace_stats.pbzero.h"
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
@@ -44,6 +51,41 @@ FtraceDataSource::FtraceDataSource(
 FtraceDataSource::~FtraceDataSource() {
   if (controller_weak_)
     controller_weak_->RemoveDataSource(this);
+}
+
+// static
+void FtraceDataSource::FillDataSourceInfo(DataSourceDescriptor* dsd) {
+  ProbesDataSource::FillDataSourceInfo(dsd);
+
+  protozero::HeapBuffered<perfetto::protos::pbzero::FtraceDescriptor> ftd;
+
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+  base::Subprocess p({"/system/bin/atrace", "--list_categories"});
+  p.args.stdout_mode = base::Subprocess::kBuffer;
+  p.args.stderr_mode = base::Subprocess::kBuffer;
+  bool res = p.Call(/*timeout_ms=*/20000);
+  if (res) {
+    for (base::StringSplitter ss(std::move(p.output()), '\n'); ss.Next();) {
+      base::StringView line(ss.cur_token(), ss.cur_token_size());
+      size_t pos = line.find(" - ");
+      if (pos == line.npos) {
+        continue;
+      }
+      base::StringView name = base::TrimLeading(line.substr(0, pos));
+      base::StringView desc = line.substr(pos + 3);
+
+      perfetto::protos::pbzero::FtraceDescriptor::AtraceCategory* cat =
+          ftd->add_atrace_categories();
+      cat->set_name(name.data(), name.size());
+      cat->set_description(desc.data(), desc.size());
+    }
+  } else {
+    PERFETTO_ELOG("Failed to run atrace --list_categories: %s",
+                  p.output().c_str());
+  }
+#endif
+
+  dsd->set_ftrace_descriptor_raw(ftd.SerializeAsString());
 }
 
 void FtraceDataSource::Initialize(
