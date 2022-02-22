@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8557128_9716d192",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-22T11:28:34Z",
+      "side": 1,
+      "message": "This is really neat. LGTM with minor comments",
+      "revId": "e652ac737384b1ee6068a92533444b77810c9951",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71133176_c2545583",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-22T11:28:34Z",
+      "side": 1,
+      "message": "minor comment (really up to you ultimately, I\u0027m fine if you ignore and keep as is): I\u0027d probably name this something like CreateInstance, NewInstance, CreateDSInstance, or even StartDataSource. Just to disambiguate that this is not about the registration of the DS, it\u0027s when we see a trace Start  and we need to create an instance for the tracing session.",
+      "range": {
+        "startLine": 154,
+        "startChar": 16,
+        "endLine": 154,
+        "endChar": 32
+      },
+      "revId": "e652ac737384b1ee6068a92533444b77810c9951",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1012a87_7ee9d1a7",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-22T11:28:34Z",
+      "side": 1,
+      "message": "TBH this seems more a traits pattern I think, so maybe DataSourceTraits ?\n\nIIUC you expect each data source class (Well each template specialization) to have a descriptor and a factory function",
+      "range": {
+        "startLine": 267,
+        "startChar": 7,
+        "endLine": 267,
+        "endChar": 33
+      },
+      "revId": "e652ac737384b1ee6068a92533444b77810c9951",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c719ec5_034b8749",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-22T11:28:34Z",
+      "side": 1,
+      "message": "can you alphasort these? So avoids the ambiguity \"does the order matter?\"\n\nI am 80% sure the order does NOT matter. IIRC we iterate in the order of data sources provided by the service (i.e. foreach ds in IPC.StartDataSource { lookup kAllDataSource})",
+      "range": {
+        "startLine": 279,
+        "startChar": 0,
+        "endLine": 289,
+        "endChar": 40
+      },
+      "revId": "e652ac737384b1ee6068a92533444b77810c9951",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e718f52d_25a6ef47",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-22T11:28:34Z",
+      "side": 1,
+      "message": "can this entire block be in the anonymous namespace. effectively that\u0027s what you are doing with \"static\", just it seems a bit retro to see static in c++.\n\nI understand that you cannot move them up in the top \"namespace {\" because you need to see the various template decls here (maybe? did you try? maybe it works).\n\nIt\u0027s still fine though (i.e. having a second `namespace {` here, maybe with a little comment)",
+      "range": {
+        "startLine": 264,
+        "startChar": 0,
+        "endLine": 291,
+        "endChar": 0
+      },
+      "revId": "e652ac737384b1ee6068a92533444b77810c9951",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
