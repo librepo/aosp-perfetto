@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f902bd7a_7c9b0385",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-02-22T11:19:14Z",
+      "side": 1,
+      "message": "lgtm!",
+      "revId": "a641aa1e49f520d8f62c9ab5f55b78321977bc07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0641ee7_84945ee7",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 897,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-02-22T11:19:14Z",
+      "side": 1,
+      "message": "nit: Maybe make this an early-out and remove the \" \u0026\u0026 opt_slice_id.has_value()\" check in the if below?",
+      "revId": "a641aa1e49f520d8f62c9ab5f55b78321977bc07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
