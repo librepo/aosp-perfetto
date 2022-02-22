@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5737c44_5930ffe6",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-02-22T15:13:06Z",
+      "side": 1,
+      "message": "Good idea, I picked CreateDSInstance. Done",
+      "parentUuid": "71133176_c2545583",
+      "range": {
+        "startLine": 154,
+        "startChar": 16,
+        "endLine": 154,
+        "endChar": 32
+      },
+      "revId": "e652ac737384b1ee6068a92533444b77810c9951",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1012a87_7ee9d1a7",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-02-22T11:28:34Z",
       "side": 1,
       "message": "TBH this seems more a traits pattern I think, so maybe DataSourceTraits ?\n\nIIUC you expect each data source class (Well each template specialization) to have a descriptor and a factory function",
+      "range": {
+        "startLine": 267,
+        "startChar": 7,
+        "endLine": 267,
+        "endChar": 33
+      },
+      "revId": "e652ac737384b1ee6068a92533444b77810c9951",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0219e55_7d4d625c",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-02-22T15:13:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1012a87_7ee9d1a7",
       "range": {
         "startLine": 267,
         "startChar": 7,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab4288d8_fa6d3387",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-02-22T15:13:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c719ec5_034b8749",
+      "range": {
+        "startLine": 279,
+        "startChar": 0,
+        "endLine": 289,
+        "endChar": 40
+      },
+      "revId": "e652ac737384b1ee6068a92533444b77810c9951",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e718f52d_25a6ef47",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-02-22T11:28:34Z",
       "side": 1,
       "message": "can this entire block be in the anonymous namespace. effectively that\u0027s what you are doing with \"static\", just it seems a bit retro to see static in c++.\n\nI understand that you cannot move them up in the top \"namespace {\" because you need to see the various template decls here (maybe? did you try? maybe it works).\n\nIt\u0027s still fine though (i.e. having a second `namespace {` here, maybe with a little comment)",
+      "range": {
+        "startLine": 264,
+        "startChar": 0,
+        "endLine": 291,
+        "endChar": 0
+      },
+      "revId": "e652ac737384b1ee6068a92533444b77810c9951",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26f3b612_64c21203",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-02-22T15:13:06Z",
+      "side": 1,
+      "message": "Yes, unfortunately it cannot go in the `namespace {` at the top, because I need to fully define the CreateDSInstances earlier.\n\nI\u0027ll add a second anonymous namespace with a comment.",
+      "parentUuid": "e718f52d_25a6ef47",
       "range": {
         "startLine": 264,
         "startChar": 0,
