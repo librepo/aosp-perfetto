@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c7bbbb1_04249de8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-22T22:35:18Z",
+      "side": 1,
+      "message": "LG but maybe at this point we should try directly xcode 13 (aosp/1977389)?",
+      "revId": "6fd15e15f6d94580b8868e59705743e553347ac5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
