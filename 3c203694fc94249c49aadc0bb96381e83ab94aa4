@@ -39,6 +39,30 @@
       },
       "revId": "3c203694fc94249c49aadc0bb96381e83ab94aa4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcd62e17_564c37d5",
+        "filename": "include/perfetto/ext/base/string_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-02-22T15:11:29Z",
+      "side": 1,
+      "message": "You\u0027re right, using StringView is a little bit dangerous.\n\nI\u0027ve decided not to use base::TrimLeading, so I\u0027m removing this function now.",
+      "parentUuid": "eef16446_6c2f272c",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 10
+      },
+      "revId": "3c203694fc94249c49aadc0bb96381e83ab94aa4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
