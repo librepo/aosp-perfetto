@@ -31,3 +31,11 @@ export function defer<T>(): Deferred<T> {
   const p = new Promise((res, rej) => [resolve, reject] = [res, rej]);
   return Object.assign(p, {resolve, reject}) as any;
 }
+
+
+export function deferWithCallback<T>(): Deferred<T> {
+  let resolve = null as any;
+  let reject = null as any;
+  const p = new Promise((res, rej) => [resolve, reject] = [res, rej]);
+  return Object.assign(p, {resolve, reject}) as any;
+}
