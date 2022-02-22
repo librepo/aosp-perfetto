@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0922f62c_9ec94f8e",
+        "filename": "src/traced/probes/ftrace/ftrace_data_source.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-02-22T17:10:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f1bd63f_e6af562f",
+      "range": {
+        "startLine": 65,
+        "startChar": 58,
+        "endLine": 65,
+        "endChar": 59
+      },
+      "revId": "cfa6a29bdf81a51a92cd3cd19b859c0f789c786a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be6f9c45_f5e15e88",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-02-22T16:16:38Z",
       "side": 1,
       "message": "minor thing but I think emplace_back(std::move(proto_desc)) might emit a bit less code. Either that or in the beginning:\n\nproto_descs.emplace_back({})\nDataSourceDescriptor\u0026 proto_desc \u003d proto_descs.back();",
+      "range": {
+        "startLine": 130,
+        "startChar": 16,
+        "endLine": 130,
+        "endChar": 38
+      },
+      "revId": "cfa6a29bdf81a51a92cd3cd19b859c0f789c786a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d69a7c00_79e8d5fa",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-02-22T17:10:17Z",
+      "side": 1,
+      "message": "In that spirit I used an std::array.\n\n(You\u0027re probably right, std::move might help, but I need to verify. emplace_back should be the same as push_back with std::move (go/totw/112))",
+      "parentUuid": "be6f9c45_f5e15e88",
       "range": {
         "startLine": 130,
         "startChar": 16,
