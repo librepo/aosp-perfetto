@@ -33,6 +33,24 @@
       "message": "nit: Maybe make this an early-out and remove the \" \u0026\u0026 opt_slice_id.has_value()\" check in the if below?",
       "revId": "a641aa1e49f520d8f62c9ab5f55b78321977bc07",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3947aa4_552e4618",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 897,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-02-22T21:26:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0641ee7_84945ee7",
+      "revId": "a641aa1e49f520d8f62c9ab5f55b78321977bc07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
