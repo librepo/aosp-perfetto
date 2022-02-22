@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae29d0b8_f3455e97",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1116,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-02-22T00:41:12Z",
+      "side": 0,
+      "message": "I removed this part of the test because textproto-based tests cover same things (but more extensively) and are much easier to understand and modify.\n\n(This test already tests too many different things, so tweaking it a little requires enormous effort).",
+      "range": {
+        "startLine": 1116,
+        "startChar": 0,
+        "endLine": 1116,
+        "endChar": 35
+      },
+      "revId": "ed5834c3fe8c2ca848fea000d3b99bc1afd2ab03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
