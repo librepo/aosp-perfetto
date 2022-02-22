@@ -150,13 +150,37 @@ struct DataSourceStaticState {
   }
 };
 
+using ObjectStorePtrType = std::unique_ptr<void, void (*)(void*)>;
+
+template <typename T>
+struct ObjectMaker {
+  template <typename... Args>
+  static ObjectStorePtrType MakePtr(Args&&... args) {
+    return {new T(std::forward<Args>(args)...),
+            [](void* p) { delete reinterpret_cast<T*>(p); }};
+  }
+};
+
+template <>
+struct ObjectMaker<void> {
+  template <typename... Args>
+  static ObjectStorePtrType MakePtr(Args&&...) {
+    return {nullptr, [](void*) {}};
+  }
+};
+
+template <typename T, typename... Args>
+ObjectStorePtrType MakeObjectPtr(Args&&... args) {
+  return ObjectMaker<T>::MakePtr(std::forward<Args>(args)...);
+}
+
 // Per-DataSource-instance thread-local state.
 struct DataSourceInstanceThreadLocalState {
-  using IncrementalStatePointer = std::unique_ptr<void, void (*)(void*)>;
 
   void Reset() {
     trace_writer.reset();
     incremental_state.reset();
+    data_source_custom_tls.reset();
     muxer_id_for_testing = 0;
     backend_id = 0;
     backend_connection_id = 0;
@@ -167,7 +191,8 @@ struct DataSourceInstanceThreadLocalState {
   }
 
   std::unique_ptr<TraceWriterBase> trace_writer;
-  IncrementalStatePointer incremental_state = {nullptr, [](void*) {}};
+  ObjectStorePtrType incremental_state = MakeObjectPtr<void>();
+  ObjectStorePtrType data_source_custom_tls = MakeObjectPtr<void>();
   uint32_t incremental_state_generation;
   uint32_t muxer_id_for_testing;
   TracingBackendId backend_id;
