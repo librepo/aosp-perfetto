@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8727a2b7_28476679",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-22T11:37:36Z",
+      "side": 1,
+      "message": "Thanks, One comment",
+      "revId": "3c203694fc94249c49aadc0bb96381e83ab94aa4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eef16446_6c2f272c",
+        "filename": "include/perfetto/ext/base/string_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-22T11:37:36Z",
+      "side": 1,
+      "message": "the last use case of this function has gone in https://android-review.googlesource.com/c/platform/external/perfetto/+/1960841/15/src/trace_processor/metrics/metrics.cc#b646 so it\u0027s a bit hard to guess how it\u0027s going to be used elsewhere (other than your other CL in the stack).\n\nThe one thing that worries me is that this can be a bit dangerous if you ever do something like:\n\nauto x \u003d TrimLeading(std_string1 + std_string2)\n\nor \n\nauto x \u003d TrimLeading(SomethingTharReturnsAStdString())\n\n\nbecause by the time TrimLeading return, the temporary string has gone out of scope and the mem reference is not valid. The thing is that when you are reading code, from the signature you cannot tell you that is a StringView, not a std::string.\n\n\nMaybe this should be a method of StringView instead, so you have to actually construct one, making it explicit it\u0027s a SV.",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 10
+      },
+      "revId": "3c203694fc94249c49aadc0bb96381e83ab94aa4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
