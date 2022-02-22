@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc07228e_8151c27b",
+        "filename": "protos/perfetto/common/ftrace_descriptor.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-02-22T15:12:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68de1547_132ba433",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 7
+      },
+      "revId": "fc2a2c4a6a24172428e47eef120f2e0216a81887",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a6d121b_cc18ba86",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-02-22T12:32:10Z",
       "side": 1,
       "message": "s/Info/Descriptor/ as that\u0027s the actual name?",
+      "range": {
+        "startLine": 57,
+        "startChar": 37,
+        "endLine": 57,
+        "endChar": 41
+      },
+      "revId": "fc2a2c4a6a24172428e47eef120f2e0216a81887",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a944418_49fbb87c",
+        "filename": "src/traced/probes/ftrace/ftrace_data_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-02-22T15:12:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a6d121b_cc18ba86",
       "range": {
         "startLine": 57,
         "startChar": 37,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "433c881a_0bfb4aab",
+        "filename": "src/traced/probes/ftrace/ftrace_data_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-02-22T15:12:46Z",
+      "side": 1,
+      "message": "Obsolete based on other comments below.",
+      "parentUuid": "ef6cdeaf_48f81152",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 44
+      },
+      "revId": "fc2a2c4a6a24172428e47eef120f2e0216a81887",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43758dd8_688faee1",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-02-22T12:32:10Z",
       "side": 1,
       "message": "nit: you can get rid of this, as you are already in `namespace perfetto{`\nSame below on line 77",
+      "range": {
+        "startLine": 60,
+        "startChar": 26,
+        "endLine": 60,
+        "endChar": 36
+      },
+      "revId": "fc2a2c4a6a24172428e47eef120f2e0216a81887",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc75932f_940f6940",
+        "filename": "src/traced/probes/ftrace/ftrace_data_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-02-22T15:12:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43758dd8_688faee1",
       "range": {
         "startLine": 60,
         "startChar": 26,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b94bcf4_0cb6eaf2",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-02-22T15:12:46Z",
+      "side": 1,
+      "message": "Done.\n\nWith this change we don\u0027t need all the CLs in the chain (it will be easier to cherry-pick this if we need to). I moved all the other CLs after this, they\u0027re just cleanups now.",
+      "parentUuid": "66c49a05_bfae5c8a",
+      "range": {
+        "startLine": 280,
+        "startChar": 40,
+        "endLine": 280,
+        "endChar": 58
+      },
+      "revId": "fc2a2c4a6a24172428e47eef120f2e0216a81887",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df6bd7d4_b43df709",
@@ -156,6 +276,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "969d35fd_9bfbe397",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-02-22T15:12:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df6bd7d4_b43df709",
+      "range": {
+        "startLine": 312,
+        "startChar": 0,
+        "endLine": 312,
+        "endChar": 41
+      },
+      "revId": "fc2a2c4a6a24172428e47eef120f2e0216a81887",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2733bd89_bf39fd90",
@@ -169,6 +313,24 @@
       "writtenOn": "2022-02-22T12:32:10Z",
       "side": 1,
       "message": "I might a little bit paranoid, but wdyt if at this point we split this into two loops:\n\n1. That creates a vector of DataSourceDescriptor\n2. That goes for (auto\u0026 dsd : descriptor) { edpoint_-\u003eRegister(dsd); }\n\nThis is to avoid that if something gets stuck, we have a 20s time window where only a random subset of the descriptors seem registered (which might cause some early tracing to start in some weird way)\n\nwdyt?",
+      "revId": "fc2a2c4a6a24172428e47eef120f2e0216a81887",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d20614fb_edfa0488",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-02-22T15:12:46Z",
+      "side": 1,
+      "message": "I think it\u0027s a good idea. Done.",
+      "parentUuid": "2733bd89_bf39fd90",
       "revId": "fc2a2c4a6a24172428e47eef120f2e0216a81887",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
