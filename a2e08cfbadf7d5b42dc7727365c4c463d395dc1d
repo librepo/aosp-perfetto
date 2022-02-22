@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27336d10_04e5fdb1",
+        "filename": "include/perfetto/tracing/internal/data_source_internal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-02-22T19:48:42Z",
+      "side": 1,
+      "message": "https://godbolt.org/z/69GE4b4Gx",
+      "revId": "a2e08cfbadf7d5b42dc7727365c4c463d395dc1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
