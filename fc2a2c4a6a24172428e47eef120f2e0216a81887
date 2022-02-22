@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fdd30e8_99560c9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-22T12:32:10Z",
+      "side": 1,
+      "message": "Thanks, some comments",
+      "revId": "fc2a2c4a6a24172428e47eef120f2e0216a81887",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68de1547_132ba433",
+        "filename": "protos/perfetto/common/ftrace_descriptor.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-22T12:32:10Z",
+      "side": 1,
+      "message": "plz add a small comment saying this is used by Traceur to list available categories via perfetto --query. It\u0027s quite nice to list the explicit use case, so 1y from now when we see this we don\u0027t go \"what\u0027s this for?\"",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 7
+      },
+      "revId": "fc2a2c4a6a24172428e47eef120f2e0216a81887",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a6d121b_cc18ba86",
+        "filename": "src/traced/probes/ftrace/ftrace_data_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-22T12:32:10Z",
+      "side": 1,
+      "message": "s/Info/Descriptor/ as that\u0027s the actual name?",
+      "range": {
+        "startLine": 57,
+        "startChar": 37,
+        "endLine": 57,
+        "endChar": 41
+      },
+      "revId": "fc2a2c4a6a24172428e47eef120f2e0216a81887",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef6cdeaf_48f81152",
+        "filename": "src/traced/probes/ftrace/ftrace_data_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-22T12:32:10Z",
+      "side": 1,
+      "message": "hmm imho this should be the other way round: ProbesDataSource should fill the basic DSD (just with name and flags) for everybody. Then should ask DS classes if they want to append something else (and FtraceDataSource should do so).\n\nSeems too easy to forget about calling the parent base fill here.\n\nALso, in case it helps, remember that due to proto encoding if both sides fill a DataSourceDescriptor,and you  just \"cat\" them together, the result is still a valid DSD  (in case passing the object is problematic).",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 44
+      },
+      "revId": "fc2a2c4a6a24172428e47eef120f2e0216a81887",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43758dd8_688faee1",
+        "filename": "src/traced/probes/ftrace/ftrace_data_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-22T12:32:10Z",
+      "side": 1,
+      "message": "nit: you can get rid of this, as you are already in `namespace perfetto{`\nSame below on line 77",
+      "range": {
+        "startLine": 60,
+        "startChar": 26,
+        "endLine": 60,
+        "endChar": 36
+      },
+      "revId": "fc2a2c4a6a24172428e47eef120f2e0216a81887",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66c49a05_bfae5c8a",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-22T12:32:10Z",
+      "side": 1,
+      "message": "so I was reasoning on this, and TBH this really feels it belongs to the \"descriptor\" above. The reason why that thing was called \"descriptor\" is not an accident. It contains static data that is turned into a DSD itself.\n\nNow the tricky part here is that before this CL the descriptor happened to be static (all info available at link time), and this is not.\nAnd, of course, we won\u0027t want static initializers. \n\nWDYT about adding this function pointer method to descriptor (allowing to be nullptr by default)?",
+      "range": {
+        "startLine": 280,
+        "startChar": 40,
+        "endLine": 280,
+        "endChar": 58
+      },
+      "revId": "fc2a2c4a6a24172428e47eef120f2e0216a81887",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df6bd7d4_b43df709",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-22T12:32:10Z",
+      "side": 1,
+      "message": "in my mind this could be something like:\n\nif (ds.descriptor.fill_descriptor_func)\n  ds.descriptor.fill_descriptor_func(\u0026proto_desc)",
+      "range": {
+        "startLine": 312,
+        "startChar": 0,
+        "endLine": 312,
+        "endChar": 41
+      },
+      "revId": "fc2a2c4a6a24172428e47eef120f2e0216a81887",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2733bd89_bf39fd90",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-22T12:32:10Z",
+      "side": 1,
+      "message": "I might a little bit paranoid, but wdyt if at this point we split this into two loops:\n\n1. That creates a vector of DataSourceDescriptor\n2. That goes for (auto\u0026 dsd : descriptor) { edpoint_-\u003eRegister(dsd); }\n\nThis is to avoid that if something gets stuck, we have a 20s time window where only a random subset of the descriptors seem registered (which might cause some early tracing to start in some weird way)\n\nwdyt?",
+      "revId": "fc2a2c4a6a24172428e47eef120f2e0216a81887",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
