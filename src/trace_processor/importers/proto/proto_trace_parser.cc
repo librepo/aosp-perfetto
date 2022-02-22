@@ -56,6 +56,8 @@
 #include "protos/perfetto/trace/trace.pbzero.h"
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
 
+#include "/debug/scope.h"
+
 namespace perfetto {
 namespace trace_processor {
 
@@ -78,6 +80,7 @@ ProtoTraceParser::ProtoTraceParser(TraceProcessorContext* context)
 ProtoTraceParser::~ProtoTraceParser() = default;
 
 void ProtoTraceParser::ParseTracePacket(int64_t ts, TimestampedTracePiece ttp) {
+  DEBUG_SCOPE(__PRETTY_FUNCTION__);
   const TracePacketData* data = nullptr;
   if (ttp.type == TimestampedTracePiece::Type::kTracePacket) {
     data = &ttp.packet_data;
