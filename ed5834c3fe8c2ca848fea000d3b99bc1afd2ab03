@@ -22,6 +22,30 @@
       },
       "revId": "ed5834c3fe8c2ca848fea000d3b99bc1afd2ab03",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cddbead_57b0c353",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1116,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-02-22T11:20:34Z",
+      "side": 0,
+      "message": "This is fair, I think. We had some plans to rip out most of the track event unit tests and replace them with diff tests, but that never materialized...",
+      "parentUuid": "ae29d0b8_f3455e97",
+      "range": {
+        "startLine": 1116,
+        "startChar": 0,
+        "endLine": 1116,
+        "endChar": 35
+      },
+      "revId": "ed5834c3fe8c2ca848fea000d3b99bc1afd2ab03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
