@@ -223,6 +223,14 @@ class DataSource : public DataSourceBase {
           static_cast<DataSourceType*>(internal_state->data_source.get()));
     }
 
+    typename const DataSourceTraits::CustomTlsState& GetCustomTlsState() {
+      PERFETTO_DCHECK(tls_inst_->data_source_custom_tls);
+      return *(reinterpret_cast<typename DataSourceTraits::CustomTlsState*>(
+          tls_inst_->data_source_custom_tls.get()));
+    }
+
+    // TODO(mohitms): Return a ref instead of pointer, to indicate the
+    // post-condition that returned ptr cannot be null.
     typename DataSourceTraits::IncrementalStateType* GetIncrementalState() {
       // Recreate incremental state data if it has been reset by the service.
       if (tls_inst_->incremental_state_generation !=
@@ -398,6 +406,9 @@ class DataSource : public DataSourceBase {
             &static_state_, i, instance_state,
             DataSourceType::kBufferExhaustedPolicy);
         CreateIncrementalState(&tls_inst);
+        CreateDataSourceCustomTLS(
+            &tls_inst,
+            static_cast<DataSourceType*>(instance_state->data_source.get()));
 
         // Even in the case of out-of-IDs, SharedMemoryArbiterImpl returns a
         // NullTraceWriter. The returned pointer should never be null.
@@ -463,28 +474,31 @@ class DataSource : public DataSourceBase {
   };
 
   // Create the user provided incremental state in the given thread-local
-  // storage. Note: The second parameter here is used to specialize the case
-  // where there is no incremental state type.
-  template <typename T>
-  static void CreateIncrementalStateImpl(
-      internal::DataSourceInstanceThreadLocalState* tls_inst,
-      const T*) {
-    PERFETTO_DCHECK(!tls_inst->incremental_state);
-    tls_inst->incremental_state_generation =
-        static_state_.incremental_state_generation.load(
-            std::memory_order_relaxed);
-    tls_inst->incremental_state =
-        internal::DataSourceInstanceThreadLocalState::IncrementalStatePointer(
-            reinterpret_cast<void*>(new T()),
-            [](void* p) { delete reinterpret_cast<T*>(p); });
-  }
-
-  static void CreateIncrementalStateImpl(
-      internal::DataSourceInstanceThreadLocalState*,
-      const void*) {}
-
+  // storage.
   static void CreateIncrementalState(
       internal::DataSourceInstanceThreadLocalState* tls_inst) {
+    using IncrStateType = DataSourceTraits::IncrementalStateType
+        // TODO(mohitms): Use `if-constexpr` in C++17. Note that even now, this
+        // `if (false)` will be trimmed out at compile time.
+        if (!std::is_same<void, IncrStateType>::value) {
+      PERFETTO_DCHECK(!tls_inst->incremental_state);
+      tls_inst->incremental_state_generation =
+          static_state_.incremental_state_generation.load(
+              std::memory_order_relaxed);
+      tls_inst->incremental_state = internal::MakeObjectPtr<IncrStateType>();
+    }
+  }
+
+  static void CreateDataSourceCustomTLS(
+      internal::DataSourceInstanceThreadLocalState* tls_inst,
+      const DataSourceType& data_source) {
+    using CustomTlsState = DataSourceTraits::CustomTlsState;
+    if (!std::is_same<void, CustomTlsState>::value) {
+      PERFETTO_DCHECK(!tls_inst->data_source_custom_tls);
+      tls_inst->data_source_custom_tls =
+          internal::MakeObjectPtr<CustomTlsState>(data_source);
+    }
+
     CreateIncrementalStateImpl(
         tls_inst,
         static_cast<typename DataSourceTraits::IncrementalStateType*>(nullptr));
