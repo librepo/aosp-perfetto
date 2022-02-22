@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f1bd63f_e6af562f",
+        "filename": "src/traced/probes/ftrace/ftrace_data_source.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-22T16:16:38Z",
+      "side": 1,
+      "message": "maye add also the returncode()",
+      "range": {
+        "startLine": 65,
+        "startChar": 58,
+        "endLine": 65,
+        "endChar": 59
+      },
+      "revId": "cfa6a29bdf81a51a92cd3cd19b859c0f789c786a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be6f9c45_f5e15e88",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-22T16:16:38Z",
+      "side": 1,
+      "message": "minor thing but I think emplace_back(std::move(proto_desc)) might emit a bit less code. Either that or in the beginning:\n\nproto_descs.emplace_back({})\nDataSourceDescriptor\u0026 proto_desc \u003d proto_descs.back();",
+      "range": {
+        "startLine": 130,
+        "startChar": 16,
+        "endLine": 130,
+        "endChar": 38
+      },
+      "revId": "cfa6a29bdf81a51a92cd3cd19b859c0f789c786a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
