@@ -22,6 +22,30 @@
       },
       "revId": "141e8ae193994b085bde752caf8fb6b8ff1da7ae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "789434e2_8f51d3f3",
+        "filename": "src/traced/probes/probes_producer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-02-23T18:26:08Z",
+      "side": 1,
+      "message": "Thanks\n\nI need all the data sources from the same TracingSessionId to be grouped together. If I use an unordered_map with the pair as key, I cannot easily iterate all the data sources from the same tracing session.\n\nI\u0027ve tried something like you suggested in r.android.com/1996875, but I honestly prefer this approach.",
+      "parentUuid": "bb9a4f98_e022844a",
+      "range": {
+        "startLine": 150,
+        "startChar": 56,
+        "endLine": 153,
+        "endChar": 74
+      },
+      "revId": "141e8ae193994b085bde752caf8fb6b8ff1da7ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
