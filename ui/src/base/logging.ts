@@ -26,7 +26,7 @@ export function assertExists<A>(value: A | null | undefined): A {
 }
 
 export function assertTrue(value: boolean, optMsg?: string) {
-  if (value !== true) {
+  if (!value) {
     throw new Error(optMsg ? optMsg : 'Failed assertion');
   }
 }
