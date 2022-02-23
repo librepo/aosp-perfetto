@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "019b4a3a_05cf1bbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-02-23T10:57:17Z",
+      "side": 1,
+      "message": "Nice, thanks for the custom TLS abstraction, very handy (+1 to separating this out into a base patch though) :)\n\nWe could also move the dynamic category state caching into the TLS state (from the incremental state) in a separate follow-up patch.",
+      "parentUuid": "c0bbe08f_0515d1f8",
+      "revId": "a2e08cfbadf7d5b42dc7727365c4c463d395dc1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2af67639_9f994357",
         "filename": "include/perfetto/tracing/data_source.h",
         "patchSetId": 4
@@ -54,6 +72,30 @@
       "writtenOn": "2022-02-23T02:16:50Z",
       "side": 1,
       "message": "This isn\u0027t safe, because the data source might get destroyed at any point on another thread. Could we instead require the custom data source type to call GetDataSourceLocked() if it needs access to the data source?",
+      "range": {
+        "startLine": 410,
+        "startChar": 41,
+        "endLine": 410,
+        "endChar": 74
+      },
+      "revId": "a2e08cfbadf7d5b42dc7727365c4c463d395dc1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47bc65d4_a14bd9d8",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-02-23T10:57:17Z",
+      "side": 1,
+      "message": "Right, maybe we can pass down a TraceContext into the CustomTlsState construction, which would allow the TrackEventTlsState to call GetDataSourceLocked() to access the config?",
+      "parentUuid": "663f48c2_81c0d801",
       "range": {
         "startLine": 410,
         "startChar": 41,
