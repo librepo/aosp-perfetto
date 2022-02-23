@@ -18,8 +18,10 @@
 #define SRC_TRACED_PROBES_PROBES_PRODUCER_H_
 
 #include <functional>
+#include <map>
 #include <memory>
 #include <unordered_map>
+#include <tuple>
 #include <utility>
 
 #include "perfetto/base/task_runner.h"
@@ -137,12 +139,22 @@ class ProbesProducer : public Producer, public FtraceController::Observer {
   uint32_t connection_backoff_ms_ = 0;
   const char* socket_name_ = nullptr;
 
-  // Owning map for all active data sources.
+  // Owning map for all active data sources instances.
   std::unordered_map<DataSourceInstanceID, std::unique_ptr<ProbesDataSource>>
       data_sources_;
 
-  // Keeps (pointers to) data sources ordered by session id.
-  std::unordered_multimap<TracingSessionID, ProbesDataSource*>
+  struct SessionIdAndDsType {
+    TracingSessionID tsid;
+    const ProbesDataSource::Descriptor* ds_type;
+
+    bool operator<(const SessionIdAndDsType& other) const {
+      return std::tie(tsid, ds_type) < std::tie(other.tsid, other.ds_type);
+    }
+  };
+
+  // Keeps (pointers to) data sources instances ordered by session id (first) and data
+  // source type (second).
+  std::multimap<SessionIdAndDsType, ProbesDataSource*>
       session_data_sources_;
 
   std::unordered_multimap<FlushRequestID, DataSourceInstanceID>
