@@ -102,6 +102,8 @@ function clearTraceState(state: StateDraft) {
   const nextId = state.nextId;
   const recordConfig = state.recordConfig;
   const recordingTarget = state.recordingTarget;
+  const recordingTargetV2 = state.recordingTargetV2;
+  const tracingSession = state.tracingSession;
   const fetchChromeCategories = state.fetchChromeCategories;
   const extensionInstalled = state.extensionInstalled;
   const availableAdbDevices = state.availableAdbDevices;
@@ -112,6 +114,8 @@ function clearTraceState(state: StateDraft) {
   state.nextId = nextId;
   state.recordConfig = recordConfig;
   state.recordingTarget = recordingTarget;
+  state.recordingTargetV2 = recordingTargetV2;
+  state.tracingSession = tracingSession;
   state.fetchChromeCategories = fetchChromeCategories;
   state.extensionInstalled = extensionInstalled;
   state.availableAdbDevices = availableAdbDevices;
@@ -718,6 +722,11 @@ export const StateActions = {
 
   updateLogsPagination(state: StateDraft, args: LogsPagination): void {
     state.logsPagination = args;
+  },
+
+  startRecordingV2(state: StateDraft, _: {}): void {
+    state.lastRecordingError = undefined;
+    state.recordingCancelled = false;
   },
 
   startRecording(state: StateDraft, _: {}): void {
