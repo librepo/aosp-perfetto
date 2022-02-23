@@ -197,7 +197,8 @@ void ProbesProducer::SetupDataSource(DataSourceInstanceID instance_id,
     return;
   }
 
-  session_data_sources_.emplace(session_id, data_source.get());
+  session_data_sources_[session_id][data_source->descriptor].insert(
+      data_source.get());
   data_sources_[instance_id] = std::move(data_source);
 }
 
@@ -374,12 +375,19 @@ void ProbesProducer::StopDataSource(DataSourceInstanceID id) {
   endpoint_->NotifyDataSourceStopped(id);
 
   TracingSessionID session_id = data_source->tracing_session_id;
-  auto range = session_data_sources_.equal_range(session_id);
-  for (auto kv = range.first; kv != range.second; kv++) {
-    if (kv->second != data_source)
-      continue;
-    session_data_sources_.erase(kv);
-    break;
+
+  auto session_it = session_data_sources_.find(session_id);
+  if (session_it != session_data_sources_.end()) {
+    auto descriptor_it = session_it->second.find(data_source->descriptor);
+    if (descriptor_it != session_it->second.end()) {
+      descriptor_it->second.erase(data_source);
+      if (descriptor_it->second.empty()) {
+        session_it->second.erase(descriptor_it);
+        if (session_it->second.empty()) {
+          session_data_sources_.erase(session_it);
+        }
+      }
+    }
   }
   data_sources_.erase(it);
   watchdogs_.erase(id);
@@ -476,56 +484,48 @@ void ProbesProducer::ClearIncrementalState(
 // userspace tracing buffer. If more than one ftrace data sources are active,
 // this call typically happens after writing for all session has been handled.
 void ProbesProducer::OnFtraceDataWrittenIntoDataSourceBuffers() {
-  TracingSessionID last_session_id = 0;
-  FtraceMetadata* metadata = nullptr;
-  InodeFileDataSource* inode_data_source = nullptr;
-  ProcessStatsDataSource* ps_data_source = nullptr;
-
-  // unordered_multimap guarantees that entries with the same key are contiguous
-  // in the iteration.
-  for (auto it = session_data_sources_.begin(); /* check below*/; it++) {
-    // If this is the last iteration or the session id has changed,
-    // dispatch the metadata update to the linked data sources, if any.
-    if (it == session_data_sources_.end() || it->first != last_session_id) {
-      bool has_inodes = metadata && !metadata->inode_and_device.empty();
-      bool has_pids = metadata && !metadata->pids.empty();
-      bool has_rename_pids = metadata && !metadata->rename_pids.empty();
-      if (has_inodes && inode_data_source)
-        inode_data_source->OnInodes(metadata->inode_and_device);
-      // Ordering the rename pids before the seen pids is important so that any
-      // renamed processes get scraped in the OnPids call.
-      if (has_rename_pids && ps_data_source)
-        ps_data_source->OnRenamePids(metadata->rename_pids);
-      if (has_pids && ps_data_source)
-        ps_data_source->OnPids(metadata->pids);
-      if (metadata)
-        metadata->Clear();
-      metadata = nullptr;
-      inode_data_source = nullptr;
-      ps_data_source = nullptr;
-      if (it == session_data_sources_.end())
-        break;
-      last_session_id = it->first;
-    }
-    ProbesDataSource* ds = it->second;
-    if (!ds->started)
+  for (const auto& tracing_session : session_data_sources_) {
+    const std::unordered_map<const ProbesDataSource::Descriptor*,
+                             base::FlatSet<ProbesDataSource*>>& ds_by_type =
+        tracing_session.second;
+    auto ftrace_data_sources_it =
+        ds_by_type.find(&FtraceDataSource::descriptor);
+    if (ftrace_data_sources_it == ds_by_type.end())
       continue;
 
-    if (ds->descriptor == &FtraceDataSource::descriptor) {
-      metadata = static_cast<FtraceDataSource*>(ds)->mutable_metadata();
-    } else if (ds->descriptor == &InodeFileDataSource::descriptor) {
-      inode_data_source = static_cast<InodeFileDataSource*>(ds);
-    } else if (ds->descriptor == &ProcessStatsDataSource::descriptor) {
-      // A trace session might have declared more than one ps data source.
-      // In those cases we often use one for a full dump on startup (
-      // targeting a dedicated buffer) and another one for on-demand dumps
-      // targeting the main buffer.
-      // Only use the one that has on-demand dumps enabled, if any.
-      auto ps = static_cast<ProcessStatsDataSource*>(ds);
-      if (ps->on_demand_dumps_enabled())
-        ps_data_source = ps;
+    auto inode_file_data_sources_it =
+        ds_by_type.find(&InodeFileDataSource::descriptor);
+    auto ps_data_sources_it =
+        ds_by_type.find(&ProcessStatsDataSource::descriptor);
+    for (ProbesDataSource* ftrace_ds : ftrace_data_sources_it->second) {
+      if (!ftrace_ds->started)
+        continue;
+      FtraceMetadata* metadata =
+          static_cast<FtraceDataSource*>(ftrace_ds)->mutable_metadata();
+      if (inode_file_data_sources_it != ds_by_type.end()) {
+        for (ProbesDataSource* ds : inode_file_data_sources_it->second) {
+          if (!ds->started)
+            continue;
+          auto* inode_data_source = static_cast<InodeFileDataSource*>(ds);
+          inode_data_source->OnInodes(metadata->inode_and_device);
+        }
+      }
+      if (ps_data_sources_it != ds_by_type.end()) {
+        for (ProbesDataSource* ds : ps_data_sources_it->second) {
+          if (!ds->started)
+            continue;
+          auto* ps_data_source = static_cast<ProcessStatsDataSource*>(ds);
+          // Ordering the rename pids before the seen pids is important so that
+          // any renamed processes get scraped in the OnPids call.
+          if (!metadata->rename_pids.empty() && ps_data_source)
+            ps_data_source->OnRenamePids(metadata->rename_pids);
+          if (!metadata->pids.empty() && ps_data_source)
+            ps_data_source->OnPids(metadata->pids);
+        }
+      }
+      metadata->Clear();
     }
-  }  // for (session_data_sources_)
+  }
 }
 
 void ProbesProducer::ConnectWithRetries(const char* socket_name,
