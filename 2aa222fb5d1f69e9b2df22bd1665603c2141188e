@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fc25f81_e080a7a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-02-23T17:49:14Z",
+      "side": 1,
+      "message": "Presubmits were failing with the SELinux violation:\n\n```\nauditd  : type\u003d1400 audit(0.0:94): avc: denied { read } for comm\u003d\"atrace\" path\u003d\"pipe:[31921]\" dev\u003d\"pipefs\" ino\u003d31921\n```\n\ntraced_probes is executing atrace on boot with a pipe for stdin. atrace is not allowed to read from that pipe.\n\nThis didn\u0027t affect the feature, because atrace doesn\u0027t really need to read anything from stdin, but it added noise to the logs.\n\nI had to add to commits before this to support a mode where we don\u0027t use a pipe for stdin when executing subprocesses from perfetto.",
+      "revId": "2aa222fb5d1f69e9b2df22bd1665603c2141188e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
