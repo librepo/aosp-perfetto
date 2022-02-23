@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb9a4f98_e022844a",
+        "filename": "src/traced/probes/probes_producer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-23T18:09:57Z",
+      "side": 1,
+      "message": "Would it make more sense for the key to just be std::pair\u003cTracingSessionID, const ProbesDataSource::Descriptor*\u003e instead of nesting like this?",
+      "range": {
+        "startLine": 150,
+        "startChar": 56,
+        "endLine": 153,
+        "endChar": 74
+      },
+      "revId": "141e8ae193994b085bde752caf8fb6b8ff1da7ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
