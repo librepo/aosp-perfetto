@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "943c26c2_6562ff55",
+        "filename": "include/perfetto/tracing/traced_proto.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-02-23T17:20:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a1c7dd9_536956ff",
+      "range": {
+        "startLine": 40,
+        "startChar": 3,
+        "endLine": 40,
+        "endChar": 7
+      },
+      "revId": "e03cd3f9669cfb2cb6ee02876b79be84674d4cbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89242ada_bf273559",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-05-25T16:08:13Z",
       "side": 1,
       "message": "Maybe add a note saying why the static_cast here is always safe? (Maybe we should check MessageType is actually a Message subclass?)",
+      "range": {
+        "startLine": 192,
+        "startChar": 6,
+        "endLine": 192,
+        "endChar": 17
+      },
+      "revId": "e03cd3f9669cfb2cb6ee02876b79be84674d4cbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20ee6900_fabfaed7",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-02-23T17:20:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89242ada_bf273559",
       "range": {
         "startLine": 192,
         "startChar": 6,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4b7fce6_a4f41847",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-02-23T17:20:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6a406d4_a00d3e8b",
+      "range": {
+        "startLine": 193,
+        "startChar": 6,
+        "endLine": 193,
+        "endChar": 13
+      },
+      "revId": "e03cd3f9669cfb2cb6ee02876b79be84674d4cbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c2accf8_da5016fb",
@@ -110,6 +182,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cfee1c9_b4482773",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 6173,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-02-23T17:20:11Z",
+      "side": 1,
+      "message": "Yep, I don\u0027t expect many places to write \"proto_type_name\" explicitly, so we might as well reserve the short one for something more useful down the line.",
+      "parentUuid": "7c2accf8_da5016fb",
+      "range": {
+        "startLine": 6173,
+        "startChar": 16,
+        "endLine": 6173,
+        "endChar": 18
+      },
+      "revId": "e03cd3f9669cfb2cb6ee02876b79be84674d4cbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80bb85b1_075596d5",
@@ -123,6 +219,30 @@
       "writtenOn": "2021-05-25T16:08:13Z",
       "side": 1,
       "message": "We shouldn\u0027t reuse debug_annotation_names for this since it could easily end up in an accidental collision if the client library uses one set of ids and the embedder wants to emit their own typed protos inside TracedValue. Let\u0027s instead add a new dedicated interning dictionary for this.",
+      "range": {
+        "startLine": 139,
+        "startChar": 40,
+        "endLine": 139,
+        "endChar": 61
+      },
+      "revId": "e03cd3f9669cfb2cb6ee02876b79be84674d4cbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b8d306f_643b2c5f",
+        "filename": "src/trace_processor/util/debug_annotation_parser.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-02-23T17:20:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80bb85b1_075596d5",
       "range": {
         "startLine": 139,
         "startChar": 40,
