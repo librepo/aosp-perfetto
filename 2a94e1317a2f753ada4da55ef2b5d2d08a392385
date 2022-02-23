@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75a10f70_342f6be8",
+        "filename": "src/base/subprocess_posix.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-23T18:31:12Z",
+      "side": 1,
+      "message": "O_RDONLY. Won\u0027t be surprised if selinux or some mysterious thing is picky even about that stuff.",
+      "range": {
+        "startLine": 110,
+        "startChar": 33,
+        "endLine": 110,
+        "endChar": 39
+      },
+      "revId": "2a94e1317a2f753ada4da55ef2b5d2d08a392385",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
