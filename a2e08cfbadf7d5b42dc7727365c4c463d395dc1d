@@ -1,6 +1,92 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0bbe08f_0515d1f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-02-23T02:16:50Z",
+      "side": 1,
+      "message": "Thanks, seems like a good direction. Would you mind splitting the custom TLS state part into another patch? I think that would make this a lot simpler overall.",
+      "revId": "a2e08cfbadf7d5b42dc7727365c4c463d395dc1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2af67639_9f994357",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-02-23T02:16:50Z",
+      "side": 1,
+      "message": "bikeshed: I\u0027d call this `TlsStateType` to better match `IncrementalStateType`. Please also document it like above.",
+      "range": {
+        "startLine": 132,
+        "startChar": 8,
+        "endLine": 132,
+        "endChar": 22
+      },
+      "revId": "a2e08cfbadf7d5b42dc7727365c4c463d395dc1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "663f48c2_81c0d801",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-02-23T02:16:50Z",
+      "side": 1,
+      "message": "This isn\u0027t safe, because the data source might get destroyed at any point on another thread. Could we instead require the custom data source type to call GetDataSourceLocked() if it needs access to the data source?",
+      "range": {
+        "startLine": 410,
+        "startChar": 41,
+        "endLine": 410,
+        "endChar": 74
+      },
+      "revId": "a2e08cfbadf7d5b42dc7727365c4c463d395dc1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b518f934_1901ca22",
+        "filename": "include/perfetto/tracing/internal/data_source_internal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-02-23T02:16:50Z",
+      "side": 1,
+      "message": "Is this just needed to handle the void case? I feel like it would be cleaner with the original overload approach since this feels like an overly generic utility that isn\u0027t used for anything else. I\u0027d suggest us to keep using std::unique_ptr like before and just initializing it with the appropriate destructors when creating the objects.",
+      "range": {
+        "startLine": 173,
+        "startChar": 19,
+        "endLine": 173,
+        "endChar": 32
+      },
+      "revId": "a2e08cfbadf7d5b42dc7727365c4c463d395dc1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27336d10_04e5fdb1",
