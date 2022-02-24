@@ -121,6 +121,30 @@
       },
       "revId": "710677c3e9be2cc935920528169f59a4dddce73a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8141f416_9b2eebda",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-02-24T20:27:40Z",
+      "side": 1,
+      "message": "Ah, indeed! \n\n(I\u0027ve been looking at the mojo bindings recently, which do rely on the linker [1] and forgot what this patch was actually doing :)).",
+      "parentUuid": "f24db4ac_b8575f1d",
+      "range": {
+        "startLine": 783,
+        "startChar": 38,
+        "endLine": 783,
+        "endChar": 45
+      },
+      "revId": "710677c3e9be2cc935920528169f59a4dddce73a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
