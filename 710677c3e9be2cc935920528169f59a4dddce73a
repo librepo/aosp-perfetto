@@ -33,6 +33,29 @@
       "message": "Lalit, could you take a look at the protozero changes?",
       "revId": "710677c3e9be2cc935920528169f59a4dddce73a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a2336e3_8fb7ddd6",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-24T19:53:49Z",
+      "side": 1,
+      "message": "drive-by comment: who is going to call this and where from?\nI guess the only argument here is \"this might translate into binary size somehwere\" ?",
+      "range": {
+        "startLine": 783,
+        "startChar": 38,
+        "endLine": 783,
+        "endChar": 45
+      },
+      "revId": "710677c3e9be2cc935920528169f59a4dddce73a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
