@@ -16,6 +16,52 @@
       "message": "Hi Lalit and Gwendal,\nPlease help review if the ftrace parser makes sense. Currently it adds a counter track per sensor, and uses the \"end to end\" delay (i.e. AP delta) as the counter value.\nThanks!",
       "revId": "dad71f87fc194b5625f0b7d6295a5c6294bae8e0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05160cae_dd948ea1",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-24T15:17:49Z",
+      "side": 1,
+      "message": "Any reason for the difference in capitalization of ec between num and delta?",
+      "range": {
+        "startLine": 161,
+        "startChar": 67,
+        "endLine": 163,
+        "endChar": 69
+      },
+      "revId": "dad71f87fc194b5625f0b7d6295a5c6294bae8e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6e00dfc_90e47594",
+        "filename": "test/trace_processor/cros/cros_ec_sensorhub_data.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-24T15:17:49Z",
+      "side": 1,
+      "message": "You can simplify this by using the EXTRACT_ARG function (see https://perfetto.dev/docs/analysis/trace-processor#extract-args). i.e.\n```\nSELECT t.name, c.ts, c.value, EXTRACT_ARG(c.arg_set_id, \u0027ec_num\u0027) as ec_num,  EXTRACT_ARG(c.arg_set_id, \u0027EC_delta\u0027) as ec_num,  EXTRACT_ARG(c.arg_set_id, \u0027sample_ts\u0027) as sample_ts\nFROM ....\n```",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 52
+      },
+      "revId": "dad71f87fc194b5625f0b7d6295a5c6294bae8e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
