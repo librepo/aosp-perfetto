@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "505cc66d_57545c1d",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-02-24T12:53:56Z",
+      "side": 1,
+      "message": "Thanks",
+      "parentUuid": "c79d6b89_ffd77085",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 4
+      },
+      "revId": "9766b7c340a84ba02d55a8f3ce51c8ed065247fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2a98f90_7d28d5a2",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-02-21T11:44:12Z",
       "side": 1,
       "message": "not sure I follow this",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 5
+      },
+      "revId": "9766b7c340a84ba02d55a8f3ce51c8ed065247fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05ab82bc_ac787380",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-02-24T12:53:56Z",
+      "side": 1,
+      "message": "I removed this bit.",
+      "parentUuid": "d2a98f90_7d28d5a2",
       "range": {
         "startLine": 83,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d026c09_d9946385",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-02-24T12:53:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bed5da5_33ef67f6",
+      "range": {
+        "startLine": 262,
+        "startChar": 0,
+        "endLine": 262,
+        "endChar": 3
+      },
+      "revId": "9766b7c340a84ba02d55a8f3ce51c8ed065247fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61cc2b5d_97ca2fef",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-02-21T11:44:12Z",
       "side": 1,
       "message": "assertThat as in Primiano\u0027s doc",
+      "range": {
+        "startLine": 298,
+        "startChar": 0,
+        "endLine": 298,
+        "endChar": 18
+      },
+      "revId": "9766b7c340a84ba02d55a8f3ce51c8ed065247fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc084ee2_d24c001a",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-02-24T12:53:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61cc2b5d_97ca2fef",
       "range": {
         "startLine": 298,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4c77b21_5adea8a2",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-02-24T12:53:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e21c02dc_42f94ef8",
+      "range": {
+        "startLine": 308,
+        "startChar": 0,
+        "endLine": 308,
+        "endChar": 21
+      },
+      "revId": "9766b7c340a84ba02d55a8f3ce51c8ed065247fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cdd9880f_f555bd70",
@@ -129,6 +249,30 @@
       "writtenOn": "2022-02-21T11:44:12Z",
       "side": 1,
       "message": "This is duplicated between here and AdbConnectionOverWebUsb, could they be extracted to a common place? Also looks like there is some similar looking code for iterating through the interfaces that could be DRYed up.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 0
+      },
+      "revId": "9766b7c340a84ba02d55a8f3ce51c8ed065247fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87ab2e45_59596ba1",
+        "filename": "ui/src/common/recordingV2/android_webusb_target_factory.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-02-24T12:53:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdd9880f_f555bd70",
       "range": {
         "startLine": 22,
         "startChar": 0,

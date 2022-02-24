@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83979732_5b10b1f0",
+        "filename": "ui/src/common/recordingV2/android_over_webusb_trace_session.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-02-24T12:53:56Z",
+      "side": 1,
+      "message": "Oh yes, I can move this into the superclass. When I published, I wasn\u0027t sure if I should move it now or after adding adb-over-websocket as well.",
+      "parentUuid": "8de17f5b_c4525266",
+      "revId": "00df97ef70e0e0a0354d7e18be13f2e6349c6c62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36c755e3_c37abd6f",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-01-06T18:33:23Z",
       "side": 1,
       "message": "I\u0027m honestly struggling a lot to reason about all this code in handleCommand (not just these lines, this is where I stopped).\nThis code seems to be a mixture of:\n\n1. Issuing requests from other parts of the code\n2. Handling the state machine of the connection\n3. Dealing with some webusb state changes (the various deviceDisconnected()) checks\n\nIt\u0027s all extremely brittle, the state is distributed everywhere.\nThere must be a cleaner way to express all this which allows reasoning.",
+      "range": {
+        "startLine": 205,
+        "startChar": 0,
+        "endLine": 207,
+        "endChar": 45
+      },
+      "revId": "00df97ef70e0e0a0354d7e18be13f2e6349c6c62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5397332f_4d2be598",
+        "filename": "ui/src/common/recordingV2/android_over_webusb_trace_session.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-02-24T12:53:56Z",
+      "side": 1,
+      "message": "This has been separated according to the latest design doc.",
+      "parentUuid": "36c755e3_c37abd6f",
       "range": {
         "startLine": 205,
         "startChar": 0,
@@ -81,6 +123,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53825cb1_e2e36277",
+        "filename": "ui/src/common/recordingV2/android_target_factory.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-02-24T12:53:56Z",
+      "side": 1,
+      "message": "Modified this in the latest version.",
+      "parentUuid": "3ba64147_880a0944",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 29
+      },
+      "revId": "00df97ef70e0e0a0354d7e18be13f2e6349c6c62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14e34c41_1c7b0796",
@@ -94,6 +160,30 @@
       "writtenOn": "2022-01-06T18:33:23Z",
       "side": 1,
       "message": "this thing should not know about \"clicks\". but this is just a naming thing.\n\nOverall it\u0027s not clear to me what does RecordConsumer add as it\u0027s designed. Why the caller deosn\u0027t just call target.startTracing itself?",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 21
+      },
+      "revId": "00df97ef70e0e0a0354d7e18be13f2e6349c6c62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17e09113_804d0c0b",
+        "filename": "ui/src/common/recordingV2/record_consumer.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-02-24T12:53:56Z",
+      "side": 1,
+      "message": "This has been removed in the latest version.",
+      "parentUuid": "14e34c41_1c7b0796",
       "range": {
         "startLine": 26,
         "startChar": 2,
@@ -127,6 +217,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "371da0b1_5022b417",
+        "filename": "ui/src/common/recordingV2/target_factory_registry.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-02-24T12:53:56Z",
+      "side": 1,
+      "message": "Something like this was done in the latest version.",
+      "parentUuid": "d45c24a8_b6bfa7bb",
+      "range": {
+        "startLine": 28,
+        "startChar": 8,
+        "endLine": 28,
+        "endChar": 23
+      },
+      "revId": "00df97ef70e0e0a0354d7e18be13f2e6349c6c62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28974837_9a8fdc02",
@@ -140,6 +254,30 @@
       "writtenOn": "2022-01-06T18:33:23Z",
       "side": 1,
       "message": "why this is special? (i.e. why do we know about it here)",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 25
+      },
+      "revId": "00df97ef70e0e0a0354d7e18be13f2e6349c6c62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf80104d_c49fa0a8",
+        "filename": "ui/src/common/recordingV2/target_factory_registry.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-02-24T12:53:56Z",
+      "side": 1,
+      "message": "Will remove this.",
+      "parentUuid": "28974837_9a8fdc02",
       "range": {
         "startLine": 35,
         "startChar": 2,
@@ -173,6 +311,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eeab9ab3_ddcdf1cb",
+        "filename": "ui/src/common/recordingV2/trace_session.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-02-24T12:53:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd246e23_6eb6e31f",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 22
+      },
+      "revId": "00df97ef70e0e0a0354d7e18be13f2e6349c6c62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e6cb1dc_86777b32",
@@ -186,6 +348,30 @@
       "writtenOn": "2022-01-06T18:33:23Z",
       "side": 1,
       "message": "for my understanding what\u0027s the difference between these concepts?\n\n1. Adb (The interface in adb_interfaces.ts)\n2. AdbOverWebUsb (in adb.ts)\n3. This AdbDeviceWrapper\n\n?\n\nWho is responsible for what?",
+      "range": {
+        "startLine": 392,
+        "startChar": 13,
+        "endLine": 392,
+        "endChar": 29
+      },
+      "revId": "00df97ef70e0e0a0354d7e18be13f2e6349c6c62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cf78582_44c5ee7f",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-02-24T12:53:56Z",
+      "side": 1,
+      "message": "The structure changed in the latest version.",
+      "parentUuid": "6e6cb1dc_86777b32",
       "range": {
         "startLine": 392,
         "startChar": 13,
@@ -219,6 +405,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "acd4f7f9_06856d95",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-02-24T12:53:56Z",
+      "side": 1,
+      "message": "Factored this out.",
+      "parentUuid": "f085571d_a3c2f317",
+      "range": {
+        "startLine": 481,
+        "startChar": 2,
+        "endLine": 481,
+        "endChar": 30
+      },
+      "revId": "00df97ef70e0e0a0354d7e18be13f2e6349c6c62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2dcde843_7415b351",
@@ -232,6 +442,30 @@
       "writtenOn": "2022-01-06T18:33:23Z",
       "side": 1,
       "message": "FWIW I don\u0027t think this code ever worked, the ADB authentication needs to be done doing manual RSA signing (doing the bigint math ourselves), because the ADB protocol doesn\u0027t use a canonical scheme supported by the WebCrypto api.\n\n(but this is the very last issue in this CL)",
+      "range": {
+        "startLine": 645,
+        "startChar": 0,
+        "endLine": 677,
+        "endChar": 3
+      },
+      "revId": "00df97ef70e0e0a0354d7e18be13f2e6349c6c62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70decde0_a6f76617",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-02-24T12:53:56Z",
+      "side": 1,
+      "message": "Marked this is as not used.",
+      "parentUuid": "2dcde843_7415b351",
       "range": {
         "startLine": 645,
         "startChar": 0,
