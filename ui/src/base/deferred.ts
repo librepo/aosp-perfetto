@@ -18,8 +18,9 @@
  * Promise wrapper with exposed resolve and reject callbacks.
  */
 export interface Deferred<T> extends Promise<T> {
-  readonly resolve: (value?: T|PromiseLike<T>) => void;
-  readonly reject: (reason?: any) => void;
+  isResolved: boolean;
+  resolve: (value?: T|PromiseLike<T>) => void;
+  reject: (reason?: any) => void;
 }
 
 /**
@@ -29,5 +30,11 @@ export function defer<T>(): Deferred<T> {
   let resolve = null as any;
   let reject = null as any;
   const p = new Promise((res, rej) => [resolve, reject] = [res, rej]);
-  return Object.assign(p, {resolve, reject}) as any;
+
+  const deferred =
+      Object.assign(p, {resolve, reject, isResolved: false}) as Deferred<T>;
+  deferred.then(() => {
+    deferred.isResolved = true;
+  });
+  return deferred;
 }
