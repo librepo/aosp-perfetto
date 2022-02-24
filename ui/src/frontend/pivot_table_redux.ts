@@ -53,7 +53,7 @@ class ColumnSetCheckbox implements m.ClassComponent<ColumnSetCheckboxAttrs> {
 }
 
 interface PivotTableReduxAttrs {
-  selectionArea: Area;
+  selectionArea: string;
 }
 
 export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
@@ -61,6 +61,7 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
   selectedAggregations = new ColumnSet();
   constrainToArea = true;
   editMode = true;
+  lastArea: string|null = '';
 
   renderCanvas(): void {}
 
@@ -69,6 +70,7 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
         this.selectedPivotsMap,
         this.selectedAggregations,
         attrs.selectionArea,
+        globals.state.areas[attrs.selectionArea],
         this.constrainToArea);
   }
 
@@ -84,6 +86,7 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
           queryResult: null
         }
       }));
+      this.lastArea = query.metadata.areaId;
     } catch (e) {
       console.log(e);
     }
@@ -104,7 +107,7 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
                     col))));
   }
 
-  renderResultsView() {
+  renderResultsView(attrs: PivotTableReduxAttrs) {
     return m(
         '.pivot-table-redux',
         m('button.mode-button',
@@ -115,7 +118,7 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
             }
           },
           'Edit'),
-        this.renderResultsTable());
+        this.renderResultsTable(attrs));
   }
 
   renderSectionRow(
@@ -205,9 +208,14 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
     return m('tr', overallValuesRow);
   }
 
-  renderResultsTable() {
+  renderResultsTable(attrs: PivotTableReduxAttrs) {
     const state = globals.state.pivotTableRedux;
     if (state.query !== null || state.queryResult === null) {
+      return m('div', 'Loading...');
+    }
+    if (this.lastArea !== attrs.selectionArea) {
+      // Area changed, update the table
+      this.runQuery(attrs);
       return m('div', 'Loading...');
     }
 
@@ -274,7 +282,7 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
 
   view({attrs}: m.Vnode<PivotTableReduxAttrs>) {
     return this.editMode ? this.renderEditView(attrs) :
-                           this.renderResultsView();
+                           this.renderResultsView(attrs);
   }
 
   renderEditView(attrs: PivotTableReduxAttrs) {

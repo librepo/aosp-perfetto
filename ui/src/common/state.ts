@@ -335,6 +335,7 @@ export interface PivotTableState {
 // correctly. Generated together with the text of query and passed without the
 // change to the query response.
 export interface PivotTableReduxQueryMetadata {
+  areaId: string|null;
   pivotColumns: string[];
   aggregationColumns: string[];
 }
@@ -356,7 +357,7 @@ export interface PivotTableReduxResult {
 
 export interface PivotTableReduxState {
   // Currently selected area, if null, pivot table is not going to be visible.
-  selectionArea: Area|null;
+  selectionArea: string|null;
   // Increasing identifier of the query request, used to avoid performing the
   // same query more than once.
   queryId: number;

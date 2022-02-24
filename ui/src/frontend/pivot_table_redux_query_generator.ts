@@ -155,6 +155,7 @@ export function aggregationIndex(
 export function generateQuery(
     selectedPivots: ColumnSet,
     selectedAggregations: ColumnSet,
+    areaId: string,
     area: Area,
     constrainToArea: boolean): PivotTableReduxQuery {
   const sliceTableAggregations =
@@ -232,6 +233,7 @@ export function generateQuery(
   return {
     text,
     metadata: {
+      areaId,
       pivotColumns: nonSlicePivots.concat(slicePivots.map(
           column => `${sliceTableAggregations.tableName}.${column}`)),
       aggregationColumns: sliceTableAggregations.flatAggregations.map(
