@@ -787,10 +787,10 @@ perfetto_filegroup(
 perfetto_cc_proto_descriptor(
     name = "src_perfetto_cmd_gen_cc_config_descriptor",
     deps = [
-        ":protos_perfetto_config_merged_config_descriptor",
+        ":protos_perfetto_config_descriptor",
     ],
     outs = [
-        "src/perfetto_cmd/perfetto_config.descriptor.h",
+        "src/perfetto_cmd/config.descriptor.h",
     ],
 )
 
@@ -2249,26 +2249,6 @@ perfetto_cc_proto_library(
     ],
 )
 
-# GN target: //protos/perfetto/config:merged_config_descriptor
-perfetto_proto_descriptor(
-    name = "protos_perfetto_config_merged_config_descriptor",
-    deps = [
-        ":protos_perfetto_config_merged_config_protos",
-    ],
-    outs = [
-        "protos_perfetto_config_merged_config_descriptor.bin",
-    ],
-)
-
-# GN target: //protos/perfetto/config:merged_config_source_set
-perfetto_proto_library(
-    name = "protos_perfetto_config_merged_config_protos",
-    srcs = [
-        "protos/perfetto/config/perfetto_config.proto",
-    ],
-    visibility = PERFETTO_CONFIG.public_visibility,
-)
-
 # GN target: //protos/perfetto/config/power:cpp
 perfetto_cc_protocpp_library(
     name = "protos_perfetto_config_power_cpp",
@@ -2638,7 +2618,9 @@ perfetto_proto_library(
         "protos/perfetto/metrics/android/trace_quality.proto",
         "protos/perfetto/metrics/android/unsymbolized_frames.proto",
     ],
-    visibility = PERFETTO_CONFIG.public_visibility,
+    visibility = [
+        PERFETTO_CONFIG.proto_library_visibility,
+    ],
 )
 
 # GN target: //protos/perfetto/metrics/chrome:descriptor
@@ -2969,15 +2951,6 @@ perfetto_cc_protozero_library(
         ":protos_perfetto_trace_profiling_zero",
         ":protos_perfetto_trace_track_event_zero",
     ],
-)
-
-# GN target: //protos/perfetto/trace:merged_trace_source_set
-perfetto_proto_library(
-    name = "protos_perfetto_trace_merged_trace_protos",
-    srcs = [
-        "protos/perfetto/trace/perfetto_trace.proto",
-    ],
-    visibility = PERFETTO_CONFIG.public_visibility,
 )
 
 # GN target: //protos/perfetto/trace:minimal_lite
@@ -4076,23 +4049,23 @@ perfetto_java_proto_library(
 )
 
 perfetto_java_proto_library(
-    name = "protos_perfetto_trace_merged_trace_java",
+    name = "protos_perfetto_trace_java",
     deps = [
-        ":protos_perfetto_trace_merged_trace_protos",
+        ":protos_perfetto_trace_protos",
     ],
 )
 
 perfetto_java_proto_library(
-    name = "protos_perfetto_config_merged_config_java",
+    name = "protos_perfetto_config_java",
     deps = [
-        ":protos_perfetto_config_merged_config_protos",
+        ":protos_perfetto_config_protos",
     ],
 )
 
 perfetto_java_lite_proto_library(
-    name = "protos_perfetto_config_merged_config_java_lite",
+    name = "protos_perfetto_config_java_lite",
     deps = [
-        ":protos_perfetto_config_merged_config_protos",
+        ":protos_perfetto_config_protos",
     ],
 )
 
