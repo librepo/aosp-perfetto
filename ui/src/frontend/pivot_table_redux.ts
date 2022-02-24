@@ -55,7 +55,7 @@ class ColumnSetCheckbox implements m.ClassComponent<ColumnSetCheckboxAttrs> {
 }
 
 interface PivotTableReduxAttrs {
-  selectionArea: Area;
+  selectionArea: string;
 }
 
 interface DrillFilter {
@@ -73,11 +73,20 @@ function renderDrillFilter(filter: DrillFilter): string {
   return `${filter.column} = ${sqliteString(filter.value)}`;
 }
 
+// Bundles the information about what was the last area the pivot table is
+// rendered for. Both components need to be compared in order to figure out
+// whether the query should be rebuilt.
+interface AreaInfo {
+  areaId: string;
+  area: Area;
+}
+
 export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
   selectedPivotsMap = new ColumnSet();
   selectedAggregations = new ColumnSet();
   constrainToArea = true;
   editMode = true;
+  lastArea: AreaInfo|null = null;
 
   renderCanvas(): void {}
 
@@ -86,6 +95,7 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
         this.selectedPivotsMap,
         this.selectedAggregations,
         attrs.selectionArea,
+        globals.state.areas[attrs.selectionArea],
         this.constrainToArea);
   }
 
@@ -101,6 +111,10 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
           queryResult: null
         }
       }));
+      this.lastArea = {
+        areaId: attrs.selectionArea,
+        area: globals.state.areas[attrs.selectionArea]
+      };
     } catch (e) {
       console.log(e);
     }
@@ -269,6 +283,14 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
     if (state.query !== null || state.queryResult === null) {
       return m('div', 'Loading...');
     }
+    const tracks = globals.state.areas[attrs.selectionArea].tracks;
+    if (this.lastArea !== null &&
+        (this.lastArea.area.tracks !== tracks ||
+         this.lastArea.areaId !== attrs.selectionArea)) {
+      // Area changed, update the table
+      this.runQuery(attrs);
+      return m('div', 'Loading...');
+    }
 
     const renderedRows: m.Vnode[] = [];
     const tree = state.queryResult.tree;
@@ -279,7 +301,11 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
     }
 
     this.renderTree(
-        attrs.selectionArea, [], tree, state.queryResult, renderedRows);
+        globals.state.areas[attrs.selectionArea],
+        [],
+        tree,
+        state.queryResult,
+        renderedRows);
 
     const allColumns = state.queryResult.metadata.pivotColumns.concat(
         state.queryResult.metadata.aggregationColumns);

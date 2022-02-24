@@ -917,7 +917,7 @@ export const StateActions = {
     }
   },
 
-  togglePivotTableRedux(state: StateDraft, args: {selectionArea: Area|null}) {
+  togglePivotTableRedux(state: StateDraft, args: {selectionArea: string|null}) {
     state.pivotTableRedux.selectionArea = args.selectionArea;
   },
 
