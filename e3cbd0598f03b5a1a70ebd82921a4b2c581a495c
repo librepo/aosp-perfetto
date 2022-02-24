@@ -123,6 +123,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8b57e54_499fb823",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-02-24T22:35:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88ad1cc0_5fa4d053",
+      "range": {
+        "startLine": 122,
+        "startChar": 43,
+        "endLine": 122,
+        "endChar": 50
+      },
+      "revId": "e3cbd0598f03b5a1a70ebd82921a4b2c581a495c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "569262a4_3943f6fd",
@@ -207,6 +231,30 @@
       "writtenOn": "2021-05-17T14:48:55Z",
       "side": 1,
       "message": "nit: {}",
+      "range": {
+        "startLine": 2403,
+        "startChar": 60,
+        "endLine": 2404,
+        "endChar": 15
+      },
+      "revId": "e3cbd0598f03b5a1a70ebd82921a4b2c581a495c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2cdcbcb_9595c52d",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2404,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-02-24T22:35:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3dbb60a9_05ab3ae9",
       "range": {
         "startLine": 2403,
         "startChar": 60,
