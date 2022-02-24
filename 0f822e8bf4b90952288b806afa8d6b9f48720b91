@@ -16,6 +16,149 @@
       "message": "After offline discussion with Primiano, I removed the FlatSet and used an unordered_multimap instead.\n\nPTAL, thanks!",
       "revId": "0f822e8bf4b90952288b806afa8d6b9f48720b91",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4928dcec_c1033bd3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-24T12:10:09Z",
+      "side": 1,
+      "message": "Brilliant! Just minor comments, but would appreciate if either Lalit or Hector did a second pass. I got this code wrong so many times!",
+      "revId": "0f822e8bf4b90952288b806afa8d6b9f48720b91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "383c6254_ac737c8f",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-24T12:10:09Z",
+      "side": 1,
+      "message": "at this point we should start adding some comments here 😊\nSOmething like:\n\n- We want to take all the FtraceMatadata (that contain the discovered pids) from all the ftrace instances (there can be more than one, see b/xxxx) and pass the list of pids to all the PSDS instances so they can scrape /proc and provide process names and tgid\u003c\u003etid relationships.",
+      "range": {
+        "startLine": 491,
+        "startChar": 0,
+        "endLine": 491,
+        "endChar": 4
+      },
+      "revId": "0f822e8bf4b90952288b806afa8d6b9f48720b91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4112658_0536351d",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-24T12:10:09Z",
+      "side": 1,
+      "message": "Can you move this down? I know that you are respecting the existing order, but I just realized that this seems not the best (it was the case even before your cl). If the inode scraper* takes time (it does) increases the chance that some thread will die and be missed by PSDS.\n\n\n* In reality we ended up never ever using it.",
+      "range": {
+        "startLine": 500,
+        "startChar": 0,
+        "endLine": 505,
+        "endChar": 7
+      },
+      "revId": "0f822e8bf4b90952288b806afa8d6b9f48720b91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5be17dc_36f014dd",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-24T12:10:09Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be || !ps_ds-\u003eon_demand_dumps_enabled()\nIt avoids a trivial call/return  (+ the useless metatracing event)",
+      "range": {
+        "startLine": 508,
+        "startChar": 27,
+        "endLine": 508,
+        "endChar": 28
+      },
+      "revId": "0f822e8bf4b90952288b806afa8d6b9f48720b91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d519fc8_8d08ef67",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-24T12:10:09Z",
+      "side": 1,
+      "message": "nit:  // for (FtraceDataSource)\n\n(I find it easier to read for loops if the } has some comments, when there is lot of nesting)",
+      "revId": "0f822e8bf4b90952288b806afa8d6b9f48720b91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee77c100_d9b47ce7",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-24T12:10:09Z",
+      "side": 1,
+      "message": "nit  //  for (tracing_session)",
+      "revId": "0f822e8bf4b90952288b806afa8d6b9f48720b91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7febcb1_9ce02971",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-24T12:10:09Z",
+      "side": 1,
+      "message": "thanks, I feel I don\u0027t hate this code anymore as I used to (I wrote it).\nShould have written this way in the first place XD",
+      "range": {
+        "startLine": 520,
+        "startChar": 0,
+        "endLine": 520,
+        "endChar": 1
+      },
+      "revId": "0f822e8bf4b90952288b806afa8d6b9f48720b91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
