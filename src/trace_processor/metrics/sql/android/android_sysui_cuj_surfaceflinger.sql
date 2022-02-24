@@ -239,12 +239,14 @@ DROP TABLE IF EXISTS android_sysui_cuj_sf_missed_frames;
 CREATE TABLE android_sysui_cuj_sf_missed_frames AS
 SELECT
   CAST(frame.name AS integer) AS frame_number,
+  CAST(frame.name AS integer) AS vsync,
   max(mtf.ts_prev_frame_end, frame.ts) AS ts,
   min(mtf.ts_next_frame_start, frame.ts_end) AS ts_end,
   min(mtf.ts_next_frame_start, frame.ts_end) - max(mtf.ts_prev_frame_end, frame.ts) AS dur,
   gcs.gcs_ts,
   gcs.gcs_ts_end,
-  gcs.gcs_dur
+  gcs.gcs_dur,
+  1 AS app_missed
 FROM android_sysui_cuj_sf_actual_frame_timeline_slice frame
 JOIN android_sysui_cuj_surfaceflinger_main_thread_frames mtf ON frame.name = mtf.vsync
 JOIN android_sysui_cuj_gcs_to_mt_match gcs ON gcs.vsync = frame.name
