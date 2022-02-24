@@ -97,6 +97,30 @@
       },
       "revId": "710677c3e9be2cc935920528169f59a4dddce73a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f24db4ac_b8575f1d",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-24T20:25:46Z",
+      "side": 1,
+      "message": "AH Ack thanks!\n\nTBH it\u0027s not even the linker. Given this is an inline header, I bet this is not instantiated at all in the .o file unless called from somewhere.",
+      "parentUuid": "4bba7917_0a17c89a",
+      "range": {
+        "startLine": 783,
+        "startChar": 38,
+        "endLine": 783,
+        "endChar": 45
+      },
+      "revId": "710677c3e9be2cc935920528169f59a4dddce73a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
