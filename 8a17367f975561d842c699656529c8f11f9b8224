@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea0f75a3_66f8d65c",
+        "filename": "BUILD",
+        "patchSetId": 7
+      },
+      "lineNbr": 1985,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-02-24T20:19:44Z",
+      "side": 1,
+      "message": "I guess I\u0027d be nice to have the comments referencing the GN target here as well.\n\nCan we change the generator to do that?",
+      "range": {
+        "startLine": 1985,
+        "startChar": 0,
+        "endLine": 1985,
+        "endChar": 25
+      },
+      "revId": "8a17367f975561d842c699656529c8f11f9b8224",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
