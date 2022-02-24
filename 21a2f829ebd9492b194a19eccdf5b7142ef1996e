@@ -35,6 +35,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdf2f48e_eee68ddf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-24T17:42:08Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "21a2f829ebd9492b194a19eccdf5b7142ef1996e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f2ec47c_afe55052",
@@ -48,6 +65,30 @@
       "writtenOn": "2022-02-24T16:55:19Z",
       "side": 1,
       "message": "can you check (by comparing out/xxx before/after) that this doesn\u0027t have weird side effects on the descriptor?",
+      "range": {
+        "startLine": 84,
+        "startChar": 30,
+        "endLine": 84,
+        "endChar": 54
+      },
+      "revId": "21a2f829ebd9492b194a19eccdf5b7142ef1996e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f497d39_5763a21f",
+        "filename": "src/perfetto_cmd/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-24T17:42:08Z",
+      "side": 1,
+      "message": "I verified that the sizes look approximately similar (not identical because of filename differences).\n\nAlso I checked the AOT config parses successfully with this change.",
+      "parentUuid": "2f2ec47c_afe55052",
       "range": {
         "startLine": 84,
         "startChar": 30,
