@@ -16,6 +16,46 @@
       "message": "PTAL thanks!",
       "revId": "21a2f829ebd9492b194a19eccdf5b7142ef1996e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "def831ab_9a11ff38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-24T16:55:19Z",
+      "side": 1,
+      "message": "LG with some question.\nAlso can you wait that go/perfetto-autoroller goes green?\nI don\u0027t know how, I don\u0027t know why, but I feel this will break chrome :)",
+      "revId": "21a2f829ebd9492b194a19eccdf5b7142ef1996e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f2ec47c_afe55052",
+        "filename": "src/perfetto_cmd/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-24T16:55:19Z",
+      "side": 1,
+      "message": "can you check (by comparing out/xxx before/after) that this doesn\u0027t have weird side effects on the descriptor?",
+      "range": {
+        "startLine": 84,
+        "startChar": 30,
+        "endLine": 84,
+        "endChar": 54
+      },
+      "revId": "21a2f829ebd9492b194a19eccdf5b7142ef1996e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
