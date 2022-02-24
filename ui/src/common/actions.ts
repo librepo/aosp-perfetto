@@ -720,6 +720,11 @@ export const StateActions = {
     state.logsPagination = args;
   },
 
+  startRecordingV2(state: StateDraft, _: {}): void {
+    state.lastRecordingError = undefined;
+    state.recordingCancelled = false;
+  },
+
   startRecording(state: StateDraft, _: {}): void {
     state.recordingInProgress = true;
     state.lastRecordingError = undefined;
