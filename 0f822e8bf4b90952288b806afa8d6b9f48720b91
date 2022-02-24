@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72b411a9_5a2ad6a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-02-24T11:18:29Z",
+      "side": 1,
+      "message": "After offline discussion with Primiano, I removed the FlatSet and used an unordered_multimap instead.\n\nPTAL, thanks!",
+      "revId": "0f822e8bf4b90952288b806afa8d6b9f48720b91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
