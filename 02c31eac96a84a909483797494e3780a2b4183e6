@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43fc1591_74163861",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-24T11:45:24Z",
+      "side": 1,
+      "message": "Hmm LGTM to inblock but we seem to be putting ourselves in more and more subtle positions.\n\nTBH can\u0027t tell why this didn\u0027t happen before. Part of me feels this is not the first time that we depend both on full and lite? Or maybe it is?",
+      "revId": "02c31eac96a84a909483797494e3780a2b4183e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
