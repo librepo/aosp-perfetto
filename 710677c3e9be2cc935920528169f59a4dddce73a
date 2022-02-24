@@ -56,6 +56,30 @@
       },
       "revId": "710677c3e9be2cc935920528169f59a4dddce73a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bba7917_0a17c89a",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-02-24T20:02:00Z",
+      "side": 1,
+      "message": "Currently TracedValue::WriteProto calls this to capture the type of the message being written.\n\nThe good thing is that the linkers are really optimising this out for the messages which are not being used for writing typed-messages-into-untyped ones.",
+      "parentUuid": "8a2336e3_8fb7ddd6",
+      "range": {
+        "startLine": 783,
+        "startChar": 38,
+        "endLine": 783,
+        "endChar": 45
+      },
+      "revId": "710677c3e9be2cc935920528169f59a4dddce73a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
