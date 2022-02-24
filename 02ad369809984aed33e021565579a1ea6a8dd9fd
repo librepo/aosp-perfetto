@@ -1,6 +1,40 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b19742d1_64fc913f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 30
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-02-24T16:01:57Z",
+      "side": 1,
+      "message": "I don\u0027t follow this, isn\u0027t this what we need to do to show phones that have already been connected?",
+      "revId": "02ad369809984aed33e021565579a1ea6a8dd9fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3eaa5396_ad6647cf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 30
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-02-24T16:01:57Z",
+      "side": 1,
+      "message": "I can\u0027t see how serialising the recording target could ever work really. I wouldn\u0027t spend time on this and just make sure it does something graceful. (i.e. doesn\u0027t crash and saves the rest of the config)",
+      "revId": "02ad369809984aed33e021565579a1ea6a8dd9fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "2b14ca1f_18314dd7",
@@ -14,6 +48,442 @@
       "writtenOn": "2022-02-24T15:35:37Z",
       "side": 1,
       "message": "Please take a look.",
+      "revId": "02ad369809984aed33e021565579a1ea6a8dd9fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23d41469_4f029280",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 30
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-02-24T16:01:57Z",
+      "side": 1,
+      "message": "Great progress! I left some comments on the various interfaces and a few other bits. I didn\u0027t look through the new Adb socket implementation or the AdbWebusbTarget in detail yet though, will look soon.",
+      "revId": "02ad369809984aed33e021565579a1ea6a8dd9fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64cdbbae_b669c02d",
+        "filename": "ui/src/base/deferred.ts",
+        "patchSetId": 30
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-02-24T16:01:57Z",
+      "side": 1,
+      "message": "nit: could you add a unittest for this.",
+      "revId": "02ad369809984aed33e021565579a1ea6a8dd9fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd6ab781_3a11ceaf",
+        "filename": "ui/src/base/deferred.ts",
+        "patchSetId": 30
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-02-24T16:01:57Z",
+      "side": 1,
+      "message": "The standard terminology for this is either \u0027settled\u0027 or \u0027fulfilled\u0027 depending on what exactly you want to communicate:\n\n  A Promise is in one of these states\n    pending: initial state, neither fulfilled nor rejected.\n    fulfilled: meaning that the operation was completed successfully.\n    rejected: meaning that the operation failed.\n\n  We say that a promise is settled if it is not pending, i.e. if it is \n  either fulfilled or rejected. Being settled is not a state, just a \n  linguistic convenience.\n\nPeople do use the `resolved` terminology:\n\n  A promise is resolved if trying to resolve or reject it has no effect, i.e. the promise has been \"locked in\" to either follow another promise, or has been fulfilled or rejected.\n\nBut I find that causes a great deal of confusion (since \u0027rejected\u0027 promises are technically `resolved` even though no one called `resolve`) so I would avoid it where possible.\n\nSee also:\n- https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise\n- https://qntm.org/promise\n- https://github.com/domenic/promises-unwrapping/blob/master/docs/states-and-fates.md",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 5
+      },
+      "revId": "02ad369809984aed33e021565579a1ea6a8dd9fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc00529c_0644174a",
+        "filename": "ui/src/common/recordingV2/android_webusb_target_factory.ts",
+        "patchSetId": 30
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-02-24T16:01:57Z",
+      "side": 1,
+      "message": "nit: rather than Array it might be nice to store this as a Map from serial -\u003e AndroidWebusbTarget. This will make the filtering in \u0027disconnect\u0027 easier  and will also prevent ever ending up with the same device in the targets twice which seems like a bug we might end up having as the logic below grows.",
+      "range": {
+        "startLine": 21,
+        "startChar": 38,
+        "endLine": 21,
+        "endChar": 40
+      },
+      "revId": "02ad369809984aed33e021565579a1ea6a8dd9fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89c7b412_7d8e6062",
+        "filename": "ui/src/common/recordingV2/android_webusb_target_factory.ts",
+        "patchSetId": 30
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-02-24T16:01:57Z",
+      "side": 1,
+      "message": "See comment below about surfacing failure via rejection of the Promise",
+      "range": {
+        "startLine": 35,
+        "startChar": 53,
+        "endLine": 35,
+        "endChar": 63
+      },
+      "revId": "02ad369809984aed33e021565579a1ea6a8dd9fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79c7a69d_a7d3822d",
+        "filename": "ui/src/common/recordingV2/android_webusb_target_factory.ts",
+        "patchSetId": 30
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-02-24T16:01:57Z",
+      "side": 1,
+      "message": "It would be better to signal failure using the Promise that way the calling code can surface the errors in a consistent way.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 17
+      },
+      "revId": "02ad369809984aed33e021565579a1ea6a8dd9fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc2024b9_0348ee74",
+        "filename": "ui/src/common/recordingV2/android_webusb_target_factory.ts",
+        "patchSetId": 30
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-02-24T16:01:57Z",
+      "side": 1,
+      "message": "At this point should you tell the target it\u0027s being destroyed? I guess it might need to do something.",
+      "revId": "02ad369809984aed33e021565579a1ea6a8dd9fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef648592_a86d29d7",
+        "filename": "ui/src/common/recordingV2/android_webusb_target_factory.ts",
+        "patchSetId": 30
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-02-24T16:01:57Z",
+      "side": 1,
+      "message": "So I think we might want an API on TargetFactory for surfacing this kind of information. A classic example is the ChromeTargetFactory. The ChromeTargetFactory requires an extension be installed which no one will have the first time they try to trace Chrome so we need to show a message saying \"To trace Chrome go download the extension from example.com/foo\".\n\nThis could be as simple as a getErrorMessage(): string method potentially.",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 5
+      },
+      "revId": "02ad369809984aed33e021565579a1ea6a8dd9fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d6de03b_791c24a5",
+        "filename": "ui/src/common/recordingV2/recording_target_v2.ts",
+        "patchSetId": 30
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-02-24T16:01:57Z",
+      "side": 1,
+      "message": "nit: hopefully this can be an interface after the comments below are addressed.",
+      "range": {
+        "startLine": 19,
+        "startChar": 7,
+        "endLine": 19,
+        "endChar": 15
+      },
+      "revId": "02ad369809984aed33e021565579a1ea6a8dd9fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6dd5b20_c20feab7",
+        "filename": "ui/src/common/recordingV2/recording_target_v2.ts",
+        "patchSetId": 30
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-02-24T16:01:57Z",
+      "side": 1,
+      "message": "The getTargetType/getTargetOs was always a bit of a hack, ideally we should use the API for discovering what configs are available. Even if we need to keep this hack temporarily I would rather that we did something either super targeted, i.e.\n\n  // TODO(): Remove once reflection for data sources is implemented. \n  hackToGetAndroidCapabilities(): string;\n  \n  \nor something general:\n\n  // Allows targets to surface target specific information.\n  // Well known key/value pairs:\n  //  AndroidVersion: blah blah\n  getInfo(): Map\u003cstring, string\u003e;",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 0
+      },
+      "revId": "02ad369809984aed33e021565579a1ea6a8dd9fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbc645f0_12f788bf",
+        "filename": "ui/src/common/recordingV2/recording_target_v2.ts",
+        "patchSetId": 30
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-02-24T16:01:57Z",
+      "side": 1,
+      "message": "Given above hopefully these can go.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 3
+      },
+      "revId": "02ad369809984aed33e021565579a1ea6a8dd9fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d5d0117_654c0c9d",
+        "filename": "ui/src/common/recordingV2/recording_target_v2.ts",
+        "patchSetId": 30
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-02-24T16:01:57Z",
+      "side": 1,
+      "message": "I\u0027m confused, isn\u0027t the config passed in `createTracingSession`? I feel like this shouldn\u0027t be optional, either it should always be passed here or never be passed here.",
+      "range": {
+        "startLine": 43,
+        "startChar": 14,
+        "endLine": 43,
+        "endChar": 15
+      },
+      "revId": "02ad369809984aed33e021565579a1ea6a8dd9fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ad37a0e_d6802cd0",
+        "filename": "ui/src/common/recordingV2/recording_target_v2.ts",
+        "patchSetId": 30
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-02-24T16:01:57Z",
+      "side": 1,
+      "message": "What is the difference between `stop` and `cancel`? It would be good to have a comment for this.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 0
+      },
+      "revId": "02ad369809984aed33e021565579a1ea6a8dd9fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c343b9ed_74a0ead8",
+        "filename": "ui/src/common/recordingV2/recording_target_v2.ts",
+        "patchSetId": 30
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-02-24T16:01:57Z",
+      "side": 1,
+      "message": "What is this number? I assume this is related to https://source.corp.google.com/android/external/perfetto/protos/perfetto/trace/perfetto_trace.proto;l\u003d2113?q\u003dTraceStats\u0026sq\u003dpackage:android$%20f:external%2Fperfetto? Maybe we should return\n\n  Deferred\u003cITraceStats\u003e\n  \nhere.",
+      "range": {
+        "startLine": 49,
+        "startChar": 28,
+        "endLine": 49,
+        "endChar": 34
+      },
+      "revId": "02ad369809984aed33e021565579a1ea6a8dd9fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4e06a0d_7b3ec568",
+        "filename": "ui/src/common/recordingV2/recording_target_v2.ts",
+        "patchSetId": 30
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-02-24T16:01:57Z",
+      "side": 1,
+      "message": "I guess that buffer usage was currently returned by getTraceStats? Would be nice to have explicit convince methods for stuff like:\n\n  getTraceRuntime()\n  getTraceBufferUsage()\n  getTraceProgess()\n  \nor whatever is appropriate. I think that would be super useful to show in the UI.",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 1
+      },
+      "revId": "02ad369809984aed33e021565579a1ea6a8dd9fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f0a943c_b4c1784f",
+        "filename": "ui/src/common/recordingV2/recording_target_v2.ts",
+        "patchSetId": 30
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-02-24T16:01:57Z",
+      "side": 1,
+      "message": "These could do with some comments, (could be links to the proto ipc files if there are good comments there). For example what kind of messages does OnMessageCallback get?",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 1
+      },
+      "revId": "02ad369809984aed33e021565579a1ea6a8dd9fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc7e5234_f43cbd4f",
+        "filename": "ui/src/common/recordingV2/target_factory.ts",
+        "patchSetId": 30
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-02-24T16:01:57Z",
+      "side": 1,
+      "message": "nit: Small thing: there are several small files in this CL which makes for a lot of jumping around when reading the code. Particularly  `TargetFactory` and `RecordingTargetV2` I think really belong in the same file. Imagine someone new joins the team and wants to add Perfetto trace recording for tvs or teletubbies or something - ideally you want to be able to point them at one file and say \"Read that file and implement those interfaces that\u0027s all you have to do.\".\n\nYou could also make the argument that {chrome,android}_target_factory and {chrome,android}_recording_target should be merged so you have one file called android_webusb_target (with the Android impl) and chrome_target (with the chrome impl). \n\nI\u0027m NOT suggesting to merge everything (e.g. AdbConnectionOverWebUsb etc are good as separate files) but since the target_factories and the corresponding recording_targets are closely coupled in might be better if they were in the same file.",
+      "revId": "02ad369809984aed33e021565579a1ea6a8dd9fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "340ce25b_e4000808",
+        "filename": "ui/src/common/recordingV2/target_factory.ts",
+        "patchSetId": 30
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-02-24T16:01:57Z",
+      "side": 1,
+      "message": "Duped comment from AndroidWebUsbTarget:\n\nSo I think we might want an API on TargetFactory for surfacing this kind of information. A classic example is the ChromeTargetFactory. The ChromeTargetFactory requires an extension be installed which no one will have the first time they try to trace Chrome so we need to show a message saying \"To trace Chrome go download the extension from example.com/foo\".\n\nThis could be as simple as a getErrorMessage(): string method potentially.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 1
+      },
+      "revId": "02ad369809984aed33e021565579a1ea6a8dd9fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b74637ac_a12cbead",
+        "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
+        "patchSetId": 30
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-02-24T16:01:57Z",
+      "side": 1,
+      "message": "?",
+      "range": {
+        "startLine": 234,
+        "startChar": 0,
+        "endLine": 234,
+        "endChar": 36
+      },
+      "revId": "02ad369809984aed33e021565579a1ea6a8dd9fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46dec7fd_0f62b509",
+        "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
+        "patchSetId": 30
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-02-24T16:01:57Z",
+      "side": 1,
+      "message": "Since we here fixing the issues of the past it would be nice to at least have a plan for dealing with this issue (returning a trace bit by bit rather than as one monolithic blob in OnTraceFinishedCallback).",
+      "range": {
+        "startLine": 386,
+        "startChar": 0,
+        "endLine": 397,
+        "endChar": 29
+      },
       "revId": "02ad369809984aed33e021565579a1ea6a8dd9fd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
