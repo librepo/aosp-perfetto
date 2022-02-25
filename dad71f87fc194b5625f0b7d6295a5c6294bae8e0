@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6211700_479fd1eb",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1612058
+      },
+      "writtenOn": "2022-02-25T06:00:22Z",
+      "side": 1,
+      "message": "Right, updated.",
+      "parentUuid": "05160cae_dd948ea1",
+      "range": {
+        "startLine": 161,
+        "startChar": 67,
+        "endLine": 163,
+        "endChar": 69
+      },
+      "revId": "dad71f87fc194b5625f0b7d6295a5c6294bae8e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6e00dfc_90e47594",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-02-24T15:17:49Z",
       "side": 1,
       "message": "You can simplify this by using the EXTRACT_ARG function (see https://perfetto.dev/docs/analysis/trace-processor#extract-args). i.e.\n```\nSELECT t.name, c.ts, c.value, EXTRACT_ARG(c.arg_set_id, \u0027ec_num\u0027) as ec_num,  EXTRACT_ARG(c.arg_set_id, \u0027EC_delta\u0027) as ec_num,  EXTRACT_ARG(c.arg_set_id, \u0027sample_ts\u0027) as sample_ts\nFROM ....\n```",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 52
+      },
+      "revId": "dad71f87fc194b5625f0b7d6295a5c6294bae8e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3c7d829_1754343b",
+        "filename": "test/trace_processor/cros/cros_ec_sensorhub_data.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1612058
+      },
+      "writtenOn": "2022-02-25T06:00:22Z",
+      "side": 1,
+      "message": "Thanks! Done.",
+      "parentUuid": "a6e00dfc_90e47594",
       "range": {
         "startLine": 1,
         "startChar": 0,
