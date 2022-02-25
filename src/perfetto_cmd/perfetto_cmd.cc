@@ -1259,6 +1259,7 @@ ID      UID     STATE      BUF (#) KB   DUR (s)   #DS  STARTED  NAME
              sess.unique_session_name().c_str());
     }  // for tracing_sessions()
 
+#if !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
     int sessions_listed = static_cast<int>(svc_state.tracing_sessions().size());
     if (sessions_listed != svc_state.num_sessions() && geteuid() != 0) {
       printf(
@@ -1267,6 +1268,7 @@ ID      UID     STATE      BUF (#) KB   DUR (s)   #DS  STARTED  NAME
           "This is likely because they are owned by a different UID.\n"
           "If you want to list all session, run again this command as root.\n");
     }
+#endif
   }  // if (supports_tracing_sessions)
 }
 
