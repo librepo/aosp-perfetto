@@ -352,17 +352,28 @@ def gen_proto_label(target):
   return plugin_label
 
 
-def gen_proto_group_target(name, targets):
-  names = ', '.join((t.name for t in targets))
-  comment = f'[{names}]'
+def gen_proto_group_target(gn, name, target_names):
+  # Get a recursive list of the proto_library targets rooted here which
+  # have src.
+  deps_set = set()
+  def recursive_deps(name, deps_set):
+    target = gn.get_target(name)
+    deps_set.add(target.name)
+    for name in target.proto_deps:
+      recursive_deps(name, deps_set)
+
+  for n in target_names:
+    recursive_deps(n, deps_set)
+
+  deps_list = sorted(list(deps_set))
+  comment = f'''[{', '.join(target_names)}]'''
 
   # First, create a root source set target which references all the child
   # source set targets. We publish this as well as depending on this in all
   # subsequent targets.
   sources_label = BazelLabel(name + '_proto', 'perfetto_proto_library')
   sources_label.deps = [
-    ':' + get_bazel_proto_sources_label(target.name)
-    for target in targets
+    ':' + get_bazel_proto_sources_label(name) for name in deps_set
   ]
   sources_label.visibility = PUBLIC_VISIBILITY
   sources_label.comment = comment
@@ -558,9 +569,8 @@ exports_files(["NOTICE"])
 
 '''.lstrip()
   # Generate targets for proto groups.
-  for label_name, target_names in proto_groups.items():
-    targets = [gn.get_target(name) for name in target_names]
-    res += ''.join(str(x) for x in gen_proto_group_target(label_name, targets))
+  for l_name, t_names in proto_groups.items():
+    res += ''.join(str(x) for x in gen_proto_group_target(gn, l_name, t_names))
 
   # Force discovery of explicilty listed root proto targets.
   for target_name in sorted(proto_targets):
