@@ -179,6 +179,12 @@ class FtraceParser {
   void ParseTrustyStdCall32Done(uint32_t pid,
                                 int64_t ts,
                                 protozero::ConstBytes data);
+  void ParseTrustyIpcTx(uint32_t pid,
+                        int64_t ts,
+                        protozero::ConstBytes);
+  void ParseTrustyIpcRx(uint32_t pid,
+                        int64_t ts,
+                        protozero::ConstBytes);
 
   TraceProcessorContext* context_;
   RssStatTracker rss_stat_tracker_;

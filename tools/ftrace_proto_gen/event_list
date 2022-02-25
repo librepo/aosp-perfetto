@@ -366,3 +366,5 @@ trusty/trusty_smc
 trusty/trusty_smc_done
 trusty/trusty_std_call32
 trusty/trusty_std_call32_done
+trusty/trusty_ipc_tx
+trusty/trusty_ipc_rx

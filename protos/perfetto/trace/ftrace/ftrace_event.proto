@@ -467,5 +467,7 @@ message FtraceEvent {
     TrustySmcDoneFtraceEvent trusty_smc_done = 369;
     TrustyStdCall32FtraceEvent trusty_std_call32 = 370;
     TrustyStdCall32DoneFtraceEvent trusty_std_call32_done = 371;
+    TrustyIpcTxFtraceEvent trusty_ipc_tx = 372;
+    TrustyIpcRxFtraceEvent trusty_ipc_rx = 373;
   }
 }

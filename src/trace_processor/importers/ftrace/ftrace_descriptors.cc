@@ -25,7 +25,7 @@ namespace trace_processor {
 namespace {
 
 std::array<MessageDescriptor,
-  368> descriptors{{{nullptr, 0, {}},{nullptr, 0, {}},{nullptr, 0, {}},{"print", 2, {{},{"ip", ProtoSchemaType::kUint64},{"buf", ProtoSchemaType::kString},},
+  372> descriptors{{{nullptr, 0, {}},{nullptr, 0, {}},{nullptr, 0, {}},{"print", 2, {{},{"ip", ProtoSchemaType::kUint64},{"buf", ProtoSchemaType::kString},},
 },{"sched_switch", 7, {{},{"prev_comm", ProtoSchemaType::kString},{"prev_pid", ProtoSchemaType::kInt32},{"prev_prio", ProtoSchemaType::kInt32},{"prev_state", ProtoSchemaType::kInt64},{"next_comm", ProtoSchemaType::kString},{"next_pid", ProtoSchemaType::kInt32},{"next_prio", ProtoSchemaType::kInt32},},
 },{nullptr, 0, {}},{nullptr, 0, {}},{nullptr, 0, {}},{nullptr, 0, {}},{nullptr, 0, {}},{nullptr, 0, {}},{"cpu_frequency", 2, {{},{"state", ProtoSchemaType::kUint32},{"cpu_id", ProtoSchemaType::kUint32},},
 },{"cpu_frequency_limits", 3, {{},{"min_freq", ProtoSchemaType::kUint32},{"max_freq", ProtoSchemaType::kUint32},{"cpu_id", ProtoSchemaType::kUint32},},
@@ -373,6 +373,10 @@ std::array<MessageDescriptor,
 },{"napi_gro_receive_entry", 19, {{},{"data_len", ProtoSchemaType::kUint32},{"gso_size", ProtoSchemaType::kUint32},{"gso_type", ProtoSchemaType::kUint32},{"hash", ProtoSchemaType::kUint32},{"ip_summed", ProtoSchemaType::kUint32},{"l4_hash", ProtoSchemaType::kUint32},{"len", ProtoSchemaType::kUint32},{"mac_header", ProtoSchemaType::kInt32},{"mac_header_valid", ProtoSchemaType::kUint32},{"name", ProtoSchemaType::kString},{"napi_id", ProtoSchemaType::kUint32},{"nr_frags", ProtoSchemaType::kUint32},{"protocol", ProtoSchemaType::kUint32},{"queue_mapping", ProtoSchemaType::kUint32},{"skbaddr", ProtoSchemaType::kUint64},{"truesize", ProtoSchemaType::kUint32},{"vlan_proto", ProtoSchemaType::kUint32},{"vlan_tagged", ProtoSchemaType::kUint32},{"vlan_tci", ProtoSchemaType::kUint32},},
 },{"napi_gro_receive_exit", 1, {{},{"ret", ProtoSchemaType::kInt32},},
 },{"kfree_skb", 3, {{},{"location", ProtoSchemaType::kUint64},{"protocol", ProtoSchemaType::kUint32},{"skbaddr", ProtoSchemaType::kUint64},},
+},{"trusty_smc", 4, {{},{"r0", ProtoSchemaType::kUint64},{"r1", ProtoSchemaType::kUint64},{"r2", ProtoSchemaType::kUint64},{"r3", ProtoSchemaType::kUint64},},
+},{"trusty_smc_done", 1, {{},{"ret", ProtoSchemaType::kUint64},},
+},{"trusty_std_call32", 4, {{},{"r0", ProtoSchemaType::kUint64},{"r1", ProtoSchemaType::kUint64},{"r2", ProtoSchemaType::kUint64},{"r3", ProtoSchemaType::kUint64},},
+},{"trusty_std_call32_done", 1, {{},{"ret", ProtoSchemaType::kUint64},},
 },}};
 
 } // namespace
