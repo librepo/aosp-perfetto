@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7f55c14_22af1c6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-25T14:42:56Z",
+      "side": 1,
+      "message": "LG with a comment. But can we first wait that the autoroller is unblocked?",
+      "revId": "5e570c9b4a8a6946aac542eb3ab593a4a767ada6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c404627a_3cf7434c",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1264,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-25T14:42:56Z",
+      "side": 1,
+      "message": "ah my bad this should have been bae::GetCurrentUserId() (from base/utils) so we can avoid the ifdef.\nMind changing to that?",
+      "range": {
+        "startLine": 1264,
+        "startChar": 55,
+        "endLine": 1264,
+        "endChar": 62
+      },
+      "revId": "5e570c9b4a8a6946aac542eb3ab593a4a767ada6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
