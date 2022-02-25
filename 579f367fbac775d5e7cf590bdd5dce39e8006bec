@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe89e305_d3f95564",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1236,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-25T14:54:50Z",
+      "side": 1,
+      "message": "Oh totally. I just blindly copied the above, but that is also something I missed in my previous review :). Fixed.",
+      "parentUuid": "43c99914_211875e2",
+      "range": {
+        "startLine": 1236,
+        "startChar": 6,
+        "endLine": 1236,
+        "endChar": 10
+      },
+      "revId": "579f367fbac775d5e7cf590bdd5dce39e8006bec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1fa8ec56_5465318f",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-02-25T09:33:56Z",
       "side": 1,
       "message": "Nit: we\u0027re already in perfetto::",
+      "range": {
+        "startLine": 1237,
+        "startChar": 6,
+        "endLine": 1237,
+        "endChar": 16
+      },
+      "revId": "579f367fbac775d5e7cf590bdd5dce39e8006bec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11500a31_b15ba177",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1237,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-02-25T14:54:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fa8ec56_5465318f",
       "range": {
         "startLine": 1237,
         "startChar": 6,
