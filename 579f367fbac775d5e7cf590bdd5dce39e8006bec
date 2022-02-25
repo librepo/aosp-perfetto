@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d55b7c36_d286a32a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-02-25T09:33:56Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "579f367fbac775d5e7cf590bdd5dce39e8006bec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43c99914_211875e2",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1236,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-02-25T09:33:56Z",
+      "side": 1,
+      "message": "const std::string\u0026\n\nTo potentially save a copy (go/totw/44)\n\n(I guess this applies also above, sorry I haven\u0027t noticed on my earlier review)",
+      "range": {
+        "startLine": 1236,
+        "startChar": 6,
+        "endLine": 1236,
+        "endChar": 10
+      },
+      "revId": "579f367fbac775d5e7cf590bdd5dce39e8006bec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fa8ec56_5465318f",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1237,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-02-25T09:33:56Z",
+      "side": 1,
+      "message": "Nit: we\u0027re already in perfetto::",
+      "range": {
+        "startLine": 1237,
+        "startChar": 6,
+        "endLine": 1237,
+        "endChar": 16
+      },
+      "revId": "579f367fbac775d5e7cf590bdd5dce39e8006bec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
