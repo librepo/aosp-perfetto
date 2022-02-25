@@ -25,7 +25,7 @@ namespace trace_processor {
 namespace {
 
 std::array<MessageDescriptor,
-  371> descriptors{{{nullptr, 0, {}},{nullptr, 0, {}},{nullptr, 0, {}},{"print", 2, {{},{"ip", ProtoSchemaType::kUint64},{"buf", ProtoSchemaType::kString},},
+  373> descriptors{{{nullptr, 0, {}},{nullptr, 0, {}},{nullptr, 0, {}},{"print", 2, {{},{"ip", ProtoSchemaType::kUint64},{"buf", ProtoSchemaType::kString},},
 },{"sched_switch", 7, {{},{"prev_comm", ProtoSchemaType::kString},{"prev_pid", ProtoSchemaType::kInt32},{"prev_prio", ProtoSchemaType::kInt32},{"prev_state", ProtoSchemaType::kInt64},{"next_comm", ProtoSchemaType::kString},{"next_pid", ProtoSchemaType::kInt32},{"next_prio", ProtoSchemaType::kInt32},},
 },{nullptr, 0, {}},{nullptr, 0, {}},{nullptr, 0, {}},{nullptr, 0, {}},{nullptr, 0, {}},{nullptr, 0, {}},{"cpu_frequency", 2, {{},{"state", ProtoSchemaType::kUint32},{"cpu_id", ProtoSchemaType::kUint32},},
 },{"cpu_frequency_limits", 3, {{},{"min_freq", ProtoSchemaType::kUint32},{"max_freq", ProtoSchemaType::kUint32},{"cpu_id", ProtoSchemaType::kUint32},},
@@ -376,6 +376,8 @@ std::array<MessageDescriptor,
 },{"trusty_smc_done", 1, {{},{"ret", ProtoSchemaType::kUint64},},
 },{"trusty_std_call32", 4, {{},{"r0", ProtoSchemaType::kUint64},{"r1", ProtoSchemaType::kUint64},{"r2", ProtoSchemaType::kUint64},{"r3", ProtoSchemaType::kUint64},},
 },{"trusty_std_call32_done", 1, {{},{"ret", ProtoSchemaType::kUint64},},
+},{"trusty_ipc_tx", 4, {{},{"buf", ProtoSchemaType::kUint64},{"chan", ProtoSchemaType::kUint32},{"shm_cnt", ProtoSchemaType::kUint64},{"size", ProtoSchemaType::kUint64},},
+},{"trusty_ipc_rx", 4, {{},{"buf", ProtoSchemaType::kUint64},{"chan", ProtoSchemaType::kUint32},{"shm_cnt", ProtoSchemaType::kUint64},{"size", ProtoSchemaType::kUint64},},
 },}};
 
 } // namespace

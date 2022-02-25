@@ -693,6 +693,14 @@ util::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
         ParseTrustyStdCall32Done(pid, ts, data);
         break;
       }
+      case FtraceEvent::kTrustyIpcTxFieldNumber: {
+        ParseTrustyIpcTx(pid, ts, data);
+        break;
+      }
+      case FtraceEvent::kTrustyIpcRxFieldNumber: {
+        ParseTrustyIpcRx(pid, ts, data);
+        break;
+      }
       default:
         break;
     }
@@ -1922,6 +1930,40 @@ void FtraceParser::ParseTrustyStdCall32Done(uint32_t pid,
   StringId category = context_->storage->InternString("trusty");
 
   context_->slice_tracker->End(timestamp, track, category);
+}
+
+void FtraceParser::ParseTrustyIpcTx(uint32_t pid,
+                      int64_t ts,
+                      protozero::ConstBytes blob) {
+  protos::pbzero::TrustyIpcTxFtraceEvent::Decoder evt(blob.data, blob.size);
+
+  UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
+  TrackId track = context_->track_tracker->InternThreadTrack(utid);
+
+  StringId category = context_->storage->InternString("trusty");
+  StringId name = context_->storage->InternString("Trusty Send Message");
+
+  // Create an "instant event" by creating a slice with 0 duration.
+  context_->slice_tracker->Begin(ts, track, category, name);
+  context_->slice_tracker->End(ts, track, category);
+}
+
+void FtraceParser::ParseTrustyIpcRx(uint32_t pid,
+                      int64_t ts,
+                      protozero::ConstBytes blob) {
+  PERFETTO_DLOG("ParseTrustyIpcRx()");
+
+  protos::pbzero::TrustyIpcTxFtraceEvent::Decoder evt(blob.data, blob.size);
+
+  UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
+  TrackId track = context_->track_tracker->InternThreadTrack(utid);
+
+  StringId category = context_->storage->InternString("trusty");
+  StringId name = context_->storage->InternString("Trusty Receive Message");
+
+  // Create an "instant event" by creating a slice with 0 duration.
+  context_->slice_tracker->Begin(ts, track, category, name);
+  context_->slice_tracker->End(ts, track, category);
 }
 
 }  // namespace trace_processor
