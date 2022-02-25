@@ -40,9 +40,6 @@ TracedValue TracedValue::CreateFromProto(
   return TracedValue(annotation, event_context, nullptr);
 }
 
-TracedValue::TracedValue(TracedValue&&) = default;
-TracedValue::~TracedValue() = default;
-
 void TracedValue::WriteInt64(int64_t value) && {
   PERFETTO_DCHECK(checked_scope_.is_active());
   annotation_->set_int_value(value);
@@ -109,8 +106,7 @@ TracedArray TracedValue::WriteArray() && {
 protozero::Message* TracedValue::WriteProtoInternal(const char* name) {
   if (event_context_) {
     annotation_->set_proto_type_name_iid(
-        internal::InternedDebugAnnotationValueTypeName::Get(event_context_,
-                                                            name));
+        internal::InternedDebugAnnotationName::Get(event_context_, name));
   } else {
     annotation_->set_proto_type_name(name);
   }

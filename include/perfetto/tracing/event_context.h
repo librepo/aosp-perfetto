@@ -90,7 +90,7 @@ class PERFETTO_EXPORT EventContext {
   template <typename T>
   void AddDebugAnnotation(const char* name, T&& value) {
     auto annotation = AddDebugAnnotation(name);
-    WriteIntoTracedValue(internal::CreateTracedValueFromProto(annotation, this),
+    WriteIntoTracedValue(internal::CreateTracedValueFromProto(annotation),
                          std::forward<T>(value));
   }
 

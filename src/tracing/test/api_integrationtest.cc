@@ -2891,7 +2891,8 @@ TEST_P(PerfettoApiTest, ProtoInsideDebugAnnotation) {
     if (!packet.has_track_event())
       continue;
     const auto& track_event = packet.track_event();
-    if (track_event.type() != perfetto::protos::gen::TrackEvent::TYPE_INSTANT) {
+    if (track_event.type() !=
+        perfetto::protos::gen::TrackEvent::TYPE_SLICE_BEGIN) {
       continue;
     }
 
