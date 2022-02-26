@@ -67,7 +67,8 @@ FtraceDataSourceConfig EmptyConfig() {
                                 DisabledCompactSchedConfigForTesting(),
                                 {},
                                 {},
-                                false /*symbolize_ksyms*/};
+                                false /*symbolize_ksyms*/,
+                                false /*preserve_ftrace_buffer*/};
 }
 
 constexpr uint64_t kNanoInSecond = 1000 * 1000 * 1000;
@@ -641,7 +642,6 @@ TEST(CpuReaderTest, ParseSinglePrintZeroSize) {
   EXPECT_EQ(event.print().buf(), "");
 }
 
-
 TEST(CpuReaderTest, FilterByEvent) {
   const ExamplePage* test_case = &g_single_print;
 
@@ -871,7 +871,8 @@ TEST(CpuReaderTest, ParseSixSchedSwitchCompactFormat) {
                                    EnabledCompactSchedConfigForTesting(),
                                    {},
                                    {},
-                                   false /* symbolize_ksyms*/};
+                                   false /* symbolize_ksyms*/,
+                                   false /*preserve_ftrace_buffer*/};
   ds_config.event_filter.AddEnabledEvent(
       table->EventToFtraceId(GroupAndName("sched", "sched_switch")));
 

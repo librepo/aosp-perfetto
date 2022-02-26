@@ -355,12 +355,13 @@ PERFETTO_ALWAYS_INLINE
 util::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
                                             const TimestampedTracePiece& ttp) {
   int64_t ts = ttp.timestamp;
-
   // On the first ftrace packet, check the metadata table for the
   // ts of the event which is specified in the config. If it exists we can use
   // it to filter out ftrace packets which happen earlier than it.
   if (PERFETTO_UNLIKELY(!has_seen_first_ftrace_packet_)) {
-    DropFtraceDataBefore drop_before = context_->config.drop_ftrace_data_before;
+    DropFtraceDataBefore drop_before =
+        preserve_ftrace_buffer_ ? DropFtraceDataBefore::kNoDrop
+                                : context_->config.drop_ftrace_data_before;
     switch (drop_before) {
       case DropFtraceDataBefore::kNoDrop: {
         drop_ftrace_data_before_ts_ = 0;

@@ -77,10 +77,10 @@ enum class SortingMode {
 enum class DropFtraceDataBefore {
   // Drops ftrace data before timestmap specified by the
   // TracingServiceEvent::tracing_started packet. If this packet is not in the
-  // trace, no data is dropped.
+  // trace, no data is dropped. If preserve_trace (from the trace config) is set
+  // to true, does not drop any traces.
   // Note: this event was introduced in S+ so no data will be dropped on R-
   // traces.
-  // This is the default approach.
   kTracingStarted = 0,
 
   // Retains all ftrace data regardless of timestamp and other events.
