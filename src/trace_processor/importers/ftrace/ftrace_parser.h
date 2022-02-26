@@ -36,6 +36,10 @@ class FtraceParser {
 
   util::Status ParseFtraceEvent(uint32_t cpu, const TimestampedTracePiece& ttp);
 
+  void set_preserve_ftrace_buffer(bool preserve) {
+    preserve_ftrace_buffer_ = preserve;
+  }
+
  private:
   void ParseGenericFtrace(int64_t timestamp,
                           uint32_t cpu,
@@ -256,6 +260,9 @@ class FtraceParser {
   // Stores information about the timestamp from the metadata table which is
   // used to filter ftrace packets which happen before this point.
   int64_t drop_ftrace_data_before_ts_ = 0;
+
+  // Does not skip any ftrace events.
+  bool preserve_ftrace_buffer_ = false;
 };
 
 }  // namespace trace_processor
