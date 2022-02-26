@@ -64,10 +64,13 @@ class DbSqliteTable : public SqliteTable {
 
     // Dynamically computes the table given the constraints and order by
     // vectors.
-    virtual std::unique_ptr<Table> ComputeTable(
-        const std::vector<Constraint>& cs,
-        const std::vector<Order>& ob,
-        const BitVector& cols_used) = 0;
+    // The table is returned via |table_return|. There are no guarantees on
+    // whether it'll be set to null or unmodified if the method returns a non-ok
+    // status.
+    virtual util::Status ComputeTable(const std::vector<Constraint>& cs,
+                                      const std::vector<Order>& ob,
+                                      const BitVector& cols_used,
+                                      std::unique_ptr<Table>& table_return) = 0;
   };
 
   class Cursor : public SqliteTable::Cursor {

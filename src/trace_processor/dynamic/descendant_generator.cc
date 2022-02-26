@@ -40,40 +40,40 @@ Table ExtendTableWithStartId(const T& table, int64_t constraint_value) {
       TypedColumn<uint32_t>::default_flags() | TypedColumn<uint32_t>::kHidden);
 }
 
-base::Optional<RowMap> BuildDescendantsRowMap(const tables::SliceTable& slices,
-                                              SliceId starting_id) {
+util::Status BuildDescendantsRowMap(const tables::SliceTable& slices,
+                                    SliceId starting_id,
+                                    RowMap& rowmap_return) {
   auto start_row = slices.id().IndexOf(starting_id);
   // The query gave an invalid ID that doesn't exist in the slice table.
   if (!start_row) {
-    // TODO(lalitm): Ideally this should result in an error, or be filtered out
-    // during ValidateConstraints so we can just dereference |start_row|
-    // directly. However ValidateConstraints doesn't know the value we're
-    // filtering for so can't ensure it exists. For now we return a nullptr
-    // which will cause the query to surface an error with the message "SQL
-    // error: constraint failed".
-    return base::nullopt;
+    return util::ErrStatus("no row with id %" PRIu32 "",
+                           static_cast<uint32_t>(starting_id.value));
   }
 
   // All nested descendents must be on the same track, with a ts between
   // |start_id.ts| and |start_id.ts| + |start_id.dur|, and who's depth is larger
   // then |start_row|'s. So we just use Filter to select all relevant slices.
-  return slices.FilterToRowMap(
+  rowmap_return = slices.FilterToRowMap(
       {slices.ts().ge(slices.ts()[*start_row]),
        slices.ts().le(slices.ts()[*start_row] + slices.dur()[*start_row]),
        slices.track_id().eq(slices.track_id()[*start_row].value),
        slices.depth().gt(slices.depth()[*start_row])});
+  return util::OkStatus();
 }
 
-std::unique_ptr<Table> BuildDescendantsTable(int64_t constraint_value,
-                                             const tables::SliceTable& slices,
-                                             SliceId starting_id) {
+util::Status BuildDescendantsTable(int64_t constraint_value,
+                                   const tables::SliceTable& slices,
+                                   SliceId starting_id,
+                                   std::unique_ptr<Table>& table_return) {
   // Build up all the children row ids.
-  auto descendants = BuildDescendantsRowMap(slices, starting_id);
-  if (!descendants) {
-    return nullptr;
+  RowMap descendants;
+  auto status = BuildDescendantsRowMap(slices, starting_id, descendants);
+  if (!status.ok()) {
+    return status;
   }
-  return std::unique_ptr<Table>(new Table(ExtendTableWithStartId(
-      slices.Apply(std::move(*descendants)), constraint_value)));
+  table_return = std::unique_ptr<Table>(new Table(ExtendTableWithStartId(
+      slices.Apply(std::move(descendants)), constraint_value)));
+  return util::OkStatus();
 }
 }  // namespace
 
@@ -94,24 +94,38 @@ util::Status DescendantGenerator::ValidateConstraints(
                    : util::ErrStatus("Failed to find required constraints");
 }
 
-std::unique_ptr<Table> DescendantGenerator::ComputeTable(
+util::Status DescendantGenerator::ComputeTable(
     const std::vector<Constraint>& cs,
     const std::vector<Order>&,
-    const BitVector&) {
+    const BitVector&,
+    std::unique_ptr<Table>& table_return) {
   const auto& slices = context_->storage->slice_table();
 
   uint32_t column = GetConstraintColumnIndex(context_);
-  auto it = std::find_if(cs.begin(), cs.end(), [column](const Constraint& c) {
-    return c.col_idx == column && c.op == FilterOp::kEq;
-  });
-  PERFETTO_DCHECK(it != cs.end());
-  auto start_id = it->value.AsLong();
+  auto constraint_it =
+      std::find_if(cs.begin(), cs.end(), [column](const Constraint& c) {
+        return c.col_idx == column && c.op == FilterOp::kEq;
+      });
+  PERFETTO_DCHECK(constraint_it != cs.end());
+  if (constraint_it == cs.end() ||
+      constraint_it->value.type != SqlValue::Type::kLong) {
+    return util::ErrStatus("invalid start_id");
+  }
+  auto start_id = constraint_it->value.AsLong();
 
   switch (type_) {
-    case Descendant::kSlice:
-      return BuildDescendantsTable(start_id, slices,
-                                   SliceId(static_cast<uint32_t>(start_id)));
-    case Descendant::kSliceByStack:
+    case Descendant::kSlice: {
+      std::unique_ptr<Table> descendants_table;
+      auto status = BuildDescendantsTable(
+          start_id, slices, SliceId(static_cast<uint32_t>(start_id)),
+          descendants_table);
+      if (!status.ok())
+        return status;
+      table_return = std::move(descendants_table);
+      return util::OkStatus();
+    }
+
+    case Descendant::kSliceByStack: {
       auto result = RowMap();
       auto slice_ids = slices.FilterToRowMap({slices.stack_id().eq(start_id)});
 
@@ -124,10 +138,12 @@ std::unique_ptr<Table> DescendantGenerator::ComputeTable(
         }
       }
 
-      return std::unique_ptr<Table>(new Table(
+      table_return = std::unique_ptr<Table>(new Table(
           ExtendTableWithStartId(slices.Apply(std::move(result)), start_id)));
+      return util::OkStatus();
+    }
   }
-  return nullptr;
+  return util::ErrStatus("unknown DescendantGenerator type");
 }
 
 Table::Schema DescendantGenerator::CreateSchema() {
@@ -156,7 +172,11 @@ uint32_t DescendantGenerator::EstimateRowCount() {
 base::Optional<RowMap> DescendantGenerator::GetDescendantSlices(
     const tables::SliceTable& slices,
     SliceId slice_id) {
-  return BuildDescendantsRowMap(slices, slice_id);
+  RowMap ret;
+  auto status = BuildDescendantsRowMap(slices, slice_id, ret);
+  if (!status.ok())
+    return base::nullopt;
+  return ret;
 }
 
 }  // namespace trace_processor
