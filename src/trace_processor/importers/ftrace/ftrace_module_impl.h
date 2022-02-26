@@ -24,6 +24,7 @@
 #include "src/trace_processor/importers/proto/proto_importer_module.h"
 #include "src/trace_processor/timestamped_trace_piece.h"
 
+#include "protos/perfetto/config/trace_config.pbzero.h"
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
 
 namespace perfetto {
@@ -48,6 +49,8 @@ class FtraceModuleImpl : public FtraceModule {
 
   void ParseFtracePacket(uint32_t cpu,
                          const TimestampedTracePiece& ttp) override;
+
+  void ParseTraceConfig(const protos::pbzero::TraceConfig::Decoder&) override;
 
  private:
   FtraceTokenizer tokenizer_;
