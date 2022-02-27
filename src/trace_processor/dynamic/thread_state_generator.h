@@ -39,9 +39,10 @@ class ThreadStateGenerator : public DbSqliteTable::DynamicTableGenerator {
   std::string TableName() override;
   uint32_t EstimateRowCount() override;
   util::Status ValidateConstraints(const QueryConstraints&) override;
-  std::unique_ptr<Table> ComputeTable(const std::vector<Constraint>& cs,
-                                      const std::vector<Order>& ob,
-                                      const BitVector& cols_used) override;
+  util::Status ComputeTable(const std::vector<Constraint>& cs,
+                            const std::vector<Order>& ob,
+                            const BitVector& cols_used,
+                            std::unique_ptr<Table>& table_return) override;
 
   // Visible for testing.
   std::unique_ptr<tables::ThreadStateTable> ComputeThreadStateTable(
