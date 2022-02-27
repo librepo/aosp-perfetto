@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "650591cd_5a5f2f05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-02-27T16:45:25Z",
+      "side": 1,
+      "message": "Lalit, PTAL. Note that I\u0027ve chosen to use mutable references for output parameters here, as that\u0027s the newer advice in goog cpp. Not sure which pattern we prefer (chromium convention?) as I haven\u0027t had to use such parameters in while.",
+      "revId": "2f37635619db337f275b5c714d653bbc90ec45ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
