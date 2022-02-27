@@ -50,18 +50,13 @@ Table ExtendTableWithStartId(const T& table, int64_t constraint_value) {
 }
 
 template <typename T>
-base::Optional<RowMap> BuildAncestorsRowMap(const T& table,
-                                            typename T::Id starting_id) {
+util::Status BuildAncestorsRowMap(const T& table,
+                                  typename T::Id starting_id,
+                                  RowMap& rowmap_return) {
   auto start_row = table.id().IndexOf(starting_id);
-
   if (!start_row) {
-    // TODO(lalitm): Ideally this should result in an error, or be filtered out
-    // during ValidateConstraints so we can just dereference |start_row|
-    // directly. However ValidateConstraints doesn't know the value we're
-    // filtering for so can't ensure it exists. For now we return a nullptr
-    // which will cause the query to surface an error with the message "SQL
-    // error: constraint failed".
-    return base::nullopt;
+    return util::ErrStatus("no row with id %" PRIu32 "",
+                           static_cast<uint32_t>(starting_id.value));
   }
 
   std::vector<uint32_t> parent_rows;
@@ -72,23 +67,27 @@ base::Optional<RowMap> BuildAncestorsRowMap(const T& table,
     // Update the loop variable by looking up the next parent_id.
     maybe_parent_id = table.parent_id()[parent_row];
   }
-  return RowMap(std::move(parent_rows));
+  rowmap_return = RowMap{parent_rows};
+  return util::OkStatus();
 }
 
 // Constraint_value is used to construct the hidden column "start_id"
 // needed by SQL.
 // Starting_id refers to the id that is used to generate the ancestors.
 template <typename T>
-std::unique_ptr<Table> BuildAncestorsTable(int64_t constraint_value,
-                                           const T& table,
-                                           typename T::Id starting_id) {
+util::Status BuildAncestorsTable(int64_t constraint_value,
+                                 const T& table,
+                                 typename T::Id starting_id,
+                                 std::unique_ptr<Table>& table_return) {
   // Build up all the parents row ids.
-  auto ancestors = BuildAncestorsRowMap(table, starting_id);
-  if (!ancestors) {
-    return nullptr;
+  RowMap ancestors;
+  auto status = BuildAncestorsRowMap(table, starting_id, ancestors);
+  if (!status.ok()) {
+    return status;
   }
-  return std::unique_ptr<Table>(new Table(ExtendTableWithStartId(
-      table.Apply(std::move(*ancestors)), constraint_value)));
+  table_return = std::unique_ptr<Table>(new Table(ExtendTableWithStartId(
+      table.Apply(std::move(ancestors)), constraint_value)));
+  return util::OkStatus();
 }
 }  // namespace
 
@@ -109,28 +108,50 @@ util::Status AncestorGenerator::ValidateConstraints(
                    : util::ErrStatus("Failed to find required constraints");
 }
 
-std::unique_ptr<Table> AncestorGenerator::ComputeTable(
+util::Status AncestorGenerator::ComputeTable(
     const std::vector<Constraint>& cs,
     const std::vector<Order>&,
-    const BitVector&) {
+    const BitVector&,
+    std::unique_ptr<Table>& table_return) {
   uint32_t column = GetConstraintColumnIndex(type_, context_);
-  auto it = std::find_if(cs.begin(), cs.end(), [column](const Constraint& c) {
-    return c.col_idx == column && c.op == FilterOp::kEq;
-  });
-  PERFETTO_DCHECK(it != cs.end());
-  auto start_id = it->value.AsLong();
+  auto constraint_it =
+      std::find_if(cs.begin(), cs.end(), [column](const Constraint& c) {
+        return c.col_idx == column && c.op == FilterOp::kEq;
+      });
+  PERFETTO_DCHECK(constraint_it != cs.end());
+  if (constraint_it == cs.end() ||
+      constraint_it->value.type != SqlValue::Type::kLong) {
+    return util::ErrStatus("invalid start_id");
+  }
+  auto start_id = constraint_it->value.AsLong();
 
   switch (type_) {
-    case Ancestor::kSlice:
-      return BuildAncestorsTable(
+    case Ancestor::kSlice: {
+      std::unique_ptr<Table> ancestors_table;
+      auto status = BuildAncestorsTable(
           /* constraint_id = */ start_id, context_->storage->slice_table(),
-          /* starting_id = */ SliceId(static_cast<uint32_t>(start_id)));
-    case Ancestor::kStackProfileCallsite:
-      return BuildAncestorsTable(
+          /* starting_id = */ SliceId(static_cast<uint32_t>(start_id)),
+          ancestors_table);
+      if (!status.ok())
+        return status;
+      table_return = std::move(ancestors_table);
+      return util::OkStatus();
+    }
+
+    case Ancestor::kStackProfileCallsite: {
+      std::unique_ptr<Table> ancestors_table;
+      auto status = BuildAncestorsTable(
           /* constraint_id = */ start_id,
           context_->storage->stack_profile_callsite_table(),
-          /* starting_id = */ CallsiteId(static_cast<uint32_t>(start_id)));
-    case Ancestor::kSliceByStack:
+          /* starting_id = */ CallsiteId(static_cast<uint32_t>(start_id)),
+          ancestors_table);
+      if (!status.ok())
+        return status;
+      table_return = std::move(ancestors_table);
+      return util::OkStatus();
+    }
+
+    case Ancestor::kSliceByStack: {
       // Find the all slice ids that have the stack id and find all the
       // ancestors of the slice ids.
       const auto& slice_table = context_->storage->slice_table();
@@ -148,10 +169,12 @@ std::unique_ptr<Table> AncestorGenerator::ComputeTable(
         }
       }
 
-      return std::unique_ptr<Table>(new Table(ExtendTableWithStartId(
+      table_return = std::unique_ptr<Table>(new Table(ExtendTableWithStartId(
           slice_table.Apply(std::move(result)), start_id)));
+      return util::OkStatus();
+    }
   }
-  return nullptr;
+  return util::ErrStatus("unknown AncestorGenerator type");
 }
 
 Table::Schema AncestorGenerator::CreateSchema() {
@@ -193,7 +216,11 @@ uint32_t AncestorGenerator::EstimateRowCount() {
 base::Optional<RowMap> AncestorGenerator::GetAncestorSlices(
     const tables::SliceTable& slices,
     SliceId slice_id) {
-  return BuildAncestorsRowMap(slices, slice_id);
+  RowMap ret;
+  auto status = BuildAncestorsRowMap(slices, slice_id, ret);
+  if (!status.ok())
+    return base::nullopt;
+  return std::move(ret);  // -Wreturn-std-move-in-c++11
 }
 
 }  // namespace trace_processor

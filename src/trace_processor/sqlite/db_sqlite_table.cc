@@ -451,13 +451,23 @@ int DbSqliteTable::Cursor::Filter(const QueryConstraints& qc,
       });
       // If we have a dynamically created table, regenerate the table based on
       // the new constraints.
+      std::unique_ptr<Table> computed_table;
       BitVector cols_used_bv = ColsUsedBitVector(
           qc.cols_used(), db_sqlite_table_->schema_.columns.size());
-      dynamic_table_ = db_sqlite_table_->generator_->ComputeTable(
-          constraints_, orders_, cols_used_bv);
-      upstream_table_ = dynamic_table_.get();
-      if (!upstream_table_)
+      auto status = db_sqlite_table_->generator_->ComputeTable(
+          constraints_, orders_, cols_used_bv, computed_table);
+
+      if (!status.ok()) {
+        auto* sqlite_err = sqlite3_mprintf(
+            "%s: %s", db_sqlite_table_->name().c_str(), status.c_message());
+        db_sqlite_table_->SetErrorMessage(sqlite_err);
         return SQLITE_CONSTRAINT;
+      }
+      if (!computed_table) {
+        return SQLITE_CONSTRAINT;
+      }
+      dynamic_table_ = std::move(computed_table);
+      upstream_table_ = dynamic_table_.get();
       break;
     }
   }
