@@ -33,6 +33,184 @@
       "message": "Lalit, PTAL. Note that I\u0027ve chosen to use mutable references for output parameters here, as that\u0027s the newer advice in goog cpp. Not sure which pattern we prefer (chromium convention?) as I haven\u0027t had to use such parameters in while.",
       "revId": "2f37635619db337f275b5c714d653bbc90ec45ae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cd2444c_37ddbe18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-28T11:18:29Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "2f37635619db337f275b5c714d653bbc90ec45ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bef09e0_a084c2ea",
+        "filename": "src/trace_processor/dynamic/ancestor_generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-28T11:18:29Z",
+      "side": 1,
+      "message": "nit: using reset might be a bit cleaner?",
+      "range": {
+        "startLine": 87,
+        "startChar": 3,
+        "endLine": 89,
+        "endChar": 61
+      },
+      "revId": "2f37635619db337f275b5c714d653bbc90ec45ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52ce5e84_e7d4ce53",
+        "filename": "src/trace_processor/dynamic/ancestor_generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-28T11:18:29Z",
+      "side": 1,
+      "message": "nit: why not pass table_return here directly? I don\u0027t see the need for an extra indirection.",
+      "range": {
+        "startLine": 134,
+        "startChar": 10,
+        "endLine": 134,
+        "endChar": 25
+      },
+      "revId": "2f37635619db337f275b5c714d653bbc90ec45ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7086a9e2_4008b1a4",
+        "filename": "src/trace_processor/dynamic/ancestor_generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-28T11:18:29Z",
+      "side": 1,
+      "message": "nit: RETURN_IF_ERROR",
+      "range": {
+        "startLine": 130,
+        "startChar": 45,
+        "endLine": 136,
+        "endChar": 22
+      },
+      "revId": "2f37635619db337f275b5c714d653bbc90ec45ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3014fb85_cc2935ea",
+        "filename": "src/trace_processor/dynamic/ancestor_generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-28T11:18:29Z",
+      "side": 1,
+      "message": "nit: RETURN_IF_ERROR",
+      "range": {
+        "startLine": 142,
+        "startChar": 45,
+        "endLine": 149,
+        "endChar": 22
+      },
+      "revId": "2f37635619db337f275b5c714d653bbc90ec45ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44a98439_7f47f9d3",
+        "filename": "src/trace_processor/dynamic/ancestor_generator.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-28T11:18:29Z",
+      "side": 1,
+      "message": "nit: while you\u0027re here, can you change util::Status -\u003e base::Status. I\u0027m slowly migrating code as I touch it.",
+      "range": {
+        "startLine": 48,
+        "startChar": 39,
+        "endLine": 53,
+        "endChar": 75
+      },
+      "revId": "2f37635619db337f275b5c714d653bbc90ec45ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69f6fc62_5ccac75c",
+        "filename": "src/trace_processor/dynamic/descendant_generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-28T11:18:29Z",
+      "side": 1,
+      "message": "nit: everything here can be changed in the same as for ancestor_generator",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 60
+      },
+      "revId": "2f37635619db337f275b5c714d653bbc90ec45ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94e00e39_d759bde2",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-28T11:18:29Z",
+      "side": 1,
+      "message": "nit: I\u0027d DCHECK here instead. if status.ok(), the expectation is that we should always return !\u003d nullptr",
+      "range": {
+        "startLine": 465,
+        "startChar": 7,
+        "endLine": 468,
+        "endChar": 7
+      },
+      "revId": "2f37635619db337f275b5c714d653bbc90ec45ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
