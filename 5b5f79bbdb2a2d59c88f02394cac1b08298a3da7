@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2523fd2c_10bfbd47",
+        "filename": "include/perfetto/trace_processor/basic_types.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-02-28T11:21:57Z",
+      "side": 0,
+      "message": "nit: why remove this?",
+      "range": {
+        "startLine": 82,
+        "startChar": 12,
+        "endLine": 83,
+        "endChar": 34
+      },
+      "revId": "5b5f79bbdb2a2d59c88f02394cac1b08298a3da7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
