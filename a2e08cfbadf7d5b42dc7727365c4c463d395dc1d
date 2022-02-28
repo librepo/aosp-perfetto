@@ -36,6 +36,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82286968_3dc29ddd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-02-28T17:03:56Z",
+      "side": 1,
+      "message": "This CL is not modified since last review cycle.. Please review the CL aosp/1996872.\n\nComments are replied on this CL.\n",
+      "revId": "a2e08cfbadf7d5b42dc7727365c4c463d395dc1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2af67639_9f994357",
@@ -49,6 +66,30 @@
       "writtenOn": "2022-02-23T02:16:50Z",
       "side": 1,
       "message": "bikeshed: I\u0027d call this `TlsStateType` to better match `IncrementalStateType`. Please also document it like above.",
+      "range": {
+        "startLine": 132,
+        "startChar": 8,
+        "endLine": 132,
+        "endChar": 22
+      },
+      "revId": "a2e08cfbadf7d5b42dc7727365c4c463d395dc1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4b7148c_886e2c3f",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-02-28T17:03:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2af67639_9f994357",
       "range": {
         "startLine": 132,
         "startChar": 8,
@@ -106,6 +147,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "658d596d_6c6028a3",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-02-28T17:03:56Z",
+      "side": 1,
+      "message": "Done. Not exactly calling `GetDataSourceLocked()` because we already have access to \n non-null |tls_state|, but we are using exactly what GetDataSourceLocked() is doing with non-null |tls_state|.\n\n@eric - we are passing thread-safe instance of `const data_source*` to ctr of CustomTlsState... and it could be nullptr, and ctr of CustomTlsState can decide how they want to interpret a null data-source..\n\nFor example - TrackEvent data_source looks at the |disable_incremental_timestamp|  field from the `data_source.config`, and in case data_source \u003d\u003d nullptr, it assumes |disable_incremental_timestamp| \u003d false, which is also the default value of this field in proto.",
+      "parentUuid": "47bc65d4_a14bd9d8",
+      "range": {
+        "startLine": 410,
+        "startChar": 41,
+        "endLine": 410,
+        "endChar": 74
+      },
+      "revId": "a2e08cfbadf7d5b42dc7727365c4c463d395dc1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b518f934_1901ca22",
@@ -119,6 +184,30 @@
       "writtenOn": "2022-02-23T02:16:50Z",
       "side": 1,
       "message": "Is this just needed to handle the void case? I feel like it would be cleaner with the original overload approach since this feels like an overly generic utility that isn\u0027t used for anything else. I\u0027d suggest us to keep using std::unique_ptr like before and just initializing it with the appropriate destructors when creating the objects.",
+      "range": {
+        "startLine": 173,
+        "startChar": 19,
+        "endLine": 173,
+        "endChar": 32
+      },
+      "revId": "a2e08cfbadf7d5b42dc7727365c4c463d395dc1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4ca8bff_3bd4a74a",
+        "filename": "include/perfetto/tracing/internal/data_source_internal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-02-28T17:03:56Z",
+      "side": 1,
+      "message": "Done. It\u0027s used at 2 places though.. so it saves a little code-repetition.. though the rule of 3 says, we should wait for 1 more use case to actually have this utility.. So removing it for now.",
+      "parentUuid": "b518f934_1901ca22",
       "range": {
         "startLine": 173,
         "startChar": 19,
