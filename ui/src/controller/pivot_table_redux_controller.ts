@@ -197,11 +197,8 @@ export class PivotTableReduxController extends Controller<{}> {
 
     const selection = globals.state.currentSelection;
     if (selection !== null && selection.kind === 'AREA') {
-      const enabledArea = globals.state.areas[selection.areaId];
       globals.dispatch(
-          Actions.togglePivotTableRedux({selectionArea: enabledArea}));
-    } else {
-      globals.dispatch(Actions.togglePivotTableRedux({selectionArea: null}));
+          Actions.togglePivotTableRedux({selectionArea: selection.areaId}));
     }
   }
 }
