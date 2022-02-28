@@ -102,7 +102,12 @@ export function createEmptyState(): State {
 
     fetchChromeCategories: false,
     chromeCategories: undefined,
-    pivotTableRedux:
-        {selectionArea: null, query: null, queryId: 0, queryResult: null},
+    pivotTableRedux: {
+      selectionArea: null,
+      query: null,
+      queryId: 0,
+      queryResult: null,
+      editMode: true
+    },
   };
 }
