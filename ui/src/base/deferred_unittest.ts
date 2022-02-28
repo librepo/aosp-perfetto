@@ -37,3 +37,19 @@ test('deferred can reject', () => {
   deferred.reject('foo');
   return expect(deferred).rejects.toBe('foo');
 });
+
+test('deferred marked as fulfilled if resolved and awaited', async () => {
+  const deferred: Deferred<string> = defer<string>();
+  deferred.resolve('foo');
+  expect(deferred.fulfilled).toBe(false);
+  await deferred;
+  expect(deferred.fulfilled).toBe(true);
+});
+
+test('deferred marked not as fulfilled if rejected and awaited', async () => {
+  const deferred: Deferred<string> = defer<string>();
+  deferred.resolve('foo');
+  expect(deferred.fulfilled).toBe(false);
+  await deferred;
+  expect(deferred.fulfilled).toBe(false);
+});

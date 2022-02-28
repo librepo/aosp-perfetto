@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {Deferred} from '../base/deferred';
 import {assertExists} from '../base/logging';
 import {Actions, DeferredAction} from '../common/actions';
 import {AggregateData} from '../common/aggregation_data';
@@ -23,6 +24,13 @@ import {
 import {createEmptyState} from '../common/empty_state';
 import {Engine} from '../common/engine';
 import {MetricResult} from '../common/metric_data';
+import {
+  RecordingConfigUtils
+} from '../common/recordingV2/recording_config_utils';
+import {
+  RecordingTargetV2,
+  TracingSession
+} from '../common/recordingV2/recording_interfaces_v2';
 import {CurrentSearchResults, SearchSummary} from '../common/search_data';
 import {CallsiteInfo, State} from '../common/state';
 import {fromNs, toNs} from '../common/time';
@@ -196,6 +204,9 @@ class Globals {
   private _hasFtrace?: boolean = undefined;
   private _jobStatus?: Map<ConversionJobName, ConversionJobStatus> = undefined;
   private _router?: Router = undefined;
+  private _recordingTargetV2?: RecordingTargetV2 = undefined;
+  private _tracingSession?: Deferred<TracingSession> = undefined;
+  private _recordingConfigUtils?: RecordingConfigUtils = undefined;
 
   // TODO(hjd): Remove once we no longer need to update UUID on redraw.
   private _publishRedraw?: () => void = undefined;
@@ -223,6 +234,7 @@ class Globals {
     this._frontendLocalState = new FrontendLocalState();
     this._rafScheduler = new RafScheduler();
     this._serviceWorkerController = new ServiceWorkerController();
+    this._recordingConfigUtils = new RecordingConfigUtils();
     this._testing =
         self.location && self.location.search.indexOf('testing=1') >= 0;
     this._logging = initAnalytics();
@@ -243,6 +255,26 @@ class Globals {
     this._flamegraphDetails = {};
     this._cpuProfileDetails = {};
     this.engines.clear();
+  }
+
+  get recordingConfigUtils(): RecordingConfigUtils|undefined {
+    return this._recordingConfigUtils;
+  }
+
+  get recordingTargetV2(): RecordingTargetV2|undefined {
+    return this._recordingTargetV2;
+  }
+
+  set recordingTargetV2(recordingTargetV2: RecordingTargetV2|undefined) {
+    this._recordingTargetV2 = recordingTargetV2;
+  }
+
+  get tracingSession(): Deferred<TracingSession>|undefined {
+    return this._tracingSession;
+  }
+
+  set tracingSession(tracingSession: Deferred<TracingSession>|undefined) {
+    this._tracingSession = tracingSession;
   }
 
   get router(): Router {
