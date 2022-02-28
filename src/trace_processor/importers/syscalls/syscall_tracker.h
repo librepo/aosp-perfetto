@@ -68,7 +68,7 @@ class SyscallTracker : public Destructible {
     StringId name = SyscallNumberToStringId(syscall_num);
     if (!name.is_null()) {
       TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
-      context_->slice_tracker->End(ts, track_id, kNullStringId /* cat */, name);
+      context_->slice_tracker->End(ts, track_id);
     }
   }
 
