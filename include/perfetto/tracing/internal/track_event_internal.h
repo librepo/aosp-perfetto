@@ -82,6 +82,17 @@ class PERFETTO_EXPORT BaseTrackEventInternedDataIndex {
 #endif  // PERFETTO_DCHECK_IS_ON()
 };
 
+struct TrackEventTlsState {
+  // |te_data_source| could be null when a data-source is gone.
+  // |te_data_source| ptr should not be used beyond ctr.
+  template <typename TrackEventDataSource>
+  TrackEventTlsState(const TrackEventDataSource* te_data_source)
+      : disable_incremental_timestamp(
+            te_data_source &&
+            te_data_source->GetConfig().disable_incremental_timestamp()) {}
+  bool disable_incremental_timestamp;
+};
+
 struct TrackEventIncrementalState {
   static constexpr size_t kMaxInternedDataFields = 32;
 
