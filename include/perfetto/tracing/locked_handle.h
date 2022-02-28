@@ -35,6 +35,9 @@ class LockedHandle {
   bool valid() const { return obj_; }
   explicit operator bool() const { return valid(); }
 
+  T* get() { return obj_; }
+  const T* get() const { return obj_; }
+
   T* operator->() {
     assert(valid());
     return obj_;
