@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b517ea26_c74554df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-02-28T10:38:35Z",
+      "side": 1,
+      "message": "chromium autoroller seems unblocked.",
+      "parentUuid": "2d17d0c1_314f1f0e",
+      "revId": "5e570c9b4a8a6946aac542eb3ab593a4a767ada6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c404627a_3cf7434c",
