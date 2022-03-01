@@ -1,0 +1,722 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ac5fcac_ad888adf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 33
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-01T14:19:32Z",
+      "side": 1,
+      "message": "An initial batch of comments. I didn\u0027t look at the chrome stuff yet and didn\u0027t have time to look into traced_tracing_session.ts, will look in a separate pass.\nFeels like it\u0027s slowly taking shape, but there are a bunch of details still to figure out properly.\n",
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a07006eb_714dcb8b",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-01T14:19:32Z",
+      "side": 1,
+      "message": "out of curiosity why not a Set\u003cAdb...\u003e ?",
+      "range": {
+        "startLine": 55,
+        "startChar": 16,
+        "endLine": 55,
+        "endChar": 21
+      },
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59a7829d_bc195b0c",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-01T14:19:32Z",
+      "side": 1,
+      "message": "not sure I follow this: so if you call connectSocket, while we are in the middle of authenticating you restart the auhentication? why? can you expand on the rationale here? it\u0027s not immediately obvious to me why this",
+      "range": {
+        "startLine": 77,
+        "startChar": 5,
+        "endLine": 78,
+        "endChar": 30
+      },
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d425f52e_447cfebc",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-01T14:19:32Z",
+      "side": 1,
+      "message": "why \"device\" in the name? Why disconnect is just called \"disconnect\", but connect is called connectDevice? just connect()?",
+      "range": {
+        "startLine": 82,
+        "startChar": 17,
+        "endLine": 82,
+        "endChar": 30
+      },
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd72b5a2_ff473380",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-01T14:19:32Z",
+      "side": 1,
+      "message": "minor nit about consistency. You call this \"openStream\", but then the methods below are called \"streamClose, streamWrite\". Maybe this should be streamOpen?",
+      "range": {
+        "startLine": 85,
+        "startChar": 16,
+        "endLine": 85,
+        "endChar": 26
+      },
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7eee0471_3e920460",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-01T14:19:32Z",
+      "side": 1,
+      "message": "is this an error though (don\u0027t think so, but could be convinced otherwise)? if it is should be an assertTrue so we get a crash report.\nIf not, maybe a console.debug at most?",
+      "range": {
+        "startLine": 90,
+        "startChar": 14,
+        "endLine": 90,
+        "endChar": 19
+      },
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf1ad824_3d3b9069",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-01T14:19:32Z",
+      "side": 1,
+      "message": "out of curiosity, why do you match the localStreamId rather than just the stream object itself?",
+      "range": {
+        "startLine": 98,
+        "startChar": 28,
+        "endLine": 98,
+        "endChar": 73
+      },
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ebac2e4_54d223ae",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-01T14:19:32Z",
+      "side": 1,
+      "message": "are you sure that this is a property of the stream and not connection?\nIn other words, does the ADB protocol allow two independent streams to have data onflight? did you try that? or does that applies to the whole connection?\nIf the latter, both sendInProgress and the writeQueue should be part of the AdbConnection, not the stream.\n\nBut I am not sure, check and see what happens.",
+      "range": {
+        "startLine": 106,
+        "startChar": 4,
+        "endLine": 106,
+        "endChar": 32
+      },
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44b5721b_0d06ad28",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-01T14:19:32Z",
+      "side": 1,
+      "message": "can you plz add a comment explaining who calls this. Disconenctions are the hardest thing to think about here, because they can happen from different places.",
+      "range": {
+        "startLine": 114,
+        "startChar": 2,
+        "endLine": 114,
+        "endChar": 7
+      },
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b3bc4ba_08512781",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-01T14:19:32Z",
+      "side": 1,
+      "message": "add \u0027ADB disconnected\u0027 so we tell why",
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d23114d8_ebd21227",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-01T14:19:32Z",
+      "side": 1,
+      "message": "shouldn\u0027t we also empty connectingStreams at this point?",
+      "range": {
+        "startLine": 124,
+        "startChar": 3,
+        "endLine": 124,
+        "endChar": 5
+      },
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "635b51df_fac0a7b7",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-01T14:19:32Z",
+      "side": 1,
+      "message": "what happens to this.streams that have been connected already? Shouldn\u0027t we flag them somehow? What happens if somebody calls streamWrite after a disconnection happens? how is that case handled?",
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eef6821c_9769c3ed",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-01T14:19:32Z",
+      "side": 1,
+      "message": "this should imho be named something like usbRxLoop() / usbReceiveLoop(), this is what it does.",
+      "range": {
+        "startLine": 193,
+        "startChar": 10,
+        "endLine": 193,
+        "endChar": 31
+      },
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01b34072_a5d54431",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-01T14:19:32Z",
+      "side": 1,
+      "message": "why do you use await elsewhere, and .then here?\n\nIsn\u0027t this more readable as an async function? IMHO this is more readable if you make it:\n```\nfor (!disconnected) {\n  await recv();\n  (maybe you need to check disconnected here? depends on the control flow)\n  ....\n  inline the onMessage code here.\n}\n```",
+      "range": {
+        "startLine": 195,
+        "startChar": 9,
+        "endLine": 195,
+        "endChar": 13
+      },
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13c92338_82e81dcc",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-01T14:19:32Z",
+      "side": 1,
+      "message": "in which case can this happen? shouldn\u0027t this be an assertExist(stream)?",
+      "range": {
+        "startLine": 235,
+        "startChar": 11,
+        "endLine": 235,
+        "endChar": 17
+      },
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58321e02_aa6dddf2",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-01T14:19:32Z",
+      "side": 1,
+      "message": "drop the \"really\"",
+      "range": {
+        "startLine": 306,
+        "startChar": 47,
+        "endLine": 306,
+        "endChar": 53
+      },
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "306ba71d_d6695842",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-01T14:19:32Z",
+      "side": 1,
+      "message": "I can\u0027t see a good reason why sendMsg is its own function. why is this not part of send() above?",
+      "range": {
+        "startLine": 335,
+        "startChar": 16,
+        "endLine": 335,
+        "endChar": 23
+      },
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ea75a63_09fdee41",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-01T14:19:32Z",
+      "side": 1,
+      "message": "do these really have to be two distinct send operations? Can this just be one send with a buffer that contains both?",
+      "range": {
+        "startLine": 336,
+        "startChar": 0,
+        "endLine": 338,
+        "endChar": 36
+      },
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5799d1b9_8fc056d9",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-01T14:19:32Z",
+      "side": 1,
+      "message": "why do we have an AdbMsg interface? Who needs/uses this level of abstraction? why is this not just a class?",
+      "range": {
+        "startLine": 423,
+        "startChar": 24,
+        "endLine": 423,
+        "endChar": 41
+      },
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecba4292_93ce4243",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-01T14:19:32Z",
+      "side": 1,
+      "message": "note: we seem to have this in string_util.ts (base64Decode) already? is this the same?",
+      "range": {
+        "startLine": 517,
+        "startChar": 0,
+        "endLine": 520,
+        "endChar": 1
+      },
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35608099_6833b9eb",
+        "filename": "ui/src/common/recordingV2/adb_connection_utils.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-01T14:19:32Z",
+      "side": 1,
+      "message": "just AdbUtils, as this is not used only by AdbConnection (otherwise should have been there), is used also by the factory object\n\n\nAlso this should have \"usb\" in the name, as this is only about webusb, not about adb-over-websocket, right?",
+      "range": {
+        "startLine": 21,
+        "startChar": 13,
+        "endLine": 21,
+        "endChar": 31
+      },
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e3ed776_98c19045",
+        "filename": "ui/src/common/recordingV2/android_webusb_target.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-01T14:19:32Z",
+      "side": 1,
+      "message": "it feels like that rather than passing individual callbacks, we should have an interface with all these methods, no?\nSomething like \"interface TracingSessionListener {\", which is passed around, rather than passing all these callbacks around",
+      "range": {
+        "startLine": 56,
+        "startChar": 32,
+        "endLine": 56,
+        "endChar": 47
+      },
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "842deb76_2b5fe784",
+        "filename": "ui/src/common/recordingV2/android_webusb_target.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-01T14:19:32Z",
+      "side": 1,
+      "message": "this pattern is very weird:\n\n1. You create a deferred object\n2. Then you call an async function (without awaiting) that takes the deferred object and awaits for it.\n3. You return the deferred object\n\nSo now you have both your own microtask (instantiateTracingSession) awaiting for the deferredTracingSession, and the caller, possibly awaiting there as well.\n\nSounds a recipe for troubles.",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 34
+      },
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "761ec444_51c3bcfd",
+        "filename": "ui/src/common/recordingV2/android_webusb_target.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-01T14:19:32Z",
+      "side": 1,
+      "message": "wait what? You resolve and await the same thing on the next line? This seems a very weird pattern.",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 33
+      },
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "937bc9c7_be38e26a",
+        "filename": "ui/src/common/recordingV2/android_webusb_target_factory.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-01T14:19:32Z",
+      "side": 1,
+      "message": "not a big real but I usually see this as \"if (!navigator.usb)\"  or \"\u003d\u003d\u003d undefined\")",
+      "range": {
+        "startLine": 41,
+        "startChar": 10,
+        "endLine": 41,
+        "endChar": 30
+      },
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fae52857_431c1f6c",
+        "filename": "ui/src/common/recordingV2/android_webusb_target_factory.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-01T14:19:32Z",
+      "side": 1,
+      "message": "isn\u0027t this (rethrowing) implicit ? Don\u0027t async function automatically reject the promise that invokes them?",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 52,
+        "endChar": 5
+      },
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74014f1e_39b338ad",
+        "filename": "ui/src/common/recordingV2/android_webusb_target_factory.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-01T14:19:32Z",
+      "side": 1,
+      "message": "in which case we expect this to throw? why are we handling this and not let it bubble up?",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 5
+      },
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f97b8852_9556ead3",
+        "filename": "ui/src/common/recordingV2/android_webusb_target_factory.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-01T14:19:32Z",
+      "side": 1,
+      "message": "same question. what\u0027s this catch block for? in which case addEventListener can throw?",
+      "range": {
+        "startLine": 111,
+        "startChar": 4,
+        "endLine": 115,
+        "endChar": 5
+      },
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1df3e27_82becd09",
+        "filename": "ui/src/common/recordingV2/byte_stream.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-01T14:19:32Z",
+      "side": 1,
+      "message": "maybe just to make the interface clearer in the impl, these should be the one called onStreamData, onStreamError, streamWrite, streamClose... so we can tell they are all the ByteStream interface methods",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 8
+      },
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc817af7_70f5c2b8",
+        "filename": "ui/src/common/recordingV2/recording_interfaces_v2.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-01T14:19:32Z",
+      "side": 1,
+      "message": "traceConfig is both here and in start. SHould be only in one place. ideally in start and not here.",
+      "range": {
+        "startLine": 36,
+        "startChar": 6,
+        "endLine": 36,
+        "endChar": 17
+      },
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ab3a81c_dc1c5dcc",
+        "filename": "ui/src/common/recordingV2/recording_interfaces_v2.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-01T14:19:32Z",
+      "side": 1,
+      "message": "see my other comment. This should really be a TracingSessionListener interface",
+      "range": {
+        "startLine": 36,
+        "startChar": 32,
+        "endLine": 38,
+        "endChar": 32
+      },
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4480ddf9_13e3278d",
+        "filename": "ui/src/common/recordingV2/recording_interfaces_v2.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-01T14:19:32Z",
+      "side": 1,
+      "message": "why these functions are here and are not just done by the caller (probably the frontend)? Seems completely unnecessary boilerplate.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 3
+      },
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

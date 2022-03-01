@@ -111,6 +111,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9f83857c_c755403e",
+        "filename": "ui/src/base/deferred.ts",
+        "patchSetId": 30
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-01T14:19:32Z",
+      "side": 1,
+      "message": "I am really not a huge fan of this (Regardless of the naming). Feels like we are pushing some state-management responsiblity, which should belong to the UI, all the way up to promises.",
+      "parentUuid": "cd6ab781_3a11ceaf",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 5
+      },
+      "revId": "02ad369809984aed33e021565579a1ea6a8dd9fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bc00529c_0644174a",
         "filename": "ui/src/common/recordingV2/android_webusb_target_factory.ts",
         "patchSetId": 30
