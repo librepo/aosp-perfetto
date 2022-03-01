@@ -15,7 +15,7 @@
  */
 
 #include "src/trace_processor/importers/ftrace/ftrace_parser.h"
-
+#include <iostream>
 #include "perfetto/base/logging.h"
 #include "perfetto/protozero/proto_decoder.h"
 #include "src/trace_processor/importers/common/args_tracker.h"
@@ -57,6 +57,7 @@
 #include "protos/perfetto/trace/ftrace/systrace.pbzero.h"
 #include "protos/perfetto/trace/ftrace/task.pbzero.h"
 #include "protos/perfetto/trace/ftrace/thermal.pbzero.h"
+#include "protos/perfetto/trace/ftrace/ufs.pbzero.h"
 #include "protos/perfetto/trace/ftrace/vmscan.pbzero.h"
 #include "protos/perfetto/trace/ftrace/workqueue.pbzero.h"
 #include "protos/perfetto/trace/interned_data/interned_data.pbzero.h"
@@ -648,6 +649,10 @@ util::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
       }
       case FtraceEvent::kNetDevXmitFieldNumber: {
         ParseNetDevXmit(cpu, ts, data);
+        break;
+      }
+      case FtraceEvent::kUfshcdCommandFieldNumber: {
+        ParseUfshcdCommand(ts, data);
         break;
       }
       default:
@@ -1708,6 +1713,25 @@ void FtraceParser::ParseNetDevXmit(uint32_t cpu,
   context_->args_tracker->AddArgsTo(*id)
       .AddArg(cpu_key, Variadic::UnsignedInteger(cpu))
       .AddArg(len_key, Variadic::UnsignedInteger(evt.len()));
+}
+
+void FtraceParser::ParseUfshcdCommand(int64_t timestamp,
+                                      protozero::ConstBytes blob) {
+  protos::pbzero::UfshcdCommandFtraceEvent::Decoder evt(blob.data, blob.size);
+  base::StackString<64> counter_name("Ufs Cmd Queue Util");
+  StringId name = context_->storage->InternString(counter_name.string_view());
+  uint32_t tmp = evt.doorbell();
+  size_t num = 0;
+  while (tmp) {
+    tmp &= (tmp - 1);
+    num++;
+  }
+  if (num == 0) {
+    num = 1;
+  }
+  TrackId track = context_->track_tracker->InternGlobalCounterTrack(name);
+  context_->event_tracker->PushCounter(timestamp, static_cast<double>(num),
+                                       track);
 }
 
 }  // namespace trace_processor

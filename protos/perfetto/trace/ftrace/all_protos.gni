@@ -59,6 +59,7 @@ ftrace_proto_names = [
   "systrace.proto",
   "task.proto",
   "thermal.proto",
+  "ufs.proto",
   "vmscan.proto",
   "workqueue.proto",
 ]
