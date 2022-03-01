@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00fecacb_144a5e75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-03-01T03:20:11Z",
+      "side": 1,
+      "message": "Thanks for splitting this out! My main question is whether we can make the construction API a little leaner.",
+      "revId": "d49869e1be903ae3efd5b8843ac483120c1a9170",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "926e81d9_71ab8dac",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-03-01T03:20:11Z",
+      "side": 1,
+      "message": "This doesn\u0027t necessary need to be const, does it?",
+      "range": {
+        "startLine": 230,
+        "startChar": 4,
+        "endLine": 230,
+        "endChar": 9
+      },
+      "revId": "d49869e1be903ae3efd5b8843ac483120c1a9170",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7a91719_dc585a37",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-03-01T03:20:11Z",
+      "side": 1,
+      "message": "Could we instead pass the TraceContext into the custom TLS constructor? That way we won\u0027t need to hold the lock here (especially if the custom type is `void`) and the user can use the existing GetDataSourceLocked() API to get to what they need.",
+      "range": {
+        "startLine": 412,
+        "startChar": 10,
+        "endLine": 412,
+        "endChar": 48
+      },
+      "revId": "d49869e1be903ae3efd5b8843ac483120c1a9170",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52e26f37_c8543c7e",
+        "filename": "include/perfetto/tracing/internal/track_event_internal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-03-01T03:20:11Z",
+      "side": 1,
+      "message": "nit: \"constructor\" would be clearer.",
+      "range": {
+        "startLine": 87,
+        "startChar": 52,
+        "endLine": 87,
+        "endChar": 55
+      },
+      "revId": "d49869e1be903ae3efd5b8843ac483120c1a9170",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0198eaa6_037f4c23",
+        "filename": "include/perfetto/tracing/internal/track_event_internal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-03-01T03:20:11Z",
+      "side": 1,
+      "message": "explicit",
+      "range": {
+        "startLine": 89,
+        "startChar": 2,
+        "endLine": 89,
+        "endChar": 20
+      },
+      "revId": "d49869e1be903ae3efd5b8843ac483120c1a9170",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
