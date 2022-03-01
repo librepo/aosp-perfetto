@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58ab0f40_059dcb86",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-03-01T13:23:58Z",
+      "side": 1,
+      "message": "not necessary.\n\nbut currently there is no use case to make it mutable. so defaulted to const.\nwe can make non-const as well.",
+      "parentUuid": "926e81d9_71ab8dac",
+      "range": {
+        "startLine": 230,
+        "startChar": 4,
+        "endLine": 230,
+        "endChar": 9
+      },
+      "revId": "d49869e1be903ae3efd5b8843ac483120c1a9170",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7a91719_dc585a37",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-03-01T03:20:11Z",
       "side": 1,
       "message": "Could we instead pass the TraceContext into the custom TLS constructor? That way we won\u0027t need to hold the lock here (especially if the custom type is `void`) and the user can use the existing GetDataSourceLocked() API to get to what they need.",
+      "range": {
+        "startLine": 412,
+        "startChar": 10,
+        "endLine": 412,
+        "endChar": 48
+      },
+      "revId": "d49869e1be903ae3efd5b8843ac483120c1a9170",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbd22a83_aa5d419c",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-03-01T13:23:58Z",
+      "side": 1,
+      "message": "Makes sense. Though we can actually pass |instance_state| instead of TraceContext, so that constructor can decide to lock. I avoided to pass TraceContext because we will need to access |instance_state| again using a bitmap-lookup from a temporary constructed TraceContext object. we are not exactly calling GetDataSourceLocked() because we already have access to  non-null |tls_state|, but we are doing exactly what GetDataSourceLocked() is doing with non-null |tls_state|.\n\nbut yes -  it makes sense to push the locking logic inside constructor to avoid the locking in case of void CustomTlsState.",
+      "parentUuid": "a7a91719_dc585a37",
       "range": {
         "startLine": 412,
         "startChar": 10,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e40374d8_46803c86",
+        "filename": "include/perfetto/tracing/internal/track_event_internal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-03-01T13:23:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52e26f37_c8543c7e",
+      "range": {
+        "startLine": 87,
+        "startChar": 52,
+        "endLine": 87,
+        "endChar": 55
+      },
+      "revId": "d49869e1be903ae3efd5b8843ac483120c1a9170",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0198eaa6_037f4c23",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-03-01T03:20:11Z",
       "side": 1,
       "message": "explicit",
+      "range": {
+        "startLine": 89,
+        "startChar": 2,
+        "endLine": 89,
+        "endChar": 20
+      },
+      "revId": "d49869e1be903ae3efd5b8843ac483120c1a9170",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6078738b_205b8516",
+        "filename": "include/perfetto/tracing/internal/track_event_internal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-03-01T13:23:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0198eaa6_037f4c23",
       "range": {
         "startLine": 89,
         "startChar": 2,
