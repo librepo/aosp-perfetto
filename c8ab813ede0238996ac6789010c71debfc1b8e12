@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90dc71e6_a900839a",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-03-01T17:48:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3290303e_8ea52c23",
+      "range": {
+        "startLine": 509,
+        "startChar": 54,
+        "endLine": 509,
+        "endChar": 72
+      },
+      "revId": "c8ab813ede0238996ac6789010c71debfc1b8e12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82e2da9e_b76ff843",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-03-01T16:28:28Z",
       "side": 1,
       "message": "Hm :-/ This is a bit confusing to be honest.. is there a way we can avoid this param? We don\u0027t seem to need it to construct the IncrementalStateType above, so I\u0027m hoping that we can also avoid it here?",
+      "range": {
+        "startLine": 511,
+        "startChar": 22,
+        "endLine": 511,
+        "endChar": 59
+      },
+      "revId": "c8ab813ede0238996ac6789010c71debfc1b8e12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c166d60b_5e630719",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-03-01T17:48:03Z",
+      "side": 1,
+      "message": "Yes it is... It was least-bad option i could think of.\n\nThe difference w.r.t IncrementalStateType is, IncrementalStateType doesn\u0027t need DataSource in its constructor.\n\nTrackEventCustomTls depends on a DataSource, which is not a fixed type, but a template ( because even the `TrackEventDataSource` is not a type but a template). So we need a way to pass the exact DataSource type. There are a lot of ways to do that using complex C++ TMP.. but it won\u0027t be clean.\n\nThe simplest way (which i implemented before Sami\u0027s comment) was to pass the real `DataSource` typed object to TrackEventCustomTls which will deduce the type as well...  but the only problem with that was, the mutex locking logic need to be at the caller side of CreateTlsState..\n\n\nThe only drawback in that was, we could actually avoid the lock when CustomTls\u003dvoid, but we could avoid that by simple wrapping the entire CreateTlsState block inside a `std::is_void\u003cCustomTls\u003e::value` block ( Though C++11 don\u0027t have if-constexpr yet, but still that `if` block will be removed anyway at compile time in case of CustomTls\u003dvoid).",
+      "parentUuid": "82e2da9e_b76ff843",
       "range": {
         "startLine": 511,
         "startChar": 22,
@@ -89,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e6f274c9_a98569ad",
+        "filename": "include/perfetto/tracing/internal/track_event_internal.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-03-01T17:48:03Z",
+      "side": 1,
+      "message": "Let\u0027s discuss this and above comment offline.",
+      "parentUuid": "a341db00_bfd2385e",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 95,
+        "endChar": 79
+      },
+      "revId": "c8ab813ede0238996ac6789010c71debfc1b8e12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "899707ae_19578988",
         "filename": "protos/perfetto/config/perfetto_config.proto",
         "patchSetId": 5
@@ -100,6 +172,24 @@
       "writtenOn": "2022-03-01T16:28:28Z",
       "side": 1,
       "message": "If we add these new config fields in this patch, lets\u0027 add a comment above that states that these aren\u0027t yet supported in the SDK / will be supported soon, or similar. (Just in case we it takes us a while until the timestamp patch lands/sticks).",
+      "revId": "c8ab813ede0238996ac6789010c71debfc1b8e12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5768fc3c_9e35c09a",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 1527,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-03-01T17:48:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "899707ae_19578988",
       "revId": "c8ab813ede0238996ac6789010c71debfc1b8e12",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -127,6 +217,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10cc7081_0b1e5ce0",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 1529,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-03-01T17:48:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ae5ff08_4d8cce0c",
+      "range": {
+        "startLine": 1529,
+        "startChar": 16,
+        "endLine": 1529,
+        "endChar": 45
+      },
+      "revId": "c8ab813ede0238996ac6789010c71debfc1b8e12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4dbf64a5_6b594522",
@@ -140,6 +254,30 @@
       "writtenOn": "2022-03-01T16:28:28Z",
       "side": 1,
       "message": "I think ideally this would be a multiplier that doesn\u0027t only affect incremental timestamps, but also absolute ones (yes, we\u0027ll need another absolute clock for that). Thus, I\u0027d call this \"timestamp_unit_multiplier\".\n\nWe can still start out with it only affecting the incremental clock at the beginning (maybe add a comment \"For now, this multiplier only affects incremental timestamps\") and add support for absolute timestamps in another subsequent patch.",
+      "range": {
+        "startLine": 1536,
+        "startChar": 18,
+        "endLine": 1536,
+        "endChar": 54
+      },
+      "revId": "c8ab813ede0238996ac6789010c71debfc1b8e12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2eae2976_39754d35",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 1536,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-03-01T17:48:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4dbf64a5_6b594522",
       "range": {
         "startLine": 1536,
         "startChar": 18,
