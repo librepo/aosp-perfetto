@@ -82,6 +82,25 @@ class PERFETTO_EXPORT BaseTrackEventInternedDataIndex {
 #endif  // PERFETTO_DCHECK_IS_ON()
 };
 
+struct TrackEventTlsState {
+  // First argument of type `TrackEventDataSource` is there only for type
+  // deduction.
+  // Precondition : |instance_state| is non-null
+  // Note: |instance_state| should not be used beyond constructor.
+  template <typename TrackEventDataSource>
+  explicit TrackEventTlsState(TrackEventDataSource*,
+                              DataSourceState* instance_state) {
+    LockedHandle<TrackEventDataSource> locked_ds(
+        &instance_state->lock,
+        static_cast<TrackEventDataSource*>(instance_state->data_source.get()));
+    if (locked_ds.valid()) {
+      disable_incremental_timestamps =
+          locked_ds->GetConfig().disable_incremental_timestamps();
+    }
+  }
+  bool disable_incremental_timestamps = false;
+};
+
 struct TrackEventIncrementalState {
   static constexpr size_t kMaxInternedDataFields = 32;
 

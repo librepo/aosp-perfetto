@@ -129,6 +129,9 @@ struct DefaultDataSourceTraits {
   // for when incremental state needs to be cleared. See
   // TraceContext::GetIncrementalState().
   using IncrementalStateType = void;
+  // |TlsStateType| can optionally be used store custom per-sequence
+  // long-term data (e.g., init configs).
+  using TlsStateType = void;
 
   // Allows overriding what type of thread-local state configuration the data
   // source uses. By default every data source gets independent thread-local
@@ -221,6 +224,13 @@ class DataSource : public DataSourceBase {
       return LockedHandle<DataSourceType>(
           &internal_state->lock,
           static_cast<DataSourceType*>(internal_state->data_source.get()));
+    }
+
+    // Post-condition: returned ptr will be non-null.
+    typename DataSourceTraits::TlsStateType* GetCustomTlsState() {
+      PERFETTO_DCHECK(tls_inst_->data_source_custom_tls);
+      return reinterpret_cast<typename DataSourceTraits::TlsStateType*>(
+          tls_inst_->data_source_custom_tls.get());
     }
 
     typename DataSourceTraits::IncrementalStateType* GetIncrementalState() {
@@ -398,7 +408,7 @@ class DataSource : public DataSourceBase {
             &static_state_, i, instance_state,
             DataSourceType::kBufferExhaustedPolicy);
         CreateIncrementalState(&tls_inst);
-
+        CreateDataSourceCustomTLS(&tls_inst, instance_state);
         // Even in the case of out-of-IDs, SharedMemoryArbiterImpl returns a
         // NullTraceWriter. The returned pointer should never be null.
         assert(tls_inst.trace_writer);
@@ -463,31 +473,55 @@ class DataSource : public DataSourceBase {
   };
 
   // Create the user provided incremental state in the given thread-local
-  // storage. Note: The second parameter here is used to specialize the case
-  // where there is no incremental state type.
+  // storage.
   template <typename T>
   static void CreateIncrementalStateImpl(
-      internal::DataSourceInstanceThreadLocalState* tls_inst,
-      const T*) {
+      internal::DataSourceInstanceThreadLocalState* tls_inst) {
     PERFETTO_DCHECK(!tls_inst->incremental_state);
     tls_inst->incremental_state_generation =
         static_state_.incremental_state_generation.load(
             std::memory_order_relaxed);
     tls_inst->incremental_state =
-        internal::DataSourceInstanceThreadLocalState::IncrementalStatePointer(
+        internal::DataSourceInstanceThreadLocalState::ObjectWithDeleter(
             reinterpret_cast<void*>(new T()),
             [](void* p) { delete reinterpret_cast<T*>(p); });
   }
 
-  static void CreateIncrementalStateImpl(
-      internal::DataSourceInstanceThreadLocalState*,
-      const void*) {}
+  template <>
+  static void CreateIncrementalStateImpl<void>(
+      internal::DataSourceInstanceThreadLocalState*) {}
 
   static void CreateIncrementalState(
       internal::DataSourceInstanceThreadLocalState* tls_inst) {
-    CreateIncrementalStateImpl(
-        tls_inst,
-        static_cast<typename DataSourceTraits::IncrementalStateType*>(nullptr));
+    CreateIncrementalStateImpl<typename DataSourceTraits::IncrementalStateType>(
+        tls_inst);
+  }
+
+  // Create the user provided custom tls state in the given thread-local
+  // storage.
+  // Note: data_source could be nullptr.
+  template <typename T>
+  static void CreateDataSourceCustomTLSImpl(
+      internal::DataSourceInstanceThreadLocalState* tls_inst,
+      internal::DataSourceState* instance_state) {
+    PERFETTO_DCHECK(!tls_inst->data_source_custom_tls);
+    tls_inst->data_source_custom_tls =
+        internal::DataSourceInstanceThreadLocalState::ObjectWithDeleter(
+            reinterpret_cast<void*>(
+                new T(static_cast<DataSourceType*>(nullptr), instance_state)),
+            [](void* p) { delete reinterpret_cast<T*>(p); });
+  }
+
+  template <>
+  static void CreateDataSourceCustomTLSImpl<void>(
+      internal::DataSourceInstanceThreadLocalState*,
+      internal::DataSourceState*) {}
+
+  static void CreateDataSourceCustomTLS(
+      internal::DataSourceInstanceThreadLocalState* tls_inst,
+      internal::DataSourceState* instance_state) {
+    CreateDataSourceCustomTLSImpl<typename DataSourceTraits::TlsStateType>(
+        tls_inst, instance_state);
   }
 
   // Note that the returned object is one per-thread per-data-source-type, NOT
