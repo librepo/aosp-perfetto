@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77be001e_561acd6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1310511
+      },
+      "writtenOn": "2022-03-01T08:47:18Z",
+      "side": 1,
+      "message": "Could someone kindly guide me to write a correct test case for perfetto? For now my test case still has the following errors when I execute \"$ tools/diff_test_trace_processor.py out/android/trace_processor_shell --query-metric-filter\u003d\u0027ufshcd_command\u0027\".\nI really appreciate the great help.\n\nyhli@yhli:~/hd4/source/14_perfetto_3/perfetto$ tools/diff_test_trace_processor.py out/android/trace_processor_shell --query-metric-filter\u003d\u0027ufshcd_command\u0027\n[\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d] Running 1 tests.\n[ RUN      ] ufshcd_command.sql ufshcd_command.textproto\nTraceback (most recent call last):\n  File \"/usr/local/google/home/yhli/hd4/source/14_perfetto_3/perfetto/tools/diff_test_trace_processor.py\", line 482, in \u003cmodule\u003e\n    sys.exit(main())\n  File \"/usr/local/google/home/yhli/hd4/source/14_perfetto_3/perfetto/tools/diff_test_trace_processor.py\", line 415, in main\n    test_failure, perf_data, rebased \u003d run_all_tests(\n  File \"/usr/local/google/home/yhli/hd4/source/14_perfetto_3/perfetto/tools/diff_test_trace_processor.py\", line 214, in run_all_tests\n    result \u003d run_query_test(trace_processor, gen_trace_path, query_path,\n  File \"/usr/local/google/home/yhli/hd4/source/14_perfetto_3/perfetto/tools/diff_test_trace_processor.py\", line 155, in run_query_test\n    tp \u003d subprocess.Popen(\n  File \"/usr/lib/python3.9/subprocess.py\", line 951, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n  File \"/usr/lib/python3.9/subprocess.py\", line 1821, in _execute_child\n    raise child_exception_type(errno_num, err_msg, err_filename)\nOSError: [Errno 8] Exec format error: \u0027out/android/trace_processor_shell\u0027\n",
+      "revId": "12a19d53e415893ec02a8ddc6702b3ec4cb1ab36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
