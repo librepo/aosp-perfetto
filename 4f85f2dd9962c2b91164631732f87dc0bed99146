@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff8efb89_8a88bb21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-02T15:04:58Z",
+      "side": 1,
+      "message": "Nice, lgtm! Your choice if you want to wait for Sami\u0027s review. If he has any remaining nits, we can also fix them in a follow-up 😊",
+      "revId": "4f85f2dd9962c2b91164631732f87dc0bed99146",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
