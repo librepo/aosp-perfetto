@@ -112,6 +112,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05370823_5f4c716a",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-03-02T13:15:22Z",
+      "side": 1,
+      "message": "As per latest discussion on hangout, Implemented it by passing TraceContext to the ctr of CustomTlsState.",
+      "parentUuid": "c166d60b_5e630719",
+      "range": {
+        "startLine": 511,
+        "startChar": 22,
+        "endLine": 511,
+        "endChar": 59
+      },
+      "revId": "c8ab813ede0238996ac6789010c71debfc1b8e12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a341db00_bfd2385e",
@@ -149,6 +173,30 @@
       "side": 1,
       "message": "Let\u0027s discuss this and above comment offline.",
       "parentUuid": "a341db00_bfd2385e",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 95,
+        "endChar": 79
+      },
+      "revId": "c8ab813ede0238996ac6789010c71debfc1b8e12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a71c2008_a2cb2f6e",
+        "filename": "include/perfetto/tracing/internal/track_event_internal.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-03-02T13:15:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6f274c9_a98569ad",
       "range": {
         "startLine": 93,
         "startChar": 4,
