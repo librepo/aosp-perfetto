@@ -95,7 +95,6 @@ source_set("trace_to_text_lib") {
     "../../src/trace_processor/util:gzip",
   ]
   sources = [
-    "proto_full_utils.h",
     "trace_to_text.cc",
     "trace_to_text.h",
   ]
@@ -153,16 +152,11 @@ source_set("full") {
     ":trace_to_text_lib",
     ":utils",
     "../../gn:default_deps",
-    "../../gn:protobuf_full",
     "../../protos/perfetto/trace:zero",
   ]
   if (enable_perfetto_zlib) {
     deps += [ "../../gn:zlib" ]
   }
-  sources = [
-    "proto_full_utils.cc",
-    "proto_full_utils.h",
-  ]
 }
 
 if (enable_perfetto_ui) {

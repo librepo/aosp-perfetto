@@ -1927,10 +1927,6 @@ perfetto_filegroup(
 # GN target: //tools/trace_to_text:full
 perfetto_filegroup(
     name = "tools_trace_to_text_full",
-    srcs = [
-        "tools/trace_to_text/proto_full_utils.cc",
-        "tools/trace_to_text/proto_full_utils.h",
-    ],
 )
 
 perfetto_cc_proto_descriptor(
@@ -1955,7 +1951,6 @@ perfetto_filegroup(
 perfetto_filegroup(
     name = "tools_trace_to_text_trace_to_text_lib",
     srcs = [
-        "tools/trace_to_text/proto_full_utils.h",
         "tools/trace_to_text/trace_to_text.cc",
         "tools/trace_to_text/trace_to_text.h",
     ],
@@ -3898,7 +3893,6 @@ perfetto_cc_binary(
                ":src_trace_processor_metrics_gen_cc_metrics_descriptor",
                ":tools_trace_to_text_gen_cc_trace_descriptor",
            ] + PERFETTO_CONFIG.deps.jsoncpp +
-           PERFETTO_CONFIG.deps.protobuf_full +
            PERFETTO_CONFIG.deps.sqlite +
            PERFETTO_CONFIG.deps.sqlite_ext_percentile +
            PERFETTO_CONFIG.deps.zlib + [
