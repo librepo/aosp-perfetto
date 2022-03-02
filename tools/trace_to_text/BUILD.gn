@@ -153,14 +153,15 @@ source_set("full") {
     ":trace_to_text_lib",
     ":utils",
     "../../gn:default_deps",
-    "../../gn:protobuf_full",
+
+    #    "../../gn:protobuf_full",
     "../../protos/perfetto/trace:zero",
   ]
   if (enable_perfetto_zlib) {
     deps += [ "../../gn:zlib" ]
   }
   sources = [
-    "proto_full_utils.cc",
+    #    "proto_full_utils.cc",
     "proto_full_utils.h",
   ]
 }

@@ -9191,9 +9191,6 @@ filegroup {
 // GN: //tools/trace_to_text:full
 filegroup {
     name: "perfetto_tools_trace_to_text_full",
-    srcs: [
-        "tools/trace_to_text/proto_full_utils.cc",
-    ],
 }
 
 // GN: //tools/trace_to_text:gen_cc_trace_descriptor
@@ -10002,7 +9999,6 @@ cc_binary_host {
         ":perfetto_tools_trace_to_text_utils",
     ],
     static_libs: [
-        "libprotobuf-cpp-full",
         "libsqlite",
         "libz",
     ],
