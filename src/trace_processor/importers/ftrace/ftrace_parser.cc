@@ -61,6 +61,7 @@
 #include "protos/perfetto/trace/ftrace/task.pbzero.h"
 #include "protos/perfetto/trace/ftrace/tcp.pbzero.h"
 #include "protos/perfetto/trace/ftrace/thermal.pbzero.h"
+#include "protos/perfetto/trace/ftrace/ufs.pbzero.h"
 #include "protos/perfetto/trace/ftrace/vmscan.pbzero.h"
 #include "protos/perfetto/trace/ftrace/workqueue.pbzero.h"
 #include "protos/perfetto/trace/interned_data/interned_data.pbzero.h"
@@ -684,6 +685,10 @@ util::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
       }
       case FtraceEvent::kKfreeSkbFieldNumber: {
         ParseKfreeSkb(ts, data);
+        break;
+      }
+      case FtraceEvent::kUfshcdCommandFieldNumber: {
+        ParseUfshcdCommand(ts, data);
         break;
       }
       default:
@@ -1895,6 +1900,29 @@ void FtraceParser::ParseKfreeSkb(int64_t timestamp,
       context_->track_tracker->InternGlobalCounterTrack(kfree_skb_name_id_);
   context_->event_tracker->PushCounter(
       timestamp, static_cast<double>(num_of_kfree_skb_), track);
+}
+
+void FtraceParser::ParseUfshcdCommand(int64_t timestamp,
+                                      protozero::ConstBytes blob) {
+  protos::pbzero::UfshcdCommandFtraceEvent::Decoder evt(blob.data, blob.size);
+  base::StackString<64> counter_name("Ufs Cmd Queue Util");
+  StringId name = context_->storage->InternString(counter_name.string_view());
+  uint32_t tmp = evt.doorbell();
+  size_t num = 0;
+
+  if (tmp > 0) {
+    // Counting how many bits set are 1.
+    while (tmp) {
+        tmp &= (tmp - 1);
+        num++;
+    }
+  } else {
+    num = 1;
+  }
+  // Push bits set to global counter.
+  TrackId track = context_->track_tracker->InternGlobalCounterTrack(name);
+  context_->event_tracker->PushCounter(timestamp, static_cast<double>(num),
+                                       track);
 }
 
 }  // namespace trace_processor

@@ -63,6 +63,7 @@ import "protos/perfetto/trace/ftrace/systrace.proto";
 import "protos/perfetto/trace/ftrace/task.proto";
 import "protos/perfetto/trace/ftrace/tcp.proto";
 import "protos/perfetto/trace/ftrace/thermal.proto";
+import "protos/perfetto/trace/ftrace/ufs.proto";
 import "protos/perfetto/trace/ftrace/vmscan.proto";
 import "protos/perfetto/trace/ftrace/workqueue.proto";
 import "protos/perfetto/trace/ftrace/generic.proto";
@@ -462,5 +463,7 @@ message FtraceEvent {
     NapiGroReceiveEntryFtraceEvent napi_gro_receive_entry = 365;
     NapiGroReceiveExitFtraceEvent napi_gro_receive_exit = 366;
     KfreeSkbFtraceEvent kfree_skb = 367;
+    UfshcdCommandFtraceEvent ufshcd_command = 368;
+    UfshcdClkGatingFtraceEvent ufshcd_clk_gating = 369;
   }
 }

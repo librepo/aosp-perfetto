@@ -5583,6 +5583,27 @@ message CdevUpdateFtraceEvent {
 
 // End of protos/perfetto/trace/ftrace/thermal.proto
 
+// Begin of protos/perfetto/trace/ftrace/ufs.proto
+
+message UfshcdCommandFtraceEvent {
+  optional string dev_name = 1;
+  optional uint32 doorbell = 2;
+  optional uint32 intr = 3;
+  optional uint64 lba = 4;
+  optional uint32 opcode = 5;
+  optional string str = 6;
+  optional uint32 tag = 7;
+  optional int32 transfer_len = 8;
+  optional uint32 group_id = 9;
+  optional uint32 str_t = 10;
+}
+message UfshcdClkGatingFtraceEvent {
+  optional string dev_name = 1;
+  optional int32 state = 2;
+}
+
+// End of protos/perfetto/trace/ftrace/ufs.proto
+
 // Begin of protos/perfetto/trace/ftrace/vmscan.proto
 
 message MmVmscanDirectReclaimBeginFtraceEvent {
@@ -6020,6 +6041,8 @@ message FtraceEvent {
     NapiGroReceiveEntryFtraceEvent napi_gro_receive_entry = 365;
     NapiGroReceiveExitFtraceEvent napi_gro_receive_exit = 366;
     KfreeSkbFtraceEvent kfree_skb = 367;
+    UfshcdCommandFtraceEvent ufshcd_command = 368;
+    UfshcdClkGatingFtraceEvent ufshcd_clk_gating = 369;
   }
 }
 
