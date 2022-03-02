@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45eb13ea_9e310853",
+        "filename": "tools/trace_to_text/trace_to_text.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-03-02T19:44:01Z",
+      "side": 1,
+      "message": "ToDo: Rename it to `TracePacketToText`",
+      "range": {
+        "startLine": 76,
+        "startChar": 26,
+        "endLine": 76,
+        "endChar": 41
+      },
+      "revId": "b2677d30da952d6fc4b59d525c3e950a9ecf634e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
