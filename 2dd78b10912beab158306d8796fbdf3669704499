@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd99f95f_e117b909",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-02T13:31:32Z",
+      "side": 1,
+      "message": "Nice! lgtm % nits/comments below 😊",
+      "revId": "2dd78b10912beab158306d8796fbdf3669704499",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76f63b4b_469d3805",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-02T13:31:32Z",
+      "side": 1,
+      "message": "nit: to store",
+      "range": {
+        "startLine": 132,
+        "startChar": 42,
+        "endLine": 132,
+        "endChar": 43
+      },
+      "revId": "2dd78b10912beab158306d8796fbdf3669704499",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b1d43b4_37c767f1",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-02T13:31:32Z",
+      "side": 1,
+      "message": "maybe instead: \"session data, which is not reset when incremental state is cleared (e.g., configuration options).\"",
+      "range": {
+        "startLine": 133,
+        "startChar": 5,
+        "endLine": 133,
+        "endChar": 41
+      },
+      "revId": "2dd78b10912beab158306d8796fbdf3669704499",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8eccf432_7675c29c",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-02T13:31:32Z",
+      "side": 1,
+      "message": "Don\u0027t think we really need this since DataSource is a friend class, so we could just access tls_inst_ directly from CreateDataSourceCustomTLSImpl(). If you decide to keep the accessor, let\u0027s make it private.",
+      "range": {
+        "startLine": 248,
+        "startChar": 4,
+        "endLine": 250,
+        "endChar": 5
+      },
+      "revId": "2dd78b10912beab158306d8796fbdf3669704499",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56b67eee_3b6fdb8b",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-02T13:31:32Z",
+      "side": 1,
+      "message": "TraceContext\u0027s",
+      "range": {
+        "startLine": 504,
+        "startChar": 59,
+        "endLine": 504,
+        "endChar": 60
+      },
+      "revId": "2dd78b10912beab158306d8796fbdf3669704499",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90e905fb_09beadd7",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-02T13:31:32Z",
+      "side": 1,
+      "message": "I assume this isn\u0027t relevant anymore? (let\u0027s remove it)",
+      "range": {
+        "startLine": 506,
+        "startChar": 0,
+        "endLine": 506,
+        "endChar": 40
+      },
+      "revId": "2dd78b10912beab158306d8796fbdf3669704499",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
