@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "abcc2289_657b447d",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-03-02T14:22:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76f63b4b_469d3805",
+      "range": {
+        "startLine": 132,
+        "startChar": 42,
+        "endLine": 132,
+        "endChar": 43
+      },
+      "revId": "2dd78b10912beab158306d8796fbdf3669704499",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b1d43b4_37c767f1",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-03-02T13:31:32Z",
       "side": 1,
       "message": "maybe instead: \"session data, which is not reset when incremental state is cleared (e.g., configuration options).\"",
+      "range": {
+        "startLine": 133,
+        "startChar": 5,
+        "endLine": 133,
+        "endChar": 41
+      },
+      "revId": "2dd78b10912beab158306d8796fbdf3669704499",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4da5f7e_e2a89e73",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-03-02T14:22:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b1d43b4_37c767f1",
       "range": {
         "startLine": 133,
         "startChar": 5,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b45abaf_e80bb403",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-03-02T14:22:51Z",
+      "side": 1,
+      "message": "Done.\n\nMy bad. Didn\u0027t realise that.",
+      "parentUuid": "8eccf432_7675c29c",
+      "range": {
+        "startLine": 248,
+        "startChar": 4,
+        "endLine": 250,
+        "endChar": 5
+      },
+      "revId": "2dd78b10912beab158306d8796fbdf3669704499",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56b67eee_3b6fdb8b",
@@ -110,6 +182,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d46cbebd_a777a608",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-03-02T14:22:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56b67eee_3b6fdb8b",
+      "range": {
+        "startLine": 504,
+        "startChar": 59,
+        "endLine": 504,
+        "endChar": 60
+      },
+      "revId": "2dd78b10912beab158306d8796fbdf3669704499",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90e905fb_09beadd7",
@@ -123,6 +219,30 @@
       "writtenOn": "2022-03-02T13:31:32Z",
       "side": 1,
       "message": "I assume this isn\u0027t relevant anymore? (let\u0027s remove it)",
+      "range": {
+        "startLine": 506,
+        "startChar": 0,
+        "endLine": 506,
+        "endChar": 40
+      },
+      "revId": "2dd78b10912beab158306d8796fbdf3669704499",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06cce499_32ced196",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-03-02T14:22:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90e905fb_09beadd7",
       "range": {
         "startLine": 506,
         "startChar": 0,
