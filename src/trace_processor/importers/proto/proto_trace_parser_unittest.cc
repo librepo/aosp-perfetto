@@ -595,6 +595,22 @@ TEST_F(ProtoTraceParserTest, LoadCpuFreq) {
   EXPECT_EQ(context_.storage->cpu_counter_track_table().cpu()[0], 10u);
 }
 
+TEST_F(ProtoTraceParserTest, LoadCpuFreqKHz) {
+  auto* packet = trace_->add_packet();
+  uint64_t ts = 1000;
+  packet->set_timestamp(ts);
+  auto* bundle = packet->set_sys_stats();
+  uint32_t value = 1001000;
+  bundle->add_cpufreq_khz(value);
+
+  EXPECT_CALL(*event_, PushCounter(static_cast<int64_t>(ts), DoubleEq(value),
+                                   TrackId{0u}));
+  Tokenize();
+  context_.sorter->ExtractEventsForced();
+
+  EXPECT_EQ(context_.storage->track_table().row_count(), 1u);
+}
+
 TEST_F(ProtoTraceParserTest, LoadMemInfo) {
   auto* packet = trace_->add_packet();
   uint64_t ts = 1000;
