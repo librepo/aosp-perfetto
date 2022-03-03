@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a910f49c_25c430a0",
+        "filename": "src/trace_processor/util/protozero_to_text.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-03-03T21:33:41Z",
+      "side": 0,
+      "message": "Hoping there won\u0027t be side effect of this change at other places where pb0_to_text utility is being used.",
+      "range": {
+        "startLine": 258,
+        "startChar": 67,
+        "endLine": 258,
+        "endChar": 68
+      },
+      "revId": "a930f3799c34bedb97a76b2292ac02b3bc053ccb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
