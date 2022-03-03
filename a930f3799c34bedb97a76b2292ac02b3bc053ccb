@@ -22,6 +22,30 @@
       },
       "revId": "a930f3799c34bedb97a76b2292ac02b3bc053ccb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7025184c_6221a3ca",
+        "filename": "src/trace_processor/util/protozero_to_text.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-03T23:35:27Z",
+      "side": 0,
+      "message": "If we\u0027re improving compatibility with libprotobuf, should be fine.",
+      "parentUuid": "a910f49c_25c430a0",
+      "range": {
+        "startLine": 258,
+        "startChar": 67,
+        "endLine": 258,
+        "endChar": 68
+      },
+      "revId": "a930f3799c34bedb97a76b2292ac02b3bc053ccb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
