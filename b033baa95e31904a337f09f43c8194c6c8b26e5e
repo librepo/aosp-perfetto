@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dad305a1_02693e42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-03T13:46:36Z",
+      "side": 1,
+      "message": "Thanks for the contribution: some comments below!",
+      "revId": "b033baa95e31904a337f09f43c8194c6c8b26e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "472cc3ba_e982cd90",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1908,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-03T13:46:36Z",
+      "side": 1,
+      "message": "nit: you don\u0027t need to use stack_string - just pass the string constant directly to intern string",
+      "range": {
+        "startLine": 1907,
+        "startChar": 78,
+        "endLine": 1908,
+        "endChar": 59
+      },
+      "revId": "b033baa95e31904a337f09f43c8194c6c8b26e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79b7d63d_adf0420b",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1908,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-03T13:46:36Z",
+      "side": 1,
+      "message": "nit: I\u0027d use a shorter name for this with correct capitalization: Maybe something like \"UFS Command Count\"?",
+      "range": {
+        "startLine": 1908,
+        "startChar": 38,
+        "endLine": 1908,
+        "endChar": 56
+      },
+      "revId": "b033baa95e31904a337f09f43c8194c6c8b26e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60c640cc_ecc76c03",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1909,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-03T13:46:36Z",
+      "side": 1,
+      "message": "Can you intern this in the constructor instead as this is a constant?",
+      "range": {
+        "startLine": 1909,
+        "startChar": 19,
+        "endLine": 1909,
+        "endChar": 77
+      },
+      "revId": "b033baa95e31904a337f09f43c8194c6c8b26e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5eb6f250_d15c7974",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1918,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-03T13:46:36Z",
+      "side": 1,
+      "message": "Can you use PERFETTO_POPCOUNT (defined https://cs.android.com/android/platform/superproject/+/master:external/perfetto/include/perfetto/base/compiler.h;l\u003d90?q\u003df:perfetto%20popcount) for this?",
+      "range": {
+        "startLine": 1913,
+        "startChar": 16,
+        "endLine": 1918,
+        "endChar": 5
+      },
+      "revId": "b033baa95e31904a337f09f43c8194c6c8b26e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5baa4cbb_d27084b9",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1922,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-03T13:46:36Z",
+      "side": 1,
+      "message": "nit: comment is unnecessary",
+      "range": {
+        "startLine": 1921,
+        "startChar": 3,
+        "endLine": 1922,
+        "endChar": 37
+      },
+      "revId": "b033baa95e31904a337f09f43c8194c6c8b26e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "420339cc_c5287306",
+        "filename": "src/traced/probes/ftrace/test/data/synthetic/events/ufs/ufshcd_clk_gating/format",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-03T13:46:36Z",
+      "side": 1,
+      "message": "We don\u0027t seem to be parsing this event in trace processor?",
+      "range": {
+        "startLine": 1,
+        "startChar": 6,
+        "endLine": 1,
+        "endChar": 23
+      },
+      "revId": "b033baa95e31904a337f09f43c8194c6c8b26e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3acca850_5b9a38bf",
+        "filename": "test/trace_processor/include_index",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-03T13:46:36Z",
+      "side": 1,
+      "message": "I wouldn\u0027t be so specific here. Maybe call this io instead of ufs?",
+      "range": {
+        "startLine": 17,
+        "startChar": 17,
+        "endLine": 18,
+        "endChar": 9
+      },
+      "revId": "b033baa95e31904a337f09f43c8194c6c8b26e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
