@@ -39,6 +39,30 @@
       },
       "revId": "e0042358d4c624e94ecdab57c65d2b6adf9c76f0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18027303_a87ca170",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-03-03T19:19:13Z",
+      "side": 1,
+      "message": "Added unit test and I can see it is passed using `./out/linux/perfetto_unittests`\n```\n[ RUN      ] ProtoTraceParserTest.LoadCpuFreqKHz\n[       OK ] ProtoTraceParserTest.LoadCpuFreqKHz (2 ms)\n```",
+      "parentUuid": "d811d343_788a4eb3",
+      "range": {
+        "startLine": 196,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 78
+      },
+      "revId": "e0042358d4c624e94ecdab57c65d2b6adf9c76f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
