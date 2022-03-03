@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02b1487d_34e26f4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-03T16:55:55Z",
+      "side": 1,
+      "message": "+1 on BUILD.gn with comment addressed.\nWill leave the rest to Lalit",
+      "revId": "5c9b5f588285220406434c4349d3ebca65275595",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9c0c2fb_4cd44622",
@@ -14,6 +31,30 @@
       "writtenOn": "2022-03-03T14:13:23Z",
       "side": 1,
       "message": "Can we just call this \"lib\" at this point given that we don\u0027t have any ambiguity?",
+      "range": {
+        "startLine": 75,
+        "startChar": 12,
+        "endLine": 75,
+        "endChar": 29
+      },
+      "revId": "5c9b5f588285220406434c4349d3ebca65275595",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ef24617_d7d5086a",
+        "filename": "tools/trace_to_text/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-03T16:55:55Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "e9c0c2fb_4cd44622",
       "range": {
         "startLine": 75,
         "startChar": 12,
