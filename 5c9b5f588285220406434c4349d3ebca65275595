@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b80f8c3_dff3661b",
+        "filename": "tools/trace_to_text/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-03-03T20:21:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9c0c2fb_4cd44622",
+      "range": {
+        "startLine": 75,
+        "startChar": 12,
+        "endLine": 75,
+        "endChar": 29
+      },
+      "revId": "5c9b5f588285220406434c4349d3ebca65275595",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b8192c5_7bc2538d",
@@ -78,6 +102,30 @@
       "writtenOn": "2022-03-03T14:13:23Z",
       "side": 1,
       "message": "nit: I\u0027d do this in functions where you need it, not here.",
+      "range": {
+        "startLine": 40,
+        "startChar": 46,
+        "endLine": 41,
+        "endChar": 59
+      },
+      "revId": "5c9b5f588285220406434c4349d3ebca65275595",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ffe4baf_fe932706",
+        "filename": "tools/trace_to_text/trace_to_text.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-03-03T20:21:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b8192c5_7bc2538d",
       "range": {
         "startLine": 40,
         "startChar": 46,
@@ -111,6 +159,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d89ed920_0d3c692e",
+        "filename": "tools/trace_to_text/trace_to_text.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-03-03T20:21:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf3f19a0_2a1e1f03",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 18
+      },
+      "revId": "5c9b5f588285220406434c4349d3ebca65275595",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12ef03e2_a5705493",
@@ -134,6 +206,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2c0786a_2c74b8f8",
+        "filename": "tools/trace_to_text/trace_to_text.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-03-03T20:21:06Z",
+      "side": 1,
+      "message": "std::ostream::write expects 2nd argument of type std::streamsize ( which is different from std::size)",
+      "parentUuid": "12ef03e2_a5705493",
+      "range": {
+        "startLine": 93,
+        "startChar": 34,
+        "endLine": 93,
+        "endChar": 62
+      },
+      "revId": "5c9b5f588285220406434c4349d3ebca65275595",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "350d0af1_e48cd314",
@@ -147,6 +243,30 @@
       "writtenOn": "2022-03-03T14:13:23Z",
       "side": 1,
       "message": "nit: base::ignore_result",
+      "range": {
+        "startLine": 104,
+        "startChar": 8,
+        "endLine": 105,
+        "endChar": 19
+      },
+      "revId": "5c9b5f588285220406434c4349d3ebca65275595",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c3d1f2b_2f5abeb3",
+        "filename": "tools/trace_to_text/trace_to_text.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-03-03T20:21:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "350d0af1_e48cd314",
       "range": {
         "startLine": 104,
         "startChar": 8,
