@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd4ed5cb_4ed66739",
+        "filename": "src/trace_processor/db/compare.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-03T18:05:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "587feee2_788d0ab2",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 16
+      },
+      "revId": "0b59a963e7e710a363109f99398299e351fddc56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce074c21_a44b0041",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-02-21T12:39:16Z",
       "side": 1,
       "message": "why this here? It doesn\u0027t seem used anywhere in this file. Maybe move to the .cc file where this is used so we don\u0027t leak sqlite3.h includes through headers?",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 20
+      },
+      "revId": "0b59a963e7e710a363109f99398299e351fddc56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9378cee_e46850b5",
+        "filename": "src/trace_processor/db/compare.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-03T18:05:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce074c21_a44b0041",
       "range": {
         "startLine": 29,
         "startChar": 0,
