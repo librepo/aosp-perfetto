@@ -16,6 +16,69 @@
       "message": "PTAL thanks!",
       "revId": "19251677ff77fa331a402380bb3491589e4af093",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ea4f0c3_375c0728",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-03T23:36:58Z",
+      "side": 1,
+      "message": "Thanks! It feels that package-lock.json is missing though",
+      "revId": "19251677ff77fa331a402380bb3491589e4af093",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e43d598_ffb27829",
+        "filename": "ui/build.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-03T23:36:58Z",
+      "side": 1,
+      "message": "no-depscheck? no-deps?",
+      "range": {
+        "startLine": 141,
+        "startChar": 28,
+        "endLine": 141,
+        "endChar": 33
+      },
+      "revId": "19251677ff77fa331a402380bb3491589e4af093",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6ef016c_f45e97b9",
+        "filename": "ui/package.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-03T23:36:58Z",
+      "side": 1,
+      "message": "did you do a ui build though (via install-build-deps)? This should have updated package-lock.json as well.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 26
+      },
+      "revId": "19251677ff77fa331a402380bb3491589e4af093",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
