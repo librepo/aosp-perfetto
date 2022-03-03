@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9ac692a_670f3535",
+        "filename": "tools/trace_to_text/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-03-03T11:08:57Z",
+      "side": 1,
+      "message": "yes, at this point graph is exactly this, after renaming \"trace_to_text_all_files\" to \"main\".\n\nplus a few more deps of \"main\"...\n\"main\" \u003d \":lib\" + \"main.cc\" + {a few more trace_to_X targets}, where X \u003d [JSON, ... ]",
+      "parentUuid": "dda045ef_c024c5ec",
+      "range": {
+        "startLine": 93,
+        "startChar": 12,
+        "endLine": 93,
+        "endChar": 35
+      },
+      "revId": "b2677d30da952d6fc4b59d525c3e950a9ecf634e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45eb13ea_9e310853",
@@ -60,6 +84,30 @@
       "writtenOn": "2022-03-03T11:01:27Z",
       "side": 1,
       "message": "std:: ? (std::string)",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 6
+      },
+      "revId": "b2677d30da952d6fc4b59d525c3e950a9ecf634e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7bc3fb3_6b371bf6",
+        "filename": "tools/trace_to_text/trace_to_text.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-03-03T11:08:57Z",
+      "side": 1,
+      "message": "`using std::string;` declared at the top. (It\u0027s a x.cc file, so it should be fine).",
+      "parentUuid": "c59e3809_4493b5e7",
       "range": {
         "startLine": 76,
         "startChar": 0,

@@ -34,6 +34,24 @@
       "parentUuid": "30cebbd4_dce6c3ef",
       "revId": "8a197eee6f38dfa27a824d5977ec82eee80f83da",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e7a10bf_acf70579",
+        "filename": "tools/trace_to_text/trace_to_text.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-03-03T11:08:57Z",
+      "side": 1,
+      "message": "got it.",
+      "parentUuid": "095cc944_35b2e743",
+      "revId": "8a197eee6f38dfa27a824d5977ec82eee80f83da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
