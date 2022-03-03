@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "030cfd67_45e7c11f",
+        "filename": "tools/trace_to_text/trace_to_text.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-03T21:16:29Z",
+      "side": 1,
+      "message": "nit: base::ignore_result",
+      "range": {
+        "startLine": 104,
+        "startChar": 8,
+        "endLine": 105,
+        "endChar": 19
+      },
+      "revId": "ff09d2e4f0188437ddfa71db3647b4b5aa61b0c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
