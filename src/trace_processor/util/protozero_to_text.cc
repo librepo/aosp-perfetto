@@ -255,11 +255,11 @@ void ProtozeroToTextInternal(const std::string& type,
         protos::pbzero::FieldDescriptorProto::TYPE_MESSAGE) {
       if (include_new_lines) {
         StrAppend(output, output->empty() ? "" : "\n", *indents,
-                  FormattedFieldDescriptorName(field_descriptor), ": {");
+                  FormattedFieldDescriptorName(field_descriptor), " {");
         IncreaseIndents(indents);
       } else {
         StrAppend(output, output->empty() ? "" : " ",
-                  FormattedFieldDescriptorName(field_descriptor), ": {");
+                  FormattedFieldDescriptorName(field_descriptor), " {");
       }
       ProtozeroToTextInternal(field_descriptor.resolved_type_name(),
                               field.as_bytes(), new_lines_mode, pool, indents,
@@ -285,8 +285,9 @@ void ProtozeroToTextInternal(const std::string& type,
 std::string ProtozeroToText(const DescriptorPool& pool,
                             const std::string& type,
                             protozero::ConstBytes protobytes,
-                            NewLinesMode new_lines_mode) {
-  std::string indent = "";
+                            NewLinesMode new_lines_mode,
+                            uint32_t initial_indent_depth) {
+  std::string indent = std::string(2 * initial_indent_depth, ' ');
   std::string final_result;
   ProtozeroToTextInternal(type, protobytes, new_lines_mode, pool, &indent,
                           &final_result);
