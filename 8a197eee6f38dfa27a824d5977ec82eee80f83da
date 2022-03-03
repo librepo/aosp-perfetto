@@ -16,6 +16,24 @@
       "message": "Qn: How do we detect if decoder failed ?",
       "revId": "8a197eee6f38dfa27a824d5977ec82eee80f83da",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "095cc944_35b2e743",
+        "filename": "tools/trace_to_text/trace_to_text.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-03T11:01:27Z",
+      "side": 1,
+      "message": "decoder doesn\u0027t do strong error/type checkng. THe only thing you can do is checking if bytes_left() \u003e 0. It if is, it\u0027s a decoding error, because it should consume all input.",
+      "parentUuid": "30cebbd4_dce6c3ef",
+      "revId": "8a197eee6f38dfa27a824d5977ec82eee80f83da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

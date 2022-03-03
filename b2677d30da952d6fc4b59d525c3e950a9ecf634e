@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dda045ef_c024c5ec",
+        "filename": "tools/trace_to_text/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-03T11:01:27Z",
+      "side": 1,
+      "message": "can you explain semantically what\u0027s the difference between this and _lib?\n\nUnless we are missing something, I think at this point the graph should be simply:\n\n- lib: everything % main.cc  (for the tests)\n- main: lib + main.cc\n- the two exe targets (exe and wasm) depending on :main\n- the test depending on :lib\n\nor am I missing some other dep?",
+      "range": {
+        "startLine": 93,
+        "startChar": 12,
+        "endLine": 93,
+        "endChar": 35
+      },
+      "revId": "b2677d30da952d6fc4b59d525c3e950a9ecf634e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "45eb13ea_9e310853",
         "filename": "tools/trace_to_text/trace_to_text.cc",
         "patchSetId": 4
@@ -19,6 +42,29 @@
         "startChar": 26,
         "endLine": 76,
         "endChar": 41
+      },
+      "revId": "b2677d30da952d6fc4b59d525c3e950a9ecf634e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c59e3809_4493b5e7",
+        "filename": "tools/trace_to_text/trace_to_text.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-03T11:01:27Z",
+      "side": 1,
+      "message": "std:: ? (std::string)",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 6
       },
       "revId": "b2677d30da952d6fc4b59d525c3e950a9ecf634e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
