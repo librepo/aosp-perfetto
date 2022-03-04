@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99f8f5c3_7960e770",
+        "filename": "python/perfetto/trace_processor/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-04T16:05:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a2c0a52_79a4f5d8",
+      "revId": "5156d6c4287d71f8ae1d71d9978759f06dea9708",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3c6a04c_25399832",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-03-04T11:16:47Z",
       "side": 1,
       "message": "Unrelated change?",
+      "revId": "5156d6c4287d71f8ae1d71d9978759f06dea9708",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86f4d49d_6d081b19",
+        "filename": "python/perfetto/trace_processor/shell.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-04T16:05:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3c6a04c_25399832",
       "revId": "5156d6c4287d71f8ae1d71d9978759f06dea9708",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

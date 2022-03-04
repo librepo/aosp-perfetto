@@ -82,6 +82,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "938bc2ef_ddb5f1d3",
+        "filename": "src/profiling/memory/client_api_factory_standalone.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-04T16:05:29Z",
+      "side": 1,
+      "message": "Changed to PERFETTO_HEAPPROFD_BLOCKING_INIT as I think this is probably the most friendly but accurate name.",
+      "parentUuid": "4e8aa26c_0f456a04",
+      "range": {
+        "startLine": 112,
+        "startChar": 28,
+        "endLine": 112,
+        "endChar": 66
+      },
+      "revId": "771f73b9c8ffc642512e7d18043a4e80aeb9c335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "358d2c46_fa9d00e7",
@@ -95,6 +119,30 @@
       "writtenOn": "2022-03-03T19:05:42Z",
       "side": 1,
       "message": "maybe `w \u0026\u0026 w[0] \u003d\u003d \u00271\u0027` is enough and cover cases of people mis-adding quotes or spaces in the cmdline?",
+      "range": {
+        "startLine": 113,
+        "startChar": 13,
+        "endLine": 113,
+        "endChar": 32
+      },
+      "revId": "771f73b9c8ffc642512e7d18043a4e80aeb9c335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f14d70c_6cf15b9f",
+        "filename": "src/profiling/memory/client_api_factory_standalone.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-04T16:05:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "358d2c46_fa9d00e7",
       "range": {
         "startLine": 113,
         "startChar": 13,
