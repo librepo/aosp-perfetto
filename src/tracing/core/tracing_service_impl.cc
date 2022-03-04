@@ -3283,6 +3283,7 @@ void TracingServiceImpl::EmitLifecycleEvents(
     for (int64_t ts : event.timestamps) {
       protozero::HeapBuffered<protos::pbzero::TracePacket> packet;
       packet->set_timestamp(static_cast<uint64_t>(ts));
+      // packet->set_clock_id(GetClockId());
       packet->set_trusted_uid(static_cast<int32_t>(uid_));
       packet->set_trusted_packet_sequence_id(kServicePacketSequenceID);
 
