@@ -26,7 +26,7 @@ export function assertExists<A>(value: A | null | undefined): A {
 }
 
 export function assertTrue(value: boolean, optMsg?: string) {
-  if (value !== true) {
+  if (!value) {
     throw new Error(optMsg ? optMsg : 'Failed assertion');
   }
 }
@@ -40,6 +40,7 @@ export function setErrorHandler(handler: ErrorHandler) {
 }
 
 export function reportError(err: ErrorEvent|PromiseRejectionEvent|{}) {
+  console.log('caught error: ' + JSON.stringify(err));
   let errLog = '';
   let errorObj = undefined;
 
