@@ -10516,6 +10516,11 @@ filegroup {
     srcs: ["python/perfetto/trace_processor/*.descriptor*"],
     path: "python",
 }
+ 
+filegroup {
+   name: "perfetto-trace-merged-proto",
+   srcs: ["protos/perfetto/trace/perfetto_trace.proto"],
+}
 
 // Added automatically by a large-scale-change that took the approach of
 // 'apply every license found to every target'. While this makes sure we respect
