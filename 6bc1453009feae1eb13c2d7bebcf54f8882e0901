@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "340c3925_58c31c87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-03-04T17:55:59Z",
+      "side": 1,
+      "message": "Heat!",
+      "revId": "6bc1453009feae1eb13c2d7bebcf54f8882e0901",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "769a3b89_d3bbbe51",
+        "filename": "tools/measure_tp_performance.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-03-04T17:55:59Z",
+      "side": 1,
+      "message": "We changed this",
+      "range": {
+        "startLine": 92,
+        "startChar": 7,
+        "endLine": 92,
+        "endChar": 45
+      },
+      "revId": "6bc1453009feae1eb13c2d7bebcf54f8882e0901",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c986c96_d2f4ea71",
+        "filename": "tools/measure_tp_performance.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-03-04T17:55:59Z",
+      "side": 1,
+      "message": "Maybe let\u0027s add a description that says that this is a script to profile trace processor using heapprofd/perfetto tools?",
+      "range": {
+        "startLine": 135,
+        "startChar": 34,
+        "endLine": 135,
+        "endChar": 36
+      },
+      "revId": "6bc1453009feae1eb13c2d7bebcf54f8882e0901",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a0a3ef8_6f343787",
+        "filename": "tools/measure_tp_performance.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-03-04T17:55:59Z",
+      "side": 1,
+      "message": "dump_at_max\u003d",
+      "range": {
+        "startLine": 153,
+        "startChar": 25,
+        "endLine": 153,
+        "endChar": 29
+      },
+      "revId": "6bc1453009feae1eb13c2d7bebcf54f8882e0901",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2aa0c06c_df5dec9e",
+        "filename": "tools/measure_tp_performance.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-03-04T17:55:59Z",
+      "side": 1,
+      "message": "dump_at_max\u003d",
+      "range": {
+        "startLine": 155,
+        "startChar": 25,
+        "endLine": 155,
+        "endChar": 30
+      },
+      "revId": "6bc1453009feae1eb13c2d7bebcf54f8882e0901",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
