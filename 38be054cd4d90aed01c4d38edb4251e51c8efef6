@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29f7ca1a_b9e3e40b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1612058
+      },
+      "writtenOn": "2022-03-07T03:13:45Z",
+      "side": 1,
+      "message": "Hi Lalit,\nI needed to rebase to avoid conflicts, and it needs your approval again.\nThanks!",
+      "revId": "38be054cd4d90aed01c4d38edb4251e51c8efef6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
