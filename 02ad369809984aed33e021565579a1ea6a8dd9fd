@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42987267_47ee700a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 30
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-07T12:10:48Z",
+      "side": 1,
+      "message": "At the moment, I\u0027m keeping a Map(an Array in the previous revision) of targets in memory and updating this Map on usb `connect` and `disconnect` events.\n\nActually, I\u0027ll put the `navigator.usb.getDevices()` call in an `init` method that\u0027s only called once at load time.",
+      "parentUuid": "b19742d1_64fc913f",
+      "revId": "02ad369809984aed33e021565579a1ea6a8dd9fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3eaa5396_ad6647cf",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-02-24T16:01:57Z",
       "side": 1,
       "message": "I can\u0027t see how serialising the recording target could ever work really. I wouldn\u0027t spend time on this and just make sure it does something graceful. (i.e. doesn\u0027t crash and saves the rest of the config)",
+      "revId": "02ad369809984aed33e021565579a1ea6a8dd9fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3c11aa3_41f743a1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 30
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-07T12:10:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3eaa5396_ad6647cf",
       "revId": "02ad369809984aed33e021565579a1ea6a8dd9fd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -86,6 +122,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b9c54f8_747cc414",
+        "filename": "ui/src/base/deferred.ts",
+        "patchSetId": 30
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-07T12:10:48Z",
+      "side": 1,
+      "message": "Added unit tests.",
+      "parentUuid": "64cdbbae_b669c02d",
+      "revId": "02ad369809984aed33e021565579a1ea6a8dd9fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd6ab781_3a11ceaf",
@@ -133,6 +187,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "363df74d_97fcc727",
+        "filename": "ui/src/base/deferred.ts",
+        "patchSetId": 30
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-07T12:10:48Z",
+      "side": 1,
+      "message": "Removed the change to `deferred`.",
+      "parentUuid": "cd6ab781_3a11ceaf",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 5
+      },
+      "revId": "02ad369809984aed33e021565579a1ea6a8dd9fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc00529c_0644174a",
@@ -146,6 +224,30 @@
       "writtenOn": "2022-02-24T16:01:57Z",
       "side": 1,
       "message": "nit: rather than Array it might be nice to store this as a Map from serial -\u003e AndroidWebusbTarget. This will make the filtering in \u0027disconnect\u0027 easier  and will also prevent ever ending up with the same device in the targets twice which seems like a bug we might end up having as the logic below grows.",
+      "range": {
+        "startLine": 21,
+        "startChar": 38,
+        "endLine": 21,
+        "endChar": 40
+      },
+      "revId": "02ad369809984aed33e021565579a1ea6a8dd9fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c913df43_7b8f624d",
+        "filename": "ui/src/common/recordingV2/android_webusb_target_factory.ts",
+        "patchSetId": 30
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-07T12:10:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc00529c_0644174a",
       "range": {
         "startLine": 21,
         "startChar": 38,
@@ -179,6 +281,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a65131f5_566296d3",
+        "filename": "ui/src/common/recordingV2/android_webusb_target_factory.ts",
+        "patchSetId": 30
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-07T12:10:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89c7b412_7d8e6062",
+      "range": {
+        "startLine": 35,
+        "startChar": 53,
+        "endLine": 35,
+        "endChar": 63
+      },
+      "revId": "02ad369809984aed33e021565579a1ea6a8dd9fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79c7a69d_a7d3822d",
@@ -202,6 +328,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09ee387e_71a6c8d6",
+        "filename": "ui/src/common/recordingV2/android_webusb_target_factory.ts",
+        "patchSetId": 30
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-07T12:10:48Z",
+      "side": 1,
+      "message": "Thanks. I changed the error cases so they all Promise.reject and the result is handled in the UI. I believe that\u0027s what you meant.",
+      "parentUuid": "79c7a69d_a7d3822d",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 17
+      },
+      "revId": "02ad369809984aed33e021565579a1ea6a8dd9fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc2024b9_0348ee74",
@@ -215,6 +365,24 @@
       "writtenOn": "2022-02-24T16:01:57Z",
       "side": 1,
       "message": "At this point should you tell the target it\u0027s being destroyed? I guess it might need to do something.",
+      "revId": "02ad369809984aed33e021565579a1ea6a8dd9fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8b637d4_646b5850",
+        "filename": "ui/src/common/recordingV2/android_webusb_target_factory.ts",
+        "patchSetId": 30
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-07T12:10:48Z",
+      "side": 1,
+      "message": "Ah, that\u0027s a great idea. Thanks!",
+      "parentUuid": "fc2024b9_0348ee74",
       "revId": "02ad369809984aed33e021565579a1ea6a8dd9fd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -244,6 +412,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f45c56a4_572ae66d",
+        "filename": "ui/src/common/recordingV2/android_webusb_target_factory.ts",
+        "patchSetId": 30
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-07T12:10:48Z",
+      "side": 1,
+      "message": "That makes sense.\n\nHowever, I think this should be on `Target`, not on `TargetFactory` because `TargetFactory` is not visible from the UI(and I believe it\u0027s better if it stays \nso).\nAlso, when people see the Recording page, I believe we want to show the error message only on Target selection, which is not visible to the TargetFactory.\nAlso, `Chrome` should be a Target, not a Target Factory.\n\nWhat do you think?",
+      "parentUuid": "ef648592_a86d29d7",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 5
+      },
+      "revId": "02ad369809984aed33e021565579a1ea6a8dd9fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3d6de03b_791c24a5",
         "filename": "ui/src/common/recordingV2/recording_target_v2.ts",
         "patchSetId": 30
@@ -255,6 +447,30 @@
       "writtenOn": "2022-02-24T16:01:57Z",
       "side": 1,
       "message": "nit: hopefully this can be an interface after the comments below are addressed.",
+      "range": {
+        "startLine": 19,
+        "startChar": 7,
+        "endLine": 19,
+        "endChar": 15
+      },
+      "revId": "02ad369809984aed33e021565579a1ea6a8dd9fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03b8ac03_85a3b3b2",
+        "filename": "ui/src/common/recordingV2/recording_target_v2.ts",
+        "patchSetId": 30
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-07T12:10:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d6de03b_791c24a5",
       "range": {
         "startLine": 19,
         "startChar": 7,
@@ -290,6 +506,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d59c95ed_4a995a69",
+        "filename": "ui/src/common/recordingV2/recording_target_v2.ts",
+        "patchSetId": 30
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-07T12:10:48Z",
+      "side": 1,
+      "message": "Applied the second option but returned a key instead of the whole map(a key seems enough for now).",
+      "parentUuid": "e6dd5b20_c20feab7",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 0
+      },
+      "revId": "02ad369809984aed33e021565579a1ea6a8dd9fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bbc645f0_12f788bf",
         "filename": "ui/src/common/recordingV2/recording_target_v2.ts",
         "patchSetId": 30
@@ -301,6 +541,30 @@
       "writtenOn": "2022-02-24T16:01:57Z",
       "side": 1,
       "message": "Given above hopefully these can go.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 3
+      },
+      "revId": "02ad369809984aed33e021565579a1ea6a8dd9fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "843e5173_831caeac",
+        "filename": "ui/src/common/recordingV2/recording_target_v2.ts",
+        "patchSetId": 30
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-07T12:10:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbc645f0_12f788bf",
       "range": {
         "startLine": 31,
         "startChar": 0,
@@ -334,6 +598,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2e32c16_f29a5ffb",
+        "filename": "ui/src/common/recordingV2/recording_target_v2.ts",
+        "patchSetId": 30
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-07T12:10:48Z",
+      "side": 1,
+      "message": "Sorry, must made it so when I wrote the interface and forgot to change it after.",
+      "parentUuid": "6d5d0117_654c0c9d",
+      "range": {
+        "startLine": 43,
+        "startChar": 14,
+        "endLine": 43,
+        "endChar": 15
+      },
+      "revId": "02ad369809984aed33e021565579a1ea6a8dd9fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ad37a0e_d6802cd0",
@@ -357,6 +645,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46ebd414_9bc2deef",
+        "filename": "ui/src/common/recordingV2/recording_target_v2.ts",
+        "patchSetId": 30
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-07T12:10:48Z",
+      "side": 1,
+      "message": "Added a comment.",
+      "parentUuid": "9ad37a0e_d6802cd0",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 0
+      },
+      "revId": "02ad369809984aed33e021565579a1ea6a8dd9fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c343b9ed_74a0ead8",
@@ -370,6 +682,30 @@
       "writtenOn": "2022-02-24T16:01:57Z",
       "side": 1,
       "message": "What is this number? I assume this is related to https://source.corp.google.com/android/external/perfetto/protos/perfetto/trace/perfetto_trace.proto;l\u003d2113?q\u003dTraceStats\u0026sq\u003dpackage:android$%20f:external%2Fperfetto? Maybe we should return\n\n  Deferred\u003cITraceStats\u003e\n  \nhere.",
+      "range": {
+        "startLine": 49,
+        "startChar": 28,
+        "endLine": 49,
+        "endChar": 34
+      },
+      "revId": "02ad369809984aed33e021565579a1ea6a8dd9fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d6820b5_5020a472",
+        "filename": "ui/src/common/recordingV2/recording_target_v2.ts",
+        "patchSetId": 30
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-07T12:10:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c343b9ed_74a0ead8",
       "range": {
         "startLine": 49,
         "startChar": 28,
@@ -405,6 +741,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5a6baa9c_704c1d86",
+        "filename": "ui/src/common/recordingV2/recording_target_v2.ts",
+        "patchSetId": 30
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-07T12:10:48Z",
+      "side": 1,
+      "message": "Sure. I\u0027ll add a `getTraceBufferUsage()` for now and the others later as they are needed.",
+      "parentUuid": "a4e06a0d_7b3ec568",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 1
+      },
+      "revId": "02ad369809984aed33e021565579a1ea6a8dd9fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7f0a943c_b4c1784f",
         "filename": "ui/src/common/recordingV2/recording_target_v2.ts",
         "patchSetId": 30
@@ -416,6 +776,30 @@
       "writtenOn": "2022-02-24T16:01:57Z",
       "side": 1,
       "message": "These could do with some comments, (could be links to the proto ipc files if there are good comments there). For example what kind of messages does OnMessageCallback get?",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 1
+      },
+      "revId": "02ad369809984aed33e021565579a1ea6a8dd9fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18edc669_9c2ebf6a",
+        "filename": "ui/src/common/recordingV2/recording_target_v2.ts",
+        "patchSetId": 30
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-07T12:10:48Z",
+      "side": 1,
+      "message": "Added comments.",
+      "parentUuid": "7f0a943c_b4c1784f",
       "range": {
         "startLine": 52,
         "startChar": 0,
@@ -445,6 +829,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "46f9efa3_31e528ec",
+        "filename": "ui/src/common/recordingV2/target_factory.ts",
+        "patchSetId": 30
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-07T12:10:48Z",
+      "side": 1,
+      "message": "Done for `TargetFactory` and `RecordingTargetV2`.\n\nI\u0027m not particularly keen on merging the implementations of `{chrome,android}_target_factory` and `{chrome,android}_recording_target `. Therre will be fewer files but these classes have around 100 lines of code so are not very small. When multiple large classes are in the same file, to me it seems harder to read. Also, the components that import them will transitively depend on more things(I guess not a big problem in our project where we don\u0027t have module, but still increases coupling).\n\nWhat do you think?",
+      "parentUuid": "cc7e5234_f43cbd4f",
+      "revId": "02ad369809984aed33e021565579a1ea6a8dd9fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "340ce25b_e4000808",
         "filename": "ui/src/common/recordingV2/target_factory.ts",
         "patchSetId": 30
@@ -456,6 +858,30 @@
       "writtenOn": "2022-02-24T16:01:57Z",
       "side": 1,
       "message": "Duped comment from AndroidWebUsbTarget:\n\nSo I think we might want an API on TargetFactory for surfacing this kind of information. A classic example is the ChromeTargetFactory. The ChromeTargetFactory requires an extension be installed which no one will have the first time they try to trace Chrome so we need to show a message saying \"To trace Chrome go download the extension from example.com/foo\".\n\nThis could be as simple as a getErrorMessage(): string method potentially.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 1
+      },
+      "revId": "02ad369809984aed33e021565579a1ea6a8dd9fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c49a76f9_9eb066b3",
+        "filename": "ui/src/common/recordingV2/target_factory.ts",
+        "patchSetId": 30
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-07T12:10:48Z",
+      "side": 1,
+      "message": "Replied above:\n\"\nThat makes sense.\n\nHowever, I think this should be on `Target`, not on `TargetFactory` because `TargetFactory` is not visible from the UI(and I believe it\u0027s better if it stays \nso).\nAlso, when people see the Recording page, I believe we want to show the error message only on Target selection, which is not visible to the TargetFactory.\nAlso, `Chrome` should be a Target, not a Target Factory.\n\nWhat do you think?\"",
+      "parentUuid": "340ce25b_e4000808",
       "range": {
         "startLine": 22,
         "startChar": 0,
@@ -489,6 +915,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68ef62d9_cb73d44d",
+        "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
+        "patchSetId": 30
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-07T12:10:48Z",
+      "side": 1,
+      "message": "Sorry, forgot to remove this.",
+      "parentUuid": "b74637ac_a12cbead",
+      "range": {
+        "startLine": 234,
+        "startChar": 0,
+        "endLine": 234,
+        "endChar": 36
+      },
+      "revId": "02ad369809984aed33e021565579a1ea6a8dd9fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46dec7fd_0f62b509",
@@ -502,6 +952,30 @@
       "writtenOn": "2022-02-24T16:01:57Z",
       "side": 1,
       "message": "Since we here fixing the issues of the past it would be nice to at least have a plan for dealing with this issue (returning a trace bit by bit rather than as one monolithic blob in OnTraceFinishedCallback).",
+      "range": {
+        "startLine": 386,
+        "startChar": 0,
+        "endLine": 397,
+        "endChar": 29
+      },
+      "revId": "02ad369809984aed33e021565579a1ea6a8dd9fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce570607_22a25446",
+        "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
+        "patchSetId": 30
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-07T12:10:48Z",
+      "side": 1,
+      "message": "What do you think is the goal of this? Decreasing memory usage? \n\nTo me it seems like the current code optimizes memory usage by deleting the traceBuffer once the trace is published.\n\n```\n  private onTraceComplete() {\n    this.onTraceFinished(this.generateTrace());\n    this.terminateConnection();\n    this.traceBuffer \u003d [];\n  }\n```",
+      "parentUuid": "46dec7fd_0f62b509",
       "range": {
         "startLine": 386,
         "startChar": 0,

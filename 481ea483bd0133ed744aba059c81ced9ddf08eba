@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e6887df0_19c6868e",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-07T12:10:48Z",
+      "side": 1,
+      "message": "When receiving a message, the logic is:\n\n```\nconst stream \u003d\n          this.streams.find(stream \u003d\u003e stream.localStreamId \u003d\u003d\u003d msg.arg1);\n```\n\n\nHaven\u0027t benchmarked, but there should be fewer operations and more memory locality if iterating over a contiguous array than over a hash table(the Set).",
+      "parentUuid": "a07006eb_714dcb8b",
+      "range": {
+        "startLine": 55,
+        "startChar": 16,
+        "endLine": 55,
+        "endChar": 21
+      },
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "59a7829d_bc195b0c",
         "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
         "patchSetId": 33
@@ -54,6 +78,30 @@
       "writtenOn": "2022-03-01T14:19:32Z",
       "side": 1,
       "message": "not sure I follow this: so if you call connectSocket, while we are in the middle of authenticating you restart the auhentication? why? can you expand on the rationale here? it\u0027s not immediately obvious to me why this",
+      "range": {
+        "startLine": 77,
+        "startChar": 5,
+        "endLine": 78,
+        "endChar": 30
+      },
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c242bc2b_fd7ddb7e",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-07T12:10:48Z",
+      "side": 1,
+      "message": "I\u0027ve refactored in the new version and I\u0027m not disconnecting here.",
+      "parentUuid": "59a7829d_bc195b0c",
       "range": {
         "startLine": 77,
         "startChar": 5,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25379ab3_c6989db8",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-07T12:10:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d425f52e_447cfebc",
+      "range": {
+        "startLine": 82,
+        "startChar": 17,
+        "endLine": 82,
+        "endChar": 30
+      },
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd72b5a2_ff473380",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-03-01T14:19:32Z",
       "side": 1,
       "message": "minor nit about consistency. You call this \"openStream\", but then the methods below are called \"streamClose, streamWrite\". Maybe this should be streamOpen?",
+      "range": {
+        "startLine": 85,
+        "startChar": 16,
+        "endLine": 85,
+        "endChar": 26
+      },
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6a2812b_dc126680",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-07T12:10:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd72b5a2_ff473380",
       "range": {
         "startLine": 85,
         "startChar": 16,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7a0e327_4e6f2816",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-07T12:10:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7eee0471_3e920460",
+      "range": {
+        "startLine": 90,
+        "startChar": 14,
+        "endLine": 90,
+        "endChar": 19
+      },
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf1ad824_3d3b9069",
@@ -146,6 +266,30 @@
       "writtenOn": "2022-03-01T14:19:32Z",
       "side": 1,
       "message": "out of curiosity, why do you match the localStreamId rather than just the stream object itself?",
+      "range": {
+        "startLine": 98,
+        "startChar": 28,
+        "endLine": 98,
+        "endChar": 73
+      },
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9557b98_3360cc8b",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-07T12:10:48Z",
+      "side": 1,
+      "message": "I can do this as well.",
+      "parentUuid": "cf1ad824_3d3b9069",
       "range": {
         "startLine": 98,
         "startChar": 28,
@@ -181,6 +325,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f613d6dd_602acc6b",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-07T12:10:48Z",
+      "side": 1,
+      "message": "Although not explicitly described in the protocol definition, these seem to be a property of the stream, not of the connection. \n\nI have run multiple streams in parallel and I can see that they are doing WRTE before receiving OKAY and the recordings work.\n\n\nFrom https://source.corp.google.com/aosp-android11/system/core/adb/protocol.txt:\n\" A WRITE message may not be sent until a READY message is received.\nOnce a WRITE message is sent, an additional WRITE message may not be\nsent until another READY message has been received.  Recipients of\na WRITE message that is in violation of this requirement will CLOSE\nthe connection.\"\n\nNo CLOSE message is sent when there are multiple WRTE from different streams.",
+      "parentUuid": "2ebac2e4_54d223ae",
+      "range": {
+        "startLine": 106,
+        "startChar": 4,
+        "endLine": 106,
+        "endChar": 32
+      },
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "44b5721b_0d06ad28",
         "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
         "patchSetId": 33
@@ -192,6 +360,30 @@
       "writtenOn": "2022-03-01T14:19:32Z",
       "side": 1,
       "message": "can you plz add a comment explaining who calls this. Disconenctions are the hardest thing to think about here, because they can happen from different places.",
+      "range": {
+        "startLine": 114,
+        "startChar": 2,
+        "endLine": 114,
+        "endChar": 7
+      },
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53b318f7_573289ec",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-07T12:10:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44b5721b_0d06ad28",
       "range": {
         "startLine": 114,
         "startChar": 2,
@@ -219,6 +411,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "007048f4_e0b7b492",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-07T12:10:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b3bc4ba_08512781",
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d23114d8_ebd21227",
@@ -232,6 +442,30 @@
       "writtenOn": "2022-03-01T14:19:32Z",
       "side": 1,
       "message": "shouldn\u0027t we also empty connectingStreams at this point?",
+      "range": {
+        "startLine": 124,
+        "startChar": 3,
+        "endLine": 124,
+        "endChar": 5
+      },
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6e66f1d_15dab918",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-07T12:10:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d23114d8_ebd21227",
       "range": {
         "startLine": 124,
         "startChar": 3,
@@ -261,6 +495,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a118717f_02bda034",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-07T12:10:48Z",
+      "side": 1,
+      "message": "`what happens to this.streams that have been connected already? Shouldn\u0027t we flag them somehow?`\n\n-\u003e I\u0027ve changed the logic to mark them as closed\n\n\n`What happens if somebody calls streamWrite after a disconnection happens? how is that case handled?`\n\nIn that case, `this.device.transferOut` will reject the promise it returns. This will trigger an `unhandledrejection` event. We will match that error message and then display a modal saying the device was disconnected.",
+      "parentUuid": "635b51df_fac0a7b7",
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eef6821c_9769c3ed",
         "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
         "patchSetId": 33
@@ -272,6 +524,30 @@
       "writtenOn": "2022-03-01T14:19:32Z",
       "side": 1,
       "message": "this should imho be named something like usbRxLoop() / usbReceiveLoop(), this is what it does.",
+      "range": {
+        "startLine": 193,
+        "startChar": 10,
+        "endLine": 193,
+        "endChar": 31
+      },
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efd29d19_0259f4cc",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-07T12:10:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eef6821c_9769c3ed",
       "range": {
         "startLine": 193,
         "startChar": 10,
@@ -305,6 +581,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3791f0d1_45ad10fb",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-07T12:10:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01b34072_a5d54431",
+      "range": {
+        "startLine": 195,
+        "startChar": 9,
+        "endLine": 195,
+        "endChar": 13
+      },
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13c92338_82e81dcc",
@@ -318,6 +618,30 @@
       "writtenOn": "2022-03-01T14:19:32Z",
       "side": 1,
       "message": "in which case can this happen? shouldn\u0027t this be an assertExist(stream)?",
+      "range": {
+        "startLine": 235,
+        "startChar": 11,
+        "endLine": 235,
+        "endChar": 17
+      },
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d5753c5_24f2dae9",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-07T12:10:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13c92338_82e81dcc",
       "range": {
         "startLine": 235,
         "startChar": 11,
@@ -351,6 +675,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6824902e_7588bbe1",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-07T12:10:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58321e02_aa6dddf2",
+      "range": {
+        "startLine": 306,
+        "startChar": 47,
+        "endLine": 306,
+        "endChar": 53
+      },
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "306ba71d_d6695842",
@@ -364,6 +712,30 @@
       "writtenOn": "2022-03-01T14:19:32Z",
       "side": 1,
       "message": "I can\u0027t see a good reason why sendMsg is its own function. why is this not part of send() above?",
+      "range": {
+        "startLine": 335,
+        "startChar": 16,
+        "endLine": 335,
+        "endChar": 23
+      },
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5747178_ccdb460f",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-07T12:10:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "306ba71d_d6695842",
       "range": {
         "startLine": 335,
         "startChar": 16,
@@ -399,6 +771,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6e212958_6e43bdc1",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-07T12:10:48Z",
+      "side": 1,
+      "message": "I\u0027ve tried concatenating the buffers but the promise from `this.device.transferOut` is rejected.",
+      "parentUuid": "4ea75a63_09fdee41",
+      "range": {
+        "startLine": 336,
+        "startChar": 0,
+        "endLine": 338,
+        "endChar": 36
+      },
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5799d1b9_8fc056d9",
         "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
         "patchSetId": 33
@@ -410,6 +806,30 @@
       "writtenOn": "2022-03-01T14:19:32Z",
       "side": 1,
       "message": "why do we have an AdbMsg interface? Who needs/uses this level of abstraction? why is this not just a class?",
+      "range": {
+        "startLine": 423,
+        "startChar": 24,
+        "endLine": 423,
+        "endChar": 41
+      },
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64f22dd2_ed1a1008",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-07T12:10:48Z",
+      "side": 1,
+      "message": "I\u0027ll change it to a class that\u0027s not exported. Thanks.",
+      "parentUuid": "5799d1b9_8fc056d9",
       "range": {
         "startLine": 423,
         "startChar": 24,
@@ -445,6 +865,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4835f08a_d8fc4e87",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-07T12:10:48Z",
+      "side": 1,
+      "message": "`base64Decode` returns a `Uint8Array`, while this method returns `number[]`. I\u0027ll add the type to make to the method to make the difference more clear.",
+      "parentUuid": "ecba4292_93ce4243",
+      "range": {
+        "startLine": 517,
+        "startChar": 0,
+        "endLine": 520,
+        "endChar": 1
+      },
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "35608099_6833b9eb",
         "filename": "ui/src/common/recordingV2/adb_connection_utils.ts",
         "patchSetId": 33
@@ -456,6 +900,30 @@
       "writtenOn": "2022-03-01T14:19:32Z",
       "side": 1,
       "message": "just AdbUtils, as this is not used only by AdbConnection (otherwise should have been there), is used also by the factory object\n\n\nAlso this should have \"usb\" in the name, as this is only about webusb, not about adb-over-websocket, right?",
+      "range": {
+        "startLine": 21,
+        "startChar": 13,
+        "endLine": 21,
+        "endChar": 31
+      },
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "298b8764_0f55b24e",
+        "filename": "ui/src/common/recordingV2/adb_connection_utils.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-07T12:10:48Z",
+      "side": 1,
+      "message": "Renamed to `AdbOverUsbUtils`.",
+      "parentUuid": "35608099_6833b9eb",
       "range": {
         "startLine": 21,
         "startChar": 13,
@@ -479,6 +947,30 @@
       "writtenOn": "2022-03-01T14:19:32Z",
       "side": 1,
       "message": "it feels like that rather than passing individual callbacks, we should have an interface with all these methods, no?\nSomething like \"interface TracingSessionListener {\", which is passed around, rather than passing all these callbacks around",
+      "range": {
+        "startLine": 56,
+        "startChar": 32,
+        "endLine": 56,
+        "endChar": 47
+      },
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e37a455c_dc600708",
+        "filename": "ui/src/common/recordingV2/android_webusb_target.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-07T12:10:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e3ed776_98c19045",
       "range": {
         "startLine": 56,
         "startChar": 32,
@@ -514,6 +1006,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d5ad452e_b42a9e05",
+        "filename": "ui/src/common/recordingV2/android_webusb_target.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-07T12:10:48Z",
+      "side": 1,
+      "message": "Refactored these methods in the subsequent CL.",
+      "parentUuid": "842deb76_2b5fe784",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 34
+      },
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "761ec444_51c3bcfd",
         "filename": "ui/src/common/recordingV2/android_webusb_target.ts",
         "patchSetId": 33
@@ -525,6 +1041,30 @@
       "writtenOn": "2022-03-01T14:19:32Z",
       "side": 1,
       "message": "wait what? You resolve and await the same thing on the next line? This seems a very weird pattern.",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 33
+      },
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f6a4c33_1420df85",
+        "filename": "ui/src/common/recordingV2/android_webusb_target.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-07T12:10:48Z",
+      "side": 1,
+      "message": "I removed this bit.",
+      "parentUuid": "761ec444_51c3bcfd",
       "range": {
         "startLine": 83,
         "startChar": 0,
@@ -558,6 +1098,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9542d4c2_43bf817a",
+        "filename": "ui/src/common/recordingV2/android_webusb_target_factory.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-07T12:10:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "937bc9c7_be38e26a",
+      "range": {
+        "startLine": 41,
+        "startChar": 10,
+        "endLine": 41,
+        "endChar": 30
+      },
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fae52857_431c1f6c",
@@ -571,6 +1135,30 @@
       "writtenOn": "2022-03-01T14:19:32Z",
       "side": 1,
       "message": "isn\u0027t this (rethrowing) implicit ? Don\u0027t async function automatically reject the promise that invokes them?",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 52,
+        "endChar": 5
+      },
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae50e956_fd83c41a",
+        "filename": "ui/src/common/recordingV2/android_webusb_target_factory.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-07T12:10:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fae52857_431c1f6c",
       "range": {
         "startLine": 50,
         "startChar": 4,
@@ -604,6 +1192,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5f0cde0_e6dd114a",
+        "filename": "ui/src/common/recordingV2/android_webusb_target_factory.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-07T12:10:48Z",
+      "side": 1,
+      "message": "I\u0027ll remove this.",
+      "parentUuid": "74014f1e_39b338ad",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 5
+      },
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f97b8852_9556ead3",
@@ -617,6 +1229,30 @@
       "writtenOn": "2022-03-01T14:19:32Z",
       "side": 1,
       "message": "same question. what\u0027s this catch block for? in which case addEventListener can throw?",
+      "range": {
+        "startLine": 111,
+        "startChar": 4,
+        "endLine": 115,
+        "endChar": 5
+      },
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a249e39_c1d2d33f",
+        "filename": "ui/src/common/recordingV2/android_webusb_target_factory.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-07T12:10:48Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "f97b8852_9556ead3",
       "range": {
         "startLine": 111,
         "startChar": 4,
@@ -650,6 +1286,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5478905f_4171ae1b",
+        "filename": "ui/src/common/recordingV2/byte_stream.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-07T12:10:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1df3e27_82becd09",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 8
+      },
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc817af7_70f5c2b8",
@@ -663,6 +1323,30 @@
       "writtenOn": "2022-03-01T14:19:32Z",
       "side": 1,
       "message": "traceConfig is both here and in start. SHould be only in one place. ideally in start and not here.",
+      "range": {
+        "startLine": 36,
+        "startChar": 6,
+        "endLine": 36,
+        "endChar": 17
+      },
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c553a52f_2bbd3319",
+        "filename": "ui/src/common/recordingV2/recording_interfaces_v2.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-07T12:10:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc817af7_70f5c2b8",
       "range": {
         "startLine": 36,
         "startChar": 6,
@@ -696,6 +1380,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d7b31d9_71811935",
+        "filename": "ui/src/common/recordingV2/recording_interfaces_v2.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-07T12:10:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ab3a81c_dc1c5dcc",
+      "range": {
+        "startLine": 36,
+        "startChar": 32,
+        "endLine": 38,
+        "endChar": 32
+      },
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4480ddf9_13e3278d",
@@ -709,6 +1417,30 @@
       "writtenOn": "2022-03-01T14:19:32Z",
       "side": 1,
       "message": "why these functions are here and are not just done by the caller (probably the frontend)? Seems completely unnecessary boilerplate.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 3
+      },
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28c82358_a5532c2e",
+        "filename": "ui/src/common/recordingV2/recording_interfaces_v2.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-07T12:10:48Z",
+      "side": 1,
+      "message": "I\u0027ve tried to avoid other classes making decisions based upon the internal state of this class to increase encapsulation.\n\nAnyway, I\u0027ve removed them in subsequent revisions.",
+      "parentUuid": "4480ddf9_13e3278d",
       "range": {
         "startLine": 40,
         "startChar": 0,
