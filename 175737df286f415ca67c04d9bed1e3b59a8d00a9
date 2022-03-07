@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1006db21_904c1b7a",
+        "filename": "src/tracing/traced_proto_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-03-07T05:50:27Z",
+      "side": 1,
+      "message": "I guess this needs to be static because of the way the plumbing currently works, but could we also support regular non-static members in the future?",
+      "range": {
+        "startLine": 103,
+        "startChar": 2,
+        "endLine": 103,
+        "endChar": 8
+      },
+      "revId": "175737df286f415ca67c04d9bed1e3b59a8d00a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
