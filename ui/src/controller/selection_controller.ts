@@ -40,6 +40,16 @@ export interface SelectionControllerArgs {
   engine: Engine;
 }
 
+interface ProcessThreadDetails {
+  tid?: number;
+  threadName?: string;
+  pid?: number;
+  processName?: string;
+  uid?: number;
+  packageName?: string;
+  versionCode?: string;
+}
+
 // This class queries the TP for the details on a specific slice that has
 // been clicked.
 export class SelectionController extends Controller<'main'> {
@@ -143,6 +153,7 @@ export class SelectionController extends Controller<'main'> {
     let thread_dur = undefined;
     // tslint:disable-next-line:variable-name
     let thread_ts = undefined;
+    let trackId = undefined;
 
     for (const k of details.columns()) {
       const v = rowIter.get(k);
@@ -168,6 +179,9 @@ export class SelectionController extends Controller<'main'> {
         case 'cat':
           category = `${v}`;
           break;
+        case 'track_id':
+          trackId = Number(v);
+          break;
         default:
           args.set(k, `${v}`);
       }
@@ -184,8 +198,29 @@ export class SelectionController extends Controller<'main'> {
       category,
       args,
       argsTree,
-      description,
+      description
     };
+
+    if (trackId !== undefined) {
+      const leafTrackTable = (await this.args.engine.query(`
+          SELECT type as leafTrackTable
+          FROM track
+          WHERE id = ${trackId}`))
+                                 .firstRow({leafTrackTable: STR})
+                                 .leafTrackTable;
+      if (leafTrackTable === 'thread_track' ||
+          leafTrackTable === 'thread_counter_track') {
+        const utid = (await this.args.engine.query(`
+            SELECT utid
+            FROM ${leafTrackTable}
+            WHERE id = ${trackId};
+        `)).firstRow({
+             utid: NUM
+           }).utid;
+
+        Object.assign(selected, await this.computeProcessThreadDetails(utid));
+      }
+    }
 
     // Check selection is still the same on completion of query.
     if (selection === globals.state.currentSelection) {
@@ -347,6 +382,8 @@ export class SelectionController extends Controller<'main'> {
         utid,
         threadStateId
       };
+      Object.assign(selected, await this.computeProcessThreadDetails(utid));
+
       this.schedulingDetails(ts, utid)
           .then(wakeResult => {
             Object.assign(selected, wakeResult);
@@ -442,5 +479,35 @@ export class SelectionController extends Controller<'main'> {
       wakerUtid: wakerRow.utid,
       wakerCpu: wakerRow.cpu
     };
+  }
+
+  async computeProcessThreadDetails(utid: number) {
+    const details = {} as ProcessThreadDetails;
+
+    const threadResult = (await this.args.engine.query(`
+        SELECT tid, name, upid FROM thread WHERE utid = ${utid};
+      `)).firstRow({tid: NUM, name: STR, upid: NUM_NULL});
+    [details.tid, details.threadName] = [threadResult.tid, threadResult.name];
+
+    const upid = threadResult.upid;
+    if (upid === undefined) {
+      return details;
+    }
+    const processResult = (await this.args.engine.query(`
+                SELECT pid, name, uid FROM process WHERE upid = ${upid};
+              `)).firstRow({pid: NUM, name: STR, uid: NUM_NULL});
+    [details.uid, details.pid, details.processName] =
+        [processResult.uid || undefined, processResult.pid, processResult.name];
+
+    if (details.uid === undefined) {
+      return details;
+    }
+    const packageResult = (await this.args.engine.query(`
+                  SELECT package_name, version_code
+                  FROM package_list WHERE uid = ${details.uid};
+                `)).firstRow({package_name: STR, version_code: STR});
+    [details.packageName, details.versionCode] =
+        [packageResult.package_name, packageResult.version_code];
+    return details;
   }
 }
