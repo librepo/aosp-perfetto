@@ -39,6 +39,30 @@
       },
       "revId": "c66759a57a310c2204372644475bc598c792db0e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08ed02de_3f0f0a6b",
+        "filename": "protos/perfetto/trace/android/camera_event.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1874250
+      },
+      "writtenOn": "2022-03-08T21:13:56Z",
+      "side": 1,
+      "message": "That makes sense to me. Updated the name to \"stats\"",
+      "parentUuid": "6d529ba9_2bf37dcd",
+      "range": {
+        "startLine": 114,
+        "startChar": 28,
+        "endLine": 114,
+        "endChar": 33
+      },
+      "revId": "c66759a57a310c2204372644475bc598c792db0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
