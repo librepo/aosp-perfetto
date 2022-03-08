@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "441a266f_8033755d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-08T13:10:28Z",
+      "side": 1,
+      "message": "Cool stuff!",
+      "revId": "c66759a57a310c2204372644475bc598c792db0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d529ba9_2bf37dcd",
+        "filename": "protos/perfetto/trace/android/camera_event.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-08T13:10:28Z",
+      "side": 1,
+      "message": "just FYI, in the past we used the word \"stats\" for things that are summarized/polled/not-event-driven and \"Event\" for things that have a 1:1 mapping with some real-world event.\n\nBut up to you really, don\u0027t want to nitpick too much on the name and I\u0027m fine also with this given the comment.",
+      "range": {
+        "startLine": 114,
+        "startChar": 28,
+        "endLine": 114,
+        "endChar": 33
+      },
+      "revId": "c66759a57a310c2204372644475bc598c792db0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
