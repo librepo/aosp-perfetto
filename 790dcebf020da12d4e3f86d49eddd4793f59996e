@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd988d1a_6894c8af",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1896,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-09T13:48:47Z",
+      "side": 1,
+      "message": "Instead of doing this, you should just return if you don\u0027t want to parse this event. It feels weird to update the count even wehn it\u0027s identical.",
+      "range": {
+        "startLine": 1893,
+        "startChar": 35,
+        "endLine": 1896,
+        "endChar": 3
+      },
+      "revId": "790dcebf020da12d4e3f86d49eddd4793f59996e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
