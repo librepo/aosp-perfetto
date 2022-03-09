@@ -188,7 +188,17 @@
     }
 }
 
-.error {
+.left-side-error {
+    position: relative;
+    left: 5px;
+    margin-right: 5px;
+    color: #EF6C00;
+    &:hover {
+        cursor:pointer;
+    }
+}
+
+.right-side-error {
     position: absolute;
     right: 10px;
     color: #EF6C00;

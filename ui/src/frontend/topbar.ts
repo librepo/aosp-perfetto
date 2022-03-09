@@ -13,6 +13,7 @@
 // limitations under the License.
 
 import * as m from 'mithril';
+import {Children} from 'mithril';
 
 import {Actions} from '../common/actions';
 import {EngineConfig} from '../common/state';
@@ -21,6 +22,7 @@ import * as version from '../gen/perfetto_version';
 import {globals} from './globals';
 import {executeSearch} from './search_handler';
 import {taskTracker} from './task_tracker';
+import {TraceErrorIcon} from './trace_error';
 
 const SEARCH = Symbol('search');
 const COMMAND = Symbol('command');
@@ -229,25 +231,10 @@ class HelpPanningNotification implements m.ClassComponent {
   }
 }
 
-class TraceErrorIcon implements m.ClassComponent {
-  view() {
-    const errors = globals.traceErrors;
-    if (!errors && !globals.metricError || mode === COMMAND) return;
-    const message = errors ? `${errors} import or data loss errors detected.` :
-                             `Metric error detected.`;
-    return m(
-        'a.error',
-        {href: '#!/info'},
-        m('i.material-icons',
-          {
-            title: message + ` Click for more info.`,
-          },
-          'announcement'));
-  }
-}
-
 export class Topbar implements m.ClassComponent {
   view() {
+    const shouldDisplayErrorInfo =
+        (globals.traceErrors || globals.metricError) && mode !== COMMAND;
     return m(
         '.topbar',
         {class: globals.state.sidebarVisible ? '' : 'hide-sidebar'},
@@ -256,6 +243,8 @@ export class Topbar implements m.ClassComponent {
             m(Omnibox),
         m(Progress),
         m(HelpPanningNotification),
-        m(TraceErrorIcon));
+        shouldDisplayErrorInfo ?
+            m(TraceErrorIcon, {errorCss: '.right-side-error'}) :
+            undefined);
   }
 }
