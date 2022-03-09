@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2d47d2c_d1486599",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1907,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-09T14:15:45Z",
+      "side": 1,
+      "message": "nit: this should really be in the constructor not here.",
+      "range": {
+        "startLine": 1906,
+        "startChar": 51,
+        "endLine": 1907,
+        "endChar": 70
+      },
+      "revId": "422ef9d782bf6b3625eeea1c24e36ea7f89ea7c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed25d73f_a90e507c",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1909,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-09T14:15:45Z",
+      "side": 1,
+      "message": "optional suggestion: would it be useful to change this to instead have a string with the protocol name rather than the ID. I\u0027m not sure if people looking at this will implicitly undstand what the protocol numbers mean.",
+      "range": {
+        "startLine": 1909,
+        "startChar": 20,
+        "endLine": 1909,
+        "endChar": 61
+      },
+      "revId": "422ef9d782bf6b3625eeea1c24e36ea7f89ea7c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
