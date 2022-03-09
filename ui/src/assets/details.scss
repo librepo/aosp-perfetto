@@ -233,6 +233,16 @@
     }
   }
 
+  .flamegraph-error {
+    position: relative;
+    left: 5px;
+    margin-right: 5px;
+    color: #EF6C00;
+    &:hover {
+        cursor:pointer;
+    }
+  }
+
   table {
     @include transition(0.1s);
     font-size: 14px;
