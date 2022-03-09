@@ -33,6 +33,7 @@ import {Panel, PanelSize} from './panel';
 import {debounce} from './rate_limiters';
 import {getCurrentTrace} from './sidebar';
 import {convertTraceToPprofAndDownload} from './trace_converter';
+import {TraceErrorIcon} from './trace_error';
 
 interface FlamegraphDetailsPanelAttrs {}
 
@@ -124,6 +125,9 @@ export class FlamegraphDetailsPanel extends Panel<FlamegraphDetailsPanelAttrs> {
             [
               m('div.options',
                 [
+                  flamegraphDetails.graphIncomplete ?
+                      m(TraceErrorIcon, {errorCss: '.flamegraph-error'}) :
+                      undefined,
                   m('div.title', this.getTitle()),
                   this.getViewingOptionButtons(),
                 ]),
