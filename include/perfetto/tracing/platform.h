@@ -25,6 +25,7 @@
 #include <string>
 
 #include "perfetto/base/export.h"
+#include "perfetto/base/proc_utils.h"
 
 namespace perfetto {
 
@@ -83,6 +84,10 @@ class PERFETTO_EXPORT Platform {
   // kSystemBackend mode. It can be an arbitrary string when using the
   // in-process mode.
   virtual std::string GetCurrentProcessName() = 0;
+
+  virtual base::PlatformProcessId GetProcessId() {
+    return base::GetProcessId();
+  }
 };
 
 }  // namespace perfetto
