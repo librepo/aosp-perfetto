@@ -318,6 +318,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aa2d55b_a7283274",
+        "filename": "src/traced/probes/ftrace/test/data/synthetic/events/ufs/ufshcd_clk_gating/format",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-10T14:11:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1374044a_498433bc",
+      "range": {
+        "startLine": 1,
+        "startChar": 6,
+        "endLine": 1,
+        "endChar": 23
+      },
+      "revId": "b033baa95e31904a337f09f43c8194c6c8b26e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3acca850_5b9a38bf",
