@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "299d8b86_066d80d9",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1929,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-10T14:15:09Z",
+      "side": 1,
+      "message": "nit: leftover?",
+      "range": {
+        "startLine": 1927,
+        "startChar": 0,
+        "endLine": 1929,
+        "endChar": 0
+      },
+      "revId": "eed1195745125a62010a0673608982928639f118",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92e27929_a40cac02",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1936,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-10T14:15:09Z",
+      "side": 1,
+      "message": "I really don\u0027t understand the semantics of what you\u0027re tyring to achieve here. Let\u0027s discuss this offline.",
+      "revId": "eed1195745125a62010a0673608982928639f118",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
