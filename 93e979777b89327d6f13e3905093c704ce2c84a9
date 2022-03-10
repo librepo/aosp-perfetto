@@ -33,6 +33,24 @@
       "message": "Wonder if we should make this a pure virtual method (and implement it in the subclasses), to align with the rest here.\n\nIf we keep it virtual but implemented, let\u0027s implement it in the .cc (following chromium style guide to not define virtual methods inline), and add a comment describing what the default implementation does.\n\nLet\u0027s also add a comment why we\u0027re exposing this here in the first place (e.g. \"to allow the embedder to provide a different PID for sandboxed processes\") and what the PID is used for (e.g. to fill the ProcessTracks).",
       "revId": "93e979777b89327d6f13e3905093c704ce2c84a9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd70b6a7_73e53913",
+        "filename": "include/perfetto/tracing/platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2022-03-10T10:00:14Z",
+      "side": 1,
+      "message": "If we introduce a pure virtual method now, the Chromium build w/SDK will break.\n\nHow about submitting this as it is, then implementing an override in Chromium, then going back here to change the method to pure virtual?\n\nComment added.",
+      "parentUuid": "cd7af607_b210c6e4",
+      "revId": "93e979777b89327d6f13e3905093c704ce2c84a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
