@@ -1817,7 +1817,7 @@ cc_test {
     ],
     shared_libs: [
         "heapprofd_client_api",
-        "libandroidicu",
+        "libicu",
         "libbase",
         "liblog",
         "libprocinfo",
@@ -9604,7 +9604,7 @@ cc_test {
         ":perfetto_tools_sanitizers_unittests_sanitizers_unittests",
     ],
     shared_libs: [
-        "libandroidicu",
+        "libicu",
         "libbase",
         "liblog",
         "libprocinfo",
@@ -9904,7 +9904,7 @@ cc_binary {
     target: {
         android: {
             shared_libs: [
-                "libandroidicu",
+                "libicu",
                 "liblog",
                 "libprotobuf-cpp-full",
                 "libsqlite",
