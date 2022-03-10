@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "907dcce7_628f2270",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-10T09:41:38Z",
+      "side": 1,
+      "message": "lgtm! 😊",
+      "revId": "93e979777b89327d6f13e3905093c704ce2c84a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd7af607_b210c6e4",
+        "filename": "include/perfetto/tracing/platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-10T09:41:38Z",
+      "side": 1,
+      "message": "Wonder if we should make this a pure virtual method (and implement it in the subclasses), to align with the rest here.\n\nIf we keep it virtual but implemented, let\u0027s implement it in the .cc (following chromium style guide to not define virtual methods inline), and add a comment describing what the default implementation does.\n\nLet\u0027s also add a comment why we\u0027re exposing this here in the first place (e.g. \"to allow the embedder to provide a different PID for sandboxed processes\") and what the PID is used for (e.g. to fill the ProcessTracks).",
+      "revId": "93e979777b89327d6f13e3905093c704ce2c84a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
