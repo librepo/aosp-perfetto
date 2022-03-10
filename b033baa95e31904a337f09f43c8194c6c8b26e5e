@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47e7d7d4_0ee75eb4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1310511
+      },
+      "writtenOn": "2022-03-10T09:37:05Z",
+      "side": 1,
+      "message": "I really appreciate your help for reviewing the commit. Thanks.",
+      "parentUuid": "dad305a1_02693e42",
+      "revId": "b033baa95e31904a337f09f43c8194c6c8b26e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "472cc3ba_e982cd90",
@@ -64,6 +82,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1eb47ca2_72b12736",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1908,
+      "author": {
+        "id": 1310511
+      },
+      "writtenOn": "2022-03-10T09:37:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79b7d63d_adf0420b",
+      "range": {
+        "startLine": 1908,
+        "startChar": 38,
+        "endLine": 1908,
+        "endChar": 56
+      },
+      "revId": "b033baa95e31904a337f09f43c8194c6c8b26e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c5f01da_d479c792",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1908,
+      "author": {
+        "id": 1310511
+      },
+      "writtenOn": "2022-03-10T09:37:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "472cc3ba_e982cd90",
+      "range": {
+        "startLine": 1907,
+        "startChar": 78,
+        "endLine": 1908,
+        "endChar": 59
+      },
+      "revId": "b033baa95e31904a337f09f43c8194c6c8b26e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60c640cc_ecc76c03",
@@ -77,6 +143,30 @@
       "writtenOn": "2022-03-03T13:46:36Z",
       "side": 1,
       "message": "Can you intern this in the constructor instead as this is a constant?",
+      "range": {
+        "startLine": 1909,
+        "startChar": 19,
+        "endLine": 1909,
+        "endChar": 77
+      },
+      "revId": "b033baa95e31904a337f09f43c8194c6c8b26e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9435d023_65b73442",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1909,
+      "author": {
+        "id": 1310511
+      },
+      "writtenOn": "2022-03-10T09:37:05Z",
+      "side": 1,
+      "message": "Please help take a look.",
+      "parentUuid": "60c640cc_ecc76c03",
       "range": {
         "startLine": 1909,
         "startChar": 19,
@@ -110,6 +200,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c06b8a77_71052de2",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1918,
+      "author": {
+        "id": 1310511
+      },
+      "writtenOn": "2022-03-10T09:37:05Z",
+      "side": 1,
+      "message": "Please help take a look.",
+      "parentUuid": "5eb6f250_d15c7974",
+      "range": {
+        "startLine": 1913,
+        "startChar": 16,
+        "endLine": 1918,
+        "endChar": 5
+      },
+      "revId": "b033baa95e31904a337f09f43c8194c6c8b26e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5baa4cbb_d27084b9",
@@ -123,6 +237,30 @@
       "writtenOn": "2022-03-03T13:46:36Z",
       "side": 1,
       "message": "nit: comment is unnecessary",
+      "range": {
+        "startLine": 1921,
+        "startChar": 3,
+        "endLine": 1922,
+        "endChar": 37
+      },
+      "revId": "b033baa95e31904a337f09f43c8194c6c8b26e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fae6e9f0_da33a58d",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1922,
+      "author": {
+        "id": 1310511
+      },
+      "writtenOn": "2022-03-10T09:37:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5baa4cbb_d27084b9",
       "range": {
         "startLine": 1921,
         "startChar": 3,
@@ -158,6 +296,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1374044a_498433bc",
+        "filename": "src/traced/probes/ftrace/test/data/synthetic/events/ufs/ufshcd_clk_gating/format",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1310511
+      },
+      "writtenOn": "2022-03-10T09:37:05Z",
+      "side": 1,
+      "message": "I will add parsing ufs clock gating very soon. May I add clk_gating format in this commit? I have also added the description in the commit message.",
+      "parentUuid": "420339cc_c5287306",
+      "range": {
+        "startLine": 1,
+        "startChar": 6,
+        "endLine": 1,
+        "endChar": 23
+      },
+      "revId": "b033baa95e31904a337f09f43c8194c6c8b26e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3acca850_5b9a38bf",
         "filename": "test/trace_processor/include_index",
         "patchSetId": 2
@@ -169,6 +331,30 @@
       "writtenOn": "2022-03-03T13:46:36Z",
       "side": 1,
       "message": "I wouldn\u0027t be so specific here. Maybe call this io instead of ufs?",
+      "range": {
+        "startLine": 17,
+        "startChar": 17,
+        "endLine": 18,
+        "endChar": 9
+      },
+      "revId": "b033baa95e31904a337f09f43c8194c6c8b26e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8751564_9f573698",
+        "filename": "test/trace_processor/include_index",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1310511
+      },
+      "writtenOn": "2022-03-10T09:37:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3acca850_5b9a38bf",
       "range": {
         "startLine": 17,
         "startChar": 17,
