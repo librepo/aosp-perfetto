@@ -27,10 +27,12 @@
 namespace perfetto {
 namespace {
 bool g_was_initialized = false;
+std::mutex g_initialized_mutex;
 }
 
 // static
 void Tracing::InitializeInternal(const TracingInitArgs& args) {
+  std::unique_lock<std::mutex> lock(g_initialized_mutex);
   static TracingInitArgs init_args;
   if (g_was_initialized) {
     if (!(init_args == args)) {
@@ -55,11 +57,13 @@ void Tracing::InitializeInternal(const TracingInitArgs& args) {
 
 // static
 bool Tracing::IsInitialized() {
+  std::unique_lock<std::mutex> lock(g_initialized_mutex);
   return g_was_initialized;
 }
 
 // static
 void Tracing::ResetForTesting() {
+  std::unique_lock<std::mutex> lock(g_initialized_mutex);
   if (!g_was_initialized)
     return;
   base::SetLogMessageCallback(nullptr);
