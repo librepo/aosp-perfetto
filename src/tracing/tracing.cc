@@ -26,13 +26,13 @@
 
 namespace perfetto {
 namespace {
-bool g_was_initialized = false;
+std::atomic<bool> g_was_initialized = {false};
 }
 
 // static
 void Tracing::InitializeInternal(const TracingInitArgs& args) {
   static TracingInitArgs init_args;
-  if (g_was_initialized) {
+  if (g_was_initialized.load(std::memory_order_acquire)) {
     if (!(init_args == args)) {
       PERFETTO_ELOG(
           "Tracing::Initialize() called more than once with different args. "
@@ -49,23 +49,23 @@ void Tracing::InitializeInternal(const TracingInitArgs& args) {
   }
   internal::TracingMuxerImpl::InitializeInstance(args);
   internal::TrackRegistry::InitializeInstance();
-  g_was_initialized = true;
+  g_was_initialized.store(true, std::memory_order_release);
   init_args = args;
 }
 
 // static
 bool Tracing::IsInitialized() {
-  return g_was_initialized;
+  return g_was_initialized.load(std::memory_order_acquire);
 }
 
 // static
 void Tracing::ResetForTesting() {
-  if (!g_was_initialized)
+  if (!g_was_initialized.load(std::memory_order_acquire))
     return;
   base::SetLogMessageCallback(nullptr);
   internal::TracingMuxerImpl::ResetForTesting();
   internal::TrackRegistry::ResetForTesting();
-  g_was_initialized = false;
+  g_was_initialized.store(false, std::memory_order_release);
 }
 
 //  static
