@@ -16,6 +16,23 @@
       "message": "Please take a look.",
       "revId": "bd0b9412bb648acc8ad8078abe68b3134d71d835",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "983fc732_13e100e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-10T14:54:41Z",
+      "side": 1,
+      "message": "OVer to hjd@, I am too backlogged this week sorry.\nMy only UX request is: can we have something more visible? People won\u0027t notice that thing too much IMHO.\nI\u0027d do something which is modal within the scope of the flamegraph. Imagine a div which is as big as the whole flamegraph panel, which describes what\u0027s going on and has a dismiss button to see the actual flamegraph content.",
+      "revId": "bd0b9412bb648acc8ad8078abe68b3134d71d835",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
