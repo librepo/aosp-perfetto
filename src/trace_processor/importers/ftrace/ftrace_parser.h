@@ -171,6 +171,8 @@ class FtraceParser {
   void ParseKfreeSkb(int64_t timestamp, protozero::ConstBytes);
 
   void ParseCrosEcSensorhubData(int64_t timestamp, protozero::ConstBytes);
+  void ParseWakeSourceActivate(int64_t timestamp, protozero::ConstBytes);
+  void ParseWakeSourceDeactivate(int64_t timestamp, protozero::ConstBytes);
 
   TraceProcessorContext* context_;
   RssStatTracker rss_stat_tracker_;
@@ -262,6 +264,10 @@ class FtraceParser {
 
   // Record number of tcp steams.
   uint32_t num_of_tcp_stream_ = 0;
+
+  // A name collision is possible, always show if active wakelock exists
+  // with a give name
+  std::unordered_map<base::StringView, uint32_t> active_wakelock_to_count_;
 
   bool has_seen_first_ftrace_packet_ = false;
 
