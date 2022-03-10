@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18692a91_9504d0f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-10T14:13:03Z",
+      "side": 1,
+      "message": "Please run the following commands to fix the style issues and the CI failures:\n```\ntools/gen_all \u003cout directory\u003e\ngit cl format\n```",
+      "revId": "acaec3abc213c46b1df956b502fa18a147aef863",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
