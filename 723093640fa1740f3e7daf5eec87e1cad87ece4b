@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6adfebd2_7cbe0f6d",
+        "filename": "src/tracing/tracing.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-10T13:00:49Z",
+      "side": 1,
+      "message": "This could still race with another thread alling InitializeInstance() at the same time, right?\n\nWe could leave it like this (since it doesn\u0027t seem to be an issue so far), but then let\u0027s add a comment that we don\u0027t expect this to be called concurrently from different threads...\n\nAlternatively, we could just take a lock around InitializeInternal, and use the same lock to guard accesses to g_was_initialized elsewhere. Maybe that\u0027d be safer. WDYT? (+Sami in case he\u0027s around, no need to wait for him though)",
+      "revId": "723093640fa1740f3e7daf5eec87e1cad87ece4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
