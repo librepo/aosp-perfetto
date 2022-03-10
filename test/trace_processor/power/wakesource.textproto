@@ -1,0 +1,848 @@
+packet {
+  clock_snapshot: {
+    primary_trace_clock: BUILTIN_CLOCK_BOOTTIME
+    clocks: {
+      clock_id: 6
+      timestamp: 34294367327081
+    }
+    clocks: {
+      clock_id: 2
+      timestamp: 1646877474608001567
+    }
+    clocks: {
+      clock_id: 4
+      timestamp: 34294361429581
+    }
+    clocks: {
+      clock_id: 1
+      timestamp: 1646877474613900874
+    }
+    clocks: {
+      clock_id: 3
+      timestamp: 34294367329927
+    }
+    clocks: {
+      clock_id: 5
+      timestamp: 34294367331505
+    }
+  }
+  trusted_uid: 0
+  trusted_packet_sequence_id: 1
+}
+packet {
+  clock_snapshot: {
+    primary_trace_clock: BUILTIN_CLOCK_BOOTTIME
+    clocks: {
+      clock_id: 6
+      timestamp: 34294367453850
+    }
+    clocks: {
+      clock_id: 2
+      timestamp: 1646877474608001567
+    }
+    clocks: {
+      clock_id: 4
+      timestamp: 34294361429581
+    }
+    clocks: {
+      clock_id: 1
+      timestamp: 1646877474614027221
+    }
+    clocks: {
+      clock_id: 3
+      timestamp: 34294367456196
+    }
+    clocks: {
+      clock_id: 5
+      timestamp: 34294367457313
+    }
+  }
+  trusted_uid: 0
+  trusted_packet_sequence_id: 1
+}
+packet {
+  trusted_uid: 0
+  trusted_packet_sequence_id: 1
+  synchronization_marker: "\x82\x47\x7a\x76\xb2\x8d\x42\xba\x81\xdc\x33\x32\x6d\x57\xa0\x79"
+}
+packet {
+  trusted_uid: 0
+  trusted_packet_sequence_id: 1
+  trace_config: {
+    buffers: {
+      size_kb: 32768
+    }
+    data_sources: {
+      config: {
+        name: "linux.ftrace"
+        ftrace_config: {
+          ftrace_events: "power/wakeup_source_activate"
+          ftrace_events: "power/wakeup_source_deactivate"
+        }
+      }
+    }
+    data_sources: {
+      config: {
+        name: "linux.process_stats"
+        target_buffer: 0
+      }
+    }
+    duration_ms: 0
+    enable_extra_guardrails: false
+    statsd_metadata: {
+    }
+    max_file_size_bytes: 0
+    flush_period_ms: 30000
+    statsd_logging: STATSD_LOGGING_DISABLED
+    trace_uuid_msb: -4691774480144472168
+    trace_uuid_lsb: 8885194564638239856
+  }
+}
+packet {
+  system_info: {
+    tracing_service_version: "Perfetto v24.2-6eb273237 (6eb273237653c5c8d417fd1b556c6d361eb6a79d)"
+    utsname: {
+      sysname: "Linux"
+      version: "#1 SMP PREEMPT Mon Feb 14 20:00:23 UTC 2022"
+      machine: "armv8l"
+      release: "4.19.219-g4aa1d361edb8-ab8210391"
+    }
+    android_build_fingerprint: "google/r11/r11:11/RWD8.220302.002/8242771:userdebug/dev-keys"
+    android_sdk_version: 30
+    hz: 100
+  }
+  trusted_uid: 0
+  trusted_packet_sequence_id: 1
+}
+packet {
+  timestamp: 34294367432735
+  trusted_uid: 0
+  trusted_packet_sequence_id: 1
+  service_event: {
+    tracing_started: true
+  }
+}
+packet {
+  timestamp: 34294660290542
+  trusted_uid: 0
+  trusted_packet_sequence_id: 1
+  service_event: {
+    all_data_sources_started: true
+  }
+}
+packet {
+  timestamp: 34313199661543
+  trusted_uid: 0
+  trusted_packet_sequence_id: 1
+  service_event: {
+    all_data_sources_flushed: true
+  }
+}
+packet {
+  timestamp: 34313336688890
+  trusted_uid: 0
+  trusted_packet_sequence_id: 1
+  service_event: {
+    tracing_disabled: true
+  }
+}
+packet {
+  ftrace_events: {
+    cpu: 0
+    event: {
+      timestamp: 34298714043273
+      pid: 38
+      wakeup_source_activate: {
+        name: "s2mpw02-power-keys"
+        state: 3376218114
+      }
+    }
+    event: {
+      timestamp: 34298721846504
+      pid: 11174
+      wakeup_source_activate: {
+        name: "event0"
+        state: 3376218115
+      }
+    }
+    event: {
+      timestamp: 34298721915735
+      pid: 11174
+      wakeup_source_deactivate: {
+        name: "s2mpw02-power-keys"
+        state: 3376283650
+      }
+    }
+    event: {
+      timestamp: 34298764569658
+      pid: 743
+      wakeup_source_activate: {
+        name: "eventpoll"
+        state: 3376414723
+      }
+    }
+    event: {
+      timestamp: 34298764579158
+      pid: 743
+      wakeup_source_deactivate: {
+        name: "event0"
+        state: 3376480258
+      }
+    }
+    event: {
+      timestamp: 34298764584196
+      pid: 743
+      wakeup_source_deactivate: {
+        name: "eventpoll"
+        state: 3376545793
+      }
+    }
+  }
+  trusted_uid: 0
+  trusted_packet_sequence_id: 2
+  trusted_pid: 11246
+}
+packet {
+  ftrace_stats: {
+    phase: START_OF_TRACE
+    cpu_stats: {
+      cpu: 0
+      entries: 0
+      overrun: 0
+      commit_overrun: 0
+      bytes_read: 0
+      oldest_event_ts: 33034.843651
+      now_ts: 34294.657797
+      dropped_events: 0
+      read_events: 0
+    }
+    cpu_stats: {
+      cpu: 1
+      entries: 0
+      overrun: 0
+      commit_overrun: 0
+      bytes_read: 0
+      oldest_event_ts: 33034.628384
+      now_ts: 34294.658110
+      dropped_events: 0
+      read_events: 0
+    }
+    kernel_symbols_parsed: 0
+    kernel_symbols_mem_kb: 0
+  }
+  trusted_uid: 0
+  trusted_packet_sequence_id: 2
+  trusted_pid: 11246
+}
+packet {
+  ftrace_stats: {
+    phase: END_OF_TRACE
+    cpu_stats: {
+      cpu: 0
+      entries: 0
+      overrun: 0
+      commit_overrun: 0
+      bytes_read: 62416
+      oldest_event_ts: 34311.497254
+      now_ts: 34313.193036
+      dropped_events: 0
+      read_events: 1594
+    }
+    cpu_stats: {
+      cpu: 1
+      entries: 0
+      overrun: 0
+      commit_overrun: 0
+      bytes_read: 35120
+      oldest_event_ts: 34310.815114
+      now_ts: 34313.193963
+      dropped_events: 0
+      read_events: 909
+    }
+    kernel_symbols_parsed: 0
+    kernel_symbols_mem_kb: 0
+  }
+  trusted_uid: 0
+  trusted_packet_sequence_id: 2
+  trusted_pid: 11246
+}
+packet {
+  timestamp: 34298801314273
+  incremental_state_cleared: true
+  process_tree: {
+    processes: {
+      pid: 38
+      ppid: 2
+      uid: 0
+      cmdline: "irq/162-s2mpw02"
+    }
+    processes: {
+      pid: 585
+      ppid: 321
+      uid: 1000
+      cmdline: "system_server"
+    }
+    threads: {
+      tid: 743
+      tgid: 585
+    }
+    processes: {
+      pid: 11174
+      ppid: 2
+      uid: 0
+      cmdline: "kworker/u4:1-events_unbound"
+    }
+    collection_end_timestamp: 34298820764004
+  }
+  trusted_uid: 0
+  trusted_packet_sequence_id: 3
+  trusted_pid: 11246
+  previous_packet_dropped: true
+}
+packet {
+  timestamp: 34298903637773
+  process_tree: {
+    processes: {
+      pid: 170
+      ppid: 2
+      uid: 0
+      cmdline: "nanohub"
+    }
+    processes: {
+      pid: 353
+      ppid: 1
+      uid: 1000
+      cmdline: "/vendor/bin/hw/android.hardware.graphics.composer@2.1-service"
+    }
+    threads: {
+      tid: 380
+      tgid: 353
+    }
+    processes: {
+      pid: 367
+      ppid: 1
+      uid: 1000
+      cmdline: "/vendor/bin/hw/android.hardware.sensors@2.0-service.multihal"
+    }
+    threads: {
+      tid: 730
+      tgid: 367
+    }
+    collection_end_timestamp: 34298904595966
+  }
+  trusted_uid: 0
+  trusted_packet_sequence_id: 3
+  trusted_pid: 11246
+}
+packet {
+  timestamp: 34299050213966
+  process_tree: {
+    processes: {
+      pid: 321
+      ppid: 1
+      uid: 0
+      cmdline: "zygote"
+    }
+    processes: {
+      pid: 330
+      ppid: 2
+      uid: 0
+      cmdline: "dhd_dpc"
+    }
+    processes: {
+      pid: 445
+      ppid: 1
+      uid: 1010
+      cmdline: "/system/bin/wificond"
+    }
+    threads: {
+      tid: 611
+      tgid: 585
+    }
+    processes: {
+      pid: 793
+      ppid: 1
+      uid: 1010
+      cmdline: "/vendor/bin/hw/android.hardware.wifi@1.0-service-lazy"
+    }
+    processes: {
+      pid: 8928
+      ppid: 1
+      uid: 1010
+      cmdline: "/vendor/bin/hw/wpa_supplicant"
+      cmdline: "-O/data/vendor/wifi/wpa/sockets"
+      cmdline: "-dd"
+      cmdline: "-g@android:wpa_wlan0"
+    }
+    collection_end_timestamp: 34299063581620
+  }
+  trusted_uid: 0
+  trusted_packet_sequence_id: 3
+  trusted_pid: 11246
+}
+packet {
+  timestamp: 34299204207966
+  process_tree: {
+    processes: {
+      pid: 329
+      ppid: 2
+      uid: 0
+      cmdline: "dhd_watchdog_th"
+    }
+    processes: {
+      pid: 271
+      ppid: 1
+      uid: 0
+      cmdline: "/vendor/bin/mcu_mgmtd"
+    }
+    threads: {
+      tid: 1516
+      tgid: 271
+    }
+    collection_end_timestamp: 34299204793735
+  }
+  trusted_uid: 0
+  trusted_packet_sequence_id: 3
+  trusted_pid: 11246
+}
+packet {
+  timestamp: 34299400531196
+  process_tree: {
+    processes: {
+      pid: 153
+      ppid: 2
+      uid: 0
+      cmdline: "decon0-vsync"
+    }
+    collection_end_timestamp: 34299400918312
+  }
+  trusted_uid: 0
+  trusted_packet_sequence_id: 3
+  trusted_pid: 11246
+}
+packet {
+  timestamp: 34299501477812
+  process_tree: {
+    processes: {
+      pid: 735
+      ppid: 1
+      uid: 1080
+      cmdline: "/vendor/bin/chre"
+    }
+    threads: {
+      tid: 737
+      tgid: 735
+    }
+    collection_end_timestamp: 34299501863812
+  }
+  trusted_uid: 0
+  trusted_packet_sequence_id: 3
+  trusted_pid: 11246
+}
+packet {
+  timestamp: 34299601184927
+  process_tree: {
+    threads: {
+      tid: 3163
+      tgid: 585
+    }
+    collection_end_timestamp: 34299601492581
+  }
+  trusted_uid: 0
+  trusted_packet_sequence_id: 3
+  trusted_pid: 11246
+}
+packet {
+  timestamp: 34299700882620
+  process_tree: {
+    processes: {
+      pid: 261
+      ppid: 2
+      uid: 0
+      cmdline: "irq/178-NVT-ts"
+    }
+    collection_end_timestamp: 34299701207043
+  }
+  trusted_uid: 0
+  trusted_packet_sequence_id: 3
+  trusted_pid: 11246
+}
+packet {
+  timestamp: 34299800748927
+  process_tree: {
+    threads: {
+      tid: 694
+      tgid: 585
+    }
+    processes: {
+      pid: 5548
+      ppid: 321
+      uid: 10075
+      cmdline: "com.google.android.gms.persistent"
+    }
+    threads: {
+      tid: 6143
+      tgid: 5548
+    }
+    collection_end_timestamp: 34299801291966
+  }
+  trusted_uid: 0
+  trusted_packet_sequence_id: 3
+  trusted_pid: 11246
+}
+packet {
+  timestamp: 34299901231658
+  process_tree: {
+    processes: {
+      pid: 830
+      ppid: 321
+      uid: 10038
+      cmdline: "com.google.android.wearable.sysui"
+    }
+    threads: {
+      tid: 10854
+      tgid: 830
+    }
+    collection_end_timestamp: 34299901638581
+  }
+  trusted_uid: 0
+  trusted_packet_sequence_id: 3
+  trusted_pid: 11246
+}
+packet {
+  timestamp: 34301601097043
+  process_tree: {
+    processes: {
+      pid: 11324
+      ppid: 321
+      uid: 10051
+      cmdline: "com.google.android.wearable.weather"
+    }
+    collection_end_timestamp: 34301601590774
+  }
+  trusted_uid: 0
+  trusted_packet_sequence_id: 3
+  trusted_pid: 11246
+}
+packet {
+  timestamp: 34301901443658
+  process_tree: {
+    processes: {
+      pid: 331
+      ppid: 2
+      uid: 0
+      cmdline: "dhd_rxf"
+    }
+    collection_end_timestamp: 34301901754466
+  }
+  trusted_uid: 0
+  trusted_packet_sequence_id: 3
+  trusted_pid: 11246
+}
+packet {
+  timestamp: 34302401043504
+  process_tree: {
+    processes: {
+      pid: 1984
+      ppid: 321
+      uid: 10027
+      cmdline: "com.fitbit.FitbitMobile"
+    }
+    collection_end_timestamp: 34302401598504
+  }
+  trusted_uid: 0
+  trusted_packet_sequence_id: 3
+  trusted_pid: 11246
+}
+packet {
+  timestamp: 34302500996466
+  process_tree: {
+    threads: {
+      tid: 6838
+      tgid: 5548
+    }
+    collection_end_timestamp: 34302501233466
+  }
+  trusted_uid: 0
+  trusted_packet_sequence_id: 3
+  trusted_pid: 11246
+}
+packet {
+  timestamp: 34303001298504
+  process_tree: {
+    processes: {
+      pid: 360
+      ppid: 1
+      uid: 0
+      cmdline: "/vendor/bin/hw/android.hardware.power-service.pixel-libperfmgr"
+    }
+    threads: {
+      tid: 368
+      tgid: 360
+    }
+    collection_end_timestamp: 34303004396004
+  }
+  trusted_uid: 0
+  trusted_packet_sequence_id: 3
+  trusted_pid: 11246
+}
+packet {
+  timestamp: 34304101262120
+  process_tree: {
+    threads: {
+      tid: 742
+      tgid: 585
+    }
+    processes: {
+      pid: 11166
+      ppid: 2
+      uid: 0
+      cmdline: "kworker/0:2-events"
+    }
+    collection_end_timestamp: 34304101810043
+  }
+  trusted_uid: 0
+  trusted_packet_sequence_id: 3
+  trusted_pid: 11246
+}
+packet {
+  timestamp: 34304201373120
+  process_tree: {
+    processes: {
+      pid: 11178
+      ppid: 2
+      uid: 0
+      cmdline: "kworker/u4:2-acpm_update_log"
+    }
+    collection_end_timestamp: 34304201983158
+  }
+  trusted_uid: 0
+  trusted_packet_sequence_id: 3
+  trusted_pid: 11246
+}
+packet {
+  timestamp: 34304400809697
+  process_tree: {
+    processes: {
+      pid: 11291
+      ppid: 2
+      uid: 0
+      cmdline: "kworker/u4:4-acpm_update_log"
+    }
+    collection_end_timestamp: 34304401144158
+  }
+  trusted_uid: 0
+  trusted_packet_sequence_id: 3
+  trusted_pid: 11246
+}
+packet {
+  timestamp: 34305200493120
+  process_tree: {
+    processes: {
+      pid: 389
+      ppid: 1
+      uid: 1000
+      cmdline: "/system/bin/surfaceflinger"
+    }
+    threads: {
+      tid: 443
+      tgid: 389
+    }
+    collection_end_timestamp: 34305201814197
+  }
+  trusted_uid: 0
+  trusted_packet_sequence_id: 3
+  trusted_pid: 11246
+}
+packet {
+  timestamp: 34307301082274
+  process_tree: {
+    processes: {
+      pid: 379
+      ppid: 1
+      uid: 1000
+      cmdline: "/vendor/bin/hw/android.hardware.thermal@2.0-service.pixel"
+    }
+    threads: {
+      tid: 396
+      tgid: 379
+    }
+    collection_end_timestamp: 34307301471505
+  }
+  trusted_uid: 0
+  trusted_packet_sequence_id: 3
+  trusted_pid: 11246
+}
+packet {
+  timestamp: 34309100689466
+  process_tree: {
+    threads: {
+      tid: 468
+      tgid: 353
+    }
+    collection_end_timestamp: 34309100969851
+  }
+  trusted_uid: 0
+  trusted_packet_sequence_id: 3
+  trusted_pid: 11246
+}
+packet {
+  timestamp: 34309304093236
+  process_tree: {
+    processes: {
+      pid: 11297
+      ppid: 2
+      uid: 0
+      cmdline: "kworker/u5:2-kbase_pm_poweroff_wait"
+    }
+    collection_end_timestamp: 34309304496966
+  }
+  trusted_uid: 0
+  trusted_packet_sequence_id: 3
+  trusted_pid: 11246
+}
+packet {
+  timestamp: 34309500551659
+  process_tree: {
+    threads: {
+      tid: 11309
+      tgid: 830
+    }
+    collection_end_timestamp: 34309504884082
+  }
+  trusted_uid: 0
+  trusted_packet_sequence_id: 3
+  trusted_pid: 11246
+}
+packet {
+  timestamp: 34310501314697
+  process_tree: {
+    threads: {
+      tid: 637
+      tgid: 585
+    }
+    collection_end_timestamp: 34310501584851
+  }
+  trusted_uid: 0
+  trusted_packet_sequence_id: 3
+  trusted_pid: 11246
+}
+packet {
+  timestamp: 34310601230466
+  process_tree: {
+    processes: {
+      pid: 409
+      ppid: 1
+      uid: 1036
+      cmdline: "logcat"
+      cmdline: "-b"
+      cmdline: "default,kernel,radio"
+      cmdline: "-v"
+      cmdline: "threadtime"
+      cmdline: "-v"
+      cmdline: "usec"
+      cmdline: "-v"
+      cmdline: "printable"
+      cmdline: "-D"
+      cmdline: "-f"
+      cmdline: "/data/misc/logd/logcat"
+      cmdline: "-r"
+      cmdline: "2048"
+      cmdline: "-n"
+      cmdline: "30"
+      cmdline: "--id=RWD8.220302.002"
+    }
+    collection_end_timestamp: 34310601542774
+  }
+  trusted_uid: 0
+  trusted_packet_sequence_id: 3
+  trusted_pid: 11246
+}
+packet {
+  timestamp: 34310903204082
+  process_tree: {
+    threads: {
+      tid: 474
+      tgid: 389
+    }
+    collection_end_timestamp: 34310903470120
+  }
+  trusted_uid: 0
+  trusted_packet_sequence_id: 3
+  trusted_pid: 11246
+}
+packet {
+  timestamp: 34311401682697
+  process_tree: {
+    threads: {
+      tid: 475
+      tgid: 389
+    }
+    collection_end_timestamp: 34311402043313
+  }
+  trusted_uid: 0
+  trusted_packet_sequence_id: 3
+  trusted_pid: 11246
+}
+packet {
+  timestamp: 34312901166313
+  process_tree: {
+    threads: {
+      tid: 1021
+      tgid: 830
+    }
+    collection_end_timestamp: 34312901574390
+  }
+  trusted_uid: 0
+  trusted_packet_sequence_id: 3
+  trusted_pid: 11246
+}
+packet {
+  timestamp: 34313191534236
+  process_tree: {
+    threads: {
+      tid: 684
+      tgid: 389
+    }
+    collection_end_timestamp: 34313192675659
+  }
+  trusted_uid: 0
+  trusted_packet_sequence_id: 3
+  trusted_pid: 11246
+}
+packet {
+  timestamp: 34313354121928
+  trusted_uid: 0
+  trusted_packet_sequence_id: 1
+  service_event: {
+    read_tracing_buffers_completed: true
+  }
+}
+packet {
+  trusted_uid: 0
+  trusted_packet_sequence_id: 1
+  trace_stats: {
+    buffer_stats: {
+      buffer_size: 33554432
+      bytes_written: 131072
+      bytes_read: 131072
+      chunks_written: 4
+      chunks_read: 4
+      patches_succeeded: 4
+      readaheads_succeeded: 2
+    }
+    producers_connected: 1
+    producers_seen: 1
+    data_sources_registered: 11
+    data_sources_seen: 2
+    tracing_sessions: 1
+    total_buffers: 1
+    chunks_discarded: 0
+    patches_discarded: 0
+    invalid_packets: 0
+    flushes_requested: 1
+    flushes_succeeded: 1
+    flushes_failed: 0
+    final_flush_outcome: FINAL_FLUSH_UNSPECIFIED
+  }
+}
