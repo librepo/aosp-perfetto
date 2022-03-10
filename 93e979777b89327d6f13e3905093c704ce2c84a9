@@ -51,6 +51,24 @@
       "parentUuid": "cd7af607_b210c6e4",
       "revId": "93e979777b89327d6f13e3905093c704ce2c84a9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1b673ca_52a19c6c",
+        "filename": "include/perfetto/tracing/platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-10T10:03:35Z",
+      "side": 1,
+      "message": "Sure. Thanks for the TODO 😊",
+      "parentUuid": "fd70b6a7_73e53913",
+      "revId": "93e979777b89327d6f13e3905093c704ce2c84a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
