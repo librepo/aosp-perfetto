@@ -160,7 +160,8 @@ FtraceParser::FtraceParser(TraceProcessorContext* context)
           context->storage->InternString("sched_blocked_reason")),
       io_wait_id_(context->storage->InternString("io_wait")),
       function_id_(context->storage->InternString("function")),
-      waker_utid_id_(context->storage->InternString("waker_utid")) {
+      waker_utid_id_(context->storage->InternString("waker_utid")),
+      wake_lock_state_id_(context_->storage->InternString("wakelock_event")) {
   // Build the lookup table for the strings inside ftrace events (e.g. the
   // name of ftrace event fields and the names of their args).
   for (size_t i = 0; i < GetDescriptorsSize(); i++) {
@@ -685,6 +686,14 @@ util::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
       }
       case FtraceEvent::kKfreeSkbFieldNumber: {
         ParseKfreeSkb(ts, data);
+        break;
+      }
+      case FtraceEvent::kWakeupSourceActivateFieldNumber: {
+        ParseWakeSourceActivate(ts, data);
+        break;
+      }
+      case FtraceEvent::kWakeupSourceDeactivateFieldNumber: {
+        ParseWakeSourceDeactivate(ts, data);
         break;
       }
       default:
@@ -1909,6 +1918,59 @@ void FtraceParser::ParseKfreeSkb(int64_t timestamp,
   // Store protocol as args for metrics computation.
   context_->args_tracker->AddArgsTo(*id).AddArg(
       protocol_arg_id_, Variadic::String(prot_id));
+}
+
+void FtraceParser::ParseWakeSourceActivate(int64_t timestamp,
+                                         protozero::ConstBytes blob){
+  protos::pbzero::WakeupSourceActivateFtraceEvent::Decoder evt(blob.data,
+                                                          blob.size);
+
+  PERFETTO_ELOG("got activate: %s",evt.name().ToStdString().c_str());
+
+  auto item = active_wakelock_to_id_.find(evt.name());
+  if(item == active_wakelock_to_id_.end()){
+    active_wakelock_to_id_[evt.name()] = num_wakelock_++;
+  }
+  else{
+    PERFETTO_ELOG("got \"activate\" for already active source.");
+    return;
+  }
+
+  base::StackString<32> str("Wakelock(%s)", evt.name().ToStdString().c_str());
+  StringId stream_id = context_->storage->InternString(str.string_view());
+
+  auto async_track = context_->async_track_set_tracker->InternGlobalTrackSet(stream_id);
+
+  int64_t cookie = active_wakelock_to_id_[evt.name()];
+
+  TrackId start_id = context_->async_track_set_tracker->Begin(async_track, cookie);
+
+  context_->slice_tracker->Begin(timestamp, start_id, wake_lock_state_id_, stream_id);
+
+}
+
+void FtraceParser::ParseWakeSourceDeactivate(int64_t timestamp,
+                                         protozero::ConstBytes blob){
+  protos::pbzero::WakeupSourceDeactivateFtraceEvent::Decoder evt(blob.data,
+                                                          blob.size);
+
+  auto item = active_wakelock_to_id_.find(evt.name());
+  int64_t cookie;
+  if(item != active_wakelock_to_id_.end()){
+    cookie = active_wakelock_to_id_[evt.name()];
+    active_wakelock_to_id_.erase(item);
+  }
+  else{
+    PERFETTO_ELOG("got deactivate for an inactive source.");
+    return;
+  }
+
+  base::StackString<32> str("Wakelock(%s)", evt.name().ToStdString().c_str());
+  StringId stream_id = context_->storage->InternString(str.string_view());
+  auto async_track = context_->async_track_set_tracker->InternGlobalTrackSet(stream_id);
+
+  TrackId end_id = context_->async_track_set_tracker->End(async_track, cookie);
+  context_->slice_tracker->End(timestamp, end_id);
 }
 
 }  // namespace trace_processor

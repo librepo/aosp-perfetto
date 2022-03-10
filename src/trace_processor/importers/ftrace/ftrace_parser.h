@@ -170,6 +170,11 @@ class FtraceParser {
   void ParseCpuFrequencyLimits(int64_t timestamp, protozero::ConstBytes);
   void ParseKfreeSkb(int64_t timestamp, protozero::ConstBytes);
 
+    void ParseWakeSourceActivate(int64_t timestamp,
+                             protozero::ConstBytes);
+  void ParseWakeSourceDeactivate(int64_t timestamp,
+                             protozero::ConstBytes);
+
   TraceProcessorContext* context_;
   RssStatTracker rss_stat_tracker_;
 
@@ -217,6 +222,7 @@ class FtraceParser {
   const StringId io_wait_id_;
   const StringId function_id_;
   const StringId waker_utid_id_;
+  const StringId wake_lock_state_id_;
 
   struct FtraceMessageStrings {
     // The string id of name of the event field (e.g. sched_switch's id).
@@ -257,6 +263,9 @@ class FtraceParser {
 
   // Record number of tcp steams.
   uint32_t num_of_tcp_stream_ = 0;
+
+  std::unordered_map<base::StringView, uint32_t> active_wakelock_to_id_;
+  uint32_t num_wakelock_ = 0;
 
   bool has_seen_first_ftrace_packet_ = false;
 
