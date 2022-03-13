@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d617ae1_2c090515",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1436,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-03-13T13:03:02Z",
+      "side": 1,
+      "message": "because of additional \"has_thread\" check in this test above.",
+      "range": {
+        "startLine": 1436,
+        "startChar": 12,
+        "endLine": 1436,
+        "endChar": 14
+      },
+      "revId": "fb5004f79892b0650ec7f85cab6b85439603ba9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26681b92_22dd04a3",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1482,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-03-13T13:03:02Z",
+      "side": 1,
+      "message": "because some of the track_descriptor have `thread {` field as well when resetIncrState is called internally in a `perfetto::TrackEvent::SetTrackDescriptor` method.",
+      "revId": "fb5004f79892b0650ec7f85cab6b85439603ba9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
