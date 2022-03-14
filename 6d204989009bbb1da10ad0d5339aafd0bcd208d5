@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "635f5d76_e1983f49",
+        "filename": "examples/sdk/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-03-14T01:00:05Z",
+      "side": 0,
+      "message": "Not required after this change.",
+      "revId": "6d204989009bbb1da10ad0d5339aafd0bcd208d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ebe74e7_4c81826f",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-03-14T01:00:05Z",
+      "side": 0,
+      "message": "Ideally, this should be named \"PERFETTO_DECLARE_CATEGORIES\"...",
+      "range": {
+        "startLine": 174,
+        "startChar": 8,
+        "endLine": 174,
+        "endChar": 34
+      },
+      "revId": "6d204989009bbb1da10ad0d5339aafd0bcd208d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbde348d_3f3d44aa",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-03-14T01:00:05Z",
+      "side": 0,
+      "message": "May be call it PERFETTO_TRACK_EVENT_ODR_DECL ?\n\nSTATIC_STORAGE is just one part of TRACK_EVENT_ODR_DECL..\n\nPS: I understand this change might break significant stuff... hence i am not proposing to change it, but asking what can we do about it ?",
+      "range": {
+        "startLine": 187,
+        "startChar": 8,
+        "endLine": 187,
+        "endChar": 43
+      },
+      "revId": "6d204989009bbb1da10ad0d5339aafd0bcd208d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
