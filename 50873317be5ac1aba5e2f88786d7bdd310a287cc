@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68d333d0_c9c2fc76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-03-14T16:45:00Z",
+      "side": 1,
+      "message": "awesome, thanks! One question about a comment.",
+      "revId": "50873317be5ac1aba5e2f88786d7bdd310a287cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07c6cb1a_14ee3667",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-03-14T16:45:00Z",
+      "side": 1,
+      "message": "bit confused by this comment, shouldn\u0027t it be\n\n  *Don\u0027t* allow [...]\n  \n?",
+      "range": {
+        "startLine": 324,
+        "startChar": 0,
+        "endLine": 325,
+        "endChar": 75
+      },
+      "revId": "50873317be5ac1aba5e2f88786d7bdd310a287cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
