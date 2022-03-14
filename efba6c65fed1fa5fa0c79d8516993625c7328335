@@ -16,6 +16,23 @@
       "message": "Hi, I found a typo in the docs. Could you help me review it?",
       "revId": "efba6c65fed1fa5fa0c79d8516993625c7328335",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "914dc887_f90cef28",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-14T15:59:26Z",
+      "side": 1,
+      "message": "Thanks for the fix!",
+      "revId": "efba6c65fed1fa5fa0c79d8516993625c7328335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
