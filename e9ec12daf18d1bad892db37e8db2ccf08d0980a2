@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bcaf26b_b7dc3c64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-14T09:11:21Z",
+      "side": 1,
+      "message": "lgtm % Sami\u0027s comments 😊\n\nThanks Mohit, and good catch!",
+      "revId": "e9ec12daf18d1bad892db37e8db2ccf08d0980a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2cd1fd73_f76e121e",
