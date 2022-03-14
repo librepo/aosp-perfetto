@@ -63,6 +63,30 @@
       },
       "revId": "0d0502d31c7b74668ee340c6f2423062f440f088",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73d92c2e_16dfdd31",
+        "filename": "include/perfetto/tracing/internal/track_event_macros.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-03-14T11:17:47Z",
+      "side": 1,
+      "message": "Did you mean \"default\" instead of \"trivial\" ? because this dtr is not-trivial but default [ trivial dtr means if a dtr is never called, it won\u0027t have any side effect or leak anything, for example dtr of \"int\" or any POD is trivial].\n\nIf dtr is non-trivial and virtual, then compiler will ALWAYS need to export the dtr in compiled binary, because it could be used in other translation units. ( Imagine a random translation unit implements a function `void F(unique_ptr\u003cDataSourceBase\u003e x)`, and it calls `x.reset()` in its implementation. That translation unit doesn\u0027t have access to the header declaring TrackEvent ).\n\nHence this change doesn\u0027t increase binary size, because this default dtr was already exported.. In fact it was exported in multiple compiled objects as \"weak symbol\" (which was merged into single symbol by linker in final executable).\n\nCurrently an object of type `TrackEvent` is created as follows:\n\n`unique_ptr\u003cDataSourceBase\u003e ds(new TrackEvent())`.\n\nThe only place where inlined dtr could be helpful is, when TrackEvent object is constructed in those TUs where dtr is also called within those TUs (example constructing `TrackEvent` on stack in some TUs). Currently there is no such place. So inlined-dtr was not helping even before this change.",
+      "parentUuid": "8631e718_356d1e3e",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 93,
+        "endChar": 11
+      },
+      "revId": "0d0502d31c7b74668ee340c6f2423062f440f088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
