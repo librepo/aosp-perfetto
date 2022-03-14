@@ -16,6 +16,115 @@
       "message": "Please take a look.",
       "revId": "3d185c3468a3adbe8adae41b7824ee10f6c82bdc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b04f0077_244a4d1c",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-03-14T17:22:01Z",
+      "side": 1,
+      "message": "Rather than hard coding it to these few leaf tables could we make this generic? E.g. no matter what the leaf table is if it identifies a upid/utid we want to join with those tables.",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 54
+      },
+      "revId": "3d185c3468a3adbe8adae41b7824ee10f6c82bdc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36e065e5_c8cc3951",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-03-14T17:22:01Z",
+      "side": 1,
+      "message": "nit: return type",
+      "range": {
+        "startLine": 484,
+        "startChar": 48,
+        "endLine": 484,
+        "endChar": 49
+      },
+      "revId": "3d185c3468a3adbe8adae41b7824ee10f6c82bdc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ef26ddd_efddcc81",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-03-14T17:22:01Z",
+      "side": 1,
+      "message": "nit: Don\u0027t think you need `as` here. You can do:\n\n const details: ProcessThreadDetails \u003d {};\n \nwhich is better. See https://www.typescriptlang.org/play?#code/JYOwLgpgTgZghgYwgAgApQPZIM7YCoAWUEcAJgCIRhzAA22yA3gFDLJjCkD8AXMiAFcAtgCNoAblbsiJUgDk4QiL2TYwUUAHNJbAA6cVg0RKm7MObAqUq1GkNqkCDfI2Kg7kuxAGs4miFbKfLZaHgBu0NjAGCAAwhikQarqocwAvszMMAIgCBwx-BgAgtgA4hgJABQAlExSbAgxasiJ1HTYfOhYELiExGSUbfTIALxMaZIZWTl50SCFJQBCZDV1bA1NYC1UNPSd5j34MgM77aNr65cwFXwALABMADT1yBPpmdm5+fNwZRWkqxYl0aIGarV2DDGjDSyF+aAOvWOFFO9EmHxm31h2GWANqQPWILBKMhF0ubGuGDuTxeMLhXQsfVkgwhaKAA",
+      "revId": "3d185c3468a3adbe8adae41b7824ee10f6c82bdc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96ed8091_6a92eee4",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-03-14T17:22:01Z",
+      "side": 1,
+      "message": "Rather than joining all of these in a chain:\n\n  - if it has a utid then get the data from the thread table\n  - if that data has a upid then get the data from the process table\n  - if that data has a uid then get that data from the package_list table\n  \nwhich means that this method only works for utids if might be btter to structure the code like:\n\n\n  async maybeAddThreadData(details: SliceDetails): SliceDetails {\n    if (details.utid \u003d\u003d\u003d undefined) {\n      return;\n    }\n    const result \u003d await this.args.engine.query(`...`);\n    const extraDetails: SliceDetails \u003d {}\n    extraDetails.threadName \u003d result.name;\n    extraDetails.upid \u003d result.upid;\n    // ...\n    return Object.assign({}, details, extraDetails);\n  }\n  \n  async maybeAddProcessData(details: SliceDetails): SliceDetails {\n    if (details.upid \u003d\u003d\u003d undefined) {\n      return;\n    }\n    // ...\n  }\n  \n  async maybeAddPackageListData(details: SliceDetails): SliceDetails {\n    // ...\n  }\n\nThen above you can do:\n\n  let details \u003d ...\u0027\n  details \u003d await maybeAddThreadData(details);\n  details \u003d await maybeAddProcessData(details);\n  details \u003d await maybeAddPackageList(details);\n  \nWhich means if we endup with a slice that has a upid but not a utid (e.g. a process scoped counter/slice) we\u0027ll still get the process details.",
+      "range": {
+        "startLine": 493,
+        "startChar": 0,
+        "endLine": 495,
+        "endChar": 5
+      },
+      "revId": "3d185c3468a3adbe8adae41b7824ee10f6c82bdc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "523f19d8_fbcea988",
+        "filename": "ui/src/frontend/chrome_slice_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-03-14T17:22:01Z",
+      "side": 1,
+      "message": "value !\u003d\u003d undefined\n  \nis probably better here otherwise empty strings, zeros etc will result in the row being hidden.",
+      "range": {
+        "startLine": 149,
+        "startChar": 12,
+        "endLine": 149,
+        "endChar": 17
+      },
+      "revId": "3d185c3468a3adbe8adae41b7824ee10f6c82bdc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
