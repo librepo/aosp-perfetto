@@ -16,6 +16,52 @@
       "message": "PTAL?\n\nI\u0027ve discovered that we already have \u0027pointer\u0027 value_type, so the changes here ended up being quite small.",
       "revId": "e5d9c78ff63fa8a72020cbf8b3316490807f0898",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc05e8d6_ed573a43",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-14T18:29:19Z",
+      "side": 1,
+      "message": "nit: I\u0027d call this column dynamic_value to match the structure of the others and make it a bit more obvious there\u0027s a cost to using this column.",
+      "range": {
+        "startLine": 326,
+        "startChar": 33,
+        "endLine": 326,
+        "endChar": 38
+      },
+      "revId": "e5d9c78ff63fa8a72020cbf8b3316490807f0898",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adc7d186_e098e08d",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-14T18:29:19Z",
+      "side": 1,
+      "message": "nit: dynamic_value",
+      "range": {
+        "startLine": 222,
+        "startChar": 8,
+        "endLine": 222,
+        "endChar": 13
+      },
+      "revId": "e5d9c78ff63fa8a72020cbf8b3316490807f0898",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
