@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e418eaa8_c11a4cc2",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1958,
+      "author": {
+        "id": 1310511
+      },
+      "writtenOn": "2022-03-14T03:11:54Z",
+      "side": 1,
+      "message": "Please help take a look. I\u0027m not sure whether my understanding is correct. Thanks.",
+      "parentUuid": "38572a45_21ac63c4",
+      "range": {
+        "startLine": 1958,
+        "startChar": 17,
+        "endLine": 1958,
+        "endChar": 32
+      },
+      "revId": "b47cbec3d2ca1202dc38258e6c9a38b4559630d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ab9eeb7_d7f17987",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51fc6aaf_652e0a61",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1965,
+      "author": {
+        "id": 1310511
+      },
+      "writtenOn": "2022-03-14T03:11:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ab9eeb7_d7f17987",
+      "range": {
+        "startLine": 1959,
+        "startChar": 0,
+        "endLine": 1965,
+        "endChar": 3
+      },
+      "revId": "b47cbec3d2ca1202dc38258e6c9a38b4559630d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8db7872_1cf07653",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-03-10T14:11:43Z",
       "side": 1,
       "message": "nit: you should just JOIN here not LEFT JOIN. Since this is a test, we want to be more strict.",
+      "range": {
+        "startLine": 4,
+        "startChar": 4,
+        "endLine": 7,
+        "endChar": 21
+      },
+      "revId": "b47cbec3d2ca1202dc38258e6c9a38b4559630d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65bd7063_96da4157",
+        "filename": "test/trace_processor/io/ufshcd_command.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1310511
+      },
+      "writtenOn": "2022-03-14T03:11:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8db7872_1cf07653",
       "range": {
         "startLine": 4,
         "startChar": 4,
