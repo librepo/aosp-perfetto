@@ -135,6 +135,30 @@
       },
       "revId": "0d0502d31c7b74668ee340c6f2423062f440f088",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9baecb13_39351019",
+        "filename": "include/perfetto/tracing/internal/track_event_macros.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-03-14T22:02:29Z",
+      "side": 1,
+      "message": "btw... to meet the C++ standard terminology,\"Destructor is NOT trivial\"... it was default (implicitly-default earlier.. explicitly-default after this change).\n\nwe can say, it was \"inline-able\" before this change, but not \"inline-able\" after this change.\n\nNote:\n1. This change doesn\u0027t increase binary size.\n2. This change have ZERO impact on runtime performance (because currently TrackEvent object is not constructed in stack anywhere in our codebase).",
+      "parentUuid": "6d85bc96_2b3b9f45",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 93,
+        "endChar": 11
+      },
+      "revId": "0d0502d31c7b74668ee340c6f2423062f440f088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
