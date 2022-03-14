@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a1df847_558ab9bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-03-14T06:15:12Z",
+      "side": 1,
+      "message": "Nice, thanks for picking this up again!",
+      "revId": "e16ff599a7624a066565df5d017c13e7855e1267",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3849d5be_759f1ca2",
+        "filename": "examples/sdk/example.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-03-14T06:15:12Z",
+      "side": 1,
+      "message": "TODO: Remove before landing :)",
+      "range": {
+        "startLine": 52,
+        "startChar": 12,
+        "endLine": 52,
+        "endChar": 46
+      },
+      "revId": "e16ff599a7624a066565df5d017c13e7855e1267",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d590d962_24843edc",
+        "filename": "protos/perfetto/config/track_event/track_event_config.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-03-14T06:15:12Z",
+      "side": 1,
+      "message": "Let\u0027s add this to the changelog and mention this setting so that folks know how to get the old behavior back.",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 2
+      },
+      "revId": "e16ff599a7624a066565df5d017c13e7855e1267",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a3f10e7_8bc03610",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-03-14T06:15:12Z",
+      "side": 1,
+      "message": "Instead of checking in dead code, should we put this behind a command line flag or something (--dump-traces)? Preferably in a separate patch.",
+      "range": {
+        "startLine": 216,
+        "startChar": 5,
+        "endLine": 216,
+        "endChar": 14
+      },
+      "revId": "e16ff599a7624a066565df5d017c13e7855e1267",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c01c95c_7f3d2809",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-03-14T06:15:12Z",
+      "side": 1,
+      "message": "nit: static_cast\u003cstd::streamsize\u003e(len)",
+      "range": {
+        "startLine": 219,
+        "startChar": 24,
+        "endLine": 219,
+        "endChar": 39
+      },
+      "revId": "e16ff599a7624a066565df5d017c13e7855e1267",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
