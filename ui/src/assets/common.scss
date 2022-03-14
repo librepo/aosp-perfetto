@@ -600,6 +600,8 @@ button.query-ctrl {
     background-color: var(--expanded-transparent);
     color: white;
     font-weight: bold;
+    position: sticky;
+    z-index: 20;
     .shell.flash {
       color: #121212;
     }

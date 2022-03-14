@@ -41,8 +41,10 @@ const SCROLLING_CANVAS_OVERDRAW_FACTOR = 1.2;
 // tslint:disable-next-line:no-any
 export type AnyAttrsVnode = m.Vnode<any, any>;
 
+export type Panels = AnyAttrsVnode[][];
+
 export interface Attrs {
-  panels: AnyAttrsVnode[];
+  panels: Panels;
   doesScroll: boolean;
   kind: 'TRACKS'|'OVERVIEW'|'DETAILS';
 }
@@ -60,7 +62,7 @@ export class PanelContainer implements m.ClassComponent<Attrs> {
   private parentWidth = 0;
   private parentHeight = 0;
   private scrollTop = 0;
-  private panelPositions: PanelPosition[] = [];
+  private panelPositions: PanelPosition[][] = [];
   private totalPanelHeight = 0;
   private canvasHeight = 0;
 
@@ -96,12 +98,14 @@ export class PanelContainer implements m.ClassComponent<Attrs> {
     const maxY = Math.max(startY, endY);
     const panels: AnyAttrsVnode[] = [];
     for (let i = 0; i < this.panelPositions.length; i++) {
-      const pos = this.panelPositions[i];
-      const realPosX = pos.x - TRACK_SHELL_WIDTH;
-      if (realPosX + pos.width >= minX && realPosX <= maxX &&
-          pos.y + pos.height >= minY && pos.y <= maxY &&
-          this.attrs.panels[i].attrs.selectable) {
-        panels.push(this.attrs.panels[i]);
+      for (let j = 0; j < this.panelPositions[i].length; j++) {
+        const pos = this.panelPositions[i][j];
+        const realPosX = pos.x - TRACK_SHELL_WIDTH;
+        if (realPosX + pos.width >= minX && realPosX <= maxX &&
+            pos.y + pos.height >= minY && pos.y <= maxY &&
+            this.attrs.panels[i][j].attrs.selectable) {
+          panels.push(this.attrs.panels[i][j]);
+        }
       }
     }
     return panels;
@@ -119,10 +123,9 @@ export class PanelContainer implements m.ClassComponent<Attrs> {
     }
     // Only get panels from the current panel container if the selection began
     // in this container.
-    const panelContainerTop = this.panelPositions[0].y;
+    const panelContainerTop = this.firstPanelPosition().y;
     const panelContainerBottom =
-        this.panelPositions[this.panelPositions.length - 1].y +
-        this.panelPositions[this.panelPositions.length - 1].height;
+        this.lastPanelPosition().y + this.lastPanelPosition().height;
     if (globals.frontendLocalState.areaY.start + TOPBAR_HEIGHT <
             panelContainerTop ||
         globals.frontendLocalState.areaY.start + TOPBAR_HEIGHT >
@@ -228,7 +231,12 @@ export class PanelContainer implements m.ClassComponent<Attrs> {
           '.scroll-limiter',
           m('canvas.main-canvas'),
           ),
-      m('.panels', attrs.panels.map(renderPanel))
+      m('.panels', attrs.panels.map(el => {
+        if (Array.isArray(el)) {
+          return m('div', el.map(renderPanel));
+        }
+        return renderPanel(el);
+      }))
     ];
   }
 
@@ -305,14 +313,18 @@ export class PanelContainer implements m.ClassComponent<Attrs> {
     this.totalPanelHeight = 0;
 
     const panels = dom.parentElement!.querySelectorAll('.panel');
-    assertTrue(panels.length === this.attrs.panels.length);
-    for (let i = 0; i < panels.length; i++) {
-      const rect = panels[i].getBoundingClientRect();
-      const id = this.attrs.panels[i].attrs.id ||
-          this.attrs.panels[i].attrs.trackGroupId;
-      this.panelPositions[i] =
-          {id, height: rect.height, width: rect.width, x: rect.x, y: rect.y};
-      this.totalPanelHeight += rect.height;
+    // assertTrue(panels.length === this.attrs.panels.length);
+    let k = 0;
+    for (let i = 0; i < this.attrs.panels.length; i++) {
+      this.panelPositions[i] = [];
+      for (let j = 0; j < this.attrs.panels[i].length; j++) {
+        const rect = panels[k++].getBoundingClientRect();
+        const id = this.attrs.panels[i][j].attrs.id ||
+            this.attrs.panels[i][j].attrs.trackGroupId;
+        this.panelPositions[i][j] =
+            {id, height: rect.height, width: rect.width, x: rect.x, y: rect.y};
+        this.totalPanelHeight += rect.height;
+      }
     }
 
     return this.totalPanelHeight !== prevHeight;
@@ -338,37 +350,41 @@ export class PanelContainer implements m.ClassComponent<Attrs> {
     const flowEventsRendererArgs =
         new FlowEventsRendererArgs(this.parentWidth, this.canvasHeight);
     for (let i = 0; i < panels.length; i++) {
-      const panel = panels[i];
-      const panelHeight = this.panelPositions[i].height;
-      const yStartOnCanvas = panelYStart - canvasYStart;
+      for (let j = 0; j < panels[i].length; j++) {
+        const panel = panels[i][j];
+        const panelHeight = this.panelPositions[i][j].height;
+        const yStartOnCanvas = panelYStart - canvasYStart;
 
-      if (!isPanelVNode(panel)) {
-        throw new Error('Vnode passed to panel container is not a panel');
-      }
+        if (!isPanelVNode(panel)) {
+          throw new Error('Vnode passed to panel container is not a panel');
+        }
 
-      // TODO(hjd): This cast should be unnecessary given the type guard above.
-      const p = panel as PanelVNode<{}>;
-      flowEventsRendererArgs.registerPanel(p, yStartOnCanvas, panelHeight);
+        // TODO(hjd): This cast should be unnecessary given the type guard
+        // above.
+        const p = panel as PanelVNode<{}>;
+        flowEventsRendererArgs.registerPanel(p, yStartOnCanvas, panelHeight);
 
-      if (!this.overlapsCanvas(yStartOnCanvas, yStartOnCanvas + panelHeight)) {
+        if (!this.overlapsCanvas(
+                yStartOnCanvas, yStartOnCanvas + panelHeight)) {
+          panelYStart += panelHeight;
+          continue;
+        }
+
+        totalOnCanvas++;
+
+        this.ctx.save();
+        this.ctx.translate(0, yStartOnCanvas);
+        const clipRect = new Path2D();
+        const size = {width: this.parentWidth, height: panelHeight};
+        clipRect.rect(0, 0, size.width, size.height);
+        this.ctx.clip(clipRect);
+        const beforeRender = debugNow();
+        p.state.renderCanvas(this.ctx, size, p);
+        this.updatePanelStats(
+            i, p.state, debugNow() - beforeRender, this.ctx, size);
+        this.ctx.restore();
         panelYStart += panelHeight;
-        continue;
       }
-
-      totalOnCanvas++;
-
-      this.ctx.save();
-      this.ctx.translate(0, yStartOnCanvas);
-      const clipRect = new Path2D();
-      const size = {width: this.parentWidth, height: panelHeight};
-      clipRect.rect(0, 0, size.width, size.height);
-      this.ctx.clip(clipRect);
-      const beforeRender = debugNow();
-      p.state.renderCanvas(this.ctx, size, p);
-      this.updatePanelStats(
-          i, p.state, debugNow() - beforeRender, this.ctx, size);
-      this.ctx.restore();
-      panelYStart += panelHeight;
     }
 
     this.drawTopLayerOnCanvas();
@@ -376,6 +392,26 @@ export class PanelContainer implements m.ClassComponent<Attrs> {
     // Collect performance as the last thing we do.
     const redrawDur = debugNow() - redrawStart;
     this.updatePerfStats(redrawDur, panels.length, totalOnCanvas);
+  }
+
+  firstPanelPosition(): PanelPosition {
+    for (const panels of this.panelPositions) {
+      if (panels.length > 0) {
+        return panels[0];
+      }
+    }
+
+    throw new Error('should not be called with no panels');
+  }
+
+  lastPanelPosition(): PanelPosition {
+    for (let i = this.panelPositions.length - 1; i >= 0; i--) {
+      if (this.panelPositions[i].length > 0) {
+        return this.panelPositions[i][this.panelPositions[i].length - 1];
+      }
+    }
+
+    throw new Error('should not be called with no panels');
   }
 
   // The panels each draw on the canvas but some details need to be drawn across
@@ -391,21 +427,22 @@ export class PanelContainer implements m.ClassComponent<Attrs> {
     if (this.panelPositions.length === 0 || area.tracks.length === 0) return;
 
     // Find the minY and maxY of the selected tracks in this panel container.
-    const panelContainerTop = this.panelPositions[0].y;
+    const panelContainerTop = this.firstPanelPosition().y;
     const panelContainerBottom =
-        this.panelPositions[this.panelPositions.length - 1].y +
-        this.panelPositions[this.panelPositions.length - 1].height;
+        this.lastPanelPosition().y + this.lastPanelPosition().height;
     let selectedTracksMinY = panelContainerBottom;
     let selectedTracksMaxY = panelContainerTop;
     let trackFromCurrentContainerSelected = false;
     for (let i = 0; i < this.panelPositions.length; i++) {
-      if (area.tracks.includes(this.panelPositions[i].id)) {
-        trackFromCurrentContainerSelected = true;
-        selectedTracksMinY =
-            Math.min(selectedTracksMinY, this.panelPositions[i].y);
-        selectedTracksMaxY = Math.max(
-            selectedTracksMaxY,
-            this.panelPositions[i].y + this.panelPositions[i].height);
+      for (let j = 0; j < this.panelPositions[i].length; j++) {
+        if (area.tracks.includes(this.panelPositions[i][j].id)) {
+          trackFromCurrentContainerSelected = true;
+          selectedTracksMinY =
+              Math.min(selectedTracksMinY, this.panelPositions[i][j].y);
+          selectedTracksMaxY = Math.max(
+              selectedTracksMaxY,
+              this.panelPositions[i][j].y + this.panelPositions[i][j].height);
+        }
       }
     }
 

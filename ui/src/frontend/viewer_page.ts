@@ -24,7 +24,7 @@ import {NotesPanel} from './notes_panel';
 import {OverviewTimelinePanel} from './overview_timeline_panel';
 import {createPage} from './pages';
 import {PanAndZoomHandler} from './pan_and_zoom_handler';
-import {AnyAttrsVnode, PanelContainer} from './panel_container';
+import {AnyAttrsVnode, PanelContainer, Panels} from './panel_container';
 import {TickmarkPanel} from './tickmark_panel';
 import {TimeAxisPanel} from './time_axis_panel';
 import {computeZoom} from './time_scale';
@@ -208,26 +208,32 @@ class TraceViewer implements m.ClassComponent {
   }
 
   view() {
-    const scrollingPanels: AnyAttrsVnode[] = globals.state.scrollingTracks.map(
-        id => m(TrackPanel, {key: id, id, selectable: true}));
+    const scrollingPanels: Panels = [globals.state.scrollingTracks.map(
+        id => m(TrackPanel, {key: id, id, selectable: true}))];
 
     for (const group of Object.values(globals.state.trackGroups)) {
-      scrollingPanels.push(m(TrackGroupPanel, {
+      const summaryPanel = m(TrackGroupPanel, {
         trackGroupId: group.id,
         key: `trackgroup-${group.id}`,
         selectable: true,
-      }));
-      if (group.collapsed) continue;
+      });
+      const layer: AnyAttrsVnode[] = [summaryPanel];
+      if (group.collapsed) {
+        scrollingPanels.push(layer);
+        continue;
+      }
+
       // The first track is the summary track, and is displayed as part of the
       // group panel, we don't want to display it twice so we start from 1.
       for (let i = 1; i < group.tracks.length; ++i) {
         const id = group.tracks[i];
-        scrollingPanels.push(m(TrackPanel, {
+        layer.push(m(TrackPanel, {
           key: `track-${group.id}-${id}`,
           id,
           selectable: true,
         }));
       }
+      scrollingPanels.push(layer);
     }
 
     return m(
@@ -246,7 +252,7 @@ class TraceViewer implements m.ClassComponent {
             },
             m('.pinned-panel-container', m(PanelContainer, {
                 doesScroll: false,
-                panels: [
+                panels: [[
                   m(OverviewTimelinePanel, {key: 'overview'}),
                   m(TimeAxisPanel, {key: 'timeaxis'}),
                   m(TimeSelectionPanel, {key: 'timeselection'}),
@@ -254,7 +260,7 @@ class TraceViewer implements m.ClassComponent {
                   m(TickmarkPanel, {key: 'searchTickmarks'}),
                   ...globals.state.pinnedTracks.map(
                       id => m(TrackPanel, {key: id, id, selectable: true})),
-                ],
+                ]],
                 kind: 'OVERVIEW',
               })),
             m('.scrolling-panel-container', m(PanelContainer, {
