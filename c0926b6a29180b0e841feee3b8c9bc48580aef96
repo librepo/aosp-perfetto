@@ -16,6 +16,23 @@
       "message": "PTAL thanks!",
       "revId": "c0926b6a29180b0e841feee3b8c9bc48580aef96",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc4f0507_779c4e3e",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-14T18:05:34Z",
+      "side": 1,
+      "message": "Nit: can you please add a `TODO(octaviant)` to move this new logic as well? (I\u0027m moving all the rest of the file in an in-progress change)",
+      "revId": "c0926b6a29180b0e841feee3b8c9bc48580aef96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
