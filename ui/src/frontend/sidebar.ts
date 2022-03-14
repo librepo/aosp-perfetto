@@ -849,7 +849,10 @@ export class Sidebar implements m.ClassComponent {
                   globals.rafScheduler.scheduleFullRedraw();
                 }
               },
-              m('h1', {title: section.summary}, section.title),
+              m('.section-aligner',
+                m('h1', {title: section.summary}, section.title),
+                m('i.material-icons',
+                  section.expanded ? 'expand_less' : 'expand_more')),
               m('h2', section.summary)),
             m('.section-content', m('ul', vdomItems))));
     }
