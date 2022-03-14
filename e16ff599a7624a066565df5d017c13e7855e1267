@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad677ffb_e2134413",
+        "filename": "examples/sdk/example.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-03-14T16:01:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3849d5be_759f1ca2",
+      "range": {
+        "startLine": 52,
+        "startChar": 12,
+        "endLine": 52,
+        "endChar": 46
+      },
+      "revId": "e16ff599a7624a066565df5d017c13e7855e1267",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d590d962_24843edc",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-03-14T06:15:12Z",
       "side": 1,
       "message": "Let\u0027s add this to the changelog and mention this setting so that folks know how to get the old behavior back.",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 2
+      },
+      "revId": "e16ff599a7624a066565df5d017c13e7855e1267",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be2087fe_9d217a16",
+        "filename": "protos/perfetto/config/track_event/track_event_config.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-03-14T16:01:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d590d962_24843edc",
       "range": {
         "startLine": 69,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d40d2796_000cff9e",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-03-14T16:01:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a3f10e7_8bc03610",
+      "range": {
+        "startLine": 216,
+        "startChar": 5,
+        "endLine": 216,
+        "endChar": 14
+      },
+      "revId": "e16ff599a7624a066565df5d017c13e7855e1267",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c01c95c_7f3d2809",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-03-14T06:15:12Z",
       "side": 1,
       "message": "nit: static_cast\u003cstd::streamsize\u003e(len)",
+      "range": {
+        "startLine": 219,
+        "startChar": 24,
+        "endLine": 219,
+        "endChar": 39
+      },
+      "revId": "e16ff599a7624a066565df5d017c13e7855e1267",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66797e80_4d16906d",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-03-14T16:01:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5c01c95c_7f3d2809",
       "range": {
         "startLine": 219,
         "startChar": 24,
