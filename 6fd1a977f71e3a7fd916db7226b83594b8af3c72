@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2357505c_0d9263fb",
+        "filename": "CHANGELOG",
+        "patchSetId": 12
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-14T17:56:03Z",
+      "side": 1,
+      "message": "instead: \"for TrackEvents\"",
+      "range": {
+        "startLine": 11,
+        "startChar": 53,
+        "endLine": 11,
+        "endChar": 70
+      },
+      "revId": "6fd1a977f71e3a7fd916db7226b83594b8af3c72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
