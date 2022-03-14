@@ -87,6 +87,30 @@
       },
       "revId": "0d0502d31c7b74668ee340c6f2423062f440f088",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c47b6ec8_b29ddc54",
+        "filename": "include/perfetto/tracing/internal/track_event_macros.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-14T12:24:58Z",
+      "side": 1,
+      "message": "I mean trivial as \"if you unroll what the \u003ddefault dtor would do is all about either PODs or other dtors that are also trivial (recurse into thid defnitions)",
+      "parentUuid": "73d92c2e_16dfdd31",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 93,
+        "endChar": 11
+      },
+      "revId": "0d0502d31c7b74668ee340c6f2423062f440f088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
