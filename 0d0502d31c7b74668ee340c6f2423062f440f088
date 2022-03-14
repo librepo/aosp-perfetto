@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af97cfd3_6462b33e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-03-14T05:59:04Z",
+      "side": 1,
+      "message": "Thanks for tracking this down! I think the fix should work.",
+      "revId": "0d0502d31c7b74668ee340c6f2423062f440f088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e168be1_0cd10970",
+        "filename": "include/perfetto/tracing/internal/track_event_macros.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-03-14T05:59:04Z",
+      "side": 1,
+      "message": "Could you please add a comment here (maybe similar to the patch description) saying why we need this?",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 93,
+        "endChar": 11
+      },
+      "revId": "0d0502d31c7b74668ee340c6f2423062f440f088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

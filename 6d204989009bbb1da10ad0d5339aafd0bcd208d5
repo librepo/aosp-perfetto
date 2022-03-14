@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5a4842bd_ef64bced",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-03-14T05:59:04Z",
+      "side": 0,
+      "message": "Yeah, at some point these got switched around :\\",
+      "parentUuid": "6ebe74e7_4c81826f",
+      "range": {
+        "startLine": 174,
+        "startChar": 8,
+        "endLine": 174,
+        "endChar": 34
+      },
+      "revId": "6d204989009bbb1da10ad0d5339aafd0bcd208d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fbde348d_3f3d44aa",
         "filename": "include/perfetto/tracing/track_event.h",
         "patchSetId": 2
@@ -54,6 +78,30 @@
       "writtenOn": "2022-03-14T01:00:05Z",
       "side": 0,
       "message": "May be call it PERFETTO_TRACK_EVENT_ODR_DECL ?\n\nSTATIC_STORAGE is just one part of TRACK_EVENT_ODR_DECL..\n\nPS: I understand this change might break significant stuff... hence i am not proposing to change it, but asking what can we do about it ?",
+      "range": {
+        "startLine": 187,
+        "startChar": 8,
+        "endLine": 187,
+        "endChar": 43
+      },
+      "revId": "6d204989009bbb1da10ad0d5339aafd0bcd208d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1c1b024_67e255fd",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-03-14T05:59:04Z",
+      "side": 0,
+      "message": "We could introduce new macros with correct names, but keep the old ones around for compatibility. Note that these are meant to be similar to the macros for perfetto::DataSource.",
+      "parentUuid": "fbde348d_3f3d44aa",
       "range": {
         "startLine": 187,
         "startChar": 8,
