@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8c3d8d8_ef476636",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2022-03-14T13:23:07Z",
+      "side": 1,
+      "message": "Yes, this is the call I am talking about.",
+      "parentUuid": "668c941a_a1453fe1",
+      "range": {
+        "startLine": 13,
+        "startChar": 29,
+        "endLine": 13,
+        "endChar": 54
+      },
+      "revId": "e1ea287553ce6878f4de4be5315f4632216ec596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e97623f_c1af58eb",
@@ -49,6 +73,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d4d947c3_f8d0f0b6",
+        "filename": "src/tracing/tracing.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2022-03-14T13:23:07Z",
+      "side": 1,
+      "message": "Done. I had to wrap it in a function to avoid global constructor as well.",
+      "parentUuid": "8e97623f_c1af58eb",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 10
+      },
+      "revId": "e1ea287553ce6878f4de4be5315f4632216ec596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e77430a8_1ee368ee",
         "filename": "src/tracing/tracing.cc",
         "patchSetId": 3
@@ -60,6 +108,30 @@
       "writtenOn": "2022-03-13T23:25:47Z",
       "side": 1,
       "message": "Just a warning that ResetForTesting does some pretty hairy task runner gymnastics, so there\u0027s a slight chance of a deadlock if anyone happens to call IsInitialized() inside it. Since this is test-only it\u0027s less of a problem in practice.",
+      "range": {
+        "startLine": 70,
+        "startChar": 30,
+        "endLine": 70,
+        "endChar": 45
+      },
+      "revId": "e1ea287553ce6878f4de4be5315f4632216ec596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10e1c2f8_bafa62e1",
+        "filename": "src/tracing/tracing.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2022-03-14T13:23:07Z",
+      "side": 1,
+      "message": "Thanks! I checked that Chrome tests pass both with and without client library, so this should be fine, at least for now.",
+      "parentUuid": "e77430a8_1ee368ee",
       "range": {
         "startLine": 70,
         "startChar": 30,
