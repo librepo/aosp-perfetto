@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53aacf64_a3d25a2f",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-14T17:42:33Z",
+      "side": 1,
+      "message": "Yeah this was a negation mistake. Fixed.",
+      "parentUuid": "07c6cb1a_14ee3667",
+      "range": {
+        "startLine": 324,
+        "startChar": 0,
+        "endLine": 325,
+        "endChar": 75
+      },
+      "revId": "50873317be5ac1aba5e2f88786d7bdd310a287cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e89c44e9_42a95fb1",
@@ -54,6 +78,24 @@
       "writtenOn": "2022-03-14T17:05:35Z",
       "side": 1,
       "message": "Orthogonal to the contents of the CL, maybe we should take this `state.nextId` https://source.corp.google.com/android/external/perfetto/ui/src/common/state.ts;l\u003d390 and rename it to `state.lastEngineId` and then use it for indexing `globals.state.engine`.\n\nThat would give us a consistent way of indexing this structure, because at the moment the code uses both:\n```globals.state.engines[values.length - 1]```\nand \n\n```Object.values(globals.state.engines)[0]```\n\nWhat do you think @hjd?",
+      "revId": "50873317be5ac1aba5e2f88786d7bdd310a287cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13a1ec12_992503b9",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-14T17:42:33Z",
+      "side": 1,
+      "message": "+1 I\u0027d be in favor of adding some consistency here. Forked this into b/224557634 because I think this necessitates a different change.",
+      "parentUuid": "e89c44e9_42a95fb1",
       "revId": "50873317be5ac1aba5e2f88786d7bdd310a287cc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
