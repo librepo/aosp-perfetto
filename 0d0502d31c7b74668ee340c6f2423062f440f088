@@ -39,6 +39,30 @@
       },
       "revId": "0d0502d31c7b74668ee340c6f2423062f440f088",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8631e718_356d1e3e",
+        "filename": "include/perfetto/tracing/internal/track_event_macros.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-14T09:58:14Z",
+      "side": 1,
+      "message": "Do we really need a dtor here? isn\u0027t it trivial?\nIf it\u0027s effectively trivial might be worth keep it inline as it will avoid binary size increases and extra jumps on dtor due to the function all.\n\nThe WeakVtable warning can\u0027t see through trivial dtors iirc.",
+      "parentUuid": "4e168be1_0cd10970",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 93,
+        "endChar": 11
+      },
+      "revId": "0d0502d31c7b74668ee340c6f2423062f440f088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
