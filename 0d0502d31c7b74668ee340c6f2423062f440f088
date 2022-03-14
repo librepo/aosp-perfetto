@@ -111,6 +111,30 @@
       },
       "revId": "0d0502d31c7b74668ee340c6f2423062f440f088",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d85bc96_2b3b9f45",
+        "filename": "include/perfetto/tracing/internal/track_event_macros.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-03-14T21:50:45Z",
+      "side": 1,
+      "message": "Even if the destructor was trivial, it was still emitted as a virtual method since the base class (DataSourceBase) specifies a virtual destructor. I understood the main point here was to establish a \"canonical\" translation unit where the vtable for TrackEvent is placed instead of re-emitting it everywhere.\n\n(This method should\u0027ve probably been marked as override btw.)",
+      "parentUuid": "c47b6ec8_b29ddc54",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 93,
+        "endChar": 11
+      },
+      "revId": "0d0502d31c7b74668ee340c6f2423062f440f088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
