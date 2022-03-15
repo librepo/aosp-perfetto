@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e284336_aed80e39",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-15T17:56:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3dc55bd_f2177a22",
+      "range": {
+        "startLine": 271,
+        "startChar": 13,
+        "endLine": 271,
+        "endChar": 46
+      },
+      "revId": "ef063fcdcf69aa5fc30d72659a36b701cdd6f656",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62e4b53e_51a4e1b7",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-03-15T10:01:32Z",
       "side": 1,
       "message": "(not-blocking) Do we currently have a set of tests we can run to observe the e2e performance changes? This code has its set of heuristics so it is non-trivial to evaluate the effects of changes.\n\nIf we do, worth adding a comment on how to evaluate changes here",
+      "range": {
+        "startLine": 270,
+        "startChar": 0,
+        "endLine": 270,
+        "endChar": 53
+      },
+      "revId": "ef063fcdcf69aa5fc30d72659a36b701cdd6f656",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9ff65d2_98a89ecc",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-15T17:56:49Z",
+      "side": 1,
+      "message": "There are but there\u0027s not a good performance monitoring story here.\n\nSpecifically for this function, there are unittests for this function in db_sqlite_table_unittest.",
+      "parentUuid": "62e4b53e_51a4e1b7",
       "range": {
         "startLine": 270,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5eaa58b2_53a5c1e4",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-15T17:56:49Z",
+      "side": 1,
+      "message": "Expanded this comment to be a bit clearer.",
+      "parentUuid": "152f5b68_af2abec7",
+      "range": {
+        "startLine": 303,
+        "startChar": 0,
+        "endLine": 305,
+        "endChar": 24
+      },
+      "revId": "ef063fcdcf69aa5fc30d72659a36b701cdd6f656",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7125c540_f2f0df58",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-03-15T10:01:32Z",
       "side": 1,
       "message": "I assume cs.size() \u003d\u003d 1 is analogous to is_sorted because the logic referred to by the comment is triggered once and amortized?",
+      "range": {
+        "startLine": 315,
+        "startChar": 21,
+        "endLine": 316,
+        "endChar": 50
+      },
+      "revId": "ef063fcdcf69aa5fc30d72659a36b701cdd6f656",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ba17a2d_71062288",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-15T17:56:49Z",
+      "side": 1,
+      "message": "Yes that\u0027s correct.",
+      "parentUuid": "7125c540_f2f0df58",
       "range": {
         "startLine": 315,
         "startChar": 21,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15771864_661df129",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-15T17:56:49Z",
+      "side": 1,
+      "message": "Made it clearer that this is a very rough heuristic. It\u0027s very complicated to do anything more than just a best guess here.",
+      "parentUuid": "9ea76ece_e4a53e24",
+      "range": {
+        "startLine": 319,
+        "startChar": 0,
+        "endLine": 320,
+        "endChar": 59
+      },
+      "revId": "ef063fcdcf69aa5fc30d72659a36b701cdd6f656",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54659cc7_357eb488",
@@ -156,6 +276,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "219a5358_5d70ca88",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-15T17:56:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54659cc7_357eb488",
+      "range": {
+        "startLine": 322,
+        "startChar": 10,
+        "endLine": 322,
+        "endChar": 79
+      },
+      "revId": "ef063fcdcf69aa5fc30d72659a36b701cdd6f656",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cfadf444_3f771cff",
@@ -169,6 +313,30 @@
       "writtenOn": "2022-03-15T10:01:32Z",
       "side": 1,
       "message": "something is not right in the comment",
+      "range": {
+        "startLine": 352,
+        "startChar": 0,
+        "endLine": 352,
+        "endChar": 78
+      },
+      "revId": "ef063fcdcf69aa5fc30d72659a36b701cdd6f656",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebadadc9_4ef2db6a",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-15T17:56:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfadf444_3f771cff",
       "range": {
         "startLine": 352,
         "startChar": 0,
