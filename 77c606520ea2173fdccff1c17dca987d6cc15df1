@@ -46,6 +46,30 @@
       },
       "revId": "77c606520ea2173fdccff1c17dca987d6cc15df1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0bcb58a_5bceaeea",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1098,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-15T15:51:05Z",
+      "side": 1,
+      "message": "To me the dealbreaker is: perfetto behaves in a slightly different way when built as part of the android tree. This is not a new thing, in fact there are other places where we do that for things we can\u0027t avoid (e.g. interacting with incidentd via non-NDK binder, statsd_logging). \n\nIf we want to go that way, which I can be fine, I\u0027d just keep using that pattern, which means using src/android_internal like lalitm@ did recently for statd_logging.h\n\nWe keep all our non-NDK-clean parts there to avoid sprinkling ifdefs around the codebase.\n\n\u003e   * This is especially attractive to me, if we want to replace the ftrace marker with a perfetto producer one day\n\nYeah but.... precisely, that day I am not sure I want perfetto ending up depending on perfetto itself to trace while finalizing another trace :)\n\nThe more I think about that future case, the more I feel I want to avoid we forget about this and we end up with a self-dependency that day. (i.e. slighly leaning towards self-write into /sys/kernel/trace_marker)",
+      "parentUuid": "c02bfb63_6fb90ac6",
+      "range": {
+        "startLine": 1098,
+        "startChar": 0,
+        "endLine": 1098,
+        "endChar": 6
+      },
+      "revId": "77c606520ea2173fdccff1c17dca987d6cc15df1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
