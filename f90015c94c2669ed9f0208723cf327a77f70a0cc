@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41e8645c_4044963c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1935010
+      },
+      "writtenOn": "2022-03-15T22:48:44Z",
+      "side": 1,
+      "message": "Hi Lalit, I cc\u0027d you on this change because in emailing with Daniele there were a few items that came up where you might be able to guide me on what the best options are.  Should I be using *.protos? or should I be using the merged protos instead?  \n\nThanks,\nSteven",
+      "revId": "f90015c94c2669ed9f0208723cf327a77f70a0cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
