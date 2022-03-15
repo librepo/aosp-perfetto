@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f652a51d_3c4807b7",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1980,
+      "author": {
+        "id": 1937855
+      },
+      "writtenOn": "2022-03-15T19:09:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22eab4c0_b7c15c78",
+      "range": {
+        "startLine": 1980,
+        "startChar": 45,
+        "endLine": 1980,
+        "endChar": 69
+      },
+      "revId": "1430816531fc48f9c87bc546ccd356be99331514",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e739191c_49ba4333",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-03-15T19:02:44Z",
       "side": 1,
       "message": "nit: as above",
+      "range": {
+        "startLine": 2005,
+        "startChar": 45,
+        "endLine": 2005,
+        "endChar": 69
+      },
+      "revId": "1430816531fc48f9c87bc546ccd356be99331514",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35557b16_fca63b97",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2005,
+      "author": {
+        "id": 1937855
+      },
+      "writtenOn": "2022-03-15T19:09:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e739191c_49ba4333",
       "range": {
         "startLine": 2005,
         "startChar": 45,
