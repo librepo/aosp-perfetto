@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00658d8f_f776a58f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-15T16:23:38Z",
+      "side": 1,
+      "message": "I\u0027ll leave this to Primiano as he has a lot stronger opinions on this than myself :)",
+      "revId": "77c606520ea2173fdccff1c17dca987d6cc15df1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7b5a899_e9c40df6",
