@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a38e7464_251c3a6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2022-03-15T10:01:32Z",
+      "side": 1,
+      "message": "Thanks a lot!",
+      "revId": "ef063fcdcf69aa5fc30d72659a36b701cdd6f656",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3dc55bd_f2177a22",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2022-03-15T10:01:32Z",
+      "side": 1,
+      "message": "nit: can we also just name it long_binder_transactions now that we only have one?",
+      "range": {
+        "startLine": 271,
+        "startChar": 13,
+        "endLine": 271,
+        "endChar": 46
+      },
+      "revId": "ef063fcdcf69aa5fc30d72659a36b701cdd6f656",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62e4b53e_51a4e1b7",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2022-03-15T10:01:32Z",
+      "side": 1,
+      "message": "(not-blocking) Do we currently have a set of tests we can run to observe the e2e performance changes? This code has its set of heuristics so it is non-trivial to evaluate the effects of changes.\n\nIf we do, worth adding a comment on how to evaluate changes here",
+      "range": {
+        "startLine": 270,
+        "startChar": 0,
+        "endLine": 270,
+        "endChar": 53
+      },
+      "revId": "ef063fcdcf69aa5fc30d72659a36b701cdd6f656",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "152f5b68_af2abec7",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2022-03-15T10:01:32Z",
+      "side": 1,
+      "message": "I would add a comment to explain what is the way to reason about filter_cost. Based on the assignment of the fallback case (full table scan cost \u003d row count) it\u0027s ~the number of rows scanned.\n\nHow does the id lookup work? Is 10 meant to approximate a constant time operation (also, why \u0027a bit expensive to find\u0027 - it doesn\u0027t feel like it).",
+      "range": {
+        "startLine": 303,
+        "startChar": 0,
+        "endLine": 305,
+        "endChar": 24
+      },
+      "revId": "ef063fcdcf69aa5fc30d72659a36b701cdd6f656",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7125c540_f2f0df58",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2022-03-15T10:01:32Z",
+      "side": 1,
+      "message": "I assume cs.size() \u003d\u003d 1 is analogous to is_sorted because the logic referred to by the comment is triggered once and amortized?",
+      "range": {
+        "startLine": 315,
+        "startChar": 21,
+        "endLine": 316,
+        "endChar": 50
+      },
+      "revId": "ef063fcdcf69aa5fc30d72659a36b701cdd6f656",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ea76ece_e4a53e24",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2022-03-15T10:01:32Z",
+      "side": 1,
+      "message": "Why do we assume that?",
+      "range": {
+        "startLine": 319,
+        "startChar": 0,
+        "endLine": 320,
+        "endChar": 59
+      },
+      "revId": "ef063fcdcf69aa5fc30d72659a36b701cdd6f656",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54659cc7_357eb488",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2022-03-15T10:01:32Z",
+      "side": 1,
+      "message": "current_row_count / (2 * log2(current_row_count)) ? Ditto for the other one",
+      "range": {
+        "startLine": 322,
+        "startChar": 10,
+        "endLine": 322,
+        "endChar": 79
+      },
+      "revId": "ef063fcdcf69aa5fc30d72659a36b701cdd6f656",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfadf444_3f771cff",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2022-03-15T10:01:32Z",
+      "side": 1,
+      "message": "something is not right in the comment",
+      "range": {
+        "startLine": 352,
+        "startChar": 0,
+        "endLine": 352,
+        "endChar": 78
+      },
+      "revId": "ef063fcdcf69aa5fc30d72659a36b701cdd6f656",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
