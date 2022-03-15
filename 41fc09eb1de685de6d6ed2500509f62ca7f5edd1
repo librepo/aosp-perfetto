@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b6c5271_fe4b7195",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-15T17:39:58Z",
+      "side": 1,
+      "message": "FYI I think at this point you can skip this. debugfs should be used only by ancient kernels, not sure we care in practice on modern devices. no need for another PS though.",
+      "range": {
+        "startLine": 179,
+        "startChar": 3,
+        "endLine": 182,
+        "endChar": 5
+      },
+      "revId": "41fc09eb1de685de6d6ed2500509f62ca7f5edd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
