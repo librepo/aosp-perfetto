@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "221224d8_0e84d71b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-15T15:20:05Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "1922faee270015635e848251074f6a9cfcc6f8ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09ea5102_78b4dfe3",
+        "filename": "ui/src/frontend/keyboard_event_handler.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-15T15:20:05Z",
+      "side": 1,
+      "message": "IMHO this is more ctrlOrMeta :)\n\nbut not worth another PS, up to you, i am fine with this as well.",
+      "range": {
+        "startLine": 44,
+        "startChar": 8,
+        "endLine": 44,
+        "endChar": 16
+      },
+      "revId": "1922faee270015635e848251074f6a9cfcc6f8ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
