@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df76fa04_1f2b219c",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-03-15T14:16:44Z",
+      "side": 1,
+      "message": "if host_toolchain \u003d\u003d target_toolchain is this a noop?",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 61
+      },
+      "revId": "bc7a9c2bb682f97e2c5666bf19ec0a742c26ae26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
