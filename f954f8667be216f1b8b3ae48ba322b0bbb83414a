@@ -46,6 +46,30 @@
       },
       "revId": "f954f8667be216f1b8b3ae48ba322b0bbb83414a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d043899a_b03e951f",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_descriptors.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4054,
+      "author": {
+        "id": 1569742
+      },
+      "writtenOn": "2022-03-15T16:02:51Z",
+      "side": 1,
+      "message": "Uh oh, that\u0027s funny ... The kernel code really wants to make that a u64 https://android.googlesource.com/kernel/common/+/refs/heads/android13-5.10/arch/arm64/kvm/trace_handle_exit.h#82 😞",
+      "parentUuid": "1ce50b98_2f61e7d5",
+      "range": {
+        "startLine": 4054,
+        "startChar": 39,
+        "endLine": 4054,
+        "endChar": 46
+      },
+      "revId": "f954f8667be216f1b8b3ae48ba322b0bbb83414a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
