@@ -68,15 +68,19 @@ export function handleKey(e: KeyboardEvent, down: boolean) {
   if (down && ']' === key) {
     if (e.ctrlKey) {
       focusOtherFlow('Forward');
-    } else {
-      moveByFocusedFlow('Forward');
+    } else if (moveByFocusedFlow('Forward')) {
+      setTimeout(() => {
+        findCurrentSelection();
+      }, 50);
     }
   }
   if (down && '[' === key) {
     if (e.ctrlKey) {
       focusOtherFlow('Backward');
-    } else {
-      moveByFocusedFlow('Backward');
+    } else if (moveByFocusedFlow('Backward')) {
+      setTimeout(() => {
+        findCurrentSelection();
+      }, 50);
     }
   }
   if (down && 'p' === key && !e.ctrlKey && PIVOT_TABLE_FLAG.get()) {
@@ -143,10 +147,10 @@ function focusOtherFlow(direction: Direction) {
 }
 
 // Select the slice connected to the flow in focus
-function moveByFocusedFlow(direction: Direction) {
+function moveByFocusedFlow(direction: Direction): boolean {
   if (!globals.state.currentSelection ||
       globals.state.currentSelection.kind !== 'CHROME_SLICE') {
-    return;
+    return false;
   }
 
   const sliceId = globals.state.currentSelection.id;
@@ -155,7 +159,7 @@ function moveByFocusedFlow(direction: Direction) {
                                   globals.state.focusedFlowIdRight);
 
   if (sliceId === -1 || flowId === -1) {
-    return;
+    return false;
   }
 
   // Find flow that is in focus and select corresponding slice
@@ -170,6 +174,7 @@ function moveByFocusedFlow(direction: Direction) {
       }
     }
   }
+  return true;
 }
 
 function findTimeRangeOfSelection(): {startTs: number, endTs: number} {
