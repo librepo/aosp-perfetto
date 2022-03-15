@@ -20,6 +20,17 @@ java_library_host {
     ],
 }
 
+java_library {
+    name: "perfetto_trace_java_protos",
+    proto: {
+        type: "lite",
+        canonical_path_from_root: false,
+    },
+    srcs: [
+        "protos/perfetto/trace/perfetto_trace.proto",
+    ]
+}
+
 // This sample target shows how to use the perfetto client API from within the
 // Android tree.
 cc_binary {
