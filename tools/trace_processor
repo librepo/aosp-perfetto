@@ -27,7 +27,7 @@ exec python3 - "$@" <<'#'EOF
 TOOL_NAME = 'trace_processor_shell'
 
 # BEGIN_SECTION_GENERATED_BY(roll-prebuilts)
-# Revision: v24.1
+# Revision: bc7a9c2bb682f97e2c5666bf19ec0a742c26ae26
 PERFETTO_PREBUILT_MANIFEST = [{
     'tool':
         'trace_processor_shell',
@@ -36,14 +36,30 @@ PERFETTO_PREBUILT_MANIFEST = [{
     'file_name':
         'trace_processor_shell',
     'file_size':
-        6940768,
+        7023072,
     'url':
-        'https://commondatastorage.googleapis.com/perfetto-luci-artifacts/v24.1/mac-amd64/trace_processor_shell',
+        'https://commondatastorage.googleapis.com/perfetto-luci-artifacts/bc7a9c2bb682f97e2c5666bf19ec0a742c26ae26/mac-amd64/trace_processor_shell',
     'sha256':
-        '2d553933fdaba7080ff207094c0ed514a2f5573e525a653417b656b9c9c90e16',
+        'd79936089a27cfff39fa21529776937440cf8c2d3ed2060a15ef89ba6bd91221',
     'platform':
         'darwin',
     'machine': ['x86_64']
+}, {
+    'tool':
+        'trace_processor_shell',
+    'arch':
+        'mac-arm64',
+    'file_name':
+        'trace_processor_shell',
+    'file_size':
+        6194888,
+    'url':
+        'https://commondatastorage.googleapis.com/perfetto-luci-artifacts/bc7a9c2bb682f97e2c5666bf19ec0a742c26ae26/mac-arm64/trace_processor_shell',
+    'sha256':
+        'e7a7fd22bd0478096c8a85bcc74dab1d5aec84e5bc22a953e65b0bfe7a7a1fa8',
+    'platform':
+        'darwin',
+    'machine': ['arm64']
 }, {
     'tool':
         'trace_processor_shell',
@@ -52,11 +68,11 @@ PERFETTO_PREBUILT_MANIFEST = [{
     'file_name':
         'trace_processor_shell.exe',
     'file_size':
-        6681600,
+        6740480,
     'url':
-        'https://commondatastorage.googleapis.com/perfetto-luci-artifacts/v24.1/windows-amd64/trace_processor_shell.exe',
+        'https://commondatastorage.googleapis.com/perfetto-luci-artifacts/bc7a9c2bb682f97e2c5666bf19ec0a742c26ae26/windows-amd64/trace_processor_shell.exe',
     'sha256':
-        '1f4cb1a8a1726ebbada1f928c7d856a04fd57994077cead0b65c7b32225ba48b',
+        'f553d2825d011d7d675e0a5c440d7995c64c6057a9113b8b38ec0a9676ed54f6',
     'platform':
         'win32',
     'machine': ['amd64']
@@ -68,11 +84,11 @@ PERFETTO_PREBUILT_MANIFEST = [{
     'file_name':
         'trace_processor_shell',
     'file_size':
-        7520208,
+        7581728,
     'url':
-        'https://commondatastorage.googleapis.com/perfetto-luci-artifacts/v24.1/linux-amd64/trace_processor_shell',
+        'https://commondatastorage.googleapis.com/perfetto-luci-artifacts/bc7a9c2bb682f97e2c5666bf19ec0a742c26ae26/linux-amd64/trace_processor_shell',
     'sha256':
-        '232acef777f0b0206d023bf705d1abfd64503a7762e50e813c693dd8bafd91bd',
+        'fb6397113cd39facf7b4bd4acb80ff70b811a45f95d11c24aface6af9f751316',
     'platform':
         'linux',
     'machine': ['x86_64']
@@ -84,11 +100,11 @@ PERFETTO_PREBUILT_MANIFEST = [{
     'file_name':
         'trace_processor_shell',
     'file_size':
-        4887472,
+        4928316,
     'url':
-        'https://commondatastorage.googleapis.com/perfetto-luci-artifacts/v24.1/linux-arm/trace_processor_shell',
+        'https://commondatastorage.googleapis.com/perfetto-luci-artifacts/bc7a9c2bb682f97e2c5666bf19ec0a742c26ae26/linux-arm/trace_processor_shell',
     'sha256':
-        'b03ae322ed90ee7746f5cb33c9a92a82cec34540f3fb1997b343d8cad18db158',
+        '43a13888e84f16628d9b456bdcafe8ac9b1b33769cf61a81509810d8838e13e3',
     'platform':
         'linux',
     'machine': ['armv6l', 'armv7l', 'armv8l']
@@ -100,11 +116,11 @@ PERFETTO_PREBUILT_MANIFEST = [{
     'file_name':
         'trace_processor_shell',
     'file_size':
-        6765656,
+        6825320,
     'url':
-        'https://commondatastorage.googleapis.com/perfetto-luci-artifacts/v24.1/linux-arm64/trace_processor_shell',
+        'https://commondatastorage.googleapis.com/perfetto-luci-artifacts/bc7a9c2bb682f97e2c5666bf19ec0a742c26ae26/linux-arm64/trace_processor_shell',
     'sha256':
-        '222240d00ca2ae3eac6908df275ca79e2b72ff6a0c934594d2744a2399a58dcc',
+        'e0f9262e2343988cac03e4d45f47d342fa4a633a3552c6b48fbefff74cc83b67',
     'platform':
         'linux',
     'machine': ['aarch64']

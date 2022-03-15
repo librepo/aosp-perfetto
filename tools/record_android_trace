@@ -404,7 +404,7 @@ def check_hash(file_name, sha_value):
 
 
 # BEGIN_SECTION_GENERATED_BY(roll-prebuilts)
-# Revision: v24.1
+# Revision: bc7a9c2bb682f97e2c5666bf19ec0a742c26ae26
 PERFETTO_PREBUILT_MANIFEST = [{
     'tool':
         'tracebox',
@@ -413,11 +413,11 @@ PERFETTO_PREBUILT_MANIFEST = [{
     'file_name':
         'tracebox',
     'file_size':
-        1046604,
+        1062988,
     'url':
-        'https://commondatastorage.googleapis.com/perfetto-luci-artifacts/v24.1/android-arm/tracebox',
+        'https://commondatastorage.googleapis.com/perfetto-luci-artifacts/bc7a9c2bb682f97e2c5666bf19ec0a742c26ae26/android-arm/tracebox',
     'sha256':
-        'a6ab413ef1aecbe93a73d9e3c9d6f00eb06b4c9886c0627a979a9acbf071a4a3'
+        '9e3cbc300ab4b1e827b49a46107083ed26a7598759f1226bb808a957482937e5'
 }, {
     'tool':
         'tracebox',
@@ -426,11 +426,11 @@ PERFETTO_PREBUILT_MANIFEST = [{
     'file_name':
         'tracebox',
     'file_size':
-        1588032,
+        1612608,
     'url':
-        'https://commondatastorage.googleapis.com/perfetto-luci-artifacts/v24.1/android-arm64/tracebox',
+        'https://commondatastorage.googleapis.com/perfetto-luci-artifacts/bc7a9c2bb682f97e2c5666bf19ec0a742c26ae26/android-arm64/tracebox',
     'sha256':
-        'a0da06d2df7106712f90a5475ab8ef994ae844f4fee7bf4f38aaacc8260062cd'
+        '00e51e89e17d0b88def2656bd49790555d990238d73194c97e5248a1f4480ba3'
 }, {
     'tool':
         'tracebox',
@@ -439,11 +439,11 @@ PERFETTO_PREBUILT_MANIFEST = [{
     'file_name':
         'tracebox',
     'file_size':
-        1615908,
+        1640484,
     'url':
-        'https://commondatastorage.googleapis.com/perfetto-luci-artifacts/v24.1/android-x86/tracebox',
+        'https://commondatastorage.googleapis.com/perfetto-luci-artifacts/bc7a9c2bb682f97e2c5666bf19ec0a742c26ae26/android-x86/tracebox',
     'sha256':
-        'a56591c10f29c00b425ade21d1c61086584166fb00236b9744e3cb06b777fbc8'
+        'a499efa27d8d3c21522f253594b1a83fdf9a0f21ada5ce0e8f6387f8f8d4c44c'
 }, {
     'tool':
         'tracebox',
@@ -452,11 +452,11 @@ PERFETTO_PREBUILT_MANIFEST = [{
     'file_name':
         'tracebox',
     'file_size':
-        1841984,
+        1862464,
     'url':
-        'https://commondatastorage.googleapis.com/perfetto-luci-artifacts/v24.1/android-x64/tracebox',
+        'https://commondatastorage.googleapis.com/perfetto-luci-artifacts/bc7a9c2bb682f97e2c5666bf19ec0a742c26ae26/android-x64/tracebox',
     'sha256':
-        '21db734c29f96436685c2a65086e231e03425e35bfdb6fd25a4af729c55c6619'
+        '40a6cb0cb7b56ec0dd5de8cb38666172bd75cd226787b046f23a6be3e4e744d2'
 }]
 
 

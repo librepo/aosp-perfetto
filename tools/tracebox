@@ -27,7 +27,7 @@ exec python3 - "$@" <<'#'EOF
 TOOL_NAME = 'tracebox'
 
 # BEGIN_SECTION_GENERATED_BY(roll-prebuilts)
-# Revision: v24.1
+# Revision: bc7a9c2bb682f97e2c5666bf19ec0a742c26ae26
 PERFETTO_PREBUILT_MANIFEST = [{
     'tool':
         'tracebox',
@@ -36,14 +36,30 @@ PERFETTO_PREBUILT_MANIFEST = [{
     'file_name':
         'tracebox',
     'file_size':
-        1332696,
+        1365584,
     'url':
-        'https://commondatastorage.googleapis.com/perfetto-luci-artifacts/v24.1/mac-amd64/tracebox',
+        'https://commondatastorage.googleapis.com/perfetto-luci-artifacts/bc7a9c2bb682f97e2c5666bf19ec0a742c26ae26/mac-amd64/tracebox',
     'sha256':
-        'be14a9040e8d0143d5b0838560cf20afb0be2d1971f6df4c79d7b4c46aa5852e',
+        'e5f8a934c7381e9f42045421f52de264f7055d5f85c74736676b2a69a8f45321',
     'platform':
         'darwin',
     'machine': ['x86_64']
+}, {
+    'tool':
+        'tracebox',
+    'arch':
+        'mac-arm64',
+    'file_name':
+        'tracebox',
+    'file_size':
+        1275256,
+    'url':
+        'https://commondatastorage.googleapis.com/perfetto-luci-artifacts/bc7a9c2bb682f97e2c5666bf19ec0a742c26ae26/mac-arm64/tracebox',
+    'sha256':
+        'f8a11fa85195def4d67ad9faa7326b80e2ef7d1e81479f0a9db6f9251656eb9d',
+    'platform':
+        'darwin',
+    'machine': ['arm64']
 }, {
     'tool':
         'tracebox',
@@ -52,11 +68,11 @@ PERFETTO_PREBUILT_MANIFEST = [{
     'file_name':
         'tracebox',
     'file_size':
-        1756264,
+        1781488,
     'url':
-        'https://commondatastorage.googleapis.com/perfetto-luci-artifacts/v24.1/linux-amd64/tracebox',
+        'https://commondatastorage.googleapis.com/perfetto-luci-artifacts/bc7a9c2bb682f97e2c5666bf19ec0a742c26ae26/linux-amd64/tracebox',
     'sha256':
-        '2fde750c982826f6a7c3e49b2d6ee7ec72c956170b4bba07e2989f2b81f26269',
+        'e79ff21bb7f64c364b3ec9b48360d9ecaf8a69f1e755d427faa4d644d1cbe5a4',
     'platform':
         'linux',
     'machine': ['x86_64']
@@ -68,11 +84,11 @@ PERFETTO_PREBUILT_MANIFEST = [{
     'file_name':
         'tracebox',
     'file_size':
-        1756264,
+        1781488,
     'url':
-        'https://commondatastorage.googleapis.com/perfetto-luci-artifacts/v24.1/linux-amd64/tracebox',
+        'https://commondatastorage.googleapis.com/perfetto-luci-artifacts/bc7a9c2bb682f97e2c5666bf19ec0a742c26ae26/linux-amd64/tracebox',
     'sha256':
-        '2fde750c982826f6a7c3e49b2d6ee7ec72c956170b4bba07e2989f2b81f26269',
+        'e79ff21bb7f64c364b3ec9b48360d9ecaf8a69f1e755d427faa4d644d1cbe5a4',
     'platform':
         'linux',
     'machine': ['x86_64']
@@ -84,11 +100,11 @@ PERFETTO_PREBUILT_MANIFEST = [{
     'file_name':
         'tracebox',
     'file_size':
-        1012940,
+        1029380,
     'url':
-        'https://commondatastorage.googleapis.com/perfetto-luci-artifacts/v24.1/linux-arm/tracebox',
+        'https://commondatastorage.googleapis.com/perfetto-luci-artifacts/bc7a9c2bb682f97e2c5666bf19ec0a742c26ae26/linux-arm/tracebox',
     'sha256':
-        'a6f964b1b155c309fda0fb0b765f9fbf3d030d8c4bd6f9f03dad173ee689668e',
+        '53e87ae2909b124c6fc1adae8d4e8b63b5406f1dd7f76bdf2c2a9c0f48a86ea2',
     'platform':
         'linux',
     'machine': ['armv6l', 'armv7l', 'armv8l']
@@ -100,11 +116,11 @@ PERFETTO_PREBUILT_MANIFEST = [{
     'file_name':
         'tracebox',
     'file_size':
-        1635160,
+        1659040,
     'url':
-        'https://commondatastorage.googleapis.com/perfetto-luci-artifacts/v24.1/linux-arm64/tracebox',
+        'https://commondatastorage.googleapis.com/perfetto-luci-artifacts/bc7a9c2bb682f97e2c5666bf19ec0a742c26ae26/linux-arm64/tracebox',
     'sha256':
-        'ed998b18606a6cffb490336990220e6290faa4544e52a5c77273f69507f80e89',
+        '99f90a723b4ed05b5297e877c7ab5d13f29025bbe57e4e1192ecf41d434f6eac',
     'platform':
         'linux',
     'machine': ['aarch64']
