@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d34754c7_9aafd392",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-15T15:18:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b04f0077_244a4d1c",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 54
+      },
+      "revId": "3d185c3468a3adbe8adae41b7824ee10f6c82bdc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36e065e5_c8cc3951",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa7af554_d6b00679",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-15T15:18:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36e065e5_c8cc3951",
+      "range": {
+        "startLine": 484,
+        "startChar": 48,
+        "endLine": 484,
+        "endChar": 49
+      },
+      "revId": "3d185c3468a3adbe8adae41b7824ee10f6c82bdc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ef26ddd_efddcc81",
@@ -77,6 +125,24 @@
       "writtenOn": "2022-03-14T17:22:01Z",
       "side": 1,
       "message": "nit: Don\u0027t think you need `as` here. You can do:\n\n const details: ProcessThreadDetails \u003d {};\n \nwhich is better. See https://www.typescriptlang.org/play?#code/JYOwLgpgTgZghgYwgAgApQPZIM7YCoAWUEcAJgCIRhzAA22yA3gFDLJjCkD8AXMiAFcAtgCNoAblbsiJUgDk4QiL2TYwUUAHNJbAA6cVg0RKm7MObAqUq1GkNqkCDfI2Kg7kuxAGs4miFbKfLZaHgBu0NjAGCAAwhikQarqocwAvszMMAIgCBwx-BgAgtgA4hgJABQAlExSbAgxasiJ1HTYfOhYELiExGSUbfTIALxMaZIZWTl50SCFJQBCZDV1bA1NYC1UNPSd5j34MgM77aNr65cwFXwALABMADT1yBPpmdm5+fNwZRWkqxYl0aIGarV2DDGjDSyF+aAOvWOFFO9EmHxm31h2GWANqQPWILBKMhF0ubGuGDuTxeMLhXQsfVkgwhaKAA",
+      "revId": "3d185c3468a3adbe8adae41b7824ee10f6c82bdc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2ad0583_141db9fa",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-15T15:18:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ef26ddd_efddcc81",
       "revId": "3d185c3468a3adbe8adae41b7824ee10f6c82bdc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -106,6 +172,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0e817839_cf74fc10",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-15T15:18:13Z",
+      "side": 1,
+      "message": "Thanks for detailing this solution!\n\nI think your solution is great because it\u0027s clear and  easy to understand.\nHowever, in my opinion there are some disadvantages:\n- if the table might has a tid, we need to get upid from maybeAddThreadData, and then pass it to maybeAddProcessData\n- the fact that we have to mutate the input parameter `details`\n\nInstead, I implemented a somewhat different structure with 2 methods `computeThreadDetails` and `computeProcessDetails`, the first one calling the other.\n\n\nWhat do you think? If you disagree with this approach, I can switch it back to what you suggested?",
+      "parentUuid": "96ed8091_6a92eee4",
+      "range": {
+        "startLine": 493,
+        "startChar": 0,
+        "endLine": 495,
+        "endChar": 5
+      },
+      "revId": "3d185c3468a3adbe8adae41b7824ee10f6c82bdc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "523f19d8_fbcea988",
         "filename": "ui/src/frontend/chrome_slice_panel.ts",
         "patchSetId": 4
@@ -117,6 +207,30 @@
       "writtenOn": "2022-03-14T17:22:01Z",
       "side": 1,
       "message": "value !\u003d\u003d undefined\n  \nis probably better here otherwise empty strings, zeros etc will result in the row being hidden.",
+      "range": {
+        "startLine": 149,
+        "startChar": 12,
+        "endLine": 149,
+        "endChar": 17
+      },
+      "revId": "3d185c3468a3adbe8adae41b7824ee10f6c82bdc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5282f362_7969527b",
+        "filename": "ui/src/frontend/chrome_slice_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-15T15:18:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "523f19d8_fbcea988",
       "range": {
         "startLine": 149,
         "startChar": 12,
