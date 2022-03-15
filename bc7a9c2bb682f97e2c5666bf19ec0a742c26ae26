@@ -70,6 +70,30 @@
       },
       "revId": "bc7a9c2bb682f97e2c5666bf19ec0a742c26ae26",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d58acc6a_84a38fe9",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-15T14:57:37Z",
+      "side": 1,
+      "message": "Ah yeah I see what you mean. TBH I am not 100% sure what woul happen there. I mainly didn\u0027t do that because I didn\u0027t know if GN would complain about duplicate targets being defined, so went for the safe\u0026explicit choice.",
+      "parentUuid": "caf53542_be8912f1",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 61
+      },
+      "revId": "bc7a9c2bb682f97e2c5666bf19ec0a742c26ae26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
