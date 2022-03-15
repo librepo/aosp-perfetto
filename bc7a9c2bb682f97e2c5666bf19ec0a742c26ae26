@@ -22,6 +22,30 @@
       },
       "revId": "bc7a9c2bb682f97e2c5666bf19ec0a742c26ae26",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ce7ff03_55f0319c",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-15T14:22:32Z",
+      "side": 1,
+      "message": "if is_cross_compiling, host_toolchain \u003d\u003d default_toolchain.\n\nFrom BUILDCONFIG.gn:\n\n```\n_default_toolchain \u003d \"//gn/standalone/toolchain:gcc_like\"\n...\nset_default_toolchain(_default_toolchain)\n\nif (is_cross_compiling) {\n  host_toolchain \u003d \"//gn/standalone/toolchain:gcc_like_host\"\n} else {\n  host_toolchain \u003d _default_toolchain\n}\n```",
+      "parentUuid": "df76fa04_1f2b219c",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 61
+      },
+      "revId": "bc7a9c2bb682f97e2c5666bf19ec0a742c26ae26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
