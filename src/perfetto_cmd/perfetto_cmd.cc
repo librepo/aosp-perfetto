@@ -25,6 +25,11 @@
 #include <sys/types.h>
 #include <time.h>
 
+#if PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD)
+#define ATRACE_TAG ATRACE_TAG_ALWAYS
+#include <utils/Trace.h>
+#endif
+
 // For dup().
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
 #include <io.h>
@@ -1083,6 +1088,14 @@ void PerfettoCmd::FinalizeTraceAndExit() {
                    trace_out_path_ == "-" ? "stdout" : trace_out_path_.c_str());
     }
   }
+
+#if PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD)
+  // When multiple traces are being recorded at the same time, this is used to
+  // correlate one trace with another.
+  base::StackString<50> uuid_slice("trace-uuid-%s",
+                                   base::Uuid(uuid_).ToPrettyString().c_str());
+  ATRACE_INSTANT(uuid_slice.c_str());
+#endif
 
   update_guardrail_state_ = true;
   task_runner_.Quit();

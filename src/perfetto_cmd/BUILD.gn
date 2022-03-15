@@ -79,6 +79,9 @@ source_set("perfetto_cmd") {
     deps += [ "../android_internal:lazy_library_loader" ]
     sources += [ "perfetto_cmd_android.cc" ]
   }
+  if (perfetto_build_with_android) {
+    libs = [ "cutils" ]
+  }
 }
 
 perfetto_cc_proto_descriptor("gen_cc_config_descriptor") {

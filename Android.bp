@@ -935,6 +935,7 @@ cc_binary {
         "src/perfetto_cmd/main.cc",
     ],
     shared_libs: [
+        "libcutils",
         "liblog",
         "libz",
     ],
@@ -9605,6 +9606,7 @@ cc_test {
     ],
     shared_libs: [
         "libbase",
+        "libcutils",
         "libicu",
         "liblog",
         "libprocinfo",
