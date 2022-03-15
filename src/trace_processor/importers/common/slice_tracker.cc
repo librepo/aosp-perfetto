@@ -152,7 +152,16 @@ base::Optional<SliceId> SliceTracker::StartSlice(
   MaybeCloseStack(timestamp, stack, track_id);
 
   const uint8_t depth = static_cast<uint8_t>(stack->size());
-  if (depth >= std::numeric_limits<uint8_t>::max()) {
+  constexpr auto upper_limit = std::numeric_limits<uint8_t>::max();
+  static_assert(upper_limit > 0, "");
+  if (depth >= upper_limit) {
+    for (size_t i = 0; i < stack->size(); i++) {
+      base::Optional<StringId> name = slices->name()[stack->at(i).row];
+      if (name) {
+        auto name_str = context_->storage->GetString(name.value());
+        PERFETTO_ELOG("Slice[%zu] = %s", i, name_str.c_str());
+      }
+    }
     PERFETTO_DFATAL("Slices with too large depth found.");
     return base::nullopt;
   }

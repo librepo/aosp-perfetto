@@ -72,6 +72,21 @@ TEST(SliceTrackerTest, OneSliceDetailed) {
   EXPECT_EQ(slices.arg_set_id()[0], kInvalidArgSetId);
 }
 
+TEST(SliceTrackerTest, DeepSlicesCrashTest) {
+  TraceProcessorContext context;
+  context.storage.reset(new TraceStorage());
+  auto slice_name = context.storage->InternString("SliceName");
+  SliceTracker tracker(&context);
+  constexpr TrackId track{22u};
+  auto lCauseDeepSlices = [&]() {
+    for (int i = 0; i < 300; i++)
+      tracker.Begin(2 /*ts*/, track, kNullStringId /*cat*/,
+                    slice_name /*name*/);
+  };
+  EXPECT_DEATH(lCauseDeepSlices(),
+               "SliceName.*\n.*Slices with too large depth found");
+}
+
 TEST(SliceTrackerTest, NegativeTimestamps) {
   TraceProcessorContext context;
   context.storage.reset(new TraceStorage());

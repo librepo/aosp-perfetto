@@ -114,6 +114,7 @@ class StringPool {
   StringPool(const StringPool&) = delete;
   StringPool& operator=(const StringPool&) = delete;
 
+  // TODO(): Add description.
   Id InternString(base::StringView str) {
     if (str.data() == nullptr)
       return Id::Null();
