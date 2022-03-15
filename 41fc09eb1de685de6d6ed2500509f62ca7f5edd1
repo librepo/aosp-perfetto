@@ -46,6 +46,30 @@
       },
       "revId": "41fc09eb1de685de6d6ed2500509f62ca7f5edd1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef47141a_8c4b7260",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-15T18:19:23Z",
+      "side": 1,
+      "message": "Ack.\n\nYeah for general trace scenarios, we need to support both until old kernels disappear.\nI was just saying that in this specific case, given we really care only for droidfood scenarios, was unnecessary. But again, it\u0027s not a big deal and I buy the libcutil consistency argument.",
+      "parentUuid": "91ea979b_5847d1f5",
+      "range": {
+        "startLine": 179,
+        "startChar": 3,
+        "endLine": 182,
+        "endChar": 5
+      },
+      "revId": "41fc09eb1de685de6d6ed2500509f62ca7f5edd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
