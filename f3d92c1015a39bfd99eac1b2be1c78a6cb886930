@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50376b7d_83c426e4",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1981,
+      "author": {
+        "id": 1937855
+      },
+      "writtenOn": "2022-03-15T19:37:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35653baa_a39287a7",
+      "range": {
+        "startLine": 1981,
+        "startChar": 0,
+        "endLine": 1981,
+        "endChar": 57
+      },
+      "revId": "f3d92c1015a39bfd99eac1b2be1c78a6cb886930",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3854443d_a0c5fa83",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-03-15T19:32:17Z",
       "side": 1,
       "message": "Can this not just be `active_wakelock_to_count_[event_name] \u003e 1`?",
+      "range": {
+        "startLine": 1985,
+        "startChar": 75,
+        "endLine": 1989,
+        "endChar": 0
+      },
+      "revId": "f3d92c1015a39bfd99eac1b2be1c78a6cb886930",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49c97536_35e1f8b5",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1989,
+      "author": {
+        "id": 1937855
+      },
+      "writtenOn": "2022-03-15T19:37:05Z",
+      "side": 1,
+      "message": "Yup.  Updated to mirror the deactivate while you were commenting.  If you prefer I not use another var, just let me know and I\u0027ll go with your comment.",
+      "parentUuid": "3854443d_a0c5fa83",
       "range": {
         "startLine": 1985,
         "startChar": 75,
