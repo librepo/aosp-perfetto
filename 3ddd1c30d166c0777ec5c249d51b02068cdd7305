@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44f51fa0_2f60dd7a",
+        "filename": "src/trace_processor/importers/common/slice_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-15T17:15:04Z",
+      "side": 1,
+      "message": "Can we not just print the bottom slice of the stack? Do we really need the full stack?",
+      "range": {
+        "startLine": 156,
+        "startChar": 37,
+        "endLine": 164,
+        "endChar": 0
+      },
+      "revId": "3ddd1c30d166c0777ec5c249d51b02068cdd7305",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7eddfdfc_bbd5de7c",
+        "filename": "src/trace_processor/importers/common/slice_tracker_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-15T17:15:04Z",
+      "side": 1,
+      "message": "This will fail on release builds",
+      "range": {
+        "startLine": 75,
+        "startChar": 45,
+        "endLine": 87,
+        "endChar": 67
+      },
+      "revId": "3ddd1c30d166c0777ec5c249d51b02068cdd7305",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
