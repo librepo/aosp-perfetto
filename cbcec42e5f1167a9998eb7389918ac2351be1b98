@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65b94d82_67ee4da2",
+        "filename": "test/trace_processor/power/wakesource.textproto",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1937855
+      },
+      "writtenOn": "2022-03-15T03:02:56Z",
+      "side": 1,
+      "message": "Changed to using a textproto as I resolved the issues I was facing and it seems more flexible.",
+      "revId": "cbcec42e5f1167a9998eb7389918ac2351be1b98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
