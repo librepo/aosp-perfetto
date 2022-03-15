@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d874b9bc_6965fa53",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1993,
+      "author": {
+        "id": 1937855
+      },
+      "writtenOn": "2022-03-15T18:59:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "dc6d3544_91ffff70",
+      "range": {
+        "startLine": 1991,
+        "startChar": 10,
+        "endLine": 1993,
+        "endChar": 11
+      },
+      "revId": "c282ece4aef8ff59a76254ff3604b641a8613fba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dabf4b81_5e6c87e1",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-03-15T16:31:42Z",
       "side": 1,
       "message": "I\u0027d simplify all of this code to the following:\nuint32_t count \u003d active_wakelock_to_count_[evt.name()];\nif (count \u003d\u003d 0)\n  return;\n--active_wakelock_to_count_[evt.name()];",
+      "range": {
+        "startLine": 1985,
+        "startChar": 0,
+        "endLine": 1997,
+        "endChar": 11
+      },
+      "revId": "c282ece4aef8ff59a76254ff3604b641a8613fba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dff5f39_22ae3848",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1997,
+      "author": {
+        "id": 1937855
+      },
+      "writtenOn": "2022-03-15T18:59:59Z",
+      "side": 1,
+      "message": "Spoke offline.  Done",
+      "parentUuid": "dabf4b81_5e6c87e1",
       "range": {
         "startLine": 1985,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f433fc51_c47e914c",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1937855
+      },
+      "writtenOn": "2022-03-15T18:59:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c94b6ebf_01408e96",
+      "range": {
+        "startLine": 270,
+        "startChar": 20,
+        "endLine": 270,
+        "endChar": 38
+      },
+      "revId": "c282ece4aef8ff59a76254ff3604b641a8613fba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6329b174_18c0ca98",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-03-15T16:31:42Z",
       "side": 1,
       "message": "All of these packets are unnecessary and can be removed",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 1
+      },
+      "revId": "c282ece4aef8ff59a76254ff3604b641a8613fba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27c5319f_d83f7f6d",
+        "filename": "test/trace_processor/power/wakesource.textproto",
+        "patchSetId": 6
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1937855
+      },
+      "writtenOn": "2022-03-15T18:59:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6329b174_18c0ca98",
       "range": {
         "startLine": 1,
         "startChar": 0,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "476201ce_0a9784b3",
+        "filename": "test/trace_processor/power/wakesource.textproto",
+        "patchSetId": 6
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1937855
+      },
+      "writtenOn": "2022-03-15T18:59:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c146be12_9d70de78",
+      "range": {
+        "startLine": 152,
+        "startChar": 12,
+        "endLine": 167,
+        "endChar": 5
+      },
+      "revId": "c282ece4aef8ff59a76254ff3604b641a8613fba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59c81f5d_cd2553c6",
@@ -146,6 +266,30 @@
       "writtenOn": "2022-03-15T16:31:42Z",
       "side": 1,
       "message": "All of these packets are unnecessary and can be removed",
+      "range": {
+        "startLine": 236,
+        "startChar": 1,
+        "endLine": 849,
+        "endChar": 0
+      },
+      "revId": "c282ece4aef8ff59a76254ff3604b641a8613fba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfe6c62a_00f5994e",
+        "filename": "test/trace_processor/power/wakesource.textproto",
+        "patchSetId": 6
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1937855
+      },
+      "writtenOn": "2022-03-15T18:59:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59c81f5d_cd2553c6",
       "range": {
         "startLine": 236,
         "startChar": 1,
