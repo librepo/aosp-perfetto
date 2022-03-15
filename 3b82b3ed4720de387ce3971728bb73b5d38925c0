@@ -16,6 +16,23 @@
       "message": "PTAL thanks!",
       "revId": "3b82b3ed4720de387ce3971728bb73b5d38925c0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be960cc1_930a8dc9",
+        "filename": "python/perfetto/trace_uri_resolver/util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-03-15T10:34:55Z",
+      "side": 1,
+      "message": "Why this change?\n\nBtw we have another one of these in `python/perfetto/util.py`",
+      "revId": "3b82b3ed4720de387ce3971728bb73b5d38925c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
