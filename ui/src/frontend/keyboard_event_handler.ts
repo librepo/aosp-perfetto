@@ -35,28 +35,37 @@ export const PIVOT_TABLE_FLAG = featureFlags.register({
 const INSTANT_FOCUS_DURATION_S = 1 / 1e9;  // 1 ns.
 type Direction = 'Forward'|'Backward';
 
+function hasModifiers(e: KeyboardEvent): boolean {
+  return e.ctrlKey || e.metaKey || e.altKey || e.shiftKey;
+}
+
+function hasCtrl(e: KeyboardEvent): boolean {
+  // Meta counts as equivalent on Mac
+  return (e.ctrlKey || e.metaKey) && !(e.altKey || e.shiftKey);
+}
+
 // Handles all key events than are not handled by the
 // pan and zoom handler.
 export function handleKey(e: KeyboardEvent, down: boolean) {
   const key = e.key.toLowerCase();
   const selection = globals.state.currentSelection;
-  if (down && 'm' === key) {
+  if (down && 'm' === key && !hasModifiers(e)) {
     if (selection && selection.kind === 'AREA') {
       globals.dispatch(Actions.toggleMarkCurrentArea({persistent: e.shiftKey}));
     } else if (selection) {
       lockSliceSpan(e.shiftKey);
     }
   }
-  if (down && 'f' === key) {
+  if (down && 'f' === key && !hasModifiers(e)) {
     findCurrentSelection();
   }
-  if (down && 'b' === key && (e.ctrlKey || e.metaKey)) {
+  if (down && 'b' === key && hasCtrl(e)) {
     globals.dispatch(Actions.toggleSidebar({}));
   }
-  if (down && '?' === key) {
+  if (down && '?' === key && !hasModifiers(e)) {
     toggleHelp();
   }
-  if (down && 'enter' === key) {
+  if (down && 'enter' === key && !hasModifiers(e)) {
     e.preventDefault();
     executeSearch(e.shiftKey);
   }
@@ -65,21 +74,19 @@ export function handleKey(e: KeyboardEvent, down: boolean) {
     globals.makeSelection(Actions.deselect({}));
     globals.dispatch(Actions.removeNote({id: '0'}));
   }
-  if (down && ']' === key) {
-    if (e.ctrlKey) {
-      focusOtherFlow('Forward');
-    } else {
-      moveByFocusedFlow('Forward');
-    }
+  if (down && ']' === key && hasCtrl(e)) {
+    focusOtherFlow('Forward');
+  }
+  if (down && ']' === key && !hasModifiers(e)) {
+    moveByFocusedFlow('Forward');
+  }
+  if (down && '[' === key && hasCtrl(e)) {
+    focusOtherFlow('Backward');
   }
   if (down && '[' === key) {
-    if (e.ctrlKey) {
-      focusOtherFlow('Backward');
-    } else {
-      moveByFocusedFlow('Backward');
-    }
+    moveByFocusedFlow('Backward');
   }
-  if (down && 'p' === key && !e.ctrlKey && PIVOT_TABLE_FLAG.get()) {
+  if (down && 'p' === key && !hasModifiers(e) && PIVOT_TABLE_FLAG.get()) {
     e.preventDefault();
     globals.frontendLocalState.togglePivotTable();
     const pivotTableId = DEFAULT_PIVOT_TABLE_ID;
