@@ -22,6 +22,30 @@
       },
       "revId": "77c606520ea2173fdccff1c17dca987d6cc15df1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c02bfb63_6fb90ac6",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1098,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-03-15T15:40:37Z",
+      "side": 1,
+      "message": "Cons of using libcutils:\n* Extra .so dependency (I don\u0027t see this as a big problem though)\n* Unnecessary reading of properties\n* Only works for bundled perfetto, no tracebox (which is fine, tracebox outputting a uuid would not be very useful I think).\n\nPros of using libcutils:\n* Avoiding complexity of /sys/kernel/debug/tracing vs /sys/kernel/tracing\n* Avoiding a third implementation (besides cutils, bionic)\n  * This is especially attractive to me, if we want to replace the ftrace marker with a perfetto producer one day\n\n\nAll things considered, I\u0027d prefer to use cutils, unless you feel strongly otherwise.",
+      "parentUuid": "e7b5a899_e9c40df6",
+      "range": {
+        "startLine": 1098,
+        "startChar": 0,
+        "endLine": 1098,
+        "endChar": 6
+      },
+      "revId": "77c606520ea2173fdccff1c17dca987d6cc15df1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
