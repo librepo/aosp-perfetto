@@ -79,7 +79,10 @@ export const MAX_TIME = 180;
 // typed key/value because a `Map` does not preserve type during
 // serialisation+deserialisation.
 // 15: Added state for Pivot Table V2
-export const STATE_VERSION = 15;
+// 16:
+// - split nextId into lastEngineId, lastTrackId and lastPermalinkId
+// - made all counters of the form `last...Id`
+export const STATE_VERSION = 16;
 
 export const SCROLLING_TRACK_GROUP = 'ScrollingTracks';
 
@@ -387,9 +390,11 @@ export interface State {
   // tslint:disable-next-line:no-any
   [key: string]: any;
   version: number;
-  nextId: number;
-  nextNoteId: number;
-  nextAreaId: number;
+  lastEngineId: number;
+  lastTrackId: number;
+  lastPermalinkId: number;
+  lastNoteId: number;
+  lastAreaId: number;
 
   /**
    * State of the ConfigEditor.

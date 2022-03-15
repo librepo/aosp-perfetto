@@ -259,7 +259,7 @@ test('unpin', () => {
 
 test('open trace', () => {
   const state = createEmptyState();
-  state.nextId = 100;
+  state.lastEngineId = 100;
   const recordConfig = state.recordConfig;
   const after = produce(state, draft => {
     StateActions.openTraceFromUrl(draft, {
@@ -268,7 +268,7 @@ test('open trace', () => {
   });
 
   const engineKeys = Object.keys(after.engines);
-  expect(after.nextId).toBe(101);
+  expect(after.lastEngineId).toBe(101);
   expect(engineKeys.length).toBe(1);
   expect((after.engines[engineKeys[0]].source as TraceUrlSource).url)
       .toBe('https://example.com/bar');
@@ -316,7 +316,7 @@ test('setEngineReady with missing engine is ignored', () => {
 
 test('setEngineReady', () => {
   const state = createEmptyState();
-  state.nextId = 100;
+  state.lastEngineId = 100;
   const after = produce(state, draft => {
     StateActions.openTraceFromUrl(draft, {
       url: 'https://example.com/bar',

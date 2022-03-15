@@ -176,7 +176,8 @@ class Progress implements m.ClassComponent {
 
   loadingAnimation() {
     if (this.progressBar === undefined) return;
-    const engine: EngineConfig = globals.state.engines['0'];
+    const engine: EngineConfig =
+        globals.state.engines[globals.state.lastEngineId];
     if ((engine !== undefined && !engine.ready) ||
         globals.numQueuedQueries > 0 || taskTracker.hasPendingTasks()) {
       this.progressBar.classList.add('progress-anim');
