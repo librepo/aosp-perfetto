@@ -22,6 +22,30 @@
       },
       "revId": "01090da5761a721b2d60834545541eef4af20fe4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ec2250e_0f3a1c13",
+        "filename": "ui/src/frontend/keyboard_event_handler.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-03-15T15:14:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b24883f_293cb71d",
+      "range": {
+        "startLine": 52,
+        "startChar": 30,
+        "endLine": 52,
+        "endChar": 42
+      },
+      "revId": "01090da5761a721b2d60834545541eef4af20fe4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
