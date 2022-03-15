@@ -1,6 +1,115 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0cf6dc2_b06c044d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-15T17:18:20Z",
+      "side": 1,
+      "message": "Sorry, nothing personal, but I pretty much don\u0027t like most things in this CL.\nELOGs don\u0027t solve problems, they are just placebo. Either we plumb something clear all the way down to the UI (or at least stats table) or we just do nothing.\nand I\u0027m really in favour of doing nothing. this seems a very niche case and we shouldn\u0027t make the code more complicated for these niche cases.\nIf we really want to go there, this is not the way. \n",
+      "revId": "3ddd1c30d166c0777ec5c249d51b02068cdd7305",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "263fa607_1bbcb3c1",
+        "filename": "src/trace_processor/containers/string_pool.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-15T17:18:20Z",
+      "side": 1,
+      "message": "this really doesn\u0027t add any value.\nWe could plumb these todos to any function.\nA TODO needs to say wha\u0027ts the limitation / missing feature. plz remove this.",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 29
+      },
+      "revId": "3ddd1c30d166c0777ec5c249d51b02068cdd7305",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8641b1bf_ea83a5b1",
+        "filename": "src/trace_processor/importers/common/slice_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-15T17:18:20Z",
+      "side": 1,
+      "message": "kMaxDepth (but see below, I don\u0027t buy the usefulness of this indirection)",
+      "range": {
+        "startLine": 155,
+        "startChar": 17,
+        "endLine": 155,
+        "endChar": 28
+      },
+      "revId": "3ddd1c30d166c0777ec5c249d51b02068cdd7305",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a007de7c_5e21806d",
+        "filename": "src/trace_processor/importers/common/slice_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-15T17:18:20Z",
+      "side": 1,
+      "message": "this seems unnecessary. we shouldn\u0027t check for std::numeric_limits behaving properly. In which case can it not behave?",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 37
+      },
+      "revId": "3ddd1c30d166c0777ec5c249d51b02068cdd7305",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "087f6a31_3e8e72c4",
+        "filename": "src/trace_processor/importers/common/slice_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-15T17:18:20Z",
+      "side": 1,
+      "message": "this indirection you added adds imho 0 value and just added yet another line that hurts readability. What was the problem with the old code? Which problem are you solving with these 2 extra lines?",
+      "range": {
+        "startLine": 157,
+        "startChar": 15,
+        "endLine": 157,
+        "endChar": 26
+      },
+      "revId": "3ddd1c30d166c0777ec5c249d51b02068cdd7305",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44f51fa0_2f60dd7a",
@@ -19,6 +128,52 @@
         "startChar": 37,
         "endLine": 164,
         "endChar": 0
+      },
+      "revId": "3ddd1c30d166c0777ec5c249d51b02068cdd7305",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a01b348d_fb1aaea9",
+        "filename": "src/trace_processor/importers/common/slice_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-15T17:18:20Z",
+      "side": 1,
+      "message": "wait, why are we ELOG-ing here for each layer of the stack?\nNobody looks at elog, this is just going nowhere and will generate spam in infra when we hit this.\n\nI don\u0027t think this is  solving anything really.",
+      "range": {
+        "startLine": 158,
+        "startChar": 4,
+        "endLine": 164,
+        "endChar": 5
+      },
+      "revId": "3ddd1c30d166c0777ec5c249d51b02068cdd7305",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b5d6920_80cc5e90",
+        "filename": "src/trace_processor/importers/common/slice_tracker_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-15T17:18:20Z",
+      "side": 1,
+      "message": "a DEATH_TEST for a DCHECK is overkill. Nobody uses DCHECKS in production cases. \nthis slows down test time for no reason.\nALso will fail in release builds.",
+      "range": {
+        "startLine": 86,
+        "startChar": 2,
+        "endLine": 86,
+        "endChar": 14
       },
       "revId": "3ddd1c30d166c0777ec5c249d51b02068cdd7305",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
