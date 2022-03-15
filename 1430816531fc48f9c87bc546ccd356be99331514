@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83bb8d27_5fcbf996",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-15T19:02:44Z",
+      "side": 1,
+      "message": "Couple more nits but LGTM otherwise.",
+      "revId": "1430816531fc48f9c87bc546ccd356be99331514",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22eab4c0_b7c15c78",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1980,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-15T19:02:44Z",
+      "side": 1,
+      "message": "nit: I\u0027d do this once at the start of the functuion and reuse for the rest.",
+      "range": {
+        "startLine": 1980,
+        "startChar": 45,
+        "endLine": 1980,
+        "endChar": 69
+      },
+      "revId": "1430816531fc48f9c87bc546ccd356be99331514",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e739191c_49ba4333",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2005,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-15T19:02:44Z",
+      "side": 1,
+      "message": "nit: as above",
+      "range": {
+        "startLine": 2005,
+        "startChar": 45,
+        "endLine": 2005,
+        "endChar": 69
+      },
+      "revId": "1430816531fc48f9c87bc546ccd356be99331514",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
