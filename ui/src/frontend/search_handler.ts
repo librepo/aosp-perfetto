@@ -102,4 +102,5 @@ function selectCurrentSearchResult() {
     globals.dispatch(
         Actions.selectChromeSlice({id: currentId, trackId, table: 'slice'}));
   }
+  globals.dispatch(Actions.setCurrentTab({tab: 'slice'}));
 }

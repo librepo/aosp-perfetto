@@ -363,6 +363,7 @@ export class DetailsPanel implements m.ClassComponent {
       });
     }
 
+    let focusedAggregate = false;
     for (const [key, value] of globals.aggregateDataStore.entries()) {
       if (value.columns.length > 0 && value.columns[0].data.length > 0) {
         detailsPanels.push({
@@ -370,6 +371,11 @@ export class DetailsPanel implements m.ClassComponent {
           name: value.tabName,
           vnode: m(AggregationPanel, {kind: key, key, data: value})
         });
+        // Focus the first aggregation panel.
+        if (!focusedAggregate) {
+          globals.dispatch(Actions.setCurrentTab({tab: value.tabName}));
+          focusedAggregate = true;
+        }
       }
     }
 
