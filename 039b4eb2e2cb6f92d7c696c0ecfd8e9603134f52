@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea76820a_781a3b8f",
+        "filename": "ui/src/frontend/details_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-03-15T19:48:15Z",
+      "side": 1,
+      "message": "My understanding is that view() can be called pretty much at any point in time — I wonder if switching the current selection in view() could lead to surprises (i.e. when the UI decides to refresh itself without any user involvement)?",
+      "range": {
+        "startLine": 366,
+        "startChar": 0,
+        "endLine": 366,
+        "endChar": 33
+      },
+      "revId": "039b4eb2e2cb6f92d7c696c0ecfd8e9603134f52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d99748ae_0f5cd670",
+        "filename": "ui/src/frontend/search_handler.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-03-15T19:48:15Z",
+      "side": 1,
+      "message": "I wonder if this is going to be racy?\n(IIUC, the DetailsPanel.view will be called asynchronously).",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 58
+      },
+      "revId": "039b4eb2e2cb6f92d7c696c0ecfd8e9603134f52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
