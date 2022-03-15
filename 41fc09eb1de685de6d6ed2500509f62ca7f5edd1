@@ -22,6 +22,30 @@
       },
       "revId": "41fc09eb1de685de6d6ed2500509f62ca7f5edd1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91ea979b_5847d1f5",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-03-15T18:00:04Z",
+      "side": 1,
+      "message": "I spoke offline with Lalit, and we\u0027re not sure since when tracefs is required. I\u0027m going to leave this here until it\u0027s in libcutils and bionic (let me know if you think we can remove it from there as well)",
+      "parentUuid": "9b6c5271_fe4b7195",
+      "range": {
+        "startLine": 179,
+        "startChar": 3,
+        "endLine": 182,
+        "endChar": 5
+      },
+      "revId": "41fc09eb1de685de6d6ed2500509f62ca7f5edd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
