@@ -111,11 +111,13 @@ void FtraceDataSource::Start() {
   if (!ftrace->StartDataSource(this))
     return;
   DumpFtraceStats(&stats_before_);
+  init_errors_ = FtraceInitializationErrors();  // Dump only on START_OF_TRACE.
 }
 
 void FtraceDataSource::DumpFtraceStats(FtraceStats* stats) {
   if (controller_weak_)
     controller_weak_->DumpFtraceStats(stats);
+  stats->errors = std::move(init_errors_);
 }
 
 void FtraceDataSource::Flush(FlushRequestID flush_request_id,
