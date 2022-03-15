@@ -10430,6 +10430,17 @@ java_library_host {
     ],
 }
 
+java_library {
+    name: "perfetto_protos_common-lite",
+    proto: {
+        type: "lite",
+	canonical_path_from_root: false,
+    },
+    srcs: [
+        "protos/perfetto/common/*.proto",
+    ]
+}
+
 // This sample target shows how to use the perfetto client API from within the
 // Android tree.
 cc_binary {
