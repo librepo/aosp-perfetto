@@ -16,6 +16,23 @@
       "message": "ptal, thanks!",
       "revId": "c11ab53ecb8379dc96f9deb64b9541af35f672a8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcf4ec21_e7c4de37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-15T18:08:33Z",
+      "side": 1,
+      "message": "LG; I checked on a non-M1 pure-x86 mac and works fine.",
+      "revId": "c11ab53ecb8379dc96f9deb64b9541af35f672a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
