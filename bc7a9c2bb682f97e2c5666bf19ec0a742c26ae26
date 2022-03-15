@@ -46,6 +46,30 @@
       },
       "revId": "bc7a9c2bb682f97e2c5666bf19ec0a742c26ae26",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "caf53542_be8912f1",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-03-15T14:53:13Z",
+      "side": 1,
+      "message": "yeah sorry, I kind of meant do you even need the if condition here? Like can you do:\n\n   all_targets +\u003d [ \"tools/trace_to_text\" ]\n   all_targets +\u003d [ \"tools/trace_to_text($host_toolchain)\" ]\n   \nand then the second assignment does nothing if !is_cross_compiling since \"tools/trace_to_text($host_toolchain)\" \u003d\u003d \"tools/trace_to_text(_default_toolchain)\"",
+      "parentUuid": "2ce7ff03_55f0319c",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 61
+      },
+      "revId": "bc7a9c2bb682f97e2c5666bf19ec0a742c26ae26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
