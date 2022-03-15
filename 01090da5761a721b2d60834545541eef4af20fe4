@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b24883f_293cb71d",
+        "filename": "ui/src/frontend/keyboard_event_handler.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-15T14:25:20Z",
+      "side": 1,
+      "message": "instead of defining a function, which we always call passing (e) as argument can we just inline the code below and do something like:\n\n\nconst hasModifiers \u003d e.ctrlKey || e.metaKey || e.altKey || e.shiftKey;\nconst noModifiers \u003d !(hasModifiers);\nconst hasCtrl \u003d ...\n\n...\n\nif (down \u0026\u0026 \u0027f\u0027 \u003d\u003d\u003d key \u0026\u0026 noModifiers)",
+      "range": {
+        "startLine": 52,
+        "startChar": 30,
+        "endLine": 52,
+        "endChar": 42
+      },
+      "revId": "01090da5761a721b2d60834545541eef4af20fe4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
