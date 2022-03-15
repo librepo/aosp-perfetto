@@ -81,6 +81,7 @@ class FtraceDataSource : public ProbesDataSource {
   }
 
   FtraceMetadata* mutable_metadata() { return &metadata_; }
+  FtraceInitializationErrors* mutable_init_errors() { return &init_errors_; }
   TraceWriter* trace_writer() { return writer_.get(); }
 
  private:
@@ -95,7 +96,8 @@ class FtraceDataSource : public ProbesDataSource {
 
   const FtraceConfig config_;
   FtraceMetadata metadata_;
-  FtraceStats stats_before_ = {};
+  FtraceStats stats_before_{};
+  FtraceInitializationErrors init_errors_{};
   std::map<FlushRequestID, std::function<void()>> pending_flushes_;
 
   // -- Fields initialized by the Initialize() call:
