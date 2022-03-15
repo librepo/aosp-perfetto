@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0c99716_6a14ea3d",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-15T16:31:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7e345a26_3f9f2734",
+      "revId": "eed1195745125a62010a0673608982928639f118",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "299d8b86_066d80d9",
@@ -113,6 +131,30 @@
       "writtenOn": "2022-03-10T21:32:27Z",
       "side": 1,
       "message": "We could use a cookie to differentiate, but the issue is we never know which slice is the one that should end.  For that reason it didn\u0027t make tons of sense to me to have a bunch of separate slice when it\u0027s impossible to know which one to close.  We don\u0027t know what deactivate goes with which activate.  So the best we can do is the name AFAIK.",
+      "range": {
+        "startLine": 267,
+        "startChar": 49,
+        "endLine": 267,
+        "endChar": 71
+      },
+      "revId": "eed1195745125a62010a0673608982928639f118",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a176952_0767ea96",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-15T16:31:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7dca7e69_e951ed56",
       "range": {
         "startLine": 267,
         "startChar": 49,

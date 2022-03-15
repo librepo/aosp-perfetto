@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e70247b6_fb0b2757",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-15T16:31:42Z",
+      "side": 1,
+      "message": "Thanks! Looking better but a few more comments.",
+      "revId": "c282ece4aef8ff59a76254ff3604b641a8613fba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc6d3544_91ffff70",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1993,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-15T16:31:42Z",
+      "side": 1,
+      "message": "nit: as I mentioned, this should be removed. It\u0027s actually totally expected behaviour for this to happen. Imagine at the start of a trace, a wakesource is active and you only happen to see the deactivate event.",
+      "range": {
+        "startLine": 1991,
+        "startChar": 10,
+        "endLine": 1993,
+        "endChar": 11
+      },
+      "revId": "c282ece4aef8ff59a76254ff3604b641a8613fba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dabf4b81_5e6c87e1",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1997,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-15T16:31:42Z",
+      "side": 1,
+      "message": "I\u0027d simplify all of this code to the following:\nuint32_t count \u003d active_wakelock_to_count_[evt.name()];\nif (count \u003d\u003d 0)\n  return;\n--active_wakelock_to_count_[evt.name()];",
+      "range": {
+        "startLine": 1985,
+        "startChar": 0,
+        "endLine": 1997,
+        "endChar": 11
+      },
+      "revId": "c282ece4aef8ff59a76254ff3604b641a8613fba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c94b6ebf_01408e96",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-15T16:31:42Z",
+      "side": 1,
+      "message": "nit: this should be an std::string. base::StringView does not own the string it contains and since you\u0027re pointing to the bytes of a proto, it\u0027s very possible the bytes will be freed while the memory is still referenced by this map. \n\nI\u0027m actually surprised you\u0027re not already seeing ASAN issues with the test you have.",
+      "range": {
+        "startLine": 270,
+        "startChar": 20,
+        "endLine": 270,
+        "endChar": 38
+      },
+      "revId": "c282ece4aef8ff59a76254ff3604b641a8613fba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6329b174_18c0ca98",
+        "filename": "test/trace_processor/power/wakesource.textproto",
+        "patchSetId": 6
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-15T16:31:42Z",
+      "side": 1,
+      "message": "All of these packets are unnecessary and can be removed",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 1
+      },
+      "revId": "c282ece4aef8ff59a76254ff3604b641a8613fba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c146be12_9d70de78",
+        "filename": "test/trace_processor/power/wakesource.textproto",
+        "patchSetId": 6
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-15T16:31:42Z",
+      "side": 1,
+      "message": "Can you add a synthetic activate/deactivate pair with the same name as one of these?",
+      "range": {
+        "startLine": 152,
+        "startChar": 12,
+        "endLine": 167,
+        "endChar": 5
+      },
+      "revId": "c282ece4aef8ff59a76254ff3604b641a8613fba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59c81f5d_cd2553c6",
+        "filename": "test/trace_processor/power/wakesource.textproto",
+        "patchSetId": 6
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-15T16:31:42Z",
+      "side": 1,
+      "message": "All of these packets are unnecessary and can be removed",
+      "range": {
+        "startLine": 236,
+        "startChar": 1,
+        "endLine": 849,
+        "endChar": 0
+      },
+      "revId": "c282ece4aef8ff59a76254ff3604b641a8613fba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
