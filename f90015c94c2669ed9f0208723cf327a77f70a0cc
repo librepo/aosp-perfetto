@@ -16,6 +16,23 @@
       "message": "Hi Lalit, I cc\u0027d you on this change because in emailing with Daniele there were a few items that came up where you might be able to guide me on what the best options are.  Should I be using *.protos? or should I be using the merged protos instead?  \n\nThanks,\nSteven",
       "revId": "f90015c94c2669ed9f0208723cf327a77f70a0cc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70eb1a0a_724f4f8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-03-16T11:14:57Z",
+      "side": 1,
+      "message": "Thanks! Lalit, does this make sense to you?",
+      "revId": "f90015c94c2669ed9f0208723cf327a77f70a0cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
