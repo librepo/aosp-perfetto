@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "625bc42d_c795096b",
+        "filename": "include/perfetto/tracing/traced_proto.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-03-16T13:54:45Z",
+      "side": 1,
+      "message": "I was thinking about mirroring the TracedDictionary::Add / TracedProto::Append names here.\n\nIn the hindsight, TracedDictionary::Set might have been a better name than TracedDictionary::Add, though, but it\u0027s too late now.\n\nHere I think I like the `Set` name more than the consistency, but wanted to highlight the consistency considerations here explicitly.",
+      "parentUuid": "3f9f9b79_375009a1",
+      "range": {
+        "startLine": 124,
+        "startChar": 7,
+        "endLine": 124,
+        "endChar": 10
+      },
+      "revId": "9d910b2825e16bd363ad29e6c59dc0e2e85d653f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89e548dc_fe1fe311",
