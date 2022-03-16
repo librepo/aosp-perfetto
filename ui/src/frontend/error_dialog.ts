@@ -74,7 +74,7 @@ export function maybeShowErrorDialog(errLog: string) {
   const errTitle = errLog.split('\n', 1)[0].substr(0, 80);
   const userDescription = '';
   let checked = false;
-  const engine = Object.values(globals.state.engines)[0];
+  const engine = globals.state.engines[globals.state.lastEngineId];
 
   const shareTraceSection: m.Vnode[] = [];
   if (isShareable() && !urlExists()) {
@@ -152,7 +152,7 @@ function renderModal(
 
 // If there is a trace URL to share, we don't have to show the upload checkbox.
 function urlExists() {
-  const engine = Object.values(globals.state.engines)[0];
+  const engine = globals.state.engines[globals.state.lastEngineId];
   return engine !== undefined &&
       (engine.source.type === 'ARRAY_BUFFER' || engine.source.type === 'URL') &&
       engine.source.url !== undefined;
@@ -160,7 +160,7 @@ function urlExists() {
 
 function createErrorMessage(errLog: string, checked: boolean, url?: string) {
   let errMessage = '';
-  const engine = Object.values(globals.state.engines)[0];
+  const engine = globals.state.engines[globals.state.lastEngineId];
   if (checked && url !== undefined) {
     errMessage += `Trace: ${url}`;
   } else if (urlExists()) {

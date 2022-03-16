@@ -212,7 +212,7 @@ export class FlamegraphDetailsPanel extends Panel<FlamegraphDetailsPanelAttrs> {
   }
 
   downloadPprof() {
-    const engine = Object.values(globals.state.engines)[0];
+    const engine = globals.state.engines[globals.state.lastEngineId];
     if (!engine) return;
     getCurrentTrace()
         .then(file => {

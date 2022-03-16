@@ -124,7 +124,7 @@ function showDebugTrack(): (_: Event) => void {
   return (e: Event) => {
     e.preventDefault();
     globals.dispatch(Actions.addDebugTrack({
-      engineId: Object.keys(globals.state.engines)[0],
+      engineId: String(globals.state.lastEngineId),
       name: 'Debug Slices',
     }));
   };
@@ -355,7 +355,8 @@ function downloadTraceFromUrl(url: string): Promise<File> {
 
 export async function getCurrentTrace(): Promise<Blob> {
   // Caller must check engine exists.
-  const engine = assertExists(Object.values(globals.state.engines)[0]);
+  const engine =
+      assertExists(globals.state.engines[globals.state.lastEngineId]);
   const src = engine.source;
   if (src.type === 'ARRAY_BUFFER') {
     return new Blob([src.buffer]);
@@ -411,7 +412,7 @@ function convertTraceToJson(e: Event) {
 }
 
 export function isTraceLoaded(): boolean {
-  const engine = Object.values(globals.state.engines)[0];
+  const engine = globals.state.engines[globals.state.lastEngineId];
   return engine !== undefined;
 }
 
@@ -539,7 +540,8 @@ function navigateViewer(e: Event) {
 
 function shareTrace(e: Event) {
   e.preventDefault();
-  const engine = assertExists(Object.values(globals.state.engines)[0]);
+  const engine =
+      assertExists(globals.state.engines[globals.state.lastEngineId]);
   const traceUrl = (engine.source as (TraceArrayBufferSource)).url || '';
 
   // If the trace is not shareable (has been pushed via postMessage()) but has
@@ -579,7 +581,7 @@ function downloadTrace(e: Event) {
   if (!isDownloadable() || !isTraceLoaded()) return;
   globals.logging.logEvent('Trace Actions', 'Download trace');
 
-  const engine = Object.values(globals.state.engines)[0];
+  const engine = globals.state.engines[globals.state.lastEngineId];
   if (!engine) return;
   let url = '';
   let fileName = `trace${TRACE_SUFFIX}`;
