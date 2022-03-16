@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98486966_31ef8853",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-03-16T13:28:04Z",
+      "side": 1,
+      "message": "Not infeasible, but I will prefer to do it in a separate CL",
+      "parentUuid": "8692db5f_687c15d5",
+      "range": {
+        "startLine": 10,
+        "startChar": 19,
+        "endLine": 10,
+        "endChar": 29
+      },
+      "revId": "7572dda2d87550b6ac42a08ce30d09594354b141",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "419d7c91_06c10b1d",
@@ -41,6 +65,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "212a1218_d22d922a",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 1
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-03-16T13:28:04Z",
+      "side": 1,
+      "message": "Reduced font size and added a bit more spacing, lmk if you have further suggestions",
+      "parentUuid": "419d7c91_06c10b1d",
+      "revId": "7572dda2d87550b6ac42a08ce30d09594354b141",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0aa43536_fc249871",
@@ -54,6 +96,24 @@
       "writtenOn": "2022-03-16T11:44:09Z",
       "side": 1,
       "message": "The title doesn\u0027t seem to show up anymore now, but I think it would still be useful to show it.",
+      "revId": "7572dda2d87550b6ac42a08ce30d09594354b141",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97340031_feb23707",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-03-16T13:28:04Z",
+      "side": 1,
+      "message": "Done, also changed the titles a bit to be shorter",
+      "parentUuid": "0aa43536_fc249871",
       "revId": "7572dda2d87550b6ac42a08ce30d09594354b141",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
