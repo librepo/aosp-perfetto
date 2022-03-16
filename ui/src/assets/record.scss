@@ -819,6 +819,23 @@
 
     .categories-list {
       width: 50%;
+
+      h3 {
+        margin: 6px 0;
+      }
+
+      .checkboxes {
+        list-style-type: none;
+        padding: 0;
+        font-size: 11pt;
+
+        li {
+          margin: 6px 0;
+        }
+        input {
+          margin-right: 8px;
+        }
+      }
     }
   }
 
