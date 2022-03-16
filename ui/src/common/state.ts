@@ -450,6 +450,7 @@ export interface State {
   highlightedSliceId: number;
   focusedFlowIdLeft: number;
   focusedFlowIdRight: number;
+  scrollToSliceId?: number;
 
   searchIndex: number;
   currentTab?: string;

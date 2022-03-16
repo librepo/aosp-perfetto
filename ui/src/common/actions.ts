@@ -704,6 +704,10 @@ export const StateActions = {
         };
       },
 
+  setPendingScrollId(state: StateDraft, args: {id: number|undefined}): void {
+    state.scrollToSliceId = args.id;
+  },
+
   selectThreadState(state: StateDraft, args: {id: number, trackId: string}):
       void {
         state.currentSelection = {
