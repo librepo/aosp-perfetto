@@ -221,6 +221,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc38c532_c10634ee",
+        "filename": "src/trace_processor/importers/common/slice_tracker_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-03-16T20:28:44Z",
+      "side": 1,
+      "message": "Qn: Is it ok to disable this test instead of removing ?\n\nThat will not cause any runtime impact and at the same time it will convey the expectation from slice_tracker to code readers ?",
+      "parentUuid": "ce3c0ab4_6e92e11f",
+      "range": {
+        "startLine": 86,
+        "startChar": 2,
+        "endLine": 86,
+        "endChar": 14
+      },
+      "revId": "3ddd1c30d166c0777ec5c249d51b02068cdd7305",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7eddfdfc_bbd5de7c",
