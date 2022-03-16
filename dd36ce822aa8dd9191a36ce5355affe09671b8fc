@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e48f19f0_6e7885aa",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-16T16:29:03Z",
+      "side": 1,
+      "message": "Thanks! I can replace the second query and the for loop but I don\u0027t think I can replace the query calculating `leafTrackTable`, because I also use the variable below:\n```\n            SELECT utid\n            FROM ${leafTrackTable}\n            WHERE id \u003d ${trackId};\n```\n\nI didn\u0027t see a way of extracting `leafTrackTable` in the same query as `hasUpid` and `hasUtid`.\nIs there one?",
+      "parentUuid": "9443ff6e_f762b508",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 221,
+        "endChar": 7
+      },
+      "revId": "dd36ce822aa8dd9191a36ce5355affe09671b8fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cc057627_e90057eb",
         "filename": "ui/src/frontend/slice_panel.ts",
         "patchSetId": 6
@@ -54,6 +78,30 @@
       "writtenOn": "2022-03-16T10:12:16Z",
       "side": 1,
       "message": "afair uid is \u0027user id\u0027 not \u0027unix id\u0027.",
+      "range": {
+        "startLine": 33,
+        "startChar": 8,
+        "endLine": 33,
+        "endChar": 15
+      },
+      "revId": "dd36ce822aa8dd9191a36ce5355affe09671b8fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f769a24_0d3e7004",
+        "filename": "ui/src/frontend/slice_panel.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-16T16:29:03Z",
+      "side": 1,
+      "message": "Ah sorry, I misread the doc saying \"Unix user id\".",
+      "parentUuid": "cc057627_e90057eb",
       "range": {
         "startLine": 33,
         "startChar": 8,

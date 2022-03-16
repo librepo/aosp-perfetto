@@ -220,6 +220,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7c1a52e9_474508ec",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-16T16:29:03Z",
+      "side": 1,
+      "message": "At the moment, `SliceDetails` does not have `upid` as a field: http://shortn/_NA0zKSPpFX, so I would have to add it but not display it, only use it to make the SQL query in `maybeAddProcessData`.",
+      "parentUuid": "77e80ee2_aebc0cbf",
+      "range": {
+        "startLine": 493,
+        "startChar": 0,
+        "endLine": 495,
+        "endChar": 5
+      },
+      "revId": "3d185c3468a3adbe8adae41b7824ee10f6c82bdc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "523f19d8_fbcea988",
         "filename": "ui/src/frontend/chrome_slice_panel.ts",
         "patchSetId": 4
