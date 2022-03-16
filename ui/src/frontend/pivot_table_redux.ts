@@ -154,7 +154,7 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
               // TODO(ddrone): the UI of running query as if it was a canned or
               // custom query is a temporary one, replace with a proper UI.
               globals.dispatch(Actions.executeQuery({
-                engineId: '0',
+                engineId: String(globals.state.lastEngineId),
                 queryId: 'command',
                 query,
               }));
