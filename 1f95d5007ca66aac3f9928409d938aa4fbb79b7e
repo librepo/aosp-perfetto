@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d3edb69_95709be2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-03-16T13:42:02Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "1f95d5007ca66aac3f9928409d938aa4fbb79b7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c89e9c5e_05647227",
+        "filename": "src/traced/probes/ftrace/atrace_wrapper.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-03-16T13:42:02Z",
+      "side": 1,
+      "message": "I guess this should be added to RunAtraceFunction as well",
+      "range": {
+        "startLine": 39,
+        "startChar": 15,
+        "endLine": 39,
+        "endChar": 41
+      },
+      "revId": "1f95d5007ca66aac3f9928409d938aa4fbb79b7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bc143a2_3fb28943",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-03-16T13:42:02Z",
+      "side": 1,
+      "message": "How about a unit test for the new behavior in `ftrace_config_muxer_unittest.cc`?",
+      "revId": "1f95d5007ca66aac3f9928409d938aa4fbb79b7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97bcb754_b0581474",
+        "filename": "test/ftrace_integrationtest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-03-16T13:42:02Z",
+      "side": 1,
+      "message": "This is failing in the perfetto CI.\n\nI guess the emulator we use does not include the new version of atrace with your most recent changes\n\nMaybe we should run this test only on treehugger (we do have a target that\u0027s only run on treehugger, right?)?",
+      "range": {
+        "startLine": 335,
+        "startChar": 2,
+        "endLine": 335,
+        "endChar": 70
+      },
+      "revId": "1f95d5007ca66aac3f9928409d938aa4fbb79b7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
