@@ -71,7 +71,9 @@
 #include "src/trace_processor/metrics/metrics.h"
 #include "src/trace_processor/metrics/sql/amalgamated_sql_metrics.h"
 
-#if !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+#if PERFETTO_BUILDFLAG(PERFETTO_LLVM_DEMANGLE)
+#include "llvm/Demangle/Demangle.h"
+#elif !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
 #include <cxxabi.h>
 #endif
 
@@ -423,7 +425,31 @@ base::Status Demangle::Run(void*,
     return base::ErrStatus("Unsupported type of arg passed to DEMANGLE");
 
   const char* ptr = reinterpret_cast<const char*>(sqlite3_value_text(value));
-#if !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+
+  // Implementation depends on platform and build config. If llvm demangling
+  // sources are available, use them. That is the most portable and handles more
+  // than just Itanium mangling (e.g. Rust's _R scheme). Otherwise use the c++
+  // standard library demangling if it implements the appropriate ABI. This
+  // excludes Windows builds, where we therefore don't demangle.
+  // TODO(rsavitski): consider reimplementing llvm::demangle inline as it's
+  // wrapping in std::strings a set of per-scheme demangling functions that
+  // operate on C strings. Right now we're introducing yet another layer that
+  // undoes that conversion.
+#if PERFETTO_BUILDFLAG(PERFETTO_LLVM_DEMANGLE)
+  std::string input(ptr);
+  std::string demangled = llvm::demangle(std::string(ptr));
+  if (demangled == input)
+    return base::OkStatus();  // demangling unsuccessful
+
+  char* output = static_cast<char*>(malloc(demangled.size() + 1));
+  if (!output)
+    return base::OkStatus();
+  base::StringCopy(output, demangled.c_str(), demangled.size() + 1);
+
+  destructors.string_destructor = free;
+  out = SqlValue::String(output);
+  return base::OkStatus();
+#elif !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
   int ignored = 0;
   // This memory was allocated by malloc and will be passed to SQLite to free.
   char* demangled_name = abi::__cxa_demangle(ptr, nullptr, nullptr, &ignored);
@@ -432,11 +458,12 @@ base::Status Demangle::Run(void*,
 
   destructors.string_destructor = free;
   out = SqlValue::String(demangled_name);
+  return base::OkStatus();
 #else
   destructors.string_destructor = sqlite_utils::kSqliteTransient;
   out = SqlValue::String(ptr);
-#endif
   return base::OkStatus();
+#endif
 }
 
 void LastNonNullStep(sqlite3_context* ctx, int argc, sqlite3_value** argv) {
