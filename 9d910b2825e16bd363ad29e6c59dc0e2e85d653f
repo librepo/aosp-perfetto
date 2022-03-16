@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7eb0f30b_78b41327",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-03-16T12:49:52Z",
+      "side": 1,
+      "message": "PTAL, this is probably the last one :). ",
+      "revId": "9d910b2825e16bd363ad29e6c59dc0e2e85d653f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
