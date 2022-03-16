@@ -82,6 +82,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5298eca_2487c02f",
+        "filename": "include/perfetto/tracing/traced_proto.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-16T14:04:28Z",
+      "side": 1,
+      "message": "Ah that makes sense, yeah I think I prefer `Set` here even in light of this as well. We could also change the Add in TracedDictionary (e.g. support both Set and Add until we remove all references to Add in Chrome), if we really wanted to.",
+      "parentUuid": "625bc42d_c795096b",
+      "range": {
+        "startLine": 124,
+        "startChar": 7,
+        "endLine": 124,
+        "endChar": 10
+      },
+      "revId": "9d910b2825e16bd363ad29e6c59dc0e2e85d653f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89e548dc_fe1fe311",
