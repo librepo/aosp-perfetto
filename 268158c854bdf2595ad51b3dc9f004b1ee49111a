@@ -67,6 +67,24 @@
       "message": "Optional: I think we can assert the track names:\n\nEXPECT_EQ(context_.storage-\u003etrack_table().name().GetString(0), \"CPU 0 Freq in kHz\");\nEXPECT_EQ(context_.storage-\u003etrack_table().name().GetString(1), \"CPU 1 Freq in kHz\");\n\nAnd maybe asserting the counter values \u003d\u003d 2650000 and 3698200 if not too tedious.",
       "revId": "268158c854bdf2595ad51b3dc9f004b1ee49111a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0902d4bf_2f5e9b4c",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-03-16T21:39:27Z",
+      "side": 1,
+      "message": "chinglinyu@ I thought ` EXPECT_CALL(*event_, PushCounter(static_cast\u003cint64_t\u003e(ts), DoubleEq(2650000u), TrackId{0u}));` would do the assert check. Please correct me if I am wrong.\nI tried to trace the code for what methods under `TrackTable` are, but not clear on how to retrieve the counts and assert it... https://source.corp.google.com/android-internal/external/perfetto/src/trace_processor/tables/track_tables.h;rcl\u003d480f44a343225e3d8d4e0703dba742c17c4af40e;l\u003d34 is what I found. Please let me know if you have any guidance, thanks!",
+      "parentUuid": "c7ca01a5_dc5dcf57",
+      "revId": "268158c854bdf2595ad51b3dc9f004b1ee49111a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
