@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83f1ad55_0bb0483c",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 2
+      },
+      "lineNbr": 833,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-16T13:59:20Z",
+      "side": 1,
+      "message": "Played with this briefly, I found that I get larger clickable regions if I apply some padding to the label instead of the margins on li and input, e.g.:\n\n  li \u003e label {\n    display: inline-block;\n    padding: 4px 0px 4px 8px;\n  }\n\n\nCould also consider extending the label to full width to make it even easier to click (I\u0027m no CSS expert, but something like this could work):\n\n  li {\n    display: flex;\n    align-items: center;\n  }\n  li \u003e label {\n    flex-grow: 1;\n  }",
+      "revId": "7d00fd70543d008d450ff6c41b43668c34445973",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40278631_9ba9230d",
+        "filename": "ui/src/frontend/record_widgets.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-16T13:59:20Z",
+      "side": 1,
+      "message": "Wondering also if we can improve how these buttons are displayed. Maybe they could be formatted more like the \"Add ADB device\" button (so it\u0027s clearer that they are buttons without having to hover them) and next to the title (maybe after tweaking the title\u0027s font size to make them fit)? WDYT?\n\n(Also can be a follow-up)",
+      "revId": "7d00fd70543d008d450ff6c41b43668c34445973",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
