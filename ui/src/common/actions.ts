@@ -704,6 +704,14 @@ export const StateActions = {
         };
       },
 
+  // Scrolling to an event with given ID requires globals.sliceDetails to be
+  // up-to-date, which are updated asynchronously. This action will save the ID
+  // to scroll to, which will be checked against at the moment sliceDetails are
+  // updated.
+  setPendingScrollId(state: StateDraft, args: {id: number|undefined}): void {
+    state.pendingScrollId = args.id;
+  },
+
   selectThreadState(state: StateDraft, args: {id: number, trackId: string}):
       void {
         state.currentSelection = {

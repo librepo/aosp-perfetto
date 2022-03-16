@@ -72,13 +72,15 @@ export function handleKey(e: KeyboardEvent, down: boolean) {
     focusOtherFlow('Forward');
   }
   if (down && ']' === key && noModifiers) {
-    moveByFocusedFlow('Forward');
+    globals.dispatch(
+        Actions.setPendingScrollId({id: moveByFocusedFlow('Forward')}));
   }
   if (down && '[' === key && ctrlOrMeta) {
     focusOtherFlow('Backward');
   }
   if (down && '[' === key && noModifiers) {
-    moveByFocusedFlow('Backward');
+    globals.dispatch(
+        Actions.setPendingScrollId({id: moveByFocusedFlow('Backward')}));
   }
   if (down && 'p' === key && noModifiers && PIVOT_TABLE_FLAG.get()) {
     e.preventDefault();
@@ -144,10 +146,10 @@ function focusOtherFlow(direction: Direction) {
 }
 
 // Select the slice connected to the flow in focus
-function moveByFocusedFlow(direction: Direction) {
+function moveByFocusedFlow(direction: Direction): number|undefined {
   if (!globals.state.currentSelection ||
       globals.state.currentSelection.kind !== 'CHROME_SLICE') {
-    return;
+    return undefined;
   }
 
   const sliceId = globals.state.currentSelection.id;
@@ -156,7 +158,7 @@ function moveByFocusedFlow(direction: Direction) {
                                   globals.state.focusedFlowIdRight);
 
   if (sliceId === -1 || flowId === -1) {
-    return;
+    return undefined;
   }
 
   // Find flow that is in focus and select corresponding slice
@@ -168,9 +170,11 @@ function moveByFocusedFlow(direction: Direction) {
       if (uiTrackId) {
         globals.makeSelection(Actions.selectChromeSlice(
             {id: flowPoint.sliceId, trackId: uiTrackId, table: 'slice'}));
+        return flowPoint.sliceId;
       }
     }
   }
+  return undefined;
 }
 
 function findTimeRangeOfSelection(): {startTs: number, endTs: number} {
@@ -233,7 +237,7 @@ function lockSliceSpan(persistent = false) {
   }
 }
 
-function findCurrentSelection() {
+export function findCurrentSelection() {
   const selection = globals.state.currentSelection;
   if (selection === null) return;
 
