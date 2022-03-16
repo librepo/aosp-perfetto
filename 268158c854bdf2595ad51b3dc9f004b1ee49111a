@@ -35,6 +35,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e984cfc3_6e2bca86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-16T16:15:55Z",
+      "side": 1,
+      "message": "LGTM % optional change suggested by Ching-lin.",
+      "revId": "268158c854bdf2595ad51b3dc9f004b1ee49111a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7ca01a5_dc5dcf57",
