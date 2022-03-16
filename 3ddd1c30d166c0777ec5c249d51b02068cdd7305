@@ -59,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4db29434_88e21d46",
+        "filename": "src/trace_processor/containers/string_pool.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-03-16T21:23:23Z",
+      "side": 1,
+      "message": "Removed.\n\nI was planning to add description as part of this CL in subsequent patch but when I couldn\u0027t really found a good description, i dropped that idea but forgot to remove this comment.",
+      "parentUuid": "263fa607_1bbcb3c1",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 29
+      },
+      "revId": "3ddd1c30d166c0777ec5c249d51b02068cdd7305",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8641b1bf_ea83a5b1",
