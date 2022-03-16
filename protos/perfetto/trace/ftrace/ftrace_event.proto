@@ -64,6 +64,7 @@ import "protos/perfetto/trace/ftrace/systrace.proto";
 import "protos/perfetto/trace/ftrace/task.proto";
 import "protos/perfetto/trace/ftrace/tcp.proto";
 import "protos/perfetto/trace/ftrace/thermal.proto";
+import "protos/perfetto/trace/ftrace/trusty.proto";
 import "protos/perfetto/trace/ftrace/ufs.proto";
 import "protos/perfetto/trace/ftrace/vmscan.proto";
 import "protos/perfetto/trace/ftrace/workqueue.proto";
@@ -502,7 +503,27 @@ message FtraceEvent {
     VgicUpdateIrqPendingFtraceEvent vgic_update_irq_pending = 403;
     WakeupSourceActivateFtraceEvent wakeup_source_activate = 404;
     WakeupSourceDeactivateFtraceEvent wakeup_source_deactivate = 405;
-    UfshcdCommandFtraceEvent ufshcd_command = 406;
-    UfshcdClkGatingFtraceEvent ufshcd_clk_gating = 407;
+    TrustySmcFtraceEvent trusty_smc = 406;
+    TrustySmcDoneFtraceEvent trusty_smc_done = 407;
+    TrustyStdCall32FtraceEvent trusty_std_call32 = 408;
+    TrustyStdCall32DoneFtraceEvent trusty_std_call32_done = 409;
+    TrustyShareMemoryFtraceEvent trusty_share_memory = 410;
+    TrustyShareMemoryDoneFtraceEvent trusty_share_memory_done = 411;
+    TrustyReclaimMemoryFtraceEvent trusty_reclaim_memory = 412;
+    TrustyReclaimMemoryDoneFtraceEvent trusty_reclaim_memory_done = 413;
+    TrustyIrqFtraceEvent trusty_irq = 414;
+    TrustyIpcHandleEventFtraceEvent trusty_ipc_handle_event = 415;
+    TrustyIpcConnectFtraceEvent trusty_ipc_connect = 416;
+    TrustyIpcConnectEndFtraceEvent trusty_ipc_connect_end = 417;
+    TrustyIpcWriteFtraceEvent trusty_ipc_write = 418;
+    TrustyIpcWriteEndFtraceEvent trusty_ipc_write_end = 419;
+    TrustyIpcPollFtraceEvent trusty_ipc_poll = 420;
+    TrustyIpcPollEndFtraceEvent trusty_ipc_poll_end = 421;
+    TrustyIpcReadFtraceEvent trusty_ipc_read = 422;
+    TrustyIpcReadEndFtraceEvent trusty_ipc_read_end = 423;
+    TrustyIpcRxFtraceEvent trusty_ipc_rx = 424;
+    TrustyIpcTxFtraceEvent trusty_ipc_tx = 425;
+    UfshcdCommandFtraceEvent ufshcd_command = 426;
+    UfshcdClkGatingFtraceEvent ufshcd_clk_gating = 427;
   }
 }

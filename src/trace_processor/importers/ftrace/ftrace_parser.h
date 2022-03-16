@@ -172,6 +172,46 @@ class FtraceParser {
   void ParseUfshcdCommand(int64_t timestamp, protozero::ConstBytes);
 
   void ParseCrosEcSensorhubData(int64_t timestamp, protozero::ConstBytes);
+  void ParseTrustySmc(uint32_t pid, int64_t timestamp, protozero::ConstBytes);
+  void ParseTrustySmcDone(uint32_t pid,
+                          int64_t timestamp,
+                          protozero::ConstBytes);
+  void ParseTrustyStdCall32(uint32_t pid,
+                            int64_t ts,
+                            protozero::ConstBytes data);
+  void ParseTrustyStdCall32Done(uint32_t pid,
+                                int64_t ts,
+                                protozero::ConstBytes data);
+  void ParseTrustyIpcConnect(uint32_t pid,
+                        int64_t ts,
+                        protozero::ConstBytes);
+  void ParseTrustyIpcConnectEnd(uint32_t pid,
+                        int64_t ts,
+                        protozero::ConstBytes);
+  void ParseTrustyIpcWrite(uint32_t pid,
+                        int64_t ts,
+                        protozero::ConstBytes);
+  void ParseTrustyIpcWriteEnd(uint32_t pid,
+                        int64_t ts,
+                        protozero::ConstBytes);
+  void ParseTrustyIpcRead(uint32_t pid,
+                        int64_t ts,
+                        protozero::ConstBytes);
+  void ParseTrustyIpcReadEnd(uint32_t pid,
+                        int64_t ts,
+                        protozero::ConstBytes);
+  void ParseTrustyIpcPoll(uint32_t pid,
+                        int64_t ts,
+                        protozero::ConstBytes);
+  void ParseTrustyIpcPollEnd(uint32_t pid,
+                        int64_t ts,
+                        protozero::ConstBytes);
+  void ParseTrustyIpcTx(uint32_t pid,
+                        int64_t ts,
+                        protozero::ConstBytes);
+  void ParseTrustyIpcRx(uint32_t pid,
+                        int64_t ts,
+                        protozero::ConstBytes);
 
   TraceProcessorContext* context_;
   RssStatTracker rss_stat_tracker_;
