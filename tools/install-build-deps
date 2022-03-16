@@ -211,6 +211,16 @@ BUILD_DEPS_HOST = [
         'all',
         'all'),
 
+    # Archive with only the demangling sources from llvm-project.
+    # See tools/repackage_llvm_demangler.sh on how to update this.
+    # File suffix is the git reference to the commit at which we rearchived the
+    # sources, as hosted on https://llvm.googlesource.com/llvm-project.
+    Dependency(
+        'buildtools/llvm-project.tgz',
+        'https://storage.googleapis.com/perfetto/llvm-project-30718f3aa62b81c2814564d2ca08888435202655.tgz',
+        '7e1e5812bc7bd3fda53870ec7e1edf640fbf88e128a11e6befae3cd493c7e277',
+        'all', 'all'),
+
     # These dependencies are for libunwindstack, which is used by src/profiling.
     Dependency('buildtools/android-core',
                'https://android.googlesource.com/platform/system/core.git',
