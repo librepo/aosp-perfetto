@@ -196,6 +196,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "77e80ee2_aebc0cbf",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-03-16T10:12:16Z",
+      "side": 1,
+      "message": "Either is fine. I\u0027m not sure I see the issues though, the upid would be in details after `maybeAddThreadData` if it wasn\u0027t already so it\u0027s not like you have to pass it manually, and it wouldn\u0027t mutate details, it returns a new object which had all the key/values of the old details + the new key/values for the thread/process/whatever. Anyway up to you.",
+      "parentUuid": "0e817839_cf74fc10",
+      "range": {
+        "startLine": 493,
+        "startChar": 0,
+        "endLine": 495,
+        "endChar": 5
+      },
+      "revId": "3d185c3468a3adbe8adae41b7824ee10f6c82bdc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "523f19d8_fbcea988",
         "filename": "ui/src/frontend/chrome_slice_panel.ts",
         "patchSetId": 4

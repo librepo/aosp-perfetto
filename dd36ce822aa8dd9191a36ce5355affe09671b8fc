@@ -16,6 +16,52 @@
       "message": "Please take a look.",
       "revId": "dd36ce822aa8dd9191a36ce5355affe09671b8fc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9443ff6e_f762b508",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-03-16T10:12:16Z",
+      "side": 1,
+      "message": "You could simplify this into one query, something like:\n\n  WITH cols AS (\n    SELECT name FROM pragma_table_info(\n      (SELECT type FROM track WHERE id \u003d 1418)\n    ))\n  SELECT\n    \u0027upid\u0027 in cols AS hasUpid,\n    \u0027utid\u0027 in cols AS hasUtid",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 221,
+        "endChar": 7
+      },
+      "revId": "dd36ce822aa8dd9191a36ce5355affe09671b8fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc057627_e90057eb",
+        "filename": "ui/src/frontend/slice_panel.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-03-16T10:12:16Z",
+      "side": 1,
+      "message": "afair uid is \u0027user id\u0027 not \u0027unix id\u0027.",
+      "range": {
+        "startLine": 33,
+        "startChar": 8,
+        "endLine": 33,
+        "endChar": 15
+      },
+      "revId": "dd36ce822aa8dd9191a36ce5355affe09671b8fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
