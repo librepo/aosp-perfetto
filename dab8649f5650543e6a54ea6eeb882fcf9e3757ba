@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "990c1c67_05cbcedd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-16T12:07:14Z",
+      "side": 1,
+      "message": "lgtm! Let\u0027s hope it survives the Chromium roll 😄",
+      "revId": "dab8649f5650543e6a54ea6eeb882fcf9e3757ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f80286d_0da4fefe",
+        "filename": "src/tracing/traced_value_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-16T12:07:14Z",
+      "side": 1,
+      "message": "this isn\u0027t a pointer though, no? Should we also have a test for std::unique_ptr\u003c\u003e?",
+      "range": {
+        "startLine": 707,
+        "startChar": 68,
+        "endLine": 707,
+        "endChar": 71
+      },
+      "revId": "dab8649f5650543e6a54ea6eeb882fcf9e3757ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
