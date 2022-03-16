@@ -16,6 +16,29 @@
       "message": "Example of the output: https://screenshot.googleplex.com/B4ikHVymYWtGZhK\n\nOn this trace: https://ui.perfetto.dev/#!/?s\u003d1188dcbebc5d732750ff65c0b1ec8937fe36b181c7bc96a582d1fedeb3a33\n\nTo look at only ones during a scroll you can run the metric (on the CI UI)\n\n```\nSELECT RUN_METRIC(\u0027chrome/scroll_jank_cause_queuing_delay.sql\u0027)\n```\n\nAnd then investigate:\n\n```\nSELECT restricted_location FROM scroll_jank_cause_queuing_delay WHERE name GLOB \"*Chore*\";\n```\n\nOr to see it categorize all Choregrapher frames even outside of a scroll you can try:\n\n```\nSELECT\n  MIN(id),\n  name\nFROM (\n  SELECT\n    id,\n    GetJavaSliceSummaryOrNull(child) as name,\n    child\n  FROM (\n    SELECT\n      slice.id, GROUP_CONCAT(descendant.name, \u0027-\u0027) as child\n    FROM slice JOIN descendant_slice(slice.id) as descendant\n    WHERE slice.name GLOB \"*Chore*\" GROUP BY 1, 2\n  )\n  GROUP BY 1\n)\nGROUP BY 2;\n```",
       "revId": "e52feba9557a85f4967af89accabd4e8246a7de2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "318be51a_3af68e15",
+        "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_cause_queuing_delay.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1053499
+      },
+      "writtenOn": "2022-03-16T16:22:12Z",
+      "side": 1,
+      "message": "A few of these are still coarse but I guess we can continue to iterate as we get more undersrtanding",
+      "range": {
+        "startLine": 372,
+        "startChar": 7,
+        "endLine": 372,
+        "endChar": 22
+      },
+      "revId": "e52feba9557a85f4967af89accabd4e8246a7de2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
