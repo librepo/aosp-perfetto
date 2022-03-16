@@ -33,6 +33,47 @@
       "message": "Thanks! Lalit, does this make sense to you?",
       "revId": "f90015c94c2669ed9f0208723cf327a77f70a0cc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dd31d9e_60ff6073",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-16T16:28:47Z",
+      "side": 1,
+      "message": "I feel pretty uncomfortable exposing just the \"common\" protos as a target. historically, we\u0027ve only exposed three types of target: trace, config and metrics and I\u0027d prefer to keep it this way.\n\nInstead of just exposing common protos, can we instead expose everything under protos/perfetto/trace/*? i.e. make the rule:\n```\njava_library {\n    name: \"trace_java_protos\",\n    proto: {\n        type: \"lite\",\n        canonical_path_from_root: false,\n    },\n    srcs: [\n        \"protos/perfetto/*/*.proto\",\n    ]\n}\n```\n\nAlso if you do this, please file a bug in the Perfetto component to stop using *.proto: we really should explicitly listing the files like we do in GN. I\u0027m only allowing you to do this for now as I don\u0027t have the bandwidth to fix this bug myself and I don\u0027t want to block you.\n\nPlease definitely do not use merged protos - we really want to move everything away from them.",
+      "parentUuid": "41e8645c_4044963c",
+      "revId": "f90015c94c2669ed9f0208723cf327a77f70a0cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fa17221_3e3d3e0a",
+        "filename": "Android.bp.extras",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-16T16:28:47Z",
+      "side": 1,
+      "message": "nit: space not tabs",
+      "range": {
+        "startLine": 26,
+        "startChar": 21,
+        "endLine": 27,
+        "endChar": 33
+      },
+      "revId": "f90015c94c2669ed9f0208723cf327a77f70a0cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
