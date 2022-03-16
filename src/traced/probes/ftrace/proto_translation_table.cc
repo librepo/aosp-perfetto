@@ -264,7 +264,7 @@ bool InferFtraceType(const std::string& type_and_name,
   //
   // In some rare cases (e.g. old kernel bugs) these strings might not be null
   // terminated (b/205763418).
-  if (Match(type_and_name.c_str(), R"(char [a-zA-Z_]+\[[0-9]+\])")) {
+  if (Match(type_and_name.c_str(), R"(char [a-zA-Z_0-9]+\[[0-9]+\])")) {
     *out = kFtraceFixedCString;
     return true;
   }
