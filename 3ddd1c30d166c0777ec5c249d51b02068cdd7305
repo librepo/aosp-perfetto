@@ -82,6 +82,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4202add_d8a8ecf4",
+        "filename": "src/trace_processor/importers/common/slice_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-03-16T21:20:58Z",
+      "side": 1,
+      "message": "Removed. Details in above comment.",
+      "parentUuid": "8641b1bf_ea83a5b1",
+      "range": {
+        "startLine": 155,
+        "startChar": 17,
+        "endLine": 155,
+        "endChar": 28
+      },
+      "revId": "3ddd1c30d166c0777ec5c249d51b02068cdd7305",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a007de7c_5e21806d",
@@ -105,6 +129,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f14f163_0b006ede",
+        "filename": "src/trace_processor/importers/common/slice_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-03-16T21:20:58Z",
+      "side": 1,
+      "message": "Removed. Details in above comment.",
+      "parentUuid": "a007de7c_5e21806d",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 37
+      },
+      "revId": "3ddd1c30d166c0777ec5c249d51b02068cdd7305",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "087f6a31_3e8e72c4",
@@ -118,6 +166,30 @@
       "writtenOn": "2022-03-15T17:18:20Z",
       "side": 1,
       "message": "this indirection you added adds imho 0 value and just added yet another line that hurts readability. What was the problem with the old code? Which problem are you solving with these 2 extra lines?",
+      "range": {
+        "startLine": 157,
+        "startChar": 15,
+        "endLine": 157,
+        "endChar": 26
+      },
+      "revId": "3ddd1c30d166c0777ec5c249d51b02068cdd7305",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ea112f7_043dc1ca",
+        "filename": "src/trace_processor/importers/common/slice_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-03-16T21:20:58Z",
+      "side": 1,
+      "message": "Removed. My bad.\n\nMy thought process was:\n\nwe are accessing `stack.back()`, and which requires `depth \u003e 0` precondition. However we are accessing it inside if(depth \u003e\u003d max_uint8) block, so we are safe as of now, but what if we end up passing this upper-limit from inputs in future. So we will need to either access `.back()` inside a if-condition or use DCHECK. So I was planning to use DCHECK(upper_limit \u003e 0), but since upper_limit is constexpr as of now, I used static_assert instead of DCHECK.... All this to communicate that code below implicitly assumes `depth \u003e 0`..\n\nbut I understand this overkill. So removed it as of now.",
+      "parentUuid": "087f6a31_3e8e72c4",
       "range": {
         "startLine": 157,
         "startChar": 15,
@@ -169,6 +241,54 @@
         "startChar": 4,
         "endLine": 164,
         "endChar": 5
+      },
+      "revId": "3ddd1c30d166c0777ec5c249d51b02068cdd7305",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9c97207_f1988b25",
+        "filename": "src/trace_processor/importers/common/slice_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-03-16T21:20:58Z",
+      "side": 1,
+      "message": "Done.\n\n1. Printing only the top-slice and current-slice.\n2. Using DLOG instead of ELOG.",
+      "parentUuid": "a01b348d_fb1aaea9",
+      "range": {
+        "startLine": 158,
+        "startChar": 4,
+        "endLine": 164,
+        "endChar": 5
+      },
+      "revId": "3ddd1c30d166c0777ec5c249d51b02068cdd7305",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23a28f34_74ebd215",
+        "filename": "src/trace_processor/importers/common/slice_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-03-16T21:20:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44f51fa0_2f60dd7a",
+      "range": {
+        "startLine": 156,
+        "startChar": 37,
+        "endLine": 164,
+        "endChar": 0
       },
       "revId": "3ddd1c30d166c0777ec5c249d51b02068cdd7305",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
@@ -258,6 +378,30 @@
       "writtenOn": "2022-03-15T17:15:04Z",
       "side": 1,
       "message": "This will fail on release builds",
+      "range": {
+        "startLine": 75,
+        "startChar": 45,
+        "endLine": 87,
+        "endChar": 67
+      },
+      "revId": "3ddd1c30d166c0777ec5c249d51b02068cdd7305",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb73d283_2f336d49",
+        "filename": "src/trace_processor/importers/common/slice_tracker_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-03-16T21:20:58Z",
+      "side": 1,
+      "message": "DISABLED it now. In another comment, I was asking:\n\nIs it ok to disable this test instead of removing ? That will not cause any problem and at the same time it will convey the expectation from slice_tracker to code readers ?",
+      "parentUuid": "7eddfdfc_bbd5de7c",
       "range": {
         "startLine": 75,
         "startChar": 45,
