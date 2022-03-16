@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "76cdfae3_011fb409",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-03-16T17:32:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa8ead43_f36fa458",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 4
+      },
+      "revId": "e52feba9557a85f4967af89accabd4e8246a7de2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a353af20_ca3e3ad7",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -54,6 +78,30 @@
       "writtenOn": "2022-03-16T16:22:12Z",
       "side": 1,
       "message": "A few of these are still coarse but I guess we can continue to iterate as we get more undersrtanding",
+      "range": {
+        "startLine": 372,
+        "startChar": 7,
+        "endLine": 372,
+        "endChar": 22
+      },
+      "revId": "e52feba9557a85f4967af89accabd4e8246a7de2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f08e31f_15585445",
+        "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_cause_queuing_delay.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-03-16T17:32:44Z",
+      "side": 1,
+      "message": "Yeah I agree, but there are no other trace events that describe view and ChromeImageView is better than \"powervote.OnDraw\" which tells us nothing so figured I\u0027d include it.\n\nSo we\u0027ll likely need new trace events or stack sampling.",
+      "parentUuid": "318be51a_3af68e15",
       "range": {
         "startLine": 372,
         "startChar": 7,
