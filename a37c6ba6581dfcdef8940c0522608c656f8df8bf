@@ -16,6 +16,24 @@
       "message": "Nice! 😊 I\u0027m happy but dunno if you want a TS expert have a look too.",
       "revId": "a37c6ba6581dfcdef8940c0522608c656f8df8bf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ffb8b63_a5374eaa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-03-16T15:05:59Z",
+      "side": 1,
+      "message": "IMO TypeScript part is not really complex, so I\u0027ll just submit",
+      "parentUuid": "f84050fa_7cbef703",
+      "revId": "a37c6ba6581dfcdef8940c0522608c656f8df8bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
