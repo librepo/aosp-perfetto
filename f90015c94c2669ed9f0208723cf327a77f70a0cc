@@ -53,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe722184_53628724",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1935010
+      },
+      "writtenOn": "2022-03-16T23:13:38Z",
+      "side": 1,
+      "message": "Totally understand wanting to keep only the 3 types exposed. I tried updating the srcs to the path above tried both \u0027protos/perfetto/trace/*.proto\u0027 and \u0027protos/perfetto/*/*.proto\u0027 but I think I\u0027m missing a step because I get build errors for each of them. \n\nTargeting just the perfetto_trace.proto file works and gives me the classes that I need in the Traceur app. However, after looking at the file comments I believe it\u0027s one of the merged protos that should not be used. I\u0027m not clear on what steps to take next without either exposing the common protos or using a merged proto, unless I\u0027m missing something to get the paths above working.  Let me know what you think.\n\nThanks!",
+      "parentUuid": "1dd31d9e_60ff6073",
+      "revId": "f90015c94c2669ed9f0208723cf327a77f70a0cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4fa17221_3e3d3e0a",
@@ -66,6 +84,30 @@
       "writtenOn": "2022-03-16T16:28:47Z",
       "side": 1,
       "message": "nit: space not tabs",
+      "range": {
+        "startLine": 26,
+        "startChar": 21,
+        "endLine": 27,
+        "endChar": 33
+      },
+      "revId": "f90015c94c2669ed9f0208723cf327a77f70a0cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9855c592_c0fd1e4f",
+        "filename": "Android.bp.extras",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1935010
+      },
+      "writtenOn": "2022-03-16T23:13:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fa17221_3e3d3e0a",
       "range": {
         "startLine": 26,
         "startChar": 21,
