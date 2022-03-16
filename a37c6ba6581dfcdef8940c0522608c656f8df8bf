@@ -34,6 +34,29 @@
       "parentUuid": "f84050fa_7cbef703",
       "revId": "a37c6ba6581dfcdef8940c0522608c656f8df8bf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b5d461c_017cebda",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 3
+      },
+      "lineNbr": 831,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-16T15:08:01Z",
+      "side": 1,
+      "message": "fwiw I think we never used pt before. EIther we do pixels (which is really CSS Pixels, not actual pixels) or rem (percentage of root font size).\n\nCan we stick with one of the two?\nSame below",
+      "range": {
+        "startLine": 831,
+        "startChar": 19,
+        "endLine": 831,
+        "endChar": 23
+      },
+      "revId": "a37c6ba6581dfcdef8940c0522608c656f8df8bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
