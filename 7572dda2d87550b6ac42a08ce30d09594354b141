@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8692db5f_687c15d5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-16T11:44:09Z",
+      "side": 1,
+      "message": "Let me add a small optional FR on top of this, which would be to make SHIFT-click work within in the checkbox list (e.g. click the first \"blink\" category, hold down shift, and click the \"blink_style\" category to enable all the blink-related categories without having to tap them one-by-one).\n\nFeel free to tell me that\u0027s infeasible 😄",
+      "range": {
+        "startLine": 10,
+        "startChar": 19,
+        "endLine": 10,
+        "endChar": 29
+      },
+      "revId": "7572dda2d87550b6ac42a08ce30d09594354b141",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "419d7c91_06c10b1d",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 1
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-16T11:44:09Z",
+      "side": 1,
+      "message": "Visually, I feel like the font size / line height / spacing is a bit off, wdyt?\n\nDefinitely larger and less whitespace than before.",
+      "revId": "7572dda2d87550b6ac42a08ce30d09594354b141",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0aa43536_fc249871",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-16T11:44:09Z",
+      "side": 1,
+      "message": "The title doesn\u0027t seem to show up anymore now, but I think it would still be useful to show it.",
+      "revId": "7572dda2d87550b6ac42a08ce30d09594354b141",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
