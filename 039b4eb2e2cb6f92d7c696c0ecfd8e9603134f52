@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c51ce0ab_8adc7b24",
+        "filename": "ui/src/frontend/details_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-03-17T10:44:13Z",
+      "side": 1,
+      "message": "Yeah I think that\u0027s fair, I\u0027ve moved the action to a setter that adds aggregate data",
+      "parentUuid": "ea76820a_781a3b8f",
+      "range": {
+        "startLine": 366,
+        "startChar": 0,
+        "endLine": 366,
+        "endChar": 33
+      },
+      "revId": "039b4eb2e2cb6f92d7c696c0ecfd8e9603134f52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d99748ae_0f5cd670",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-03-15T19:48:15Z",
       "side": 1,
       "message": "I wonder if this is going to be racy?\n(IIUC, the DetailsPanel.view will be called asynchronously).",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 58
+      },
+      "revId": "039b4eb2e2cb6f92d7c696c0ecfd8e9603134f52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db1cc9b9_e541777c",
+        "filename": "ui/src/frontend/search_handler.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-03-17T10:44:13Z",
+      "side": 1,
+      "message": "Right, that might be a bit of a problem. I\u0027ll just change the CL to handle the aggregate data case and will take care of search in a follow-up",
+      "parentUuid": "d99748ae_0f5cd670",
       "range": {
         "startLine": 105,
         "startChar": 0,
