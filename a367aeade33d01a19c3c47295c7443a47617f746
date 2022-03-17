@@ -16,6 +16,24 @@
       "message": "Primiano, wdyt? This CL makes it so sidebar groups being collapsible is visually explicit, but might appear a little bit noisy compared to the current state of things.",
       "revId": "a367aeade33d01a19c3c47295c7443a47617f746",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be05f1cf_3f3c908a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-03-17T11:31:51Z",
+      "side": 1,
+      "message": "Marking resolved",
+      "parentUuid": "b33d23df_9cdf2d22",
+      "revId": "a367aeade33d01a19c3c47295c7443a47617f746",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

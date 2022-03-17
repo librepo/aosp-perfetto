@@ -34,6 +34,24 @@
       "parentUuid": "11bae513_301c726b",
       "revId": "52d719874b164c37266c944e7146f50d35f2e0e9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5bddaad_e2d04276",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-03-17T11:31:51Z",
+      "side": 1,
+      "message": "That makes sense, thanks for the explanation! I agree with the goal making visual changes to reside in CSS as much as possible, I\u0027m just not used to all those tricks like `:before` and such.\n\nMoved those changed to CSS",
+      "parentUuid": "a5b5efc9_80073c89",
+      "revId": "52d719874b164c37266c944e7146f50d35f2e0e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
