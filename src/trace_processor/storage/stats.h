@@ -33,6 +33,9 @@ namespace stats {
   F(deobfuscate_location_parse_error,   kSingle,  kError,    kTrace,    ""),   \
   F(frame_timeline_event_parser_errors, kSingle,  kInfo,     kAnalysis, ""),   \
   F(ftrace_bundle_tokenizer_errors,     kSingle,  kError,    kAnalysis, ""),   \
+  F(ftrace_setup_errors,                kSingle,  kError,    kTrace, \
+  "One or more atrace/ftrace categories were not found or failed to enable. " \
+  "See ftrace_setup_errors in the metadata table for more details."),   \
   F(ftrace_cpu_bytes_read_begin,        kIndexed, kInfo,     kTrace,    ""),   \
   F(ftrace_cpu_bytes_read_end,          kIndexed, kInfo,     kTrace,    ""),   \
   F(ftrace_cpu_bytes_read_delta,        kIndexed, kInfo,     kTrace,    ""),   \
