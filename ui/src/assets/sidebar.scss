@@ -110,28 +110,36 @@
             padding: 20px 0;
             max-height: 80px;
             .section-header {
-                cursor: pointer;
-                >h1,
-                >h2 {
-                    font-family: 'Raleway', sans-serif;
-                    letter-spacing: 0.25px;
-                    overflow: hidden;
-                    text-overflow: ellipsis;
-                    white-space: nowrap;
-                    margin: 0 24px;
-                }
-                >h1 {
-                    color: #fff;
-                    font-size: 15px;
-                    font-weight: 500;
-                }
-                >h2 {
-                    @include transition();
-                    color: rgba(255, 255, 255, 0.5);
-                    font-size: 12px;
-                    margin-top: 8px;
-                    font-weight: 400;
-                }
+              cursor: pointer;
+              h1,
+              h2 {
+                font-family: 'Raleway', sans-serif;
+                letter-spacing: 0.25px;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+                margin: 0 24px;
+              }
+              h1 {
+                color: #fff;
+                font-size: 15px;
+                font-weight: 500;
+                flex-grow: 1;
+              }
+              &:before {
+                @include material-icon('expand_more');
+                float: right;
+                color: rgba(255, 255, 255, 0.3);
+                margin-right: 12px;
+                margin-top: -4px;
+              }
+              h2 {
+                @include transition();
+                color: rgba(255, 255, 255, 0.5);
+                font-size: 12px;
+                margin-top: 8px;
+                font-weight: 400;
+              }
             }
             &:hover {
                 background-color: #373f4b;
@@ -139,9 +147,16 @@
             &.expanded {
                 background-color: #19212b;
                 max-height: unset;
-                .section-header h2 {
+                .section-header {
+                  h2 {
                     opacity: 0;
+                  }
+
+                  &:before {
+                    content: 'expand_less';
+                  }
                 }
+
                 .section-content {
                     pointer-events: inherit;
                     opacity: 1;
