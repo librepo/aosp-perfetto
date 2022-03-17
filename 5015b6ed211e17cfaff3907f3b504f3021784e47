@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "229d8cdc_91abadf5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2022-03-17T15:23:28Z",
+      "side": 1,
+      "message": "Eric, PTAL, if it makes sense to you.\n\nThis will be a 3-way change:\n1) Introduce SetPlatform() method in Perfetto (this CL)\n2) Use it in Chromium to set the platform early.\n3) Actually call Platform::GetProcessId in Perfetto code to get PIDs. At this point it should not break anything.",
+      "revId": "5015b6ed211e17cfaff3907f3b504f3021784e47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
