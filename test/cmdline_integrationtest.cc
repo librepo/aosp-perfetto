@@ -737,7 +737,6 @@ TEST_F(PerfettoCmdlineTest, AndroidOnly(CmdTriggerWithUploadFlag)) {
     EXPECT_EQ(0, perfetto_proc.Run(&stderr_str)) << stderr_str;
   });
 
-  WaitForProducerEnabled();
   // Wait for the producer to start, and then write out 11 packets, before the
   // trace actually starts (the trigger is seen).
   auto on_data_written = task_runner_.CreateCheckpoint("data_written_1");
@@ -746,6 +745,68 @@ TEST_F(PerfettoCmdlineTest, AndroidOnly(CmdTriggerWithUploadFlag)) {
 
   EXPECT_EQ(0, perfetto_proc_2.Run(&stderr_)) << "stderr: " << stderr_;
 
+  background_trace.join();
+
+  std::string trace_str;
+  base::ReadFile(path, &trace_str);
+  protos::gen::Trace trace;
+  ASSERT_TRUE(trace.ParseFromString(trace_str));
+  EXPECT_LT(static_cast<int>(kMessageCount), trace.packet_size());
+  for (const auto& packet : trace.packet()) {
+    if (packet.has_trigger()) {
+      EXPECT_EQ("trigger_name", packet.trigger().trigger_name());
+    }
+  }
+}
+
+TEST_F(PerfettoCmdlineTest, Delay) {
+  // See |message_count| and |message_size| in the TraceConfig above.
+  constexpr size_t kMessageCount = 100;
+  constexpr size_t kMessageSize = 2;
+  protos::gen::TraceConfig trace_config;
+  trace_config.add_buffers()->set_size_kb(1024);
+  auto* ds_config = trace_config.add_data_sources()->mutable_config();
+  ds_config->set_name("android.perfetto.FakeProducer");
+  ds_config->mutable_for_testing()->set_message_count(kMessageCount);
+  ds_config->mutable_for_testing()->set_message_size(kMessageSize);
+
+  trace_config.mutable_cmd_trace_start_delay()->set_min_delay_ms(400);
+  trace_config.mutable_cmd_trace_start_delay()->set_max_delay_ms(500);
+
+  trace_config.set_duration_ms(100);
+
+  // We have to construct all the processes we want to fork before we start the
+  // service with |StartServiceIfRequiredNoNewExecsAfterThis()|. This is because
+  // it is unsafe (could deadlock) to fork after we've spawned some threads
+  // which might printf (and thus hold locks).
+  const std::string path = RandomTraceFileName();
+  auto perfetto = ExecPerfetto(
+      {
+          "-o",
+          path,
+          "-c",
+          "-",
+      },
+      trace_config.SerializeAsString());
+  StartServiceIfRequiredNoNewExecsAfterThis();
+
+  auto* fake_producer = ConnectFakeProducer();
+  EXPECT_TRUE(fake_producer);
+
+  std::thread background_trace([&perfetto]() {
+    std::string stderr_str;
+    EXPECT_EQ(0, perfetto.Run(&stderr_str)) << stderr_str;
+  });
+
+  // Wait enough time so that, if the delay was not working, we would have
+  // finalized the trace but if the delay *is* working we wouldn't have
+  // started tracing.
+  base::SleepMicroseconds(300 * 1000);
+
+  WaitForProducerEnabled();
+  auto on_data_written = task_runner_.CreateCheckpoint("data_written");
+  fake_producer->ProduceEventBatch(WrapTask(on_data_written));
+  task_runner_.RunUntilCheckpoint("data_written");
   background_trace.join();
 
   std::string trace_str;
