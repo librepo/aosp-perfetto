@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04ad9e6a_7993d8a1",
+        "filename": "src/trace_processor/importers/common/slice_tracker_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-17T12:27:55Z",
+      "side": 1,
+      "message": "Please remove this test. Tests should only be left disabled temporarily. Adding a test which is disabled from the begining doesn\u0027t make any sense.",
+      "range": {
+        "startLine": 73,
+        "startChar": 1,
+        "endLine": 90,
+        "endChar": 1
+      },
+      "revId": "2096ac2cc1e433e9f495e31d9aef731369d976a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
