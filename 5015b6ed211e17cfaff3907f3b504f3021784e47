@@ -35,6 +35,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99cd5689_1a01fe41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-17T17:35:58Z",
+      "side": 1,
+      "message": "Can you please expand a bit and explain how come we end up needing a platform even before the Tracing::Initialize call?\n\nIMHO seems a bit weird to have a Tracing::Initialie call and then say \"btw, if you want to pass a custom platform, you need to initialize it via Platform::SetPlatform(...)). Why doesn\u0027t can\u0027t that happen in Tracing::Initialize?\n",
+      "revId": "5015b6ed211e17cfaff3907f3b504f3021784e47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a2004c1_650e0f9b",
