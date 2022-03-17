@@ -69,6 +69,30 @@
       },
       "revId": "36fada3377c8ae9cadc15935802086d7a33343e5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61e979b5_9ec1517c",
+        "filename": "test/ftrace_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-03-17T12:37:45Z",
+      "side": 1,
+      "message": "Oooohhh, I see, it\u0027s because traced_probes always invokes atrace if there\u0027s an atrace_category, even if it\u0027s not required (because traced_probes doesn\u0027t know which categories require userspace and which are kernel only).",
+      "parentUuid": "705c8f4c_7da64d33",
+      "range": {
+        "startLine": 337,
+        "startChar": 6,
+        "endLine": 337,
+        "endChar": 44
+      },
+      "revId": "36fada3377c8ae9cadc15935802086d7a33343e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
