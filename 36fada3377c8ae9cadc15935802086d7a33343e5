@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0abd84d_62af7c5a",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-03-17T12:11:19Z",
+      "side": 1,
+      "message": "Optional, up to you: I was thinking of another test for `unknown_ftrace_events` and `failed_ftrace_events`. I\u0027m not sure it\u0027s worth the effort, since we already have end to end coverage.",
+      "range": {
+        "startLine": 774,
+        "startChar": 0,
+        "endLine": 774,
+        "endChar": 6
+      },
+      "revId": "36fada3377c8ae9cadc15935802086d7a33343e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b56459f8_fdca57d3",
+        "filename": "test/ftrace_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-03-17T12:11:19Z",
+      "side": 1,
+      "message": "This got me thinking: wouldn\u0027t it be nice to record a failure to invoke atrace when it\u0027s required in atrace_errors?",
+      "range": {
+        "startLine": 337,
+        "startChar": 6,
+        "endLine": 337,
+        "endChar": 44
+      },
+      "revId": "36fada3377c8ae9cadc15935802086d7a33343e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
