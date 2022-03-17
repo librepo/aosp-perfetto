@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d94312ae_0853a9f4",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-03-17T23:56:05Z",
+      "side": 1,
+      "message": "We already need an std::string because llvm::demangle wants it, I just forgot to edit the line below.\n\nBut what is really quite annoying is that if you look at the sources, the core logic has the same API as __cxa_demangle, which is operating on C strings and returning an allocated C string as a result. Whereas llvm::demangle wraps all of that in std::strings, freeing the intermediate C strings in the process. So it feels extra silly for us to turn that back into a malloc\u0027d C string...\n\nhttps://github.com/llvm/llvm-project/blob/main/llvm/include/llvm/Demangle/Demangle.h#L71\nhttps://github.com/llvm/llvm-project/blob/main/llvm/lib/Demangle/Demangle.cpp#L61\n\nPer the comment, I\u0027m just about annoyed enough to inline most of Demangle.cc, and using itaniumDemangle() and rustDemangle() directly.",
+      "parentUuid": "a988dd4d_28d38017",
+      "range": {
+        "startLine": 439,
+        "startChar": 1,
+        "endLine": 439,
+        "endChar": 19
+      },
+      "revId": "085cbc0e279fff79e63b569b042a4a80d5e45970",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "566fbe6b_39cab7db",
         "filename": "src/trace_processor/trace_processor_impl.cc",
         "patchSetId": 6
@@ -37,6 +61,30 @@
       "writtenOn": "2022-03-17T20:11:29Z",
       "side": 1,
       "message": "why do we do this (and the malloc above) vs just using sqlite_utils::kSqliteTransient (and letting sqlite dealing with that?)",
+      "range": {
+        "startLine": 449,
+        "startChar": 0,
+        "endLine": 449,
+        "endChar": 39
+      },
+      "revId": "085cbc0e279fff79e63b569b042a4a80d5e45970",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ae2ba53_2d6325e6",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-03-17T23:56:05Z",
+      "side": 1,
+      "message": "I was going to ask Lalit for advice on the best way to integrate this into the sqlite API, but either way I believe we need a heap copy since we need to return a C string pointer (wrapped as sqlvalue::string), while what we have is a local std::string, which won\u0027t live past the end of this function.",
+      "parentUuid": "566fbe6b_39cab7db",
       "range": {
         "startLine": 449,
         "startChar": 0,
