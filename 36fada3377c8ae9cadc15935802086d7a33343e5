@@ -45,6 +45,30 @@
       },
       "revId": "36fada3377c8ae9cadc15935802086d7a33343e5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "705c8f4c_7da64d33",
+        "filename": "test/ftrace_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-17T12:13:23Z",
+      "side": 1,
+      "message": "TBH this might generate too many false positives.\nI\u0027ve seen a lot of people copying over configs that have \"atrace_categories\" on linux (e.g. cros) without thinking too much.\nWhy they don\u0027t expect atrace to be there, seeing an error might de-sensibilize them  and just getting too used to ignore the orange flag.",
+      "parentUuid": "b56459f8_fdca57d3",
+      "range": {
+        "startLine": 337,
+        "startChar": 6,
+        "endLine": 337,
+        "endChar": 44
+      },
+      "revId": "36fada3377c8ae9cadc15935802086d7a33343e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
