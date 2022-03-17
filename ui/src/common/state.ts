@@ -79,6 +79,7 @@ export const MAX_TIME = 180;
 // typed key/value because a `Map` does not preserve type during
 // serialisation+deserialisation.
 // 15: Added state for Pivot Table V2
+// 16: Added flamegraphModalDismissed
 export const STATE_VERSION = 15;
 
 export const SCROLLING_TRACK_GROUP = 'ScrollingTracks';
@@ -460,6 +461,7 @@ export interface State {
   recordingInProgress: boolean;
   recordingCancelled: boolean;
   extensionInstalled: boolean;
+  flamegraphModalDismissed: boolean;
   recordingTarget: RecordingTarget;
   availableAdbDevices: AdbRecordingTarget[];
   lastRecordingError?: string;
