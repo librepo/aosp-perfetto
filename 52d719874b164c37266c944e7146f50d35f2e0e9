@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11bae513_301c726b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-17T10:57:03Z",
+      "side": 1,
+      "message": "I like this visually (thanks). \nImpl-wise I would have done this a little bit differently.\nTo be honest, it\u0027s not a big deal here, but I am taking this just an exercise to explain a bit more my rationale.\n\nThere are two principles that I try to stick with when writing HTML:\n\n1. I try to avoid as much as possible introducing \u003cdiv\u003es just for the sake of layout. My mental model is that the HTML/DOM should reflect the data model, not the page layout. Having doing HTML for a while, I am fully aware that, in pracrice, this is not always possible. But this is a case where it is.\n\n2. I try to avoid using JS to make transitions / graphical changes when possible, and prefer doing that in CSS. Same as above, it\u0027s not always possible, but here it is.\n\nIn general the way I think about problems like this is \"I\u0027d like to be just one css class (expanded, in this case) and then I\u0027d like everything else to be derived as a function of that by the browser, so I don\u0027t have to think about it.\n\nIn practice, you can get something visually identical just with this scss change, without touching any typescript code at all:\n\nIn sidebar.scss, within the ` \u003esection {` group\n```\n            // Shows a ^ arrow to visually explain that the section header can\n            // be expanded/contracted.\n            .section-header:before {\n              @include material-icon(\u0027expand_more\u0027);\n              float: right;\n              color: rgba(255, 255, 255, 0.3);\n              margin-right: 12px;\n              margin-top: -4px;\n            }\n            \u0026.expanded .section-header:before {\n              content: \u0027expand_less\u0027;\n            }\n```",
+      "revId": "52d719874b164c37266c944e7146f50d35f2e0e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
