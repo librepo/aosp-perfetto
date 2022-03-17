@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebae923f_59ea6b87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-03-17T16:04:26Z",
+      "side": 1,
+      "message": "Hector, can you PTAL? There is a test case trace attached to the bug if you\u0027ll want to check how it looks in action",
+      "revId": "7663aff2d58de703319de8416d0a22032f66e2f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
