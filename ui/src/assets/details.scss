@@ -251,6 +251,9 @@
       width: 30%;
       font-weight: normal;
     }
+    td.value {
+      white-space: pre-wrap;
+    }
     .array-index {
       text-align: right;
     }
