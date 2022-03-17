@@ -93,6 +93,30 @@
       },
       "revId": "36fada3377c8ae9cadc15935802086d7a33343e5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ca3749c_089ae02d",
+        "filename": "test/ftrace_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-17T12:55:30Z",
+      "side": 1,
+      "message": "Yeah. TBH it\u0027s a bit unfortunate but now it\u0027s too late to take back that behaviour (i.e. abusing atrace_categories side effects on ftrace on non-android)",
+      "parentUuid": "61e979b5_9ec1517c",
+      "range": {
+        "startLine": 337,
+        "startChar": 6,
+        "endLine": 337,
+        "endChar": 44
+      },
+      "revId": "36fada3377c8ae9cadc15935802086d7a33343e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
