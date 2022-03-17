@@ -39,6 +39,30 @@
       },
       "revId": "16d7b5f79199cb7a684a81e55f6ded0827f648d3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ea388a2_605209ea",
+        "filename": "src/base/utils_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1101724
+      },
+      "writtenOn": "2022-03-17T21:58:43Z",
+      "side": 1,
+      "message": "The space was put there on purpose so as to not generate invalid URLs during automatic linkification.",
+      "parentUuid": "dfc13072_6467d74b",
+      "range": {
+        "startLine": 145,
+        "startChar": 26,
+        "endLine": 145,
+        "endChar": 27
+      },
+      "revId": "16d7b5f79199cb7a684a81e55f6ded0827f648d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
