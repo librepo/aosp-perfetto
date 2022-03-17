@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba45f303_1a56d381",
+        "filename": "ui/src/frontend/publish.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-17T10:00:10Z",
+      "side": 1,
+      "message": "if the only use of this is to clear it, maybe just call the action clearPendingScrollId() and remove the argument? \n(Not too strong about this, but as a general rule I\u0027m for \"don\u0027t generalize something until you have a case\". It makes the codebades easier to read/reason about.",
+      "range": {
+        "startLine": 171,
+        "startChar": 29,
+        "endLine": 171,
+        "endChar": 63
+      },
+      "revId": "40073e530fed483b303c51e55e1de20e8feeb75c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
