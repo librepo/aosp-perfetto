@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d529dd51_e9055d5e",
+        "filename": "src/traced/probes/ftrace/atrace_wrapper.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-17T11:36:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c89e9c5e_05647227",
+      "range": {
+        "startLine": 39,
+        "startChar": 15,
+        "endLine": 39,
+        "endChar": 41
+      },
+      "revId": "1f95d5007ca66aac3f9928409d938aa4fbb79b7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6bc143a2_3fb28943",
@@ -58,6 +82,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f918681a_c33d05f1",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-17T11:36:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bc143a2_3fb28943",
+      "revId": "1f95d5007ca66aac3f9928409d938aa4fbb79b7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97bcb754_b0581474",
@@ -71,6 +113,30 @@
       "writtenOn": "2022-03-16T13:42:02Z",
       "side": 1,
       "message": "This is failing in the perfetto CI.\n\nI guess the emulator we use does not include the new version of atrace with your most recent changes\n\nMaybe we should run this test only on treehugger (we do have a target that\u0027s only run on treehugger, right?)?",
+      "range": {
+        "startLine": 335,
+        "startChar": 2,
+        "endLine": 335,
+        "endChar": 70
+      },
+      "revId": "1f95d5007ca66aac3f9928409d938aa4fbb79b7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea941cec_cf14bb03",
+        "filename": "test/ftrace_integrationtest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-17T11:36:25Z",
+      "side": 1,
+      "message": "Turns out there is no atrace in that emulator.\nI made this conditioned by checking for the presence of atrace.",
+      "parentUuid": "97bcb754_b0581474",
       "range": {
         "startLine": 335,
         "startChar": 2,
