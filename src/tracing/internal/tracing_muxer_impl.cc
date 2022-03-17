@@ -728,16 +728,14 @@ TracingMuxer* TracingMuxer::instance_ = TracingMuxerFake::Get();
 // This is called by perfetto::Tracing::Initialize().
 // Can be called on any thread. Typically, but not necessarily, that will be
 // the embedder's main thread.
-TracingMuxerImpl::TracingMuxerImpl(const TracingInitArgs& args)
-    : TracingMuxer(args.platform ? args.platform
-                                 : Platform::GetDefaultPlatform()) {
+TracingMuxerImpl::TracingMuxerImpl(const TracingInitArgs& args) {
   PERFETTO_DETACH_FROM_THREAD(thread_checker_);
   instance_ = this;
 
   // Create the thread where muxer, producers and service will live.
   Platform::CreateTaskRunnerArgs tr_args{/*name_for_debugging=*/"TracingMuxer"};
   task_runner_.reset(new NonReentrantTaskRunner(
-      this, platform_->CreateTaskRunner(std::move(tr_args))));
+      this, Platform::GetPlatform()->CreateTaskRunner(std::move(tr_args))));
 
   // Run the initializer on that thread.
   task_runner_->PostTask([this, args] { Initialize(args); });
@@ -764,7 +762,8 @@ void TracingMuxerImpl::Initialize(const TracingInitArgs& args) {
     rb.producer.reset(new ProducerImpl(this, backend_id,
                                        args.shmem_batch_commits_duration_ms));
     rb.producer_conn_args.producer = rb.producer.get();
-    rb.producer_conn_args.producer_name = platform_->GetCurrentProcessName();
+    rb.producer_conn_args.producer_name =
+        Platform::GetPlatform()->GetCurrentProcessName();
     rb.producer_conn_args.task_runner = task_runner_.get();
     rb.producer_conn_args.shmem_size_hint_bytes =
         args.shmem_size_hint_kb * 1024;

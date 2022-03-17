@@ -257,9 +257,7 @@ class MockTracingMuxer : public perfetto::internal::TracingMuxer {
     perfetto::internal::DataSourceStaticState* static_state;
   };
 
-  MockTracingMuxer() : TracingMuxer(nullptr), prev_instance_(instance_) {
-    instance_ = this;
-  }
+  MockTracingMuxer() : prev_instance_(instance_) { instance_ = this; }
   ~MockTracingMuxer() override { instance_ = prev_instance_; }
 
   bool RegisterDataSource(

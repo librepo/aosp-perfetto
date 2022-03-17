@@ -29,4 +29,6 @@ PlatformThreadLocalObject::CreateInstance() {
   return std::unique_ptr<PlatformThreadLocalObject>(new internal::TracingTLS());
 }
 
+Platform* Platform::instance_ = nullptr;
+
 }  // namespace perfetto
