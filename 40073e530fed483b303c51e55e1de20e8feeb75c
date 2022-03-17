@@ -22,6 +22,30 @@
       },
       "revId": "40073e530fed483b303c51e55e1de20e8feeb75c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8cd61be_3b10eec4",
+        "filename": "ui/src/frontend/publish.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-03-17T10:03:43Z",
+      "side": 1,
+      "message": "Right, this was a separate action before I\u0027ve moved setting pendingScrollId to selection action instead. Done the change",
+      "parentUuid": "ba45f303_1a56d381",
+      "range": {
+        "startLine": 171,
+        "startChar": 29,
+        "endLine": 171,
+        "endChar": 63
+      },
+      "revId": "40073e530fed483b303c51e55e1de20e8feeb75c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
