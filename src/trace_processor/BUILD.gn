@@ -353,6 +353,9 @@ if (enable_perfetto_trace_processor_sqlite) {
     if (enable_perfetto_trace_processor_json) {
       deps += [ "../../gn:jsoncpp" ]
     }
+    if (enable_perfetto_llvm_demangle) {
+      deps += [ "../../gn:llvm_demangle" ]
+    }
   }
 
   executable("trace_processor_shell") {
