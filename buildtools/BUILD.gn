@@ -1151,9 +1151,21 @@ config("llvm_demangle_config") {
   include_dirs = [ "llvm-project/llvm/include" ]
 }
 
-source_set("llvm_demangle") {
+static_library("llvm_demangle") {
   visibility = _buildtools_visibility
-  configs -= [ "//gn/standalone:extra_warnings" ]
+  
+  # Either this:
+  #configs -= [ "//gn/standalone:extra_warnings" ]
+  #defines = [ "NDEBUG" ]
+  
+  # Or this:
+  configs -= [
+    "//gn/standalone:extra_warnings",
+    "//gn/standalone:c++11",
+  ]
+  configs += [ "//gn/standalone:c++14" ]
+  #
+
   public_configs = [ ":llvm_demangle_config" ]
   sources = [
     "llvm-project/llvm/include/llvm/Demangle/Demangle.h",
