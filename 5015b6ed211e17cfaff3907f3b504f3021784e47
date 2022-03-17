@@ -16,6 +16,103 @@
       "message": "Eric, PTAL, if it makes sense to you.\n\nThis will be a 3-way change:\n1) Introduce SetPlatform() method in Perfetto (this CL)\n2) Use it in Chromium to set the platform early.\n3) Actually call Platform::GetProcessId in Perfetto code to get PIDs. At this point it should not break anything.",
       "revId": "5015b6ed211e17cfaff3907f3b504f3021784e47",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "718e1994_eef35049",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-17T17:24:20Z",
+      "side": 1,
+      "message": "Nice, that\u0027s a sensible solution in my opinion.\n\n+Sami and Primiano just in case I forgot about some reason why a singleton may not work here ;)",
+      "revId": "5015b6ed211e17cfaff3907f3b504f3021784e47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a2004c1_650e0f9b",
+        "filename": "include/perfetto/tracing/platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-17T17:24:20Z",
+      "side": 1,
+      "message": "I like the idea of avoiding a lock here, but for that to be safe-ish, I think we need to make this an atomic pointer variable (and read it with std::memory_order_relaxed). Otherwise it\u0027s not guaranteed that the read is atomic (i.e. you could read and return a half-correct pointer).\n\nIt\u0027s also worth commenting on the thread-safety here in detail, to help others understand why we\u0027re doing this (e.g. GetPlatform() can be called from performance-sensitive code like TRACE_EVENT bodies) and why it\u0027s safe (e.g. platform is only ever set once and never reset ... except in tests maybe).",
+      "range": {
+        "startLine": 65,
+        "startChar": 9,
+        "endLine": 65,
+        "endChar": 18
+      },
+      "revId": "5015b6ed211e17cfaff3907f3b504f3021784e47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c7aae25_1e08033c",
+        "filename": "include/perfetto/tracing/platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-17T17:24:20Z",
+      "side": 1,
+      "message": "Is this true for tests? Do we need some way to clear it for those?",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 44
+      },
+      "revId": "5015b6ed211e17cfaff3907f3b504f3021784e47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dad6313_b9df54ec",
+        "filename": "include/perfetto/tracing/platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-17T17:24:20Z",
+      "side": 1,
+      "message": "This isn\u0027t guaranteed, because you could read !instance_ in GetPlatform() while another thread is already within SetPlatform().\n\nI think it\u0027d be safer to check here whether instance_ is already set, and if so, bail out. Maybe we can return a bool and CHECK() it in chromium (and make sure that we call this super early in chromium, when there cannot be a race with GetPlatform()).",
+      "revId": "5015b6ed211e17cfaff3907f3b504f3021784e47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3c1b0f4_4fde9f7d",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-17T17:24:20Z",
+      "side": 1,
+      "message": "FYI, apparently chromecast uses this too: https://source.chromium.org/chromium/chromium/src/+/main:chromecast/external_mojo/external_service_support/perfetto_tracing_client.cc",
+      "revId": "5015b6ed211e17cfaff3907f3b504f3021784e47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
