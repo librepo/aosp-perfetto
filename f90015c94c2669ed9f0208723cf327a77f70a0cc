@@ -71,6 +71,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a586ac1_add79339",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-17T02:21:16Z",
+      "side": 1,
+      "message": "\u003e Totally understand wanting to keep only the 3 types exposed. I tried updating the srcs to the path above tried both \u0027protos/perfetto/trace/*.proto\u0027 and \u0027protos/perfetto/*/*.proto\u0027 but I think I\u0027m missing a step because I get build errors for each of them. \n\nWhat are the errors you are getting? Feel free to ping me offline about this - the codereview latency is quite high for this.\n\n\u003e Targeting just the perfetto_trace.proto file works and gives me the classes that I need in the Traceur app. However, after looking at the file comments I believe it\u0027s one of the merged protos that should not be used. I\u0027m not clear on what steps to take next without either exposing the common protos or using a merged proto, unless I\u0027m missing something to get the paths above working.  Let me know what you think.\n\nYeah this is exactly the file I *don\u0027t* want to expose.",
+      "parentUuid": "fe722184_53628724",
+      "revId": "f90015c94c2669ed9f0208723cf327a77f70a0cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4fa17221_3e3d3e0a",
