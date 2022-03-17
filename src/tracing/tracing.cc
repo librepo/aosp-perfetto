@@ -55,6 +55,9 @@ void Tracing::InitializeInternal(const TracingInitArgs& args) {
   if (args.log_message_callback) {
     base::SetLogMessageCallback(args.log_message_callback);
   }
+  if (args.platform) {
+    Platform::SetPlatform(args.platform);
+  }
   internal::TracingMuxerImpl::InitializeInstance(args);
   internal::TrackRegistry::InitializeInstance();
   g_was_initialized = true;

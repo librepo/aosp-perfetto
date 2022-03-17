@@ -28,19 +28,7 @@ namespace internal {
 // error message. This is to avoid introducing null checks in
 // performance-critical parts of the codebase.
 class TracingMuxerFake : public TracingMuxer {
-  class FakePlatform : public Platform {
-   public:
-    ~FakePlatform() override;
-    ThreadLocalObject* GetOrCreateThreadLocalObject() override;
-    std::unique_ptr<base::TaskRunner> CreateTaskRunner(
-        const CreateTaskRunnerArgs&) override;
-    std::string GetCurrentProcessName() override;
-
-    static FakePlatform instance;
-  };
-
  public:
-  TracingMuxerFake() : TracingMuxer(&FakePlatform::instance) {}
   ~TracingMuxerFake() override;
 
   static constexpr TracingMuxerFake* Get() {

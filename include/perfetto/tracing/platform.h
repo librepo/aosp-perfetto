@@ -22,9 +22,12 @@
 
 #include <functional>
 #include <memory>
+#include <mutex>
 #include <string>
 
 #include "perfetto/base/export.h"
+#include "perfetto/base/logging.h"
+#include "perfetto/base/proc_utils.h"
 
 namespace perfetto {
 
@@ -56,6 +59,25 @@ class PERFETTO_EXPORT Platform {
   // to use its own base class for TLS).
   static Platform* GetDefaultPlatform();
 
+  static Platform* GetPlatform() {
+    // Initialize default platform in case the embedder hasn't supplied a custom
+    // one.
+    if (!instance_)
+      SetPlatform(GetDefaultPlatform());
+    return instance_;
+  }
+
+  // Set Platform implementation. It allows the embedder to take control
+  // of platform-specific bits like thread creation and TLS slot handling. If
+  // not set it will use Platform::GetDefaultPlatform().
+  static void SetPlatform(Platform* platform) {
+    static std::mutex instance_mutex;
+    std::unique_lock<std::mutex> lock(instance_mutex);
+    // The platform should only be set once.
+    PERFETTO_CHECK(!instance_);
+    instance_ = platform;
+  }
+
   virtual ~Platform();
 
   // Creates a thread-local object. The embedder must:
@@ -83,6 +105,17 @@ class PERFETTO_EXPORT Platform {
   // kSystemBackend mode. It can be an arbitrary string when using the
   // in-process mode.
   virtual std::string GetCurrentProcessName() = 0;
+
+  // Used to fill the PID in ProcessTrack. Virtual to allow the embedder to
+  // provide a different PID for sandboxed processes.
+  // TODO(khokhlov): make it a pure virtual method after an override is defined
+  // in Chromium.
+  virtual base::PlatformProcessId GetProcessId() {
+    return base::GetProcessId();
+  }
+
+ private:
+  static Platform* instance_;
 };
 
 }  // namespace perfetto

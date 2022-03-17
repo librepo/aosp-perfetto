@@ -71,9 +71,9 @@ struct TracingInitArgs {
   uint32_t backends = 0;                     // One or more BackendTypes.
   TracingBackend* custom_backend = nullptr;  // [Optional].
 
-  // [Optional] Platform implementation. It allows the embedder to take control
-  // of platform-specific bits like thread creation and TLS slot handling. If
-  // not set it will use Platform::GetDefaultPlatform().
+  // [DEPRECATED] Use Platform::SetPlatform() to set non-default platform
+  // implementation.
+  // TODO(khokhlov): remove this field after Chromium no longer uses it.
   Platform* platform = nullptr;
 
   // [Optional] Tune the size of the shared memory buffer between the current

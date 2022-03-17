@@ -54,7 +54,8 @@ class PERFETTO_EXPORT TracingMuxer {
   virtual ~TracingMuxer();
 
   TracingTLS* GetOrCreateTracingTLS() {
-    return static_cast<TracingTLS*>(platform_->GetOrCreateThreadLocalObject());
+    return static_cast<TracingTLS*>(
+        Platform::GetPlatform()->GetOrCreateThreadLocalObject());
   }
 
   // This method can fail and return false if trying to register more than
@@ -89,10 +90,7 @@ class PERFETTO_EXPORT TracingMuxer {
                                    InterceptorBase::TracePacketCallback) = 0;
 
  protected:
-  explicit TracingMuxer(Platform* platform) : platform_(platform) {}
-
   static TracingMuxer* instance_;
-  Platform* const platform_ = nullptr;
 
   // Incremented every time a data source is destroyed. See tracing_tls.h.
   std::atomic<uint32_t> generation_{};
