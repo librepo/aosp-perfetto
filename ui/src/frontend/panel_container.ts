@@ -217,11 +217,14 @@ export class PanelContainer implements m.ClassComponent<Attrs> {
 
   view({attrs}: m.CVnode<Attrs>) {
     this.attrs = attrs;
-    const renderPanel = (panel: m.Vnode) => perfDebug() ?
-        m('.panel',
-          {key: panel.key},
-          [panel, m('.debug-panel-border', {key: 'debug-panel-border'})]) :
-        m('.panel', {key: panel.key}, panel);
+    const renderPanel = (panel: m.Vnode) => {
+      return [panel];
+      // return perfDebug() ?
+      //   m('.panel',
+      //     {key: panel.key},
+      //     [panel, m('.debug-panel-border', {key: 'debug-panel-border'})]) :
+      //   m(`.panel`, {key: panel.key}, panel);
+    };
 
     return [
       m(
@@ -304,7 +307,7 @@ export class PanelContainer implements m.ClassComponent<Attrs> {
     this.panelPositions = [];
     this.totalPanelHeight = 0;
 
-    const panels = dom.parentElement!.querySelectorAll('.panel');
+    const panels = dom.parentElement!.querySelectorAll('.panels>*');
     assertTrue(panels.length === this.attrs.panels.length);
     for (let i = 0; i < panels.length; i++) {
       const rect = panels[i].getBoundingClientRect();

@@ -192,8 +192,8 @@ export class TrackGroupPanel extends Panel<Attrs> {
   renderCanvas(ctx: CanvasRenderingContext2D, size: PanelSize) {
     const collapsed = this.trackGroupState.collapsed;
 
-    ctx.fillStyle = this.backgroundColor;
-    ctx.fillRect(0, 0, size.width, size.height);
+    // ctx.fillStyle = this.backgroundColor;
+    // ctx.fillRect(0, 0, size.width, size.height);
 
     if (!collapsed) return;
 

@@ -450,7 +450,7 @@ canvas.main-canvas {
   user-select: none;
 }
 
-.panel {
+.panels > * {
   position: relative;  // Otherwise canvas covers panel dom.
 }
 
@@ -597,7 +597,11 @@ button.query-ctrl {
     };
   }
   &[collapsed=false] {
-    background-color: var(--expanded-transparent);
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    // background-color: var(--expanded-transparent);
+    background-color: var(--expanded-background);
     color: white;
     font-weight: bold;
     .shell.flash {
