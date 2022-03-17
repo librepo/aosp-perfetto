@@ -111,8 +111,8 @@
             max-height: 80px;
             .section-header {
                 cursor: pointer;
-                >h1,
-                >h2 {
+                h1,
+                h2 {
                     font-family: 'Raleway', sans-serif;
                     letter-spacing: 0.25px;
                     overflow: hidden;
@@ -120,12 +120,12 @@
                     white-space: nowrap;
                     margin: 0 24px;
                 }
-                >h1 {
+                h1 {
                     color: #fff;
                     font-size: 15px;
                     font-weight: 500;
                 }
-                >h2 {
+                h2 {
                     @include transition();
                     color: rgba(255, 255, 255, 0.5);
                     font-size: 12px;
@@ -146,6 +146,19 @@
                     pointer-events: inherit;
                     opacity: 1;
                 }
+            }
+
+            // Shows a ^ arrow to visually explain that the section header can
+            // be expanded/contracted.
+            .section-header:before {
+              @include material-icon('expand_more');
+              float: right;
+              color: rgba(255, 255, 255, 0.3);
+              margin-right: 12px;
+              margin-top: -4px;
+            }
+            &.expanded .section-header:before {
+              content: 'expand_less';
             }
         }
 
