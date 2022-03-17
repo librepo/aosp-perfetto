@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f5d570f_80e2d06b",
+        "filename": "buildtools/.gitignore",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-17T20:05:31Z",
+      "side": 1,
+      "message": "could this be llvm-demangling?",
+      "range": {
+        "startLine": 30,
+        "startChar": 5,
+        "endLine": 30,
+        "endChar": 12
+      },
+      "revId": "a5d0c91016d02b5e031c6149bc2ae9569c2a2142",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8015f9c9_0b658e88",
+        "filename": "buildtools/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 1171,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-17T20:05:31Z",
+      "side": 1,
+      "message": "if we really do this I\u0027d just go for 17, so at least we don\u0027t mix it too much.\n\nBut can\u0027t we use the cflags\u003dNDEBUG instead? it seemed cleaner and less error prone",
+      "range": {
+        "startLine": 1171,
+        "startChar": 35,
+        "endLine": 1171,
+        "endChar": 37
+      },
+      "revId": "a5d0c91016d02b5e031c6149bc2ae9569c2a2142",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
