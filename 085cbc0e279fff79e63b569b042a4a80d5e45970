@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a988dd4d_28d38017",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-17T20:11:29Z",
+      "side": 1,
+      "message": "I think this is unnecessary and creates extra heap allocations.\n\nIIRC if below you do:\n\nif (demangled \u003d\u003d ptr)\n\nthat will use the string::operator\u003d\u003d which does \"Compare a basic_string object and null-terminated array of T\" , without creating a temp std::string",
+      "range": {
+        "startLine": 439,
+        "startChar": 1,
+        "endLine": 439,
+        "endChar": 19
+      },
+      "revId": "085cbc0e279fff79e63b569b042a4a80d5e45970",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "566fbe6b_39cab7db",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-17T20:11:29Z",
+      "side": 1,
+      "message": "why do we do this (and the malloc above) vs just using sqlite_utils::kSqliteTransient (and letting sqlite dealing with that?)",
+      "range": {
+        "startLine": 449,
+        "startChar": 0,
+        "endLine": 449,
+        "endChar": 39
+      },
+      "revId": "085cbc0e279fff79e63b569b042a4a80d5e45970",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
