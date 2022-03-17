@@ -63,6 +63,30 @@
       },
       "revId": "c15d935e7797483b87684fcee5c3c80b45e452c3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82cb9635_6cdc31af",
+        "filename": "include/perfetto/tracing/traced_proto.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-03-17T17:22:33Z",
+      "side": 1,
+      "message": "No, this is an immediate fix to the previous patch, which was eaten by a race condition.\n\nRe: TracedDictionary::Set: I\u0027ll do this when I have bandwidth to actually fix things in Chrome as I don\u0027t want to have two similar methods for too long.",
+      "parentUuid": "f8263e20_37c808cb",
+      "range": {
+        "startLine": 124,
+        "startChar": 7,
+        "endLine": 124,
+        "endChar": 10
+      },
+      "revId": "c15d935e7797483b87684fcee5c3c80b45e452c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
