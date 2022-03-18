@@ -60,8 +60,8 @@ class OnlineTraceToText {
   bool ok() const { return ok_; }
 
  private:
-  std::string TracePacketToText(protozero::ConstBytes packet,
-                                uint32_t indent_depth);
+  void TracePacketToText(protozero::ConstBytes packet,
+                                uint32_t indent_depth, std::ostream* out);
   void PrintCompressedPackets(protozero::ConstBytes packets);
 
   bool ok_ = true;
@@ -72,11 +72,11 @@ class OnlineTraceToText {
   size_t packet_ = 0;
 };
 
-std::string OnlineTraceToText::TracePacketToText(protozero::ConstBytes packet,
-                                                 uint32_t indent_depth) {
+void OnlineTraceToText::TracePacketToText(protozero::ConstBytes packet,
+                                                 uint32_t indent_depth, std::ostream* out) {
   namespace pb0_to_text = trace_processor::protozero_to_text;
-  return pb0_to_text::ProtozeroToText(pool_, ".perfetto.protos.TracePacket",
-                                      packet, pb0_to_text::kIncludeNewLines,
+  pb0_to_text::ProtozeroToText(pool_, ".perfetto.protos.TracePacket",
+                                      packet, out, pb0_to_text::kIncludeNewLines,
                                       indent_depth);
 }
 
@@ -89,8 +89,7 @@ void OnlineTraceToText::PrintCompressedPackets(protozero::ConstBytes packets) {
                                            whole_data.size());
     for (auto it = decoder.packet(); it; ++it) {
       WriteToOutput(output_, "  packet {\n");
-      std::string text = TracePacketToText(*it, 2);
-      output_->write(text.data(), std::streamsize(text.size()));
+      TracePacketToText(*it, 2, output_);
       WriteToOutput(output_, "\n  }\n");
     }
   } else {
@@ -138,8 +137,7 @@ void OnlineTraceToText::Feed(const uint8_t* data, size_t len) {
     } else {
       WriteToOutput(output_, "packet {\n");
       protozero::ConstBytes packet = {token.start, token.len};
-      std::string text = TracePacketToText(packet, 1 /* indent_depth */);
-      output_->write(text.data(), std::streamsize(text.size()));
+      TracePacketToText(packet, 1 /* indent_depth */, output_);
       WriteToOutput(output_, "\n}\n");
     }
   }

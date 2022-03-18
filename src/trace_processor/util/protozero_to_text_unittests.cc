@@ -114,6 +114,15 @@ TEST(ProtozeroToTextTest, TrackEventEnumNames) {
           protozero::ConstBytes{binary_proto.data(), binary_proto.size()}));
 }
 
+std::string ProtozeroToText(const DescriptorPool& pool,
+                     const std::string& type,
+                     const std::vector<uint8_t>& protobytes,
+                     NewLinesMode new_lines_mode) {
+  std::stringstream ss;
+  ProtozeroToText(pool, type, protobytes, &ss, new_lines_mode);
+  return ss.str();
+}
+
 TEST(ProtozeroToTextTest, CustomDescriptorPoolBasic) {
   using perfetto::protos::pbzero::TrackEvent;
   protozero::HeapBuffered<TrackEvent> msg{kChunkSize, kChunkSize};

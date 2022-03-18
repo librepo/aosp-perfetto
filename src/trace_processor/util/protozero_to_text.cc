@@ -1,5 +1,7 @@
 #include "src/trace_processor/util/protozero_to_text.h"
 
+#include <sstream>
+
 #include "perfetto/ext/base/string_utils.h"
 #include "perfetto/ext/base/string_view.h"
 #include "perfetto/protozero/proto_decoder.h"
@@ -76,40 +78,11 @@ std::string QuoteAndEscapeTextProtoString(const std::string& raw) {
   return '"' + ret + '"';
 }
 
-// Recursively determine the size of all the string like things passed in the
-// parameter pack |rest|.
-size_t SizeOfStr() {
-  return 0;
-}
-template <typename T, typename... Rest>
-size_t SizeOfStr(const T& first, Rest... rest) {
-  return base::StringView(first).size() + SizeOfStr(rest...);
-}
-
-// Append |to_add| which is something string like to |out|.
-template <typename T>
-void StrAppendInternal(std::string* out, const T& to_add) {
-  out->append(to_add);
-}
-
-template <typename T, typename... strings>
-void StrAppendInternal(std::string* out, const T& first, strings... values) {
-  StrAppendInternal(out, first);
-  StrAppendInternal(out, values...);
-}
-
 // Append |to_add| which is something string like to |out|.
 template <typename T>
 void StrAppend(std::string* out, const T& to_add) {
   out->reserve(out->size() + base::StringView(to_add).size());
   out->append(to_add);
-}
-
-template <typename T, typename... strings>
-void StrAppend(std::string* out, const T& first, strings... values) {
-  out->reserve(out->size() + SizeOfStr(values...));
-  StrAppendInternal(out, first);
-  StrAppendInternal(out, values...);
 }
 
 void IncreaseIndents(std::string* out) {
@@ -138,29 +111,29 @@ std::string FormattedFieldDescriptorName(
 void PrintVarIntField(const FieldDescriptor* fd,
                       const protozero::Field& field,
                       const DescriptorPool& pool,
-                      std::string* out) {
+                      std::ostream* out) {
   uint32_t type = fd ? fd->type() : 0;
   switch (type) {
     case FieldDescriptorProto::TYPE_INT32:
-      StrAppend(out, fd->name(), ": ", std::to_string(field.as_int32()));
+      *out << fd->name() << ": " << std::to_string(field.as_int32());
       return;
     case FieldDescriptorProto::TYPE_SINT32:
-      StrAppend(out, fd->name(), ": ", std::to_string(field.as_sint32()));
+      *out << fd->name() << ": " << std::to_string(field.as_sint32());
       return;
     case FieldDescriptorProto::TYPE_UINT32:
-      StrAppend(out, fd->name(), ": ", std::to_string(field.as_uint32()));
+      *out << fd->name() << ": " << std::to_string(field.as_uint32());
       return;
     case FieldDescriptorProto::TYPE_INT64:
-      StrAppend(out, fd->name(), ": ", std::to_string(field.as_int64()));
+      *out << fd->name() << ": " << std::to_string(field.as_int64());
       return;
     case FieldDescriptorProto::TYPE_SINT64:
-      StrAppend(out, fd->name(), ": ", std::to_string(field.as_sint64()));
+      *out << fd->name() << ": " << std::to_string(field.as_sint64());
       return;
     case FieldDescriptorProto::TYPE_UINT64:
-      StrAppend(out, fd->name(), ": ", std::to_string(field.as_uint64()));
+      *out << fd->name() << ": " << std::to_string(field.as_uint64());
       return;
     case FieldDescriptorProto::TYPE_BOOL:
-      StrAppend(out, fd->name(), ": ", field.as_bool() ? "true" : "false");
+      *out << fd->name() << ": " << (field.as_bool() ? "true" : "false");
       return;
     case FieldDescriptorProto::TYPE_ENUM: {
       auto opt_enum_descriptor_idx =
@@ -172,57 +145,57 @@ void PrintVarIntField(const FieldDescriptor* fd,
               field.as_int32());
       if (!opt_enum_string)
         break;
-      StrAppend(out, fd->name(), ": ", *opt_enum_string);
+      *out << fd->name() << ": " << *opt_enum_string;
       return;
     }
     case 0:
     default:
       break;
   }
-  StrAppend(out, std::to_string(field.id()), ": ",
-            std::to_string(field.as_uint64()));
+  *out << std::to_string(field.id()) << ": "
+       << std::to_string(field.as_uint64());
 }
 
 void PrintFixed32Field(const FieldDescriptor* fd,
                        const protozero::Field& field,
-                       std::string* out) {
+                       std::ostream* out) {
   uint32_t type = fd ? fd->type() : 0;
   switch (type) {
     case FieldDescriptorProto::TYPE_SFIXED32:
-      StrAppend(out, fd->name(), ": ", std::to_string(field.as_int32()));
+      *out << fd->name() << ": " << std::to_string(field.as_int32());
       break;
     case FieldDescriptorProto::TYPE_FIXED32:
-      StrAppend(out, fd->name(), ": ", std::to_string(field.as_uint32()));
+      *out << fd->name() << ": " << std::to_string(field.as_uint32());
       break;
     case FieldDescriptorProto::TYPE_FLOAT:
-      StrAppend(out, fd->name(), ": ", std::to_string(field.as_float()));
+      *out << fd->name() << ": " << std::to_string(field.as_float());
       break;
     case 0:
     default:
       base::StackString<12> padded_hex("0x%08" PRIx32, field.as_uint32());
-      StrAppend(out, std::to_string(field.id()), ": ", padded_hex.c_str());
+      *out << std::to_string(field.id()) << ": " << padded_hex.c_str();
       break;
   }
 }
 
 void PrintFixed64Field(const FieldDescriptor* fd,
                        const protozero::Field& field,
-                       std::string* out) {
+                       std::ostream* out) {
   uint32_t type = fd ? fd->type() : 0;
   switch (type) {
     case FieldDescriptorProto::TYPE_SFIXED64:
-      StrAppend(out, fd->name(), ": ", std::to_string(field.as_int64()));
+      *out << fd->name() << ": " << std::to_string(field.as_int64());
       break;
     case FieldDescriptorProto::TYPE_FIXED64:
-      StrAppend(out, fd->name(), ": ", std::to_string(field.as_uint64()));
+      *out << fd->name() << ": " << std::to_string(field.as_uint64());
       break;
     case FieldDescriptorProto::TYPE_DOUBLE:
-      StrAppend(out, fd->name(), ": ", std::to_string(field.as_double()));
+      *out << fd->name() << ": " << std::to_string(field.as_double());
       break;
     case 0:
     default:
       base::StackString<20> padded_hex("0x%016" PRIx64, field.as_uint64());
-      StrAppend(out, std::to_string(field.id()), ": ", padded_hex.c_str());
+      *out << std::to_string(field.id()) << ": " << padded_hex.c_str();
       break;
   }
 }
@@ -232,14 +205,14 @@ void ProtozeroToTextInternal(const std::string& type,
                              NewLinesMode new_lines_mode,
                              const DescriptorPool& pool,
                              std::string* indents,
-                             std::string* output);
+                             std::ostream* output);
 
 template <protozero::proto_utils::ProtoWireType wire_type, typename T>
 void PrintPackedField(const FieldDescriptor& fd,
                       const protozero::Field& field,
                       NewLinesMode new_lines_mode,
                       const std::string& indents,
-                      std::string* out) {
+                      std::ostream* out) {
   const bool include_new_lines = new_lines_mode == kIncludeNewLines;
   bool err = false;
   bool first_output = true;
@@ -249,12 +222,12 @@ void PrintPackedField(const FieldDescriptor& fd,
     T value = *it;
     if (!first_output) {
       if (include_new_lines) {
-        StrAppend(out, "\n", indents);
+        *out << "\n" << indents;
       } else {
-        StrAppend(out, " ");
+        *out << " ";
       }
     }
-    StrAppend(out, fd.name(), ": ", std::to_string(value));
+    *out << fd.name() << ": " << std::to_string(value);
     first_output = false;
   }
   // If err is true, some data was corrupted. For wire_type == kVarInt, some
@@ -266,18 +239,18 @@ void PrintLengthDelimitedField(const FieldDescriptor* fd,
                                NewLinesMode new_lines_mode,
                                std::string* indents,
                                const DescriptorPool& pool,
-                               std::string* out) {
+                               std::ostream* out) {
   const bool include_new_lines = new_lines_mode == kIncludeNewLines;
   uint32_t type = fd ? fd->type() : 0;
   switch (type) {
     case FieldDescriptorProto::TYPE_BYTES:
     case FieldDescriptorProto::TYPE_STRING: {
       std::string value = QuoteAndEscapeTextProtoString(field.as_std_string());
-      StrAppend(out, fd->name(), ": ", value);
+      *out << fd->name() << ": " << value;
       break;
     }
     case FieldDescriptorProto::TYPE_MESSAGE:
-      StrAppend(out, FormattedFieldDescriptorName(*fd), " {");
+      *out << FormattedFieldDescriptorName(*fd) << " {";
       if (include_new_lines) {
         IncreaseIndents(indents);
       }
@@ -285,9 +258,9 @@ void PrintLengthDelimitedField(const FieldDescriptor* fd,
                               new_lines_mode, pool, indents, out);
       if (include_new_lines) {
         DecreaseIndents(indents);
-        StrAppend(out, "\n", *indents, "}");
+        *out << "\n" << *indents << "}";
       } else {
-        StrAppend(out, " }");
+        *out << " }";
       }
       break;
     case FieldDescriptorProto::TYPE_DOUBLE:
@@ -340,7 +313,7 @@ void PrintLengthDelimitedField(const FieldDescriptor* fd,
     case 0:
     default:
       std::string value = QuoteAndEscapeTextProtoString(field.as_std_string());
-      StrAppend(out, std::to_string(field.id()), ": ", value);
+      *out << std::to_string(field.id()) << ": " << value;
       break;
   }
 }
@@ -354,24 +327,26 @@ void ProtozeroToTextInternal(const std::string& type,
                              NewLinesMode new_lines_mode,
                              const DescriptorPool& pool,
                              std::string* indents,
-                             std::string* output) {
+                             std::ostream* output) {
   auto opt_proto_descriptor_idx = pool.FindDescriptorIdx(type);
   PERFETTO_DCHECK(opt_proto_descriptor_idx);
   auto& proto_descriptor = pool.descriptors()[*opt_proto_descriptor_idx];
   const bool include_new_lines = new_lines_mode == kIncludeNewLines;
+  bool first = true;
 
   protozero::ProtoDecoder decoder(protobytes.data, protobytes.size);
   for (auto field = decoder.ReadField(); field.valid();
        field = decoder.ReadField()) {
-    if (!output->empty()) {
+    if (first) {
+      // XXX this used to put output->empty(), we need to adjust everything.
       if (include_new_lines) {
-        StrAppend(output, "\n", *indents);
+        *output << "\n";
       } else {
-        StrAppend(output, " ", *indents);
+        *output << " ";
       }
-    } else {
-      StrAppend(output, *indents);
+      first = false;
     }
+    *output << *indents;
     auto* opt_field_descriptor = proto_descriptor.FindFieldByTag(field.id());
     switch (field.type()) {
       case ProtoWireType::kVarInt:
@@ -394,16 +369,15 @@ void ProtozeroToTextInternal(const std::string& type,
 
 }  // namespace
 
-std::string ProtozeroToText(const DescriptorPool& pool,
-                            const std::string& type,
-                            protozero::ConstBytes protobytes,
-                            NewLinesMode new_lines_mode,
-                            uint32_t initial_indent_depth) {
+void ProtozeroToText(const DescriptorPool& pool,
+                     const std::string& type,
+                     protozero::ConstBytes protobytes,
+                     std::ostream* ostream,
+                     NewLinesMode new_lines_mode,
+                     uint32_t initial_indent_depth) {
   std::string indent = std::string(2 * initial_indent_depth, ' ');
-  std::string final_result;
   ProtozeroToTextInternal(type, protobytes, new_lines_mode, pool, &indent,
-                          &final_result);
-  return final_result;
+                          ostream);
 }
 
 std::string DebugTrackEventProtozeroToText(const std::string& type,
@@ -411,8 +385,10 @@ std::string DebugTrackEventProtozeroToText(const std::string& type,
   DescriptorPool pool;
   auto status = pool.AddFromFileDescriptorSet(kTrackEventDescriptor.data(),
                                               kTrackEventDescriptor.size());
+  std::stringstream ss;
   PERFETTO_DCHECK(status.ok());
-  return ProtozeroToText(pool, type, protobytes, kIncludeNewLines);
+  ProtozeroToText(pool, type, protobytes, &ss, kIncludeNewLines);
+  return ss.str();
 }
 
 std::string ShortDebugTrackEventProtozeroToText(
@@ -421,8 +397,10 @@ std::string ShortDebugTrackEventProtozeroToText(
   DescriptorPool pool;
   auto status = pool.AddFromFileDescriptorSet(kTrackEventDescriptor.data(),
                                               kTrackEventDescriptor.size());
+  std::stringstream ss;
   PERFETTO_DCHECK(status.ok());
-  return ProtozeroToText(pool, type, protobytes, kSkipNewLines);
+  ProtozeroToText(pool, type, protobytes, &ss, kSkipNewLines);
+  return ss.str();
 }
 
 std::string ProtozeroEnumToText(const std::string& type, int32_t enum_value) {
@@ -444,13 +422,14 @@ std::string ProtozeroEnumToText(const std::string& type, int32_t enum_value) {
   return *opt_enum_string;
 }
 
-std::string ProtozeroToText(const DescriptorPool& pool,
-                            const std::string& type,
-                            const std::vector<uint8_t>& protobytes,
-                            NewLinesMode new_lines_mode) {
-  return ProtozeroToText(
-      pool, type, protozero::ConstBytes{protobytes.data(), protobytes.size()},
-      new_lines_mode);
+void ProtozeroToText(const DescriptorPool& pool,
+                     const std::string& type,
+                     const std::vector<uint8_t>& protobytes,
+                     std::ostream* ostream,
+                     NewLinesMode new_lines_mode) {
+  ProtozeroToText(pool, type,
+                  protozero::ConstBytes{protobytes.data(), protobytes.size()},
+                  ostream, new_lines_mode);
 }
 
 }  // namespace protozero_to_text

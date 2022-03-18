@@ -1246,12 +1246,15 @@ base::Status TraceProcessorImpl::ComputeMetricText(
   if (!status.ok())
     return status;
   switch (format) {
-    case TraceProcessor::MetricResultFormat::kProtoText:
-      *metrics_string = protozero_to_text::ProtozeroToText(
+    case TraceProcessor::MetricResultFormat::kProtoText: {
+      std::stringstream ss;
+      protozero_to_text::ProtozeroToText(
           pool_, ".perfetto.protos.TraceMetrics",
-          protozero::ConstBytes{metrics_proto.data(), metrics_proto.size()},
+          protozero::ConstBytes{metrics_proto.data(), metrics_proto.size()}, &ss,
           protozero_to_text::kIncludeNewLines);
+      *metrics_string = ss.str();
       break;
+    }
     case TraceProcessor::MetricResultFormat::kJson:
       // TODO(dproy): Implement this.
       PERFETTO_FATAL("Json formatted metrics not supported yet.");
