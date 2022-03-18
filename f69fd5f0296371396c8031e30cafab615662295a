@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9573fd54_96c8e7c9",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-18T09:45:49Z",
+      "side": 1,
+      "message": "fwiw this could be a strdup() . Also won\u0027t worry too much about malloc() failing. If it fails, something will crash later on. We never did malloc-null-checks elsewhere IIRC (other than for very large buffers).",
+      "range": {
+        "startLine": 444,
+        "startChar": 1,
+        "endLine": 447,
+        "endChar": 68
+      },
+      "revId": "f69fd5f0296371396c8031e30cafab615662295a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
