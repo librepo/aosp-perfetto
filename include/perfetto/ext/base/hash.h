@@ -61,6 +61,23 @@ class Hash {
   uint64_t result_ = kFnv1a64OffsetBasis;
 };
 
+template <
+    typename T,
+    typename std::enable_if<std::is_integral<T>::value, bool>::type = true>
+inline size_t HashInts(T x, T y) {
+  Hash hasher;
+  hasher.Update(x);
+  hasher.Update(y);
+  return hasher.digest();
+}
+
+inline size_t HashStr(const char* str) {
+  Hash hasher;
+  for (auto p = str; *p; ++p)
+    hasher.Update(*p);
+  return hasher.digest();
+}
+
 // This is for using already-hashed key into std::unordered_map and avoid the
 // cost of re-hashing. Example:
 // unordered_map<uint64_t, Value, AlreadyHashed> my_map.
