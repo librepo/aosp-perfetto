@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bdb2512_5e784a3c",
+        "filename": "src/trace_processor/util/protozero_to_text.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-03-18T22:43:03Z",
+      "side": 1,
+      "message": "In this case, this is needs to be there, because the `case FieldDescriptorProto::TYPE_ENUM` can break early, and this code needs to be executed.",
+      "parentUuid": "679d0e52_50a66f5b",
+      "range": {
+        "startLine": 181,
+        "startChar": 3,
+        "endLine": 183,
+        "endChar": 47
+      },
+      "revId": "12c60070ac0a1299ce9985047e532bf587fe2601",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38497b8d_b78989fc",
@@ -105,6 +129,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57466bfb_f4e59df3",
+        "filename": "src/trace_processor/util/protozero_to_text.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-03-18T22:43:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9217ecd1_1cc32344",
+      "range": {
+        "startLine": 203,
+        "startChar": 3,
+        "endLine": 205,
+        "endChar": 71
+      },
+      "revId": "12c60070ac0a1299ce9985047e532bf587fe2601",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0107b929_9fc1c318",
@@ -118,6 +166,30 @@
       "writtenOn": "2022-03-18T18:29:51Z",
       "side": 1,
       "message": "As above.",
+      "range": {
+        "startLine": 225,
+        "startChar": 3,
+        "endLine": 227,
+        "endChar": 71
+      },
+      "revId": "12c60070ac0a1299ce9985047e532bf587fe2601",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6eafefcb_b2fd2663",
+        "filename": "src/trace_processor/util/protozero_to_text.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-03-18T22:43:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0107b929_9fc1c318",
       "range": {
         "startLine": 225,
         "startChar": 3,
@@ -151,6 +223,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f52b60d_ab7c0a0d",
+        "filename": "src/trace_processor/util/protozero_to_text.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-03-18T22:43:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb861c0b_dab32177",
+      "range": {
+        "startLine": 269,
+        "startChar": 3,
+        "endLine": 271,
+        "endChar": 58
+      },
+      "revId": "12c60070ac0a1299ce9985047e532bf587fe2601",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8871f94_d3e89fed",
@@ -164,6 +260,30 @@
       "writtenOn": "2022-03-18T18:29:51Z",
       "side": 1,
       "message": "Should we have a default here as well?",
+      "range": {
+        "startLine": 312,
+        "startChar": 14,
+        "endLine": 315,
+        "endChar": 14
+      },
+      "revId": "12c60070ac0a1299ce9985047e532bf587fe2601",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9051ce42_f4f29af3",
+        "filename": "src/trace_processor/util/protozero_to_text.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-03-18T22:43:03Z",
+      "side": 1,
+      "message": "We can\u0027t, because of -Wcovered-switch-default\n\nIt\u0027s ok the decoder will never return anything other than those.",
+      "parentUuid": "b8871f94_d3e89fed",
       "range": {
         "startLine": 312,
         "startChar": 14,
