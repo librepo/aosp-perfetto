@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5373fae_ce23437e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2022-03-18T10:32:47Z",
+      "side": 1,
+      "message": "As an example, for local Chrome builds, we can use the following to profile and symbolize traces:\n\n```\nPERFETTO_SYMBOLIZER_MODE\u003dindex PERFETTO_BINARY_PATH\u003dout/android/lib.unstripped/ /usr/local/google/code/android/external/perfetto/tools/cpu_profile -n \"chrome\"\n```",
+      "parentUuid": "45d2fef2_05748eef",
+      "revId": "295855c9f34230c5d5fac1bc2f4bb468a4b3bc79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5fda0e77_114c98d4",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-03-18T10:08:46Z",
       "side": 1,
       "message": "note: at this point we support only python 3. \nAren\u0027t these __future__ requires only for python2 back compat?",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 37
+      },
+      "revId": "295855c9f34230c5d5fac1bc2f4bb468a4b3bc79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbea9802_d62728d6",
+        "filename": "tools/cpu_profile",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2022-03-18T10:32:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fda0e77_114c98d4",
       "range": {
         "startLine": 20,
         "startChar": 0,
@@ -104,6 +146,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4839c3e_2c01de96",
+        "filename": "tools/cpu_profile",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2022-03-18T10:32:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf8c145f_a496a83f",
+      "range": {
+        "startLine": 115,
+        "startChar": 13,
+        "endLine": 115,
+        "endChar": 18
+      },
+      "revId": "295855c9f34230c5d5fac1bc2f4bb468a4b3bc79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8700294a_cfd27f73",
@@ -117,6 +183,30 @@
       "writtenOn": "2022-03-18T08:24:50Z",
       "side": 1,
       "message": "Would it make sense to factor the recording part out into some common place and reuse it in different perfetto scripts like the heap_profile one? (Not sure how similar it is to what\u0027s done elsewhere currently?)",
+      "range": {
+        "startLine": 211,
+        "startChar": 4,
+        "endLine": 211,
+        "endChar": 16
+      },
+      "revId": "295855c9f34230c5d5fac1bc2f4bb468a4b3bc79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ceca46a9_0a0b6422",
+        "filename": "tools/cpu_profile",
+        "patchSetId": 4
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2022-03-18T10:32:47Z",
+      "side": 1,
+      "message": "Indeed, in addition to recording, there are 2-3 other parts where we could refactor out shared code into shared functions between these two scripts. There are small differences, but recording, especially, by and large, is essentially the same as in `heap_profile`.\n\nHowever, currently, these scripts are supported in a \"standalone\" way; i.e. one can simply download a single file and run it, without a full checkout: https://perfetto.dev/docs/quickstart/heap-profiling#capture-a-heap-profile.\n\nI think this is why there\u0027s a general assumption in the scripts to not depend on external libraries (e.g. running adb using subprocess rather than using a Python adb client, not importing any utility functions from a shared perfetto library, and using text replacement (tools/roll-prebuilts) instead, etc.).\n\nFor `cpu_profile`, I\u0027ve mostly continued with this assumption.\n\nWdyt?",
+      "parentUuid": "8700294a_cfd27f73",
       "range": {
         "startLine": 211,
         "startChar": 4,
