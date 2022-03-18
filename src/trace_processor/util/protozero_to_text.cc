@@ -288,7 +288,7 @@ void PrintLengthDelimitedField(const FieldDescriptor* fd,
       break;
     }
     case FieldDescriptorProto::TYPE_MESSAGE:
-      StrAppend(out, FormattedFieldDescriptorName(*fd), ": {");
+      StrAppend(out, FormattedFieldDescriptorName(*fd), " {");
       if (include_new_lines) {
         IncreaseIndents(indents);
       }
