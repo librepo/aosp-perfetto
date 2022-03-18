@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45d2fef2_05748eef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T08:24:50Z",
+      "side": 1,
+      "message": "Super cool! Thanks Tushar! Added a few high-level drive-bys but will leave the rest to Ryan 😊\n\nGiven Florian, who wrote the heap_profile script, is no longer in the team, is there someone else who may have interest in reviewing this (apart from Ryan, of course)? (+Primiano FYI)\n\n@Tushar, Alex, Carlos: I think this is probably in a state where we could patch it in and use it for our power traceathlon (with a few tweaks to the config maybe).",
+      "revId": "295855c9f34230c5d5fac1bc2f4bb468a4b3bc79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3bcb8e7_a5a261fd",
+        "filename": "tools/cpu_profile",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T08:24:50Z",
+      "side": 1,
+      "message": "I wonder if we should make it possible to provide a custom config, too. For example, to include chromium data sources or other ftrace data sources etc.\n\nNot sure how it should behave in combination with the other flags, I could see two ways in principle:\n a) We extend the provided config with the linux.perf and linux.process_stats data sources and their buffers (e.g. if they aren\u0027t present yet, and/or we update them for process name matching etc. if they are present?)\n b) We ignore all the other flags if a custom config is provided (except for output dir)\n\nWDYT?",
+      "range": {
+        "startLine": 107,
+        "startChar": 4,
+        "endLine": 107,
+        "endChar": 23
+      },
+      "revId": "295855c9f34230c5d5fac1bc2f4bb468a4b3bc79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf8c145f_a496a83f",
+        "filename": "tools/cpu_profile",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T08:24:50Z",
+      "side": 1,
+      "message": "The process stats buffer doesn\u0027t need to be this large. I think the UI generates 2048 kb buffers for it.",
+      "range": {
+        "startLine": 115,
+        "startChar": 13,
+        "endLine": 115,
+        "endChar": 18
+      },
+      "revId": "295855c9f34230c5d5fac1bc2f4bb468a4b3bc79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8700294a_cfd27f73",
+        "filename": "tools/cpu_profile",
+        "patchSetId": 4
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T08:24:50Z",
+      "side": 1,
+      "message": "Would it make sense to factor the recording part out into some common place and reuse it in different perfetto scripts like the heap_profile one? (Not sure how similar it is to what\u0027s done elsewhere currently?)",
+      "range": {
+        "startLine": 211,
+        "startChar": 4,
+        "endLine": 211,
+        "endChar": 16
+      },
+      "revId": "295855c9f34230c5d5fac1bc2f4bb468a4b3bc79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
