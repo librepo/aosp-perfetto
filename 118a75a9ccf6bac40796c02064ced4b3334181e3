@@ -45,6 +45,54 @@
       },
       "revId": "118a75a9ccf6bac40796c02064ced4b3334181e3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1ff5d5d_df10c904",
+        "filename": "Android.bp.extras",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1935010
+      },
+      "writtenOn": "2022-03-18T18:19:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6de59445_df7f217b",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 58
+      },
+      "revId": "118a75a9ccf6bac40796c02064ced4b3334181e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a09d0e25_cbb3ffa5",
+        "filename": "Android.bp.extras",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1935010
+      },
+      "writtenOn": "2022-03-18T18:19:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6753c06d_d1bdb447",
+      "range": {
+        "startLine": 23,
+        "startChar": 57,
+        "endLine": 23,
+        "endChar": 58
+      },
+      "revId": "118a75a9ccf6bac40796c02064ced4b3334181e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
