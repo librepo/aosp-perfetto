@@ -450,10 +450,11 @@ void ProtoTraceParser::ParseTraceConfig(ConstBytes blob) {
   pool.AddFromFileDescriptorSet(kConfigDescriptor.data(),
                                 kConfigDescriptor.size());
 
-  std::string text = protozero_to_text::ProtozeroToText(
-      pool, ".perfetto.protos.TraceConfig", blob,
+  std::stringstream ss;
+  protozero_to_text::ProtozeroToText(
+      pool, ".perfetto.protos.TraceConfig", blob, &ss,
       protozero_to_text::kIncludeNewLines);
-  StringId id = context_->storage->InternString(base::StringView(text));
+  StringId id = context_->storage->InternString(base::StringView(ss.str()));
   context_->metadata_tracker->SetMetadata(metadata::trace_config_pbtxt,
                                           Variadic::String(id));
 }

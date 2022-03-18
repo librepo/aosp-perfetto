@@ -17,6 +17,7 @@
 #ifndef SRC_TRACE_PROCESSOR_UTIL_PROTOZERO_TO_TEXT_H_
 #define SRC_TRACE_PROCESSOR_UTIL_PROTOZERO_TO_TEXT_H_
 
+#include <ostream>
 #include <string>
 
 #include "perfetto/protozero/field.h"
@@ -50,17 +51,19 @@ std::string ShortDebugTrackEventProtozeroToText(
 // Given a protozero message |protobytes| which is of fully qualified name
 // |type|, convert this into a text proto format string. All types used in
 // message definition of |type| must be available in |pool|.
-std::string ProtozeroToText(
+void ProtozeroToText(
     const DescriptorPool& pool,
     const std::string& type,
     protozero::ConstBytes protobytes,
+    std::ostream* ostream,
     NewLinesMode new_lines_mode = NewLinesMode::kIncludeNewLines,
     uint32_t initial_indent_depth = 0);
 
-std::string ProtozeroToText(const DescriptorPool& pool,
-                            const std::string& type,
-                            const std::vector<uint8_t>& protobytes,
-                            NewLinesMode new_lines_mode);
+void ProtozeroToText(const DescriptorPool& pool,
+                     const std::string& type,
+                     const std::vector<uint8_t>& protobytes,
+                     std::ostream* ostream,
+                     NewLinesMode new_lines_mode);
 
 // Allow the conversion from a protozero enum to a string. The template is just
 // to allow easy enum passing since we will do the explicit cast to a int32_t
