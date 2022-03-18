@@ -141,6 +141,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bfc112b_4b5302bd",
+        "filename": "tools/cpu_profile",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2022-03-18T16:58:00Z",
+      "side": 1,
+      "message": "Done. I implemented (b), since that felt a bit easier for users to understand.",
+      "parentUuid": "a3bcb8e7_a5a261fd",
+      "range": {
+        "startLine": 107,
+        "startChar": 4,
+        "endLine": 107,
+        "endChar": 23
+      },
+      "revId": "295855c9f34230c5d5fac1bc2f4bb468a4b3bc79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf8c145f_a496a83f",
@@ -273,6 +297,30 @@
       "side": 1,
       "message": "Re refactor: let\u0027s talk about that in a separate thread.\n\nRight now there is one must-have requirements that I want to preserve in these scripts: they have to be self-contained. That is: (1) not depend on non-standard python librarires; (2) not depend on other python script in the repo.\n\nThere is a HUGE value in telling people \"you can just curl github.com/....\" and run the script (As opposed to get a full git checkout and run pip install or pyenv)\n\nI agree this causes duplication (it\u0027s already the case in the existing ones).\n\nThe proper way to fix this is:\n- Have a properly clean decomposition of our python script and have some \"python-lib/\" folder (or the common code.\n- Have a python vulcanizer. So imagine that the code we (developers) edit is NEVER tools/{cpu,heap}_profile but we touch only code in lib/ and then run the vulcanizer as part of tools/gen_all and that generates the tools/ (e.g. in the same way we do for protos)\n\nUnfortunately I never got to the part of looking at python vulcanizer and paid that with code duplication.\n\n\nIf you have thoughts on how to achieve that, the contributions are more than welcome. Happy to talk more offline to explain my thoughts.\n\n\u003e I think this is why there\u0027s a general assumption in the scripts to not depend on external libraries (e.g. running adb using subprocess rather than using a Python adb client, not importing any utility functions from a shared perfetto library, and using text replacement (tools/roll-prebuilts) instead, etc.).\n\nYou are absolutely correct. Well spotted. I like when people are able to infer unwritten rules ;)",
       "parentUuid": "efa4b031_4b71f74a",
+      "range": {
+        "startLine": 211,
+        "startChar": 4,
+        "endLine": 211,
+        "endChar": 16
+      },
+      "revId": "295855c9f34230c5d5fac1bc2f4bb468a4b3bc79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b121932_dfc6dc2c",
+        "filename": "tools/cpu_profile",
+        "patchSetId": 4
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2022-03-18T16:58:00Z",
+      "side": 1,
+      "message": "Resolving since it appears there is no action item for this specific change.",
+      "parentUuid": "58880c12_1ba5cdfe",
       "range": {
         "startLine": 211,
         "startChar": 4,
