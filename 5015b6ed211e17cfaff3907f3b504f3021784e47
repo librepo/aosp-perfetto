@@ -88,6 +88,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e6529e9_8b40ef6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-18T10:30:46Z",
+      "side": 1,
+      "message": "The other option is to have something very scoped for process id that doesn\u0027t require having the whole platform available. Something like (static) Platform::SetCurrentProcessId(int)  (and internally push the override all the way down into base).\n\nBut I like Sami\u0027s approach more.\n\n\u003e We\u0027d remove the default platform implementation with build_with_chromium similar to what we do for the fake platform currently? \n\nYeah without knowing too much about chromium, this is what I\u0027d do.\n\n\u003e  Or can we come up with something more sustainable / generally applicable outside chromium too?\n\nThe problem is that this seems to be a very chrome specific issue: you want to use trace events before thecall to Tracing::initialize (which, in my mind, should be already a big no-no), you can\u0027t call Tracing::initialize too early, but you want to have the right process id early enough.\n\nIMHO if we wanted to make something more scalable, the way I\u0027d approach this is: \"Let\u0027s change things so that chrome can call SetPlatform very early, and figure out a way to deal with the fact that the thread pool is available only later\". Maybe this require introducing some notion of \"threading available\" or \"this is now the right time to initialize everything\" in the Platform API?",
+      "parentUuid": "9e73f60e_5f79387b",
+      "revId": "5015b6ed211e17cfaff3907f3b504f3021784e47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a2004c1_650e0f9b",
