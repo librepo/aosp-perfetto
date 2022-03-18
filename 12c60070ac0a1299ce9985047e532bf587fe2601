@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "679d0e52_50a66f5b",
+        "filename": "src/trace_processor/util/protozero_to_text.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-18T18:29:51Z",
+      "side": 1,
+      "message": "nit: shouldn\u0027t put this inside the switch instead? The pattern for switches in Perfetto is generally to do that + put a PERFETTO_FATAL(\"For GCC\") at the end.",
+      "range": {
+        "startLine": 181,
+        "startChar": 3,
+        "endLine": 183,
+        "endChar": 47
+      },
+      "revId": "12c60070ac0a1299ce9985047e532bf587fe2601",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38497b8d_b78989fc",
+        "filename": "src/trace_processor/util/protozero_to_text.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-18T18:29:51Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 203,
+        "startChar": 3,
+        "endLine": 205,
+        "endChar": 71
+      },
+      "revId": "12c60070ac0a1299ce9985047e532bf587fe2601",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0107b929_9fc1c318",
+        "filename": "src/trace_processor/util/protozero_to_text.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-18T18:29:51Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 225,
+        "startChar": 3,
+        "endLine": 227,
+        "endChar": 71
+      },
+      "revId": "12c60070ac0a1299ce9985047e532bf587fe2601",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb861c0b_dab32177",
+        "filename": "src/trace_processor/util/protozero_to_text.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-18T18:29:51Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 269,
+        "startChar": 3,
+        "endLine": 271,
+        "endChar": 58
+      },
+      "revId": "12c60070ac0a1299ce9985047e532bf587fe2601",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8871f94_d3e89fed",
+        "filename": "src/trace_processor/util/protozero_to_text.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-18T18:29:51Z",
+      "side": 1,
+      "message": "Should we have a default here as well?",
+      "range": {
+        "startLine": 312,
+        "startChar": 14,
+        "endLine": 315,
+        "endChar": 14
+      },
+      "revId": "12c60070ac0a1299ce9985047e532bf587fe2601",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
