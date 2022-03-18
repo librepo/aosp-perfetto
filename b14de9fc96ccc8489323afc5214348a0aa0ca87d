@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2825c2c_0dfad5bb",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 897,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-18T17:48:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c50be24b_509ea193",
+      "range": {
+        "startLine": 897,
+        "startChar": 10,
+        "endLine": 897,
+        "endChar": 27
+      },
+      "revId": "b14de9fc96ccc8489323afc5214348a0aa0ca87d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4daabd60_807cabee",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-03-17T17:23:26Z",
       "side": 1,
       "message": "i appreciate the test but I fear this is going to be a guaranteed flake.\nWhat happens if the SleepMicroseconds gets delayed arbitrarily? Because it will on the various CTS and GCE-based emulators.",
+      "range": {
+        "startLine": 762,
+        "startChar": 28,
+        "endLine": 762,
+        "endChar": 33
+      },
+      "revId": "b14de9fc96ccc8489323afc5214348a0aa0ca87d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6968cf77_519f49c0",
+        "filename": "test/cmdline_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-18T17:48:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4daabd60_807cabee",
       "range": {
         "startLine": 762,
         "startChar": 28,

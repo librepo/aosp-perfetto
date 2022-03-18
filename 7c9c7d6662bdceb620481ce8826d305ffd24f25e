@@ -22,6 +22,30 @@
       },
       "revId": "7c9c7d6662bdceb620481ce8826d305ffd24f25e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54f9f8ff_befb74d2",
+        "filename": "test/cmdline_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-18T17:48:06Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "d2a1cf03_eb63d1ce",
+      "range": {
+        "startLine": 740,
+        "startChar": 2,
+        "endLine": 740,
+        "endChar": 24
+      },
+      "revId": "7c9c7d6662bdceb620481ce8826d305ffd24f25e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
