@@ -119,73 +119,57 @@ might terminate the original event unexpectedly; for events that cross
 function boundaries it's usually best to emit them on a [separate
 track](#tracks).
 
-You can also supply (up to two) debug annotations together with the event.
+## Arguments
+
+You can also supply an arbitrary number of arguments as key-value pairs.
+Each argument can either be:
+- untyped (also known as "debug annotation"), with a key being an arbitrary
+  C-style constant string and with the value being serialised in a json-like
+  data format. The value represented on the proto level by 
+  `perfetto.protos.DebugAnnotation` proto and filled through the 
+  `perfetto::TracedValue` API.
+- typed, with a key being a field of perfetto::protos::pbzero::TrackEvent 
+  (or one of its extensions) and the value corresponding to type of this field
+  (i.e. specific proto message). The value can be filled through
+  `perfetto::TracedProto<perfetto::protos::pbzero::MyMessageType>` API.
+
+Untyped arguments are easier to add, but typed arguments provide better
+long-term stability guarantees and protection against accidental changes.
+Untyped arguments are recommended for debugging workflows, while typed arguments
+are recommended for automated processing (for use with scripts and pipelines
+and/or privacy filtering). 
 
 ```C++
+// A single untyped argument.
 int player_number = 1;
 TRACE_EVENT("rendering", "DrawPlayer", "player_number", player_number);
+
+
+// A single typed argument.
+LogMessage log_message;
+
+using perfetto::protos::pbzero::TrackEvent;
+TRACE_EVENT("log", "OnError", TrackEvent::kLogMessage, log_message);
 ```
 
-See [below](#track-event-arguments) for the other types of supported track
-event arguments. For more complex arguments, you can define [your own
-protobuf messages](/protos/perfetto/trace/track_event/track_event.proto) and
-emit them as a parameter for the event.
+Any class can be passed as a value provided that it defines an appropriate
+serialisation method: `WriteIntoTrace(perfetto::TracedValue)` for enabling
+the class to be written as an untyped argument and
+`WriteIntoTrace(perfetto::TracedProto<perfetto::protos::pbzero::MyMessageType>)`
+for both typed and untyped support. 
 
-NOTE: Currently custom protobuf messages need to be added directly to the
-      Perfetto repository under `protos/perfetto/trace`, and Perfetto itself
-      must also be rebuilt. We are working
-      [to lift this limitation](https://github.com/google/perfetto/issues/11).
-
-As an example of a custom track event argument type, save the following as
-`protos/perfetto/trace/track_event/player_info.proto`:
-
-```protobuf
-message PlayerInfo {
-  optional string name = 1;
-  optional uint64 score = 2;
-}
-```
-
-This new file should also be added to
-`protos/perfetto/trace/track_event/BUILD.gn`:
-
-```json
-sources = [
-  ...
-  "player_info.proto"
-]
-```
-
-Also, a matching argument should be added to the track event message
-definition in
-`protos/perfetto/trace/track_event/track_event.proto`:
-
-```protobuf
-import "protos/perfetto/trace/track_event/player_info.proto";
-
-...
-
-message TrackEvent {
-  ...
-  // New argument types go here.
-  optional PlayerInfo player_info = 1000;
-}
-```
-
-The corresponding trace point could look like this:
+For more complex needs (e.g. if you want to write some arguments conditionally),
+EventContext lambda can be used:
 
 ```C++
-Player my_player;
-TRACE_EVENT("category", "MyEvent", [&](perfetto::EventContext ctx) {
-  auto player = ctx.event()->set_player_info();
-  player->set_name(my_player.name());
-  player->set_player_score(my_player.score());
+TRACE_EVENT("category", "MyEvent", [&](perfetto::EventContext& ctx) {
+  ctx.AddDebugAnnotation("key", "value");
+  
+  ctx.event()->set_foo()->set_bar()->set_value(24);
 });
 ```
 
-The lambda function passed to the macro is only called if tracing is enabled for
-the given category. It is always called synchronously and possibly multiple
-times if multiple concurrent tracing sessions are active.
+See [below](#track-event-arguments) for more details and examples.
 
 Now that you have instrumented your app with track events, you are ready to
 start [recording traces](tracing-sdk.md#recording).
@@ -328,114 +312,334 @@ information to events:
 
 ```C++
 TRACE_EVENT("cat", "name"[, track][, timestamp]
-    (, "debug_name", debug_value |, TrackEvent::kFieldName, value)*
-    [, lambda]);
+    (, "debug_name", debug_value |, TrackEvent::kFieldName, value |, lambda)*
 ```
 
-Some examples of valid combinations:
+#### Track
 
-1. A lambda for writing custom TrackEvent fields:
+By default, each track event is associated with the current thread's track.
+Sometimes isn't appropriate (e.g. when the event is associated with the entire
+process rather than a given thread or a lifetime of a particular object), so
+an explicit `perfetto::Track` object can be passed to customise the track
+association.
 
-   ```C++
-     TRACE_EVENT("category", "Name", [&](perfetto::EventContext ctx) {
-       ctx.event()->set_custom_value(...);
-     });
-   ```
+#### Timestamp
 
-2. A timestamp and a lambda:
+Each `TRACE_EVENT` macro automatically records and uses the current timestamp.
+Sometimes isn't appropriate (e.g. when emitting trace event retroactively).
 
-   ```C++
-     TRACE_EVENT("category", "Name", time_in_nanoseconds,
-         [&](perfetto::EventContext ctx) {
-       ctx.event()->set_custom_value(...);
-     });
-   ```
+By default, timestamp can be customised by passing an `uint64_t`. To support
+custom timestamp types,
+|perfetto::TraceTimestampTraits<MyTimestamp>::ConvertTimestampToTraceTimeNs|
+should be defined. See |ConvertTimestampToTraceTimeNs| for more details.
 
-   |time_in_nanoseconds| should be an uint64_t by default. To support custom
-   timestamp types,
-   |perfetto::TraceTimestampTraits<MyTimestamp>::ConvertTimestampToTraceTimeNs|
-   should be defined. See |ConvertTimestampToTraceTimeNs| for more details.
+Note: Trace processor relies on the track events within a given track being
+sorted, so in most cases custom timestamps should be used only in conjunction
+with using a dedicated track, where the client can guarantee that the events
+are emitted in the right order.
 
-3. Arbitrary number of debug annotations:
+#### Untyped arguments
 
-   ```C++
-     TRACE_EVENT("category", "Name", "arg", value);
-     TRACE_EVENT("category", "Name", "arg", value, "arg2", value2);
-     TRACE_EVENT("category", "Name", "arg", value, "arg2", value2,
-                 "arg3", value3);
-   ```
+Often it's useful to capture some additional information in addition to the
+trace event name.  For example, `TRACE_EVENT` macros often cover a particular
+function -- in that case, it's usually useful to capture some information about
+the arguments of this function or the object (if it's a method).
 
-   See |TracedValue| for recording custom types as debug annotations.
+As described [above](#arguments), to achieve this goal `TRACE_EVENT` macro
+accepts untyped and typed key-value argument pairs.
 
-4. Arbitrary number of TrackEvent fields (including extensions):
+Untyped arguments are a more flexible debugging-workflow-friendly option, where
+a key can be an arbirary string. 
 
-  ```C++
-    TRACE_EVENT("category", "Name",
-                perfetto::protos::pbzero::TrackEvent::kFieldName, value);
-  ```
+```C++
+  TRACE_EVENT("category", "Event", "days_since_last_incident", 0);
+```
 
-5. Arbitrary combination of debug annotations and TrackEvent fields:
+Untyped argument's values are serialised `perfetto::TracedValue` API: each class
+can define `WriteIntoTrace(perfetto::TracedValue) const` method, which will
+describe how a given object should be serialised into a trace:
 
-  ```C++
-    TRACE_EVENT("category", "Name",
-                perfetto::protos::pbzero::TrackEvent::kFieldName, value1,
-                "arg", value2);
-  ```
+```C++
+class custom_nullptr_t {
+  public:
+    void WriteIntoTrace(perfetto::TracedValue ctx) {
+      std::move(ctx).WritePointer(nullptr);
+    }
+};
+```
 
-6. Arbitrary combination of debug annotations / TrackEvent fields and a lambda:
+`TracedValue` object's method can be called to write a value, with the type of
+the value corresponding to method. There are two types of `TracedValue`'s
+methods: ones writing a given primitive value (`WriteInt64`, `WriteUInt64`,
+`WriteDouble`, `WriteBoolean`, `WriteString`, `WritePointer`) and ones creating
+an object corresponding to a complex value (`WriteDictionary`, `WriteArray`,
+`WriteProto<pbzero::MessageType`. `WriteDictionary` and `WriteArray` return
+`TracedDictionary` and `TracedArray` objects correspondigly, which can be
+populated using `TracedDictionary::Add(key, value)` and
+`TracedArray::Append(value)` methods:
 
-   ```C++
-     TRACE_EVENT("category", "Name", "arg", value1,
-                 pbzero::TrackEvent::kFieldName, value2,
-                 [&](perfetto::EventContext ctx) {
-                     ctx.event()->set_custom_value(...);
-                 });
-   ```
+```C++
+class City {
+ public:
+   void WriteIntoTrace(perfetto::TracedValue ctx) const {
+     perfetto::TracedDictionary dict = std::move(ctx).WriteDictionary();
+     dict.Add("population", population_);
+   }
 
-7. An overridden track:
+ private:
+   uint64_t population_;
+};
 
-   ```C++
-     TRACE_EVENT("category", "Name", perfetto::Track(1234));
-   ```
+City city;
+TRACE_EVENT("category", "Event", "city", city);
+```
 
-   See |Track| for other types of tracks which may be used.
+`TracedDictionary::Add` and `TracedArray::Append` also use `WriteIntoTrace`
+mechanism, which allows serialisation of objects of arbitrary complex structure:
 
-8. A track and a lambda:
+```C++
+class Country {
+ public:
+   void WriteIntoTrace(perfetto::TracedValue ctx) const {
+     perfetto::TracedDictionary dict = std::move(ctx).WriteDictionary();
+     dict.Add("capital", capital);
+     dict.Add("cities", cities);
+   }
 
-   ```C++
-     TRACE_EVENT("category", "Name", perfetto::Track(1234),
-                 [&](perfetto::EventContext ctx) {
-                     ctx.event()->set_custom_value(...);
-                 });
-   ```
+ private:
+   City capital_;
+   std::vector<City> cities_;
+};
+```
 
-9. A track and a timestamp:
+Note that in this example, Perfetto will automatically detect that |cities_| are
+iterable (and that there is no explicitly defined `WriteIntoTrace` serialisation
+method) and will create a new TracedArray and serialise objects in |cities_| as
+items of this array.
 
-   ```C++
-     TRACE_EVENT("category", "Name", perfetto::Track(1234),
-                 time_in_nanoseconds);
-   ```
+In some cases, creating a dedicated class with `WriteIntoTrace` method in
+impractical. In that case, a lambda taking `TracedValue` (or
+`TracedDictionary`/`TracedArray`, as they are implicitly constructible from
+`TracedValue`):
 
-10. A track, a timestamp and a lambda:
+```C++
+TRACE_EVENT("category", "Event", "array", [&](perfetto::TracedValue ctx) {
+  perfetto::TracedArray array = std::move(ctx).WriteArray();
+  array.Append(1);
+  array.Append(2);
+});
+```
 
-   ```C++
-     TRACE_EVENT("category", "Name", perfetto::Track(1234),
-                 time_in_nanoseconds, [&](perfetto::EventContext ctx) {
-                     ctx.event()->set_custom_value(...);
-                 });
-   ```
+Perfetto provides TracedValue support for a few well-known classes out of the
+box (in particular, C-style pointers and `std::unique_ptr`) and projects like
+Chromium implement support for key primitives as well, which can ensure that an
+arbitrary object with a high degree of probability can be passed as a value to
+`TRACE_EVENT` macro / `TracedDictionary::Add` / `TracedArray::Append`.
 
-11. A track and any combination of debug annotions and TrackEvent fields:
 
-   ```C++
-     TRACE_EVENT("category", "Name", perfetto::Track(1234),
-                 "arg", value);
-     TRACE_EVENT("category", "Name", perfetto::Track(1234),
-                 "arg", value, "arg2", value2);
-     TRACE_EVENT("category", "Name", perfetto::Track(1234),
-                 "arg", value, "arg2", value2,
-                 pbzero::TrackEvent::kFieldName, value3);
-   ```
+#### Typed arguments
+
+Typed arguments provide a way to capture information with fixed schema, which is
+useful for privacy filtering or other automated data processing. The schema is
+defined by a proto message (which can either be defined in
+`protos/perfetto/trace` or in [a separate
+repo](/docs/design-docs/extensions.md), which should be added to `TrackEvent`
+proto as a field (either directly in Perfetto repo or as an extension).
+
+Key for a typed argument is the field of the message you want to populate
+(`TrackEvent` or its extension for `TRACE_EVENT`, `MessageType` when writing
+nested via `TracedProto<MessageType>`): each protozero class a static
+`kFieldName` member for each field, which can be used as a key. 
+
+```C++
+// proto:
+// message TrackEvent {
+//   ...
+//   optional int32 counter = 101;
+// }
+
+using perfetto::protos::pbzero::TrackEvent;
+TRACE_EVENT("category", "Event", TrackEvent::kCounter, 42);
+```
+
+Value is serialised using
+`perfetto::TracedProto<perfetto::protos::pbzero::MessageType>` API: as with
+untyped arguments, if a class defines a
+`WriteIntoTrace(perfetto::TracedProto<MessageType>) const`, it can be passed as
+a value. The MessageType of the TracedProto, however, should match the type of
+the field you are trying to write a message to.
+
+`TracedProto` provides two ways to fill it:
+- `Set` (for non-repeated fields), `AppendValue` / `AppendFrom` (for repeated
+  fields) provide a way to fill a field by passing already-familiar key-value
+  pairs.
+- or by directly accessing underlying proto via `operator ->`. 
+
+```proto
+
+message Source {
+  optional int32 id = 1;
+}
+
+message LogMessage {
+  optional string message = 1;
+
+  optional Source source = 2;
+}
+
+message TrackEvent {
+  ...;
+
+  optional LogMessage log_message = 101;
+}
+```
+
+```C++
+
+class Source {
+ public:
+  using TraceProto = perfetto::protos::pbzero::Source;
+  void WriteIntoTrace(perfetto::TracedProto<TraceProto> proto) const {
+    proto->set_id(id_);
+  }
+}
+
+class LogMessage {
+ public:
+  using TraceProto = perfetto::protos::pbzero::LogMessage;
+  void WriteIntoTrace(perfetto::TracedProto<TraceProto> ctx) const {
+    ctx->set_message(message_);
+    ctx.Set(TraceProto::kSource, source_);
+  }
+
+ private:
+  std::string message_;
+  Source* source_;
+};
+
+using perfetto::protos::pbzero::TrackEvent;
+TRACE_EVENT("category", "Event", TrackEvent::kLogMessage, LogMessage(...));
+```
+
+#### Typed / untyped argument integration
+
+Both typed and untyped arguments heavily rely on classes defining
+`WriteIntoTrace` methods. To ensure that a given class doesn't have to define
+both `WriteIntoTrace(perfetto::TracedValue)` and
+`WriteIntoTrace(perfetto::TracedProto<...>)` methods, both typed values can be
+written into untyped contexts and vice versa.
+
+`TracedValue::WriteProto<MessageType>` provides an explicit way to write a typed
+value into untyped context. However, `TracedProto<MessageType>` can also be
+implicitly constructed from `TracedValue`, which means that in vast majority of
+the cases all classes which can be serialised into a typed context, can also
+automatically be serialised into an untyped one (including `TRACE_EVENT`'s
+untyped arguments, `TracedDictionary::Add` and `TracedArray::Append`).
+
+Using the classes from the example above, the following is supported:
+```C++
+
+class LogMessageStorage {
+  void WriteIntoTrace(perfetto::TracedValue ctx) const {
+    perfetto::TracedDictionary dict = std::move(ctx);
+    // OK: std::vector can be serialised as an TracedArray and LogMessages can
+    // be serialises as its items due to implicit TracedValue -> TracedProto
+    // conversion.
+    dict.Add("messages", messages_);
+  }
+
+ private:
+  std::vector<LogMessage> messages_;
+};
+
+// OK: LogMessage() has WriteIntoTrace(TracedProto<...>) support, which means
+// that it also can be written into a typed value.
+TRACE_EVENT("category", "Event", "custom_log_message", LogMessage(...));
+```
+
+#### TraceFormatTraits
+
+In some cases, it's not possible to define a `WriteIntoTrace` method: for
+example, for enum classes or classes defined outside of code you control (e.g.
+`std::bitset`).
+
+In that case, `WriteIntoTrace` method can be defined as a static method inside
+`perfetto::TraceFormatTraits<>` specialisation (note that this specialisation
+has to be in the global `perfetto` namespace):
+
+NOTE: the type in template specialisation should not contain `const` or
+reference qualifiers as serialisation overload resolution always checks the
+basic type.
+
+```C++
+
+namespace my_app {
+enum class Boolean {
+  kFalse,
+  kTrue
+};
+}
+
+namespace perfetto {
+template <>
+struct TraceFormatTraits<my_app::Boolean> {
+  static void WriteIntoTrace(TracedValue context, my_app::Boolean value) {
+    std::move(context).WriteBoolean(value == my_app::Boolean::kTrue);
+  }
+};
+}
+
+```
+
+#### Common pitfalls
+
+The features above are powered by C++ templates, which give us the necessary
+flexibility to make all of this possible and give us really hard-to-parse error
+messages when somethign goes wrong. There are a few `static_assert`s within the
+Perfetto which should provide some context around the likely failure and here is
+a list of things of common bugs to watch out for:
+
+- Lack of WriteIntoTrace support.  The most common failure reason is trying to
+  serialise a class which doesn't have WriteIntoTrace support.  The fix here is
+  often straightforward -- an appropriate method needs to be defined. A
+  potential complication can occur when tracing a complex object (e.g. a smart
+  pointer or a container) - in that case both the smart pointer and inner object
+  should have serialisation support.
+- Const-correctness.  It's strongly recommended to make all WriteIntoTrace
+  methods const as otherwise you won't be able to serialise const references
+  (and places where you pass const ref instead of a reference can be quite hard
+  to spot, especially with functions returning temporary objects).
+- Wrong value type or missing `static` TraceFormatTraits.  TraceFormatTraits
+  requires a type to be specified twice -- first time as template
+  specialisation, second time as the value type -- it's not uncommon to provide
+  different values by mistake. Also for the former, the type should not contain
+  `const` or reference qualifiers, while for the latter `const ref` is strongly
+  encouraged due to reasons outlined in the const-correctness section above.
+
+#### EventContext lambda
+
+For additional flexibility instead of providing key-value pairs you can also
+pass a lambda taking `perfetto::EventContext&` and populate the underlying
+TrackEvent proto directly. Most often this is useful when writing some data into
+the proto conditionally or implementing some helpers:
+
+```C++
+
+TRACE_EVENT("category", "Event", [&](perfetto::EventContext& ctx) {
+  auto log_message = ctx.event()->set_log_message();
+  log_message->set_severity(severity);
+  if (severity == ERROR)
+    log_message->set_error(error);
+});
+
+
+auto Flow(uint64_t flow_id) -> auto {
+  return [flow_id](perfetto::EventContext& ctx) {
+    ctx.event()->add_flow_ids(flow_id);
+  }
+}
+
+```
 
 ### Tracks
 
