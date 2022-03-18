@@ -16,6 +16,1362 @@
       "message": "Hey, I\u0027ve expanded the track event docs a bit – could you take a look?",
       "revId": "8a834d867df58d3d04dd01b80ba894413ad1fab0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0de6451d_2faedf07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T18:29:11Z",
+      "side": 1,
+      "message": "Cool thanks! Various nits here and there 😊",
+      "revId": "8a834d867df58d3d04dd01b80ba894413ad1fab0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "637b5d51_8c51f294",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T18:29:11Z",
+      "side": 1,
+      "message": "JSON",
+      "range": {
+        "startLine": 127,
+        "startChar": 67,
+        "endLine": 127,
+        "endChar": 71
+      },
+      "revId": "8a834d867df58d3d04dd01b80ba894413ad1fab0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5aea1a5c_72190e14",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T18:29:11Z",
+      "side": 1,
+      "message": "is",
+      "range": {
+        "startLine": 128,
+        "startChar": 24,
+        "endLine": 128,
+        "endChar": 25
+      },
+      "revId": "8a834d867df58d3d04dd01b80ba894413ad1fab0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27e1ccaa_5c08fb82",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T18:29:11Z",
+      "side": 1,
+      "message": "the 😊",
+      "range": {
+        "startLine": 134,
+        "startChar": 1,
+        "endLine": 134,
+        "endChar": 2
+      },
+      "revId": "8a834d867df58d3d04dd01b80ba894413ad1fab0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d13a460_4d4dfa0f",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T18:29:11Z",
+      "side": 1,
+      "message": "an",
+      "range": {
+        "startLine": 161,
+        "startChar": 79,
+        "endLine": 161,
+        "endChar": 80
+      },
+      "revId": "8a834d867df58d3d04dd01b80ba894413ad1fab0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30a5f572_6197dcc7",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T18:29:11Z",
+      "side": 1,
+      "message": "this",
+      "range": {
+        "startLine": 321,
+        "startChar": 9,
+        "endLine": 321,
+        "endChar": 10
+      },
+      "revId": "8a834d867df58d3d04dd01b80ba894413ad1fab0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2aedb8e_3522aa09",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T18:29:11Z",
+      "side": 1,
+      "message": "instead: when the event is associated with the entire process, a different thread, or the lifetime of a particular object",
+      "range": {
+        "startLine": 321,
+        "startChar": 34,
+        "endLine": 322,
+        "endChar": 71
+      },
+      "revId": "8a834d867df58d3d04dd01b80ba894413ad1fab0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4875a7d4_1cf824b8",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T18:29:11Z",
+      "side": 1,
+      "message": "Maybe link to the track section below from here for details/examples. (... or remove this section entirely and rely on the later one below only?)",
+      "revId": "8a834d867df58d3d04dd01b80ba894413ad1fab0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02d6702e_fdaf9418",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T18:29:11Z",
+      "side": 1,
+      "message": "a",
+      "range": {
+        "startLine": 329,
+        "startChar": 47,
+        "endLine": 329,
+        "endChar": 48
+      },
+      "revId": "8a834d867df58d3d04dd01b80ba894413ad1fab0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b54ee4a6_72208e73",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T18:29:11Z",
+      "side": 1,
+      "message": "this",
+      "range": {
+        "startLine": 329,
+        "startChar": 9,
+        "endLine": 329,
+        "endChar": 10
+      },
+      "revId": "8a834d867df58d3d04dd01b80ba894413ad1fab0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa69aebc_a10900a1",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T18:29:11Z",
+      "side": 1,
+      "message": "a (the u in uint is \"yuuh\")",
+      "range": {
+        "startLine": 331,
+        "startChar": 51,
+        "endLine": 331,
+        "endChar": 53
+      },
+      "revId": "8a834d867df58d3d04dd01b80ba894413ad1fab0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f743456d_3824e188",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T18:29:11Z",
+      "side": 1,
+      "message": "the",
+      "range": {
+        "startLine": 331,
+        "startChar": 11,
+        "endLine": 331,
+        "endChar": 12
+      },
+      "revId": "8a834d867df58d3d04dd01b80ba894413ad1fab0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f0cb72c_d365bca1",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T18:29:11Z",
+      "side": 1,
+      "message": "This isn\u0027t quite accurate, because TP sorts by timestamp. It\u0027s more like:\n\nThe TrackEvent format requires that slices (formed by BEGIN/END events) on a single track are correctly nested after sorting the events by timestamp. Thus, in most cases, custom timestamps should be used in conjunction with a dedicated track, where the client can guarantee that the events are emitted in the right order.",
+      "range": {
+        "startLine": 336,
+        "startChar": 6,
+        "endLine": 339,
+        "endChar": 31
+      },
+      "revId": "8a834d867df58d3d04dd01b80ba894413ad1fab0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e776ec0e_7e9159fe",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T18:29:11Z",
+      "side": 1,
+      "message": "add a comma and \"the\"",
+      "range": {
+        "startLine": 348,
+        "startChar": 54,
+        "endLine": 348,
+        "endChar": 55
+      },
+      "revId": "8a834d867df58d3d04dd01b80ba894413ad1fab0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "052869a6_84a20f13",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T18:29:11Z",
+      "side": 1,
+      "message": "arbitrary",
+      "range": {
+        "startLine": 352,
+        "startChar": 16,
+        "endLine": 352,
+        "endChar": 24
+      },
+      "revId": "8a834d867df58d3d04dd01b80ba894413ad1fab0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d1ea100_0f75ce35",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T18:29:11Z",
+      "side": 1,
+      "message": "via the / by the",
+      "range": {
+        "startLine": 358,
+        "startChar": 40,
+        "endLine": 358,
+        "endChar": 41
+      },
+      "revId": "8a834d867df58d3d04dd01b80ba894413ad1fab0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46a72c09_b2b69c8d",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T18:29:11Z",
+      "side": 1,
+      "message": "a",
+      "range": {
+        "startLine": 359,
+        "startChar": 10,
+        "endLine": 359,
+        "endChar": 11
+      },
+      "revId": "8a834d867df58d3d04dd01b80ba894413ad1fab0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff2b1e1a_667da27f",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T18:29:11Z",
+      "side": 1,
+      "message": "methods",
+      "range": {
+        "startLine": 371,
+        "startChar": 23,
+        "endLine": 371,
+        "endChar": 29
+      },
+      "revId": "8a834d867df58d3d04dd01b80ba894413ad1fab0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fab18365_30fd1574",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T18:29:11Z",
+      "side": 1,
+      "message": "The",
+      "range": {
+        "startLine": 371,
+        "startChar": 0,
+        "endLine": 371,
+        "endChar": 1
+      },
+      "revId": "8a834d867df58d3d04dd01b80ba894413ad1fab0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb1e905e_058d690d",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T18:29:11Z",
+      "side": 1,
+      "message": "the",
+      "range": {
+        "startLine": 372,
+        "startChar": 26,
+        "endLine": 372,
+        "endChar": 27
+      },
+      "revId": "8a834d867df58d3d04dd01b80ba894413ad1fab0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4747060e_6682c018",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T18:29:11Z",
+      "side": 1,
+      "message": "no \u0027s here",
+      "range": {
+        "startLine": 372,
+        "startChar": 71,
+        "endLine": 372,
+        "endChar": 73
+      },
+      "revId": "8a834d867df58d3d04dd01b80ba894413ad1fab0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79faf117_51301d7c",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T18:29:11Z",
+      "side": 1,
+      "message": "missing )",
+      "range": {
+        "startLine": 376,
+        "startChar": 32,
+        "endLine": 376,
+        "endChar": 33
+      },
+      "revId": "8a834d867df58d3d04dd01b80ba894413ad1fab0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0752585_b21e5e98",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T18:29:11Z",
+      "side": 1,
+      "message": "correspondingly",
+      "range": {
+        "startLine": 377,
+        "startChar": 45,
+        "endLine": 377,
+        "endChar": 59
+      },
+      "revId": "8a834d867df58d3d04dd01b80ba894413ad1fab0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28881279_08bb454b",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T18:29:11Z",
+      "side": 1,
+      "message": "the",
+      "range": {
+        "startLine": 378,
+        "startChar": 15,
+        "endLine": 378,
+        "endChar": 16
+      },
+      "revId": "8a834d867df58d3d04dd01b80ba894413ad1fab0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23d42a79_aa014240",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T18:29:11Z",
+      "side": 1,
+      "message": "the",
+      "range": {
+        "startLine": 397,
+        "startChar": 58,
+        "endLine": 397,
+        "endChar": 59
+      },
+      "revId": "8a834d867df58d3d04dd01b80ba894413ad1fab0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "175758dd_ec75ed39",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T18:29:11Z",
+      "side": 1,
+      "message": "an arbitrarily",
+      "range": {
+        "startLine": 398,
+        "startChar": 52,
+        "endLine": 398,
+        "endChar": 61
+      },
+      "revId": "8a834d867df58d3d04dd01b80ba894413ad1fab0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16204a91_f276ca98",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T18:29:11Z",
+      "side": 1,
+      "message": "a",
+      "range": {
+        "startLine": 420,
+        "startChar": 46,
+        "endLine": 420,
+        "endChar": 47
+      },
+      "revId": "8a834d867df58d3d04dd01b80ba894413ad1fab0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63a198b2_31324e74",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T18:29:11Z",
+      "side": 1,
+      "message": "is",
+      "range": {
+        "startLine": 420,
+        "startChar": 71,
+        "endLine": 420,
+        "endChar": 73
+      },
+      "revId": "8a834d867df58d3d04dd01b80ba894413ad1fab0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d00616ff_f7e6cf66",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T18:29:11Z",
+      "side": 1,
+      "message": "can be used instead:",
+      "range": {
+        "startLine": 423,
+        "startChar": 14,
+        "endLine": 423,
+        "endChar": 15
+      },
+      "revId": "8a834d867df58d3d04dd01b80ba894413ad1fab0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4c6cbee_eff32aae",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T18:29:11Z",
+      "side": 1,
+      "message": "move to the end of the sentence (or after \"that\" with commas before+after)",
+      "range": {
+        "startLine": 436,
+        "startChar": 17,
+        "endLine": 436,
+        "endChar": 50
+      },
+      "revId": "8a834d867df58d3d04dd01b80ba894413ad1fab0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5281d3c1_ae9b2ae0",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T18:29:11Z",
+      "side": 1,
+      "message": "the",
+      "range": {
+        "startLine": 446,
+        "startChar": 64,
+        "endLine": 446,
+        "endChar": 65
+      },
+      "revId": "8a834d867df58d3d04dd01b80ba894413ad1fab0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76752b8e_dcdccda0",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T18:29:11Z",
+      "side": 1,
+      "message": "missing )",
+      "range": {
+        "startLine": 446,
+        "startChar": 38,
+        "endLine": 446,
+        "endChar": 39
+      },
+      "revId": "8a834d867df58d3d04dd01b80ba894413ad1fab0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "430455b8_e3263abe",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T18:29:11Z",
+      "side": 1,
+      "message": "message",
+      "range": {
+        "startLine": 447,
+        "startChar": 0,
+        "endLine": 447,
+        "endChar": 5
+      },
+      "revId": "8a834d867df58d3d04dd01b80ba894413ad1fab0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13e7c976_539b3125",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T18:29:11Z",
+      "side": 1,
+      "message": "The key",
+      "range": {
+        "startLine": 449,
+        "startChar": 0,
+        "endLine": 449,
+        "endChar": 3
+      },
+      "revId": "8a834d867df58d3d04dd01b80ba894413ad1fab0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27a1918d_d0ab8251",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T18:29:11Z",
+      "side": 1,
+      "message": "arguments",
+      "range": {
+        "startLine": 451,
+        "startChar": 6,
+        "endLine": 451,
+        "endChar": 7
+      },
+      "revId": "8a834d867df58d3d04dd01b80ba894413ad1fab0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43083eda_9e35a3e1",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T18:29:11Z",
+      "side": 1,
+      "message": "defines",
+      "range": {
+        "startLine": 451,
+        "startChar": 60,
+        "endLine": 451,
+        "endChar": 61
+      },
+      "revId": "8a834d867df58d3d04dd01b80ba894413ad1fab0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e6bfadb_1a88c9e9",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T18:29:11Z",
+      "side": 1,
+      "message": "The value",
+      "range": {
+        "startLine": 465,
+        "startChar": 0,
+        "endLine": 465,
+        "endChar": 5
+      },
+      "revId": "8a834d867df58d3d04dd01b80ba894413ad1fab0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "273053e6_45b4a588",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T18:29:11Z",
+      "side": 1,
+      "message": "the",
+      "range": {
+        "startLine": 465,
+        "startChar": 24,
+        "endLine": 465,
+        "endChar": 25
+      },
+      "revId": "8a834d867df58d3d04dd01b80ba894413ad1fab0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27e2f0d9_16cd56b3",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T18:29:11Z",
+      "side": 1,
+      "message": "remove or add \"method\" before the comma below",
+      "range": {
+        "startLine": 467,
+        "startChar": 38,
+        "endLine": 467,
+        "endChar": 39
+      },
+      "revId": "8a834d867df58d3d04dd01b80ba894413ad1fab0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c71de50a_5f1c0ed8",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T18:29:11Z",
+      "side": 1,
+      "message": "and (instead of comma)",
+      "range": {
+        "startLine": 473,
+        "startChar": 33,
+        "endLine": 473,
+        "endChar": 34
+      },
+      "revId": "8a834d867df58d3d04dd01b80ba894413ad1fab0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7133ff2a_2399d78b",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T18:29:11Z",
+      "side": 1,
+      "message": "the",
+      "range": {
+        "startLine": 476,
+        "startChar": 26,
+        "endLine": 476,
+        "endChar": 27
+      },
+      "revId": "8a834d867df58d3d04dd01b80ba894413ad1fab0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c1ffcc8_b5b97b61",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T18:29:11Z",
+      "side": 1,
+      "message": "a",
+      "range": {
+        "startLine": 533,
+        "startChar": 36,
+        "endLine": 533,
+        "endChar": 37
+      },
+      "revId": "8a834d867df58d3d04dd01b80ba894413ad1fab0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3cbede7_b800cdfb",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T18:29:11Z",
+      "side": 1,
+      "message": "an",
+      "range": {
+        "startLine": 533,
+        "startChar": 10,
+        "endLine": 533,
+        "endChar": 11
+      },
+      "revId": "8a834d867df58d3d04dd01b80ba894413ad1fab0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "686e008f_0dec9431",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T18:29:11Z",
+      "side": 1,
+      "message": "the",
+      "range": {
+        "startLine": 534,
+        "startChar": 62,
+        "endLine": 534,
+        "endChar": 63
+      },
+      "revId": "8a834d867df58d3d04dd01b80ba894413ad1fab0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0612f5f5_2784e006",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T18:29:11Z",
+      "side": 1,
+      "message": "a",
+      "range": {
+        "startLine": 534,
+        "startChar": 27,
+        "endLine": 534,
+        "endChar": 28
+      },
+      "revId": "8a834d867df58d3d04dd01b80ba894413ad1fab0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de89e8ef_d8b4f57e",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T18:29:11Z",
+      "side": 1,
+      "message": "strike this one",
+      "range": {
+        "startLine": 535,
+        "startChar": 0,
+        "endLine": 535,
+        "endChar": 3
+      },
+      "revId": "8a834d867df58d3d04dd01b80ba894413ad1fab0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc753cd7_b6050e62",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T18:29:11Z",
+      "side": 1,
+      "message": "a",
+      "range": {
+        "startLine": 545,
+        "startChar": 44,
+        "endLine": 545,
+        "endChar": 46
+      },
+      "revId": "8a834d867df58d3d04dd01b80ba894413ad1fab0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4af6f730_608bd905",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T18:29:11Z",
+      "side": 1,
+      "message": "the",
+      "range": {
+        "startLine": 546,
+        "startChar": 40,
+        "endLine": 546,
+        "endChar": 41
+      },
+      "revId": "8a834d867df58d3d04dd01b80ba894413ad1fab0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bc2d682_0f08e784",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T18:29:11Z",
+      "side": 1,
+      "message": "serialised (side note, I don\u0027t recall if we follow US or UK spelling on perfetto.dev, probably US .. though it\u0027s not worth changing to serialized everywhere probably :P)",
+      "range": {
+        "startLine": 546,
+        "startChar": 10,
+        "endLine": 546,
+        "endChar": 20
+      },
+      "revId": "8a834d867df58d3d04dd01b80ba894413ad1fab0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2829a4bf_8a5a88bd",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T18:29:11Z",
+      "side": 1,
+      "message": "Did you also want to provide an example for the vice-versa way (untyped args inside typed message)?",
+      "revId": "8a834d867df58d3d04dd01b80ba894413ad1fab0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "697ff4bf_2f66fab6",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T18:29:11Z",
+      "side": 1,
+      "message": "the",
+      "range": {
+        "startLine": 566,
+        "startChar": 13,
+        "endLine": 566,
+        "endChar": 14
+      },
+      "revId": "8a834d867df58d3d04dd01b80ba894413ad1fab0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08b07076_78a7baee",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T18:29:11Z",
+      "side": 1,
+      "message": "a",
+      "range": {
+        "startLine": 566,
+        "startChar": 77,
+        "endLine": 566,
+        "endChar": 78
+      },
+      "revId": "8a834d867df58d3d04dd01b80ba894413ad1fab0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44b47ac4_4bf49140",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T18:29:11Z",
+      "side": 1,
+      "message": "the",
+      "range": {
+        "startLine": 570,
+        "startChar": 17,
+        "endLine": 570,
+        "endChar": 18
+      },
+      "revId": "8a834d867df58d3d04dd01b80ba894413ad1fab0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f003a190_2a8d7f5c",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T18:29:11Z",
+      "side": 1,
+      "message": "strike \"the\"",
+      "range": {
+        "startLine": 598,
+        "startChar": 76,
+        "endLine": 598,
+        "endChar": 79
+      },
+      "revId": "8a834d867df58d3d04dd01b80ba894413ad1fab0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "827e2a09_006aedb4",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T18:29:11Z",
+      "side": 1,
+      "message": "something",
+      "range": {
+        "startLine": 598,
+        "startChar": 14,
+        "endLine": 598,
+        "endChar": 23
+      },
+      "revId": "8a834d867df58d3d04dd01b80ba894413ad1fab0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a07b221b_9f83af23",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T18:29:11Z",
+      "side": 1,
+      "message": "End sentence and start a new one here (without \"and\") 😊",
+      "range": {
+        "startLine": 599,
+        "startChar": 68,
+        "endLine": 599,
+        "endChar": 72
+      },
+      "revId": "8a834d867df58d3d04dd01b80ba894413ad1fab0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a26bd922_0ee85e07",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T18:29:11Z",
+      "side": 1,
+      "message": "nit: remove extra whitespace",
+      "range": {
+        "startLine": 603,
+        "startChar": 63,
+        "endLine": 603,
+        "endChar": 64
+      },
+      "revId": "8a834d867df58d3d04dd01b80ba894413ad1fab0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8623800_6a4afc36",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T18:29:11Z",
+      "side": 1,
+      "message": "once",
+      "range": {
+        "startLine": 613,
+        "startChar": 43,
+        "endLine": 613,
+        "endChar": 53
+      },
+      "revId": "8a834d867df58d3d04dd01b80ba894413ad1fab0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a0a1673_d652f33b",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T18:29:11Z",
+      "side": 1,
+      "message": "and once\n\n(or add \"the\" in front of \"first\"/\"second\")",
+      "range": {
+        "startLine": 614,
+        "startChar": 18,
+        "endLine": 614,
+        "endChar": 29
+      },
+      "revId": "8a834d867df58d3d04dd01b80ba894413ad1fab0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa646f4f_c08aca46",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T18:29:11Z",
+      "side": 1,
+      "message": "Should we use this somewhere in a macro in this example?",
+      "revId": "8a834d867df58d3d04dd01b80ba894413ad1fab0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
