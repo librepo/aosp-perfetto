@@ -70,6 +70,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e73f60e_5f79387b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T08:08:18Z",
+      "side": 1,
+      "message": "I like the linking idea -- How would this work in practice? We\u0027d remove the default platform implementation with build_with_chromium similar to what we do for the fake platform currently? Or can we come up with something more sustainable / generally applicable outside chromium too?",
+      "parentUuid": "a724fe7a_642b622a",
+      "revId": "5015b6ed211e17cfaff3907f3b504f3021784e47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a2004c1_650e0f9b",
