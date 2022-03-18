@@ -37,6 +37,30 @@ create view idle_view
     on counter.track_id = cpu_counter_track.id
   where name = 'cpuidle';
 
+create view max_freq_view as
+  select
+    ts,
+    lead(ts) OVER (PARTITION BY track_id ORDER BY ts) - ts as dur,
+    cpu,
+    name as freq_name,
+    value as freq_value
+  from counter
+  inner join cpu_counter_track
+    on counter.track_id = cpu_counter_track.id
+  where name = 'cpumaxfreq';
+
+create view min_freq_view as
+  select
+    ts,
+    lead(ts) OVER (PARTITION BY track_id ORDER BY ts) - ts as dur,
+    cpu,
+    name as freq_name,
+    value as freq_value
+  from counter
+  inner join cpu_counter_track
+    on counter.track_id = cpu_counter_track.id
+  where name = 'cpuminfreq';
+
 create virtual table freq_idle
   using span_join(freq_view PARTITIONED cpu, idle_view PARTITIONED cpu);
 

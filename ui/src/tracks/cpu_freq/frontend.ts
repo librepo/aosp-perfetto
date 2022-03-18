@@ -55,15 +55,15 @@ class CpuFreqTrack extends Track<Config, Data> {
     const {timeScale, visibleWindowTime} = globals.frontendLocalState;
     const data = this.data();
 
-    if (data === undefined || data.timestamps.length === 0) {
+    if (data === undefined || data.freqIdleTimestamps.length === 0) {
       // Can't possibly draw anything.
       return;
     }
 
-    assertTrue(data.timestamps.length === data.lastFreqKHz.length);
-    assertTrue(data.timestamps.length === data.minFreqKHz.length);
-    assertTrue(data.timestamps.length === data.maxFreqKHz.length);
-    assertTrue(data.timestamps.length === data.lastIdleValues.length);
+    assertTrue(data.freqIdleTimestamps.length === data.lastFreqKHz.length);
+    assertTrue(data.freqIdleTimestamps.length === data.minFreqKHz.length);
+    assertTrue(data.freqIdleTimestamps.length === data.maxFreqKHz.length);
+    assertTrue(data.freqIdleTimestamps.length === data.lastIdleValues.length);
 
     const endPx = timeScale.timeToPx(visibleWindowTime.end);
     const zeroY = MARGIN_TOP + RECT_HEIGHT;
@@ -96,18 +96,21 @@ class CpuFreqTrack extends Track<Config, Data> {
     };
 
     const [rawStartIdx,] =
-      searchSegment(data.timestamps, visibleWindowTime.start);
+      searchSegment(data.freqIdleTimestamps, visibleWindowTime.start);
     const startIdx = rawStartIdx === -1 ? 0 : rawStartIdx;
 
-    const [, rawEndIdx] = searchSegment(data.timestamps, visibleWindowTime.end);
-    const endIdx = rawEndIdx === -1 ? data.timestamps.length : rawEndIdx;
+    const [, rawEndIdx] =
+        searchSegment(data.freqIdleTimestamps, visibleWindowTime.end);
+    const endIdx =
+        rawEndIdx === -1 ? data.freqIdleTimestamps.length : rawEndIdx;
 
     ctx.beginPath();
-    ctx.moveTo(Math.max(calculateX(data.timestamps[startIdx]), 0), zeroY);
+    ctx.moveTo(
+        Math.max(calculateX(data.freqIdleTimestamps[startIdx]), 0), zeroY);
 
     let lastDrawnY = zeroY;
     for (let i = startIdx; i < endIdx; i++) {
-      const x = calculateX(data.timestamps[i]);
+      const x = calculateX(data.freqIdleTimestamps[i]);
 
       const minY = calculateY(data.minFreqKHz[i]);
       const maxY = calculateY(data.maxFreqKHz[i]);
@@ -146,10 +149,10 @@ class CpuFreqTrack extends Track<Config, Data> {
       // coordinates. Instead we use floating point which prevents flickering as
       // we pan and zoom; this relies on the browser anti-aliasing pixels
       // correctly.
-      const x = timeScale.timeToPx(data.timestamps[i]);
+      const x = timeScale.timeToPx(data.freqIdleTimestamps[i]);
       const xEnd = i === data.lastIdleValues.length - 1 ?
           finalX :
-          timeScale.timeToPx(data.timestamps[i + 1]);
+          timeScale.timeToPx(data.freqIdleTimestamps[i + 1]);
 
       const width = xEnd - x;
       const height = calculateY(data.lastFreqKHz[i]) - zeroY;
@@ -221,9 +224,10 @@ class CpuFreqTrack extends Track<Config, Data> {
     const {timeScale} = globals.frontendLocalState;
     const time = timeScale.pxToTime(pos.x);
 
-    const [left, right] = searchSegment(data.timestamps, time);
-    this.hoveredTs = left === -1 ? undefined : data.timestamps[left];
-    this.hoveredTsEnd = right === -1 ? undefined : data.timestamps[right];
+    const [left, right] = searchSegment(data.freqIdleTimestamps, time);
+    this.hoveredTs = left === -1 ? undefined : data.freqIdleTimestamps[left];
+    this.hoveredTsEnd =
+        right === -1 ? undefined : data.freqIdleTimestamps[right];
     this.hoveredValue = left === -1 ? undefined : data.lastFreqKHz[left];
     this.hoveredIdle = left === -1 ? undefined : data.lastIdleValues[left];
   }
