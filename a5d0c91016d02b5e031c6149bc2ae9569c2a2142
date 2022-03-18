@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a04e221b_7117e6b8",
+        "filename": "buildtools/.gitignore",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-18T09:42:18Z",
+      "side": 1,
+      "message": "Okay fair point. Ack.",
+      "parentUuid": "aa93e965_1cd1d418",
+      "range": {
+        "startLine": 30,
+        "startChar": 5,
+        "endLine": 30,
+        "endChar": 12
+      },
+      "revId": "a5d0c91016d02b5e031c6149bc2ae9569c2a2142",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8015f9c9_0b658e88",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "NDEBUG -\u003e I\u0027m more afraid of linking together code with different NDEBUG values, than linking code built with different standard switches. In particular, I\u0027d be afraid of std::string changing layout based on DEBUG (it is used both within the header and implementation of Demangle). I hear that might be a thing on MSVC in particular.\n\nc++17 -\u003e I\u0027d argue that 14 and 11 are much more closely related, so it\u0027s less of a stretch to link their artefacts together. Also, as far as I can tell llvm is still written in c++14, so it makes more sense to match its standard rather than bump all the way to 17.",
       "parentUuid": "8015f9c9_0b658e88",
+      "range": {
+        "startLine": 1171,
+        "startChar": 35,
+        "endLine": 1171,
+        "endChar": 37
+      },
+      "revId": "a5d0c91016d02b5e031c6149bc2ae9569c2a2142",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38c24b22_e0416235",
+        "filename": "buildtools/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 1171,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-18T09:42:18Z",
+      "side": 1,
+      "message": "\u003e NDEBUG -\u003e I\u0027m more afraid of linking together code with different NDEBUG values, than linking code built with different standard switches. In particular, I\u0027d be afraid of std::string changing layout based on DEBUG (it is used both within the header and implementation of Demangle). I hear that might be a thing on MSVC in particular.\n\n\nHmm I didn\u0027t think to this, you make a very good point. Can be a mess for STL classes that are defined inline if we end up mixing debug and ndebug.\nThinking twice I prefer your way.\n\n\n\u003e c++17 -\u003e I\u0027d argue that 14 and 11 are much more closely related, so it\u0027s less of a stretch to link their artefacts together. Also, as far as I can tell llvm is still written in c++14, so it makes more sense to match its standard rather than bump all the way to 17.\n\nOh I see where you are coming from. \nIn my mind C++ standards are incremental and most code I see is about #if __cplusplus \u003e X. But I like the conservative approach. ack.",
+      "parentUuid": "dd761497_f31ac816",
       "range": {
         "startLine": 1171,
         "startChar": 35,
