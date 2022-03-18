@@ -85,6 +85,24 @@
       "parentUuid": "c7ca01a5_dc5dcf57",
       "revId": "268158c854bdf2595ad51b3dc9f004b1ee49111a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d509774e_c4f631c6",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-03-18T01:58:17Z",
+      "side": 1,
+      "message": "OK, PushCounter() looks good. I just want to make sure the counter values are asserted in the unit test.",
+      "parentUuid": "0902d4bf_2f5e9b4c",
+      "revId": "268158c854bdf2595ad51b3dc9f004b1ee49111a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
