@@ -53,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9b2a36c_036430b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T10:38:45Z",
+      "side": 1,
+      "message": "Related to that, I wonder if (as a lower priority follow-up) we should make it possible to wrap this script with some helpers on the Chromium side to make profiling local builds and official Clank releases easier. Maybe we could integrate it with and call it from the existing tracing scripts from ssid@ which already support downloading the right symbol files for official releases etc.?",
+      "parentUuid": "f5373fae_ce23437e",
+      "revId": "295855c9f34230c5d5fac1bc2f4bb468a4b3bc79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5fda0e77_114c98d4",
@@ -207,6 +225,30 @@
       "side": 1,
       "message": "Indeed, in addition to recording, there are 2-3 other parts where we could refactor out shared code into shared functions between these two scripts. There are small differences, but recording, especially, by and large, is essentially the same as in `heap_profile`.\n\nHowever, currently, these scripts are supported in a \"standalone\" way; i.e. one can simply download a single file and run it, without a full checkout: https://perfetto.dev/docs/quickstart/heap-profiling#capture-a-heap-profile.\n\nI think this is why there\u0027s a general assumption in the scripts to not depend on external libraries (e.g. running adb using subprocess rather than using a Python adb client, not importing any utility functions from a shared perfetto library, and using text replacement (tools/roll-prebuilts) instead, etc.).\n\nFor `cpu_profile`, I\u0027ve mostly continued with this assumption.\n\nWdyt?",
       "parentUuid": "8700294a_cfd27f73",
+      "range": {
+        "startLine": 211,
+        "startChar": 4,
+        "endLine": 211,
+        "endChar": 16
+      },
+      "revId": "295855c9f34230c5d5fac1bc2f4bb468a4b3bc79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efa4b031_4b71f74a",
+        "filename": "tools/cpu_profile",
+        "patchSetId": 4
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T10:38:45Z",
+      "side": 1,
+      "message": "I see, yeah if that\u0027s the expectation then I guess duplication is needed. Not sure if it\u0027s sustainable long-term though :P",
+      "parentUuid": "ceca46a9_0a0b6422",
       "range": {
         "startLine": 211,
         "startChar": 4,
