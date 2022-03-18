@@ -20,11 +20,21 @@ export interface Data extends TrackData {
   maximumValue: number;
   maxTsEnd: number;
 
-  timestamps: Float64Array;
+  freqIdleTimestamps: Float64Array;
   minFreqKHz: Uint32Array;
   maxFreqKHz: Uint32Array;
   lastFreqKHz: Uint32Array;
   lastIdleValues: Int8Array;
+
+  minLimitsLength: number;
+  minLimitsTimestamps: Float64Array;
+  minLimitsDur: Float64Array;
+  minLimitsValues: Uint32Array;
+
+  maxLimitsLength: number;
+  maxLimitsTimestamps: Float64Array;
+  maxLimitsDur: Float64Array;
+  maxLimitsValues: Uint32Array;
 }
 
 export interface Config {
