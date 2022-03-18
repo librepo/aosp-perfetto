@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83081be7_dfca5b58",
+        "filename": "docs/quickstart/cpu-profiling.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2022-03-18T19:15:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2c2ffec_633a232a",
+      "revId": "a7b73485e004a344b78bdda182b147682155dad8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36fe89d9_2ccbd347",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-03-18T18:52:31Z",
       "side": 1,
       "message": "I\u0027d swap the order. Like this it seems that you need profileable or debuggable even on userdebug, which is not true.\n\nThe way I\u0027d write this is:\n\n- Either a rooted (userdebug/eng) Android image OR the app needs to be marked as Profileable or debuggable in its manifest (link to https://developer.android.com/guide/topics/manifest/profileable-element)",
+      "range": {
+        "startLine": 7,
+        "startChar": 4,
+        "endLine": 7,
+        "endChar": 41
+      },
+      "revId": "a7b73485e004a344b78bdda182b147682155dad8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3185df0_df404cdc",
+        "filename": "docs/quickstart/cpu-profiling.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2022-03-18T19:15:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "36fe89d9_2ccbd347",
       "range": {
         "startLine": 7,
         "startChar": 4,
@@ -83,6 +125,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "912dbc1d_a7b8a54f",
+        "filename": "docs/quickstart/cpu-profiling.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2022-03-18T19:15:17Z",
+      "side": 1,
+      "message": "Yes, this is correct -- the config does require the full process names, but I added a helper to ./cpu-profile so that it is able to find out the full names and match the partial names to them.\n\nThis could be useful for, for example, concisely profiling Chrome with just \"chrome\", rather than manually finding the specific sandboxed and privileged processes, whose names can vary, and passing them in.\n\nWdyt?",
+      "parentUuid": "fc082be9_b8c470db",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 49
+      },
+      "revId": "a7b73485e004a344b78bdda182b147682155dad8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3d5c2441_64076f53",
         "filename": "docs/quickstart/cpu-profiling.md",
         "patchSetId": 2
@@ -94,6 +160,30 @@
       "writtenOn": "2022-03-18T18:52:31Z",
       "side": 1,
       "message": "python3",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 6
+      },
+      "revId": "a7b73485e004a344b78bdda182b147682155dad8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6aecc47a_c394cfd1",
+        "filename": "docs/quickstart/cpu-profiling.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2022-03-18T19:15:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d5c2441_64076f53",
       "range": {
         "startLine": 85,
         "startChar": 0,
