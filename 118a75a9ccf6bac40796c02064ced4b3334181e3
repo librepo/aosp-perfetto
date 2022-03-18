@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6de59445_df7f217b",
+        "filename": "Android.bp.extras",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-18T17:22:34Z",
+      "side": 1,
+      "message": "Can you actually file bug (assigned to me) and put the bug number here instead of my username?",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 58
+      },
+      "revId": "118a75a9ccf6bac40796c02064ced4b3334181e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
