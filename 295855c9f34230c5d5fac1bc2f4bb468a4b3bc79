@@ -71,6 +71,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f78aeacb_ab24c86d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2022-03-18T18:30:26Z",
+      "side": 1,
+      "message": "Makes sense! I\u0027ve made a note of this in the internal bug tracker.",
+      "parentUuid": "e9b2a36c_036430b2",
+      "revId": "295855c9f34230c5d5fac1bc2f4bb468a4b3bc79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5fda0e77_114c98d4",
