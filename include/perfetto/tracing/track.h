@@ -114,6 +114,11 @@ struct PERFETTO_EXPORT Track {
                  parent);
   }
 
+  static Track ThreadScoped(const void* ptr) {
+    return Track(static_cast<uint64_t>(reinterpret_cast<uintptr_t>(ptr)),
+                 MakeThreadTrack(base::GetThreadId()));
+  }
+
  protected:
   constexpr Track(uint64_t uuid_, uint64_t parent_uuid_)
       : uuid(uuid_), parent_uuid(parent_uuid_) {}
