@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64f49190_26afaef8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-18T18:52:31Z",
+      "side": 1,
+      "message": "A bunch of comments but thanks a lot for the doc!",
+      "revId": "a7b73485e004a344b78bdda182b147682155dad8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2c2ffec_633a232a",
+        "filename": "docs/quickstart/cpu-profiling.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-18T18:52:31Z",
+      "side": 1,
+      "message": "can we call the doc \"callstack-sampling.md\" and title this \"Callstack Sampling Android apps\"\n\nIn reality you can do more than cpu profiling with the same thing (by passing some other options)",
+      "revId": "a7b73485e004a344b78bdda182b147682155dad8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36fe89d9_2ccbd347",
+        "filename": "docs/quickstart/cpu-profiling.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-18T18:52:31Z",
+      "side": 1,
+      "message": "I\u0027d swap the order. Like this it seems that you need profileable or debuggable even on userdebug, which is not true.\n\nThe way I\u0027d write this is:\n\n- Either a rooted (userdebug/eng) Android image OR the app needs to be marked as Profileable or debuggable in its manifest (link to https://developer.android.com/guide/topics/manifest/profileable-element)",
+      "range": {
+        "startLine": 7,
+        "startChar": 4,
+        "endLine": 7,
+        "endChar": 41
+      },
+      "revId": "a7b73485e004a344b78bdda182b147682155dad8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc082be9_b8c470db",
+        "filename": "docs/quickstart/cpu-profiling.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-18T18:52:31Z",
+      "side": 1,
+      "message": "uh are you really sure? this sounds like a bug?\nI thought we only take the full cmdline. \nLet\u0027s ask rsavitski but I think in the instrucitons we should just tell people to use the full process name.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 49
+      },
+      "revId": "a7b73485e004a344b78bdda182b147682155dad8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d5c2441_64076f53",
+        "filename": "docs/quickstart/cpu-profiling.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-18T18:52:31Z",
+      "side": 1,
+      "message": "python3",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 6
+      },
+      "revId": "a7b73485e004a344b78bdda182b147682155dad8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
