@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af64e191_4edbeb20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T17:46:26Z",
+      "side": 1,
+      "message": "Thanks! Are there any tests for this? (May be worth adding one if not)",
+      "revId": "adfd22420060fae874f218139b826dd27857d5b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "689cc4a3_5d9ddeac",
+        "filename": "include/perfetto/ext/base/hash.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-03-18T17:46:26Z",
+      "side": 1,
+      "message": "How about adding an `UpdateWithString(const char* str)` to Hash instead?\n\n  Hash hasher;\n  hasher.UpdateWithString(scope_);\n  hasher.Update(id);\n  id \u003d hash.digest();\n\nNo need for the extra HashInts(), only constructs one Hash, and flexibly adapts to other combinations of strings/arrays/ints etc.",
+      "revId": "adfd22420060fae874f218139b826dd27857d5b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
