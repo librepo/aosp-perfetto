@@ -52,6 +52,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a724fe7a_642b622a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-03-18T04:38:50Z",
+      "side": 1,
+      "message": "Yeah, could we instead provide the \"right\" platform in Chrome by linking it in rather than overriding it at runtime?",
+      "parentUuid": "99cd5689_1a01fe41",
+      "revId": "5015b6ed211e17cfaff3907f3b504f3021784e47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a2004c1_650e0f9b",
@@ -117,6 +135,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6e23c048_cb093ac6",
+        "filename": "include/perfetto/tracing/platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-03-18T04:38:50Z",
+      "side": 1,
+      "message": "It might be better to keep the default behavior here forever, since otherwise this will cause a build break to anyone else overriding the platform too.",
+      "range": {
+        "startLine": 112,
+        "startChar": 8,
+        "endLine": 112,
+        "endChar": 16
+      },
+      "revId": "5015b6ed211e17cfaff3907f3b504f3021784e47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a3c1b0f4_4fde9f7d",
         "filename": "include/perfetto/tracing/tracing.h",
         "patchSetId": 2
@@ -128,6 +169,24 @@
       "writtenOn": "2022-03-17T17:24:20Z",
       "side": 1,
       "message": "FYI, apparently chromecast uses this too: https://source.chromium.org/chromium/chromium/src/+/main:chromecast/external_mojo/external_service_support/perfetto_tracing_client.cc",
+      "revId": "5015b6ed211e17cfaff3907f3b504f3021784e47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6633d2e_8d10bf3c",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-03-18T04:38:50Z",
+      "side": 1,
+      "message": "Right, I think we should keep this working too for backwards compatibility.",
+      "parentUuid": "a3c1b0f4_4fde9f7d",
       "revId": "5015b6ed211e17cfaff3907f3b504f3021784e47",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
