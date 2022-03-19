@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7890dfdb_ca0bef0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-03-19T18:56:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af64e191_4edbeb20",
+      "revId": "adfd22420060fae874f218139b826dd27857d5b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "689cc4a3_5d9ddeac",
@@ -35,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4316d14d_e7dfc4e7",
+        "filename": "include/perfetto/ext/base/hash.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-03-19T18:56:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "689cc4a3_5d9ddeac",
+      "revId": "adfd22420060fae874f218139b826dd27857d5b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "606cd046_efd16255",
@@ -48,6 +84,30 @@
       "writtenOn": "2022-03-18T19:02:19Z",
       "side": 1,
       "message": "Nit: I guess this is using the loop instead of \"Update(str, strlen(str))\" to avoid looping twice. That could use a comment since it took me a while to realize.",
+      "range": {
+        "startLine": 77,
+        "startChar": 11,
+        "endLine": 77,
+        "endChar": 17
+      },
+      "revId": "adfd22420060fae874f218139b826dd27857d5b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f9b0e0d_ff3664b5",
+        "filename": "include/perfetto/ext/base/hash.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-03-19T18:56:05Z",
+      "side": 1,
+      "message": "Yah... Added comment for this.",
+      "parentUuid": "606cd046_efd16255",
       "range": {
         "startLine": 77,
         "startChar": 11,
