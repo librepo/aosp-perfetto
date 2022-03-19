@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b407bddd_26729a11",
+        "filename": "src/trace_processor/util/protozero_to_text_unittests.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-03-19T13:53:02Z",
+      "side": 1,
+      "message": "nit: should this say \"non-packed\"?",
+      "range": {
+        "startLine": 315,
+        "startChar": 69,
+        "endLine": 315,
+        "endChar": 75
+      },
+      "revId": "f20c120dee40a6ce3044d22563c59a43a49e16ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
