@@ -20,6 +20,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <type_traits>
+#include <utility>
 
 namespace perfetto {
 namespace base {
@@ -41,6 +42,12 @@ class Hash {
     Update(reinterpret_cast<const char*>(&data), sizeof(data));
   }
 
+  // Using the loop instead of "Update(str, strlen(str))" to avoid looping twice
+  void Update(const char* str) {
+    for (const auto* p = str; *p; ++p)
+      Update(*p);
+  }
+
   // Hashes a byte array.
   void Update(const char* data, size_t size) {
     for (size_t i = 0; i < size; i++) {
@@ -60,6 +67,36 @@ class Hash {
 
   uint64_t result_ = kFnv1a64OffsetBasis;
 };
+
+template <typename... Ts>
+void HashCombineImpl(Hash* hasher, Ts&&...);
+
+template <typename T, typename... Ts>
+void HashCombineImpl(Hash* hasher, T&& arg, Ts&&... args) {
+  hasher->Update(arg);
+  HashCombineImpl(hasher, std::forward<Ts>(args)...);
+}
+
+template <typename... Ts>
+void HashCombineImpl(Hash* hasher,
+                     std::pair<const char*, size_t> memblock,
+                     Ts&&... args) {
+  hasher->Update(memblock.first, memblock.second);
+  HashCombineImpl(hasher, std::forward<Ts>(args)...);
+}
+
+template <>
+inline void HashCombineImpl(Hash*) {}
+
+// Usage:
+// uint64_t x = HashCombine(33, false, "ABC",
+//                  std::make_pair(memblock.data(), memblock.size()));
+template <typename... Ts>
+inline uint64_t HashCombine(Ts&&... args) {
+  Hash hasher;
+  HashCombineImpl(&hasher, std::forward<Ts>(args)...);
+  return hasher.digest();
+}
 
 // This is for using already-hashed key into std::unordered_map and avoid the
 // cost of re-hashing. Example:
