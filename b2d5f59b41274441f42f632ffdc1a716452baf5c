@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61dd182a_7a9a31ff",
+        "filename": "src/trace_processor/util/protozero_to_text.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-03-19T14:25:20Z",
+      "side": 1,
+      "message": "I\u0027d suggest including a short comment highlighting what this code is doing for unknown enum values, in that it falls back to numerical representation of field_id (forgetting its name) and the value, without trying to do any defaulting to the first in declaration order/0th enum constant known to the decoder.\n\nEnum encoding and decoding is such a mess that I agree with not trying to be clever here, but it\u0027s worth reminding the reader that this might disagree with what proto parsing code might treat the value as (I think?).\n\nhttps://developers.google.com/protocol-buffers/docs/reference/cpp-generated#enum",
+      "range": {
+        "startLine": 173,
+        "startChar": 6,
+        "endLine": 173,
+        "endChar": 27
+      },
+      "revId": "b2d5f59b41274441f42f632ffdc1a716452baf5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "827e0100_38e2fdd0",
+        "filename": "src/trace_processor/util/protozero_to_text.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-03-19T14:25:20Z",
+      "side": 1,
+      "message": "nit: comment a bit stale",
+      "range": {
+        "startLine": 276,
+        "startChar": 35,
+        "endLine": 276,
+        "endChar": 44
+      },
+      "revId": "b2d5f59b41274441f42f632ffdc1a716452baf5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
