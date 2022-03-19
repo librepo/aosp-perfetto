@@ -30,6 +30,7 @@ using testing::_;
 using testing::AnyNumber;
 using testing::Contains;
 using testing::ElementsAreArray;
+using testing::UnorderedElementsAre;
 using testing::Eq;
 using testing::Invoke;
 using testing::IsEmpty;
@@ -60,6 +61,9 @@ class MockFtraceProcfs : public FtraceProcfs {
   MOCK_CONST_METHOD0(NumberOfCpus, size_t());
   MOCK_CONST_METHOD1(GetEventNamesForGroup,
                      const std::set<std::string>(const std::string& path));
+  MOCK_CONST_METHOD2(ReadEventFormat,
+                     std::string(const std::string& group,
+                                 const std::string& name));
 };
 
 struct MockRunAtrace {
@@ -997,6 +1001,54 @@ TEST_F(FtraceConfigMuxerTest, CompactSchedConfigWithInvalidFormat) {
   EXPECT_THAT(ds_config->event_filter.GetEnabledEvents(),
               Contains(FtraceConfigMuxerTest::kFakeSchedSwitchEventId));
   EXPECT_FALSE(ds_config->compact_sched.enabled);
+}
+
+TEST_F(FtraceConfigMuxerTest, SkipGenericEventsOption) {
+  NiceMock<MockFtraceProcfs> ftrace;
+  FtraceConfigMuxer model(&ftrace, table_.get(), {});
+
+  static constexpr int kFtraceGenericEventId = 42;
+  ON_CALL(table_procfs_, ReadEventFormat("sched", "generic"))
+      .WillByDefault(Return(R"(name: generic
+ID: 42
+format:
+	field:int common_pid;	offset:0;	size:4;	signed:1;
+
+	field:u32 field_a;	offset:4;	size:4;	signed:0;
+	field:int field_b;	offset:8;	size:4;	signed:1;
+
+print fmt: "unused")"));
+
+  // Data source asking for one known and one generic event.
+  FtraceConfig config_default =
+      CreateFtraceConfig({"sched/sched_switch", "sched/generic"});
+
+  // As above, but with an option to suppress generic events.
+  FtraceConfig config_with_disable =
+      CreateFtraceConfig({"sched/sched_switch", "sched/generic"});
+  config_with_disable.set_disable_generic_events(true);
+
+  {
+    FtraceConfigId id = model.SetupConfig(config_default);
+    ASSERT_TRUE(id);
+    const FtraceDataSourceConfig* ds_config = model.GetDataSourceConfig(id);
+    ASSERT_TRUE(ds_config);
+    // Both events enabled for the data source by default.
+    EXPECT_THAT(
+        ds_config->event_filter.GetEnabledEvents(),
+        UnorderedElementsAre(FtraceConfigMuxerTest::kFakeSchedSwitchEventId,
+                             kFtraceGenericEventId));
+  }
+  {
+    FtraceConfigId id = model.SetupConfig(config_with_disable);
+    ASSERT_TRUE(id);
+    const FtraceDataSourceConfig* ds_config = model.GetDataSourceConfig(id);
+    ASSERT_TRUE(ds_config);
+    // Only the statically known event is enabled.
+    EXPECT_THAT(
+        ds_config->event_filter.GetEnabledEvents(),
+        UnorderedElementsAre(FtraceConfigMuxerTest::kFakeSchedSwitchEventId));
+  }
 }
 
 }  // namespace
