@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e36f7df_885a6eb3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-03-19T16:17:56Z",
+      "side": 1,
+      "message": "Yeah, it\u0027s safest for a decoder to accept either type of on the wire encoding for repeated scalars. Note that in proto3 language spec, all repeated scalars are packed by default, so they don\u0027t need the [packed\u003dtrue] option.\n\nAs for collating mixed / multiple instances of a single field id with some of them being packed, I don\u0027t know if there\u0027s a standard behaviour but for us not crashing is sufficiently good.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 46
+      },
+      "revId": "1376e4d48eaecb806ad8e08c5f7ec41ee8ca4120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a652a9b2_1d6d10c5",
+        "filename": "src/protozero/test/example_proto/test_messages.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-03-19T16:17:56Z",
+      "side": 1,
+      "message": "For my sake: could you elaborate what\u0027s wrong (encoding, accessors, decoding?), and whether it\u0027s of high importance to fix? This comment feels quite ominous without extra context.",
+      "range": {
+        "startLine": 116,
+        "startChar": 26,
+        "endLine": 116,
+        "endChar": 51
+      },
+      "revId": "1376e4d48eaecb806ad8e08c5f7ec41ee8ca4120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
