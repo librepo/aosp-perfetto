@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25fcd036_c3b0e093",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-03-20T18:21:23Z",
+      "side": 1,
+      "message": "Thanks for putting this together.",
+      "revId": "74551c3e35e35ccb427e115fc2b046382ce1c0d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2d176ae_ae28b90d",
+        "filename": "tools/cpu_profile",
+        "patchSetId": 9
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-03-20T18:21:23Z",
+      "side": 1,
+      "message": "nit: 2022",
+      "range": {
+        "startLine": 3,
+        "startChar": 16,
+        "endLine": 3,
+        "endChar": 20
+      },
+      "revId": "74551c3e35e35ccb427e115fc2b046382ce1c0d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2716f061_0a747727",
+        "filename": "tools/cpu_profile",
+        "patchSetId": 9
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-03-20T18:21:23Z",
+      "side": 1,
+      "message": "Per the docs cl, the path is now different.",
+      "range": {
+        "startLine": 19,
+        "startChar": 37,
+        "endLine": 19,
+        "endChar": 50
+      },
+      "revId": "74551c3e35e35ccb427e115fc2b046382ce1c0d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f92904e9_dcc5404b",
+        "filename": "tools/cpu_profile",
+        "patchSetId": 9
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-03-20T18:21:23Z",
+      "side": 1,
+      "message": "optional: could also say something like:\nIf there are multiple devices, run \"adb devices\" and then invoke the script as \"ANDROID_SERIAL\u003ddevice_id tools/cpu_profile ...\" with the desired device id.\n\nI can see it coming up often, so might as well have the script suggest the resolution.",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 72
+      },
+      "revId": "74551c3e35e35ccb427e115fc2b046382ce1c0d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19cf43d2_355dc4c4",
+        "filename": "tools/cpu_profile",
+        "patchSetId": 9
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-03-20T18:21:23Z",
+      "side": 1,
+      "message": "s/too/to/",
+      "range": {
+        "startLine": 104,
+        "startChar": 49,
+        "endLine": 104,
+        "endChar": 52
+      },
+      "revId": "74551c3e35e35ccb427e115fc2b046382ce1c0d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "812dbb96_c9d95114",
+        "filename": "tools/cpu_profile",
+        "patchSetId": 9
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-03-20T18:21:23Z",
+      "side": 1,
+      "message": "I\u0027d prefer not to introduce new cmdline matching semantics in this script, as that diverges from tools/heap_profile. It\u0027s also slightly misleading since processes starting mid-profile might not match the partial name given here, if there wasn\u0027t a process with that cmdline at startup.\n\nIf the processes of interest don\u0027t have a clean value for the process_cmdline option (read as: chrome), maybe either:\n* add --pid flag as for tools/heap_profile, and ask users to construct the list of targets by grepping through \"adb shell ps\" themselves, or\n* move this to a differently named flag altogether (to keep the convenience for those who need this particular behaviour), but keep the --name flag\u0027s behaviour the same as tools/heap_profile.\n\nPS. For new builds, we\u0027re adding a cmdline globbing option to the config proper: aosp/2028280.",
+      "range": {
+        "startLine": 124,
+        "startChar": 4,
+        "endLine": 124,
+        "endChar": 26
+      },
+      "revId": "74551c3e35e35ccb427e115fc2b046382ce1c0d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dbf48d7_973ecad4",
+        "filename": "tools/cpu_profile",
+        "patchSetId": 9
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-03-20T18:21:23Z",
+      "side": 1,
+      "message": "Let\u0027s instead refuse to run on pre-R devices altogether, since that\u0027s when traced_perf was introduced.",
+      "range": {
+        "startLine": 256,
+        "startChar": 2,
+        "endLine": 256,
+        "endChar": 36
+      },
+      "revId": "74551c3e35e35ccb427e115fc2b046382ce1c0d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a868c3a4_9fb5008a",
+        "filename": "tools/cpu_profile",
+        "patchSetId": 9
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-03-20T18:21:23Z",
+      "side": 1,
+      "message": "this variable is only conditionally initialized (`if len(files_to_concatenate) \u003e 1`), so the script fails here if we\u0027re not attempting symbolization.",
+      "range": {
+        "startLine": 348,
+        "startChar": 52,
+        "endLine": 348,
+        "endChar": 73
+      },
+      "revId": "74551c3e35e35ccb427e115fc2b046382ce1c0d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
