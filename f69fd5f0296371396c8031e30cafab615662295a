@@ -22,6 +22,30 @@
       },
       "revId": "f69fd5f0296371396c8031e30cafab615662295a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a33cbd0b_9f04449a",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-03-20T22:27:43Z",
+      "side": 1,
+      "message": "We already know the size, so malloc feels more natural. And I\u0027d rather check for nullptr so that the reader doesn\u0027t even need to consider whether there\u0027s a missing check or not.",
+      "parentUuid": "9573fd54_96c8e7c9",
+      "range": {
+        "startLine": 444,
+        "startChar": 1,
+        "endLine": 447,
+        "endChar": 68
+      },
+      "revId": "f69fd5f0296371396c8031e30cafab615662295a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
