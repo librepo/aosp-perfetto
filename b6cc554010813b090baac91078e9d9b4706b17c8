@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef94988f_343bb627",
+        "filename": "docs/quickstart/callstack-sampling.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-03-20T18:29:02Z",
+      "side": 1,
+      "message": "\"Callstack sampling on Android\" should be sufficient, since native processes will work on debuggable builds.",
+      "range": {
+        "startLine": 1,
+        "startChar": 14,
+        "endLine": 1,
+        "endChar": 45
+      },
+      "revId": "b6cc554010813b090baac91078e9d9b4706b17c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebcfdfdc_71526460",
+        "filename": "docs/quickstart/callstack-sampling.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-03-20T18:29:02Z",
+      "side": 1,
+      "message": "see the script patch review for my opinions on this flag\u0027s behaviour",
+      "range": {
+        "startLine": 47,
+        "startChar": 14,
+        "endLine": 47,
+        "endChar": 26
+      },
+      "revId": "b6cc554010813b090baac91078e9d9b4706b17c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9e875ff_46f9c800",
+        "filename": "docs/quickstart/callstack-sampling.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-03-20T18:29:02Z",
+      "side": 1,
+      "message": "Should probably clarify that the UI will show the aggregated profile up to that sample, and that region selection is available.",
+      "range": {
+        "startLine": 104,
+        "startChar": 47,
+        "endLine": 106,
+        "endChar": 14
+      },
+      "revId": "b6cc554010813b090baac91078e9d9b4706b17c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "468d5262_6e6907fd",
+        "filename": "docs/toc.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-03-20T18:29:02Z",
+      "side": 1,
+      "message": "\"Callstack sampling on Android\", since the script is specific to it.",
+      "range": {
+        "startLine": 9,
+        "startChar": 5,
+        "endLine": 9,
+        "endChar": 23
+      },
+      "revId": "b6cc554010813b090baac91078e9d9b4706b17c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
