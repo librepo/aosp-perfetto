@@ -64,6 +64,7 @@ export class FlowEventsController extends Controller<'main'> {
         beginSliceStartTs: NUM,
         beginSliceEndTs: NUM,
         beginDepth: NUM,
+        beginThreadName: STR_NULL,
         endSliceId: NUM,
         endTrackId: NUM,
         endSliceName: STR_NULL,
@@ -71,6 +72,7 @@ export class FlowEventsController extends Controller<'main'> {
         endSliceStartTs: NUM,
         endSliceEndTs: NUM,
         endDepth: NUM,
+        endThreadName: STR_NULL,
         name: STR_NULL,
         category: STR_NULL,
         id: NUM,
@@ -85,6 +87,8 @@ export class FlowEventsController extends Controller<'main'> {
         const beginSliceStartTs = fromNs(it.beginSliceStartTs);
         const beginSliceEndTs = fromNs(it.beginSliceEndTs);
         const beginDepth = it.beginDepth;
+        const beginThreadName =
+            it.beginThreadName === null ? 'NULL' : it.beginThreadName;
 
         const endSliceId = it.endSliceId;
         const endTrackId = it.endTrackId;
@@ -95,6 +99,8 @@ export class FlowEventsController extends Controller<'main'> {
         const endSliceStartTs = fromNs(it.endSliceStartTs);
         const endSliceEndTs = fromNs(it.endSliceEndTs);
         const endDepth = it.endDepth;
+        const endThreadName =
+            it.endThreadName === null ? 'NULL' : it.endThreadName;
 
         // Category and name present only in version 1 flow events
         // It is most likelly NULL for all other versions
@@ -111,7 +117,8 @@ export class FlowEventsController extends Controller<'main'> {
             sliceCategory: beginSliceCategory,
             sliceStartTs: beginSliceStartTs,
             sliceEndTs: beginSliceEndTs,
-            depth: beginDepth
+            depth: beginDepth,
+            threadName: beginThreadName
           },
           end: {
             trackId: endTrackId,
@@ -120,7 +127,8 @@ export class FlowEventsController extends Controller<'main'> {
             sliceCategory: endSliceCategory,
             sliceStartTs: endSliceStartTs,
             sliceEndTs: endSliceEndTs,
-            depth: endDepth
+            depth: endDepth,
+            threadName: endThreadName
           },
           dur: endSliceStartTs - beginSliceEndTs,
           category,
@@ -156,6 +164,7 @@ export class FlowEventsController extends Controller<'main'> {
       t1.ts as beginSliceStartTs,
       (t1.ts+t1.dur) as beginSliceEndTs,
       t1.depth as beginDepth,
+      thread_out.name as beginThreadName,
       f.slice_in as endSliceId,
       t2.track_id as endTrackId,
       t2.name as endSliceName,
@@ -163,12 +172,15 @@ export class FlowEventsController extends Controller<'main'> {
       t2.ts as endSliceStartTs,
       (t2.ts+t2.dur) as endSliceEndTs,
       t2.depth as endDepth,
+      thread_in.name as endThreadName,
       extract_arg(f.arg_set_id, 'cat') as category,
       extract_arg(f.arg_set_id, 'name') as name,
       f.id as id
     from ${connectedFlows} f
     join slice t1 on f.slice_out = t1.slice_id
     join slice t2 on f.slice_in = t2.slice_id
+    join thread_track thread_out on thread_out.id = t1.track_id
+    join thread_track thread_in on thread_in.id = t2.track_id
     `;
     this.queryFlowEvents(
         query, (flows: Flow[]) => publishConnectedFlows(flows));

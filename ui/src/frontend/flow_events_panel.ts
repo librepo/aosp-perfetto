@@ -61,7 +61,9 @@ export class FlowEventsPanel extends Panel {
       m('th', 'Direction'),
       m('th', 'Duration'),
       m('th', 'Connected Slice ID'),
-      m('th', 'Connected Slice Name')
+      m('th', 'Connected Slice Name'),
+      m('th', 'Thread Out Name'),
+      m('th', 'Thread In Name')
     ];
 
     if (haveCategories) {
@@ -93,7 +95,9 @@ export class FlowEventsPanel extends Panel {
         m('td.flow-link', args, outgoing ? 'Outgoing' : 'Incoming'),
         m('td.flow-link', args, timeToCode(flow.dur)),
         m('td.flow-link', args, otherEnd.sliceId.toString()),
-        m('td.flow-link', args, otherEnd.sliceName)
+        m('td.flow-link', args, otherEnd.sliceName),
+        m('td.flow-link', args, flow.begin.threadName),
+        m('td.flow-link', args, flow.end.threadName)
       ];
 
       if (haveCategories) {

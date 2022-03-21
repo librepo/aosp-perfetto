@@ -70,6 +70,7 @@ export interface FlowPoint {
   sliceId: number;
   sliceStartTs: number;
   sliceEndTs: number;
+  threadName: string;
 
   depth: number;
 }
