@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "110eb242_d47e1b10",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-03-21T19:51:58Z",
+      "side": 1,
+      "message": "I probably should expand this with the detailed events from r.android.com/2028643, but I wonder what should we do if a given Choreographer task has multiple views?",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 0
+      },
+      "revId": "90062ef073d36daffe0b90ac395fcefb35092904",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
