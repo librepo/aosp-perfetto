@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0edd0721_ac6ab93f",
+        "filename": "src/trace_processor/util/protozero_to_text.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-03-21T10:22:48Z",
+      "side": 1,
+      "message": "Good change, but can we still continue to have a wrapper around this with previous interface, for the ease of usage ?",
+      "range": {
+        "startLine": 65,
+        "startChar": 21,
+        "endLine": 65,
+        "endChar": 34
+      },
+      "revId": "c5cad2582a06fb576a81b7710e585aa07df8d25d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3fa607d_8f23fe8a",
+        "filename": "src/trace_processor/util/protozero_to_text_unittests.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-03-21T10:22:48Z",
+      "side": 1,
+      "message": "Can we move this to `protozero_to_text.h` itself ?",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 0
+      },
+      "revId": "c5cad2582a06fb576a81b7710e585aa07df8d25d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2734d5c5_77a79d64",
+        "filename": "tools/trace_to_text/trace_to_text.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-03-21T10:22:48Z",
+      "side": 1,
+      "message": "Not required. `output_` class member can be accessed directly.",
+      "range": {
+        "startLine": 76,
+        "startChar": 70,
+        "endLine": 76,
+        "endChar": 89
+      },
+      "revId": "c5cad2582a06fb576a81b7710e585aa07df8d25d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
