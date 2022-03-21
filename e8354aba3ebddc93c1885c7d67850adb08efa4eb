@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15da4158_afe3ac58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-21T12:34:11Z",
+      "side": 1,
+      "message": "LGTM but I\u0027d probably squash them with the CL on top.\nCan you also plz add:\n1. A note on the comment saying \"This was introduced in Android X\"\n2. a CHANGELOG entry\n\nThanks",
+      "revId": "e8354aba3ebddc93c1885c7d67850adb08efa4eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
