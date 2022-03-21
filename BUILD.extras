@@ -66,6 +66,19 @@ perfetto_cc_library(
     hdrs = ["perfetto_version.gen.h"],
 )
 
+# Shim to allow google internal builds to isolate dependencies from these
+# sources onto llvm-project.
+perfetto_cc_library(
+    name = "cc_perfetto_demangle",
+    srcs = [
+      "src/trace_processor/demangle.h",
+      "src/trace_processor/demangle.cc",
+    ],
+    hdrs = [
+      "src/trace_processor/demangle.h",
+    ]
+)
+
 perfetto_py_binary(
     name = "gen_version_header_py",
     srcs = ["tools/write_version_header.py"],
