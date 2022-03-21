@@ -16,6 +16,46 @@
       "message": "Please take a look.",
       "revId": "23cd0c80774dcfaf9f9a8f2643c2bb9f6a3d9944",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97cbe809_e8e23ce6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-03-21T11:53:24Z",
+      "side": 1,
+      "message": "Thanks for fixing this! Couple of comments, see below.",
+      "revId": "23cd0c80774dcfaf9f9a8f2643c2bb9f6a3d9944",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a7af3bb_d70cac6e",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-03-21T11:53:24Z",
+      "side": 1,
+      "message": "Thanks for fixing this! A couple overall comments:\n\n- Since you are already touching every access to engines maybe we should add a helper. e.g. `getCurrentEngine()` or something so you don\u0027t have to repeat `const engine \u003d globals.state.engines[globals.state.lastEngineId];` everywhere.\n\n- Rather than relying on `lastEngineId` to always be the right thing maybe we should have `currentEngineId` which we assign when we make a new engine? That seems to me less likely to go wrong in future (imagine if we implement a \u0027quit engine\u0027 method, people can no longer assume that `lastEngineId` is present in `engines` but we don\u0027t want to reset `lastEngineId` to -1 otherwise we\u0027ll end up reusing id\u0027s which seems bad. Whereas if someone sees a nullable variable named `currentEngineId` it\u0027s obvious they need to check that, and obvious it might need to be set/unset whenever you create/destroy an engine).\n\nMore generally the proliferation of ids seems like an anti-pattern. I\u0027m not sure why the nextNoteId/nextAreaId where introduced, looking at the code it\u0027s not immediately apparent and I can\u0027t find anything about in the review. I would rather avoid introducing lastTrackId/lastPermalinkId if possible.\n\nFinally it\u0027s a nice property if all uses of `next(Foo)?Id++` or `++last(Foo)?Id` could be replaced with `generateUuid()`. The idea of having `nextId` as opposed to using uuids everywhere was to make stuff more deterministic and easier to debug. It would be nice if we could keep that property.",
+      "range": {
+        "startLine": 393,
+        "startChar": 0,
+        "endLine": 397,
+        "endChar": 21
+      },
+      "revId": "23cd0c80774dcfaf9f9a8f2643c2bb9f6a3d9944",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
