@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf44428d_44f892ca",
+        "filename": "docs/quickstart/callstack-sampling.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-03-21T17:09:54Z",
+      "side": 1,
+      "message": "Note: these flamegraphs are still disabled by default in the UI. Octavian should weigh in on whether it\u0027s safe to flip the default soon - see b/195934783.\n\nSo let\u0027s wait with submitting the docs until we know how to describe the UI support.",
+      "range": {
+        "startLine": 119,
+        "startChar": 15,
+        "endLine": 119,
+        "endChar": 44
+      },
+      "revId": "4bc14eca4ae9df228db89d315f0dc73935bdffab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
