@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bd4d86d6_0d2a8079",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-03-21T12:29:02Z",
+      "side": 1,
+      "message": "You can do it like this:\n\n  WITH cols AS (\n    SELECT name FROM pragma_table_info(\n      (SELECT type FROM track WHERE id \u003d 1418)\n    ))\n  SELECT\n    (SELECT type FROM track WHERE id \u003d 1418) as leafTrackTable,\n    \u0027upid\u0027 in cols AS hasUpid,\n    \u0027utid\u0027 in cols AS hasUtid\n    \nor to be more fancy and avoid some repetition like this:\n \n  WITH\n    leafTrackTable AS (SELECT type FROM track WHERE id \u003d 1418),\n    cols AS (\n      SELECT name FROM pragma_table_info((SELECT type FROM leafTrackTable)\n    ))\n  SELECT\n    type as leafTrackTable,\n    \u0027upid\u0027 in cols AS hasUpid,\n    \u0027utid\u0027 in cols AS hasUtid\n  FROM leafTrackTable",
+      "parentUuid": "e48f19f0_6e7885aa",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 221,
+        "endChar": 7
+      },
+      "revId": "dd36ce822aa8dd9191a36ce5355affe09671b8fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cc057627_e90057eb",
         "filename": "ui/src/frontend/slice_panel.ts",
         "patchSetId": 6
