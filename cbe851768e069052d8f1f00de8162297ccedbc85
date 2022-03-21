@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3f0d9be5_a4e689fb",
+        "filename": "ui/src/controller/flow_events_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-03-21T18:25:03Z",
+      "side": 1,
+      "message": "There is a difference between thread.name and thread_track.name, so there is one more join with the thread table needed to get to the thread name:\n\njoin thread_track thread_track_out on thread_track_out.id \u003d t1.track_id\njoin thread thread_out on thread_track_out.utid \u003d thread_out.utid\n\n// thread.name will now give you want you want.",
+      "parentUuid": "8508a17a_d4bb267b",
+      "revId": "cbe851768e069052d8f1f00de8162297ccedbc85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cb011a98_a7a31deb",
         "filename": "ui/src/controller/flow_events_controller.ts",
         "patchSetId": 1
