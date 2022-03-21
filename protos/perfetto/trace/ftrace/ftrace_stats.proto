@@ -85,9 +85,11 @@ message FtraceStats {
   // one or more atrace categories not available on the device.
   optional string atrace_errors = 5;
 
-  // Ftrace events requested by the config but not present on device.
+  // Ftrace events requested by the config but not enabled, either because they
+  // don't exist on device, or due to FtraceConfig.disable_generic_events.
   repeated string unknown_ftrace_events = 6;
 
-  // Ftrace events requested by the config, present, which we failed to enable.
+  // Ftrace events requested by the config and present on device, but which we
+  // failed to enable.
   repeated string failed_ftrace_events = 7;
 }
