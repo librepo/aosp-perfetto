@@ -9801,6 +9801,19 @@ message TrackDescriptor {
 
 // End of protos/perfetto/trace/track_event/track_descriptor.proto
 
+// Begin of protos/perfetto/trace/translation/translation_table.proto
+
+message TranslationTable {
+  oneof table { UmaHashTranslationTable uma_hash = 1; }
+}
+
+message UmaHashTranslationTable {
+  map<uint64, string> histogram_hashes = 1;
+  map<uint64, string> user_actions = 2;
+}
+
+// End of protos/perfetto/trace/translation/translation_table.proto
+
 // Begin of protos/perfetto/trace/trigger.proto
 
 // When a TracingSession receives a trigger it records the boot time nanoseconds
@@ -9879,7 +9892,7 @@ message UiState {
 // See the [Buffers and Dataflow](/docs/concepts/buffers.md) doc for details.
 //
 // Next reserved id: 14 (up to 15).
-// Next id: 82.
+// Next id: 83.
 message TracePacket {
   // The timestamp of the TracePacket.
   // By default this timestamps refers to the trace clock (CLOCK_BOOTTIME on
@@ -9943,6 +9956,7 @@ message TracePacket {
     UiState ui_state = 78;
     AndroidCameraFrameEvent android_camera_frame_event = 80;
     AndroidCameraSessionStats android_camera_session_stats = 81;
+    TranslationTable translation_table = 82;
 
     // Only used in profile packets.
     ProfiledFrameSymbols profiled_frame_symbols = 55;
