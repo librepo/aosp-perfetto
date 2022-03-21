@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc441d3e_0f96d67f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-03-21T16:50:32Z",
+      "side": 1,
+      "message": "The patch looks reasonable, but I\u0027d prefer we wait for Lalit to double-check it.\n\nIs there an internal buganizer entry for this that could be added to the patch description for \"who needed this\" tracking purposes? It\u0027s fine as-is if there is no bug.\n\nI\u0027ll look into proto_translation_table patch within a day, think we can rip out that entire regex check altogether.",
+      "revId": "57272e8a48d7555747368fc98cb503a725981acc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d29732ef_8d23f389",
+        "filename": "tools/ftrace_proto_gen/event_list",
+        "patchSetId": 1
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-03-21T16:50:32Z",
+      "side": 1,
+      "message": "The new events should be at the end of the file, otherwise the proto generator has renumbered the field ids of these messages (see ftrace_event.proto).",
+      "range": {
+        "startLine": 423,
+        "startChar": 0,
+        "endLine": 425,
+        "endChar": 0
+      },
+      "revId": "57272e8a48d7555747368fc98cb503a725981acc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
