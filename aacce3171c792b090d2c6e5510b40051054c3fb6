@@ -16,6 +16,23 @@
       "message": "@altimin: started with Duration to get a feel for things. Started looking into thread info as well but it\u0027ll be more advanced, will do in a follow-up CL.",
       "revId": "aacce3171c792b090d2c6e5510b40051054c3fb6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67632d39_1d1b73c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-03-21T18:22:03Z",
+      "side": 1,
+      "message": "Nice, thanks! ",
+      "revId": "aacce3171c792b090d2c6e5510b40051054c3fb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
