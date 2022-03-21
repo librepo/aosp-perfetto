@@ -1327,6 +1327,15 @@ perfetto_filegroup(
     ],
 )
 
+# GN target: //src/trace_processor:demangle
+perfetto_filegroup(
+    name = "src_trace_processor_demangle",
+    srcs = [
+        "src/trace_processor/demangle.cc",
+        "src/trace_processor/demangle.h",
+    ],
+)
+
 # GN target: //src/trace_processor:export_json
 perfetto_filegroup(
     name = "src_trace_processor_export_json",
@@ -3583,6 +3592,7 @@ perfetto_cc_library(
     srcs = [
         ":src_trace_processor_analysis_analysis",
         ":src_trace_processor_db_db",
+        ":src_trace_processor_demangle",
         ":src_trace_processor_export_json",
         ":src_trace_processor_ftrace_descriptors",
         ":src_trace_processor_importers_common_common",
@@ -3655,6 +3665,7 @@ perfetto_cc_library(
                ":src_trace_processor_metrics_gen_cc_all_chrome_metrics_descriptor",
                ":src_trace_processor_metrics_gen_cc_metrics_descriptor",
            ] + PERFETTO_CONFIG.deps.jsoncpp +
+           PERFETTO_CONFIG.deps.llvm_demangle +
            PERFETTO_CONFIG.deps.sqlite +
            PERFETTO_CONFIG.deps.sqlite_ext_percentile +
            PERFETTO_CONFIG.deps.zlib + [
@@ -3682,6 +3693,7 @@ perfetto_cc_binary(
         ":src_protozero_proto_ring_buffer",
         ":src_trace_processor_analysis_analysis",
         ":src_trace_processor_db_db",
+        ":src_trace_processor_demangle",
         ":src_trace_processor_export_json",
         ":src_trace_processor_ftrace_descriptors",
         ":src_trace_processor_importers_common_common",
@@ -3751,6 +3763,7 @@ perfetto_cc_binary(
                ":src_trace_processor_metrics_gen_cc_metrics_descriptor",
            ] + PERFETTO_CONFIG.deps.jsoncpp +
            PERFETTO_CONFIG.deps.linenoise +
+           PERFETTO_CONFIG.deps.llvm_demangle +
            PERFETTO_CONFIG.deps.protobuf_full +
            PERFETTO_CONFIG.deps.sqlite +
            PERFETTO_CONFIG.deps.sqlite_ext_percentile +
@@ -3866,6 +3879,7 @@ perfetto_cc_binary(
         ":src_protozero_proto_ring_buffer",
         ":src_trace_processor_analysis_analysis",
         ":src_trace_processor_db_db",
+        ":src_trace_processor_demangle",
         ":src_trace_processor_export_json",
         ":src_trace_processor_ftrace_descriptors",
         ":src_trace_processor_importers_common_common",
@@ -3934,6 +3948,7 @@ perfetto_cc_binary(
                ":src_trace_processor_metrics_gen_cc_metrics_descriptor",
                ":tools_trace_to_text_gen_cc_trace_descriptor",
            ] + PERFETTO_CONFIG.deps.jsoncpp +
+           PERFETTO_CONFIG.deps.llvm_demangle +
            PERFETTO_CONFIG.deps.sqlite +
            PERFETTO_CONFIG.deps.sqlite_ext_percentile +
            PERFETTO_CONFIG.deps.zlib + [
@@ -4009,6 +4024,19 @@ perfetto_gensignature_internal_only(
 perfetto_cc_library(
     name = "cc_perfetto_version_header",
     hdrs = ["perfetto_version.gen.h"],
+)
+
+# Shim to allow google internal builds to isolate dependencies from these
+# sources onto llvm-project.
+perfetto_cc_library(
+    name = "cc_perfetto_demangle",
+    srcs = [
+      "src/trace_processor/demangle.h",
+      "src/trace_processor/demangle.cc",
+    ],
+    hdrs = [
+      "src/trace_processor/demangle.h",
+    ]
 )
 
 perfetto_py_binary(
