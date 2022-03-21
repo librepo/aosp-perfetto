@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d50bd81c_cdc2db94",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 39
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-03-21T12:51:16Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "73cf40b3096b22ca7437b5568ce1aa735a140fd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06cc682c_341304e5",
+        "filename": "ui/src/base/logging.ts",
+        "patchSetId": 39
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-03-21T12:51:16Z",
+      "side": 1,
+      "message": "There is already a console.error below, is this left over?",
+      "revId": "73cf40b3096b22ca7437b5568ce1aa735a140fd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

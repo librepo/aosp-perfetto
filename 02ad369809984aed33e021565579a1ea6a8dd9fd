@@ -436,6 +436,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "22d692a1_a080d586",
+        "filename": "ui/src/common/recordingV2/android_webusb_target_factory.ts",
+        "patchSetId": 30
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-03-21T12:51:16Z",
+      "side": 1,
+      "message": "If WebUsb is not supported then you won\u0027t be able to create a Target though right? so how will the error be surfaced?\n\nChrome is a bit of a weird case: (a TargetFactory which always has exactly one Target (although Chrome has support for tracing other things see `chrome://inspect/?tracing#devices` but I don\u0027t know if that works through the extension API). So there I guess it can go on either.\n\nNot sure I quite follow the comment about TargetFactory not being exposed to the UI. At the moment the UI has to call `listTargets` on `TargetFactoryRegistry` so I guess it could also call `listRecordingProblems` or something also\n\nHowever you think best to surface the error is fine, unfortunately long term I think it\u0027s one of those things where we\u0027ll end up with some way of surfacing errors from both Targets and TargetFactory (just because we\u0027ll find new and exciting ways for both to go wrong). But if we can get away with only having one of them be able to fail for now then more the better.",
+      "parentUuid": "f45c56a4_572ae66d",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 5
+      },
+      "revId": "02ad369809984aed33e021565579a1ea6a8dd9fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3d6de03b_791c24a5",
         "filename": "ui/src/common/recordingV2/recording_target_v2.ts",
         "patchSetId": 30
@@ -763,6 +787,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73f9593a_d153fea2",
+        "filename": "ui/src/common/recordingV2/recording_target_v2.ts",
+        "patchSetId": 30
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-03-21T12:51:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5a6baa9c_704c1d86",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 1
+      },
+      "revId": "02ad369809984aed33e021565579a1ea6a8dd9fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f0a943c_b4c1784f",
@@ -892,6 +940,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49651a68_d4031ab3",
+        "filename": "ui/src/common/recordingV2/target_factory.ts",
+        "patchSetId": 30
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-03-21T12:51:16Z",
+      "side": 1,
+      "message": "Replied on the other comment.",
+      "parentUuid": "c49a76f9_9eb066b3",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 1
+      },
+      "revId": "02ad369809984aed33e021565579a1ea6a8dd9fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b74637ac_a12cbead",
@@ -976,6 +1048,30 @@
       "side": 1,
       "message": "What do you think is the goal of this? Decreasing memory usage? \n\nTo me it seems like the current code optimizes memory usage by deleting the traceBuffer once the trace is published.\n\n```\n  private onTraceComplete() {\n    this.onTraceFinished(this.generateTrace());\n    this.terminateConnection();\n    this.traceBuffer \u003d [];\n  }\n```",
       "parentUuid": "46dec7fd_0f62b509",
+      "range": {
+        "startLine": 386,
+        "startChar": 0,
+        "endLine": 397,
+        "endChar": 29
+      },
+      "revId": "02ad369809984aed33e021565579a1ea6a8dd9fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5da664c8_b32803c9",
+        "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
+        "patchSetId": 30
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-03-21T12:51:16Z",
+      "side": 1,
+      "message": "The peak memory use in the current monolithic approach will still be 2x what it would be in the bit-by-bit case. This means that the maximum trace length we can open will be half what it could be.\n\nEven though (as you point out) we delete the traceBuffer once published there will still be a moment where we have one full copy of the trace in WASM and one full copy in JS once we have `onTraceComplete` here and the TraceProcessor is parsing the trace in WASM.\n\nThere is a second reason: we want to be able to (eventually) display traces live as they are being recorded. To do this we need to pass bits of the trace to the trace processor as we receive them rather than collecting them all up and sending them all at the end of the trace.",
+      "parentUuid": "ce570607_22a25446",
       "range": {
         "startLine": 386,
         "startChar": 0,
