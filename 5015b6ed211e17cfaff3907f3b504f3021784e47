@@ -124,6 +124,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "932b15d0_dfa81ed8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2022-03-21T16:39:02Z",
+      "side": 1,
+      "message": "Thanks all for comments! Let\u0027s go with the simplest approach for now.",
+      "parentUuid": "4ce96fc7_ae3d94b9",
+      "revId": "5015b6ed211e17cfaff3907f3b504f3021784e47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a2004c1_650e0f9b",
@@ -137,6 +155,30 @@
       "writtenOn": "2022-03-17T17:24:20Z",
       "side": 1,
       "message": "I like the idea of avoiding a lock here, but for that to be safe-ish, I think we need to make this an atomic pointer variable (and read it with std::memory_order_relaxed). Otherwise it\u0027s not guaranteed that the read is atomic (i.e. you could read and return a half-correct pointer).\n\nIt\u0027s also worth commenting on the thread-safety here in detail, to help others understand why we\u0027re doing this (e.g. GetPlatform() can be called from performance-sensitive code like TRACE_EVENT bodies) and why it\u0027s safe (e.g. platform is only ever set once and never reset ... except in tests maybe).",
+      "range": {
+        "startLine": 65,
+        "startChar": 9,
+        "endLine": 65,
+        "endChar": 18
+      },
+      "revId": "5015b6ed211e17cfaff3907f3b504f3021784e47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9058315f_b61a0b2f",
+        "filename": "include/perfetto/tracing/platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2022-03-21T16:39:02Z",
+      "side": 1,
+      "message": "Decided to go with a simpler approach.",
+      "parentUuid": "0a2004c1_650e0f9b",
       "range": {
         "startLine": 65,
         "startChar": 9,
@@ -170,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1d18aac_75289520",
+        "filename": "include/perfetto/tracing/platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2022-03-21T16:39:02Z",
+      "side": 1,
+      "message": "Decided to go with a simpler approach.",
+      "parentUuid": "3c7aae25_1e08033c",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 44
+      },
+      "revId": "5015b6ed211e17cfaff3907f3b504f3021784e47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8dad6313_b9df54ec",
@@ -187,6 +253,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df837adb_dc2898c6",
+        "filename": "include/perfetto/tracing/platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2022-03-21T16:39:02Z",
+      "side": 1,
+      "message": "Decided to go with a simpler approach.",
+      "parentUuid": "8dad6313_b9df54ec",
+      "revId": "5015b6ed211e17cfaff3907f3b504f3021784e47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e23c048_cb093ac6",
@@ -200,6 +284,30 @@
       "writtenOn": "2022-03-18T04:38:50Z",
       "side": 1,
       "message": "It might be better to keep the default behavior here forever, since otherwise this will cause a build break to anyone else overriding the platform too.",
+      "range": {
+        "startLine": 112,
+        "startChar": 8,
+        "endLine": 112,
+        "endChar": 16
+      },
+      "revId": "5015b6ed211e17cfaff3907f3b504f3021784e47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ed0d0fd_7c55fe5c",
+        "filename": "include/perfetto/tracing/platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2022-03-21T16:39:02Z",
+      "side": 1,
+      "message": "Decided to go with a simpler approach.",
+      "parentUuid": "6e23c048_cb093ac6",
       "range": {
         "startLine": 112,
         "startChar": 8,
