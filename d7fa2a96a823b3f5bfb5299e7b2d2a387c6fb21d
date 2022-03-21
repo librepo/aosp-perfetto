@@ -39,6 +39,30 @@
       },
       "revId": "d7fa2a96a823b3f5bfb5299e7b2d2a387c6fb21d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "766a1ecd_0aeac112",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-03-21T20:31:39Z",
+      "side": 1,
+      "message": "As mentioned in the original impl CL (that\u0027s since been squashed into this) - yes, didn\u0027t want to introduce a completely separate stats entry for this niche option.\n\nChanged to |failed_ftrace_events|, as I don\u0027t have a strong opinion on which stat\u0027s semantics to stretch for this purpose.",
+      "parentUuid": "99944579_ddfa2946",
+      "range": {
+        "startLine": 555,
+        "startChar": 16,
+        "endLine": 555,
+        "endChar": 37
+      },
+      "revId": "d7fa2a96a823b3f5bfb5299e7b2d2a387c6fb21d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
