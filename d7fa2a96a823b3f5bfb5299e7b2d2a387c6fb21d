@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16d79d59_f783708a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-21T19:37:58Z",
+      "side": 1,
+      "message": "LGTM with a small comment.thanks!",
+      "revId": "d7fa2a96a823b3f5bfb5299e7b2d2a387c6fb21d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99944579_ddfa2946",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-21T19:37:58Z",
+      "side": 1,
+      "message": "if we really had to signal this, I\u0027d rather use failed_ftrace_events\n\nThe doc about unknown says \"Ftrace events requested by the config but not present on device.\"\nBUt its not the case here.\nIn theory we could create a third field in the stats (ignored_ftrace_events), but that\u0027s prob a bit overkill overkill. So i\u0027d reuse the other one.\n\nMaybe we should also expand a little bit the comment on failed_ftrace_events.",
+      "range": {
+        "startLine": 555,
+        "startChar": 16,
+        "endLine": 555,
+        "endChar": 37
+      },
+      "revId": "d7fa2a96a823b3f5bfb5299e7b2d2a387c6fb21d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
