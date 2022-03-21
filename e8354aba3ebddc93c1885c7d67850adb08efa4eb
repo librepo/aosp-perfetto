@@ -16,6 +16,24 @@
       "message": "LGTM but I\u0027d probably squash them with the CL on top.\nCan you also plz add:\n1. A note on the comment saying \"This was introduced in Android X\"\n2. a CHANGELOG entry\n\nThanks",
       "revId": "e8354aba3ebddc93c1885c7d67850adb08efa4eb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5e2230c_32269283",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-03-21T13:55:09Z",
+      "side": 1,
+      "message": "Done, PTAL.\n\nFTR, I normally split proto changes from implementation in case we need to roll back the latter due to a bug. But it\u0027s not a huge deal within our project.",
+      "parentUuid": "15da4158_afe3ac58",
+      "revId": "e8354aba3ebddc93c1885c7d67850adb08efa4eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
