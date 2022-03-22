@@ -22,6 +22,30 @@
       },
       "revId": "3b82c473744be50271d7e4d6be8cd83ab7269f14",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ac383fa_b451c6a1",
+        "filename": "ui/src/controller/search_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-03-22T18:21:38Z",
+      "side": 1,
+      "message": "Yeah it\u0027s on purpose that the `config` object is opaque as far as the controller/frontend are concerned. (https://source.corp.google.com/android/external/perfetto/ui/src/common/state.ts;l\u003d158?q\u003dTrackState). The idea was that you should be able to add your own track (inside tracks/) without having to touch anything in frontend/controller/common etc. We break that assumption in a bunch of places at the moment but it\u0027s one of the things I want to fix with the pluginification of the tracks etc.\n\nGiven how omnipresent trackId/trackIds maybe we should move them off the config and up to the actual state but I would rather not do that right now.",
+      "parentUuid": "4d17b9ea_2c00f253",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 1
+      },
+      "revId": "3b82c473744be50271d7e4d6be8cd83ab7269f14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
