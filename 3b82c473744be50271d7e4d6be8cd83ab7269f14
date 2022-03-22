@@ -46,6 +46,30 @@
       },
       "revId": "3b82c473744be50271d7e4d6be8cd83ab7269f14",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbeb1e91_59c67d53",
+        "filename": "ui/src/controller/search_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-03-22T18:29:11Z",
+      "side": 1,
+      "message": "Ok, I see. How about a simpler solution of\n\n```\nconfig: {\n  trackIds?: number[];\n  trackId?: number;\n}\n```\n\nThat would make the checks to be much simpler config.trackId !\u003d\u003d undefined, albeit without doing the deep check whether the trackIds is really an array of numbers.",
+      "parentUuid": "9ac383fa_b451c6a1",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 1
+      },
+      "revId": "3b82c473744be50271d7e4d6be8cd83ab7269f14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
