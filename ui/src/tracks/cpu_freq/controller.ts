@@ -88,25 +88,39 @@ class CpuFreqTrackController extends TrackController<Config, Data> {
     // be an even number, so we can snap in the middle.
     const bucketNs =
         Math.max(Math.round(resolutionNs * this.pxSize() / 2) * 2, 1);
-    const freqResult = await this.queryData(startNs, endNs, bucketNs);
-    assertTrue(freqResult.isComplete());
+    const freqIdleResult =
+        await this.queryFreqIdleData(startNs, endNs, bucketNs);
+    assertTrue(freqIdleResult.isComplete());
+    const freqIdleNumRows = freqIdleResult.numRows();
 
-    const numRows = freqResult.numRows();
+    const minLimitsResult =
+        await this.queryLimitsData(startNs, endNs, bucketNs, 'cpuminfreq');
+    const minLimitsNumRows = minLimitsResult.numRows();
+    const maxLimitsResult =
+        await this.queryLimitsData(startNs, endNs, bucketNs, 'cpumaxfreq');
+    const maxLimitsNumRows = maxLimitsResult.numRows();
+
     const data: Data = {
       start,
       end,
       resolution,
-      length: numRows,
+      length: freqIdleNumRows,
       maximumValue: this.maximumValue(),
       maxTsEnd: this.maxTsEndNs,
-      timestamps: new Float64Array(numRows),
-      minFreqKHz: new Uint32Array(numRows),
-      maxFreqKHz: new Uint32Array(numRows),
-      lastFreqKHz: new Uint32Array(numRows),
-      lastIdleValues: new Int8Array(numRows),
+      freqIdleTimestamps: new Float64Array(freqIdleNumRows),
+      minFreqKHz: new Uint32Array(freqIdleNumRows),
+      maxFreqKHz: new Uint32Array(freqIdleNumRows),
+      lastFreqKHz: new Uint32Array(freqIdleNumRows),
+      lastIdleValues: new Int8Array(freqIdleNumRows),
+      minLimitsLength: minLimitsNumRows,
+      minLimitsTimestamps: new Float64Array(minLimitsNumRows),
+      minLimitsValues: new Uint32Array(minLimitsNumRows),
+      maxLimitsLength: maxLimitsNumRows,
+      maxLimitsTimestamps: new Float64Array(maxLimitsNumRows),
+      maxLimitsValues: new Uint32Array(maxLimitsNumRows)
     };
 
-    const it = freqResult.iter({
+    const it = freqIdleResult.iter({
       'tsq': NUM,
       'minFreq': NUM,
       'maxFreq': NUM,
@@ -114,18 +128,50 @@ class CpuFreqTrackController extends TrackController<Config, Data> {
       'lastIdleValue': NUM,
     });
     for (let i = 0; it.valid(); ++i, it.next()) {
-      data.timestamps[i] = fromNs(it.tsq);
+      data.freqIdleTimestamps[i] = fromNs(it.tsq);
       data.minFreqKHz[i] = it.minFreq;
       data.maxFreqKHz[i] = it.maxFreq;
       data.lastFreqKHz[i] = it.lastFreq;
       data.lastIdleValues[i] = it.lastIdleValue;
     }
+    const itmin = minLimitsResult.iter({'tsq': NUM, 'freq_value': NUM});
+    for (let i = 0; itmin.valid(); ++i, itmin.next()) {
+      data.minLimitsTimestamps[i] = fromNs(itmin.tsq);
+      data.minLimitsValues[i] = itmin.freq_value;
+    }
+    const itmax = maxLimitsResult.iter({'tsq': NUM, 'freq_value': NUM});
+    for (let i = 0; itmax.valid(); ++i, itmax.next()) {
+      data.maxLimitsTimestamps[i] = fromNs(itmax.tsq);
+      data.maxLimitsValues[i] = itmax.freq_value;
+    }
 
     return data;
   }
 
-  private async queryData(startNs: number, endNs: number, bucketNs: number):
-      Promise<QueryResult> {
+  private async queryLimitsData(
+      startNs: number, endNs: number, bucketNs: number,
+      limitName: string): Promise<QueryResult> {
+    const query = `SELECT
+      ts / ${bucketNs} * ${bucketNs} as tsq,
+      value as freq_value
+    FROM
+      counter AS c
+      LEFT JOIN
+      cpu_counter_track AS t
+      ON c.track_id = t.id
+    where
+      name = '${limitName}' and
+      cpu = ${this.config.cpu} and
+      ts >= ${startNs - this.maxDurNs} and
+      ts <= ${endNs}
+    group by tsq
+    order by tsq`;
+    console.log('query: ' + query);
+    return this.query(query);
+  }
+
+  private async queryFreqIdleData(
+      startNs: number, endNs: number, bucketNs: number): Promise<QueryResult> {
     const isCached = this.cachedBucketNs <= bucketNs;
 
     if (isCached) {

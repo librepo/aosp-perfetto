@@ -29,6 +29,7 @@ import {
 // 0.5 Makes the horizontal lines sharp.
 const MARGIN_TOP = 4.5;
 const RECT_HEIGHT = 20;
+const DESAT_RED = 3;
 
 class CpuFreqTrack extends Track<Config, Data> {
   static readonly kind = CPU_FREQ_TRACK_KIND;
@@ -41,6 +42,8 @@ class CpuFreqTrack extends Track<Config, Data> {
   private hoveredTs: number|undefined = undefined;
   private hoveredTsEnd: number|undefined = undefined;
   private hoveredIdle: number|undefined = undefined;
+  private hoveredMinLimit: number|undefined = undefined;
+  private hoveredMaxLimit: number|undefined = undefined;
 
   constructor(args: NewTrackArgs) {
     super(args);
@@ -55,15 +58,17 @@ class CpuFreqTrack extends Track<Config, Data> {
     const {timeScale, visibleWindowTime} = globals.frontendLocalState;
     const data = this.data();
 
-    if (data === undefined || data.timestamps.length === 0) {
+    if (data === undefined ||
+        (data.freqIdleTimestamps.length === 0 && data.minLimitsLength === 0 &&
+         data.maxLimitsLength === 0)) {
       // Can't possibly draw anything.
       return;
     }
 
-    assertTrue(data.timestamps.length === data.lastFreqKHz.length);
-    assertTrue(data.timestamps.length === data.minFreqKHz.length);
-    assertTrue(data.timestamps.length === data.maxFreqKHz.length);
-    assertTrue(data.timestamps.length === data.lastIdleValues.length);
+    assertTrue(data.freqIdleTimestamps.length === data.lastFreqKHz.length);
+    assertTrue(data.freqIdleTimestamps.length === data.minFreqKHz.length);
+    assertTrue(data.freqIdleTimestamps.length === data.maxFreqKHz.length);
+    assertTrue(data.freqIdleTimestamps.length === data.lastIdleValues.length);
 
     const endPx = timeScale.timeToPx(visibleWindowTime.end);
     const zeroY = MARGIN_TOP + RECT_HEIGHT;
@@ -96,18 +101,21 @@ class CpuFreqTrack extends Track<Config, Data> {
     };
 
     const [rawStartIdx,] =
-      searchSegment(data.timestamps, visibleWindowTime.start);
+      searchSegment(data.freqIdleTimestamps, visibleWindowTime.start);
     const startIdx = rawStartIdx === -1 ? 0 : rawStartIdx;
 
-    const [, rawEndIdx] = searchSegment(data.timestamps, visibleWindowTime.end);
-    const endIdx = rawEndIdx === -1 ? data.timestamps.length : rawEndIdx;
+    const [, rawEndIdx] =
+        searchSegment(data.freqIdleTimestamps, visibleWindowTime.end);
+    const endIdx =
+        rawEndIdx === -1 ? data.freqIdleTimestamps.length : rawEndIdx;
 
     ctx.beginPath();
-    ctx.moveTo(Math.max(calculateX(data.timestamps[startIdx]), 0), zeroY);
+    ctx.moveTo(
+        Math.max(calculateX(data.freqIdleTimestamps[startIdx]), 0), zeroY);
 
     let lastDrawnY = zeroY;
     for (let i = startIdx; i < endIdx; i++) {
-      const x = calculateX(data.timestamps[i]);
+      const x = calculateX(data.freqIdleTimestamps[i]);
 
       const minY = calculateY(data.minFreqKHz[i]);
       const maxY = calculateY(data.maxFreqKHz[i]);
@@ -146,10 +154,10 @@ class CpuFreqTrack extends Track<Config, Data> {
       // coordinates. Instead we use floating point which prevents flickering as
       // we pan and zoom; this relies on the browser anti-aliasing pixels
       // correctly.
-      const x = timeScale.timeToPx(data.timestamps[i]);
+      const x = timeScale.timeToPx(data.freqIdleTimestamps[i]);
       const xEnd = i === data.lastIdleValues.length - 1 ?
           finalX :
-          timeScale.timeToPx(data.timestamps[i + 1]);
+          timeScale.timeToPx(data.freqIdleTimestamps[i + 1]);
 
       const width = xEnd - x;
       const height = calculateY(data.lastFreqKHz[i]) - zeroY;
@@ -157,10 +165,56 @@ class CpuFreqTrack extends Track<Config, Data> {
       ctx.fillRect(x, zeroY, width, height);
     }
 
-    ctx.font = '10px Roboto Condensed';
+    // Write the Y scale on the top left corner.
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
+    ctx.fillRect(0, 0, 42, 18);
+    ctx.fillStyle = '#666';
+    ctx.textAlign = 'left';
+    ctx.fillText(`${yLabel}`, 4, 14);
 
+    // const limitHue = DESAT_RED; //hueForCpu(this.config.cpu);
+    // if (data.minLimitsLength > 0 || data.maxLimitsLength > 0) {
+    //   console.log('for cpu: ' + this.config.cpu + ', data: ' +
+    //   JSON.stringify(data));
+    // }
+    ctx.strokeStyle = `hsl(${DESAT_RED}, 70%, 50%)`;
+    ctx.beginPath();
+    for (let i = 0; i < data.minLimitsLength - 1; i++) {
+      const x1 = calculateX(data.minLimitsTimestamps[i]);
+      const x2 = calculateX(data.minLimitsTimestamps[i + 1]);
+      const y1 = calculateY(data.minLimitsValues[i]);
+      const y2 = calculateY(data.minLimitsValues[i + 1]);
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y1);
+      ctx.lineTo(x2, y2);
+      // console.log("min drawing a line from: " + x1 + ", " + y1 + ", to: " +
+      // x2 + ", " + y2);
+    }
+    ctx.lineTo(
+        endPx, calculateY(data.minLimitsValues[data.minLimitsLength - 1]));
+    ctx.stroke();
+
+    ctx.beginPath();
+    for (let i = 0; i < data.maxLimitsLength - 1; i++) {
+      const x1 = calculateX(data.maxLimitsTimestamps[i]);
+      const x2 = calculateX(data.maxLimitsTimestamps[i + 1]);
+      const y1 = calculateY(data.maxLimitsValues[i]);
+      const y2 = calculateY(data.maxLimitsValues[i + 1]);
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y1);
+      ctx.lineTo(x2, y2);
+      // console.log("max drawing a line from: " + x1 + ", " + y1 + ", to: " +
+      // x2 + ", " + y2);
+    }
+    ctx.lineTo(
+        endPx, calculateY(data.maxLimitsValues[data.maxLimitsLength - 1]));
+    ctx.stroke();
+
+    ctx.font = '10px Roboto Condensed';
+    const textRows = [];
     if (this.hoveredValue !== undefined && this.hoveredTs !== undefined) {
-      let text = `${this.hoveredValue.toLocaleString()}kHz`;
+      let freqIdleText = `${this.hoveredValue.toLocaleString()}kHz`;
 
       ctx.fillStyle = `hsl(${hue}, 45%, 75%)`;
       ctx.strokeStyle = `hsl(${hue}, 45%, 45%)`;
@@ -188,20 +242,31 @@ class CpuFreqTrack extends Track<Config, Data> {
       // Display idle value if current hover is idle.
       if (this.hoveredIdle !== undefined && this.hoveredIdle !== -1) {
         // Display the idle value +1 to be consistent with catapult.
-        text += ` (Idle: ${(this.hoveredIdle + 1).toLocaleString()})`;
+        freqIdleText += ` (Idle: ${(this.hoveredIdle + 1).toLocaleString()})`;
       }
-
-      // Draw the tooltip.
-      this.drawTrackHoverTooltip(ctx, this.mousePos, text);
+      textRows.push(freqIdleText);
     }
-
-    // Write the Y scale on the top left corner.
-    ctx.textBaseline = 'alphabetic';
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
-    ctx.fillRect(0, 0, 42, 18);
-    ctx.fillStyle = '#666';
-    ctx.textAlign = 'left';
-    ctx.fillText(`${yLabel}`, 4, 14);
+    let textLimits = '';
+    if (this.hoveredMinLimit !== undefined) {
+      textLimits +=
+          `Minimum frequency: ${this.hoveredMinLimit.toLocaleString()}kHz `;
+    }
+    if (this.hoveredMaxLimit !== undefined) {
+      textLimits +=
+          `Maximum frequency: ${this.hoveredMaxLimit.toLocaleString()}kHz`;
+    }
+    if (textLimits) {
+      textRows.push(textLimits);
+    }
+    console.log('textRows: ' + JSON.stringify(textRows));
+    if (textRows.length) {
+      // Draw the tooltip.
+      this.drawTrackHoverTooltip(
+          ctx,
+          this.mousePos,
+          textRows[0],
+          textRows.length === 2 ? textRows[1] : undefined);
+    }
 
     // If the cached trace slices don't fully cover the visible time range,
     // show a gray rectangle with a "Loading..." label.
@@ -221,11 +286,19 @@ class CpuFreqTrack extends Track<Config, Data> {
     const {timeScale} = globals.frontendLocalState;
     const time = timeScale.pxToTime(pos.x);
 
-    const [left, right] = searchSegment(data.timestamps, time);
-    this.hoveredTs = left === -1 ? undefined : data.timestamps[left];
-    this.hoveredTsEnd = right === -1 ? undefined : data.timestamps[right];
+    const [left, right] = searchSegment(data.freqIdleTimestamps, time);
+    this.hoveredTs = left === -1 ? undefined : data.freqIdleTimestamps[left];
+    this.hoveredTsEnd =
+        right === -1 ? undefined : data.freqIdleTimestamps[right];
     this.hoveredValue = left === -1 ? undefined : data.lastFreqKHz[left];
     this.hoveredIdle = left === -1 ? undefined : data.lastIdleValues[left];
+
+    const [leftMin, _] = searchSegment(data.minLimitsTimestamps, time);
+    this.hoveredMinLimit =
+        leftMin === -1 ? undefined : data?.minLimitsValues[leftMin];
+    const [leftMax, __] = searchSegment(data.maxLimitsTimestamps, time);
+    this.hoveredMaxLimit =
+        leftMax === -1 ? undefined : data?.maxLimitsValues[leftMax];
   }
 
   onMouseOut() {
@@ -233,6 +306,8 @@ class CpuFreqTrack extends Track<Config, Data> {
     this.hoveredTs = undefined;
     this.hoveredTsEnd = undefined;
     this.hoveredIdle = undefined;
+    this.hoveredMinLimit = undefined;
+    this.hoveredMaxLimit = undefined;
   }
 }
 
