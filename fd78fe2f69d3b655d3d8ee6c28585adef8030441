@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ecde1b8_6df47170",
+        "filename": "docs/quickstart/callstack-sampling.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2022-03-22T08:11:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef0eff06_49f67283",
+      "range": {
+        "startLine": 7,
+        "startChar": 13,
+        "endLine": 7,
+        "endChar": 41
+      },
+      "revId": "fd78fe2f69d3b655d3d8ee6c28585adef8030441",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eaa73079_480cb079",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-03-22T02:07:08Z",
       "side": 1,
       "message": "opinion: the highlighted part feels very repetitive and could be trimmed, in particular:\n* the fact that a script can be run without args or with -h to list usage is assumed, and we don\u0027t need to explicitly call that out\n* instead of documenting \"-p\" flag, I\u0027d much rather see an example covering frequency and duration (-f and -d). And I\u0027d at most note that \"-p\" exists, but would discourage its use for most users (it has surprising behaviour around processes started after the fact).",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 0
+      },
+      "revId": "fd78fe2f69d3b655d3d8ee6c28585adef8030441",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7135e30_60431d92",
+        "filename": "docs/quickstart/callstack-sampling.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2022-03-22T08:11:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eaa73079_480cb079",
       "range": {
         "startLine": 43,
         "startChar": 0,
