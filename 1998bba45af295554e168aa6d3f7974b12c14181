@@ -16,6 +16,161 @@
       "message": "Please take a look.",
       "revId": "1998bba45af295554e168aa6d3f7974b12c14181",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5e57574_dadfde3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-03-22T16:52:07Z",
+      "side": 1,
+      "message": "Thanks! couple nits",
+      "revId": "1998bba45af295554e168aa6d3f7974b12c14181",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61d0e2fc_f4ba7ac0",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-03-22T16:52:07Z",
+      "side": 1,
+      "message": "nit: since this is broken over two lines it\u0027s harder to read than:\n\n   const hasUpid \u003d columnInfo.hasUpid !\u003d\u003d 0;\n   const hasUtid \u003d columnInfo.hasUtid !\u003d\u003d 0;",
+      "range": {
+        "startLine": 221,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 63
+      },
+      "revId": "1998bba45af295554e168aa6d3f7974b12c14181",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93cce82c_f7f00896",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-03-22T16:52:07Z",
+      "side": 1,
+      "message": "Is it on purpose that uid \u003d\u003d\u003d 0 becomes undefined? If so this probably needs a comment other wise readers might assume it\u0027s on purpose.",
+      "range": {
+        "startLine": 525,
+        "startChar": 8,
+        "endLine": 525,
+        "endChar": 39
+      },
+      "revId": "1998bba45af295554e168aa6d3f7974b12c14181",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aefb867e_3d0d7690",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-03-22T16:52:07Z",
+      "side": 1,
+      "message": "nit: Since this ends up broken over two lines it doesn\u0027t really help the clarity compared to:\n\n  details.uid \u003d processResult.uid || undefined;\n  details.pid \u003d processResult.pid;\n  details.processName \u003d processResult.name;",
+      "range": {
+        "startLine": 524,
+        "startChar": 0,
+        "endLine": 525,
+        "endChar": 79
+      },
+      "revId": "1998bba45af295554e168aa6d3f7974b12c14181",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d6a6853_e6461478",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-03-22T16:52:07Z",
+      "side": 1,
+      "message": "nit: \u0027a row\u0027 or \u0027any rows\u0027",
+      "range": {
+        "startLine": 536,
+        "startChar": 40,
+        "endLine": 536,
+        "endChar": 47
+      },
+      "revId": "1998bba45af295554e168aa6d3f7974b12c14181",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21c174dd_a42c1628",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-03-22T16:52:07Z",
+      "side": 1,
+      "message": "dito here.",
+      "range": {
+        "startLine": 540,
+        "startChar": 0,
+        "endLine": 541,
+        "endChar": 69
+      },
+      "revId": "1998bba45af295554e168aa6d3f7974b12c14181",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de7386ff_0428069a",
+        "filename": "ui/src/frontend/slice_details_panel.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-03-22T16:52:07Z",
+      "side": 1,
+      "message": "nit: might be better to show anything that isn\u0027t undefined so as not to hide keys with 0/\u0027\u0027 which might be relevant.",
+      "range": {
+        "startLine": 82,
+        "startChar": 12,
+        "endLine": 82,
+        "endChar": 17
+      },
+      "revId": "1998bba45af295554e168aa6d3f7974b12c14181",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
