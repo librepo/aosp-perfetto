@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54c58429_b5b22d5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-03-22T17:53:28Z",
+      "side": 1,
+      "message": "thanks! I had one question about cpu slices",
+      "revId": "4e4c801d13890c77b8961e5cf087d206817bb5ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f015b942_7e44b2d0",
+        "filename": "ui/src/frontend/search_handler.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-03-22T17:53:28Z",
+      "side": 1,
+      "message": "nit: Maybe we should just inline `selectCurrentSearchResult` at this point, this seems to be the only use as far as I can tell",
+      "revId": "4e4c801d13890c77b8961e5cf087d206817bb5ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ce6e7e8_7ef04bd9",
+        "filename": "ui/src/frontend/search_handler.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-03-22T17:53:28Z",
+      "side": 1,
+      "message": "Does scrolling to the selection still work with cpu slices after this change?",
+      "revId": "4e4c801d13890c77b8961e5cf087d206817bb5ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
