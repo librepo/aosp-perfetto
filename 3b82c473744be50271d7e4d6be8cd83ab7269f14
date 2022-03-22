@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d17b9ea_2c00f253",
+        "filename": "ui/src/controller/search_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-03-22T17:50:12Z",
+      "side": 1,
+      "message": "Is it possible to use those interfaces in TrackState somehow? E.g. instead of having `config: {}` in definition of `TrackState` have something like `config: TrackStateConfig` with\n\n```\ntype TrackStateConfig \u003d {\n  kind: \u0027ChromeSliceTrack\u0027 | \u0027OtherSingleTrack\u0027,\n  trackId: number\n} | {\n  kind: \u0027AsyncTrackTrack\u0027 | ...,\n  trackIds: number[]\n} | {\n  kind: string // Fallback case\n}\n```\n\nOr having extremely dynamic type of `config` is hard to avoid here?",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 1
+      },
+      "revId": "3b82c473744be50271d7e4d6be8cd83ab7269f14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
