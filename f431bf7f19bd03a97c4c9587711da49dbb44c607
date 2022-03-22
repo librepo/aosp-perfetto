@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f5b53d4_7ad7e330",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-03-22T01:43:25Z",
+      "side": 1,
+      "message": "Thanks for the change. Two small requests:\n(1) Suggested description:\n```\n  ftrace: allow for digits in fixed-length string field names\n\n  BUG: ... (assuming there\u0027s one)\n  Change-Id: ...\n```\n\n(2) Can we add a short case to this unittest: https://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/traced/probes/ftrace/proto_translation_table_unittest.cc;l\u003d316;drc\u003df056695fff6ace0c71029360b98fa657c66e839d\n\nSomething as simple as:\n```\n+  ASSERT_TRUE(InferFtraceType(\"char with_digits123[64]\", 64, false, \u0026type));\n+  EXPECT_EQ(type, kFtraceFixedCString);\n```",
+      "revId": "f431bf7f19bd03a97c4c9587711da49dbb44c607",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
