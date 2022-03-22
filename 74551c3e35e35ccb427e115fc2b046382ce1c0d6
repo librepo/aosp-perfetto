@@ -255,6 +255,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2e88c56c_6279a322",
+        "filename": "tools/cpu_profile",
+        "patchSetId": 9
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-03-22T01:19:34Z",
+      "side": 1,
+      "message": "Sure, I\u0027m less opinionated if it\u0027s a separate flag added for convenience. There\u0027s still the gotcha for processes started mid-profile, in that they\u0027ll only be picked up if there was something with that name at the time of script\u0027s invocation. Might want to include a short note of that in the flag\u0027s description. It\u0027s unlikely to come up, but if it did, the user of the script might be very surprised that a process wasn\u0027t profiled.",
+      "parentUuid": "04b53bdf_1c050f8c",
+      "range": {
+        "startLine": 124,
+        "startChar": 4,
+        "endLine": 124,
+        "endChar": 26
+      },
+      "revId": "74551c3e35e35ccb427e115fc2b046382ce1c0d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1dbf48d7_973ecad4",
         "filename": "tools/cpu_profile",
         "patchSetId": 9
