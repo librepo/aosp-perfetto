@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "559c3506_a316e20e",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-22T17:21:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61d0e2fc_f4ba7ac0",
+      "range": {
+        "startLine": 221,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 63
+      },
+      "revId": "1998bba45af295554e168aa6d3f7974b12c14181",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93cce82c_f7f00896",
@@ -104,6 +128,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9499e94_211fe63e",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-22T17:21:06Z",
+      "side": 1,
+      "message": "Ohh, I missed this case. Thank you!",
+      "parentUuid": "93cce82c_f7f00896",
+      "range": {
+        "startLine": 525,
+        "startChar": 8,
+        "endLine": 525,
+        "endChar": 39
+      },
+      "revId": "1998bba45af295554e168aa6d3f7974b12c14181",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c16c4485_b6b6aa84",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-22T17:21:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aefb867e_3d0d7690",
+      "range": {
+        "startLine": 524,
+        "startChar": 0,
+        "endLine": 525,
+        "endChar": 79
+      },
+      "revId": "1998bba45af295554e168aa6d3f7974b12c14181",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d6a6853_e6461478",
@@ -117,6 +189,30 @@
       "writtenOn": "2022-03-22T16:52:07Z",
       "side": 1,
       "message": "nit: \u0027a row\u0027 or \u0027any rows\u0027",
+      "range": {
+        "startLine": 536,
+        "startChar": 40,
+        "endLine": 536,
+        "endChar": 47
+      },
+      "revId": "1998bba45af295554e168aa6d3f7974b12c14181",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be110622_597883b1",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-22T17:21:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d6a6853_e6461478",
       "range": {
         "startLine": 536,
         "startChar": 40,
@@ -150,6 +246,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c634362e_154a6635",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-22T17:21:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21c174dd_a42c1628",
+      "range": {
+        "startLine": 540,
+        "startChar": 0,
+        "endLine": 541,
+        "endChar": 69
+      },
+      "revId": "1998bba45af295554e168aa6d3f7974b12c14181",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de7386ff_0428069a",
@@ -163,6 +283,30 @@
       "writtenOn": "2022-03-22T16:52:07Z",
       "side": 1,
       "message": "nit: might be better to show anything that isn\u0027t undefined so as not to hide keys with 0/\u0027\u0027 which might be relevant.",
+      "range": {
+        "startLine": 82,
+        "startChar": 12,
+        "endLine": 82,
+        "endChar": 17
+      },
+      "revId": "1998bba45af295554e168aa6d3f7974b12c14181",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d95fc70_83d21fcb",
+        "filename": "ui/src/frontend/slice_details_panel.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-22T17:21:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de7386ff_0428069a",
       "range": {
         "startLine": 82,
         "startChar": 12,
