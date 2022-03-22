@@ -35,6 +35,38 @@ export interface SearchControllerArgs {
   app: App;
 }
 
+interface TrackIdConfig {
+  trackId: number;
+}
+
+interface TrackIdsConfig {
+  trackIds: number[];
+}
+
+function hasTrackId(x: unknown): x is TrackIdConfig {
+  if (typeof x !== 'object' || x === null || Array.isArray(x)) {
+    return false;
+  }
+  const o: {trackId?: unknown} = x;
+  return o.trackId !== undefined && Number.isFinite(o.trackId);
+}
+
+function hasMultipleTrackIds(x: unknown): x is TrackIdsConfig {
+  if (typeof x !== 'object' || x === null || Array.isArray(x)) {
+    return false;
+  }
+  const o: {trackIds?: unknown} = x;
+  if (o.trackIds === undefined || !Array.isArray(o.trackIds)) {
+    return false;
+  }
+  for (const n of o.trackIds) {
+    if (!Number.isFinite(n)) {
+      return false;
+    }
+  }
+  return true;
+}
+
 export class SearchController extends Controller<'main'> {
   private engine: Engine;
   private app: App;
@@ -217,13 +249,12 @@ export class SearchController extends Controller<'main'> {
         cpuToTrackId.set((track.config as {cpu: number}).cpu, track.id);
         continue;
       }
-      if (track.kind === 'ChromeSliceTrack') {
-        const config = (track.config as {trackId: number});
+      const config = track.config || {};
+      if (hasTrackId(config)) {
         engineTrackIdToTrackId.set(config.trackId, track.id);
         continue;
       }
-      if (track.kind === 'AsyncSliceTrack') {
-        const config = (track.config as {trackIds: number[]});
+      if (hasMultipleTrackIds(config)) {
         for (const trackId of config.trackIds) {
           engineTrackIdToTrackId.set(trackId, track.id);
         }
