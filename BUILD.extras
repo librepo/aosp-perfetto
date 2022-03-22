@@ -59,6 +59,8 @@ perfetto_gensignature_internal_only(
     ],
 )
 
+# Target exposing the PERFETTO_VERSION_STRING() and
+# PERFETTO_VERSION_SCM_REVISION() macros.
 # This is overridden in google internal builds via
 # PERFETTO_CONFIG.deps.version_header (see perfetto_cfg.bzl).
 perfetto_cc_library(
