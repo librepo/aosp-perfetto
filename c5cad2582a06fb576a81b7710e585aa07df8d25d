@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b383f15b_0a6f5f12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-22T10:54:16Z",
+      "side": 1,
+      "message": "Can we check binary size implication on this on chromium arm64 release builds?\nIt can be an issue for chrome (the CL will bounce back from the bot  that checks binary size increases).\n\nThe alternative here is to use an object like this:\n\n\nclass StringWriter {\n public:\n  // 1. Write on STDIO.\n  explicit FileStream(FILE*);\n  \n  // 2. Like the above but takes ownership and closes when the object is dtored.\n  // Internally does a fdopen() and behaves like 1.\n  explicit FileStream(base::ScopedFile);  \n\n  // 3. For memory buffering operation\n  enum MemoryBuffered {};  // Just to make the ctor less ambiguous.\n  explicit FileStream(MemoryBuffered\u0026);\n  \n  PERFETTO_PRINTF_FORMAT(1, 2)\n  void Append(const char* format, ...);\n\n  // Only for case 3. CHECKs if called on an obj constructed in case 1,2\n  std::string ToString();\n\n private:\n   FILE* dest_stream_;  // For case 1-2.\n   ScopedFile owned_fd_;  // For case 2 (only used to auto-close)\n   std::vector\u003cchar\u003e buf_;  // For case 3.\n}\n\nWhere Append() does either a vfprintf() (for case 1-2)\nor a vsprintf + dynamic resize for case 3.",
+      "revId": "c5cad2582a06fb576a81b7710e585aa07df8d25d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0edd0721_ac6ab93f",
