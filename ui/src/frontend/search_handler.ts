@@ -67,23 +67,6 @@ export function executeSearch(reverse = false) {
     }
   }
   selectCurrentSearchResult();
-
-  // TODO(hjd): If the user does a search before any other selection,
-  // the details panel will pop up when the search is executed. If the search
-  // result is behind where the details panel appears then it won't get scrolled
-  // to. This time delay is a workaround for this specific situation.
-  // A better solution will be a callback that allows something to happen on the
-  // first redraw after an Action is applied.
-  const delay = index === -1 ? 50 : 0;
-  setTimeout(() => moveViewportToCurrentSearch(), delay);
-}
-
-function moveViewportToCurrentSearch() {
-  const searchIndex = globals.state.searchIndex;
-  if (searchIndex === -1) return;
-  const currentTs = globals.currentSearchResults.tsStarts[searchIndex];
-  const trackId = globals.currentSearchResults.trackIds[searchIndex];
-  scrollToTrackAndTs(trackId, currentTs);
 }
 
 function selectCurrentSearchResult() {
@@ -99,7 +82,7 @@ function selectCurrentSearchResult() {
   } else {
     // Search results only include slices from the slice table for now.
     // When we include annotations we need to pass the correct table.
-    globals.dispatch(
-        Actions.selectChromeSlice({id: currentId, trackId, table: 'slice'}));
+    globals.dispatch(Actions.selectChromeSlice(
+        {id: currentId, trackId, table: 'slice', scroll: true}));
   }
 }
