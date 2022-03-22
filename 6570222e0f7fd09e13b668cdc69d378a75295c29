@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dddc363_1e6fcc08",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-03-22T13:29:46Z",
+      "side": 0,
+      "message": "I\u0027m not sure removing the examples make the most sense. Its nice to have them immediately visible rather then having to scan the whole text. Perhaps that is just my opinion though.",
+      "range": {
+        "startLine": 335,
+        "startChar": 0,
+        "endLine": 335,
+        "endChar": 36
+      },
+      "revId": "6570222e0f7fd09e13b668cdc69d378a75295c29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

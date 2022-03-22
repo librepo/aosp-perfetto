@@ -1,0 +1,303 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0efc612_62f71fe8",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-03-22T13:29:46Z",
+      "side": 1,
+      "message": "nit: remove extra space",
+      "range": {
+        "startLine": 128,
+        "startChar": 61,
+        "endLine": 128,
+        "endChar": 62
+      },
+      "revId": "cdd824c2d120190b16c7108cdf3a58e5183846ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "420faae8_350dd867",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-03-22T13:29:46Z",
+      "side": 1,
+      "message": "nit: remove extra space",
+      "range": {
+        "startLine": 129,
+        "startChar": 64,
+        "endLine": 129,
+        "endChar": 65
+      },
+      "revId": "cdd824c2d120190b16c7108cdf3a58e5183846ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb1200df_ed071ede",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-03-22T13:29:46Z",
+      "side": 1,
+      "message": "nit: remove extra space",
+      "range": {
+        "startLine": 140,
+        "startChar": 26,
+        "endLine": 140,
+        "endChar": 27
+      },
+      "revId": "cdd824c2d120190b16c7108cdf3a58e5183846ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d15d7b0f_a49f3ef4",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-03-22T13:29:46Z",
+      "side": 1,
+      "message": "nit: remove extra space",
+      "range": {
+        "startLine": 155,
+        "startChar": 21,
+        "endLine": 155,
+        "endChar": 22
+      },
+      "revId": "cdd824c2d120190b16c7108cdf3a58e5183846ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebce6259_de52d02c",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-03-22T13:29:46Z",
+      "side": 1,
+      "message": "nit: remove extra space",
+      "range": {
+        "startLine": 159,
+        "startChar": 35,
+        "endLine": 159,
+        "endChar": 36
+      },
+      "revId": "cdd824c2d120190b16c7108cdf3a58e5183846ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a23a6a18_22fed106",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-03-22T13:29:46Z",
+      "side": 1,
+      "message": "nit: remove extra space",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 2
+      },
+      "revId": "cdd824c2d120190b16c7108cdf3a58e5183846ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91a9499d_b80afbf6",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-03-22T13:29:46Z",
+      "side": 1,
+      "message": "nit: remove extra space",
+      "range": {
+        "startLine": 347,
+        "startChar": 33,
+        "endLine": 347,
+        "endChar": 34
+      },
+      "revId": "cdd824c2d120190b16c7108cdf3a58e5183846ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e742b8b_d8a57fa7",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-03-22T13:29:46Z",
+      "side": 1,
+      "message": "nit: remove extra space",
+      "range": {
+        "startLine": 370,
+        "startChar": 22,
+        "endLine": 370,
+        "endChar": 23
+      },
+      "revId": "cdd824c2d120190b16c7108cdf3a58e5183846ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d814bb46_e6dc0554",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-03-22T13:29:46Z",
+      "side": 1,
+      "message": "I think the recommendation is as an extension by default these days.\n\nBut regardless if you want UI support it has to end up in the perfetto repo right? So might be worth calling that out.",
+      "range": {
+        "startLine": 447,
+        "startChar": 32,
+        "endLine": 448,
+        "endChar": 10
+      },
+      "revId": "cdd824c2d120190b16c7108cdf3a58e5183846ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df0da436_ad15441b",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-03-22T13:29:46Z",
+      "side": 1,
+      "message": "nit: remove extra space",
+      "range": {
+        "startLine": 453,
+        "startChar": 70,
+        "endLine": 453,
+        "endChar": 71
+      },
+      "revId": "cdd824c2d120190b16c7108cdf3a58e5183846ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c7614a2_adfc4ab6",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-03-22T13:29:46Z",
+      "side": 1,
+      "message": "nit: remove extra space",
+      "range": {
+        "startLine": 477,
+        "startChar": 66,
+        "endLine": 477,
+        "endChar": 67
+      },
+      "revId": "cdd824c2d120190b16c7108cdf3a58e5183846ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ec760d3_ffcf3c6b",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-03-22T13:29:46Z",
+      "side": 1,
+      "message": "incomplete sentence.\n\nThis whole paragraph is a bit hard to read though. Perhaps it might be worth taking another pass and rereading it simplifying this.",
+      "range": {
+        "startLine": 537,
+        "startChar": 68,
+        "endLine": 537,
+        "endChar": 80
+      },
+      "revId": "cdd824c2d120190b16c7108cdf3a58e5183846ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56059b4d_4c55ec3a",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-03-22T13:29:46Z",
+      "side": 1,
+      "message": "nit: flexibility",
+      "range": {
+        "startLine": 621,
+        "startChar": 0,
+        "endLine": 621,
+        "endChar": 10
+      },
+      "revId": "cdd824c2d120190b16c7108cdf3a58e5183846ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
