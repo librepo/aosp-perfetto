@@ -1327,6 +1327,16 @@ perfetto_filegroup(
     ],
 )
 
+# GN target: //src/trace_processor:demangle
+perfetto_cc_library(
+    name = "src_trace_processor_demangle",
+    srcs = [
+        "src/trace_processor/demangle.cc",
+        "src/trace_processor/demangle.h",
+    ],
+    linkstatic = True,
+)
+
 # GN target: //src/trace_processor:export_json
 perfetto_filegroup(
     name = "src_trace_processor_export_json",
@@ -3659,7 +3669,8 @@ perfetto_cc_library(
            PERFETTO_CONFIG.deps.sqlite_ext_percentile +
            PERFETTO_CONFIG.deps.zlib + [
         ":cc_amalgamated_sql_metrics",
-    ],
+    ] +
+           PERFETTO_CONFIG.deps.perfetto_demangle,
     linkstatic = True,
 )
 
@@ -3756,7 +3767,8 @@ perfetto_cc_binary(
            PERFETTO_CONFIG.deps.sqlite_ext_percentile +
            PERFETTO_CONFIG.deps.zlib + [
         ":cc_amalgamated_sql_metrics",
-    ],
+    ] +
+           PERFETTO_CONFIG.deps.perfetto_demangle,
 )
 
 # GN target: //src/traced/probes:traced_probes
@@ -3938,7 +3950,8 @@ perfetto_cc_binary(
            PERFETTO_CONFIG.deps.sqlite_ext_percentile +
            PERFETTO_CONFIG.deps.zlib + [
         ":cc_amalgamated_sql_metrics",
-    ],
+    ] +
+           PERFETTO_CONFIG.deps.perfetto_demangle,
 )
 
 # Content from BUILD.extras
@@ -4004,11 +4017,29 @@ perfetto_gensignature_internal_only(
     ],
 )
 
+# Target exposing the PERFETTO_VERSION_STRING() and
+# PERFETTO_VERSION_SCM_REVISION() macros.
 # This is overridden in google internal builds via
 # PERFETTO_CONFIG.deps.version_header (see perfetto_cfg.bzl).
 perfetto_cc_library(
     name = "cc_perfetto_version_header",
     hdrs = ["perfetto_version.gen.h"],
+)
+
+# Shim to allow google internal builds to isolate
+# dependencies from these sources onto llvm-project.
+# Overridable as PERFETTO_CONFIG.deps.perfetto_demangle.
+perfetto_cc_library(
+    name = "cc_perfetto_demangle",
+    srcs = [
+      "src/trace_processor/demangle.cc",
+    ],
+    hdrs = [
+      # TODO: otherwise build_config.h isn't available?
+      ":include_perfetto_base_base",
+      "src/trace_processor/demangle.h",
+    ],
+    deps = PERFETTO_CONFIG.deps.llvm_demangle,
 )
 
 perfetto_py_binary(

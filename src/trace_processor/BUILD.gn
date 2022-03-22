@@ -54,6 +54,19 @@ source_set("metatrace") {
   ]
 }
 
+if (enable_perfetto_trace_processor_sqlite) {
+  static_library("demangle") {
+    sources = [
+      "demangle.cc",
+      "demangle.h",
+    ]
+    deps = [ "../../gn:default_deps" ]
+    if (enable_perfetto_llvm_demangle) {
+      deps += [ "../../gn:llvm_demangle" ]
+    }
+  }
+}
+
 source_set("ftrace_descriptors") {
   sources = [
     "importers/ftrace/ftrace_descriptors.cc",
@@ -327,6 +340,7 @@ if (enable_perfetto_trace_processor_sqlite) {
     ]
 
     deps = [
+      ":demangle",
       ":export_json",
       ":metatrace",
       ":storage_full",

@@ -59,11 +59,29 @@ perfetto_gensignature_internal_only(
     ],
 )
 
+# Target exposing the PERFETTO_VERSION_STRING() and
+# PERFETTO_VERSION_SCM_REVISION() macros.
 # This is overridden in google internal builds via
 # PERFETTO_CONFIG.deps.version_header (see perfetto_cfg.bzl).
 perfetto_cc_library(
     name = "cc_perfetto_version_header",
     hdrs = ["perfetto_version.gen.h"],
+)
+
+# Shim to allow google internal builds to isolate
+# dependencies from these sources onto llvm-project.
+# Overridable as PERFETTO_CONFIG.deps.perfetto_demangle.
+perfetto_cc_library(
+    name = "cc_perfetto_demangle",
+    srcs = [
+      "src/trace_processor/demangle.cc",
+    ],
+    hdrs = [
+      # TODO: otherwise build_config.h isn't available?
+      ":include_perfetto_base_base",
+      "src/trace_processor/demangle.h",
+    ],
+    deps = PERFETTO_CONFIG.deps.llvm_demangle,
 )
 
 perfetto_py_binary(
