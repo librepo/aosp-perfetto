@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dc9aa02_3bc140e7",
+        "filename": "ui/src/frontend/search_handler.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-03-22T18:07:48Z",
+      "side": 1,
+      "message": "I\u0027ve tried doing that and it seems to be a bit messy and potentially confusing - selectCurrentSearchResult needs an updated index in order to scroll to the slice. IMO it\u0027s fine to have this chunk of functionality in a separate named function even though it\u0027s used once. Let me know if you have strong opinion otherwise.",
+      "parentUuid": "f015b942_7e44b2d0",
+      "revId": "4e4c801d13890c77b8961e5cf087d206817bb5ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ce6e7e8_7ef04bd9",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-03-22T17:53:28Z",
       "side": 1,
       "message": "Does scrolling to the selection still work with cpu slices after this change?",
+      "revId": "4e4c801d13890c77b8961e5cf087d206817bb5ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8497e38d_5806f8a3",
+        "filename": "ui/src/frontend/search_handler.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-03-22T18:07:48Z",
+      "side": 1,
+      "message": "Oops, added similar flag to Actions.setSlice and checked on built-in Android trace example, which works",
+      "parentUuid": "6ce6e7e8_7ef04bd9",
       "revId": "4e4c801d13890c77b8961e5cf087d206817bb5ee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
