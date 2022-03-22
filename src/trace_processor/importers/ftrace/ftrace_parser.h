@@ -182,6 +182,8 @@ class FtraceParser {
   const StringId sched_waking_name_id_;
   const StringId cpu_id_;
   const StringId cpu_freq_name_id_;
+  const StringId cpu_max_freq_name_id_;
+  const StringId cpu_min_freq_name_id_;
   const StringId gpu_freq_name_id_;
   const StringId cpu_idle_name_id_;
   const StringId kfree_skb_name_id_;

@@ -112,6 +112,8 @@ FtraceParser::FtraceParser(TraceProcessorContext* context)
       sched_waking_name_id_(context->storage->InternString("sched_waking")),
       cpu_id_(context->storage->InternString("cpu")),
       cpu_freq_name_id_(context->storage->InternString("cpufreq")),
+      cpu_max_freq_name_id_(context->storage->InternString("cpumaxfreq")),
+      cpu_min_freq_name_id_(context->storage->InternString("cpuminfreq")),
       gpu_freq_name_id_(context->storage->InternString("gpufreq")),
       cpu_idle_name_id_(context->storage->InternString("cpuidle")),
       kfree_skb_name_id_(context->storage->InternString("Kfree Skb IP Prot")),
@@ -166,7 +168,8 @@ FtraceParser::FtraceParser(TraceProcessorContext* context)
       cros_ec_arg_num_id_(context->storage->InternString("ec_num")),
       cros_ec_arg_ec_id_(context->storage->InternString("ec_delta")),
       cros_ec_arg_sample_ts_id_(context->storage->InternString("sample_ts")),
-      ufs_command_count_id_(context->storage->InternString("UFS Command Count")) {
+      ufs_command_count_id_(
+          context->storage->InternString("UFS Command Count")) {
   // Build the lookup table for the strings inside ftrace events (e.g. the
   // name of ftrace event fields and the names of their args).
   for (size_t i = 0; i < GetDescriptorsSize(); i++) {
@@ -1416,7 +1419,6 @@ void FtraceParser::ParseScmCallStart(int64_t timestamp,
   protos::pbzero::ScmCallStartFtraceEvent::Decoder evt(blob.data, blob.size);
 
   char str[64];
-  sprintf(str, "scm id=%#" PRIx64, evt.x0());
   StringId name_id = context_->storage->InternString(str);
   context_->slice_tracker->Begin(timestamp, track_id, kNullStringId, name_id);
 }
@@ -1890,23 +1892,17 @@ void FtraceParser::ParseCpuFrequencyLimits(int64_t timestamp,
                                            protozero::ConstBytes blob) {
   protos::pbzero::CpuFrequencyLimitsFtraceEvent::Decoder evt(blob.data,
                                                              blob.size);
-  base::StackString<255> max_counter_name("Cpu %" PRIu32 " Max Freq Limit",
-                                          evt.cpu_id());
-  base::StackString<255> min_counter_name("Cpu %" PRIu32 " Min Freq Limit",
-                                          evt.cpu_id());
-  // Push max freq to global counter.
-  StringId max_name = context_->storage->InternString(max_counter_name.c_str());
-  TrackId max_track =
-      context_->track_tracker->InternGlobalCounterTrack(max_name);
-  context_->event_tracker->PushCounter(
-      timestamp, static_cast<double>(evt.max_freq()), max_track);
+  uint32_t cpu = evt.cpu_id();
 
-  // Push min freq to global counter.
-  StringId min_name = context_->storage->InternString(min_counter_name.c_str());
-  TrackId min_track =
-      context_->track_tracker->InternGlobalCounterTrack(min_name);
+  TrackId max_track_global = context_->track_tracker->InternCpuCounterTrack(
+      cpu_max_freq_name_id_, cpu);
   context_->event_tracker->PushCounter(
-      timestamp, static_cast<double>(evt.min_freq()), min_track);
+      timestamp, static_cast<double>(evt.max_freq()), max_track_global);
+
+  TrackId min_track_global = context_->track_tracker->InternCpuCounterTrack(
+      cpu_min_freq_name_id_, cpu);
+  context_->event_tracker->PushCounter(
+      timestamp, static_cast<double>(evt.min_freq()), min_track_global);
 }
 
 void FtraceParser::ParseKfreeSkb(int64_t timestamp,

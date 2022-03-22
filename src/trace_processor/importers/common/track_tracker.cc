@@ -220,6 +220,7 @@ TrackId TrackTracker::InternCpuCounterTrack(StringId name, uint32_t cpu) {
 
   TrackId track =
       context_->storage->mutable_cpu_counter_track_table()->Insert(row).id;
+  printf("track: %u\n ", track.value);
   cpu_counter_tracks_[std::make_pair(name, cpu)] = track;
   return track;
 }
