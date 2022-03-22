@@ -24,6 +24,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e440c35c_a4b61112",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-22T10:38:38Z",
+      "side": 1,
+      "message": "THanks a lot. LGTM with some minor comments.",
+      "revId": "1376e4d48eaecb806ad8e08c5f7ec41ee8ca4120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a652a9b2_1d6d10c5",
@@ -42,6 +59,52 @@
         "startChar": 26,
         "endLine": 116,
         "endChar": 51
+      },
+      "revId": "1376e4d48eaecb806ad8e08c5f7ec41ee8ca4120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b555e4a4_14bd0c83",
+        "filename": "src/trace_processor/util/protozero_to_text.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-22T10:38:38Z",
+      "side": 1,
+      "message": "shoulnd\u0027t we append somethign like // Packed decoding failure!\n\nIMHO this should not go silent, it\u0027s a pretty major issue if a packed decoding fails.",
+      "range": {
+        "startLine": 260,
+        "startChar": 1,
+        "endLine": 261,
+        "endChar": 40
+      },
+      "revId": "1376e4d48eaecb806ad8e08c5f7ec41ee8ca4120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0594e0f8_be6f3c11",
+        "filename": "src/trace_processor/util/protozero_to_text.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-22T10:38:38Z",
+      "side": 1,
+      "message": "can we at least print:\n\n// Packed type %d NOT supported.\n\n(with or without //, maybe it\u0027s even better if it breaks binary -\u003e text -\u003e binary re-encoding, so we\u0027ll notice )",
+      "range": {
+        "startLine": 339,
+        "startChar": 42,
+        "endLine": 339,
+        "endChar": 43
       },
       "revId": "1376e4d48eaecb806ad8e08c5f7ec41ee8ca4120",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
