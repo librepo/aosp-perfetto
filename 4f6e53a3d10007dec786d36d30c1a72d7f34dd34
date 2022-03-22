@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5765a90c_36a239b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-03-22T00:20:36Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "4f6e53a3d10007dec786d36d30c1a72d7f34dd34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d10cbea1_fc7ff6d5",
+        "filename": "include/perfetto/tracing/platform.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-03-22T00:20:36Z",
+      "side": 1,
+      "message": "Should we also DCHECK that the library hasn\u0027t been initialized?",
+      "range": {
+        "startLine": 65,
+        "startChar": 4,
+        "endLine": 65,
+        "endChar": 18
+      },
+      "revId": "4f6e53a3d10007dec786d36d30c1a72d7f34dd34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
