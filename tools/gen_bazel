@@ -46,7 +46,7 @@ gn_args = ' '.join([
     'enable_perfetto_heapprofd=false',
     'enable_perfetto_traced_perf=false',
     'perfetto_force_dcheck="off"',
-    'enable_perfetto_llvm_demangle=false',
+    'enable_perfetto_llvm_demangle=true',
 ])
 
 # Default targets to translate to the blueprint file.
@@ -117,6 +117,10 @@ external_deps = {
     '//src/trace_processor/metrics/sql:gen_amalgamated_sql_metrics': [[
         ':cc_amalgamated_sql_metrics'
     ]],
+    '//src/trace_processor:demangle': [
+        'PERFETTO_CONFIG.deps.perfetto_demangle'
+    ],
+    '//gn:llvm_demangle': ['PERFETTO_CONFIG.deps.llvm_demangle'],
     gn_utils.GEN_VERSION_TARGET: ['PERFETTO_CONFIG.deps.version_header'],
 }
 

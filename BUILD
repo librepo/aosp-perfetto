@@ -1327,6 +1327,21 @@ perfetto_filegroup(
     ],
 )
 
+# GN target: //src/trace_processor:demangle
+perfetto_cc_library(
+    name = "src_trace_processor_demangle",
+    srcs = [
+        "src/trace_processor/demangle.cc",
+        "src/trace_processor/demangle.h",
+    ],
+    hdrs = [
+        ":include_perfetto_base_base",
+    ],
+    deps = [
+    ] + PERFETTO_CONFIG.deps.llvm_demangle,
+    linkstatic = True,
+)
+
 # GN target: //src/trace_processor:export_json
 perfetto_filegroup(
     name = "src_trace_processor_export_json",
@@ -3659,7 +3674,8 @@ perfetto_cc_library(
            PERFETTO_CONFIG.deps.sqlite_ext_percentile +
            PERFETTO_CONFIG.deps.zlib + [
         ":cc_amalgamated_sql_metrics",
-    ],
+    ] +
+           PERFETTO_CONFIG.deps.perfetto_demangle,
     linkstatic = True,
 )
 
@@ -3756,7 +3772,8 @@ perfetto_cc_binary(
            PERFETTO_CONFIG.deps.sqlite_ext_percentile +
            PERFETTO_CONFIG.deps.zlib + [
         ":cc_amalgamated_sql_metrics",
-    ],
+    ] +
+           PERFETTO_CONFIG.deps.perfetto_demangle,
 )
 
 # GN target: //src/traced/probes:traced_probes
@@ -3938,7 +3955,8 @@ perfetto_cc_binary(
            PERFETTO_CONFIG.deps.sqlite_ext_percentile +
            PERFETTO_CONFIG.deps.zlib + [
         ":cc_amalgamated_sql_metrics",
-    ],
+    ] +
+           PERFETTO_CONFIG.deps.perfetto_demangle,
 )
 
 # Content from BUILD.extras
@@ -4004,6 +4022,8 @@ perfetto_gensignature_internal_only(
     ],
 )
 
+# Target exposing the PERFETTO_VERSION_STRING() and
+# PERFETTO_VERSION_SCM_REVISION() macros.
 # This is overridden in google internal builds via
 # PERFETTO_CONFIG.deps.version_header (see perfetto_cfg.bzl).
 perfetto_cc_library(
