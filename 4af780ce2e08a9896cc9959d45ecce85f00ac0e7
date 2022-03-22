@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e239dda1_540d5102",
+        "filename": "BUILD.extras",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-22T09:46:47Z",
+      "side": 1,
+      "message": "FYI I don\u0027t think this needs to be defined in BUILD.extras.\nThis could be just a GN target and then in gen_bazel you can add a line to external_deps to map //gn:llvm_project to \"@whatever\" or \"PERFETTO_CONFIG.whatever\".",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 19
+      },
+      "revId": "4af780ce2e08a9896cc9959d45ecce85f00ac0e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4633bf74_542ffeb5",
+        "filename": "BUILD.extras",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-22T09:46:47Z",
+      "side": 1,
+      "message": "This is WAI. THis is what everything else does.\nIn GN we \"depend on base\" and that propagates the build file header.\nIn Bazel, we \"include\" base, because bazel does NOT have the notion of a \"source_set\" and the alternative would be making everyghin (e.g. base) a static_library, which has too many subtle drawbacks (w.r.t. linker gc sections and binary size. See GN docs about source_set which explains why source_set was invented in the first place)",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 55
+      },
+      "revId": "4af780ce2e08a9896cc9959d45ecce85f00ac0e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f071c44c_24c0e01e",
+        "filename": "bazel/standalone/perfetto_cfg.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-22T09:46:47Z",
+      "side": 1,
+      "message": "imho this should not be here. It\u0027s too many demangling-related knobs for embedders.\nTHe only one that should be here is perfetto_demangle (note: imho demangle_helper is a slightly better name)",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 72
+      },
+      "revId": "4af780ce2e08a9896cc9959d45ecce85f00ac0e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
