@@ -35,11 +35,6 @@ PERFETTO_CONFIG = struct(
         # #include "perfetto_build_flags.h".
         build_config = ["//:build_config_hdr"],
 
-        # Target exposing the PERFETTO_VERSION_STRING() and
-        # PERFETTO_VERSION_SCM_REVISION() macros. This is overridden in google
-        # internal builds.
-        version_header = ["//:cc_perfetto_version_header"],
-
         zlib = ["@perfetto_dep_zlib//:zlib"],
         jsoncpp = ["@perfetto_dep_jsoncpp//:jsoncpp"],
         linenoise = ["@perfetto_dep_linenoise//:linenoise"],
@@ -50,12 +45,19 @@ PERFETTO_CONFIG = struct(
         protobuf_lite = ["@com_google_protobuf//:protobuf_lite"],
         protobuf_full = ["@com_google_protobuf//:protobuf"],
         protobuf_descriptor_proto = ["@com_google_protobuf//:descriptor_proto"],
+        # used only if PERFETTO_BUILDFLAG(PERFETTO_LLVM_DEMANGLE)
+        llvm_demangle = ["@perfetto_dep_llvm_demangle//:llvm_demangle"],
 
         # The Python targets are empty on the standalone build because we assume
         # any relevant deps are installed on the system or are not applicable.
         protobuf_py = [],
         pandas_py = [],
         tp_vendor_py = [],
+
+        # Indirection used within google internal builds. Embedders aren't
+        # expected to modify these.
+        version_header = ["//:cc_perfetto_version_header"],
+        perfetto_demangle = [ "//:src_trace_processor_demangle" ],
     ),
 
     # This struct allows embedders to customize the cc_opts for Perfetto
@@ -66,6 +68,7 @@ PERFETTO_CONFIG = struct(
         jsoncpp = [],
         linenoise = [],
         sqlite = [],
+        llvm_demangle = [],
     ),
 
     # Allow Bazel embedders to change the visibility of "public" targets.
