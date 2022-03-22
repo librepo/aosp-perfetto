@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de624703_239cf391",
+        "filename": "protos/perfetto/metrics/chrome/long_latency.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1903245
+      },
+      "writtenOn": "2022-03-22T20:32:35Z",
+      "side": 1,
+      "message": "Done. `process_id` is renamed to `pid`.",
+      "parentUuid": "4d9f8f17_cb7a5037",
+      "range": {
+        "startLine": 25,
+        "startChar": 37,
+        "endLine": 26,
+        "endChar": 34
+      },
+      "revId": "d693f0ac76045ae77d87b03541492851921174b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bcd45ae2_6a837a75",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-03-22T18:07:30Z",
       "side": 1,
       "message": "Please add some comments on the message and any relevant here explaining this proto.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 1
+      },
+      "revId": "d693f0ac76045ae77d87b03541492851921174b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93243f63_13defea2",
+        "filename": "protos/perfetto/metrics/chrome/long_latency.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1903245
+      },
+      "writtenOn": "2022-03-22T20:32:35Z",
+      "side": 1,
+      "message": "Done. Comments are added for the message.",
+      "parentUuid": "bcd45ae2_6a837a75",
       "range": {
         "startLine": 20,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "451ba104_956b81c8",
+        "filename": "src/trace_processor/metrics/sql/experimental/chrome_long_latency.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1903245
+      },
+      "writtenOn": "2022-03-22T20:32:35Z",
+      "side": 1,
+      "message": "Done. `EXTRACT_ARG` indeed makes the query cleaner. Thanks for this suggestion!",
+      "parentUuid": "e31af901_881f537c",
+      "range": {
+        "startLine": 28,
+        "startChar": 17,
+        "endLine": 29,
+        "endChar": 33
+      },
+      "revId": "d693f0ac76045ae77d87b03541492851921174b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "625e1704_9d4748ca",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-03-22T18:07:30Z",
       "side": 1,
       "message": "You can remove the join once you do EXTRACT_ARG",
+      "range": {
+        "startLine": 30,
+        "startChar": 10,
+        "endLine": 32,
+        "endChar": 37
+      },
+      "revId": "d693f0ac76045ae77d87b03541492851921174b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07537fd3_b7650be7",
+        "filename": "src/trace_processor/metrics/sql/experimental/chrome_long_latency.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1903245
+      },
+      "writtenOn": "2022-03-22T20:32:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "625e1704_9d4748ca",
       "range": {
         "startLine": 30,
         "startChar": 10,
