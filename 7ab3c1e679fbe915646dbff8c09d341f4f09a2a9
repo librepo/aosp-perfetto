@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11c29831_716327cb",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2022-03-23T10:49:26Z",
+      "side": 1,
+      "message": "Would it make sense to have dedicated columns for tag and hash?",
+      "range": {
+        "startLine": 56,
+        "startChar": 10,
+        "endLine": 59,
+        "endChar": 43
+      },
+      "revId": "7ab3c1e679fbe915646dbff8c09d341f4f09a2a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a424299_f77185f0",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2022-03-23T10:49:26Z",
+      "side": 1,
+      "message": "would it make sense to extract file_name and function name as dedicated columns? For the other tasks that do not have them you could use a null value",
+      "range": {
+        "startLine": 122,
+        "startChar": 6,
+        "endLine": 124,
+        "endChar": 82
+      },
+      "revId": "7ab3c1e679fbe915646dbff8c09d341f4f09a2a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "254d6ef1_9c1e3ca2",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2022-03-23T10:49:26Z",
+      "side": 1,
+      "message": "I wonder if it would make sense to have more concrete tables here. Have one table for ThreadPool tasks where you have line and file name, one for mojo messages with message name etc. you can still have an overall view on top that gives you the full name.\n\nI would apply the same table inheritance principles as the perfetto builtin tables: you have a track table and then a thread_track, process_track, etc.\n\nyou could have a chrome_task, chrome_scheduler_task, chrome_mojo_task etc..\n\nWDYT?",
+      "range": {
+        "startLine": 171,
+        "startChar": 20,
+        "endLine": 171,
+        "endChar": 32
+      },
+      "revId": "7ab3c1e679fbe915646dbff8c09d341f4f09a2a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00a534eb_f3c87b4b",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2022-03-23T10:49:26Z",
+      "side": 1,
+      "message": "There are going to be a lot of column name clashes here: id, type, name, start_ts, end_ts, arg_set_id",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 26
+      },
+      "revId": "7ab3c1e679fbe915646dbff8c09d341f4f09a2a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
