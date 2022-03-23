@@ -56,6 +56,30 @@
       },
       "revId": "513e64c8296f19e1f6263634a1020b2ef199869a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82141661_1d815da2",
+        "filename": "ui/src/frontend/slice_details_panel.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-23T10:21:29Z",
+      "side": 1,
+      "message": "In the example traces I\u0027ve seen, they are always different:\nhttps://screenshot.googleplex.com/5RQS4cghbTRmMGP\n\nhttps://screenshot.googleplex.com/BX6Fdo4FDvUQHTW",
+      "parentUuid": "d2361941_8045e4c3",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 59
+      },
+      "revId": "513e64c8296f19e1f6263634a1020b2ef199869a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
