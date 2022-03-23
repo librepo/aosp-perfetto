@@ -1,12 +1,10 @@
 SELECT
   ts,
   value, 
-  REPLACE(name, " Freq Limit", "") AS cpu
+  name
 FROM
   counter AS c
   LEFT JOIN
-  counter_track AS t
+  cpu_counter_track AS t
   ON c.track_id = t.id
-WHERE
-  name GLOB "* Freq Limit"
-ORDER BY ts;
+ORDER BY ts, value;
