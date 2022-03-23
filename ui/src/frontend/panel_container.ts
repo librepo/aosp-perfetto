@@ -41,8 +41,14 @@ const SCROLLING_CANVAS_OVERDRAW_FACTOR = 1.2;
 // tslint:disable-next-line:no-any
 export type AnyAttrsVnode = m.Vnode<any, any>;
 
+export interface MaybeStickyPanel {
+  panel: AnyAttrsVnode;
+  sticky: boolean;
+}
+
 export interface Attrs {
-  panels: AnyAttrsVnode[];
+  panels: MaybeStickyPanel[];
+  groupLengths?: number[];
   doesScroll: boolean;
   kind: 'TRACKS'|'OVERVIEW'|'DETAILS';
 }
@@ -100,8 +106,8 @@ export class PanelContainer implements m.ClassComponent<Attrs> {
       const realPosX = pos.x - TRACK_SHELL_WIDTH;
       if (realPosX + pos.width >= minX && realPosX <= maxX &&
           pos.y + pos.height >= minY && pos.y <= maxY &&
-          this.attrs.panels[i].attrs.selectable) {
-        panels.push(this.attrs.panels[i]);
+          this.attrs.panels[i].panel.attrs.selectable) {
+        panels.push(this.attrs.panels[i].panel);
       }
     }
     return panels;
@@ -215,20 +221,46 @@ export class PanelContainer implements m.ClassComponent<Attrs> {
     perfDisplay.removeContainer(this);
   }
 
+  renderPanels(attrs: Attrs) {
+    const renderPanel = (panel: MaybeStickyPanel) => perfDebug() ?
+        m('.panel' + (panel.sticky ? '.sticky' : ''),
+          {key: panel.panel.key},
+          [
+            panel.panel,
+            m('.debug-panel-border', {key: 'debug-panel-border'})
+          ]) :
+        m('.panel' + (panel.sticky ? '.sticky' : ''),
+          {key: panel.panel.key},
+          panel.panel);
+
+    if (attrs.groupLengths === undefined) {
+      return m('.panels', attrs.panels.map(renderPanel));
+    }
+    const groups = [];
+    let start = 0;
+    for (const groupLength of attrs.groupLengths) {
+      const group = [];
+      for (let i = 0; i < groupLength; i++) {
+        group.push(renderPanel(attrs.panels[start++]));
+      }
+      groups.push(m('div', group));
+    }
+    if (start !== attrs.panels.length) {
+      throw new Error(
+          'sum of all group lengths should sum up to count of all panels');
+    }
+    return m('.panels', groups);
+  }
+
   view({attrs}: m.CVnode<Attrs>) {
     this.attrs = attrs;
-    const renderPanel = (panel: m.Vnode) => perfDebug() ?
-        m('.panel',
-          {key: panel.key},
-          [panel, m('.debug-panel-border', {key: 'debug-panel-border'})]) :
-        m('.panel', {key: panel.key}, panel);
 
     return [
       m(
           '.scroll-limiter',
           m('canvas.main-canvas'),
           ),
-      m('.panels', attrs.panels.map(renderPanel))
+      this.renderPanels(attrs)
     ];
   }
 
@@ -308,8 +340,8 @@ export class PanelContainer implements m.ClassComponent<Attrs> {
     assertTrue(panels.length === this.attrs.panels.length);
     for (let i = 0; i < panels.length; i++) {
       const rect = panels[i].getBoundingClientRect();
-      const id = this.attrs.panels[i].attrs.id ||
-          this.attrs.panels[i].attrs.trackGroupId;
+      const id = this.attrs.panels[i].panel.attrs.id ||
+          this.attrs.panels[i].panel.attrs.trackGroupId;
       this.panelPositions[i] =
           {id, height: rect.height, width: rect.width, x: rect.x, y: rect.y};
       this.totalPanelHeight += rect.height;
@@ -338,7 +370,7 @@ export class PanelContainer implements m.ClassComponent<Attrs> {
     const flowEventsRendererArgs =
         new FlowEventsRendererArgs(this.parentWidth, this.canvasHeight);
     for (let i = 0; i < panels.length; i++) {
-      const panel = panels[i];
+      const panel = panels[i].panel;
       const panelHeight = this.panelPositions[i].height;
       const yStartOnCanvas = panelYStart - canvasYStart;
 

@@ -34,7 +34,11 @@ import {globals} from './globals';
 import {LogPanel} from './logs_panel';
 import {showModal} from './modal';
 import {NotesEditorPanel} from './notes_panel';
-import {AnyAttrsVnode, PanelContainer} from './panel_container';
+import {
+  AnyAttrsVnode,
+  MaybeStickyPanel,
+  PanelContainer
+} from './panel_container';
 import {PivotTable} from './pivot_table';
 import {ColumnDisplay, ColumnPicker} from './pivot_table_editor';
 import {PivotTableHelper} from './pivot_table_helper';
@@ -389,7 +393,7 @@ export class DetailsPanel implements m.ClassComponent {
     const panel = currentTabDetails ?
         currentTabDetails.vnode :
         detailsPanels.values().next().value?.vnode;
-    const panels = panel ? [panel] : [];
+    const panels: MaybeStickyPanel[] = panel ? [{panel, sticky: false}] : [];
 
     return m(
         '.details-content',
