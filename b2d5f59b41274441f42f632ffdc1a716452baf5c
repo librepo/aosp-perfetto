@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6a1d57d_aed30ddf",
+        "filename": "src/trace_processor/util/protozero_to_text.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-03-23T15:15:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61dd182a_7a9a31ff",
+      "range": {
+        "startLine": 173,
+        "startChar": 6,
+        "endLine": 173,
+        "endChar": 27
+      },
+      "revId": "b2d5f59b41274441f42f632ffdc1a716452baf5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "827e0100_38e2fdd0",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-03-19T14:25:20Z",
       "side": 1,
       "message": "nit: comment a bit stale",
+      "range": {
+        "startLine": 276,
+        "startChar": 35,
+        "endLine": 276,
+        "endChar": 44
+      },
+      "revId": "b2d5f59b41274441f42f632ffdc1a716452baf5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86480382_b28a5e98",
+        "filename": "src/trace_processor/util/protozero_to_text.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-03-23T15:15:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "827e0100_38e2fdd0",
       "range": {
         "startLine": 276,
         "startChar": 35,
