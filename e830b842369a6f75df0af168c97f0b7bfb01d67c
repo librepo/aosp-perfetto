@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "844830a8_03efd3e6",
+        "filename": "include/perfetto/ext/base/hash.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-03-23T16:22:18Z",
+      "side": 1,
+      "message": "hmm.. Makes sense.. it might not be significant improvement for small strings.",
+      "parentUuid": "54a670c3_7702ad57",
+      "range": {
+        "startLine": 46,
+        "startChar": 7,
+        "endLine": 46,
+        "endChar": 13
+      },
+      "revId": "e830b842369a6f75df0af168c97f0b7bfb01d67c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb634ad2_b44bdf70",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-03-23T01:48:51Z",
       "side": 1,
       "message": "Why not make this a member of `Hash`? The memblock version doesn\u0027t seem to be used so maybe we can leave that out.",
+      "range": {
+        "startLine": 95,
+        "startChar": 16,
+        "endLine": 95,
+        "endChar": 27
+      },
+      "revId": "e830b842369a6f75df0af168c97f0b7bfb01d67c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdd37379_5d043b91",
+        "filename": "include/perfetto/ext/base/hash.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-03-23T16:22:18Z",
+      "side": 1,
+      "message": "Will make it member of Hash class, but I am not sure about what conventions we follow in general.\n\nPersonally, I would would like it to be an independent function and not pollute Hash class, since it\u0027s a wrapper on top of Hash class.",
+      "parentUuid": "fb634ad2_b44bdf70",
       "range": {
         "startLine": 95,
         "startChar": 16,
