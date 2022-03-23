@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9b7aea80_5223cb05",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-03-23T16:33:53Z",
+      "side": 1,
+      "message": "I can think of something like this:\n- ArgsTranslationTable gets a new method like TranslateUnsignedIntegerArg(const Key\u0026 key, uint64_t value, BoundInserter\u0026 inserter)\n- This logic moves from here to that method, and here we just call  args_translation_table_.TranslateUnsignedIntegerArg(key, value, inserter_).\n- In the future, that method can match and translate other args internally, too (the next one coming is chrome user action hash -\u003e chrome user action name)\n- ArgsTranslationTable::kChromeHistogram... constants become private, and so does TranslateChromeHistogramHash.\n\nWDYT about this approach?",
+      "parentUuid": "25260bb2_af3f4572",
+      "range": {
+        "startLine": 93,
+        "startChar": 55,
+        "endLine": 95,
+        "endChar": 67
+      },
+      "revId": "2dd8e3f72eb39bfab883060afe894a4259de31bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "62bdace6_9cdf834f",
         "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
         "patchSetId": 7
@@ -37,6 +61,30 @@
       "writtenOn": "2022-03-23T16:12:35Z",
       "side": 1,
       "message": "Just had a thought here. Should we perhaps intern this string in the constructor of args_translation_table_ and make it available here to use the stringid directly? would save from having to do this exposing this + having to do the translation every time.",
+      "range": {
+        "startLine": 98,
+        "startChar": 29,
+        "endLine": 100,
+        "endChar": 59
+      },
+      "revId": "2dd8e3f72eb39bfab883060afe894a4259de31bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0454682_41076ea0",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-03-23T16:33:53Z",
+      "side": 1,
+      "message": "Let\u0027s agree on what we want to do in the comment above first, as it may affect this part.\n\nBut generally yes, it should be straightforward to get and save the StringId in a constructor.",
+      "parentUuid": "62bdace6_9cdf834f",
       "range": {
         "startLine": 98,
         "startChar": 29,
