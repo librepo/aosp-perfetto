@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44c4de15_e52a1647",
+        "filename": "include/perfetto/ext/trace_processor/BUILD.gn",
+        "patchSetId": 16
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-23T17:58:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e08609b4_cbd235b1",
+      "range": {
+        "startLine": 25,
+        "startChar": 12,
+        "endLine": 25,
+        "endChar": 20
+      },
+      "revId": "2e696295743644f8625b252e640d851a76a36876",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "784602b5_df7c0649",
@@ -119,6 +143,30 @@
       "side": 1,
       "message": "I think you should just be able to call .release and then use free directly as the string_destructor type afaik (since under the hood, base::FreeDeleter is just calling free).",
       "parentUuid": "39583462_2dc80988",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 5
+      },
+      "revId": "2e696295743644f8625b252e640d851a76a36876",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04673356_d00fa3d7",
+        "filename": "include/perfetto/ext/trace_processor/demangle.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-23T17:58:21Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "20d1f9e7_b0d46b2e",
       "range": {
         "startLine": 25,
         "startChar": 0,
