@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef8d371b_6a8eff74",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 1006,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-03-23T09:52:02Z",
+      "side": 1,
+      "message": "We\u0027ll need to reset this at somepoint? At least whenever we load a new trace for example.",
+      "range": {
+        "startLine": 1006,
+        "startChar": 0,
+        "endLine": 1006,
+        "endChar": 42
+      },
+      "revId": "622c38a686bbccc2b941be4447e4502e45d23a8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42a7fdc0_c66038a6",
+        "filename": "ui/src/frontend/flamegraph_panel.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-03-23T09:52:02Z",
+      "side": 1,
+      "message": "nit: use \u0027 rather than ` unless you your interpolating something into the string",
+      "range": {
+        "startLine": 181,
+        "startChar": 14,
+        "endLine": 181,
+        "endChar": 15
+      },
+      "revId": "622c38a686bbccc2b941be4447e4502e45d23a8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
