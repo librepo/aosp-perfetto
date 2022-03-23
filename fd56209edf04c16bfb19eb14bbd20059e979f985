@@ -16,6 +16,23 @@
       "message": "ptal",
       "revId": "fd56209edf04c16bfb19eb14bbd20059e979f985",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65d0b9fb_2aaf8e5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-23T17:12:36Z",
+      "side": 1,
+      "message": "Actually no. I think this file is completely ignored and overridden by copybara",
+      "revId": "fd56209edf04c16bfb19eb14bbd20059e979f985",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
