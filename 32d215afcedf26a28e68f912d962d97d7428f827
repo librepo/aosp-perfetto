@@ -16,6 +16,23 @@
       "message": "Please take a look.",
       "revId": "32d215afcedf26a28e68f912d962d97d7428f827",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b7cee12_51830554",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-03-23T17:00:54Z",
+      "side": 1,
+      "message": "I think the docs for TP might be wrong because I checked this in the review :( We should probably update:\nhttps://source.corp.google.com/android/external/perfetto/src/trace_processor/tables/metadata_tables.h;l\u003d72?q\u003dmetadata_tables\u0026sq\u003dpackage:android$%20f:external%2Fperfetto",
+      "revId": "32d215afcedf26a28e68f912d962d97d7428f827",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
