@@ -34,7 +34,7 @@ import {globals} from './globals';
 import {LogPanel} from './logs_panel';
 import {showModal} from './modal';
 import {NotesEditorPanel} from './notes_panel';
-import {AnyAttrsVnode, PanelContainer} from './panel_container';
+import {PanelContainer, PanelVnode} from './panel_container';
 import {PivotTable} from './pivot_table';
 import {ColumnDisplay, ColumnPicker} from './pivot_table_editor';
 import {PivotTableHelper} from './pivot_table_helper';
@@ -221,7 +221,7 @@ export class DetailsPanel implements m.ClassComponent {
     interface DetailsPanel {
       key: string;
       name: string;
-      vnode: AnyAttrsVnode;
+      vnode: PanelVnode;
     }
 
     const detailsPanels: DetailsPanel[] = [];
