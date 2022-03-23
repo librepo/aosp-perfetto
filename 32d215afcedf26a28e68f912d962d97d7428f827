@@ -87,6 +87,24 @@
       "parentUuid": "48f51810_f9717c7b",
       "revId": "32d215afcedf26a28e68f912d962d97d7428f827",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa7bb817_078faef9",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-03-23T17:46:31Z",
+      "side": 1,
+      "message": "err... sorry I think gerrit got a partial comment from another tab. Ignore that one.",
+      "parentUuid": "38ef5f5b_d462ba11",
+      "revId": "32d215afcedf26a28e68f912d962d97d7428f827",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
