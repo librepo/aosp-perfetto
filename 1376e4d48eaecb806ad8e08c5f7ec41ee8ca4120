@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0b2cc1d0_22f4aad2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-03-23T15:15:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0e36f7df_885a6eb3",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 46
+      },
+      "revId": "1376e4d48eaecb806ad8e08c5f7ec41ee8ca4120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e440c35c_a4b61112",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -54,6 +78,30 @@
       "writtenOn": "2022-03-19T16:17:56Z",
       "side": 1,
       "message": "For my sake: could you elaborate what\u0027s wrong (encoding, accessors, decoding?), and whether it\u0027s of high importance to fix? This comment feels quite ominous without extra context.",
+      "range": {
+        "startLine": 116,
+        "startChar": 26,
+        "endLine": 116,
+        "endChar": 51
+      },
+      "revId": "1376e4d48eaecb806ad8e08c5f7ec41ee8ca4120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7b39042_28a3e49c",
+        "filename": "src/protozero/test/example_proto/test_messages.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-03-23T15:15:47Z",
+      "side": 1,
+      "message": "Good point.\n\nThe accessors are broken because std::vector\u003cbool\u003e is special and it\u0027s not possible to take the address of an element there.\n\nI changed the comment to simply state that repeated bool fields are not supported.",
+      "parentUuid": "a652a9b2_1d6d10c5",
       "range": {
         "startLine": 116,
         "startChar": 26,
@@ -111,6 +159,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19851576_59a10d84",
+        "filename": "src/trace_processor/util/protozero_to_text.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-03-23T15:15:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4b9ae7e_c2d5f14b",
+      "range": {
+        "startLine": 260,
+        "startChar": 1,
+        "endLine": 261,
+        "endChar": 40
+      },
+      "revId": "1376e4d48eaecb806ad8e08c5f7ec41ee8ca4120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0594e0f8_be6f3c11",
@@ -148,6 +220,30 @@
       "side": 1,
       "message": "+1",
       "parentUuid": "0594e0f8_be6f3c11",
+      "range": {
+        "startLine": 339,
+        "startChar": 42,
+        "endLine": 339,
+        "endChar": 43
+      },
+      "revId": "1376e4d48eaecb806ad8e08c5f7ec41ee8ca4120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fbc8c17_8f13d0ba",
+        "filename": "src/trace_processor/util/protozero_to_text.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-03-23T15:15:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cc03cdc_00704ff1",
       "range": {
         "startLine": 339,
         "startChar": 42,
