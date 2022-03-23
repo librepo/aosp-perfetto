@@ -507,8 +507,11 @@ export class SelectionController extends Controller<'main'> {
           SELECT tid, name, upid
           FROM thread
           WHERE utid = ${utid};
-      `)).firstRow({tid: NUM, name: STR, upid: NUM_NULL});
-    const threadDetails = {tid: threadInfo.tid, threadName: threadInfo.name};
+      `)).firstRow({tid: NUM, name: STR_NULL, upid: NUM_NULL});
+    const threadDetails = {
+      tid: threadInfo.tid,
+      threadName: threadInfo.name || ''
+    };
     if (threadInfo.upid) {
       return Object.assign(
           {}, threadDetails, await this.computeProcessDetails(threadInfo.upid));
