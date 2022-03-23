@@ -72,6 +72,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d4990a54_34ccf168",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-03-23T15:27:15Z",
+      "side": 1,
+      "message": "I wonder if this is worth the complexity here (perfetto tables do this mostly to optimise the storage, which isn\u0027t really a big issue here)?\n\nIt seems that just adding a \"type\" column (with \"java\", \"scheduler\", \"mojo\" and \"other\" values should be enough here).",
+      "parentUuid": "254d6ef1_9c1e3ca2",
+      "range": {
+        "startLine": 171,
+        "startChar": 20,
+        "endLine": 171,
+        "endChar": 32
+      },
+      "revId": "7ab3c1e679fbe915646dbff8c09d341f4f09a2a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "00a534eb_f3c87b4b",
         "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks.sql",
         "patchSetId": 4
@@ -83,6 +107,30 @@
       "writtenOn": "2022-03-23T10:49:26Z",
       "side": 1,
       "message": "There are going to be a lot of column name clashes here: id, type, name, start_ts, end_ts, arg_set_id",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 26
+      },
+      "revId": "7ab3c1e679fbe915646dbff8c09d341f4f09a2a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4390e2c5_c4c3f699",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-03-23T15:27:15Z",
+      "side": 1,
+      "message": "Yeah, I need to fix this, thanks for spotting.",
+      "parentUuid": "00a534eb_f3c87b4b",
       "range": {
         "startLine": 172,
         "startChar": 0,
