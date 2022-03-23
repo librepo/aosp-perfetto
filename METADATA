@@ -1,3 +1,7 @@
 third_party {
   license_type: NOTICE
 }
+
+g3doc {
+  indexed_in_moma: false
+}
