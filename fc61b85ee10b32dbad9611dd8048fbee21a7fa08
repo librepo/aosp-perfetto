@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf747ba5_648adc9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-23T22:49:16Z",
+      "side": 1,
+      "message": "So this is what I had in mind when I said I wanted to decouple the DOM elements from the mithril hierarchy in the meeting.\nSee if this has sense.\nIf it does should be easier to create extra DOM elements (e.g. a \u003cdiv class\u003d\"panelgroup\"\u003e) to limit the stickyness in a follow up CL.\n\nDidn\u0027t test it other than a superficial smoke test.",
+      "revId": "fc61b85ee10b32dbad9611dd8048fbee21a7fa08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
