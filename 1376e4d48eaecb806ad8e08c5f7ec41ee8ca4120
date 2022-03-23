@@ -112,6 +112,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5657bd1e_6e24d9fb",
+        "filename": "src/protozero/test/example_proto/test_messages.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-03-23T18:36:17Z",
+      "side": 1,
+      "message": "Right, so the generated c++\u0027s assumptions don\u0027t hold up with the vec\u003cbool\u003e proxy accessors.\n\nDo you know whether the code generator throws an error if someone tries to use \"repeated bool\" already, or should we add that? I\u0027d be scared if it\u0027s not apparent that generated code is invalid.",
+      "parentUuid": "f7b39042_28a3e49c",
+      "range": {
+        "startLine": 116,
+        "startChar": 26,
+        "endLine": 116,
+        "endChar": 51
+      },
+      "revId": "1376e4d48eaecb806ad8e08c5f7ec41ee8ca4120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b555e4a4_14bd0c83",
