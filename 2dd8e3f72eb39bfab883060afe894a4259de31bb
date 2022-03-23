@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4dd56e33_d41391b1",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-03-23T16:42:05Z",
+      "side": 1,
+      "message": "This is a good point.\n\nAt the moment, there\u0027re two types of known use cases:\n1. Generate a name based on a hash. We want to add both args in this case.\n2. For deobfuscating Java event names, we want effectively in-place field value replacement.",
+      "parentUuid": "888b7e46_54479209",
+      "range": {
+        "startLine": 93,
+        "startChar": 55,
+        "endLine": 95,
+        "endChar": 67
+      },
+      "revId": "2dd8e3f72eb39bfab883060afe894a4259de31bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "62bdace6_9cdf834f",
         "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
         "patchSetId": 7
