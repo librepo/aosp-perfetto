@@ -112,9 +112,12 @@ export class TrackGroupPanel extends Panel<Attrs> {
       child = this.summaryTrackState.labels.join(', ');
     }
 
-    return m(
+    const trackGroupPanel = m(
         `.track-group-panel[collapsed=${collapsed}]`,
-        {id: 'track_' + this.trackGroupId},
+        {
+          id: 'track_' + this.trackGroupId,
+          key: 'trackgroup_' + this.trackGroupId,
+        },
         m(`.shell`,
           {
             onclick: (e: MouseEvent) => {
@@ -150,6 +153,9 @@ export class TrackGroupPanel extends Panel<Attrs> {
                               {track: this.summaryTrack},
                               this.trackGroupState.collapsed ? '' : child) :
                             null);
+    return trackGroupPanel;
+    // assertTrue(Array.isArray(children));
+    // return [trackGroupPanel, ...(children as m.ChildArray)];
   }
 
   oncreate(vnode: m.CVnodeDOM<Attrs>) {
