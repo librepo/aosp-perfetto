@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "888b7e46_54479209",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-23T16:35:58Z",
+      "side": 1,
+      "message": "Will we always want the raw arg as well as the translated arg? That is, is there ever a situation where we do the translation but *don\u0027t* want to store the untranslated one?",
+      "parentUuid": "9b7aea80_5223cb05",
+      "range": {
+        "startLine": 93,
+        "startChar": 55,
+        "endLine": 95,
+        "endChar": 67
+      },
+      "revId": "2dd8e3f72eb39bfab883060afe894a4259de31bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "62bdace6_9cdf834f",
         "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
         "patchSetId": 7
