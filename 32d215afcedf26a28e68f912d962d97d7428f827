@@ -51,6 +51,42 @@
       "parentUuid": "6b7cee12_51830554",
       "revId": "32d215afcedf26a28e68f912d962d97d7428f827",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37523bf4_aed5162b",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-03-23T17:43:48Z",
+      "side": 1,
+      "message": "Sorry, I meant there is a specific thing in the docs for if the column is nullable: https://screenshot.googleplex.com/6L3jn9R9jobWNrr\n\n\nNot sure how to make it happen though, you might need to chat to Lalit. Lets land this for now in any case.",
+      "parentUuid": "48f51810_f9717c7b",
+      "revId": "32d215afcedf26a28e68f912d962d97d7428f827",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38ef5f5b_d462ba11",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-03-23T17:43:48Z",
+      "side": 1,
+      "message": "No",
+      "parentUuid": "48f51810_f9717c7b",
+      "revId": "32d215afcedf26a28e68f912d962d97d7428f827",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
