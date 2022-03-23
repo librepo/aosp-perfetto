@@ -71,7 +71,7 @@ PERFETTO_TP_TABLE(PERFETTO_TP_METADATA_TABLE_DEF);
 //                         used as a primary key. Use |utid| instead.
 // @param name             The name of the thread. Can be populated from many
 //                         sources (e.g. ftrace, /proc scraping, track event
-//                         etc).
+//                         etc). It can also be NULL.
 // @param start_ts         The start timestamp of this thread (if known). Is
 //                         null in most cases unless a thread creation event is
 //                         enabled (e.g. task_newtask ftrace event on
@@ -108,7 +108,7 @@ PERFETTO_TP_TABLE(PERFETTO_TP_THREAD_TABLE_DEF);
 //                        used as a primary key. Use |upid| instead.
 // @param name            The name of the process. Can be populated from many
 //                        sources (e.g. ftrace, /proc scraping, track event
-//                        etc).
+//                        etc). It can also be NULL.
 // @param start_ts        The start timestamp of this process (if known). Is
 //                        null in most cases unless a process creation event is
 //                        enabled (e.g. task_newtask ftrace event on
