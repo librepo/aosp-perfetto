@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05e212bd_b2bb97fd",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-03-23T15:49:12Z",
+      "side": 1,
+      "message": "The bug linked here points to a discussion on another chrome bug, on which Eric suggested to have these easy-to-use wrappers.",
+      "parentUuid": "301000e0_00343af6",
+      "range": {
+        "startLine": 118,
+        "startChar": 18,
+        "endLine": 118,
+        "endChar": 21
+      },
+      "revId": "a3527ae262cfde9d6a0c29a4811fb15a9e0360c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08c823ae_f4704a55",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-03-23T01:37:55Z",
       "side": 1,
       "message": "Didn\u0027t we already add this behind a flag before?",
+      "range": {
+        "startLine": 217,
+        "startChar": 5,
+        "endLine": 217,
+        "endChar": 14
+      },
+      "revId": "a3527ae262cfde9d6a0c29a4811fb15a9e0360c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4463a35c_016ffe97",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-03-23T15:49:12Z",
+      "side": 1,
+      "message": "Moved it here - aosp/2039057",
+      "parentUuid": "08c823ae_f4704a55",
       "range": {
         "startLine": 217,
         "startChar": 5,
