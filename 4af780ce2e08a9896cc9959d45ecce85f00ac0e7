@@ -95,6 +95,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13d1a0c8_5fa26a47",
+        "filename": "BUILD.extras",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-03-23T15:34:10Z",
+      "side": 1,
+      "message": "resolving",
+      "parentUuid": "23fb6abe_035948f3",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 55
+      },
+      "revId": "4af780ce2e08a9896cc9959d45ecce85f00ac0e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f071c44c_24c0e01e",
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "Right, but then how does one opt out of the llvm demangler, and switch to cxx abi one?\n* (a) BUILD_FLAG override\n* (b) PERFETTO_CONFIG override\n* (c) both\n\nTell me where I\u0027m wrong with this reasoning:\n* Since under some BUILD_FLAG configuration, the bazel trace_processor will have a dependency on llvm-demangle sources, there must be a chain of BUILD deps that links the two by default.\n\n* PERFETTO_CONFIG.deps.llvm_demangle allows the embedder to null out (i.e. prune) the BUILD llvm dependency. So that they can change to the cxxabi implementation by both (1) setting this config var to an empty list, (2) setting BUILD_FLAG(USE_LLVM) to false in their build config. This is the same as the zlib pattern above, but with an extra shim layer for google-internal reasons.\n\n* To allow for the llvm-vs-cxxabi choice to be made at the PERFETTO_CONFIG.deps.perfetto_demangle level, it\u0027d need to be two distinct implementations (src/trace_processor/demangle_with_llvm.cc and src/trace_processor/demangle_with_cxxabi.cc), maybe even with different headers to allow for trace_processor_impl to select the function to call based on build flags.\n\n* Even with parallel implementations, won\u0027t bazel still try to build demangle_with_llvm, even if it\u0027s unused by trace_processor? So it\u0027ll still force the embedder to have \"@perfetto_dep_llvm_demangle//:llvm_demangle\" be valid, and that\u0027d require dummy empty local repository definitions, which is more clumsy than letting them null out that reference at the PERFETTO_CONFIG.deps level?",
       "parentUuid": "f071c44c_24c0e01e",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 72
+      },
+      "revId": "4af780ce2e08a9896cc9959d45ecce85f00ac0e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0320385a_e2830426",
+        "filename": "bazel/standalone/perfetto_cfg.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-03-23T15:34:10Z",
+      "side": 1,
+      "message": "resolving since we settled on having the two PERFETTO_CONFIG extension points after all.",
+      "parentUuid": "31d6dacb_43bae2e5",
       "range": {
         "startLine": 48,
         "startChar": 0,

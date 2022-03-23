@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d3e1006_8f183ec8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-03-23T15:34:10Z",
+      "side": 1,
+      "message": "I believe this is finally ready for review. PTAL when you have time. I\u0027ll update the internal bug with what needs to happen in google-internal builds.",
+      "revId": "2e696295743644f8625b252e640d851a76a36876",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e08609b4_cbd235b1",
+        "filename": "include/perfetto/ext/trace_processor/BUILD.gn",
+        "patchSetId": 16
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-03-23T15:34:10Z",
+      "side": 1,
+      "message": "note to reviewers: this is what I settled on for allowing the whole of \"src/trace_processor:demangle\" cc_lib to be swapped out - this header is a separate filegroup in Bazel, so that the overriding implementation can still use it. And trace_processor_impl.cc always assumes this header.",
+      "range": {
+        "startLine": 25,
+        "startChar": 12,
+        "endLine": 25,
+        "endChar": 20
+      },
+      "revId": "2e696295743644f8625b252e640d851a76a36876",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
