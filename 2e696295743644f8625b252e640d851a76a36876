@@ -83,6 +83,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "39583462_2dc80988",
+        "filename": "include/perfetto/ext/trace_processor/demangle.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-03-23T16:28:06Z",
+      "side": 1,
+      "message": "Sure, makes sense. trace_processor_impl callsite will need to unpack the results back into a raw string and a `sqlite3_destructor_type` though. Can the deleter be safely cast to the destructor type?",
+      "parentUuid": "784602b5_df7c0649",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 5
+      },
+      "revId": "2e696295743644f8625b252e640d851a76a36876",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "41a3caa8_8e19f4dd",
         "filename": "src/trace_processor/BUILD.gn",
         "patchSetId": 16
@@ -94,6 +118,30 @@
       "writtenOn": "2022-03-23T15:40:47Z",
       "side": 1,
       "message": "I don\u0027t think we need enable_perfetto_trace_processor_sqlite wrapping here.",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 42
+      },
+      "revId": "2e696295743644f8625b252e640d851a76a36876",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2457ec85_4e5431be",
+        "filename": "src/trace_processor/BUILD.gn",
+        "patchSetId": 16
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-03-23T16:28:06Z",
+      "side": 1,
+      "message": "Yeah, this might as well be built regardless of trace_processor.",
+      "parentUuid": "41a3caa8_8e19f4dd",
       "range": {
         "startLine": 57,
         "startChar": 4,
