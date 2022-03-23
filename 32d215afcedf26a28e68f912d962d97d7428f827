@@ -33,6 +33,24 @@
       "message": "I think the docs for TP might be wrong because I checked this in the review :( We should probably update:\nhttps://source.corp.google.com/android/external/perfetto/src/trace_processor/tables/metadata_tables.h;l\u003d72?q\u003dmetadata_tables\u0026sq\u003dpackage:android$%20f:external%2Fperfetto",
       "revId": "32d215afcedf26a28e68f912d962d97d7428f827",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48f51810_f9717c7b",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-23T17:38:29Z",
+      "side": 1,
+      "message": "Added some text saying the fields can be null.",
+      "parentUuid": "6b7cee12_51830554",
+      "revId": "32d215afcedf26a28e68f912d962d97d7428f827",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
