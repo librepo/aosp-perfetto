@@ -16,6 +16,29 @@
       "message": "So this is what I had in mind when I said I wanted to decouple the DOM elements from the mithril hierarchy in the meeting.\nSee if this has sense.\nIf it does should be easier to create extra DOM elements (e.g. a \u003cdiv class\u003d\"panelgroup\"\u003e) to limit the stickyness in a follow up CL.\n\nDidn\u0027t test it other than a superficial smoke test.",
       "revId": "fc61b85ee10b32dbad9611dd8048fbee21a7fa08",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cd66cc1_0f8253c7",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-03-24T12:09:07Z",
+      "side": 1,
+      "message": "For the record: talked with Primiano about this part offline, it would be great to avoid this kind of modification of VDOM during the rendering. A possible approach would be to pass the structured VDOM directly into this component, and only walk it in order to collect flat PanelVnode leaves for area calculation logic",
+      "range": {
+        "startLine": 229,
+        "startChar": 4,
+        "endLine": 229,
+        "endChar": 56
+      },
+      "revId": "fc61b85ee10b32dbad9611dd8048fbee21a7fa08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
