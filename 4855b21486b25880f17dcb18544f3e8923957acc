@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "159ae1ba_6d5cba0f",
+        "filename": "protos/perfetto/metrics/chrome/histogram_hashes.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-03-24T16:05:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd7720a1_64c13605",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 1
+      },
+      "revId": "4855b21486b25880f17dcb18544f3e8923957acc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34551d8d_f3870385",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-03-24T15:55:15Z",
       "side": 1,
       "message": "Please use args not internal_args; it\u0027s prefixed internal for a reason :)",
+      "range": {
+        "startLine": 22,
+        "startChar": 9,
+        "endLine": 22,
+        "endChar": 22
+      },
+      "revId": "4855b21486b25880f17dcb18544f3e8923957acc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a29f591b_141f11d9",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_histogram_hashes.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-03-24T16:05:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34551d8d_f3870385",
       "range": {
         "startLine": 22,
         "startChar": 9,
