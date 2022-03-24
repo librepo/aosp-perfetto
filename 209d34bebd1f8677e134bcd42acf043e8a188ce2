@@ -77,6 +77,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7b02bc2d_41dbb62d",
+        "filename": "include/perfetto/ext/trace_processor/demangle.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-03-24T16:17:17Z",
+      "side": 1,
+      "message": "Will do before submission. Thanks.",
+      "parentUuid": "3cf6873e_72fc9e97",
+      "range": {
+        "startLine": 27,
+        "startChar": 41,
+        "endLine": 27,
+        "endChar": 49
+      },
+      "revId": "209d34bebd1f8677e134bcd42acf043e8a188ce2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f6860251_237ea158",
         "filename": "src/trace_processor/BUILD.gn",
         "patchSetId": 20
@@ -88,6 +112,30 @@
       "writtenOn": "2022-03-24T16:04:49Z",
       "side": 1,
       "message": "Is this a static library because of the C++17 stuff? If so, can we add a comment here so we don\u0027t turn this back into a source_set in the future?",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 28
+      },
+      "revId": "209d34bebd1f8677e134bcd42acf043e8a188ce2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16d0489c_6ccd700f",
+        "filename": "src/trace_processor/BUILD.gn",
+        "patchSetId": 20
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-03-24T16:17:17Z",
+      "side": 1,
+      "message": "It\u0027s a static library to convince the bazel generator to emit the right \"hdrs\", iirc. It was to do with this logic: https://cs.android.com/android/platform/superproject/+/master:external/perfetto/tools/gen_bazel;l\u003d447;drc\u003d7d37c75dfe40ef65caab1b5b449a79e8ede41420\n\nThere may very well be a more sane approach, but this \"worked\" while I was trying to keep all build systems happy, so I left it at that.",
+      "parentUuid": "f6860251_237ea158",
       "range": {
         "startLine": 56,
         "startChar": 0,
