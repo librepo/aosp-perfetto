@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "689e7d0e_7b342e22",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 1006,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-24T11:37:29Z",
+      "side": 1,
+      "message": "At the moment, that\u0027s done implicitly when we load a new trace, because in the empty state this boolean is false.\n\nI\u0027m not sure which one is worse: relying on this boolean being set implicitly by the empty state or having an action that sets the boolean explicitly on trace load(but then the action would have no effect).\n\nWhat do you think?",
+      "parentUuid": "ef8d371b_6a8eff74",
+      "range": {
+        "startLine": 1006,
+        "startChar": 0,
+        "endLine": 1006,
+        "endChar": 42
+      },
+      "revId": "622c38a686bbccc2b941be4447e4502e45d23a8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "42a7fdc0_c66038a6",
         "filename": "ui/src/frontend/flamegraph_panel.ts",
         "patchSetId": 6
@@ -37,6 +61,30 @@
       "writtenOn": "2022-03-23T09:52:02Z",
       "side": 1,
       "message": "nit: use \u0027 rather than ` unless you your interpolating something into the string",
+      "range": {
+        "startLine": 181,
+        "startChar": 14,
+        "endLine": 181,
+        "endChar": 15
+      },
+      "revId": "622c38a686bbccc2b941be4447e4502e45d23a8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "804c548c_4ce6012a",
+        "filename": "ui/src/frontend/flamegraph_panel.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-24T11:37:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42a7fdc0_c66038a6",
       "range": {
         "startLine": 181,
         "startChar": 14,
