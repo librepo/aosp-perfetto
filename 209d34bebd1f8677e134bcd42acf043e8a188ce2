@@ -99,6 +99,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce85b003_52d2a872",
+        "filename": "include/perfetto/ext/trace_processor/demangle.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-24T17:32:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7b02bc2d_41dbb62d",
+      "range": {
+        "startLine": 27,
+        "startChar": 41,
+        "endLine": 27,
+        "endChar": 49
+      },
+      "revId": "209d34bebd1f8677e134bcd42acf043e8a188ce2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6860251_237ea158",
@@ -136,6 +160,30 @@
       "side": 1,
       "message": "It\u0027s a static library to convince the bazel generator to emit the right \"hdrs\", iirc. It was to do with this logic: https://cs.android.com/android/platform/superproject/+/master:external/perfetto/tools/gen_bazel;l\u003d447;drc\u003d7d37c75dfe40ef65caab1b5b449a79e8ede41420\n\nThere may very well be a more sane approach, but this \"worked\" while I was trying to keep all build systems happy, so I left it at that.",
       "parentUuid": "f6860251_237ea158",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 28
+      },
+      "revId": "209d34bebd1f8677e134bcd42acf043e8a188ce2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af5a24e9_a8666124",
+        "filename": "src/trace_processor/BUILD.gn",
+        "patchSetId": 20
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-24T17:32:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "16d0489c_6ccd700f",
       "range": {
         "startLine": 56,
         "startChar": 0,
