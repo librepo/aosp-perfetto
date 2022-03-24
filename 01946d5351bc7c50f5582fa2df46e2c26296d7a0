@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0157cb69_89e6f0c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-24T15:58:38Z",
+      "side": 1,
+      "message": "LGTM % a few nits",
+      "revId": "01946d5351bc7c50f5582fa2df46e2c26296d7a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8144365_9f197fd2",
+        "filename": "src/trace_processor/importers/common/args_translation_table.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-24T15:58:38Z",
+      "side": 1,
+      "message": "nit: don\u0027t need this prefix anymore",
+      "range": {
+        "startLine": 34,
+        "startChar": 17,
+        "endLine": 34,
+        "endChar": 37
+      },
+      "revId": "01946d5351bc7c50f5582fa2df46e2c26296d7a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8a879c2_5d9b957e",
+        "filename": "src/trace_processor/importers/common/args_translation_table.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-24T15:58:38Z",
+      "side": 1,
+      "message": "I would remove this - it\u0027s up to the caller what to do if false is returned. Just say here that this function has not added anything if returning false.",
+      "range": {
+        "startLine": 41,
+        "startChar": 52,
+        "endLine": 42,
+        "endChar": 26
+      },
+      "revId": "01946d5351bc7c50f5582fa2df46e2c26296d7a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f1717a3_3cb8c344",
+        "filename": "src/trace_processor/importers/common/args_translation_table.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-24T15:58:38Z",
+      "side": 1,
+      "message": "Please store a pointer (i.e. TraceStorage* not TraceStorage\u0026). This aligns with the code elsewhere in Perfetto",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 25
+      },
+      "revId": "01946d5351bc7c50f5582fa2df46e2c26296d7a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
