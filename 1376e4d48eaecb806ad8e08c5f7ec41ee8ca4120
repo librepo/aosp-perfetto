@@ -136,6 +136,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5aa29107_b2318f2c",
+        "filename": "src/protozero/test/example_proto/test_messages.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-03-24T10:38:52Z",
+      "side": 1,
+      "message": "The code generator doesn\u0027t throw any error at the moment (it clearly should). I\u0027ve opened https://b.corp.google.com/issues/226551553 to keep track of this.",
+      "parentUuid": "5657bd1e_6e24d9fb",
+      "range": {
+        "startLine": 116,
+        "startChar": 26,
+        "endLine": 116,
+        "endChar": 51
+      },
+      "revId": "1376e4d48eaecb806ad8e08c5f7ec41ee8ca4120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b555e4a4_14bd0c83",
