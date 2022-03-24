@@ -33,6 +33,69 @@
       "message": "Still lg",
       "revId": "209d34bebd1f8677e134bcd42acf043e8a188ce2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23118a0a_308378e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-24T16:04:49Z",
+      "side": 1,
+      "message": "LGTM with a couple of nits",
+      "revId": "209d34bebd1f8677e134bcd42acf043e8a188ce2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cf6873e_72fc9e97",
+        "filename": "include/perfetto/ext/trace_processor/demangle.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-24T16:04:49Z",
+      "side": 1,
+      "message": "nit: I think this should be capitalized. Also should we put this in a nested namespace (e.g. in demangle namespace?). Feels a bit strange to put this directly in top level TP namespace.",
+      "range": {
+        "startLine": 27,
+        "startChar": 41,
+        "endLine": 27,
+        "endChar": 49
+      },
+      "revId": "209d34bebd1f8677e134bcd42acf043e8a188ce2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6860251_237ea158",
+        "filename": "src/trace_processor/BUILD.gn",
+        "patchSetId": 20
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-24T16:04:49Z",
+      "side": 1,
+      "message": "Is this a static library because of the C++17 stuff? If so, can we add a comment here so we don\u0027t turn this back into a source_set in the future?",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 28
+      },
+      "revId": "209d34bebd1f8677e134bcd42acf043e8a188ce2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
