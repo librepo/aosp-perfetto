@@ -224,6 +224,27 @@ TEST(ProguardParserTest, DuplicateFieldSame) {
           .ok());
 }
 
+TEST(ProguardParserTest, EmptyLinesAndComments) {
+  ProguardParser p;
+  const char input[] = R"(
+# comment
+
+Example$$Class -> C:
+
+    int first -> q
+    # indented comment
+    long second -> o
+)";
+
+  ASSERT_TRUE(p.AddLines(std::string(input)));
+  std::map<std::string, std::string> deobfuscated_fields{{"q", "first"},
+                                                         {"o", "second"}};
+  ASSERT_THAT(
+      p.ConsumeMapping(),
+      ElementsAre(std::pair<std::string, ObfuscatedClass>(
+          "C", {"Example$$Class", std::move(deobfuscated_fields), {}})));
+}
+
 }  // namespace
 }  // namespace profiling
 }  // namespace perfetto
