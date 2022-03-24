@@ -53,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c3c3a64_1f4cc783",
+        "filename": "ui/src/controller/flow_events_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1088174
+      },
+      "writtenOn": "2022-03-24T03:40:55Z",
+      "side": 1,
+      "message": "Thanks! Added process info that way too.",
+      "parentUuid": "3f0d9be5_a4e689fb",
+      "revId": "cbe851768e069052d8f1f00de8162297ccedbc85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb011a98_a7a31deb",
@@ -66,6 +84,24 @@
       "writtenOn": "2022-03-21T14:12:47Z",
       "side": 1,
       "message": "PS: I know I\u0027ll need to do it here too but just trying to make the basic case work locally first.",
+      "revId": "cbe851768e069052d8f1f00de8162297ccedbc85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19687606_1cb4ce01",
+        "filename": "ui/src/controller/flow_events_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1088174
+      },
+      "writtenOn": "2022-03-24T03:40:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb011a98_a7a31deb",
       "revId": "cbe851768e069052d8f1f00de8162297ccedbc85",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
