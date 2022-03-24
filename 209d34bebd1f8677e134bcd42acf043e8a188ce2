@@ -16,6 +16,23 @@
       "message": "PTAL. Important change since last patchset: now turning the llvm implementation *off* in Bazel by default, as it\u0027s simpler in the internal embedding to do that as a separate flip after some preparation.\n\nIt comes down to the fact that the internal embedding will use \"build_configs/bazel/perfetto_build_flags.h\" build flags as-is, so if we stick to the default implementation of demangle_wrapper, it\u0027ll try to compile the llvm codepath. So making the default off makes the intermediate state more consistent until we land the proper override internally.",
       "revId": "209d34bebd1f8677e134bcd42acf043e8a188ce2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83838ccf_cb35c0db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-24T12:13:03Z",
+      "side": 1,
+      "message": "Still lg",
+      "revId": "209d34bebd1f8677e134bcd42acf043e8a188ce2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
