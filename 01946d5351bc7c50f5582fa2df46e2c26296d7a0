@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1641fde2_4d46a981",
+        "filename": "src/trace_processor/importers/common/args_translation_table.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-03-24T16:16:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8144365_9f197fd2",
+      "range": {
+        "startLine": 34,
+        "startChar": 17,
+        "endLine": 34,
+        "endChar": 37
+      },
+      "revId": "01946d5351bc7c50f5582fa2df46e2c26296d7a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8a879c2_5d9b957e",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "289c5a76_0e9d530e",
+        "filename": "src/trace_processor/importers/common/args_translation_table.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-03-24T16:16:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8a879c2_5d9b957e",
+      "range": {
+        "startLine": 41,
+        "startChar": 52,
+        "endLine": 42,
+        "endChar": 26
+      },
+      "revId": "01946d5351bc7c50f5582fa2df46e2c26296d7a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f1717a3_3cb8c344",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-03-24T15:58:38Z",
       "side": 1,
       "message": "Please store a pointer (i.e. TraceStorage* not TraceStorage\u0026). This aligns with the code elsewhere in Perfetto",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 25
+      },
+      "revId": "01946d5351bc7c50f5582fa2df46e2c26296d7a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5256905d_54b529d9",
+        "filename": "src/trace_processor/importers/common/args_translation_table.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-03-24T16:16:12Z",
+      "side": 1,
+      "message": "Done.\n\nI don\u0027t mind it either way. FWIW, there\u0027s one existing class that stores it by reference: http://cs/android/external/perfetto/src/trace_processor/importers/proto/track_event_parser.cc;l\u003d142;rcl\u003df22571e8c4e408eb9a5a95f917d2551646b8b047.",
+      "parentUuid": "3f1717a3_3cb8c344",
       "range": {
         "startLine": 57,
         "startChar": 0,
