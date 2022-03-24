@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c2e6cca_6c8f670d",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 1006,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-03-24T17:53:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "689e7d0e_7b342e22",
+      "range": {
+        "startLine": 1006,
+        "startChar": 0,
+        "endLine": 1006,
+        "endChar": 42
+      },
+      "revId": "622c38a686bbccc2b941be4447e4502e45d23a8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42a7fdc0_c66038a6",
