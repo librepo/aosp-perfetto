@@ -33,6 +33,24 @@
       "message": "There is some related discussion on b/190531801\n\nTBH I am thinking that this approach here, all in all, is not bad. The only downside I see is that it will work only on newer desserts. But hey it\u0027s not too terrible.\n\nThoughts?",
       "revId": "6ffedb654644acbe8c9186df5fd9841f2382b238",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8255af1d_bc3f79d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-24T17:06:23Z",
+      "side": 1,
+      "message": "The only quesiton here is: do we need an opt-out? It feels a bit weird to force this always",
+      "parentUuid": "e9a7b451_e3f72044",
+      "revId": "6ffedb654644acbe8c9186df5fd9841f2382b238",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
