@@ -114,7 +114,8 @@ void BinderTracker::Transaction(int64_t ts,
       UniqueTid utid = context_->process_tracker->GetOrCreateThread(
           static_cast<uint32_t>(dest_tid));
       StringId dest_thread_name =
-          context_->storage->thread_table().name()[utid];
+          context_->storage->thread_table().name()[utid].value_or(
+              kNullStringId);
       auto dest_args_inserter = [this, dest_tid, &dest_thread_name](
                                     ArgsTracker::BoundInserter* inserter) {
         inserter->AddArg(dest_thread_, Variadic::Integer(dest_tid));
@@ -181,7 +182,9 @@ void BinderTracker::TransactionReceived(int64_t ts,
         inserter->AddArg(dest_thread_, Variadic::UnsignedInteger(pid));
         inserter->AddArg(
             dest_name_,
-            Variadic::String(context_->storage->thread_table().name()[utid]));
+            Variadic::String(
+                context_->storage->thread_table().name()[utid].value_or(
+                    kNullStringId)));
       };
       context_->slice_tracker->AddArgs(*transaction.send_track_id,
                                        binder_category_id_,
