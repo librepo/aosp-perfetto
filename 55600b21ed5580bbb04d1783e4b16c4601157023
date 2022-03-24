@@ -16,6 +16,29 @@
       "message": "ptal, thanks!",
       "revId": "55600b21ed5580bbb04d1783e4b16c4601157023",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddeef077_6f1d7af4",
+        "filename": "ui/src/assets/details.scss",
+        "patchSetId": 1
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-24T16:11:06Z",
+      "side": 1,
+      "message": "maybe \u0027text\u0027 is better as avoids copying the table as HTML?",
+      "range": {
+        "startLine": 399,
+        "startChar": 15,
+        "endLine": 399,
+        "endChar": 18
+      },
+      "revId": "55600b21ed5580bbb04d1783e4b16c4601157023",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
