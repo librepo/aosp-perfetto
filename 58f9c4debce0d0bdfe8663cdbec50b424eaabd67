@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9c34969_30067334",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2004,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-24T17:37:51Z",
+      "side": 1,
+      "message": "nit: Here and below you can remove the braces to redice the size of this block:\n```\n      case 1:\n          // Change ON state to 3\n          clk_state \u003d 3;\n          break;\n      case 2:\n          // Change REQ_OFF state to 1\n          clk_state \u003d 1;\n          break;\n      case 3:\n          // Change REQ_ON state to 2\n          clk_state \u003d 2;\n          break;\n```",
+      "range": {
+        "startLine": 1999,
+        "startChar": 24,
+        "endLine": 2004,
+        "endChar": 7
+      },
+      "revId": "58f9c4debce0d0bdfe8663cdbec50b424eaabd67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
