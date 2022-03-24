@@ -105,6 +105,24 @@
       "parentUuid": "38ef5f5b_d462ba11",
       "revId": "32d215afcedf26a28e68f912d962d97d7428f827",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca0b36d1_f3068ef6",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-24T11:02:29Z",
+      "side": 1,
+      "message": "Ok, added b/226552549 to track the feature request.",
+      "parentUuid": "aa7bb817_078faef9",
+      "revId": "32d215afcedf26a28e68f912d962d97d7428f827",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
