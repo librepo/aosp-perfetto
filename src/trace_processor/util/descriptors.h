@@ -201,6 +201,7 @@ class DescriptorPool {
                                             const std::string& short_type);
 
   std::vector<ProtoDescriptor> descriptors_;
+  std::unordered_map<std::string, uint32_t> descriptor_indices_;
   std::set<std::string> processed_files_;
 };
 
