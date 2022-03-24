@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6eac46d2_04e3efd8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-03-24T23:26:26Z",
+      "side": 1,
+      "message": "PTAL?\n\nAndrew — in general\nOctavian — as you have added {thread, process}{name, id} details to the slice details panel recently IIUC. ",
+      "revId": "f2d00db8573fc2961ff262f8712785f0f743a461",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
