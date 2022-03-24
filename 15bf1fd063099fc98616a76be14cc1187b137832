@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a72559e6_8023b090",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-03-24T07:26:27Z",
+      "side": 1,
+      "message": "nit: `static_cast\u003cstd::streamsize\u003e(len)` instead of an old-style cast.",
+      "range": {
+        "startLine": 135,
+        "startChar": 29,
+        "endLine": 135,
+        "endChar": 39
+      },
+      "revId": "15bf1fd063099fc98616a76be14cc1187b137832",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
