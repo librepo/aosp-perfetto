@@ -39,6 +39,30 @@
       },
       "revId": "48b4f2bbb5fb8339f12d0f1d15c12d4729dc927f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dacbe071_22094c89",
+        "filename": "src/profiling/deobfuscator_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-03-24T16:57:12Z",
+      "side": 1,
+      "message": "Done. I had the same thought, but thought the constructor would need extra type hinting inline (cluttering up the assertiong), but on second thought it works like this.",
+      "parentUuid": "e2f99b46_2654a06d",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 246,
+        "endChar": 0
+      },
+      "revId": "48b4f2bbb5fb8339f12d0f1d15c12d4729dc927f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
