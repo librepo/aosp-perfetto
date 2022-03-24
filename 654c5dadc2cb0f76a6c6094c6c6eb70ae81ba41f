@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b52ac629_e5d0ac38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-03-24T13:01:03Z",
+      "side": 1,
+      "message": "Nice!",
+      "revId": "654c5dadc2cb0f76a6c6094c6c6eb70ae81ba41f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1871e503_23692c14",
+        "filename": "ui/src/frontend/flow_events_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-03-24T13:01:03Z",
+      "side": 1,
+      "message": "I wonder if we want to do anything with the column width here (as thread names need more of if than the slice ids).",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 28
+      },
+      "revId": "654c5dadc2cb0f76a6c6094c6c6eb70ae81ba41f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1859184_bf159460",
+        "filename": "ui/src/frontend/flow_events_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-03-24T13:01:03Z",
+      "side": 1,
+      "message": "I wonder if it would be better to arrange these columns in the \"thread out\" / \"process out\" / \"thread in\" / \"process in\" order as the (\"thread_out\", \"process_out\") and (\"thread_in\", \"process_in\") seem to be the logical blocks here?",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 0
+      },
+      "revId": "654c5dadc2cb0f76a6c6094c6c6eb70ae81ba41f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
