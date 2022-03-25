@@ -49,13 +49,12 @@ export class LogPanel extends Panel<{}> {
     this.visibleRowCount = Math.ceil(scrollContainer.clientHeight / ROW_H);
 
     if (this.visibleRowOffset !== prevOffset ||
-        this.visibleRowCount !== prevCount)
-       {
-        globals.dispatch(Actions.updateLogsPagination({
-          offset: this.visibleRowOffset,
-          count: this.visibleRowCount,
-        }));
-      }
+        this.visibleRowCount !== prevCount) {
+      globals.dispatch(Actions.updateLogsPagination({
+        offset: this.visibleRowOffset,
+        count: this.visibleRowCount,
+      }));
+    }
   }
 
   oncreate({dom}: m.CVnodeDOM) {
@@ -132,7 +131,7 @@ export class LogPanel extends Panel<{}> {
                 formatTimestamp(ts / 1e9 - globals.state.traceTime.startSec)),
               m('.cell', priorityLetter || '?'),
               m('.cell', tags[i]),
-              m('.cell', messages[i]),
+              m('.cell.message', messages[i]),
               m('br')));
       }
     }

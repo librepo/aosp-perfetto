@@ -469,6 +469,9 @@ table.half-width {
           &:only-child {
             width: 100%;
           }
+          &.message {
+            white-space: pre-wrap;
+          }
         }
       }
   }
