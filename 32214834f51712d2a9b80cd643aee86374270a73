@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b00af9db_aec6d417",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-03-25T15:14:05Z",
+      "side": 1,
+      "message": "I believe that \"Bloat Buster\" warning is unrelated to this change.",
+      "revId": "32214834f51712d2a9b80cd643aee86374270a73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
