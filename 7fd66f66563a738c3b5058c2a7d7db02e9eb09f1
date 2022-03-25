@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4545d690_5aefd411",
+        "filename": "src/trace_processor/importers/common/args_translation_table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-03-25T13:35:26Z",
+      "side": 1,
+      "message": "The original idea was to tell the caller if they still need to handle the initial arg, not to tell them what this function did.\n\nFor Chrome histograms and user events, the caller always adds the initial arg, so yep, we always return false here.\n\nFor slice names, it would be different - if we translate the slice name, we don\u0027t want to add the untranslated one, so it would return true.",
+      "parentUuid": "1be74a63_77560ef1",
+      "range": {
+        "startLine": 55,
+        "startChar": 3,
+        "endLine": 56,
+        "endChar": 15
+      },
+      "revId": "7fd66f66563a738c3b5058c2a7d7db02e9eb09f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cedf7cb9_479f8b46",
         "filename": "src/trace_processor/importers/common/args_translation_table.cc",
         "patchSetId": 4
@@ -37,6 +61,30 @@
       "writtenOn": "2022-03-25T13:15:35Z",
       "side": 1,
       "message": "nit: these can be inlined in the header file - no need to have them here.",
+      "range": {
+        "startLine": 57,
+        "startChar": 1,
+        "endLine": 69,
+        "endChar": 1
+      },
+      "revId": "7fd66f66563a738c3b5058c2a7d7db02e9eb09f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "613cf789_24768db7",
+        "filename": "src/trace_processor/importers/common/args_translation_table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-03-25T13:35:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cedf7cb9_479f8b46",
       "range": {
         "startLine": 57,
         "startChar": 1,
@@ -60,6 +108,30 @@
       "writtenOn": "2022-03-25T13:15:35Z",
       "side": 1,
       "message": "These can probably be inlined in header as well.",
+      "range": {
+        "startLine": 87,
+        "startChar": 1,
+        "endLine": 99,
+        "endChar": 1
+      },
+      "revId": "7fd66f66563a738c3b5058c2a7d7db02e9eb09f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85dd22d6_42160987",
+        "filename": "src/trace_processor/importers/common/args_translation_table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-03-25T13:35:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f7f2b6e_24f9c725",
       "range": {
         "startLine": 87,
         "startChar": 1,
