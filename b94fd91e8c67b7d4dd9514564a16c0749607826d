@@ -16,6 +16,52 @@
       "message": "Please take a look.",
       "revId": "b94fd91e8c67b7d4dd9514564a16c0749607826d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d7a23a1_a8986a80",
+        "filename": "src/trace_processor/importers/ftrace/binder_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-25T13:03:24Z",
+      "side": 1,
+      "message": "I\u0027d keep this as base::Optional\u003cStringId\u003e here and just check has_value before.",
+      "range": {
+        "startLine": 115,
+        "startChar": 43,
+        "endLine": 118,
+        "endChar": 29
+      },
+      "revId": "b94fd91e8c67b7d4dd9514564a16c0749607826d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7c7f685_25263c20",
+        "filename": "src/trace_processor/importers/ftrace/binder_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-25T13:03:24Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 188,
+        "startChar": 31,
+        "endLine": 191,
+        "endChar": 9
+      },
+      "revId": "b94fd91e8c67b7d4dd9514564a16c0749607826d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
