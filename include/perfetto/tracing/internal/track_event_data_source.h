@@ -338,7 +338,22 @@ class TrackEventDataSource
         instances, category, /*name=*/nullptr, type, track, timestamp,
         [&](EventContext event_ctx) {
           if (std::is_integral<ValueType>::value) {
-            event_ctx.event()->set_counter_value(static_cast<int64_t>(value));
+            int64_t value_int46 =
+                static_cast<int64_t>(value) if (track.is_incremental()) {
+              TrackEventIncrementalState* incr_state =
+                  event_ctx.GetIncrementalState();
+              TrackEventInternal::ResetIncrementalStateIfRequired(
+                  trace_writer, incr_state, tls_state, trace_timestamp);
+
+              auto& prv_value =
+                  incr_state->last_counter_value_per_track[track.uuid];
+              event_ctx.event()->set_counter_value(value_int46 - prv_value);
+              prv_value = value_int46;
+            }
+            else {
+              event_ctx.event()->set_counter_value(value_int46);
+            }
+            event_ctx.event()->set_counter_value(final_value);
           } else {
             event_ctx.event()->set_double_counter_value(
                 static_cast<double>(value));

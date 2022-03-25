@@ -4641,6 +4641,18 @@ TEST_P(PerfettoApiTest, ThreadSafetyAnnotation) {
 }
 #endif  // PERFETTO_BUILDFLAG(PERFETTO_COMPILER_CLANG)
 
+void WriteFile(const std::string& file_name, const char* content, size_t len) {
+  std::ofstream output;
+  output.open(file_name.c_str(), std::ios::out | std::ios::binary);
+  output.write(content, std::streamsize(len));
+  output.close();
+}
+
+__attribute__((unused)) void WriteFile(const std::string& file_name,
+                                       const std::vector<char>& data) {
+  return WriteFile(file_name, data.data(), data.size());
+}
+
 TEST_P(PerfettoApiTest, Counters) {
   auto* tracing_session = NewTraceWithCategories({"cat"});
   tracing_session->get()->StartBlocking();
@@ -4670,11 +4682,12 @@ TEST_P(PerfettoApiTest, Counters) {
   TRACE_COUNTER("cat",
                 perfetto::CounterTrack("Power", "GW").set_category("dmc"),
                 MyTimestamp(1985u), 1.21f);
+
   perfetto::TrackEvent::Flush();
 
   tracing_session->get()->StopBlocking();
   std::vector<char> raw_trace = tracing_session->get()->ReadTraceBlocking();
-
+  WriteFile("/tmp/abc.pb", raw_trace);
   perfetto::protos::gen::Trace trace;
   ASSERT_TRUE(trace.ParseFromArray(raw_trace.data(), raw_trace.size()));
   std::map<uint64_t, std::string> counter_names;

@@ -150,6 +150,7 @@ struct TrackEventIncrementalState {
   // ClockSnapshot. The increment between this timestamp and the current trace
   // time (GetTimeNs) is a value in kClockIdIncremental's domain.
   uint64_t last_timestamp_ns = 0;
+  std::unordered_map<uint64_t, uint64_t> last_counter_value_per_track;
 };
 
 // The backend portion of the track event trace point implemention. Outlined to
