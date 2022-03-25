@@ -16,6 +16,23 @@
       "message": "Octavian, can you please check that this unbreaks the build for you? If so, let it autosubmit and we\u0027ll investigate separately next week.",
       "revId": "6d2871e4f35896b8e93fc4fd4be54a010ef8cb0e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47da3053_ef3d4813",
+        "filename": "gn/perfetto.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-25T17:59:09Z",
+      "side": 1,
+      "message": "Unfortunately this doesn\u0027t fully remove the build issues:\n\nhttps://paste.googleplex.com/5576916531675136",
+      "revId": "6d2871e4f35896b8e93fc4fd4be54a010ef8cb0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
