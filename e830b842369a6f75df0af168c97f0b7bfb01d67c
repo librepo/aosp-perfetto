@@ -134,6 +134,30 @@
       },
       "revId": "e830b842369a6f75df0af168c97f0b7bfb01d67c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5976aacb_25a4843b",
+        "filename": "include/perfetto/ext/base/hash.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-03-25T12:18:50Z",
+      "side": 1,
+      "message": "Sure. Will make it member of Hash class.\n\nThere are actually a lot of call sites, not just 2, where we are saving 4+ lines, and readability.\n\nThere are total 23 places where base::Hash is used, out of them 17 places can be replaced by `Hash::Combine(...)` without requiring 4 lines of code.\n\n`grep -r \u0027base::Hash \u0027 --after 2 --include \"*.h\" --include \"*.cc\" *`\n\nhttps://paste.googleplex.com/5089707990974464",
+      "parentUuid": "e694b76c_25b0c8fa",
+      "range": {
+        "startLine": 95,
+        "startChar": 16,
+        "endLine": 95,
+        "endChar": 27
+      },
+      "revId": "e830b842369a6f75df0af168c97f0b7bfb01d67c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
