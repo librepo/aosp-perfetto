@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "adab49dd_9fea91bf",
+        "filename": "ui/src/frontend/details_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-03-25T12:42:21Z",
+      "side": 1,
+      "message": "https://android-review.googlesource.com/2015495 has added four new rows, which this patch reduces to two. This increase of the default height is to compensate for the overall +2 rows.",
+      "parentUuid": "4b0ba307_6c9b01ab",
+      "range": {
+        "startLine": 49,
+        "startChar": 6,
+        "endLine": 49,
+        "endChar": 61
+      },
+      "revId": "f2d00db8573fc2961ff262f8712785f0f743a461",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "674cbd65_52c04340",
@@ -71,6 +95,24 @@
       "writtenOn": "2022-03-25T10:37:17Z",
       "side": 1,
       "message": "This LGTM given the update of the failing integration test.\n\nHowever, an issue I caused while adding the details is that I didn\u0027t see the Process and Thread information in this other SliceDetails class: https://source.corp.google.com/android/external/perfetto/ui/src/frontend/slice_details_panel.ts;l\u003d49-55. I need to refactor and possible merge the two classes: b/226570591. \n\nSo between this change going in and me doing the refactoring the `Thread` and `Process` name will appear twice for this type of SliceDetails.",
+      "revId": "f2d00db8573fc2961ff262f8712785f0f743a461",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af991120_a3169ff1",
+        "filename": "ui/src/frontend/slice_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-03-25T12:42:21Z",
+      "side": 1,
+      "message": "Hm, I don\u0027t see the duplication in my local build: https://screenshot.googleplex.com/5v3wKCNxQFa32Cw.png",
+      "parentUuid": "674cbd65_52c04340",
       "revId": "f2d00db8573fc2961ff262f8712785f0f743a461",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
