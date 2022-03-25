@@ -33,6 +33,29 @@
       "message": "Thanks!",
       "revId": "f2d00db8573fc2961ff262f8712785f0f743a461",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b0ba307_6c9b01ab",
+        "filename": "ui/src/frontend/details_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-03-25T10:30:59Z",
+      "side": 1,
+      "message": "Wait, I\u0027m confused - you\u0027re reducing amount of rows, why do you need to increase the height?",
+      "range": {
+        "startLine": 49,
+        "startChar": 6,
+        "endLine": 49,
+        "endChar": 61
+      },
+      "revId": "f2d00db8573fc2961ff262f8712785f0f743a461",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
