@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fd471dd5_cb39f286",
+        "filename": "src/trace_processor/importers/common/args_translation_table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-03-25T13:43:25Z",
+      "side": 1,
+      "message": "I think we could also return some enum here (like not handled, partially handled, fully handled), but I don\u0027t see any real use cases for this at the moment (not handled and partially handled would result in the same behavior for the caller as of now).",
+      "parentUuid": "4545d690_5aefd411",
+      "range": {
+        "startLine": 55,
+        "startChar": 3,
+        "endLine": 56,
+        "endChar": 15
+      },
+      "revId": "7fd66f66563a738c3b5058c2a7d7db02e9eb09f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cedf7cb9_479f8b46",
         "filename": "src/trace_processor/importers/common/args_translation_table.cc",
         "patchSetId": 4
