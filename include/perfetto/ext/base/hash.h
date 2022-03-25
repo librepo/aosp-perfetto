@@ -20,6 +20,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <type_traits>
+#include <utility>
 
 namespace perfetto {
 namespace base {
@@ -41,6 +42,12 @@ class Hash {
     Update(reinterpret_cast<const char*>(&data), sizeof(data));
   }
 
+  // Using the loop instead of "Update(str, strlen(str))" to avoid looping twice
+  void Update(const char* str) {
+    for (const auto* p = str; *p; ++p)
+      Update(*p);
+  }
+
   // Hashes a byte array.
   void Update(const char* data, size_t size) {
     for (size_t i = 0; i < size; i++) {
@@ -54,7 +61,28 @@ class Hash {
 
   uint64_t digest() const { return result_; }
 
+  // Usage:
+  // uint64_t hashed_value = Hash::Combine(33, false, "ABC", 458L, 3u, 'x');
+  template <typename... Ts>
+  static uint64_t Combine(Ts&&... args) {
+    Hash hasher;
+    HashCombineImpl(&hasher, std::forward<Ts>(args)...);
+    return hasher.digest();
+  }
+
  private:
+  template <typename... Ts>
+  static void HashCombineImpl(Hash* hasher, Ts&&...);
+
+  template <typename T, typename... Ts>
+  static void HashCombineImpl(Hash* hasher, T&& arg, Ts&&... args) {
+    hasher->Update(arg);
+    HashCombineImpl(hasher, std::forward<Ts>(args)...);
+  }
+
+  template <>
+  void HashCombineImpl(Hash*) {}
+
   static constexpr uint64_t kFnv1a64OffsetBasis = 0xcbf29ce484222325;
   static constexpr uint64_t kFnv1a64Prime = 0x100000001b3;
 
