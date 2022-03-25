@@ -33,6 +33,24 @@
       "message": "Unfortunately this doesn\u0027t fully remove the build issues:\n\nhttps://paste.googleplex.com/5576916531675136",
       "revId": "6d2871e4f35896b8e93fc4fd4be54a010ef8cb0e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55b82033_f83a22da",
+        "filename": "gn/perfetto.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-03-25T18:15:38Z",
+      "side": 1,
+      "message": "Alright, aosp/2045268 it is.",
+      "parentUuid": "47da3053_ef3d4813",
+      "revId": "6d2871e4f35896b8e93fc4fd4be54a010ef8cb0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
