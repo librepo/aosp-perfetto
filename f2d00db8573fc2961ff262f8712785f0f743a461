@@ -115,6 +115,24 @@
       "parentUuid": "674cbd65_52c04340",
       "revId": "f2d00db8573fc2961ff262f8712785f0f743a461",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aec72beb_f12eb801",
+        "filename": "ui/src/frontend/slice_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-25T13:06:35Z",
+      "side": 1,
+      "message": "It does appear twice if SliceDetailsPanel is used: https://screenshot.googleplex.com/9bh7CMEL6VwyDV8",
+      "parentUuid": "af991120_a3169ff1",
+      "revId": "f2d00db8573fc2961ff262f8712785f0f743a461",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
