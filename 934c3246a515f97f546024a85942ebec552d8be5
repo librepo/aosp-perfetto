@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbe20aca_7d0510ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1088174
+      },
+      "writtenOn": "2022-03-25T18:34:28Z",
+      "side": 1,
+      "message": "PTanL, updated column width by dropping its .half-width CSS class.",
+      "revId": "934c3246a515f97f546024a85942ebec552d8be5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

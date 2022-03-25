@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccff374e_4027218f",
+        "filename": "ui/src/frontend/flow_events_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1088174
+      },
+      "writtenOn": "2022-03-25T18:34:28Z",
+      "side": 1,
+      "message": "Done, dropped .half-width CSS property from this table. It nows has a \"fixed\" 100% layout (default for \"table\" in perfetto CSS) which fits most reasonably size windows in a single row of text per table row.",
+      "parentUuid": "1871e503_23692c14",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 28
+      },
+      "revId": "654c5dadc2cb0f76a6c6094c6c6eb70ae81ba41f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1859184_bf159460",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b2b0f97_181a9e48",
+        "filename": "ui/src/frontend/flow_events_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1088174
+      },
+      "writtenOn": "2022-03-25T18:34:28Z",
+      "side": 1,
+      "message": "As discussed offline, this order is intentional because most of the information is in the the thread names (e.g. CrBrowserMain \u003d\u003e Child_IOThread, or CrRendererMain \u003d\u003e Chrome_IOThread), the process names are additional information when wanting to know exactly which process id.",
+      "parentUuid": "c1859184_bf159460",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 0
+      },
+      "revId": "654c5dadc2cb0f76a6c6094c6c6eb70ae81ba41f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54211499_20fd6297",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-03-25T17:14:53Z",
       "side": 1,
       "message": "Please add a comment that those are only populated for flows during a slice selection and \u0027NULL\u0027 for area selection for performance reasons, it will be very confusing trying to figure out when these are populated when modifying this code later",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 74,
+        "endChar": 22
+      },
+      "revId": "654c5dadc2cb0f76a6c6094c6c6eb70ae81ba41f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55b0803d_d8da175c",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1088174
+      },
+      "writtenOn": "2022-03-25T18:34:28Z",
+      "side": 1,
+      "message": "While we could populate these all the time, that info isn\u0027t displayed in the area selection panel hence it felt useless.\n\nI added a comment, but that comment could also go stale if areaSelected is modified to include this info without addressing this file...",
+      "parentUuid": "54211499_20fd6297",
       "range": {
         "startLine": 73,
         "startChar": 2,

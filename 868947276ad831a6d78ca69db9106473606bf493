@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3f2218a_ebfcb544",
+        "filename": "ui/src/controller/flow_events_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1088174
+      },
+      "writtenOn": "2022-03-25T18:34:28Z",
+      "side": 1,
+      "message": "For some reason, using CONCAT results in an error, but operator|| is concat in SQL and this works...",
+      "revId": "868947276ad831a6d78ca69db9106473606bf493",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
