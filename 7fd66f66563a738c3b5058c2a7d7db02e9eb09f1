@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0c730b28_d716aa6d",
+        "filename": "src/trace_processor/importers/common/args_translation_table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-25T13:45:14Z",
+      "side": 1,
+      "message": "I think it\u0027s cleaner if the return value of the function represents:\ntrue if the arg was fully handled by the function\nfalse if the caller needs to handle the arg\n\nCurrently the semantics is more confusing imo. Making this function fully handle the arg instead of doing half the work here and half the work in the caller is easier to reason about.",
+      "parentUuid": "4545d690_5aefd411",
+      "range": {
+        "startLine": 55,
+        "startChar": 3,
+        "endLine": 56,
+        "endChar": 15
+      },
+      "revId": "7fd66f66563a738c3b5058c2a7d7db02e9eb09f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cedf7cb9_479f8b46",
         "filename": "src/trace_processor/importers/common/args_translation_table.cc",
         "patchSetId": 4
