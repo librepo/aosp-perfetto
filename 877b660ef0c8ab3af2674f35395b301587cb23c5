@@ -22,6 +22,30 @@
       },
       "revId": "877b660ef0c8ab3af2674f35395b301587cb23c5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af25a57c_7e006d52",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_user_event_hashes.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-03-25T13:14:28Z",
+      "side": 1,
+      "message": "Done (ORDER BY int_value).\n\nAlso did the same change for src/trace_processor/metrics/sql/chrome/chrome_histogram_hashes.sql.",
+      "parentUuid": "52dd4037_98fd88eb",
+      "range": {
+        "startLine": 23,
+        "startChar": 47,
+        "endLine": 24,
+        "endChar": 23
+      },
+      "revId": "877b660ef0c8ab3af2674f35395b301587cb23c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
