@@ -295,8 +295,8 @@ declare_args() {
   # Enables function name demangling using sources from llvm. Otherwise
   # trace_processor falls back onto using the c++ runtime demangler, which
   # typically handles only itanium mangling.
-  enable_perfetto_llvm_demangle =
-      enable_perfetto_trace_processor && perfetto_build_standalone
+  # TODO(b/204297290): re-enable once we sort out WASM builds on mac.
+  enable_perfetto_llvm_demangle = false
 }
 
 declare_args() {
