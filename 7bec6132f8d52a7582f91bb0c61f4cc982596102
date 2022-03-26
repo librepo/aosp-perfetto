@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83de0bd7_f4d03123",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-26T21:03:42Z",
+      "side": 1,
+      "message": "Hold on, I think this is very easy to fix: http://r.android.com/2045269",
+      "revId": "7bec6132f8d52a7582f91bb0c61f4cc982596102",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
