@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca69007d_3e1b83e0",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-26T12:08:32Z",
+      "side": 1,
+      "message": "a bit orthogonal, but while touching this code I figured that everything is magically more readable if we raneme this to PanelVnode",
+      "range": {
+        "startLine": 42,
+        "startChar": 12,
+        "endLine": 42,
+        "endChar": 25
+      },
+      "revId": "1b5c01b90fb37ae12c2b3a54f3b16a74f82a5072",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e8bfbe0_0bef3f6d",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-26T12:08:32Z",
+      "side": 1,
+      "message": "can you also add a assertFalse(panelbyKey.has(panel.key))\n\nto avoid we accidentally sneak in dupes. it would be a mess if we do",
+      "range": {
+        "startLine": 224,
+        "startChar": 5,
+        "endLine": 224,
+        "endChar": 6
+      },
+      "revId": "1b5c01b90fb37ae12c2b3a54f3b16a74f82a5072",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
