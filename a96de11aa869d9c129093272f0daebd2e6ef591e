@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3d5a33a_d72b7d4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-03-27T13:10:35Z",
+      "side": 1,
+      "message": "This makes sense, thanks. I was planning to special-case the target in gen_bazel, but changing the apparent gn target type for all generators looks less invasive.\n\nFTR I think the Mac UI build rules need to be fixed regardless. The libtool invocation is either incorrect, or it needs to be a different binary.",
+      "revId": "a96de11aa869d9c129093272f0daebd2e6ef591e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
