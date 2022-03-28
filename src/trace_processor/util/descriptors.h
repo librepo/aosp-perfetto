@@ -172,6 +172,8 @@ class DescriptorPool {
   std::vector<uint8_t> SerializeAsDescriptorSet();
 
   void AddProtoDescriptorForTesting(ProtoDescriptor descriptor) {
+    full_name_to_descriptor_index_[descriptor.full_name()] =
+        static_cast<uint32_t>(descriptors_.size());
     descriptors_.emplace_back(std::move(descriptor));
   }
 
@@ -201,6 +203,8 @@ class DescriptorPool {
                                             const std::string& short_type);
 
   std::vector<ProtoDescriptor> descriptors_;
+  // full_name -> index in the descriptors_ vector.
+  std::unordered_map<std::string, uint32_t> full_name_to_descriptor_index_;
   std::set<std::string> processed_files_;
 };
 

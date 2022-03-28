@@ -119,6 +119,7 @@ util::Status DescriptorPool::AddNestedProtoDescriptors(
                                      ProtoDescriptor::Type::kMessage,
                                      parent_idx);
     descriptors_.emplace_back(std::move(proto_descriptor));
+    full_name_to_descriptor_index_[full_name] = *prev_idx;
   }
   ProtoDescriptor& proto_descriptor = descriptors_[*prev_idx];
   if (proto_descriptor.type() != ProtoDescriptor::Type::kMessage) {
@@ -191,6 +192,7 @@ util::Status DescriptorPool::AddEnumProtoDescriptors(
                                      ProtoDescriptor::Type::kEnum,
                                      base::nullopt);
     descriptors_.emplace_back(std::move(proto_descriptor));
+    full_name_to_descriptor_index_[full_name] = *prev_idx;
   }
   ProtoDescriptor& proto_descriptor = descriptors_[*prev_idx];
   if (proto_descriptor.type() != ProtoDescriptor::Type::kEnum) {
@@ -276,13 +278,11 @@ util::Status DescriptorPool::AddFromFileDescriptorSet(
 
 base::Optional<uint32_t> DescriptorPool::FindDescriptorIdx(
     const std::string& full_name) const {
-  auto it = std::find_if(descriptors_.begin(), descriptors_.end(),
-                         [full_name](const ProtoDescriptor& desc) {
-                           return desc.full_name() == full_name;
-                         });
-  auto idx = static_cast<uint32_t>(std::distance(descriptors_.begin(), it));
-  return idx < descriptors_.size() ? base::Optional<uint32_t>(idx)
-                                   : base::nullopt;
+  auto it = full_name_to_descriptor_index_.find(full_name);
+  if (it == full_name_to_descriptor_index_.end()) {
+    return base::nullopt;
+  }
+  return it->second;
 }
 
 std::vector<uint8_t> DescriptorPool::SerializeAsDescriptorSet() {
