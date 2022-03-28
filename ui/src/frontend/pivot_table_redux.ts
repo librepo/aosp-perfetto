@@ -1,6 +1,6 @@
 import * as m from 'mithril';
-
 import {GenericSet} from '../base/generic_set';
+import {assertExists} from '../base/logging';
 import {sqliteString} from '../base/string_utils';
 import {Actions} from '../common/actions';
 import {ColumnType} from '../common/query_result';
@@ -155,7 +155,7 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
               // TODO(ddrone): the UI of running query as if it was a canned or
               // custom query is a temporary one, replace with a proper UI.
               globals.dispatch(Actions.executeQuery({
-                engineId: '0',
+                engineId: assertExists(globals.state.currentEngineId),
                 queryId: 'command',
                 query,
               }));
