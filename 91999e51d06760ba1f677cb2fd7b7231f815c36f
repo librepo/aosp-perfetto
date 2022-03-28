@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "851da2f2_91a7400b",
+        "filename": "include/perfetto/ext/base/hash.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-03-28T10:14:48Z",
+      "side": 1,
+      "message": "We can, but doesn\u0027t look like a strong usage of that in our codebase, and specially at the cost of requiring `.digest()` in all other majority of the cases. In a rare situation when this is required, it should be ok to fallback on using it with  `.Update(...)`...",
+      "parentUuid": "db78ac65_7df409e7",
+      "range": {
+        "startLine": 70,
+        "startChar": 18,
+        "endLine": 70,
+        "endChar": 24
+      },
+      "revId": "91999e51d06760ba1f677cb2fd7b7231f815c36f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ab8da80_ed1e28cf",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-03-28T00:30:35Z",
       "side": 1,
       "message": "Might as well make these regular non-static member functions now that we\u0027re essentially passing `this` as the first arg.",
+      "range": {
+        "startLine": 74,
+        "startChar": 29,
+        "endLine": 74,
+        "endChar": 35
+      },
+      "revId": "91999e51d06760ba1f677cb2fd7b7231f815c36f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90175c66_4dea02b6",
+        "filename": "include/perfetto/ext/base/hash.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-03-28T10:14:48Z",
+      "side": 1,
+      "message": "Makes sense.",
+      "parentUuid": "3ab8da80_ed1e28cf",
       "range": {
         "startLine": 74,
         "startChar": 29,
