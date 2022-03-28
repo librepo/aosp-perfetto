@@ -18,6 +18,7 @@
 
 #include "perfetto/ext/base/string_utils.h"
 #include "perfetto/ext/base/string_view.h"
+#include "perfetto/ext/base/subprocess.h"
 #include "perfetto/protozero/proto_decoder.h"
 #include "perfetto/protozero/proto_utils.h"
 #include "protos/perfetto/common/descriptor.pbzero.h"
@@ -404,11 +405,34 @@ std::string ProtozeroToText(const DescriptorPool& pool,
                             protozero::ConstBytes protobytes,
                             NewLinesMode new_lines_mode,
                             uint32_t initial_indent_depth) {
+#if 0
   std::string indent = std::string(2 * initial_indent_depth, ' ');
   std::string final_result;
   ProtozeroToTextInternal(type, protobytes, new_lines_mode, pool, &indent,
                           &final_result);
   return final_result;
+#else
+  std::string proto_type = type;
+  if (!proto_type.empty() && proto_type[0] == '.') {
+    proto_type = proto_type.substr(1);
+  }
+  base::Subprocess p({"protoc", std::string("--decode=") + proto_type,
+                      "-I/usr/local/google/home/ddiproietto/perfetto",
+                      "/usr/local/google/home/ddiproietto/perfetto/src/"
+                      "protozero/test/example_proto/test_messages.proto"});
+  p.args.input = protobytes.ToStdString();
+  p.args.stdout_mode = base::Subprocess::OutputMode::kBuffer;
+  p.args.stderr_mode = base::Subprocess::OutputMode::kDevNull;
+  base::ignore_result(pool);
+  base::ignore_result(new_lines_mode);
+  base::ignore_result(initial_indent_depth);
+  p.Call();
+  std::string out = p.output();
+  if (!out.empty() && out.back() == '\n') {
+    out.resize(out.size() - 1);
+  }
+  return out;
+#endif
 }
 
 std::string DebugTrackEventProtozeroToText(const std::string& type,
