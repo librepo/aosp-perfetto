@@ -14,6 +14,7 @@
 
 import * as m from 'mithril';
 
+import {assertExists} from '../base/logging';
 import {Actions} from '../common/actions';
 import {EngineConfig} from '../common/state';
 import * as version from '../gen/perfetto_version';
@@ -77,8 +78,11 @@ function onKeyUp(e: Event) {
     return;
   }
   if (mode === COMMAND && key === 'Enter') {
-    globals.dispatch(Actions.executeQuery(
-        {engineId: '0', queryId: 'command', query: txt.value}));
+    globals.dispatch(Actions.executeQuery({
+      engineId: assertExists(globals.state.currentEngineId),
+      queryId: 'command',
+      query: txt.value
+    }));
   }
 }
 
@@ -176,7 +180,7 @@ class Progress implements m.ClassComponent {
 
   loadingAnimation() {
     if (this.progressBar === undefined) return;
-    const engine: EngineConfig = globals.state.engines['0'];
+    const engine: EngineConfig = globals.getCurrentEngine();
     if ((engine !== undefined && !engine.ready) ||
         globals.numQueuedQueries > 0 || taskTracker.hasPendingTasks()) {
       this.progressBar.classList.add('progress-anim');
