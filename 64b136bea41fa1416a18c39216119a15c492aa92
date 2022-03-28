@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93112481_87b3681c",
+        "filename": "ui/src/base/generic_set.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-28T11:57:42Z",
+      "side": 1,
+      "message": "Just realised a nit: these files should have the AOSP license.",
+      "revId": "64b136bea41fa1416a18c39216119a15c492aa92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
