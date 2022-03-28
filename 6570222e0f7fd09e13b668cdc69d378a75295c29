@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c68a0d2_4a14cd7b",
+        "filename": "src/trace_processor/metrics/sql/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-03-28T11:06:00Z",
+      "side": 0,
+      "message": "I see you sorted this, was this automated? Or manual? Mind doing it in a separate CL if manual?",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 20
+      },
+      "revId": "6570222e0f7fd09e13b668cdc69d378a75295c29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

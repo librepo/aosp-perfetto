@@ -26,6 +26,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6e71cca4_b753d9c0",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-03-28T11:06:00Z",
+      "side": 1,
+      "message": "Think this should be watcher_notify_interface_tag? https://screenshot.googleplex.com/3UMfh6BFn6AUTyw\n\nI think this is where we get empty strings and hash\u003d0: https://screenshot.googleplex.com/B8ta3ZJPDgZe9Re\n\nNot sure also that empty string + \"message (hash\u003d0)\" is very descriptive.\n\nShould we consider\nmojo message: tag (hash\u003d0), and perhaps drop the hash if its zero?",
+      "revId": "7ab3c1e679fbe915646dbff8c09d341f4f09a2a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd041c40_50fb24e8",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-03-28T11:06:00Z",
+      "side": 1,
+      "message": "Are we sure this is unique and we\u0027re not adding duplicates with the globs?\n\n*.mojom.* \u0026 Receive *\n\ncould match each other.",
+      "range": {
+        "startLine": 107,
+        "startChar": 2,
+        "endLine": 113,
+        "endChar": 4
+      },
+      "revId": "7ab3c1e679fbe915646dbff8c09d341f4f09a2a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6a424299_f77185f0",
         "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks.sql",
         "patchSetId": 4

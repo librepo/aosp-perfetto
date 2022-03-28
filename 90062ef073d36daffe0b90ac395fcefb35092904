@@ -22,6 +22,30 @@
       },
       "revId": "90062ef073d36daffe0b90ac395fcefb35092904",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84a76d04_99606d1f",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-03-28T11:06:00Z",
+      "side": 1,
+      "message": "The first java view is essentially useless, so definitely you need your own priority.\n\nThe problem is as you said if multiple views are being draw.\n\nPerhaps\n\nWe have an more then the linked CL opinionated list where we say\n\nJava view being drawn (View1, View2) and we remove any generic ones (like FrameLayout) and if we don\u0027t have opinionated view we just say (Unknown) and its a argument for adding more trace events.",
+      "parentUuid": "110eb242_d47e1b10",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 0
+      },
+      "revId": "90062ef073d36daffe0b90ac395fcefb35092904",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
