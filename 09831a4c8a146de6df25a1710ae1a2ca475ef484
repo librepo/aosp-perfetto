@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2a5e0cd_7a054e64",
+        "filename": "src/trace_processor/util/descriptors.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-28T09:56:17Z",
+      "side": 1,
+      "message": "I\u0027d create a new method called AddProtoDescriptor which does both of these lines and delegate AddProtoDescriptorForTesting to that.",
+      "range": {
+        "startLine": 120,
+        "startChar": 49,
+        "endLine": 122,
+        "endChar": 58
+      },
+      "revId": "09831a4c8a146de6df25a1710ae1a2ca475ef484",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
