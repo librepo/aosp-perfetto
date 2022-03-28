@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb182f73_ce5f8158",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-03-28T00:30:35Z",
+      "side": 1,
+      "message": "lgtm with a comment.",
+      "revId": "91999e51d06760ba1f677cb2fd7b7231f815c36f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db78ac65_7df409e7",
+        "filename": "include/perfetto/ext/base/hash.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-03-28T00:30:35Z",
+      "side": 1,
+      "message": "A part of me feels like this should return `hasher` instead of the digest so that the caller can mix in other values too and this becomes more of a constructor, but this works too.",
+      "range": {
+        "startLine": 70,
+        "startChar": 18,
+        "endLine": 70,
+        "endChar": 24
+      },
+      "revId": "91999e51d06760ba1f677cb2fd7b7231f815c36f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ab8da80_ed1e28cf",
+        "filename": "include/perfetto/ext/base/hash.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-03-28T00:30:35Z",
+      "side": 1,
+      "message": "Might as well make these regular non-static member functions now that we\u0027re essentially passing `this` as the first arg.",
+      "range": {
+        "startLine": 74,
+        "startChar": 29,
+        "endLine": 74,
+        "endChar": 35
+      },
+      "revId": "91999e51d06760ba1f677cb2fd7b7231f815c36f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
