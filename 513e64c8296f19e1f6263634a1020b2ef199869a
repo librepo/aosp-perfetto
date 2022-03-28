@@ -104,6 +104,30 @@
       },
       "revId": "513e64c8296f19e1f6263634a1020b2ef199869a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ad4a5c5_65bebef2",
+        "filename": "ui/src/frontend/slice_details_panel.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-28T17:41:31Z",
+      "side": 1,
+      "message": "Ack will track in b/226570591",
+      "parentUuid": "83b55b02_4cb80052",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 59
+      },
+      "revId": "513e64c8296f19e1f6263634a1020b2ef199869a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
