@@ -15,6 +15,7 @@
 
 import * as m from 'mithril';
 
+import {assertExists} from '../base/logging';
 import {Actions} from '../common/actions';
 
 import {globals} from './globals';
@@ -45,8 +46,11 @@ class QueryInput implements m.ClassComponent {
         query = query.substring(selectionStart, selectionEnd);
       }
       if (!query) return;
-      globals.dispatch(
-          Actions.executeQuery({engineId: '0', queryId: QUERY_ID, query}));
+      globals.dispatch(Actions.executeQuery({
+        engineId: assertExists(globals.state.currentEngineId),
+        queryId: QUERY_ID,
+        query
+      }));
     }
 
     if (event.code === 'Tab') {
