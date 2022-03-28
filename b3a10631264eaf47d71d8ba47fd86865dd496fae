@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "958613b7_3dc064d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-03-28T21:52:20Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "b3a10631264eaf47d71d8ba47fd86865dd496fae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87cc6d30_8bc4f9f0",
+        "filename": "tools/cpu_profile",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-03-28T21:52:20Z",
+      "side": 1,
+      "message": "I\u0027d recommend being explicit in the name here and just call it \"profile-chrome\" or something similar.",
+      "range": {
+        "startLine": 113,
+        "startChar": 7,
+        "endLine": 113,
+        "endChar": 26
+      },
+      "revId": "b3a10631264eaf47d71d8ba47fd86865dd496fae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fae9fc87_5b20e9b5",
+        "filename": "tools/cpu_profile",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-03-28T21:52:20Z",
+      "side": 1,
+      "message": "I wonder if python\u0027s raw string would help here?",
+      "range": {
+        "startLine": 220,
+        "startChar": 25,
+        "endLine": 220,
+        "endChar": 26
+      },
+      "revId": "b3a10631264eaf47d71d8ba47fd86865dd496fae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbdadbe3_f5de65d6",
+        "filename": "tools/cpu_profile",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-03-28T21:52:20Z",
+      "side": 1,
+      "message": "Could we specify included_categories: [\"*\"] here?",
+      "range": {
+        "startLine": 220,
+        "startChar": 28,
+        "endLine": 220,
+        "endChar": 2775
+      },
+      "revId": "b3a10631264eaf47d71d8ba47fd86865dd496fae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
