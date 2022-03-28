@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13bb432a_d0808938",
+        "filename": "include/perfetto/ext/base/hash.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-03-28T10:17:00Z",
+      "side": 1,
+      "message": "btw, now HashCombineImpl is renamed to \"UpdateAll\" and made it public, people can use UpdateAll when they need to mix more values.",
+      "parentUuid": "851da2f2_91a7400b",
+      "range": {
+        "startLine": 70,
+        "startChar": 18,
+        "endLine": 70,
+        "endChar": 24
+      },
+      "revId": "91999e51d06760ba1f677cb2fd7b7231f815c36f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ab8da80_ed1e28cf",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "Makes sense.",
       "parentUuid": "3ab8da80_ed1e28cf",
+      "range": {
+        "startLine": 74,
+        "startChar": 29,
+        "endLine": 74,
+        "endChar": 35
+      },
+      "revId": "91999e51d06760ba1f677cb2fd7b7231f815c36f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b67f3ced_65280ae5",
+        "filename": "include/perfetto/ext/base/hash.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-03-28T10:17:00Z",
+      "side": 1,
+      "message": "Also renamed it to \"UpdateAll\" and made it public.",
+      "parentUuid": "90175c66_4dea02b6",
       "range": {
         "startLine": 74,
         "startChar": 29,
