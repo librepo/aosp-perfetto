@@ -56,6 +56,30 @@
       },
       "revId": "23cd0c80774dcfaf9f9a8f2643c2bb9f6a3d9944",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4094986_a992db3d",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-28T17:07:25Z",
+      "side": 1,
+      "message": "Thanks. I\u0027ve:\n- added `getCurrentEngine()`\n- renamed `lastEngineId` to `currentEngineId`, of type `string|undefined`\n- removed `nextNoteId`, `nextAreaId` from state\n- replaced all the `++` with a generator",
+      "parentUuid": "9a7af3bb_d70cac6e",
+      "range": {
+        "startLine": 393,
+        "startChar": 0,
+        "endLine": 397,
+        "endChar": 21
+      },
+      "revId": "23cd0c80774dcfaf9f9a8f2643c2bb9f6a3d9944",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
