@@ -67,6 +67,23 @@
       "message": "activar votos",
       "revId": "5e5fc72dcbf6ff82df385133de2b55915ec33718",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2d579da_2eedf749",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1945413
+      },
+      "writtenOn": "2022-03-29T09:27:37Z",
+      "side": 1,
+      "message": "buena tarde",
+      "revId": "5e5fc72dcbf6ff82df385133de2b55915ec33718",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
