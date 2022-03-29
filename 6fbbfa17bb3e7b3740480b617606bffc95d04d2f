@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adc71b15_0228d723",
+        "filename": "tools/cpu_profile",
+        "patchSetId": 5
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-03-29T13:30:43Z",
+      "side": 1,
+      "message": "(more of a discussion than an immediately actionable comment)\n\nHmm, on one hand I don\u0027t like pushing chrome specifics into this script, as:\n* it dilutes its purpose, and adds a team-specific knob\n* it\u0027s unclear when this config would require updates\n* it\u0027s unclear who would maintain and/or depend on this part of the script\n(side note: it\u0027s not clear from this patch how one would maintain this category list. It doesn\u0027t seem to be just all the categories, but I also don\u0027t see much of a pattern)\n\nSo I originally thought that this could be a prebaked config in e.g. test/configs, to be used with the \"-c\" flag. But I see that you want to specifically take advantage of the \"-p\" flag of this script, while the profilers don\u0027t have more flexible cmdline matching...\n\nI\u0027m vaguely wondering whether this script could have a flag where it accepts a partial config, and concatenates the perf profiling data source on top. Though it\u0027ll be messy since tracing buffers are implicitly ordered, and the script wouldn\u0027t know how many buffers there are.\n\nWho is the intended audience for this, chrometto engineers? Would this be a convenience script for a couple of investigations, or would it be expected to stay stable? Even if we submit this as-is now, I\u0027d like to find an alternative approach (that keeps this script team-agnostic) eventually.",
+      "range": {
+        "startLine": 218,
+        "startChar": 2,
+        "endLine": 218,
+        "endChar": 15
+      },
+      "revId": "6fbbfa17bb3e7b3740480b617606bffc95d04d2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
