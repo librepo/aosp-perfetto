@@ -176,6 +176,18 @@ class FtraceParser {
   void ParseWakeSourceActivate(int64_t timestamp, protozero::ConstBytes);
   void ParseWakeSourceDeactivate(int64_t timestamp, protozero::ConstBytes);
 
+  void ParseDrmVblankEvent(int64_t timestamp, protozero::ConstBytes);
+  void ParseDrmVblankEventDelivered(int64_t timestamp, protozero::ConstBytes);
+  void ParseDrmSchedJob(int64_t timestamp, uint32_t pid, protozero::ConstBytes);
+  void ParseDrmRunJob(int64_t timestamp, protozero::ConstBytes);
+  void ParseDrmSchedProcessJob(int64_t timestamp, protozero::ConstBytes);
+  void ParseDmaFenceEmit(int64_t timestamp, protozero::ConstBytes);
+  void ParseDmaFenceSignaled(int64_t timestamp, protozero::ConstBytes);
+  void ParseDmaFenceWaitStart(int64_t timestamp,
+                              uint32_t pid,
+                              protozero::ConstBytes);
+  void ParseDmaFenceWaitEnd(int64_t timestamp, uint32_t pid);
+
   TraceProcessorContext* context_;
   RssStatTracker rss_stat_tracker_;
 

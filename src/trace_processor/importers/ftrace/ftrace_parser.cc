@@ -21,6 +21,7 @@
 #include "src/trace_processor/importers/common/args_tracker.h"
 #include "src/trace_processor/importers/common/process_tracker.h"
 #include "src/trace_processor/importers/ftrace/binder_tracker.h"
+#include "src/trace_processor/importers/ftrace/drm_tracker.h"
 #include "src/trace_processor/importers/proto/async_track_set_tracker.h"
 #include "src/trace_processor/importers/proto/metadata_tracker.h"
 #include "src/trace_processor/importers/syscalls/syscall_tracker.h"
@@ -34,8 +35,10 @@
 #include "protos/perfetto/trace/ftrace/binder.pbzero.h"
 #include "protos/perfetto/trace/ftrace/cpuhp.pbzero.h"
 #include "protos/perfetto/trace/ftrace/cros_ec.pbzero.h"
+#include "protos/perfetto/trace/ftrace/dma_fence.pbzero.h"
 #include "protos/perfetto/trace/ftrace/dmabuf_heap.pbzero.h"
 #include "protos/perfetto/trace/ftrace/dpu.pbzero.h"
+#include "protos/perfetto/trace/ftrace/drm.pbzero.h"
 #include "protos/perfetto/trace/ftrace/fastrpc.pbzero.h"
 #include "protos/perfetto/trace/ftrace/ftrace.pbzero.h"
 #include "protos/perfetto/trace/ftrace/ftrace_event.pbzero.h"
@@ -43,6 +46,7 @@
 #include "protos/perfetto/trace/ftrace/g2d.pbzero.h"
 #include "protos/perfetto/trace/ftrace/generic.pbzero.h"
 #include "protos/perfetto/trace/ftrace/gpu_mem.pbzero.h"
+#include "protos/perfetto/trace/ftrace/gpu_scheduler.pbzero.h"
 #include "protos/perfetto/trace/ftrace/ion.pbzero.h"
 #include "protos/perfetto/trace/ftrace/irq.pbzero.h"
 #include "protos/perfetto/trace/ftrace/kmem.pbzero.h"
@@ -738,6 +742,42 @@ util::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
       }
       case FtraceEvent::kUfshcdClkGatingFieldNumber: {
         ParseUfshcdClkGating(ts, data);
+        break;
+      }
+      case FtraceEvent::kDrmVblankEventFieldNumber: {
+        ParseDrmVblankEvent(ts, data);
+        break;
+      }
+      case FtraceEvent::kDrmVblankEventDeliveredFieldNumber: {
+        ParseDrmVblankEventDelivered(ts, data);
+        break;
+      }
+      case FtraceEvent::kDrmSchedJobFieldNumber: {
+        ParseDrmSchedJob(ts, pid, data);
+        break;
+      }
+      case FtraceEvent::kDrmRunJobFieldNumber: {
+        ParseDrmRunJob(ts, data);
+        break;
+      }
+      case FtraceEvent::kDrmSchedProcessJobFieldNumber: {
+        ParseDrmSchedProcessJob(ts, data);
+        break;
+      }
+      case FtraceEvent::kDmaFenceEmitFieldNumber: {
+        ParseDmaFenceEmit(ts, data);
+        break;
+      }
+      case FtraceEvent::kDmaFenceSignaledFieldNumber: {
+        ParseDmaFenceSignaled(ts, data);
+        break;
+      }
+      case FtraceEvent::kDmaFenceWaitStartFieldNumber: {
+        ParseDmaFenceWaitStart(ts, pid, data);
+        break;
+      }
+      case FtraceEvent::kDmaFenceWaitEndFieldNumber: {
+        ParseDmaFenceWaitEnd(ts, pid);
         break;
       }
       default:
@@ -2074,6 +2114,71 @@ void FtraceParser::ParseWakeSourceDeactivate(int64_t timestamp,
 
   TrackId end_id = context_->async_track_set_tracker->End(async_track, 0);
   context_->slice_tracker->End(timestamp, end_id);
+}
+
+void FtraceParser::ParseDrmVblankEvent(int64_t timestamp,
+                                       protozero::ConstBytes blob) {
+  protos::pbzero::DrmVblankEventFtraceEvent::Decoder evt(blob.data, blob.size);
+  DrmTracker::GetOrCreate(context_)->DrmVblankEvent(timestamp, evt.crtc(),
+                                                    evt.seq());
+}
+
+void FtraceParser::ParseDrmVblankEventDelivered(int64_t timestamp,
+                                                protozero::ConstBytes blob) {
+  protos::pbzero::DrmVblankEventDeliveredFtraceEvent::Decoder evt(blob.data,
+                                                                  blob.size);
+  DrmTracker::GetOrCreate(context_)->DrmVblankEventDelivered(
+      timestamp, evt.crtc(), evt.seq());
+}
+
+void FtraceParser::ParseDrmSchedJob(int64_t timestamp,
+                                    uint32_t pid,
+                                    protozero::ConstBytes blob) {
+  protos::pbzero::DrmSchedJobFtraceEvent::Decoder evt(blob.data, blob.size);
+  DrmTracker::GetOrCreate(context_)->DrmSchedJob(timestamp, pid, evt.name(),
+                                                 evt.id());
+}
+
+void FtraceParser::ParseDrmRunJob(int64_t timestamp,
+                                  protozero::ConstBytes blob) {
+  protos::pbzero::DrmRunJobFtraceEvent::Decoder evt(blob.data, blob.size);
+  DrmTracker::GetOrCreate(context_)->DrmRunJob(timestamp, evt.name(), evt.id(),
+                                               evt.fence());
+}
+
+void FtraceParser::ParseDrmSchedProcessJob(int64_t timestamp,
+                                           protozero::ConstBytes blob) {
+  protos::pbzero::DrmSchedProcessJobFtraceEvent::Decoder evt(blob.data,
+                                                             blob.size);
+  DrmTracker::GetOrCreate(context_)->DrmSchedProcessJob(timestamp, evt.fence());
+}
+
+void FtraceParser::ParseDmaFenceEmit(int64_t timestamp,
+                                     protozero::ConstBytes blob) {
+  protos::pbzero::DmaFenceEmitFtraceEvent::Decoder evt(blob.data, blob.size);
+  DrmTracker::GetOrCreate(context_)->DmaFenceEmit(timestamp, evt.timeline(),
+                                                  evt.context(), evt.seqno());
+}
+
+void FtraceParser::ParseDmaFenceSignaled(int64_t timestamp,
+                                         protozero::ConstBytes blob) {
+  protos::pbzero::DmaFenceSignaledFtraceEvent::Decoder evt(blob.data,
+                                                           blob.size);
+  DrmTracker::GetOrCreate(context_)->DmaFenceSignaled(
+      timestamp, evt.timeline(), evt.context(), evt.seqno());
+}
+
+void FtraceParser::ParseDmaFenceWaitStart(int64_t timestamp,
+                                          uint32_t pid,
+                                          protozero::ConstBytes blob) {
+  protos::pbzero::DmaFenceWaitStartFtraceEvent::Decoder evt(blob.data,
+                                                            blob.size);
+  DrmTracker::GetOrCreate(context_)->DmaFenceWaitStart(
+      timestamp, pid, evt.context(), evt.seqno());
+}
+
+void FtraceParser::ParseDmaFenceWaitEnd(int64_t timestamp, uint32_t pid) {
+  DrmTracker::GetOrCreate(context_)->DmaFenceWaitEnd(timestamp, pid);
 }
 
 }  // namespace trace_processor
