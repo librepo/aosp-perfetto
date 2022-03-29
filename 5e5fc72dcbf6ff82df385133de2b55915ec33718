@@ -152,6 +152,24 @@
       "message": "love",
       "revId": "5e5fc72dcbf6ff82df385133de2b55915ec33718",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "371d027d_54ffd510",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-03-29T14:04:45Z",
+      "side": 1,
+      "message": "It\u0027s compiling fine on windows with Ninja but doesn\u0027t compile with Cmake because it cannot find the SDK. Is there a script to create the SDK (perfetto.h + perfetto.cc)  for cmake to work ?\n\n```\nCMake Error at CMakeLists.txt:26 (add_library):\n  Cannot find source file:\n\n    ../../sdk/perfetto.cc\n```",
+      "parentUuid": "e3a56b81_2f22e330",
+      "revId": "5e5fc72dcbf6ff82df385133de2b55915ec33718",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
