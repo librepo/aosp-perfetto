@@ -16,6 +16,23 @@
       "message": "Thanks for looking into this. This looks good, but before landing I\u0027d suggest testing that this also works with MSVC and Clang on Windows, since I ran into a lot of issues with symbol visibility and implicitly instantiated template members (e.g., this: https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/include/perfetto/tracing/data_source.h;l\u003d580?q\u003ddata_source.h)\n\nBuilding the SDK examples with CMake should be sufficient to check: https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/aosp/external/perfetto/examples/sdk/CMakeLists.txt;l\u003d23?ss\u003dchromiumos%2Fchromiumos%2Fcodesearch\u0026q\u003dperfetto%20cmakelists.txt",
       "revId": "5e5fc72dcbf6ff82df385133de2b55915ec33718",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "882c027c_b5328bf2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1945413
+      },
+      "writtenOn": "2022-03-29T09:13:25Z",
+      "side": 1,
+      "message": "activar votos",
+      "revId": "5e5fc72dcbf6ff82df385133de2b55915ec33718",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
