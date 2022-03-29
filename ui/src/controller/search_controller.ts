@@ -27,7 +27,7 @@ export function escapeQuery(s: string): string {
   s = s.replace(/\'/g, '\'\'');
   s = s.replace(/_/g, '^_');
   s = s.replace(/%/g, '^%');
-  return `'%${s}%' escape '^'`;
+  return `'%${s.toLowerCase()}%' escape '^'`;
 }
 
 export interface SearchControllerArgs {
@@ -160,8 +160,8 @@ export class SearchController extends Controller<'main'> {
       where rowid = 0;`);
 
     const utidRes = await this.query(`select utid from thread join process
-      using(upid) where thread.name like ${searchLiteral}
-      or process.name like ${searchLiteral}`);
+      using(upid) where lower(thread.name) like ${searchLiteral}
+      or lower(process.name) like ${searchLiteral}`);
 
     const utids = [];
     for (const it = utidRes.iter({utid: NUM}); it.valid(); it.next()) {
@@ -185,7 +185,7 @@ export class SearchController extends Controller<'main'> {
               select
               quantum_ts
               from search_summary_slice_span
-              where name like ${searchLiteral}
+              where lower(name) like ${searchLiteral}
           )
           group by quantum_ts
           order by quantum_ts;`);
@@ -232,8 +232,8 @@ export class SearchController extends Controller<'main'> {
 
     const utidRes = await this.query(`select utid from thread join process
     using(upid) where
-      thread.name like ${searchLiteral} or
-      process.name like ${searchLiteral}`);
+      lower(thread.name) like ${searchLiteral} or
+      lower(process.name) like ${searchLiteral}`);
     const utids = [];
     for (const it = utidRes.iter({utid: NUM}); it.valid(); it.next()) {
       utids.push(it.utid);
@@ -255,7 +255,7 @@ export class SearchController extends Controller<'main'> {
       track_id as sourceId,
       0 as utid
       from slice
-      where slice.name like ${searchLiteral}
+      where lower(slice.name) like lower(${searchLiteral})
         ${isNaN(Number(search)) ? '' : `or sliceId = ${search}`}
     union
     select
@@ -266,7 +266,7 @@ export class SearchController extends Controller<'main'> {
       0 as utid
       from slice
       join args using(arg_set_id)
-      where string_value like ${searchLiteral}
+      where lower(string_value) like ${searchLiteral}
     order by ts`);
 
     const rows = queryRes.numRows();
