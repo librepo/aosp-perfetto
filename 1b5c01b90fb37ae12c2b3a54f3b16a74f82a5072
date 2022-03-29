@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d2f0009_3cc6c98e",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-03-29T11:36:30Z",
+      "side": 1,
+      "message": "I\u0027ve touched upon that in the commit message: the problem is that PanelVNode already exists (https://crsrc.org/c/third_party/perfetto/ui/src/frontend/panel.ts;l\u003d30?q\u003dpanelvnode) and having two different ones is prone to even more confusion",
+      "parentUuid": "ca69007d_3e1b83e0",
+      "range": {
+        "startLine": 42,
+        "startChar": 12,
+        "endLine": 42,
+        "endChar": 25
+      },
+      "revId": "1b5c01b90fb37ae12c2b3a54f3b16a74f82a5072",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e8bfbe0_0bef3f6d",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-03-26T12:08:32Z",
       "side": 1,
       "message": "can you also add a assertFalse(panelbyKey.has(panel.key))\n\nto avoid we accidentally sneak in dupes. it would be a mess if we do",
+      "range": {
+        "startLine": 224,
+        "startChar": 5,
+        "endLine": 224,
+        "endChar": 6
+      },
+      "revId": "1b5c01b90fb37ae12c2b3a54f3b16a74f82a5072",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6910481_0ab85dc5",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-03-29T11:36:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e8bfbe0_0bef3f6d",
       "range": {
         "startLine": 224,
         "startChar": 5,
