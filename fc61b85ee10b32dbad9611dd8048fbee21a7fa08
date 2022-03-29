@@ -56,6 +56,24 @@
       "message": "Only tangential to this change, but `readPanelHeightsFromDom` is quite confusing.\n\nIt returns a boolean, but it also as a side effect compute `this.panelInfos`.\n\nI\u0027m guessing that\u0027s why it\u0027s called on line 180/181 and its return value is ignored.\n\nMaybe this method can be broken up?",
       "revId": "fc61b85ee10b32dbad9611dd8048fbee21a7fa08",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64cbb695_88b96f7d",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-29T10:48:21Z",
+      "side": 1,
+      "message": "Imho we can address this just by:\n1. calling this recalcPanelInfosFromDom().\n2. just return void here, and do that check in onupdate(), something like:\n\nonupdate(...) {\n  const oldHeight \u003d this.totalPanelHeight;\n  this.readPanelHeightsFromDom();\n  const totalPanelHeightChanged \u003d this.totalPanelHeight !\u003d oldHeight; \n  ...\n}\n\nprob a bit cleaner.\nBut given it\u0027s unrelated with this CL, probably would do in a separate CL.\nAs part of that, I\u0027d probably also rename that AnyAttrsVnode to PanelVnode. AnyAttrsVnode is too mysterious as a name and hurts readability so much.",
+      "parentUuid": "1aa78d53_d2664994",
+      "revId": "fc61b85ee10b32dbad9611dd8048fbee21a7fa08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
