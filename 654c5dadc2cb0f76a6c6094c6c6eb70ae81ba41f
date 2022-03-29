@@ -157,6 +157,30 @@
       },
       "revId": "654c5dadc2cb0f76a6c6094c6c6eb70ae81ba41f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62d52789_91c17ef2",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-03-29T11:20:27Z",
+      "side": 1,
+      "message": "I don\u0027t think that we would want to fill this information in areaSelected: the query to get all the necessary information would require adding a join for potentially big amount of slices, which will be a big performance hit for every selection",
+      "parentUuid": "55b0803d_d8da175c",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 74,
+        "endChar": 22
+      },
+      "revId": "654c5dadc2cb0f76a6c6094c6c6eb70ae81ba41f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
