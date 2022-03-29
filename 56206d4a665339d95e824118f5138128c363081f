@@ -1,0 +1,199 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a15dcfe4_d40b5082",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-03-29T04:12:53Z",
+      "side": 1,
+      "message": "Nice, lgtm with a few comments.",
+      "revId": "56206d4a665339d95e824118f5138128c363081f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd82c9ea_24e31e82",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-03-29T04:12:53Z",
+      "side": 1,
+      "message": "64 :)",
+      "range": {
+        "startLine": 341,
+        "startChar": 29,
+        "endLine": 341,
+        "endChar": 31
+      },
+      "revId": "56206d4a665339d95e824118f5138128c363081f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "133efe7c_d873020b",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-03-29T04:12:53Z",
+      "side": 1,
+      "message": "This reference might be dangling after `set_counter_value` returns below in case we ends up flushing a trace packet and emitting another counter somewhere. In theory trace point re-entrancy protection should prevent that, but it might be safer to compute the delta and update the new reference value before writing the field.",
+      "range": {
+        "startLine": 346,
+        "startChar": 14,
+        "endLine": 346,
+        "endChar": 29
+      },
+      "revId": "56206d4a665339d95e824118f5138128c363081f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9766df86_668fbabc",
+        "filename": "include/perfetto/tracing/internal/track_event_internal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-03-29T04:12:53Z",
+      "side": 1,
+      "message": "nit: Please add a blank line above, and a comment what this is for too.",
+      "range": {
+        "startLine": 153,
+        "startChar": 40,
+        "endLine": 153,
+        "endChar": 68
+      },
+      "revId": "56206d4a665339d95e824118f5138128c363081f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "872bc89e_ba414e73",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-03-29T04:12:53Z",
+      "side": 1,
+      "message": "nit: Please group with the other setters above.",
+      "range": {
+        "startLine": 264,
+        "startChar": 25,
+        "endLine": 264,
+        "endChar": 43
+      },
+      "revId": "56206d4a665339d95e824118f5138128c363081f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c46b6ccf_323f6627",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-03-29T04:12:53Z",
+      "side": 1,
+      "message": "By adding this function here it becomes part of the public API and we can\u0027t really remove it any longer, so it\u0027s probably not worth also exposing is_incremental_ in addition to this.",
+      "range": {
+        "startLine": 269,
+        "startChar": 2,
+        "endLine": 269,
+        "endChar": 58
+      },
+      "revId": "56206d4a665339d95e824118f5138128c363081f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd1599a6_60ef6f71",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4761,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-03-29T04:12:53Z",
+      "side": 1,
+      "message": "Let\u0027s make one of these constexpr just to make sure that works too?",
+      "range": {
+        "startLine": 4761,
+        "startChar": 2,
+        "endLine": 4761,
+        "endChar": 10
+      },
+      "revId": "56206d4a665339d95e824118f5138128c363081f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a0b8a9c_30be2dd0",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4793,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-03-29T04:12:53Z",
+      "side": 1,
+      "message": "Unused? I wonder why we didn\u0027t get a compiler warning about this...",
+      "range": {
+        "startLine": 4793,
+        "startChar": 27,
+        "endLine": 4793,
+        "endChar": 42
+      },
+      "revId": "56206d4a665339d95e824118f5138128c363081f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84abb568_969f0fa2",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4847,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-03-29T04:12:53Z",
+      "side": 1,
+      "message": "Unrelated changes?",
+      "revId": "56206d4a665339d95e824118f5138128c363081f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
