@@ -39,6 +39,23 @@
       },
       "revId": "fc61b85ee10b32dbad9611dd8048fbee21a7fa08",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1aa78d53_d2664994",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-29T09:34:28Z",
+      "side": 1,
+      "message": "Only tangential to this change, but `readPanelHeightsFromDom` is quite confusing.\n\nIt returns a boolean, but it also as a side effect compute `this.panelInfos`.\n\nI\u0027m guessing that\u0027s why it\u0027s called on line 180/181 and its return value is ignored.\n\nMaybe this method can be broken up?",
+      "revId": "fc61b85ee10b32dbad9611dd8048fbee21a7fa08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
