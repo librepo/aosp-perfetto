@@ -323,9 +323,9 @@ function onCssLoaded() {
 
     // Don't allow postMessage or opening trace from route when the user says
     // that they want to reuse the already loaded trace in trace processor.
-    const values = Object.values(globals.state.engines);
-    if (values.length > 0 &&
-        globals.state.engines[values.length - 1].source.type === 'HTTP_RPC') {
+    if (globals.state.currentEngineId &&
+        globals.state.engines[globals.state.currentEngineId].source.type ===
+            'HTTP_RPC') {
       return;
     }
 

@@ -508,6 +508,13 @@ class Globals {
     return resolution;
   }
 
+  getCurrentEngine() {
+    if (!this.state.currentEngineId) {
+      return undefined;
+    }
+    return this.state.engines[this.state.currentEngineId];
+  }
+
   makeSelection(action: DeferredAction<{}>, tabToOpen = 'current_selection') {
     // A new selection should cancel the current search selection.
     globals.dispatch(Actions.setSearchIndex({index: -1}));
