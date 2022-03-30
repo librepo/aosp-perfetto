@@ -22,6 +22,30 @@
       },
       "revId": "6fbbfa17bb3e7b3740480b617606bffc95d04d2f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c12c184_a43fcb09",
+        "filename": "tools/cpu_profile",
+        "patchSetId": 5
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2022-03-30T08:36:27Z",
+      "side": 1,
+      "message": "Indeed -- I agree with that assessment. I chose to implement this way precisely to take advantage of the process matching, without adding complexity related to config merging.\n\nI believe the main argument for adding this config could be that perfetto itself supports these special categories for Chrome, so this script could just reflect that?\n\nAlexander, wdyt?",
+      "parentUuid": "adc71b15_0228d723",
+      "range": {
+        "startLine": 218,
+        "startChar": 2,
+        "endLine": 218,
+        "endChar": 15
+      },
+      "revId": "6fbbfa17bb3e7b3740480b617606bffc95d04d2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
