@@ -35,6 +35,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcee2fd3_a7db92bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-30T20:58:22Z",
+      "side": 1,
+      "message": "Ah also another thing. If we set the background of the track group via CSS, shouldn\u0027t we stop doing the canvas fillRect instead? (I never figured why we didn\u0027t do that in the first place)",
+      "revId": "741bbe1e2db15832e50d461c4030f113db20ae02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5abd8e9f_2af30a1c",
