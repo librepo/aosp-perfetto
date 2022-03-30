@@ -16,6 +16,253 @@
       "message": "For the record: the screenshot difference is due to track background now taking full width (see the diff: https://storage.googleapis.com/perfetto-ci-artifacts/20220330133917--cls-2049747-2--ui-clang-x86_64-release/ui-test-artifacts/ui-chrome_rendering_desktop_expand_browser_proc-diff.png)\n\nIMO this is not a big deal and is not going to be visible on real traces because of the scrollbar majority of the time",
       "revId": "741bbe1e2db15832e50d461c4030f113db20ae02",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0279cb66_e7e4fd12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-30T20:57:06Z",
+      "side": 1,
+      "message": "Thanks. Some comments below.\nIMHO you are abusing too much the fact that mithril let you pass either a vnode or an array of vnode, and that makes the code quite confusing.\nIMHO this becomes way easier to reason about and read if you create a dummy PanelGroup Mithril component, which does nothing special, but  then makes the code easier to digest and reason about.",
+      "revId": "741bbe1e2db15832e50d461c4030f113db20ae02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5abd8e9f_2af30a1c",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 3
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-30T20:57:06Z",
+      "side": 1,
+      "message": "just 1 should be fine?",
+      "range": {
+        "startLine": 458,
+        "startChar": 13,
+        "endLine": 458,
+        "endChar": 16
+      },
+      "revId": "741bbe1e2db15832e50d461c4030f113db20ae02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "364e372c_6fa34f88",
+        "filename": "ui/src/frontend/details_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-30T20:57:06Z",
+      "side": 1,
+      "message": "panelTree?",
+      "range": {
+        "startLine": 413,
+        "startChar": 31,
+        "endLine": 413,
+        "endChar": 40
+      },
+      "revId": "741bbe1e2db15832e50d461c4030f113db20ae02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "693381f3_d0ccfbe8",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-30T20:57:06Z",
+      "side": 1,
+      "message": "do we need this bit?\nIt\u0027s a bit confusing because below you declare treeNodes as vnodeTree[], but that can itself be an array of itself.\n\nAlso given a Vnode by definition can have children, can we leverage that?",
+      "range": {
+        "startLine": 47,
+        "startChar": 37,
+        "endLine": 47,
+        "endChar": 49
+      },
+      "revId": "741bbe1e2db15832e50d461c4030f113db20ae02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39bcd280_06c7a0c8",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-30T20:57:06Z",
+      "side": 1,
+      "message": "panelTree",
+      "range": {
+        "startLine": 50,
+        "startChar": 2,
+        "endLine": 50,
+        "endChar": 11
+      },
+      "revId": "741bbe1e2db15832e50d461c4030f113db20ae02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d28ba004_eb8355a6",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-30T20:57:06Z",
+      "side": 1,
+      "message": "honestly the path being an array is more an annoynace here.\nWhy not just a string, and passing `${path}-` when recursing? (i.e. by concatenating a string)? rather than doing push, pop and join?",
+      "range": {
+        "startLine": 227,
+        "startChar": 36,
+        "endLine": 227,
+        "endChar": 44
+      },
+      "revId": "741bbe1e2db15832e50d461c4030f113db20ae02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "900aaa31_0d8c4ce3",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-30T20:57:06Z",
+      "side": 1,
+      "message": "call this sticky? (or maybeSticky but that\u0027s too long). easier to read",
+      "range": {
+        "startLine": 240,
+        "startChar": 10,
+        "endLine": 240,
+        "endChar": 16
+      },
+      "revId": "741bbe1e2db15832e50d461c4030f113db20ae02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ac279af_8b8ba72a",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-30T20:57:06Z",
+      "side": 1,
+      "message": "is this check necessary? Isn\u0027t easier to check that collapsed \u003d\u003d\u003d false ?",
+      "range": {
+        "startLine": 241,
+        "startChar": 9,
+        "endLine": 241,
+        "endChar": 35
+      },
+      "revId": "741bbe1e2db15832e50d461c4030f113db20ae02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5112e7e4_be218e22",
+        "filename": "ui/src/frontend/track_group_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-30T20:57:06Z",
+      "side": 1,
+      "message": "see other comment, can we avoid this? Feels we first pass any and then we reflect to actually know the type.",
+      "range": {
+        "startLine": 48,
+        "startChar": 1,
+        "endLine": 54,
+        "endChar": 1
+      },
+      "revId": "741bbe1e2db15832e50d461c4030f113db20ae02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f45d027_fda7f242",
+        "filename": "ui/src/frontend/viewer_page.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-30T20:57:06Z",
+      "side": 1,
+      "message": "can this be a non-array? Seems very weird to see an array of trees here.\nEither this is *one* tree or the type should NOT be called tree.",
+      "range": {
+        "startLine": 211,
+        "startChar": 27,
+        "endLine": 211,
+        "endChar": 38
+      },
+      "revId": "741bbe1e2db15832e50d461c4030f113db20ae02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53887811_857fe33a",
+        "filename": "ui/src/frontend/viewer_page.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-30T20:57:06Z",
+      "side": 1,
+      "message": "this is a little bit weird, because now we set collapsed on the first panel, while instead that\u0027s the propery of the parent group (the groupPanels thingy).\n\nI think this is all coming from the fact that you are using an \"array\" as a  \"container\" rather than having an explicit vnode.\n\nIMHO this all becomes more readable and less hacky if you introduce a PanelGroup mithril component, which  has a \"collapsed\" attr and does nothing (but then panel_container knows how to deal)",
+      "range": {
+        "startLine": 219,
+        "startChar": 0,
+        "endLine": 219,
+        "endChar": 34
+      },
+      "revId": "741bbe1e2db15832e50d461c4030f113db20ae02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
