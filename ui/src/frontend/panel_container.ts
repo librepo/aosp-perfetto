@@ -30,6 +30,7 @@ import {
   RunningStatistics,
   runningStatStr
 } from './perf';
+import {isTrackPanelVnode} from './track_group_panel';
 
 /**
  * If the panel container scrolls, the backing canvas height is
@@ -41,8 +42,10 @@ const SCROLLING_CANVAS_OVERDRAW_FACTOR = 1.2;
 // tslint:disable-next-line:no-any
 export type AnyAttrsVnode = m.Vnode<any, any>;
 
+export type VnodeTree = AnyAttrsVnode|VnodeTree[];
+
 export interface Attrs {
-  panels: AnyAttrsVnode[];
+  panels: VnodeTree[];
   doesScroll: boolean;
   kind: 'TRACKS'|'OVERVIEW'|'DETAILS';
 }
@@ -216,20 +219,35 @@ export class PanelContainer implements m.ClassComponent<Attrs> {
     perfDisplay.removeContainer(this);
   }
 
+  walkTree(panel: VnodeTree, path: string[]): m.Vnode {
+    if (Array.isArray(panel)) {
+      return m('div', {key: path.join('-')}, panel.map((child, index) => {
+        path.push(`${index}`);
+        const result = this.walkTree(child, path);
+        path.pop();
+        return result;
+      }));
+    }
+    const key = assertExists(panel.key) as string;
+    assertFalse(this.panelByKey.has(key));
+    this.panelByKey.set(key, panel);
+    const suffix =
+        (isTrackPanelVnode(panel) && !panel.attrs.collapsed) ? '.sticky' : '';
+    return m(
+        '.panel' + suffix,
+        {key: panel.key, 'data-key': panel.key},
+        perfDebug() ?
+            [panel, m('.debug-panel-border', {key: 'debug-panel-border'})] :
+            panel);
+  }
+
   view({attrs}: m.CVnode<Attrs>) {
     this.attrs = attrs;
     this.panelByKey.clear();
     const children = [];
+    const path = ['tree'];
     for (const panel of attrs.panels) {
-      const key = assertExists(panel.key) as string;
-      assertFalse(this.panelByKey.has(key));
-      this.panelByKey.set(key, panel);
-      children.push(
-          m('.panel',
-            {key: panel.key, 'data-key': panel.key},
-            perfDebug() ?
-                [panel, m('.debug-panel-border', {key: 'debug-panel-border'})] :
-                panel));
+      children.push(this.walkTree(panel, path));
     }
 
     return [

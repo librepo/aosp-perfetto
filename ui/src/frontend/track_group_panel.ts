@@ -33,6 +33,7 @@ import {
   INDETERMINATE_CHECKBOX
 } from './icons';
 import {Panel, PanelSize} from './panel';
+import {AnyAttrsVnode} from './panel_container';
 import {Track} from './track';
 import {TrackContent} from './track_panel';
 import {trackRegistry} from './track_registry';
@@ -43,6 +44,13 @@ import {
 interface Attrs {
   trackGroupId: string;
   selectable: boolean;
+  collapsed: boolean;
+}
+
+export function isTrackPanelVnode(vnode: AnyAttrsVnode):
+    vnode is m.Vnode<Attrs> {
+  const tag = vnode.tag as {};
+  return (typeof tag === 'function' && tag === TrackGroupPanel);
 }
 
 export class TrackGroupPanel extends Panel<Attrs> {
