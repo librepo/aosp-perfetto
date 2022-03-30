@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "854303da_4f39641d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-30T20:35:29Z",
+      "side": 1,
+      "message": "LG but update the CHANGELOG?\nv22.0 says \"Changed LIKE comparisions to be case-senstive. \"\n\nwe shoudl reflect it\u0027s not the case anymore.",
+      "revId": "caf4171e49ce2041ca8b3c8cde674d64938dce50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
