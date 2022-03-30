@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7170572_289d566c",
+        "filename": "src/trace_processor/metrics/sql/android/startup/launches.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-30T18:50:49Z",
+      "side": 1,
+      "message": "Can we actually refactor this to just be SLICE_COUNT and take a parameter for the slice name instead?",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 0
+      },
+      "revId": "51fd34b3c2bd383674e618b14411b0703b097774",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc378c23_2b7e3dbf",
+        "filename": "src/trace_processor/metrics/sql/android/startup/launches.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-03-30T18:50:49Z",
+      "side": 1,
+      "message": "Should we just get rid of ANDROID_SDK_LEVEL here. Seems a bit pointless now TBH.",
+      "range": {
+        "startLine": 70,
+        "startChar": 7,
+        "endLine": 70,
+        "endChar": 70
+      },
+      "revId": "51fd34b3c2bd383674e618b14411b0703b097774",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
