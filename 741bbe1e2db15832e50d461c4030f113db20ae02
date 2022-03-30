@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bce69d44_0ee60429",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-03-30T14:08:04Z",
+      "side": 1,
+      "message": "For the record: the screenshot difference is due to track background now taking full width (see the diff: https://storage.googleapis.com/perfetto-ci-artifacts/20220330133917--cls-2049747-2--ui-clang-x86_64-release/ui-test-artifacts/ui-chrome_rendering_desktop_expand_browser_proc-diff.png)\n\nIMO this is not a big deal and is not going to be visible on real traces because of the scrollbar majority of the time",
+      "revId": "741bbe1e2db15832e50d461c4030f113db20ae02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
