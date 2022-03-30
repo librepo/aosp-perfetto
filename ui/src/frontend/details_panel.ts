@@ -409,6 +409,7 @@ export class DetailsPanel implements m.ClassComponent {
           }),
         }),
         m('.details-panel-container.x-scrollable',
-          m(PanelContainer, {doesScroll: true, panels, kind: 'DETAILS'})));
+          m(PanelContainer,
+            {doesScroll: true, treeNodes: panels, kind: 'DETAILS'})));
   }
 }
