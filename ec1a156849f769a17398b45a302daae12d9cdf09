@@ -33,6 +33,23 @@
       "message": "Thanks Mohit, let me add a few other folks as well.\n\nDo we have a summary of the overall plan for privacy filtering written up somewhere? It feels little bit odd to be checking in the very Chrome-specific filter into Perfetto like this, so I wanted to make sure we\u0027ve explored other alternatives too.",
       "revId": "ec1a156849f769a17398b45a302daae12d9cdf09",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b21cfa2_9bc35842",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-31T08:24:37Z",
+      "side": 1,
+      "message": "Discussed offline, I am not convinced by this. Mohit started a thread in the internal chat.\nWe have already go/trace-filtering, I don\u0027t think we need a 2nd one in perfetto\n",
+      "revId": "ec1a156849f769a17398b45a302daae12d9cdf09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
