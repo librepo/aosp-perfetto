@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e22b3d55_8f253092",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-31T12:54:30Z",
+      "side": 1,
+      "message": "LG but should we update the CHANGELOG?\nRight now says:\n\nBazel embedders\n      might need to update their PERFETTO_CONFIG in perfetto_cfg.bzl to opt in\n      or out of the new dependency. See\n      perfetto/bazel/standalone/perfetto_cfg.bzl for details.",
+      "revId": "5d6592d6f2a9c63d9aa58d53043e43be4de70209",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
