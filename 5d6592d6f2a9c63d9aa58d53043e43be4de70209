@@ -52,6 +52,24 @@
       "parentUuid": "a76149fa_795ceeec",
       "revId": "5d6592d6f2a9c63d9aa58d53043e43be4de70209",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ea5822f_488825f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-03-31T13:49:27Z",
+      "side": 1,
+      "message": "If their build breaks because they don\u0027t inherit from PERFETTO_CFG, then they need to act, otherwise it\u0027s up to them to decide whether to opt out.\n\nI can sorta see what you mean, but am unsure how I\u0027d reword this. If you give me a copypastable phrasing that you think is cleaner, I\u0027ll put that in instead.",
+      "parentUuid": "7f8617a2_0aab460c",
+      "revId": "5d6592d6f2a9c63d9aa58d53043e43be4de70209",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
