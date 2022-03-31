@@ -14,9 +14,7 @@
 
 import {Message, Method, rpc, RPCImplCallback} from 'protobufjs';
 
-import {
-  base64Encode,
-} from '../base/string_utils';
+import {base64Encode} from '../base/string_utils';
 import {Actions} from '../common/actions';
 import {TRACE_SUFFIX} from '../common/constants';
 import {
@@ -31,12 +29,13 @@ import {
   HeapprofdConfig,
   JavaContinuousDumpConfig,
   JavaHprofConfig,
+  MeminfoCounters,
   NativeContinuousDumpConfig,
   ProcessStatsConfig,
   SysStatsConfig,
   TraceConfig,
+  VmstatCounters,
 } from '../common/protos';
-import {MeminfoCounters, VmstatCounters} from '../common/protos';
 import {
   AdbRecordingTarget,
   isAdbTarget,
@@ -492,7 +491,6 @@ export function genConfig(
     protoCfg.dataSources.push(ds);
   }
 
-  // TODO(octaviant): move all this logic in a follow up CL.
   if (uiCfg.ftrace || uiCfg.atrace || ftraceEvents.size > 0 ||
       atraceCats.size > 0 || atraceApps.size > 0) {
     const ds = new TraceConfig.DataSource();
