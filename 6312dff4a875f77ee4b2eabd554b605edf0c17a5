@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8580ebca_f9fb632f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-03-31T14:26:12Z",
+      "side": 1,
+      "message": "Perfetto CI successful modulo emulator startup flake.\nThis only affects a host binary in in-tree android builds (trace_to_text), and I tested that it still builds locally.\n",
+      "revId": "6312dff4a875f77ee4b2eabd554b605edf0c17a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
