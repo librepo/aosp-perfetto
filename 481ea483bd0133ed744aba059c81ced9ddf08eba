@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "88833edc_7a04cd09",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-31T21:04:20Z",
+      "side": 1,
+      "message": "yeah but in most cases this set will have 1-2 elements, why bothering? It makes insertion/removal by \"this\" easier imho",
+      "parentUuid": "e6887df0_19c6868e",
+      "range": {
+        "startLine": 55,
+        "startChar": 16,
+        "endLine": 55,
+        "endChar": 21
+      },
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "59a7829d_bc195b0c",
         "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
         "patchSetId": 33
@@ -349,6 +373,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "41f75620_a8e82d41",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-31T21:04:20Z",
+      "side": 1,
+      "message": "the text above seems to suggest that you cannot have more than 1 WRITE  in flight though. which suggests sendInProgress is a property of the connection. It\u0027s a bit ambiguous because they don\u0027t say if it\u0027s per-endpoint or globally.\n\nMaybe they relaxed the restriction in newer versions of android, but if you ask me, I\u0027d do the conservative choice.\nAgain in practice in most cases the chance of 2 concurrent sends is marginal",
+      "parentUuid": "f613d6dd_602acc6b",
+      "range": {
+        "startLine": 106,
+        "startChar": 4,
+        "endLine": 106,
+        "endChar": 32
+      },
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "44b5721b_0d06ad28",
         "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
         "patchSetId": 33
@@ -507,6 +555,24 @@
       "side": 1,
       "message": "`what happens to this.streams that have been connected already? Shouldn\u0027t we flag them somehow?`\n\n-\u003e I\u0027ve changed the logic to mark them as closed\n\n\n`What happens if somebody calls streamWrite after a disconnection happens? how is that case handled?`\n\nIn that case, `this.device.transferOut` will reject the promise it returns. This will trigger an `unhandledrejection` event. We will match that error message and then display a modal saying the device was disconnected.",
       "parentUuid": "635b51df_fac0a7b7",
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81221cb0_efbf4253",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-03-31T21:04:20Z",
+      "side": 1,
+      "message": "let\u0027s discuss this in a followup. imho we should handle disconnections more gracefully in here.",
+      "parentUuid": "a118717f_02bda034",
       "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
