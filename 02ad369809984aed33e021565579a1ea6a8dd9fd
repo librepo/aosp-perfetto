@@ -458,6 +458,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "044b1a10_a9b6299c",
+        "filename": "ui/src/common/recordingV2/android_webusb_target_factory.ts",
+        "patchSetId": 30
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-31T16:09:17Z",
+      "side": 1,
+      "message": "The approach you\u0027re suggesting makes sense, thanks.\n\nI think I misunderstood last time, I don\u0027t remember.",
+      "parentUuid": "22d692a1_a080d586",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 5
+      },
+      "revId": "02ad369809984aed33e021565579a1ea6a8dd9fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d6de03b_791c24a5",
@@ -1072,6 +1096,30 @@
       "side": 1,
       "message": "The peak memory use in the current monolithic approach will still be 2x what it would be in the bit-by-bit case. This means that the maximum trace length we can open will be half what it could be.\n\nEven though (as you point out) we delete the traceBuffer once published there will still be a moment where we have one full copy of the trace in WASM and one full copy in JS once we have `onTraceComplete` here and the TraceProcessor is parsing the trace in WASM.\n\nThere is a second reason: we want to be able to (eventually) display traces live as they are being recorded. To do this we need to pass bits of the trace to the trace processor as we receive them rather than collecting them all up and sending them all at the end of the trace.",
       "parentUuid": "ce570607_22a25446",
+      "range": {
+        "startLine": 386,
+        "startChar": 0,
+        "endLine": 397,
+        "endChar": 29
+      },
+      "revId": "02ad369809984aed33e021565579a1ea6a8dd9fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3231dcd1_7bcc4aa4",
+        "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
+        "patchSetId": 30
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-31T16:09:17Z",
+      "side": 1,
+      "message": "I\u0027m thinking to track this into a separate feature request b/227429044.\nA disadvantage of streaming the trace is that the trace can\u0027t be cached anymore.\nFor caching we need the entire file: http://shortn/_qpAzVGAWIz.\n\nI have to investigate if it\u0027s possible to stream the trace into the cache.\nAnd if it isn\u0027t I\u0027ll have to choose between memory usage and caching.",
+      "parentUuid": "5da664c8_b32803c9",
       "range": {
         "startLine": 386,
         "startChar": 0,

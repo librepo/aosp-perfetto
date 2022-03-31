@@ -33,6 +33,24 @@
       "message": "There is already a console.error below, is this left over?",
       "revId": "73cf40b3096b22ca7437b5568ce1aa735a140fd6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04e4e114_77ec30a4",
+        "filename": "ui/src/base/logging.ts",
+        "patchSetId": 39
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-03-31T16:09:17Z",
+      "side": 1,
+      "message": "Sorry, forgot to remove this.",
+      "parentUuid": "06cc682c_341304e5",
+      "revId": "73cf40b3096b22ca7437b5568ce1aa735a140fd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
