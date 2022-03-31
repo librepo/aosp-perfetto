@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f3fa760_a1045e5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1088174
+      },
+      "writtenOn": "2022-03-31T03:53:52Z",
+      "side": 1,
+      "message": "Automerger is dead (whatever that means? b/226957053) so I think someone with committer privileges on Android needs to hit \"CQ\" on this CL?",
+      "revId": "851f623f7a989f4609f4f5f9de4e079992729bd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
