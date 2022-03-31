@@ -310,6 +310,12 @@ export class TraceController extends Controller<States> {
       throw new Error(`Unknown source: ${JSON.stringify(engineCfg.source)}`);
     }
 
+    // traceUuid will be '' if the trace is not cacheable (URL or RPC).
+    // Caching should happen before streaming the trace into the trace
+    // processor, for debugging. If there is an issue while processing the
+    // trace, it can be recovered from the browser cache.
+    const traceUuid = await this.cacheCurrentTrace();
+
     // |traceStream| can be undefined in the case when we are using the external
     // HTTP+RPC endpoint and the trace processor instance has already loaded
     // a trace (because it was passed as a cmdline argument to
@@ -337,9 +343,6 @@ export class TraceController extends Controller<States> {
       assertTrue(this.engine instanceof HttpRpcEngine);
       await this.engine.restoreInitialTables();
     }
-
-    // traceUuid will be '' if the trace is not cacheable (URL or RPC).
-    const traceUuid = await this.cacheCurrentTrace();
 
     const traceTime = await this.engine.getTraceTimeBounds();
     let startSec = traceTime.start;
