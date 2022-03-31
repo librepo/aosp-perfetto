@@ -16,6 +16,29 @@
       "message": "PTAL. Tested with a bunch of local traces since we don\u0027t have automated tests for this.",
       "revId": "71cbb3f996fe8eafb3937369418dbf9927a776bd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "267ef935_c7d8852d",
+        "filename": "tools/trace_to_text/pprof_builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-03-31T18:33:26Z",
+      "side": 1,
+      "message": "anticipating a \"why change the name\" nit: otherwise compilers give variable shadowing warnings as there\u0027s now a \"func_name\" in the outer scope.",
+      "range": {
+        "startLine": 354,
+        "startChar": 20,
+        "endLine": 354,
+        "endChar": 25
+      },
+      "revId": "71cbb3f996fe8eafb3937369418dbf9927a776bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
