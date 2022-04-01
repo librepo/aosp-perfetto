@@ -34,6 +34,24 @@
       "parentUuid": "fc6fd8ce_088ab20f",
       "revId": "fb0248e6fccc7b8234285458876098f88f14a6fe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ff25410_b5e62d3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-04-01T15:02:50Z",
+      "side": 1,
+      "message": "Pull\u0026rebase changed something, CI is rerunning. Marking as resolved.",
+      "parentUuid": "bd0192e1_3f230610",
+      "revId": "fb0248e6fccc7b8234285458876098f88f14a6fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
