@@ -34,6 +34,41 @@
       "parentUuid": "afd6fb5e_9d25c514",
       "revId": "160a504ad5c91a227e55f84d3e5d3fe22af7c2bb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1420173_12dfcea1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-04-01T17:31:08Z",
+      "side": 1,
+      "message": "Ok, I think the fuzzer failure was an infra issue",
+      "revId": "160a504ad5c91a227e55f84d3e5d3fe22af7c2bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98a8d5af_c93504a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-04-01T17:31:08Z",
+      "side": 1,
+      "message": "I think the fuzzer failure was in infra issue. Ready to review!",
+      "parentUuid": "df567e45_0bd59118",
+      "revId": "160a504ad5c91a227e55f84d3e5d3fe22af7c2bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
