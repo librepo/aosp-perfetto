@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77314545_7912d204",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-04-01T16:17:53Z",
+      "side": 1,
+      "message": "LG but the bazel CI bot is unhappy. Seems some missing semicolon or something similar.\n\nhttps://ci.perfetto.dev/#!/logs/20220401152005--cls-2051187-2--linux-clang-x86_64-bazel",
+      "revId": "a777fda3370b7cf01c223bb29abf8cccd59259d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

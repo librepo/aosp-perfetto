@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae4158b5_354f1774",
+        "filename": "tools/gen_bazel",
+        "patchSetId": 2
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-04-01T16:17:53Z",
+      "side": 0,
+      "message": "this disappeared, is this intended? the BUILD output seems still fine though.",
+      "range": {
+        "startLine": 355,
+        "startChar": 0,
+        "endLine": 355,
+        "endChar": 29
+      },
+      "revId": "71cbb3f996fe8eafb3937369418dbf9927a776bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
