@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b6e5176_a0ccf158",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-04-01T16:57:56Z",
+      "side": 1,
+      "message": "Daniele, PTAL when you have time. You can see the followup patches to see how the new functions will be used (the CLs just lack proto comments and a proper description, and otherwise should be ready, I\u0027ll send them soon).",
+      "revId": "3683689de2abe824c4e2fcc980e4bb17a0d58f49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
