@@ -84,6 +84,10 @@ def perfetto_java_lite_proto_library(**kwargs):
     if not _rule_override("java_lite_proto_library", **kwargs):
         native.java_lite_proto_library(**kwargs)
 
+def perfetto_py_proto_library(**kwargs):
+    if not _rule_override("py_proto_library", **kwargs):
+        native.py_proto_library(**kwargs)
+
 # +----------------------------------------------------------------------------+
 # | Misc rules.                                                                |
 # +----------------------------------------------------------------------------+
