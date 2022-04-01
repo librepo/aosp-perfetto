@@ -16,6 +16,24 @@
       "message": "Is there a way to rerun Pefetto CI for the same patch. The UI test failure looks unrelated.",
       "revId": "fb0248e6fccc7b8234285458876098f88f14a6fe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd0192e1_3f230610",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-04-01T14:44:04Z",
+      "side": 1,
+      "message": "The first part was meant to end with a question mark.",
+      "parentUuid": "fc6fd8ce_088ab20f",
+      "revId": "fb0248e6fccc7b8234285458876098f88f14a6fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
