@@ -46,6 +46,30 @@
       },
       "revId": "020d7675d70391b20d6d13bcd35528c58520e8da",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79f010d4_9d948db8",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-04-04T16:45:20Z",
+      "side": 1,
+      "message": "Ah yes, right, it doesn\u0027t short-circuit the return at the moment.\n\nIf it\u0027s not a big deal to upload a new patch set, could you please stick a TODO under my name here to change the returns, as I think it\u0027s currently hurting readability but don\u0027t want to block this change.",
+      "parentUuid": "e260544b_ca9c0fb1",
+      "range": {
+        "startLine": 448,
+        "startChar": 0,
+        "endLine": 452,
+        "endChar": 5
+      },
+      "revId": "020d7675d70391b20d6d13bcd35528c58520e8da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
