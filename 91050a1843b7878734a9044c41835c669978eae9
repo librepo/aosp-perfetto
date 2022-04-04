@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e77f80be_50b0b5bb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-04-04T11:26:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a26a0b6_cadd27de",
+      "range": {
+        "startLine": 13,
+        "startChar": 24,
+        "endLine": 13,
+        "endChar": 25
+      },
+      "revId": "91050a1843b7878734a9044c41835c669978eae9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "063bd5ab_20724e94",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-04-04T11:05:40Z",
       "side": 1,
       "message": "Why lambda? Can\u0027t we put this into an anonymous namespace function?",
+      "range": {
+        "startLine": 192,
+        "startChar": 2,
+        "endLine": 192,
+        "endChar": 27
+      },
+      "revId": "91050a1843b7878734a9044c41835c669978eae9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23f5193a_9d2b96ee",
+        "filename": "src/profiling/perf/perf_producer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-04-04T11:26:45Z",
+      "side": 1,
+      "message": "It\u0027s closer to its only use this way. Makes it simpler to read the function imo, unless we make an argument that the implementation of the lambda is uninteresting and could be replaced by just the function name without real loss of understandability. Feel free to insist one way or another, keeping as-is otherwise.\n\nGenerated code should be identical as far as I know.",
+      "parentUuid": "063bd5ab_20724e94",
       "range": {
         "startLine": 192,
         "startChar": 2,
