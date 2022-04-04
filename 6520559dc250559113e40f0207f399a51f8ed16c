@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25ff33a1_fbdce3e1",
+        "filename": "src/profiling/common/proc_cmdline.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-04-04T12:17:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b00c3614_101109da",
+      "range": {
+        "startLine": 66,
+        "startChar": 56,
+        "endLine": 66,
+        "endChar": 60
+      },
+      "revId": "6520559dc250559113e40f0207f399a51f8ed16c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23b65b67_0013712c",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-04-04T10:55:28Z",
       "side": 1,
       "message": "Could you add function comments here?\n\nI realize some of them are in the .cc, but our google guide style prefers (and I agree) to place them in the headers.",
+      "revId": "6520559dc250559113e40f0207f399a51f8ed16c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af6b34d3_54e4a975",
+        "filename": "src/profiling/common/proc_cmdline.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-04-04T12:17:51Z",
+      "side": 1,
+      "message": "I\u0027ve moved the general description here, but keeping all implementation-related comments in the cc file.\n\nI don\u0027t think per-function comments say much that the names don\u0027t, so omitting them as well.",
+      "parentUuid": "23b65b67_0013712c",
       "revId": "6520559dc250559113e40f0207f399a51f8ed16c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -64,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7b92f18_8b338c51",
+        "filename": "src/profiling/common/proc_cmdline.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-04-04T12:17:51Z",
+      "side": 1,
+      "message": "I\u0027m going to do the \"put a TODO on it\" manoeuvre, since I\u0027ve tested this implementation with both profilers and don\u0027t want to introduce a last-second goof.\n\nI\u0027ll revisit this when cleaning up the old implementations.",
+      "parentUuid": "7f2f6dc5_998d1278",
+      "range": {
+        "startLine": 34,
+        "startChar": 38,
+        "endLine": 34,
+        "endChar": 62
+      },
+      "revId": "6520559dc250559113e40f0207f399a51f8ed16c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "feace55a_7d820f7a",
@@ -77,6 +143,30 @@
       "writtenOn": "2022-04-04T10:55:28Z",
       "side": 1,
       "message": "Nit: Let\u0027s not use underscore in test names\n\nhttps://github.com/google/googletest/blob/main/docs/faq.md#why-should-test-suite-names-and-test-names-not-contain-underscore",
+      "range": {
+        "startLine": 28,
+        "startChar": 36,
+        "endLine": 28,
+        "endChar": 37
+      },
+      "revId": "6520559dc250559113e40f0207f399a51f8ed16c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbabd973_22df3395",
+        "filename": "src/profiling/common/proc_cmdline_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-04-04T12:17:51Z",
+      "side": 1,
+      "message": "Huh, thanks for bringing this to my attention. Either the advice changed, or I accidentally carried it over from a different language, but I do remember underscores being *suggested* the last time I looked.\n\nDone.",
+      "parentUuid": "feace55a_7d820f7a",
       "range": {
         "startLine": 28,
         "startChar": 36,
