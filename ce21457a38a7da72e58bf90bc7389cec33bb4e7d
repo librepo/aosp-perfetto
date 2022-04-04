@@ -16,6 +16,24 @@
       "message": "Do we want to wait for the native heap profiler part as well before submitting this and the parent?\n\nThanks!",
       "revId": "ce21457a38a7da72e58bf90bc7389cec33bb4e7d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f38f5da4_929718fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-04-04T11:23:31Z",
+      "side": 1,
+      "message": "We have two options for heapprofd, since it requires a matching change in bionic (for profiling from startup sysprop checks), and I don\u0027t want to touch at this point of T development cycle:\n* keep heapprofd consistent but on old semantics (my current thinking)\n* add wildcards to perfetto side of heapprofd, and document that they\u0027re incompatible with from startup profiling.",
+      "parentUuid": "5880b2da_1fa803dd",
+      "revId": "ce21457a38a7da72e58bf90bc7389cec33bb4e7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
