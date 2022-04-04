@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75b99ba8_33f4942c",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-04-04T15:36:39Z",
+      "side": 1,
+      "message": "Just from looking at the diff alone, this double-nested if() condition feels off.\n\nIs there the whole logic isn\u0027t always returning the loop index (whichever return it takes), with the index variable\u0027s declaration being lifted outside of the loop?\n\nI would\u0027ve expected to see something roughly along the lines of:\n```\n  size_t curr_page_idx \u003d 0;\n  for (;curr_page_idx \u003c pages_read; curr_page_idx++) {\n    if (...)\n      return curr_page_idx;\n    }\n  }\n  return curr_page_idx;\n```",
+      "range": {
+        "startLine": 448,
+        "startChar": 0,
+        "endLine": 452,
+        "endChar": 5
+      },
+      "revId": "020d7675d70391b20d6d13bcd35528c58520e8da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
