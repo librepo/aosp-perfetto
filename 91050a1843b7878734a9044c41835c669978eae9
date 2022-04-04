@@ -93,6 +93,30 @@
       },
       "revId": "91050a1843b7878734a9044c41835c669978eae9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccd49f9b_98a62066",
+        "filename": "src/profiling/perf/perf_producer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-04-04T11:36:22Z",
+      "side": 1,
+      "message": "Sure, also fine as it is, feel free to keep the lambda.",
+      "parentUuid": "23f5193a_9d2b96ee",
+      "range": {
+        "startLine": 192,
+        "startChar": 2,
+        "endLine": 192,
+        "endChar": 27
+      },
+      "revId": "91050a1843b7878734a9044c41835c669978eae9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
