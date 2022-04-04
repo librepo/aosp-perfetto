@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b00c3614_101109da",
+        "filename": "src/profiling/common/proc_cmdline.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-04-04T10:55:28Z",
+      "side": 1,
+      "message": "Why - 1? We don\u0027t need to deal with \\0.\n\nIf we want to read just 511 characters, let\u0027s make the buffer 511",
+      "range": {
+        "startLine": 66,
+        "startChar": 56,
+        "endLine": 66,
+        "endChar": 60
+      },
+      "revId": "6520559dc250559113e40f0207f399a51f8ed16c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23b65b67_0013712c",
+        "filename": "src/profiling/common/proc_cmdline.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-04-04T10:55:28Z",
+      "side": 1,
+      "message": "Could you add function comments here?\n\nI realize some of them are in the .cc, but our google guide style prefers (and I agree) to place them in the headers.",
+      "revId": "6520559dc250559113e40f0207f399a51f8ed16c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f2f6dc5_998d1278",
+        "filename": "src/profiling/common/proc_cmdline.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-04-04T10:55:28Z",
+      "side": 1,
+      "message": "Maybe we should use an optional return value instead? Not sure, up to you.",
+      "range": {
+        "startLine": 34,
+        "startChar": 38,
+        "endLine": 34,
+        "endChar": 62
+      },
+      "revId": "6520559dc250559113e40f0207f399a51f8ed16c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "feace55a_7d820f7a",
+        "filename": "src/profiling/common/proc_cmdline_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-04-04T10:55:28Z",
+      "side": 1,
+      "message": "Nit: Let\u0027s not use underscore in test names\n\nhttps://github.com/google/googletest/blob/main/docs/faq.md#why-should-test-suite-names-and-test-names-not-contain-underscore",
+      "range": {
+        "startLine": 28,
+        "startChar": 36,
+        "endLine": 28,
+        "endChar": 37
+      },
+      "revId": "6520559dc250559113e40f0207f399a51f8ed16c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
