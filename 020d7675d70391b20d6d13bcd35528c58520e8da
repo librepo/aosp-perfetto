@@ -22,6 +22,30 @@
       },
       "revId": "020d7675d70391b20d6d13bcd35528c58520e8da",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e260544b_ca9c0fb1",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-04-04T16:09:15Z",
+      "side": 1,
+      "message": "In this patch, I\u0027d like to keep the behavior as close as possible to the previous (non-debug) code.\n\nThe previous code, in case of failure here, continued the loop and, after calling finalize_cur_packet(), it returned.\n\nReturning immediately in case of failure probably makes sense, but I don\u0027t want to do it as part of this patch, which just moves the logging.\n\nMake sense?\n\nThanks!",
+      "parentUuid": "75b99ba8_33f4942c",
+      "range": {
+        "startLine": 448,
+        "startChar": 0,
+        "endLine": 452,
+        "endChar": 5
+      },
+      "revId": "020d7675d70391b20d6d13bcd35528c58520e8da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
