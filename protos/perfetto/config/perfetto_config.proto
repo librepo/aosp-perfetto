@@ -1575,6 +1575,10 @@ message TrackEventConfig {
   // For now, this multiplier only affects incremental timestamps.
   // Note: This isn't supported in the SDK yet. It will be supported soon.
   optional uint64 timestamp_unit_multipler = 6;
+
+  // Default: false (i.e. debug_annotations and dynamic_event_name are NOT
+  // filtered out by default)
+  optional bool filter_debug_annotation_and_dynamic_event_name = 7;
 }
 
 // End of protos/perfetto/config/track_event/track_event_config.proto

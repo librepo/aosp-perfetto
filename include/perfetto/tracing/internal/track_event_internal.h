@@ -98,11 +98,14 @@ struct TrackEventTlsState {
   explicit TrackEventTlsState(const TraceContext& trace_context) {
     auto locked_ds = trace_context.GetDataSourceLocked();
     if (locked_ds.valid()) {
-      disable_incremental_timestamps =
-          locked_ds->GetConfig().disable_incremental_timestamps();
+      const auto& config = locked_ds->GetConfig();
+      disable_incremental_timestamps = config.disable_incremental_timestamps();
+      filter_debug_annotation_and_dynamic_event_name =
+          config.filter_debug_annotation_and_dynamic_event_name();
     }
   }
   bool disable_incremental_timestamps = false;
+  bool filter_debug_annotation_and_dynamic_event_name = false;
 };
 
 struct TrackEventIncrementalState {

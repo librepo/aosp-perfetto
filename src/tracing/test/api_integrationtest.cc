@@ -2872,6 +2872,52 @@ TEST_P(PerfettoApiTest, TrackEventTrackFromThreadScopedPointer) {
                 .size());
 }
 
+TEST_P(PerfettoApiTest, FilterDebugAnnotations) {
+  for (auto flag : {false, true}) {
+    // Create a new trace session.
+    perfetto::protos::gen::TrackEventConfig te_cfg;
+    te_cfg.set_filter_debug_annotation_and_dynamic_event_name(flag);
+    auto* tracing_session = NewTraceWithCategories({"test"}, te_cfg);
+    tracing_session->get()->StartBlocking();
+
+    TRACE_EVENT_BEGIN("test", "Event1");
+    TRACE_EVENT_BEGIN("test", "Event2", [&](perfetto::EventContext ctx) {
+      ctx.AddDebugAnnotation("debug_name", "debug_value");
+    });
+    TRACE_EVENT_BEGIN("test", "Event3");
+    perfetto::TrackEvent::Flush();
+    tracing_session->get()->StopBlocking();
+    std::vector<char> raw_trace = tracing_session->get()->ReadTraceBlocking();
+
+    perfetto::protos::gen::Trace parsed_trace;
+    ASSERT_TRUE(
+        parsed_trace.ParseFromArray(raw_trace.data(), raw_trace.size()));
+    const perfetto::protos::gen::TracePacket* event2_packet = nullptr;
+    for (auto& packet : parsed_trace.packet()) {
+      if (packet.has_interned_data() &&
+          packet.interned_data().event_names_size() > 0 &&
+          packet.interned_data().event_names()[0].name() == "Event2") {
+        event2_packet = &packet;
+      }
+    }
+    ASSERT_TRUE(event2_packet != nullptr);
+    EXPECT_TRUE(event2_packet->has_track_event());
+    EXPECT_TRUE(event2_packet->has_interned_data());
+    EXPECT_EQ(flag ? 0 : 1,
+              event2_packet->track_event().debug_annotations_size());
+    EXPECT_EQ(flag ? 0 : 1,
+              event2_packet->interned_data().debug_annotation_names_size());
+    if (not flag) {
+      EXPECT_EQ(
+          "debug_value",
+          event2_packet->track_event().debug_annotations()[0].string_value());
+      EXPECT_EQ(
+          "debug_name",
+          event2_packet->interned_data().debug_annotation_names()[0].name());
+    }
+  }
+}
+
 TEST_P(PerfettoApiTest, TrackEventDebugAnnotations) {
   // Create a new trace session.
   auto* tracing_session = NewTraceWithCategories({"test"});
