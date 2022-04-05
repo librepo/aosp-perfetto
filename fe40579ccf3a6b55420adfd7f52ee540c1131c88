@@ -39,6 +39,30 @@
       },
       "revId": "fe40579ccf3a6b55420adfd7f52ee540c1131c88",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b79d706_d23d1fa2",
+        "filename": "src/trace_processor/importers/common/args_translation_table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-04-05T12:20:16Z",
+      "side": 1,
+      "message": "Yes, certain client-side changes can break this.\n\nAt the same time, field rename/move would break the consumers (for example, custom SQL metrics) of the translated field, even if this translation still works correctly. So it seems to me that we cannot get the overall system into the state where we can move things around freely (that is, without a proper migration plan).\n\nIf the field is renamed or moved in the proto definition (as opposed to a new one being added on top of the existing one(s)), Trace Processor diff tests (for example, test/trace_processor/chrome/chrome_histogram_hashes.textproto) would break in this repo, before it goes to google3. I\u0027d say that in practice it\u0027s almost as good as compilation breakage.\n\nA bad scenario is a new field being added elsewhere, the current field technically staying in the proto, but not being filled by clients anymore. But I would argue that Trace Processor cannot defend against clients stopping to fill this (or any other) field. This sounds more like client data quality issue (in the end of the day, clients could stop filling a field without adding any new one due to some bug), and should be monitored elsewhere (pipeline metrics/client diff tests/etc.).",
+      "parentUuid": "9ee529a0_10b5aa03",
+      "range": {
+        "startLine": 25,
+        "startChar": 37,
+        "endLine": 25,
+        "endChar": 60
+      },
+      "revId": "fe40579ccf3a6b55420adfd7f52ee540c1131c88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
