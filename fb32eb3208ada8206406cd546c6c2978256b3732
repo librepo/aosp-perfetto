@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b797ca40_84b3b762",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-04-05T14:49:58Z",
+      "side": 1,
+      "message": "LG with a question for hjd@ and a small nit.\nThanks!",
+      "revId": "fb32eb3208ada8206406cd546c6c2978256b3732",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20339187_a1cf7d95",
+        "filename": "protos/perfetto/metrics/metrics.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-04-05T14:49:58Z",
+      "side": 1,
+      "message": "copy paste accident?",
+      "range": {
+        "startLine": 222,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 33
+      },
+      "revId": "fb32eb3208ada8206406cd546c6c2978256b3732",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcd0e15a_4cfead5a",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-04-05T14:49:58Z",
+      "side": 1,
+      "message": "+hjd: will this break if we use an old prebuilt of TP?\nor do we first check if the metric exists before running it?\n(I seem to recall we do the later, but not sure)",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 25
+      },
+      "revId": "fb32eb3208ada8206406cd546c6c2978256b3732",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
