@@ -16,6 +16,29 @@
       "message": "LGTM!",
       "revId": "fe40579ccf3a6b55420adfd7f52ee540c1131c88",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ee529a0_10b5aa03",
+        "filename": "src/trace_processor/importers/common/args_translation_table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-04-05T11:32:21Z",
+      "side": 1,
+      "message": "Sorry for the late addendum: How do we detect breakages of this, e.g. if we move the ChromeUserEvent message somewhere else and thus the key of this argument changes?\n\nI wonder if we could/should perfom these argument replacements based on proto message types (ChromeUserEvent / ChromeHistogramSample / etc.) instead somehow, so that:\n(1) It doesn\u0027t break if we rename a field or move the message into a new submessage or similar.\n(2) It covers new instances of the same message (e.g. in different TrackEvents) automatically\n(3) Ideally, the TP compile breaks when the message is renamed.\n\nThough not sure how that\u0027d have to work precisely. Currently the argument path is generated based on the proto field names to the message by this code: https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/src/trace_processor/importers/proto/track_event_parser.cc;l\u003d1136;drc\u003d7fb345a0da63049b102e1c0bcdc8d7831110e324",
+      "range": {
+        "startLine": 25,
+        "startChar": 37,
+        "endLine": 25,
+        "endChar": 60
+      },
+      "revId": "fe40579ccf3a6b55420adfd7f52ee540c1131c88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
