@@ -658,6 +658,12 @@ button.query-ctrl {
   }
   .track-content {
     @include track_shell_title();
+    // Overflow hidden causes this to be moved on to it's own layer
+    // which disrupts the canvas/track mouse math. See b/220083848
+    // for some context.
+    // TODO(ddrone): Maybe we should put overflow: hidden directly on
+    // the text for Chrome process titles?
+    overflow: initial;
   }
 }
 
