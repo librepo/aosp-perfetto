@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b369d4a2_02f63178",
+        "filename": "protos/perfetto/metrics/metrics.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-04-05T15:05:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20339187_a1cf7d95",
+      "range": {
+        "startLine": 222,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 33
+      },
+      "revId": "fb32eb3208ada8206406cd546c6c2978256b3732",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dcd0e15a_4cfead5a",
@@ -78,6 +102,30 @@
       "side": 1,
       "message": "Yep should be fine, see https://source.corp.google.com/android/external/perfetto/ui/src/controller/trace_controller.ts;l\u003d663?q\u003davailableMetricsSet.has\u0026sq\u003dpackage:android$%20f:external%2Fperfetto",
       "parentUuid": "dcd0e15a_4cfead5a",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 25
+      },
+      "revId": "fb32eb3208ada8206406cd546c6c2978256b3732",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f64c2aab_7ba8ba60",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-04-05T15:05:38Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "9e25b873_5d921066",
       "range": {
         "startLine": 113,
         "startChar": 0,
