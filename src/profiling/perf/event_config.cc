@@ -82,31 +82,6 @@ base::Optional<uint32_t> ParseTracepointAndResolveId(
   return base::make_optional(tracepoint_id);
 }
 
-// |T| is either gen::PerfEventConfig or gen::PerfEventConfig::Scope.
-// Note: the semantics of target_cmdline and exclude_cmdline were changed since
-// their original introduction. They used to be put through a canonicalization
-// function that simplified them to the binary name alone. We no longer do this,
-// regardless of whether we're parsing an old-style config. The overall outcome
-// shouldn't change for almost all existing uses.
-template <typename T>
-TargetFilter ParseTargetFilter(const T& cfg) {
-  TargetFilter filter;
-  for (const auto& str : cfg.target_cmdline()) {
-    filter.cmdlines.push_back(str);
-  }
-  for (const auto& str : cfg.exclude_cmdline()) {
-    filter.exclude_cmdlines.push_back(str);
-  }
-  for (const int32_t pid : cfg.target_pid()) {
-    filter.pids.insert(pid);
-  }
-  for (const int32_t pid : cfg.exclude_pid()) {
-    filter.exclude_pids.insert(pid);
-  }
-  filter.additional_cmdline_count = cfg.additional_cmdline_count();
-  return filter;
-}
-
 constexpr bool IsPowerOfTwo(size_t v) {
   return (v != 0 && ((v & (v - 1)) == 0));
 }
@@ -352,23 +327,9 @@ base::Optional<EventConfig> EventConfig::Create(
   }
 
   // Callstack sampling.
-  bool sample_callstacks = false;
-  bool kernel_frames = false;
+  bool sample_callstacks = true;
+  bool kernel_frames = true;
   TargetFilter target_filter;
-  bool legacy_config = pb_config.all_cpus();  // all_cpus was mandatory before
-  if (pb_config.has_callstack_sampling() || legacy_config) {
-    sample_callstacks = true;
-
-    // Process scoping.
-    target_filter =
-        pb_config.callstack_sampling().has_scope()
-            ? ParseTargetFilter(pb_config.callstack_sampling().scope())
-            : ParseTargetFilter(pb_config);  // backwards compatibility
-
-    // Inclusion of kernel callchains.
-    kernel_frames = pb_config.callstack_sampling().kernel_frames() ||
-                    pb_config.kernel_frames();
-  }
 
   // Ring buffer options.
   base::Optional<uint32_t> ring_buffer_pages =
@@ -440,17 +401,6 @@ base::Optional<EventConfig> EventConfig::Create(
   pe.use_clockid = true;
 
   if (sample_callstacks) {
-    pe.sample_type |= PERF_SAMPLE_STACK_USER | PERF_SAMPLE_REGS_USER;
-    // PERF_SAMPLE_STACK_USER:
-    // Needs to be < ((u16)(~0u)), and have bottom 8 bits clear.
-    // Note that the kernel still needs to make space for the other parts of the
-    // sample (up to the max record size of 64k), so the effective maximum
-    // can be lower than this.
-    pe.sample_stack_user = (1u << 16) - 256;
-    // PERF_SAMPLE_REGS_USER:
-    pe.sample_regs_user =
-        PerfUserRegsMaskForArch(unwindstack::Regs::CurrentArch());
-
     // Optional kernel callchains:
     if (kernel_frames) {
       pe.sample_type |= PERF_SAMPLE_CALLCHAIN;

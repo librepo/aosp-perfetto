@@ -176,70 +176,6 @@ uint32_t TimeToNextReadTickMs(DataSourceInstanceID ds_id, uint32_t period_ms) {
   return period_ms - ((now_ms - ds_period_offset) % period_ms);
 }
 
-bool ShouldRejectDueToFilter(pid_t pid,
-                             base::FlatSet<std::string>* additional_cmdlines,
-                             const TargetFilter& filter) {
-  PERFETTO_CHECK(additional_cmdlines);
-
-  std::string cmdline;
-  bool have_cmdline = glob_aware::ReadProcCmdlineForPID(pid, &cmdline);
-
-  const char* binname = "";
-  if (have_cmdline) {
-    binname = glob_aware::FindBinaryName(cmdline.c_str(), cmdline.size());
-  }
-
-  auto has_matching_pattern = [](const std::vector<std::string>& patterns,
-                                 const char* cmd, const char* name) {
-    for (const std::string& pattern : patterns) {
-      if (glob_aware::MatchGlobPattern(pattern.c_str(), cmd, name)) {
-        return true;
-      }
-    }
-    return false;
-  };
-
-  if (have_cmdline &&
-      has_matching_pattern(filter.exclude_cmdlines, cmdline.c_str(), binname)) {
-    PERFETTO_DLOG("Explicitly rejecting samples for pid [%d] due to cmdline",
-                  static_cast<int>(pid));
-    return true;
-  }
-  if (filter.exclude_pids.count(pid)) {
-    PERFETTO_DLOG("Explicitly rejecting samples for pid [%d] due to pid",
-                  static_cast<int>(pid));
-    return true;
-  }
-
-  if (have_cmdline &&
-      has_matching_pattern(filter.cmdlines, cmdline.c_str(), binname)) {
-    return false;
-  }
-  if (filter.pids.count(pid)) {
-    return false;
-  }
-
-  // Empty allow filter means keep everything that isn't explicitly excluded.
-  if (filter.cmdlines.empty() && filter.pids.empty() &&
-      !filter.additional_cmdline_count) {
-    return false;
-  }
-
-  // Config option that allows to profile just the N first seen cmdlines.
-  if (have_cmdline) {
-    if (additional_cmdlines->count(cmdline)) {
-      return false;
-    }
-    if (additional_cmdlines->size() < filter.additional_cmdline_count) {
-      additional_cmdlines->insert(cmdline);
-      return false;
-    }
-  }
-
-  PERFETTO_DLOG("Rejecting samples for pid [%d]", static_cast<int>(pid));
-  return true;
-}
-
 protos::pbzero::Profiling::CpuMode ToCpuModeEnum(uint16_t perf_cpu_mode) {
   using Profiling = protos::pbzero::Profiling;
   switch (perf_cpu_mode) {
@@ -591,51 +527,8 @@ bool PerfProducer::ReadAndParsePerCpuBuffer(EventReader* reader,
       continue;
     }
 
-    // If sampling callstacks, we're not interested in kernel threads/workers.
-    if (!sample->regs) {
-      continue;
-    }
-
-    // Request proc-fds for the process if this is the first time we see it.
     pid_t pid = sample->common.pid;
-    auto& process_state = ds->process_states[pid];  // insert if new
-
-    if (process_state == ProcessTrackingStatus::kExpired) {
-      PERFETTO_DLOG("Skipping sample for previously expired pid [%d]",
-                    static_cast<int>(pid));
-      EmitSkippedSample(ds_id, std::move(sample.value()),
-                        SampleSkipReason::kReadStage);
-      continue;
-    }
-
-    // Previously failed the target filter check.
-    if (process_state == ProcessTrackingStatus::kRejected) {
-      PERFETTO_DLOG("Skipping sample for pid [%d] due to target filter",
-                    static_cast<int>(pid));
-      continue;
-    }
-
-    // Seeing pid for the first time.
-    if (process_state == ProcessTrackingStatus::kInitial) {
-      PERFETTO_DLOG("New pid: [%d]", static_cast<int>(pid));
-
-      // Check whether samples for this new process should be
-      // dropped due to the target filtering.
-      const TargetFilter& filter = ds->event_config.filter();
-      if (ShouldRejectDueToFilter(pid, &ds->additional_cmdlines, filter)) {
-        process_state = ProcessTrackingStatus::kRejected;
-        continue;
-      }
-
-      // At this point, sampled process is known to be of interest, so start
-      // resolving the proc-fds. Response is async.
-      process_state = ProcessTrackingStatus::kResolving;
-      InitiateDescriptorLookup(ds_id, pid,
-                               ds->event_config.remote_descriptor_timeout_ms());
-    }
-
-    PERFETTO_CHECK(process_state == ProcessTrackingStatus::kResolved ||
-                   process_state == ProcessTrackingStatus::kResolving);
+    ds->process_states[pid];  // insert if new
 
     // Optionally: drop sample if above a given threshold of sampled stacks
     // that are waiting in the unwinding queue.

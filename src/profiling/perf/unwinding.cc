@@ -27,7 +27,6 @@
 #include "perfetto/ext/base/utils.h"
 
 namespace {
-constexpr size_t kUnwindingMaxFrames = 1000;
 constexpr uint32_t kDataSourceShutdownRetryDelayMs = 400;
 }  // namespace
 
@@ -226,43 +225,15 @@ base::FlatSet<DataSourceInstanceID> Unwinder::ConsumeAndUnwindReadySamples() {
     pid_t pid = entry.sample.common.pid;
     ProcessState& proc_state = ds.process_states[pid];  // insert if new
 
-    // Giving up on the sample (proc-fd lookup timed out).
-    if (proc_state.status == ProcessState::Status::kExpired) {
-      PERFETTO_DLOG("Unwinder skipping sample for pid [%d]",
-                    static_cast<int>(pid));
-
-      // free up the sampled stack as the main thread has no use for it
-      entry.sample.stack.clear();
-      entry.sample.stack.shrink_to_fit();
-
-      delegate_->PostEmitUnwinderSkippedSample(entry.data_source_id,
-                                               std::move(entry.sample));
-      entry = UnwindEntry::Invalid();
-      DecrementEnqueuedFootprint(sampled_stack_bytes);
-      continue;
-    }
-
-    // Still waiting on the proc-fds.
-    if (proc_state.status == ProcessState::Status::kResolving) {
-      PERFETTO_DLOG("Unwinder deferring sample for pid [%d]",
-                    static_cast<int>(pid));
-
-      pending_sample_sources.insert(entry.data_source_id);
-      continue;
-    }
-
-    // Sample ready - process it.
-    if (proc_state.status == ProcessState::Status::kResolved) {
+    if (true) {
       // Metatrace: emit both a scoped slice, as well as a "counter"
       // representing the pid being unwound.
       PERFETTO_METATRACE_SCOPED(TAG_PRODUCER, PROFILER_UNWIND_SAMPLE);
       PERFETTO_METATRACE_COUNTER(TAG_PRODUCER, PROFILER_UNWIND_CURRENT_PID,
                                  static_cast<int32_t>(pid));
 
-      PERFETTO_CHECK(proc_state.unwind_state.has_value());
       CompletedSample unwound_sample =
-          UnwindSample(entry.sample, &proc_state.unwind_state.value(),
-                       proc_state.attempted_unwinding);
+          UnwindSample(entry.sample, nullptr, proc_state.attempted_unwinding);
       proc_state.attempted_unwinding = true;
 
       PERFETTO_METATRACE_COUNTER(TAG_PRODUCER, PROFILER_UNWIND_CURRENT_PID, 0);
@@ -297,119 +268,20 @@ base::FlatSet<DataSourceInstanceID> Unwinder::ConsumeAndUnwindReadySamples() {
 }
 
 CompletedSample Unwinder::UnwindSample(const ParsedSample& sample,
-                                       UnwindingMetadata* unwind_state,
-                                       bool pid_unwound_before) {
+                                       UnwindingMetadata*,
+                                       bool) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
-  PERFETTO_DCHECK(unwind_state);
 
   CompletedSample ret;
   ret.common = sample.common;
-
-  // Overlay the stack bytes over /proc/<pid>/mem.
-  std::shared_ptr<unwindstack::Memory> overlay_memory =
-      std::make_shared<StackOverlayMemory>(
-          unwind_state->fd_mem, sample.regs->sp(),
-          reinterpret_cast<const uint8_t*>(sample.stack.data()),
-          sample.stack.size());
-
-  struct UnwindResult {
-    unwindstack::ErrorCode error_code;
-    uint64_t warnings;
-    std::vector<unwindstack::FrameData> frames;
-
-    UnwindResult(unwindstack::ErrorCode e,
-                 uint64_t w,
-                 std::vector<unwindstack::FrameData> f)
-        : error_code(e), warnings(w), frames(std::move(f)) {}
-    UnwindResult(const UnwindResult&) = delete;
-    UnwindResult& operator=(const UnwindResult&) = delete;
-    UnwindResult(UnwindResult&&) __attribute__((unused)) = default;
-    UnwindResult& operator=(UnwindResult&&) = default;
-  };
-  auto attempt_unwind = [&sample, unwind_state, pid_unwound_before,
-                         &overlay_memory]() -> UnwindResult {
-    metatrace::ScopedEvent m(metatrace::TAG_PRODUCER,
-                             pid_unwound_before
-                                 ? metatrace::PROFILER_UNWIND_ATTEMPT
-                                 : metatrace::PROFILER_UNWIND_INITIAL_ATTEMPT);
-
-    // Unwindstack clobbers registers, so make a copy in case of retries.
-    auto regs_copy = std::unique_ptr<unwindstack::Regs>{sample.regs->Clone()};
-
-    unwindstack::Unwinder unwinder(kUnwindingMaxFrames, &unwind_state->fd_maps,
-                                   regs_copy.get(), overlay_memory);
-#if PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD)
-    unwinder.SetJitDebug(unwind_state->GetJitDebug(regs_copy->Arch()));
-    unwinder.SetDexFiles(unwind_state->GetDexFiles(regs_copy->Arch()));
-#endif
-    unwinder.Unwind(/*initial_map_names_to_skip=*/nullptr,
-                    /*map_suffixes_to_ignore=*/nullptr);
-    return {unwinder.LastErrorCode(), unwinder.warnings(),
-            unwinder.ConsumeFrames()};
-  };
-
-  // first unwind attempt
-  UnwindResult unwind = attempt_unwind();
-
-  bool should_retry = unwind.error_code == unwindstack::ERROR_INVALID_MAP ||
-                      unwind.warnings & unwindstack::WARNING_DEX_PC_NOT_IN_MAP;
-
-  // ERROR_INVALID_MAP means that unwinding reached a point in memory without a
-  // corresponding mapping. This is possible if the parsed /proc/pid/maps is
-  // outdated. Reparse and try again.
-  //
-  // Special case: skip reparsing if the stack sample was (most likely)
-  // truncated. We perform the best-effort unwind of the sampled part, but an
-  // error around the truncated part is not unexpected.
-  //
-  // TODO(rsavitski): consider rate-limiting unwind retries.
-  if (should_retry && sample.stack_maxed) {
-    PERFETTO_DLOG("Skipping reparse/reunwind due to maxed stack for tid [%d]",
-                  static_cast<int>(sample.common.tid));
-  } else if (should_retry) {
-    {
-      PERFETTO_METATRACE_SCOPED(TAG_PRODUCER, PROFILER_MAPS_REPARSE);
-      PERFETTO_DLOG("Reparsing maps for pid [%d]",
-                    static_cast<int>(sample.common.pid));
-      unwind_state->ReparseMaps();
-    }
-    // reunwind attempt
-    unwind = attempt_unwind();
-  }
-
-  // Symbolize kernel-unwound kernel frames (if any).
   std::vector<unwindstack::FrameData> kernel_frames =
       SymbolizeKernelCallchain(sample);
 
-  // Concatenate the kernel and userspace frames.
   auto kernel_frames_size = kernel_frames.size();
-
   ret.frames = std::move(kernel_frames);
-
-  ret.build_ids.reserve(kernel_frames_size + unwind.frames.size());
-  ret.frames.reserve(kernel_frames_size + unwind.frames.size());
-
   ret.build_ids.resize(kernel_frames_size, "");
 
-  for (unwindstack::FrameData& frame : unwind.frames) {
-    ret.build_ids.emplace_back(unwind_state->GetBuildId(frame));
-    ret.frames.emplace_back(std::move(frame));
-  }
-
   PERFETTO_CHECK(ret.build_ids.size() == ret.frames.size());
-
-  // In case of an unwinding error, add a synthetic error frame (which will
-  // appear as a caller of the partially-unwound fragment), for easier
-  // visualization of errors.
-  if (unwind.error_code != unwindstack::ERROR_NONE) {
-    PERFETTO_DLOG("Unwinding error %" PRIu8, unwind.error_code);
-    unwindstack::FrameData frame_data{};
-    frame_data.function_name =
-        "ERROR " + StringifyLibUnwindstackError(unwind.error_code);
-    ret.frames.emplace_back(std::move(frame_data));
-    ret.build_ids.emplace_back("");
-    ret.unwind_error = unwind.error_code;
-  }
 
   return ret;
 }
