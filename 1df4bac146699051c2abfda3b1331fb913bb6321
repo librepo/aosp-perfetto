@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ba12b5e_3f8e682c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-04-06T14:25:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c4012923_db3a01fb",
+      "revId": "1df4bac146699051c2abfda3b1331fb913bb6321",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12dc80ad_7d885208",
@@ -41,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e0a416a_707d62a7",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 1581,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-04-06T14:25:27Z",
+      "side": 1,
+      "message": "Thanks. pluralization sound good.\n\nshorter name - Yah, I discussed it with Eric, but seems like I am not able to come up with shorter name.",
+      "parentUuid": "12dc80ad_7d885208",
+      "range": {
+        "startLine": 1581,
+        "startChar": 16,
+        "endLine": 1581,
+        "endChar": 62
+      },
+      "revId": "1df4bac146699051c2abfda3b1331fb913bb6321",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e07aa15b_b45ea923",
@@ -54,6 +96,30 @@
       "writtenOn": "2022-04-06T03:32:37Z",
       "side": 1,
       "message": "Since we\u0027re making this pointer out of a reference, it can never be null. Could we make the passed-on value a reference too to avoid useless null checks?",
+      "range": {
+        "startLine": 436,
+        "startChar": 50,
+        "endLine": 436,
+        "endChar": 60
+      },
+      "revId": "1df4bac146699051c2abfda3b1331fb913bb6321",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ae0819e_a20a86df",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-04-06T14:25:27Z",
+      "side": 1,
+      "message": "There are other ways to construct EventContext (with different parameters). if EventContext is constructed via those params, tls_state will be nullptr for them. BTW.. Same thing applies for incr_state also. At this point |incr_state| is guaranteed to be non-null. but we still pass pointer.",
+      "parentUuid": "e07aa15b_b45ea923",
       "range": {
         "startLine": 436,
         "startChar": 50,
@@ -94,6 +160,24 @@
       "writtenOn": "2022-04-06T03:32:37Z",
       "side": 1,
       "message": "I think we still prefer (!flag), but maybe the recommendations changed at some point.",
+      "revId": "1df4bac146699051c2abfda3b1331fb913bb6321",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4685adf_7bf686f0",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2910,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-04-06T14:25:27Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "68835a32_fe33363d",
       "revId": "1df4bac146699051c2abfda3b1331fb913bb6321",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
