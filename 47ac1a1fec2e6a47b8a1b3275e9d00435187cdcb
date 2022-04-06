@@ -112,6 +112,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "283dfbc5_c10be300",
+        "filename": "protos/perfetto/metrics/android/unsymbolized_frames.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-04-06T20:15:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "645e1e71_fd7bd6b2",
+      "range": {
+        "startLine": 28,
+        "startChar": 36,
+        "endLine": 28,
+        "endChar": 46
+      },
+      "revId": "47ac1a1fec2e6a47b8a1b3275e9d00435187cdcb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba14dd48_ed6584ab",
@@ -223,6 +247,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c373a9be_3e459188",
+        "filename": "src/trace_processor/metrics/sql/android/unsymbolized_frames.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-04-06T20:15:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c15f9a3_5583ec64",
+      "range": {
+        "startLine": 32,
+        "startChar": 25,
+        "endLine": 42,
+        "endChar": 10
+      },
+      "revId": "47ac1a1fec2e6a47b8a1b3275e9d00435187cdcb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1686ee7d_9dd57915",
@@ -284,6 +332,30 @@
       "side": 1,
       "message": "I\u0027d look at all symbol files in the build directory.",
       "parentUuid": "2c9cfcf7_280dd954",
+      "range": {
+        "startLine": 54,
+        "startChar": 30,
+        "endLine": 54,
+        "endChar": 40
+      },
+      "revId": "47ac1a1fec2e6a47b8a1b3275e9d00435187cdcb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b47b08c5_84ef4d4e",
+        "filename": "src/trace_processor/metrics/sql/android/unsymbolized_frames.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-04-06T20:15:23Z",
+      "side": 1,
+      "message": "I based the list off looking in cs/ for other .so that appear in code near libmonochrome_64.so",
+      "parentUuid": "c9800e4d_8d871639",
       "range": {
         "startLine": 54,
         "startChar": 30,
