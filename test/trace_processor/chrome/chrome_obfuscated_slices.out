@@ -1,0 +1,19 @@
+[perfetto.protos.chrome_obfuscated_slices]: {
+  chrome_version_code: 123
+  slice {
+    full_name: "Looper.Dispatch: class1"
+    obfuscated_name: "class1"
+  }
+  slice {
+    full_name: "AsyncTask.run: class2"
+    obfuscated_name: "class2"
+  }
+  slice {
+    full_name: "ChainedTask.run: class3"
+    obfuscated_name: "class3"
+  }
+  slice {
+    full_name: "JniPostTask: class4"
+    obfuscated_name: "class4"
+  }
+}
