@@ -16,6 +16,23 @@
       "message": "Hi Primiano,\n\nI\u0027m not sure if we need a GH issue for this, should be rather trivial thing :-)",
       "revId": "f3337aeb229bb23d401c344644077be5949de4f0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9af5f839_d37668db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-04-06T09:28:46Z",
+      "side": 1,
+      "message": "THe change LGTM but I think you will have hard time building with MSVC2015. IIRC from chrome experience MSVC15 had many quirks when dealing with C++11",
+      "revId": "f3337aeb229bb23d401c344644077be5949de4f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
