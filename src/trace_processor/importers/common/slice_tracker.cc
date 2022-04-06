@@ -20,6 +20,7 @@
 
 #include "src/trace_processor/importers/common/process_tracker.h"
 #include "src/trace_processor/importers/common/slice_tracker.h"
+#include "src/trace_processor/importers/common/slice_translation_table.h"
 #include "src/trace_processor/importers/common/track_tracker.h"
 #include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/types/trace_processor_context.h"
@@ -41,6 +42,7 @@ base::Optional<SliceId> SliceTracker::Begin(int64_t timestamp,
                                             StringId category,
                                             StringId name,
                                             SetArgsCallback args_callback) {
+  name = context_->slice_translation_table->TranslateName(name);
   tables::SliceTable::Row row(timestamp, kPendingDuration, track_id, category,
                               name);
   return StartSlice(timestamp, track_id, args_callback, [this, &row]() {
@@ -77,6 +79,7 @@ base::Optional<SliceId> SliceTracker::Scoped(int64_t timestamp,
                                              SetArgsCallback args_callback) {
   PERFETTO_DCHECK(duration >= 0);
 
+  name = context_->slice_translation_table->TranslateName(name);
   tables::SliceTable::Row row(timestamp, duration, track_id, category, name);
   return StartSlice(timestamp, track_id, args_callback, [this, &row]() {
     return context_->storage->mutable_slice_table()->Insert(row).id;
@@ -88,6 +91,7 @@ base::Optional<SliceId> SliceTracker::End(int64_t timestamp,
                                           StringId category,
                                           StringId name,
                                           SetArgsCallback args_callback) {
+  name = context_->slice_translation_table->TranslateName(name);
   auto finder = [this, category, name](const SlicesStack& stack) {
     return MatchingIncompleteSliceIndex(stack, name, category);
   };
@@ -98,6 +102,7 @@ base::Optional<uint32_t> SliceTracker::AddArgs(TrackId track_id,
                                                StringId category,
                                                StringId name,
                                                SetArgsCallback args_callback) {
+  name = context_->slice_translation_table->TranslateName(name);
   auto* it = stacks_.Find(track_id);
   if (!it)
     return base::nullopt;
@@ -251,6 +256,7 @@ base::Optional<uint32_t> SliceTracker::MatchingIncompleteSliceIndex(
     const SlicesStack& stack,
     StringId name,
     StringId category) {
+  name = context_->slice_translation_table->TranslateName(name);
   auto* slices = context_->storage->mutable_slice_table();
   for (int i = static_cast<int>(stack.size()) - 1; i >= 0; i--) {
     uint32_t slice_idx = stack[static_cast<size_t>(i)].row;

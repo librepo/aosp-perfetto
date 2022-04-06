@@ -18,6 +18,7 @@
 
 #include "src/trace_processor/importers/common/args_tracker.h"
 #include "src/trace_processor/importers/common/slice_tracker.h"
+#include "src/trace_processor/importers/common/slice_translation_table.h"
 #include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/types/trace_processor_context.h"
 #include "test/gtest_and_gmock.h"
@@ -53,6 +54,8 @@ std::vector<SliceInfo> ToSliceInfo(const tables::SliceTable& slices) {
 TEST(SliceTrackerTest, OneSliceDetailed) {
   TraceProcessorContext context;
   context.storage.reset(new TraceStorage());
+  context.slice_translation_table.reset(
+      new SliceTranslationTable(context.storage.get()));
   SliceTracker tracker(&context);
 
   constexpr TrackId track{22u};
@@ -75,6 +78,8 @@ TEST(SliceTrackerTest, OneSliceDetailed) {
 TEST(SliceTrackerTest, NegativeTimestamps) {
   TraceProcessorContext context;
   context.storage.reset(new TraceStorage());
+  context.slice_translation_table.reset(
+      new SliceTranslationTable(context.storage.get()));
   SliceTracker tracker(&context);
 
   constexpr TrackId track{22u};
@@ -98,6 +103,8 @@ TEST(SliceTrackerTest, OneSliceWithArgs) {
   TraceProcessorContext context;
   context.storage.reset(new TraceStorage());
   context.global_args_tracker.reset(new GlobalArgsTracker(&context));
+  context.slice_translation_table.reset(
+      new SliceTranslationTable(context.storage.get()));
   SliceTracker tracker(&context);
 
   constexpr TrackId track{22u};
@@ -140,6 +147,8 @@ TEST(SliceTrackerTest, OneSliceWithArgs) {
 TEST(SliceTrackerTest, TwoSliceDetailed) {
   TraceProcessorContext context;
   context.storage.reset(new TraceStorage());
+  context.slice_translation_table.reset(
+      new SliceTranslationTable(context.storage.get()));
   SliceTracker tracker(&context);
 
   constexpr TrackId track{22u};
@@ -177,6 +186,8 @@ TEST(SliceTrackerTest, TwoSliceDetailed) {
 TEST(SliceTrackerTest, Scoped) {
   TraceProcessorContext context;
   context.storage.reset(new TraceStorage());
+  context.slice_translation_table.reset(
+      new SliceTranslationTable(context.storage.get()));
   SliceTracker tracker(&context);
 
   constexpr TrackId track{22u};
@@ -194,6 +205,8 @@ TEST(SliceTrackerTest, Scoped) {
 TEST(SliceTrackerTest, ParentId) {
   TraceProcessorContext context;
   context.storage.reset(new TraceStorage());
+  context.slice_translation_table.reset(
+      new SliceTranslationTable(context.storage.get()));
   SliceTracker tracker(&context);
 
   constexpr TrackId track{22u};
@@ -213,6 +226,8 @@ TEST(SliceTrackerTest, ParentId) {
 TEST(SliceTrackerTest, IgnoreMismatchedEnds) {
   TraceProcessorContext context;
   context.storage.reset(new TraceStorage());
+  context.slice_translation_table.reset(
+      new SliceTranslationTable(context.storage.get()));
   SliceTracker tracker(&context);
 
   constexpr TrackId track{22u};
@@ -232,6 +247,8 @@ TEST(SliceTrackerTest, IgnoreMismatchedEnds) {
 TEST(SliceTrackerTest, ZeroLengthScoped) {
   TraceProcessorContext context;
   context.storage.reset(new TraceStorage());
+  context.slice_translation_table.reset(
+      new SliceTranslationTable(context.storage.get()));
   SliceTracker tracker(&context);
 
   // Bug scenario: the second zero-length scoped slice prevents the first slice
@@ -255,6 +272,8 @@ TEST(SliceTrackerTest, ZeroLengthScoped) {
 TEST(SliceTrackerTest, DifferentTracks) {
   TraceProcessorContext context;
   context.storage.reset(new TraceStorage());
+  context.slice_translation_table.reset(
+      new SliceTranslationTable(context.storage.get()));
   SliceTracker tracker(&context);
 
   constexpr TrackId track_a{22u};
@@ -280,6 +299,8 @@ TEST(SliceTrackerTest, DifferentTracks) {
 TEST(SliceTrackerTest, EndEventOutOfOrder) {
   TraceProcessorContext context;
   context.storage.reset(new TraceStorage());
+  context.slice_translation_table.reset(
+      new SliceTranslationTable(context.storage.get()));
   SliceTracker tracker(&context);
 
   constexpr TrackId track{22u};
@@ -330,6 +351,8 @@ TEST(SliceTrackerTest, EndEventOutOfOrder) {
 TEST(SliceTrackerTest, GetTopmostSliceOnTrack) {
   TraceProcessorContext context;
   context.storage.reset(new TraceStorage());
+  context.slice_translation_table.reset(
+      new SliceTranslationTable(context.storage.get()));
   SliceTracker tracker(&context);
 
   TrackId track{1u};
@@ -361,6 +384,8 @@ TEST(SliceTrackerTest, GetTopmostSliceOnTrack) {
 TEST(SliceTrackerTest, OnSliceBeginCallback) {
   TraceProcessorContext context;
   context.storage.reset(new TraceStorage());
+  context.slice_translation_table.reset(
+      new SliceTranslationTable(context.storage.get()));
   SliceTracker tracker(&context);
 
   TrackId track1{1u};
