@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4012923_db3a01fb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-04-06T03:32:37Z",
+      "side": 1,
+      "message": "It\u0027s good practice to use the commit message to explain a bit more background on the change, what it allows and why it\u0027s useful. (And ideally link to a tracking bug)",
+      "revId": "1df4bac146699051c2abfda3b1331fb913bb6321",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12dc80ad_7d885208",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 1581,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-04-06T03:32:37Z",
+      "side": 1,
+      "message": "nit: This would read a bit better pluralized: filter_debug_annotations_and_dynamic_event_names\n\n(A shorter name would be even better.)",
+      "range": {
+        "startLine": 1581,
+        "startChar": 16,
+        "endLine": 1581,
+        "endChar": 62
+      },
+      "revId": "1df4bac146699051c2abfda3b1331fb913bb6321",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e07aa15b_b45ea923",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-04-06T03:32:37Z",
+      "side": 1,
+      "message": "Since we\u0027re making this pointer out of a reference, it can never be null. Could we make the passed-on value a reference too to avoid useless null checks?",
+      "range": {
+        "startLine": 436,
+        "startChar": 50,
+        "endLine": 436,
+        "endChar": 60
+      },
+      "revId": "1df4bac146699051c2abfda3b1331fb913bb6321",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9b1bccb_00bc8f92",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2894,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-04-06T03:32:37Z",
+      "side": 1,
+      "message": "This works, but you could probably make this a lot more compact with `ReadSlicesFromTrace`.",
+      "revId": "1df4bac146699051c2abfda3b1331fb913bb6321",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68835a32_fe33363d",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2910,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-04-06T03:32:37Z",
+      "side": 1,
+      "message": "I think we still prefer (!flag), but maybe the recommendations changed at some point.",
+      "revId": "1df4bac146699051c2abfda3b1331fb913bb6321",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
