@@ -33,6 +33,23 @@
       "message": "THe change LGTM but I think you will have hard time building with MSVC2015. IIRC from chrome experience MSVC15 had many quirks when dealing with C++11",
       "revId": "f3337aeb229bb23d401c344644077be5949de4f0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5baae5a_8ea45d35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120679
+      },
+      "writtenOn": "2022-04-06T10:37:27Z",
+      "side": 1,
+      "message": "@primiano, actually that\u0027s the only problem so far with 25.0 and none of the problems before... I personally don\u0027t build with MSVC15 :-) But conan requires this build and as long as it\u0027s easy to support I don\u0027t want to drop it",
+      "revId": "f3337aeb229bb23d401c344644077be5949de4f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
