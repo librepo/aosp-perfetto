@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d80a63c7_9eb9966e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-04-07T03:19:20Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "bea5ef5528cb54303308bb018f90b4642bdcdf7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7afe76be_7d32052b",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2887,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-04-07T03:19:20Z",
+      "side": 1,
+      "message": "Can we test the dynamic event name case too?",
+      "range": {
+        "startLine": 2887,
+        "startChar": 30,
+        "endLine": 2887,
+        "endChar": 38
+      },
+      "revId": "bea5ef5528cb54303308bb018f90b4642bdcdf7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
