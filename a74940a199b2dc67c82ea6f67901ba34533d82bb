@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ec20cf4_0d15d672",
+        "filename": "protos/perfetto/metrics/android/mem_metric.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2022-04-07T16:28:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80c22c2a_e7c42fa6",
+      "range": {
+        "startLine": 49,
+        "startChar": 7,
+        "endLine": 49,
+        "endChar": 55
+      },
+      "revId": "a74940a199b2dc67c82ea6f67901ba34533d82bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "abe80e45_5617c37d",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f474866e_df131291",
+        "filename": "src/trace_processor/metrics/sql/android/span_view_stats.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2022-04-07T16:28:56Z",
+      "side": 1,
+      "message": "Thanks for pointing this out I had a bug",
+      "parentUuid": "abe80e45_5617c37d",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 37
+      },
+      "revId": "a74940a199b2dc67c82ea6f67901ba34533d82bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2f5fe5f_61f33593",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-04-07T15:11:17Z",
       "side": 1,
       "message": "Are there any performance implications of adding this to all stats tables?",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 46
+      },
+      "revId": "a74940a199b2dc67c82ea6f67901ba34533d82bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f1c80cc_0ca9d326",
+        "filename": "src/trace_processor/metrics/sql/android/span_view_stats.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2022-04-07T16:28:56Z",
+      "side": 1,
+      "message": "This is not ran as part of the UI queries. I also checked some hard to compute traces, there\u0027s a small performance hit (~15%) which I think we have no way to avoid",
+      "parentUuid": "d2f5fe5f_61f33593",
       "range": {
         "startLine": 54,
         "startChar": 0,
