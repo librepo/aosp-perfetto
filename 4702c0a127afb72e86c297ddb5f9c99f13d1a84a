@@ -16,6 +16,316 @@
       "message": "please take a look, thank you.",
       "revId": "4702c0a127afb72e86c297ddb5f9c99f13d1a84a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "583ec0ed_3f3176b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-04-07T18:20:39Z",
+      "side": 1,
+      "message": "Did an initial pass. Overall makes sense but I have one question: why this is split in a line parser that emits an intermediate structure?\nWhy this doesn\u0027t just fill the proto while parsing?\nIT seems unnecessary extra layers, compliexity, harder to read the code and opportunity to get things wrong.",
+      "revId": "4702c0a127afb72e86c297ddb5f9c99f13d1a84a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1213918_290c94fc",
+        "filename": "src/traced/probes/game_mode_intervention_list/BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-04-07T18:20:39Z",
+      "side": 1,
+      "message": "out of curiosity why this is in a different target? Why this is not just one source_set(\"game_mode_intervention_list\") (+ the unittest)?",
+      "range": {
+        "startLine": 17,
+        "startChar": 12,
+        "endLine": 17,
+        "endChar": 46
+      },
+      "revId": "4702c0a127afb72e86c297ddb5f9c99f13d1a84a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "776847e3_da95b497",
+        "filename": "src/traced/probes/game_mode_intervention_list/game_mode_intervention_list_data_source.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-04-07T18:20:39Z",
+      "side": 1,
+      "message": "is this necessary? this seems referred to only in one place",
+      "range": {
+        "startLine": 27,
+        "startChar": 32,
+        "endLine": 27,
+        "endChar": 62
+      },
+      "revId": "4702c0a127afb72e86c297ddb5f9c99f13d1a84a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77c2f1c1_f32fb4b0",
+        "filename": "src/traced/probes/game_mode_intervention_list/game_mode_intervention_list_data_source.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-04-07T18:20:39Z",
+      "side": 1,
+      "message": "just android.game_interventions?\nI like explicative names but this is a little bit unnecassarily long imho :)",
+      "range": {
+        "startLine": 34,
+        "startChar": 28,
+        "endLine": 34,
+        "endChar": 55
+      },
+      "revId": "4702c0a127afb72e86c297ddb5f9c99f13d1a84a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dda2be2b_8cd58811",
+        "filename": "src/traced/probes/game_mode_intervention_list/game_mode_intervention_list_data_source.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-04-07T18:20:39Z",
+      "side": 1,
+      "message": "why do you have an extra struct, rather than just filling the proto inline?",
+      "range": {
+        "startLine": 47,
+        "startChar": 25,
+        "endLine": 47,
+        "endChar": 54
+      },
+      "revId": "4702c0a127afb72e86c297ddb5f9c99f13d1a84a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07df6119_b01fd573",
+        "filename": "src/traced/probes/game_mode_intervention_list/game_mode_intervention_list_data_source.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-04-07T18:20:39Z",
+      "side": 1,
+      "message": "give the full path?\nAlso make it a local `static const char []` and use it both for fopen an din a %s here, so avoid replicating the same bytes in the executable",
+      "range": {
+        "startLine": 100,
+        "startChar": 34,
+        "endLine": 100,
+        "endChar": 56
+      },
+      "revId": "4702c0a127afb72e86c297ddb5f9c99f13d1a84a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "211be54d_765aeb65",
+        "filename": "src/traced/probes/game_mode_intervention_list/game_mode_intervention_list_data_source.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-04-07T18:20:39Z",
+      "side": 1,
+      "message": "just put the below in an else given it\u0027s factored in a function already.\nI\u0027d be in favour of this if the body below was long, but it\u0027s a couple of lines.",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 11
+      },
+      "revId": "4702c0a127afb72e86c297ddb5f9c99f13d1a84a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09b2c729_f2c085a1",
+        "filename": "src/traced/probes/game_mode_intervention_list/game_mode_intervention_list_data_source.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-04-07T18:20:39Z",
+      "side": 1,
+      "message": "can you plz forward declare these here and add the includes in the .cc file?\nWe do as a practice for most headers to avoid bloating #include trees with generated sources",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 77
+      },
+      "revId": "4702c0a127afb72e86c297ddb5f9c99f13d1a84a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a17d04fa_c07b78a3",
+        "filename": "src/traced/probes/game_mode_intervention_list/game_mode_intervention_list_data_source.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-04-07T18:20:39Z",
+      "side": 1,
+      "message": "I guess this is exposed for testing? Maybe just make it a public static function in the DS below.\nAlso plz add a comment saying:\n\n// Exposed for testing",
+      "range": {
+        "startLine": 38,
+        "startChar": 5,
+        "endLine": 38,
+        "endChar": 40
+      },
+      "revId": "4702c0a127afb72e86c297ddb5f9c99f13d1a84a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fab7ee9e_3b7816dd",
+        "filename": "src/traced/probes/game_mode_intervention_list/game_mode_intervention_list_data_source.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-04-07T18:20:39Z",
+      "side": 1,
+      "message": "nit ordering: move dtor to the top, below the ctor.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 49
+      },
+      "revId": "4702c0a127afb72e86c297ddb5f9c99f13d1a84a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21799f0e_e12cd832",
+        "filename": "src/traced/probes/game_mode_intervention_list/game_mode_intervention_list_data_source.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-04-07T18:20:39Z",
+      "side": 1,
+      "message": "set seems to be a bit overkill here (tends to have some extra binary and memory overhead).\nUnless this is really perf critical, can we just make this a vector and do O(N) searches. Correct me if I am wrong but in practice this is going to be either:\n1. Empty\n2. Only one element\n\nin 99% cases",
+      "range": {
+        "startLine": 58,
+        "startChar": 7,
+        "endLine": 58,
+        "endChar": 10
+      },
+      "revId": "4702c0a127afb72e86c297ddb5f9c99f13d1a84a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac081c7b_b370bd33",
+        "filename": "src/traced/probes/game_mode_intervention_list/game_mode_intervention_list_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-04-07T18:20:39Z",
+      "side": 1,
+      "message": "how come this is in a separate file?\nTHere doesn\u0027t seem to be much code in total. can this live with the other .cc file?\nEvery new .cc file slows down compilation a bit (time it takes to fork()+exec() the compiler + re-parse headers).\nI am not saying we should have jumbo .cc files, but this split seems a bit too excessive IMHO. Can\u0027t see a good reason for splitting",
+      "revId": "4702c0a127afb72e86c297ddb5f9c99f13d1a84a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1427d9dc_6d95843d",
+        "filename": "src/traced/probes/game_mode_intervention_list/game_mode_intervention_list_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-04-07T18:20:39Z",
+      "side": 1,
+      "message": "use int64_t, not long long. it\u0027s too ambiguous.\n\nalso use base::CStringToInt64 , it wraps strtoll nicely and avoid the long long awkwardness",
+      "range": {
+        "startLine": 37,
+        "startChar": 8,
+        "endLine": 37,
+        "endChar": 17
+      },
+      "revId": "4702c0a127afb72e86c297ddb5f9c99f13d1a84a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5847bcb_ed6334d0",
+        "filename": "src/traced/probes/game_mode_intervention_list/game_mode_intervention_list_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-04-07T18:20:39Z",
+      "side": 1,
+      "message": "these errors seem a bit too excessive. Can you make them PERFETTO_DLOG ?\ntHey bloat the binary size and in most cases they are never ever hit in practice.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 76
+      },
+      "revId": "4702c0a127afb72e86c297ddb5f9c99f13d1a84a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
