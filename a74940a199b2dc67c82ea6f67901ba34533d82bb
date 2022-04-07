@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80c22c2a_e7c42fa6",
+        "filename": "protos/perfetto/metrics/android/mem_metric.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1373412
+      },
+      "writtenOn": "2022-04-07T15:11:17Z",
+      "side": 1,
+      "message": "Consider explaining what data points are considered for the different. One may understand that this delta is computed on consecutive data points only.",
+      "range": {
+        "startLine": 49,
+        "startChar": 7,
+        "endLine": 49,
+        "endChar": 55
+      },
+      "revId": "a74940a199b2dc67c82ea6f67901ba34533d82bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abe80e45_5617c37d",
+        "filename": "src/trace_processor/metrics/sql/android/span_view_stats.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1373412
+      },
+      "writtenOn": "2022-04-07T15:11:17Z",
+      "side": 1,
+      "message": "Isn\u0027t this equal to max_value - min_value?\n\nThe tests I checked seem to indicate it is the case. If it is not the case, consider adding a test to show that. Otherwise, maybe we can skip the join?",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 37
+      },
+      "revId": "a74940a199b2dc67c82ea6f67901ba34533d82bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2f5fe5f_61f33593",
+        "filename": "src/trace_processor/metrics/sql/android/span_view_stats.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1373412
+      },
+      "writtenOn": "2022-04-07T15:11:17Z",
+      "side": 1,
+      "message": "Are there any performance implications of adding this to all stats tables?",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 46
+      },
+      "revId": "a74940a199b2dc67c82ea6f67901ba34533d82bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
