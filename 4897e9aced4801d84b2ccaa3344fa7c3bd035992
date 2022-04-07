@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4da8bdf_39c245af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-04-07T14:03:20Z",
+      "side": 1,
+      "message": "(ci failure seems unrelated, it\u0027ll retry on a later patch set)",
+      "revId": "4897e9aced4801d84b2ccaa3344fa7c3bd035992",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64998dea_affb6475",
+        "filename": "src/profiling/common/producer_support.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-04-07T14:03:20Z",
+      "side": 1,
+      "message": "This variable becomes slightly misnomered.\n\nDo you mind restructuring this into something like:\n```\n#include \"perfetto/ext/base/optional.h\"\n\n...\n\n  uint64_t uid_without_profile \u003d uid % kAidUserOffset;\n  base::Optional\u003cuint64_t\u003e uid_for_lookup;\n  if (uid_without_profile \u003e\u003d kAidAppStart \u0026\u0026\n      uid_without_profile \u003c\u003d kAidAppEnd) {\n    // normal app\n    uid_for_lookup \u003d uid_without_profile;\n  } else if (uid_without_profile \u003e\u003d kAidSdkSandboxStart \u0026\u0026\n             uid_without_profile \u003c\u003d kAidSdkSandboxEnd) {\n    // sdk sandbox process\n    uid_for_lookup \u003d ...\n  } else {\n    // disallow everything else on release builds\n    return false;\n  }\n\n  ...\n  if (pkg.uid !\u003d *uid_for_lookup)\n    continue;\n```\n\nI assume that by construction we don\u0027t need to recheck that the adjusted UID falls within the normal app range.",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 79,
+        "endChar": 23
+      },
+      "revId": "4897e9aced4801d84b2ccaa3344fa7c3bd035992",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
