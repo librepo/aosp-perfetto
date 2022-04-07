@@ -114,6 +114,7 @@ const METRICS = [
   'chrome_long_latency',
   'trace_metadata',
   'android_trusty_workqueues',
+  'scroll_jank',
 ];
 const FLAGGED_METRICS: Array<[Flag, string]> = METRICS.map(m => {
   const id = `forceMetric${m}`;
@@ -686,6 +687,7 @@ export class TraceController extends Controller<States> {
         let hasUpid = false;
         let hasValue = false;
         let hasGroupName = false;
+        let hasDepth = false;
         const it = result.iter({ name: STR });
         for (; it.valid(); it.next()) {
           const name = it.name;
@@ -694,6 +696,7 @@ export class TraceController extends Controller<States> {
           hasUpid = hasUpid || name === 'upid';
           hasValue = hasValue || name === 'value';
           hasGroupName = hasGroupName || name === 'group_name';
+          hasDepth = hasDepth || name === 'depth';
         }
 
         const upidColumnSelect = hasUpid ? 'upid' : '0 AS upid';
@@ -718,7 +721,7 @@ export class TraceController extends Controller<States> {
               t.id AS track_id,
               ts,
               dur,
-              0 AS depth,
+              ${hasDepth ? 'depth' : '0'} AS depth,
               a.track_name as cat,
               slice_name AS name
             FROM ${metric}_event a

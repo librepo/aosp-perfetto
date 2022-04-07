@@ -427,9 +427,12 @@ class TrackDecider {
 
   async addAnnotationTracks(): Promise<void> {
     const sliceResult = await this.engine.query(`
-      select id, name, upid, group_name
-      from annotation_slice_track
-      order by name
+      select
+        t.id, t.name, t.upid, t.group_name, IFNULL(max(depth), 0) as max_depth
+      from annotation_slice_track t
+      join annotation_slice s on s.track_id=t.id
+      group by t.id, t.name, t.upid, t.group_name
+      order by t.name
     `);
 
     const sliceIt = sliceResult.iter({
@@ -437,6 +440,7 @@ class TrackDecider {
       name: STR,
       upid: NUM,
       group_name: STR_NULL,
+      max_depth: NUM,
     });
 
     interface GroupIds {
@@ -451,6 +455,7 @@ class TrackDecider {
       const name = sliceIt.name;
       const upid = sliceIt.upid;
       const groupName = sliceIt.group_name;
+      const maxDepth = sliceIt.max_depth;
 
       let summaryTrackId = undefined;
       let trackGroupId =
@@ -481,7 +486,7 @@ class TrackDecider {
         trackKindPriority: TrackDecider.inferTrackKindPriority(name),
         trackGroup: trackGroupId,
         config: {
-          maxDepth: 0,
+          maxDepth,
           namespace: 'annotation',
           trackId: id,
         },

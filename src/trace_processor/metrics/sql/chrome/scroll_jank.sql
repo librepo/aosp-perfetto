@@ -33,6 +33,22 @@ SELECT RUN_METRIC(
     'id_field', 'gesture_scroll_id',
     'proto_name', 'ScrollJank');
 
+DROP VIEW IF EXISTS scroll_jank_event;
+CREATE VIEW scroll_jank_event AS
+SELECT
+  'slice' as track_type,
+  'Scroll updates' as track_name,
+  ts,
+  dur,
+  CASE jank
+    WHEN 0 THEN 'Scroll update (non-janky)'
+    WHEN 1 THEN 'Scroll update (janky)'
+  END as slice_name,
+  'Scroll Jank' as group_name,
+  (row_number() over (order by ts) - 1) as depth
+FROM
+  scroll_jank;
+
 -- TODO(b/200149773): Remove this once chrometto no longer depends on it.
 DROP VIEW IF EXISTS gesture_scroll_update;
 CREATE VIEW gesture_scroll_update AS SELECT * FROM gesture_scroll_id_update;
