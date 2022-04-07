@@ -536,6 +536,8 @@ cc_library_shared {
         ":perfetto_src_traced_probes_ftrace_format_parser_format_parser",
         ":perfetto_src_traced_probes_ftrace_ftrace",
         ":perfetto_src_traced_probes_ftrace_ftrace_procfs",
+        ":perfetto_src_traced_probes_game_mode_intervention_list_game_mode_intervention_list",
+        ":perfetto_src_traced_probes_game_mode_intervention_list_game_mode_intervention_list_parser",
         ":perfetto_src_traced_probes_initial_display_state_initial_display_state",
         ":perfetto_src_traced_probes_metatrace_metatrace",
         ":perfetto_src_traced_probes_packages_list_packages_list",
@@ -1105,6 +1107,8 @@ cc_library_static {
         ":perfetto_src_traced_probes_ftrace_format_parser_format_parser",
         ":perfetto_src_traced_probes_ftrace_ftrace",
         ":perfetto_src_traced_probes_ftrace_ftrace_procfs",
+        ":perfetto_src_traced_probes_game_mode_intervention_list_game_mode_intervention_list",
+        ":perfetto_src_traced_probes_game_mode_intervention_list_game_mode_intervention_list_parser",
         ":perfetto_src_traced_probes_initial_display_state_initial_display_state",
         ":perfetto_src_traced_probes_metatrace_metatrace",
         ":perfetto_src_traced_probes_packages_list_packages_list",
@@ -1368,6 +1372,8 @@ cc_library_static {
         ":perfetto_src_traced_probes_ftrace_format_parser_format_parser",
         ":perfetto_src_traced_probes_ftrace_ftrace",
         ":perfetto_src_traced_probes_ftrace_ftrace_procfs",
+        ":perfetto_src_traced_probes_game_mode_intervention_list_game_mode_intervention_list",
+        ":perfetto_src_traced_probes_game_mode_intervention_list_game_mode_intervention_list_parser",
         ":perfetto_src_traced_probes_initial_display_state_initial_display_state",
         ":perfetto_src_traced_probes_metatrace_metatrace",
         ":perfetto_src_traced_probes_packages_list_packages_list",
@@ -1814,6 +1820,8 @@ cc_test {
         ":perfetto_src_traced_probes_ftrace_ftrace_procfs",
         ":perfetto_src_traced_probes_ftrace_integrationtests",
         ":perfetto_src_traced_probes_ftrace_test_support",
+        ":perfetto_src_traced_probes_game_mode_intervention_list_game_mode_intervention_list",
+        ":perfetto_src_traced_probes_game_mode_intervention_list_game_mode_intervention_list_parser",
         ":perfetto_src_traced_probes_initial_display_state_initial_display_state",
         ":perfetto_src_traced_probes_metatrace_metatrace",
         ":perfetto_src_traced_probes_packages_list_packages_list",
@@ -9013,6 +9021,30 @@ filegroup {
     ],
 }
 
+// GN: //src/traced/probes/game_mode_intervention_list:game_mode_intervention_list
+filegroup {
+    name: "perfetto_src_traced_probes_game_mode_intervention_list_game_mode_intervention_list",
+    srcs: [
+        "src/traced/probes/game_mode_intervention_list/game_mode_intervention_list_data_source.cc",
+    ],
+}
+
+// GN: //src/traced/probes/game_mode_intervention_list:game_mode_intervention_list_parser
+filegroup {
+    name: "perfetto_src_traced_probes_game_mode_intervention_list_game_mode_intervention_list_parser",
+    srcs: [
+        "src/traced/probes/game_mode_intervention_list/game_mode_intervention_list_parser.cc",
+    ],
+}
+
+// GN: //src/traced/probes/game_mode_intervention_list:unittests
+filegroup {
+    name: "perfetto_src_traced_probes_game_mode_intervention_list_unittests",
+    srcs: [
+        "src/traced/probes/game_mode_intervention_list/game_mode_intervention_list_unittest.cc",
+    ],
+}
+
 // GN: //src/traced/probes/initial_display_state:initial_display_state
 filegroup {
     name: "perfetto_src_traced_probes_initial_display_state_initial_display_state",
@@ -9970,6 +10002,9 @@ cc_test {
         ":perfetto_src_traced_probes_ftrace_test_messages_zero_gen",
         ":perfetto_src_traced_probes_ftrace_test_support",
         ":perfetto_src_traced_probes_ftrace_unittests",
+        ":perfetto_src_traced_probes_game_mode_intervention_list_game_mode_intervention_list",
+        ":perfetto_src_traced_probes_game_mode_intervention_list_game_mode_intervention_list_parser",
+        ":perfetto_src_traced_probes_game_mode_intervention_list_unittests",
         ":perfetto_src_traced_probes_initial_display_state_initial_display_state",
         ":perfetto_src_traced_probes_initial_display_state_unittests",
         ":perfetto_src_traced_probes_metatrace_metatrace",
