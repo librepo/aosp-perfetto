@@ -53,10 +53,12 @@ bool CanProfileAndroid(const DataSourceConfig& ds_config,
                        const std::string& build_type,
                        const std::string& packages_list_path) {
   // These are replicated constants from libcutils android_filesystem_config.h
-  constexpr auto kAidAppStart = 10000;     // AID_APP_START
-  constexpr auto kAidAppEnd = 19999;       // AID_APP_END
-  constexpr auto kAidUserOffset = 100000;  // AID_USER_OFFSET
-  constexpr auto kAidSystem = 1000;        // AID_SYSTEM
+  constexpr auto kAidAppStart = 10000;        // AID_APP_START
+  constexpr auto kAidAppEnd = 19999;          // AID_APP_END
+  constexpr auto kAidUserOffset = 100000;     // AID_USER_OFFSET
+  constexpr auto kAidSystem = 1000;           // AID_SYSTEM
+  constexpr auto kAidSdkSandboxStart = 20000; // AID_SDK_SANDBOX_PROCESS_START
+  constexpr auto kAidSdkSandboxEnd = 29999;   // AID_SDK_SANDBOX_PROCESS_END
 
   if (!build_type.empty() && build_type != "user") {
     return true;
@@ -69,6 +71,14 @@ bool CanProfileAndroid(const DataSourceConfig& ds_config,
   }
 
   uint64_t uid_without_profile = uid % kAidUserOffset;
+
+  // Map SDK sandbox process to corresponding app
+  if (uid_without_profile >= kAidSdkSandboxStart
+      && uid_without_profile <= kAidSdkSandboxEnd) {
+    uint64_t sdk_sandbox_offset = kAidSdkSandboxStart - kAidAppStart;
+    uid_without_profile = uid_without_profile - sdk_sandbox_offset;
+  }
+
   if (uid_without_profile < kAidAppStart || kAidAppEnd < uid_without_profile) {
     // TODO(fmayer): relax this.
     return false;  // no native services on user.
