@@ -74,6 +74,7 @@ util::Status ProtoTraceReader::ParseExtensionDescriptor(ConstBytes descriptor) {
 
 util::Status ProtoTraceReader::ParsePacket(TraceBlobView packet) {
   protos::pbzero::TracePacket::Decoder decoder(packet.data(), packet.length());
+  printf("packet.length(): %zu\n, packet.data(): %s\n, decoder.bytes_left(): %zu\n", packet.length(), packet.data(), decoder.bytes_left());
   if (PERFETTO_UNLIKELY(decoder.bytes_left())) {
     return util::ErrStatus(
         "Failed to parse proto packet fully; the trace is probably corrupt.");

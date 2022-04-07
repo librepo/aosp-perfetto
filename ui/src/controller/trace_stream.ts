@@ -12,8 +12,15 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {Writer} from 'protobufjs/minimal';
+
 import {defer, Deferred} from '../base/deferred';
 import {assertExists, assertTrue} from '../base/logging';
+import {RecordingChunk} from '../common/recordingV2/recording_interfaces_v2';
+import {TraceRecordingSource} from '../common/state';
+import {perfetto} from '../gen/protos';
+
+declare type ISlice = perfetto.protos.ReadBuffersResponse.ISlice;
 
 const SLICE_SIZE = 32 * 1024 * 1024;
 
@@ -22,7 +29,7 @@ export interface TraceChunk {
   data: Uint8Array;
   eof: boolean;
   bytesRead: number;
-  bytesTotal: number;
+  bytesTotal?: number;
 }
 
 // Base interface for loading trace data in chunks.
@@ -156,5 +163,98 @@ export class TraceHttpStream implements TraceStream {
       bytesRead: this.bytesRead,
       bytesTotal: this.bytesTotal,
     };
+  }
+}
+
+const PROTO_LEN_DELIMITED_WIRE_TYPE = 2;
+const TRACE_PACKET_PROTO_ID = 1;
+const TRACE_PACKET_PROTO_TAG =
+    (TRACE_PACKET_PROTO_ID << 3) | PROTO_LEN_DELIMITED_WIRE_TYPE;
+
+/* The recording logic writes the trace into this class. This class stores the
+ *  trace slices until they are querried by the trace processor. If the trace
+ *  is smaller than 128MB, we store it entirely so we can cache it.
+ */
+export class TraceRecordingStream implements TraceStream {
+  private static MAX_CACHEABLE_SIZE = 128 * 1024 * 1024;  // 128MB
+  private bytesRead = 0;
+  private bytesWritten = 0;
+  private _traceRecordingSource?: TraceRecordingSource;
+  private hasTraceEnded = false;
+  private storedSlices: ISlice[] = [];
+  private firstUnreadSlice = 0;
+
+  set traceRecordingSource(traceRecordingSource: TraceRecordingSource) {
+    this._traceRecordingSource = traceRecordingSource;
+  }
+
+  /* This method will store slices as they become available as part of the recording.
+   * It is called by the trace recording code.
+   */
+  writeChunk(recordingChunk: RecordingChunk) {
+    this.hasTraceEnded = recordingChunk.isLastChunk;
+    for (const slice of recordingChunk.slices) {
+      this.bytesWritten += slice.data!.length;
+      this.storedSlices.push(slice);
+    }
+  }
+
+  /* This method will return all stored packets. It is called by the logic
+   * which streams the trace into the trace processor.
+   */
+  async readChunk(): Promise<TraceChunk> {
+    let chunk = this.composeChunk();
+    // if the trace becomes larger than the maximum cacheable size, we throw
+    // away already read slices
+    if (this.bytesWritten > TraceRecordingStream.MAX_CACHEABLE_SIZE) {
+      this.storedSlices = this.storedSlices.slice(
+          this.firstUnreadSlice, this.storedSlices.length);
+      this.firstUnreadSlice = 0;
+    } else if (this.hasTraceEnded) {
+      // If we finished tracing and the trace is cacheable, we take
+      // assemble the entire trace and return it.
+      const traceRecordingSource = assertExists(this._traceRecordingSource);
+      if (this.firstUnreadSlice === 0) {
+        traceRecordingSource.buffer = chunk;
+      } else {
+        this.firstUnreadSlice = 0;
+        traceRecordingSource.buffer = this.composeChunk();
+      }
+    }
+
+    return Promise.resolve({
+      data: chunk,
+      eof: this.hasTraceEnded,
+      bytesRead: this.bytesRead,
+    });
+  }
+
+  /* This method goes through stored slices and creates all possible packets.
+   * It puts the packets in a trace and returns the trace.
+   */
+  private composeChunk() {
+    const traceProtoWriter = Writer.create();
+    for (let i = this.firstUnreadSlice; i < this.storedSlices.length; i++) {
+      if (this.storedSlices[i].lastSliceForPacket) {
+        let bufferSize = 0;
+        for (let j = this.firstUnreadSlice; j <= i; j++) {
+          bufferSize += this.storedSlices[j].data!.length;
+        }
+        const tracePacket = new Uint8Array(bufferSize);
+        let written = 0;
+        for (let j = this.firstUnreadSlice; j <= i; j++) {
+          const data = this.storedSlices[j].data!;
+          tracePacket.set(data, written);
+          written += data.length;
+        }
+        console.log('tracePacket: ' + JSON.stringify(tracePacket));
+        traceProtoWriter.uint32(TRACE_PACKET_PROTO_TAG);
+        traceProtoWriter.bytes(tracePacket);
+        this.bytesRead += bufferSize + 2;
+        this.firstUnreadSlice = i + 1;
+        break; //TODO: remove this, it's only for debugging(sending one packet at a time)
+      }
+    }
+    return traceProtoWriter.finish();
   }
 }

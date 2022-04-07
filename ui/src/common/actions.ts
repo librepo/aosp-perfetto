@@ -176,6 +176,14 @@ export const StateActions = {
     };
   },
 
+  openTraceFromRecording(
+      state: StateDraft, args: {title: string, fileName: string}): void {
+    clearTraceState(state);
+    const id = `${state.nextId++}`;
+    state
+        .engines[id] = {id, ready: false, source: {type: 'RECORDING', ...args}};
+  },
+
   setTraceUuid(state: StateDraft, args: {traceUuid: string}) {
     state.traceUuid = args.traceUuid;
   },

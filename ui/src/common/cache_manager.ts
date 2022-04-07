@@ -42,6 +42,13 @@ export async function cacheTrace(
       title = traceSource.file.name;
       contentLength = traceSource.file.size;
       break;
+    case 'RECORDING':
+      if (!traceSource.buffer) {
+        break;
+      }
+      trace = traceSource.buffer;
+      contentLength = traceSource.buffer.byteLength;
+      break;
     default:
       return false;
   }

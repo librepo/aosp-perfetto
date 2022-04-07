@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import * as protobuf from 'protobufjs/minimal';
+// import * as protobuf from 'protobufjs/minimal';
 
 import {defer, Deferred} from '../../base/deferred';
 import {assertExists, assertTrue} from '../../base/logging';
@@ -36,10 +36,10 @@ import {
 const WIRE_PROTOCOL_HEADER_SIZE = 4;
 const MAX_IPC_BUFFER_SIZE = 128 * 1024;
 
-const PROTO_LEN_DELIMITED_WIRE_TYPE = 2;
-const TRACE_PACKET_PROTO_ID = 1;
-const TRACE_PACKET_PROTO_TAG =
-    (TRACE_PACKET_PROTO_ID << 3) | PROTO_LEN_DELIMITED_WIRE_TYPE;
+// const PROTO_LEN_DELIMITED_WIRE_TYPE = 2;
+// const TRACE_PACKET_PROTO_ID = 1;
+// const TRACE_PACKET_PROTO_TAG =
+//     (TRACE_PACKET_PROTO_ID << 3) | PROTO_LEN_DELIMITED_WIRE_TYPE;
 
 declare type Frame = perfetto.protos.IPCFrame;
 declare type IMethodInfo =
@@ -66,9 +66,9 @@ export class TracedTracingSession implements TracingSession {
   // Needed for ReadBufferResponse: all the trace packets are split into
   // several slices. |partialPacket| is the buffer for them. Once we receive a
   // slice with the flag |lastSliceForPacket|, a new packet is created.
-  private partialPacket: ISlice[] = [];
+  // private partialPacket: ISlice[] = [];
   // Accumulates trace packets into a proto trace file..
-  private traceProtoWriter = protobuf.Writer.create();
+  // private traceProtoWriter = protobuf.Writer.create();
 
   // Wire protocol request ID. After each request it is increased. It is needed
   // to keep track of the type of request, and parse the response correctly.
@@ -76,6 +76,9 @@ export class TracedTracingSession implements TracingSession {
 
   private pendingStatsMessages =
       new Array<Deferred<perfetto.protos.ITraceStats>>();
+
+  // Keeps track of whether we sent the first chunk of the trace to the onTraceData callback
+  private streamedFirstChunk!: boolean;
 
   constructor(
       private byteStream: ByteStream,
@@ -87,6 +90,7 @@ export class TracedTracingSession implements TracingSession {
     const duration = config.durationMs;
     this.tracingSessionListener.onStatus(`Recording in progress${
         duration ? ' for ' + duration.toString() + ' ms' : ''}...`);
+    this.streamedFirstChunk = false;
 
     const enableTracingRequest = new perfetto.protos.EnableTracingRequest();
     enableTracingRequest.traceConfig = config;
@@ -283,6 +287,7 @@ export class TracedTracingSession implements TracingSession {
       };
 
       if (isReadBuffersResponse(data)) {
+        /*
         if (data.slices) {
           for (const slice of data.slices) {
             this.partialPacket.push(slice);
@@ -310,6 +315,19 @@ export class TracedTracingSession implements TracingSession {
           // being able to cache the trace.
           this.tracingSessionListener.onTraceData(
               this.traceProtoWriter.finish());
+          this.terminateConnection();
+        }
+        */
+
+        const isLastChunk = msgInvokeMethodReply.hasMore === false;
+        // console.log('isFirstChunk: ' + this.streamedFirstChunk);
+        this.tracingSessionListener.onTraceData({
+          slices: data.slices || [],
+          isFirstChunk: !this.streamedFirstChunk,
+          isLastChunk
+        });
+        this.streamedFirstChunk = true;
+        if (isLastChunk) {
           this.terminateConnection();
         }
       } else if (isEnableTracingResponse(data)) {
