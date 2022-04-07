@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92d9424c_81798522",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-04-07T09:06:52Z",
+      "side": 1,
+      "message": "Mind adding some context here as well, i.e. a one/two sentence summary of the purpose?",
+      "revId": "7c3f16ee81eb0967741fc11a83c80cf12b115b4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba7686f8_ed3e3f32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-04-07T09:06:52Z",
+      "side": 1,
+      "message": "+Stephen FYI\n\nI think the alternative we were throwing around at some point was to move the java class names into an argument (on the client side) and replace that argument, instead of doing event name translations.. But I\u0027m not sure we need to block on this. Solving this based on the event names first is probably fine?",
+      "revId": "7c3f16ee81eb0967741fc11a83c80cf12b115b4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59144cd8_14bb4b10",
+        "filename": "protos/perfetto/metrics/chrome/slices.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-04-07T09:06:52Z",
+      "side": 1,
+      "message": "I think this is a list of distinct \"slice names\", right? I\u0027d probably rename ChromeSlices to ChromeSliceNames (and chrome_slice_names.sql etc.) as well, otherwise there\u0027s a potential for confusing this with the individual slices (which have ts / dur).\n\nMaybe we can also mention what this is (going to be) used for 😊",
+      "range": {
+        "startLine": 21,
+        "startChar": 15,
+        "endLine": 21,
+        "endChar": 21
+      },
+      "revId": "7c3f16ee81eb0967741fc11a83c80cf12b115b4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2a84d81_e4b85fb1",
+        "filename": "test/trace_processor/chrome/chrome_slices.out",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-04-07T09:06:52Z",
+      "side": 1,
+      "message": "Will this work well with multiple chrome apps in a (system) trace? (Could also leave that for another time of course).",
+      "revId": "7c3f16ee81eb0967741fc11a83c80cf12b115b4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
