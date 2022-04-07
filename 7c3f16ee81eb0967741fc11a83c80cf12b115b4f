@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f82f307_17972d2d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-04-07T11:48:38Z",
+      "side": 1,
+      "message": "I\u0027ve updated the commit message.",
+      "parentUuid": "92d9424c_81798522",
+      "revId": "7c3f16ee81eb0967741fc11a83c80cf12b115b4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba7686f8_ed3e3f32",
@@ -58,6 +76,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab978d49_27000aba",
+        "filename": "protos/perfetto/metrics/chrome/slices.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-04-07T11:48:38Z",
+      "side": 1,
+      "message": "I\u0027ve renamed this, and added a comment on deobfuscation.",
+      "parentUuid": "59144cd8_14bb4b10",
+      "range": {
+        "startLine": 21,
+        "startChar": 15,
+        "endLine": 21,
+        "endChar": 21
+      },
+      "revId": "7c3f16ee81eb0967741fc11a83c80cf12b115b4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2a84d81_e4b85fb1",
@@ -71,6 +113,24 @@
       "writtenOn": "2022-04-07T09:06:52Z",
       "side": 1,
       "message": "Will this work well with multiple chrome apps in a (system) trace? (Could also leave that for another time of course).",
+      "revId": "7c3f16ee81eb0967741fc11a83c80cf12b115b4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21ed1ded_ecd961df",
+        "filename": "test/trace_processor/chrome/chrome_slices.out",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-04-07T11:48:38Z",
+      "side": 1,
+      "message": "It would return a list of app versions if there\u0027re multiple metadata table rows. I don\u0027t think trace processor can (or should) do anything smart about it.",
+      "parentUuid": "f2a84d81_e4b85fb1",
       "revId": "7c3f16ee81eb0967741fc11a83c80cf12b115b4f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
