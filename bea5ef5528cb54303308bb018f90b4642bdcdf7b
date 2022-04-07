@@ -18,6 +18,69 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dba8facf_eb86d45c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-04-07T12:01:39Z",
+      "side": 1,
+      "message": "lgtm with a few small nits",
+      "revId": "bea5ef5528cb54303308bb018f90b4642bdcdf7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "295d2dab_fd9c9178",
+        "filename": "protos/perfetto/config/track_event/track_event_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-04-07T12:01:39Z",
+      "side": 1,
+      "message": "Maybe add a comment what the result of setting this to true is (\"When true, any debug annotations provided as arguments to the TRACE_EVENT macros are not written into the trace. Typed arguments will still be emitted even if set to true.\")",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 79,
+        "endChar": 5
+      },
+      "revId": "bea5ef5528cb54303308bb018f90b4642bdcdf7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41148adc_6a16c19a",
+        "filename": "protos/perfetto/config/track_event/track_event_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-04-07T12:01:39Z",
+      "side": 1,
+      "message": "Should we remove this for now? 😊",
+      "range": {
+        "startLine": 79,
+        "startChar": 44,
+        "endLine": 79,
+        "endChar": 66
+      },
+      "revId": "bea5ef5528cb54303308bb018f90b4642bdcdf7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7afe76be_7d32052b",
