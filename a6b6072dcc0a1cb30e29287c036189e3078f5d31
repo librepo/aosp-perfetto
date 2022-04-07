@@ -33,6 +33,23 @@
       "message": "Thanks!",
       "revId": "a6b6072dcc0a1cb30e29287c036189e3078f5d31",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52a0e205_51d992b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-04-07T10:58:21Z",
+      "side": 1,
+      "message": "We had a chat offline. layer promotion is definitely the issue.\nI can make this isue repro like this: \nhttps://screenshot.googleplex.com/B7KaPjiPmKqftbd\n\n\nHowever I think this is because we use layerX in onmousemove handlers. \nneither hjd@ nor I can figure out why (seems to be the case since aosp/727612).\n\nIMHO all those layerX/Y should be offsetX/Y\n\n\nFor science, i added some logging:\n\nIf you put the mouse on the left-most pixel of the track content (right after the track shell) you get:\n\n```\nwithout layer X:506   offsetX: 1  layerX: 250  pageX: 506\nwith layer:   X:506   offsetX: 0  layerX: 0  pageX: 506\n```\n\nin a mid point you get: \n\n```\nwithout layer: X:843   offsetX: 338  layerX: 587  pageX: 843\nwith layer:    X:843   offsetX: 338  layerX: 337  pageX: 843\n```\n\n\nX and pageX are clearly useless because they keep into account sidebar and such.\n\nbut offsetX seems the right thing to use here. Can\u0027t tell why we didn\u0027t use that.",
+      "revId": "a6b6072dcc0a1cb30e29287c036189e3078f5d31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
