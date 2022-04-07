@@ -39,6 +39,30 @@
       },
       "revId": "bea5ef5528cb54303308bb018f90b4642bdcdf7b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac4bbe88_d1ecda22",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2887,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-04-07T09:48:40Z",
+      "side": 1,
+      "message": "Actually, I renamed the flag name. Now, this CL doesn\u0027t cover the support for dynamic event_name after I had discussion with Eric offline and dynamic event_name appears very complicated (Mainly because it\u0027s updated inside the lambda as  `event_context.event()-\u003eset_event_name(...)`, and we really can\u0027t prevent that from happening without deciding to not execute the lambda, and which can have other side effects.",
+      "parentUuid": "7afe76be_7d32052b",
+      "range": {
+        "startLine": 2887,
+        "startChar": 30,
+        "endLine": 2887,
+        "endChar": 38
+      },
+      "revId": "bea5ef5528cb54303308bb018f90b4642bdcdf7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
