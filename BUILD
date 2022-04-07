@@ -229,6 +229,7 @@ perfetto_cc_library(
         ":src_traced_probes_ftrace_format_parser_format_parser",
         ":src_traced_probes_ftrace_ftrace",
         ":src_traced_probes_ftrace_ftrace_procfs",
+        ":src_traced_probes_game_mode_intervention_list_game_mode_intervention_list",
         ":src_traced_probes_initial_display_state_initial_display_state",
         ":src_traced_probes_metatrace_metatrace",
         ":src_traced_probes_packages_list_packages_list",
@@ -1668,6 +1669,16 @@ perfetto_filegroup(
     srcs = [
         "src/traced/probes/ftrace/ftrace_procfs.cc",
         "src/traced/probes/ftrace/ftrace_procfs.h",
+    ],
+)
+
+# GN target: //src/traced/probes/game_mode_intervention_list:game_mode_intervention_list
+perfetto_filegroup(
+    name = "src_traced_probes_game_mode_intervention_list_game_mode_intervention_list",
+    srcs = [
+        "src/traced/probes/game_mode_intervention_list/game_mode_intervention_list_data_source.cc",
+        "src/traced/probes/game_mode_intervention_list/game_mode_intervention_list_data_source.h",
+        "src/traced/probes/game_mode_intervention_list/game_mode_intervention_list_parser.h",
     ],
 )
 
