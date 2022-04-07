@@ -39,6 +39,30 @@
       },
       "revId": "4897e9aced4801d84b2ccaa3344fa7c3bd035992",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b06ed58_dee61c80",
+        "filename": "src/profiling/common/producer_support.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-04-07T14:19:13Z",
+      "side": 1,
+      "message": "Or actually probably better to use \"uint64_t uid_for_lookup \u003d 0;\" without base::Optional, it would be misleading to imply optionality here.",
+      "parentUuid": "64998dea_affb6475",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 79,
+        "endChar": 23
+      },
+      "revId": "4897e9aced4801d84b2ccaa3344fa7c3bd035992",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
