@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9cfe5da4_d2dfb9f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1336478
+      },
+      "writtenOn": "2022-04-07T23:20:47Z",
+      "side": 1,
+      "message": "```\nwhy this is split in a line parser that emits an intermediate structure?\nWhy this doesn\u0027t just fill the proto while parsing?\n```\n\nI made this an intermediate structure when just developing the line parser at first. Then realized that we can keep this extra struct mainly to deal with the name filter: we parse and get the package name first, then check the filter to decide if we fill the proto",
+      "parentUuid": "583ec0ed_3f3176b8",
+      "revId": "4702c0a127afb72e86c297ddb5f9c99f13d1a84a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e1213918_290c94fc",
         "filename": "src/traced/probes/game_mode_intervention_list/BUILD.gn",
         "patchSetId": 7
@@ -48,6 +66,30 @@
       "writtenOn": "2022-04-07T18:20:39Z",
       "side": 1,
       "message": "out of curiosity why this is in a different target? Why this is not just one source_set(\"game_mode_intervention_list\") (+ the unittest)?",
+      "range": {
+        "startLine": 17,
+        "startChar": 12,
+        "endLine": 17,
+        "endChar": 46
+      },
+      "revId": "4702c0a127afb72e86c297ddb5f9c99f13d1a84a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f85f7e2_1d761e3a",
+        "filename": "src/traced/probes/game_mode_intervention_list/BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1336478
+      },
+      "writtenOn": "2022-04-07T23:20:47Z",
+      "side": 1,
+      "message": "Yes this should be in the same file and build target. Splitting this out when building and testing it independently",
+      "parentUuid": "e1213918_290c94fc",
       "range": {
         "startLine": 17,
         "startChar": 12,
@@ -81,6 +123,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c699da44_79c181a9",
+        "filename": "src/traced/probes/game_mode_intervention_list/game_mode_intervention_list_data_source.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1336478
+      },
+      "writtenOn": "2022-04-07T23:20:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "776847e3_da95b497",
+      "range": {
+        "startLine": 27,
+        "startChar": 32,
+        "endLine": 27,
+        "endChar": 62
+      },
+      "revId": "4702c0a127afb72e86c297ddb5f9c99f13d1a84a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77c2f1c1_f32fb4b0",
@@ -94,6 +160,30 @@
       "writtenOn": "2022-04-07T18:20:39Z",
       "side": 1,
       "message": "just android.game_interventions?\nI like explicative names but this is a little bit unnecassarily long imho :)",
+      "range": {
+        "startLine": 34,
+        "startChar": 28,
+        "endLine": 34,
+        "endChar": 55
+      },
+      "revId": "4702c0a127afb72e86c297ddb5f9c99f13d1a84a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25b85ce9_f0d2755b",
+        "filename": "src/traced/probes/game_mode_intervention_list/game_mode_intervention_list_data_source.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1336478
+      },
+      "writtenOn": "2022-04-07T23:20:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77c2f1c1_f32fb4b0",
       "range": {
         "startLine": 34,
         "startChar": 28,
@@ -129,6 +219,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "87add5b5_6cebae63",
+        "filename": "src/traced/probes/game_mode_intervention_list/game_mode_intervention_list_data_source.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1336478
+      },
+      "writtenOn": "2022-04-07T23:20:47Z",
+      "side": 1,
+      "message": "We have this extra struct mainly to deal with the name filter: we parse and get the package name first, then check the filter to decide if we fill the proto",
+      "parentUuid": "dda2be2b_8cd58811",
+      "range": {
+        "startLine": 47,
+        "startChar": 25,
+        "endLine": 47,
+        "endChar": 54
+      },
+      "revId": "4702c0a127afb72e86c297ddb5f9c99f13d1a84a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "07df6119_b01fd573",
         "filename": "src/traced/probes/game_mode_intervention_list/game_mode_intervention_list_data_source.cc",
         "patchSetId": 7
@@ -140,6 +254,30 @@
       "writtenOn": "2022-04-07T18:20:39Z",
       "side": 1,
       "message": "give the full path?\nAlso make it a local `static const char []` and use it both for fopen an din a %s here, so avoid replicating the same bytes in the executable",
+      "range": {
+        "startLine": 100,
+        "startChar": 34,
+        "endLine": 100,
+        "endChar": 56
+      },
+      "revId": "4702c0a127afb72e86c297ddb5f9c99f13d1a84a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47d65d7b_75e23559",
+        "filename": "src/traced/probes/game_mode_intervention_list/game_mode_intervention_list_data_source.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1336478
+      },
+      "writtenOn": "2022-04-07T23:20:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07df6119_b01fd573",
       "range": {
         "startLine": 100,
         "startChar": 34,
@@ -173,6 +311,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7739f466_4999439f",
+        "filename": "src/traced/probes/game_mode_intervention_list/game_mode_intervention_list_data_source.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1336478
+      },
+      "writtenOn": "2022-04-07T23:20:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "211be54d_765aeb65",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 11
+      },
+      "revId": "4702c0a127afb72e86c297ddb5f9c99f13d1a84a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09b2c729_f2c085a1",
@@ -186,6 +348,30 @@
       "writtenOn": "2022-04-07T18:20:39Z",
       "side": 1,
       "message": "can you plz forward declare these here and add the includes in the .cc file?\nWe do as a practice for most headers to avoid bloating #include trees with generated sources",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 77
+      },
+      "revId": "4702c0a127afb72e86c297ddb5f9c99f13d1a84a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7062c407_1dc0af8b",
+        "filename": "src/traced/probes/game_mode_intervention_list/game_mode_intervention_list_data_source.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1336478
+      },
+      "writtenOn": "2022-04-07T23:20:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09b2c729_f2c085a1",
       "range": {
         "startLine": 28,
         "startChar": 0,
@@ -219,6 +405,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74740b74_b6f7afaa",
+        "filename": "src/traced/probes/game_mode_intervention_list/game_mode_intervention_list_data_source.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1336478
+      },
+      "writtenOn": "2022-04-07T23:20:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a17d04fa_c07b78a3",
+      "range": {
+        "startLine": 38,
+        "startChar": 5,
+        "endLine": 38,
+        "endChar": 40
+      },
+      "revId": "4702c0a127afb72e86c297ddb5f9c99f13d1a84a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fab7ee9e_3b7816dd",
@@ -232,6 +442,30 @@
       "writtenOn": "2022-04-07T18:20:39Z",
       "side": 1,
       "message": "nit ordering: move dtor to the top, below the ctor.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 49
+      },
+      "revId": "4702c0a127afb72e86c297ddb5f9c99f13d1a84a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11ae5961_81cb00d1",
+        "filename": "src/traced/probes/game_mode_intervention_list/game_mode_intervention_list_data_source.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1336478
+      },
+      "writtenOn": "2022-04-07T23:20:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fab7ee9e_3b7816dd",
       "range": {
         "startLine": 55,
         "startChar": 0,
@@ -265,6 +499,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "024cfafc_3549aa14",
+        "filename": "src/traced/probes/game_mode_intervention_list/game_mode_intervention_list_data_source.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1336478
+      },
+      "writtenOn": "2022-04-07T23:20:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21799f0e_e12cd832",
+      "range": {
+        "startLine": 58,
+        "startChar": 7,
+        "endLine": 58,
+        "endChar": 10
+      },
+      "revId": "4702c0a127afb72e86c297ddb5f9c99f13d1a84a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac081c7b_b370bd33",
@@ -278,6 +536,24 @@
       "writtenOn": "2022-04-07T18:20:39Z",
       "side": 1,
       "message": "how come this is in a separate file?\nTHere doesn\u0027t seem to be much code in total. can this live with the other .cc file?\nEvery new .cc file slows down compilation a bit (time it takes to fork()+exec() the compiler + re-parse headers).\nI am not saying we should have jumbo .cc files, but this split seems a bit too excessive IMHO. Can\u0027t see a good reason for splitting",
+      "revId": "4702c0a127afb72e86c297ddb5f9c99f13d1a84a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ccd63f1_f997d70b",
+        "filename": "src/traced/probes/game_mode_intervention_list/game_mode_intervention_list_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1336478
+      },
+      "writtenOn": "2022-04-07T23:20:47Z",
+      "side": 1,
+      "message": "Understood. I can move this under data_source.cc and still keep the parser header",
+      "parentUuid": "ac081c7b_b370bd33",
       "revId": "4702c0a127afb72e86c297ddb5f9c99f13d1a84a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -307,6 +583,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6d4da699_1fbf574b",
+        "filename": "src/traced/probes/game_mode_intervention_list/game_mode_intervention_list_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1336478
+      },
+      "writtenOn": "2022-04-07T23:20:47Z",
+      "side": 1,
+      "message": "I can use int64_t but how CStringTo* functions are not applicable to parsing the lines here as they cannot deal with strings ending with \u0027\\n\u0027:\n```\nreturn (*s \u0026\u0026 !*endptr) ? base::make_optional(value) : base::nullopt;\n```\nin base::CStringToUInt64 or\n```\nif (*s !\u003d \u0027\\0\u0027 \u0026\u0026 *endptr \u003d\u003d \u0027\\0\u0027)\n```\nin base::CStringToDouble",
+      "parentUuid": "1427d9dc_6d95843d",
+      "range": {
+        "startLine": 37,
+        "startChar": 8,
+        "endLine": 37,
+        "endChar": 17
+      },
+      "revId": "4702c0a127afb72e86c297ddb5f9c99f13d1a84a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e5847bcb_ed6334d0",
         "filename": "src/traced/probes/game_mode_intervention_list/game_mode_intervention_list_parser.cc",
         "patchSetId": 7
@@ -318,6 +618,30 @@
       "writtenOn": "2022-04-07T18:20:39Z",
       "side": 1,
       "message": "these errors seem a bit too excessive. Can you make them PERFETTO_DLOG ?\ntHey bloat the binary size and in most cases they are never ever hit in practice.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 76
+      },
+      "revId": "4702c0a127afb72e86c297ddb5f9c99f13d1a84a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a56db34_9b78d646",
+        "filename": "src/traced/probes/game_mode_intervention_list/game_mode_intervention_list_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1336478
+      },
+      "writtenOn": "2022-04-07T23:20:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5847bcb_ed6334d0",
       "range": {
         "startLine": 40,
         "startChar": 0,
