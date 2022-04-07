@@ -16,6 +16,24 @@
       "message": "Chrome still seems to be using these here: https://source.chromium.org/chromium/chromium/src/+/main:base/trace_event/blame_context.cc;drc\u003dbebb2006102cff96ecbe5e8ed40d3d52bc274206;l\u003d48\n\nCan we delete that code first?",
       "revId": "b2a49ad3408d602baa5b1319f61868e16da96cb9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7369527_5b837254",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-04-07T09:08:48Z",
+      "side": 1,
+      "message": "+1 Let\u0027s delete that code in chrome and then get rid of these phases both here and in the equivalent chromium tracing impl: \n\nhttps://source.chromium.org/chromium/chromium/src/+/main:base/trace_event/common/trace_event_common.h;drc\u003d7fb345a0da63049b102e1c0bcdc8d7831110e324;l\u003d1102",
+      "parentUuid": "0e9b1b6a_f22460b9",
+      "revId": "b2a49ad3408d602baa5b1319f61868e16da96cb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
