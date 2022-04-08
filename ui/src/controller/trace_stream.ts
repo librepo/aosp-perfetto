@@ -12,8 +12,11 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {Writer} from 'protobufjs/minimal';
+
 import {defer, Deferred} from '../base/deferred';
 import {assertExists, assertTrue} from '../base/logging';
+import {RecordingChunk} from '../common/recordingV2/recording_interfaces_v2';
 
 const SLICE_SIZE = 32 * 1024 * 1024;
 
@@ -22,7 +25,7 @@ export interface TraceChunk {
   data: Uint8Array;
   eof: boolean;
   bytesRead: number;
-  bytesTotal: number;
+  bytesTotal?: number;
 }
 
 // Base interface for loading trace data in chunks.
@@ -156,5 +159,124 @@ export class TraceHttpStream implements TraceStream {
       bytesRead: this.bytesRead,
       bytesTotal: this.bytesTotal,
     };
+  }
+}
+
+
+/* We store the slice data into Uint8Array because ReadBuffersResponse.ISlice
+ * is a view which gets corrupted when the underlying buffer is overwritten.
+ */
+interface BufferedSlice {
+  data: Uint8Array;
+  lastSliceForPacket: boolean;
+}
+
+/* Contains a binary array of trace packets that have been read and an index to
+ * the first slice that has not been read.
+ */
+interface ChunkReadingResult {
+  tracePacketsChunk: Uint8Array;
+  firstUnreadSlicePos: number;
+}
+
+/* These are used for proto binary encoding, see
+ * https://developers.google.com/protocol-buffers/docs/encoding
+ */
+const PROTO_LEN_DELIMITED_WIRE_TYPE = 2;
+const TRACE_PACKET_PROTO_ID = 1;
+const TRACE_PACKET_PROTO_TAG =
+    (TRACE_PACKET_PROTO_ID << 3) | PROTO_LEN_DELIMITED_WIRE_TYPE;
+
+/* The recording logic writes the trace into this class. This class stores the
+ *  trace slices until they are querried by the trace processor. If the trace
+ *  is smaller than 128MB, we store it entirely so we can cache it.
+ */
+export class TraceRecordingStream implements TraceStream {
+  private static MAX_CACHEABLE_SIZE = 128 * 1024 * 1024;  // 128MB
+  // how many bytes have been read by the TP streaming
+  private bytesRead = 0;
+  // how many bytes have been written by the recording code
+  private bytesWritten = 0;
+  private hasTraceEnded = false;
+  // part of the trace stored, up to MAX_CACHEABLE_SIZE
+  private bufferedSlices: BufferedSlice[] = [];
+  // index of the first slice which was NOT streamed to TP
+  private firstUnreadPos = 0;
+
+  /* This method will store slices as they become available as part of the
+   * recording. It is called by the trace recording code.
+   */
+  writeChunk(recordingChunk: RecordingChunk): void {
+    this.hasTraceEnded = recordingChunk.isLastChunk;
+    for (const slice of recordingChunk.slices) {
+      this.bytesWritten += slice.data!.length;
+      const storedData = new Uint8Array(slice.data!.length);
+      storedData.set(assertExists(slice.data));
+      this.bufferedSlices.push({
+        data: storedData,
+        lastSliceForPacket: slice.lastSliceForPacket || false
+      });
+    }
+  }
+
+  /* This method will return all stored packets. It is called by the logic
+   * which streams the trace into the trace processor.
+   */
+  readChunk(): Promise<TraceChunk> {
+    // if the trace becomes larger than the maximum cacheable size, we throw
+    // away already read slices
+    if (this.traceTooLargeToCache()) {
+      this.bufferedSlices = this.bufferedSlices.slice(
+          this.firstUnreadPos, this.bufferedSlices.length);
+      this.firstUnreadPos = 0;
+    }
+    const chunkReadingResult = this.composeChunk(this.firstUnreadPos);
+    this.firstUnreadPos = chunkReadingResult.firstUnreadSlicePos;
+    this.bytesRead += chunkReadingResult.tracePacketsChunk.length;
+    return Promise.resolve({
+      data: chunkReadingResult.tracePacketsChunk,
+      eof: this.hasTraceEnded,
+      bytesRead: this.bytesRead,
+    });
+  }
+
+  /* Returns the entire trace if it can be cached.
+   */
+  readWholeTrace(): ArrayBuffer|undefined {
+    if (this.traceTooLargeToCache()) {
+      return undefined;
+    }
+    return this.composeChunk(0).tracePacketsChunk;
+  }
+
+  private traceTooLargeToCache(): boolean {
+    return this.bytesWritten > TraceRecordingStream.MAX_CACHEABLE_SIZE;
+  }
+
+  /* This method goes through stored slices and creates all possible packets.
+   * It puts the packets in a trace and returns the trace.
+   */
+  private composeChunk(startPos: number): ChunkReadingResult {
+    let firstUnreadSlicePos = startPos;
+    const traceProtoWriter = Writer.create();
+    for (let i = firstUnreadSlicePos; i < this.bufferedSlices.length; i++) {
+      if (this.bufferedSlices[i].lastSliceForPacket) {
+        let bufferSize = 0;
+        for (let j = firstUnreadSlicePos; j <= i; j++) {
+          bufferSize += this.bufferedSlices[j].data.length;
+        }
+        const tracePacket = new Uint8Array(bufferSize);
+        let written = 0;
+        for (let j = firstUnreadSlicePos; j <= i; j++) {
+          const data = this.bufferedSlices[j].data;
+          tracePacket.set(data, written);
+          written += data.length;
+        }
+        traceProtoWriter.uint32(TRACE_PACKET_PROTO_TAG);
+        traceProtoWriter.bytes(tracePacket);
+        firstUnreadSlicePos = i + 1;
+      }
+    }
+    return {firstUnreadSlicePos, tracePacketsChunk: traceProtoWriter.finish()};
   }
 }
