@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2de58d39_d3e5f4c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-04-08T14:16:37Z",
+      "side": 1,
+      "message": "I\u0027m not that familiar with the canvas rendering code and somewhat afraid to mess things up - how about sending this as follow-up to keep it contained?",
+      "parentUuid": "dcee2fd3_a7db92bc",
+      "revId": "741bbe1e2db15832e50d461c4030f113db20ae02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5abd8e9f_2af30a1c",
         "filename": "ui/src/assets/common.scss",
         "patchSetId": 3
@@ -65,6 +83,30 @@
       "writtenOn": "2022-03-30T20:57:06Z",
       "side": 1,
       "message": "just 1 should be fine?",
+      "range": {
+        "startLine": 458,
+        "startChar": 13,
+        "endLine": 458,
+        "endChar": 16
+      },
+      "revId": "741bbe1e2db15832e50d461c4030f113db20ae02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc75a908_7105e509",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 3
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-04-08T14:16:37Z",
+      "side": 1,
+      "message": "Changed to 3 if you want to have this value as low as possible, when it\u0027s lower than that panel borders can be seen on top.",
+      "parentUuid": "5abd8e9f_2af30a1c",
       "range": {
         "startLine": 458,
         "startChar": 13,
@@ -98,6 +140,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "019651f7_005499f6",
+        "filename": "ui/src/frontend/details_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-04-08T14:16:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "364e372c_6fa34f88",
+      "range": {
+        "startLine": 413,
+        "startChar": 31,
+        "endLine": 413,
+        "endChar": 40
+      },
+      "revId": "741bbe1e2db15832e50d461c4030f113db20ae02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "693381f3_d0ccfbe8",
@@ -111,6 +177,30 @@
       "writtenOn": "2022-03-30T20:57:06Z",
       "side": 1,
       "message": "do we need this bit?\nIt\u0027s a bit confusing because below you declare treeNodes as vnodeTree[], but that can itself be an array of itself.\n\nAlso given a Vnode by definition can have children, can we leverage that?",
+      "range": {
+        "startLine": 47,
+        "startChar": 37,
+        "endLine": 47,
+        "endChar": 49
+      },
+      "revId": "741bbe1e2db15832e50d461c4030f113db20ae02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d6c9949_690c25bd",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-04-08T14:16:37Z",
+      "side": 1,
+      "message": "Answered in a comment below",
+      "parentUuid": "693381f3_d0ccfbe8",
       "range": {
         "startLine": 47,
         "startChar": 37,
@@ -144,6 +234,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "edee104b_78e06a9b",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-04-08T14:16:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39bcd280_06c7a0c8",
+      "range": {
+        "startLine": 50,
+        "startChar": 2,
+        "endLine": 50,
+        "endChar": 11
+      },
+      "revId": "741bbe1e2db15832e50d461c4030f113db20ae02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d28ba004_eb8355a6",
@@ -157,6 +271,30 @@
       "writtenOn": "2022-03-30T20:57:06Z",
       "side": 1,
       "message": "honestly the path being an array is more an annoynace here.\nWhy not just a string, and passing `${path}-` when recursing? (i.e. by concatenating a string)? rather than doing push, pop and join?",
+      "range": {
+        "startLine": 227,
+        "startChar": 36,
+        "endLine": 227,
+        "endChar": 44
+      },
+      "revId": "741bbe1e2db15832e50d461c4030f113db20ae02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19e1a4ba_b9e7dbf6",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-04-08T14:16:37Z",
+      "side": 1,
+      "message": "Yeah good point, changed that",
+      "parentUuid": "d28ba004_eb8355a6",
       "range": {
         "startLine": 227,
         "startChar": 36,
@@ -190,6 +328,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8aada6ed_aa537872",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-04-08T14:16:37Z",
+      "side": 1,
+      "message": "maybeSticky is OK IMO, it only appears twice so the length doesn\u0027t make it so terrible\nChanged to that",
+      "parentUuid": "900aaa31_0d8c4ce3",
+      "range": {
+        "startLine": 240,
+        "startChar": 10,
+        "endLine": 240,
+        "endChar": 16
+      },
+      "revId": "741bbe1e2db15832e50d461c4030f113db20ae02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ac279af_8b8ba72a",
@@ -203,6 +365,30 @@
       "writtenOn": "2022-03-30T20:57:06Z",
       "side": 1,
       "message": "is this check necessary? Isn\u0027t easier to check that collapsed \u003d\u003d\u003d false ?",
+      "range": {
+        "startLine": 241,
+        "startChar": 9,
+        "endLine": 241,
+        "endChar": 35
+      },
+      "revId": "741bbe1e2db15832e50d461c4030f113db20ae02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae1dbdfb_91f3116c",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-04-08T14:16:37Z",
+      "side": 1,
+      "message": "You can\u0027t really, the node is not of type TrackGroupPanel, but of Vnode\u003cTrackGroupPanel\u003e. And you can\u0027t change incoming type from AnyAttrsVnode either, since panels can be of arbitrary classes",
+      "parentUuid": "5ac279af_8b8ba72a",
       "range": {
         "startLine": 241,
         "startChar": 9,
@@ -236,6 +422,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3798849a_002393c5",
+        "filename": "ui/src/frontend/track_group_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-04-08T14:16:37Z",
+      "side": 1,
+      "message": "See the comment above",
+      "parentUuid": "5112e7e4_be218e22",
+      "range": {
+        "startLine": 48,
+        "startChar": 1,
+        "endLine": 54,
+        "endChar": 1
+      },
+      "revId": "741bbe1e2db15832e50d461c4030f113db20ae02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f45d027_fda7f242",
@@ -259,6 +469,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9733dea8_503500cb",
+        "filename": "ui/src/frontend/viewer_page.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-04-08T14:16:37Z",
+      "side": 1,
+      "message": "This one can\u0027t - we explicitly need this to be an array not to lose methods like .push below. Not sure I understand the point about naming - in this case we build a list of children for the root node of the tree, therefore the array is appropriate (think array of children trees is a builder pattern instance, compared to tree being an object built at the end)",
+      "parentUuid": "6f45d027_fda7f242",
+      "range": {
+        "startLine": 211,
+        "startChar": 27,
+        "endLine": 211,
+        "endChar": 38
+      },
+      "revId": "741bbe1e2db15832e50d461c4030f113db20ae02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53887811_857fe33a",
@@ -272,6 +506,30 @@
       "writtenOn": "2022-03-30T20:57:06Z",
       "side": 1,
       "message": "this is a little bit weird, because now we set collapsed on the first panel, while instead that\u0027s the propery of the parent group (the groupPanels thingy).\n\nI think this is all coming from the fact that you are using an \"array\" as a  \"container\" rather than having an explicit vnode.\n\nIMHO this all becomes more readable and less hacky if you introduce a PanelGroup mithril component, which  has a \"collapsed\" attr and does nothing (but then panel_container knows how to deal)",
+      "range": {
+        "startLine": 219,
+        "startChar": 0,
+        "endLine": 219,
+        "endChar": 34
+      },
+      "revId": "741bbe1e2db15832e50d461c4030f113db20ae02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e1bdb6c_958472ab",
+        "filename": "ui/src/frontend/viewer_page.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-04-08T14:16:37Z",
+      "side": 1,
+      "message": "That\u0027s not going to help with this particular problem - even introducing PanelGroup doesn\u0027t alleviate the fact that there are other kinds of panels: e.g. the bottom part of the screen with tab selector is also a container with panels, none of which have \"collapsed\" attribute.\n\nWe can have a PanelGroup instead of array-based tree structure, but it\u0027s not going to make the code less hacky IMO - it would move the hacks from one place to another. We will be able to use vnodes passed to PanelContainer directly, but the traversal code would have to do similar reflection in order to figure out whether a node is a group or a panel.",
+      "parentUuid": "53887811_857fe33a",
       "range": {
         "startLine": 219,
         "startChar": 0,
