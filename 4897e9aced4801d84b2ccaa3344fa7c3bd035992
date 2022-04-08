@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c40fa31_911e0f87",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1933825
+      },
+      "writtenOn": "2022-04-08T16:51:51Z",
+      "side": 1,
+      "message": "Yes, I used a user (release) build with a debuggable client app (and again with a profileable client app) and was able to generate profiles for the sandbox process using the commands mentioned in the commit. Whereas with a non-debuggable/non-profileable client app, no traces are generated for the sandbox process. \n\nHowever, this involved applying the changes locally to a tm-dev build (rather than using the aosp build) so that I could actually run the sandbox process on the phone.",
+      "parentUuid": "2447c419_e7483171",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 63
+      },
+      "revId": "4897e9aced4801d84b2ccaa3344fa7c3bd035992",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f4da8bdf_39c245af",
