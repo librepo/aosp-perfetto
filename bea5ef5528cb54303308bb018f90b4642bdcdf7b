@@ -37,6 +37,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e5531c9a_73e8cb2c",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 1579,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-04-08T01:57:28Z",
+      "side": 1,
+      "message": "Let\u0027s remove the reference to dynamic event names.",
+      "range": {
+        "startLine": 1579,
+        "startChar": 48,
+        "endLine": 1579,
+        "endChar": 66
+      },
+      "revId": "bea5ef5528cb54303308bb018f90b4642bdcdf7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "295d2dab_fd9c9178",
         "filename": "protos/perfetto/config/track_event/track_event_config.proto",
         "patchSetId": 4
