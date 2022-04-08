@@ -13,6 +13,7 @@
 // limitations under the License.
 
 import {Deferred} from '../../base/deferred';
+import {perfetto} from '../../gen/protos';
 import {TraceConfig} from '../protos';
 
 /* TargetFactory connects, disconnects and keeps track of targets.
@@ -75,10 +76,25 @@ export interface TracingSession {
   getTraceBufferUsage(): Deferred<number>;
 }
 
+/* Data returned by the a TracingSession as part of a stream.
+ */
+export interface RecordingChunk {
+  slices: perfetto.protos.ReadBuffersResponse.ISlice[];
+  isLastChunk: boolean;
+  isFirstChunk: boolean;
+}
+
 /* OnTraceDataCallback will return the trace either as a stream or entirely.
  */
 export interface OnTraceDataCallback {
-  (trace: Uint8Array): void;
+  (recordingChunk: RecordingChunk): void;
+}
+
+/* Will handles the entire trace, when it is ready. It is used for storing the
+ * trace buffer in state, from where the trace buffer is cached.
+ */
+export interface OnFullTraceCallback {
+  (traceBuffer: ArrayBuffer): void;
 }
 
 /* Handles messages that are useful in the UI and that occur at any layer of the
