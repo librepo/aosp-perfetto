@@ -30,6 +30,7 @@ import {
   RunningStatistics,
   runningStatStr
 } from './perf';
+import {isTrackPanelVnode} from './track_group_panel';
 
 /**
  * If the panel container scrolls, the backing canvas height is
@@ -41,8 +42,12 @@ const SCROLLING_CANVAS_OVERDRAW_FACTOR = 1.2;
 // tslint:disable-next-line:no-any
 export type AnyAttrsVnode = m.Vnode<any, any>;
 
+// A tree consists either of panel, or an array of panel (that will be grouped
+// into a div when rendering).
+export type VnodeTree = AnyAttrsVnode|VnodeTree[];
+
 export interface Attrs {
-  panels: AnyAttrsVnode[];
+  panelTree: VnodeTree[];
   doesScroll: boolean;
   kind: 'TRACKS'|'OVERVIEW'|'DETAILS';
 }
@@ -216,21 +221,36 @@ export class PanelContainer implements m.ClassComponent<Attrs> {
     perfDisplay.removeContainer(this);
   }
 
+  // Render a tree of panels into one vnode. Argument `path` is used to build
+  // `key` attribute for intermediate tree vnodes: otherwise Mithril internals
+  // will complain about keyed and non-keyed vnodes mixed together.
+  renderTree(node: VnodeTree, path: string): m.Vnode {
+    if (Array.isArray(node)) {
+      return m(
+          'div',
+          {key: path},
+          node.map(
+              (child, index) => this.renderTree(child, `${path}-${index}`)));
+    }
+
+    const key = assertExists(node.key) as string;
+    assertFalse(this.panelByKey.has(key));
+    this.panelByKey.set(key, node);
+    const maybeSticky =
+        (isTrackPanelVnode(node) && !node.attrs.collapsed) ? '.sticky' : '';
+    return m(
+        '.panel' + maybeSticky,
+        {key: node.key, 'data-key': node.key},
+        perfDebug() ?
+            [node, m('.debug-panel-border', {key: 'debug-panel-border'})] :
+            node);
+  }
+
   view({attrs}: m.CVnode<Attrs>) {
     this.attrs = attrs;
     this.panelByKey.clear();
-    const children = [];
-    for (const panel of attrs.panels) {
-      const key = assertExists(panel.key) as string;
-      assertFalse(this.panelByKey.has(key));
-      this.panelByKey.set(key, panel);
-      children.push(
-          m('.panel',
-            {key: panel.key, 'data-key': panel.key},
-            perfDebug() ?
-                [panel, m('.debug-panel-border', {key: 'debug-panel-border'})] :
-                panel));
-    }
+    const children =
+        attrs.panelTree.map(panel => this.renderTree(panel, 'track-tree'));
 
     return [
       m(
