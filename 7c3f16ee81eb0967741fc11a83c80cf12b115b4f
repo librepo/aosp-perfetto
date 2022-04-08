@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0e281c79_6bf6dc30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-04-08T09:21:44Z",
+      "side": 1,
+      "message": "Actually +Stephen FYI\n\n\u003e I think the alternative we were throwing around at some point was to move the java class names into an argument (on the client side) and replace that argument, instead of doing event name translations.. But I\u0027m not sure we need to block on this. Solving this based on the event names first is probably fine?",
+      "parentUuid": "ba7686f8_ed3e3f32",
+      "revId": "7c3f16ee81eb0967741fc11a83c80cf12b115b4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "59144cd8_14bb4b10",
         "filename": "protos/perfetto/metrics/chrome/slices.proto",
         "patchSetId": 5
@@ -131,6 +149,24 @@
       "side": 1,
       "message": "It would return a list of app versions if there\u0027re multiple metadata table rows. I don\u0027t think trace processor can (or should) do anything smart about it.",
       "parentUuid": "f2a84d81_e4b85fb1",
+      "revId": "7c3f16ee81eb0967741fc11a83c80cf12b115b4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54fe79d2_9aaebe59",
+        "filename": "test/trace_processor/chrome/chrome_slices.out",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-04-08T09:21:44Z",
+      "side": 1,
+      "message": "SG, we probably need to solve this situation for system trace in a better way at some point (e.g. it\u0027s currently rather hard to tie specific chrome events/processes to the metadata of that chrome instance in those traces -- I could see that becoming an issue for deobfuscation, e.g. because you\u0027d need to decide which version\u0027s obfuscation mapping to use)",
+      "parentUuid": "21ed1ded_ecd961df",
       "revId": "7c3f16ee81eb0967741fc11a83c80cf12b115b4f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
