@@ -16,6 +16,40 @@
       "message": "Stephen, could you PTAL?",
       "revId": "796f33a15b1efe304321f55dc6fcf81299727f77",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a75f30f_3631c8e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-04-08T13:11:22Z",
+      "side": 1,
+      "message": "Lalit should look at this for the relaxation of annotations to have depth",
+      "revId": "796f33a15b1efe304321f55dc6fcf81299727f77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad640893_950b6939",
+        "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-04-08T13:11:22Z",
+      "side": 1,
+      "message": "Can we use the layout calculator here? https://screenshot.googleplex.com/9TwbdJYot29kZ3v\n\n```\nSELECT\n  \u0027slice\u0027 as track_type,\n  \u0027Scroll updates\u0027 as track_name,\n  scroll_jank.ts,\n  scroll_jank.dur,\n  CASE scroll_jank.jank\n    WHEN 0 THEN \u0027Scroll update (non-janky)\u0027\n    WHEN 1 THEN \u0027Scroll update (janky)\u0027\n  END as slice_name,\n  \u0027Scroll Jank\u0027 as group_name,\n  layout.layout_depth as depth\nFROM\n  experimental_slice_layout layout JOIN\n  scroll_jank ON layout.id \u003d scroll_jank.id\nWHERE\n  filter_track_ids \u003d (SELECT GROUP_CONCAT(track_id, \u0027,\u0027) FROM scroll_jank);\n```\n\nHere is what it looks like in debug_tracks (don\u0027t know why it doesn\u0027t show beyond depth 2): https://screenshot.googleplex.com/3YTrvu33RcrmwZD",
+      "revId": "796f33a15b1efe304321f55dc6fcf81299727f77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
