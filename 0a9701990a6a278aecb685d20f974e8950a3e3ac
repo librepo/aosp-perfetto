@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35c7059c_3af1fcc2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-04-08T08:38:49Z",
+      "side": 1,
+      "message": "Andy,\nthe overall structure of the data source makes sense, but the parser code has huge opportunities for improvement.\nThere are so many things that can be improved in this parser to make it more readable:\n\n- If \\n is a problem, get rid of that rather than dealing with it everywhere \n- variable names are so long that even simple statements wrap over multiple lines hurting readability for no big reason.\n- strtoll everywhere adds extra lines and hurts readability further for no reason. There is no reason for not using base::CStringToInt64 or the like. If you really have some special reason, much rather have your own function in the anon namespace.\n- I don\u0027t understand why in the parser loop you parse \"angle\", \"scaling\", \"fps\" twice, once in case 4, once in case 6.\n- This parser seems to assume that a game has only two modes. What if it has 3? Why MAX_AVAILABLE_MODE_COUNT is 2\n- Even if MAX_AVAILABLE_MODE_COUNT is 2, copy-pasting the code the in the parser is unacceptable. You have a bunch of boilerplate that does exactly the same, copy-pasted",
+      "revId": "0a9701990a6a278aecb685d20f974e8950a3e3ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "213a70be_480d5dfd",
+        "filename": "src/traced/probes/game_mode_intervention_list/game_mode_intervention_list_data_source.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-04-08T08:38:49Z",
+      "side": 1,
+      "message": "can you please add a comment showing how a typical line looks like explaining with the columns are? Makes this all function easier to reason about.",
+      "revId": "0a9701990a6a278aecb685d20f974e8950a3e3ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77aa357f_b955edfe",
+        "filename": "src/traced/probes/game_mode_intervention_list/game_mode_intervention_list_data_source.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-04-08T08:38:49Z",
+      "side": 1,
+      "message": "all this (the splitting key value pairs) could be factored in in a common function, you are doing it twice",
+      "range": {
+        "startLine": 184,
+        "startChar": 10,
+        "endLine": 184,
+        "endChar": 86
+      },
+      "revId": "0a9701990a6a278aecb685d20f974e8950a3e3ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0e7082c_84fef5d5",
+        "filename": "src/traced/probes/game_mode_intervention_list/game_mode_intervention_list_data_source.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-04-08T08:38:49Z",
+      "side": 1,
+      "message": "nit: trailing whitespace",
+      "range": {
+        "startLine": 46,
+        "startChar": 49,
+        "endLine": 46,
+        "endChar": 80
+      },
+      "revId": "0a9701990a6a278aecb685d20f974e8950a3e3ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb0254c9_f29f7e29",
+        "filename": "src/traced/probes/game_mode_intervention_list/game_mode_intervention_list_data_source.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-04-08T08:38:49Z",
+      "side": 1,
+      "message": "is there a reson for passing this by reference rather than by value + std::move? it\u0027s a bit unusual to see a scoped object being passed by const ref.",
+      "range": {
+        "startLine": 55,
+        "startChar": 6,
+        "endLine": 55,
+        "endChar": 35
+      },
+      "revId": "0a9701990a6a278aecb685d20f974e8950a3e3ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dbbe4d9_0df26542",
+        "filename": "src/traced/probes/game_mode_intervention_list/game_mode_intervention_list_parser.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-04-08T08:38:49Z",
+      "side": 1,
+      "message": "this is still a dedicated header, why?",
+      "revId": "0a9701990a6a278aecb685d20f974e8950a3e3ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

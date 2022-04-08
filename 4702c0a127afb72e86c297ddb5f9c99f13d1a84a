@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "34147dee_e2e31df0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-04-08T08:38:49Z",
+      "side": 1,
+      "message": "\u003e  I made this an intermediate structure when just developing the line parser at first. \n\n\"I made this this way in the beginning\" doesn\u0027t really explain why it makes sense to have it that way, sorry.\n\n\u003e Then realized that we can keep this extra struct mainly to deal with the name filter: we parse and get the package name first, then check the filter to decide if we fill the proto\n\nI am sorry but I really don\u0027t follow the rationale. The package name is the very first thing you encounter. Why can\u0027t you just parse that, and then look at the allowlist to tell if you want to skip the line or parse the proto?\n\nI really don\u0027t see a good reason for having to maintain a struct which is effectively a 1:1 copy of the proto. It\u0027s just extra boilerplate and mainteinance cost for no reason.\nPlz remove that and move everything into game_mode_intervention_list_parser.cc \n(+ the test, obviously in its own file)",
+      "parentUuid": "9cfe5da4_d2dfb9f2",
+      "revId": "4702c0a127afb72e86c297ddb5f9c99f13d1a84a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e1213918_290c94fc",
         "filename": "src/traced/probes/game_mode_intervention_list/BUILD.gn",
         "patchSetId": 7
@@ -243,6 +261,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d935568c_a13af135",
+        "filename": "src/traced/probes/game_mode_intervention_list/game_mode_intervention_list_data_source.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-04-08T08:38:49Z",
+      "side": 1,
+      "message": "Yeah but the name is the very first entry in the row. WHy do you need to parse everything in a dedicate struct? I really don\u0027t understand.",
+      "parentUuid": "87add5b5_6cebae63",
+      "range": {
+        "startLine": 47,
+        "startChar": 25,
+        "endLine": 47,
+        "endChar": 54
+      },
+      "revId": "4702c0a127afb72e86c297ddb5f9c99f13d1a84a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "07df6119_b01fd573",
         "filename": "src/traced/probes/game_mode_intervention_list/game_mode_intervention_list_data_source.cc",
         "patchSetId": 7
@@ -372,6 +414,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "09b2c729_f2c085a1",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 77
+      },
+      "revId": "4702c0a127afb72e86c297ddb5f9c99f13d1a84a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4529eacc_4f6155ad",
+        "filename": "src/traced/probes/game_mode_intervention_list/game_mode_intervention_list_data_source.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-04-08T08:38:49Z",
+      "side": 1,
+      "message": "Doesn\u0027t seem so",
+      "parentUuid": "7062c407_1dc0af8b",
       "range": {
         "startLine": 28,
         "startChar": 0,
@@ -560,6 +626,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ada589cc_2ef75db3",
+        "filename": "src/traced/probes/game_mode_intervention_list/game_mode_intervention_list_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-04-08T08:38:49Z",
+      "side": 1,
+      "message": "\u003eand still keep the parser header\n\nWhy? What is one good reason for having a dedicated header?",
+      "parentUuid": "2ccd63f1_f997d70b",
+      "revId": "4702c0a127afb72e86c297ddb5f9c99f13d1a84a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1427d9dc_6d95843d",
         "filename": "src/traced/probes/game_mode_intervention_list/game_mode_intervention_list_parser.cc",
         "patchSetId": 7
@@ -595,6 +679,30 @@
       "side": 1,
       "message": "I can use int64_t but how CStringTo* functions are not applicable to parsing the lines here as they cannot deal with strings ending with \u0027\\n\u0027:\n```\nreturn (*s \u0026\u0026 !*endptr) ? base::make_optional(value) : base::nullopt;\n```\nin base::CStringToUInt64 or\n```\nif (*s !\u003d \u0027\\0\u0027 \u0026\u0026 *endptr \u003d\u003d \u0027\\0\u0027)\n```\nin base::CStringToDouble",
       "parentUuid": "1427d9dc_6d95843d",
+      "range": {
+        "startLine": 37,
+        "startChar": 8,
+        "endLine": 37,
+        "endChar": 17
+      },
+      "revId": "4702c0a127afb72e86c297ddb5f9c99f13d1a84a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be52f187_69770a71",
+        "filename": "src/traced/probes/game_mode_intervention_list/game_mode_intervention_list_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-04-08T08:38:49Z",
+      "side": 1,
+      "message": "Yeah but then is nicer to get rid of the trailing \\n when you first parse the line.\nThis code is conceptually very simple but in practice unreadable. Every single entry keeps dealing with \\0 and \\n.",
+      "parentUuid": "6d4da699_1fbf574b",
       "range": {
         "startLine": 37,
         "startChar": 8,
