@@ -16,6 +16,23 @@
       "message": "PTAL thanks!",
       "revId": "741204662ff31ecf173d1104f8bf131d9d7b566e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2030597e_599ce2a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-04-11T11:45:51Z",
+      "side": 1,
+      "message": "Friendly ping on this.",
+      "revId": "741204662ff31ecf173d1104f8bf131d9d7b566e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
