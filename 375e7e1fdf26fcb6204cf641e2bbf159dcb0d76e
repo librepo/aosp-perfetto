@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6b25e73_bcb12c43",
+        "filename": "src/trace_processor/importers/common/slice_tracker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-04-11T15:06:45Z",
+      "side": 1,
+      "message": "nit: here and below: I really dislike overloading parameters like this. Can we call the parameter something different (maybe raw_name?)",
+      "range": {
+        "startLine": 44,
+        "startChar": 76,
+        "endLine": 45,
+        "endChar": 64
+      },
+      "revId": "375e7e1fdf26fcb6204cf641e2bbf159dcb0d76e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd5dde85_58d876fb",
+        "filename": "src/trace_processor/importers/common/slice_tracker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-04-11T15:06:45Z",
+      "side": 1,
+      "message": "Should we aslo do the translation for row.name?",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 73
+      },
+      "revId": "375e7e1fdf26fcb6204cf641e2bbf159dcb0d76e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa6834e9_bffe934a",
+        "filename": "src/trace_processor/importers/common/slice_tracker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-04-11T15:06:45Z",
+      "side": 1,
+      "message": "Should we really do the translation for this as well or expect the args to be added to the translated name?",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 79
+      },
+      "revId": "375e7e1fdf26fcb6204cf641e2bbf159dcb0d76e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb8eda07_e3f9e02b",
+        "filename": "src/trace_processor/importers/common/slice_tracker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-04-11T15:06:45Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be necessary.",
+      "range": {
+        "startLine": 258,
+        "startChar": 24,
+        "endLine": 259,
+        "endChar": 64
+      },
+      "revId": "375e7e1fdf26fcb6204cf641e2bbf159dcb0d76e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cf4f940_65b2701c",
+        "filename": "src/trace_processor/importers/common/slice_translation_table.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-04-11T15:06:45Z",
+      "side": 1,
+      "message": "nit: const auto*",
+      "range": {
+        "startLine": 22,
+        "startChar": 72,
+        "endLine": 23,
+        "endChar": 68
+      },
+      "revId": "375e7e1fdf26fcb6204cf641e2bbf159dcb0d76e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09458f5f_5b12a456",
+        "filename": "src/trace_processor/importers/common/slice_translation_table.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-04-11T15:06:45Z",
+      "side": 1,
+      "message": "nit: can be simplified to `return mapped_name ? *mapped_name : raw_name;`",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 18
+      },
+      "revId": "375e7e1fdf26fcb6204cf641e2bbf159dcb0d76e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
