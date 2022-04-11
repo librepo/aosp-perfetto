@@ -16,6 +16,23 @@
       "message": "please take a look, thank you.",
       "revId": "4cd4c86be24fe8cc6a4fed5369f05f5eb0e510eb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ea29278_b0c13e61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-04-11T17:46:56Z",
+      "side": 1,
+      "message": "Actually removing LGTM because I just realised the table is added to profiler_tables: this is not accurate as the game modes are not profilers.\n\nCan we move this to another file? Maybe android_tables? Also should we prefix the table name with \"android_\" to make clear this is an Android specific thing?",
+      "revId": "4cd4c86be24fe8cc6a4fed5369f05f5eb0e510eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
