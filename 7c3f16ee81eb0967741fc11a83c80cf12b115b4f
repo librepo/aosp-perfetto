@@ -89,6 +89,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bb8e21d_f8f72a1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-04-11T12:58:24Z",
+      "side": 1,
+      "message": "The trace processor change is aosp/2055908, which looks reasonable.",
+      "parentUuid": "a8a90171_d6b8a1cf",
+      "revId": "7c3f16ee81eb0967741fc11a83c80cf12b115b4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59144cd8_14bb4b10",

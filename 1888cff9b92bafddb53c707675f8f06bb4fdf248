@@ -22,6 +22,30 @@
       },
       "revId": "1888cff9b92bafddb53c707675f8f06bb4fdf248",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e863e31_59e5cd69",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_slice_names.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-04-11T12:58:24Z",
+      "side": 1,
+      "message": "It\u0027s an android BBBBPPPVA code,  I\u0027ve checked the data from some real traces.\n\nYes, the metadata field name is somewhat strange, but that\u0027s the only row we have with this code.",
+      "parentUuid": "a487e889_bb5763f1",
+      "range": {
+        "startLine": 24,
+        "startChar": 21,
+        "endLine": 24,
+        "endChar": 30
+      },
+      "revId": "1888cff9b92bafddb53c707675f8f06bb4fdf248",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
