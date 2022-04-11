@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7a3586a_6ac814a2",
+        "filename": "src/trace_processor/importers/common/slice_tracker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-04-11T16:13:09Z",
+      "side": 1,
+      "message": "I\u0027ve changed it to raw_name in all functions where I translate the input arg.",
+      "parentUuid": "f6b25e73_bcb12c43",
+      "range": {
+        "startLine": 44,
+        "startChar": 76,
+        "endLine": 45,
+        "endChar": 64
+      },
+      "revId": "375e7e1fdf26fcb6204cf641e2bbf159dcb0d76e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd5dde85_58d876fb",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-04-11T15:06:45Z",
       "side": 1,
       "message": "Should we aslo do the translation for row.name?",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 73
+      },
+      "revId": "375e7e1fdf26fcb6204cf641e2bbf159dcb0d76e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cae1915_0668c39f",
+        "filename": "src/trace_processor/importers/common/slice_tracker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-04-11T16:13:09Z",
+      "side": 1,
+      "message": "Yes, I think we should. I\u0027ve fixed this.",
+      "parentUuid": "cd5dde85_58d876fb",
       "range": {
         "startLine": 52,
         "startChar": 0,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "02a04983_d90e8ca7",
+        "filename": "src/trace_processor/importers/common/slice_tracker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-04-11T16:13:09Z",
+      "side": 1,
+      "message": "Looking at the existing callsites (I\u0027ve found only 3, all in src/trace_processor/importers/ftrace/binder_tracker.cc), I believe that we don\u0027t have to translate the name here. So I\u0027ve removed the translation call.",
+      "parentUuid": "aa6834e9_bffe934a",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 79
+      },
+      "revId": "375e7e1fdf26fcb6204cf641e2bbf159dcb0d76e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fb8eda07_e3f9e02b",
         "filename": "src/trace_processor/importers/common/slice_tracker.cc",
         "patchSetId": 9
@@ -83,6 +155,30 @@
       "writtenOn": "2022-04-11T15:06:45Z",
       "side": 1,
       "message": "This shouldn\u0027t be necessary.",
+      "range": {
+        "startLine": 258,
+        "startChar": 24,
+        "endLine": 259,
+        "endChar": 64
+      },
+      "revId": "375e7e1fdf26fcb6204cf641e2bbf159dcb0d76e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82dcc12a_5dd48feb",
+        "filename": "src/trace_processor/importers/common/slice_tracker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-04-11T16:13:09Z",
+      "side": 1,
+      "message": "I\u0027ve removed this.",
+      "parentUuid": "fb8eda07_e3f9e02b",
       "range": {
         "startLine": 258,
         "startChar": 24,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3a04c47_b33298fd",
+        "filename": "src/trace_processor/importers/common/slice_translation_table.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-04-11T16:13:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9cf4f940_65b2701c",
+      "range": {
+        "startLine": 22,
+        "startChar": 72,
+        "endLine": 23,
+        "endChar": 68
+      },
+      "revId": "375e7e1fdf26fcb6204cf641e2bbf159dcb0d76e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09458f5f_5b12a456",
@@ -129,6 +249,30 @@
       "writtenOn": "2022-04-11T15:06:45Z",
       "side": 1,
       "message": "nit: can be simplified to `return mapped_name ? *mapped_name : raw_name;`",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 18
+      },
+      "revId": "375e7e1fdf26fcb6204cf641e2bbf159dcb0d76e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08b3e14a_2bd2d636",
+        "filename": "src/trace_processor/importers/common/slice_translation_table.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-04-11T16:13:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09458f5f_5b12a456",
       "range": {
         "startLine": 24,
         "startChar": 0,
