@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99e49af2_abdee328",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2022-04-11T08:28:54Z",
+      "side": 1,
+      "message": "Sorry about this. I would expect the checks before cl upload to catch this - is there something wrong in the checks?",
+      "revId": "f70b568908b0cb2a94bae7d676132a03bbc4e573",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
