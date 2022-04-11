@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4d9e25f_2911a70e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-04-11T17:39:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "311072fb_2d15235a",
+      "revId": "0b1008c67a4dec40ed243519f7e9e28c27629938",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee9bbe23_57d3dcac",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-04-11T17:21:17Z",
       "side": 1,
       "message": "For my sake: does trace_processor skip duplicate registrations? Since I see this called twice, but the loop semingly re-registers all of the descriptors known: https://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/trace_processor/trace_processor_impl.cc;l\u003d698;drc\u003d1fef8c716852486ba5de41e00772f96f30eee822",
+      "range": {
+        "startLine": 1205,
+        "startChar": 2,
+        "endLine": 1205,
+        "endChar": 61
+      },
+      "revId": "0b1008c67a4dec40ed243519f7e9e28c27629938",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0c978b7_10e86ca3",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1205,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-04-11T17:39:16Z",
+      "side": 1,
+      "message": "Duplicate function registrations just overwrite each other so only the most recent function applies. While it\u0027s true we\u0027re doing some duplicate work, given it\u0027s twice and bounded by",
+      "parentUuid": "ee9bbe23_57d3dcac",
       "range": {
         "startLine": 1205,
         "startChar": 2,

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48fdfc43_3c129d76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-04-11T17:39:16Z",
+      "side": 1,
+      "message": "Thanks! BTW need re-lgtm because I\u0027m touching a new file.",
+      "revId": "2c378105a6eaa7dce3cc32d906179925769bb354",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
