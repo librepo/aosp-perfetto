@@ -107,6 +107,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64b6d7bc_6e377f46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-04-11T22:59:03Z",
+      "side": 1,
+      "message": "\u003e however if name replacement is trivial as well then it does give us the power to promote other arguments we think are important on our traces into the names (ThreadController RunTask and src_func/src_file etc).\n\nI\u0027m not sure if we should do that on the trace processor level -- wonder if that should be done by the UI instead. Though maybe there are cases where it\u0027s appropriate, not sure.",
+      "parentUuid": "7bb8e21d_f8f72a1c",
+      "revId": "7c3f16ee81eb0967741fc11a83c80cf12b115b4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59144cd8_14bb4b10",
