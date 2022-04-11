@@ -16,6 +16,46 @@
       "message": "PTAL thanks!",
       "revId": "0b1008c67a4dec40ed243519f7e9e28c27629938",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "311072fb_2d15235a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-04-11T17:21:17Z",
+      "side": 1,
+      "message": "LGTM, but can we also please change the lambda arg type in FindFieldByName to the more accurate `const std::pair\u003cconst uint32_t, FieldDescriptor\u003e\u0026`. Right now the type mismatch makes me a bit uneasy, and might be introducing temporary copies.\n\n[1] https://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/trace_processor/util/descriptors.h;l\u003d99;drc\u003de80f8ac57c4ae6f7b46d61d598b02640a161b2c6",
+      "revId": "0b1008c67a4dec40ed243519f7e9e28c27629938",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee9bbe23_57d3dcac",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1205,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-04-11T17:21:17Z",
+      "side": 1,
+      "message": "For my sake: does trace_processor skip duplicate registrations? Since I see this called twice, but the loop semingly re-registers all of the descriptors known: https://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/trace_processor/trace_processor_impl.cc;l\u003d698;drc\u003d1fef8c716852486ba5de41e00772f96f30eee822",
+      "range": {
+        "startLine": 1205,
+        "startChar": 2,
+        "endLine": 1205,
+        "endChar": 61
+      },
+      "revId": "0b1008c67a4dec40ed243519f7e9e28c27629938",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
