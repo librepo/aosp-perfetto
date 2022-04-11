@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a487e889_bb5763f1",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_slice_names.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-04-11T12:36:32Z",
+      "side": 1,
+      "message": "is this the android version_code I.E. BBBBPPPVA style? Or the chrome version code 102.0.4994.0?\n\n\nIf its the first we should name the proto version chrome_app_version_code or something to call out its not the chrome version string.\n\nIf its the second I wonder why the metadata says playstore but it is what it is at that point.",
+      "range": {
+        "startLine": 24,
+        "startChar": 21,
+        "endLine": 24,
+        "endChar": 30
+      },
+      "revId": "1888cff9b92bafddb53c707675f8f06bb4fdf248",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

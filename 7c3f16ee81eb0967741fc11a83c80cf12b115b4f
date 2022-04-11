@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a8a90171_d6b8a1cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-04-11T12:36:32Z",
+      "side": 1,
+      "message": "So I think this comes down to how complex is this in the trace processor to support.\n\nI think we could be perfectly fine with just argument replacement, however if name replacement is trivial as well then it does give us the power to promote other arguments we think are important on our traces into the names (ThreadController RunTask and src_func/src_file etc).\n\nHowever if we\u0027re breaking the model of trace processor we could definitely do this by just moving the three or so java event names we care about to a special trace event with 1 arg being the class name.\n\nThen we could just write our method by saying\n\nEXTRACT_ARG(arg_set_id, \u0027obfuscated_java_class\u0027)\n\nor whatever and not care if we add a new trace event name.\n\nThis CL itself is not actually changing trace processor so I can\u0027t tell how complex it will be.",
+      "parentUuid": "0e281c79_6bf6dc30",
+      "revId": "7c3f16ee81eb0967741fc11a83c80cf12b115b4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "59144cd8_14bb4b10",
         "filename": "protos/perfetto/metrics/chrome/slices.proto",
         "patchSetId": 5
@@ -167,6 +185,24 @@
       "side": 1,
       "message": "SG, we probably need to solve this situation for system trace in a better way at some point (e.g. it\u0027s currently rather hard to tie specific chrome events/processes to the metadata of that chrome instance in those traces -- I could see that becoming an issue for deobfuscation, e.g. because you\u0027d need to decide which version\u0027s obfuscation mapping to use)",
       "parentUuid": "21ed1ded_ecd961df",
+      "revId": "7c3f16ee81eb0967741fc11a83c80cf12b115b4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "517c6bb5_b038dab4",
+        "filename": "test/trace_processor/chrome/chrome_slices.out",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-04-11T12:36:32Z",
+      "side": 1,
+      "message": "Yeah the pipeline treats multiple chromes in a single trace poorly, and there is probably a decent mini project to clean that up.",
+      "parentUuid": "54fe79d2_9aaebe59",
       "revId": "7c3f16ee81eb0967741fc11a83c80cf12b115b4f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
