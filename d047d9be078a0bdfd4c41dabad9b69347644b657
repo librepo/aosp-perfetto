@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de3053b0_91c1f594",
+        "filename": "src/trace_processor/importers/common/slice_translation_table.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-04-11T16:31:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7d7b113_66ed1e9a",
+      "range": {
+        "startLine": 20,
+        "startChar": 27,
+        "endLine": 25,
+        "endChar": 1
+      },
+      "revId": "d047d9be078a0bdfd4c41dabad9b69347644b657",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db000fde_2bef4410",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-04-11T16:15:56Z",
       "side": 1,
       "message": "nit: this should be in the CC file.",
+      "range": {
+        "startLine": 32,
+        "startChar": 8,
+        "endLine": 33,
+        "endChar": 69
+      },
+      "revId": "d047d9be078a0bdfd4c41dabad9b69347644b657",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c58325be_2f49a237",
+        "filename": "src/trace_processor/importers/common/slice_translation_table.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-04-11T16:31:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db000fde_2bef4410",
       "range": {
         "startLine": 32,
         "startChar": 8,
