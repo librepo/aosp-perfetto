@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b9df8c07_072b2fdf",
+        "filename": "ui/src/controller/trace_stream.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-04-12T17:08:35Z",
+      "side": 1,
+      "message": "It\u0027s because of the interface `TraceStream`. For instance, `TraceHttpStream.readChunk` has `await` statements.\n\nOtherwise, this method could be synchronous.",
+      "parentUuid": "4a528962_884a62e4",
+      "range": {
+        "startLine": 228,
+        "startChar": 15,
+        "endLine": 228,
+        "endChar": 22
+      },
+      "revId": "551d804f3743a6cce19c45b125d6609bf56a1533",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0b66ace0_3be34afd",
         "filename": "ui/src/controller/trace_stream.ts",
         "patchSetId": 6
@@ -54,6 +78,30 @@
       "writtenOn": "2022-04-12T10:44:31Z",
       "side": 1,
       "message": "Avoiding additional allocations would be best if possible, the gc in js is expensive.",
+      "range": {
+        "startLine": 269,
+        "startChar": 0,
+        "endLine": 270,
+        "endChar": 38
+      },
+      "revId": "551d804f3743a6cce19c45b125d6609bf56a1533",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a022f6d_49748c0e",
+        "filename": "ui/src/controller/trace_stream.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-04-12T17:08:35Z",
+      "side": 1,
+      "message": "It\u0027s easy to remove `packetStartPos`, but `encodedPacketLengths` is really useful: without knowing the lengths when we get to the first slice in a packet, I\u0027d have to add another `for` loop which computes the length again.\n\nI\u0027d rather not remove it because it\u0027s a small array(I don\u0027t have data, but it doesn\u0027t seem to me a memory/GC bottleneck compared to other objects allocated in this code).",
+      "parentUuid": "0b66ace0_3be34afd",
       "range": {
         "startLine": 269,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9aecfc0_910286a4",
+        "filename": "ui/src/controller/trace_stream.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-04-12T17:08:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1fc4328_2cdc9b94",
+      "range": {
+        "startLine": 281,
+        "startChar": 23,
+        "endLine": 281,
+        "endChar": 52
+      },
+      "revId": "551d804f3743a6cce19c45b125d6609bf56a1533",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "986164a3_b6102cd5",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-04-12T10:44:31Z",
       "side": 1,
       "message": "Could we write this directly into the buffer?\n\nYou could code a bit like what protobufjs does: https://github.com/protobufjs/protobuf.js/blob/master/src/writer.js#L176\n\nThat avoids creating an extra array.",
+      "range": {
+        "startLine": 314,
+        "startChar": 9,
+        "endLine": 314,
+        "endChar": 33
+      },
+      "revId": "551d804f3743a6cce19c45b125d6609bf56a1533",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6100150_12a99820",
+        "filename": "ui/src/controller/trace_stream.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-04-12T17:08:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "986164a3_b6102cd5",
       "range": {
         "startLine": 314,
         "startChar": 9,

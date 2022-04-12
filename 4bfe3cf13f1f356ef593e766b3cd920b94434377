@@ -106,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbe16703_9532768e",
+        "filename": "ui/src/controller/trace_stream.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-04-12T17:08:35Z",
+      "side": 1,
+      "message": "Sure, I\u0027ll update the descriptions to clarify.",
+      "parentUuid": "597fe390_09db1fd6",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 197,
+        "endChar": 54
+      },
+      "revId": "4bfe3cf13f1f356ef593e766b3cd920b94434377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae817f7c_8d334e00",
@@ -224,6 +248,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "affcbb5d_b5fbe8b8",
+        "filename": "ui/src/controller/trace_stream.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-04-12T17:08:35Z",
+      "side": 1,
+      "message": "ah, ok. thanks!",
+      "parentUuid": "df4a90a9_7f5831f3",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 216,
+        "endChar": 47
+      },
+      "revId": "4bfe3cf13f1f356ef593e766b3cd920b94434377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee7ab729_ecad7988",
@@ -326,6 +374,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1ec33e01_5d280060",
+        "filename": "ui/src/controller/trace_stream.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-04-12T17:08:35Z",
+      "side": 1,
+      "message": "I understand that the current implementation is complicated because of `firstUnreadPos` and because `bufferedSlices` is resized both for reading and writing.\nHowever,  I’m not convinced this refactoring would make things simpler or more efficient(maybe I don’t understand correctly). \n\nI’ve mostly implemented it here: https://paste.googleplex.com/6590291550142464 and it ended up more complicated. There are two options:\nA)Keep `readWholeTrace` and `readChunk` decoupled(as in the above implementation) - however, this will complicate the logic because  `readChunk` will delete slices and write chunks, `readWholeTrace`  will not.\n\nB) Couple `readWholeTrace` with `readChunk`.  `readWholeTrace` would only make sense once the entire trace has been streamed with `readChunk`.  I think that while it does make sense to only call `readWholeTrace` once the entire trace has been written into TraceRecordingStream using `writeChunk` , it’s not great to only call `readWholeTrace` once  the entire trace has been read with `readChunk`. \n\n\nSome other disadvantages I see:\n\nI) We would store 2 arrays(chunks and slices) instead of only slices.\n\nII) \n\u003e You don\u0027t have to process every slice twice in the event you do want to cache the trace.\nIf we store an array of `cachedChunks`, when `readWholeTrace` is called, we would still need to concatenate them into a larger ArrayBuffer, so we won’t be saving memory as compared to the current approach.\n\nIII) \n\u003e You don\u0027t have to slice bufferedSlices after every call, instead you can do:\nI think this is still needed, to remove the slices that have been used to compose a full trace packet, only the logic would be a bit simpler in `composeChunk`.",
+      "parentUuid": "8f2f1385_2c064c4a",
+      "revId": "4bfe3cf13f1f356ef593e766b3cd920b94434377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1e00ec71_495158c4",
         "filename": "ui/src/controller/trace_stream.ts",
         "patchSetId": 4
@@ -361,6 +427,30 @@
       "side": 1,
       "message": "I\u0027ve updated the code to first compute the size needed for the allocation and then to allocate. There are some differences from what you suggested:\n\n- I added a method `encodeNumberToProtoBytes` that returns a number as an array of 1 byte(proto encoded), ready to be written in an Uint8Array;\n- to avoid computing the (number-\u003e 1 byte array) twice, I am storing that;\n- \u0027shouldWriteHeader\u0027 didn\u0027t seem necessary so I didn\u0027t add it;",
       "parentUuid": "1e00ec71_495158c4",
+      "range": {
+        "startLine": 265,
+        "startChar": 2,
+        "endLine": 280,
+        "endChar": 7
+      },
+      "revId": "4bfe3cf13f1f356ef593e766b3cd920b94434377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96c8a33d_dd52c337",
+        "filename": "ui/src/controller/trace_stream.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-04-12T17:08:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0149f94d_e6c0e055",
       "range": {
         "startLine": 265,
         "startChar": 2,
