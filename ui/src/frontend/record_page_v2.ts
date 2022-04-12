@@ -24,6 +24,7 @@ import {
   RecordingConfigUtils
 } from '../common/recordingV2/recording_config_utils';
 import {
+  RecordingChunk,
   RecordingTargetV2,
   TargetInfo
 } from '../common/recordingV2/recording_interfaces_v2';
@@ -40,6 +41,7 @@ import {
   createEmptyRecordConfig,
   RecordConfig
 } from '../controller/record_config_types';
+import {TraceRecordingStream} from '../controller/trace_stream';
 
 import {globals} from './globals';
 import {createPage, PageAttrs} from './pages';
@@ -1280,15 +1282,33 @@ async function onStartRecordingPressed() {
     const traceConfig = RecordingConfigUtils.genConfig(
         globals.state.recordConfig, recordingTarget.getInfo());
 
-    const onTraceData = (trace: Uint8Array) => {
-      publishBufferUsage({percentage: 0});
-      globals.dispatch(Actions.openTraceFromBuffer({
-        title: 'Recorded trace',
-        buffer: trace.buffer,
-        fileName: `recorded_trace${TRACE_SUFFIX}`,
-      }));
-      globals.tracingSession = undefined;
-      globals.dispatch(Actions.setRecordingStatus({status: undefined}));
+    const onTraceData = (recordingChunk: RecordingChunk) => {
+      if (recordingChunk.isFirstChunk) {
+        globals.traceRecordingStream = new TraceRecordingStream();
+        globals.dispatch(Actions.openTraceFromRecording({
+          title: 'Recorded trace',
+          fileName: `recorded_trace${TRACE_SUFFIX}`,
+        }));
+      }
+
+      assertExists(globals.traceRecordingStream).writeChunk(recordingChunk);
+
+      if (recordingChunk.isLastChunk) {
+        publishBufferUsage({percentage: 0});
+        globals.tracingSession = undefined;
+        globals.dispatch(Actions.setRecordingStatus({status: undefined}));
+        const buffer =
+            assertExists(globals.traceRecordingStream).readWholeTrace();
+        globals.traceRecordingStream = undefined;
+        if (!buffer) {
+          return;
+        }
+        // TODO(octaviant) - remove this engineId logic once aosp/2027184 is in
+        const engineId =
+            String(Math.max(...Object.keys(globals.state.engines)
+                                .map(engineId => Number(engineId))));
+        globals.dispatch(Actions.setEngineBuffer({engineId, buffer}));
+      }
     };
 
     const onStatus = (message: string) => {
