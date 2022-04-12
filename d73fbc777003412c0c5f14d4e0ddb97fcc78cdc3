@@ -35,6 +35,46 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04898c9d_390cf433",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-04-12T18:11:12Z",
+      "side": 1,
+      "message": "Overall logic lg but I\u0027d do some minor tweaks, up to you.",
+      "revId": "d73fbc777003412c0c5f14d4e0ddb97fcc78cdc3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db49ca0b_fa1010a4",
+        "filename": "src/profiling/common/producer_support.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-04-12T18:11:12Z",
+      "side": 1,
+      "message": "feels like this could be extracted in a\n\ntemplate\u003ctypename Fn\u003e bool ForEachPackage(Fn fn) {}\n\nwhich does the partsing, ELOG and error out. Then you can convert the bool return value in a return std::nullopt/ return false in the two cases.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 0
+      },
+      "revId": "d73fbc777003412c0c5f14d4e0ddb97fcc78cdc3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac21b232_9b05754c",
@@ -147,6 +187,53 @@
         "startChar": 0,
         "endLine": 85,
         "endChar": 0
+      },
+      "revId": "d73fbc777003412c0c5f14d4e0ddb97fcc78cdc3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a548ad11_2855215d",
+        "filename": "src/profiling/common/producer_support.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-04-12T18:11:12Z",
+      "side": 1,
+      "message": "It seemed quite nice and pragmatic though. I guess I am of the opposite / Ryan\u0027s camp on this.\nAnyhow no big deal, either version works for me. But since you started arguing on the color of the bikeshed, I want to give my preference as well 😊",
+      "parentUuid": "929f3ac0_bf8d6db7",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 0
+      },
+      "revId": "d73fbc777003412c0c5f14d4e0ddb97fcc78cdc3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9342fcbe_1e95b1b9",
+        "filename": "src/profiling/common/producer_support.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-04-12T18:11:12Z",
+      "side": 1,
+      "message": "IMHO this should stay given it\u0027s ultra conservative. The real TODO is to figure out a less strict version on this. b/217368496 is the wrong bug here.",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 38
       },
       "revId": "d73fbc777003412c0c5f14d4e0ddb97fcc78cdc3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
