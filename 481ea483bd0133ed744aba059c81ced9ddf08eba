@@ -89,6 +89,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15e96240_e7ada742",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-04-12T13:19:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88833edc_7a04cd09",
+      "range": {
+        "startLine": 55,
+        "startChar": 16,
+        "endLine": 55,
+        "endChar": 21
+      },
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59a7829d_bc195b0c",
@@ -395,6 +419,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d8d8972_4b8fc6ec",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-04-12T13:19:19Z",
+      "side": 1,
+      "message": "Ok, I\u0027ll move these `sendInProgress` and `writeQueue` to the connection.",
+      "parentUuid": "41f75620_a8e82d41",
+      "range": {
+        "startLine": 106,
+        "startChar": 4,
+        "endLine": 106,
+        "endChar": 32
+      },
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44b5721b_0d06ad28",
@@ -573,6 +621,24 @@
       "side": 1,
       "message": "let\u0027s discuss this in a followup. imho we should handle disconnections more gracefully in here.",
       "parentUuid": "a118717f_02bda034",
+      "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6b07057_5a552f16",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-04-12T13:19:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "81221cb0_efbf4253",
       "revId": "481ea483bd0133ed744aba059c81ced9ddf08eba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },

@@ -1152,6 +1152,30 @@
       },
       "revId": "02ad369809984aed33e021565579a1ea6a8dd9fd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66c405a6_1c547039",
+        "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
+        "patchSetId": 30
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-04-12T13:19:19Z",
+      "side": 1,
+      "message": "Moved the streaming logic out into aosp/2057640.",
+      "parentUuid": "cbb3c113_951cda75",
+      "range": {
+        "startLine": 386,
+        "startChar": 0,
+        "endLine": 397,
+        "endChar": 29
+      },
+      "revId": "02ad369809984aed33e021565579a1ea6a8dd9fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
