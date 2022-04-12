@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78708c4f_65cc42ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-04-12T17:13:16Z",
+      "side": 1,
+      "message": "Thanks for the prompt review, I\u0027ll reupload later this evening. Some responses in the meantime.",
+      "revId": "d73fbc777003412c0c5f14d4e0ddb97fcc78cdc3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac21b232_9b05754c",
@@ -31,6 +48,30 @@
       "writtenOn": "2022-04-12T14:30:14Z",
       "side": 1,
       "message": "I\u0027m just curious, since based on the comment you run into this warning.\n\nWhy (and on which build type) is the std::move necessary?",
+      "range": {
+        "startLine": 51,
+        "startChar": 13,
+        "endLine": 51,
+        "endChar": 59
+      },
+      "revId": "d73fbc777003412c0c5f14d4e0ddb97fcc78cdc3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "181fd602_7c3fa2ba",
+        "filename": "src/profiling/common/producer_support.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-04-12T17:13:16Z",
+      "side": 1,
+      "message": "See error message at https://ci.perfetto.dev/#!/logs/20220412120246--cls-2062290-2--linux-clang-x86_64-debug",
+      "parentUuid": "ac21b232_9b05754c",
       "range": {
         "startLine": 51,
         "startChar": 13,
@@ -123,6 +164,30 @@
       "writtenOn": "2022-04-12T14:30:14Z",
       "side": 1,
       "message": "Nit: two separate tests?",
+      "range": {
+        "startLine": 243,
+        "startChar": 0,
+        "endLine": 243,
+        "endChar": 46
+      },
+      "revId": "d73fbc777003412c0c5f14d4e0ddb97fcc78cdc3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43aba180_81154731",
+        "filename": "src/profiling/common/producer_support_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-04-12T17:13:16Z",
+      "side": 1,
+      "message": "Intentionally one, because breaking out separate aspects into individual test cases will produce unreadable word soup (kinda the case on the lhs of the diff).\n\nSo I\u0027d rather fold everything to do with Isolated processes into one case than have {IsolatedProcessProfileable, IsolatedProcessNonProfileable, ...}.",
+      "parentUuid": "9a482720_5cb384e5",
       "range": {
         "startLine": 243,
         "startChar": 0,
