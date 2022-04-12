@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3febdfc7_72365634",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-04-12T14:30:14Z",
+      "side": 1,
+      "message": "Thanks for this and the reafactoring!\n\nOnly minor, optional comments, otherwise LGTM.",
+      "revId": "d73fbc777003412c0c5f14d4e0ddb97fcc78cdc3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac21b232_9b05754c",
+        "filename": "src/profiling/common/producer_support.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-04-12T14:30:14Z",
+      "side": 1,
+      "message": "I\u0027m just curious, since based on the comment you run into this warning.\n\nWhy (and on which build type) is the std::move necessary?",
+      "range": {
+        "startLine": 51,
+        "startChar": 13,
+        "endLine": 51,
+        "endChar": 59
+      },
+      "revId": "d73fbc777003412c0c5f14d4e0ddb97fcc78cdc3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd8fd4f3_f9cd2b8f",
+        "filename": "src/profiling/common/producer_support.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-04-12T14:30:14Z",
+      "side": 1,
+      "message": "Nit: I would move the installed check back to CanProfileAndroid, for a couple of reasons:\n\n* It doesn\u0027t need to be inside the for loop.\n* Just judging by the function name, I expect FindInPackagesList, to just find the package, and CanProfileAndroid to decide. We only use the uid for finding, the installed_by is only used to decide profileability.",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 0
+      },
+      "revId": "d73fbc777003412c0c5f14d4e0ddb97fcc78cdc3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "929f3ac0_bf8d6db7",
+        "filename": "src/profiling/common/producer_support.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-04-12T14:30:14Z",
+      "side": 1,
+      "message": "Optional, personal preference:\n\n    if (!pkg.profileable \u0026\u0026 !pkg.debuggable)\n      return false;\n    }\n  return true;\n\nI just dislike bitwise operations to express logical things",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 0
+      },
+      "revId": "d73fbc777003412c0c5f14d4e0ddb97fcc78cdc3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8821f368_ffd14c01",
+        "filename": "src/profiling/common/producer_support_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-04-12T14:30:14Z",
+      "side": 1,
+      "message": "base::StackString\n\nIt would be nice to have one that allocates to a std::string directly, without having to worry about buffer sizes.",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 10
+      },
+      "revId": "d73fbc777003412c0c5f14d4e0ddb97fcc78cdc3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a482720_5cb384e5",
+        "filename": "src/profiling/common/producer_support_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-04-12T14:30:14Z",
+      "side": 1,
+      "message": "Nit: two separate tests?",
+      "range": {
+        "startLine": 243,
+        "startChar": 0,
+        "endLine": 243,
+        "endChar": 46
+      },
+      "revId": "d73fbc777003412c0c5f14d4e0ddb97fcc78cdc3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
