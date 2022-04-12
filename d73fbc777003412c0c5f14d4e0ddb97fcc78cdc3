@@ -82,6 +82,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a370edf9_91974f30",
+        "filename": "src/profiling/common/producer_support.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-04-12T17:32:07Z",
+      "side": 1,
+      "message": "Makes sense, thanks!",
+      "parentUuid": "181fd602_7c3fa2ba",
+      "range": {
+        "startLine": 51,
+        "startChar": 13,
+        "endLine": 51,
+        "endChar": 59
+      },
+      "revId": "d73fbc777003412c0c5f14d4e0ddb97fcc78cdc3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd8fd4f3_f9cd2b8f",
@@ -188,6 +212,30 @@
       "side": 1,
       "message": "Intentionally one, because breaking out separate aspects into individual test cases will produce unreadable word soup (kinda the case on the lhs of the diff).\n\nSo I\u0027d rather fold everything to do with Isolated processes into one case than have {IsolatedProcessProfileable, IsolatedProcessNonProfileable, ...}.",
       "parentUuid": "9a482720_5cb384e5",
+      "range": {
+        "startLine": 243,
+        "startChar": 0,
+        "endLine": 243,
+        "endChar": 46
+      },
+      "revId": "d73fbc777003412c0c5f14d4e0ddb97fcc78cdc3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fecb786f_dd991bb0",
+        "filename": "src/profiling/common/producer_support_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-04-12T17:32:07Z",
+      "side": 1,
+      "message": "I wouldn\u0027t call it unreadable word soup :-), I guess it\u0027s just the style recommended on (sorry, internal-only) go/unit-testing-practices?polyglot\u003dcpp#behavior-testing\n\nUp to you, I\u0027m fine both ways",
+      "parentUuid": "43aba180_81154731",
       "range": {
         "startLine": 243,
         "startChar": 0,
