@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c92de82c_f2b17460",
+        "filename": "ui/src/controller/trace_stream.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-04-12T10:05:36Z",
+      "side": 1,
+      "message": "I don\u0027t understand what you mean. This number is exactly the size of sum(chunk.length for chunk in chunks). So it doesn\u0027t undercount, no?\n\n`this.bytesRead +\u003d chunkReadingResult.tracePacketsChunk.length;`",
+      "parentUuid": "031c8500_7e52bff5",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 197,
+        "endChar": 54
+      },
+      "revId": "4bfe3cf13f1f356ef593e766b3cd920b94434377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ae817f7c_8d334e00",
         "filename": "ui/src/controller/trace_stream.ts",
         "patchSetId": 4
@@ -104,6 +128,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fef1d46_8d6e68e5",
+        "filename": "ui/src/controller/trace_stream.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-04-12T10:05:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41f5defa_724e63f1",
+      "range": {
+        "startLine": 214,
+        "startChar": 0,
+        "endLine": 216,
+        "endChar": 47
+      },
+      "revId": "4bfe3cf13f1f356ef593e766b3cd920b94434377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77bd724c_7c358f64",
+        "filename": "ui/src/controller/trace_stream.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-04-12T10:05:36Z",
+      "side": 1,
+      "message": "Where do you mean exactly?",
+      "parentUuid": "ae817f7c_8d334e00",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 216,
+        "endChar": 47
+      },
+      "revId": "4bfe3cf13f1f356ef593e766b3cd920b94434377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee7ab729_ecad7988",
@@ -117,6 +189,30 @@
       "writtenOn": "2022-04-11T11:41:34Z",
       "side": 1,
       "message": "nit: predicates like this that just test something should be named isFoo or hasFoo where possible (to distinguish them from methods that do something if the trace is too large say). Here you could have `isTraceTooLargeToCache` but you could probably drop the `Trace` even and just have `isTooLargeToCache()`.",
+      "range": {
+        "startLine": 254,
+        "startChar": 10,
+        "endLine": 254,
+        "endChar": 30
+      },
+      "revId": "4bfe3cf13f1f356ef593e766b3cd920b94434377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6785a52_f63d2187",
+        "filename": "ui/src/controller/trace_stream.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-04-12T10:05:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee7ab729_ecad7988",
       "range": {
         "startLine": 254,
         "startChar": 10,
@@ -146,6 +242,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d53f0997_4aca4c43",
+        "filename": "ui/src/controller/trace_stream.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-04-12T10:05:36Z",
+      "side": 1,
+      "message": "Thanks for proposing this. I\u0027m trying to reason critically through the idea.\n\n\u003e I\u0027m wondering if instead of keeping the potential full trace as slices (in case you need to cache) would be better to save the chunks instead.\n\nDo you think it\u0027s possible to store only chunks? As far as I can tell, we still need to store slices, in case we don\u0027t have yet a fully formed trace packet. So we would still need to iterate first through the array of slices, then through the array of chunks.",
+      "parentUuid": "31d9a412_39ba1a61",
+      "revId": "4bfe3cf13f1f356ef593e766b3cd920b94434377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1e00ec71_495158c4",
         "filename": "ui/src/controller/trace_stream.ts",
         "patchSetId": 4
@@ -157,6 +271,30 @@
       "writtenOn": "2022-04-11T11:41:34Z",
       "side": 1,
       "message": "I know this code is very much adapted from the existing code but it would be a lot better if we could make one large allocation rather than one for each packet and then call finish() (which will copy all of those buffers into the one large buffer again).\n\nOne way to do this would be to do two passes:\n- one to figure out how much space you\u0027ll need\n- (then allocate the buffer)\n- one to copy the packets into that buffer\n\nso the code would look something like:\n```\n  let totalSize \u003d 0;\n  let slicesToConsume \u003d 0;\n  let i \u003d 0;\n  for (; i \u003c this.bufferedSlices.length; i++) {\n    let currentPacketSize \u003d 0;\n    let currentPacketSliceCount \u003d 0;\n    for (i \u003c this.bufferedSlices.length; i++) {\n      const slice \u003d this.bufferedSlices[i];\n      currentPacketSize +\u003d slice.size;\n      currentPacketSliceCount +\u003d 1;\n      if (slice.isLastSlice) {\n        totalSize +\u003d 1; // For tag\n        totalSize +\u003d X; // For length of packet\n        totalSize +\u003d currentPacketSize;\n        slicesToConsume +\u003d currentPacketSliceCount;\n        break;\n      }\n    }\n  }\n  \n  // allocate buffer of size totalSize\n  \n  let shouldWriteHeader \u003d true;\n  for (let j\u003d0; j\u003cslicesToConsume; j++) {\n    if (shouldWriteHeader) {\n      // write tag\n      // write size\n      shouldWriteHeader \u003d false;\n    }\n    \n    // write slices[j].data to buffer\n    \n    shouldWriteHeader \u003d slices[j].isLastPacket;\n  }\n```",
+      "range": {
+        "startLine": 265,
+        "startChar": 2,
+        "endLine": 280,
+        "endChar": 7
+      },
+      "revId": "4bfe3cf13f1f356ef593e766b3cd920b94434377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0149f94d_e6c0e055",
+        "filename": "ui/src/controller/trace_stream.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-04-12T10:05:36Z",
+      "side": 1,
+      "message": "I\u0027ve updated the code to first compute the size needed for the allocation and then to allocate. There are some differences from what you suggested:\n\n- I added a method `encodeNumberToProtoBytes` that returns a number as an array of 1 byte(proto encoded), ready to be written in an Uint8Array;\n- to avoid computing the (number-\u003e 1 byte array) twice, I am storing that;\n- \u0027shouldWriteHeader\u0027 didn\u0027t seem necessary so I didn\u0027t add it;",
+      "parentUuid": "1e00ec71_495158c4",
       "range": {
         "startLine": 265,
         "startChar": 2,
