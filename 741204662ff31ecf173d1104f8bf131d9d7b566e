@@ -56,6 +56,30 @@
       },
       "revId": "741204662ff31ecf173d1104f8bf131d9d7b566e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d84771b7_127e90e3",
+        "filename": "docs/analysis/metrics.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-04-12T18:26:35Z",
+      "side": 1,
+      "message": "Second FROM should have been JOIN. Fixed.",
+      "parentUuid": "ef1e91ef_3c837086",
+      "range": {
+        "startLine": 254,
+        "startChar": 0,
+        "endLine": 256,
+        "endChar": 91
+      },
+      "revId": "741204662ff31ecf173d1104f8bf131d9d7b566e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
