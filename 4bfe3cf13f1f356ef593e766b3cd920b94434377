@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "597fe390_09db1fd6",
+        "filename": "ui/src/controller/trace_stream.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-04-12T10:44:31Z",
+      "side": 1,
+      "message": "Sorry to not be clear, I mean `sum(slice.length for slice in slices)` is less than than `sum(chunk.length for chunk in chunks)` if you consider all the slices and all of the chunks at the end of the trace.\n\nThis is because the chunks also have to include the `TRACE_PACKET_PROTO_TAG` and the `encodedPacketLengths`. It\u0027s not immediately clear which this variable counts. Either fine but it would be good to make which it is clear in a the comment.\n\nYou\u0027re right that at the moment it counts the chunk size and not the slice size, I think I was misremembering from the previous PS.",
+      "parentUuid": "c92de82c_f2b17460",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 197,
+        "endChar": 54
+      },
+      "revId": "4bfe3cf13f1f356ef593e766b3cd920b94434377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ae817f7c_8d334e00",
         "filename": "ui/src/controller/trace_stream.ts",
         "patchSetId": 4
@@ -178,6 +202,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "df4a90a9_7f5831f3",
+        "filename": "ui/src/controller/trace_stream.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-04-12T10:44:31Z",
+      "side": 1,
+      "message": "I mean I think:\n\n```\nthis.bytesWritten +\u003d slice.data!.length;\nconst storedData \u003d new Uint8Array(slice.data!.length);\nstoredData.set(assertExists(slice.data));\n```\n\nis the same as:\n\n```\nthis.bytesWritten +\u003d slice.data!.length;\nconst storedData \u003d slice.data!.slice();\n```",
+      "parentUuid": "77bd724c_7c358f64",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 216,
+        "endChar": 47
+      },
+      "revId": "4bfe3cf13f1f356ef593e766b3cd920b94434377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ee7ab729_ecad7988",
         "filename": "ui/src/controller/trace_stream.ts",
         "patchSetId": 4
@@ -254,6 +302,24 @@
       "side": 1,
       "message": "Thanks for proposing this. I\u0027m trying to reason critically through the idea.\n\n\u003e I\u0027m wondering if instead of keeping the potential full trace as slices (in case you need to cache) would be better to save the chunks instead.\n\nDo you think it\u0027s possible to store only chunks? As far as I can tell, we still need to store slices, in case we don\u0027t have yet a fully formed trace packet. So we would still need to iterate first through the array of slices, then through the array of chunks.",
       "parentUuid": "31d9a412_39ba1a61",
+      "revId": "4bfe3cf13f1f356ef593e766b3cd920b94434377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f2f1385_2c064c4a",
+        "filename": "ui/src/controller/trace_stream.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-04-12T10:44:31Z",
+      "side": 1,
+      "message": "So you would store the chunks (until you go over the \u0027too much to cache\u0027 limit) and you would store any slices which haven\u0027t yet been turned into chunks.\n\nAt the end of the trace (which is the only time that `readWholeTrace` makes sense) all of the slices will be converted to chunks already so I don\u0027t think you would have to iterate over both (you might need to call `readChunk` to force processing of all the remaining slices depending on the semantics you want).",
+      "parentUuid": "d53f0997_4aca4c43",
       "revId": "4bfe3cf13f1f356ef593e766b3cd920b94434377",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
