@@ -33,6 +33,29 @@
       "message": "Friendly ping on this.",
       "revId": "741204662ff31ecf173d1104f8bf131d9d7b566e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef1e91ef_3c837086",
+        "filename": "docs/analysis/metrics.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2022-04-12T17:32:16Z",
+      "side": 1,
+      "message": "Is that query correct (2 FROM clauses?)",
+      "range": {
+        "startLine": 254,
+        "startChar": 0,
+        "endLine": 256,
+        "endChar": 91
+      },
+      "revId": "741204662ff31ecf173d1104f8bf131d9d7b566e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
