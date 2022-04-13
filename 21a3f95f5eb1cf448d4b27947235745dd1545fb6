@@ -16,6 +16,24 @@
       "message": "Hi Hector, I am trying to add the support for edgetpu_map_buffer_start/end ftrace events and visualize them as slices in the perfetto. \n\nHowever, the code isn\u0027t working. The events are still in the raw table and not showing up in the UI. Is there anything missing here? Is there a good way for me to debug the issue?",
       "revId": "21a3f95f5eb1cf448d4b27947235745dd1545fb6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99779743_64b0c6f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-04-13T20:42:10Z",
+      "side": 1,
+      "message": "Hi Ruisheng :)\n\nBased on a quick skim  over the code I imagine the issue is that the events shouldn\u0027t be going into the default thread track (i.e. shouldn\u0027t be using `InternThreadTrack` to get the trackid). See https://screenshot.googleplex.com/B7E7sbjB4etPC6m.\n\nIf the slices are supposed to represent buffer lifetimes you might want to do something like we do for dma buffers: https://screenshot.googleplex.com/3jGUzYsiC5pEUVd\n\nThe code for that is here:\nhttps://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/trace_processor/importers/ftrace/ftrace_parser.cc;l\u003d1153;bpv\u003d0;bpt\u003d1\n\nIn general to debug this kind of thing I would:\n\nFirst double check the trace you are testing with definitely has the new protos and not the \u0027generic\u0027 format ftrace events (which would show up in the raw table but not trigger the new code you added). You can do this by converting the trace to prototext format and looking through the output. Something like:\n\n$ ninja -C out/mac_release/ \u0026\u0026 out/mac_release/trace_to_text text your_trace.pb | grep -C5 edgetpu_map_buffer_start | head -n50\n\nSee https://paste.googleplex.com/5645550478163968 for an example.\n\nAssuming that\u0027s fine to find out if your events are being turned into slices you can query the slice table like this:\n\n```\n$ ninja -C out/mac_release/ \u0026\u0026 out/mac_release/trace_processor_shell test/data/sys.pb\n\u003e select track_id, ts, dur, name from slice where name \u003d \"sys_72\" limit 10\ntrack_id             ts                   dur                  name\n-------------------- -------------------- -------------------- --------------------\n                   0      417550881755864                 1687 sys_72\n                   0      417550881758456                 1581 sys_72\n                   0      417550881881529                 1671 sys_72\n                   0      417550881884062                 1513 sys_72\n                   2      417550881950036                 2112 sys_72\n                   2      417550881953023                 1478 sys_72\n                   2      417550881955346                 1580 sys_72\n                   2      417550881957771                 1854 sys_72\n                   0      417550881959342                 1559 sys_72\n                   2      417550881960487                 1541 sys_72\n\nQuery executed in 2.410 ms\n\n\u003e\n```\n\n(Except \"edgetpu\" instead of \"sys_72\" for example: `select track_id, ts, dur, name from slice where name like \"%edgetpu%\" limit 10`)\n\nIf there are no slices I would put a PERFETTO_ELOG() in `ParseEdgetpuMapBufferStart` and check it\u0027s actually being called.\n\nIf there are slices then that seems like a bug with the UI somewhere.\n\nEither way let me know what you find and please attach a trace to the bug, that way I can take a look tomorrow if needed!",
+      "parentUuid": "9b282c67_af740722",
+      "revId": "21a3f95f5eb1cf448d4b27947235745dd1545fb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
