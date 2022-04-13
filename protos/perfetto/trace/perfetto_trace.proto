@@ -3746,6 +3746,39 @@ message DpuTracingMarkWriteFtraceEvent {
 
 // End of protos/perfetto/trace/ftrace/dpu.proto
 
+// Begin of protos/perfetto/trace/ftrace/edgetpu.proto
+
+message EdgetpuMapBufferStartFtraceEvent {
+  optional uint32 die_index = 1;
+  optional uint32 flags = 2;
+  optional uint64 host_address = 3;
+  optional uint64 size = 4;
+}
+message EdgetpuMapBufferEndFtraceEvent {
+  optional uint64 device_address = 1;
+  optional uint32 die_index = 2;
+  optional uint32 flags = 3;
+  optional uint64 host_address = 4;
+  optional uint64 size = 5;
+}
+message EdgetpuMapDmabufStartFtraceEvent {
+  optional uint32 die_index = 1;
+  optional int32 dmabuf_fd = 2;
+  optional uint32 flags = 3;
+  optional uint64 offset = 4;
+  optional uint64 size = 5;
+}
+message EdgetpuMapDmabufEndFtraceEvent {
+  optional uint64 device_address = 1;
+  optional uint32 die_index = 2;
+  optional int32 dmabuf_fd = 3;
+  optional uint32 flags = 4;
+  optional uint64 offset = 5;
+  optional uint64 size = 6;
+}
+
+// End of protos/perfetto/trace/ftrace/edgetpu.proto
+
 // Begin of protos/perfetto/trace/ftrace/ext4.proto
 
 message Ext4DaWriteBeginFtraceEvent {
@@ -6418,6 +6451,10 @@ message FtraceEvent {
     UfshcdCommandFtraceEvent ufshcd_command = 406;
     UfshcdClkGatingFtraceEvent ufshcd_clk_gating = 407;
     ConsoleFtraceEvent console = 408;
+    EdgetpuMapBufferStartFtraceEvent edgetpu_map_buffer_start = 409;
+    EdgetpuMapBufferEndFtraceEvent edgetpu_map_buffer_end = 410;
+    EdgetpuMapDmabufStartFtraceEvent edgetpu_map_dmabuf_start = 411;
+    EdgetpuMapDmabufEndFtraceEvent edgetpu_map_dmabuf_end = 412;
   }
 }
 
