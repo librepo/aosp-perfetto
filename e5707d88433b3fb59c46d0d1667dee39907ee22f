@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65c3ea22_cfb66bb2",
+        "filename": "include/perfetto/protozero/scattered_stream_writer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-04-13T16:08:55Z",
+      "side": 1,
+      "message": "plz remove this comment. Yes size\u003d\u003d0 is totally legit because you can do proto-\u003eSetString(\"\")  and that must work.",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 6
+      },
+      "revId": "e5707d88433b3fb59c46d0d1667dee39907ee22f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6274bdf_97a48388",
+        "filename": "include/perfetto/protozero/scattered_stream_writer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-04-13T16:08:55Z",
+      "side": 1,
+      "message": "Why do we need the size \u003e 0 part? I don\u0027t want to add another branch to production code (this is a very very hot path) unless is strictly necessary.\nEven if size\u003d\u003d0, the write_ptr_ is going to be still defined, no?\nmemcpy(non_null, src, 0) is definitely defined behaviour.",
+      "range": {
+        "startLine": 84,
+        "startChar": 51,
+        "endLine": 84,
+        "endChar": 64
+      },
+      "revId": "e5707d88433b3fb59c46d0d1667dee39907ee22f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
