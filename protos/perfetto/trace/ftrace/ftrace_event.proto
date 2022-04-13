@@ -29,6 +29,7 @@ import "protos/perfetto/trace/ftrace/cpuhp.proto";
 import "protos/perfetto/trace/ftrace/cros_ec.proto";
 import "protos/perfetto/trace/ftrace/dmabuf_heap.proto";
 import "protos/perfetto/trace/ftrace/dpu.proto";
+import "protos/perfetto/trace/ftrace/edgetpu.proto";
 import "protos/perfetto/trace/ftrace/ext4.proto";
 import "protos/perfetto/trace/ftrace/f2fs.proto";
 import "protos/perfetto/trace/ftrace/fastrpc.proto";
@@ -506,5 +507,9 @@ message FtraceEvent {
     UfshcdCommandFtraceEvent ufshcd_command = 406;
     UfshcdClkGatingFtraceEvent ufshcd_clk_gating = 407;
     ConsoleFtraceEvent console = 408;
+    EdgetpuMapBufferStartFtraceEvent edgetpu_map_buffer_start = 409;
+    EdgetpuMapBufferEndFtraceEvent edgetpu_map_buffer_end = 410;
+    EdgetpuMapDmabufStartFtraceEvent edgetpu_map_dmabuf_start = 411;
+    EdgetpuMapDmabufEndFtraceEvent edgetpu_map_dmabuf_end = 412;
   }
 }
