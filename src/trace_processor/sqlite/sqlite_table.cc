@@ -22,6 +22,8 @@
 #include <map>
 
 #include "perfetto/base/logging.h"
+#include "src/trace_processor/sqlite/query_constraints.h"
+#include "src/trace_processor/sqlite/sqlite_utils.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -76,6 +78,7 @@ std::string QcDebugStr(const QueryConstraints& qc,
   std::string str_result;
   str_result.reserve(512);
 
+  // Add all the constraints.
   str_result.append("C");
   str_result.append(std::to_string(qc.constraints().size()));
   str_result.append(",");
@@ -87,6 +90,7 @@ std::string QcDebugStr(const QueryConstraints& qc,
   }
   str_result.back() = ';';
 
+  // Add all the clauses.
   str_result.append("O");
   str_result.append(std::to_string(qc.order_by().size()));
   str_result.append(",");

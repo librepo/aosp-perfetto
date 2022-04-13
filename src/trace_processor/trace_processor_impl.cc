@@ -36,6 +36,7 @@
 #include "src/trace_processor/dynamic/experimental_sched_upid_generator.h"
 #include "src/trace_processor/dynamic/experimental_slice_layout_generator.h"
 #include "src/trace_processor/dynamic/thread_state_generator.h"
+#include "src/trace_processor/dynamic/view_generator.h"
 #include "src/trace_processor/export_json.h"
 #include "src/trace_processor/importers/additional_modules.h"
 #include "src/trace_processor/importers/ftrace/sched_event_tracker.h"
@@ -961,6 +962,75 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
       new ExperimentalAnnotatedStackGenerator(&context_)));
   RegisterDynamicTable(std::unique_ptr<ExperimentalFlatSliceGenerator>(
       new ExperimentalFlatSliceGenerator(&context_)));
+
+  {
+    View thread_view = View::Builder(&storage->thread_table())
+                           .SelectAndRenameColumns({{"id", "thread_utid"},
+                                                    {"name", "thread_name"},
+                                                    {"upid", "upid"}})
+                           .Build("thread_new");
+    View thread_track_view =
+        View::Builder(&storage->thread_track_table())
+            .SelectAndRenameColumns(
+                {{"id", "thread_track_id"}, {"utid", "utid"}})
+            .JoinAtMostOnceId(std::move(thread_view), "utid", "thread_utid")
+            .Build("thread_track_new");
+    View slice_view = View::Builder(&storage->slice_table())
+                          .JoinAtMostOnceId(std::move(thread_track_view),
+                                            "track_id", "thread_track_id")
+                          .SelectAndRenameColumns({
+                              {"id", "id"},
+                              {"type", "type"},
+                              {"ts", "ts"},
+                              {"dur", "dur"},
+                              {"category", "category"},
+                              {"name", "name"},
+                              {"depth", "depth"},
+                              {"stack_id", "stack_id"},
+                              {"parent_stack_id", "parent_stack_id"},
+                              {"parent_id", "parent_id"},
+                              {"arg_set_id", "arg_set_id"},
+                              {"utid", "utid"},
+                              {"thread_name", "thread_name"},
+                              {"upid", "upid"},
+                          })
+                          .Build("thread_slice_new");
+    RegisterDynamicTable(std::unique_ptr<ViewGenerator>(
+        new ViewGenerator(std::move(slice_view))));
+  }
+  {
+    View process_view = View::Builder(&storage->process_table())
+                            .SelectAndRenameColumns({{"id", "process_upid"},
+                                                     {"name", "process_name"}})
+                            .Build("process_new");
+    View process_track_view =
+        View::Builder(&storage->process_track_table())
+            .SelectAndRenameColumns(
+                {{"id", "process_track_id"}, {"upid", "upid"}})
+            .JoinAtMostOnceId(std::move(process_view), "upid", "process_upid")
+            .Build("process_track_new");
+    View slice_view = View::Builder(&storage->slice_table())
+                          .JoinAtMostOnceId(std::move(process_track_view),
+                                            "track_id", "process_track_id")
+                          .SelectAndRenameColumns({
+                              {"id", "id"},
+                              {"type", "type"},
+                              {"ts", "ts"},
+                              {"dur", "dur"},
+                              {"category", "category"},
+                              {"name", "name"},
+                              {"depth", "depth"},
+                              {"stack_id", "stack_id"},
+                              {"parent_stack_id", "parent_stack_id"},
+                              {"parent_id", "parent_id"},
+                              {"arg_set_id", "arg_set_id"},
+                              {"upid", "upid"},
+                              {"process_name", "process_name"},
+                          })
+                          .Build("process_slice_new");
+    RegisterDynamicTable(std::unique_ptr<ViewGenerator>(
+        new ViewGenerator(std::move(slice_view))));
+  }
 
   // New style db-backed tables.
   RegisterDbTable(storage->arg_table());

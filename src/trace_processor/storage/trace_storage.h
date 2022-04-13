@@ -45,6 +45,7 @@
 #include "src/trace_processor/tables/slice_tables.h"
 #include "src/trace_processor/tables/track_tables.h"
 #include "src/trace_processor/types/variadic.h"
+#include "src/trace_processor/views/core_views.h"
 
 namespace perfetto {
 namespace trace_processor {

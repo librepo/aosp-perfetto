@@ -51,7 +51,8 @@ def main():
   ]
   in_file = sys.stdin if args.input == '-' else open(args.input, 'rb')
   out_file = sys.stdout if args.output == '-' else open(args.output, 'wb')
-  subprocess.check_call(cmd, stdin=in_file, stdout=out_file, stderr=sys.stderr)
+  print(cmd)
+  #subprocess.check_call(cmd, stdin=in_file, stdout=out_file, stderr=sys.stderr)
   return 0
 
 

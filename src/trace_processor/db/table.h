@@ -21,6 +21,7 @@
 
 #include <limits>
 #include <numeric>
+#include <unordered_map>
 #include <vector>
 
 #include "perfetto/base/logging.h"
@@ -31,6 +32,8 @@
 
 namespace perfetto {
 namespace trace_processor {
+
+class View;
 
 // Represents a table of data with named, strongly typed columns.
 class Table {
@@ -88,6 +91,11 @@ class Table {
     std::vector<Column> columns;
   };
 
+  struct ColumnSelectRenameArg {
+    const char* old_name;
+    const char* new_name;
+  };
+
   Table();
   virtual ~Table();
 
@@ -100,6 +108,8 @@ class Table {
   Table Filter(
       const std::vector<Constraint>& cs,
       RowMap::OptimizeFor optimize_for = RowMap::OptimizeFor::kMemory) const {
+    if (cs.empty())
+      return Copy();
     return Apply(FilterToRowMap(cs, optimize_for));
   }
 
@@ -119,8 +129,6 @@ class Table {
 
   // Applies the given RowMap to the current table by picking out the rows
   // specified in the RowMap to be present in the output table.
-  // Note: the RowMap should not reorder this table; this is guaranteed if the
-  // passed RowMap is generated using |FilterToRowMap|.
   Table Apply(RowMap rm) const {
     Table table = CopyExceptRowMaps();
     table.row_count_ = rm.size();
@@ -139,7 +147,7 @@ class Table {
   Table ExtendWithColumn(const char* name,
                          std::unique_ptr<NullableVector<T>> sv,
                          uint32_t flags) const {
-    PERFETTO_CHECK(sv->size() == row_count_);
+    PERFETTO_CHECK(sv->size() == row_count());
     uint32_t size = sv->size();
     uint32_t row_map_count = static_cast<uint32_t>(row_maps_.size());
     Table ret = Copy();
@@ -154,7 +162,7 @@ class Table {
   Table ExtendWithColumn(const char* name,
                          NullableVector<T>* sv,
                          uint32_t flags) const {
-    PERFETTO_CHECK(sv->size() == row_count_);
+    PERFETTO_CHECK(sv->size() == row_count());
     uint32_t size = sv->size();
     uint32_t row_map_count = static_cast<uint32_t>(row_maps_.size());
     Table ret = Copy();
@@ -163,6 +171,12 @@ class Table {
     ret.row_maps_.emplace_back(RowMap(0, size));
     return ret;
   }
+
+  // Extends the table with a new column called |name| with data |sv|.
+  Table ExtendWithTable(const Table& table) const;
+
+  Table SelectAndRenameColumns(
+      const std::vector<ColumnSelectRenameArg>& args) const;
 
   // Returns the column at index |idx| in the Table.
   const Column& GetColumn(uint32_t idx) const { return columns_[idx]; }
@@ -198,6 +212,16 @@ class Table {
   // Creates a copy of this table.
   Table Copy() const;
 
+  Schema schema() const {
+    Schema schema;
+    for (uint32_t i = 0; i < GetColumnCount(); ++i) {
+      schema.columns.emplace_back(Schema::Column{
+          columns_[i].name(), columns_[i].type(), columns_[i].IsId(),
+          columns_[i].IsSorted(), columns_[i].IsHidden()});
+    }
+    return schema;
+  }
+
   uint32_t row_count() const { return row_count_; }
   const std::vector<RowMap>& row_maps() const { return row_maps_; }
 
@@ -212,6 +236,7 @@ class Table {
 
  private:
   friend class Column;
+  friend class View;
 
   Table CopyExceptRowMaps() const;
 };

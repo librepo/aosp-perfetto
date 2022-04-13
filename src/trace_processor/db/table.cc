@@ -144,5 +144,37 @@ Table Table::Sort(const std::vector<Order>& od) const {
   return table;
 }
 
+Table Table::ExtendWithTable(const Table& table) const {
+  PERFETTO_CHECK(table.row_count() == row_count());
+
+  uint32_t row_map_count = static_cast<uint32_t>(row_maps_.size());
+  Table ret = Copy();
+  for (uint32_t i = 0; i < table.GetColumnCount(); ++i) {
+    const Column& col = table.GetColumn(i);
+    PERFETTO_CHECK(col.owned_nullable_vector_.get() == nullptr);
+    ret.columns_.push_back(Column(col, &ret, GetColumnCount() + i,
+                                  row_map_count + col.row_map_idx_));
+  }
+  for (uint32_t i = 0; i < table.row_maps().size(); ++i) {
+    ret.row_maps_.emplace_back(table.row_maps_[i].Copy());
+  }
+  return ret;
+}
+
+Table Table::SelectAndRenameColumns(
+    const std::vector<ColumnSelectRenameArg>& args) const {
+  Table table = Copy();
+  table.columns_.clear();
+
+  for (const auto& arg : args) {
+    auto* col = GetColumnByName(arg.old_name);
+    if (!col)
+      continue;
+    table.columns_.emplace_back(Column(*col, &table, table.GetColumnCount(),
+                                       col->row_map_idx_, arg.new_name));
+  }
+  return table;
+}
+
 }  // namespace trace_processor
 }  // namespace perfetto

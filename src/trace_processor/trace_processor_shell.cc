@@ -1245,14 +1245,17 @@ base::Status StartInteractiveShell(const InteractiveOptions& options) {
       } else if (strcmp(command, "help") == 0) {
         PrintShellUsage();
       } else if (strcmp(command, "dump") == 0 && strlen(arg)) {
-        if (!ExportTraceToDatabase(arg).ok())
+        if (!ExportTraceToDatabase(arg).ok()) {
           PERFETTO_ELOG("Database export failed");
+          continue;
+        }
       } else if (strcmp(command, "reset") == 0) {
         g_tp->RestoreInitialTables();
       } else if (strcmp(command, "read") == 0 && strlen(arg)) {
         base::Status status = RunQueries(arg, true);
         if (!status.ok()) {
           PERFETTO_ELOG("%s", status.c_message());
+          continue;
         }
       } else if (strcmp(command, "width") == 0 && strlen(arg)) {
         base::Optional<uint32_t> width = base::CStringToUInt32(arg);
@@ -1266,6 +1269,7 @@ base::Status StartInteractiveShell(const InteractiveOptions& options) {
             LoadMetricsAndExtensionsSql(options.metrics, options.extensions);
         if (!status.ok()) {
           PERFETTO_ELOG("%s", status.c_message());
+          continue;
         }
       } else if (strcmp(command, "run-metrics") == 0) {
         if (options.metrics.empty()) {
@@ -1273,11 +1277,16 @@ base::Status StartInteractiveShell(const InteractiveOptions& options) {
           continue;
         }
 
+        base::TimeNanos t_query_start = base::GetWallTimeNs();
         base::Status status =
             RunMetrics(options.metrics, options.metric_format, *options.pool);
         if (!status.ok()) {
           PERFETTO_ELOG("%s", status.c_message());
+          continue;
         }
+        base::TimeNanos t_query = base::GetWallTimeNs() - t_query_start;
+        PERFETTO_LOG("\nQuery executed in %.3f ms\n\n",
+                     static_cast<double>(t_query.count()) / 1E6);
       } else {
         PrintShellUsage();
       }
