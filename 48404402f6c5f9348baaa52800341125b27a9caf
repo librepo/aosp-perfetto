@@ -807,6 +807,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "666691d6_5842183f",
+        "filename": "ui/src/common/recordingV2/target_factory_registry.ts",
+        "patchSetId": 47
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-04-13T11:12:07Z",
+      "side": 1,
+      "message": "I think Primiano is suggesting to do like this like we do for tracks: https://source.corp.google.com/android/external/perfetto/ui/src/tracks/chrome_slices/frontend.ts;l\u003d292\n\nSo it\u0027s an inversion of control thing were if you add a new TargetFactory you don\u0027t have to edit this file.",
+      "parentUuid": "652d5f31_5a4f0d61",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 3
+      },
+      "revId": "48404402f6c5f9348baaa52800341125b27a9caf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ee2e0fea_3fec3a2d",
         "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
         "patchSetId": 47

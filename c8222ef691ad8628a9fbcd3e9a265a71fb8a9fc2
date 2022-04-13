@@ -16,6 +16,648 @@
       "message": "Please take a look.",
       "revId": "c8222ef691ad8628a9fbcd3e9a265a71fb8a9fc2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d955d85_fb999d98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 52
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-04-13T11:12:07Z",
+      "side": 1,
+      "message": "Thanks! Did another pass on this.",
+      "revId": "c8222ef691ad8628a9fbcd3e9a265a71fb8a9fc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a05faa9b_9deef4a8",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 52
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-04-13T11:12:07Z",
+      "side": 1,
+      "message": "Are these all public? (and if not could they be private)",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 21
+      },
+      "revId": "c8222ef691ad8628a9fbcd3e9a265a71fb8a9fc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e69ae537_8c3694cc",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 52
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-04-13T11:12:07Z",
+      "side": 1,
+      "message": "This seems a bit unfortunate. I don\u0027t really understand why this is an issue? Is the problem that the phone still responds to old stream ids after reloading and we get confused? That seems a bit surprising to me, shouldn\u0027t the phone reset when get get a new connection.",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 61
+      },
+      "revId": "c8222ef691ad8628a9fbcd3e9a265a71fb8a9fc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf65008a_175846ae",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 52
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-04-13T11:12:07Z",
+      "side": 1,
+      "message": "nit: [id, stream] then this should all fit on one line",
+      "range": {
+        "startLine": 187,
+        "startChar": 15,
+        "endLine": 187,
+        "endChar": 43
+      },
+      "revId": "c8222ef691ad8628a9fbcd3e9a265a71fb8a9fc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7745b2df_524de54a",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 52
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-04-13T11:12:07Z",
+      "side": 1,
+      "message": "nit: can this be a slice of resp.data!.buffer?",
+      "range": {
+        "startLine": 242,
+        "startChar": 0,
+        "endLine": 243,
+        "endChar": 77
+      },
+      "revId": "c8222ef691ad8628a9fbcd3e9a265a71fb8a9fc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa6d59f0_1d9525b3",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 52
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-04-13T11:12:07Z",
+      "side": 1,
+      "message": "nit: return type",
+      "range": {
+        "startLine": 341,
+        "startChar": 41,
+        "endLine": 341,
+        "endChar": 43
+      },
+      "revId": "c8222ef691ad8628a9fbcd3e9a265a71fb8a9fc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f90c5c69_bd986d5d",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 52
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-04-13T11:12:07Z",
+      "side": 1,
+      "message": "nit: clearer as two lines",
+      "revId": "c8222ef691ad8628a9fbcd3e9a265a71fb8a9fc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "662d0f66_749cfd4e",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 52
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-04-13T11:12:07Z",
+      "side": 1,
+      "message": "nit: extra line",
+      "revId": "c8222ef691ad8628a9fbcd3e9a265a71fb8a9fc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd7cad9e_365d362e",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 52
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-04-13T11:12:07Z",
+      "side": 1,
+      "message": "nit: I think of lot of these might be able to be readonly and/or private.",
+      "range": {
+        "startLine": 406,
+        "startChar": 0,
+        "endLine": 414,
+        "endChar": 0
+      },
+      "revId": "c8222ef691ad8628a9fbcd3e9a265a71fb8a9fc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5caa5ed9_67fa2816",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 52
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-04-13T11:12:07Z",
+      "side": 1,
+      "message": "nit: extra newline",
+      "revId": "c8222ef691ad8628a9fbcd3e9a265a71fb8a9fc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af2e8bd3_02b1f3a2",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 52
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-04-13T11:12:07Z",
+      "side": 1,
+      "message": "nit: extra line",
+      "revId": "c8222ef691ad8628a9fbcd3e9a265a71fb8a9fc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84691da1_93cb4113",
+        "filename": "ui/src/common/recordingV2/recording_config_utils.ts",
+        "patchSetId": 52
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-04-13T11:12:07Z",
+      "side": 1,
+      "message": "nit: extra newline (I\u0027m sure it was their in the original also but since we\u0027re making a new copy might as well fix it).",
+      "revId": "c8222ef691ad8628a9fbcd3e9a265a71fb8a9fc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1abb84c4_75ea6eec",
+        "filename": "ui/src/common/recordingV2/recording_interfaces_v2.ts",
+        "patchSetId": 52
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-04-13T11:12:07Z",
+      "side": 1,
+      "message": "nit: it\u0027s not just AndroidWebusb right? They all have to return RecordingTargetV2",
+      "range": {
+        "startLine": 20,
+        "startChar": 3,
+        "endLine": 20,
+        "endChar": 61
+      },
+      "revId": "c8222ef691ad8628a9fbcd3e9a265a71fb8a9fc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3117fb10_f3d6523b",
+        "filename": "ui/src/common/recordingV2/recording_interfaces_v2.ts",
+        "patchSetId": 52
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-04-13T11:12:07Z",
+      "side": 1,
+      "message": "nit: traced",
+      "range": {
+        "startLine": 58,
+        "startChar": 62,
+        "endLine": 58,
+        "endChar": 68
+      },
+      "revId": "c8222ef691ad8628a9fbcd3e9a265a71fb8a9fc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f875f11f_248fd3f9",
+        "filename": "ui/src/common/recordingV2/recording_interfaces_v2.ts",
+        "patchSetId": 52
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-04-13T11:12:07Z",
+      "side": 1,
+      "message": "The interface does not define a constructor.",
+      "range": {
+        "startLine": 70,
+        "startChar": 54,
+        "endLine": 71,
+        "endChar": 20
+      },
+      "revId": "c8222ef691ad8628a9fbcd3e9a265a71fb8a9fc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a29a6a4f_0e340050",
+        "filename": "ui/src/common/recordingV2/recording_interfaces_v2.ts",
+        "patchSetId": 52
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-04-13T11:12:07Z",
+      "side": 1,
+      "message": "nit: Could this be Promise\u003cnumber\u003e?",
+      "range": {
+        "startLine": 75,
+        "startChar": 25,
+        "endLine": 75,
+        "endChar": 33
+      },
+      "revId": "c8222ef691ad8628a9fbcd3e9a265a71fb8a9fc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bf10786_39ba4ef6",
+        "filename": "ui/src/common/recordingV2/recording_interfaces_v2.ts",
+        "patchSetId": 52
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-04-13T11:12:07Z",
+      "side": 1,
+      "message": "How do you know when you have the whole trace?",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 76
+      },
+      "revId": "c8222ef691ad8628a9fbcd3e9a265a71fb8a9fc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b789f6e4_c6f4adb1",
+        "filename": "ui/src/common/recordingV2/recording_interfaces_v2.ts",
+        "patchSetId": 52
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-04-13T11:12:07Z",
+      "side": 1,
+      "message": "nit: ws",
+      "range": {
+        "startLine": 85,
+        "startChar": 12,
+        "endLine": 85,
+        "endChar": 13
+      },
+      "revId": "c8222ef691ad8628a9fbcd3e9a265a71fb8a9fc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ce14e42_a8c479b8",
+        "filename": "ui/src/common/recordingV2/recording_interfaces_v2.ts",
+        "patchSetId": 52
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-04-13T11:12:07Z",
+      "side": 1,
+      "message": "nit: ws",
+      "range": {
+        "startLine": 92,
+        "startChar": 60,
+        "endLine": 92,
+        "endChar": 61
+      },
+      "revId": "c8222ef691ad8628a9fbcd3e9a265a71fb8a9fc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5b6499a_3a471c59",
+        "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
+        "patchSetId": 52
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-04-13T11:12:07Z",
+      "side": 1,
+      "message": "nit: rather than doing this here you add these to https://source.corp.google.com/android/external/perfetto/ui/src/common/protos.ts;l\u003d19?q\u003df:protos.ts\u0026sq\u003dpackage:android$%20f:external%2Fperfetto  then all the protos are in the same place.",
+      "range": {
+        "startLine": 45,
+        "startChar": 21,
+        "endLine": 45,
+        "endChar": 45
+      },
+      "revId": "c8222ef691ad8628a9fbcd3e9a265a71fb8a9fc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58be07b8_71878fce",
+        "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
+        "patchSetId": 52
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-04-13T11:12:07Z",
+      "side": 1,
+      "message": "nit: rather than having to type out the whole huge name every time you can add these to https://source.corp.google.com/android/external/perfetto/ui/src/common/protos.ts;l\u003d19?q\u003df:protos.ts\u0026sq\u003dpackage:android$%20f:external%2Fperfetto",
+      "range": {
+        "startLine": 79,
+        "startChar": 25,
+        "endLine": 79,
+        "endChar": 52
+      },
+      "revId": "c8222ef691ad8628a9fbcd3e9a265a71fb8a9fc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbc444bb_8158fa19",
+        "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
+        "patchSetId": 52
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-04-13T11:12:07Z",
+      "side": 1,
+      "message": "Is this a public method or a private one? I don\u0027t think it is on the interface.",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 58
+      },
+      "revId": "c8222ef691ad8628a9fbcd3e9a265a71fb8a9fc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2f9e36c_d2fcb871",
+        "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
+        "patchSetId": 52
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-04-13T11:12:07Z",
+      "side": 1,
+      "message": "nit: Could this be Promise\u003cnumber\u003e?",
+      "range": {
+        "startLine": 123,
+        "startChar": 25,
+        "endLine": 123,
+        "endChar": 33
+      },
+      "revId": "c8222ef691ad8628a9fbcd3e9a265a71fb8a9fc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d051491_a3adc326",
+        "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
+        "patchSetId": 52
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-04-13T11:12:07Z",
+      "side": 1,
+      "message": "If this becomes a Promise this could be await",
+      "range": {
+        "startLine": 124,
+        "startChar": 4,
+        "endLine": 124,
+        "endChar": 37
+      },
+      "revId": "c8222ef691ad8628a9fbcd3e9a265a71fb8a9fc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1be8ef3e_2856896f",
+        "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
+        "patchSetId": 52
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-04-13T11:12:07Z",
+      "side": 1,
+      "message": "Is this safe? I\u0027m not sure you can cast a normal Promise to Deferred like this. Deferred has some extra properties which won\u0027t be here.\n\nhttps://source.corp.google.com/android/external/perfetto/ui/src/base/deferred.ts;l\u003d21?q\u003dDeferred%20f:ts$\u0026sq\u003dpackage:android$%20f:external%2Fperfetto",
+      "range": {
+        "startLine": 139,
+        "startChar": 18,
+        "endLine": 139,
+        "endChar": 38
+      },
+      "revId": "c8222ef691ad8628a9fbcd3e9a265a71fb8a9fc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4955600d_e64e2537",
+        "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
+        "patchSetId": 52
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-04-13T11:12:07Z",
+      "side": 1,
+      "message": "Should clear this.pendingStatsMessages since they\u0027re not pending after we resolve them.",
+      "revId": "c8222ef691ad8628a9fbcd3e9a265a71fb8a9fc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a5a583f_1564d96a",
+        "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
+        "patchSetId": 52
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-04-13T11:12:07Z",
+      "side": 1,
+      "message": "nit: probably not needed",
+      "range": {
+        "startLine": 202,
+        "startChar": 2,
+        "endLine": 202,
+        "endChar": 68
+      },
+      "revId": "c8222ef691ad8628a9fbcd3e9a265a71fb8a9fc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7f1eeb3_0782103c",
+        "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
+        "patchSetId": 52
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-04-13T11:12:07Z",
+      "side": 1,
+      "message": "Here I think we need to do something in the else case otherwise the promise will never be resolved.",
+      "range": {
+        "startLine": 327,
+        "startChar": 8,
+        "endLine": 327,
+        "endChar": 9
+      },
+      "revId": "c8222ef691ad8628a9fbcd3e9a265a71fb8a9fc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55c6f063_834fbcf0",
+        "filename": "ui/src/frontend/record_page_v2.ts",
+        "patchSetId": 52
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-04-13T11:12:07Z",
+      "side": 1,
+      "message": "nit: 2022",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "c8222ef691ad8628a9fbcd3e9a265a71fb8a9fc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dbfba9a_1661b73e",
+        "filename": "ui/src/frontend/record_page_v2.ts",
+        "patchSetId": 52
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-04-13T11:12:07Z",
+      "side": 1,
+      "message": "Could we import all the constants from the other file? Someone is guaranteed to come along and add something if the short period where they both exist and forget to update the other (also if reduces the diff to look though XD)",
+      "revId": "c8222ef691ad8628a9fbcd3e9a265a71fb8a9fc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

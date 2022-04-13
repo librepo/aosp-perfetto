@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8642ff4b_9aa567ca",
+        "filename": "ui/src/common/recordingV2/chrome_target.ts",
+        "patchSetId": 49
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-04-13T11:12:07Z",
+      "side": 1,
+      "message": "nit: missing new line",
+      "revId": "243c72cf191636b9e13a3d81975a3c5951db4353",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
