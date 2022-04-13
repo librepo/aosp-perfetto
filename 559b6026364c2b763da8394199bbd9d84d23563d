@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d721bf05_0fc1579d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-04-13T11:00:39Z",
+      "side": 1,
+      "message": "Overall seems reasonable but a bunch of nits.\n\nAlso, please add tests for all of these events: without tests this code will certainly rot with time.\n\nSee https://perfetto.dev/docs/analysis/trace-processor#testing for how we to add tests.\n\nThanks!",
+      "revId": "559b6026364c2b763da8394199bbd9d84d23563d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e13e19e_2a2c77e4",
+        "filename": "src/trace_processor/importers/ftrace/drm_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-04-13T11:00:39Z",
+      "side": 1,
+      "message": "nit: SchedRing()",
+      "range": {
+        "startLine": 88,
+        "startChar": 45,
+        "endLine": 88,
+        "endChar": 54
+      },
+      "revId": "559b6026364c2b763da8394199bbd9d84d23563d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0bf92df_b980f89d",
+        "filename": "src/trace_processor/importers/ftrace/drm_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-04-13T11:00:39Z",
+      "side": 1,
+      "message": "nit: timeline.pending_fences.clear()",
+      "range": {
+        "startLine": 241,
+        "startChar": 65,
+        "endLine": 244,
+        "endChar": 0
+      },
+      "revId": "559b6026364c2b763da8394199bbd9d84d23563d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ffaaae7_d9dcbc65",
+        "filename": "src/trace_processor/importers/ftrace/drm_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-04-13T11:00:39Z",
+      "side": 1,
+      "message": "nit: please add braces when the if condition spawns multiple lines.",
+      "range": {
+        "startLine": 260,
+        "startChar": 60,
+        "endLine": 263,
+        "endChar": 11
+      },
+      "revId": "559b6026364c2b763da8394199bbd9d84d23563d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7883af57_b9938a07",
+        "filename": "src/trace_processor/importers/ftrace/drm_tracker.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-04-13T11:00:39Z",
+      "side": 1,
+      "message": "nit: GetSchedRingByName",
+      "range": {
+        "startLine": 91,
+        "startChar": 13,
+        "endLine": 91,
+        "endChar": 25
+      },
+      "revId": "559b6026364c2b763da8394199bbd9d84d23563d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a5c9a1e_944e4676",
+        "filename": "src/trace_processor/importers/ftrace/drm_tracker.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-04-13T11:00:39Z",
+      "side": 1,
+      "message": "Why are we using a queue for this? If we really need to do this, I\u0027d use a deque rather than queue in any case.",
+      "range": {
+        "startLine": 96,
+        "startChar": 28,
+        "endLine": 97,
+        "endChar": 40
+      },
+      "revId": "559b6026364c2b763da8394199bbd9d84d23563d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13eb4a26_c15c416e",
+        "filename": "src/trace_processor/importers/ftrace/drm_tracker.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-04-13T11:00:39Z",
+      "side": 1,
+      "message": "nit: GetFenceTimelineByName",
+      "range": {
+        "startLine": 99,
+        "startChar": 17,
+        "endLine": 99,
+        "endChar": 33
+      },
+      "revId": "559b6026364c2b763da8394199bbd9d84d23563d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
