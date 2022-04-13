@@ -403,3 +403,7 @@ power/wakeup_source_deactivate
 ufs/ufshcd_command
 ufs/ufshcd_clk_gating
 printk/console
+edgetpu/edgetpu_map_buffer_start
+edgetpu/edgetpu_map_buffer_end
+edgetpu/edgetpu_map_dmabuf_start
+edgetpu/edgetpu_map_dmabuf_end

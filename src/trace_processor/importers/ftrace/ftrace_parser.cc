@@ -36,6 +36,7 @@
 #include "protos/perfetto/trace/ftrace/cros_ec.pbzero.h"
 #include "protos/perfetto/trace/ftrace/dmabuf_heap.pbzero.h"
 #include "protos/perfetto/trace/ftrace/dpu.pbzero.h"
+#include "protos/perfetto/trace/ftrace/edgetpu.pbzero.h"
 #include "protos/perfetto/trace/ftrace/fastrpc.pbzero.h"
 #include "protos/perfetto/trace/ftrace/ftrace.pbzero.h"
 #include "protos/perfetto/trace/ftrace/ftrace_event.pbzero.h"
@@ -143,6 +144,16 @@ FtraceParser::FtraceParser(TraceProcessorContext* context)
           context_->storage->InternString("TCP Retransmit Skb")),
       ret_arg_id_(context_->storage->InternString("ret")),
       len_arg_id_(context->storage->InternString("len")),
+      edgetpu_map_buffer_device_address_id_(
+          context->storage->InternString("edgetpu_map_buffer_device_address")),
+      edgetpu_map_buffer_die_index_id_(
+          context->storage->InternString("edgetpu_map_buffer_die_index")),
+      edgetpu_map_buffer_host_address_id_(
+          context->storage->InternString("edgetpu_map_buffer_host_address")),
+      edgetpu_map_buffer_size_id_(
+          context->storage->InternString("edgetpu_map_buffer_size")),
+      edgetpu_map_buffer_flags_id_(
+          context->storage->InternString("edgetpu_map_buffer_flags")),
       direct_reclaim_nr_reclaimed_id_(
           context->storage->InternString("direct_reclaim_nr_reclaimed")),
       direct_reclaim_order_id_(
@@ -618,6 +629,14 @@ util::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
       }
       case FtraceEvent::kScmCallEndFieldNumber: {
         ParseScmCallEnd(ts, pid, data);
+        break;
+      }
+      case FtraceEvent::kEdgetpuMapBufferStartFieldNumber: {
+        ParseEdgetpuMapBufferStart(ts, pid, data);
+        break;
+      }
+      case FtraceEvent::kEdgetpuMapBufferEndFieldNumber: {
+        ParseEdgetpuMapBufferEnd(ts, pid, data);
         break;
       }
       case FtraceEvent::kMmVmscanDirectReclaimBeginFieldNumber: {
@@ -1459,6 +1478,54 @@ void FtraceParser::ParseScmCallEnd(int64_t timestamp,
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
   TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
   context_->slice_tracker->End(timestamp, track_id);
+}
+
+void FtraceParser::ParseEdgetpuMapBufferStart(int64_t timestamp,
+                                              uint32_t pid,
+                                              ConstBytes blob) {
+  UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
+  TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
+  protos::pbzero::EdgetpuMapBufferStartFtraceEvent::Decoder
+      edgetpu_map_buffer_start(blob.data, blob.size);
+
+  StringId name_id = context_->storage->InternString("edgetpu_map_buffer");
+
+  auto args_inserter =
+      [this, &edgetpu_map_buffer_start](ArgsTracker::BoundInserter* inserter) {
+        inserter->AddArg(
+            edgetpu_map_buffer_die_index_id_,
+            Variadic::UnsignedInteger(edgetpu_map_buffer_start.die_index()));
+        inserter->AddArg(
+            edgetpu_map_buffer_host_address_id_,
+            Variadic::UnsignedInteger(edgetpu_map_buffer_start.host_address()));
+        inserter->AddArg(
+            edgetpu_map_buffer_flags_id_,
+            Variadic::UnsignedInteger(edgetpu_map_buffer_start.flags()));
+        inserter->AddArg(
+            edgetpu_map_buffer_size_id_,
+            Variadic::UnsignedInteger(edgetpu_map_buffer_start.size()));
+      };
+  context_->slice_tracker->Begin(timestamp, track_id, kNullStringId, name_id,
+                                 args_inserter);
+}
+
+void FtraceParser::ParseEdgetpuMapBufferEnd(int64_t timestamp,
+                                            uint32_t pid,
+                                            ConstBytes blob) {
+  UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
+  TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
+  protos::pbzero::EdgetpuMapBufferEndFtraceEvent::Decoder
+      edgetpu_map_buffer_end(blob.data, blob.size);
+
+  auto args_inserter =
+      [this, &edgetpu_map_buffer_end](ArgsTracker::BoundInserter* inserter) {
+        inserter->AddArg(
+            edgetpu_map_buffer_device_address_id_,
+            Variadic::UnsignedInteger(edgetpu_map_buffer_end.device_address()));
+      };
+
+  context_->slice_tracker->End(timestamp, track_id, kNullStringId,
+                               kNullStringId, args_inserter);
 }
 
 void FtraceParser::ParseDirectReclaimBegin(int64_t timestamp,

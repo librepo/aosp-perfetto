@@ -119,6 +119,12 @@ class FtraceParser {
                          uint32_t pid,
                          protozero::ConstBytes);
   void ParseScmCallEnd(int64_t timestamp, uint32_t pid, protozero::ConstBytes);
+  void ParseEdgetpuMapBufferStart(int64_t timestamp,
+                                  uint32_t pid,
+                                  protozero::ConstBytes);
+  void ParseEdgetpuMapBufferEnd(int64_t timestamp,
+                                uint32_t pid,
+                                protozero::ConstBytes);
   void ParseDirectReclaimBegin(int64_t timestamp,
                                uint32_t pid,
                                protozero::ConstBytes);
@@ -210,6 +216,11 @@ class FtraceParser {
   const StringId tcp_retransmited_name_id_;
   const StringId ret_arg_id_;
   const StringId len_arg_id_;
+  const StringId edgetpu_map_buffer_device_address_id_;
+  const StringId edgetpu_map_buffer_die_index_id_;
+  const StringId edgetpu_map_buffer_host_address_id_;
+  const StringId edgetpu_map_buffer_size_id_;
+  const StringId edgetpu_map_buffer_flags_id_;
   const StringId direct_reclaim_nr_reclaimed_id_;
   const StringId direct_reclaim_order_id_;
   const StringId direct_reclaim_may_writepage_id_;
