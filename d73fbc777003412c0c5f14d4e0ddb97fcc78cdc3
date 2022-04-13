@@ -52,6 +52,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "156bdbac_da2fc175",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-04-13T02:58:29Z",
+      "side": 1,
+      "message": "Thank you botj for the comments. I\u0027m going to merge this as-is and instead send a follow up patch.",
+      "revId": "d73fbc777003412c0c5f14d4e0ddb97fcc78cdc3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db49ca0b_fa1010a4",
