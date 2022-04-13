@@ -66,13 +66,22 @@ class PERFETTO_EXPORT ScatteredStreamWriter {
   inline void WriteBytesUnsafe(const uint8_t* src, size_t size) {
     uint8_t* const end = write_ptr_ + size;
     assert(end <= cur_range_.end);
+    assert(write_ptr_ && src); // memcpy with nullptr is UB even if size==0
     memcpy(write_ptr_, src, size);
     write_ptr_ = end;
   }
 
   inline void WriteBytes(const uint8_t* src, size_t size) {
-    uint8_t* const end = write_ptr_ + size;
-    if (PERFETTO_LIKELY(end <= cur_range_.end))
+    assert((write_ptr_ && cur_range_.end && cur_range_.end >= write_ptr_) ||
+           (!write_ptr_ && !cur_range_.end));
+    auto write_pos = reinterpret_cast<uintptr_t>(write_ptr_);
+    auto end_pos = reinterpret_cast<uintptr_t>(cur_range_.end);
+    // assert(size > 0) failed in MessageTest.ZeroLengthArraysAndStrings.
+    // Is size==0 a real case outside of unittests?
+    //
+    // Avoid UB in WriteBytesUnsafe (memcpy) if (size == 0) and
+    // either write_ptr_ or src is nullptr. This is the same as `> (size - 1)`.
+    if (PERFETTO_LIKELY(end_pos - write_pos >= size && size > 0))
       return WriteBytesUnsafe(src, size);
     WriteBytesSlowPath(src, size);
   }
