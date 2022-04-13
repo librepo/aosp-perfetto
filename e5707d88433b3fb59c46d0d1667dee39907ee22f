@@ -45,6 +45,30 @@
       },
       "revId": "e5707d88433b3fb59c46d0d1667dee39907ee22f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "993c44d7_e635c599",
+        "filename": "include/perfetto/protozero/scattered_stream_writer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1947493
+      },
+      "writtenOn": "2022-04-13T17:37:17Z",
+      "side": 1,
+      "message": "Case with size\u003d0 is tightly coupled with nullptr problem in memcpy.\nI also feel uncomfortable with this comparison.\n\nLets explain probable UB and how \u0027size \u003e 0\u0027 help.\nAccording C11 standard (ISO/IEC 9899:201x Committee Draft — April 12, 2011 N1570):\n7.24.1.(2)\n\" Unless explicitly stated\notherwise in the description of a particular function in this subclause, pointer arguments on such a call shall still have valid values, as described in 7.1.4.\"\n\n7.1.4\n\" If an argument to a function has an invalid value (such as a value\noutside the domain of the function, or a pointer outside the address space of the program, or a null pointer, or a pointer to non-modiﬁable storage when the corresponding parameter is not const-qualiﬁed) or a type (after promotion) not expected by a function with variable number of arguments, the behavior is undeﬁned. If a function argument is described as being an array, the pointer actually passed to the function shall have a value such that all address computations and accesses to objects (that would be valid if the pointer did point to the ﬁrst element of such an array) are in fact valid.\"\n\nhttps://en.cppreference.com/w/cpp/string/byte/memcpy states the same.\n\nPossible issues:\n1. in MessageTest.ZeroLengthArraysAndStrings `src` is `nullptr`.\n\n2. if proto-\u003eSetString(\"\") is legit, there is probability that someone call proto-\u003eSetString(nullptr) instead of proto-\u003eSetString(\"\").\n\n3. if proto-\u003eSetString(\"\") is legit, than it is possible that at the same time `write_ptr_\u003dnullptr` (for example after ScatteredStreamWriter::Reset({})).\n\nCase (1) is the simplest, it can be fixed in test by replacing nullptr by some valid address with size\u003d0.\nCase (2) is harder but SetString can state that argument must be valid pointer.\n\nIf (3) is possible (with some probability) then it will lead to\n`end_pos - write_pos \u003d\u003d 0 \u003d\u003d (size\u003d0)`.\nAs consequence it will lead to memcpy(nullptr, src. 0) that is UB as explained above.\n\nCase (3) can be solved using weird hack by changing empty of ContiguousMemoryRange from {nullptr, nullptr} to {reserved, reserved}. But it will affect a lot of code.\n\nThis UB can be suppressed (ignored) but I don\u0027t recommend this way.\nSome memcpy implementation might deference pointers before actual write that would cause halt on some non-x86 based CPU.\n\nCondition `size \u003e 0` prevents UB.\nActually `\u0026\u0026 size \u003e 0` is the same as ` \u003e (size-1)` that adds one CPU instruction.\n\nMay be changes in ContiguousMemoryRange or changes in handling of `cur_range` will be better solution.\nI can try to implement it for comparison.",
+      "parentUuid": "a6274bdf_97a48388",
+      "range": {
+        "startLine": 84,
+        "startChar": 51,
+        "endLine": 84,
+        "endChar": 64
+      },
+      "revId": "e5707d88433b3fb59c46d0d1667dee39907ee22f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
