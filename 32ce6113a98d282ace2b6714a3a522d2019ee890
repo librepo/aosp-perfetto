@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "458c51b4_4b378511",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 17
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-04-13T12:13:12Z",
+      "side": 1,
+      "message": "Same as the comment next to this:\n\nWhy not replace `nextId` with `currentEngineId`? We can use `currentEngineId` as the index for engines, without incrementing it for areas and notes.",
+      "parentUuid": "f0a0da2b_bf32aa5f",
+      "revId": "32ce6113a98d282ace2b6714a3a522d2019ee890",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b06d92b5_bb2cadb2",
         "filename": "ui/src/common/actions_unittest.ts",
         "patchSetId": 17
@@ -48,6 +66,24 @@
       "writtenOn": "2022-03-30T11:03:15Z",
       "side": 1,
       "message": "Isn\u0027t this kind of fragile? Like if we make another test which does `openTraceFromUrl` the generator will return \u00271\u0027. Which means that the tests now depend on the order you run them in.",
+      "revId": "32ce6113a98d282ace2b6714a3a522d2019ee890",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37a70fdd_4d22a1ea",
+        "filename": "ui/src/common/actions_unittest.ts",
+        "patchSetId": 17
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-04-13T12:13:12Z",
+      "side": 1,
+      "message": "Yes, it\u0027s very fragile. I\u0027ll remove it.\n\nThe first time, I felt guilty for removing stuff from the unit tests.",
+      "parentUuid": "b06d92b5_bb2cadb2",
       "revId": "32ce6113a98d282ace2b6714a3a522d2019ee890",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -75,6 +111,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b109ce83_e06bd334",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 17
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-04-13T12:13:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "693ff06e_b655273f",
+      "range": {
+        "startLine": 511,
+        "startChar": 19,
+        "endLine": 511,
+        "endChar": 20
+      },
+      "revId": "32ce6113a98d282ace2b6714a3a522d2019ee890",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e857b771_9c01bbce",
@@ -88,6 +148,24 @@
       "writtenOn": "2022-03-30T11:03:15Z",
       "side": 1,
       "message": "nit:\n\n  const engine \u003d getCurrentEngine();\n  if (engine \u0026\u0026 engine.source.type \u003d\u003d\u003d \u0027HTTP_RPC\u0027) {\n    return;\n  }\n  \nmight be clearer.",
+      "revId": "32ce6113a98d282ace2b6714a3a522d2019ee890",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3607a7db_d59a0869",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 17
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-04-13T12:13:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e857b771_9c01bbce",
       "revId": "32ce6113a98d282ace2b6714a3a522d2019ee890",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
