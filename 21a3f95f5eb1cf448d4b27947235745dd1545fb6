@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b282c67_af740722",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1640508
+      },
+      "writtenOn": "2022-04-13T19:05:44Z",
+      "side": 1,
+      "message": "Hi Hector, I am trying to add the support for edgetpu_map_buffer_start/end ftrace events and visualize them as slices in the perfetto. \n\nHowever, the code isn\u0027t working. The events are still in the raw table and not showing up in the UI. Is there anything missing here? Is there a good way for me to debug the issue?",
+      "revId": "21a3f95f5eb1cf448d4b27947235745dd1545fb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
