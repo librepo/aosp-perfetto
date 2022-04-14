@@ -83,7 +83,7 @@ def main():
                       default=False)
 
   args = parser.parse_args()
-  trace_file = args.trace
+  trace_file = os.path.abspath(args.trace)
   open_browser = not args.no_open_browser
 
   if trace_file is None:
