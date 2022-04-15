@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "477c0de6_a0f99de6",
+        "filename": "src/profiling/common/producer_support.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-04-15T14:11:39Z",
+      "side": 1,
+      "message": "Primiano said:\n  feels like this could be extracted in a\n  template\u003ctypename Fn\u003e bool ForEachPackage(Fn fn) {}\n  which does the partsing, ELOG and error out. Then you can convert the bool return \n  value in a return std::nullopt/ return false in the two cases.\n  \nI\u0027m keeping the copy-pasted version because it\u0027s simpler to read, and both usages fit on one screen. Extracting the iteration into a single function gets a bit messy with: \n* one usage wants to do a search (stopping as soon as it found a match)\n* the other usage wants to do an accumulation\n* there\u0027s \"error\" vs \"not found\" returns to distinguish",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 5
+      },
+      "revId": "0b2697c9512d2e25b4baece680ac110a83067f13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
