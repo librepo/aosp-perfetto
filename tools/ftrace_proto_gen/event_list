@@ -413,3 +413,7 @@ dma_fence/dma_fence_emit
 dma_fence/dma_fence_signaled
 dma_fence/dma_fence_wait_start
 dma_fence/dma_fence_wait_end
+edgetpu/edgetpu_map_buffer_start
+edgetpu/edgetpu_map_buffer_end
+edgetpu/edgetpu_map_dmabuf_start
+edgetpu/edgetpu_map_dmabuf_end

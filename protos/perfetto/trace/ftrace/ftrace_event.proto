@@ -31,6 +31,7 @@ import "protos/perfetto/trace/ftrace/dma_fence.proto";
 import "protos/perfetto/trace/ftrace/dmabuf_heap.proto";
 import "protos/perfetto/trace/ftrace/dpu.proto";
 import "protos/perfetto/trace/ftrace/drm.proto";
+import "protos/perfetto/trace/ftrace/edgetpu.proto";
 import "protos/perfetto/trace/ftrace/ext4.proto";
 import "protos/perfetto/trace/ftrace/f2fs.proto";
 import "protos/perfetto/trace/ftrace/fastrpc.proto";
@@ -519,5 +520,9 @@ message FtraceEvent {
     DmaFenceSignaledFtraceEvent dma_fence_signaled = 416;
     DmaFenceWaitStartFtraceEvent dma_fence_wait_start = 417;
     DmaFenceWaitEndFtraceEvent dma_fence_wait_end = 418;
+    EdgetpuMapBufferStartFtraceEvent edgetpu_map_buffer_start = 419;
+    EdgetpuMapBufferEndFtraceEvent edgetpu_map_buffer_end = 420;
+    EdgetpuMapDmabufStartFtraceEvent edgetpu_map_dmabuf_start = 421;
+    EdgetpuMapDmabufEndFtraceEvent edgetpu_map_dmabuf_end = 422;
   }
 }

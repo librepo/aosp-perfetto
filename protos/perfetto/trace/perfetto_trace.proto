@@ -3803,6 +3803,39 @@ message DrmVblankEventDeliveredFtraceEvent {
 
 // End of protos/perfetto/trace/ftrace/drm.proto
 
+// Begin of protos/perfetto/trace/ftrace/edgetpu.proto
+
+message EdgetpuMapBufferStartFtraceEvent {
+  optional uint32 die_index = 1;
+  optional uint32 flags = 2;
+  optional uint64 host_address = 3;
+  optional uint64 size = 4;
+}
+message EdgetpuMapBufferEndFtraceEvent {
+  optional uint64 device_address = 1;
+  optional uint32 die_index = 2;
+  optional uint32 flags = 3;
+  optional uint64 host_address = 4;
+  optional uint64 size = 5;
+}
+message EdgetpuMapDmabufStartFtraceEvent {
+  optional uint32 die_index = 1;
+  optional int32 dmabuf_fd = 2;
+  optional uint32 flags = 3;
+  optional uint64 offset = 4;
+  optional uint64 size = 5;
+}
+message EdgetpuMapDmabufEndFtraceEvent {
+  optional uint64 device_address = 1;
+  optional uint32 die_index = 2;
+  optional int32 dmabuf_fd = 3;
+  optional uint32 flags = 4;
+  optional uint64 offset = 5;
+  optional uint64 size = 6;
+}
+
+// End of protos/perfetto/trace/ftrace/edgetpu.proto
+
 // Begin of protos/perfetto/trace/ftrace/ext4.proto
 
 message Ext4DaWriteBeginFtraceEvent {
@@ -6510,6 +6543,10 @@ message FtraceEvent {
     DmaFenceSignaledFtraceEvent dma_fence_signaled = 416;
     DmaFenceWaitStartFtraceEvent dma_fence_wait_start = 417;
     DmaFenceWaitEndFtraceEvent dma_fence_wait_end = 418;
+    EdgetpuMapBufferStartFtraceEvent edgetpu_map_buffer_start = 419;
+    EdgetpuMapBufferEndFtraceEvent edgetpu_map_buffer_end = 420;
+    EdgetpuMapDmabufStartFtraceEvent edgetpu_map_dmabuf_start = 421;
+    EdgetpuMapDmabufEndFtraceEvent edgetpu_map_dmabuf_end = 422;
   }
 }
 
