@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb40312d_6fe00289",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947493
+      },
+      "writtenOn": "2022-04-15T18:56:21Z",
+      "side": 1,
+      "message": "This example shows a problem that can happen when mempcpy(dst, src, 0) called for\nsrc\u003dnullptr and size\u003d0 without nullptr check:\nhttps://godbolt.org/z/Tzb5boW1P\n\nThis example is artificial but it is possible at high optimization level.",
+      "revId": "ae72709c353450cbe721001e4f26163afdcbc57a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
