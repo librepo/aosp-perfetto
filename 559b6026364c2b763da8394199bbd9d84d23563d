@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17eeafab_5b4319df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1096171
+      },
+      "writtenOn": "2022-04-15T01:08:37Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "d721bf05_0fc1579d",
+      "revId": "559b6026364c2b763da8394199bbd9d84d23563d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e13e19e_2a2c77e4",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-04-13T11:00:39Z",
       "side": 1,
       "message": "nit: SchedRing()",
+      "range": {
+        "startLine": 88,
+        "startChar": 45,
+        "endLine": 88,
+        "endChar": 54
+      },
+      "revId": "559b6026364c2b763da8394199bbd9d84d23563d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8749b62c_fe16426a",
+        "filename": "src/trace_processor/importers/ftrace/drm_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1096171
+      },
+      "writtenOn": "2022-04-15T01:08:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e13e19e_2a2c77e4",
       "range": {
         "startLine": 88,
         "startChar": 45,
@@ -64,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d62974c_655cb311",
+        "filename": "src/trace_processor/importers/ftrace/drm_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1096171
+      },
+      "writtenOn": "2022-04-15T01:08:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0bf92df_b980f89d",
+      "range": {
+        "startLine": 241,
+        "startChar": 65,
+        "endLine": 244,
+        "endChar": 0
+      },
+      "revId": "559b6026364c2b763da8394199bbd9d84d23563d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ffaaae7_d9dcbc65",
@@ -87,6 +153,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ee062f0_03a1f51e",
+        "filename": "src/trace_processor/importers/ftrace/drm_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1096171
+      },
+      "writtenOn": "2022-04-15T01:08:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ffaaae7_d9dcbc65",
+      "range": {
+        "startLine": 260,
+        "startChar": 60,
+        "endLine": 263,
+        "endChar": 11
+      },
+      "revId": "559b6026364c2b763da8394199bbd9d84d23563d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7883af57_b9938a07",
@@ -100,6 +190,30 @@
       "writtenOn": "2022-04-13T11:00:39Z",
       "side": 1,
       "message": "nit: GetSchedRingByName",
+      "range": {
+        "startLine": 91,
+        "startChar": 13,
+        "endLine": 91,
+        "endChar": 25
+      },
+      "revId": "559b6026364c2b763da8394199bbd9d84d23563d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acca1668_d80bcec9",
+        "filename": "src/trace_processor/importers/ftrace/drm_tracker.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1096171
+      },
+      "writtenOn": "2022-04-15T01:08:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7883af57_b9938a07",
       "range": {
         "startLine": 91,
         "startChar": 13,
@@ -135,6 +249,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "456525f3_4da7735f",
+        "filename": "src/trace_processor/importers/ftrace/drm_tracker.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1096171
+      },
+      "writtenOn": "2022-04-15T01:08:37Z",
+      "side": 1,
+      "message": "Switched to deque.  As fences are scheduled/signaled, I need to push/pop them to/from pending_fences in an FIFO order.  If there is a better container, I am happy to use it.",
+      "parentUuid": "6a5c9a1e_944e4676",
+      "range": {
+        "startLine": 96,
+        "startChar": 28,
+        "endLine": 97,
+        "endChar": 40
+      },
+      "revId": "559b6026364c2b763da8394199bbd9d84d23563d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "13eb4a26_c15c416e",
         "filename": "src/trace_processor/importers/ftrace/drm_tracker.h",
         "patchSetId": 3
@@ -146,6 +284,30 @@
       "writtenOn": "2022-04-13T11:00:39Z",
       "side": 1,
       "message": "nit: GetFenceTimelineByName",
+      "range": {
+        "startLine": 99,
+        "startChar": 17,
+        "endLine": 99,
+        "endChar": 33
+      },
+      "revId": "559b6026364c2b763da8394199bbd9d84d23563d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "376daf00_14b08006",
+        "filename": "src/trace_processor/importers/ftrace/drm_tracker.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1096171
+      },
+      "writtenOn": "2022-04-15T01:08:37Z",
+      "side": 1,
+      "message": "Renamed to GetFenceTimeByContext.  The lookup is via the unique kernel fence context id.",
+      "parentUuid": "13eb4a26_c15c416e",
       "range": {
         "startLine": 99,
         "startChar": 17,
