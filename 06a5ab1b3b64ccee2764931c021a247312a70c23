@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87a59058_ed916ebc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-04-16T14:57:32Z",
+      "side": 1,
+      "message": "Primiano \u0026 Sami, PTAL (or delegate ;))",
+      "revId": "06a5ab1b3b64ccee2764931c021a247312a70c23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
