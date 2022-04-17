@@ -33,6 +33,46 @@
       "message": "I am sorry but I am a bit uncomfortable increasing the codegen and the amount of branches on the fastpath for a problem that so far seems mostly theoretical.\nDo we have a case of a compiler that emits code that actually hits this UB.\n\nThis is just speweing extra member field, increasing code complexity, worsening code readability, creating extra branch predictor pressure for very very very little benefits.",
       "revId": "ae72709c353450cbe721001e4f26163afdcbc57a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf4a7cf7_d44a8b34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-04-17T07:48:11Z",
+      "side": 1,
+      "message": "(Pressed enter too soon).\n\nIn general, I am really thankful for your efforts to make the code UBsan-clean, but not at this cost. Either we figure out a way that doesn\u0027t make the hot path slower and less readable, or we\u0027ll live with this.\n\nI cannot justify the cost of making the code more complex and unreadable to comply with the way C++ lawyercats have worded specs (unless it becomes an *actual* problem). At some point if you read specs for long enough, every other lines of C++ has some \"formal UB violation\" but then the world runs on that code.\n\nThe thing that really annoys me * is that this is very basic pointer arithmetic. I don\u0027t see a good reason why the compiler should not reflect the arith as written, and instead requires to cast thing to unitptr_t.\n\n(note: I am NOT annoyed by you, I am actually very thankful for this discussion. I am annoyed at C++ rules)\n\nMy theory is that if this UB is ever enforced (i.e. if compilers actually start doing anything different) a lot of code everywhere will stop working and people will stop using that version of the compiler.\n\nIn other words, pointer arithmetic is, at this point, too big too fail, regardless of the clever and sophisticated way C++ lawyercats worded it.\n\n",
+      "revId": "ae72709c353450cbe721001e4f26163afdcbc57a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b425e7e8_089e91ef",
+        "filename": "src/protozero/scattered_stream_writer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-04-17T07:48:11Z",
+      "side": 1,
+      "message": "this memset is never hit in production code, is only on debug builds. Is this really a problem? why? \n\nIf it is, I\u0027d much rather do something scoped to this memset, rather than pushing the cost to production/release code",
+      "range": {
+        "startLine": 92,
+        "startChar": 2,
+        "endLine": 92,
+        "endChar": 8
+      },
+      "revId": "ae72709c353450cbe721001e4f26163afdcbc57a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
