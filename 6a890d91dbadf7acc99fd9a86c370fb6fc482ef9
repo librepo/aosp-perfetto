@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ffae06c_e9d2e0ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-04-17T07:36:17Z",
+      "side": 1,
+      "message": "Ah makes sense, I guess previously os.chdir(os.path.dirname(path)) would become os.chdir(\"\")",
+      "revId": "6a890d91dbadf7acc99fd9a86c370fb6fc482ef9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
