@@ -16,6 +16,23 @@
       "message": "This example shows a problem that can happen when mempcpy(dst, src, 0) called for\nsrc\u003dnullptr and size\u003d0 without nullptr check:\nhttps://godbolt.org/z/Tzb5boW1P\n\nThis example is artificial but it is possible at high optimization level.",
       "revId": "ae72709c353450cbe721001e4f26163afdcbc57a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f301277_b4141d89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-04-17T07:38:54Z",
+      "side": 1,
+      "message": "I am sorry but I am a bit uncomfortable increasing the codegen and the amount of branches on the fastpath for a problem that so far seems mostly theoretical.\nDo we have a case of a compiler that emits code that actually hits this UB.\n\nThis is just speweing extra member field, increasing code complexity, worsening code readability, creating extra branch predictor pressure for very very very little benefits.",
+      "revId": "ae72709c353450cbe721001e4f26163afdcbc57a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
