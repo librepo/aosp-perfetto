@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bef86dd7_ab1eb241",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947493
+      },
+      "writtenOn": "2022-04-17T13:59:59Z",
+      "side": 1,
+      "message": "I reverted patchset-2 to initial patchset-1 that fixes only initial issue.\nI\u0027m sorry if I wasted your time.\n\nDetected \u0027applying non-zero offset to null pointer\u0027 is false-positive because result of `end \u003d write_ptr_ + size` is temporary value that never deferenced or used.\nThe easiest way to make UBSAN happy is use uintptr_t or supression pragma.\nAnother way is to recomend everyone (outside of chromium) to add the perfetto library into the UBSAN exclusion list.\nNow, after discussion, I don\u0027t know which way is better.\n\n\nRegarding undefined behavior I agree with you in general.\n\nAs for me, it is strange that `memcpy` (and other C-routines) is ill-formed for `memset(nullptr, nullptr, 0)`.\n\nBut it is more strange that compiler propagates (exploits) memcpy\u0027s input contract outside of memcpy call even if it decided to eliminate memcpy due to size\u003d0 (https://godbolt.org/z/Tzb5boW1P).\nProbably I can reproduce this strange optimization inside perfetto unittests but it will be very synthetic test.\n\nI didn\u0027t examine real calls of WriteBytes() inside perfetto before submitted code, this is my miss.\nUsing search I\u0027ve examined call graphs ends with WriteBytes() call. As I see, all possible call are safe from point of view aggressive optimization.\n1. protozero/messages.h calls WriteToStream with a fixed size local buffer as memcpy\u0027s argument in several methods. These methods are safe.\n2. protozero/messages.h exposes `AppendRawProtoBytes` that can be inlined. But this method is called from `perfetto.cc` only and it is never called from `perfetto.h`. So user-code can\u0027t be affected by UB-propagated optimization.\n\nHowever I agree with UBSAN and standard about initial issue connected with `nullptr + non-zero-integral`.\nUBSAN checks this statement:\n```\nIf both the pointer operand and the result point to elements of the same array object, or one past the last element of the array object, the evaluation shall not produce an overﬂow; otherwise, the behavior is undeﬁned.\n```\nThe nullptr pointer can point only to zero span array object.\nThis statement matters for heterogeneous memory (cluster, GPU, specialized MCU/DSP).\n\nThis is an example of optimization that exploits this UB:\nhttps://stackoverflow.com/questions/23683029/is-gccs-option-o2-breaking-this-small-program-or-do-i-have-undefined-behavior",
+      "parentUuid": "cf4a7cf7_d44a8b34",
+      "revId": "ae72709c353450cbe721001e4f26163afdcbc57a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b425e7e8_089e91ef",
         "filename": "src/protozero/scattered_stream_writer.cc",
         "patchSetId": 2
@@ -65,6 +83,30 @@
       "writtenOn": "2022-04-17T07:48:11Z",
       "side": 1,
       "message": "this memset is never hit in production code, is only on debug builds. Is this really a problem? why? \n\nIf it is, I\u0027d much rather do something scoped to this memset, rather than pushing the cost to production/release code",
+      "range": {
+        "startLine": 92,
+        "startChar": 2,
+        "endLine": 92,
+        "endChar": 8
+      },
+      "revId": "ae72709c353450cbe721001e4f26163afdcbc57a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c10607e_e396858b",
+        "filename": "src/protozero/scattered_stream_writer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1947493
+      },
+      "writtenOn": "2022-04-17T13:59:59Z",
+      "side": 1,
+      "message": "This changes is needed only if `dummy_` is used as the nullptr-workarond for write_ptr_. It is not needed anymore (`memset` has the same requirements as `memcpy` has).",
+      "parentUuid": "b425e7e8_089e91ef",
       "range": {
         "startLine": 92,
         "startChar": 2,

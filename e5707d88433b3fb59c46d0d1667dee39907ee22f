@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fc9997d_6cb6c27c",
+        "filename": "include/perfetto/protozero/scattered_stream_writer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1947493
+      },
+      "writtenOn": "2022-04-17T13:59:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65c3ea22_cfb66bb2",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 6
+      },
+      "revId": "e5707d88433b3fb59c46d0d1667dee39907ee22f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6274bdf_97a48388",
