@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edfed589_1c8a4131",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947493
+      },
+      "writtenOn": "2022-04-18T16:18:17Z",
+      "side": 1,
+      "message": "Proposed fix won\u0027t work.\nWith this fix `-fsanitize\u003dundefined` detects nullptr passed into memcpy.\nThe only way is suppressing these warnings ether in perfetto code or in user-project.\n```\n../../include/perfetto/protozero/scattered_stream_writer.h:69:12: runtime error: null pointer passed as argument 1, which is declared to never be null\n/usr/include/string.h:44:28: note: nonnull attribute specified here\nSUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../../include/perfetto/protozero/scattered_stream_writer.h:69:12 in \n```\n",
+      "revId": "c51c83b657e89d497aadd1095a1d930b37492229",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
