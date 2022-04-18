@@ -39,6 +39,30 @@
       },
       "revId": "edf0aa3c25b8a04ae7ec04cce618bc2962cd9344",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c36f142_189f2305",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1872738
+      },
+      "writtenOn": "2022-04-18T05:44:45Z",
+      "side": 1,
+      "message": "Perfetto team recommands to run \"git cl format\" before uploading CLs. It seems ufs patch owner doesn\u0027t follow it.",
+      "parentUuid": "be327d64_d519fd20",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 175,
+        "endChar": 64
+      },
+      "revId": "edf0aa3c25b8a04ae7ec04cce618bc2962cd9344",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
