@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78c49afe_b2c6b124",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1872738
+      },
+      "writtenOn": "2022-04-18T03:37:55Z",
+      "side": 1,
+      "message": "re-trigger for patch5  remove redundant text input",
+      "revId": "edf0aa3c25b8a04ae7ec04cce618bc2962cd9344",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
