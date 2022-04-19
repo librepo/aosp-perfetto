@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68c592a0_9ecdab00",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 17
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-04-19T08:23:00Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "a0d6d7d1_47449ab8",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 24
+      },
+      "revId": "286aba51d883499d5ad7f856dad71de0a80140a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ae80cce_274c9807",
@@ -79,6 +103,24 @@
       "side": 0,
       "message": "Doesn\u0027t look like it. `globals.state.queries` is only read in these two places:\n\nhttp://shortn/_18had5Rl5n\nhttp://shortn/_wC7lrJ5b1j\n\nThe existing logic looks a bit error-prone. We store all the queries in an array, with the `engineId` for each query. But then we execute all queries for all engines anyway.\n\nAn alternative to removing `engineid` is to change this logic to only process queries for the engine for which they are intended: http://shortn/_18had5Rl5n.\n\nThat `engineId` is always hardcoded to `0` in all calls to `executeQuery` is also problematic.(for instance http://shortn/_tWsrN9drzd)\n\n\nI think `engineId` should be either the `currentEngineId` or undefined.\n\nDo you think this alternative is better?",
       "parentUuid": "9ae80cce_274c9807",
+      "revId": "286aba51d883499d5ad7f856dad71de0a80140a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40dbcccc_21312f73",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 17
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-04-19T08:23:00Z",
+      "side": 0,
+      "message": "Makes sense!",
+      "parentUuid": "7c1659c6_d22fc831",
       "revId": "286aba51d883499d5ad7f856dad71de0a80140a3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

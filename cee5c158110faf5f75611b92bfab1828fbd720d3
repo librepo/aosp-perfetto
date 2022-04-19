@@ -16,6 +16,23 @@
       "message": "Thanks for the feedbacks. Replied to the comments for some further clarifications.",
       "revId": "cee5c158110faf5f75611b92bfab1828fbd720d3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "569acd92_66173576",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 19
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-04-19T08:23:00Z",
+      "side": 1,
+      "message": "I think this might cause issues when we load state from a permalink right?\nBecause the state in the permalink might have used (e.g.) id \u003d 17 but if in the current instance of the UI the generators on id \u003d 15 we\u0027ll run into issues when we end up getting id \u003d 17 from the generator and it conflicts with what we have already.",
+      "revId": "cee5c158110faf5f75611b92bfab1828fbd720d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
