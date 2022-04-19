@@ -923,7 +923,7 @@ export const StateActions = {
     }
   },
 
-  togglePivotTableRedux(state: StateDraft, args: {selectionArea: Area|null}) {
+  togglePivotTableRedux(state: StateDraft, args: {selectionArea: string|null}) {
     state.pivotTableRedux.selectionArea = args.selectionArea;
   },
 
@@ -1010,6 +1010,10 @@ export const StateActions = {
 
   dismissFlamegraphModal(state: StateDraft, _: {}) {
     state.flamegraphModalDismissed = true;
+  },
+
+  setPivotTableEditMode(state: StateDraft, args: {editMode: boolean}) {
+    state.pivotTableRedux.editMode = args.editMode;
   }
 };
 
