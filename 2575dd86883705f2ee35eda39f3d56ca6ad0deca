@@ -16,6 +16,24 @@
       "message": "Let\u0027s see if any tests break actually before landing this; if it doesn\u0027t would be good to add a test to make sure this doesn\u0027t break down the line.",
       "revId": "2575dd86883705f2ee35eda39f3d56ca6ad0deca",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82f413b7_64eec217",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947956
+      },
+      "writtenOn": "2022-04-19T13:55:46Z",
+      "side": 1,
+      "message": "I can add a smoke test using the current `fuchsia_trace.fxt` which would verify the types of tracks that were generated to ensure that `process_counter_track` is the type for counters. Let me know if you want me to upload it to this CL or if it is good as-is. Thanks.",
+      "parentUuid": "46890e37_b4cb2fde",
+      "revId": "2575dd86883705f2ee35eda39f3d56ca6ad0deca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
