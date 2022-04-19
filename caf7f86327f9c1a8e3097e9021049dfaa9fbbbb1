@@ -34,6 +34,24 @@
       "parentUuid": "f5ce083d_1ead8253",
       "revId": "caf7f86327f9c1a8e3097e9021049dfaa9fbbbb1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8cbcb4f_47985ce1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1872738
+      },
+      "writtenOn": "2022-04-19T12:46:27Z",
+      "side": 1,
+      "message": "IIUC, Simon patch shows the time slicw when device realy enter suspend and exit resume state. For the perforamnce viewpoint, we care about the procedures before enter suspend and exit resume state. For example, dogfooder report fingerprint unlock is slow, if something wrong happened at resume procedures, this patch would be helpful.",
+      "parentUuid": "d20489e1_4fd9a923",
+      "revId": "caf7f86327f9c1a8e3097e9021049dfaa9fbbbb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
