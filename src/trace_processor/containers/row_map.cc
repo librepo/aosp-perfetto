@@ -21,6 +21,9 @@ namespace trace_processor {
 
 namespace {
 
+RowMap SelectIvWithIv(const std::vector<uint32_t>& iv,
+                      const std::vector<uint32_t>& selector);
+
 RowMap SelectRangeWithRange(uint32_t start,
                             uint32_t end,
                             uint32_t selector_start,
@@ -78,6 +81,10 @@ RowMap SelectBvWithRange(const BitVector& bv,
   PERFETTO_DCHECK(selector_end <= bv.GetNumBitsSet());
 
   BitVector ret = bv.Copy();
+  if (selector_start == 0 && selector_end == bv.GetNumBitsSet()) {
+    return RowMap(std::move(ret));
+  }
+
   for (auto it = ret.IterateSetBits(); it; it.Next()) {
     auto set_idx = it.ordinal();
     if (set_idx < selector_start || set_idx >= selector_end)
@@ -95,8 +102,19 @@ RowMap SelectBvWithBv(const BitVector& bv, const BitVector& selector) {
 RowMap SelectBvWithIv(const BitVector& bv,
                       const std::vector<uint32_t>& selector) {
   std::vector<uint32_t> iv(selector.size());
+
+  // TODO(lalitm): we can be a bit more precise here and find the
+  // exact switchover point when it's more efficient to just convert
+  // to an index vector.
+  if (selector.size() > bv.size()) {
+    std::vector<uint32_t> bv_conv(bv.GetNumBitsSet());
+    for (auto it = bv.IterateSetBits(); it; it.Next()) {
+      bv_conv[it.ordinal()] = it.index();
+    }
+    return SelectIvWithIv(bv_conv, selector);
+  }
+
   for (uint32_t i = 0; i < selector.size(); ++i) {
-    // TODO(lalitm): this is pretty inefficient.
     iv[i] = bv.IndexOfNthSet(selector[i]);
   }
   return RowMap(std::move(iv));

@@ -386,6 +386,9 @@ void DbSqliteTable::Cursor::TryCacheCreateSortedTable(
     // Check if the new constraint set is cached by another cursor.
     sorted_cache_table_ =
         cache_->GetIfCached(upstream_table_, qc.constraints());
+
+    PERFETTO_ELOG("%p %p",
+                  static_cast<const void*>(upstream_table_) static_table_);
     return;
   }
 
