@@ -52,6 +52,98 @@
       "parentUuid": "d20489e1_4fd9a923",
       "revId": "caf7f86327f9c1a8e3097e9021049dfaa9fbbbb1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6abae8be_7105fbd9",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-04-19T14:10:06Z",
+      "side": 1,
+      "message": "nit: Suspend/Resume Latency",
+      "range": {
+        "startLine": 119,
+        "startChar": 42,
+        "endLine": 119,
+        "endChar": 64
+      },
+      "revId": "caf7f86327f9c1a8e3097e9021049dfaa9fbbbb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b62b56f_0ea7c3bc",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2092,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-04-19T14:10:06Z",
+      "side": 1,
+      "message": "nit: I\u0027d just inline this.",
+      "range": {
+        "startLine": 2091,
+        "startChar": 0,
+        "endLine": 2092,
+        "endChar": 50
+      },
+      "revId": "caf7f86327f9c1a8e3097e9021049dfaa9fbbbb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f54f477_62e2ef2a",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2093,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-04-19T14:10:06Z",
+      "side": 1,
+      "message": "out of curiousity: what is evt.val\u0027s meaning? does it depend on the event?",
+      "range": {
+        "startLine": 2093,
+        "startChar": 63,
+        "endLine": 2093,
+        "endChar": 72
+      },
+      "revId": "caf7f86327f9c1a8e3097e9021049dfaa9fbbbb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d21a052f_bf84a3e9",
+        "filename": "test/trace_processor/power/suspend_resume.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-04-19T14:10:06Z",
+      "side": 1,
+      "message": "nit: this should just be JOIN",
+      "range": {
+        "startLine": 6,
+        "startChar": 12,
+        "endLine": 7,
+        "endChar": 11
+      },
+      "revId": "caf7f86327f9c1a8e3097e9021049dfaa9fbbbb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
