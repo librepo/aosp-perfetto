@@ -88,6 +88,24 @@
       "parentUuid": "e2ffa0a0_8810bce0",
       "revId": "2575dd86883705f2ee35eda39f3d56ca6ad0deca",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37bc74a1_37bedaf6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947956
+      },
+      "writtenOn": "2022-04-19T16:49:28Z",
+      "side": 1,
+      "message": "Switched `NULL` to `\"[NULL]\"` and added new line to the end of the file.",
+      "parentUuid": "7a1aaa57_2bc81916",
+      "revId": "2575dd86883705f2ee35eda39f3d56ca6ad0deca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
