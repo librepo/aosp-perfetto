@@ -172,6 +172,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b0d15e6_1701d9de",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2088,
+      "author": {
+        "id": 1872738
+      },
+      "writtenOn": "2022-04-19T15:09:39Z",
+      "side": 1,
+      "message": "Thanks. Plan to delete the workaround at the seperated CL.",
+      "parentUuid": "9f4e4926_da66eaed",
+      "range": {
+        "startLine": 2086,
+        "startChar": 67,
+        "endLine": 2088,
+        "endChar": 0
+      },
+      "revId": "caf7f86327f9c1a8e3097e9021049dfaa9fbbbb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b62b56f_0ea7c3bc",
