@@ -15,6 +15,7 @@
  */
 
 #include "src/trace_processor/importers/proto/android_probes_module.h"
+#include <utility>
 
 #include "perfetto/base/build_config.h"
 #include "perfetto/ext/base/string_writer.h"
@@ -126,8 +127,10 @@ ModuleResult AndroidProbesModule::TokenizePacket(
       writer.AppendStringView(desc.rail_name());
       writer.AppendStringView("_uws");
     }
-    AndroidProbesTracker::GetOrCreate(context_)->SetPowerRailName(
-        desc.index(), context_->storage->InternString(writer.GetStringView()));
+    AndroidProbesTracker::GetOrCreate(context_)->SetPowerRailNames(
+        desc.index(),
+        std::make_pair(context_->storage->InternString(writer.GetStringView()),
+                       context_->storage->InternString(desc.rail_name())));
   }
 
   // For each energy data message, turn it into its own trace packet
