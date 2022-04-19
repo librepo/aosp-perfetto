@@ -79,6 +79,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "35f2ed5b_dcbcbe31",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2088,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-04-19T14:12:29Z",
+      "side": 1,
+      "message": "Also, given we\u0027re adding proper parsing for this now, I\u0027d also move the code at \n\nhttps://source.corp.google.com/android/external/perfetto/src/trace_processor/metrics/sql/android/android_batt.sql;l\u003d87\n\nto this function",
+      "range": {
+        "startLine": 2086,
+        "startChar": 67,
+        "endLine": 2088,
+        "endChar": 0
+      },
+      "revId": "caf7f86327f9c1a8e3097e9021049dfaa9fbbbb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2b62b56f_0ea7c3bc",
         "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
         "patchSetId": 6
