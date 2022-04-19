@@ -34,6 +34,24 @@
       "parentUuid": "46890e37_b4cb2fde",
       "revId": "2575dd86883705f2ee35eda39f3d56ca6ad0deca",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21db24fb_dec40676",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-04-19T14:07:51Z",
+      "side": 1,
+      "message": "Yes please adding a smoke test would be good.",
+      "parentUuid": "82f413b7_64eec217",
+      "revId": "2575dd86883705f2ee35eda39f3d56ca6ad0deca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
