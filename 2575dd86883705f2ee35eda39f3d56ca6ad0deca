@@ -70,6 +70,24 @@
       "parentUuid": "21db24fb_dec40676",
       "revId": "2575dd86883705f2ee35eda39f3d56ca6ad0deca",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a1aaa57_2bc81916",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-04-19T16:19:16Z",
+      "side": 1,
+      "message": "The CI is saying this is the diff:\n```\n[00:03:28] Command line:\n[00:03:28] out/dist/trace_processor_shell -q /ci/ramdisk/src/test/trace_processor/fuchsia/smoke_type.sql --perf-file /tmp/tmpjaqzuh21 /ci/ramdisk/src/test/data/fuchsia_trace.fxt\n[00:03:28] --- expected\n[00:03:28] +++ actual\n[00:03:28] @@ -1,11 +1,11 @@\n[00:03:28]  \"id\",\"name\",\"type\"\n[00:03:28] -0,NULL,\"thread_track\"\n[00:03:28] -1,NULL,\"thread_track\"\n[00:03:28] -2,NULL,\"thread_track\"\n[00:03:28] -3,NULL,\"thread_track\"\n[00:03:28] -4,NULL,\"thread_track\"\n[00:03:28] +0,\"[NULL]\",\"thread_track\"\n[00:03:28] +1,\"[NULL]\",\"thread_track\"\n[00:03:28] +2,\"[NULL]\",\"thread_track\"\n[00:03:28] +3,\"[NULL]\",\"thread_track\"\n[00:03:28] +4,\"[NULL]\",\"thread_track\"\n[00:03:28]  5,\"cpu_usage:average_cpu_percentage\",\"process_counter_track\"\n[00:03:28] -6,NULL,\"thread_track\"\n[00:03:28] -7,NULL,\"thread_track\"\n[00:03:28] -8,NULL,\"thread_track\"\n[00:03:28] -9,NULL,\"thread_track\"+6,\"[NULL]\",\"thread_track\"\n[00:03:28] +7,\"[NULL]\",\"thread_track\"\n[00:03:28] +8,\"[NULL]\",\"thread_track\"\n[00:03:28] +9,\"[NULL]\",\"thread_track\"\n```\n\n\nTo run the script locally, you need to do:\n```tools/diff_test_trace_processor.py \u003cout directory\u003e/trace_processor_shell```",
+      "parentUuid": "e2ffa0a0_8810bce0",
+      "revId": "2575dd86883705f2ee35eda39f3d56ca6ad0deca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
