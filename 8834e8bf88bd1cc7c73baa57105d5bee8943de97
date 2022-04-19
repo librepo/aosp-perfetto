@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01f9e20e_90dc6911",
+        "filename": "src/trace_processor/importers/ftrace/drm_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-04-19T12:47:07Z",
+      "side": 1,
+      "message": "nit; You can inline row into the Intern call.",
+      "range": {
+        "startLine": 45,
+        "startChar": 26,
+        "endLine": 48,
+        "endChar": 54
+      },
+      "revId": "8834e8bf88bd1cc7c73baa57105d5bee8943de97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a26d546_a65971e9",
+        "filename": "src/trace_processor/importers/ftrace/drm_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-04-19T12:47:07Z",
+      "side": 1,
+      "message": "nit: here and multiple times below:\nPlease use\n// this style of comment\nnot\n/* this style of comment */",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 26
+      },
+      "revId": "8834e8bf88bd1cc7c73baa57105d5bee8943de97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef809212_2aeb281d",
+        "filename": "src/trace_processor/importers/ftrace/drm_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-04-19T12:47:07Z",
+      "side": 1,
+      "message": "nit; You can inline row into the Intern call.",
+      "range": {
+        "startLine": 83,
+        "startChar": 64,
+        "endLine": 86,
+        "endChar": 0
+      },
+      "revId": "8834e8bf88bd1cc7c73baa57105d5bee8943de97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c504f1d_e8036a3b",
+        "filename": "src/trace_processor/importers/ftrace/drm_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-04-19T12:47:07Z",
+      "side": 1,
+      "message": "You can just Erase directly here and rely on the return value of Erase to tell you whether or not the element was in the map instead of doing Find + Erase.",
+      "range": {
+        "startLine": 154,
+        "startChar": 75,
+        "endLine": 160,
+        "endChar": 40
+      },
+      "revId": "8834e8bf88bd1cc7c73baa57105d5bee8943de97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2417b92f_f5fe1612",
+        "filename": "src/trace_processor/importers/ftrace/drm_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-04-19T12:47:07Z",
+      "side": 1,
+      "message": "Can we add a comment saying why we\u0027re ignoring these events?",
+      "range": {
+        "startLine": 210,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 11
+      },
+      "revId": "8834e8bf88bd1cc7c73baa57105d5bee8943de97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12886c58_099160b4",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-04-19T12:47:07Z",
+      "side": 1,
+      "message": "Instead of having this layer of indirection, I\u0027d probably just make DrmTracker take a proto::ConstBytes and call this method directly here (like we do for RssStat above).",
+      "range": {
+        "startLine": 745,
+        "startChar": 14,
+        "endLine": 786,
+        "endChar": 0
+      },
+      "revId": "8834e8bf88bd1cc7c73baa57105d5bee8943de97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
