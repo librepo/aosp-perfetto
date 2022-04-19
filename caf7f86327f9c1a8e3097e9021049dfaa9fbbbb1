@@ -16,6 +16,24 @@
       "message": "Thanks for the CL.\nWill leave this to Lalit as he is the right person for TP CLs. Also +simonmacm as he has been looking into S/R in the past and might have thoughts.",
       "revId": "caf7f86327f9c1a8e3097e9021049dfaa9fbbbb1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d20489e1_4fd9a923",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-04-19T12:22:58Z",
+      "side": 1,
+      "message": "Pressed enter too early. continuing from my previous message.\nOne thing I remember from Simon is that there are way more S/R ftrace events than actual S/Rs. IIRC only few of those ftrace events are about real S/R. Can\u0027t remember the details but I remember that at some point Simon concluded we had to look into the string of the S/R event to tell if something is really a S/R or not.\n\nShouldn\u0027t affect this as well? I don\u0027t know enough of S/R to tell myself.",
+      "parentUuid": "f5ce083d_1ead8253",
+      "revId": "caf7f86327f9c1a8e3097e9021049dfaa9fbbbb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
