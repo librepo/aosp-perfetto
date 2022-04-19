@@ -52,6 +52,24 @@
       "parentUuid": "82f413b7_64eec217",
       "revId": "2575dd86883705f2ee35eda39f3d56ca6ad0deca",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2ffa0a0_8810bce0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947956
+      },
+      "writtenOn": "2022-04-19T14:45:49Z",
+      "side": 1,
+      "message": "Added a smoke test using `fuchsia_trace.fxt`. I tried running it using `./trace_processor_minimal_smoke_tests` and `./perfetto_unittests` but I\u0027m not sure if that runs all smoke tests. I\u0027m sure if it doesn\u0027t pass gerrit it let me know shortly :) but tell me what command I need to execute to make sure everything is good before it gets submitted to CQ. Thanks.",
+      "parentUuid": "21db24fb_dec40676",
+      "revId": "2575dd86883705f2ee35eda39f3d56ca6ad0deca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
