@@ -339,6 +339,7 @@ void TrackEventInternal::ResetIncrementalState(
 
   incr_state->last_timestamp_ns = sequence_timestamp.value;
   auto default_track = ThreadTrack::Current();
+  CounterTrack thread_time_counter_track("thread_time", default_track);
   {
     // Mark any incremental state before this point invalid. Also set up
     // defaults so that we don't need to repeat constant data for each packet.
@@ -371,7 +372,18 @@ void TrackEventInternal::ResetIncrementalState(
     } else {
       defaults->set_timestamp_clock_id(GetClockId());
     }
+    // defaults->add_extra_counter_track_uuids(thread_time_counter_track.uuid);
   }
+
+  auto thread_time_counter_packet = NewTracePacket(trace_writer, incr_state, tls_state, sequence_timestamp);
+
+  thread_time_counter_track.Serialize(thread_time_counter_packet->set_track_descriptor());
+
+  // WriteTrackDescriptor(thread_time, thread_time_counter_packet);
+
+  // TrackRegistry::Get()->(
+  //       track, NewTracePacket(trace_writer, incr_state, tls_state, sequence_timestamp));
+
 
   // Every thread should write a descriptor for its default track, because most
   // trace points won't explicitly reference it. We also write the process
@@ -417,6 +429,7 @@ TrackEventInternal::NewTracePacket(TraceWriterBase* trace_writer,
     if (PERFETTO_UNLIKELY(timestamp.clock_id != default_clock))
       packet->set_timestamp_clock_id(timestamp.clock_id);
   }
+  // packet.add_extra_counter_values(1234567);
   packet->set_sequence_flags(seq_flags);
   return packet;
 }
