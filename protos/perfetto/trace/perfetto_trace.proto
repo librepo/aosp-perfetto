@@ -1581,6 +1581,15 @@ message TrackEventConfig {
   // TRACE_EVENT macros are not written into the trace. Typed arguments will
   // still be emitted even if set to true.
   optional bool filter_debug_annotations = 7;
+
+  // Default : false (i.e. thread_time counter is not tracked by default)
+  // when true, every `track_event` will have a counter value corrosponding to
+  // thread_time. This value represents the total time consumed by that thread
+  // since it's creation. Note that if a thread is not scheduled by OS for some
+  // duration, that time won't be included in thread_time.
+  // Learn more : "CLOCK_THREAD_CPUTIME_ID" flag at
+  // https://linux.die.net/man/3/clock_gettime
+  optional bool enable_thread_time = 8;
 }
 
 // End of protos/perfetto/config/track_event/track_event_config.proto
