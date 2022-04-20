@@ -2144,6 +2144,40 @@ TEST_P(PerfettoApiTest, InlineTrackEventTypedArgs_NestedSingle) {
   std::vector<char> raw_trace = tracing_session->get()->ReadTraceBlocking();
 }
 
+TEST_P(PerfettoApiTest, TrackEventThreadTime) {
+  // Create a new trace session.
+
+  // for (auto flag : {true, false}) {
+  {
+    bool flag = true;
+
+    perfetto::protos::gen::TrackEventConfig te_cfg;
+    te_cfg.set_enable_thread_time(flag);
+    auto* tracing_session = NewTraceWithCategories({"test"}, te_cfg);
+
+    tracing_session->get()->StartBlocking();
+
+    TRACE_EVENT_BEGIN("foo", "event1");
+    TRACE_EVENT_BEGIN("foo", "event2");
+    TRACE_EVENT_BEGIN("foo", "event3");
+    TRACE_EVENT_END("foo");
+    TRACE_EVENT_END("foo");
+    TRACE_EVENT_END("foo");
+
+    tracing_session->get()->StopBlocking();
+
+    std::vector<char> raw_trace = tracing_session->get()->ReadTraceBlocking();
+    WriteFile((flag ? "/tmp/abc_e.pb" : "/tmp/abc_d.pb"), raw_trace);
+  }
+  // std::string trace(raw_trace.data(), raw_trace.size());
+
+  // Find typed argument.
+  // CheckLogMessagePresent(raw_trace);
+
+  // Find untyped argument.
+  // EXPECT_THAT(ReadSlicesFromTrace(raw_trace));
+}
+
 TEST_P(PerfettoApiTest, TrackEventArgs_TypedAndUntyped) {
   // Create a new trace session.
   auto* tracing_session = NewTraceWithCategories({"foo"});
