@@ -43,6 +43,10 @@ import StatCounters = protos.perfetto.protos.SysStatsConfig.StatCounters;
 import SysStatsConfig = protos.perfetto.protos.SysStatsConfig;
 import TraceConfig = protos.perfetto.protos.TraceConfig;
 import VmstatCounters = protos.perfetto.protos.VmstatCounters;
+import Frame = protos.perfetto.protos.IPCFrame;
+import IMethodInfo =
+    protos.perfetto.protos.IPCFrame.BindServiceReply.IMethodInfo;
+import ISlice = protos.perfetto.protos.ReadBuffersResponse.ISlice;
 
 // Trace Processor protos.
 import QueryArgs = protos.perfetto.protos.QueryArgs;
@@ -61,11 +65,14 @@ export {
   ComputeMetricArgs,
   ComputeMetricResult,
   DataSourceConfig,
+  Frame,
   FtraceConfig,
   HeapprofdConfig,
   IAndroidPowerConfig,
   IBufferConfig,
+  IMethodInfo,
   IProcessStatsConfig,
+  ISlice,
   ISysStatsConfig,
   ITraceConfig,
   JavaContinuousDumpConfig,
