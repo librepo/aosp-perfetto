@@ -39,6 +39,30 @@
       },
       "revId": "00aa39c0b37f546bd67d18d8093d5384319910cf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a04a414c_f766823a",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-04-20T09:27:48Z",
+      "side": 1,
+      "message": "I\u0027m usually trying to be quite cautious around the boundary between typed and untyped data - the problem with approach you propose is the total absence of runtime checks (`as` doesn\u0027t do any); and the code you propose is working now, but can be accidentally changed to stop working in subtle ways.\n\nFor example, in most languages you would expect changing `e \u003d\u003d\u003d true` to `e` to be a valid refactoring, which is not the case here: `({}).collapsed` evaluates to `undefined` but `({}).collapsed \u003d\u003d\u003d true` evaluates to `false`; in order to prevent that from happening such code can be commented, but explicit checking is just more robust IMO.\n\nThe worst thing is that such change might even work fine for a bit, because `undefined` acts as `false` in conditionals, and will get past simple checks during the development.",
+      "parentUuid": "9a9a21b4_fce90f21",
+      "range": {
+        "startLine": 221,
+        "startChar": 0,
+        "endLine": 225,
+        "endChar": 0
+      },
+      "revId": "00aa39c0b37f546bd67d18d8093d5384319910cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
