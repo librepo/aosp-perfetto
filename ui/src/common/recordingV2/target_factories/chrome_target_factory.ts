@@ -1,0 +1,50 @@
+// Copyright (C) 2022 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+
+import {RecordingTargetV2, TargetFactory} from '../recording_interfaces_v2';
+import {targetFactoryRegistry} from '../target_factory_registry';
+import {ChromeTarget} from '../targets/chrome_target';
+
+export const CHROME_WEBUSB_TARGET_FACTORY_KIND = 'ChromeTargetFactory';
+
+export class ChromeTargetFactory implements TargetFactory {
+  readonly kind = CHROME_WEBUSB_TARGET_FACTORY_KIND;
+  private targets: ChromeTarget[] = [];
+
+  constructor() {
+    this.targets = [
+      new ChromeTarget('Chrome OS (system trace)'),
+      new ChromeTarget('Chrome')
+    ];
+  }
+
+  getName(): string {
+    return 'Chrome';
+  }
+
+  listTargets(): RecordingTargetV2[] {
+    return this.targets;
+  }
+
+  listRecordingProblems(): string[] {
+    return [];
+  }
+
+  connectNewTarget(): Promise<RecordingTargetV2> {
+    return Promise.reject('Chrome targets unimplemented.');
+  }
+}
+
+targetFactoryRegistry.register(new ChromeTargetFactory());
