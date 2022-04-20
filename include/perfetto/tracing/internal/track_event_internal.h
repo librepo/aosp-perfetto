@@ -101,10 +101,12 @@ struct TrackEventTlsState {
       const auto& config = locked_ds->GetConfig();
       disable_incremental_timestamps = config.disable_incremental_timestamps();
       filter_debug_annotations = config.filter_debug_annotations();
+      enable_thread_time = config.enable_thread_time();
     }
   }
   bool disable_incremental_timestamps = false;
   bool filter_debug_annotations = false;
+  bool enable_thread_time = false;
 };
 
 struct TrackEventIncrementalState {
@@ -157,6 +159,7 @@ struct TrackEventIncrementalState {
   // counter track. The key (uint64_t) is the uuid of counter track.
   // The value is used for delta encoding of counter values.
   std::unordered_map<uint64_t, int64_t> last_counter_value_per_track;
+  int64_t last_thread_time_ns = 0;
 };
 
 // The backend portion of the track event trace point implemention. Outlined to
