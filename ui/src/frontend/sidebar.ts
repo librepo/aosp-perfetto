@@ -19,6 +19,7 @@ import {Actions} from '../common/actions';
 import {getCurrentChannel} from '../common/channels';
 import {TRACE_SUFFIX} from '../common/constants';
 import {ConversionJobStatus} from '../common/conversion_jobs';
+import {featureFlags} from '../common/feature_flags';
 import {EngineMode, TraceArrayBufferSource} from '../common/state';
 import * as version from '../gen/perfetto_version';
 
@@ -108,6 +109,17 @@ const GITILES_URL =
     'https://android.googlesource.com/platform/external/perfetto';
 
 let lastTabTitle = '';
+
+const HIRING_BANNER_FLAG = featureFlags.register({
+  id: 'showHiringBanner',
+  name: 'Show hiring banner',
+  description: 'Show the "We\'re hiring" banner link in the side bar.',
+  defaultValue: true
+});
+
+function shouldShowHiringBanner(): boolean {
+  return globals.isInternalUser && HIRING_BANNER_FLAG.get();
+}
 
 function createCannedQuery(query: string): (_: Event) => void {
   return (e: Event) => {
@@ -737,6 +749,8 @@ const SidebarFooter: m.Component = {
   view() {
     return m(
         '.sidebar-footer',
+
+
         m('button',
           {
             onclick: () => globals.dispatch(Actions.togglePerfDebug({})),
@@ -760,6 +774,17 @@ const SidebarFooter: m.Component = {
   }
 };
 
+class HiringBanner implements m.ClassComponent {
+  view() {
+    return m(
+        '.hiring-banner',
+        m('a',
+          {
+            href: 'https://goto2.corp.google.com/perfetto-open-roles',
+          },
+          'We\'re hiring!'));
+  }
+}
 
 export class Sidebar implements m.ClassComponent {
   private _redrawWhileAnimating =
@@ -859,6 +884,7 @@ export class Sidebar implements m.ClassComponent {
           ontransitionstart: () => this._redrawWhileAnimating.start(150),
           ontransitionend: () => this._redrawWhileAnimating.stop(),
         },
+        shouldShowHiringBanner() ? m(HiringBanner) : null,
         m(
             `header.${getCurrentChannel()}`,
             m(`img[src=${globals.root}assets/brand.png].brand`),
