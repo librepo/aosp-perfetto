@@ -80,7 +80,10 @@ export const MAX_TIME = 180;
 // serialisation+deserialisation.
 // 15: Added state for Pivot Table V2
 // 16: Added boolean tracking if the flamegraph modal was dismissed
-export const STATE_VERSION = 16;
+// 17:
+// - rename nextId to currentEngineId
+// - remove nextNoteId, nextAreaId
+export const STATE_VERSION = 17;
 
 export const SCROLLING_TRACK_GROUP = 'ScrollingTracks';
 
@@ -180,7 +183,7 @@ export interface EngineConfig {
 
 export interface QueryConfig {
   id: string;
-  engineId: string;
+  engineId?: string;
   query: string;
 }
 
@@ -393,9 +396,7 @@ export interface State {
   // tslint:disable-next-line:no-any
   [key: string]: any;
   version: number;
-  nextId: number;
-  nextNoteId: number;
-  nextAreaId: number;
+  currentEngineId?: string;
 
   /**
    * State of the ConfigEditor.
