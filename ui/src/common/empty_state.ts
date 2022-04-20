@@ -19,7 +19,12 @@ import {
 } from '../frontend/record_config';
 
 import {featureFlags} from './feature_flags';
-import {defaultTraceTime, State, STATE_VERSION} from './state';
+import {
+  defaultTraceTime,
+  NonSerializableState,
+  State,
+  STATE_VERSION
+} from './state';
 
 const AUTOLOAD_STARTED_CONFIG_FLAG = featureFlags.register({
   id: 'autoloadStartedConfig',
@@ -28,6 +33,10 @@ const AUTOLOAD_STARTED_CONFIG_FLAG = featureFlags.register({
       'This flag controls whether this config is automatically loaded.',
   defaultValue: true,
 });
+
+export function createEmptyNonSerializableState(): NonSerializableState {
+  return {anExample: new Set()};
+}
 
 export function createEmptyState(): State {
   return {
@@ -105,5 +114,7 @@ export function createEmptyState(): State {
     chromeCategories: undefined,
     pivotTableRedux:
         {selectionArea: null, query: null, queryId: 0, queryResult: null},
+
+    nonSerializableState: createEmptyNonSerializableState()
   };
 }
