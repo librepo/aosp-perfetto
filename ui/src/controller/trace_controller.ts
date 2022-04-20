@@ -184,6 +184,11 @@ export class TraceController extends Controller<States> {
 
         // Create a QueryController for each query.
         for (const queryId of Object.keys(globals.state.queries)) {
+          const expectedEngineId = globals.state.queries[queryId].engineId ||
+              frontendGlobals.state.currentEngineId;
+          if (expectedEngineId !== engine.id) {
+            continue;
+          }
           const queryArgs: QueryControllerArgs = { queryId, engine };
           childControllers.push(Child(queryId, QueryController, queryArgs));
         }

@@ -15,7 +15,6 @@
 import {Draft} from 'immer';
 
 import {assertExists, assertTrue} from '../base/logging';
-import {randomColor} from '../common/colorizer';
 import {RecordConfig} from '../controller/record_config_types';
 import {ACTUAL_FRAMES_SLICE_TRACK_KIND} from '../tracks/actual_frames/common';
 import {ASYNC_SLICE_TRACK_KIND} from '../tracks/async_slices/common';
@@ -33,6 +32,7 @@ import {
 } from '../tracks/process_scheduling/common';
 import {PROCESS_SUMMARY_TRACK} from '../tracks/process_summary/common';
 
+import {randomColor} from './colorizer';
 import {createEmptyState} from './empty_state';
 import {DEFAULT_VIEWING_OPTION, PERF_SAMPLES_KEY} from './flamegraph_util';
 import {
@@ -100,7 +100,7 @@ export interface PostedTrace {
 }
 
 function clearTraceState(state: StateDraft) {
-  const nextId = state.nextId;
+  const currentEngineId = state.currentEngineId;
   const recordConfig = state.recordConfig;
   const recordingTarget = state.recordingTarget;
   const fetchChromeCategories = state.fetchChromeCategories;
@@ -110,7 +110,7 @@ function clearTraceState(state: StateDraft) {
   const newEngineMode = state.newEngineMode;
 
   Object.assign(state, createEmptyState());
-  state.nextId = nextId;
+  state.currentEngineId = currentEngineId;
   state.recordConfig = recordConfig;
   state.recordingTarget = recordingTarget;
   state.fetchChromeCategories = fetchChromeCategories;
@@ -134,11 +134,26 @@ function rankIndex<T>(element: T, array: T[]): number {
   return index;
 }
 
+function getNextEngineId(engineId?: string) {
+  if (!engineId) {
+    return '0';
+  }
+  return String(Number(engineId) + 1);
+}
+
+const indexGenerator = function* generateIndex(): Generator<string> {
+  for (let i = 0; i < Infinity; i++) {
+    yield String(i);
+  }
+};
+
+const generalIdGenerator = indexGenerator();
+
 export const StateActions = {
 
   openTraceFromFile(state: StateDraft, args: {file: File}): void {
     clearTraceState(state);
-    const id = `${state.nextId++}`;
+    const id = state.currentEngineId = getNextEngineId(state.currentEngineId);
     state.engines[id] = {
       id,
       ready: false,
@@ -148,7 +163,7 @@ export const StateActions = {
 
   openTraceFromBuffer(state: StateDraft, args: PostedTrace): void {
     clearTraceState(state);
-    const id = `${state.nextId++}`;
+    const id = state.currentEngineId = getNextEngineId(state.currentEngineId);
     state.engines[id] = {
       id,
       ready: false,
@@ -158,7 +173,7 @@ export const StateActions = {
 
   openTraceFromUrl(state: StateDraft, args: {url: string}): void {
     clearTraceState(state);
-    const id = `${state.nextId++}`;
+    const id = state.currentEngineId = getNextEngineId(state.currentEngineId);
     state.engines[id] = {
       id,
       ready: false,
@@ -168,7 +183,7 @@ export const StateActions = {
 
   openTraceFromHttpRpc(state: StateDraft, _args: {}): void {
     clearTraceState(state);
-    const id = `${state.nextId++}`;
+    const id = state.currentEngineId = getNextEngineId(state.currentEngineId);
     state.engines[id] = {
       id,
       ready: false,
@@ -198,7 +213,8 @@ export const StateActions = {
 
   addTracks(state: StateDraft, args: {tracks: AddTrackArgs[]}) {
     args.tracks.forEach(track => {
-      const id = track.id === undefined ? `${state.nextId++}` : track.id;
+      const id =
+          track.id === undefined ? generalIdGenerator.next().value : track.id;
       track.id = id;
       state.tracks[id] = track as TrackState;
       this.fillUiTrackIdByTraceTrackId(state, track as TrackState, id);
@@ -214,7 +230,8 @@ export const StateActions = {
     id?: string; engineId: string; kind: string; name: string;
     trackGroup?: string; config: {}; trackKindPriority: TrackKindPriority;
   }): void {
-    const id = args.id !== undefined ? args.id : `${state.nextId++}`;
+    const id =
+        args.id !== undefined ? args.id : generalIdGenerator.next().value;
     state.tracks[id] = {
       id,
       engineId: args.engineId,
@@ -252,7 +269,7 @@ export const StateActions = {
   addDebugTrack(state: StateDraft, args: {engineId: string, name: string}):
       void {
         if (state.debugTrackId !== undefined) return;
-        const trackId = `${state.nextId++}`;
+        const trackId = generalIdGenerator.next().value;
         state.debugTrackId = trackId;
         this.addTrack(state, {
           id: trackId,
@@ -334,11 +351,11 @@ export const StateActions = {
 
   executeQuery(
       state: StateDraft,
-      args: {queryId: string; engineId: string; query: string}): void {
+      args: {queryId: string; query: string, engineId?: string}): void {
     state.queries[args.queryId] = {
       id: args.queryId,
-      engineId: args.engineId,
       query: args.query,
+      engineId: args.engineId
     };
   },
 
@@ -433,7 +450,7 @@ export const StateActions = {
 
   createPermalink(state: StateDraft, args: {isRecordingConfig: boolean}): void {
     state.permalink = {
-      requestId: `${state.nextId++}`,
+      requestId: generalIdGenerator.next().value,
       hash: undefined,
       isRecordingConfig: args.isRecordingConfig
     };
@@ -447,7 +464,10 @@ export const StateActions = {
       },
 
   loadPermalink(state: StateDraft, args: {hash: string}): void {
-    state.permalink = {requestId: `${state.nextId++}`, hash: args.hash};
+    state.permalink = {
+      requestId: generalIdGenerator.next().value,
+      hash: args.hash
+    };
   },
 
   clearPermalink(state: StateDraft, _: {}): void {
@@ -497,7 +517,7 @@ export const StateActions = {
   },
 
   addNote(state: StateDraft, args: {timestamp: number, color: string}): void {
-    const id = `${state.nextNoteId++}`;
+    const id = generalIdGenerator.next().value;
     state.notes[id] = {
       noteType: 'DEFAULT',
       id,
@@ -515,7 +535,7 @@ export const StateActions = {
             state.currentSelection.kind !== 'AREA') {
           return;
         }
-        const id = args.persistent ? `${state.nextNoteId++}` : '0';
+        const id = args.persistent ? generalIdGenerator.next().value : '0';
         const color = args.persistent ? args.color : '#344596';
         state.notes[id] = {
           noteType: 'AREA',
@@ -539,7 +559,7 @@ export const StateActions = {
   },
 
   markArea(state: StateDraft, args: {area: Area, persistent: boolean}): void {
-    const areaId = `${state.nextAreaId++}`;
+    const areaId = generalIdGenerator.next().value;
     assertTrue(args.area.endSec >= args.area.startSec);
     state.areas[areaId] = {
       id: areaId,
@@ -547,11 +567,11 @@ export const StateActions = {
       endSec: args.area.endSec,
       tracks: args.area.tracks
     };
-    const id = args.persistent ? `${state.nextNoteId++}` : '0';
+    const noteId = args.persistent ? generalIdGenerator.next().value : '0';
     const color = args.persistent ? randomColor() : '#344596';
-    state.notes[id] = {
+    state.notes[noteId] = {
       noteType: 'AREA',
-      id,
+      id: noteId,
       areaId,
       color,
       text: '',
@@ -768,7 +788,7 @@ export const StateActions = {
   },
 
   selectArea(state: StateDraft, args: {area: Area}): void {
-    const areaId = `${state.nextAreaId++}`;
+    const areaId = generalIdGenerator.next().value;
     assertTrue(args.area.endSec >= args.area.startSec);
     state.areas[areaId] = {
       id: areaId,
