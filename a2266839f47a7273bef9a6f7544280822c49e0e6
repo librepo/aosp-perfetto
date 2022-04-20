@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cc685ee_d22ce9ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-04-20T15:20:44Z",
+      "side": 1,
+      "message": "Thanks for updating all the places. LGTM.\n\nNote that the perfetto-ci bot will complain, but that\u0027s expected as it\u0027s trying to cover the best-effort standalone builds of the profilers (against a pinned revision of libunwindstack). I\u0027ll fix that up once the libunwindstack change is landed in aosp.",
+      "revId": "a2266839f47a7273bef9a6f7544280822c49e0e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
