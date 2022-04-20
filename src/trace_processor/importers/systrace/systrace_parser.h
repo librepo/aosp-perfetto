@@ -75,6 +75,22 @@ struct SystraceTracePoint {
                               std::move(track_name));
   }
 
+  static SystraceTracePoint T(uint32_t tgid,
+                              base::StringView track_name,
+                              base::StringView name,
+                              int64_t cookie) {
+    return SystraceTracePoint('T', tgid, std::move(name), cookie,
+                              std::move(track_name));
+  }
+
+  static SystraceTracePoint U(uint32_t tgid,
+                              base::StringView track_name,
+                              base::StringView name,
+                              int64_t cookie) {
+    return SystraceTracePoint('U', tgid, std::move(name), cookie,
+                              std::move(track_name));
+  }
+
   SystraceTracePoint(char p,
                      uint32_t tg,
                      base::StringView n,
@@ -82,18 +98,18 @@ struct SystraceTracePoint {
                      base::StringView s)
       : phase(p), tgid(tg), name(std::move(n)), int_value(v), str_value(s) {}
 
-  // Phase can be one of B, E, C, S, F.
+  // Phase can be one of B, E, C, S, F, I, N, T, U.
   char phase = '\0';
 
   uint32_t tgid = 0;
 
-  // For phase = 'B' and phase = 'C' only.
+  // For phase = B, C, S, F, N, U, T, U.
   base::StringView name;
 
-  // For phase = 'C' (counter value) and 'B', 'F' (async cookie).
+  // For phase = C (counter value) and B, S, F, N, T, U (async cookie).
   int64_t int_value = 0;
 
-  // For phase = 'N' (instant on track)
+  // For phase = N, T, U (track name)
   base::StringView str_value;
 
   // Visible for unittesting.
@@ -217,6 +233,20 @@ inline SystraceParseResult ParseSystraceTracePoint(
       }
       out->name = f2_name;
       out->int_value = *maybe_value;
+      return SystraceParseResult::kSuccess;
+    }
+    case 'T':    // Begin of async slice on track.
+    case 'U': {  // End of async slice on track.
+      auto f2_track_name = read_next_field();
+      auto f3_name = read_next_field();
+      auto maybe_cookie = base::StringToInt64(read_next_field().ToStdString());
+      if (PERFETTO_UNLIKELY(!has_tgid || f2_track_name.empty() ||
+                            f3_name.empty() || !maybe_cookie)) {
+        return SystraceParseResult::kFailure;
+      }
+      out->name = f3_name;
+      out->str_value = f2_track_name;
+      out->int_value = *maybe_cookie;
       return SystraceParseResult::kSuccess;
     }
     default:
