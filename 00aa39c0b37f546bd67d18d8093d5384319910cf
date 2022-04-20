@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "880fa177_b1decc2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-04-20T08:00:37Z",
+      "side": 1,
+      "message": "Thanks. LG with a final small comment",
+      "revId": "00aa39c0b37f546bd67d18d8093d5384319910cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a9a21b4_fce90f21",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-04-20T08:00:37Z",
+      "side": 1,
+      "message": "couldn\u0027t this be just\n\n```\nisCollapsed(node: AnyAttrsVnode) {\n return (node.attrs as {collapsed:boolean}).collapsed \u003d\u003d\u003d true;\n}\n```\n\n\nattrs should be guarnateed because every vnode has it. The only thing that might or might not be there is the collapsed attr.",
+      "range": {
+        "startLine": 221,
+        "startChar": 0,
+        "endLine": 225,
+        "endChar": 0
+      },
+      "revId": "00aa39c0b37f546bd67d18d8093d5384319910cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

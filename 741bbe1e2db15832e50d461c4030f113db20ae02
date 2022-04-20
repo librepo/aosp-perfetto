@@ -70,6 +70,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18a2366f_9d936a77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-04-20T08:00:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2de58d39_d3e5f4c7",
+      "revId": "741bbe1e2db15832e50d461c4030f113db20ae02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5abd8e9f_2af30a1c",
@@ -389,6 +407,30 @@
       "side": 1,
       "message": "You can\u0027t really, the node is not of type TrackGroupPanel, but of Vnode\u003cTrackGroupPanel\u003e. And you can\u0027t change incoming type from AnyAttrsVnode either, since panels can be of arbitrary classes",
       "parentUuid": "5ac279af_8b8ba72a",
+      "range": {
+        "startLine": 241,
+        "startChar": 9,
+        "endLine": 241,
+        "endChar": 35
+      },
+      "revId": "741bbe1e2db15832e50d461c4030f113db20ae02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b15d5131_de5e0ac1",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-04-20T08:00:37Z",
+      "side": 1,
+      "message": "Yes but I mean you can still just check for \"attrs.collapsed\" assuming that \"if the collapsed field exists, then it must be a TrackGroupPanel and hence you can use it. If it isn\u0027t, it will evaluated to undefined, and the ternary op will still work fine\"",
+      "parentUuid": "ae1dbdfb_91f3116c",
       "range": {
         "startLine": 241,
         "startChar": 9,
