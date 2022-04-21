@@ -13,13 +13,20 @@
 // limitations under the License.
 
 import {createEmptyRecordConfig} from '../controller/record_config_types';
+import {intern} from '../frontend/pivot_table_redux';
+import {TableColumn} from '../frontend/pivot_table_redux_query_generator';
 import {
   autosaveConfigStore,
   recordTargetStore
 } from '../frontend/record_config';
 
 import {featureFlags} from './feature_flags';
-import {defaultTraceTime, State, STATE_VERSION} from './state';
+import {
+  defaultTraceTime,
+  NonSerializableState,
+  State,
+  STATE_VERSION
+} from './state';
 
 const AUTOLOAD_STARTED_CONFIG_FLAG = featureFlags.register({
   id: 'autoloadStartedConfig',
@@ -28,6 +35,31 @@ const AUTOLOAD_STARTED_CONFIG_FLAG = featureFlags.register({
       'This flag controls whether this config is automatically loaded.',
   defaultValue: true,
 });
+
+function columnSet(...columns: TableColumn[]): Map<string, TableColumn> {
+  const result = new Map<string, TableColumn>();
+
+  for (const column of columns) {
+    result.set(intern(column), column);
+  }
+
+  return result;
+}
+
+export function createEmptyNonSerializableState(): NonSerializableState {
+  return {
+    pivotTableRedux: {
+      selectionArea: null,
+      query: null,
+      queryId: 0,
+      queryResult: null,
+      editMode: true,
+      selectedPivotsMap: columnSet(['slice', 'category'], ['slice', 'name']),
+      selectedAggregations: columnSet(['thread_slice', 'thread_dur']),
+      constrainToArea: true
+    },
+  };
+}
 
 export function createEmptyState(): State {
   return {
@@ -103,7 +135,6 @@ export function createEmptyState(): State {
 
     fetchChromeCategories: false,
     chromeCategories: undefined,
-    pivotTableRedux:
-        {selectionArea: null, query: null, queryId: 0, queryResult: null},
+    nonSerializableState: createEmptyNonSerializableState()
   };
 }

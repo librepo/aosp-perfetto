@@ -17,6 +17,7 @@ import {Draft} from 'immer';
 import {assertExists, assertTrue} from '../base/logging';
 import {randomColor} from '../common/colorizer';
 import {RecordConfig} from '../controller/record_config_types';
+import {globals} from '../frontend/globals';
 import {ACTUAL_FRAMES_SLICE_TRACK_KIND} from '../tracks/actual_frames/common';
 import {ASYNC_SLICE_TRACK_KIND} from '../tracks/async_slices/common';
 import {COUNTER_TRACK_KIND} from '../tracks/counter/common';
@@ -923,8 +924,18 @@ export const StateActions = {
     }
   },
 
-  togglePivotTableRedux(state: StateDraft, args: {selectionArea: Area|null}) {
-    state.pivotTableRedux.selectionArea = args.selectionArea;
+  togglePivotTableRedux(state: StateDraft, args: {selectionArea: string|null}) {
+    state.nonSerializableState.pivotTableRedux.selectionArea =
+        args.selectionArea === null ? null : {
+          areaId: args.selectionArea,
+          tracks: globals.state.areas[args.selectionArea].tracks
+        };
+    if (args.selectionArea !==
+        state.nonSerializableState.pivotTableRedux.selectionArea?.areaId) {
+      ((x, y) => console.log(y, x))(
+          args.selectionArea, `togglePivotTableRedux: args.selectionArea`);
+      state.nonSerializableState.pivotTableRedux.queryResult = null;
+    }
   },
 
   addNewPivotTable(state: StateDraft, args: {
@@ -1005,11 +1016,22 @@ export const StateActions = {
 
   setPivotStateReduxState(
       state: StateDraft, args: {pivotTableState: PivotTableReduxState}) {
-    state.pivotTableRedux = args.pivotTableState;
+    ((x, y) => console.log(y, x))(
+        args.pivotTableState, `setPivotStateReduxState: args.pivotTableState`);
+    state.nonSerializableState.pivotTableRedux = args.pivotTableState;
+  },
+
+  setPivotTableReduxConstrainToArea(
+      state: StateDraft, args: {constrain: boolean}) {
+    state.nonSerializableState.pivotTableRedux.constrainToArea = args.constrain;
   },
 
   dismissFlamegraphModal(state: StateDraft, _: {}) {
     state.flamegraphModalDismissed = true;
+  },
+
+  setPivotTableEditMode(state: StateDraft, args: {editMode: boolean}) {
+    state.nonSerializableState.pivotTableRedux.editMode = args.editMode;
   }
 };
 

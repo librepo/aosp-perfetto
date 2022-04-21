@@ -14,7 +14,6 @@
  * limitations under the License.
  */
 
-import {GenericSet} from '../base/generic_set';
 import {Area, PivotTableReduxQuery} from '../common/state';
 import {toNs} from '../common/time';
 import {
@@ -65,8 +64,8 @@ export const tables: Table[] = [
 // Pair of table name and column name.
 export type TableColumn = [string, string];
 
-export function createColumnSet(): GenericSet<TableColumn> {
-  return new GenericSet((column: TableColumn) => `${column[0]}.${column[1]}`);
+export function createColumnSet(): Map<string, [string, string]> {
+  return new Map();
 }
 
 // Exception thrown by query generator in case incoming parameters are not
@@ -115,10 +114,10 @@ function generateInnerQuery(
 }
 
 function computeSliceTableAggregations(
-    selectedAggregations: GenericSet<TableColumn>):
+    selectedAggregations: Map<string, TableColumn>):
     {tableName: string, flatAggregations: string[]} {
   let hasThreadSliceColumn = false;
-  const allColumns = [];
+  const allColumns: string[] = [];
   for (const [table, column] of selectedAggregations.values()) {
     if (table === 'thread_slice') {
       hasThreadSliceColumn = true;
@@ -145,8 +144,9 @@ export function aggregationIndex(
 }
 
 export function generateQuery(
-    selectedPivots: GenericSet<TableColumn>,
-    selectedAggregations: GenericSet<TableColumn>,
+    selectedPivots: Map<string, TableColumn>,
+    selectedAggregations: Map<string, TableColumn>,
+    areaId: string,
     area: Area,
     constrainToArea: boolean): PivotTableReduxQuery {
   const sliceTableAggregations =
@@ -225,6 +225,7 @@ export function generateQuery(
     text,
     metadata: {
       tableName: sliceTableAggregations.tableName,
+      areaId,
       pivotColumns: nonSlicePivots.concat(slicePivots.map(
           column => `${sliceTableAggregations.tableName}.${column}`)),
       aggregationColumns: sliceTableAggregations.flatAggregations.map(
