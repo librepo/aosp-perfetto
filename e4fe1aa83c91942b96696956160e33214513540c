@@ -557,6 +557,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd6417f7_3c825720",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2180,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-04-21T16:08:12Z",
+      "side": 1,
+      "message": "Done for now.\n\nFor some reason \"CounterDescriptor::COUNTER_THREAD_TIME_NS\" gives link time error but \"CounterDescriptor_BuiltinCounterType_COUNTER_THREAD_TIME_NS\" doesn\u0027t give link time error.\n\nBoth of these symbols are resolved fine at compile time. Seems like there in some bug in proto-gen, which makes \"CounterDescriptor::COUNTER_THREAD_TIME_NS\" alias of some wrong thing..",
+      "parentUuid": "e778d73b_82f292ae",
+      "revId": "e4fe1aa83c91942b96696956160e33214513540c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7dc69f6_84409c1f",
