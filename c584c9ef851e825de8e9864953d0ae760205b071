@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c4da46e9_ce5c76c5",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 26
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-04-21T15:40:15Z",
+      "side": 1,
+      "message": "Ahhh, now I understand that you mean keeping `currentEngineId` but using the same generator for it. Never mind my previous comment.",
+      "parentUuid": "46e347a2_f79a46de",
+      "revId": "c584c9ef851e825de8e9864953d0ae760205b071",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5bcc584b_e171f2f0",
         "filename": "ui/src/common/actions.ts",
         "patchSetId": 26
@@ -90,6 +108,30 @@
       "side": 1,
       "message": "\u003e Could this be `generateNextId`.\n\nIf I do this, `currentEngineId`, will loose its meaning, and I won\u0027t be able to do as underneath:\n\n```\n  getCurrentEngine(): EngineConfig|undefined {\n    if (!this.state.currentEngineId) {\n      return undefined;\n    }\n    return this.state.engines[this.state.currentEngineId];\n  }\n```\n\nRather, I would have to get the highest key from `this.state.engines` and then return its corresponding engine.\n\nIt\u0027s an alternative approach, I\u0027m fine to do that as well. The disadvantage is the O(N) iteration over keys, but the number of engines will practically be very small.",
       "parentUuid": "5bcc584b_e171f2f0",
+      "range": {
+        "startLine": 154,
+        "startChar": 15,
+        "endLine": 154,
+        "endChar": 38
+      },
+      "revId": "c584c9ef851e825de8e9864953d0ae760205b071",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7db0b10_d715a978",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 26
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-04-21T15:40:15Z",
+      "side": 1,
+      "message": "Never mind this comment.",
+      "parentUuid": "46bd8af0_626bdb99",
       "range": {
         "startLine": 154,
         "startChar": 15,
