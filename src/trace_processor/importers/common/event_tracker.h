@@ -65,12 +65,12 @@ class EventTracker {
       StringId name_id,
       UniqueTid utid);
 
-  // This method is called when a instant event is seen in the trace.
-  virtual InstantId PushInstant(int64_t timestamp,
-                                StringId name_id,
-                                int64_t ref,
-                                RefType ref_type,
-                                bool resolve_utid_to_upid = false);
+  base::Optional<SliceId> PushProcessInstanceForThread(
+      int64_t timestamp,
+      UniqueTid utid,
+      StringId category,
+      StringId raw_name,
+      SetArgsCallback args_callback = SetArgsCallback());
 
   // Called at the end of trace to flush any events which are pending to the
   // storage.
@@ -93,7 +93,9 @@ class EventTracker {
   // Represents a instant event which is currently pending upid resolution.
   struct PendingUpidResolutionInstant {
     uint32_t row = 0;
-    UniqueTid utid = 0;
+    int64_t ts = 0;
+    StringId name_id = kNullStringId;
+    UniquePid utid = 0;
   };
 
   // Store the rows in the counters table which need upids resolved.
