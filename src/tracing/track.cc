@@ -100,6 +100,8 @@ protos::gen::TrackDescriptor CounterTrack::Serialize() const {
     counter->add_categories(category_);
   if (unit_ != perfetto::protos::pbzero::CounterDescriptor::UNIT_UNSPECIFIED)
     counter->set_unit(static_cast<protos::gen::CounterDescriptor_Unit>(unit_));
+  if (type_ != perfetto::protos::gen::CounterDescriptor::COUNTER_UNSPECIFIED)
+    counter->set_type(type_);
   if (unit_name_)
     counter->set_unit_name(unit_name_);
   if (unit_multiplier_ != 1)
