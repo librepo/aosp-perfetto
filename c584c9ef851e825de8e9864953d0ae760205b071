@@ -140,6 +140,30 @@
       },
       "revId": "c584c9ef851e825de8e9864953d0ae760205b071",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "458f3008_5a10bdfa",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 26
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-04-21T16:02:54Z",
+      "side": 1,
+      "message": "Sorry, I didn\u0027t mean that. Rather I think it would be better to have a single function which generates ids. At the moment there are two similar functions `generateCurrentEngineId` and `generateNextId`. \n\nMy suggestion is that rather than this:\n```\n  openTraceFromFile(state: StateDraft, args: {file: File}): void {\n    clearTraceState(state);\n    const id \u003d generateCurrentEngineId(state);\n    state.engines[id] \u003d {\n      id,\n      ready: false,\n      source: {type: \u0027FILE\u0027, file: args.file},\n    };\n  },\n```\nwe instead do this:\n```\n  openTraceFromFile(state: StateDraft, args: {file: File}): void {\n    clearTraceState(state);\n    const id \u003d generateNextId(state);\n    state.currentEngineId \u003d id;\n    state.engines[id] \u003d {\n      id,\n      ready: false,\n      source: {type: \u0027FILE\u0027, file: args.file},\n    };\n  },\n```\nThe implementation of `getCurrentEngine()` should not have to change.\n\nIf you think that it is too much duplication to manually keep `state.currentEngineId` up to date in the various `openTrace` methods you could refactor it into a function:\n\n```\nfunction generateCurrentEngineId(draft: StateDraft): string {\n  const id \u003d generateNextId(state);\n  draft.currentEngineId \u003d id;\n  return id;\n}\n```",
+      "parentUuid": "46bd8af0_626bdb99",
+      "range": {
+        "startLine": 154,
+        "startChar": 15,
+        "endLine": 154,
+        "endChar": 38
+      },
+      "revId": "c584c9ef851e825de8e9864953d0ae760205b071",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
