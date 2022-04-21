@@ -20,6 +20,7 @@
 #include <array>
 #include <limits>
 
+#include "perfetto/ext/base/optional.h"
 #include "perfetto/ext/base/string_view.h"
 #include "perfetto/ext/base/utils.h"
 #include "src/trace_processor/importers/common/args_tracker.h"
@@ -65,12 +66,12 @@ class EventTracker {
       StringId name_id,
       UniqueTid utid);
 
-  // This method is called when a instant event is seen in the trace.
-  virtual InstantId PushInstant(int64_t timestamp,
-                                StringId name_id,
-                                int64_t ref,
-                                RefType ref_type,
-                                bool resolve_utid_to_upid = false);
+  base::Optional<SliceId> PushProcessInstanceForThread(
+      int64_t timestamp,
+      TrackId track_id,
+      StringId category,
+      StringId raw_name,
+      SetArgsCallback args_callback = SetArgsCallback());
 
   // Called at the end of trace to flush any events which are pending to the
   // storage.
@@ -93,7 +94,9 @@ class EventTracker {
   // Represents a instant event which is currently pending upid resolution.
   struct PendingUpidResolutionInstant {
     uint32_t row = 0;
-    UniqueTid utid = 0;
+    StringId name_id = kNullStringId;
+    StringId category = kNullStringId;
+    TrackId track = kInvalidTrackId;
   };
 
   // Store the rows in the counters table which need upids resolved.

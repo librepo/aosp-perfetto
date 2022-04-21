@@ -27,7 +27,9 @@
 #include "src/trace_processor/importers/ftrace/binder_tracker.h"
 #include "src/trace_processor/importers/ftrace/sched_event_tracker.h"
 #include "src/trace_processor/importers/systrace/systrace_parser.h"
+#include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/types/task_state.h"
+#include "src/trace_processor/types/variadic.h"
 
 #include <cctype>
 #include <cinttypes>
@@ -119,10 +121,12 @@ util::Status SystraceLineParser::ParseLine(const SystraceLine& line) {
     StringId event_name_id = line.event_name == "sched_wakeup"
                                  ? sched_wakeup_name_id_
                                  : sched_waking_name_id_;
-    InstantId instant_id = context_->event_tracker->PushInstant(
-        line.ts, event_name_id, wakee_utid, RefType::kRefUtid);
-    context_->args_tracker->AddArgsTo(instant_id)
-        .AddArg(waker_utid_id_, Variadic::UnsignedInteger(utid));
+    TrackId track = context_->track_tracker->InternThreadTrack(wakee_utid);
+    context_->slice_tracker->Scoped(
+        line.ts, track, kNullStringId, event_name_id, 0,
+        [this, utid](ArgsTracker::BoundInserter* inserter) {
+          inserter->AddArg(waker_utid_id_, Variadic::UnsignedInteger(utid));
+        });
 
   } else if (line.event_name == "cpu_frequency") {
     base::Optional<uint32_t> event_cpu = base::StringToUInt32(args["cpu_id"]);
@@ -252,18 +256,16 @@ util::Status SystraceLineParser::ParseLine(const SystraceLine& line) {
       return util::Status("sched_blocked_reason: could not parse wakee_pid");
     }
     auto wakee_utid = context_->process_tracker->GetOrCreateThread(*wakee_pid);
-
-    InstantId id = context_->event_tracker->PushInstant(
-        line.ts, sched_blocked_reason_id_, wakee_utid, RefType::kRefUtid,
-        false);
-
-    auto inserter = context_->args_tracker->AddArgsTo(id);
+    TrackId track = context_->track_tracker->InternThreadTrack(wakee_utid);
     auto io_wait = base::StringToInt32(args["iowait"]);
     if (!io_wait.has_value()) {
       return util::Status("sched_blocked_reason: could not parse io_wait");
     }
-    inserter.AddArg(io_wait_id_, Variadic::Boolean(*io_wait));
-    context_->args_tracker->Flush();
+    context_->slice_tracker->Scoped(
+        line.ts, track, kNullStringId, sched_blocked_reason_id_, 0,
+        [this, io_wait](ArgsTracker::BoundInserter* inserter) {
+          inserter->AddArg(io_wait_id_, Variadic::Boolean(*io_wait));
+        });
   } else if (line.event_name == "rss_stat") {
     // Format: rss_stat: size=8437760 member=1 curr=1 mm_id=2824390453
     auto size = base::StringToInt64(args["size"]);
