@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "22a46fda_f3f5e19f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-04-21T15:14:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "134b05dc_8b001097",
+      "range": {
+        "startLine": 11,
+        "startChar": 28,
+        "endLine": 11,
+        "endChar": 39
+      },
+      "revId": "e4fe1aa83c91942b96696956160e33214513540c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c2ce2a0b_ec943a8b",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -87,6 +111,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76d613dc_1e1828bb",
+        "filename": "protos/perfetto/config/track_event/track_event_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-04-21T15:14:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "566f11ec_d589d02d",
+      "range": {
+        "startLine": 85,
+        "startChar": 21,
+        "endLine": 85,
+        "endChar": 73
+      },
+      "revId": "e4fe1aa83c91942b96696956160e33214513540c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf47940f_20f94d2a",
@@ -133,6 +181,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd1b64ea_291900f8",
+        "filename": "protos/perfetto/config/track_event/track_event_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-04-21T15:14:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f29a5e8_0410b81c",
+      "range": {
+        "startLine": 86,
+        "startChar": 5,
+        "endLine": 87,
+        "endChar": 17
+      },
+      "revId": "e4fe1aa83c91942b96696956160e33214513540c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f3aa6f6_78127f14",
+        "filename": "protos/perfetto/config/track_event/track_event_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-04-21T15:14:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf47940f_20f94d2a",
+      "range": {
+        "startLine": 87,
+        "startChar": 49,
+        "endLine": 87,
+        "endChar": 54
+      },
+      "revId": "e4fe1aa83c91942b96696956160e33214513540c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93c1811d_38a0c676",
@@ -146,6 +242,30 @@
       "writtenOn": "2022-04-21T13:25:40Z",
       "side": 1,
       "message": "nit: its",
+      "range": {
+        "startLine": 88,
+        "startChar": 11,
+        "endLine": 88,
+        "endChar": 15
+      },
+      "revId": "e4fe1aa83c91942b96696956160e33214513540c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3dc4b20_dadf2472",
+        "filename": "protos/perfetto/config/track_event/track_event_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-04-21T15:14:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93c1811d_38a0c676",
       "range": {
         "startLine": 88,
         "startChar": 11,
@@ -179,6 +299,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "abd8a8c7_42bd8a1c",
+        "filename": "protos/perfetto/config/track_event/track_event_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-04-21T15:14:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d75d195d_f3c1833c",
+      "range": {
+        "startLine": 92,
+        "startChar": 16,
+        "endLine": 92,
+        "endChar": 34
+      },
+      "revId": "e4fe1aa83c91942b96696956160e33214513540c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6eb610f_61f8ddb2",
@@ -192,6 +336,24 @@
       "writtenOn": "2022-04-21T13:25:40Z",
       "side": 1,
       "message": "Let\u0027s move this below the other two WriteTrackDescriptor() calls below, so we make sure that the parent tracks (process + thread) were written first. Not sure if it affects anything, but seems safer for trace processor 😊",
+      "revId": "e4fe1aa83c91942b96696956160e33214513540c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbe8745e_3fea0ac5",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-04-21T15:14:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6eb610f_61f8ddb2",
       "revId": "e4fe1aa83c91942b96696956160e33214513540c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -219,6 +381,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e21bed49_58739eab",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-04-21T15:14:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74222927_1cc6a6b8",
+      "range": {
+        "startLine": 385,
+        "startChar": 4,
+        "endLine": 388,
+        "endChar": 60
+      },
+      "revId": "e4fe1aa83c91942b96696956160e33214513540c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42f894a1_d184dafe",
@@ -232,6 +418,24 @@
       "writtenOn": "2022-04-21T13:25:40Z",
       "side": 1,
       "message": "This should only happen if the event is emitted onto a track associated with the current thread.\n\nOn other tracks, the thread counter value has little (or incorrect) meaning -- e.g. if it\u0027s an event for a different thread, it\u0027d be a confusing value, and if it\u0027s an event for a process track (\"async\" events), you\u0027d have events from different threads on that track so can\u0027t really compare the thread counter values.\n\nNow the question is, how do we identify if the event is for the current thread?\n\nThe simplest thing I can think of is to just check if the track \u003d\u003d kDefaultTrack. We can know this in TraceForCategoryImpl(), and e.g. pass a \"bool on_current_thread_track\" param into WriteEvent from there.\n\nThis is probably good enough.\n\n---\nRambling on about further improvements (ignore me?) ---\u003e\n\nWhat this wouldn\u0027t cover is other tracks associated with the current thread (e.g. `Track(\"my_custom_thread_track\", ThreadTrack::Current())`). We could try to include those by looking at the parent_uuid and comparing that to ThreadTrack::Current(), but that only goes one level deep (e.g. what about `Track(\"my_nested_track\", Track(\"my_custom_thread_track\", ThreadTrack::Current()))`).\n\nUltimately that gets quite complex. I think if we wanted to support thread timestamps on tracks other than the default thread track (ThreadTrack::Current()), maybe we could instead add a way to supply the timestamps manually in those cases. Think `TRACE_EVENT(\"cat\", \"name\", Track(\"foo\", ThreadTrack::Current()), ThreadTimestamp::Now());`",
+      "revId": "e4fe1aa83c91942b96696956160e33214513540c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d34d3046_45278756",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-04-21T15:14:39Z",
+      "side": 1,
+      "message": "1. Done the first part (emit it only in case of current thread).\n\n2. For the second part (\"other tracks associated with the current thread\"), creating another task to follow up in another CL.",
+      "parentUuid": "42f894a1_d184dafe",
       "revId": "e4fe1aa83c91942b96696956160e33214513540c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -259,6 +463,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed5d4ba8_70b2a9ed",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2148,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-04-21T15:14:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a44be3d_f09b2c26",
+      "range": {
+        "startLine": 2148,
+        "startChar": 12,
+        "endLine": 2148,
+        "endChar": 16
+      },
+      "revId": "e4fe1aa83c91942b96696956160e33214513540c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57a40ed9_035f4067",
@@ -272,6 +500,24 @@
       "writtenOn": "2022-04-21T13:25:40Z",
       "side": 1,
       "message": "It probably makes sense to also test the track association part once you add a check for that in WriteEvent(), e.g. emit an event on a process track and verify that it doesn\u0027t specify a thread time value.",
+      "revId": "e4fe1aa83c91942b96696956160e33214513540c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f036195_a620d8bd",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2155,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-04-21T15:14:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57a40ed9_035f4067",
       "revId": "e4fe1aa83c91942b96696956160e33214513540c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -295,6 +541,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e778d73b_82f292ae",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2180,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-04-21T15:14:39Z",
+      "side": 1,
+      "message": "Actually I need to follow up with Sami / Primiano to understand more here, but I am getting link time error if i uncomment this line.\n\nThe error is, this symbol \"COUNTER_THREAD_TIME_NS\" not found.\n\nI am not able to understand why, because the proto file where this enum is defined is declared in dependency already (in both pbzero as well as \"gen\" form).",
+      "parentUuid": "194242d6_372d91d6",
+      "revId": "e4fe1aa83c91942b96696956160e33214513540c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a7dc69f6_84409c1f",
         "filename": "src/tracing/track.cc",
         "patchSetId": 4
@@ -306,6 +570,24 @@
       "writtenOn": "2022-04-21T13:25:40Z",
       "side": 1,
       "message": "We could argue about whether a counter with a \"type\" should also emit a name or not. I think Chrome skips the name at the moment, and trace processor overrides the name based on the type [1].\n\nSo we could make this an \"else if\" of the type branch above (and add a comment mentioning that trace processor infers the track name from the type).\n\nWDYT?\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/src/trace_processor/importers/proto/track_event_parser.cc;l\u003d1579?q\u003dCOUNTER_THREAD_TIME_NS%20f:trace_p",
+      "revId": "e4fe1aa83c91942b96696956160e33214513540c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4a7d026_3161a5bf",
+        "filename": "src/tracing/track.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-04-21T15:14:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7dc69f6_84409c1f",
       "revId": "e4fe1aa83c91942b96696956160e33214513540c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
