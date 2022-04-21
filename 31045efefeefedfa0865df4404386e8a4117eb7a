@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7086d151_b66f52c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-04-21T19:20:06Z",
+      "side": 1,
+      "message": "lgtm % comment",
+      "revId": "31045efefeefedfa0865df4404386e8a4117eb7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cc226c1_6d659f56",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-04-21T19:20:06Z",
+      "side": 1,
+      "message": "Let\u0027s continue to use the kDefaultTrack pointer equality check here:\n\n  \u0026track \u003d\u003d \u0026TrackEventInternal::kDefaultTrack\n\nThat way, someone can continue to override the thread-default track with a track with uuid 0 if they wish.",
+      "range": {
+        "startLine": 484,
+        "startChar": 17,
+        "endLine": 484,
+        "endChar": 69
+      },
+      "revId": "31045efefeefedfa0865df4404386e8a4117eb7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
