@@ -1,0 +1,313 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "134b05dc_8b001097",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-04-21T13:25:40Z",
+      "side": 1,
+      "message": "nit: thread since",
+      "range": {
+        "startLine": 11,
+        "startChar": 28,
+        "endLine": 11,
+        "endChar": 39
+      },
+      "revId": "e4fe1aa83c91942b96696956160e33214513540c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2ce2a0b_ec943a8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-04-21T13:25:40Z",
+      "side": 1,
+      "message": "Thanks Mohit, also for adding a nice test! One larger comment on thread track association, but mostly nits 😊",
+      "revId": "e4fe1aa83c91942b96696956160e33214513540c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d807abb_2283f377",
+        "filename": "protos/perfetto/config/track_event/track_event_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-04-21T13:25:40Z",
+      "side": 1,
+      "message": "We probably want support for a similar setting (thread_time_unit_multiplier?) for the thread time counter too. That\u0027d be fine as a separate follow-up patch of course 😊",
+      "range": {
+        "startLine": 77,
+        "startChar": 18,
+        "endLine": 77,
+        "endChar": 42
+      },
+      "revId": "e4fe1aa83c91942b96696956160e33214513540c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "566f11ec_d589d02d",
+        "filename": "protos/perfetto/config/track_event/track_event_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-04-21T13:25:40Z",
+      "side": 1,
+      "message": "nit: Let\u0027s condense this to \"(i.e. disabled)\"",
+      "range": {
+        "startLine": 85,
+        "startChar": 21,
+        "endLine": 85,
+        "endChar": 73
+      },
+      "revId": "e4fe1aa83c91942b96696956160e33214513540c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf47940f_20f94d2a",
+        "filename": "protos/perfetto/config/track_event/track_event_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-04-21T13:25:40Z",
+      "side": 1,
+      "message": "nit: CPU time",
+      "range": {
+        "startLine": 87,
+        "startChar": 49,
+        "endLine": 87,
+        "endChar": 54
+      },
+      "revId": "e4fe1aa83c91942b96696956160e33214513540c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f29a5e8_0410b81c",
+        "filename": "protos/perfetto/config/track_event/track_event_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-04-21T13:25:40Z",
+      "side": 1,
+      "message": "nit: \"When true, the SDK samples and emits the current thread time counter value for each event on the current thread\u0027s track.\"",
+      "range": {
+        "startLine": 86,
+        "startChar": 5,
+        "endLine": 87,
+        "endChar": 17
+      },
+      "revId": "e4fe1aa83c91942b96696956160e33214513540c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93c1811d_38a0c676",
+        "filename": "protos/perfetto/config/track_event/track_event_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-04-21T13:25:40Z",
+      "side": 1,
+      "message": "nit: its",
+      "range": {
+        "startLine": 88,
+        "startChar": 11,
+        "endLine": 88,
+        "endChar": 15
+      },
+      "revId": "e4fe1aa83c91942b96696956160e33214513540c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d75d195d_f3c1833c",
+        "filename": "protos/perfetto/config/track_event/track_event_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-04-21T13:25:40Z",
+      "side": 1,
+      "message": "maybe: \"enable_thread_time_sampling\"?\n\n(SDK users can still employ the thread time counter themselves regardless of the value of this setting, so the name of the setting should probably be scoped to the automatic sampling aspect.)",
+      "range": {
+        "startLine": 92,
+        "startChar": 16,
+        "endLine": 92,
+        "endChar": 34
+      },
+      "revId": "e4fe1aa83c91942b96696956160e33214513540c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6eb610f_61f8ddb2",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-04-21T13:25:40Z",
+      "side": 1,
+      "message": "Let\u0027s move this below the other two WriteTrackDescriptor() calls below, so we make sure that the parent tracks (process + thread) were written first. Not sure if it affects anything, but seems safer for trace processor 😊",
+      "revId": "e4fe1aa83c91942b96696956160e33214513540c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74222927_1cc6a6b8",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-04-21T13:25:40Z",
+      "side": 1,
+      "message": "Should we use WriteTrackDescriptor() for this?",
+      "range": {
+        "startLine": 385,
+        "startChar": 4,
+        "endLine": 388,
+        "endChar": 60
+      },
+      "revId": "e4fe1aa83c91942b96696956160e33214513540c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42f894a1_d184dafe",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-04-21T13:25:40Z",
+      "side": 1,
+      "message": "This should only happen if the event is emitted onto a track associated with the current thread.\n\nOn other tracks, the thread counter value has little (or incorrect) meaning -- e.g. if it\u0027s an event for a different thread, it\u0027d be a confusing value, and if it\u0027s an event for a process track (\"async\" events), you\u0027d have events from different threads on that track so can\u0027t really compare the thread counter values.\n\nNow the question is, how do we identify if the event is for the current thread?\n\nThe simplest thing I can think of is to just check if the track \u003d\u003d kDefaultTrack. We can know this in TraceForCategoryImpl(), and e.g. pass a \"bool on_current_thread_track\" param into WriteEvent from there.\n\nThis is probably good enough.\n\n---\nRambling on about further improvements (ignore me?) ---\u003e\n\nWhat this wouldn\u0027t cover is other tracks associated with the current thread (e.g. `Track(\"my_custom_thread_track\", ThreadTrack::Current())`). We could try to include those by looking at the parent_uuid and comparing that to ThreadTrack::Current(), but that only goes one level deep (e.g. what about `Track(\"my_nested_track\", Track(\"my_custom_thread_track\", ThreadTrack::Current()))`).\n\nUltimately that gets quite complex. I think if we wanted to support thread timestamps on tracks other than the default thread track (ThreadTrack::Current()), maybe we could instead add a way to supply the timestamps manually in those cases. Think `TRACE_EVENT(\"cat\", \"name\", Track(\"foo\", ThreadTrack::Current()), ThreadTimestamp::Now());`",
+      "revId": "e4fe1aa83c91942b96696956160e33214513540c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a44be3d_f09b2c26",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2148,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-04-21T13:25:40Z",
+      "side": 1,
+      "message": "nit: enable_thread_time",
+      "range": {
+        "startLine": 2148,
+        "startChar": 12,
+        "endLine": 2148,
+        "endChar": 16
+      },
+      "revId": "e4fe1aa83c91942b96696956160e33214513540c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57a40ed9_035f4067",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2155,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-04-21T13:25:40Z",
+      "side": 1,
+      "message": "It probably makes sense to also test the track association part once you add a check for that in WriteEvent(), e.g. emit an event on a process track and verify that it doesn\u0027t specify a thread time value.",
+      "revId": "e4fe1aa83c91942b96696956160e33214513540c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "194242d6_372d91d6",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2180,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-04-21T13:25:40Z",
+      "side": 1,
+      "message": "Should we un-comment this expectation?",
+      "revId": "e4fe1aa83c91942b96696956160e33214513540c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7dc69f6_84409c1f",
+        "filename": "src/tracing/track.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-04-21T13:25:40Z",
+      "side": 1,
+      "message": "We could argue about whether a counter with a \"type\" should also emit a name or not. I think Chrome skips the name at the moment, and trace processor overrides the name based on the type [1].\n\nSo we could make this an \"else if\" of the type branch above (and add a comment mentioning that trace processor infers the track name from the type).\n\nWDYT?\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/src/trace_processor/importers/proto/track_event_parser.cc;l\u003d1579?q\u003dCOUNTER_THREAD_TIME_NS%20f:trace_p",
+      "revId": "e4fe1aa83c91942b96696956160e33214513540c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
