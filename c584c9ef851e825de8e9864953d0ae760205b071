@@ -16,6 +16,46 @@
       "message": "Please take a look.",
       "revId": "c584c9ef851e825de8e9864953d0ae760205b071",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89c1841e_fe944ab0",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 26
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-04-21T11:05:00Z",
+      "side": 1,
+      "message": "So here I think we need to continue to carry over `nextId` and *not* carry over `currentEngineId`[1].\n\nThe aim of this method is too clear most of the state associated with a trace. This includes clearing `state.engines` so if we leave `currentEngineId` as is it won\u0027t refer to a valid engine which makes the name \u0027currentEngineId\u0027 incorrect.\n\nAs for `nextId` reseting `nextId` opens the door to a lot of nasty bugs.\nthe way controllers work in the UI is that they look at the state, and then based on that state they choose which children controllers to create. For example the TraceController looks at `state.tracks` and creates some child controllers: [2]. These child controllers are uniquely identified by their `id`. The Controller base class uses these \u0027id\u0027 to decide when to create/destroy the actual child controller instances: [3].\n\nSo imagine:\n- We load a trace.\n- This causes us to assign a bunch of ids including (say) id\u003d5 for a CounterTrack\n- So the TraceController create a child controller CounterTrackController with id 5.\n- Now we `clearTraceState` which resets `nextId`.\n- Now we load a different trace which also assigns id\u003d5 but this time to a SliceTrack.\n- The TraceController will incorrectly keep the CounterTrackController alive and not create the SliceTrackController which is incorrect.\n(^Actually just thinking about this specific case can\u0027t happen since you save the `currentEngineId` so the TraceController will change - this is the general pattern of issues with reusing ids).\n\n[1]: This assumes we use `generateNextId` to generate `currentEngineId` as below.\n[2]: https://source.corp.google.com/android/external/perfetto/ui/src/controller/trace_controller.ts;l\u003d184\n[3]: https://source.corp.google.com/android/external/perfetto/ui/src/controller/controller.ts;l\u003d85",
+      "revId": "c584c9ef851e825de8e9864953d0ae760205b071",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bcc584b_e171f2f0",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 26
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-04-21T11:05:00Z",
+      "side": 1,
+      "message": "Could this be `generateNextId`? That way we can use the same id generating mechanism for everything.",
+      "range": {
+        "startLine": 154,
+        "startChar": 15,
+        "endLine": 154,
+        "endChar": 38
+      },
+      "revId": "c584c9ef851e825de8e9864953d0ae760205b071",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
