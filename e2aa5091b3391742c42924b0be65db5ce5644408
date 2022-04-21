@@ -16,6 +16,252 @@
       "message": "Please take a look.",
       "revId": "e2aa5091b3391742c42924b0be65db5ce5644408",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b61e46f3_2be35fc4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 56
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-04-21T12:27:09Z",
+      "side": 1,
+      "message": "Great, thanks for all the work on this!",
+      "revId": "e2aa5091b3391742c42924b0be65db5ce5644408",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a4510e1_3ff5280c",
+        "filename": "ui/src/common/recordingV2/target_factories/android_webusb_target_factory.ts",
+        "patchSetId": 56
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-04-21T12:27:09Z",
+      "side": 1,
+      "message": "It\u0027s very annoying and error prone to have to check this in every method. How about instead something like:\n\n  if (navigator.usb) {\n    targetFactoryRegistry.register(new AndroidWebusbTargetFactory(navigator.usb));\n  }\n  \nthat way makes these kinds of errors impossible.",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 5
+      },
+      "revId": "e2aa5091b3391742c42924b0be65db5ce5644408",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "672318d3_afe3e078",
+        "filename": "ui/src/common/recordingV2/target_factories/android_webusb_target_factory.ts",
+        "patchSetId": 56
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-04-21T12:27:09Z",
+      "side": 1,
+      "message": "nit: Can this be below with the definition, i.e.\n\n  const devices \u003d await navigator.usb.getDevices();\n  \nor:\n\n  const devices: USBDevice[] \u003d await navigator.usb.getDevices();\n\n\n?",
+      "revId": "e2aa5091b3391742c42924b0be65db5ce5644408",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cecb566_54e22417",
+        "filename": "ui/src/common/recordingV2/target_factories/android_webusb_target_factory.ts",
+        "patchSetId": 56
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-04-21T12:27:09Z",
+      "side": 1,
+      "message": "Here it seems like the serial number can be unset but below we assert it exists in the case of disconnection and connection. Probably would be better to always handle this or assume it never happens.",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 34
+      },
+      "revId": "e2aa5091b3391742c42924b0be65db5ce5644408",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af89239a_f2222a13",
+        "filename": "ui/src/common/recordingV2/target_factory_registry.ts",
+        "patchSetId": 56
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-04-21T12:27:09Z",
+      "side": 1,
+      "message": "nit: small thing avoid the pattern: `foo.push(...bar)` when (as here) `bar` can be unboundedly large. This can cause stack overflows for example: aosp/I5fa8773af66adb617578795c68da8ccfe1035504\nUnlikely to be a problem here but still better to have to double for loop instead.",
+      "revId": "e2aa5091b3391742c42924b0be65db5ce5644408",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a5c02f0_5ac6e84e",
+        "filename": "ui/src/common/recordingV2/target_factory_registry.ts",
+        "patchSetId": 56
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-04-21T12:27:09Z",
+      "side": 1,
+      "message": "nit: dito here",
+      "revId": "e2aa5091b3391742c42924b0be65db5ce5644408",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf5ced87_1cde9220",
+        "filename": "ui/src/common/recordingV2/target_factory_registry.ts",
+        "patchSetId": 56
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-04-21T12:27:09Z",
+      "side": 1,
+      "message": "I see what you were trying to do here but I\u0027m not sure it is super helpful.\n\nThe recording page still needs to directly import `ANDROID_WEBUSB_TARGET_FACTORY_KIND` from `android_webusb_target_factory` so it\u0027s not like you actually prevent the dependancy on that file and at the moment every other implmentation `rejects()`, `connectNewTarget()`\n\nRather than this I think it would be better to either:\n- a) just directly call connectNewTarget() on the one class that implements it from the UI, or\n- b) have this method be more like \"okay every target factory has an opportunity to discover more targets now.\" this would mean that it couldn\u0027t return a single target though.\n\nthe more I think about it the more I lean towards a) though.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 3
+      },
+      "revId": "e2aa5091b3391742c42924b0be65db5ce5644408",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ae90a43_47b8c55b",
+        "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
+        "patchSetId": 56
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-04-21T12:27:09Z",
+      "side": 1,
+      "message": "nit: could we avoid the cast here? If somebody in the future deprecates these proto fields in the future it is likely these will be null and cause a NaN to start appearing. Something like:\n\n  const used \u003d buffer.bytesWritten;\n  const total \u003d buffer.bufferSize;\n  if (Number.isFinite(used) \u0026\u0026 Number.isFinite(total) \u0026\u0026 total \u003e\u003d 0) {\n     // ...\n  }\n  \nmaybe",
+      "range": {
+        "startLine": 128,
+        "startChar": 38,
+        "endLine": 128,
+        "endChar": 48
+      },
+      "revId": "e2aa5091b3391742c42924b0be65db5ce5644408",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7ea3bb5_14b629ca",
+        "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
+        "patchSetId": 56
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-04-21T12:27:09Z",
+      "side": 1,
+      "message": "nit: extra newline",
+      "revId": "e2aa5091b3391742c42924b0be65db5ce5644408",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f08636c_da3df7d2",
+        "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
+        "patchSetId": 56
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-04-21T12:27:09Z",
+      "side": 1,
+      "message": "nit: Promise\u003c\u003e - even though this is private you still don\u0027t want the caller messing with the private deferred methods. Only people accessing the the deferred promises via the `pendingStatsMessages` queue should do that.",
+      "range": {
+        "startLine": 149,
+        "startChar": 27,
+        "endLine": 149,
+        "endChar": 35
+      },
+      "revId": "e2aa5091b3391742c42924b0be65db5ce5644408",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "743ca2f6_cdf43392",
+        "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
+        "patchSetId": 56
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-04-21T12:27:09Z",
+      "side": 1,
+      "message": "nit: in TypeScript this is often better structured like:\n \n  const maybePendingStatsMessage \u003d this.pendingStatsMessages.shift();\n  if (maybePendingStatsMessage) {\n    maybePendingStatsMessage.resolve(assertExists(data.traceStats));\n  }\n  \nthis avoids having the `assertExists` that you know will always pass but the type system is not clever enough to deduce that.",
+      "range": {
+        "startLine": 322,
+        "startChar": 0,
+        "endLine": 327,
+        "endChar": 52
+      },
+      "revId": "e2aa5091b3391742c42924b0be65db5ce5644408",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "750721ad_8c63785f",
+        "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
+        "patchSetId": 56
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-04-21T12:27:09Z",
+      "side": 1,
+      "message": "Since callers to `getTraceStats` already have to handle resolution with an empty object (see line 166) rather than `assertExists(data.traceStats)` we could have `data.traceStats || {}` which is one less thing to go wrong if the client sends invalid data.",
+      "range": {
+        "startLine": 327,
+        "startChar": 21,
+        "endLine": 327,
+        "endChar": 50
+      },
+      "revId": "e2aa5091b3391742c42924b0be65db5ce5644408",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

@@ -389,6 +389,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "70e29ece_7bef9001",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 52
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-04-21T12:27:09Z",
+      "side": 1,
+      "message": "Got it. Can they be `readonly` though? It seems like they are only set in the constructor.",
+      "parentUuid": "c06dac39_ec74472f",
+      "range": {
+        "startLine": 406,
+        "startChar": 0,
+        "endLine": 414,
+        "endChar": 0
+      },
+      "revId": "c8222ef691ad8628a9fbcd3e9a265a71fb8a9fc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5caa5ed9_67fa2816",
         "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
         "patchSetId": 52
@@ -717,6 +741,30 @@
       "side": 1,
       "message": "Updated this to:\n\n```\n/* OnTraceDataCallback will return the entire trace when it has been fully assembled.\n * This will be changed in the following CL aosp/2057640.\n */\n```\n\n\nFor this CL, it returns the whole trace.",
       "parentUuid": "4bf10786_39ba4ef6",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 76
+      },
+      "revId": "c8222ef691ad8628a9fbcd3e9a265a71fb8a9fc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d2fcb10_f987ac64",
+        "filename": "ui/src/common/recordingV2/recording_interfaces_v2.ts",
+        "patchSetId": 52
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-04-21T12:27:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bd7a94ce_f1093f1a",
       "range": {
         "startLine": 78,
         "startChar": 0,
