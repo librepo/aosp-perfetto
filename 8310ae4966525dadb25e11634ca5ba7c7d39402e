@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0968225c_5fe25927",
+        "filename": "src/trace_processor/importers/systrace/systrace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-04-21T13:34:27Z",
+      "side": 1,
+      "message": "Correct.",
+      "parentUuid": "d3fe3f1f_4ff6df08",
+      "range": {
+        "startLine": 235,
+        "startChar": 40,
+        "endLine": 235,
+        "endChar": 42
+      },
+      "revId": "8310ae4966525dadb25e11634ca5ba7c7d39402e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1c0b04e_91b114b0",
@@ -54,6 +78,24 @@
       "writtenOn": "2022-04-20T18:17:55Z",
       "side": 1,
       "message": "Would be neat to have some examples of the new phases.",
+      "revId": "8310ae4966525dadb25e11634ca5ba7c7d39402e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "534f3b6e_8d932375",
+        "filename": "src/trace_processor/importers/systrace/systrace_parser.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-04-21T13:34:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1c0b04e_91b114b0",
       "revId": "8310ae4966525dadb25e11634ca5ba7c7d39402e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
