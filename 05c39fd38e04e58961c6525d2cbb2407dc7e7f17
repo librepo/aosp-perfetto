@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a695d313_3e551fe3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1841918
+      },
+      "writtenOn": "2022-04-21T14:02:26Z",
+      "side": 1,
+      "message": "SF changed the format of these slices, so just updating our predicate to match.",
+      "revId": "05c39fd38e04e58961c6525d2cbb2407dc7e7f17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
