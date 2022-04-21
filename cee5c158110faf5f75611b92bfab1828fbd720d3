@@ -51,6 +51,24 @@
       "parentUuid": "569acd92_66173576",
       "revId": "cee5c158110faf5f75611b92bfab1828fbd720d3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e0996d5_ee404042",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 19
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-04-21T09:16:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1185079f_8e4e8621",
+      "revId": "cee5c158110faf5f75611b92bfab1828fbd720d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
