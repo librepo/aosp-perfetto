@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b569d77_25892f9a",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-04-21T17:41:11Z",
+      "side": 1,
+      "message": "nit: You could probably just negate and move this check up, and then use the on_current_thread_track variable here.",
+      "range": {
+        "startLine": 504,
+        "startChar": 16,
+        "endLine": 504,
+        "endChar": 60
+      },
+      "revId": "2e59f4c2fd0d7ab9b22e199f2fb801b774e80b89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16c57c5a_1bcb7af9",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2219,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-04-21T17:41:11Z",
+      "side": 1,
+      "message": "An alternative may be to just count the events (btw, not sure if we need as many as 4 events), and check for the track_uuid in the packet rather than \"event4\" (i.e. track_uuid is set \u003d\u003e expect no counter value). But I don\u0027t care strongly 😊",
+      "range": {
+        "startLine": 2219,
+        "startChar": 16,
+        "endLine": 2219,
+        "endChar": 27
+      },
+      "revId": "2e59f4c2fd0d7ab9b22e199f2fb801b774e80b89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1e08e44_f4b67cf1",
+        "filename": "src/tracing/track.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-04-21T17:41:11Z",
+      "side": 1,
+      "message": "nit: in perfetto code, we use braces {} around the bodies when there\u0027s an \"else\" branch IIRC",
+      "range": {
+        "startLine": 107,
+        "startChar": 4,
+        "endLine": 107,
+        "endChar": 5
+      },
+      "revId": "2e59f4c2fd0d7ab9b22e199f2fb801b774e80b89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
