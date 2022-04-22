@@ -1,6 +1,7 @@
 #include "perfetto/c_sdk/perfetto_c.h"
 
 #include <atomic>
+#include <bitset>
 
 #include "perfetto/c_sdk/stream_writer.h"
 #include "perfetto/ext/base/utils.h"
@@ -16,25 +17,42 @@ class CustomDataSource : public perfetto::DataSourceBase {
  public:
   explicit CustomDataSource(struct perfetto_data_source_state* ds_state_ptr)
       : ds_state_(*ds_state_ptr) {
-    ds_state_.instances = 0;
   }
 
   void OnSetup(const SetupArgs& args) override {
     ds_state_.instances.fetch_or(1 << args.internal_instance_index,
                                  std::memory_order_relaxed);
-    // Use this callback to apply any custom configuration to your data source
-    // based on the TraceConfig in SetupArgs.
+    // XXX Call custom user callback
+    std::lock_guard<std::mutex> lock(mu_);
+    const bool was_enabled = enabled_instances_.any();
+    enabled_instances_.set(args.internal_instance_index);
+    if (!was_enabled && enabled_instances_.any()) {
+      ds_state_.enabled.store(true, std::memory_order_release);
+    }
   }
 
   // Optional callbacks for tracking the lifecycle of the data source.
-  void OnStart(const StartArgs&) override {}
+  void OnStart(const StartArgs&) override {
+    // XXX Call custom user callback
+  }
+
   void OnStop(const StopArgs& args) override {
+    // XXX Call custom user callback
     const uint32_t mask = ~(1 << args.internal_instance_index);
     ds_state_.instances.fetch_and(mask, std::memory_order_relaxed);
+
+    std::lock_guard<std::mutex> lock(mu_);
+    enabled_instances_.reset(args.internal_instance_index);
+    if (enabled_instances_.none()) {
+      ds_state_.enabled.store(false);
+    }
   }
 
  private:
   struct perfetto_data_source_state& ds_state_;
+  std::mutex mu_;
+  // Guarded by mu_
+  std::bitset<perfetto::internal::kMaxDataSourceInstances> enabled_instances_;
 };
 
 }  // namespace
@@ -56,8 +74,7 @@ void perfetto_init() {
 
 bool perfetto_ds_register(struct perfetto_data_source_state* ds_state_ptr,
                           const char* data_source_name) {
-  // Register our custom data source. Only the name is required, but other
-  // properties can be advertised too.
+  // XXX other properties could be set by the caller.
   perfetto::DataSourceDescriptor dsd;
   dsd.set_name(data_source_name);
 
