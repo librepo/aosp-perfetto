@@ -70,6 +70,7 @@ struct Order {
 };
 
 class Table;
+class View;
 
 // Represents a named, strongly typed list of data.
 class Column {
@@ -173,12 +174,13 @@ class Column {
                storage,
                nullptr) {}
 
-  // Create a Column has the same name and is backed by the same data as
-  // |column| but is associated to a different table.
+  // Create a Column backed by the same data as |column| but is associated to a
+  // different table and, optionally, having a different name.
   Column(const Column& column,
          Table* table,
          uint32_t col_idx_in_table,
-         uint32_t row_map_idx);
+         uint32_t row_map_idx,
+         const char* name = nullptr);
 
   // Columns are movable but not copyable.
   Column(Column&&) noexcept = default;
@@ -346,6 +348,9 @@ class Column {
   // Returns true if this column is a dense column.
   bool IsDense() const { return (flags_ & Flag::kDense) != 0; }
 
+  // Returns true if this column is a hidden column.
+  bool IsHidden() const { return (flags_ & Flag::kHidden) != 0; }
+
   // Returns the backing RowMap for this Column.
   // This function is defined out of line because of a circular dependency
   // between |Table| and |Column|.
@@ -444,6 +449,7 @@ class Column {
   };
 
   friend class Table;
+  friend class View;
 
   // Base constructor for this class which all other constructors call into.
   Column(const char* name,

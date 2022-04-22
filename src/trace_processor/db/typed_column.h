@@ -71,8 +71,7 @@ struct TypedColumn : public Column {
   using serialized_type = typename Serializer::serialized_type;
 
   get_type operator[](uint32_t row) const {
-    return Serializer::Deserialize(
-        TH::Get(nullable_vector(), row_map().Get(row)));
+    return GetAtIdx(row_map().Get(row));
   }
 
   // Special function only for string types to allow retrieving the string
@@ -140,11 +139,16 @@ struct TypedColumn : public Column {
   }
 
  private:
+  friend class View;
+
   static SqlValue ToValue(double value) { return SqlValue::Double(value); }
   static SqlValue ToValue(uint32_t value) { return SqlValue::Long(value); }
   static SqlValue ToValue(int64_t value) { return SqlValue::Long(value); }
   static SqlValue ToValue(NullTermStringView value) {
     return SqlValue::String(value.c_str());
+  }
+  get_type GetAtIdx(uint32_t idx) const {
+    return Serializer::Deserialize(TH::Get(nullable_vector(), idx));
   }
 
   const NullableVector<serialized_type>& nullable_vector() const {
