@@ -45,7 +45,9 @@ class InterceptorTraceWriter : public TraceWriterBase {
   std::unique_ptr<InterceptorBase::ThreadLocalState> tls_;
   InterceptorBase::TracePacketCallback packet_callback_;
 
-  protozero::HeapBuffered<protos::pbzero::TracePacket> cur_packet_;
+  protozero::ScatteredHeapBuffer shb_;
+  protozero::ScatteredStreamWriter writer_;
+  protozero::RootMessage<protos::pbzero::TracePacket> cur_packet_;
   uint64_t bytes_written_ = 0;
 
   // Static state of the data source we are intercepting.
