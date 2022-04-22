@@ -39,7 +39,8 @@ struct perfetto_global_tls_state {
 };
 
 struct perfetto_data_source_state {
-  PERFETTO_ATOMIC(uint32_t) instances;
+  PERFETTO_ATOMIC(bool) enabled;
+  PERFETTO_ATOMIC(uint32_t) instances;  // XXX remove
   void* internal;
 };
 
