@@ -17,6 +17,8 @@
 #ifndef INCLUDE_PERFETTO_TRACING_TRACE_WRITER_BASE_H_
 #define INCLUDE_PERFETTO_TRACING_TRACE_WRITER_BASE_H_
 
+#include "perfetto/c_sdk/abi/length_buf.h"
+#include "perfetto/c_sdk/abi/stream_writer.h"
 #include "perfetto/protozero/message_handle.h"
 
 namespace perfetto {
@@ -52,6 +54,15 @@ class TraceWriterBase {
   // details on buffer size choices: https://perfetto.dev/docs/concepts/buffers.
   virtual protozero::MessageHandle<protos::pbzero::TracePacket>
   NewTracePacket() = 0;
+
+  // Creates a new trace packet and returns a pointer to a stream writer. The
+  // caller must pass a pointer to a protozero_length_buf which, together with
+  // the returned protozero_stream_writer, can be used to write to the packet.
+  //
+  // This is an alternative to NewTracePacket() when the caller doesn't want to
+  // use protozero::Message.
+  virtual struct protozero_stream_writer* NewRawTracePacket(
+      struct protozero_length_buf*) = 0;
 
   // Commits the data pending for the current chunk. This can be called
   // only if the handle returned by NewTracePacket() has been destroyed (i.e. we

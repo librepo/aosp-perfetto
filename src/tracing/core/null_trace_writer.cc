@@ -17,6 +17,7 @@
 #include "src/tracing/core/null_trace_writer.h"
 
 #include "perfetto/base/logging.h"
+#include "perfetto/c_sdk/length_buf.h"
 #include "perfetto/ext/base/utils.h"
 #include "perfetto/protozero/message.h"
 
@@ -45,6 +46,12 @@ NullTraceWriter::TracePacketHandle NullTraceWriter::NewTracePacket() {
   PERFETTO_DCHECK(cur_packet_->is_finalized());
   cur_packet_->Reset(&stream_);
   return TraceWriter::TracePacketHandle(cur_packet_.get());
+}
+
+struct protozero_stream_writer* NullTraceWriter::NewRawTracePacket(
+    struct protozero_length_buf* buf) {
+  protozero_length_buf_init(buf);
+  return stream_.mutable_writer();
 }
 
 WriterID NullTraceWriter::writer_id() const {

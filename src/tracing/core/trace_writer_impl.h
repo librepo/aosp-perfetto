@@ -18,6 +18,7 @@
 #define SRC_TRACING_CORE_TRACE_WRITER_IMPL_H_
 
 #include "perfetto/base/proc_utils.h"
+#include "perfetto/c_sdk/abi/length_buf.h"
 #include "perfetto/ext/tracing/core/basic_types.h"
 #include "perfetto/ext/tracing/core/shared_memory_abi.h"
 #include "perfetto/ext/tracing/core/shared_memory_arbiter.h"
@@ -54,6 +55,8 @@ class TraceWriterImpl : public TraceWriter,
 
   // TraceWriter implementation. See documentation in trace_writer.h.
   TracePacketHandle NewTracePacket() override;
+  struct protozero_stream_writer* NewRawTracePacket(
+      struct protozero_length_buf*) override;
   // Commits the data pending for the current chunk into the shared memory
   // buffer and sends a CommitDataRequest() to the service.
   // TODO(primiano): right now the |callback| will be called on the IPC thread.
@@ -104,12 +107,17 @@ class TraceWriterImpl : public TraceWriter,
   // |cur_chunk_| is filled.
   protozero::ScatteredStreamWriter protobuf_stream_writer_;
 
+  // The current message being written by the user. This often corresponds to
+  // the root message in cur_packet_, but it can be different, if the user calls
+  // NewRawTracePacket directly.
+  struct protozero_length_buf* cur_buf_ = nullptr;
+
   // The packet returned via NewTracePacket(). Its owned by this class,
   // TracePacketHandle has just a pointer to it.
   std::unique_ptr<protozero::RootMessage<protos::pbzero::TracePacket>>
       cur_packet_;
 
-  // The start address of |cur_packet_| within |cur_chunk_|. Used to figure out
+  // The start address of |cur_buf_| within |cur_chunk_|. Used to figure out
   // fragments sizes when a TracePacket write is interrupted by GetNewBuffer().
   uint8_t* cur_fragment_start_ = nullptr;
 
