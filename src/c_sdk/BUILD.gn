@@ -25,3 +25,17 @@ perfetto_component("c_sdk") {
   ]
 }
 
+shared_library("libperfetto_c") {
+  public_deps = [
+    "../../:libperfetto",
+    "../../include/perfetto/c_sdk:c_sdk",
+  ]
+  deps = [
+    ":c_sdk",
+    "../base",
+    "../../gn:default_deps",
+    "../../src/tracing:client_api",
+    "../../src/tracing:platform_impl",
+  ]
+  sources = [ "perfetto_c_sdk.cc" ]
+}
