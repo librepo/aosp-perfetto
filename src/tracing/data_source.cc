@@ -43,11 +43,12 @@ void DataSourceTypeState::PopulateTlsInst(
     PERFETTO_DCHECK(!tls_inst->incremental_state);
     tls_inst->incremental_state_generation =
         state_.incremental_state_generation.load(std::memory_order_relaxed);
-    tls_inst->incremental_state = CreateIncrementalState();
+    tls_inst->incremental_state =
+        CreateIncrementalState(tls_inst, instance_index);
   }
   if (create_custom_tls_fn_) {
     tls_inst->data_source_custom_tls =
-        create_custom_tls_fn_(tls_inst, instance_index);
+        create_custom_tls_fn_(tls_inst, instance_index, ctx_);
   }
   // Even in the case of out-of-IDs, SharedMemoryArbiterImpl returns a
   // NullTraceWriter. The returned pointer should never be null.
