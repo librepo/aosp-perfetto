@@ -34,4 +34,11 @@
 #define PERFETTO_STATIC_CAST(TYPE, VAL) ((TYPE)(VAL))
 #endif
 
+// PERFETTO_NULLPTR: avoids the -Wzero-as-null-pointer-constant warning.
+#ifdef __cplusplus
+#define PERFETTO_NULLPTR nullptr
+#else
+#define PERFETTO_NULLPTR NULL
+#endif
+
 #endif  // INCLUDE_PERFETTO_PUBLIC_COMPILER_H_

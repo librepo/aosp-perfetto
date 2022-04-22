@@ -14,8 +14,19 @@
  * limitations under the License.
  */
 
+#include <unistd.h>
+
 #include "perfetto/public/abi/producer.h"
+#include "perfetto/public/data_source.h"
+
+PERFETTO_DS_TYPE(custom);
 
 int main() {
   perfetto_producer_init(PERFETTO_BACKEND_SYSTEM);
+  perfetto_ds_type_register(&custom, "com.example.custom_data_source");
+
+  for (;;) {
+    PERFETTO_DATA_SOURCE_TRACE(custom, ctx) {}
+    sleep(1);
+  }
 }
