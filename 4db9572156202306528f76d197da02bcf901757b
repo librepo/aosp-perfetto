@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4cab013_4bc05ecf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-04-22T15:14:02Z",
+      "side": 1,
+      "message": "nit: the commit message should be structured something like:\ntp: convert all usage of instants to the slice table\nOr similar",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 26
+      },
+      "revId": "4db9572156202306528f76d197da02bcf901757b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0d8223a_fc157f55",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 915,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-04-22T15:14:02Z",
+      "side": 1,
+      "message": "nit: id_and_row",
+      "revId": "4db9572156202306528f76d197da02bcf901757b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e6432f0_71838601",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 916,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-04-22T15:14:02Z",
+      "side": 1,
+      "message": "nit: this can be removed.",
+      "range": {
+        "startLine": 916,
+        "startChar": 46,
+        "endLine": 916,
+        "endChar": 48
+      },
+      "revId": "4db9572156202306528f76d197da02bcf901757b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "433105ae_41bdbcdc",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 926,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-04-22T15:14:02Z",
+      "side": 1,
+      "message": "nit: id_and_row",
+      "revId": "4db9572156202306528f76d197da02bcf901757b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
