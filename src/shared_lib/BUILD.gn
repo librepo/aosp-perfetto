@@ -14,6 +14,17 @@
 
 import("../../gn/perfetto_component.gni")
 
+perfetto_component("data_source") {
+  deps = [
+    "../../gn:default_deps",
+    "../tracing:client_api",
+    ":protozero",
+    ]
+  sources = [
+    "data_source.cc",
+  ]
+}
+
 perfetto_component("producer") {
   deps = [
     "../../gn:default_deps",
@@ -40,7 +51,9 @@ perfetto_component("protozero") {
 
 shared_library("libperfetto_c") {
   deps = [
+    ":data_source",
     ":producer",
+    ":protozero",
     "../../gn:default_deps",
   ]
 }
