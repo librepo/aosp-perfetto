@@ -15,6 +15,7 @@
 source_set("c_sdk") {
   sources = [
     "compiler.h",
+    "stream_writer.h",
   ]
   public_deps = [ "./abi" ]
 }

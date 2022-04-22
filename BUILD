@@ -128,6 +128,7 @@ perfetto_cc_library(
     ],
     deps = [
         ":src_base_base",
+        ":src_c_sdk_c_sdk",
     ],
     linkstatic = True,
 )
@@ -347,6 +348,7 @@ perfetto_filegroup(
     name = "include_perfetto_c_sdk_abi_abi",
     srcs = [
         "include/perfetto/c_sdk/abi/export.h",
+        "include/perfetto/c_sdk/abi/stream_writer.h",
     ],
 )
 
@@ -355,6 +357,7 @@ perfetto_filegroup(
     name = "include_perfetto_c_sdk_c_sdk",
     srcs = [
         "include/perfetto/c_sdk/compiler.h",
+        "include/perfetto/c_sdk/stream_writer.h",
     ],
 )
 
@@ -782,6 +785,24 @@ perfetto_genrule(
     exec_tools = [
         ":gen_version_header_py",
     ],
+)
+
+# GN target: //src/c_sdk:c_sdk
+perfetto_cc_library(
+    name = "src_c_sdk_c_sdk",
+    srcs = [
+        "src/c_sdk/stream_writer.cc",
+    ],
+    hdrs = [
+        ":include_perfetto_base_base",
+        ":include_perfetto_c_sdk_abi_abi",
+        ":include_perfetto_c_sdk_c_sdk",
+        ":include_perfetto_protozero_protozero",
+    ],
+    deps = [
+        ":src_base_base",
+    ],
+    linkstatic = True,
 )
 
 # GN target: //src/ipc:client

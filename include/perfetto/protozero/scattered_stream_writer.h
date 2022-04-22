@@ -24,6 +24,7 @@
 
 #include "perfetto/base/compiler.h"
 #include "perfetto/base/export.h"
+#include "perfetto/c_sdk/stream_writer.h"
 #include "perfetto/protozero/contiguous_memory_range.h"
 
 namespace protozero {
@@ -49,13 +50,11 @@ class PERFETTO_EXPORT_COMPONENT ScatteredStreamWriter {
     virtual ContiguousMemoryRange GetNewBuffer() = 0;
   };
 
-  explicit ScatteredStreamWriter(Delegate* delegate);
+  explicit ScatteredStreamWriter(Delegate*);
   ~ScatteredStreamWriter();
 
   inline void WriteByte(uint8_t value) {
-    if (write_ptr_ >= cur_range_.end)
-      Extend();
-    *write_ptr_++ = value;
+    protozero_stream_writer_append_byte(&writer_, value);
   }
 
   // Assumes that the caller checked that there is enough headroom.
@@ -64,17 +63,12 @@ class PERFETTO_EXPORT_COMPONENT ScatteredStreamWriter {
   // constexpr. Make a templated variant of this for fixed-size writes.
   // TODO(primiano): restrict / noalias might also help.
   inline void WriteBytesUnsafe(const uint8_t* src, size_t size) {
-    uint8_t* const end = write_ptr_ + size;
-    assert(end <= cur_range_.end);
-    memcpy(write_ptr_, src, size);
-    write_ptr_ = end;
+    assert(writer_.cur_write_ptr + size <= writer_.cur_chunk_end);
+    protozero_stream_writer_append_bytes_unsafe(&writer_, src, size);
   }
 
   inline void WriteBytes(const uint8_t* src, size_t size) {
-    uint8_t* const end = write_ptr_ + size;
-    if (PERFETTO_LIKELY(end <= cur_range_.end))
-      return WriteBytesUnsafe(src, size);
-    WriteBytesSlowPath(src, size);
+    protozero_stream_writer_append_bytes(&writer_, src, size);
   }
 
   void WriteBytesSlowPath(const uint8_t* src, size_t size);
@@ -88,9 +82,9 @@ class PERFETTO_EXPORT_COMPONENT ScatteredStreamWriter {
   // checked that there are at least |size| contiguous bytes available.
   // Returns only the start pointer of the reservation.
   uint8_t* ReserveBytesUnsafe(size_t size) {
-    uint8_t* begin = write_ptr_;
-    write_ptr_ += size;
-    assert(write_ptr_ <= cur_range_.end);
+    uint8_t* begin = writer_.cur_write_ptr;
+    writer_.cur_write_ptr += size;
+    assert(writer_.cur_write_ptr <= writer_.cur_chunk_end);
     return begin;
   }
 
@@ -98,18 +92,21 @@ class PERFETTO_EXPORT_COMPONENT ScatteredStreamWriter {
   // Subsequent WriteByte(s) will write into |range|.
   void Reset(ContiguousMemoryRange range);
 
-  // Number of contiguous free bytes in |cur_range_| that can be written without
-  // requesting a new buffer.
+  // Number of contiguous free bytes in the current range that can be written
+  // without requesting a new buffer.
   size_t bytes_available() const {
-    return static_cast<size_t>(cur_range_.end - write_ptr_);
+    return protozero_stream_writer_available_bytes(&writer_);
   }
 
-  uint8_t* write_ptr() const { return write_ptr_; }
+  uint8_t* write_ptr() const { return writer_.cur_write_ptr; }
 
   uint64_t written() const {
-    return written_previously_ +
-           static_cast<uint64_t>(write_ptr_ - cur_range_.begin);
+    return writer_.written_previously +
+           static_cast<uint64_t>(writer_.cur_write_ptr -
+                                 writer_.cur_chunk_begin);
   }
+
+  struct protozero_stream_writer* mutable_writer() { return &writer_; }
 
  private:
   ScatteredStreamWriter(const ScatteredStreamWriter&) = delete;
@@ -117,10 +114,7 @@ class PERFETTO_EXPORT_COMPONENT ScatteredStreamWriter {
 
   void Extend();
 
-  Delegate* const delegate_;
-  ContiguousMemoryRange cur_range_;
-  uint8_t* write_ptr_;
-  uint64_t written_previously_ = 0;
+  struct protozero_stream_writer writer_;
 };
 
 }  // namespace protozero
