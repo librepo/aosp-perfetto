@@ -28,6 +28,7 @@ perfetto_component("protozero") {
   deps = [
     "../../gn:default_deps",
     "../base",
+    "../c_sdk",
   ]
   sources = [
     "field.cc",
