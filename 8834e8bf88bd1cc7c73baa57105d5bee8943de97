@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b574909_bcb80a45",
+        "filename": "src/trace_processor/importers/ftrace/drm_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1096171
+      },
+      "writtenOn": "2022-04-22T19:20:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01f9e20e_90dc6911",
+      "range": {
+        "startLine": 45,
+        "startChar": 26,
+        "endLine": 48,
+        "endChar": 54
+      },
+      "revId": "8834e8bf88bd1cc7c73baa57105d5bee8943de97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a26d546_a65971e9",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae188f7f_b4c00e03",
+        "filename": "src/trace_processor/importers/ftrace/drm_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1096171
+      },
+      "writtenOn": "2022-04-22T19:20:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a26d546_a65971e9",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 26
+      },
+      "revId": "8834e8bf88bd1cc7c73baa57105d5bee8943de97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef809212_2aeb281d",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-04-19T12:47:07Z",
       "side": 1,
       "message": "nit; You can inline row into the Intern call.",
+      "range": {
+        "startLine": 83,
+        "startChar": 64,
+        "endLine": 86,
+        "endChar": 0
+      },
+      "revId": "8834e8bf88bd1cc7c73baa57105d5bee8943de97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4df7c2bf_f161a760",
+        "filename": "src/trace_processor/importers/ftrace/drm_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1096171
+      },
+      "writtenOn": "2022-04-22T19:20:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef809212_2aeb281d",
       "range": {
         "startLine": 83,
         "startChar": 64,
@@ -95,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "28c9b2a5_73422836",
+        "filename": "src/trace_processor/importers/ftrace/drm_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1096171
+      },
+      "writtenOn": "2022-04-22T19:20:07Z",
+      "side": 1,
+      "message": "I also need the value (a pointer to SchedRing).  Erase does not let me do that.",
+      "parentUuid": "0c504f1d_e8036a3b",
+      "range": {
+        "startLine": 154,
+        "startChar": 75,
+        "endLine": 160,
+        "endChar": 40
+      },
+      "revId": "8834e8bf88bd1cc7c73baa57105d5bee8943de97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2417b92f_f5fe1612",
         "filename": "src/trace_processor/importers/ftrace/drm_tracker.cc",
         "patchSetId": 4
@@ -106,6 +202,30 @@
       "writtenOn": "2022-04-19T12:47:07Z",
       "side": 1,
       "message": "Can we add a comment saying why we\u0027re ignoring these events?",
+      "range": {
+        "startLine": 210,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 11
+      },
+      "revId": "8834e8bf88bd1cc7c73baa57105d5bee8943de97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a93962b_068eed51",
+        "filename": "src/trace_processor/importers/ftrace/drm_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1096171
+      },
+      "writtenOn": "2022-04-22T19:20:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2417b92f_f5fe1612",
       "range": {
         "startLine": 210,
         "startChar": 0,
@@ -129,6 +249,30 @@
       "writtenOn": "2022-04-19T12:47:07Z",
       "side": 1,
       "message": "Instead of having this layer of indirection, I\u0027d probably just make DrmTracker take a proto::ConstBytes and call this method directly here (like we do for RssStat above).",
+      "range": {
+        "startLine": 745,
+        "startChar": 14,
+        "endLine": 786,
+        "endChar": 0
+      },
+      "revId": "8834e8bf88bd1cc7c73baa57105d5bee8943de97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4be65b9e_cc4aa07d",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 1096171
+      },
+      "writtenOn": "2022-04-22T19:20:07Z",
+      "side": 1,
+      "message": "Done.  I was following BinderTracker but I like what RssStatTracker does more.  Thanks!",
+      "parentUuid": "12886c58_099160b4",
       "range": {
         "startLine": 745,
         "startChar": 14,
