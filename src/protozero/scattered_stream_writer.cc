@@ -24,6 +24,15 @@ namespace protozero {
 
 ScatteredStreamWriter::Delegate::~Delegate() {}
 
+uint8_t* ScatteredStreamWriter::Delegate::NewVarIntNonZeroPatch(
+    uint8_t* to_patch) {
+  // In most cases, a patch is transparent. The caller can write directly into
+  // `to_patch`, because its memory is not going away. TraceWriterImpl, however,
+  // requires a more complicated logic, because the chunks might be copied
+  // earlier.
+  return to_patch;
+}
+
 ScatteredStreamWriter::ScatteredStreamWriter(Delegate* delegate)
     : delegate_(delegate),
       cur_range_({nullptr, nullptr}),

@@ -54,6 +54,7 @@ class TraceWriterImpl : public TraceWriter,
 
   // TraceWriter implementation. See documentation in trace_writer.h.
   TracePacketHandle NewTracePacket() override;
+  void FinishTracePacket() override;
   // Commits the data pending for the current chunk into the shared memory
   // buffer and sends a CommitDataRequest() to the service.
   // TODO(primiano): right now the |callback| will be called on the IPC thread.
@@ -74,6 +75,7 @@ class TraceWriterImpl : public TraceWriter,
 
   // ScatteredStreamWriter::Delegate implementation.
   protozero::ContiguousMemoryRange GetNewBuffer() override;
+  uint8_t* NewVarIntNonZeroPatch(uint8_t*) override;
 
   // The per-producer arbiter that coordinates access to the shared memory
   // buffer from several threads.
