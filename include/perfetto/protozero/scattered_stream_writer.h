@@ -45,8 +45,20 @@ class PERFETTO_EXPORT_COMPONENT ScatteredStreamWriter {
  public:
   class PERFETTO_EXPORT_COMPONENT Delegate {
    public:
+    static constexpr size_t kPatchSize = 4;
     virtual ~Delegate();
+
+    // Returns a new chunk for writing.
     virtual ContiguousMemoryRange GetNewBuffer() = 0;
+
+    // Signals the delegate that the location pointed by `to_patch` (which must
+    // be in the last chunk returned by GetNewBuffer()), kPatchSize long, needs
+    // to be updated later (after potentially multiple GetNewBuffer calls).
+    //
+    // The caller must write (at least a byte with a non-zero value) to the
+    // returned location later. If the returned pointer is nullptr, the caller
+    // should not write anything.
+    virtual uint8_t* NewVarIntNonZeroPatch(uint8_t* to_patch);
   };
 
   explicit ScatteredStreamWriter(Delegate* delegate);
@@ -119,6 +131,10 @@ class PERFETTO_EXPORT_COMPONENT ScatteredStreamWriter {
   }
 
   uint64_t written_previously() const { return written_previously_; }
+
+  uint8_t* NewVarIntNonZeroPatch(uint8_t* to_patch) {
+    return delegate_->NewVarIntNonZeroPatch(to_patch);
+  }
 
  private:
   ScatteredStreamWriter(const ScatteredStreamWriter&) = delete;

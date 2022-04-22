@@ -16,8 +16,10 @@
 
 #include "src/tracing/core/null_trace_writer.h"
 
+#include "perfetto/c_sdk/abi/stream_writer.h"
 #include "perfetto/ext/base/utils.h"
 #include "perfetto/ext/tracing/core/trace_writer.h"
+#include "perfetto/protozero/scattered_stream_writer.h"
 #include "test/gtest_and_gmock.h"
 
 #include "protos/perfetto/trace/test_event.pbzero.h"
@@ -31,11 +33,34 @@ TEST(NullTraceWriterTest, WriterIdIsZero) {
   EXPECT_EQ(writer.writer_id(), 0);
 }
 
-TEST(NullTraceWriterTest, Writing) {
+TEST(NullTraceWriterTest, NewTracePacket) {
   NullTraceWriter writer;
   for (size_t i = 0; i < 10000; i++) {
     auto packet = writer.NewTracePacket();
     packet->set_for_testing()->set_str("Hello, world!");
+  }
+}
+
+TEST(NullTraceWriterTest, NewTracePacketStealScatteredStreamWriterNoFinish) {
+  NullTraceWriter writer;
+  for (size_t i = 0; i < 10000; i++) {
+    auto trace_packet_handle = writer.NewTracePacket();
+    protozero::ScatteredStreamWriter* ss =
+        trace_packet_handle.StealStreamWriter();
+    const uint8_t payload[] = {'I', 'g', 'n', 'o', 'r', 'e', 'd'};
+    ss->WriteBytes(payload, sizeof payload);
+  }
+}
+
+TEST(NullTraceWriterTest, NewTracePacketStealScatteredStreamWriterWithFinish) {
+  NullTraceWriter writer;
+  for (size_t i = 0; i < 10000; i++) {
+    auto trace_packet_handle = writer.NewTracePacket();
+    protozero::ScatteredStreamWriter* ss =
+        trace_packet_handle.StealStreamWriter();
+    const uint8_t payload[] = {'I', 'g', 'n', 'o', 'r', 'e', 'd'};
+    ss->WriteBytes(payload, sizeof payload);
+    writer.FinishTracePacket();
   }
 }
 
