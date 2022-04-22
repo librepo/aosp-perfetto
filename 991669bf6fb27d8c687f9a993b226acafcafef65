@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36c2162d_5aa8c15a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-04-22T08:56:17Z",
+      "side": 1,
+      "message": "Do you have a screenshot handy with this issue?",
+      "revId": "991669bf6fb27d8c687f9a993b226acafcafef65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
