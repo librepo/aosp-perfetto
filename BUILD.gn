@@ -107,6 +107,7 @@ if (enable_perfetto_integration_tests) {
   all_targets += [
     ":perfetto_integrationtests",
     "examples/sdk:sdk_example",
+    "examples/c_sdk:example_data_source",
     "test:client_api_example",
     "test/stress_test",
   ]

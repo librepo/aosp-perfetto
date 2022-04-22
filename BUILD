@@ -351,6 +351,7 @@ perfetto_filegroup(
     name = "include_perfetto_c_sdk_c_sdk",
     srcs = [
         "include/perfetto/c_sdk/compiler.h",
+        "include/perfetto/c_sdk/perfetto_c.h",
     ],
 )
 
