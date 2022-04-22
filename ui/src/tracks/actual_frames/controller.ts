@@ -144,5 +144,4 @@ class ActualFramesSliceTrackController extends TrackController<Config, Data> {
   }
 }
 
-
 trackControllerRegistry.register(ActualFramesSliceTrackController);

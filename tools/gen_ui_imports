@@ -28,21 +28,19 @@ from __future__ import print_function
 
 import os
 import argparse
-import subprocess
-import sys
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
 UI_SRC_DIR = os.path.join(ROOT_DIR, 'ui', 'src')
 
 def gen_imports(input_dir, output_path):
   paths = [os.path.join(input_dir, p) for p in os.listdir(input_dir)]
-  paths = [p for p in paths if os.path.isdir(p)]
+  paths = [p for p in paths if os.path.isdir(p) or os.path.isfile(p)]
   paths.sort()
 
   lines = []
   for path in paths:
     rel_path = os.path.relpath(path, os.path.dirname(output_path))
-    lines.append(f"import '{rel_path}';")
+    lines.append(f"import '{os.path.splitext(rel_path)[0]}';")
   expected = '\n'.join(lines)
 
   with open(output_path, 'w') as f:
