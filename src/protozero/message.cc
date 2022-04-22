@@ -23,6 +23,7 @@
 #include "perfetto/base/logging.h"
 #include "perfetto/protozero/message_arena.h"
 #include "perfetto/protozero/message_handle.h"
+#include "perfetto/protozero/scattered_stream_writer.h"
 
 #if !PERFETTO_IS_LITTLE_ENDIAN()
 // The memcpy() for float and double below needs to be adjusted if we want to
@@ -55,9 +56,10 @@ void Message::Reset(ScatteredStreamWriter* stream_writer, MessageArena* arena) {
                 "Message must be trivially destructible");
   stream_writer_ = stream_writer;
   arena_ = arena;
-  size_ = 0;
-  size_field_ = nullptr;
-  size_already_written_ = 0;
+  buf_.size = 0;
+  buf_.size_field = nullptr;
+  buf_.size_already_written = 0;
+  buf_.nested = nullptr;
   nested_message_ = nullptr;
   finalized_ = false;
 #if PERFETTO_DCHECK_IS_ON()
@@ -114,20 +116,20 @@ size_t Message::AppendScatteredBytes(uint32_t field_id,
 
 uint32_t Message::Finalize() {
   if (finalized_)
-    return size_;
+    return buf_.size;
 
   if (nested_message_)
     EndNestedMessage();
 
   // Write the length of the nested message a posteriori, using a leading-zero
   // redundant varint encoding.
-  if (size_field_) {
+  if (buf_.size_field) {
     PERFETTO_DCHECK(!finalized_);
-    PERFETTO_DCHECK(size_ < proto_utils::kMaxMessageLength);
-    PERFETTO_DCHECK(size_ >= size_already_written_);
-    proto_utils::WriteRedundantVarInt(size_ - size_already_written_,
-                                      size_field_);
-    size_field_ = nullptr;
+    PERFETTO_DCHECK(buf_.size < proto_utils::kMaxMessageLength);
+    PERFETTO_DCHECK(buf_.size >= buf_.size_already_written);
+    proto_utils::WriteRedundantVarInt(buf_.size - buf_.size_already_written,
+                                      buf_.size_field);
+    buf_.size_field = nullptr;
   }
 
   finalized_ = true;
@@ -136,7 +138,7 @@ uint32_t Message::Finalize() {
     handle_->reset_message();
 #endif
 
-  return size_;
+  return buf_.size;
 }
 
 Message* Message::BeginNestedMessageInternal(uint32_t field_id) {
@@ -156,16 +158,18 @@ Message* Message::BeginNestedMessageInternal(uint32_t field_id) {
   // just reserve the bytes to encode the size after the nested message is done.
   message->set_size_field(
       stream_writer_->ReserveBytes(proto_utils::kMessageLengthFieldSize));
-  size_ += proto_utils::kMessageLengthFieldSize;
+  buf_.size += proto_utils::kMessageLengthFieldSize;
 
   nested_message_ = message;
+  buf_.nested = &message->buf_;
   return message;
 }
 
 void Message::EndNestedMessage() {
-  size_ += nested_message_->Finalize();
+  buf_.size += nested_message_->Finalize();
   arena_->DeleteLastMessage(nested_message_);
   nested_message_ = nullptr;
+  buf_.nested = nullptr;
 }
 
 }  // namespace protozero

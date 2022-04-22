@@ -16,7 +16,10 @@
 
 #include "perfetto/tracing/internal/interceptor_trace_writer.h"
 
+#include "perfetto/c_sdk/length_buf.h"
 #include "perfetto/ext/tracing/core/trace_writer.h"
+#include "perfetto/protozero/scattered_stream_writer.h"
+#include "perfetto/protozero/static_buffer.h"
 
 namespace perfetto {
 namespace internal {
@@ -44,10 +47,29 @@ InterceptorTraceWriter::~InterceptorTraceWriter() = default;
 
 protozero::MessageHandle<protos::pbzero::TracePacket>
 InterceptorTraceWriter::NewTracePacket() {
-  Flush();
+  NewRawTracePacket(cur_packet_.mutable_buf());
+
   TraceWriter::TracePacketHandle packet(&cur_packet_);
-  packet->set_trusted_packet_sequence_id(sequence_id_);
   return packet;
+}
+
+struct protozero_stream_writer* InterceptorTraceWriter::NewRawTracePacket(
+    struct protozero_length_buf* buf) {
+  Flush();
+
+  protozero_length_buf_init(buf);
+
+  uint8_t field[32];
+  protozero::StaticBuffered<protos::pbzero::TracePacket> packet(field,
+                                                                sizeof(field));
+
+  packet->set_trusted_packet_sequence_id(sequence_id_);
+
+  const size_t size = packet.Finalize();
+  protozero_stream_writer_append_bytes(writer_.mutable_writer(), field, size);
+  buf->size += size;
+
+  return writer_.mutable_writer();
 }
 
 void InterceptorTraceWriter::Flush(std::function<void()> callback) {

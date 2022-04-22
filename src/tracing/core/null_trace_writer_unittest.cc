@@ -16,6 +16,8 @@
 
 #include "src/tracing/core/null_trace_writer.h"
 
+#include "perfetto/c_sdk/length_buf.h"
+#include "perfetto/c_sdk/stream_writer.h"
 #include "perfetto/ext/base/utils.h"
 #include "perfetto/ext/tracing/core/trace_writer.h"
 #include "test/gtest_and_gmock.h"
@@ -31,11 +33,21 @@ TEST(NullTraceWriterTest, WriterIdIsZero) {
   EXPECT_EQ(writer.writer_id(), 0);
 }
 
-TEST(NullTraceWriterTest, Writing) {
+TEST(NullTraceWriterTest, NewTracePacket) {
   NullTraceWriter writer;
   for (size_t i = 0; i < 10000; i++) {
     auto packet = writer.NewTracePacket();
     packet->set_for_testing()->set_str("Hello, world!");
+  }
+}
+
+TEST(NullTraceWriterTest, NewRawTracePacket) {
+  NullTraceWriter writer;
+  for (size_t i = 0; i < 10000; i++) {
+    struct protozero_length_buf buf;
+    struct protozero_stream_writer* ss = writer.NewRawTracePacket(&buf);
+    const uint8_t payload[] = {'I', 'g', 'n', 'o', 'r', 'e', 'd'};
+    protozero_stream_writer_append_bytes(ss, payload, sizeof payload);
   }
 }
 
