@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58c3c84e_ddb6bd8b",
+        "filename": "ui/src/common/recordingV2/target_factories/android_webusb_target_factory.ts",
+        "patchSetId": 56
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-04-22T13:02:24Z",
+      "side": 1,
+      "message": "Done, with the caveat that now we won\u0027t be able to display a message like \u0027WebUSB not supported by the browser (requires HTTPS)\u0027. But I guess this situation is pretty unlikely anyway.",
+      "parentUuid": "0a4510e1_3ff5280c",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 5
+      },
+      "revId": "e2aa5091b3391742c42924b0be65db5ce5644408",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "672318d3_afe3e078",
@@ -71,6 +95,24 @@
       "writtenOn": "2022-04-21T12:27:09Z",
       "side": 1,
       "message": "nit: Can this be below with the definition, i.e.\n\n  const devices \u003d await navigator.usb.getDevices();\n  \nor:\n\n  const devices: USBDevice[] \u003d await navigator.usb.getDevices();\n\n\n?",
+      "revId": "e2aa5091b3391742c42924b0be65db5ce5644408",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "569437a1_7edc2d8a",
+        "filename": "ui/src/common/recordingV2/target_factories/android_webusb_target_factory.ts",
+        "patchSetId": 56
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-04-22T13:02:24Z",
+      "side": 1,
+      "message": "Yes, I\u0027ve refactored this.",
+      "parentUuid": "672318d3_afe3e078",
       "revId": "e2aa5091b3391742c42924b0be65db5ce5644408",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -100,6 +142,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ad8b0d5d_3858c6a8",
+        "filename": "ui/src/common/recordingV2/target_factories/android_webusb_target_factory.ts",
+        "patchSetId": 56
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-04-22T13:02:24Z",
+      "side": 1,
+      "message": "I\u0027ve added a message to `recordingProblems` in each place.",
+      "parentUuid": "7cecb566_54e22417",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 34
+      },
+      "revId": "e2aa5091b3391742c42924b0be65db5ce5644408",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "af89239a_f2222a13",
         "filename": "ui/src/common/recordingV2/target_factory_registry.ts",
         "patchSetId": 56
@@ -111,6 +177,24 @@
       "writtenOn": "2022-04-21T12:27:09Z",
       "side": 1,
       "message": "nit: small thing avoid the pattern: `foo.push(...bar)` when (as here) `bar` can be unboundedly large. This can cause stack overflows for example: aosp/I5fa8773af66adb617578795c68da8ccfe1035504\nUnlikely to be a problem here but still better to have to double for loop instead.",
+      "revId": "e2aa5091b3391742c42924b0be65db5ce5644408",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20156ac8_f30042ca",
+        "filename": "ui/src/common/recordingV2/target_factory_registry.ts",
+        "patchSetId": 56
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-04-22T13:02:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af89239a_f2222a13",
       "revId": "e2aa5091b3391742c42924b0be65db5ce5644408",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -132,6 +216,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88154361_ed4756e4",
+        "filename": "ui/src/common/recordingV2/target_factory_registry.ts",
+        "patchSetId": 56
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-04-22T13:02:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a5c02f0_5ac6e84e",
+      "revId": "e2aa5091b3391742c42924b0be65db5ce5644408",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf5ced87_1cde9220",
@@ -145,6 +247,30 @@
       "writtenOn": "2022-04-21T12:27:09Z",
       "side": 1,
       "message": "I see what you were trying to do here but I\u0027m not sure it is super helpful.\n\nThe recording page still needs to directly import `ANDROID_WEBUSB_TARGET_FACTORY_KIND` from `android_webusb_target_factory` so it\u0027s not like you actually prevent the dependancy on that file and at the moment every other implmentation `rejects()`, `connectNewTarget()`\n\nRather than this I think it would be better to either:\n- a) just directly call connectNewTarget() on the one class that implements it from the UI, or\n- b) have this method be more like \"okay every target factory has an opportunity to discover more targets now.\" this would mean that it couldn\u0027t return a single target though.\n\nthe more I think about it the more I lean towards a) though.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 3
+      },
+      "revId": "e2aa5091b3391742c42924b0be65db5ce5644408",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ac8a86d_083e88ff",
+        "filename": "ui/src/common/recordingV2/target_factory_registry.ts",
+        "patchSetId": 56
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-04-22T13:02:24Z",
+      "side": 1,
+      "message": "Changed to a)",
+      "parentUuid": "bf5ced87_1cde9220",
       "range": {
         "startLine": 37,
         "startChar": 0,
@@ -178,6 +304,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e6fc7a1_f77edf2d",
+        "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
+        "patchSetId": 56
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-04-22T13:02:24Z",
+      "side": 1,
+      "message": "Thanks. I did something similar.",
+      "parentUuid": "7ae90a43_47b8c55b",
+      "range": {
+        "startLine": 128,
+        "startChar": 38,
+        "endLine": 128,
+        "endChar": 48
+      },
+      "revId": "e2aa5091b3391742c42924b0be65db5ce5644408",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7ea3bb5_14b629ca",
@@ -195,6 +345,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8c1f967_77f88e8c",
+        "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
+        "patchSetId": 56
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-04-22T13:02:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7ea3bb5_14b629ca",
+      "revId": "e2aa5091b3391742c42924b0be65db5ce5644408",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f08636c_da3df7d2",
@@ -208,6 +376,30 @@
       "writtenOn": "2022-04-21T12:27:09Z",
       "side": 1,
       "message": "nit: Promise\u003c\u003e - even though this is private you still don\u0027t want the caller messing with the private deferred methods. Only people accessing the the deferred promises via the `pendingStatsMessages` queue should do that.",
+      "range": {
+        "startLine": 149,
+        "startChar": 27,
+        "endLine": 149,
+        "endChar": 35
+      },
+      "revId": "e2aa5091b3391742c42924b0be65db5ce5644408",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96579f9d_a20a6d20",
+        "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
+        "patchSetId": 56
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-04-22T13:02:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f08636c_da3df7d2",
       "range": {
         "startLine": 149,
         "startChar": 27,
@@ -259,6 +451,54 @@
         "startChar": 21,
         "endLine": 327,
         "endChar": 50
+      },
+      "revId": "e2aa5091b3391742c42924b0be65db5ce5644408",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa1ae6e7_a6beea51",
+        "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
+        "patchSetId": 56
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-04-22T13:02:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "750721ad_8c63785f",
+      "range": {
+        "startLine": 327,
+        "startChar": 21,
+        "endLine": 327,
+        "endChar": 50
+      },
+      "revId": "e2aa5091b3391742c42924b0be65db5ce5644408",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01a4e517_0f37d016",
+        "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
+        "patchSetId": 56
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-04-22T13:02:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "743ca2f6_cdf43392",
+      "range": {
+        "startLine": 322,
+        "startChar": 0,
+        "endLine": 327,
+        "endChar": 52
       },
       "revId": "e2aa5091b3391742c42924b0be65db5ce5644408",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
