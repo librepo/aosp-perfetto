@@ -36,6 +36,14 @@ void perfetto_stream_writer_new_chunk(struct PerfettoStreamWriter* w) {
   perfetto::UpdateStreamWriter(*sw, w);
 }
 
+uint8_t* perfetto_stream_writer_new_nonzero_varint_patch(
+    struct PerfettoStreamWriter* w,
+    uint8_t* to_patch) {
+  auto* sw = reinterpret_cast<protozero::ScatteredStreamWriter*>(w->impl);
+  memset(to_patch, 0, PERFETTO_VARINT_PATCH_SIZE);
+  return sw->NewVarIntNonZeroPatch(to_patch);
+}
+
 void perfetto_stream_writer_append_bytes_slowpath(
     struct PerfettoStreamWriter* w,
     const uint8_t* src,
