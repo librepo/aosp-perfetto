@@ -12,6 +12,15 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+source_set("data_source") {
+  deps = [
+    ":protozero",
+    "../../gn:default_deps",
+    "../tracing:client_api",
+  ]
+  sources = [ "data_source.cc" ]
+}
+
 source_set("producer") {
   deps = [
     "../../gn:default_deps",
@@ -26,8 +35,8 @@ source_set("protozero") {
     "../../gn:default_deps",
     "../../include/perfetto/base",
     "../../include/perfetto/protozero",
-    "../../include/perfetto/public:protozero",
   ]
+  public_deps = [ "../../include/perfetto/public:protozero" ]
   sources = [
     "stream_writer.cc",
     "stream_writer.h",
@@ -36,7 +45,9 @@ source_set("protozero") {
 
 shared_library("libperfetto_c") {
   deps = [
+    ":data_source",
     ":producer",
+    ":protozero",
     "../../gn:default_deps",
   ]
 }
