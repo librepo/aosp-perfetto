@@ -38,6 +38,8 @@ class InterceptorTraceWriter : public TraceWriterBase {
   // TraceWriterBase implementation.
   protozero::MessageHandle<protos::pbzero::TracePacket> NewTracePacket()
       override;
+  struct protozero_stream_writer* NewRawTracePacket() override;
+  void FinishRawTracePacket() override;
   void Flush(std::function<void()> callback = {}) override;
   uint64_t written() const override;
 

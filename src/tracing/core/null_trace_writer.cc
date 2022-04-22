@@ -47,6 +47,12 @@ NullTraceWriter::TracePacketHandle NullTraceWriter::NewTracePacket() {
   return TraceWriter::TracePacketHandle(cur_packet_.get());
 }
 
+struct protozero_stream_writer* NullTraceWriter::NewRawTracePacket() {
+  return stream_.mutable_writer();
+}
+
+void NullTraceWriter::FinishRawTracePacket() {}
+
 WriterID NullTraceWriter::writer_id() const {
   return 0;
 }

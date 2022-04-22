@@ -46,8 +46,19 @@ class PERFETTO_EXPORT_COMPONENT ScatteredStreamWriter {
  public:
   class PERFETTO_EXPORT_COMPONENT Delegate {
    public:
+    static constexpr size_t kPatchSize = 4;
     virtual ~Delegate();
+
+    // Returns a new chunk for writing.
     virtual ContiguousMemoryRange GetNewBuffer() = 0;
+
+    // Signals the delegate that the location pointed by `*to_patch` (which must
+    // be in the last chunk returned by GetNewBuffer()), kPatchSize long, may
+    // need to be updated later (after potentially multiple GetNewBuffer calls).
+    // The delegate can redirect `*to_patch` to point to a different area. After
+    // the call, when the first byte pointed by `*to_patch` is non-zero, the
+    // delegate considers the value to be finalized.
+    virtual void NewVarIntNonZeroPatch(uint8_t** to_patch);
   };
 
   explicit ScatteredStreamWriter(Delegate*);

@@ -37,6 +37,8 @@ class TraceWriterForTesting : public TraceWriter {
   // TraceWriter implementation. See documentation in trace_writer.h.
   // TracePacketHandle is defined in trace_writer.h
   TracePacketHandle NewTracePacket() override;
+  struct protozero_stream_writer* NewRawTracePacket() override;
+  void FinishRawTracePacket() override;
   void Flush(std::function<void()> callback = {}) override;
 
   std::vector<protos::gen::TracePacket> GetAllTracePackets();
@@ -56,6 +58,8 @@ class TraceWriterForTesting : public TraceWriter {
   // TracePacketHandle has just a pointer to it.
   std::unique_ptr<protozero::RootMessage<protos::pbzero::TracePacket>>
       cur_packet_;
+
+  size_t cur_packet_written_start_ = 0;
 };
 
 }  // namespace perfetto
