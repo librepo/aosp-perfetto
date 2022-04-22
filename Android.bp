@@ -75,6 +75,7 @@ cc_binary {
         ":perfetto_protos_perfetto_trace_translation_zero_gen",
         ":perfetto_src_base_base",
         ":perfetto_src_base_unix_socket",
+        ":perfetto_src_c_sdk_c_sdk",
         ":perfetto_src_ipc_client",
         ":perfetto_src_ipc_common",
         ":perfetto_src_profiling_common_callstack_trie",
@@ -335,6 +336,7 @@ cc_library_shared {
         ":perfetto_protos_perfetto_trace_translation_zero_gen",
         ":perfetto_src_base_base",
         ":perfetto_src_base_unix_socket",
+        ":perfetto_src_c_sdk_c_sdk",
         ":perfetto_src_ipc_client",
         ":perfetto_src_ipc_common",
         ":perfetto_src_profiling_common_callstack_trie",
@@ -533,6 +535,7 @@ cc_library_shared {
         ":perfetto_src_android_stats_perfetto_atoms",
         ":perfetto_src_base_base",
         ":perfetto_src_base_unix_socket",
+        ":perfetto_src_c_sdk_c_sdk",
         ":perfetto_src_ipc_client",
         ":perfetto_src_ipc_common",
         ":perfetto_src_ipc_host",
@@ -742,6 +745,7 @@ cc_library_static {
         ":perfetto_src_android_stats_perfetto_atoms",
         ":perfetto_src_base_base",
         ":perfetto_src_base_unix_socket",
+        ":perfetto_src_c_sdk_c_sdk",
         ":perfetto_src_ipc_client",
         ":perfetto_src_ipc_common",
         ":perfetto_src_ipc_host",
@@ -946,6 +950,7 @@ cc_binary {
         ":perfetto_src_android_stats_perfetto_atoms",
         ":perfetto_src_base_base",
         ":perfetto_src_base_unix_socket",
+        ":perfetto_src_c_sdk_c_sdk",
         ":perfetto_src_ipc_client",
         ":perfetto_src_ipc_common",
         ":perfetto_src_perfetto_cmd_perfetto_cmd",
@@ -1106,6 +1111,7 @@ cc_library_static {
         ":perfetto_src_base_base",
         ":perfetto_src_base_test_support",
         ":perfetto_src_base_unix_socket",
+        ":perfetto_src_c_sdk_c_sdk",
         ":perfetto_src_ipc_client",
         ":perfetto_src_ipc_common",
         ":perfetto_src_ipc_host",
@@ -1372,6 +1378,7 @@ cc_library_static {
         ":perfetto_src_base_base",
         ":perfetto_src_base_test_support",
         ":perfetto_src_base_unix_socket",
+        ":perfetto_src_c_sdk_c_sdk",
         ":perfetto_src_ipc_client",
         ":perfetto_src_ipc_common",
         ":perfetto_src_ipc_host",
@@ -1820,6 +1827,7 @@ cc_test {
         ":perfetto_src_base_base",
         ":perfetto_src_base_test_support",
         ":perfetto_src_base_unix_socket",
+        ":perfetto_src_c_sdk_c_sdk",
         ":perfetto_src_ipc_client",
         ":perfetto_src_ipc_common",
         ":perfetto_src_ipc_host",
@@ -7396,6 +7404,14 @@ genrule {
     ],
 }
 
+// GN: //src/c_sdk:c_sdk
+filegroup {
+    name: "perfetto_src_c_sdk_c_sdk",
+    srcs: [
+        "src/c_sdk/stream_writer.cc",
+    ],
+}
+
 // GN: //src/ipc:client
 filegroup {
     name: "perfetto_src_ipc_client",
@@ -10038,6 +10054,7 @@ cc_test {
         ":perfetto_src_base_test_support",
         ":perfetto_src_base_unittests",
         ":perfetto_src_base_unix_socket",
+        ":perfetto_src_c_sdk_c_sdk",
         ":perfetto_src_ipc_client",
         ":perfetto_src_ipc_common",
         ":perfetto_src_ipc_host",
@@ -10404,6 +10421,7 @@ cc_binary {
         ":perfetto_src_base_base",
         ":perfetto_src_base_http_http",
         ":perfetto_src_base_unix_socket",
+        ":perfetto_src_c_sdk_c_sdk",
         ":perfetto_src_profiling_deobfuscator",
         ":perfetto_src_profiling_symbolizer_symbolize_database",
         ":perfetto_src_profiling_symbolizer_symbolizer",
@@ -10569,6 +10587,7 @@ cc_binary_host {
         ":perfetto_protos_perfetto_trace_translation_zero_gen",
         ":perfetto_protos_third_party_pprof_zero_gen",
         ":perfetto_src_base_base",
+        ":perfetto_src_c_sdk_c_sdk",
         ":perfetto_src_profiling_deobfuscator",
         ":perfetto_src_profiling_symbolizer_symbolize_database",
         ":perfetto_src_profiling_symbolizer_symbolizer",
@@ -10745,6 +10764,7 @@ cc_binary {
         ":perfetto_src_android_stats_perfetto_atoms",
         ":perfetto_src_base_base",
         ":perfetto_src_base_unix_socket",
+        ":perfetto_src_c_sdk_c_sdk",
         ":perfetto_src_ipc_client",
         ":perfetto_src_ipc_common",
         ":perfetto_src_kallsyms_kallsyms",
@@ -10932,6 +10952,7 @@ cc_binary {
         ":perfetto_src_android_stats_perfetto_atoms",
         ":perfetto_src_base_base",
         ":perfetto_src_base_unix_socket",
+        ":perfetto_src_c_sdk_c_sdk",
         ":perfetto_src_ipc_client",
         ":perfetto_src_ipc_common",
         ":perfetto_src_perfetto_cmd_protos_cpp_gen",
