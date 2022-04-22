@@ -26,6 +26,7 @@
 
 #include "perfetto/base/export.h"
 #include "perfetto/base/logging.h"
+#include "perfetto/c_sdk/abi/length_buf.h"
 #include "perfetto/protozero/contiguous_memory_range.h"
 #include "perfetto/protozero/proto_utils.h"
 #include "perfetto/protozero/scattered_stream_writer.h"
@@ -72,20 +73,24 @@ class PERFETTO_EXPORT_COMPONENT Message {
   // of this message (minus |size_already_written| below). This is the mechanism
   // used by messages to backfill their corresponding size field in the parent
   // message.
-  uint8_t* size_field() const { return size_field_; }
-  void set_size_field(uint8_t* size_field) { size_field_ = size_field; }
+  uint8_t* size_field() const { return buf_.size_field; }
+  void set_size_field(uint8_t* size_field) { buf_.size_field = size_field; }
 
   // This is to deal with case of backfilling the size of a root (non-nested)
   // message which is split into multiple chunks. Upon finalization only the
   // partial size that lies in the last chunk has to be backfilled.
-  void inc_size_already_written(uint32_t sz) { size_already_written_ += sz; }
+  void inc_size_already_written(uint32_t sz) {
+    buf_.size_already_written += sz;
+  }
 
   Message* nested_message() { return nested_message_; }
 
   bool is_finalized() const { return finalized_; }
 
 #if PERFETTO_DCHECK_IS_ON()
-  void set_handle(MessageHandleBase* handle) { handle_ = handle; }
+  void set_handle(MessageHandleBase* handle) {
+    handle_ = handle;
+  }
 #endif
 
   // Proto types: uint64, uint32, int64, int32, bool, enum.
@@ -173,7 +178,9 @@ class PERFETTO_EXPORT_COMPONENT Message {
   // Gives read-only access to the underlying stream_writer. This is used only
   // by few internals to query the state of the underlying buffer. It is almost
   // always a bad idea to poke at the stream_writer() internals.
-  const ScatteredStreamWriter* stream_writer() const { return stream_writer_; }
+  const ScatteredStreamWriter* stream_writer() const {
+    return stream_writer_;
+  }
 
   // Appends some raw bytes to the message. The use-case for this is preserving
   // unknown fields in the decode -> re-encode path of xxx.gen.cc classes
@@ -183,6 +190,10 @@ class PERFETTO_EXPORT_COMPONENT Message {
   void AppendRawProtoBytes(const void* data, size_t size) {
     const uint8_t* src = reinterpret_cast<const uint8_t*>(data);
     WriteToStream(src, src + size);
+  }
+
+  struct protozero_length_buf* mutable_buf() {
+    return &buf_;
   }
 
  private:
@@ -197,9 +208,9 @@ class PERFETTO_EXPORT_COMPONENT Message {
   void WriteToStream(const uint8_t* src_begin, const uint8_t* src_end) {
     PERFETTO_DCHECK(!finalized_);
     PERFETTO_DCHECK(src_begin <= src_end);
-    const uint32_t size = static_cast<uint32_t>(src_end - src_begin);
+    const size_t size = static_cast<size_t>(src_end - src_begin);
     stream_writer_->WriteBytes(src_begin, size);
-    size_ += size;
+    buf_.size += size;
   }
 
   // Only POD fields are allowed. This class's dtor is never called.
@@ -207,6 +218,8 @@ class PERFETTO_EXPORT_COMPONENT Message {
 
   // The stream writer interface used for the serialization.
   ScatteredStreamWriter* stream_writer_;
+
+  struct protozero_length_buf buf_;
 
   // The storage used to allocate nested Message objects.
   // This is owned by RootMessage<T>.
@@ -220,17 +233,6 @@ class PERFETTO_EXPORT_COMPONENT Message {
   // parent message (or the parent message itself is finalized) and cannot be
   // accessed anymore afterwards.
   Message* nested_message_;
-
-  // [optional] Pointer to a non-aligned pre-reserved var-int slot of
-  // kMessageLengthFieldSize bytes. When set, the Finalize() method will write
-  // the size of proto-encoded message in the pointed memory region.
-  uint8_t* size_field_;
-
-  // Keeps track of the size of the current message.
-  uint32_t size_;
-
-  // See comment for inc_size_already_written().
-  uint32_t size_already_written_;
 
   // When true, no more changes to the message are allowed. This is to DCHECK
   // attempts of writing to a message which has been Finalize()-d.

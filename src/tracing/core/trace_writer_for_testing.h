@@ -37,6 +37,8 @@ class TraceWriterForTesting : public TraceWriter {
   // TraceWriter implementation. See documentation in trace_writer.h.
   // TracePacketHandle is defined in trace_writer.h
   TracePacketHandle NewTracePacket() override;
+  struct protozero_stream_writer* NewRawTracePacket(
+      struct protozero_length_buf*) override;
   void Flush(std::function<void()> callback = {}) override;
 
   std::vector<protos::gen::TracePacket> GetAllTracePackets();

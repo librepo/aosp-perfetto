@@ -35,6 +35,8 @@ class NullTraceWriter : public TraceWriter {
   // TraceWriter implementation. See documentation in trace_writer.h.
   // TracePacketHandle is defined in trace_writer.h
   TracePacketHandle NewTracePacket() override;
+  struct protozero_stream_writer* NewRawTracePacket(
+      struct protozero_length_buf*) override;
   void Flush(std::function<void()> callback = {}) override;
   WriterID writer_id() const override;
   uint64_t written() const override;
