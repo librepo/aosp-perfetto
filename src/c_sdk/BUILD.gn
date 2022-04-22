@@ -21,6 +21,8 @@ perfetto_component("c_sdk") {
     "../base",
     ]
   sources = [
+    "stream_writer.cc",
+    "stream_writer.h",
   ]
 }
 
