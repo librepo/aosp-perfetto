@@ -26,26 +26,21 @@ namespace perfetto {
 
 NullTraceWriter::NullTraceWriter() : delegate_(4096), stream_(&delegate_) {
   cur_packet_.reset(new protozero::RootMessage<protos::pbzero::TracePacket>());
-  cur_packet_->Finalize();  // To avoid the DCHECK in NewTracePacket().
 }
 
 NullTraceWriter::~NullTraceWriter() {}
 
 void NullTraceWriter::Flush(std::function<void()> callback) {
-  // Flush() cannot be called in the middle of a TracePacket.
-  PERFETTO_CHECK(cur_packet_->is_finalized());
-
   if (callback)
     callback();
 }
 
 NullTraceWriter::TracePacketHandle NullTraceWriter::NewTracePacket() {
-  // If we hit this, the caller is calling NewTracePacket() without having
-  // finalized the previous packet.
-  PERFETTO_DCHECK(cur_packet_->is_finalized());
   cur_packet_->Reset(&stream_);
   return TraceWriter::TracePacketHandle(cur_packet_.get());
 }
+
+void NullTraceWriter::FinishTracePacket() {}
 
 WriterID NullTraceWriter::writer_id() const {
   return 0;
