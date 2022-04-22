@@ -23,10 +23,12 @@
 #include <utility>
 
 #include "perfetto/base/logging.h"
+#include "perfetto/c_sdk/abi/stream_writer.h"
 #include "perfetto/ext/base/thread_annotations.h"
 #include "perfetto/protozero/message.h"
 #include "perfetto/protozero/proto_utils.h"
 #include "perfetto/protozero/root_message.h"
+#include "perfetto/protozero/static_buffer.h"
 #include "src/tracing/core/shared_memory_arbiter_impl.h"
 
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
@@ -73,7 +75,7 @@ TraceWriterImpl::~TraceWriterImpl() {
 
 void TraceWriterImpl::Flush(std::function<void()> callback) {
   // Flush() cannot be called in the middle of a TracePacket.
-  PERFETTO_CHECK(cur_packet_->is_finalized());
+  FinishTracePacket();
 
   if (cur_chunk_.is_valid()) {
     shmem_arbiter_->ReturnCompletedChunk(std::move(cur_chunk_), target_buffer_,
@@ -97,9 +99,6 @@ void TraceWriterImpl::Flush(std::function<void()> callback) {
 }
 
 TraceWriterImpl::TracePacketHandle TraceWriterImpl::NewTracePacket() {
-  // If we hit this, the caller is calling NewTracePacket() without having
-  // finalized the previous packet.
-  PERFETTO_CHECK(cur_packet_->is_finalized());
   // If we hit this, this trace writer was created in a different process. This
   // likely means that the process forked while tracing was active, and the
   // forked child process tried to emit a trace event. This is not supported, as
@@ -126,13 +125,7 @@ TraceWriterImpl::TracePacketHandle TraceWriterImpl::NewTracePacket() {
     protobuf_stream_writer_.Reset(GetNewBuffer());
   }
 
-  // Send any completed patches to the service to facilitate trace data
-  // recovery by the service. This should only happen when we're completing
-  // the first packet in a chunk which was a continuation from the previous
-  // chunk, i.e. at most once per chunk.
-  if (!patch_list_.empty() && patch_list_.front().is_patched()) {
-    shmem_arbiter_->SendPatches(id_, target_buffer_, &patch_list_);
-  }
+  TraceWriterImpl::FinishTracePacket();
 
   cur_packet_->Reset(&protobuf_stream_writer_);
   uint8_t* header = protobuf_stream_writer_.ReserveBytes(kPacketHeaderSize);
@@ -140,7 +133,6 @@ TraceWriterImpl::TracePacketHandle TraceWriterImpl::NewTracePacket() {
   cur_packet_->set_size_field(header);
   last_packet_size_field_ = header;
 
-  TracePacketHandle handle(cur_packet_.get());
   cur_fragment_start_ = protobuf_stream_writer_.write_ptr();
   fragmenting_packet_ = true;
 
@@ -156,6 +148,8 @@ TraceWriterImpl::TracePacketHandle TraceWriterImpl::NewTracePacket() {
       cur_packet_->set_previous_packet_dropped(true);
     }
   }
+
+  TracePacketHandle handle(cur_packet_.get());
 
   return handle;
 }
@@ -251,7 +245,6 @@ protozero::ContiguousMemoryRange TraceWriterImpl::GetNewBuffer() {
       // service that we're about to lose data. We do this by invalidating the
       // size of the last packet in |cur_chunk_|. The service will record
       // statistics about packets with kPacketSizeDropPacket size.
-      PERFETTO_DCHECK(cur_packet_->is_finalized());
       PERFETTO_DCHECK(cur_chunk_.is_valid());
 
       // |last_packet_size_field_| should point within |cur_chunk_|'s payload.
@@ -302,10 +295,9 @@ protozero::ContiguousMemoryRange TraceWriterImpl::GetNewBuffer() {
     // Descend in the stack of non-finalized nested submessages (if any) and
     // detour their |size_field| into the |patch_list_|. At this point we have
     // to release the chunk and they cannot write anymore into that.
-    bool chunk_needs_patching = false;
     for (auto* nested_msg = cur_packet_->nested_message(); nested_msg;
          nested_msg = nested_msg->nested_message()) {
-      uint8_t* const cur_hdr = nested_msg->size_field();
+      uint8_t* cur_hdr = nested_msg->size_field();
 
       // If this is false the protozero Message has already been instructed to
       // write, upon Finalize(), its size into the patch list.
@@ -314,13 +306,8 @@ protozero::ContiguousMemoryRange TraceWriterImpl::GetNewBuffer() {
           cur_hdr + kMessageLengthFieldSize <= cur_chunk_.end();
 
       if (size_field_points_within_chunk) {
-        auto offset =
-            static_cast<uint16_t>(cur_hdr - cur_chunk_.payload_begin());
-        const ChunkID cur_chunk_id =
-            cur_chunk_.header()->chunk_id.load(std::memory_order_relaxed);
-        Patch* patch = patch_list_.emplace_back(cur_chunk_id, offset);
-        nested_msg->set_size_field(&patch->size_field[0]);
-        chunk_needs_patching = true;
+        cur_hdr = TraceWriterImpl::NewVarIntNonZeroPatch(cur_hdr);
+        nested_msg->set_size_field(cur_hdr);
       } else {
 #if PERFETTO_DCHECK_IS_ON()
         // Ensure that the size field of the message points to an element of the
@@ -331,11 +318,8 @@ protozero::ContiguousMemoryRange TraceWriterImpl::GetNewBuffer() {
         PERFETTO_DCHECK(patch_it != patch_list_.end());
 #endif
       }
-    }  // for(nested_msg
-
-    if (chunk_needs_patching)
-      cur_chunk_.SetFlag(ChunkHeader::kChunkNeedsPatching);
-  }  // if(fragmenting_packet)
+    }  // for(nested_msg)
+  }    // if(fragmenting_packet)
 
   if (cur_chunk_.is_valid()) {
     // ReturnCompletedChunk will consume the first patched entries from
@@ -362,6 +346,46 @@ protozero::ContiguousMemoryRange TraceWriterImpl::GetNewBuffer() {
   }
 
   return protozero::ContiguousMemoryRange{payload_begin, cur_chunk_.end()};
+}
+
+void TraceWriterImpl::FinishTracePacket() {
+  // If we hit this, this trace writer was created in a different process. This
+  // likely means that the process forked while tracing was active, and the
+  // forked child process tried to emit a trace event. This is not supported, as
+  // it would lead to two processes writing to the same tracing SMB.
+  PERFETTO_DCHECK(process_id_ == base::GetProcessId());
+
+  if (cur_packet_->size_field()) {
+    uint8_t* const wptr = protobuf_stream_writer_.write_ptr();
+    PERFETTO_DCHECK(wptr >= cur_fragment_start_);
+    uint32_t partial_size = static_cast<uint32_t>(wptr - cur_fragment_start_);
+
+    WriteRedundantVarInt(partial_size, last_packet_size_field_);
+  }
+
+  cur_packet_->Reset(&protobuf_stream_writer_);
+
+  // Send any completed patches to the service to facilitate trace data
+  // recovery by the service. This should only happen when we're completing
+  // the first packet in a chunk which was a continuation from the previous
+  // chunk, i.e. at most once per chunk.
+  if (!patch_list_.empty() && patch_list_.front().is_patched()) {
+    shmem_arbiter_->SendPatches(id_, target_buffer_, &patch_list_);
+  }
+}
+
+uint8_t* TraceWriterImpl::NewVarIntNonZeroPatch(uint8_t* to_patch) {
+  auto offset = static_cast<uint16_t>(to_patch - cur_chunk_.payload_begin());
+  const ChunkID cur_chunk_id =
+      cur_chunk_.header()->chunk_id.load(std::memory_order_relaxed);
+  static_assert(kPatchSize == sizeof(Patch::PatchContent),
+                "Patch size mismatch");
+  Patch* patch = patch_list_.emplace_back(cur_chunk_id, offset);
+  if (!(cur_chunk_.GetPacketCountAndFlags().second &
+        ChunkHeader::kChunkNeedsPatching)) {
+    cur_chunk_.SetFlag(ChunkHeader::kChunkNeedsPatching);
+  }
+  return &patch->size_field[0];
 }
 
 WriterID TraceWriterImpl::writer_id() const {

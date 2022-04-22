@@ -21,6 +21,7 @@
 
 #include "perfetto/base/export.h"
 #include "perfetto/protozero/message.h"
+#include "perfetto/protozero/scattered_stream_writer.h"
 
 namespace protozero {
 
@@ -49,6 +50,12 @@ class PERFETTO_EXPORT_COMPONENT MessageHandleBase {
     PERFETTO_DCHECK(!message_ || generation_ == message_->generation_);
 #endif
     return !!message_;
+  }
+
+  ScatteredStreamWriter* StealStreamWriter() {
+    ScatteredStreamWriter* stream_writer = message_->stream_writer_;
+    message_ = nullptr;
+    return stream_writer;
   }
 
  protected:
