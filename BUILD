@@ -343,6 +343,7 @@ perfetto_filegroup(
     name = "include_perfetto_c_sdk_abi_abi",
     srcs = [
         "include/perfetto/c_sdk/abi/export.h",
+        "include/perfetto/c_sdk/abi/stream_writer.h",
     ],
 )
 
@@ -352,6 +353,7 @@ perfetto_filegroup(
     srcs = [
         "include/perfetto/c_sdk/compiler.h",
         "include/perfetto/c_sdk/perfetto_c.h",
+        "include/perfetto/c_sdk/stream_writer.h",
     ],
 )
 
