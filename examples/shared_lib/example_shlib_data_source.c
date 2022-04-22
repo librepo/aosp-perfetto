@@ -14,8 +14,21 @@
  * limitations under the License.
  */
 
+#include <threads.h>
+#include <time.h>
+
 #include "perfetto/public/abi/producer.h"
+#include "perfetto/public/data_source.h"
+
+PERFETTO_DS_TYPE(custom);
 
 int main(void) {
   PerfettoProducerInit(PERFETTO_BACKEND_SYSTEM);
+  PerfettoDsTypeRegister(&custom, "com.example.custom_data_source",
+                         PerfettoDsTypeNoCallbacks());
+
+  for (;;) {
+    PERFETTO_DS_TYPE_TRACE(custom, ctx) {}
+    thrd_sleep(&(struct timespec){.tv_sec = 1}, NULL);
+  }
 }
