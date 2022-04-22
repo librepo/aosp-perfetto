@@ -23,10 +23,13 @@
 #include <utility>
 
 #include "perfetto/base/logging.h"
+#include "perfetto/c_sdk/abi/stream_writer.h"
+#include "perfetto/c_sdk/length_buf.h"
 #include "perfetto/ext/base/thread_annotations.h"
 #include "perfetto/protozero/message.h"
 #include "perfetto/protozero/proto_utils.h"
 #include "perfetto/protozero/root_message.h"
+#include "perfetto/protozero/static_buffer.h"
 #include "src/tracing/core/shared_memory_arbiter_impl.h"
 
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
@@ -100,12 +103,24 @@ TraceWriterImpl::TracePacketHandle TraceWriterImpl::NewTracePacket() {
   // If we hit this, the caller is calling NewTracePacket() without having
   // finalized the previous packet.
   PERFETTO_CHECK(cur_packet_->is_finalized());
+
+  cur_packet_->Reset(&protobuf_stream_writer_);
+  TraceWriterImpl::NewRawTracePacket(cur_packet_->mutable_buf());
+
+  TracePacketHandle handle(cur_packet_.get());
+
+  return handle;
+}
+
+struct protozero_stream_writer* TraceWriterImpl::NewRawTracePacket(
+    struct protozero_length_buf* buf) {
   // If we hit this, this trace writer was created in a different process. This
   // likely means that the process forked while tracing was active, and the
   // forked child process tried to emit a trace event. This is not supported, as
   // it would lead to two processes writing to the same tracing SMB.
   PERFETTO_DCHECK(process_id_ == base::GetProcessId());
 
+  cur_buf_ = buf;
   fragmenting_packet_ = false;
 
   // Reserve space for the size of the message. Note: this call might re-enter
@@ -134,13 +149,13 @@ TraceWriterImpl::TracePacketHandle TraceWriterImpl::NewTracePacket() {
     shmem_arbiter_->SendPatches(id_, target_buffer_, &patch_list_);
   }
 
-  cur_packet_->Reset(&protobuf_stream_writer_);
+  protozero_length_buf_init(buf);
+
   uint8_t* header = protobuf_stream_writer_.ReserveBytes(kPacketHeaderSize);
   memset(header, 0, kPacketHeaderSize);
-  cur_packet_->set_size_field(header);
+  buf->size_field = header;
   last_packet_size_field_ = header;
 
-  TracePacketHandle handle(cur_packet_.get());
   cur_fragment_start_ = protobuf_stream_writer_.write_ptr();
   fragmenting_packet_ = true;
 
@@ -153,11 +168,20 @@ TraceWriterImpl::TracePacketHandle TraceWriterImpl::NewTracePacket() {
       // We've succeeded to get a new chunk from the SMB after we entered
       // drop_packets_ mode. Record a marker into the new packet to indicate the
       // data loss.
-      cur_packet_->set_previous_packet_dropped(true);
+      uint8_t field[32];
+      protozero::StaticBuffered<protos::pbzero::TracePacket> packet(
+          field, sizeof(field));
+
+      packet->set_previous_packet_dropped(true);
+
+      const size_t size = packet.Finalize();
+      protozero_stream_writer_append_bytes(
+          protobuf_stream_writer_.mutable_writer(), field, size);
+      buf->size += size;
     }
   }
 
-  return handle;
+  return protobuf_stream_writer_.mutable_writer();
 }
 
 // Called by the Message. We can get here in two cases:
@@ -217,11 +241,11 @@ protozero::ContiguousMemoryRange TraceWriterImpl::GetNewBuffer() {
       // so that the service's TraceBuffer throws out the incomplete packet.
       // It'll restart reading from the next chunk we submit.
       WriteRedundantVarInt(SharedMemoryABI::kPacketSizeDropPacket,
-                           cur_packet_->size_field());
+                           cur_buf_->size_field);
 
       // Reset the size field, since we should not write the current packet's
       // size anymore after this.
-      cur_packet_->set_size_field(nullptr);
+      cur_buf_->size_field = nullptr;
 
       // We don't set kLastPacketContinuesOnNextChunk or kChunkNeedsPatching on
       // the last chunk, because its last fragment will be discarded anyway.
@@ -233,9 +257,9 @@ protozero::ContiguousMemoryRange TraceWriterImpl::GetNewBuffer() {
       // below) but in this case, it doesn't make sense to send patches for a
       // fragment that will be discarded for sure. Thus, we clean up any size
       // field references into |cur_chunk_|.
-      for (auto* nested_msg = cur_packet_->nested_message(); nested_msg;
-           nested_msg = nested_msg->nested_message()) {
-        uint8_t* const cur_hdr = nested_msg->size_field();
+      for (auto* nested_buf = cur_buf_->nested; nested_buf;
+           nested_buf = nested_buf->nested) {
+        uint8_t* const cur_hdr = nested_buf->size_field;
 
         // If this is false the protozero Message has already been instructed to
         // write, upon Finalize(), its size into the patch list.
@@ -244,7 +268,7 @@ protozero::ContiguousMemoryRange TraceWriterImpl::GetNewBuffer() {
             cur_hdr + kMessageLengthFieldSize <= cur_chunk_.end();
 
         if (size_field_points_within_chunk)
-          nested_msg->set_size_field(nullptr);
+          nested_buf->size_field = nullptr;
       }
     } else if (!drop_packets_ && last_packet_size_field_) {
       // If we weren't dropping packets before, we should indicate to the
@@ -295,17 +319,17 @@ protozero::ContiguousMemoryRange TraceWriterImpl::GetNewBuffer() {
 
     // Backfill the packet header with the fragment size.
     PERFETTO_DCHECK(partial_size > 0);
-    cur_packet_->inc_size_already_written(partial_size);
+    cur_buf_->size_already_written += partial_size;
     cur_chunk_.SetFlag(ChunkHeader::kLastPacketContinuesOnNextChunk);
-    WriteRedundantVarInt(partial_size, cur_packet_->size_field());
+    WriteRedundantVarInt(partial_size, cur_buf_->size_field);
 
     // Descend in the stack of non-finalized nested submessages (if any) and
     // detour their |size_field| into the |patch_list_|. At this point we have
     // to release the chunk and they cannot write anymore into that.
     bool chunk_needs_patching = false;
-    for (auto* nested_msg = cur_packet_->nested_message(); nested_msg;
-         nested_msg = nested_msg->nested_message()) {
-      uint8_t* const cur_hdr = nested_msg->size_field();
+    for (auto* nested_buf = cur_buf_->nested; nested_buf;
+         nested_buf = nested_buf->nested) {
+      uint8_t* const cur_hdr = nested_buf->size_field;
 
       // If this is false the protozero Message has already been instructed to
       // write, upon Finalize(), its size into the patch list.
@@ -319,7 +343,7 @@ protozero::ContiguousMemoryRange TraceWriterImpl::GetNewBuffer() {
         const ChunkID cur_chunk_id =
             cur_chunk_.header()->chunk_id.load(std::memory_order_relaxed);
         Patch* patch = patch_list_.emplace_back(cur_chunk_id, offset);
-        nested_msg->set_size_field(&patch->size_field[0]);
+        nested_buf->size_field = &patch->size_field[0];
         chunk_needs_patching = true;
       } else {
 #if PERFETTO_DCHECK_IS_ON()
@@ -354,7 +378,7 @@ protozero::ContiguousMemoryRange TraceWriterImpl::GetNewBuffer() {
 
   uint8_t* payload_begin = cur_chunk_.payload_begin();
   if (fragmenting_packet_) {
-    cur_packet_->set_size_field(payload_begin);
+    cur_buf_->size_field = payload_begin;
     last_packet_size_field_ = payload_begin;
     memset(payload_begin, 0, kPacketHeaderSize);
     payload_begin += kPacketHeaderSize;

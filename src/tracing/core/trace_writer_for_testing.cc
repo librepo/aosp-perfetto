@@ -17,6 +17,7 @@
 #include "src/tracing/core/trace_writer_for_testing.h"
 
 #include "perfetto/base/logging.h"
+#include "perfetto/c_sdk/length_buf.h"
 #include "perfetto/ext/base/utils.h"
 #include "perfetto/protozero/message.h"
 #include "protos/perfetto/trace/trace.pbzero.h"
@@ -71,6 +72,16 @@ TraceWriterForTesting::NewTracePacket() {
   PERFETTO_DCHECK(cur_packet_->is_finalized());
   cur_packet_->Reset(&stream_);
 
+  NewRawTracePacket(cur_packet_->mutable_buf());
+
+  auto packet = TraceWriter::TracePacketHandle(cur_packet_.get());
+  return packet;
+}
+
+struct protozero_stream_writer* TraceWriterForTesting::NewRawTracePacket(
+    struct protozero_length_buf* buf) {
+  protozero_length_buf_init(buf);
+
   // Instead of storing the contents of the TracePacket directly in the backing
   // buffer like the real trace writers, we prepend the proto preamble to make
   // the buffer contents parsable as a sequence of TracePacket protos.
@@ -81,11 +92,10 @@ TraceWriterForTesting::NewTracePacket() {
           protos::pbzero::Trace::kPacketFieldNumber),
       data);
   stream_.WriteBytes(data, static_cast<uint32_t>(data_end - data));
+  buf->size_field =
+      stream_.ReserveBytes(protozero::proto_utils::kMessageLengthFieldSize);
 
-  auto packet = TraceWriter::TracePacketHandle(cur_packet_.get());
-  packet->set_size_field(
-      stream_.ReserveBytes(protozero::proto_utils::kMessageLengthFieldSize));
-  return packet;
+  return stream_.mutable_writer();
 }
 
 WriterID TraceWriterForTesting::writer_id() const {
