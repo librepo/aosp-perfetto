@@ -353,7 +353,7 @@ class DataSource : public DataSourceBase {
 
     if (PERFETTO_UNLIKELY(
             tls_state_->root_tls->generation !=
-            tracing_impl->generation(std::memory_order_relaxed))) {
+            tracing_impl->generation().load(std::memory_order_relaxed))) {
       // Will update root_tls->generation.
       tracing_impl->DestroyStoppedTraceWritersForCurrentThread();
     }
