@@ -31,28 +31,34 @@ InterceptorTraceWriter::InterceptorTraceWriter(
     uint32_t instance_index)
     : tls_(std::move(tls)),
       packet_callback_(std::move(packet_callback)),
+      shb_(4096, 4096),
+      writer_(&shb_),
       static_state_(static_state),
       instance_index_(instance_index),
-      sequence_id_(++next_sequence_id_) {}
+      sequence_id_(++next_sequence_id_) {
+  shb_.set_writer(&writer_);
+  cur_packet_.Reset(&writer_);
+}
 
 InterceptorTraceWriter::~InterceptorTraceWriter() = default;
 
 protozero::MessageHandle<protos::pbzero::TracePacket>
 InterceptorTraceWriter::NewTracePacket() {
   Flush();
-  auto packet = TraceWriter::TracePacketHandle(cur_packet_.get());
+  TraceWriter::TracePacketHandle packet(&cur_packet_);
   packet->set_trusted_packet_sequence_id(sequence_id_);
   return packet;
 }
 
 void InterceptorTraceWriter::Flush(std::function<void()> callback) {
-  if (!cur_packet_.empty()) {
+  if (!shb_.slices().empty()) {
     InterceptorBase::TracePacketCallbackArgs args{};
     args.static_state = static_state_;
     args.instance_index = instance_index_;
     args.tls = tls_.get();
 
-    const auto& slices = cur_packet_.GetSlices();
+    cur_packet_.Finalize();
+    const auto& slices = shb_.GetSlices();
     if (slices.size() == 1) {
       // Fast path: the current packet fits into a single slice.
       auto slice_range = slices.begin()->GetUsedRange();
@@ -63,13 +69,15 @@ void InterceptorTraceWriter::Flush(std::function<void()> callback) {
       packet_callback_(std::move(args));
     } else {
       // Fallback: stitch together multiple slices.
-      auto stitched_data = cur_packet_.SerializeAsArray();
+      auto stitched_data = shb_.StitchSlices();
       args.packet_data =
           protozero::ConstBytes{stitched_data.data(), stitched_data.size()};
       bytes_written_ += static_cast<uint64_t>(stitched_data.size());
       packet_callback_(std::move(args));
     }
-    cur_packet_.Reset();
+    shb_.Reset();
+    writer_.Reset(protozero::ContiguousMemoryRange{});
+    cur_packet_.Reset(&writer_);
   }
   if (callback)
     callback();
