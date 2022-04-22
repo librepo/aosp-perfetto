@@ -128,24 +128,41 @@ namespace internal {
 // Represents a data source type (not an instance).
 class DataSourceTypeState {
  public:
-  // Function pointer type used to create custom thread local objects.
+  // Function pointer type used to create custom per instance thread local
+  // state.
   using CreateCustomTlsFn =
       DataSourceInstanceThreadLocalState::ObjectWithDeleter (*)(
           DataSourceInstanceThreadLocalState* tls_inst,
-          uint32_t instance_index);
-  // Function pointer type used to create custom incremental state.
+          uint32_t instance_index,
+          void* ctx);
+  // Function pointer type used to create custom per instance thread local
+  // incremental state (which might be cleared periodically by the tracing
+  // service).
   using CreateIncrementalStateFn =
-      DataSourceInstanceThreadLocalState::ObjectWithDeleter (*)();
+      DataSourceInstanceThreadLocalState::ObjectWithDeleter (*)(
+          DataSourceInstanceThreadLocalState* tls_inst,
+          uint32_t instance_index,
+          void* ctx);
 
   // Registers the data source type with the central tracing muxer.
+  // * `descriptor` is the data source protobuf descriptor.
+  // * `factory` is a std::function used to create instances of the data source
+  //   type.
+  // * `buffer_exhausted_policy` specifies what to do when the shared memory
+  //   buffer runs out of chunks.
+  // * `create_custom_tls_fn` and `create_incremental_state_fn` are function
+  //   pointers called to create custom state. They will receive `ctx` as an
+  //   extra param.
   bool Register(const DataSourceDescriptor& descriptor,
                 TracingMuxer::DataSourceFactory factory,
                 BufferExhaustedPolicy buffer_exhausted_policy,
                 CreateCustomTlsFn create_custom_tls_fn,
-                CreateIncrementalStateFn create_incremental_state_fn) {
+                CreateIncrementalStateFn create_incremental_state_fn,
+                void* ctx) {
     buffer_exhausted_policy_ = buffer_exhausted_policy;
     create_custom_tls_fn_ = create_custom_tls_fn;
     create_incremental_state_fn_ = create_incremental_state_fn;
+    ctx_ = ctx;
     auto* tracing_impl = TracingMuxer::Get();
     return tracing_impl->RegisterDataSource(descriptor, factory, &state_);
   }
@@ -257,10 +274,11 @@ class DataSourceTypeState {
                                           trace_point_data);
   }
 
-  DataSourceInstanceThreadLocalState::ObjectWithDeleter
-  CreateIncrementalState() {
+  DataSourceInstanceThreadLocalState::ObjectWithDeleter CreateIncrementalState(
+      internal::DataSourceInstanceThreadLocalState* tls_inst,
+      uint32_t instance_index) {
     PERFETTO_DCHECK(create_incremental_state_fn_ != nullptr);
-    return create_incremental_state_fn_();
+    return create_incremental_state_fn_(tls_inst, instance_index, ctx_);
   }
 
   std::atomic<uint32_t>* ValidInstances() { return &state_.valid_instances; }
@@ -351,6 +369,7 @@ class DataSourceTypeState {
   BufferExhaustedPolicy buffer_exhausted_policy_{};
   CreateCustomTlsFn create_custom_tls_fn_ = nullptr;
   CreateIncrementalStateFn create_incremental_state_fn_ = nullptr;
+  void* ctx_ = nullptr;
 };
 
 }  // namespace internal
@@ -471,7 +490,8 @@ class DataSource : public DataSourceBase {
           static_data_.GetDataSourceStaticState()
               ->incremental_state_generation.load(std::memory_order_relaxed)) {
         tls_inst_->incremental_state.reset();
-        tls_inst_->incremental_state = static_data_.CreateIncrementalState();
+        tls_inst_->incremental_state =
+            static_data_.CreateIncrementalState(tls_inst_, instance_index_);
       }
       return reinterpret_cast<typename DataSourceTraits::IncrementalStateType*>(
           tls_inst_->incremental_state.get());
@@ -595,7 +615,8 @@ class DataSource : public DataSourceBase {
             static_cast<typename DataSourceTraits::TlsStateType*>(nullptr)),
         GetCreateIncrementalStateFn(
             static_cast<typename DataSourceTraits::IncrementalStateType*>(
-                nullptr)));
+                nullptr)),
+        nullptr);
   }
 
   // Updates the data source descriptor.
@@ -626,7 +647,9 @@ class DataSource : public DataSourceBase {
 
   template <typename T>
   static internal::DataSourceInstanceThreadLocalState::ObjectWithDeleter
-  CreateIncrementalState() {
+  CreateIncrementalState(internal::DataSourceInstanceThreadLocalState*,
+                         uint32_t,
+                         void*) {
     return internal::DataSourceInstanceThreadLocalState::ObjectWithDeleter(
         reinterpret_cast<void*>(new T()),
         [](void* p) { delete reinterpret_cast<T*>(p); });
@@ -650,7 +673,8 @@ class DataSource : public DataSourceBase {
   static internal::DataSourceInstanceThreadLocalState::ObjectWithDeleter
   CreateDataSourceCustomTls(
       internal::DataSourceInstanceThreadLocalState* tls_inst,
-      uint32_t instance_index) {
+      uint32_t instance_index,
+      void*) {
     return internal::DataSourceInstanceThreadLocalState::ObjectWithDeleter(
         reinterpret_cast<void*>(new T(TraceContext(tls_inst, instance_index))),
         [](void* p) { delete reinterpret_cast<T*>(p); });
@@ -711,7 +735,7 @@ PERFETTO_THREAD_LOCAL internal::DataSourceThreadLocalState*
 #define PERFETTO_DECLARE_DATA_SOURCE_STATIC_MEMBERS_WITH_ATTRS(attrs, ...) \
   template <>                                                              \
   attrs decltype(perfetto::DataSource<__VA_ARGS__>::static_data_)          \
-      perfetto::DataSource<__VA_ARGS__>::static_state_
+      perfetto::DataSource<__VA_ARGS__>::static_data_
 
 // This macro must be used once for each data source in one source file to
 // allocate static storage for the data source's static state.
@@ -730,6 +754,6 @@ PERFETTO_THREAD_LOCAL internal::DataSourceThreadLocalState*
 #define PERFETTO_DEFINE_DATA_SOURCE_STATIC_MEMBERS_WITH_ATTRS(attrs, ...) \
   template <>                                                             \
   attrs decltype(perfetto::DataSource<__VA_ARGS__>::static_data_)         \
-      perfetto::DataSource<__VA_ARGS__>::static_state_ {}
+      perfetto::DataSource<__VA_ARGS__>::static_data_ {}
 
 #endif  // INCLUDE_PERFETTO_TRACING_DATA_SOURCE_H_
