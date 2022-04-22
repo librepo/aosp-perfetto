@@ -16,6 +16,24 @@
       "message": "Do you have a screenshot handy with this issue?",
       "revId": "991669bf6fb27d8c687f9a993b226acafcafef65",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd8370fa_38d4f1b4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-04-22T08:59:38Z",
+      "side": 1,
+      "message": "Yup, https://screenshot.googleplex.com/BNAgjSxiEP692s7\nHere\u0027s what fix looks like: https://screenshot.googleplex.com/3VwicckTpnsSs8Z",
+      "parentUuid": "36c2162d_5aa8c15a",
+      "revId": "991669bf6fb27d8c687f9a993b226acafcafef65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
