@@ -28,14 +28,13 @@ TraceWriterForTesting::TraceWriterForTesting()
     : delegate_(4096, 4096), stream_(&delegate_) {
   delegate_.set_writer(&stream_);
   cur_packet_.reset(new protozero::RootMessage<protos::pbzero::TracePacket>());
-  cur_packet_->Finalize();  // To avoid the DCHECK in NewTracePacket().
 }
 
 TraceWriterForTesting::~TraceWriterForTesting() {}
 
 void TraceWriterForTesting::Flush(std::function<void()> callback) {
   // Flush() cannot be called in the middle of a TracePacket.
-  PERFETTO_CHECK(cur_packet_->is_finalized());
+  FinishTracePacket();
 
   if (callback)
     callback();
@@ -66,10 +65,7 @@ protos::gen::TracePacket TraceWriterForTesting::GetOnlyTracePacket() {
 
 TraceWriterForTesting::TracePacketHandle
 TraceWriterForTesting::NewTracePacket() {
-  // If we hit this, the caller is calling NewTracePacket() without having
-  // finalized the previous packet.
-  PERFETTO_DCHECK(cur_packet_->is_finalized());
-  cur_packet_->Reset(&stream_);
+  FinishTracePacket();
 
   // Instead of storing the contents of the TracePacket directly in the backing
   // buffer like the real trace writers, we prepend the proto preamble to make
@@ -81,11 +77,22 @@ TraceWriterForTesting::NewTracePacket() {
           protos::pbzero::Trace::kPacketFieldNumber),
       data);
   stream_.WriteBytes(data, static_cast<uint32_t>(data_end - data));
+  cur_packet_->set_size_field(
+      stream_.ReserveBytes(protozero::proto_utils::kMessageLengthFieldSize));
+  cur_packet_written_start_ = stream_.written();
 
   auto packet = TraceWriter::TracePacketHandle(cur_packet_.get());
-  packet->set_size_field(
-      stream_.ReserveBytes(protozero::proto_utils::kMessageLengthFieldSize));
   return packet;
+}
+
+void TraceWriterForTesting::FinishTracePacket() {
+  uint8_t* patch = cur_packet_->size_field();
+  if (patch) {
+    size_t size = stream_.written() - cur_packet_written_start_;
+    protozero::proto_utils::WriteRedundantVarInt(static_cast<uint32_t>(size),
+                                                 patch);
+  }
+  cur_packet_->Reset(&stream_);
 }
 
 WriterID TraceWriterForTesting::writer_id() const {
