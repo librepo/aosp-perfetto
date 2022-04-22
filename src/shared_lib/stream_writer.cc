@@ -24,7 +24,8 @@
 #include "perfetto/public/abi/stream_writer.h"
 #include "src/shared_lib/stream_writer.h"
 
-void perfetto_stream_writer_update_write_ptr(struct perfetto_stream_writer* w) {
+void perfetto_stream_writer_update_write_ptr(
+    struct perfetto_stream_writer* w) {
   auto* sw = reinterpret_cast<protozero::ScatteredStreamWriter*>(w->impl);
   sw->set_write_ptr(w->write_ptr);
 }
@@ -34,6 +35,14 @@ void perfetto_stream_writer_new_chunk(struct perfetto_stream_writer* w) {
   sw->set_write_ptr(w->write_ptr);
   sw->Extend();
   perfetto::UpdateStreamWriter(*sw, w);
+}
+
+uint8_t* perfetto_stream_writer_new_nonzero_varint_patch(
+    struct perfetto_stream_writer* w,
+    uint8_t* to_patch) {
+  auto* sw = reinterpret_cast<protozero::ScatteredStreamWriter*>(w->impl);
+  memset(to_patch, 0, PERFETTO_VARINT_PATCH_SIZE);
+  return sw->NewVarIntNonZeroPatch(to_patch);
 }
 
 void perfetto_stream_writer_append_bytes_slowpath(
