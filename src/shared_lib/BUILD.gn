@@ -26,3 +26,14 @@ perfetto_component("protozero") {
     "stream_writer.h",
   ]
 }
+
+shared_library("libperfetto_c") {
+  deps = [
+    ":protozero",
+    "../base",
+    "../../gn:default_deps",
+    "../../src/tracing:client_api",
+    "../../src/tracing:platform_impl",
+  ]
+  sources = [ "perfetto_c_sdk.cc" ]
+}
