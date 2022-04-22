@@ -24,48 +24,31 @@ namespace protozero {
 
 ScatteredStreamWriter::Delegate::~Delegate() {}
 
-ScatteredStreamWriter::ScatteredStreamWriter(Delegate* delegate)
-    : delegate_(delegate),
-      cur_range_({nullptr, nullptr}),
-      write_ptr_(nullptr) {}
+ScatteredStreamWriter::ScatteredStreamWriter(Delegate* delegate) {
+  protozero_stream_writer_init(&writer_, delegate);
+}
 
 ScatteredStreamWriter::~ScatteredStreamWriter() {}
 
 void ScatteredStreamWriter::Reset(ContiguousMemoryRange range) {
-  written_previously_ += static_cast<uint64_t>(write_ptr_ - cur_range_.begin);
-  cur_range_ = range;
-  write_ptr_ = range.begin;
-  PERFETTO_DCHECK(!write_ptr_ || write_ptr_ < cur_range_.end);
+  protozero_stream_writer_reset(&writer_, range.begin, range.end);
+  PERFETTO_DCHECK(!writer_.cur_write_ptr ||
+                  writer_.cur_write_ptr < writer_.cur_chunk_end);
 }
 
 void ScatteredStreamWriter::Extend() {
-  Reset(delegate_->GetNewBuffer());
+  protozero_stream_writer_extend(&writer_);
 }
 
 void ScatteredStreamWriter::WriteBytesSlowPath(const uint8_t* src,
                                                size_t size) {
-  size_t bytes_left = size;
-  while (bytes_left > 0) {
-    if (write_ptr_ >= cur_range_.end)
-      Extend();
-    const size_t burst_size = std::min(bytes_available(), bytes_left);
-    WriteBytesUnsafe(src, burst_size);
-    bytes_left -= burst_size;
-    src += burst_size;
-  }
+  protozero_stream_writer_append_bytes_slowpath(&writer_, src, size);
 }
 
 // TODO(primiano): perf optimization: I suspect that at the end this will always
 // be called with |size| == 4, in which case we might just hardcode it.
 uint8_t* ScatteredStreamWriter::ReserveBytes(size_t size) {
-  if (write_ptr_ + size > cur_range_.end) {
-    // Assume the reservations are always < Delegate::GetNewBuffer().size(),
-    // so that one single call to Extend() will definitely give enough headroom.
-    Extend();
-    PERFETTO_DCHECK(write_ptr_ + size <= cur_range_.end);
-  }
-  uint8_t* begin = write_ptr_;
-  write_ptr_ += size;
+  uint8_t* begin = protozero_stream_writer_reserve_bytes(&writer_, size);
 #if PERFETTO_DCHECK_IS_ON()
   // In the past, the service had a matching DCHECK in
   // TraceBuffer::TryPatchChunkContents, which was assuming that service and all
