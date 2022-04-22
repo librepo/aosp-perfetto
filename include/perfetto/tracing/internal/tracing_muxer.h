@@ -80,7 +80,7 @@ class PERFETTO_EXPORT_COMPONENT TracingMuxer {
 
   virtual void DestroyStoppedTraceWritersForCurrentThread() = 0;
 
-  uint32_t generation(std::memory_order ord) { return generation_.load(ord); }
+  std::atomic<uint32_t>& generation() { return generation_; }
 
   using InterceptorFactory = std::function<std::unique_ptr<InterceptorBase>()>;
   virtual void RegisterInterceptor(const InterceptorDescriptor&,
