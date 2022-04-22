@@ -56,6 +56,30 @@
       },
       "revId": "3f7ece0d99278c23cdf49fdd57835fc302c9d542",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cd6beca_a6404403",
+        "filename": "ui/src/frontend/slice_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-04-22T10:08:31Z",
+      "side": 1,
+      "message": "Too wordy IMO for a function that is not exported (therefore not supposed to be public API and used anywhere else) and used only twice, changed to `getDisplayName` because it\u0027s better that the current one",
+      "parentUuid": "419e5bb4_186e8650",
+      "range": {
+        "startLine": 27,
+        "startChar": 9,
+        "endLine": 27,
+        "endChar": 25
+      },
+      "revId": "3f7ece0d99278c23cdf49fdd57835fc302c9d542",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
