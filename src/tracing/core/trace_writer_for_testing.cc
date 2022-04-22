@@ -28,7 +28,7 @@ TraceWriterForTesting::TraceWriterForTesting()
     : delegate_(4096, 4096), stream_(&delegate_) {
   delegate_.set_writer(&stream_);
   cur_packet_.reset(new protozero::RootMessage<protos::pbzero::TracePacket>());
-  cur_packet_->Finalize();  // To avoid the DCHECK in NewTracePacket().
+  cur_packet_->Finalize();  // To avoid the DCHECK in NewRawTracePacket().
 }
 
 TraceWriterForTesting::~TraceWriterForTesting() {}
@@ -66,6 +66,13 @@ protos::gen::TracePacket TraceWriterForTesting::GetOnlyTracePacket() {
 
 TraceWriterForTesting::TracePacketHandle
 TraceWriterForTesting::NewTracePacket() {
+  NewRawTracePacket();
+
+  auto packet = TraceWriter::TracePacketHandle(cur_packet_.get());
+  return packet;
+}
+
+struct protozero_stream_writer* TraceWriterForTesting::NewRawTracePacket() {
   // If we hit this, the caller is calling NewTracePacket() without having
   // finalized the previous packet.
   PERFETTO_DCHECK(cur_packet_->is_finalized());
@@ -81,11 +88,22 @@ TraceWriterForTesting::NewTracePacket() {
           protos::pbzero::Trace::kPacketFieldNumber),
       data);
   stream_.WriteBytes(data, static_cast<uint32_t>(data_end - data));
-
-  auto packet = TraceWriter::TracePacketHandle(cur_packet_.get());
-  packet->set_size_field(
+  cur_packet_->set_size_field(
       stream_.ReserveBytes(protozero::proto_utils::kMessageLengthFieldSize));
-  return packet;
+  cur_packet_written_start_ = stream_.written();
+
+  return stream_.mutable_writer();
+}
+
+void TraceWriterForTesting::FinishRawTracePacket() {
+  uint8_t* patch = cur_packet_->size_field();
+  if (patch) {
+    size_t size = stream_.written() - cur_packet_written_start_;
+    protozero::proto_utils::WriteRedundantVarInt(static_cast<uint32_t>(size),
+                                                 patch);
+  }
+  cur_packet_->Reset(&stream_);
+  cur_packet_->Finalize();  // To avoid the DCHECK in NewRawTracePacket().
 }
 
 WriterID TraceWriterForTesting::writer_id() const {

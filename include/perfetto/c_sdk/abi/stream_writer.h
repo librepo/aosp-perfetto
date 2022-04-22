@@ -63,6 +63,24 @@ PERFETTO_SDK_EXPORT void protozero_stream_writer_append_bytes_slowpath(
     const uint8_t* src,
     size_t size);
 
+#define PROTOZERO_VARINT_PATCH_SIZE 4
+
+// Tells the stream writer that the part of the current chunk pointed by
+// `*to_patch` (until `*to_patch`+`PROTOZERO_VARINT_PATCH_SIZE`) may be
+// finalized after the current chunk goes away.
+//
+// The caller can write to `*to_patch` (which may have been redirected by the
+// stream writer) after the current chunk has gone away. The caller **must write
+// a non-zero value as the first byte** eventually.
+//
+// The stream writer can also set `*to_patch` to NULL, in which case the caller
+// should not write anything to `*to_patch` anymore.
+//
+// This can be used to backfill the size of a protozero message.
+PERFETTO_SDK_EXPORT void protozero_stream_writer_new_nonzero_varint_patch(
+    struct protozero_stream_writer*,
+    uint8_t** to_patch);
+
 // Returns a pointer to an area of the chunk long `size` for writing. The
 // returned area is considered already written by the writer (it will not be
 // used again).

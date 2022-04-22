@@ -19,6 +19,7 @@
 #include <atomic>
 
 #include "perfetto/base/task_runner.h"
+#include "perfetto/c_sdk/abi/stream_writer.h"
 #include "perfetto/ext/base/waitable_event.h"
 #include "perfetto/tracing/internal/tracing_tls.h"
 #include "test/gtest_and_gmock.h"
@@ -37,9 +38,14 @@ class FakeTraceWriter : public TraceWriterBase {
   std::atomic<bool>* destroyed_flag;
 
   ~FakeTraceWriter() override { *destroyed_flag = true; }
-  protozero::MessageHandle<protos::pbzero::TracePacket> NewTracePacket() {
+  protozero::MessageHandle<protos::pbzero::TracePacket> NewTracePacket()
+      override {
     PERFETTO_CHECK(false);
   }
+  struct protozero_stream_writer* NewRawTracePacket() override {
+    PERFETTO_CHECK(false);
+  }
+  void FinishRawTracePacket() override { PERFETTO_CHECK(false); }
   void Flush(std::function<void()>) override {}
   uint64_t written() const override { return 0; }
 };
