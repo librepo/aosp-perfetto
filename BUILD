@@ -67,6 +67,8 @@ perfetto_cc_library(
     ],
     hdrs = [
         ":include_perfetto_base_base",
+        ":include_perfetto_c_sdk_abi_abi",
+        ":include_perfetto_c_sdk_c_sdk",
         ":include_perfetto_ext_base_base",
         ":include_perfetto_ext_ipc_ipc",
         ":include_perfetto_protozero_protozero",
@@ -119,6 +121,8 @@ perfetto_cc_library(
     ],
     hdrs = [
         ":include_perfetto_base_base",
+        ":include_perfetto_c_sdk_abi_abi",
+        ":include_perfetto_c_sdk_c_sdk",
         ":include_perfetto_protozero_protozero",
     ],
     deps = [
@@ -168,6 +172,8 @@ perfetto_cc_binary(
     name = "client_api_example",
     srcs = [
         ":include_perfetto_base_base",
+        ":include_perfetto_c_sdk_abi_abi",
+        ":include_perfetto_c_sdk_c_sdk",
         ":include_perfetto_protozero_protozero",
         ":include_perfetto_tracing_core_forward_decls",
         ":include_perfetto_tracing_tracing",
@@ -251,6 +257,8 @@ perfetto_cc_library(
     ],
     hdrs = [
         ":include_perfetto_base_base",
+        ":include_perfetto_c_sdk_abi_abi",
+        ":include_perfetto_c_sdk_c_sdk",
         ":include_perfetto_ext_base_base",
         ":include_perfetto_ext_ipc_ipc",
         ":include_perfetto_ext_traced_sys_stats_counters",
@@ -330,6 +338,22 @@ perfetto_filegroup(
         "include/perfetto/base/template_util.h",
         "include/perfetto/base/thread_utils.h",
         "include/perfetto/base/time.h",
+    ],
+)
+
+# GN target: //include/perfetto/c_sdk/abi:abi
+perfetto_filegroup(
+    name = "include_perfetto_c_sdk_abi_abi",
+    srcs = [
+        "include/perfetto/c_sdk/abi/export.h",
+    ],
+)
+
+# GN target: //include/perfetto/c_sdk:c_sdk
+perfetto_filegroup(
+    name = "include_perfetto_c_sdk_c_sdk",
+    srcs = [
+        "include/perfetto/c_sdk/compiler.h",
     ],
 )
 
@@ -671,6 +695,8 @@ perfetto_cc_library(
     ],
     hdrs = [
         ":include_perfetto_base_base",
+        ":include_perfetto_c_sdk_abi_abi",
+        ":include_perfetto_c_sdk_c_sdk",
         ":include_perfetto_ext_base_base",
         ":include_perfetto_ext_base_http_http",
     ],
@@ -719,6 +745,8 @@ perfetto_cc_library(
     ],
     hdrs = [
         ":include_perfetto_base_base",
+        ":include_perfetto_c_sdk_abi_abi",
+        ":include_perfetto_c_sdk_c_sdk",
         ":include_perfetto_ext_base_base",
     ],
     deps = [
@@ -734,6 +762,8 @@ perfetto_cc_library(
     ],
     hdrs = [
         ":include_perfetto_base_base",
+        ":include_perfetto_c_sdk_abi_abi",
+        ":include_perfetto_c_sdk_c_sdk",
         ":include_perfetto_ext_base_base",
     ],
     linkstatic = True,
@@ -945,6 +975,8 @@ perfetto_cc_library(
     ],
     hdrs = [
         ":include_perfetto_base_base",
+        ":include_perfetto_c_sdk_abi_abi",
+        ":include_perfetto_c_sdk_c_sdk",
         ":include_perfetto_protozero_protozero",
         "src/trace_processor/containers/bit_vector.h",
         "src/trace_processor/containers/bit_vector_iterators.h",
@@ -1421,6 +1453,8 @@ perfetto_cc_library(
     ],
     hdrs = [
         ":include_perfetto_base_base",
+        ":include_perfetto_c_sdk_abi_abi",
+        ":include_perfetto_c_sdk_c_sdk",
         ":include_perfetto_ext_base_base",
         ":include_perfetto_ext_trace_processor_demangle",
     ],
@@ -3627,6 +3661,8 @@ perfetto_cc_library(
     ],
     hdrs = [
         ":include_perfetto_base_base",
+        ":include_perfetto_c_sdk_abi_abi",
+        ":include_perfetto_c_sdk_c_sdk",
         ":include_perfetto_ext_base_base",
         ":include_perfetto_ext_ipc_ipc",
         ":include_perfetto_ext_tracing_core_core",
@@ -3696,6 +3732,8 @@ perfetto_cc_binary(
     name = "perfetto",
     srcs = [
         ":include_perfetto_base_base",
+        ":include_perfetto_c_sdk_abi_abi",
+        ":include_perfetto_c_sdk_c_sdk",
         ":include_perfetto_ext_base_base",
         ":include_perfetto_ext_ipc_ipc",
         ":include_perfetto_ext_traced_traced",
@@ -3804,6 +3842,8 @@ perfetto_cc_library(
     ],
     hdrs = [
         ":include_perfetto_base_base",
+        ":include_perfetto_c_sdk_abi_abi",
+        ":include_perfetto_c_sdk_c_sdk",
         ":include_perfetto_ext_base_base",
         ":include_perfetto_ext_trace_processor_export_json",
         ":include_perfetto_ext_trace_processor_importers_memory_tracker_memory_tracker",
@@ -3869,6 +3909,8 @@ perfetto_cc_binary(
     name = "trace_processor_shell",
     srcs = [
         ":include_perfetto_base_base",
+        ":include_perfetto_c_sdk_abi_abi",
+        ":include_perfetto_c_sdk_c_sdk",
         ":include_perfetto_ext_base_base",
         ":include_perfetto_ext_trace_processor_export_json",
         ":include_perfetto_ext_trace_processor_importers_memory_tracker_memory_tracker",
@@ -3978,6 +4020,8 @@ perfetto_cc_library(
     ],
     hdrs = [
         ":include_perfetto_base_base",
+        ":include_perfetto_c_sdk_abi_abi",
+        ":include_perfetto_c_sdk_c_sdk",
         ":include_perfetto_ext_base_base",
         ":include_perfetto_profiling_pprof_builder",
         ":include_perfetto_protozero_protozero",
@@ -4029,6 +4073,8 @@ perfetto_cc_binary(
     name = "traceconv",
     srcs = [
         ":include_perfetto_base_base",
+        ":include_perfetto_c_sdk_abi_abi",
+        ":include_perfetto_c_sdk_c_sdk",
         ":include_perfetto_ext_base_base",
         ":include_perfetto_ext_trace_processor_export_json",
         ":include_perfetto_ext_trace_processor_importers_memory_tracker_memory_tracker",
