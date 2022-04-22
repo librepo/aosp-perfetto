@@ -24,6 +24,11 @@ namespace protozero {
 
 ScatteredStreamWriter::Delegate::~Delegate() {}
 
+uint8_t* ScatteredStreamWriter::Delegate::NewVarIntNonZeroPatch(
+    uint8_t* to_patch) {
+  return to_patch;
+}
+
 ScatteredStreamWriter::ScatteredStreamWriter(Delegate* delegate) {
   protozero_stream_writer_init(&writer_, delegate);
 }
