@@ -1,0 +1,81 @@
+/*
+ * Copyright (C) 2022 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+#ifndef INCLUDE_PERFETTO_C_SDK_ABI_STREAM_WRITER_H_
+#define INCLUDE_PERFETTO_C_SDK_ABI_STREAM_WRITER_H_
+
+#include <stddef.h>
+#include <stdint.h>
+
+#include "perfetto/c_sdk/abi/export.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+// A `protozero_stream_writer` is used to write a stream of bytes to different
+// memory chunks, one chunk at a time. When the current chunk is full (or almost
+// full), `protozero_stream_writer` asks its `delegate` for a new chunk.
+//
+// Current chunk:
+// --------------------------------------------------------------------------
+// |wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww                                    |
+// --------------------------------------------------------------------------
+//  ^                                   ^                                   ^
+//   \                                  |                                  /
+//    `cur_chunk_begin`          `cur_write_ptr`            `cur_chunk_end`
+//
+struct protozero_stream_writer {
+  // Pointer to an internal object used to get new chunks.
+  void* delegate;
+  // Points to the first byte of the current chunk.
+  uint8_t* cur_chunk_begin;
+  // Points to the first byte after the end of the current chunk (STL-style).
+  uint8_t* cur_chunk_end;
+  // Write pointer: points to the first not-yet-written byte of the current
+  // chunk.
+  uint8_t* cur_write_ptr;
+  // Keeps track of all the bytes written in previous chunks (bytes written in
+  // the current chunk are not included here).
+  size_t written_previously;
+};
+
+// Returns the current chunk (committing the data from `cur_chunk_begin` to
+// `cur_write_ptr`) and asks `delegate` for a new chunk.
+PERFETTO_SDK_EXPORT void protozero_stream_writer_new_chunk(
+    struct protozero_stream_writer*);
+
+// Writes `size` bytes from `src` to the writer.
+PERFETTO_SDK_EXPORT void protozero_stream_writer_append_bytes_slowpath(
+    struct protozero_stream_writer*,
+    const uint8_t* src,
+    size_t size);
+
+// Returns a pointer to an area of the chunk long `size` for writing. The
+// returned area is considered already written by the writer (it will not be
+// used again).
+//
+// WARNING: `size` should be smaller than the chunk size returned by the
+// `delegate`.
+PERFETTO_SDK_EXPORT uint8_t* protozero_stream_writer_reserve_bytes_slowpath(
+    struct protozero_stream_writer*,
+    size_t size);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif  // INCLUDE_PERFETTO_C_SDK_ABI_STREAM_WRITER_H_

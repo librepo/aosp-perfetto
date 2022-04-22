@@ -15,5 +15,6 @@
 source_set("abi") {
   sources = [
     "export.h",
+    "stream_writer.h",
   ]
 }
