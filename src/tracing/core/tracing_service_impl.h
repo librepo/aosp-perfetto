@@ -499,6 +499,9 @@ class TracingServiceImpl : public TracingService {
 
     const TracingSessionID id;
 
+    // If true this is a read-only snapshot obtained via CloneTracingSession().
+    bool is_read_only_clone = false;
+
     // The consumer that started the session.
     // Can be nullptr if the consumer detached from the session.
     ConsumerEndpointImpl* consumer_maybe_null;
@@ -625,11 +628,6 @@ class TracingServiceImpl : public TracingService {
     uint64_t max_file_size_bytes = 0;
     uint64_t bytes_written_into_file = 0;
 
-    // Set when using SaveTraceForBugreport(). This callback will be called
-    // when the tracing session ends and the data has been saved into the file.
-    std::function<void()> on_disable_callback_for_bugreport;
-    bool seized_for_bugreport = false;
-
     // Periodic task for snapshotting service events (e.g. clocks, sync markers
     // etc)
     base::PeriodicTask snapshot_periodic_task;
@@ -656,6 +654,16 @@ class TracingServiceImpl : public TracingService {
   // Returns a pointer to the |tracing_sessions_| entry or nullptr if the
   // session doesn't exists.
   TracingSession* GetTracingSession(TracingSessionID);
+
+  // Returns a read-only copy of the passed tracing session. The session will
+  // contain a read-only snapshot of all the buffers but no data sources
+  // associated to it, as if somebody started a trace session that contains
+  // only buffers declarations and those buffers were magically populated with
+  // trace data.
+  // The typical usage of this is calling it in a Flush() callback, to ensure
+  // all data written until that point has been committed before cloning.
+  // Returns nullptr in case of errors, the caller has to check the retval.
+  TracingSession* CloneTracingSession(TracingSessionID);
 
   // Returns a pointer to the |tracing_sessions_| entry, matching the given
   // uid and detach key, or nullptr if no such session exists.
@@ -685,7 +693,6 @@ class TracingServiceImpl : public TracingService {
   void EmitStats(TracingSession*, std::vector<TracePacket>*);
   TraceStats GetTraceStats(TracingSession*);
   void EmitLifecycleEvents(TracingSession*, std::vector<TracePacket>*);
-  void EmitSeizedForBugreportLifecycleEvent(std::vector<TracePacket>*);
   void MaybeEmitTraceConfig(TracingSession*, std::vector<TracePacket>*);
   void MaybeEmitSystemInfo(TracingSession*, std::vector<TracePacket>*);
   void MaybeEmitReceivedTriggers(TracingSession*, std::vector<TracePacket>*);

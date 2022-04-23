@@ -101,14 +101,15 @@ int main() {
   dsd.set_name("com.example.mytrace");
   MyDataSource::Register(dsd);
 
-  for (;;) {
-    MyDataSource::Trace([](MyDataSource::TraceContext ctx) {
-      PERFETTO_LOG("Tracing lambda called");
+  for (uint32_t i = 0;;) {
+    MyDataSource::Trace([&i](MyDataSource::TraceContext ctx) {
+      PERFETTO_LOG("Tracing lambda called %u", i);
       auto packet = ctx.NewTracePacket();
-      packet->set_timestamp(42);
+      packet->set_timestamp(10000ul + i);
       auto* gpu_packet = packet->set_gpu_counter_event();
       auto* cnt = gpu_packet->add_counters();
-      cnt->set_counter_id(1);
+      cnt->set_counter_id(i);
+      i++;
     });
     std::this_thread::sleep_for(std::chrono::seconds(1));
   }

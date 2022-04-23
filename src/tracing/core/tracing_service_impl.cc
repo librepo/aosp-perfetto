@@ -698,7 +698,8 @@ base::Status TracingServiceImpl::EnableTracing(ConsumerEndpointImpl* consumer,
   if (!cfg.unique_session_name().empty()) {
     const std::string& name = cfg.unique_session_name();
     for (auto& kv : tracing_sessions_) {
-      if (kv.second.config.unique_session_name() == name) {
+      if (kv.second.config.unique_session_name() == name &&
+          !kv.second.is_read_only_clone) {
         MaybeLogUploadEvent(
             cfg, PerfettoStatsdAtom::kTracedEnableTracingDuplicateSessionName);
         static const char fmt[] =
@@ -1080,6 +1081,98 @@ void TracingServiceImpl::ChangeTraceConfig(ConsumerEndpointImpl* consumer,
   }
 }
 
+TracingServiceImpl::TracingSession* TracingServiceImpl::CloneTracingSession(
+    TracingSessionID src_tsid) {
+  auto failed = [src_tsid](const char* reason) {
+    PERFETTO_ELOG("CloneTracingSession(%" PRIu64 ") failed: %s", src_tsid,
+                  reason);
+    return nullptr;
+  };
+  TracingSession* src = GetTracingSession(src_tsid);
+
+  // CloneTracingSession is typically called as an async continuation of
+  // Flush(). In rare cases, the tracing session could be removed in between.
+  if (!src)
+    return failed("session not found");
+
+  if (src->state != TracingSession::STARTED)
+    return failed("session not in STARTED state");
+
+  // TODO: Maybe repeat here the write_into_file (% faux long traces) check?
+  // It Doesn't make much sense to clone a tracing session that has been
+  // partially written into a file.
+
+  // First clone all TraceBuffer(s). This can fail because of ENOMEM. If it
+  // happens bail out early before creating any session.
+  std::vector<std::pair<BufferID, std::unique_ptr<TraceBuffer>>> buf_snaps;
+  buf_snaps.reserve(src->num_buffers());
+  bool buf_clone_failed = false;
+  for (BufferID src_buf_id : src->buffers_index) {
+    TraceBuffer* src_buf = GetBufferByID(src_buf_id);
+    // We should never get int a state where a TracingSessions points to a non
+    // existing buffer.
+    PERFETTO_CHECK(src_buf);
+    std::unique_ptr<TraceBuffer> buf_snap = src_buf->CloneReadOnly();
+    BufferID buf_global_id = buffer_ids_.Allocate();
+    buf_clone_failed |= !buf_snap.get() || !buf_global_id;
+    buf_snaps.emplace_back(buf_global_id, std::move(buf_snap));
+  }
+
+  // Free up allocated IDs in case of failure. No need to free the TraceBuffers,
+  // as they are still owned by the temporary |buf_snaps|.
+  if (buf_clone_failed) {
+    for (auto& kv : buf_snaps) {
+      if (kv.first)
+        buffer_ids_.Free(kv.first);
+    }
+    return failed("buffer allocation failed");
+  }
+
+  const TracingSessionID tsid = ++last_tracing_session_id_;
+  TracingSession* tracing_session =
+      &tracing_sessions_
+           .emplace(std::piecewise_construct, std::forward_as_tuple(tsid),
+                    std::forward_as_tuple(tsid, /*consumer=*/nullptr,
+                                          src->config, task_runner_))
+           .first->second;
+
+  tracing_session->is_read_only_clone = true;
+
+  // As if somebody did start tracing, then grabbed some data, then stop,
+  // without deleting buffers.
+  tracing_session->state = TracingSession::DISABLED;
+
+  // Copy over relevant state.
+  tracing_session->received_triggers = src->received_triggers;
+  tracing_session->lifecycle_events =
+      std::vector<TracingSession::LifecycleEvent>(src->lifecycle_events);
+  tracing_session->initial_clock_snapshot = src->initial_clock_snapshot;
+  tracing_session->clock_snapshot_ring_buffer =
+      base::CircularQueue<TracingSession::ClockSnapshotData>(
+          src->clock_snapshot_ring_buffer);
+
+  // TODO copy stats like invalid_packets, flushes_failed. DNS.
+
+  // TODO what should happen to the UUID? If we keep the same and one takes
+  // two snapshots of the same TracingSession, we'd end up with 2 different
+  // traces with the same UUID, which will break too many things. But if we
+  // don't, the UUID chosen by the cmdline client will be overridden (something
+  // might depend on it?). Also statsd logging depends on UUID. The deal here is
+  // that we are breaking some asumptions we made.  DNS.
+
+  for (auto& kv : buf_snaps) {
+    BufferID buf_global_id = kv.first;
+    std::unique_ptr<TraceBuffer>& buf = kv.second;
+    buffers_.emplace(buf_global_id, std::move(buf));
+    tracing_session->buffers_index.emplace_back(buf_global_id);
+  }
+  UpdateMemoryGuardrail();
+
+  // TODO recreate trace filter. DNS.
+
+  return tracing_session;
+}
+
 base::Status TracingServiceImpl::StartTracing(TracingSessionID tsid) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
 
@@ -1443,6 +1536,8 @@ void TracingServiceImpl::ActivateTriggers(
     for (auto& id_and_tracing_session : tracing_sessions_) {
       auto& tracing_session = id_and_tracing_session.second;
       TracingSessionID tsid = id_and_tracing_session.first;
+      if (tracing_session.is_read_only_clone)
+        continue;
       auto iter = std::find_if(
           tracing_session.config.trigger_config().triggers().begin(),
           tracing_session.config.trigger_config().triggers().end(),
@@ -1617,11 +1712,6 @@ void TracingServiceImpl::DisableTracingNotifyConsumerAndFlushFile(
     ReadBuffersIntoFile(tracing_session->id);
   }
 
-  if (tracing_session->on_disable_callback_for_bugreport) {
-    std::move(tracing_session->on_disable_callback_for_bugreport)();
-    tracing_session->on_disable_callback_for_bugreport = nullptr;
-  }
-
   MaybeLogUploadEvent(tracing_session->config,
                       PerfettoStatsdAtom::kTracedNotifyTracingDisabled);
 
@@ -1633,6 +1723,8 @@ void TracingServiceImpl::Flush(TracingSessionID tsid,
                                uint32_t timeout_ms,
                                ConsumerEndpoint::FlushCallback callback) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
+  PERFETTO_DLOG("Flush(tsid=%" PRIu64 ", timeout_ms=%" PRIu32 ")", tsid,
+                timeout_ms);
   TracingSession* tracing_session = GetTracingSession(tsid);
   if (!tracing_session) {
     PERFETTO_DLOG("Flush() failed, invalid session ID %" PRIu64, tsid);
@@ -1742,6 +1834,7 @@ void TracingServiceImpl::OnFlushTimeout(TracingSessionID tsid,
 void TracingServiceImpl::CompleteFlush(TracingSessionID tsid,
                                        ConsumerEndpoint::FlushCallback callback,
                                        bool success) {
+  PERFETTO_DLOG("CompleteFlush(tsid=%" PRIu64 ", success=%d)", tsid, success);
   TracingSession* tracing_session = GetTracingSession(tsid);
   if (!tracing_session) {
     callback(false);
@@ -2003,21 +2096,6 @@ bool TracingServiceImpl::ReadBuffersIntoConsumer(
     return false;
   }
 
-  // If a bugreport request happened and the trace was stolen for that, give
-  // an empty trace with a clear signal to the consumer. This deals only with
-  // the case of readback-from-IPC. A similar code-path deals with the
-  // write_into_file case in MaybeSaveTraceForBugreport().
-  if (tracing_session->seized_for_bugreport) {
-    std::vector<TracePacket> packets;
-    if (!tracing_session->config.builtin_data_sources()
-             .disable_service_events()) {
-      EmitSeizedForBugreportLifecycleEvent(&packets);
-    }
-    EmitLifecycleEvents(tracing_session, &packets);
-    consumer->consumer_->OnTraceData(std::move(packets), /*has_more=*/false);
-    return true;
-  }
-
   if (IsWaitingForTrigger(tracing_session))
     return false;
 
@@ -2066,8 +2144,7 @@ bool TracingServiceImpl::ReadBuffersIntoFile(TracingSessionID tsid) {
   if (!tracing_session->write_into_file)
     return false;
 
-  if (!tracing_session->seized_for_bugreport &&
-      IsWaitingForTrigger(tracing_session))
+  if (IsWaitingForTrigger(tracing_session))
     return false;
 
   // ReadBuffers() can allocate memory internally, for filtering. By limiting
@@ -2114,7 +2191,8 @@ bool TracingServiceImpl::IsWaitingForTrigger(TracingSession* tracing_session) {
   // synthetic packets like TraceConfig and Clock snapshots. So we bail out
   // early and let the consumer know there is no data.
   if (!tracing_session->config.trigger_config().triggers().empty() &&
-      tracing_session->received_triggers.empty()) {
+      tracing_session->received_triggers.empty() &&
+      !tracing_session->is_read_only_clone) {
     PERFETTO_DLOG(
         "ReadBuffers(): tracing session has not received a trigger yet.");
     return true;
@@ -2413,11 +2491,11 @@ void TracingServiceImpl::FreeBuffers(TracingSessionID tsid) {
     PERFETTO_DCHECK(buffers_.count(buffer_id) == 1);
     buffers_.erase(buffer_id);
   }
+  bool is_read_only_clone = tracing_session->is_read_only_clone;
   bool notify_traceur = tracing_session->config.notify_traceur();
   bool is_long_trace =
       (tracing_session->config.write_into_file() &&
        tracing_session->config.file_write_period_ms() < kMillisPerDay);
-  bool seized_for_bugreport = tracing_session->seized_for_bugreport;
   tracing_sessions_.erase(tsid);
   tracing_session = nullptr;
   UpdateMemoryGuardrail();
@@ -2427,15 +2505,15 @@ void TracingServiceImpl::FreeBuffers(TracingSessionID tsid) {
 
 #if PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD) && \
     PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
-  if (notify_traceur && (seized_for_bugreport || is_long_trace)) {
+  if (notify_traceur && is_long_trace && !is_read_only_clone) {
     PERFETTO_LAZY_LOAD(android_internal::NotifyTraceSessionEnded, notify_fn);
-    if (!notify_fn || !notify_fn(seized_for_bugreport))
+    if (!notify_fn || !notify_fn(/*seized_for_bugreport=*/false))
       PERFETTO_ELOG("Failed to notify Traceur long tracing has ended");
   }
 #else
+  base::ignore_result(is_read_only_clone);
   base::ignore_result(notify_traceur);
   base::ignore_result(is_long_trace);
-  base::ignore_result(seized_for_bugreport);
 #endif
 }
 
@@ -2476,6 +2554,7 @@ void TracingServiceImpl::RegisterDataSource(ProducerID producer_id,
 
   // If there are existing tracing sessions, we need to check if the new
   // data source is enabled by any of them.
+  // TODO test that a late joiner doens't join the cloned. DNS.
   for (auto& iter : tracing_sessions_) {
     TracingSession& tracing_session = iter.second;
     if (tracing_session.state != TracingSession::STARTED &&
@@ -3303,18 +3382,6 @@ void TracingServiceImpl::EmitLifecycleEvents(
     SerializeAndAppendPacket(packets, std::move(pair.second));
 }
 
-void TracingServiceImpl::EmitSeizedForBugreportLifecycleEvent(
-    std::vector<TracePacket>* packets) {
-  protozero::HeapBuffered<protos::pbzero::TracePacket> packet;
-  packet->set_timestamp(static_cast<uint64_t>(base::GetBootTimeNs().count()));
-  packet->set_trusted_uid(static_cast<int32_t>(uid_));
-  packet->set_trusted_packet_sequence_id(kServicePacketSequenceID);
-  auto* service_event = packet->set_service_event();
-  service_event->AppendVarInt(
-      protos::pbzero::TracingServiceEvent::kSeizedForBugreportFieldNumber, 1);
-  SerializeAndAppendPacket(packets, packet.SerializeAsArray());
-}
-
 void TracingServiceImpl::MaybeEmitReceivedTriggers(
     TracingSession* tracing_session,
     std::vector<TracePacket>* packets) {
@@ -3338,16 +3405,19 @@ void TracingServiceImpl::MaybeEmitReceivedTriggers(
 }
 
 bool TracingServiceImpl::MaybeSaveTraceForBugreport(
-    std::function<void()> callback) {
-  TracingSession* max_session = nullptr;
-  TracingSessionID max_tsid = 0;
-  for (auto& session_id_and_session : tracing_sessions_) {
-    auto& session = session_id_and_session.second;
+    std::function<void()> bugreport_callback) {
+  const TracingSession* max_session = nullptr;
+
+  // Find the tracing session with the highest non-zero |bugreport_score|.
+  for (const auto& session_id_and_session : tracing_sessions_) {
+    const TracingSession& session = session_id_and_session.second;
     const int32_t score = session.config.bugreport_score();
     // Exclude sessions with 0 (or below) score. By default tracing sessions
     // should NOT be eligible to be attached to bugreports.
-    if (score <= 0 || session.state != TracingSession::STARTED)
+    if (score <= 0 || session.state != TracingSession::STARTED ||
+        session.is_read_only_clone) {
       continue;
+    }
 
     // Also don't try to steal long traces with write_into_file if their content
     // has been already partially written into a file, as we would get partial
@@ -3361,70 +3431,56 @@ bool TracingServiceImpl::MaybeSaveTraceForBugreport(
     if (session.write_into_file && session.bytes_written_into_file > 0)
       continue;
 
-    // If we are already in the process of finalizing another trace for
-    // bugreport, don't even start another one, as they would try to write onto
-    // the same file.
-    if (session.on_disable_callback_for_bugreport)
-      return false;
-
-    if (!max_session || score > max_session->config.bugreport_score()) {
+    if (!max_session || score > max_session->config.bugreport_score())
       max_session = &session;
-      max_tsid = session_id_and_session.first;
-    }
   }
 
   // No eligible trace found.
   if (!max_session)
     return false;
 
-  PERFETTO_LOG("Seizing trace for bugreport. tsid:%" PRIu64
+  PERFETTO_LOG("Cloning trace for bugreport. tsid:%" PRIu64
                " state:%d wf:%d score:%d name:\"%s\"",
-               max_tsid, max_session->state, !!max_session->write_into_file,
+               max_session->id, max_session->state,
+               !!max_session->write_into_file,
                max_session->config.bugreport_score(),
                max_session->config.unique_session_name().c_str());
 
-  auto br_fd = CreateTraceFile(GetBugreportTmpPath(), /*overwrite=*/true);
-  if (!br_fd)
-    return false;
-
-  if (max_session->write_into_file) {
-    auto fd = *max_session->write_into_file;
-    // If we are stealing a write_into_file session, add a marker that explains
-    // why the trace has been stolen rather than creating an empty file. This is
-    // only for write_into_file traces. A similar code path deals with the case
-    // of reading-back a seized trace from IPC in ReadBuffersIntoConsumer().
-    if (!max_session->config.builtin_data_sources().disable_service_events()) {
-      std::vector<TracePacket> packets;
-      EmitSeizedForBugreportLifecycleEvent(&packets);
-      for (auto& packet : packets) {
-        char* preamble;
-        size_t preamble_size = 0;
-        std::tie(preamble, preamble_size) = packet.GetProtoPreamble();
-        base::WriteAll(fd, preamble, preamble_size);
-        for (const Slice& slice : packet.slices()) {
-          base::WriteAll(fd, slice.start, slice.size);
-        }
-      }  // for (packets)
-    }    // if (!disable_service_events())
-  }      // if (max_session->write_into_file)
-  max_session->write_into_file = std::move(br_fd);
-  max_session->on_disable_callback_for_bugreport = std::move(callback);
-  max_session->seized_for_bugreport = true;
-
-  // Post a task to avoid that early FlushAndDisableTracing() failures invoke
-  // the callback before we return. That would re-enter in a weird way the
-  // callstack of the calling ConsumerEndpointImpl::SaveTraceForBugreport().
+  // Issue a flush before cloning the tracing session, so all the data up to
+  // that point is committed in the trace buffer before we clone it.
+  TracingSessionID max_tsid = max_session->id;
   auto weak_this = weak_ptr_factory_.GetWeakPtr();
-  task_runner_->PostTask([weak_this, max_tsid] {
-    if (weak_this)
-      weak_this->FlushAndDisableTracing(max_tsid);
-  });
+
+  auto on_flush_completion = [weak_this, max_tsid,
+                              bugreport_callback](bool /*success*/) {
+    if (!weak_this)
+      return;
+    TracingSession* br_session = weak_this->CloneTracingSession(max_tsid);
+
+    // TODO invoke bugreport_callback if anything fails to avoid hanging? DNS
+    if (!br_session)
+      return;  // CloneTracingSession() does its own ELOG already.
+
+    auto br_fd = CreateTraceFile(GetBugreportTmpPath(), /*overwrite=*/true);
+    if (!br_fd)
+      return;
+
+    br_session->max_file_size_bytes = br_session->config.max_file_size_bytes();
+    br_session->write_into_file = std::move(br_fd);
+    weak_this->ReadBuffersIntoFile(br_session->id);
+    weak_this->FreeBuffers(br_session->id);
+    std::move(bugreport_callback)();  // Passed by SaveTraceForBugreport().
+  };
+
+  Flush(max_session->id, 0, on_flush_completion);
+
   return true;
 }
 
 void TracingServiceImpl::MaybeLogUploadEvent(const TraceConfig& cfg,
                                              PerfettoStatsdAtom atom,
                                              const std::string& trigger_name) {
+  // TODO check what should we do here when we get to cloning AOT traces. DNS.
   if (!ShouldLogEvent(cfg))
     return;
 
@@ -4094,7 +4150,7 @@ TracingServiceImpl::TracingSession::TracingSession(
     base::TaskRunner* task_runner)
     : id(session_id),
       consumer_maybe_null(consumer),
-      consumer_uid(consumer->uid_),
+      consumer_uid(consumer ? consumer->uid_ : kInvalidUid),
       config(new_config),
       snapshot_periodic_task(task_runner) {
   // all_data_sources_flushed is special because we store up to 64 events of
