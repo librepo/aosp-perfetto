@@ -200,6 +200,31 @@ void perfetto_internal_iterate(
   }
 }
 
+struct PerfettoStreamWriter perfetto_ds_new_packet(uint32_t,
+                                                   void*,
+                                                   void* tls_inst) {
+  auto message_handle =
+      static_cast<perfetto::internal::DataSourceInstanceThreadLocalState*>(
+          tls_inst)
+          ->trace_writer->NewTracePacket();
+  struct PerfettoStreamWriter ret;
+  auto* sw = message_handle.StealStreamWriter();
+  ret.impl = reinterpret_cast<PerfettoStreamWriterImpl*>(sw);
+  perfetto::UpdateStreamWriter(*sw, &ret);
+  return ret;
+}
+
+void perfetto_ds_finish_packet(uint32_t,
+                               void*,
+                               void* tls_inst,
+                               struct PerfettoStreamWriter* w) {
+  auto* sw = reinterpret_cast<protozero::ScatteredStreamWriter*>(w->impl);
+  sw->set_write_ptr(w->write_ptr);
+  return static_cast<perfetto::internal::DataSourceInstanceThreadLocalState*>(
+             tls_inst)
+      ->trace_writer->FinishTracePacket();
+}
+
 struct PerfettoStreamWriter protozero_heap_buffer_init_internal(
     struct protozero_heap_buffer* buf) {
   auto* shb = new protozero::ScatteredHeapBuffer(4096, 4096);
