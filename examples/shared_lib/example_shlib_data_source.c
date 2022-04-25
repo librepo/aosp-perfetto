@@ -21,13 +21,49 @@
 
 PERFETTO_DS_TYPE(custom);
 
+/*::perfetto::protos::pbzero::TracePacket::kTimestampFieldNumber*/
+#define TRACE_PACKET_TIMESTAMP 8
+/*::perfetto::protos::pbzero::TracePacket::kForTestingFieldNumber*/
+#define TRACE_PACKET_FOR_TESTING 900
+/*::perfetto::protos::pbzero::TestEvent::kStrFieldNumber*/
+#define TEST_EVENT_STR 1
+/*::perfetto::protos::pbzero::TestEvent::kPayloadFieldNumber*/
+#define TEST_EVENT_PAYLOAD 5
+/*::perfetto::protos::pbzero::TestEvent::TestPayload::kStrFieldNumber*/
+#define TEST_EVENT_TEST_PAYLOAD_STR 1
+
 int main(void) {
   PerfettoProducerInit(PERFETTO_BACKEND_SYSTEM);
   PerfettoDsTypeRegister(&custom, "com.example.custom_data_source",
                          PerfettoDsTypeNoCallbacks());
 
   for (;;) {
-    PERFETTO_DS_TYPE_TRACE(custom, ctx) {}
+    PERFETTO_DS_TYPE_TRACE(custom, ctx) {
+      struct PerfettoPbMsgWriter writer = perfetto_data_source_new_packet(&ctx);
+      struct PerfettoPbMsg buf;
+      PerfettoPbMsgInit(&buf, &writer);
+
+      PerfettoPbMsgAppendType0Field(&buf, TRACE_PACKET_TIMESTAMP, 42);
+      {
+        struct PerfettoPbMsg for_testing;
+        PerfettoPbMsgBeginNested(&buf, &for_testing, TRACE_PACKET_FOR_TESTING);
+
+        PerfettoPbMsgAppendCStrField(&for_testing, TEST_EVENT_STR,
+                                     "This is a long string");
+        {
+          struct PerfettoPbMsg payload;
+          PerfettoPbMsgBeginNested(&for_testing, &payload, TEST_EVENT_PAYLOAD);
+
+          for (int i = 0; i < 1000; i++) {
+            PerfettoPbMsgAppendCStrField(&payload, TEST_EVENT_TEST_PAYLOAD_STR,
+                                         "nested");
+          }
+          PerfettoPbMsgEndNested(&for_testing);
+        }
+        PerfettoPbMsgEndNested(&buf);
+      }
+      perfetto_data_source_finish_packet(&ctx, &buf);
+    }
     sleep(1);
   }
 }
