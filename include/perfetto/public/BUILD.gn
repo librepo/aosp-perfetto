@@ -33,5 +33,6 @@ source_set("public") {
     ":base",
     ":protozero",
     "./abi:public",
+    "./protos",
   ]
 }
