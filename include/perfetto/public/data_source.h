@@ -22,6 +22,7 @@
 #include "perfetto/public/abi/atomic.h"
 #include "perfetto/public/abi/data_source_abi.h"
 #include "perfetto/public/compiler.h"
+#include "perfetto/public/protozero_message.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -78,6 +79,29 @@ perfetto_ds_type_trace_iterator_fastpath(
                                                     &NAME##_tls_state);     \
        (ITERATOR).tracer != NULL; perfetto_ds_type_impl_trace_iterate_next( \
            (NAME).impl, NAME##_tls_state.impl, &(ITERATOR)))
+
+// XXX Rename
+static inline void perfetto_ds_finish_message(
+    struct perfetto_ds_tracer_iterator* iterator,
+    struct protozero_message* msg) {
+  protozero_message_finalize(msg);
+  perfetto_ds_tracer_impl_finish_packet(iterator->tracer, &msg->writer->writer);
+}
+
+// XXX Rename
+static inline struct protozero_message_writer perfetto_data_source_new_packet(
+    struct perfetto_ds_tracer_iterator* iterator) {
+  struct protozero_message_writer ret;
+  ret.writer = perfetto_ds_tracer_impl_new_packet(iterator->tracer);
+  return ret;
+}
+
+// XXX Rename
+static inline void perfetto_data_source_finish_packet(
+    struct perfetto_ds_tracer_iterator* iterator,
+    struct protozero_message* msg) {
+  perfetto_ds_finish_message(iterator, msg);
+}
 
 #ifdef __cplusplus
 }

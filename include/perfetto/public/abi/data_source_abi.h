@@ -21,6 +21,7 @@
 
 #include "perfetto/public/abi/atomic.h"
 #include "perfetto/public/abi/export.h"
+#include "perfetto/public/abi/stream_writer_abi.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -65,6 +66,15 @@ void PERFETTO_SDK_EXPORT
 perfetto_ds_type_impl_trace_iterate_next(struct perfetto_ds_type_impl*,
                                          struct perfetto_ds_type_tls_impl*,
                                          struct perfetto_ds_tracer_iterator*);
+
+// XXX Comment
+struct PerfettoStreamWriter PERFETTO_SDK_EXPORT
+perfetto_ds_tracer_impl_new_packet(struct perfetto_ds_tracer_impl* tls_inst);
+
+// XXX Comment
+void PERFETTO_SDK_EXPORT
+perfetto_ds_tracer_impl_finish_packet(struct perfetto_ds_tracer_impl* tls_inst,
+                                      struct PerfettoStreamWriter*);
 
 #ifdef __cplusplus
 }

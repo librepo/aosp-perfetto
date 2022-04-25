@@ -20,6 +20,7 @@
 
 #include "perfetto/tracing/data_source.h"
 #include "protos/perfetto/common/data_source_descriptor.gen.h"
+#include "src/shared_lib/stream_writer.h"
 
 namespace {
 
@@ -181,4 +182,27 @@ void perfetto_ds_type_impl_trace_iterate_next(
   if (!iterator->tracer) {
     static_state->TraceEpilogue(tls);
   }
+}
+
+struct PerfettoStreamWriter perfetto_ds_tracer_impl_new_packet(
+    struct perfetto_ds_tracer_impl* tls_inst) {
+  auto message_handle =
+      reinterpret_cast<perfetto::internal::DataSourceInstanceThreadLocalState*>(
+          tls_inst)
+          ->trace_writer->NewTracePacket();
+  struct PerfettoStreamWriter ret;
+  auto* sw = message_handle.StealStreamWriter();
+  ret.impl = reinterpret_cast<PerfettoStreamWriterImpl*>(sw);
+  perfetto::UpdateStreamWriter(*sw, &ret);
+  return ret;
+}
+
+void perfetto_ds_tracer_impl_finish_packet(
+    struct perfetto_ds_tracer_impl* tls_inst,
+    struct PerfettoStreamWriter* w) {
+  auto* sw = reinterpret_cast<protozero::ScatteredStreamWriter*>(w->impl);
+  sw->set_write_ptr(w->write_ptr);
+  reinterpret_cast<perfetto::internal::DataSourceInstanceThreadLocalState*>(
+      tls_inst)
+      ->trace_writer->FinishTracePacket();
 }
