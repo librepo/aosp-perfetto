@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcc2b69c_944af890",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-04-25T17:12:18Z",
+      "side": 1,
+      "message": "Uh nice thanks.",
+      "revId": "ddec39be452e094d9479ade32da96415d772029b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7d0244c_9bbc3020",
+        "filename": "src/tracing/core/trace_writer_impl_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-04-25T17:12:18Z",
+      "side": 1,
+      "message": "out of curiosity why not just swapping the argument order and using ASSERT_EQ?",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 55
+      },
+      "revId": "ddec39be452e094d9479ade32da96415d772029b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
