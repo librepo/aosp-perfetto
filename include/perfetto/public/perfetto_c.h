@@ -19,6 +19,7 @@ using std::memory_order_relaxed;
 #include "perfetto/public/abi/export.h"
 #include "perfetto/public/compiler.h"
 #include "perfetto/public/protozero_message.h"
+#include "perfetto/public/stream_writer.h"
 
 #ifdef __cplusplus
 #define PERFETTO_ATOMIC(TYPE) std::atomic<TYPE>
@@ -60,6 +61,15 @@ void PERFETTO_SDK_EXPORT perfetto_init(uint32_t backends);
 bool PERFETTO_SDK_EXPORT
 perfetto_ds_register(struct perfetto_data_source_state*,
                      const char* data_source_name);
+
+struct PerfettoStreamWriter PERFETTO_SDK_EXPORT
+perfetto_ds_new_packet(uint32_t i, void* ds_state, void* tls_inst);
+
+void PERFETTO_SDK_EXPORT
+perfetto_ds_finish_packet(uint32_t i,
+                          void* ds_state,
+                          void* tls_inst,
+                          struct PerfettoStreamWriter*);
 
 /* --- User friendly macros --- */
 
@@ -108,6 +118,28 @@ perfetto_internal_iterator_initialize_fastpath(
                                                           &NAME##_tls_state); \
        (ITERATOR).tls_inst != NULL;                                           \
        perfetto_internal_iterate(&(ITERATOR), &(NAME), &NAME##_tls_state))
+
+static inline void perfetto_ds_finish_message(
+    struct perfetto_internal_iterator* iterator,
+    struct protozero_message* msg) {
+  protozero_message_finalize(msg);
+  perfetto_ds_finish_packet(iterator->next_i, iterator->ds_state,
+                            iterator->tls_inst, &msg->writer->writer);
+}
+
+static inline struct protozero_message_writer perfetto_data_source_new_packet(
+    struct perfetto_internal_iterator* iterator) {
+  struct protozero_message_writer ret;
+  ret.writer = perfetto_ds_new_packet(iterator->next_i, iterator->ds_state,
+                                      iterator->tls_inst);
+  return ret;
+}
+
+static inline void perfetto_data_source_finish_packet(
+    struct perfetto_internal_iterator* iterator,
+    struct protozero_message* msg) {
+  perfetto_ds_finish_message(iterator, msg);
+}
 
 struct protozero_heap_buffer {
   void* impl;
