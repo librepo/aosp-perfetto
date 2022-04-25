@@ -86,6 +86,24 @@
       "message": "double check g3 before submitting",
       "revId": "7cf25f8e26cc7e7a60cb60c867d17d3e84c7e298",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "926ec6c7_39698a9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1373412
+      },
+      "writtenOn": "2022-04-25T18:56:56Z",
+      "side": 1,
+      "message": "Done, all good now.",
+      "parentUuid": "1ea23692_2a12c084",
+      "revId": "7cf25f8e26cc7e7a60cb60c867d17d3e84c7e298",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
