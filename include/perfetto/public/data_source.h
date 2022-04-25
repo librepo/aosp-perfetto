@@ -23,6 +23,7 @@
 #include "perfetto/public/abi/atomic.h"
 #include "perfetto/public/abi/data_source_abi.h"
 #include "perfetto/public/compiler.h"
+#include "perfetto/public/pb_msg.h"
 #include "perfetto/public/pb_utils.h"
 
 // A data source type.
@@ -203,6 +204,20 @@ static inline void* PerfettoDsTypeGetIncrementalState(
     struct PerfettoDsTypeTracerIterator* iterator) {
   return PerfettoDsTypeImplGetIncrementalState(
       ds_type->impl, iterator->impl.tracer, iterator->impl.inst_id);
+}
+
+static inline struct PerfettoPbMsgWriter PerfettoDsTypeTracerNewPacket(
+    struct PerfettoDsTypeTracerIterator* iterator) {
+  struct PerfettoPbMsgWriter ret;
+  ret.writer = PerfettoDsTracerImplNewPacket(iterator->impl.tracer);
+  return ret;
+}
+
+static inline void PerfettoDsTypeTracerFinishPacket(
+    struct PerfettoDsTypeTracerIterator* iterator,
+    struct PerfettoPbMsg* msg) {
+  PerfettoPbMsgFinalize(msg);
+  PerfettoDsTracerImplFinishPacket(iterator->impl.tracer, &msg->writer->writer);
 }
 
 static inline void PerfettoDsTypeTracerFlush(
