@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bb3c5eb_bf2ff541",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-04-25T16:27:22Z",
+      "side": 1,
+      "message": "nit: base::StackString?",
+      "range": {
+        "startLine": 691,
+        "startChar": 3,
+        "endLine": 693,
+        "endChar": 30
+      },
+      "revId": "33252f88e3bca4ce9d92b9fe96d098fe10357bcd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fc2408a_e3eb31b1",
+        "filename": "ui/src/frontend/chrome_slice_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-04-25T16:27:22Z",
+      "side": 1,
+      "message": "What does local to ui mean? It\u0027s not clear to me without digging into the code",
+      "range": {
+        "startLine": 186,
+        "startChar": 45,
+        "endLine": 187,
+        "endChar": 67
+      },
+      "revId": "33252f88e3bca4ce9d92b9fe96d098fe10357bcd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
