@@ -161,6 +161,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f899bff9_6d6311d6",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 47
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-04-25T03:14:11Z",
+      "side": 1,
+      "message": "IMHO this code is very brittle. It would be nice if there was an explicit boolean that says something like usbReceiveLoopActive, and you use that rather than guessing based on the current state. Then you can just set and clear it in the beginning/end of the usbReceiveLoop.\n\nAlso in that case you might be able to hande this only in one place (below) and do something like\n\nif (!usbReceiveLoopActive)\n  usbReceiveLoop();\nawait this.onConnect.",
+      "parentUuid": "b157e396_2ef527de",
+      "range": {
+        "startLine": 84,
+        "startChar": 11,
+        "endLine": 84,
+        "endChar": 30
+      },
+      "revId": "48404402f6c5f9348baaa52800341125b27a9caf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d87819b7_46313d45",
         "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
         "patchSetId": 47
@@ -619,6 +643,30 @@
       "side": 1,
       "message": "I\u0027ve added a window event:\n`window.dispatchEvent(new Event(\u0027onDeviceChange\u0027));`\n\nIs this what you meant here?",
       "parentUuid": "80a099cb_8c56ebfa",
+      "range": {
+        "startLine": 96,
+        "startChar": 8,
+        "endLine": 96,
+        "endChar": 50
+      },
+      "revId": "48404402f6c5f9348baaa52800341125b27a9caf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f0b35c9_93847dc4",
+        "filename": "ui/src/common/recordingV2/android_webusb_target_factory.ts",
+        "patchSetId": 47
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-04-25T03:14:11Z",
+      "side": 1,
+      "message": "Not really, that\u0027s a really weird pattern.\nI meant just a lambda/callback that the frontend can pass (like we do for all other listeners)",
+      "parentUuid": "3d0525de_f2bda494",
       "range": {
         "startLine": 96,
         "startChar": 8,

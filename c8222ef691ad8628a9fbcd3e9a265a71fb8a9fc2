@@ -589,6 +589,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "16426110_a6ba4d1c",
+        "filename": "ui/src/common/recordingV2/recording_interfaces_v2.ts",
+        "patchSetId": 52
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-04-25T03:14:11Z",
+      "side": 1,
+      "message": "Maybe just say \"For instance, the AndroidWebUsb factory returns ....\"",
+      "parentUuid": "7239138d_7e0107b9",
+      "range": {
+        "startLine": 20,
+        "startChar": 3,
+        "endLine": 20,
+        "endChar": 61
+      },
+      "revId": "c8222ef691ad8628a9fbcd3e9a265a71fb8a9fc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3117fb10_f3d6523b",
         "filename": "ui/src/common/recordingV2/recording_interfaces_v2.ts",
         "patchSetId": 52
