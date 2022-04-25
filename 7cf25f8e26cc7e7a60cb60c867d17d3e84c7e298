@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4c7f5d3_37370f33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-04-25T16:55:28Z",
+      "side": 1,
+      "message": "LGTM from TP side but is there not also some UI code to remove?",
+      "revId": "7cf25f8e26cc7e7a60cb60c867d17d3e84c7e298",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
