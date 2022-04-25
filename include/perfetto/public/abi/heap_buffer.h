@@ -18,7 +18,7 @@
 #define INCLUDE_PERFETTO_PUBLIC_ABI_HEAP_BUFFER_H_
 
 #include "perfetto/public/abi/stream_writer_abi.h"
-#include "perfetto/public/protozero_message.h"
+#include "perfetto/public/pb_msg.h"
 
 #ifdef __cplusplus
 extern "C" {

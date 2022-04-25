@@ -97,6 +97,13 @@ static inline uint8_t* PerfettoStreamWriterReserveBytes(
   return w->write_ptr - size;
 }
 
+// Returns the number of bytes written to the stream writer from the start.
+static inline size_t perfetto_stream_writer_written(
+    struct PerfettoStreamWriter* w) {
+  return w->written_previously +
+         PERFETTO_STATIC_CAST(size_t, w->write_ptr - w->begin);
+}
+
 #ifdef __cplusplus
 }
 #endif
