@@ -14,7 +14,8 @@
 -- limitations under the License.
 --
 SELECT ts, instants.name, thread.name, thread.tid
-FROM instants
-JOIN thread ON instants.ref = thread.utid
-WHERE instants.name = 'sched_waking'
+FROM instant
+JOIN thread_track ON instant.track_id = thread_track.id
+JOIN thread USING (utid)
+WHERE instant.name = 'sched_waking'
 ORDER BY ts
