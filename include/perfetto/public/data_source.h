@@ -23,7 +23,9 @@
 #include "perfetto/public/abi/atomic.h"
 #include "perfetto/public/abi/data_source_abi.h"
 #include "perfetto/public/compiler.h"
+#include "perfetto/public/pb_msg.h"
 #include "perfetto/public/pb_utils.h"
+#include "perfetto/public/protos/trace/trace_packet.pzc.h"
 
 // A data source type.
 struct PerfettoDs {
@@ -196,6 +198,31 @@ static inline void* PerfettoDsGetIncrementalState(
     struct PerfettoDsTracerIterator* iterator) {
   return PerfettoDsImplGetIncrementalState(ds->impl, iterator->impl.tracer,
                                            iterator->impl.inst_id);
+}
+
+// Used to write a TracePacket on a data source instance. Stores the writer and
+// the TracePacket message.
+struct PerfettoDsRootTracePacket {
+  struct PerfettoPbMsgWriter writer;
+  struct perfetto_protos_TracePacket msg;
+};
+
+// Initializes `root` to write a new packet to the data source instance pointed
+// by `iterator`.
+static inline void PerfettoDsTracerNewPacket(
+    struct PerfettoDsTracerIterator* iterator,
+    struct PerfettoDsRootTracePacket* root) {
+  root->writer.writer = PerfettoDsTracerImplNewPacket(iterator->impl.tracer);
+  PerfettoPbMsgInit(&root->msg.msg, &root->writer);
+}
+
+// Finishes writing the packet pointed by `root` on the data source instance
+// pointer by `iterator`.
+static inline void PerfettoDsTracerFinishPacket(
+    struct PerfettoDsTracerIterator* iterator,
+    struct PerfettoDsRootTracePacket* root) {
+  PerfettoPbMsgFinalize(&root->msg.msg);
+  PerfettoDsTracerImplFinishPacket(iterator->impl.tracer, &root->writer.writer);
 }
 
 static inline void PerfettoDsTracerFlush(
