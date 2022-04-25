@@ -16,6 +16,24 @@
       "message": "LGTM from TP side but is there not also some UI code to remove?",
       "revId": "7cf25f8e26cc7e7a60cb60c867d17d3e84c7e298",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c0f3680_fb9b1ff1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-04-25T16:56:54Z",
+      "side": 1,
+      "message": "Yep, I did that in a separate CL in aosp/2064187",
+      "parentUuid": "d4c7f5d3_37370f33",
+      "revId": "7cf25f8e26cc7e7a60cb60c867d17d3e84c7e298",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
