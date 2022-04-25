@@ -131,6 +131,7 @@ if (enable_perfetto_benchmarks) {
     deps = perfetto_benchmarks_targets
   }
   all_targets += [ ":perfetto_benchmarks" ]
+  all_targets += [ "src/c_sdk:c_sdk_benchmarks" ]
 }
 
 if (enable_perfetto_fuzzers) {
