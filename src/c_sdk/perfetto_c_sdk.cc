@@ -231,3 +231,16 @@ void* perfetto_ds_instance_tls_init(
   }
   return &tls_inst;
 }
+
+struct protozero_stream_writer* perfetto_ds_new_packet(
+    struct perfetto_tracer tracer) {
+  return static_cast<perfetto::internal::DataSourceInstanceThreadLocalState*>(
+             tracer.internal)
+      ->trace_writer->NewRawTracePacket();
+}
+
+void perfetto_ds_finish_packet(struct perfetto_tracer tracer) {
+  return static_cast<perfetto::internal::DataSourceInstanceThreadLocalState*>(
+             tracer.internal)
+      ->trace_writer->FinishRawTracePacket();
+}
