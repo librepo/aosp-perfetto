@@ -219,6 +219,21 @@ void* perfetto_ds_instance_tls_init(
   return &tls_inst;
 }
 
+struct protozero_stream_writer* perfetto_ds_new_packet(
+    struct perfetto_tracer tracer) {
+  auto message_handle =
+      static_cast<perfetto::internal::DataSourceInstanceThreadLocalState*>(
+          tracer.internal)
+          ->trace_writer->NewTracePacket();
+  return message_handle.StealStreamWriter()->mutable_writer();
+}
+
+void perfetto_ds_finish_packet(struct perfetto_tracer tracer) {
+  return static_cast<perfetto::internal::DataSourceInstanceThreadLocalState*>(
+             tracer.internal)
+      ->trace_writer->FinishTracePacket();
+}
+
 struct protozero_stream_writer* protozero_heap_buffer_init(
     struct protozero_heap_buffer* buf) {
   auto* shb = new protozero::ScatteredHeapBuffer(4096, 4096);
