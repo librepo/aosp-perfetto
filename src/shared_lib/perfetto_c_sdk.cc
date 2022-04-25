@@ -188,6 +188,28 @@ void perfetto_internal_iterate(
   }
 }
 
+struct PerfettoStreamWriter perfetto_ds_new_packet(uint32_t, void* tls_inst) {
+  auto message_handle =
+      static_cast<perfetto::internal::DataSourceInstanceThreadLocalState*>(
+          tls_inst)
+          ->trace_writer->NewTracePacket();
+  struct PerfettoStreamWriter ret;
+  auto* sw = message_handle.StealStreamWriter();
+  ret.impl = reinterpret_cast<PerfettoStreamWriterImpl*>(sw);
+  perfetto::UpdateStreamWriter(*sw, &ret);
+  return ret;
+}
+
+void perfetto_ds_finish_packet(uint32_t,
+                               void* tls_inst,
+                               struct PerfettoStreamWriter* w) {
+  auto* sw = reinterpret_cast<protozero::ScatteredStreamWriter*>(w->impl);
+  sw->set_write_ptr(w->write_ptr);
+  return static_cast<perfetto::internal::DataSourceInstanceThreadLocalState*>(
+             tls_inst)
+      ->trace_writer->FinishTracePacket();
+}
+
 struct perfetto_tracing_session perfetto_tracing_session_new(uint32_t backend) {
   auto tracing_session =
       perfetto::Tracing::NewTrace(static_cast<perfetto::BackendType>(backend));
