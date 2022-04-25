@@ -68,3 +68,17 @@ shared_library("libperfetto_c") {
     "../../gn:default_deps",
   ]
 }
+
+if (enable_perfetto_benchmarks) {
+  executable("c_sdk_benchmarks") {
+    testonly = true
+    deps = [
+    "../../gn:default_deps_no_impl",
+      "../../gn:benchmark",
+      ":libperfetto_c",
+    ]
+    sources = [
+      "perfetto_c_sdk_benchmark.cc",
+    ]
+  }
+}
