@@ -17,6 +17,7 @@ using std::memory_order_relaxed;
 #include <stdatomic.h>
 #endif
 
+#include "perfetto/c_sdk/protozero_message.h"
 #include "perfetto/c_sdk/stream_writer.h"
 
 #ifdef __cplusplus
@@ -148,6 +149,11 @@ static inline struct perfetto_tracer perfetto_ds_instance_trace(
   return ret;
 }
 
+struct protozero_stream_writer* PERFETTO_SDK_EXPORT
+    perfetto_ds_new_packet(struct perfetto_tracer);
+
+void PERFETTO_SDK_EXPORT perfetto_ds_finish_packet(struct perfetto_tracer);
+
 static inline void perfetto_ds_trace_end() {
   *perfetto_global_tls_state.is_in_trace_point = false;
 }
@@ -219,6 +225,30 @@ perfetto_internal_iterator_initialize(
            perfetto_internal_iterator_initialize(&(NAME), &NAME##_tls_state); \
        (ITERATOR).tracer.internal != NULL;                                    \
        perfetto_internal_iterate(&(ITERATOR), &(NAME), &NAME##_tls_state))
+
+static inline void perfetto_ds_new_message(struct perfetto_tracer tracer,
+                                           struct protozero_message* msg) {
+  protozero_message_init(msg);
+  msg->stream_writer = perfetto_ds_new_packet(tracer);
+}
+
+static inline void perfetto_ds_finish_message(struct perfetto_tracer tracer,
+                                              struct protozero_message* msg) {
+  protozero_message_finalize(msg);
+  perfetto_ds_finish_packet(tracer);
+}
+
+static inline void perfetto_data_source_new_packet(
+    struct perfetto_internal_iterator iterator,
+    struct protozero_message* msg) {
+  perfetto_ds_new_message(iterator.tracer, msg);
+}
+
+static inline void perfetto_data_source_finish_packet(
+    struct perfetto_internal_iterator iterator,
+    struct protozero_message* msg) {
+  perfetto_ds_finish_message(iterator.tracer, msg);
+}
 
 struct protozero_heap_buffer {
   void* impl;
