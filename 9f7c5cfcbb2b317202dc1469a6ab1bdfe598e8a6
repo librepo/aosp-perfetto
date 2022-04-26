@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79ee38cf_e6c53337",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-04-26T16:38:04Z",
+      "side": 1,
+      "message": "nit: instants",
+      "range": {
+        "startLine": 7,
+        "startChar": 25,
+        "endLine": 7,
+        "endChar": 34
+      },
+      "revId": "9f7c5cfcbb2b317202dc1469a6ab1bdfe598e8a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2afdb0d_297a80da",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-04-26T16:38:04Z",
+      "side": 1,
+      "message": "nit: this can be removed",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 26
+      },
+      "revId": "9f7c5cfcbb2b317202dc1469a6ab1bdfe598e8a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8c24945_05592d16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-04-26T16:38:04Z",
+      "side": 1,
+      "message": "Great work! Some small comments below.\n\n+Ioannis: FYI because we\u0027re deleting kernel lmk parsing. Please have a look and see if you have any concerns.",
+      "revId": "9f7c5cfcbb2b317202dc1469a6ab1bdfe598e8a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a1a498c_a1482664",
+        "filename": "docs/data-sources/memory-counters.md",
+        "patchSetId": 16
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-04-26T16:38:04Z",
+      "side": 1,
+      "message": "```\nJOIN process_track ON instant.track_id \u003d process_track.id\n```",
+      "range": {
+        "startLine": 290,
+        "startChar": 13,
+        "endLine": 292,
+        "endChar": 24
+      },
+      "revId": "9f7c5cfcbb2b317202dc1469a6ab1bdfe598e8a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "240e33b4_e127c191",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-04-26T16:38:04Z",
+      "side": 1,
+      "message": "nit: whitespace",
+      "range": {
+        "startLine": 478,
+        "startChar": 22,
+        "endLine": 478,
+        "endChar": 23
+      },
+      "revId": "9f7c5cfcbb2b317202dc1469a6ab1bdfe598e8a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ff203bd_80c7996c",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-04-26T16:38:04Z",
+      "side": 1,
+      "message": "nit: whitespace",
+      "range": {
+        "startLine": 481,
+        "startChar": 52,
+        "endLine": 481,
+        "endChar": 53
+      },
+      "revId": "9f7c5cfcbb2b317202dc1469a6ab1bdfe598e8a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
