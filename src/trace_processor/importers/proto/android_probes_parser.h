@@ -50,6 +50,7 @@ class AndroidProbesParser {
   const StringId batt_current_id_;
   const StringId batt_current_avg_id_;
   const StringId screen_state_id_;
+  const StringId power_rail_raw_name_arg_id_;
 };
 }  // namespace trace_processor
 }  // namespace perfetto
