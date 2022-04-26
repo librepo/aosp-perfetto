@@ -54,24 +54,17 @@ void SystraceParser::ParsePrintEvent(int64_t ts,
   }
 }
 
+// TODO(rsavitski): validate tgid handling
 void SystraceParser::ParseZeroEvent(int64_t ts,
                                     uint32_t pid,
                                     int32_t flag,
                                     base::StringView name,
-                                    uint32_t /* tgid */,
+                                    uint32_t tgid,
                                     int64_t value) {
   systrace_utils::SystraceTracePoint point{};
   point.name = name;
   point.int_value = value;
-
-  // Hardcode the tgid to 0 (i.e. no tgid available) because zero events can
-  // come from kernel threads and as we group kernel threads into the kthreadd
-  // process, we would want |point.tgid == kKthreaddPid|. However, we don't have
-  // acces to the ppid of this process so we have to not associate to any
-  // process and leave the resolution of process to other events.
-  // TODO(lalitm): remove this hack once we move kernel thread grouping to
-  // the UI.
-  point.tgid = 0;
+  point.tgid = tgid;
 
   // The value of these constants can be found in the msm-google kernel.
   constexpr int32_t kSystraceEventBegin = 1 << 0;
@@ -91,27 +84,19 @@ void SystraceParser::ParseZeroEvent(int64_t ts,
   ParseSystracePoint(ts, pid, point);
 }
 
+// TODO(rsavitski): validate tgid handling
 void SystraceParser::ParseTracingMarkWrite(int64_t ts,
                                            uint32_t pid,
                                            char trace_type,
                                            bool trace_begin,
                                            base::StringView trace_name,
-                                           uint32_t /* tgid */,
+                                           uint32_t tgid,
                                            int64_t value) {
   systrace_utils::SystraceTracePoint point{};
   point.name = trace_name;
-
-  // Hardcode the tgid to 0 (i.e. no tgid available) because
-  // sde_tracing_mark_write events can come from kernel threads and because we
-  // group kernel threads into the kthreadd process, we would want |point.tgid
-  // == kKthreaddPid|. However, we don't have acces to the ppid of this process
-  // so we have to not associate to any process and leave the resolution of
-  // process to other events.
-  // TODO(lalitm): remove this hack once we move kernel thread grouping to
-  // the UI.
-  point.tgid = 0;
-
   point.int_value = value;
+  point.tgid = tgid;
+
   // Some versions of this trace point fill trace_type with one of (B/E/C),
   // others use the trace_begin boolean and only support begin/end events:
   if (trace_type == 0) {
@@ -272,7 +257,7 @@ void SystraceParser::ParseSystracePoint(
 
       StringId name_id = context_->storage->InternString(point.name);
       TrackId track_id;
-      if (point.tgid == 0) {
+      if (point.tgid == 0) {  // TODO: update
         // If tgid is 0 (likely because this is a kernel thread), we can do no
         // better than using a thread track with the pid of the process.
         UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
