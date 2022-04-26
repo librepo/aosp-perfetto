@@ -64,16 +64,16 @@ import {
   ToggleAttrs
 } from './record_widgets';
 
-const PERSIST_CONFIG_FLAG = featureFlags.register({
+export const PERSIST_CONFIG_FLAG = featureFlags.register({
   id: 'persistConfigsUI',
   name: 'Config persistence UI',
   description: 'Show experimental config persistence UI on the record page.',
   defaultValue: true,
 });
 
-const POLL_INTERVAL_MS = [250, 500, 1000, 2500, 5000, 30000, 60000];
+export const POLL_INTERVAL_MS = [250, 500, 1000, 2500, 5000, 30000, 60000];
 
-const ATRACE_CATEGORIES = new Map<string, string>();
+export const ATRACE_CATEGORIES = new Map<string, string>();
 ATRACE_CATEGORIES.set('adb', 'ADB');
 ATRACE_CATEGORIES.set('aidl', 'AIDL calls');
 ATRACE_CATEGORIES.set('am', 'Activity Manager');
@@ -102,7 +102,7 @@ ATRACE_CATEGORIES.set('view', 'View System');
 ATRACE_CATEGORIES.set('webview', 'WebView');
 ATRACE_CATEGORIES.set('wm', 'Window Manager');
 
-const LOG_BUFFERS = new Map<string, string>();
+export const LOG_BUFFERS = new Map<string, string>();
 LOG_BUFFERS.set('LID_CRASH', 'Crash');
 LOG_BUFFERS.set('LID_DEFAULT', 'Main');
 LOG_BUFFERS.set('LID_EVENTS', 'Binary events');
@@ -112,7 +112,7 @@ LOG_BUFFERS.set('LID_SECURITY', 'Security');
 LOG_BUFFERS.set('LID_STATS', 'Stats');
 LOG_BUFFERS.set('LID_SYSTEM', 'System');
 
-const FTRACE_CATEGORIES = new Map<string, string>();
+export const FTRACE_CATEGORIES = new Map<string, string>();
 FTRACE_CATEGORIES.set('binder/*', 'binder');
 FTRACE_CATEGORIES.set('block/*', 'block');
 FTRACE_CATEGORIES.set('clk/*', 'clk');
