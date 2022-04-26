@@ -20,9 +20,11 @@ SELECT RUN_METRIC('android/process_oom_score.sql');
 DROP TABLE IF EXISTS lmk_events;
 CREATE TABLE lmk_events AS
 WITH raw_events AS (
-  SELECT ref AS upid, MIN(ts) AS ts
-  FROM instants
-  WHERE name = 'mem.lmk' AND ref_type = 'upid'
+  SELECT upid, MIN(ts) AS ts
+  FROM instant
+  JOIN thread_track ON instant.track_id = thread_track.id
+  JOIN thread USING (utid)
+  WHERE instantś.name = 'mem.lmk'
   GROUP BY 1
 )
 SELECT
@@ -95,6 +97,8 @@ SELECT AndroidLmkMetric(
     WHERE score IS NOT NULL
   ),
   'oom_victim_count', (
-    SELECT COUNT(1) FROM instants WHERE name = 'mem.oom_kill'
+    SELECT COUNT(1) 
+    FROM instant 
+    WHERE name = 'mem.oom_kill'
   )
 );
