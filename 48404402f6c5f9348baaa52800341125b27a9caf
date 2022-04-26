@@ -185,6 +185,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "704de62f_b9e042fd",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 47
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-04-26T16:16:53Z",
+      "side": 1,
+      "message": "I can add a boolean `isUsbReceiveLoopRunning`, based upon which we call `usbReceiveLoop` or not (which would remove the need for two calls to `establishConnection`). However, in this method I still need to rely on state to connect the device in case it\u0027s disconnected or to not take any action in case the connection is setup.",
+      "parentUuid": "f899bff9_6d6311d6",
+      "range": {
+        "startLine": 84,
+        "startChar": 11,
+        "endLine": 84,
+        "endChar": 30
+      },
+      "revId": "48404402f6c5f9348baaa52800341125b27a9caf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d87819b7_46313d45",
         "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
         "patchSetId": 47
@@ -667,6 +691,30 @@
       "side": 1,
       "message": "Not really, that\u0027s a really weird pattern.\nI meant just a lambda/callback that the frontend can pass (like we do for all other listeners)",
       "parentUuid": "3d0525de_f2bda494",
+      "range": {
+        "startLine": 96,
+        "startChar": 8,
+        "endLine": 96,
+        "endChar": 50
+      },
+      "revId": "48404402f6c5f9348baaa52800341125b27a9caf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "224bb41a_062219d2",
+        "filename": "ui/src/common/recordingV2/android_webusb_target_factory.ts",
+        "patchSetId": 47
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-04-26T16:16:53Z",
+      "side": 1,
+      "message": "The issue is the UI doesn’t know about TargetFactory classes. Also, with the dependency inversion we made(`TargetFactoryRegistry` doesn’t know either)\n\nTo pass a callback from the UI, I would have to make the UI reference TargetFactory.\n\nAlso, at the moment TargetFactory creation is done before the page is rendered(and so is the call to the `init`) method.\n```\nif (navigator.usb) {\n  targetFactoryRegistry.register(new AndroidWebusbTargetFactory(navigator.usb));\n}\n```\nI would have to either change this or call the `init` method somewhere in `record_page_v2`, leaving a gap between class creation and initialisation.",
+      "parentUuid": "4f0b35c9_93847dc4",
       "range": {
         "startLine": 96,
         "startChar": 8,

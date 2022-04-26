@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6bdb8228_e37a616d",
+        "filename": "tools/gen_ui_imports",
+        "patchSetId": 59
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-04-26T16:16:53Z",
+      "side": 1,
+      "message": "```\ndef isabs(s: StrOrBytesPath) -\u003e bool:\ndef islink(path: StrOrBytesPath) -\u003e bool:\ndef ismount(path: StrOrBytesPath) -\u003e bool:\n```",
+      "parentUuid": "6cd94471_4ffc33c2",
+      "range": {
+        "startLine": 37,
+        "startChar": 31,
+        "endLine": 37,
+        "endChar": 68
+      },
+      "revId": "3b6b835a087b59f7bbd3bd153420eb0922eeee29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "99330b49_adb70c9c",
         "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
         "patchSetId": 59
@@ -54,6 +78,30 @@
       "writtenOn": "2022-04-25T03:14:11Z",
       "side": 1,
       "message": "IMHO this is a bit more readable if you do\n\nthis.onConnected \u003d defer\u003cvoid()\u003e();\nawait this.onConnected;\n\nBut then I start feeling that maybe onConnect should really be an array.\nWhat happens if two code paths invoke ensureConnectionEstablished() (e.g. imagine somebody calls connectSocket(\u0027a\u0027), connectSocket(\u0027b\u0027) before the connection is established.\n\nIf I am reading hte code correctly, only the second will resolve, the first one will be lingering forever because you overwrite the onConnected promise on the 2nd round.\n\nMaybe replace onResolved with an Array\u003cDeferred\u003e and call it pendingConnPromises or something like that?",
+      "range": {
+        "startLine": 113,
+        "startChar": 51,
+        "endLine": 113,
+        "endChar": 62
+      },
+      "revId": "3b6b835a087b59f7bbd3bd153420eb0922eeee29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0670e689_9c027524",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 59
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-04-26T16:16:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99330b49_adb70c9c",
       "range": {
         "startLine": 113,
         "startChar": 51,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6821f8ff_27a2e11b",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 59
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-04-26T16:16:53Z",
+      "side": 1,
+      "message": "Changed to `assertExists`.\n\nBtw, I think `throw Error` and `throw new Error` have the same effect: https://tc39.es/ecma262/#sec-error-constructor",
+      "parentUuid": "908bb342_95f6ca64",
+      "range": {
+        "startLine": 120,
+        "startChar": 14,
+        "endLine": 120,
+        "endChar": 19
+      },
+      "revId": "3b6b835a087b59f7bbd3bd153420eb0922eeee29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2ecbad0_f8195aa0",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-04-25T03:14:11Z",
       "side": 1,
       "message": "nit: please be consistent with comment style. Sometimes you use /* some other times //. I am fine with both (personally always used //) but don\u0027t mix them.",
+      "range": {
+        "startLine": 135,
+        "startChar": 8,
+        "endLine": 135,
+        "endChar": 10
+      },
+      "revId": "3b6b835a087b59f7bbd3bd153420eb0922eeee29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ba92a78_cbac0f73",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 59
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-04-26T16:16:53Z",
+      "side": 1,
+      "message": "I\u0027ll use `/*` outside methods and `//` inside. This seems to be the pattern elsewhere in the codebase.",
+      "parentUuid": "c2ecbad0_f8195aa0",
       "range": {
         "startLine": 135,
         "startChar": 8,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c8513ae_5a1cf9c6",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 59
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-04-26T16:16:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c21ab5db_cefcf274",
+      "range": {
+        "startLine": 153,
+        "startChar": 10,
+        "endLine": 153,
+        "endChar": 28
+      },
+      "revId": "3b6b835a087b59f7bbd3bd153420eb0922eeee29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb9bef58_cd1429b9",
@@ -156,6 +276,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cefefcc_facca0f8",
+        "filename": "ui/src/common/recordingV2/recording_interfaces_v2.ts",
+        "patchSetId": 59
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-04-26T16:16:53Z",
+      "side": 1,
+      "message": "Yes, it\u0027s the os version.\nI\u0027ll add a comment.",
+      "parentUuid": "eb9bef58_cd1429b9",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 4
+      },
+      "revId": "3b6b835a087b59f7bbd3bd153420eb0922eeee29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e94fe4d8_5f366f1f",
@@ -169,6 +313,30 @@
       "writtenOn": "2022-04-25T03:14:11Z",
       "side": 1,
       "message": "add comments with examples plz, otherwise this is all too hard to read.",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 20
+      },
+      "revId": "3b6b835a087b59f7bbd3bd153420eb0922eeee29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9b9f29f_34327bf5",
+        "filename": "ui/src/common/recordingV2/recording_interfaces_v2.ts",
+        "patchSetId": 59
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-04-26T16:16:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e94fe4d8_5f366f1f",
       "range": {
         "startLine": 48,
         "startChar": 0,
@@ -204,6 +372,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c5214df4_14b9a4f9",
+        "filename": "ui/src/common/recordingV2/target_factories/android_webusb_target_factory.ts",
+        "patchSetId": 59
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-04-26T16:16:53Z",
+      "side": 1,
+      "message": "Because `connectNewTarget` is called as a direct consequence of a user\u0027s action in the webpage. I am rejecting the promise so the UI can show something to the user.\n\n`init` on the other hand is called at page load time, and I don\u0027t want to show any error message at that point because the user may not even access the record page. Instead, I am storing the error message in an array and which is rendered on the recording page.",
+      "parentUuid": "d3a29741_a8bca588",
+      "range": {
+        "startLine": 56,
+        "startChar": 21,
+        "endLine": 56,
+        "endChar": 27
+      },
+      "revId": "3b6b835a087b59f7bbd3bd153420eb0922eeee29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ef4d9551_cdaff9cf",
         "filename": "ui/src/common/recordingV2/target_factories/android_webusb_target_factory.ts",
         "patchSetId": 59
@@ -215,6 +407,30 @@
       "writtenOn": "2022-04-25T03:14:11Z",
       "side": 1,
       "message": "it feels this logic could be factored in a function like bool validateDevice(device), rather than copying these lines in 3 places.",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 7
+      },
+      "revId": "3b6b835a087b59f7bbd3bd153420eb0922eeee29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b309e8c6_6b62e412",
+        "filename": "ui/src/common/recordingV2/target_factories/android_webusb_target_factory.ts",
+        "patchSetId": 59
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-04-26T16:16:53Z",
+      "side": 1,
+      "message": "I\u0027ve factored out the conditionals from when first retrieving devices and when receiving a \u0027connect\u0027 event.\n\nThe conditional in \u0027connectNewTarget \u0027 is significantly different though because we reject the promise instead of storing the error message, so I\u0027ve left that as it is.",
+      "parentUuid": "ef4d9551_cdaff9cf",
       "range": {
         "startLine": 71,
         "startChar": 0,

@@ -611,6 +611,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1648b5fd_88b69a78",
+        "filename": "ui/src/common/recordingV2/recording_interfaces_v2.ts",
+        "patchSetId": 52
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-04-26T16:16:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16426110_a6ba4d1c",
+      "range": {
+        "startLine": 20,
+        "startChar": 3,
+        "endLine": 20,
+        "endChar": 61
+      },
+      "revId": "c8222ef691ad8628a9fbcd3e9a265a71fb8a9fc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3117fb10_f3d6523b",
@@ -695,6 +719,30 @@
       "side": 1,
       "message": "Changed to:\n```\n  /* Will stop the tracing session. The implementing class may also return\n   * the trace using a callback.\n   */\n```",
       "parentUuid": "f875f11f_248fd3f9",
+      "range": {
+        "startLine": 70,
+        "startChar": 54,
+        "endLine": 71,
+        "endChar": 20
+      },
+      "revId": "c8222ef691ad8628a9fbcd3e9a265a71fb8a9fc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e1a22fe_f80b3cfb",
+        "filename": "ui/src/common/recordingV2/recording_interfaces_v2.ts",
+        "patchSetId": 52
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-04-26T16:16:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f01ca133_166c61cb",
       "range": {
         "startLine": 70,
         "startChar": 54,
