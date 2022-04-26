@@ -39,3 +39,19 @@ shared_library("libperfetto_c") {
   ]
   sources = [ "perfetto_c_sdk.cc" ]
 }
+
+if (enable_perfetto_benchmarks) {
+  executable("c_sdk_benchmarks") {
+    testonly = true
+    public_configs = [ "../../gn:public_config" ]
+    deps = [
+      "../../gn:benchmark",
+      ":libperfetto_c",
+    ]
+    # No default deps here, since this is not part of the perfetto implementation,
+    # it just uses the library.
+    sources = [
+      "perfetto_c_sdk_benchmark.cc",
+    ]
+  }
+}
