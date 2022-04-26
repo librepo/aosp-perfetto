@@ -300,7 +300,7 @@ export class AdbSocketConsumerPort extends AdbBaseConsumerPort {
     const frame = new perfetto.protos.IPCFrame({
       requestId,
       msgBindService: new perfetto.protos.IPCFrame.BindService(
-          {serviceName: 'ConsumerPort'})
+          {serviceName: `ConsumerPort-${requestId}`})
     });
     return new Promise<void>((resolve, _) => {
       this.resolveBindingPromise = resolve;
