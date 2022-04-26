@@ -1047,6 +1047,88 @@ class TrackDecider {
     return uuid;
   }
 
+  setUuidForUpid(upid: number, uuid: string) {
+    this.upidToUuid.set(upid, uuid);
+  }
+
+  // comments are provisional while this is in RFC state
+  // logging is similarly provisional
+  async addKernelThreadGrouping(): Promise<void> {
+    // To kick in kthread grouping, we require:
+    // * A linux trace
+    // * process information (since we detect kthreads by parent pid).
+    //
+    // The first row in the result is kthreadd (as identified by pid=2). It
+    // must exist for us to find any other kthreads in the rest of the query.
+    // We don't require thread names.
+    //
+    // TODO: swapper? (pid=0, though there are technically ncpus of them)
+    const result = await this.engine.query(`
+      select
+        t.utid, p.upid, (case p.pid when 2 then 1 else 0 end) isKthreadd
+      from
+        thread t
+        join process p using (upid)
+        left join process parent on (p.parent_upid = parent.upid)
+        join
+          (select 1 from metadata
+           where name="system_name" and str_value="Linux")
+      where
+        p.pid = 2 or parent.pid = 2
+      order by isKthreadd desc
+    `);
+
+    const it = result.iter({
+      utid: NUM,
+      upid: NUM,
+      isKthreadd: NUM,
+    });
+    if (!it.valid()) {
+      console.log('no kthread grouping');
+      return;
+    }
+
+    console.log(`adding kthreadd ${it.utid} ${it.upid} ${it.isKthreadd}`);
+
+    // Create a track group for kernel threads. Use kthreadd's
+    // PROCESS_SUMMARY_TRACK. It'll pretty much always show an empty track, but
+    // we need something and making a new track type is outside of scope.
+    const utid = it.utid;
+    const upid = it.upid;
+    const kthreadGroupUuid = uuidv4();
+    const summaryTrackId = uuidv4();
+    this.tracksToAdd.push({
+      id: summaryTrackId,
+      engineId: this.engineId,
+      kind: PROCESS_SUMMARY_TRACK,
+      trackKindPriority: TrackKindPriority.MAIN_THREAD,
+      name: `Kernel thread summary`,
+      config: {pidForColor: 2, upid, utid},
+    });
+    const addTrackGroup = Actions.addTrackGroup({
+      engineId: this.engineId,
+      summaryTrackId,
+      name: `Kernel threads`,
+      id: kthreadGroupUuid,
+      collapsed: true
+    });
+    this.addTrackGroupActions.push(addTrackGroup);
+
+    // Now fill in a single group uuid for all kernel threads.
+    // (also adds kthreadd itself)
+    for (; it.valid(); it.next()) {
+      const utid = it.utid;
+      const upid = it.upid;
+      console.log(`adding thread ${utid} ${upid} ${it.isKthreadd}`);
+      this.setUuidForUpid(upid, kthreadGroupUuid);
+    }
+
+    // Now addProcessTrackGroups will skip creating new track groups as the
+    // uuids are already filled in, and addThreadStateTracks will populate the
+    // per-thread tracks. Any other references to the kthreads' upids will also
+    // resolve to the dedicated kthread group's uuid.
+  }
+
   async addProcessTrackGroups(): Promise<void> {
     // We want to create groups of tracks in a specific order.
     // The tracks should be grouped:
@@ -1214,6 +1296,8 @@ class TrackDecider {
     await this.addCpuPerfCounterTracks();
     await this.addAnnotationTracks();
     await this.groupGlobalIonTracks();
+
+    await this.addKernelThreadGrouping();
 
     // Create the per-process track groups. Note that this won't necessarily
     // create a track per process. If a process has been completely idle and has
