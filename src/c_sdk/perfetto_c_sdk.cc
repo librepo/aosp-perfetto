@@ -3,6 +3,7 @@
 #include <atomic>
 #include <bitset>
 
+#include "perfetto/c_sdk/abi/length_buf.h"
 #include "perfetto/c_sdk/stream_writer.h"
 #include "perfetto/ext/base/utils.h"
 #include "perfetto/tracing/backend_type.h"
@@ -230,4 +231,12 @@ void* perfetto_ds_instance_tls_init(
     assert(tls_inst.trace_writer);
   }
   return &tls_inst;
+}
+
+struct protozero_stream_writer* perfetto_ds_new_packet(
+    struct perfetto_tracer tracer,
+    struct protozero_length_buf* buf) {
+  return static_cast<perfetto::internal::DataSourceInstanceThreadLocalState*>(
+             tracer.internal)
+      ->trace_writer->NewRawTracePacket(buf);
 }
