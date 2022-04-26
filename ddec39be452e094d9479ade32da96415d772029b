@@ -39,6 +39,30 @@
       },
       "revId": "ddec39be452e094d9479ade32da96415d772029b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb220c71_424554d5",
+        "filename": "src/tracing/core/trace_writer_impl_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-04-26T09:39:01Z",
+      "side": 1,
+      "message": "I just thought that \n\n  ASSERT_THAT(last_commit.chunks_to_move(), SizeIs(1));\n  EXPECT_EQ(last_commit.chunks_to_move()[0].page(), 0u);\n\nmakes it clearer that the two lines are referring to the same thing (last_commit.chunks_to_move()).\n\nIn\n\n  ASSERT_EQ(last_commit.chunks_to_move_size(), 1);\n  EXPECT_EQ(last_commit.chunks_to_move()[0].page(), 0u);\n\nit\u0027s slightly harder to understand that chunks_to_move_size() and chunks_to_move() are the same thing.\n\nIt\u0027s obviously a minor thing, I don\u0027t feel strongly about it.",
+      "parentUuid": "f7d0244c_9bbc3020",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 55
+      },
+      "revId": "ddec39be452e094d9479ade32da96415d772029b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
