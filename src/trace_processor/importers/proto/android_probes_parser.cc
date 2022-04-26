@@ -52,7 +52,8 @@ AndroidProbesParser::AndroidProbesParser(TraceProcessorContext* context)
       batt_current_id_(context->storage->InternString("batt.current_ua")),
       batt_current_avg_id_(
           context->storage->InternString("batt.current.avg_ua")),
-      screen_state_id_(context->storage->InternString("ScreenState")) {}
+      screen_state_id_(context->storage->InternString("ScreenState")),
+      power_rail_raw_name_arg_id_(context->storage->InternString("raw_name")) {}
 
 void AndroidProbesParser::ParseBatteryCounters(int64_t ts, ConstBytes blob) {
   protos::pbzero::BatteryCounters::Decoder evt(blob.data, blob.size);
@@ -105,14 +106,13 @@ void AndroidProbesParser::ParsePowerRails(int64_t ts, ConstBytes blob) {
     PERFETTO_DCHECK(ts / 1000000 == static_cast<int64_t>(desc.timestamp_ms()));
 
     TrackId track = context_->track_tracker->InternGlobalCounterTrack(
-        opt_rail_name->friendly);
-    context_->event_tracker->PushCounter(
-        ts, static_cast<double>(desc.energy()), track,
-        [this, opt_rail_name](ArgsTracker::BoundInserter* args_table) {
-          args_table->AddArg(
-              context_->storage->InternString("power_rails.names.raw"),
-              Variadic::String(opt_rail_name->raw));
+        opt_rail_name->friendly,
+        [this, &opt_rail_name](ArgsTracker::BoundInserter& inserter) {
+          inserter.AddArg(power_rail_raw_name_arg_id_,
+                          Variadic::String(opt_rail_name->raw));
         });
+    context_->event_tracker->PushCounter(ts, static_cast<double>(desc.energy()),
+                                         track);
   } else {
     context_->storage->IncrementStats(stats::power_rail_unknown_index);
   }
