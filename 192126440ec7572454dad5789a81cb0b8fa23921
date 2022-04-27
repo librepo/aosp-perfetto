@@ -22,6 +22,30 @@
       },
       "revId": "192126440ec7572454dad5789a81cb0b8fa23921",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5a38e5f_9e5511a8",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-04-27T16:21:29Z",
+      "side": 1,
+      "message": "I don\u0027t think it hurts though right? I would prefer this way, we often have bugs where the join becomes wrong and some stuff is missing from the detail pane. I would prefer to show everything we have.",
+      "parentUuid": "15aae33a_7abe2438",
+      "range": {
+        "startLine": 370,
+        "startChar": 15,
+        "endLine": 370,
+        "endChar": 19
+      },
+      "revId": "192126440ec7572454dad5789a81cb0b8fa23921",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
