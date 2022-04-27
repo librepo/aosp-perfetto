@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d66d5e58_9a063dc3",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 1072,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-04-27T17:22:05Z",
+      "side": 1,
+      "message": "If you wanted this to be a bit cleaner, you can do:\njoin metdata m on (m.name \u003d \u0027system_name\u0027 and m.str_value \u003d \u0027linux\u0027)",
+      "range": {
+        "startLine": 1069,
+        "startChar": 65,
+        "endLine": 1072,
+        "endChar": 58
+      },
+      "revId": "1041d41e779e4740fd46a1f368d3b4f5efcc180c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
