@@ -16,6 +16,29 @@
       "message": "ptal, thanks!",
       "revId": "28ce56cb2eadb3c22d605a21dbc953e6eb9910a5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc2b1d82_7e969a53",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-04-27T13:33:55Z",
+      "side": 1,
+      "message": "Instead of this, we can just get rid of `dur` from the join afaik - the core of the issue is probably that sched has dur extended to end of trace but thread state uses -1 instead. Anna is fixing this in b/174007010 (she\u0027ll probably reach out to you shortly!) but even after that, we won\u0027t need dur.",
+      "range": {
+        "startLine": 370,
+        "startChar": 9,
+        "endLine": 370,
+        "endChar": 58
+      },
+      "revId": "28ce56cb2eadb3c22d605a21dbc953e6eb9910a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
