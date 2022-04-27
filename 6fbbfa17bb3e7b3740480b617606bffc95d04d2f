@@ -70,6 +70,30 @@
       },
       "revId": "6fbbfa17bb3e7b3740480b617606bffc95d04d2f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00f3797d_97e3a454",
+        "filename": "tools/cpu_profile",
+        "patchSetId": 5
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-04-27T10:47:44Z",
+      "side": 1,
+      "message": "Yeah I\u0027m unsure about this too.\n\nGenerally speaking, I think it makes sense to avoid baking in configs too much, and probably also to keep config generation mostly in the Perfetto UI, where users can select probes \u0026 the config generation is well maintained.\n\nSo having some way of taking in a config file and \"adapting\"/merging it seems like a good way to keep this script generic, while allowing users (or ad-hoc helper scripts \"on top\") to provide a config with additional data sources. Is -p the only reason for the need for merging, and how far out is the more flexible cmdline matching?\n\nI dunno how complicated the merging would need to be. Without the additional data sources, the config above seems quite simple. Maybe we could just require some constraints on the input config (e.g. second buffer is the one linux.perf traces into and needs to be big enough for that -- this would match what the UI generates, config shouldn\u0027t specify the perf data source yet because the script adds it, requires write_into_file, etc.) to keep the merging simple?",
+      "parentUuid": "fa7b488d_3c3daef3",
+      "range": {
+        "startLine": 218,
+        "startChar": 2,
+        "endLine": 218,
+        "endChar": 15
+      },
+      "revId": "6fbbfa17bb3e7b3740480b617606bffc95d04d2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
