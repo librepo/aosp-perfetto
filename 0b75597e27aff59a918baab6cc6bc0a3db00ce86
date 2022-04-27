@@ -22,6 +22,30 @@
       },
       "revId": "0b75597e27aff59a918baab6cc6bc0a3db00ce86",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05528ce0_0f68b803",
+        "filename": "src/trace_processor/tables/metadata_tables.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-04-27T12:48:02Z",
+      "side": 0,
+      "message": "Done.\n\nI preserved time_in_state_cpu_id as a column but also added \u0027cluster_id\u0027 with the same content.",
+      "parentUuid": "62d8f0ae_7c7c9ed1",
+      "range": {
+        "startLine": 146,
+        "startChar": 2,
+        "endLine": 146,
+        "endChar": 52
+      },
+      "revId": "0b75597e27aff59a918baab6cc6bc0a3db00ce86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
