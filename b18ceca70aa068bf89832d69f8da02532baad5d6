@@ -51,6 +51,24 @@
       "parentUuid": "b2717c79_d03cd5b5",
       "revId": "b18ceca70aa068bf89832d69f8da02532baad5d6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2e705ba_b940e8fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-04-27T15:25:44Z",
+      "side": 1,
+      "message": "Yep\n\nStructure:\nlgtm\n\nQuery:\nThere are various possible alternatives with CASE (which is more directly the if for SQL). Lalit may have better suggestions however.\n\nMeasuring perf:\nIf it\u0027s a self contained one off query like this I normally load up a bad case trace for whatever the query is and put it in the query bar and bash enter a bunch of times e.g: https://screenshot.googleplex.com/9SoDPGwU88QUskU\n\nIn the past I\u0027ve also hacked the TP to increase number of saved queries in a local build by changing this number: https://source.corp.google.com/android/external/perfetto/src/trace_processor/storage/trace_storage.h;l\u003d192?q\u003dkMaxLogEntries\u0026sq\u003dpackage:android$%20f:external%2Fperfetto",
+      "parentUuid": "685bfeea_1530f42c",
+      "revId": "b18ceca70aa068bf89832d69f8da02532baad5d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
