@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5da80b72_a952b58d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-04-27T07:49:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79ee38cf_e6c53337",
+      "range": {
+        "startLine": 7,
+        "startChar": 25,
+        "endLine": 7,
+        "endChar": 34
+      },
+      "revId": "9f7c5cfcbb2b317202dc1469a6ab1bdfe598e8a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2afdb0d_297a80da",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-04-26T16:38:04Z",
       "side": 1,
       "message": "nit: this can be removed",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 26
+      },
+      "revId": "9f7c5cfcbb2b317202dc1469a6ab1bdfe598e8a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ed955fe_26f00133",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-04-27T07:49:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2afdb0d_297a80da",
       "range": {
         "startLine": 8,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ad2f143_88890033",
+        "filename": "docs/data-sources/memory-counters.md",
+        "patchSetId": 16
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-04-27T07:49:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a1a498c_a1482664",
+      "range": {
+        "startLine": 290,
+        "startChar": 13,
+        "endLine": 292,
+        "endChar": 24
+      },
+      "revId": "9f7c5cfcbb2b317202dc1469a6ab1bdfe598e8a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "240e33b4_e127c191",
@@ -110,6 +182,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "086343eb_263065c2",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-04-27T07:49:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "240e33b4_e127c191",
+      "range": {
+        "startLine": 478,
+        "startChar": 22,
+        "endLine": 478,
+        "endChar": 23
+      },
+      "revId": "9f7c5cfcbb2b317202dc1469a6ab1bdfe598e8a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ff203bd_80c7996c",
@@ -123,6 +219,30 @@
       "writtenOn": "2022-04-26T16:38:04Z",
       "side": 1,
       "message": "nit: whitespace",
+      "range": {
+        "startLine": 481,
+        "startChar": 52,
+        "endLine": 481,
+        "endChar": 53
+      },
+      "revId": "9f7c5cfcbb2b317202dc1469a6ab1bdfe598e8a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36c0cd2a_eac712e6",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-04-27T07:49:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ff203bd_80c7996c",
       "range": {
         "startLine": 481,
         "startChar": 52,
