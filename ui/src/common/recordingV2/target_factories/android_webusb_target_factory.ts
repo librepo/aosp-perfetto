@@ -18,6 +18,7 @@ import {RecordingTargetV2, TargetFactory} from '../recording_interfaces_v2';
 import {targetFactoryRegistry} from '../target_factory_registry';
 import {AndroidWebusbTarget} from '../targets/android_webusb_target';
 
+export const ANDROID_WEBUSB_TARGET_FACTORY = 'AndroidWebusbTargetFactory';
 const SERIAL_NUMBER_ISSUE = 'an invalid serial number';
 const ADB_INTERFACE_ISSUE = 'an incompatible adb interface';
 
@@ -27,7 +28,7 @@ function createDeviceErrorMessage(device: USBDevice, issue: string): string {
 }
 
 export class AndroidWebusbTargetFactory implements TargetFactory {
-  readonly kind = 'AndroidWebusbTargetFactory';
+  readonly kind = ANDROID_WEBUSB_TARGET_FACTORY;
   private targets: Map<string, AndroidWebusbTarget> =
       new Map<string, AndroidWebusbTarget>();
   private recordingProblems: string[] = [];
