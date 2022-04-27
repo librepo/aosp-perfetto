@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67038d8d_7045eb49",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-04-27T09:21:25Z",
+      "side": 1,
+      "message": "Nit: Do we want to have this pattern of a `,` after the last element of an enumeration?",
+      "revId": "121d5bc44e975978c7cd31629f9ed8909a529644",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
