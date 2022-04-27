@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c9b639e_03c189ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-04-27T16:37:38Z",
+      "side": 1,
+      "message": "Can you clarify how the future commit will use this?\nShoudln\u0027t that also use the PERFETTO_IMPLEMENTATION define? If so, why don\u0027t you reuse also that?",
+      "revId": "f09df97863ba7f0f9afdf479143fb9f11bd0abe0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
