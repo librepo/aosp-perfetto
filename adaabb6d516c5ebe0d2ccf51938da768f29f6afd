@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a83ec3b_9c263751",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-04-27T16:36:05Z",
+      "side": 1,
+      "message": "Oh yeah makes sense. the original name never made too much sense because this is very chromium specific. We just stuck with the same name pattern that chromium used.",
+      "revId": "adaabb6d516c5ebe0d2ccf51938da768f29f6afd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
