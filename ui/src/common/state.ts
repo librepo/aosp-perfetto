@@ -15,6 +15,7 @@
 import {assertTrue} from '../base/logging';
 import {PivotTree} from '../controller/pivot_table_redux_controller';
 import {RecordConfig} from '../controller/record_config_types';
+import {TableColumn} from '../frontend/pivot_table_redux_query_generator';
 
 import {
   AggregationAttrs,
@@ -365,16 +366,22 @@ export interface PivotTableReduxResult {
   metadata: PivotTableReduxQueryMetadata;
 }
 
+export interface PivotTableReduxAreaState {
+  areaId: string;
+  tracks: string[];
+}
+
 export interface PivotTableReduxState {
   // Currently selected area, if null, pivot table is not going to be visible.
-  selectionArea: Area|null;
-  // Increasing identifier of the query request, used to avoid performing the
-  // same query more than once.
-  queryId: number;
-  // Query request
-  query: PivotTableReduxQuery|null;
+  selectionArea: PivotTableReduxAreaState|null;
   // Query response
   queryResult: PivotTableReduxResult|null;
+  // Whether the panel is in edit mode
+  editMode: boolean;
+  selectedPivotsMap: Map<string, TableColumn>;
+  selectedAggregations: Map<string, TableColumn>;
+  constrainToArea: boolean;
+  queryRequested: boolean;
 }
 
 export interface LoadedConfigNone {
@@ -392,6 +399,10 @@ export interface LoadedConfigNamed {
 
 export type LoadedConfig =
     LoadedConfigNone|LoadedConfigAutomatic|LoadedConfigNamed;
+
+export interface NonSerializableState {
+  pivotTableRedux: PivotTableReduxState;
+}
 
 export interface State {
   version: number;
@@ -433,7 +444,6 @@ export interface State {
   traceConversionInProgress: boolean;
   pivotTableConfig: PivotTableConfig;
   pivotTable: ObjectById<PivotTableState>;
-  pivotTableRedux: PivotTableReduxState;
 
   /**
    * This state is updated on the frontend at 60Hz and eventually syncronised to
@@ -477,6 +487,8 @@ export interface State {
   fetchChromeCategories: boolean;
   chromeCategories: string[]|undefined;
   analyzePageQuery?: string;
+
+  nonSerializableState: NonSerializableState;
 }
 
 export const defaultTraceTime = {

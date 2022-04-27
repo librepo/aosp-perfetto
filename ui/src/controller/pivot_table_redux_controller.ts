@@ -20,9 +20,13 @@ import {featureFlags} from '../common/feature_flags';
 import {ColumnType} from '../common/query_result';
 import {
   PivotTableReduxQueryMetadata,
-  PivotTableReduxResult
+  PivotTableReduxResult,
+  PivotTableReduxState
 } from '../common/state';
-import {aggregationIndex} from '../frontend/pivot_table_redux_query_generator';
+import {
+  aggregationIndex,
+  generateQueryFromState
+} from '../frontend/pivot_table_redux_query_generator';
 
 import {Controller} from './controller';
 import {globals} from './globals';
@@ -136,12 +140,26 @@ function createEmptyQueryResult(metadata: PivotTableReduxQueryMetadata):
 // executing its queries and post-processing query results.
 export class PivotTableReduxController extends Controller<{}> {
   engine: Engine;
-  lastStartedQueryId: number;
+  lastQueryAreaId = '';
+  lastQueryAreaTracks: string[] = [];
 
   constructor(args: {engine: Engine}) {
     super({});
     this.engine = args.engine;
-    this.lastStartedQueryId = 0;
+  }
+
+  shouldRerun(state: PivotTableReduxState) {
+    if (state.selectionArea === null) {
+      return false;
+    }
+
+    if (this.lastQueryAreaId !== state.selectionArea.areaId ||
+        this.lastQueryAreaTracks !== state.selectionArea.tracks) {
+      this.lastQueryAreaId = state.selectionArea.areaId;
+      this.lastQueryAreaTracks = state.selectionArea.tracks;
+      return true;
+    }
+    return false;
   }
 
   run() {
@@ -149,11 +167,13 @@ export class PivotTableReduxController extends Controller<{}> {
       return;
     }
 
-    const pivotTableState = globals.state.pivotTableRedux;
-    if (pivotTableState.queryId > this.lastStartedQueryId &&
-        pivotTableState.query !== null) {
-      this.lastStartedQueryId = pivotTableState.queryId;
-      const query = pivotTableState.query;
+    const pivotTableState = globals.state.nonSerializableState.pivotTableRedux;
+
+    if (pivotTableState.queryRequested || this.shouldRerun(pivotTableState)) {
+      globals.dispatch(
+          Actions.setPivotTableQueryRequested({queryRequested: false}));
+
+      const query = generateQueryFromState(pivotTableState);
 
       this.engine.query(query.text).then(async (result) => {
         try {
@@ -178,14 +198,8 @@ export class PivotTableReduxController extends Controller<{}> {
         if (!it.valid()) {
           // Iterator is invalid after creation; means that there are no rows
           // satisfying filtering criteria. Return an empty tree.
-          globals.dispatch(Actions.setPivotStateReduxState({
-            pivotTableState: {
-              queryId: this.lastStartedQueryId,
-              query: null,
-              queryResult: createEmptyQueryResult(query.metadata),
-              selectionArea: pivotTableState.selectionArea
-            }
-          }));
+          globals.dispatch(Actions.postPivotStateQueryResult(
+              {queryResult: createEmptyQueryResult(query.metadata)}));
           return;
         }
 
@@ -197,27 +211,16 @@ export class PivotTableReduxController extends Controller<{}> {
           treeBuilder.ingestRow(nextRow());
         }
 
-        globals.dispatch(Actions.setPivotStateReduxState({
-          pivotTableState: {
-            queryId: this.lastStartedQueryId,
-            query: null,
-            queryResult: {
-              tree: treeBuilder.build(),
-              metadata: query.metadata,
-            },
-            selectionArea: pivotTableState.selectionArea
-          }
+        globals.dispatch(Actions.postPivotStateQueryResult({
+          queryResult: {tree: treeBuilder.build(), metadata: query.metadata}
         }));
       });
     }
 
     const selection = globals.state.currentSelection;
     if (selection !== null && selection.kind === 'AREA') {
-      const enabledArea = globals.state.areas[selection.areaId];
       globals.dispatch(
-          Actions.togglePivotTableRedux({selectionArea: enabledArea}));
-    } else {
-      globals.dispatch(Actions.togglePivotTableRedux({selectionArea: null}));
+          Actions.togglePivotTableRedux({selectionArea: selection.areaId}));
     }
   }
 }
