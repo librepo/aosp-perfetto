@@ -65,6 +65,19 @@ message AndroidBatteryMetric {
 
 // End of protos/perfetto/metrics/android/batt_metric.proto
 
+// Begin of protos/perfetto/metrics/android/binder_count.proto
+
+message ProcessInfo {
+  optional string process_name = 1;
+  optional string slice_name = 2;
+  optional uint32 event_count = 3;
+}
+
+message AndroidBinderCountMetric {
+  repeated ProcessInfo process_info = 1;
+}
+// End of protos/perfetto/metrics/android/binder_count.proto
+
 // Begin of protos/perfetto/metrics/android/camera_metric.proto
 
 message AndroidCameraMetric {
@@ -1524,7 +1537,7 @@ message TraceAnalysisStats {
 
 // Root message for all Perfetto-based metrics.
 //
-// Next id: 46
+// Next id: 47
 message TraceMetrics {
   reserved 4, 10, 13, 14, 16, 19;
 
@@ -1646,6 +1659,9 @@ message TraceMetrics {
 
   // Summary of other concurrent trace recording.
   optional AndroidOtherTracesMetric android_other_traces = 45;
+
+  // Per-process Binder transaction counts.
+  optional AndroidBinderCountMetric android_binder_count = 46;
 
   // Demo extensions.
   extensions 450 to 499;
