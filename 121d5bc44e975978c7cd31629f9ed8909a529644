@@ -16,6 +16,24 @@
       "message": "Nit: Do we want to have this pattern of a `,` after the last element of an enumeration?",
       "revId": "121d5bc44e975978c7cd31629f9ed8909a529644",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c06a44e_88ef7ca5",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-04-27T10:03:44Z",
+      "side": 1,
+      "message": "I like it when it makes the code clearer. If the linter can enforce it one way or another I would happily turn that on but otherwise leave it up to author in each case.",
+      "parentUuid": "67038d8d_7045eb49",
+      "revId": "121d5bc44e975978c7cd31629f9ed8909a529644",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
