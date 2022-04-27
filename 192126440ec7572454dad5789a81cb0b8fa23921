@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15aae33a_7abe2438",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-04-27T15:47:51Z",
+      "side": 1,
+      "message": "We shouldn\u0027t need the left join anymore?",
+      "range": {
+        "startLine": 370,
+        "startChar": 15,
+        "endLine": 370,
+        "endChar": 19
+      },
+      "revId": "192126440ec7572454dad5789a81cb0b8fa23921",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
