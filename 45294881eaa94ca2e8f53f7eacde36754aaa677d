@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d94fbe3_a065b886",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-04-27T06:38:57Z",
+      "side": 1,
+      "message": "Nice, glad to see how nicely this fits in! Let\u0027s mention this in the SDK changelog too.",
+      "revId": "45294881eaa94ca2e8f53f7eacde36754aaa677d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
