@@ -16,6 +16,92 @@
       "message": "Primiano \u0026 Sami, PTAL (or delegate ;))",
       "revId": "06a5ab1b3b64ccee2764931c021a247312a70c23",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ece10674_1c587245",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-04-27T06:33:53Z",
+      "side": 1,
+      "message": "Woohoo, startup tracing is coming... \\o/",
+      "revId": "06a5ab1b3b64ccee2764931c021a247312a70c23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "373c644c_a0d7e641",
+        "filename": "include/perfetto/ext/tracing/core/shared_memory_arbiter.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-04-27T06:33:53Z",
+      "side": 1,
+      "message": "This part sounds a bit vague, i.e., what things does the caller need to do differently and in which cases (beyond always setting kDrop)? Maybe we could just link to the state diagram below :)",
+      "range": {
+        "startLine": 62,
+        "startChar": 12,
+        "endLine": 62,
+        "endChar": 57
+      },
+      "revId": "06a5ab1b3b64ccee2764931c021a247312a70c23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1af0187d_c8a3a7c9",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 831,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-04-27T06:33:53Z",
+      "side": 1,
+      "message": "nit: Might be more accurate to say \"all trace writers must use kDrop policy if the arbiter ever becomes unbound\"",
+      "range": {
+        "startLine": 830,
+        "startChar": 6,
+        "endLine": 831,
+        "endChar": 23
+      },
+      "revId": "06a5ab1b3b64ccee2764931c021a247312a70c23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28404ee6_4529cba4",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-04-27T06:33:53Z",
+      "side": 1,
+      "message": "s/\u0027//",
+      "range": {
+        "startLine": 422,
+        "startChar": 39,
+        "endLine": 422,
+        "endChar": 40
+      },
+      "revId": "06a5ab1b3b64ccee2764931c021a247312a70c23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
