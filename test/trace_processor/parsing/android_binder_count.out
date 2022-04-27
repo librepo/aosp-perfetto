@@ -1,0 +1,17 @@
+android_binder_count {
+  process_info {
+    process_name: "test_process_a"
+    slice_name: "binder transaction"
+    event_count: 2
+  }
+  process_info {
+    process_name: "test_process_b"
+    slice_name: "binder reply"
+    event_count: 1
+  }
+  process_info {
+    process_name: "test_process_c"
+    slice_name: "binder reply"
+    event_count: 1
+  }
+}
