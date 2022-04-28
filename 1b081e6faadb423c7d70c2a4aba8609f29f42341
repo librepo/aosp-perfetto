@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90c67484_2911a691",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-04-28T10:07:30Z",
+      "side": 1,
+      "message": "Hector, PTAL at state.ts and upload_utils.ts re: nonSerializableState changes",
+      "revId": "1b081e6faadb423c7d70c2a4aba8609f29f42341",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
