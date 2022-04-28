@@ -169,11 +169,11 @@ def run_all_tests(trace_processor, trace_descriptor_path,
     trace_path = test.trace_path
     expected_path = test.expected_path
     if not os.path.exists(trace_path):
-      sys.stderr.write('Trace file not found {}\n'.format(trace_path))
+      sys.stderr.write(f"Trace file not found {trace_path}\n")
       test_failure += 1
       continue
     elif not os.path.exists(expected_path):
-      sys.stderr.write('Expected file not found {}\n'.format(expected_path))
+      sys.stderr.write(f"Expected file not found {expected_path}")
       test_failure += 1
       continue
 
@@ -198,16 +198,16 @@ def run_all_tests(trace_processor, trace_descriptor_path,
     # the underlying CreateFile(FILE_ATTRIBUTE_TEMPORARY)) and TP fails to open
     # the passed path.
     tmp_perf_file = tempfile.NamedTemporaryFile(delete=False)
-    sys.stderr.write('[ RUN      ] {} {}\n'.format(
-        os.path.basename(test.query_path_or_metric),
-        os.path.basename(trace_path)))
+    sys.stderr.write(
+        f"[ RUN      ] {os.path.basename(test.query_path_or_metric)} {os.path.basename(trace_path)}\n"
+    )
 
     tmp_perf_path = tmp_perf_file.name
     if test.type == 'queries':
       query_path = test.query_path_or_metric
 
       if not os.path.exists(test.query_path_or_metric):
-        print('Query file not found {}'.format(query_path))
+        print(f"Query file not found {query_path}")
         test_failure += 1
         continue
 
@@ -240,7 +240,7 @@ def run_all_tests(trace_processor, trace_descriptor_path,
                 os.path.relpath(trace_descriptor_path, ROOT_DIR),
                 os.path.relpath(trace_path, ROOT_DIR),
                 os.path.relpath(gen_trace_path, ROOT_DIR)))
-      sys.stderr.write('Command line:\n{}\n'.format(' '.join(result.cmd)))
+      sys.stderr.write(f"Command line:\n{' '.join(result.cmd)}\n")
 
     contents_equal = (
         result.expected.replace('\r\n',
@@ -250,27 +250,27 @@ def run_all_tests(trace_processor, trace_descriptor_path,
 
       if result.exit_code == 0:
         sys.stderr.write(
-            'Expected did not match actual for trace {} and {} {}\n'.format(
-                trace_path, result.test_type, result.input_name))
-        sys.stderr.write('Expected file: {}\n'.format(expected_path))
+            f"Expected did not match actual for trace {trace_path} and {result.test_type} {result.input_name}\n"
+        )
+        sys.stderr.write(f"Expected file: {expected_path}\n")
         write_cmdlines()
         write_diff(result.expected, result.actual)
       else:
         write_cmdlines()
 
-      sys.stderr.write('[     FAIL ] {} {}\n'.format(
-          os.path.basename(test.query_path_or_metric),
-          os.path.basename(trace_path)))
+      sys.stderr.write(
+          f"[     FAIL ] {os.path.basename(test.query_path_or_metric)} {os.path.basename(trace_path)}\n"
+      )
 
       if rebase:
         if result.exit_code == 0:
-          sys.stderr.write('Rebasing {}\n'.format(expected_path))
+          sys.stderr.write(f"Rebasing {expected_path}\n")
           with open(expected_path, 'w') as f:
             f.write(result.actual)
           rebase += 1
         else:
           sys.stderr.write(
-              'Rebase failed for {} as query failed\n'.format(expected_path))
+              f"Rebase failed for {expected_path} as query failed\n")
 
       test_failure += 1
     else:
@@ -283,11 +283,8 @@ def run_all_tests(trace_processor, trace_descriptor_path,
       perf_data.append(perf_result)
 
       sys.stderr.write(
-          '[       OK ] {} {} (ingest: {} ms, query: {} ms)\n'.format(
-              os.path.basename(test.query_path_or_metric),
-              os.path.basename(trace_path),
-              perf_result.ingest_time_ns / 1000000,
-              perf_result.real_time_ns / 1000000))
+          f"[       OK ] {os.path.basename(test.query_path_or_metric)} {os.path.basename(trace_path)} (ingest: {perf_result.ingest_time_ns / 1000000} ms, query: {perf_result.real_time_ns / 1000000} ms)\n"
+      )
 
   return test_failure, perf_data, rebased
 
@@ -352,8 +349,8 @@ def main():
       '--query-metric-filter',
       default='.*',
       type=str,
-      help=
-      'Filter the name of query files or metrics to diff test (regex syntax)')
+      help='Filter the name of query files or metrics to diff test (regex syntax)'
+  )
   parser.add_argument(
       '--trace-filter',
       default='.*',
@@ -375,12 +372,13 @@ def main():
   trace_pattern = re.compile(args.trace_filter)
 
   tests = read_all_tests(query_metric_pattern, trace_pattern)
-  sys.stderr.write('[==========] Running {} tests.\n'.format(len(tests)))
+  sys.stderr.write(f"[==========] Running {len(tests)} tests.\n")
 
   out_path = os.path.dirname(args.trace_processor)
   if args.trace_descriptor:
     trace_descriptor_path = args.trace_descriptor
   else:
+
     def find_trace_descriptor(parent):
       trace_protos_path = os.path.join(parent, 'gen', 'protos', 'perfetto',
                                        'trace')
@@ -390,7 +388,6 @@ def main():
     if not os.path.exists(trace_descriptor_path):
       trace_descriptor_path = find_trace_descriptor(
           os.path.join(out_path, 'gcc_like_host'))
-
 
   if args.metrics_descriptor:
     metrics_descriptor_paths = [args.metrics_descriptor]
@@ -412,19 +409,20 @@ def main():
       metrics_descriptor_paths)
 
   test_run_start = datetime.datetime.now()
-  test_failure, perf_data, rebased = run_all_tests(
+  test_failures, perf_data, rebased = run_all_tests(
       args.trace_processor, trace_descriptor_path,
       [chrome_extensions, test_extensions], metrics_message_factory, tests,
       args.keep_input, args.rebase)
   test_run_end = datetime.datetime.now()
 
-  sys.stderr.write('[==========] {} tests ran. ({} ms total)\n'.format(
-      len(tests), int((test_run_end - test_run_start).total_seconds() * 1000)))
-  sys.stderr.write('[  PASSED  ] {} tests.\n'.format(len(tests) - test_failure))
+  sys.stderr.write(
+      f"[==========] {len(tests)} tests ran. ({int((test_run_end - test_run_start).total_seconds() * 1000)} ms total)\n"
+  )
+  sys.stderr.write(f"[  PASSED  ] {len(tests) - test_failures} tests.\n")
   if args.rebase:
-    sys.stderr.write('{} tests rebased.\n'.format(rebased))
+    sys.stderr.write(f"{rebased} tests rebased.\n")
 
-  if test_failure == 0:
+  if test_failures == 0:
     if args.perf_file:
       test_dir = os.path.join(ROOT_DIR, 'test')
       trace_processor_dir = os.path.join(test_dir, 'trace_processor')
@@ -446,11 +444,8 @@ def main():
             'value': float(perf_args.ingest_time_ns) / 1.0e9,
             'unit': 's',
             'tags': {
-                'test_name':
-                    '{}-{}'.format(trace_short_path,
-                                   query_short_path_or_metric),
-                'test_type':
-                    perf_args.test_type,
+                'test_name': f"{trace_short_path}-{query_short_path_or_metric}",
+                'test_type': perf_args.test_type,
             },
             'labels': {},
         })
@@ -460,9 +455,7 @@ def main():
             'unit': 's',
             'tags': {
                 'test_name':
-                    '{}-{}'.format(
-                        os.path.relpath(perf_args.trace_path, test_dir),
-                        query_short_path_or_metric),
+                    f"{os.path.relpath(perf_args.trace_path, test_dir)}-{query_short_path_or_metric}",
                 'test_type':
                     perf_args.test_type,
             },
@@ -474,7 +467,7 @@ def main():
         perf_file.write(json.dumps(output_data, indent=2))
     return 0
   else:
-    sys.stderr.write('[  FAILED  ] {} tests.\n'.format(test_failure))
+    sys.stderr.write(f"[  FAILED  ] {test_failures} tests.\n")
     return 1
 
 
