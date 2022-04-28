@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a88f6026_bbc8145a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-04-28T01:48:22Z",
+      "side": 1,
+      "message": "LGTM modulo build failure:\n[00:01:29] ../../src/trace_processor/importers/proto/android_probes_module.cc:123:43: error: zero-length gnu_printf format string [-Werror\u003dformat-zero-length]\n[00:01:29]      base::StackString\u003c255\u003e counter_name(\"\");",
+      "revId": "86d24a6a205f29138c33575f42345d505701c950",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
