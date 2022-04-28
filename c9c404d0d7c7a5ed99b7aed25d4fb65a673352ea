@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff978aea_9e4250bd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-04-28T13:39:17Z",
+      "side": 1,
+      "message": "nit: it\u0027s more accurate to call this the diff testing script - it\u0027s a script not a config file.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 24
+      },
+      "revId": "c9c404d0d7c7a5ed99b7aed25d4fb65a673352ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8c62e78_5a3d89c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-04-28T13:39:17Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "c9c404d0d7c7a5ed99b7aed25d4fb65a673352ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
