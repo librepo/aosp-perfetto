@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7dd3f9a_d1f729b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2022-04-28T21:07:58Z",
+      "side": 1,
+      "message": "@Lalit Do you know why pre-submit is failing or if it is somehow related to my change? I can\u0027t see the logs without a google.com account.",
+      "revId": "1e0600c521240382ffaade143dacd44fb893ff6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
