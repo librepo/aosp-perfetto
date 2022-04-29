@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18b2bfcf_4a9182ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-04-29T15:55:56Z",
+      "side": 1,
+      "message": "Looks good thanks! Some small comments.",
+      "revId": "65844a289869de1aaba314312b656e64cb57cd31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1b382f0_4c2caa57",
+        "filename": "protos/perfetto/metrics/android/binder_count.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-04-29T15:55:56Z",
+      "side": 1,
+      "message": "PerProcessBreakdown might be more descriptive?",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 19
+      },
+      "revId": "65844a289869de1aaba314312b656e64cb57cd31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0efa089_1a232cd6",
+        "filename": "protos/perfetto/metrics/android/binder_count.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-04-29T15:55:56Z",
+      "side": 1,
+      "message": "Should we also add the pid here so it\u0027s easy to search vs the UI?",
+      "range": {
+        "startLine": 22,
+        "startChar": 18,
+        "endLine": 22,
+        "endChar": 30
+      },
+      "revId": "65844a289869de1aaba314312b656e64cb57cd31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "888583d4_69f349d5",
+        "filename": "protos/perfetto/metrics/android/binder_count.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-04-29T15:55:56Z",
+      "side": 1,
+      "message": "Won\u0027t this always be the same (i.e. binder transaction)?",
+      "range": {
+        "startLine": 23,
+        "startChar": 18,
+        "endLine": 23,
+        "endChar": 28
+      },
+      "revId": "65844a289869de1aaba314312b656e64cb57cd31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c737bf1_345bcff7",
+        "filename": "protos/perfetto/metrics/android/binder_count.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-04-29T15:55:56Z",
+      "side": 1,
+      "message": "I\u0027d just call this count - it\u0027s pretty obvious what it is from the context",
+      "range": {
+        "startLine": 24,
+        "startChar": 18,
+        "endLine": 24,
+        "endChar": 29
+      },
+      "revId": "65844a289869de1aaba314312b656e64cb57cd31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b3097fc_80cd8dd8",
+        "filename": "protos/perfetto/metrics/android/binder_count.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-04-29T15:55:56Z",
+      "side": 1,
+      "message": "Please nest this inside AndroidBinderCountMetric not here; currently this is being exposed as a proto in the root namespace which is probably not a good idea for something as generically named as \"ProcessInfo\"",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 1
+      },
+      "revId": "65844a289869de1aaba314312b656e64cb57cd31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78f222c2_204e097f",
+        "filename": "protos/perfetto/metrics/android/binder_count.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-04-29T15:55:56Z",
+      "side": 1,
+      "message": "I\u0027d just call this AndroidBinderMetric because we may want to extend this with other metrics (e.g. avg, min, max etc).",
+      "range": {
+        "startLine": 27,
+        "startChar": 8,
+        "endLine": 27,
+        "endChar": 32
+      },
+      "revId": "65844a289869de1aaba314312b656e64cb57cd31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "621f1414_eefe1c3f",
+        "filename": "protos/perfetto/metrics/android/binder_count.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-04-29T15:55:56Z",
+      "side": 1,
+      "message": "Please add a comment here describing what this metric will contain",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 34
+      },
+      "revId": "65844a289869de1aaba314312b656e64cb57cd31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42b6ed42_963e106f",
+        "filename": "test/trace_processor/parsing/index",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-04-29T15:55:56Z",
+      "side": 1,
+      "message": "Can you separate this from the other things and add a comment so it\u0027s clear that this is not the same as the comment above?",
+      "range": {
+        "startLine": 155,
+        "startChar": 77,
+        "endLine": 156,
+        "endChar": 69
+      },
+      "revId": "65844a289869de1aaba314312b656e64cb57cd31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
