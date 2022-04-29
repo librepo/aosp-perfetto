@@ -26,7 +26,6 @@ export interface TargetFactory {
   getName(): string;
   listTargets(): RecordingTargetV2[];
   listRecordingProblems(): string[];
-  connectNewTarget(): Promise<RecordingTargetV2>;
 }
 
 /* Holds information about a target. It's used by the logic which generates a

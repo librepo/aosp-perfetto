@@ -29,7 +29,8 @@ import {
   TargetInfo
 } from '../common/recordingV2/recording_interfaces_v2';
 import {
-  ANDROID_WEBUSB_TARGET_FACTORY
+  ANDROID_WEBUSB_TARGET_FACTORY,
+  AndroidWebusbTargetFactory
 } from '../common/recordingV2/target_factories/android_webusb_target_factory';
 import {
   targetFactoryRegistry
@@ -826,7 +827,8 @@ function addAndroidDevice(): void {
       throw e;
     }
   };
-  assertExists(targetFactoryRegistry.get(ANDROID_WEBUSB_TARGET_FACTORY))
+  (assertExists(targetFactoryRegistry.get(ANDROID_WEBUSB_TARGET_FACTORY)) as
+   AndroidWebusbTargetFactory)
       .connectNewTarget()
       .then(onFulfilled, onRejected);
 }
