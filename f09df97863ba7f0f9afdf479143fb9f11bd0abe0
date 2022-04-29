@@ -34,6 +34,24 @@
       "parentUuid": "4c9b639e_03c189ba",
       "revId": "f09df97863ba7f0f9afdf479143fb9f11bd0abe0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3f56360_a15dac29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-04-29T00:39:56Z",
+      "side": 1,
+      "message": "Fair enough TBH looking twice looks like you are just factoring in/out the import/export semantic to avoid repeating those ifdefs.",
+      "parentUuid": "149dfa8f_cb0f3bf0",
+      "revId": "f09df97863ba7f0f9afdf479143fb9f11bd0abe0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

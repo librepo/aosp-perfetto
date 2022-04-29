@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d2e5a25_8f3b0b13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-04-29T00:39:56Z",
+      "side": 1,
+      "message": "Fair enough TBH looking twice looks like you are just factoring in/out the import/export semantic to avoid repeating those ifdefs.",
+      "revId": "ad95c028cfbb4f4da33dea5ea182bcd5807679e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
