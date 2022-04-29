@@ -56,6 +56,7 @@ class ThreadStateGenerator : public DbSqliteTable::DynamicTableGenerator {
     base::Optional<bool> io_wait;
     base::Optional<int64_t> runnable_ts;
     base::Optional<StringId> blocked_function;
+    base::Optional<ArgSetId> runnable_arg_set_id;
   };
   using TidInfoMap = base::FlatHashMap<UniqueTid,
                                        ThreadSchedInfo,
@@ -87,6 +88,7 @@ class ThreadStateGenerator : public DbSqliteTable::DynamicTableGenerator {
 
   const StringId running_string_id_;
   const StringId runnable_string_id_;
+  const StringId waker_utid_id_;
 
   TraceProcessorContext* context_ = nullptr;
 };

@@ -27,6 +27,7 @@ namespace trace_processor {
 ThreadStateGenerator::ThreadStateGenerator(TraceProcessorContext* context)
     : running_string_id_(context->storage->InternString("Running")),
       runnable_string_id_(context->storage->InternString("R")),
+      waker_utid_id_(context->storage->InternString("waker_utid")),
       context_(context) {}
 
 ThreadStateGenerator::~ThreadStateGenerator() = default;
@@ -211,6 +212,8 @@ void ThreadStateGenerator::AddWakingEvent(const Table& waking,
                                           TidInfoMap& state_map) {
   int64_t ts = waking.GetTypedColumnByName<int64_t>("ts")[waking_idx];
   UniqueTid utid = waking.GetTypedColumnByName<uint32_t>("utid")[waking_idx];
+  ArgSetId arg_set_id =
+      waking.GetTypedColumnByName<ArgSetId>("arg_set_id")[waking_idx];
   ThreadSchedInfo* info = &state_map[utid];
 
   // Occasionally, it is possible to get a waking event for a thread
@@ -245,6 +248,9 @@ void ThreadStateGenerator::AddWakingEvent(const Table& waking,
   // already not set because we could have data-loss which leads to us getting
   // back to back waking for a single thread.
   info->runnable_ts = ts;
+  info->runnable_arg_set_id = arg_set_id == kInvalidArgSetId
+                                  ? base::nullopt
+                                  : base::make_optional(arg_set_id);
 }
 
 Table::Schema ThreadStateGenerator::CreateSchema() {
@@ -298,6 +304,7 @@ void ThreadStateGenerator::FlushPendingEventsForThread(
     row.dur = end_ts ? *end_ts - row.ts : -1;
     row.state = runnable_string_id_;
     row.utid = utid;
+    row.arg_set_id = info.runnable_arg_set_id;
     table->Insert(row);
   }
 }
@@ -318,7 +325,8 @@ void ThreadStateGenerator::AddBlockedReasonEvent(const Table& blocked_reason,
       context_->storage->ExtractArg(arg_set_id, "io_wait", &opt_value);
 
   // We can't do anything better than ignoring any errors here.
-  // TODO(lalitm): see if there's a better way to handle this.
+  // TODO(b/229983659): expose error messages properly once we move to real
+  // time.
   if (status.ok() && opt_value) {
     PERFETTO_CHECK(opt_value->type == Variadic::Type::kBool);
     info.io_wait = opt_value->bool_value;
