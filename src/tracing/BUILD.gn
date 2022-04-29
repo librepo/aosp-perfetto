@@ -138,6 +138,7 @@ source_set("client_api_without_backends") {
 perfetto_unittest_source_set("unittests") {
   testonly = true
   deps = [
+    ":client_api_without_backends",
     "../../gn:default_deps",
     "../../gn:gtest_and_gmock",
     "../../protos/perfetto/trace:lite",
@@ -157,10 +158,7 @@ perfetto_unittest_source_set("unittests") {
   # perfetto_unittests -> //(chromium)base:test_support -> //(chromium)base
   # -> libperfetto -> platform_fake.
   if (!build_with_chromium) {
-    deps += [
-      ":client_api_without_backends",
-      ":platform_impl",
-    ]
+    deps += [ ":platform_impl" ]
 
     sources += [
       "traced_proto_unittest.cc",
