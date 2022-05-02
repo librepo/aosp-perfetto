@@ -22,6 +22,30 @@
       },
       "revId": "1041d41e779e4740fd46a1f368d3b4f5efcc180c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "072cc394_858d1117",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 1072,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-05-02T22:04:22Z",
+      "side": 1,
+      "message": "Ack. Now with a \"or has sched\" check as well for traces that predate the systeminfo packets.",
+      "parentUuid": "d66d5e58_9a063dc3",
+      "range": {
+        "startLine": 1069,
+        "startChar": 65,
+        "endLine": 1072,
+        "endChar": 58
+      },
+      "revId": "1041d41e779e4740fd46a1f368d3b4f5efcc180c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
