@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37d3ac84_010027d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-05-02T22:17:40Z",
+      "side": 1,
+      "message": "PTAL. Do reach out if the overall architecture isn\u0027t clear, as I\u0027m weaving this into the existing \"procfs file descriptor fetching\" state machine.",
+      "revId": "51779babc444a47c14d3f0e95fe536d33748c599",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
