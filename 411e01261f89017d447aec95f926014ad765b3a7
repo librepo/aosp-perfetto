@@ -16,6 +16,144 @@
       "message": "ui lgtm",
       "revId": "411e01261f89017d447aec95f926014ad765b3a7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42a4742f_bcecfc6e",
+        "filename": "src/trace_processor/dynamic/thread_state_generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-03T16:31:18Z",
+      "side": 1,
+      "message": "This entire comment can be removed",
+      "range": {
+        "startLine": 168,
+        "startChar": 13,
+        "endLine": 172,
+        "endChar": 43
+      },
+      "revId": "411e01261f89017d447aec95f926014ad765b3a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c555e442_49d3f758",
+        "filename": "test/trace_processor/smoke/thread_cpu_time_example_android_trace_30s.out",
+        "patchSetId": 8
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-03T16:31:18Z",
+      "side": 1,
+      "message": "Let\u0027s fix this query to not sum -1s",
+      "range": {
+        "startLine": 1,
+        "startChar": 49,
+        "endLine": 3,
+        "endChar": 0
+      },
+      "revId": "411e01261f89017d447aec95f926014ad765b3a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13b9481d_e760f51d",
+        "filename": "ui/src/tracks/cpu_slices/controller.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-03T16:31:18Z",
+      "side": 1,
+      "message": "Add isIncomplete here as well.",
+      "range": {
+        "startLine": 72,
+        "startChar": 37,
+        "endLine": 73,
+        "endChar": 25
+      },
+      "revId": "411e01261f89017d447aec95f926014ad765b3a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70cc9e80_8b740764",
+        "filename": "ui/src/tracks/cpu_slices/controller.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-03T16:31:18Z",
+      "side": 1,
+      "message": "For clarity here I would not even calculate endNsQ if it.isIncomplete given it will be overwritten later.",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 49
+      },
+      "revId": "411e01261f89017d447aec95f926014ad765b3a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b7574f5_57632fa8",
+        "filename": "ui/src/tracks/cpu_slices/controller.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-03T16:31:18Z",
+      "side": 1,
+      "message": "I\u0027d add a comment explaining what we\u0027re doing here.",
+      "range": {
+        "startLine": 149,
+        "startChar": 5,
+        "endLine": 161,
+        "endChar": 5
+      },
+      "revId": "411e01261f89017d447aec95f926014ad765b3a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82d4baf8_e077168e",
+        "filename": "ui/src/tracks/cpu_slices/frontend.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-03T16:31:18Z",
+      "side": 1,
+      "message": "Can we add a comment explaining why we\u0027re doing this.",
+      "range": {
+        "startLine": 96,
+        "startChar": 33,
+        "endLine": 100,
+        "endChar": 7
+      },
+      "revId": "411e01261f89017d447aec95f926014ad765b3a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
