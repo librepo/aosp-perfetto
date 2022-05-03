@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1aa67c5_06a32b51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-05-03T21:27:26Z",
+      "side": 1,
+      "message": "Thanks Mohit! A few nits mostly for the test 😊",
+      "revId": "1bc3a594e6bf198edf44309492f0781de03a3bfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e98ebc47_8d665c21",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 1576,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-05-03T21:27:26Z",
+      "side": 1,
+      "message": "Let\u0027s move this up after the first sentence and replace it with something like:\n\nOnly affects TrackEvent packet timestamps when disable_incremental_timestamps \u003d false. Also affects thread timestamps if enable_thread_time_sampling \u003d true.",
+      "range": {
+        "startLine": 1575,
+        "startChar": 5,
+        "endLine": 1576,
+        "endChar": 63
+      },
+      "revId": "1bc3a594e6bf198edf44309492f0781de03a3bfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "655abc23_c73af6dd",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 998,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-05-03T21:27:26Z",
+      "side": 1,
+      "message": "maybe: SpinForThreadTimeNanos\n\nto make it clearer that we wait until some thread time is elapsed",
+      "range": {
+        "startLine": 998,
+        "startChar": 5,
+        "endLine": 998,
+        "endChar": 14
+      },
+      "revId": "1bc3a594e6bf198edf44309492f0781de03a3bfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad16df2e_3c0fb8f9",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1006,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-05-03T21:27:26Z",
+      "side": 1,
+      "message": "nit: run_trace (variable naming rules apply)",
+      "range": {
+        "startLine": 1006,
+        "startChar": 7,
+        "endLine": 1006,
+        "endChar": 16
+      },
+      "revId": "1bc3a594e6bf198edf44309492f0781de03a3bfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3abe35c6_f654e7d5",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1023,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-05-03T21:27:26Z",
+      "side": 1,
+      "message": "WDYT about removing these two events? I think we cover everything with the first three already.",
+      "range": {
+        "startLine": 1020,
+        "startChar": 0,
+        "endLine": 1023,
+        "endChar": 15
+      },
+      "revId": "1bc3a594e6bf198edf44309492f0781de03a3bfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce942a46_7811865a",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1051,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-05-03T21:27:26Z",
+      "side": 1,
+      "message": "I don\u0027t think we can expect equality for these timestamps (or thread timestamps below), even if just looking at #digits, because there could be arbitrary work/delays involved (e.g. kernel spin locks, device suspend, who knows -- it\u0027s plausible that things occasionally take 10x longer and that\u0027d cause flaky tests).\n\nTo be safe, I\u0027d suggest that we only expect greater-than the slept-for-time, e.g.\n\n  int min_delta \u003d 1000 * (unit_multiplier \u003d\u003d 1 ? 1000 : 0);\n  EXPECT_GT(...timestamp, min_delta);",
+      "range": {
+        "startLine": 1051,
+        "startChar": 4,
+        "endLine": 1051,
+        "endChar": 13
+      },
+      "revId": "1bc3a594e6bf198edf44309492f0781de03a3bfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a6a592d_23736a20",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1055,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-05-03T21:27:26Z",
+      "side": 1,
+      "message": "For simplicity, could we run the timestamp checks using this set of events too? (Sleeping for N nanos in thread time on a single thread should also mean that \u003e\u003d N real-time nanos have elapsed, too.)",
+      "revId": "1bc3a594e6bf198edf44309492f0781de03a3bfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
