@@ -791,6 +791,25 @@ class PerfettoApiTest : public ::testing::TestWithParam<perfetto::BackendType> {
     return 0;
   }
 
+  static std::vector<char> StopSessionAndReturnBytes(
+      TestTracingSessionHandle* tracing_session) {
+    perfetto::TrackEvent::Flush();
+    tracing_session->get()->StopBlocking();
+    return tracing_session->get()->ReadTraceBlocking();
+  }
+
+  static perfetto::protos::gen::Trace StopSessionAndReturnParsedTrace(
+      TestTracingSessionHandle* tracing_session) {
+    std::vector<char> raw_trace = StopSessionAndReturnBytes(tracing_session);
+    perfetto::protos::gen::Trace trace;
+    if (trace.ParseFromArray(raw_trace.data(), raw_trace.size())) {
+      return trace;
+    } else {
+      ADD_FAILURE() << "trace.ParseFromArray failed";
+      return perfetto::protos::gen::Trace();
+    }
+  }
+
   std::map<std::string, TestDataSourceHandle> data_sources_;
   std::list<TestTracingSessionHandle> sessions_;  // Needs stable pointers.
 };
@@ -958,6 +977,87 @@ constexpr const char kTestCategory[] = "foo";
 template <const char* category>
 void TestCategoryAsTemplateParameter() {
   TRACE_EVENT_BEGIN(category, "Name");
+}
+
+// Return number of digits in decimal represention of an integer.
+// Example: 13    -> 2
+//          34545 -> 5
+int NumDigits(int64_t number) {
+  PERFETTO_DCHECK(number >= 0);
+  int digit = 0;
+  while (number > 0) {
+    digit++;
+    number /= 10;
+  }
+  return digit;
+}
+
+// Sleep for |nano_seconds| in a way that this duration is counted in
+// thread_time. i.e. sleep without using OS's sleep method, which blocks the
+// thread and OS doesn't schedule it until expected wake-up-time.
+void SpinSleep(int64_t nano_seconds) {
+  auto time_now = perfetto::base::GetThreadCPUTimeNs().count();
+  auto goal_time = time_now + nano_seconds;
+  while (perfetto::base::GetThreadCPUTimeNs().count() < goal_time) {
+  }
+}
+
+TEST_P(PerfettoApiTest, TrackEventTimestampUnit) {
+  auto lRunTrace = [&](uint64_t unit_multipler,
+                       std::function<void()> sleep_fn) {
+    perfetto::protos::gen::TrackEventConfig te_cfg;
+    te_cfg.set_enable_thread_time_sampling(true);
+    te_cfg.set_timestamp_unit_multipler(unit_multipler);
+    auto* tracing_session = NewTraceWithCategories({"foo"}, te_cfg);
+    tracing_session->get()->StartBlocking();
+    sleep_fn();
+    TRACE_EVENT_BEGIN("foo", "Event1");
+    sleep_fn();
+    TRACE_EVENT_BEGIN("foo", "Event2");
+    sleep_fn();
+    TRACE_EVENT_BEGIN("foo", "Event3");
+    sleep_fn();
+    TRACE_EVENT_BEGIN("foo", "Event4");
+    sleep_fn();
+    TRACE_EVENT_BEGIN("foo", "Event5");
+    sleep_fn();
+    auto trace = StopSessionAndReturnParsedTrace(tracing_session);
+    struct TimeInfo {
+      int64_t timestamp;
+      int64_t thread_time;
+    };
+    std::unordered_map<std::string, TimeInfo> timestamp_and_thread_time_map;
+    for (const auto& packet : trace.packet()) {
+      if (packet.has_interned_data()) {
+        if (packet.interned_data().event_names().size() == 1) {
+          auto& event_name = packet.interned_data().event_names()[0].name();
+          if (packet.has_track_event() &&
+              packet.track_event().extra_counter_values().size() > 0) {
+            auto thread_time = packet.track_event().extra_counter_values()[0];
+            timestamp_and_thread_time_map[event_name] = {
+                static_cast<int64_t>(packet.timestamp()), thread_time};
+          }
+        }
+      }
+    }
+    return timestamp_and_thread_time_map;
+  };
+  for (auto unit_multipler : {1u, 1000u}) {
+    auto event_map1 = lRunTrace(unit_multipler, []() {
+      std::this_thread::sleep_for(std::chrono::milliseconds(1));
+    });
+    int expected_digits = 4 + (unit_multipler == 1 ? 3 : 0);
+    EXPECT_EQ(0, event_map1.at("Event1").timestamp);
+    EXPECT_EQ(expected_digits, NumDigits(event_map1.at("Event2").timestamp));
+    EXPECT_EQ(expected_digits, NumDigits(event_map1.at("Event3").timestamp));
+    EXPECT_EQ(expected_digits, NumDigits(event_map1.at("Event4").timestamp));
+    EXPECT_EQ(expected_digits, NumDigits(event_map1.at("Event5").timestamp));
+    auto event_map2 = lRunTrace(unit_multipler, []() { SpinSleep(1000000); });
+    EXPECT_EQ(expected_digits, NumDigits(event_map2.at("Event2").thread_time));
+    EXPECT_EQ(expected_digits, NumDigits(event_map2.at("Event3").thread_time));
+    EXPECT_EQ(expected_digits, NumDigits(event_map2.at("Event4").thread_time));
+    EXPECT_EQ(expected_digits, NumDigits(event_map2.at("Event5").thread_time));
+  }
 }
 
 TEST_P(PerfettoApiTest, TrackEvent) {
