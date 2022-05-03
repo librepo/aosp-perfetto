@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffc9a02b_ce7b3d74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1841918
+      },
+      "writtenOn": "2022-05-03T10:05:24Z",
+      "side": 1,
+      "message": "LGTM - thanks for catching the coalesce issue.",
+      "revId": "d4868b05a3f0e80a90f230b8cf1e64bed83e6b65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
