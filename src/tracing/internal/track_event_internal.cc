@@ -51,13 +51,6 @@ std::atomic<perfetto::base::PlatformThreadId> g_main_thread;
 static constexpr const char kLegacySlowPrefix[] = "disabled-by-default-";
 static constexpr const char kSlowTag[] = "slow";
 static constexpr const char kDebugTag[] = "debug";
-// Allows to specify a custom unit different than the default (ns) for
-// the incremental clock.
-// A multiplier of 1000 means that a timestamp = 3 should be
-// interpreted as 3000 ns = 3 us.
-// TODO(mohitms): Move it to TrackEventConfig.
-constexpr uint64_t kIncrementalTimestampUnitMultiplier = 1;
-static_assert(kIncrementalTimestampUnitMultiplier >= 1, "");
 
 constexpr auto kClockIdIncremental =
     TrackEventIncrementalState::kClockIdIncremental;
@@ -342,6 +335,7 @@ void TrackEventInternal::ResetIncrementalState(
   auto thread_time_counter_track =
       CounterTrack("thread_time", default_track)
           .set_is_incremental(true)
+          .set_unit_multiplier(tls_state.timestamp_unit_multipler)
           .set_type(protos::gen::CounterDescriptor::COUNTER_THREAD_TIME_NS);
   {
     // Mark any incremental state before this point invalid. Also set up
@@ -366,12 +360,11 @@ void TrackEventInternal::ResetIncrementalState(
       ClockSnapshot::Clock* trace_clock = clocks->add_clocks();
       trace_clock->set_clock_id(GetClockId());
       trace_clock->set_timestamp(sequence_timestamp.value);
-      // Delta-encoded incremental clock in nano seconds.
-      // TODO(b/168311581): Make the unit of this clock configurable to allow
-      // trade-off between precision and encoded trace size.
+      // Delta-encoded incremental clock in nano seconds by default but
+      // configurable by |tls_state.timestamp_unit_multipler|.
       ClockSnapshot::Clock* clock_incremental = clocks->add_clocks();
       clock_incremental->set_clock_id(kClockIdIncremental);
-      auto ts_unit_multiplier = kIncrementalTimestampUnitMultiplier;
+      auto ts_unit_multiplier = tls_state.timestamp_unit_multipler;
       clock_incremental->set_timestamp(sequence_timestamp.value /
                                        ts_unit_multiplier);
       clock_incremental->set_is_incremental(true);
@@ -409,12 +402,11 @@ TrackEventInternal::NewTracePacket(TraceWriterBase* trace_writer,
     timestamp.clock_id = GetClockId();
   }
   auto packet = trace_writer->NewTracePacket();
-  // TODO(mohitms): Consider using kIncrementalTimestampUnitMultiplier.
   if (PERFETTO_LIKELY(timestamp.clock_id == kClockIdIncremental)) {
     if (PERFETTO_LIKELY(incr_state->last_timestamp_ns <= timestamp.value)) {
       // No need to set the clock id here, since kClockIdIncremental is the
       // clock id assumed by default.
-      auto ts_unit_multiplier = kIncrementalTimestampUnitMultiplier;
+      auto ts_unit_multiplier = tls_state.timestamp_unit_multipler;
       auto time_diff_ns = timestamp.value - incr_state->last_timestamp_ns;
       packet->set_timestamp(time_diff_ns / ts_unit_multiplier);
       incr_state->last_timestamp_ns = timestamp.value;
@@ -458,7 +450,8 @@ EventContext TrackEventInternal::WriteEvent(
     auto thread_time_delta_ns =
         thread_time_ns - incr_state->last_thread_time_ns;
     incr_state->last_thread_time_ns = thread_time_ns;
-    track_event->add_extra_counter_values(thread_time_delta_ns);
+    track_event->add_extra_counter_values(thread_time_delta_ns /
+                                          tls_state.timestamp_unit_multipler);
   }
 
   // We assume that |category| and |name| point to strings with static lifetime.

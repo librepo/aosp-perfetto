@@ -1572,8 +1572,8 @@ message TrackEventConfig {
   // A multiplier of 1000 means that a timestamp = 3 should be interpreted as
   // 3000 ns = 3 us.
   // Default: 1 (if unset, it should be read as 1).
-  // For now, this multiplier only affects incremental timestamps.
-  // Note: This isn't supported in the SDK yet. It will be supported soon.
+  // For now, this multiplier only affects delta-encoded timestamps.
+  // Note: It's applicable to delta-encoded thread_time as well.
   optional uint64 timestamp_unit_multipler = 6;
 
   // Default: false (i.e. debug_annotations is NOT filtered out by default)
