@@ -16,6 +16,23 @@
       "message": "Hi Hector, I think you originally wrote this comment. Can you verify my change reflects your original intent? Thanks!",
       "revId": "fabff7e2dc5ef2d17d4834f1ccc3478fa8046f11",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0959f065_25ac0eb7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-05-03T13:14:38Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "fabff7e2dc5ef2d17d4834f1ccc3478fa8046f11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
