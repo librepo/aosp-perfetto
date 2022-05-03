@@ -24,12 +24,18 @@ import {
   RecordingConfigUtils
 } from '../common/recordingV2/recording_config_utils';
 import {
+  AndroidRecordingTargetV2,
   RecordingChunk,
   RecordingTargetV2,
   TargetInfo
 } from '../common/recordingV2/recording_interfaces_v2';
 import {
-  ANDROID_WEBUSB_TARGET_FACTORY
+  ANDROID_WEBSOCKET_TARGET_FACTORY
+} from
+    '../common/recordingV2/target_factories/android_websocket_target_factory';
+import {
+  ANDROID_WEBUSB_TARGET_FACTORY,
+  AndroidWebusbTargetFactory
 } from '../common/recordingV2/target_factories/android_webusb_target_factory';
 import {
   targetFactoryRegistry
@@ -67,11 +73,26 @@ import {
   ProbeAttrs,
   Slider,
   SliderAttrs,
+  Switch,
+  SwitchAttrs,
   Textarea,
   TextareaAttrs,
   Toggle,
   ToggleAttrs
 } from './record_widgets';
+
+function getExcludedRecordingMethod() {
+  return globals.state.recordAndroidWithWebsocket ? 'WEBUSB' : 'WEBSOCKET';
+}
+
+function fetchAllRenderableTargets(): RecordingTargetV2[] {
+  const allTargets = targetFactoryRegistry.listTargets();
+  const excludedRecordingMethod = getExcludedRecordingMethod();
+  return allTargets.filter(target => {
+    const recordingMethod = target.getInfo().recordingMethod;
+    return recordingMethod !== excludedRecordingMethod;
+  });
+}
 
 function RecSettings(cssClass: string) {
   const S = (x: number) => x * 1000;
@@ -775,7 +796,7 @@ function RecordingPlatformSelection() {
   if (globals.recordingTargetV2) {
     const targets = [];
     let selectedIndex = 0;
-    for (const [i, target] of targetFactoryRegistry.listTargets().entries()) {
+    for (const [i, target] of fetchAllRenderableTargets().entries()) {
       targets.push(m('option', target.getName()));
       if (globals.recordingTargetV2 &&
           target.getName() === globals.recordingTargetV2.getName()) {
@@ -805,6 +826,14 @@ function RecordingPlatformSelection() {
           },
           ...targets),
         ));
+
+    if (globals.recordingTargetV2.getInfo().targetType === 'ANDROID' &&
+        targetFactoryRegistry.has(ANDROID_WEBSOCKET_TARGET_FACTORY)) {
+      components.push(m('.record-section.active', m(Switch, {
+                          leftTitle: 'WebUsb',
+                          rightTitle: 'WebSocket',
+                        } as SwitchAttrs)));
+    }
   }
 
   return m('.target', components);
@@ -826,13 +855,14 @@ function addAndroidDevice(): void {
       throw e;
     }
   };
-  assertExists(targetFactoryRegistry.get(ANDROID_WEBUSB_TARGET_FACTORY))
+  (assertExists(targetFactoryRegistry.get(ANDROID_WEBUSB_TARGET_FACTORY)) as
+   AndroidWebusbTargetFactory)
       .connectNewTarget()
       .then(onFulfilled, onRejected);
 }
 
 async function onTargetChange(targetName: string): Promise<void> {
-  const allTargets = targetFactoryRegistry.listTargets();
+  const allTargets = fetchAllRenderableTargets();
   globals.recordingTargetV2 =
       allTargets.find(t => t.getName() === targetName) || allTargets[0];
   globals.rafScheduler.scheduleFullRedraw();
@@ -1436,13 +1466,29 @@ export const RecordPageV2 = createPage({
   view({attrs}: m.Vnode<PageAttrs>): void |
   m.Children {
     if (!globals.recordingTargetV2) {
-      globals.recordingTargetV2 = targetFactoryRegistry.listTargets()[0];
+      globals.recordingTargetV2 = fetchAllRenderableTargets()[0];
+    } else if (
+        globals.recordingTargetV2.getInfo().recordingMethod ===
+        getExcludedRecordingMethod()) {
+      const serialNumber =
+          (globals.recordingTargetV2 as AndroidRecordingTargetV2)
+              .getSerialNumber();
+      const desiredRecordingMethod =
+          getExcludedRecordingMethod() === 'WEBUSB' ? 'WEBSOCKET' : 'WEBUSB';
+      globals.recordingTargetV2 = fetchAllRenderableTargets().find(target => {
+        if (target.getInfo().targetType !== 'ANDROID') {
+          return false;
+        }
+        return (target as AndroidRecordingTargetV2).getSerialNumber() ===
+            serialNumber &&
+            target.getInfo().recordingMethod === desiredRecordingMethod;
+      });
     }
 
     window.addEventListener('onDeviceChange', () => {
       // re-initialise the target because the previous target may have
       // been disconnected
-      globals.recordingTargetV2 = targetFactoryRegistry.listTargets()[0];
+      globals.recordingTargetV2 = fetchAllRenderableTargets()[0];
       // redraw, to add/remove connected/disconnected target
       globals.rafScheduler.scheduleFullRedraw();
     });

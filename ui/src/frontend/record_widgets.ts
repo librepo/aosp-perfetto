@@ -48,6 +48,36 @@ class DocsChip implements m.ClassComponent<DocsChipAttrs> {
 }
 
 // +---------------------------------------------------------------------------+
+// | Switch: a choice between 2 items; it is not saved in the config           |
+// +---------------------------------------------------------------------------+
+
+export interface SwitchAttrs {
+  leftTitle: string;
+  rightTitle: string;
+}
+
+export class Switch implements m.ClassComponent<SwitchAttrs> {
+  view({attrs}: m.CVnode<SwitchAttrs>) {
+    const onToggle = (enabled: boolean) => {
+      globals.dispatch(Actions.setRecordAndroidWithWebsocket(
+          {recordAndroidWithWebsocket: enabled}));
+    };
+    return m(
+        '.switch',
+        m('label',
+          m('span', attrs.leftTitle),
+          m(`input[type=checkbox]`, {
+            checked: globals.state.recordAndroidWithWebsocket,
+            oninput: (e: InputEvent) => {
+              onToggle((e.target as HTMLInputElement).checked);
+            },
+          }),
+          m('span', attrs.rightTitle)));
+  }
+}
+
+
+// +---------------------------------------------------------------------------+
 // | Probe: the rectangular box on the right-hand-side with a toggle box.      |
 // +---------------------------------------------------------------------------+
 

@@ -27,7 +27,7 @@
 // The always-visible centered box that has menu and sections on the right.
 .record-container {
   position: relative;
-  max-width: 900px;
+  max-width: 1030px;
   min-height: 500px;
   margin: auto;
   border-radius: 5px;
@@ -265,7 +265,6 @@
     pointer-events: none;
   }
 }  // record-menu
-
 
 .record-section {
   grid-area: section;
@@ -533,6 +532,64 @@
       }
     }
   }  // probe
+
+  .switch {
+    &:hover {
+      >img { opacity: 1; }
+      >label {
+        color: #333;
+        input[type=checkbox]::after {
+          background: hsl(207, 60%, 60%);
+        }
+      }
+    }  // :hover
+
+    >label {
+      grid-area: label;
+      cursor: pointer;
+      font-family: 'Roboto' , sans-serif;
+      font-size: 20px;
+      font-weight: 400;
+      color: #999;
+
+      input[type=checkbox] {
+        -moz-appearance: none;
+        -webkit-appearance: none;
+        cursor: pointer;
+        margin: 0 10px 0 10px;
+        position: relative;
+        display: inline-block;
+        height: 20px;
+        width: 44px;
+        background: #27303d;;
+        border-radius: 100px;
+        transition: all 0.3s ease;
+        overflow: visible;
+        vertical-align: middle;
+
+        &:focus {
+          outline: none;
+        }
+
+        &::after {
+          position: absolute;
+          left: -2px;
+          top: -3px;
+          display: block;
+          width: 26px;
+          height: 26px;
+          border-radius: 100px;
+          background: #f5f5f5;
+          box-shadow: 0 3px 3px rgba(0,0,0,0.15);
+          content: '';
+          transition: all 0.3s ease;
+        }
+        &:checked::after {
+          left: 20px;
+        }
+      }  // checkbox
+    }  // label
+  }  // switch
 
   .toggle {
     transition: color 0.2s ease;

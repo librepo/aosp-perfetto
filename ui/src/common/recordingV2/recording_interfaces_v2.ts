@@ -26,7 +26,6 @@ export interface TargetFactory {
   getName(): string;
   listTargets(): RecordingTargetV2[];
   listRecordingProblems(): string[];
-  connectNewTarget(): Promise<RecordingTargetV2>;
 }
 
 /* Holds information about a target. It's used by the logic which generates a
@@ -37,6 +36,9 @@ export interface TargetInfo {
   /* This is the os version. For example for ANDROID it can be 'P', 'Q', etc.
    */
   osVersion?: string;
+  /* This indicates how an Android device is recorded.
+   */
+  recordingMethod?: 'WEBSOCKET'|'WEBUSB';
 }
 
 /* RecordingTargetV2 is subclassed by Android devices and the Chrome browser/OS.
@@ -59,6 +61,14 @@ export interface RecordingTargetV2 {
 
   createTracingSession(tracingSessionListener: TracingSessionListener):
       Promise<TracingSession>;
+}
+/* AndroidRecordingTargetV2 is subclassed by Android targets connected over
+ * webusb or over websocket.
+ */
+export interface AndroidRecordingTargetV2 extends RecordingTargetV2 {
+  /* Returns the device serial number.
+   */
+  getSerialNumber(): string;
 }
 
 /* TracingSession is used by the UI to record a trace. Depending on user
