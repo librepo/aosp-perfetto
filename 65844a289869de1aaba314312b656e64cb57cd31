@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbaba3e3_874e16d4",
+        "filename": "protos/perfetto/metrics/android/binder_count.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1525136
+      },
+      "writtenOn": "2022-05-03T19:46:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1b382f0_4c2caa57",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 19
+      },
+      "revId": "65844a289869de1aaba314312b656e64cb57cd31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0efa089_1a232cd6",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-04-29T15:55:56Z",
       "side": 1,
       "message": "Should we also add the pid here so it\u0027s easy to search vs the UI?",
+      "range": {
+        "startLine": 22,
+        "startChar": 18,
+        "endLine": 22,
+        "endChar": 30
+      },
+      "revId": "65844a289869de1aaba314312b656e64cb57cd31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2ab07c9_133a8ec1",
+        "filename": "protos/perfetto/metrics/android/binder_count.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1525136
+      },
+      "writtenOn": "2022-05-03T19:46:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0efa089_1a232cd6",
       "range": {
         "startLine": 22,
         "startChar": 18,
@@ -89,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5a9983d5_94e4d20b",
+        "filename": "protos/perfetto/metrics/android/binder_count.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1525136
+      },
+      "writtenOn": "2022-05-03T19:46:00Z",
+      "side": 1,
+      "message": "There are actually a few different types of binder slices, including \"binder transaction\", \"binder reply\", and \"binder async rcv\".\nIt might be worth considering merging the counts of these different types for simpler output, but I decided to err on the side of greater granularity for now.",
+      "parentUuid": "888583d4_69f349d5",
+      "range": {
+        "startLine": 23,
+        "startChar": 18,
+        "endLine": 23,
+        "endChar": 28
+      },
+      "revId": "65844a289869de1aaba314312b656e64cb57cd31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3c737bf1_345bcff7",
         "filename": "protos/perfetto/metrics/android/binder_count.proto",
         "patchSetId": 2
@@ -100,6 +172,30 @@
       "writtenOn": "2022-04-29T15:55:56Z",
       "side": 1,
       "message": "I\u0027d just call this count - it\u0027s pretty obvious what it is from the context",
+      "range": {
+        "startLine": 24,
+        "startChar": 18,
+        "endLine": 24,
+        "endChar": 29
+      },
+      "revId": "65844a289869de1aaba314312b656e64cb57cd31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84003d92_55c394ff",
+        "filename": "protos/perfetto/metrics/android/binder_count.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1525136
+      },
+      "writtenOn": "2022-05-03T19:46:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c737bf1_345bcff7",
       "range": {
         "startLine": 24,
         "startChar": 18,
@@ -123,6 +219,30 @@
       "writtenOn": "2022-04-29T15:55:56Z",
       "side": 1,
       "message": "Please nest this inside AndroidBinderCountMetric not here; currently this is being exposed as a proto in the root namespace which is probably not a good idea for something as generically named as \"ProcessInfo\"",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 1
+      },
+      "revId": "65844a289869de1aaba314312b656e64cb57cd31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "771c7b1f_7f56301c",
+        "filename": "protos/perfetto/metrics/android/binder_count.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1525136
+      },
+      "writtenOn": "2022-05-03T19:46:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b3097fc_80cd8dd8",
       "range": {
         "startLine": 20,
         "startChar": 0,
@@ -179,6 +299,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12f892e2_55efbe78",
+        "filename": "protos/perfetto/metrics/android/binder_count.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1525136
+      },
+      "writtenOn": "2022-05-03T19:46:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78f222c2_204e097f",
+      "range": {
+        "startLine": 27,
+        "startChar": 8,
+        "endLine": 27,
+        "endChar": 32
+      },
+      "revId": "65844a289869de1aaba314312b656e64cb57cd31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c827973_b3ff703f",
+        "filename": "protos/perfetto/metrics/android/binder_count.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1525136
+      },
+      "writtenOn": "2022-05-03T19:46:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "621f1414_eefe1c3f",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 34
+      },
+      "revId": "65844a289869de1aaba314312b656e64cb57cd31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42b6ed42_963e106f",
@@ -192,6 +360,30 @@
       "writtenOn": "2022-04-29T15:55:56Z",
       "side": 1,
       "message": "Can you separate this from the other things and add a comment so it\u0027s clear that this is not the same as the comment above?",
+      "range": {
+        "startLine": 155,
+        "startChar": 77,
+        "endLine": 156,
+        "endChar": 69
+      },
+      "revId": "65844a289869de1aaba314312b656e64cb57cd31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e75c80f2_1f941d65",
+        "filename": "test/trace_processor/parsing/index",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1525136
+      },
+      "writtenOn": "2022-05-03T19:46:00Z",
+      "side": 1,
+      "message": "Done. My original change was automatically generated by the add_tp_diff_test script. Admittedly, I should have noticed what it did to this file, but should that script or the documentation maybe be updated to address this?",
+      "parentUuid": "42b6ed42_963e106f",
       "range": {
         "startLine": 155,
         "startChar": 77,
