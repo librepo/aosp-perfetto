@@ -16,14 +16,14 @@ import {assertExists} from '../../../base/logging';
 
 import {AdbConnectionOverWebUsb} from '../adb_connection_over_webusb';
 import {
-  RecordingTargetV2,
+  AndroidRecordingTargetV2,
   TargetInfo,
   TracingSession,
   TracingSessionListener
 } from '../recording_interfaces_v2';
 import {TracedTracingSession} from '../traced_tracing_session';
 
-export class AndroidWebusbTarget implements RecordingTargetV2 {
+export class AndroidWebusbTarget implements AndroidRecordingTargetV2 {
   private adbConnection: AdbConnectionOverWebUsb;
 
   constructor(private device: USBDevice) {
@@ -32,12 +32,15 @@ export class AndroidWebusbTarget implements RecordingTargetV2 {
 
   getInfo(): TargetInfo {
     // TODO(octaviant): fetch the OS from the adb connection
-    return {targetType: 'ANDROID', osVersion: 'Q'};
+    return {targetType: 'ANDROID', osVersion: 'Q', recordingMethod: 'WEBUSB'};
   }
 
   getName(): string {
-    return assertExists(this.device.productName) + ' ' +
-        assertExists(this.device.serialNumber);
+    return this.getSerialNumber() + ' over WebUsb';
+  }
+
+  getSerialNumber(): string {
+    return assertExists(this.device.serialNumber);
   }
 
   /* This is called when a usb USBConnectionEvent of type 'disconnect' event is

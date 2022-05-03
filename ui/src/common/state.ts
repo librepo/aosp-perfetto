@@ -472,6 +472,7 @@ export interface State {
   /**
    * Trace recording
    */
+  recordAndroidWithWebsocket: boolean;
   recordingInProgress: boolean;
   recordingCancelled: boolean;
   extensionInstalled: boolean;

@@ -93,6 +93,7 @@ export function createEmptyState(): State {
     focusedFlowIdRight: -1,
     searchIndex: -1,
 
+    recordAndroidWithWebsocket: false,
     recordingInProgress: false,
     recordingCancelled: false,
     extensionInstalled: false,

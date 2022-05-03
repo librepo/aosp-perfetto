@@ -776,6 +776,11 @@ export const StateActions = {
     state.recordingTarget = args.target;
   },
 
+  setRecordAndroidWithWebsocket(
+      state: StateDraft, args: {recordAndroidWithWebsocket: boolean}) {
+    state.recordAndroidWithWebsocket = args.recordAndroidWithWebsocket;
+  },
+
   setFetchChromeCategories(state: StateDraft, args: {fetch: boolean}): void {
     state.fetchChromeCategories = args.fetch;
   },
