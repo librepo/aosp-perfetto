@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc2c209f_fe358a25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-03T15:23:08Z",
+      "side": 1,
+      "message": "Thanks - PTAL because I need relgtm to fix some tests.",
+      "revId": "5c44285ef27a46284b739f53f3361c3cec7f2bf5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

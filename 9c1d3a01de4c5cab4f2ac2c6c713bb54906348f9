@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb9733f6_273f9b09",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-03T15:23:08Z",
+      "side": 1,
+      "message": "As long as we don\u0027t push out a new TP binary, we will be OK. As I\u0027ve bumped TRACE_PROCESSOR_CURRENT_API_VERSION, the reverse problem won\u0027t happen.",
+      "parentUuid": "12d7e088_7030b433",
+      "revId": "9c1d3a01de4c5cab4f2ac2c6c713bb54906348f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d583d9c_2fd3b6fd",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-05-03T08:58:32Z",
       "side": 1,
       "message": "Nit: Would it be clearer if this variable is instantiated closer to where it\u0027s used? (line 256)",
+      "revId": "9c1d3a01de4c5cab4f2ac2c6c713bb54906348f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4958c54f_d962c693",
+        "filename": "src/trace_processor/dynamic/thread_state_generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-03T15:23:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d583d9c_2fd3b6fd",
       "revId": "9c1d3a01de4c5cab4f2ac2c6c713bb54906348f9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
