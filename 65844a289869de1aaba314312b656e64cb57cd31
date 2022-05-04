@@ -159,6 +159,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddfb4644_f7361307",
+        "filename": "protos/perfetto/metrics/android/binder_count.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1525136
+      },
+      "writtenOn": "2022-05-04T18:21:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a9983d5_94e4d20b",
+      "range": {
+        "startLine": 23,
+        "startChar": 18,
+        "endLine": 23,
+        "endChar": 28
+      },
+      "revId": "65844a289869de1aaba314312b656e64cb57cd31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c737bf1_345bcff7",
