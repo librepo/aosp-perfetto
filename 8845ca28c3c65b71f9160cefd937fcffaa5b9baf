@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed934a10_a1a2a986",
+        "filename": "src/trace_processor/db/table.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-05-04T09:06:07Z",
+      "side": 1,
+      "message": "This can be a range based for?\n\nAnd maybe we can use schema.columns.reserve() before?",
+      "range": {
+        "startLine": 214,
+        "startChar": 4,
+        "endLine": 214,
+        "endChar": 53
+      },
+      "revId": "8845ca28c3c65b71f9160cefd937fcffaa5b9baf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
