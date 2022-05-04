@@ -15,7 +15,8 @@
 import {GRAY_COLOR} from '../common/colorizer';
 
 import {
-  selectVisibleSlicesForTesting as selectVisibleSlices
+  selectVisibleSlicesForTesting as selectVisibleSlices,
+  WindowKey,
 } from './base_slice_track';
 import {Slice} from './slice';
 
@@ -111,4 +112,18 @@ test('selectVisibleSlices', () => {
              10,
              90))
       .toContainEqual(slice(5, 10));
+});
+
+test('windowKeys', () => {
+  const k = new WindowKey(201, 302, 1, 123);
+  const n = k.normalize();
+  const n2 = n.normalize();
+  expect(k.isNormalized()).toEqual(false);
+  expect(n.isNormalized()).toEqual(true);
+  expect(n2.isNormalized()).toEqual(true);
+  expect(n).toEqual(n2);
+  expect(n.startNs).toBeLessThanOrEqual(k.startNs);
+  expect(n.endNs).toBeGreaterThanOrEqual(k.startNs);
+  expect(n.bucketNs).toBeGreaterThanOrEqual(k.bucketNs);
+  expect(n.windowSizePx).toBeGreaterThanOrEqual(k.windowSizePx);
 });
