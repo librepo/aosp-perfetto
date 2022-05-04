@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "303f37ed_6690a132",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-05-04T19:12:00Z",
+      "side": 1,
+      "message": "I think we could just emit a second clock for absolute timestamps (in the same snapshot as the delta one), e.g. with kClockIdAbsolute and is_incremental\u003dfalse, but otherwise identical to kClockIdIncremental. This associates the regular clock with a \"converted\" clock with the right unit, which doesn\u0027t employ delta-encoding. You can then place this kClockIdAbsolute into track_event_defaults instead.",
+      "parentUuid": "ec4530d6_b90a288b",
+      "range": {
+        "startLine": 19,
+        "startChar": 27,
+        "endLine": 19,
+        "endChar": 62
+      },
+      "revId": "1bc3a594e6bf198edf44309492f0781de03a3bfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c1aa67c5_06a32b51",
@@ -307,6 +331,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1cc2231c_346c5b7e",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1002,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-05-04T19:12:00Z",
+      "side": 1,
+      "message": "I\u0027d be happy to keep this as-is, too, I think we want this loop to be expensive so that thread time increases fast 😊",
+      "parentUuid": "17da94ca_3604cddc",
+      "revId": "1bc3a594e6bf198edf44309492f0781de03a3bfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ad16df2e_3c0fb8f9",
         "filename": "src/tracing/test/api_integrationtest.cc",
         "patchSetId": 2
@@ -460,6 +502,30 @@
       "side": 1,
       "message": "Makes sense... but the sleep of 1 milliseconds  appears large enough that OS\u0027s fluctuations are not likely to take more than 9 milliseconds for it.\n\nWill implement the |min_delta| thing.. but if we do that, we cannot guarantee in unit-test that timestamp is indeed nanoseconds when timestamp_unit \u003d 1.. \n\n\nIn case of a bug where timestamp is in microseconds even when timestamp_unit \u003d 1, we won\u0027t be able to catch it in unit-tests.. because min_delta check will be still valid.",
       "parentUuid": "306ee6a2_1d82582c",
+      "range": {
+        "startLine": 1051,
+        "startChar": 4,
+        "endLine": 1051,
+        "endChar": 13
+      },
+      "revId": "1bc3a594e6bf198edf44309492f0781de03a3bfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49a6e442_894eb940",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1051,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-05-04T19:12:00Z",
+      "side": 1,
+      "message": "Correct, I think the only way to catch that safely would be by doing what Sami suggested: also capturing the elapsed time and comparing that the reported delta falls into the boundary, conceptually something like this in addition to the GT check: \n\n  auto before_e1_ts \u003d Now(); // or ThreadNow()\n  TRACE_EVENT_BEGIN(..);\n  SpinForThreadTimeNanos(1000000);\n  TRACE_EVENT_BEGIN(..);\n  auto after_e2_ts \u003d Now(); // or ThreadNow()\n  auto max_e2_delta \u003d (after_e2_ts - before_e1_ts) / unit_multiplier;\n  ...\n  EXPECT_LT(e2_timestamp, max_e2_delta);\n\nWe try to avoid assumptions about how fast/slow a system is reasonably executing a test, because they can execute in parallel and possibly in virtualized/shared environments etc. Even taking 10x slower for an arbitrary sleep is not unreasonable at scale - weird things happen, devices can go to sleep, etc.",
+      "parentUuid": "daae6898_3ff206a1",
       "range": {
         "startLine": 1051,
         "startChar": 4,
