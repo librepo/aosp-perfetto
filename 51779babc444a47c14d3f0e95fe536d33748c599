@@ -16,6 +16,69 @@
       "message": "PTAL. Do reach out if the overall architecture isn\u0027t clear, as I\u0027m weaving this into the existing \"procfs file descriptor fetching\" state machine.",
       "revId": "51779babc444a47c14d3f0e95fe536d33748c599",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d4c7f18_5d514088",
+        "filename": "src/profiling/perf/event_config.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-05-04T10:25:00Z",
+      "side": 1,
+      "message": "IIUC, it would help me (a casual reader) a comment here that explain that we only want the kernel to to kernel unwinding, because the userspace unwinding is done by libunwindstack.",
+      "range": {
+        "startLine": 477,
+        "startChar": 4,
+        "endLine": 477,
+        "endChar": 37
+      },
+      "revId": "51779babc444a47c14d3f0e95fe536d33748c599",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e5b63fd_3a0a2d56",
+        "filename": "src/profiling/perf/perf_producer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-05-04T10:25:00Z",
+      "side": 1,
+      "message": "Optional, maybe in a future cl:\n\nThe body of the loop is becoming quite long. Have you considered putting it (or part of it) in a separate function?",
+      "revId": "51779babc444a47c14d3f0e95fe536d33748c599",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36542a0b_9481af3d",
+        "filename": "src/profiling/perf/unwinding.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-05-04T10:25:00Z",
+      "side": 1,
+      "message": "Nit: I find this extra variable a little bit confusing, I keep wondering if it\u0027s going to be used much later.\n\nCan we remove it and use kernel_frames.size() directly?\n\nOr, can we make it size_t, at least?",
+      "range": {
+        "startLine": 325,
+        "startChar": 2,
+        "endLine": 325,
+        "endChar": 25
+      },
+      "revId": "51779babc444a47c14d3f0e95fe536d33748c599",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
