@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec4530d6_b90a288b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-05-04T13:09:39Z",
+      "side": 1,
+      "message": "Makes sense. Ack.\n\nLet me check a chrome trace to learn how `timestamp_unit` config is written in trace for non-incremental timestamps.",
+      "parentUuid": "b8e9c31c_02a375d5",
+      "range": {
+        "startLine": 19,
+        "startChar": 27,
+        "endLine": 19,
+        "endChar": 62
+      },
+      "revId": "1bc3a594e6bf198edf44309492f0781de03a3bfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c1aa67c5_06a32b51",
@@ -81,6 +105,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8aa64546_1b5d145f",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 1576,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-05-04T13:09:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e98ebc47_8d665c21",
+      "range": {
+        "startLine": 1575,
+        "startChar": 5,
+        "endLine": 1576,
+        "endChar": 63
+      },
+      "revId": "1bc3a594e6bf198edf44309492f0781de03a3bfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "712fb1a7_9a5ef1b3",
@@ -94,6 +142,30 @@
       "writtenOn": "2022-05-04T03:28:09Z",
       "side": 1,
       "message": "nit: nanoseconds is one word",
+      "range": {
+        "startLine": 364,
+        "startChar": 49,
+        "endLine": 364,
+        "endChar": 56
+      },
+      "revId": "1bc3a594e6bf198edf44309492f0781de03a3bfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c416271_dcbd8a3a",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-05-04T13:09:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "712fb1a7_9a5ef1b3",
       "range": {
         "startLine": 364,
         "startChar": 49,
@@ -127,6 +199,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f032e0a1_fa574c88",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-05-04T13:09:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3e09fd4e_1a6478e5",
+      "range": {
+        "startLine": 794,
+        "startChar": 27,
+        "endLine": 794,
+        "endChar": 52
+      },
+      "revId": "1bc3a594e6bf198edf44309492f0781de03a3bfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "655abc23_c73af6dd",
@@ -140,6 +236,30 @@
       "writtenOn": "2022-05-03T21:27:26Z",
       "side": 1,
       "message": "maybe: SpinForThreadTimeNanos\n\nto make it clearer that we wait until some thread time is elapsed",
+      "range": {
+        "startLine": 998,
+        "startChar": 5,
+        "endLine": 998,
+        "endChar": 14
+      },
+      "revId": "1bc3a594e6bf198edf44309492f0781de03a3bfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bea5daba_fa551ceb",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 998,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-05-04T13:09:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "655abc23_c73af6dd",
       "range": {
         "startLine": 998,
         "startChar": 5,
@@ -169,6 +289,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "17da94ca_3604cddc",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1002,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-05-04T13:09:39Z",
+      "side": 1,
+      "message": "By doing that, implementations will be correct, but that will do a lot of scheduling and that time won\u0027t be counted in thread_time.\n\nIt\u0027s compute-intense but that\u0027s the only to increase thread_time.\n\nIf we add std::this_thread::yield() here, it might take way more [overall] time, because in each iteration of while-loop, thread_time will increase by a very small amount, and context switch will require way more time.. To achieve the goal thread_time, it will require a lot of context switches, and hence a lot of overall-time.",
+      "parentUuid": "e6c2db5d_c0b1fa47",
+      "revId": "1bc3a594e6bf198edf44309492f0781de03a3bfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ad16df2e_3c0fb8f9",
         "filename": "src/tracing/test/api_integrationtest.cc",
         "patchSetId": 2
@@ -180,6 +318,30 @@
       "writtenOn": "2022-05-03T21:27:26Z",
       "side": 1,
       "message": "nit: run_trace (variable naming rules apply)",
+      "range": {
+        "startLine": 1006,
+        "startChar": 7,
+        "endLine": 1006,
+        "endChar": 16
+      },
+      "revId": "1bc3a594e6bf198edf44309492f0781de03a3bfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b74233ee_9f30775b",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1006,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-05-04T13:09:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad16df2e_3c0fb8f9",
       "range": {
         "startLine": 1006,
         "startChar": 7,
@@ -203,6 +365,30 @@
       "writtenOn": "2022-05-03T21:27:26Z",
       "side": 1,
       "message": "WDYT about removing these two events? I think we cover everything with the first three already.",
+      "range": {
+        "startLine": 1020,
+        "startChar": 0,
+        "endLine": 1023,
+        "endChar": 15
+      },
+      "revId": "1bc3a594e6bf198edf44309492f0781de03a3bfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "febaa2d3_c8c0f988",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1023,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-05-04T13:09:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3abe35c6_f654e7d5",
       "range": {
         "startLine": 1020,
         "startChar": 0,
@@ -262,6 +448,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "daae6898_3ff206a1",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1051,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-05-04T13:09:39Z",
+      "side": 1,
+      "message": "Makes sense... but the sleep of 1 milliseconds  appears large enough that OS\u0027s fluctuations are not likely to take more than 9 milliseconds for it.\n\nWill implement the |min_delta| thing.. but if we do that, we cannot guarantee in unit-test that timestamp is indeed nanoseconds when timestamp_unit \u003d 1.. \n\n\nIn case of a bug where timestamp is in microseconds even when timestamp_unit \u003d 1, we won\u0027t be able to catch it in unit-tests.. because min_delta check will be still valid.",
+      "parentUuid": "306ee6a2_1d82582c",
+      "range": {
+        "startLine": 1051,
+        "startChar": 4,
+        "endLine": 1051,
+        "endChar": 13
+      },
+      "revId": "1bc3a594e6bf198edf44309492f0781de03a3bfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7a6a592d_23736a20",
         "filename": "src/tracing/test/api_integrationtest.cc",
         "patchSetId": 2
@@ -273,6 +483,24 @@
       "writtenOn": "2022-05-03T21:27:26Z",
       "side": 1,
       "message": "For simplicity, could we run the timestamp checks using this set of events too? (Sleeping for N nanos in thread time on a single thread should also mean that \u003e\u003d N real-time nanos have elapsed, too.)",
+      "revId": "1bc3a594e6bf198edf44309492f0781de03a3bfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee7b9f07_fb50428e",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1055,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-05-04T13:09:39Z",
+      "side": 1,
+      "message": "Yes... that\u0027s what i did early.. but Sleeping for N nanos in thread time could mean  N * 10 real-time nanos have elapsed. This had side effect on NumDigit checks.\n\nbut it makes sense now, since we are removing NumDigit check and placing min_delta check.",
+      "parentUuid": "7a6a592d_23736a20",
       "revId": "1bc3a594e6bf198edf44309492f0781de03a3bfe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
