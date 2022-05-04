@@ -102,11 +102,15 @@ struct TrackEventTlsState {
       disable_incremental_timestamps = config.disable_incremental_timestamps();
       filter_debug_annotations = config.filter_debug_annotations();
       enable_thread_time_sampling = config.enable_thread_time_sampling();
+      if (config.has_timestamp_unit_multiplier()) {
+        timestamp_unit_multiplier = config.timestamp_unit_multiplier();
+      }
     }
   }
   bool disable_incremental_timestamps = false;
   bool filter_debug_annotations = false;
   bool enable_thread_time_sampling = false;
+  uint64_t timestamp_unit_multiplier = 1;
 };
 
 struct TrackEventIncrementalState {
