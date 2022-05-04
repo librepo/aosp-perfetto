@@ -16,6 +16,23 @@
       "message": "Hector, PTAL at state.ts and upload_utils.ts re: nonSerializableState changes",
       "revId": "1b081e6faadb423c7d70c2a4aba8609f29f42341",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6289c0d3_37dba283",
+        "filename": "ui/src/controller/pivot_table_redux_controller.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-05-04T13:49:20Z",
+      "side": 1,
+      "message": "Is this perhaps incomplete?\n\nTotal: 102625000 https://screenshot.googleplex.com/Akg2ZsoaAVjPrtn\n\nThen I \"grab the edge\" and shorten the selection area to a smaller time window\n\nand the total is the same: https://screenshot.googleplex.com/8QupRfprCyubqmQ\n\nWhich is obviously not correct.\n\nShould we be checking the time bounds as well?",
+      "revId": "1b081e6faadb423c7d70c2a4aba8609f29f42341",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
