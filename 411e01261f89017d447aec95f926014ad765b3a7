@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c39996a3_cfb1c602",
+        "filename": "src/trace_processor/dynamic/thread_state_generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-05-04T09:01:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42a4742f_bcecfc6e",
+      "range": {
+        "startLine": 168,
+        "startChar": 13,
+        "endLine": 172,
+        "endChar": 43
+      },
+      "revId": "411e01261f89017d447aec95f926014ad765b3a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c555e442_49d3f758",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-05-03T16:31:18Z",
       "side": 1,
       "message": "Let\u0027s fix this query to not sum -1s",
+      "range": {
+        "startLine": 1,
+        "startChar": 49,
+        "endLine": 3,
+        "endChar": 0
+      },
+      "revId": "411e01261f89017d447aec95f926014ad765b3a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dff14f77_15fcc5e5",
+        "filename": "test/trace_processor/smoke/thread_cpu_time_example_android_trace_30s.out",
+        "patchSetId": 8
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-05-04T09:01:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c555e442_49d3f758",
       "range": {
         "startLine": 1,
         "startChar": 49,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4d11832_29c4284d",
+        "filename": "ui/src/tracks/cpu_slices/controller.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-05-04T09:01:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13b9481d_e760f51d",
+      "range": {
+        "startLine": 72,
+        "startChar": 37,
+        "endLine": 73,
+        "endChar": 25
+      },
+      "revId": "411e01261f89017d447aec95f926014ad765b3a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70cc9e80_8b740764",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-05-03T16:31:18Z",
       "side": 1,
       "message": "For clarity here I would not even calculate endNsQ if it.isIncomplete given it will be overwritten later.",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 49
+      },
+      "revId": "411e01261f89017d447aec95f926014ad765b3a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dfddd38_097fae4e",
+        "filename": "ui/src/tracks/cpu_slices/controller.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-05-04T09:01:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70cc9e80_8b740764",
       "range": {
         "startLine": 140,
         "startChar": 0,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e1acbe6_64a4438b",
+        "filename": "ui/src/tracks/cpu_slices/controller.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-05-04T09:01:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b7574f5_57632fa8",
+      "range": {
+        "startLine": 149,
+        "startChar": 5,
+        "endLine": 161,
+        "endChar": 5
+      },
+      "revId": "411e01261f89017d447aec95f926014ad765b3a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82d4baf8_e077168e",
@@ -146,6 +266,30 @@
       "writtenOn": "2022-05-03T16:31:18Z",
       "side": 1,
       "message": "Can we add a comment explaining why we\u0027re doing this.",
+      "range": {
+        "startLine": 96,
+        "startChar": 33,
+        "endLine": 100,
+        "endChar": 7
+      },
+      "revId": "411e01261f89017d447aec95f926014ad765b3a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9a32bac_4cbfa556",
+        "filename": "ui/src/tracks/cpu_slices/frontend.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-05-04T09:01:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82d4baf8_e077168e",
       "range": {
         "startLine": 96,
         "startChar": 33,
