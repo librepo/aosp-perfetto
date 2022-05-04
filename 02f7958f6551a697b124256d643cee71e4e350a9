@@ -22,6 +22,30 @@
       },
       "revId": "02f7958f6551a697b124256d643cee71e4e350a9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8076b1be_86bf8400",
+        "filename": "src/profiling/perf/unwinding.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-05-04T12:19:32Z",
+      "side": 0,
+      "message": "Not feeling strongly about it one way or another. I wasn\u0027t convinced that the reserve is doing much in practice, and just removed it while moving code around. \n\nI\u0027ll bring the reserves back.",
+      "parentUuid": "f2187d50_602fa0d9",
+      "range": {
+        "startLine": 389,
+        "startChar": 0,
+        "endLine": 391,
+        "endChar": 0
+      },
+      "revId": "02f7958f6551a697b124256d643cee71e4e350a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
