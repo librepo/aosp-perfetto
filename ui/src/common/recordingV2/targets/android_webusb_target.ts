@@ -13,7 +13,6 @@
 // limitations under the License.
 
 import {assertExists} from '../../../base/logging';
-
 import {AdbConnectionOverWebUsb} from '../adb_connection_over_webusb';
 import {
   RecordingTargetV2,
@@ -32,12 +31,15 @@ export class AndroidWebusbTarget implements RecordingTargetV2 {
 
   getInfo(): TargetInfo {
     // TODO(octaviant): fetch the OS from the adb connection
-    return {targetType: 'ANDROID', osVersion: 'Q'};
+    return {targetType: 'ANDROID', osVersion: 'Q', recordingMethod: 'WEBUSB'};
   }
 
   getName(): string {
-    return assertExists(this.device.productName) + ' ' +
-        assertExists(this.device.serialNumber);
+    return this.getSerialNumber() + ' over WebUsb';
+  }
+
+  getSerialNumber(): string {
+    return assertExists(this.device.serialNumber);
   }
 
   /* This is called when a usb USBConnectionEvent of type 'disconnect' event is
@@ -61,5 +63,13 @@ export class AndroidWebusbTarget implements RecordingTargetV2 {
         new TracedTracingSession(adbStream, tracingSessionListener);
     await tracingSession.initConnection();
     return tracingSession;
+  }
+
+  async isInterfaceAvailable(): Promise<boolean> {
+    return this.adbConnection.isInterfaceAvailable();
+  }
+
+  async resetDevice(): Promise<void> {
+    await this.adbConnection.resetDevice();
   }
 }

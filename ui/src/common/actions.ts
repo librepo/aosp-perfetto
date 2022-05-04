@@ -866,6 +866,12 @@ export const StateActions = {
     state.lastRecordingError = undefined;
   },
 
+  setTargetNeedsReset(
+      state: StateDraft, args: {status?: string, needsReset: boolean}): void {
+    state.recordingTargetStatus = args.status;
+    state.recordingTargetNeedsReset = args.needsReset;
+  },
+
   setAnalyzePageQuery(state: StateDraft, args: {query: string}): void {
     state.analyzePageQuery = args.query;
   },

@@ -29,11 +29,15 @@ import {
   TargetInfo
 } from '../common/recordingV2/recording_interfaces_v2';
 import {
-  ANDROID_WEBUSB_TARGET_FACTORY
+  ANDROID_WEBUSB_TARGET_FACTORY,
+  AndroidWebusbTargetFactory
 } from '../common/recordingV2/target_factories/android_webusb_target_factory';
 import {
   targetFactoryRegistry
 } from '../common/recordingV2/target_factory_registry';
+import {
+  AndroidWebusbTarget
+} from '../common/recordingV2/targets/android_webusb_target';
 import {
   getBuiltinChromeCategoryList,
   hasActiveProbes,
@@ -72,6 +76,27 @@ import {
   Toggle,
   ToggleAttrs
 } from './record_widgets';
+
+function assignRecordingTarget(target: RecordingTargetV2) {
+  globals.recordingTargetV2 = target;
+  if (target && target.getInfo().recordingMethod === 'WEBUSB') {
+    console.log('XXX changed to webusb target');
+    (target as AndroidWebusbTarget)
+        .isInterfaceAvailable()
+        .then(isInterfaceAvailable => {
+          const status = isInterfaceAvailable ?
+              undefined :
+              'Connecting this target over WebUSB requires stopping the websocket connection to it.';
+          globals.dispatch(Actions.setTargetNeedsReset(
+              {status, needsReset: !isInterfaceAvailable}));
+          console.log('setting target status to: ' + status);
+          globals.rafScheduler.scheduleFullRedraw();  // TODO: remove this
+        });
+  } else {
+    globals.dispatch(
+        Actions.setTargetNeedsReset({status: undefined, needsReset: false}));
+  }
+}
 
 function RecSettings(cssClass: string) {
   const S = (x: number) => x * 1000;
@@ -756,7 +781,7 @@ function RecordHeader() {
       m('.top-part',
         m('.target-and-status',
           RecordingPlatformSelection(),
-          RecordingStatusLabel(),
+          StatusLabel(),
           ErrorLabel()),
         recordingButtons()),
       RecordingNotes());
@@ -812,7 +837,7 @@ function RecordingPlatformSelection() {
 
 function addAndroidDevice(): void {
   const onFulfilled = (recordingTargetV2: RecordingTargetV2) => {
-    globals.recordingTargetV2 = recordingTargetV2;
+    assignRecordingTarget(recordingTargetV2);
     globals.rafScheduler.scheduleFullRedraw();
   };
   const onRejected = (e: Error) => {
@@ -826,15 +851,16 @@ function addAndroidDevice(): void {
       throw e;
     }
   };
-  assertExists(targetFactoryRegistry.get(ANDROID_WEBUSB_TARGET_FACTORY))
+  (assertExists(targetFactoryRegistry.get(ANDROID_WEBUSB_TARGET_FACTORY)) as
+   AndroidWebusbTargetFactory)
       .connectNewTarget()
       .then(onFulfilled, onRejected);
 }
 
 async function onTargetChange(targetName: string): Promise<void> {
   const allTargets = targetFactoryRegistry.listTargets();
-  globals.recordingTargetV2 =
-      allTargets.find(t => t.getName() === targetName) || allTargets[0];
+  assignRecordingTarget(
+      allTargets.find(t => t.getName() === targetName) || allTargets[0]);
   globals.rafScheduler.scheduleFullRedraw();
 }
 
@@ -1244,6 +1270,12 @@ async function onStartRecordingPressed(): Promise<void> {
     return;
   }
 
+  if (globals.state.recordingTargetNeedsReset) {
+    await (globals.recordingTargetV2 as AndroidWebusbTarget).resetDevice();
+    globals.dispatch(
+        Actions.setTargetNeedsReset({status: undefined, needsReset: false}));
+  }
+
   const targetInfo = globals.recordingTargetV2.getInfo();
   if (targetInfo.targetType === 'ANDROID' ||
       targetInfo.targetType === 'CHROME') {
@@ -1317,10 +1349,11 @@ async function onStartRecordingPressed(): Promise<void> {
   }
 }
 
-function RecordingStatusLabel() {
-  const recordingStatus = globals.state.recordingStatus;
-  if (!recordingStatus) return [];
-  return m('label', recordingStatus);
+function StatusLabel() {
+  const status =
+      globals.state.recordingStatus || globals.state.recordingTargetStatus;
+  if (!status) return [];
+  return m('label', status);
 }
 
 function ErrorLabel() {
@@ -1436,13 +1469,13 @@ export const RecordPageV2 = createPage({
   view({attrs}: m.Vnode<PageAttrs>): void |
   m.Children {
     if (!globals.recordingTargetV2) {
-      globals.recordingTargetV2 = targetFactoryRegistry.listTargets()[0];
+      assignRecordingTarget(targetFactoryRegistry.listTargets()[0]);
     }
 
     window.addEventListener('onDeviceChange', () => {
       // re-initialise the target because the previous target may have
       // been disconnected
-      globals.recordingTargetV2 = targetFactoryRegistry.listTargets()[0];
+      assignRecordingTarget(targetFactoryRegistry.listTargets()[0]);
       // redraw, to add/remove connected/disconnected target
       globals.rafScheduler.scheduleFullRedraw();
     });
