@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1c100fa_2316ea0c",
+        "filename": "tools/add_tp_diff_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-05-04T08:59:50Z",
+      "side": 1,
+      "message": "I don\u0027t really know what do you mean here so it might not be useful when more people will start working on TP",
+      "range": {
+        "startLine": 167,
+        "startChar": 10,
+        "endLine": 167,
+        "endChar": 17
+      },
+      "revId": "e06939d8903eb4e66a20da7f80768f88b4bd02c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
