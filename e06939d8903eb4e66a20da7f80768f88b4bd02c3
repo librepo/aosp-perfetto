@@ -46,6 +46,30 @@
       },
       "revId": "e06939d8903eb4e66a20da7f80768f88b4bd02c3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d19c0c07_3f4d0d21",
+        "filename": "tools/add_tp_diff_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-05-04T09:05:30Z",
+      "side": 1,
+      "message": "Nope, I guess it is as simple as it can be without refactor of /index. LGTM",
+      "parentUuid": "32cb3702_dbbb7ddf",
+      "range": {
+        "startLine": 167,
+        "startChar": 10,
+        "endLine": 167,
+        "endChar": 17
+      },
+      "revId": "e06939d8903eb4e66a20da7f80768f88b4bd02c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
