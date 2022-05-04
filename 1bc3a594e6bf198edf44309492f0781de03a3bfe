@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8e9c31c_02a375d5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-05-04T03:28:09Z",
+      "side": 1,
+      "message": "Could we make this work for non-incremental timestamps too in the same go? Otherwise we\u0027d need to make a breaking change in the future when we implement that behavior.",
+      "range": {
+        "startLine": 19,
+        "startChar": 27,
+        "endLine": 19,
+        "endChar": 62
+      },
+      "revId": "1bc3a594e6bf198edf44309492f0781de03a3bfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c1aa67c5_06a32b51",
@@ -14,6 +37,23 @@
       "writtenOn": "2022-05-03T21:27:26Z",
       "side": 1,
       "message": "Thanks Mohit! A few nits mostly for the test 😊",
+      "revId": "1bc3a594e6bf198edf44309492f0781de03a3bfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "900d2471_18cf15e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-05-04T03:28:09Z",
+      "side": 1,
+      "message": "Nice, this will help with trace sizes!",
       "revId": "1bc3a594e6bf198edf44309492f0781de03a3bfe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -43,6 +83,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "712fb1a7_9a5ef1b3",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-05-04T03:28:09Z",
+      "side": 1,
+      "message": "nit: nanoseconds is one word",
+      "range": {
+        "startLine": 364,
+        "startChar": 49,
+        "endLine": 364,
+        "endChar": 56
+      },
+      "revId": "1bc3a594e6bf198edf44309492f0781de03a3bfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e09fd4e_1a6478e5",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-05-04T03:28:09Z",
+      "side": 1,
+      "message": "Could we replace the existing calls to Flush + StopBlocking + ReadTraceBlocking with this?",
+      "range": {
+        "startLine": 794,
+        "startChar": 27,
+        "endLine": 794,
+        "endChar": 52
+      },
+      "revId": "1bc3a594e6bf198edf44309492f0781de03a3bfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "655abc23_c73af6dd",
         "filename": "src/tracing/test/api_integrationtest.cc",
         "patchSetId": 2
@@ -60,6 +146,23 @@
         "endLine": 998,
         "endChar": 14
       },
+      "revId": "1bc3a594e6bf198edf44309492f0781de03a3bfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6c2db5d_c0b1fa47",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1002,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-05-04T03:28:09Z",
+      "side": 1,
+      "message": "Maybe do a std::this_thread::yield() in here to make this a little less intense.",
       "revId": "1bc3a594e6bf198edf44309492f0781de03a3bfe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -123,6 +226,30 @@
       "writtenOn": "2022-05-03T21:27:26Z",
       "side": 1,
       "message": "I don\u0027t think we can expect equality for these timestamps (or thread timestamps below), even if just looking at #digits, because there could be arbitrary work/delays involved (e.g. kernel spin locks, device suspend, who knows -- it\u0027s plausible that things occasionally take 10x longer and that\u0027d cause flaky tests).\n\nTo be safe, I\u0027d suggest that we only expect greater-than the slept-for-time, e.g.\n\n  int min_delta \u003d 1000 * (unit_multiplier \u003d\u003d 1 ? 1000 : 0);\n  EXPECT_GT(...timestamp, min_delta);",
+      "range": {
+        "startLine": 1051,
+        "startChar": 4,
+        "endLine": 1051,
+        "endChar": 13
+      },
+      "revId": "1bc3a594e6bf198edf44309492f0781de03a3bfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "306ee6a2_1d82582c",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1051,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-05-04T03:28:09Z",
+      "side": 1,
+      "message": "Yeah, the current way seems quite prone to being flaky. The other thing we could try is measuring timestamps around the trace point here and making sure the times recorded in the trace are bounded by them and have the expected relative magnitude.",
+      "parentUuid": "ce942a46_7811865a",
       "range": {
         "startLine": 1051,
         "startChar": 4,
