@@ -150,27 +150,34 @@ CREATE TABLE android_sysui_cuj_surfaceflinger_composite_slices AS
 
 DROP VIEW IF EXISTS android_sysui_cuj_surfaceflinger_commit_composite_frames_in_cuj;
 CREATE VIEW android_sysui_cuj_surfaceflinger_commit_composite_frames_in_cuj AS
-  WITH commit_to_composite AS (
+  WITH composite_to_commit AS (
     SELECT
       commits.vsync,
-      commits.ts AS commit_ts,
-      commits.name AS name,
-      commits.expected_vsync_ts,
-      min(composite.ts) AS composite_ts
-      FROM android_sysui_cuj_surfaceflinger_commit_slices_in_cuj commits
-      JOIN android_sysui_cuj_surfaceflinger_composite_slices composite ON composite.ts > commits.ts_end
-      GROUP BY commits.vsync
+      max(commits.ts) AS commit_ts,
+      composite.ts AS composite_ts,
+      composite.ts_end AS composite_ts_end
+      FROM android_sysui_cuj_sf_ts_boundaries cuj
+      JOIN android_sysui_cuj_surfaceflinger_composite_slices composite ON composite.ts >= cuj.ts AND composite.ts <= cuj.ts_end
+      JOIN android_sysui_cuj_surfaceflinger_commit_slices_in_cuj commits ON composite.ts > commits.ts_end
+      GROUP BY composite.ts
+  ),
+  frames AS (
+    SELECT
+      commits.vsync,
+      commits.ts AS ts,
+      max(commits.ts_end, COALESCE(min(composite_ts_end), 0)) AS ts_end,
+      max(commits.ts_end, COALESCE(min(composite_ts_end), 0)) - commits.ts AS dur,
+      commits.expected_vsync_ts
+    FROM android_sysui_cuj_surfaceflinger_commit_slices_in_cuj commits
+    LEFT JOIN composite_to_commit composite
+    USING(vsync)
+    GROUP BY (commits.vsync)
   )
   SELECT
-    vsync,
-    match.commit_ts AS ts,
-    composite.ts_end AS ts_end,
-    composite.ts_end - match.commit_ts AS dur,
-    match.expected_vsync_ts,
-    lag(composite.ts_end) OVER (ORDER BY composite.ts_end ASC) AS ts_prev_frame_end,
-    lead(match.commit_ts) OVER (ORDER BY match.commit_ts ASC) AS ts_next_frame_start
-  FROM commit_to_composite match
-  JOIN android_sysui_cuj_surfaceflinger_composite_slices composite ON match.composite_ts = composite.ts;
+    *,
+    lag(ts_end) OVER (ORDER BY ts_end ASC) AS ts_prev_frame_end,
+    lead(ts) OVER (ORDER BY ts ASC) AS ts_next_frame_start
+  FROM frames;
 
 -- All SF frames in the CUJ
 DROP TABLE IF EXISTS android_sysui_cuj_surfaceflinger_main_thread_frames;
@@ -184,7 +191,7 @@ SELECT * FROM android_sysui_cuj_surfaceflinger_commit_composite_frames_in_cuj;
 DROP TABLE IF EXISTS android_sysui_cuj_sf_ts_boundaries;
 CREATE TABLE android_sysui_cuj_sf_ts_boundaries AS
 SELECT ts, ts_end - ts AS dur, ts_end
-FROM (SELECT MIN(ts) AS ts, MAX(ts_end) AS ts_end FROM android_sysui_cuj_surfaceflinger_main_thread_frames);
+FROM (SELECT MIN(ts) AS ts, MAX(ts_end) AS ts_end FROM android_sysui_cuj_surfaceflinger_main_thread_frames JOIN android_sysui_cuj_sf_vsync_boundaries ON vsync == vsync_min OR vsync == vsync_max);
 
 DROP TABLE IF EXISTS android_sysui_cuj_surfaceflinger_main_thread_slices_in_cuj;
 CREATE TABLE android_sysui_cuj_surfaceflinger_main_thread_slices_in_cuj AS
