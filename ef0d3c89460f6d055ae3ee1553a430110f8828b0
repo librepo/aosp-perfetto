@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "464c0017_a758ce53",
+        "filename": "src/trace_processor/metrics/sql/android/android_sysui_cuj_surfaceflinger.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-04T23:30:39Z",
+      "side": 1,
+      "message": "IMO this code is becoming quite difficult to reason about. I think some functions might help here (see https://perfetto.dev/docs/analysis/metrics#create_function- and https://perfetto.dev/docs/analysis/metrics#create_view_function-)\n\nLet\u0027s discuss this offline.",
+      "range": {
+        "startLine": 152,
+        "startChar": 78,
+        "endLine": 162,
+        "endChar": 27
+      },
+      "revId": "ef0d3c89460f6d055ae3ee1553a430110f8828b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
