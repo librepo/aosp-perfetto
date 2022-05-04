@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01699950_b599577f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-04T23:31:59Z",
+      "side": 1,
+      "message": "LGTM but like aosp/2085517 I think some fucntions or view functions will simplify this code.",
+      "revId": "6c8d8f6fe69a36ff526fa84842050748f2b6ca7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
