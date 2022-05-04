@@ -51,6 +51,24 @@
       "parentUuid": "6289c0d3_37dba283",
       "revId": "1b081e6faadb423c7d70c2a4aba8609f29f42341",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6160c23f_a26b37a2",
+        "filename": "ui/src/controller/pivot_table_redux_controller.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-05-04T13:55:02Z",
+      "side": 1,
+      "message": "I suggest filing a bug and then leaving a TODO(b/###) if leaving for a future CL (but if it is trivial and you are going to immediately do it you can skip this).\n\nBut yeah I don\u0027t mind.",
+      "parentUuid": "ddcc0df3_092224f3",
+      "revId": "1b081e6faadb423c7d70c2a4aba8609f29f42341",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
