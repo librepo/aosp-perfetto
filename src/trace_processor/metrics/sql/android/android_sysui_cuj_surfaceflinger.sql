@@ -218,20 +218,27 @@ CREATE TABLE android_sysui_cuj_surfaceflinger_renderengine_slices_in_cuj AS
   ON slice.ts >= cuj_boundaries.ts AND slice.ts <= cuj_boundaries.ts_end
   WHERE slice.dur > 0;
 
-DROP VIEW IF EXISTS android_sysui_cuj_gcs_to_mt_match;
-CREATE VIEW android_sysui_cuj_gcs_to_mt_match AS
--- Match Mainthread slice with the first GPU Completion that begins during it
+DROP TABLE IF EXISTS android_sysui_cuj_sf_gcs_to_mt_match;
+CREATE TABLE android_sysui_cuj_sf_gcs_to_mt_match AS
+  WITH gcs_to_frame AS (
+    SELECT
+    idx,
+    min(vsync) as vsync
+    FROM android_sysui_cuj_surfaceflinger_gpu_completion_slices_in_cuj gcs
+    JOIN android_sysui_cuj_surfaceflinger_main_thread_frames mtf
+    ON gcs.ts > mtf.ts AND gcs.ts < mtf.ts + mtf.dur
+    GROUP BY idx
+  )
 SELECT
-gcs.ts AS gcs_ts,
-gcs.ts_end AS gcs_ts_end,
-gcs.dur AS gcs_dur,
-gcs.idx AS idx,
-mtf.ts AS mts_ts,
-mtf.vsync AS vsync
-FROM android_sysui_cuj_surfaceflinger_gpu_completion_slices_in_cuj gcs
--- join with all previous render frames but take latest start time
-JOIN android_sysui_cuj_surfaceflinger_main_thread_frames mtf ON gcs.ts > mtf.ts AND gcs.ts < mtf.ts + mtf.dur
-GROUP BY gcs.ts, gcs.ts_end, gcs.dur, gcs.idx;
+  gcs.ts AS gcs_ts,
+  gcs.ts_end AS gcs_ts_end,
+  gcs.dur AS gcs_dur,
+  gcs.idx AS idx,
+  frame.ts AS mts_ts,
+  frame.vsync AS vsync
+FROM android_sysui_cuj_surfaceflinger_main_thread_frames frame
+LEFT JOIN gcs_to_frame USING(vsync)
+LEFT JOIN android_sysui_cuj_surfaceflinger_gpu_completion_slices_in_cuj gcs USING(idx);
 
 -- Those SurfaceFlinger Frames where we missed the deadline
 -- To avoid overlap - which could result in counting janky slices more than once - we limit the
@@ -260,5 +267,5 @@ SELECT
   CAST(1 AS INTEGER) AS app_missed
 FROM android_sysui_cuj_sf_actual_frame_timeline_slice frame
 JOIN android_sysui_cuj_surfaceflinger_main_thread_frames mtf ON frame.name = mtf.vsync
-LEFT JOIN android_sysui_cuj_gcs_to_mt_match gcs ON gcs.vsync = frame.name
+LEFT JOIN android_sysui_cuj_sf_gcs_to_mt_match gcs ON gcs.vsync = frame.name
 WHERE frame.jank_type != 'None';
