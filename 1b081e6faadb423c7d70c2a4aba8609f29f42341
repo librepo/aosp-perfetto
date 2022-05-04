@@ -69,6 +69,24 @@
       "parentUuid": "ddcc0df3_092224f3",
       "revId": "1b081e6faadb423c7d70c2a4aba8609f29f42341",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "864c59e0_02fd00cc",
+        "filename": "ui/src/controller/pivot_table_redux_controller.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-05-04T16:07:21Z",
+      "side": 1,
+      "message": "Filed https://b.corp.google.com/issues/231440970",
+      "parentUuid": "6160c23f_a26b37a2",
+      "revId": "1b081e6faadb423c7d70c2a4aba8609f29f42341",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
