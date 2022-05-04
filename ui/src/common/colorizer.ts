@@ -47,7 +47,7 @@ export const GRAY_COLOR: Color = {
   c: 'grey',
   h: 0,
   s: 0,
-  l: 62
+  l: 62,
 };
 
 function hash(s: string, max: number): number {
