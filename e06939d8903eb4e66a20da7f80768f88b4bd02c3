@@ -70,6 +70,30 @@
       },
       "revId": "e06939d8903eb4e66a20da7f80768f88b4bd02c3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c81f9fb_ebad62a7",
+        "filename": "tools/add_tp_diff_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-05-04T09:05:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d19c0c07_3f4d0d21",
+      "range": {
+        "startLine": 167,
+        "startChar": 10,
+        "endLine": 167,
+        "endChar": 17
+      },
+      "revId": "e06939d8903eb4e66a20da7f80768f88b4bd02c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
