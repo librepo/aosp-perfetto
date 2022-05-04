@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bda41549_7199fc35",
+        "filename": "test/trace_processor/parsing/sched_blocked_reason.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-04T08:46:39Z",
+      "side": 1,
+      "message": "Nit: no need for \u0027as io_wait\u0027",
+      "revId": "6450ce62c8bcacb248e8228158d4bdc0b92fddbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
