@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac69038e_579ca714",
+        "filename": "src/trace_processor/util/protozero_to_text.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-05-04T19:37:20Z",
+      "side": 1,
+      "message": "I would be tempted to inline since it\u0027s only used once and it has so many args - but up to you either way.",
+      "revId": "2a8ed415e8bc9ab89cfcc36077e6da93f8d1ba4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
