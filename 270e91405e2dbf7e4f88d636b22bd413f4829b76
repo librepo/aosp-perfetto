@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1c7b6fb_31f92865",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-04T23:24:33Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "270e91405e2dbf7e4f88d636b22bd413f4829b76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b167410_012a3d9b",
+        "filename": "src/trace_processor/importers/common/clock_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-04T23:24:33Z",
+      "side": 1,
+      "message": "nit: return base::nullopt;",
+      "range": {
+        "startLine": 315,
+        "startChar": 16,
+        "endLine": 316,
+        "endChar": 18
+      },
+      "revId": "270e91405e2dbf7e4f88d636b22bd413f4829b76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2605d9f_2daa38ef",
+        "filename": "src/trace_processor/importers/common/clock_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-04T23:24:33Z",
+      "side": 1,
+      "message": "return buf.ToStdString()",
+      "range": {
+        "startLine": 336,
+        "startChar": 39,
+        "endLine": 336,
+        "endChar": 56
+      },
+      "revId": "270e91405e2dbf7e4f88d636b22bd413f4829b76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96494380_15e3d64a",
+        "filename": "src/trace_processor/importers/common/clock_tracker.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-04T23:24:33Z",
+      "side": 1,
+      "message": "Should we not just make this a constant REALTIME?",
+      "range": {
+        "startLine": 199,
+        "startChar": 0,
+        "endLine": 199,
+        "endChar": 34
+      },
+      "revId": "270e91405e2dbf7e4f88d636b22bd413f4829b76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
