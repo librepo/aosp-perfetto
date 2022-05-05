@@ -74,6 +74,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0a1abede_abc5836c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-05-05T15:10:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "303f37ed_6690a132",
+      "range": {
+        "startLine": 19,
+        "startChar": 27,
+        "endLine": 19,
+        "endChar": 62
+      },
+      "revId": "1bc3a594e6bf198edf44309492f0781de03a3bfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c1aa67c5_06a32b51",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -347,6 +371,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "320cf33a_d776d588",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1002,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-05-05T15:10:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1cc2231c_346c5b7e",
+      "revId": "1bc3a594e6bf198edf44309492f0781de03a3bfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad16df2e_3c0fb8f9",
@@ -526,6 +568,30 @@
       "side": 1,
       "message": "Correct, I think the only way to catch that safely would be by doing what Sami suggested: also capturing the elapsed time and comparing that the reported delta falls into the boundary, conceptually something like this in addition to the GT check: \n\n  auto before_e1_ts \u003d Now(); // or ThreadNow()\n  TRACE_EVENT_BEGIN(..);\n  SpinForThreadTimeNanos(1000000);\n  TRACE_EVENT_BEGIN(..);\n  auto after_e2_ts \u003d Now(); // or ThreadNow()\n  auto max_e2_delta \u003d (after_e2_ts - before_e1_ts) / unit_multiplier;\n  ...\n  EXPECT_LT(e2_timestamp, max_e2_delta);\n\nWe try to avoid assumptions about how fast/slow a system is reasonably executing a test, because they can execute in parallel and possibly in virtualized/shared environments etc. Even taking 10x slower for an arbitrary sleep is not unreasonable at scale - weird things happen, devices can go to sleep, etc.",
       "parentUuid": "daae6898_3ff206a1",
+      "range": {
+        "startLine": 1051,
+        "startChar": 4,
+        "endLine": 1051,
+        "endChar": 13
+      },
+      "revId": "1bc3a594e6bf198edf44309492f0781de03a3bfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7991803_8756bc8b",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1051,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-05-05T15:10:36Z",
+      "side": 1,
+      "message": "makes sense. Thanks.",
+      "parentUuid": "49a6e442_894eb940",
       "range": {
         "startLine": 1051,
         "startChar": 4,
