@@ -53,26 +53,7 @@ Column::Column(const char* name,
       col_idx_in_table_(col_idx_in_table),
       row_map_idx_(row_map_idx),
       string_pool_(table->string_pool_) {
-  switch (type_) {
-    case ColumnType::kInt32:
-      PERFETTO_CHECK(nullable_vector<int32_t>().IsDense() == IsDense());
-      break;
-    case ColumnType::kUint32:
-      PERFETTO_CHECK(nullable_vector<uint32_t>().IsDense() == IsDense());
-      break;
-    case ColumnType::kInt64:
-      PERFETTO_CHECK(nullable_vector<int64_t>().IsDense() == IsDense());
-      break;
-    case ColumnType::kDouble:
-      PERFETTO_CHECK(nullable_vector<double>().IsDense() == IsDense());
-      break;
-    case ColumnType::kString:
-      PERFETTO_CHECK(nullable_vector<StringPool::Id>().IsDense() == IsDense());
-      break;
-    case ColumnType::kId:
-    case ColumnType::kDummy:
-      break;
-  }
+  DcheckFlagsValidity();
 }
 
 Column Column::DummyColumn(const char* name,
@@ -486,6 +467,46 @@ void Column::StableSortNumeric(std::vector<uint32_t>* out) const {
 const RowMap& Column::row_map() const {
   PERFETTO_DCHECK(type_ != ColumnType::kDummy);
   return table_->row_maps_[row_map_idx_];
+}
+
+void Column::DcheckFlagsValidity() const {
+  // Check that the dense-ness of the column and the nullable vector match.
+  switch (type_) {
+    case ColumnType::kInt32:
+      PERFETTO_DCHECK(nullable_vector<int32_t>().IsDense() == IsDense());
+      break;
+    case ColumnType::kUint32:
+      PERFETTO_DCHECK(nullable_vector<uint32_t>().IsDense() == IsDense());
+      break;
+    case ColumnType::kInt64:
+      PERFETTO_DCHECK(nullable_vector<int64_t>().IsDense() == IsDense());
+      break;
+    case ColumnType::kDouble:
+      PERFETTO_DCHECK(nullable_vector<double>().IsDense() == IsDense());
+      break;
+    case ColumnType::kString:
+      PERFETTO_DCHECK(nullable_vector<StringPool::Id>().IsDense() == IsDense());
+      break;
+    case ColumnType::kId:
+    case ColumnType::kDummy:
+      break;
+  }
+
+  if (IsDense()) {
+    // The dense flag should only be set when the column is nullable.
+    PERFETTO_DCHECK(IsNullable());
+  }
+
+  if (IsSetId()) {
+    // The sorted flag should always be set for set id columns.
+    PERFETTO_DCHECK(IsSorted());
+
+    // The non-null flag should always be set for set id columns.
+    PERFETTO_DCHECK(!IsNullable());
+
+    // The column type should always be kUint32.
+    PERFETTO_DCHECK(IsColumnType<uint32_t>());
+  }
 }
 
 }  // namespace trace_processor

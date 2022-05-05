@@ -80,6 +80,10 @@ struct IdHelper<RootParentTable, Class> {
 // code size.
 class MacroTable : public Table {
  public:
+  // Bit-wise OR constant containing column flags which should *not* be
+  // inherited implicitly by child tables.
+  static constexpr uint32_t kNoInheritFlags = Column::Flag::kSetId;
+
   MacroTable(const char* name, StringPool* pool, Table* parent)
       : Table(pool, parent), name_(name), parent_(parent) {
     row_maps_.emplace_back();
@@ -223,6 +227,16 @@ class MacroTable : public Table {
   case ColumnIndex::name:                               \
     return TypedColumn<type>::default_flags();
 
+#define PERFETTO_TP_PARENT_COLUMN_FLAG_HAS_FLAG_COL(type, name, flags) \
+  case ColumnIndex::name:                                              \
+    return (static_cast<uint32_t>(flags) |                             \
+            TypedColumn<type>::default_flags()) &                      \
+           !kNoInheritFlags;
+
+#define PERFETTO_TP_PARENT_COLUMN_FLAG_NO_FLAG_COL(type, name) \
+  case ColumnIndex::name:                                      \
+    return TypedColumn<type>::default_flags() & !kNoInheritFlags;
+
 #define PERFETTO_TP_COLUMN_FLAG_CHOOSER(type, name, maybe_flags, fn, ...) fn
 
 // MSVC has slightly different rules about __VA_ARGS__ expansion. This makes it
@@ -235,6 +249,11 @@ class MacroTable : public Table {
       __VA_ARGS__, PERFETTO_TP_COLUMN_FLAG_HAS_FLAG_COL,      \
       PERFETTO_TP_COLUMN_FLAG_NO_FLAG_COL)(__VA_ARGS__))
 
+#define PERFETTO_TP_PARENT_COLUMN_FLAG(...)                     \
+  PERFETTO_TP_EXPAND_VA_ARGS(PERFETTO_TP_COLUMN_FLAG_CHOOSER(   \
+      __VA_ARGS__, PERFETTO_TP_PARENT_COLUMN_FLAG_HAS_FLAG_COL, \
+      PERFETTO_TP_PARENT_COLUMN_FLAG_NO_FLAG_COL)(__VA_ARGS__))
+
 // Creates the sparse vector with the given flags.
 #define PERFETTO_TP_TABLE_CONSTRUCTOR_SV(type, name, ...)               \
   name##_ =                                                             \
@@ -245,7 +264,7 @@ class MacroTable : public Table {
 // Invokes the chosen column constructor by passing the given args.
 #define PERFETTO_TP_TABLE_CONSTRUCTOR_COLUMN(type, name, ...)               \
   columns_.emplace_back(#name, &name##_, FlagsForColumn(ColumnIndex::name), \
-                        this, static_cast<uint32_t>(columns_.size()), \
+                        this, static_cast<uint32_t>(columns_.size()),       \
                         static_cast<uint32_t>(row_maps_.size()) - 1);
 
 // Inserts the value into the corresponding column.
