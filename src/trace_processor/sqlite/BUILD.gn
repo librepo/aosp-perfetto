@@ -26,8 +26,6 @@ if (enable_perfetto_trace_processor_sqlite) {
       "db_sqlite_table.cc",
       "db_sqlite_table.h",
       "query_cache.h",
-      "query_constraints.cc",
-      "query_constraints.h",
       "register_function.cc",
       "register_function.h",
       "scoped_db.h",
@@ -48,6 +46,7 @@ if (enable_perfetto_trace_processor_sqlite) {
       "window_operator_table.h",
     ]
     deps = [
+      ":query_constraints",
       "..:ftrace_descriptors",
       "..:metatrace",
       "../../../gn:default_deps",
@@ -57,10 +56,22 @@ if (enable_perfetto_trace_processor_sqlite) {
       "../../base",
       "../containers",
       "../db",
+      "../dynamic",
       "../importers/common",
       "../storage",
       "../types",
       "../util",
+    ]
+  }
+
+  source_set("query_constraints") {
+    sources = [
+      "query_constraints.cc",
+      "query_constraints.h",
+    ]
+    deps = [
+      "../../../gn:default_deps",
+      "../../base",
     ]
   }
 
@@ -74,6 +85,7 @@ if (enable_perfetto_trace_processor_sqlite) {
       "sqlite_utils_unittest.cc",
     ]
     deps = [
+      ":query_constraints",
       ":sqlite",
       "../../../gn:default_deps",
       "../../../gn:gtest_and_gmock",
