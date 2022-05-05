@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "851d7da2_fc5170cb",
+        "filename": "src/trace_processor/importers/common/clock_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-05-05T11:21:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b167410_012a3d9b",
+      "range": {
+        "startLine": 315,
+        "startChar": 16,
+        "endLine": 316,
+        "endChar": 18
+      },
+      "revId": "270e91405e2dbf7e4f88d636b22bd413f4829b76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2605d9f_2daa38ef",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f60ce525_a5a05847",
+        "filename": "src/trace_processor/importers/common/clock_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-05-05T11:21:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2605d9f_2daa38ef",
+      "range": {
+        "startLine": 336,
+        "startChar": 39,
+        "endLine": 336,
+        "endChar": 56
+      },
+      "revId": "270e91405e2dbf7e4f88d636b22bd413f4829b76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96494380_15e3d64a",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-05-04T23:24:33Z",
       "side": 1,
       "message": "Should we not just make this a constant REALTIME?",
+      "range": {
+        "startLine": 199,
+        "startChar": 0,
+        "endLine": 199,
+        "endChar": 34
+      },
+      "revId": "270e91405e2dbf7e4f88d636b22bd413f4829b76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9de33a2_6f2be992",
+        "filename": "src/trace_processor/importers/common/clock_tracker.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-05-05T11:21:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96494380_15e3d64a",
       "range": {
         "startLine": 199,
         "startChar": 0,
