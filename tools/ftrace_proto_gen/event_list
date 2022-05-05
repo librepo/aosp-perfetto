@@ -245,6 +245,7 @@ f2fs/f2fs_get_data_block
 f2fs/f2fs_get_victim
 f2fs/f2fs_iget
 f2fs/f2fs_iget_exit
+f2fs/f2fs_iostat
 f2fs/f2fs_new_inode
 f2fs/f2fs_readpage
 f2fs/f2fs_reserve_new_block

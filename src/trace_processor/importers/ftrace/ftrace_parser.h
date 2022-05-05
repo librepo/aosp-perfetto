@@ -177,6 +177,8 @@ class FtraceParser {
   void ParseWakeSourceDeactivate(int64_t timestamp, protozero::ConstBytes);
   void ParseSuspendResume(int64_t timestamp, protozero::ConstBytes);
 
+  void ParseF2fsIostat(int64_t timestamp, protozero::ConstBytes);
+
   TraceProcessorContext* context_;
   RssStatTracker rss_stat_tracker_;
   DrmTracker drm_tracker_;
@@ -231,6 +233,28 @@ class FtraceParser {
   const StringId cros_ec_arg_sample_ts_id_;
   const StringId ufs_clkgating_id_;
   const StringId ufs_command_count_id_;
+  const StringId f2fs_iostat_app_write_id_;
+  const StringId f2fs_iostat_app_direct_id_;
+  const StringId f2fs_iostat_app_buffered_id_;
+  const StringId f2fs_iostat_app_mapped_id_;
+  const StringId f2fs_iostat_fs_data_id_;
+  const StringId f2fs_iostat_fs_node_id_;
+  const StringId f2fs_iostat_fs_meta_id_;
+  const StringId f2fs_iostat_gc_data_id_;
+  const StringId f2fs_iostat_gc_node_id_;
+  const StringId f2fs_iostat_cp_data_id_;
+  const StringId f2fs_iostat_cp_node_id_;
+  const StringId f2fs_iostat_cp_meta_id_;
+  const StringId f2fs_iostat_app_read_id_;
+  const StringId f2fs_iostat_app_direct_read_id_;
+  const StringId f2fs_iostat_app_buffered_read_id_;
+  const StringId f2fs_iostat_app_mapped_read_id_;
+  const StringId f2fs_iostat_fs_data_read_id_;
+  const StringId f2fs_iostat_fs_gdata_read_id_;
+  const StringId f2fs_iostat_fs_cdata_read_id_;
+  const StringId f2fs_iostat_fs_node_read_id_;
+  const StringId f2fs_iostat_fs_meta_read_id_;
+  const StringId f2fs_iostat_fs_discard_id_;
 
   struct FtraceMessageStrings {
     // The string id of name of the event field (e.g. sched_switch's id).
