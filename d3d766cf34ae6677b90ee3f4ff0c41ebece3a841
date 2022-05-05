@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "060ccbce_9276be47",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 992,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-05-05T17:42:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23d1aa3d_325a7e1e",
+      "range": {
+        "startLine": 992,
+        "startChar": 47,
+        "endLine": 992,
+        "endChar": 61
+      },
+      "revId": "d3d766cf34ae6677b90ee3f4ff0c41ebece3a841",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f827619c_5f9a5644",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-05-05T16:28:05Z",
       "side": 1,
       "message": "Maybe add an \"Incremental\" suffix to make the difference to above test even more explicit 😊",
+      "range": {
+        "startLine": 1054,
+        "startChar": 46,
+        "endLine": 1054,
+        "endChar": 47
+      },
+      "revId": "d3d766cf34ae6677b90ee3f4ff0c41ebece3a841",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9e59507_3039cb9c",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1054,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-05-05T17:42:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f827619c_5f9a5644",
       "range": {
         "startLine": 1054,
         "startChar": 46,
