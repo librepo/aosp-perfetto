@@ -36,8 +36,7 @@ export class AndroidWebusbTarget implements RecordingTargetV2 {
   }
 
   getName(): string {
-    return assertExists(this.device.productName) + ' ' +
-        assertExists(this.device.serialNumber) + 'over WebUsb';
+    return assertExists(this.device.productName) + ' over WebUsb';
   }
 
   /* This is called when a usb USBConnectionEvent of type 'disconnect' event is
