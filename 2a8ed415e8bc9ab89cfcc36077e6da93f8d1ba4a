@@ -16,6 +16,24 @@
       "message": "I would be tempted to inline since it\u0027s only used once and it has so many args - but up to you either way.",
       "revId": "2a8ed415e8bc9ab89cfcc36077e6da93f8d1ba4a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "511e341f_21c2fb57",
+        "filename": "src/trace_processor/util/protozero_to_text.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-05-05T09:34:05Z",
+      "side": 1,
+      "message": "Done, thanks.\n\nI also had to add an extra newline to handle the case where NewLinesMode !\u003d kIncludeNewLines.",
+      "parentUuid": "ac69038e_579ca714",
+      "revId": "2a8ed415e8bc9ab89cfcc36077e6da93f8d1ba4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
