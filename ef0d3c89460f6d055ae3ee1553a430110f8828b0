@@ -46,6 +46,30 @@
       },
       "revId": "ef0d3c89460f6d055ae3ee1553a430110f8828b0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "159d2490_10f86395",
+        "filename": "src/trace_processor/metrics/sql/android/android_sysui_cuj_surfaceflinger.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-05T19:20:32Z",
+      "side": 1,
+      "message": "Discussed offline. We\u0027re going to land this and figure out a better shape for the metric as a whole in follow-ups.",
+      "parentUuid": "5c82c45d_f5863c4a",
+      "range": {
+        "startLine": 152,
+        "startChar": 78,
+        "endLine": 162,
+        "endChar": 27
+      },
+      "revId": "ef0d3c89460f6d055ae3ee1553a430110f8828b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
