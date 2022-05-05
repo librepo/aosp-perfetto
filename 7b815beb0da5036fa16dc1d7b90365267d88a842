@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dcb6e88_b8d05cc7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1651802
+      },
+      "writtenOn": "2022-05-05T21:21:30Z",
+      "side": 1,
+      "message": "Can I put all the f2fs iostat counters in one group such as \"f2fs iostat\" like mentioned in go/perfetto-with-storage? Plus, can we have multiple \"f2fs iostat\" group, since we might have multiple of them with different dev name in the future?",
+      "revId": "7b815beb0da5036fa16dc1d7b90365267d88a842",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
