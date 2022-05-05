@@ -105,6 +105,33 @@ class Column {
     // This flag is only meaningful for nullable columns has no effect for
     // non-null columns.
     kDense = 1 << 3,
+
+    // Indicates that the sorted numeric data in the column is laid out such
+    // that at row i, we will always have col[i] <= i and the first element, j
+    // of each group happens at the index j.
+    //
+    // This is a common pattern in trace processor and columns with this
+    // property are suffixed with "set_id" hence the name of this flag.
+    //
+    // To make this clear, here are some valid and invalid uses of this flag.
+    //
+    // Valid:
+    // []
+    // [0]
+    // [0, 1, 2]
+    // [0, 0, 2]
+    // [0, 0, 0, 3, 3, 5, 6, 6, 7]
+    //
+    // Invalid:
+    // [1]
+    // [0, 0, 1]
+    // [0, 0, 2, 5]
+    // [0, 0, 2, 1]
+    //
+    // If this flag is set, kSorted and kNonNull should be set. Moreover, this
+    // flag can only be set when the type is ColumnType::kUint32; other types
+    // are not supported.
+    kSetId = 1 << 4,
   };
 
   // Iterator over a column which conforms to std iterator interface
@@ -292,6 +319,14 @@ class Column {
       return;
     }
 
+    if (IsSetId() && op == FilterOp::kEq && value.type == SqlValue::kLong) {
+      // If the column is sorted and the value has the same type as the column,
+      // we should be able to just do a binary search to find the range of rows
+      // instead of a full table scan.
+      FilterIntoSetIdEq(value.AsLong(), rm);
+      return;
+    }
+
     if (IsSorted() && value.type == type()) {
       // If the column is sorted and the value has the same type as the column,
       // we should be able to just do a binary search to find the range of rows
@@ -332,24 +367,6 @@ class Column {
     return *std::max_element(b, e, &compare::SqlValueComparator);
   }
 
-  // Returns true if this column is considered an id column.
-  bool IsId() const { return type_ == ColumnType::kId; }
-
-  // Returns true if this column is a dummy column.
-  bool IsDummy() const { return type_ == ColumnType::kDummy; }
-
-  // Returns true if this column is a nullable column.
-  bool IsNullable() const { return (flags_ & Flag::kNonNull) == 0; }
-
-  // Returns true if this column is a sorted column.
-  bool IsSorted() const { return (flags_ & Flag::kSorted) != 0; }
-
-  // Returns true if this column is a dense column.
-  bool IsDense() const { return (flags_ & Flag::kDense) != 0; }
-
-  // Returns true if this column is a hidden column.
-  bool IsHidden() const { return (flags_ & Flag::kHidden) != 0; }
-
   // Returns the backing RowMap for this Column.
   // This function is defined out of line because of a circular dependency
   // between |Table| and |Column|.
@@ -367,8 +384,14 @@ class Column {
     return ToColumnType<T>() == type_;
   }
 
+  // Returns true if this column is a sorted column.
+  bool IsSorted() const { return (flags_ & Flag::kSorted) != 0; }
+
   // Returns the index of the current column in the containing table.
   uint32_t index_in_table() const { return col_idx_in_table_; }
+
+  // Returns the index of the RowMap used in the containing table.
+  uint32_t row_map_idx() const { return row_map_idx_; }
 
   // Returns a Constraint for each type of filter operation for this Column.
   Constraint eq_value(SqlValue value) const {
@@ -406,6 +429,9 @@ class Column {
   // Returns an iterator pointing beyond the last entry in this column.
   Iterator end() const { return Iterator(this, row_map().size()); }
 
+  // Public for testing.
+  bool IsSetId() const { return (flags_ & Flag::kSetId) != 0; }
+
  protected:
   // Returns the backing sparse vector cast to contain data of type T.
   // Should only be called when |type_| == ToColumnType<T>().
@@ -429,6 +455,21 @@ class Column {
     return ToSqlValueType(ToColumnType<T>());
   }
 
+  // Returns true if this column is considered an id column.
+  bool IsId() const { return type_ == ColumnType::kId; }
+
+  // Returns true if this column is a dummy column.
+  bool IsDummy() const { return type_ == ColumnType::kDummy; }
+
+  // Returns true if this column is a nullable column.
+  bool IsNullable() const { return (flags_ & Flag::kNonNull) == 0; }
+
+  // Returns true if this column is a dense column.
+  bool IsDense() const { return (flags_ & Flag::kDense) != 0; }
+
+  // Returns true if this column is a hidden column.
+  bool IsHidden() const { return (flags_ & Flag::kHidden) != 0; }
+
   const StringPool& string_pool() const { return *string_pool_; }
 
  private:
@@ -447,6 +488,10 @@ class Column {
     kDummy,
   };
 
+  template <typename T>
+  friend class TypedColumn;
+  template <typename Id>
+  friend class IdColumn;
   friend class Table;
 
   // Base constructor for this class which all other constructors call into.
@@ -456,13 +501,13 @@ class Column {
          Table* table,
          uint32_t col_idx_in_table,
          uint32_t row_map_idx,
-         NullableVectorBase* nullable_vector,
+         NullableVectorBase* nv,
          std::shared_ptr<NullableVectorBase> owned_nullable_vector);
 
   Column(const Column&) = delete;
   Column& operator=(const Column&) = delete;
 
-  // Gets the value of the Column at the given |row|.
+  // Gets the value of the Column at the given |idx|.
   SqlValue GetAtIdx(uint32_t idx) const {
     switch (type_) {
       case ColumnType::kInt32: {
@@ -542,6 +587,40 @@ class Column {
     return false;
   }
 
+  void FilterIntoSetIdEq(int64_t value, RowMap* rm) const {
+    PERFETTO_DCHECK(!IsNullable());
+
+    uint32_t filter_set_id = static_cast<uint32_t>(value);
+    const auto& nv = nullable_vector<uint32_t>();
+    const RowMap& col_rm = row_map();
+
+    // If the set id is beyond the end of the column, there's no chance that
+    // it exists.
+    if (PERFETTO_UNLIKELY(filter_set_id >= col_rm.size())) {
+      *rm = RowMap();
+      return;
+    }
+
+    uint32_t set_id = nv.GetNonNull(col_rm.Get(filter_set_id));
+
+    // If the set at that index does not equal the set id we're looking for, the
+    // set id doesn't exist either.
+    if (PERFETTO_UNLIKELY(set_id != filter_set_id)) {
+      PERFETTO_DCHECK(set_id < filter_set_id);
+      *rm = RowMap();
+      return;
+    }
+
+    // Otherwise, find the end of the set and return the intersection for this.
+    for (uint32_t i = set_id + 1; i < col_rm.size(); ++i) {
+      if (nv.GetNonNull(col_rm.Get(i)) != filter_set_id) {
+        rm->Intersect(RowMap(set_id, i));
+        return;
+      }
+    }
+    rm->Intersect(RowMap(set_id, col_rm.size()));
+  }
+
   // Slow path filter method which will perform a full table scan.
   void FilterIntoSlow(FilterOp op, SqlValue value, RowMap* rm) const;
 
@@ -611,6 +690,8 @@ class Column {
     PERFETTO_DCHECK(type_ == ColumnType::kString);
     return string_pool_->Get(nullable_vector<StringPool::Id>().GetNonNull(idx));
   }
+
+  void DcheckFlagsValidity() const;
 
   // Only filled for columns which own the data inside them. Generally this is
   // only true for columns which are dynamically generated at runtime.

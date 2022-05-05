@@ -132,9 +132,10 @@ Table Table::Sort(const std::vector<Order>& od) const {
     PERFETTO_DCHECK(table.row_maps_.back().size() == table.row_count());
   }
 
-  // Remove the sorted flag from all the columns.
+  // Remove the sorted and row set flags from all the columns.
   for (auto& col : table.columns_) {
     col.flags_ &= ~Column::Flag::kSorted;
+    col.flags_ &= ~Column::Flag::kSetId;
   }
 
   // For the first order by, make the column flag itself as sorted but
