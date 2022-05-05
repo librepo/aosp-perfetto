@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dd9a65a_2bb19962",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-05T21:35:11Z",
+      "side": 1,
+      "message": "Please follow the instructions at https://perfetto.dev/docs/contributing/getting-started to format this CL. There is a currently a huge diff because of the format was not run.\n\nAlso I think you should have your own event tracker similar to what we did for DMA/DRM given how much code you\u0027re adding to ftrace parser. See aosp/2060369 for an example of this.",
+      "revId": "7b815beb0da5036fa16dc1d7b90365267d88a842",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51a2fc16_607b24d6",
@@ -31,6 +48,30 @@
       "writtenOn": "2022-05-05T21:26:23Z",
       "side": 1,
       "message": "How can I shift this timestamp to 3 seconds before? This ftrace prints the accumulated numbers every 3 seconds, so I want to make it presented as shifted into the timespan it really happened.",
+      "range": {
+        "startLine": 2158,
+        "startChar": 39,
+        "endLine": 2158,
+        "endChar": 48
+      },
+      "revId": "7b815beb0da5036fa16dc1d7b90365267d88a842",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95990871_480dea73",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2158,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-05T21:35:11Z",
+      "side": 1,
+      "message": "This is not possible to do directly. Data needs to be inserted into the tables in timestamp order and cannot be forged later.\n\nOne option is that you insert into the table straight away and then update the value of the previously pushed counter instead.",
+      "parentUuid": "51a2fc16_607b24d6",
       "range": {
         "startLine": 2158,
         "startChar": 39,
