@@ -16,6 +16,23 @@
       "message": "LGTM but like aosp/2085517 I think some fucntions or view functions will simplify this code.",
       "revId": "6c8d8f6fe69a36ff526fa84842050748f2b6ca7b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c73de7d5_504ef617",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-05T19:20:47Z",
+      "side": 1,
+      "message": "Discussed offline. We\u0027re going to land this and figure out a better shape for the metric as a whole in follow-ups.",
+      "revId": "6c8d8f6fe69a36ff526fa84842050748f2b6ca7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
