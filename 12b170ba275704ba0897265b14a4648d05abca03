@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72d796a6_ecb18221",
+        "filename": "include/perfetto/tracing/internal/track_event_internal.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-05-05T15:18:20Z",
+      "side": 1,
+      "message": "These are already inside \"internal\" namespace. There is no need of scoping them again inside \"TrackEventInternal\".\n\nPutting them here, enables their usage at other places as well in this file without dealing with unnecessary reordering (required for resolving dependency among class/functions in this class).",
+      "revId": "12b170ba275704ba0897265b14a4648d05abca03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dab57d54_fc27e29c",
+        "filename": "include/perfetto/tracing/internal/track_event_internal.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-05-05T15:18:20Z",
+      "side": 1,
+      "message": "Deprecated. `internal::GetClockId()` should be used directly.",
+      "revId": "12b170ba275704ba0897265b14a4648d05abca03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
