@@ -1,0 +1,122 @@
+// Copyright (C) 2022 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+import {assertExists} from '../../../base/logging';
+import {
+  ADB_DEVICE_FILTER,
+  findInterfaceAndEndpoint
+} from '../adb_over_webusb_utils';
+import {
+  AndroidTargetFactory,
+  OnDeviceChangedCallback,
+  RecordingTargetV2
+} from '../recording_interfaces_v2';
+import {targetFactoryRegistry} from '../target_factory_registry';
+import {AndroidWebusbTarget} from '../targets/android_webusb_target';
+
+const SERIAL_NUMBER_ISSUE = 'an invalid serial number';
+const ADB_INTERFACE_ISSUE = 'an incompatible adb interface';
+
+function createDeviceErrorMessage(device: USBDevice, issue: string): string {
+  const productName = device.productName;
+  return `USB device${productName ? ' ' + productName : ''} has ${issue}`;
+}
+
+export class AndroidWebusbTargetFactory implements AndroidTargetFactory {
+  readonly kind = 'AndroidWebusbTargetFactory';
+  private targets: Map<string, AndroidWebusbTarget> =
+      new Map<string, AndroidWebusbTarget>();
+  private recordingProblems: string[] = [];
+  isListeningForDevices = false;
+
+  constructor(private usb: USB) {}
+
+  getName() {
+    return 'Android WebUsb';
+  }
+
+  listTargets(): RecordingTargetV2[] {
+    return Array.from(this.targets.values());
+  }
+
+  listRecordingProblems(): string[] {
+    return this.recordingProblems;
+  }
+
+  async connectNewTarget(): Promise<RecordingTargetV2> {
+    const device: USBDevice =
+        await this.usb.requestDevice({filters: [ADB_DEVICE_FILTER]});
+    if (!device.serialNumber) {
+      return Promise.reject(
+          new Error(createDeviceErrorMessage(device, SERIAL_NUMBER_ISSUE)));
+    }
+    if (!findInterfaceAndEndpoint(device)) {
+      return Promise.reject(
+          new Error(createDeviceErrorMessage(device, ADB_INTERFACE_ISSUE)));
+    }
+
+    const androidTarget = new AndroidWebusbTarget(device);
+    this.targets.set(device.serialNumber, androidTarget);
+    return androidTarget;
+  }
+
+  async manageDeviceChanges(onDeviceChanged: OnDeviceChangedCallback):
+      Promise<void> {
+    for (const device of await this.usb.getDevices()) {
+      if (this.isDeviceValid(device)) {
+        this.targets.set(
+            assertExists(device.serialNumber), new AndroidWebusbTarget(device));
+      }
+    }
+
+    this.usb.addEventListener('connect', (ev: USBConnectionEvent) => {
+      if (this.isDeviceValid(ev.device)) {
+        this.targets.set(
+            assertExists(ev.device.serialNumber),
+            new AndroidWebusbTarget(ev.device));
+        onDeviceChanged();
+      }
+    });
+
+    this.usb.addEventListener('disconnect', async (ev: USBConnectionEvent) => {
+      // We don't check device validity when disconnecting because if the device
+      // is invalid we would not have connected in the first place.
+      const serialNumber = assertExists(ev.device.serialNumber);
+      await assertExists(this.targets.get(serialNumber))
+          .disconnect(
+              true, `Device with serial ${serialNumber} was disconnected.`);
+      this.targets.delete(serialNumber);
+      onDeviceChanged();
+    });
+  }
+
+  private isDeviceValid(device: USBDevice) {
+    let isValid = true;
+    if (!device.serialNumber) {
+      this.recordingProblems.push(
+          createDeviceErrorMessage(device, SERIAL_NUMBER_ISSUE));
+      isValid = false;
+    }
+    if (!findInterfaceAndEndpoint(device)) {
+      this.recordingProblems.push(
+          createDeviceErrorMessage(device, ADB_INTERFACE_ISSUE));
+      isValid = false;
+    }
+    return isValid;
+  }
+}
+
+if (navigator.usb) {
+  targetFactoryRegistry.register(new AndroidWebusbTargetFactory(navigator.usb));
+}
