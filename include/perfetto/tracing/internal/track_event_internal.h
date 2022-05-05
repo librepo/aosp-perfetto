@@ -93,6 +93,27 @@ class PERFETTO_EXPORT_COMPONENT BaseTrackEventInternedDataIndex {
 #endif  // PERFETTO_DCHECK_IS_ON()
 };
 
+// Packet-sequence-scoped clock that encodes nanosecond timestamps in the
+// domain of the clock returned by GetClockId() as delta values - see
+// Clock::is_incremental in perfetto/trace/clock_snapshot.proto.
+// Default unit: nanoseconds.
+constexpr uint32_t kClockIdIncremental = 64;
+
+// Packet-sequence-scoped clock that encodes timestamps in the domain of the
+// clock returned by GetClockId() with custom unit_multiplier.
+// Default unit: nanoseconds.
+constexpr uint32_t kClockIdAbsolute = 65;
+
+// Get the clock used by GetTimeNs().
+constexpr protos::pbzero::BuiltinClock GetClockId() {
+#if !PERFETTO_BUILDFLAG(PERFETTO_OS_APPLE) && \
+    !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+  return protos::pbzero::BUILTIN_CLOCK_BOOTTIME;
+#else
+  return protos::pbzero::BUILTIN_CLOCK_MONOTONIC;
+#endif
+}
+
 struct TrackEventTlsState {
   template <typename TraceContext>
   explicit TrackEventTlsState(const TraceContext& trace_context) {
@@ -102,21 +123,27 @@ struct TrackEventTlsState {
       disable_incremental_timestamps = config.disable_incremental_timestamps();
       filter_debug_annotations = config.filter_debug_annotations();
       enable_thread_time_sampling = config.enable_thread_time_sampling();
+      if (config.has_timestamp_unit_multiplier()) {
+        timestamp_unit_multiplier = config.timestamp_unit_multiplier();
+      }
+    }
+    if (disable_incremental_timestamps) {
+      if (timestamp_unit_multiplier == 1) {
+        default_clock = GetClockId();
+      } else {
+        default_clock = kClockIdAbsolute;
+      }
     }
   }
   bool disable_incremental_timestamps = false;
   bool filter_debug_annotations = false;
   bool enable_thread_time_sampling = false;
+  uint64_t timestamp_unit_multiplier = 1;
+  uint32_t default_clock = kClockIdIncremental;
 };
 
 struct TrackEventIncrementalState {
   static constexpr size_t kMaxInternedDataFields = 32;
-
-  // Packet-sequence-scoped clock that encodes microsecond timestamps in the
-  // domain of the clock returned by GetClockId() as delta values - see
-  // Clock::is_incremental in perfetto/trace/clock_snapshot.proto.
-  // Default unit: nanoseconds.
-  static constexpr uint32_t kClockIdIncremental = 64;
 
   bool was_cleared = true;
 
@@ -253,12 +280,7 @@ class PERFETTO_EXPORT_COMPONENT TrackEventInternal {
 
   // Get the clock used by GetTimeNs().
   static constexpr protos::pbzero::BuiltinClock GetClockId() {
-#if !PERFETTO_BUILDFLAG(PERFETTO_OS_APPLE) && \
-    !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
-    return protos::pbzero::BUILTIN_CLOCK_BOOTTIME;
-#else
-    return protos::pbzero::BUILTIN_CLOCK_MONOTONIC;
-#endif
+    return internal::GetClockId();
   }
 
   static int GetSessionCount();
