@@ -123,11 +123,221 @@ class PERFETTO_EXPORT_COMPONENT DataSourceBase {
   virtual void OnStop(const StopArgs&);
 };
 
+namespace internal {
+
+// Stores state and implements operations for a data source type.
+class DataSourceTypeState {
+ public:
+  using CreateTlsFn = DataSourceInstanceThreadLocalState::ObjectWithDeleter (*)(
+      DataSourceInstanceThreadLocalState* tls_inst,
+      uint32_t instance_index);
+  using CreateIncrementalStateFn =
+      DataSourceInstanceThreadLocalState::ObjectWithDeleter (*)();
+
+  bool Register(const DataSourceDescriptor& descriptor,
+                TracingMuxer::DataSourceFactory factory,
+                BufferExhaustedPolicy buffer_exhausted_policy,
+                CreateTlsFn create_tls_fn,
+                CreateIncrementalStateFn create_incremental_state_fn) {
+    buffer_exhausted_policy_ = buffer_exhausted_policy;
+    create_tls_fn_ = create_tls_fn;
+    create_incremental_state_fn_ = create_incremental_state_fn;
+    auto* tracing_impl = TracingMuxer::Get();
+    return tracing_impl->RegisterDataSource(descriptor, factory, &state_);
+  }
+
+  void UpdateDescriptor(const DataSourceDescriptor& descriptor) {
+    auto* tracing_impl = TracingMuxer::Get();
+    tracing_impl->UpdateDataSourceDescriptor(descriptor, &state_);
+  }
+
+  DataSourceInstanceThreadLocalState::ObjectWithDeleter
+  CreateIncrementalState() {
+    return create_incremental_state_fn_();
+  }
+
+  void PopulateTlsInst(DataSourceInstanceThreadLocalState* tls_inst,
+                       DataSourceState* instance_state,
+                       uint32_t instance_index) {
+    auto* tracing_impl = TracingMuxer::Get();
+    tls_inst->muxer_id_for_testing = instance_state->muxer_id_for_testing;
+    tls_inst->backend_id = instance_state->backend_id;
+    tls_inst->backend_connection_id = instance_state->backend_connection_id;
+    tls_inst->buffer_id = instance_state->buffer_id;
+    tls_inst->data_source_instance_id = instance_state->data_source_instance_id;
+    tls_inst->is_intercepted = instance_state->interceptor_id != 0;
+    tls_inst->trace_writer = tracing_impl->CreateTraceWriter(
+        &state_, instance_index, instance_state, buffer_exhausted_policy_);
+    if (create_incremental_state_fn_) {
+      PERFETTO_DCHECK(!tls_inst->incremental_state);
+      tls_inst->incremental_state_generation =
+          state_.incremental_state_generation.load(std::memory_order_relaxed);
+      tls_inst->incremental_state = CreateIncrementalState();
+    }
+    if (create_tls_fn_) {
+      tls_inst->data_source_custom_tls =
+          create_tls_fn_(tls_inst, instance_index);
+    }
+    // Even in the case of out-of-IDs, SharedMemoryArbiterImpl returns a
+    // NullTraceWriter. The returned pointer should never be null.
+    assert(tls_inst->trace_writer);
+  }
+
+  template <typename DataSourceTraits>
+  bool TracePrologue(DataSourceThreadLocalState** tls_state) {
+    // See tracing_muxer.h for the structure of the TLS.
+    auto* tracing_impl = TracingMuxer::Get();
+    if (PERFETTO_UNLIKELY(!*tls_state))
+      *tls_state = GetOrCreateDataSourceTLS<DataSourceTraits>();
+
+    // Avoid re-entering the trace point recursively.
+    if (PERFETTO_UNLIKELY((*tls_state)->root_tls->is_in_trace_point))
+      return false;
+
+    (*tls_state)->root_tls->is_in_trace_point = true;
+
+    // TracingTLS::generation is a global monotonic counter that is incremented
+    // every time a tracing session is stopped. We use that as a signal to force
+    // a slow-path garbage collection of all the trace writers for the current
+    // thread and to destroy the ones that belong to tracing sessions that have
+    // ended. This is to avoid having too many TraceWriter instances alive, each
+    // holding onto one chunk of the shared memory buffer.
+    // Rationale why memory_order_relaxed should be fine:
+    // - The TraceWriter object that we use is always constructed and destructed
+    //   on the current thread. There is no risk of accessing a half-initialized
+    //   TraceWriter (which would be really bad).
+    // - In the worst case, in the case of a race on the generation check, we
+    //   might end up using a TraceWriter for the same data source that belongs
+    //   to a stopped session. This is not really wrong, as we don't give any
+    //   guarantee on the global atomicity of the stop. In the worst case the
+    //   service will reject the data commit if this arrives too late.
+
+    if (PERFETTO_UNLIKELY(
+            (*tls_state)->root_tls->generation !=
+            tracing_impl->generation(std::memory_order_relaxed))) {
+      // Will update root_tls->generation.
+      tracing_impl->DestroyStoppedTraceWritersForCurrentThread();
+    }
+
+    return true;
+  }
+
+  void TraceEpilogue(DataSourceThreadLocalState** tls_state) {
+    (*tls_state)->root_tls->is_in_trace_point = false;
+  }
+
+  struct InstancesIterator {
+    uint32_t instances;
+    uint32_t i;
+    DataSourceInstanceThreadLocalState* tls_inst;
+  };
+
+  template <typename Traits>
+  void AdvanceIterator(InstancesIterator* iterator,
+                       DataSourceThreadLocalState* tls_state,
+                       typename Traits::TracePointData trace_point_data) {
+    iterator->tls_inst = nullptr;
+    for (; iterator->i < kMaxDataSourceInstances; iterator->i++) {
+      DataSourceState* instance_state =
+          state_.TryGetCached(iterator->instances, iterator->i);
+      if (!instance_state)
+        continue;
+      // Even if we passed the check above, the DataSourceInstance might be
+      // still destroyed concurrently while this code runs. The code below is
+      // designed to deal with such race, as follows:
+      // - We don't access the user-defined data source instance state. The only
+      //   bits of state we use are |backend_id| and |buffer_id|.
+      // - Beyond those two integers, we access only the TraceWriter here. The
+      //   TraceWriter is always safe because it lives on the TLS.
+      // - |instance_state| is backed by static storage, so the pointer is
+      //   always valid, even after the data source instance is destroyed.
+      // - In the case of a race-on-destruction, we'll still see the latest
+      //   backend_id and buffer_id and in the worst case keep trying writing
+      //   into the tracing shared memory buffer after stopped. But this isn't
+      //   really any worse than the case of the stop IPC being delayed by the
+      //   kernel scheduler. The tracing service is robust against data commit
+      //   attemps made after tracing is stopped.
+      // There is a theoretical race that would case the wrong behavior w.r.t
+      // writing data in the wrong buffer, but it's so rare that we ignore it:
+      // if the data source is stopped and started kMaxDataSourceInstances
+      // times (so that the same id is recycled) while we are in this function,
+      // we might end up reusing the old data source's backend_id and buffer_id
+      // for the new one, because we don't see the generation change past this
+      // point. But stopping and starting tracing (even once) takes so much
+      // handshaking to make this extremely unrealistic.
+
+      auto& tls_inst = tls_state->per_instance[iterator->i];
+      if (PERFETTO_UNLIKELY(!tls_inst.trace_writer)) {
+        // Here we need an acquire barrier, which matches the release-store made
+        // by TracingMuxerImpl::SetupDataSource(), to ensure that the backend_id
+        // and buffer_id are consistent.
+        iterator->instances = Traits::GetActiveInstances(trace_point_data)
+                                  ->load(std::memory_order_acquire);
+        instance_state = state_.TryGetCached(iterator->instances, iterator->i);
+        if (!instance_state || !instance_state->trace_lambda_enabled)
+          continue;
+        PopulateTlsInst(&tls_inst, instance_state, iterator->i);
+      }
+      iterator->tls_inst = &tls_inst;
+      break;
+    }
+  }
+
+  template <typename Traits>
+  InstancesIterator StartIteration(
+      uint32_t cached_instances,
+      DataSourceThreadLocalState* tls_state,
+      typename Traits::TracePointData trace_point_data) {
+    InstancesIterator ret;
+    ret.instances = cached_instances;
+    ret.i = 0;
+    AdvanceIterator<Traits>(&ret, tls_state, trace_point_data);
+    return ret;
+  }
+
+  template <typename Traits>
+  void NextIteration(InstancesIterator* iterator,
+                     DataSourceThreadLocalState* tls_state,
+                     typename Traits::TracePointData trace_point_data) {
+    iterator->i++;
+    AdvanceIterator<Traits>(iterator, tls_state, trace_point_data);
+  }
+
+  // Note that the returned object is one per-thread per-data-source-type, NOT
+  // per data-source *instance*.
+  template <typename DataSourceTraits>
+  DataSourceThreadLocalState* GetOrCreateDataSourceTLS() {
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_IOS)
+    PERFETTO_FATAL("Data source TLS not supported on iOS, see b/158814068");
+#endif
+    auto* tracing_impl = TracingMuxer::Get();
+    TracingTLS* root_tls = tracing_impl->GetOrCreateTracingTLS();
+    DataSourceThreadLocalState* ds_tls =
+        DataSourceTraits::GetDataSourceTLS(&state_, root_tls);
+    // We keep re-initializing as the initialization is idempotent and not worth
+    // the code for extra checks.
+    ds_tls->static_state = &state_;
+    assert(!ds_tls->root_tls || ds_tls->root_tls == root_tls);
+    ds_tls->root_tls = root_tls;
+    return ds_tls;
+  }
+
+  std::atomic<uint32_t>* ValidInstances() { return &state_.valid_instances; }
+
+  DataSourceStaticState* GetDataSourceStaticState() { return &state_; }
+
+ private:
+  DataSourceStaticState state_;
+  BufferExhaustedPolicy buffer_exhausted_policy_{};
+  CreateTlsFn create_tls_fn_ = nullptr;
+  CreateIncrementalStateFn create_incremental_state_fn_ = nullptr;
+};
+
+}  // namespace internal
+
 struct DefaultDataSourceTraits {
   // |IncrementalStateType| can optionally be used store custom per-sequence
-  // incremental data (e.g., interning tables). It should have a Clear() method
-  // for when incremental state needs to be cleared. See
-  // TraceContext::GetIncrementalState().
+  // incremental data (e.g., interning tables).
   using IncrementalStateType = void;
   // |TlsStateType| can optionally be used to store custom per-sequence
   // session data, which is not reset when incremental state is cleared
@@ -154,7 +364,7 @@ struct DefaultDataSourceTraits {
 
 // Templated base class meant to be derived by embedders to create a custom data
 // source. DataSourceType must be the type of the derived class itself, e.g.:
-// class MyDataSource : public DataSourceBase<MyDataSource> {...}.
+// class MyDataSource : public DataSource<MyDataSource> {...}.
 //
 // |DataSourceTraits| allows customizing the behavior of the data source. See
 // |DefaultDataSourceTraits|.
@@ -219,7 +429,8 @@ class DataSource : public DataSourceBase {
     // validity before using it. After checking, the handle is guaranteed to
     // remain valid until the handle goes out of scope.
     LockedHandle<DataSourceType> GetDataSourceLocked() const {
-      auto* internal_state = static_state_.TryGet(instance_index_);
+      auto* internal_state =
+          static_data_.GetDataSourceStaticState()->TryGet(instance_index_);
       if (!internal_state)
         return LockedHandle<DataSourceType>();
       return LockedHandle<DataSourceType>(
@@ -237,10 +448,10 @@ class DataSource : public DataSourceBase {
     typename DataSourceTraits::IncrementalStateType* GetIncrementalState() {
       // Recreate incremental state data if it has been reset by the service.
       if (tls_inst_->incremental_state_generation !=
-          static_state_.incremental_state_generation.load(
-              std::memory_order_relaxed)) {
+          static_data_.GetDataSourceStaticState()
+              ->incremental_state_generation.load(std::memory_order_relaxed)) {
         tls_inst_->incremental_state.reset();
-        CreateIncrementalState(tls_inst_);
+        tls_inst_->incremental_state = static_data_.CreateIncrementalState();
       }
       return reinterpret_cast<typename DataSourceTraits::IncrementalStateType*>(
           tls_inst_->incremental_state.get());
@@ -286,7 +497,8 @@ class DataSource : public DataSourceBase {
                                 {}) PERFETTO_ALWAYS_INLINE {
     // |instances| is a per-class bitmap that tells:
     // 1. If the data source is enabled at all.
-    // 2. The index of the slot within |static_state_| that holds the instance
+    // 2. The index of the slot within
+    //    internal::DataSourceStaticState::instances that holds the instance
     //    state. In turn this allows to map the data source to the tracing
     //    session and buffers.
     // memory_order_relaxed is okay because:
@@ -319,104 +531,24 @@ class DataSource : public DataSourceBase {
   // kOptimizeBinarySize / kOptimizeTracingLatency.
   template <typename Traits = DefaultTracePointTraits, typename Lambda>
   static void TraceWithInstances(
-      uint32_t instances,
+      uint32_t cached_instances,
       Lambda tracing_fn,
       typename Traits::TracePointData trace_point_data = {}) {
-    PERFETTO_DCHECK(instances);
-    constexpr auto kMaxDataSourceInstances = internal::kMaxDataSourceInstances;
+    PERFETTO_DCHECK(cached_instances);
 
-    // See tracing_muxer.h for the structure of the TLS.
-    auto* tracing_impl = internal::TracingMuxer::Get();
-    if (PERFETTO_UNLIKELY(!tls_state_))
-      tls_state_ = GetOrCreateDataSourceTLS(&static_state_);
-
-    // Avoid re-entering the trace point recursively.
-    if (PERFETTO_UNLIKELY(tls_state_->root_tls->is_in_trace_point))
+    if (!static_data_.TracePrologue<DataSourceTraits>(&tls_state_)) {
       return;
-    internal::ScopedReentrancyAnnotator scoped_annotator(*tls_state_->root_tls);
-
-    // TracingTLS::generation is a global monotonic counter that is incremented
-    // every time a tracing session is stopped. We use that as a signal to force
-    // a slow-path garbage collection of all the trace writers for the current
-    // thread and to destroy the ones that belong to tracing sessions that have
-    // ended. This is to avoid having too many TraceWriter instances alive, each
-    // holding onto one chunk of the shared memory buffer.
-    // Rationale why memory_order_relaxed should be fine:
-    // - The TraceWriter object that we use is always constructed and destructed
-    //   on the current thread. There is no risk of accessing a half-initialized
-    //   TraceWriter (which would be really bad).
-    // - In the worst case, in the case of a race on the generation check, we
-    //   might end up using a TraceWriter for the same data source that belongs
-    //   to a stopped session. This is not really wrong, as we don't give any
-    //   guarantee on the global atomicity of the stop. In the worst case the
-    //   service will reject the data commit if this arrives too late.
-
-    if (PERFETTO_UNLIKELY(
-            tls_state_->root_tls->generation !=
-            tracing_impl->generation(std::memory_order_relaxed))) {
-      // Will update root_tls->generation.
-      tracing_impl->DestroyStoppedTraceWritersForCurrentThread();
     }
 
-    for (uint32_t i = 0; i < kMaxDataSourceInstances; i++) {
-      internal::DataSourceState* instance_state =
-          static_state_.TryGetCached(instances, i);
-      if (!instance_state)
-        continue;
-
-      // Even if we passed the check above, the DataSourceInstance might be
-      // still destroyed concurrently while this code runs. The code below is
-      // designed to deal with such race, as follows:
-      // - We don't access the user-defined data source instance state. The only
-      //   bits of state we use are |backend_id| and |buffer_id|.
-      // - Beyond those two integers, we access only the TraceWriter here. The
-      //   TraceWriter is always safe because it lives on the TLS.
-      // - |instance_state| is backed by static storage, so the pointer is
-      //   always valid, even after the data source instance is destroyed.
-      // - In the case of a race-on-destruction, we'll still see the latest
-      //   backend_id and buffer_id and in the worst case keep trying writing
-      //   into the tracing shared memory buffer after stopped. But this isn't
-      //   really any worse than the case of the stop IPC being delayed by the
-      //   kernel scheduler. The tracing service is robust against data commit
-      //   attemps made after tracing is stopped.
-      // There is a theoretical race that would case the wrong behavior w.r.t
-      // writing data in the wrong buffer, but it's so rare that we ignore it:
-      // if the data source is stopped and started kMaxDataSourceInstances
-      // times (so that the same id is recycled) while we are in this function,
-      // we might end up reusing the old data source's backend_id and buffer_id
-      // for the new one, because we don't see the generation change past this
-      // point. But stopping and starting tracing (even once) takes so much
-      // handshaking to make this extremely unrealistic.
-
-      auto& tls_inst = tls_state_->per_instance[i];
-      if (PERFETTO_UNLIKELY(!tls_inst.trace_writer)) {
-        // Here we need an acquire barrier, which matches the release-store made
-        // by TracingMuxerImpl::SetupDataSource(), to ensure that the backend_id
-        // and buffer_id are consistent.
-        instances = Traits::GetActiveInstances(trace_point_data)
-                        ->load(std::memory_order_acquire);
-        instance_state = static_state_.TryGetCached(instances, i);
-        if (!instance_state || !instance_state->trace_lambda_enabled)
-          continue;
-        tls_inst.muxer_id_for_testing = instance_state->muxer_id_for_testing;
-        tls_inst.backend_id = instance_state->backend_id;
-        tls_inst.backend_connection_id = instance_state->backend_connection_id;
-        tls_inst.buffer_id = instance_state->buffer_id;
-        tls_inst.data_source_instance_id =
-            instance_state->data_source_instance_id;
-        tls_inst.is_intercepted = instance_state->interceptor_id != 0;
-        tls_inst.trace_writer = tracing_impl->CreateTraceWriter(
-            &static_state_, i, instance_state,
-            DataSourceType::kBufferExhaustedPolicy);
-        CreateIncrementalState(&tls_inst);
-        CreateDataSourceCustomTLS(TraceContext(&tls_inst, i));
-        // Even in the case of out-of-IDs, SharedMemoryArbiterImpl returns a
-        // NullTraceWriter. The returned pointer should never be null.
-        assert(tls_inst.trace_writer);
-      }
-
-      tracing_fn(TraceContext(&tls_inst, i));
+    for (internal::DataSourceTypeState::InstancesIterator ii =
+             static_data_.StartIteration<Traits>(cached_instances, tls_state_,
+                                                 trace_point_data);
+         ii.tls_inst; static_data_.NextIteration<Traits>(&ii, tls_state_,
+                                                         trace_point_data)) {
+      tracing_fn(TraceContext(ii.tls_inst, ii.i));
     }
+
+    static_data_.TraceEpilogue(&tls_state_);
   }
 
   // Registers the data source on all tracing backends, including ones that
@@ -434,22 +566,25 @@ class DataSource : public DataSourceBase {
                        const Args&... constructor_args) {
     // Silences -Wunused-variable warning in case the trace method is not used
     // by the translation unit that declares the data source.
-    (void)static_state_;
+    (void)static_data_;
     (void)tls_state_;
 
     auto factory = [constructor_args...]() {
       return std::unique_ptr<DataSourceBase>(
           new DataSourceType(constructor_args...));
     };
-    auto* tracing_impl = internal::TracingMuxer::Get();
-    return tracing_impl->RegisterDataSource(descriptor, factory,
-                                            &static_state_);
+    return static_data_.Register(
+        descriptor, factory, DataSourceType::kBufferExhaustedPolicy,
+        GetCreateTlsFn(
+            static_cast<typename DataSourceTraits::TlsStateType*>(nullptr)),
+        GetCreateIncrementalStateFn(
+            static_cast<typename DataSourceTraits::IncrementalStateType*>(
+                nullptr)));
   }
 
   // Updates the data source descriptor.
   static void UpdateDescriptor(const DataSourceDescriptor& descriptor) {
-    auto* tracing_impl = internal::TracingMuxer::Get();
-    tracing_impl->UpdateDataSourceDescriptor(descriptor, &static_state_);
+    static_data_.UpdateDescriptor(descriptor);
   }
 
  private:
@@ -469,80 +604,57 @@ class DataSource : public DataSourceBase {
     // implement per-category enabled states.
     struct TracePointData {};
     static constexpr std::atomic<uint32_t>* GetActiveInstances(TracePointData) {
-      return &static_state_.valid_instances;
+      return static_data_.ValidInstances();
     }
   };
 
-  // Create the user provided incremental state in the given thread-local
-  // storage. Note: The second parameter here is used to specialize the case
-  // where there is no incremental state type.
   template <typename T>
-  static void CreateIncrementalStateImpl(
+  static internal::DataSourceInstanceThreadLocalState::ObjectWithDeleter
+  CreateIncrementalState() {
+    return internal::DataSourceInstanceThreadLocalState::ObjectWithDeleter(
+        reinterpret_cast<void*>(new T()),
+        [](void* p) { delete reinterpret_cast<T*>(p); });
+  }
+
+  // The second parameter here is used to specialize the case where there is no
+  // incremental state type.
+  template <typename T>
+  static internal::DataSourceTypeState::CreateIncrementalStateFn
+  GetCreateIncrementalStateFn(const T*) {
+    return &CreateIncrementalState<T>;
+  }
+
+  template <>
+  static internal::DataSourceTypeState::CreateIncrementalStateFn
+  GetCreateIncrementalStateFn(const void*) {
+    return nullptr;
+  }
+
+  template <typename T>
+  static internal::DataSourceInstanceThreadLocalState::ObjectWithDeleter
+  CreateDataSourceCustomTls(
       internal::DataSourceInstanceThreadLocalState* tls_inst,
-      const T*) {
-    PERFETTO_DCHECK(!tls_inst->incremental_state);
-    tls_inst->incremental_state_generation =
-        static_state_.incremental_state_generation.load(
-            std::memory_order_relaxed);
-    tls_inst->incremental_state =
-        internal::DataSourceInstanceThreadLocalState::ObjectWithDeleter(
-            reinterpret_cast<void*>(new T()),
-            [](void* p) { delete reinterpret_cast<T*>(p); });
+      uint32_t instance_index) {
+    return internal::DataSourceInstanceThreadLocalState::ObjectWithDeleter(
+        reinterpret_cast<void*>(new T(TraceContext(tls_inst, instance_index))),
+        [](void* p) { delete reinterpret_cast<T*>(p); });
   }
 
-  static void CreateIncrementalStateImpl(
-      internal::DataSourceInstanceThreadLocalState*,
-      const void*) {}
-
-  static void CreateIncrementalState(
-      internal::DataSourceInstanceThreadLocalState* tls_inst) {
-    CreateIncrementalStateImpl(
-        tls_inst,
-        static_cast<typename DataSourceTraits::IncrementalStateType*>(nullptr));
-  }
-
-  // Create the user provided custom tls state in the given TraceContext's
-  // thread-local storage.  Note: The second parameter here is used to
-  // specialize the case where there is no incremental state type.
+  // The second parameter here is used to specialize the case where there is no
+  // tls state type.
   template <typename T>
-  static void CreateDataSourceCustomTLSImpl(const TraceContext& trace_context,
-                                            const T*) {
-    PERFETTO_DCHECK(!trace_context.tls_inst_->data_source_custom_tls);
-    trace_context.tls_inst_->data_source_custom_tls =
-        internal::DataSourceInstanceThreadLocalState::ObjectWithDeleter(
-            reinterpret_cast<void*>(new T(trace_context)),
-            [](void* p) { delete reinterpret_cast<T*>(p); });
+  static internal::DataSourceTypeState::CreateTlsFn GetCreateTlsFn(const T*) {
+    return &CreateDataSourceCustomTls<T>;
   }
 
-  static void CreateDataSourceCustomTLSImpl(const TraceContext&, const void*) {}
-
-  static void CreateDataSourceCustomTLS(const TraceContext& trace_context) {
-    CreateDataSourceCustomTLSImpl(
-        trace_context,
-        static_cast<typename DataSourceTraits::TlsStateType*>(nullptr));
-  }
-
-  // Note that the returned object is one per-thread per-data-source-type, NOT
-  // per data-source *instance*.
-  static internal::DataSourceThreadLocalState* GetOrCreateDataSourceTLS(
-      internal::DataSourceStaticState* static_state) {
-#if PERFETTO_BUILDFLAG(PERFETTO_OS_IOS)
-    PERFETTO_FATAL("Data source TLS not supported on iOS, see b/158814068");
-#endif
-    auto* tracing_impl = internal::TracingMuxer::Get();
-    internal::TracingTLS* root_tls = tracing_impl->GetOrCreateTracingTLS();
-    internal::DataSourceThreadLocalState* ds_tls =
-        DataSourceTraits::GetDataSourceTLS(static_state, root_tls);
-    // We keep re-initializing as the initialization is idempotent and not worth
-    // the code for extra checks.
-    ds_tls->static_state = static_state;
-    assert(!ds_tls->root_tls || ds_tls->root_tls == root_tls);
-    ds_tls->root_tls = root_tls;
-    return ds_tls;
+  template <>
+  static internal::DataSourceTypeState::CreateTlsFn GetCreateTlsFn(
+      const void*) {
+    return nullptr;
   }
 
   // Static state. Accessed by the static Trace() method fastpaths.
-  static internal::DataSourceStaticState static_state_;
+  static internal::DataSourceTypeState static_data_;
 
   // This TLS object is a cached raw pointer and has deliberately no destructor.
   // The Platform implementation is supposed to create and manage the lifetime
@@ -556,7 +668,7 @@ class DataSource : public DataSourceBase {
 
 // static
 template <typename T, typename D>
-internal::DataSourceStaticState DataSource<T, D>::static_state_;
+internal::DataSourceTypeState DataSource<T, D>::static_data_;
 // static
 template <typename T, typename D>
 PERFETTO_THREAD_LOCAL internal::DataSourceThreadLocalState*
@@ -572,10 +684,11 @@ PERFETTO_THREAD_LOCAL internal::DataSourceThreadLocalState*
 
 // This macro must be used once for each data source next to the data source's
 // declaration.
-#define PERFETTO_DECLARE_DATA_SOURCE_STATIC_MEMBERS(...)              \
-  template <>                                                         \
-  PERFETTO_COMPONENT_EXPORT perfetto::internal::DataSourceStaticState \
-      perfetto::DataSource<__VA_ARGS__>::static_state_
+#define PERFETTO_DECLARE_DATA_SOURCE_STATIC_MEMBERS(...)         \
+  template <>                                                    \
+  PERFETTO_COMPONENT_EXPORT decltype(perfetto::DataSource<       \
+                                     __VA_ARGS__>::static_data_) \
+      perfetto::DataSource<__VA_ARGS__>::static_data_
 
 // This macro must be used once for each data source in one source file to
 // allocate static storage for the data source's static state.
@@ -584,9 +697,10 @@ PERFETTO_THREAD_LOCAL internal::DataSourceThreadLocalState*
 // permissive- flag to enable standards-compliant mode. See
 // https://developercommunity.visualstudio.com/content/problem/319447/
 // explicit-specialization-of-static-data-member-inco.html.
-#define PERFETTO_DEFINE_DATA_SOURCE_STATIC_MEMBERS(...)               \
-  template <>                                                         \
-  PERFETTO_COMPONENT_EXPORT perfetto::internal::DataSourceStaticState \
-      perfetto::DataSource<__VA_ARGS__>::static_state_ {}
+#define PERFETTO_DEFINE_DATA_SOURCE_STATIC_MEMBERS(...)          \
+  template <>                                                    \
+  PERFETTO_COMPONENT_EXPORT decltype(perfetto::DataSource<       \
+                                     __VA_ARGS__>::static_data_) \
+      perfetto::DataSource<__VA_ARGS__>::static_data_ {}
 
 #endif  // INCLUDE_PERFETTO_TRACING_DATA_SOURCE_H_
