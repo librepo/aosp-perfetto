@@ -16,6 +16,29 @@
       "message": "Thanks!",
       "revId": "8cd8872f96accb4ea6ec4bf7de3f2ff9a9392252",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b9af4e8_0dd7bf67",
+        "filename": "src/trace_processor/db/column.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-05-06T15:54:20Z",
+      "side": 1,
+      "message": "Optional: Sorry, we already have a IsFlagsAndTypeValid which takes two params.\n\nHow about we call this IsFlagsForTypeValid?",
+      "range": {
+        "startLine": 490,
+        "startChar": 31,
+        "endLine": 490,
+        "endChar": 34
+      },
+      "revId": "8cd8872f96accb4ea6ec4bf7de3f2ff9a9392252",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
