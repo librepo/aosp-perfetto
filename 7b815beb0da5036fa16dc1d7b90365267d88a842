@@ -146,6 +146,30 @@
       },
       "revId": "7b815beb0da5036fa16dc1d7b90365267d88a842",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13ae075a_4c72afbd",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2158,
+      "author": {
+        "id": 1651802
+      },
+      "writtenOn": "2022-05-06T19:00:20Z",
+      "side": 1,
+      "message": "Understood. Thanks for explanation.",
+      "parentUuid": "34f0a0e5_b5e06391",
+      "range": {
+        "startLine": 2158,
+        "startChar": 39,
+        "endLine": 2158,
+        "endChar": 48
+      },
+      "revId": "7b815beb0da5036fa16dc1d7b90365267d88a842",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
