@@ -29,7 +29,7 @@ Column::Column(const Column& column,
                const char* name)
     : Column(name ? name : column.name_,
              column.type_,
-             column.flags_,
+             column.flags_ & ~kNoCrossTableInheritFlags,
              table,
              col_idx,
              row_map_idx,
@@ -53,26 +53,28 @@ Column::Column(const char* name,
       col_idx_in_table_(col_idx_in_table),
       row_map_idx_(row_map_idx),
       string_pool_(table->string_pool_) {
+  // Check that the dense-ness of the column and the nullable vector match.
   switch (type_) {
     case ColumnType::kInt32:
-      PERFETTO_CHECK(nullable_vector<int32_t>().IsDense() == IsDense());
+      PERFETTO_DCHECK(nullable_vector<int32_t>().IsDense() == IsDense());
       break;
     case ColumnType::kUint32:
-      PERFETTO_CHECK(nullable_vector<uint32_t>().IsDense() == IsDense());
+      PERFETTO_DCHECK(nullable_vector<uint32_t>().IsDense() == IsDense());
       break;
     case ColumnType::kInt64:
-      PERFETTO_CHECK(nullable_vector<int64_t>().IsDense() == IsDense());
+      PERFETTO_DCHECK(nullable_vector<int64_t>().IsDense() == IsDense());
       break;
     case ColumnType::kDouble:
-      PERFETTO_CHECK(nullable_vector<double>().IsDense() == IsDense());
+      PERFETTO_DCHECK(nullable_vector<double>().IsDense() == IsDense());
       break;
     case ColumnType::kString:
-      PERFETTO_CHECK(nullable_vector<StringPool::Id>().IsDense() == IsDense());
+      PERFETTO_DCHECK(nullable_vector<StringPool::Id>().IsDense() == IsDense());
       break;
     case ColumnType::kId:
     case ColumnType::kDummy:
       break;
   }
+  PERFETTO_DCHECK(IsFlagsAndTypeValid(flags_, type_));
 }
 
 Column Column::DummyColumn(const char* name,
