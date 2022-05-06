@@ -1564,6 +1564,7 @@ cc_library_static {
     defaults: [
         "perfetto_defaults",
     ],
+    host_supported: true,
 }
 
 // GN: //include/perfetto/base:base
