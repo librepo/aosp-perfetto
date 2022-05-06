@@ -76,6 +76,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e89dd4c4_ebb3a048",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-05-06T12:51:25Z",
+      "side": 1,
+      "message": "Makes sense. Fixed.",
+      "parentUuid": "9301fb73_2482b762",
+      "range": {
+        "startLine": 373,
+        "startChar": 10,
+        "endLine": 373,
+        "endChar": 25
+      },
+      "revId": "0ab15efd0cbaa1a0caed6373875fd087cbeeda2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4768cbd2_96d8ac80",
@@ -93,6 +117,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cd7d47d_d699be27",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-05-06T12:51:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4768cbd2_96d8ac80",
+      "revId": "0ab15efd0cbaa1a0caed6373875fd087cbeeda2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ebbd48f_df2aaaa7",
@@ -106,6 +148,24 @@
       "writtenOn": "2022-05-06T08:32:43Z",
       "side": 1,
       "message": "If a unit multiplier is configured, we should probably set this in the kAbsoluteClockId (and with corresponding conversion) too.",
+      "revId": "0ab15efd0cbaa1a0caed6373875fd087cbeeda2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7de6302c_50915c53",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-05-06T12:51:25Z",
+      "side": 1,
+      "message": "Good point... \n\nFor that case, either we need to emit a clock_snapshot for AbsoluteClock even with unit_multiplier \u003d\u003d 1... or we need to put `GetClockId()` if unit_multiplier \u003d\u003d 1...\n\nDone the second one.",
+      "parentUuid": "1ebbd48f_df2aaaa7",
       "revId": "0ab15efd0cbaa1a0caed6373875fd087cbeeda2f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -156,6 +216,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2fbbd99_0f8f76ad",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-05-06T12:51:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a08f611f_a0ef25d6",
+      "range": {
+        "startLine": 428,
+        "startChar": 4,
+        "endLine": 429,
+        "endChar": 6
+      },
+      "revId": "0ab15efd0cbaa1a0caed6373875fd087cbeeda2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd705d94_8377e252",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-05-06T12:51:25Z",
+      "side": 1,
+      "message": "\"Alternative\" option makes sense.\n\nDone.",
+      "parentUuid": "2ebf1c76_1a7088f0",
+      "range": {
+        "startLine": 429,
+        "startChar": 56,
+        "endLine": 429,
+        "endChar": 69
+      },
+      "revId": "0ab15efd0cbaa1a0caed6373875fd087cbeeda2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "669d14bc_62b497bb",
@@ -169,6 +277,30 @@
       "writtenOn": "2022-05-06T03:17:44Z",
       "side": 1,
       "message": "Why do we need the static cast here but not above?",
+      "range": {
+        "startLine": 467,
+        "startChar": 8,
+        "endLine": 467,
+        "endChar": 28
+      },
+      "revId": "0ab15efd0cbaa1a0caed6373875fd087cbeeda2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a9f2341_0d75665e",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-05-06T12:51:25Z",
+      "side": 1,
+      "message": "Because thread_time is int64 counter. Counters are for general purpose, hence they could be negative.\n\ntimestamp is uint64.",
+      "parentUuid": "669d14bc_62b497bb",
       "range": {
         "startLine": 467,
         "startChar": 8,
