@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7b6deff6_77863adc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-05-06T09:46:43Z",
+      "side": 1,
+      "message": "Also, can we check at insertion time if the set_id property holds for the new value?",
+      "revId": "ffc9dd3eb6e913c8056238f201703947c6c8d748",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ad7b73cf_d5843600",
         "filename": "src/trace_processor/db/column.cc",
         "patchSetId": 5
