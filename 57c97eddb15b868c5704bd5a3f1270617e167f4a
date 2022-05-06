@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f5c6ede_32a8e80a",
+        "filename": "ui/src/common/recordingV2/byte_stream.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-06T17:09:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75d9a4e3_245b4485",
+      "range": {
+        "startLine": 16,
+        "startChar": 3,
+        "endLine": 16,
+        "endChar": 6
+      },
+      "revId": "57c97eddb15b868c5704bd5a3f1270617e167f4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35700c28_1500281e",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-05-05T17:49:30Z",
       "side": 1,
       "message": "ditto, just \"data\". Not sure what raw means in this context. It\u0027s a byteStream so should be quite unambiguous",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 15
+      },
+      "revId": "57c97eddb15b868c5704bd5a3f1270617e167f4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "984e3104_c7356994",
+        "filename": "ui/src/common/recordingV2/byte_stream.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-06T17:09:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35700c28_1500281e",
       "range": {
         "startLine": 21,
         "startChar": 8,
@@ -89,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bd059751_93aa1be6",
+        "filename": "ui/src/common/recordingV2/byte_stream.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-06T17:09:39Z",
+      "side": 1,
+      "message": "You mean a separate `onClose` callback, besides the `close()` method? And by \"other end\" you mean the tracing session?\n\nDidn\u0027t see a need for it in the current structure. \n\nIf the user ends the connection from the UI, the tracing session will be called and will terminate the TraceD connection.\n\n\nIf the user pulls the cable, the adb connection will be disconnected, which will trigger a callback that will make `globals.tracingSession \u003d undefined`.\n\nDo you see any value that an `onClose` callback would add?",
+      "parentUuid": "2b724df5_30649798",
+      "range": {
+        "startLine": 22,
+        "startChar": 2,
+        "endLine": 22,
+        "endChar": 7
+      },
+      "revId": "57c97eddb15b868c5704bd5a3f1270617e167f4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2f0e6945_734417df",
         "filename": "ui/src/common/recordingV2/recording_interfaces_v2.ts",
         "patchSetId": 11
@@ -100,6 +172,30 @@
       "writtenOn": "2022-05-05T17:49:30Z",
       "side": 1,
       "message": "can we add this later / (in a later CL) when we need it? I am still a bit puzzled/Conflicted by this.\nWhy is this not an exception of a type that we manage and turn into graceful UI messages?\n\nIf you feel this is legit, add a comment with examples/explanation",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 36
+      },
+      "revId": "57c97eddb15b868c5704bd5a3f1270617e167f4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5dbc069_e424364e",
+        "filename": "ui/src/common/recordingV2/recording_interfaces_v2.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-06T17:09:39Z",
+      "side": 1,
+      "message": "I\u0027ve explained the usecase for this in the previous CL. I\u0027ll add a comment here.",
+      "parentUuid": "2f0e6945_734417df",
       "range": {
         "startLine": 29,
         "startChar": 0,
@@ -135,6 +231,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "73d19b7a_81720944",
+        "filename": "ui/src/common/recordingV2/recording_interfaces_v2.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-06T17:09:39Z",
+      "side": 1,
+      "message": "We need to somehow pass a callback from the UI to handle `connect` and `disconnect` events as well as events on the websocket.\n\nEither we do this, or we send events on the `window` object.",
+      "parentUuid": "1fc5fee8_1fa30f59",
+      "range": {
+        "startLine": 39,
+        "startChar": 5,
+        "endLine": 39,
+        "endChar": 69
+      },
+      "revId": "57c97eddb15b868c5704bd5a3f1270617e167f4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1c7e0989_17a18cbd",
         "filename": "ui/src/common/recordingV2/recording_interfaces_v2.ts",
         "patchSetId": 11
@@ -146,6 +266,30 @@
       "writtenOn": "2022-05-05T17:49:30Z",
       "side": 1,
       "message": "why this is not part of TargetInfo and instead a dedicated method?",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 0
+      },
+      "revId": "57c97eddb15b868c5704bd5a3f1270617e167f4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75c4e765_70557f48",
+        "filename": "ui/src/common/recordingV2/recording_interfaces_v2.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-06T17:09:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c7e0989_17a18cbd",
       "range": {
         "startLine": 64,
         "startChar": 0,
@@ -181,6 +325,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "071bc984_7a3fdf51",
+        "filename": "ui/src/common/recordingV2/recording_interfaces_v2.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-06T17:09:39Z",
+      "side": 1,
+      "message": "I\u0027ll change the implementation so this is not necessary.",
+      "parentUuid": "c2844e23_f003c25c",
+      "range": {
+        "startLine": 70,
+        "startChar": 13,
+        "endLine": 70,
+        "endChar": 35
+      },
+      "revId": "57c97eddb15b868c5704bd5a3f1270617e167f4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5ea9b529_a6ee446c",
         "filename": "ui/src/common/recordingV2/recording_interfaces_v2.ts",
         "patchSetId": 11
@@ -192,6 +360,30 @@
       "writtenOn": "2022-05-05T17:49:30Z",
       "side": 1,
       "message": "only adb or any device factory? sounds more generic than adb, right?",
+      "range": {
+        "startLine": 125,
+        "startChar": 20,
+        "endLine": 125,
+        "endChar": 23
+      },
+      "revId": "57c97eddb15b868c5704bd5a3f1270617e167f4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "594fb3ed_cd80f8cf",
+        "filename": "ui/src/common/recordingV2/recording_interfaces_v2.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-06T17:09:39Z",
+      "side": 1,
+      "message": "Changed the description to clarify that\u0027s an example",
+      "parentUuid": "5ea9b529_a6ee446c",
       "range": {
         "startLine": 125,
         "startChar": 20,
