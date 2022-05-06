@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59244db7_94eb8404",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-05-06T09:44:56Z",
+      "side": 1,
+      "message": "There appears to be unittest failure, PTAL (might be related to the ~ vs ! confusion? I haven\u0027t looked)",
+      "revId": "ffc9dd3eb6e913c8056238f201703947c6c8d748",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad7b73cf_d5843600",
+        "filename": "src/trace_processor/db/column.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-05-06T09:44:56Z",
+      "side": 1,
+      "message": "Please use static_assert for this, I think we can detect it at compile time.\n\nMaybe even some of the other constraints?",
+      "range": {
+        "startLine": 500,
+        "startChar": 0,
+        "endLine": 510,
+        "endChar": 0
+      },
+      "revId": "ffc9dd3eb6e913c8056238f201703947c6c8d748",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30c8ace0_c92da9c4",
+        "filename": "src/trace_processor/db/column.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-05-06T09:44:56Z",
+      "side": 1,
+      "message": "Why do we need this?",
+      "range": {
+        "startLine": 495,
+        "startChar": 2,
+        "endLine": 498,
+        "endChar": 24
+      },
+      "revId": "ffc9dd3eb6e913c8056238f201703947c6c8d748",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f255c34e_35c94b3a",
+        "filename": "src/trace_processor/tables/macros_internal.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-05-06T09:44:56Z",
+      "side": 1,
+      "message": "I guess you meant `~` ?\n\nOtherwise I don\u0027t understand this mix of logical and bitwise operations",
+      "range": {
+        "startLine": 241,
+        "startChar": 11,
+        "endLine": 241,
+        "endChar": 12
+      },
+      "revId": "ffc9dd3eb6e913c8056238f201703947c6c8d748",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7be598e6_11fe112f",
+        "filename": "src/trace_processor/tables/macros_internal.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-05-06T09:44:56Z",
+      "side": 1,
+      "message": "Same",
+      "range": {
+        "startLine": 246,
+        "startChar": 11,
+        "endLine": 246,
+        "endChar": 12
+      },
+      "revId": "ffc9dd3eb6e913c8056238f201703947c6c8d748",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3d192d2_8125a3b1",
+        "filename": "src/trace_processor/tables/macros_internal.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-05-06T09:44:56Z",
+      "side": 1,
+      "message": "\"id\" always has the set id property? i.e. id \u003d\u003d row number?",
+      "range": {
+        "startLine": 441,
+        "startChar": 58,
+        "endLine": 441,
+        "endChar": 62
+      },
+      "revId": "ffc9dd3eb6e913c8056238f201703947c6c8d748",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
