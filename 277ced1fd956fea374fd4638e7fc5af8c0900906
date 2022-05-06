@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6140de15_5cbf06db",
+        "filename": "tools/gen_ui_imports",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-06T17:09:44Z",
+      "side": 1,
+      "message": "Previously, this was used to generate `all_tracks`. `all_tracks` imports the tracks folders, like `require(\"../tracks/debug_slices\")`, which imports `index.ts`. The tracks all have an `index.ts` like:\n\n```\nimport \u0027./controller\u0027;\nimport \u0027./frontend\u0027;\n```\n\nNow, I\u0027ve generated another file which imports the target factory files, not the entire folder.",
+      "parentUuid": "c809d1a3_2ca9dc7c",
+      "range": {
+        "startLine": 37,
+        "startChar": 48,
+        "endLine": 37,
+        "endChar": 68
+      },
+      "revId": "277ced1fd956fea374fd4638e7fc5af8c0900906",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "64723521_4b97bd29",
         "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
         "patchSetId": 6
@@ -54,6 +78,30 @@
       "writtenOn": "2022-05-05T21:33:11Z",
       "side": 1,
       "message": "from what it does, this function should be called startAdbAuth()",
+      "range": {
+        "startLine": 134,
+        "startChar": 15,
+        "endLine": 134,
+        "endChar": 34
+      },
+      "revId": "277ced1fd956fea374fd4638e7fc5af8c0900906",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a9bf4ab_6086537d",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-06T17:09:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64723521_4b97bd29",
       "range": {
         "startLine": 134,
         "startChar": 15,
@@ -89,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "749b32f1_e1330734",
+        "filename": "ui/src/common/recordingV2/target_factories/android_webusb_target_factory.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-06T17:09:44Z",
+      "side": 1,
+      "message": "I\u0027ve explained the in the previous CL:\n\nBecause `connectNewTarget`  is called as a direct consequence of a user\u0027s action in the webpage. I am rejecting the promise so the UI can show something to the user.\n\n`init` on the other hand is called at page load time, and I don\u0027t want to show any error message at that point because the user may not even access the record page. Instead, I am storing the error message in an array and which is rendered on the recording page.",
+      "parentUuid": "605f9394_de6e7e65",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 0
+      },
+      "revId": "277ced1fd956fea374fd4638e7fc5af8c0900906",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "867ea61a_82eb602c",
         "filename": "ui/src/common/recordingV2/target_factories/android_webusb_target_factory.ts",
         "patchSetId": 6
@@ -100,6 +172,30 @@
       "writtenOn": "2022-05-05T21:33:11Z",
       "side": 1,
       "message": "so now I understand whatthis does. This really registers an onDeviceChanged callback, so that the frontend can be agnostic of the specific webusb vs websocket etc.\n\nBut there is something a bit weird with this function. I can\u0027t tell if it\u0027s just a naming thing of the layering is weird.\n\nWhy this also populates the initial list?\n\nIt\u0027s weird because first populates this.targets but then doesn\u0027t return it. How is this class supposed to be used? can you give me a short example of what the caller is supposed to do and in which order?",
+      "range": {
+        "startLine": 74,
+        "startChar": 8,
+        "endLine": 74,
+        "endChar": 27
+      },
+      "revId": "277ced1fd956fea374fd4638e7fc5af8c0900906",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d387dad_4afdaadf",
+        "filename": "ui/src/common/recordingV2/target_factories/android_webusb_target_factory.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-06T17:09:44Z",
+      "side": 1,
+      "message": "I can move the population of the initial list back into `init`.\n\nWhen a new device is connected/disconnected, `onDeviceChanged()`, will be called which is:\n\n```\nglobals.recordingTargetV2 \u003d targetFactoryRegistry.listTargets()[0];\n  // redraw, to add/remove connected/disconnected target\n  globals.rafScheduler.scheduleFullRedraw();\n```",
+      "parentUuid": "867ea61a_82eb602c",
       "range": {
         "startLine": 74,
         "startChar": 8,
@@ -135,6 +231,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "189af319_dd0fa36b",
+        "filename": "ui/src/common/recordingV2/target_factories/android_webusb_target_factory.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-06T17:09:44Z",
+      "side": 1,
+      "message": "Then old target will be replaced with a new target for that device.",
+      "parentUuid": "8c8a1d27_1e7ef218",
+      "range": {
+        "startLine": 78,
+        "startChar": 21,
+        "endLine": 78,
+        "endChar": 24
+      },
+      "revId": "277ced1fd956fea374fd4638e7fc5af8c0900906",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "29f68654_b4d7e7fb",
         "filename": "ui/src/common/recordingV2/targets/android_webusb_target.ts",
         "patchSetId": 6
@@ -146,6 +266,30 @@
       "writtenOn": "2022-05-05T21:33:11Z",
       "side": 1,
       "message": "nit: I\u0027d call it just \u0027${name} ${serial} [WebUSB]\u0027 rather than over",
+      "range": {
+        "startLine": 40,
+        "startChar": 50,
+        "endLine": 40,
+        "endChar": 54
+      },
+      "revId": "277ced1fd956fea374fd4638e7fc5af8c0900906",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d54c7c81_c5816457",
+        "filename": "ui/src/common/recordingV2/targets/android_webusb_target.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-06T17:09:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29f68654_b4d7e7fb",
       "range": {
         "startLine": 40,
         "startChar": 50,
@@ -173,6 +317,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdfd8552_09309515",
+        "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-06T17:09:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "232e8edb_2a8eb8ce",
+      "revId": "277ced1fd956fea374fd4638e7fc5af8c0900906",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f085b924_fd81d417",
@@ -186,6 +348,30 @@
       "writtenOn": "2022-05-05T21:33:11Z",
       "side": 1,
       "message": "plz add comments to explain where the byteStream should be obtained from with some example (without code, just commentary)",
+      "range": {
+        "startLine": 90,
+        "startChar": 2,
+        "endLine": 90,
+        "endChar": 13
+      },
+      "revId": "277ced1fd956fea374fd4638e7fc5af8c0900906",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "509e91e2_b1a9a6bc",
+        "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-06T17:09:44Z",
+      "side": 1,
+      "message": "You mean a comment saying how `byteStream` is created?\n\nI\u0027ve added a comment:\n```\n  /* The bytestream is obtained when creating a connection with a target.\n   * For instance, the AdbStream is obtained from a connection with an Adb device.\n   */\n   ```",
+      "parentUuid": "f085b924_fd81d417",
       "range": {
         "startLine": 90,
         "startChar": 2,
@@ -221,6 +407,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d89dd456_d3a62926",
+        "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-06T17:09:44Z",
+      "side": 1,
+      "message": "I mean in every tracing session there are some empty values of `traceStats.bufferStats`. However most `traceStats.bufferStats` are not null.",
+      "parentUuid": "5948b480_9a1bedd4",
+      "range": {
+        "startLine": 121,
+        "startChar": 9,
+        "endLine": 122,
+        "endChar": 45
+      },
+      "revId": "277ced1fd956fea374fd4638e7fc5af8c0900906",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "87e4e488_71903d66",
         "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
         "patchSetId": 6
@@ -232,6 +442,30 @@
       "writtenOn": "2022-05-05T21:33:11Z",
       "side": 1,
       "message": "what happens if this method is called more than once? should we add an assert?",
+      "range": {
+        "startLine": 150,
+        "startChar": 15,
+        "endLine": 150,
+        "endChar": 36
+      },
+      "revId": "277ced1fd956fea374fd4638e7fc5af8c0900906",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95888a55_f098b590",
+        "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-06T17:09:44Z",
+      "side": 1,
+      "message": "You mean if `resolveBindingPromise` is resolved more than once(so if `msgBindServiceReply\u0027 is send twice). What error case are we checking for?",
+      "parentUuid": "87e4e488_71903d66",
       "range": {
         "startLine": 150,
         "startChar": 15,
@@ -265,6 +499,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c239f001_94302b4e",
+        "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-06T17:09:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af1aa478_2f3aa5b7",
+      "range": {
+        "startLine": 178,
+        "startChar": 16,
+        "endLine": 178,
+        "endChar": 28
+      },
+      "revId": "277ced1fd956fea374fd4638e7fc5af8c0900906",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84206874_c17fa53b",
@@ -278,6 +536,30 @@
       "writtenOn": "2022-05-05T21:33:11Z",
       "side": 1,
       "message": "in this case shouldn\u0027t the pattern be:\n\n- This method should throw a specific exception type (e.g. RpcMethodNotSupported)\n- The code in GetTraceStats should catch it and handle it gracefully\n\n?",
+      "range": {
+        "startLine": 182,
+        "startChar": 9,
+        "endLine": 183,
+        "endChar": 33
+      },
+      "revId": "277ced1fd956fea374fd4638e7fc5af8c0900906",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86acde85_84507d63",
+        "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-06T17:09:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84206874_c17fa53b",
       "range": {
         "startLine": 182,
         "startChar": 9,
@@ -313,6 +595,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2914c415_0d90575d",
+        "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-06T17:09:44Z",
+      "side": 1,
+      "message": "To end the connection and execute whatever callback the UI sends:\n```\n    this.terminateConnection();\n    this.tracingSessionListener.onError(message);\n```",
+      "parentUuid": "4eb7ad69_2d7b4b88",
+      "range": {
+        "startLine": 184,
+        "startChar": 11,
+        "endLine": 184,
+        "endChar": 25
+      },
+      "revId": "277ced1fd956fea374fd4638e7fc5af8c0900906",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6fba525b_b6e2ca53",
         "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
         "patchSetId": 6
@@ -324,6 +630,30 @@
       "writtenOn": "2022-05-05T21:33:11Z",
       "side": 1,
       "message": "just writeFrame. FrameBuffer makes it accidentally remind of graphics framebuffers",
+      "range": {
+        "startLine": 197,
+        "startChar": 10,
+        "endLine": 197,
+        "endChar": 26
+      },
+      "revId": "277ced1fd956fea374fd4638e7fc5af8c0900906",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be691c7a_8e5be62a",
+        "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-06T17:09:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fba525b_b6e2ca53",
       "range": {
         "startLine": 197,
         "startChar": 10,
