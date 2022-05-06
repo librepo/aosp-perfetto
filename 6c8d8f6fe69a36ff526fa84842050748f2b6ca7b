@@ -33,6 +33,29 @@
       "message": "Discussed offline. We\u0027re going to land this and figure out a better shape for the metric as a whole in follow-ups.",
       "revId": "6c8d8f6fe69a36ff526fa84842050748f2b6ca7b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad9a8aec_f0815f7a",
+        "filename": "src/trace_processor/metrics/sql/android/android_sysui_cuj_surfaceflinger.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2022-05-06T08:13:53Z",
+      "side": 1,
+      "message": "it might be easier and more accurate to use the Trace GPU completion fence XYZ and GPU completion fence XYZ slices\n\nsee https://screenshot.googleplex.com/BLh9bWr8jUsWfgX\nand gcs_to_rt_match in android_sysui_cuj.sql",
+      "range": {
+        "startLine": 224,
+        "startChar": 2,
+        "endLine": 230,
+        "endChar": 16
+      },
+      "revId": "6c8d8f6fe69a36ff526fa84842050748f2b6ca7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
