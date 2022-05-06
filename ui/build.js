@@ -215,6 +215,9 @@ async function main() {
     scanDir('buildtools/typefaces');
     scanDir('buildtools/catapult_trace_viewer');
     generateImports('ui/src/tracks', 'all_tracks.ts');
+    generateImports(
+        'ui/src/common/recordingV2/target_factories',
+        'all_target_factories.ts');
     compileProtos();
     genVersion();
     transpileTsProject('ui');
