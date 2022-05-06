@@ -18,6 +18,98 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c2361c0_5c4a23ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-05-06T08:32:43Z",
+      "side": 1,
+      "message": "Couple more nits after sleeping on this :)\n\nThanks Mohit, this timestamp stuff isn\u0027t straight-forward!",
+      "revId": "0ab15efd0cbaa1a0caed6373875fd087cbeeda2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ece1556_3ae20f30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-05-06T08:32:43Z",
+      "side": 1,
+      "message": "Maybe the asan bot just took too long? (The test seems to pass AFAICT)",
+      "parentUuid": "5f2faf0b_cbfa83c3",
+      "revId": "0ab15efd0cbaa1a0caed6373875fd087cbeeda2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9301fb73_2482b762",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-05-06T08:32:43Z",
+      "side": 1,
+      "message": "Is this really a likely condition? I\u0027d say this will be either always true or always false within a session, so not sure we should ask the compiler to optimize it for one or the other case necessarily?",
+      "range": {
+        "startLine": 373,
+        "startChar": 10,
+        "endLine": 373,
+        "endChar": 25
+      },
+      "revId": "0ab15efd0cbaa1a0caed6373875fd087cbeeda2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4768cbd2_96d8ac80",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-05-06T08:32:43Z",
+      "side": 1,
+      "message": "would it make sense to pull this variable outside the outer if and reuse it below?",
+      "revId": "0ab15efd0cbaa1a0caed6373875fd087cbeeda2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ebbd48f_df2aaaa7",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-05-06T08:32:43Z",
+      "side": 1,
+      "message": "If a unit multiplier is configured, we should probably set this in the kAbsoluteClockId (and with corresponding conversion) too.",
+      "revId": "0ab15efd0cbaa1a0caed6373875fd087cbeeda2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a08f611f_a0ef25d6",
@@ -36,6 +128,29 @@
         "startChar": 4,
         "endLine": 429,
         "endChar": 6
+      },
+      "revId": "0ab15efd0cbaa1a0caed6373875fd087cbeeda2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ebf1c76_1a7088f0",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-05-06T08:32:43Z",
+      "side": 1,
+      "message": "I wonder if the code would read better if we stored \"absolute_clock\" into the TLS instead of \"default_clock\", since we seem to use tls_state.disable_incremental_timestamps to check whether we should be using the incremental clock anyway. I think that could make some of this code a bit more explicit and might help with the branch above (when it\u0027s an incremental TS that is in the past and should be emitted as absolute one instead, and you need to figure out what\u0027s the absolute clock to use).\n\n(Alternatively, we could probably remove tls_state.disable_incremental_timestamps and check for default_clock \u003d\u003d kIncrementalClockId.)\n\nWDYT?",
+      "range": {
+        "startLine": 429,
+        "startChar": 56,
+        "endLine": 429,
+        "endChar": 69
       },
       "revId": "0ab15efd0cbaa1a0caed6373875fd087cbeeda2f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
