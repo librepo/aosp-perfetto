@@ -55,11 +55,11 @@ struct PathFromRoot {
   std::set<tables::HeapGraphObjectTable::Id> visited;
 };
 
-void MarkRoot(TraceStorage* s,
-              tables::HeapGraphObjectTable::Id id,
+void MarkRoot(TraceStorage*,
+              tables::HeapGraphObjectTable::RowReference,
               StringPool::Id type);
 void FindPathFromRoot(TraceStorage* storage,
-                      tables::HeapGraphObjectTable::Id id,
+                      tables::HeapGraphObjectTable::RowReference,
                       PathFromRoot* path);
 
 base::Optional<base::StringView> GetStaticClassTypeName(base::StringView type);
@@ -124,7 +124,7 @@ class HeapGraphTracker : public Destructible {
 
   ~HeapGraphTracker() override;
 
-  const std::vector<tables::HeapGraphClassTable::Id>* RowsForType(
+  const std::vector<tables::HeapGraphClassTable::RowReference>* RowsForType(
       base::Optional<StringPool::Id> package_name,
       StringPool::Id type_name) const {
     auto it = class_to_rows_.find(std::make_pair(package_name, type_name));
@@ -133,7 +133,8 @@ class HeapGraphTracker : public Destructible {
     return &it->second;
   }
 
-  const std::vector<int64_t>* RowsForField(StringPool::Id field_name) const {
+  const std::vector<tables::HeapGraphReferenceTable::RowReference>*
+  RowsForField(StringPool::Id field_name) const {
     return field_to_rows_.Find(field_name);
   }
 
@@ -178,15 +179,15 @@ class HeapGraphTracker : public Destructible {
 
     std::map<uint64_t, InternedType> interned_types;
     std::map<uint64_t, StringPool::Id> interned_location_names;
-    base::FlatHashMap<uint64_t, tables::HeapGraphObjectTable::Id>
+    base::FlatHashMap<uint64_t, tables::HeapGraphObjectTable::RowReference>
         object_id_to_db_id;
-    base::FlatHashMap<uint64_t, tables::HeapGraphClassTable::Id>
+    base::FlatHashMap<uint64_t, tables::HeapGraphClassTable::RowReference>
         type_id_to_db_id;
     std::map<uint64_t, std::vector<tables::HeapGraphReferenceTable::Id>>
         references_for_field_name_id;
     base::FlatHashMap<uint64_t, InternedField> interned_fields;
     std::map<tables::HeapGraphClassTable::Id,
-             std::vector<tables::HeapGraphObjectTable::Id>>
+             std::vector<tables::HeapGraphObjectTable::RowReference>>
         deferred_reference_objects_for_type_;
     base::Optional<uint64_t> prev_index;
     // For most objects, we need not store the size in the object's message
@@ -203,11 +204,12 @@ class HeapGraphTracker : public Destructible {
   };
 
   SequenceState& GetOrCreateSequence(uint32_t seq_id);
-  tables::HeapGraphObjectTable::Id GetOrInsertObject(
+  tables::HeapGraphObjectTable::RowReference GetOrInsertObject(
       SequenceState* sequence_state,
       uint64_t object_id);
-  tables::HeapGraphClassTable::Id GetOrInsertType(SequenceState* sequence_state,
-                                                  uint64_t type_id);
+  tables::HeapGraphClassTable::RowReference GetOrInsertType(
+      SequenceState* sequence_state,
+      uint64_t type_id);
   bool SetPidAndTimestamp(SequenceState* seq, UniquePid upid, int64_t ts);
   void PopulateSuperClasses(const SequenceState& seq);
   InternedType* GetSuperClass(SequenceState* sequence_state,
@@ -230,9 +232,11 @@ class HeapGraphTracker : public Destructible {
   std::map<uint32_t, SequenceState> sequence_state_;
 
   std::map<std::pair<base::Optional<StringPool::Id>, StringPool::Id>,
-           std::vector<tables::HeapGraphClassTable::Id>>
+           std::vector<tables::HeapGraphClassTable::RowReference>>
       class_to_rows_;
-  base::FlatHashMap<StringPool::Id, std::vector<int64_t>> field_to_rows_;
+  base::FlatHashMap<StringPool::Id,
+                    std::vector<tables::HeapGraphReferenceTable::RowReference>>
+      field_to_rows_;
 
   std::map<std::pair<base::Optional<StringPool::Id>, StringPool::Id>,
            StringPool::Id>
