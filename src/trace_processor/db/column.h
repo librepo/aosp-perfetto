@@ -448,6 +448,7 @@ class Column {
   };
 
   friend class Table;
+  friend class View;
 
   // Base constructor for this class which all other constructors call into.
   Column(const char* name,
