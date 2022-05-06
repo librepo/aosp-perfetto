@@ -37,6 +37,42 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "169da4cb_dd68b5c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-05-06T13:31:43Z",
+      "side": 1,
+      "message": "Thanks, LGTM, could you take a look at the ci.perfetto.dev failures?",
+      "parentUuid": "59244db7_94eb8404",
+      "revId": "ffc9dd3eb6e913c8056238f201703947c6c8d748",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f5913d6_4d4aa953",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-05-06T13:31:43Z",
+      "side": 1,
+      "message": "Discussed offline, it\u0027s going to be very expensive.",
+      "parentUuid": "7b6deff6_77863adc",
+      "revId": "ffc9dd3eb6e913c8056238f201703947c6c8d748",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ad7b73cf_d5843600",
         "filename": "src/trace_processor/db/column.cc",
         "patchSetId": 5
