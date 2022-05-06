@@ -63,6 +63,8 @@ export class PanelContainer implements m.ClassComponent<Attrs> {
   private parentHeight = 0;
   private scrollTop = 0;
   private panelInfos: PanelInfo[] = [];
+  private panelsY = 0;
+  private panelsHeight = 0;
   private panelByKey = new Map<string, AnyAttrsVnode>();
   private totalPanelHeight = 0;
   private canvasHeight = 0;
@@ -337,6 +339,9 @@ export class PanelContainer implements m.ClassComponent<Attrs> {
     const prevHeight = this.totalPanelHeight;
     this.panelInfos = [];
     this.totalPanelHeight = 0;
+    const domRect = dom.getBoundingClientRect();
+    this.panelsY = domRect.y;
+    this.panelsHeight = domRect.height;
 
     dom.parentElement!.querySelectorAll('.panel').forEach(panel => {
       const key = assertExists(panel.getAttribute('data-key'));
@@ -428,10 +433,8 @@ export class PanelContainer implements m.ClassComponent<Attrs> {
     if (this.panelInfos.length === 0 || area.tracks.length === 0) return;
 
     // Find the minY and maxY of the selected tracks in this panel container.
-    const panelContainerTop = this.panelInfos[0].y;
-    const panelContainerBottom = this.panelInfos[this.panelInfos.length - 1].y +
-        this.panelInfos[this.panelInfos.length - 1].height;
-    let selectedTracksMinY = panelContainerBottom;
+    const panelContainerTop = this.panelsY;
+    let selectedTracksMinY = this.panelsHeight;
     let selectedTracksMaxY = panelContainerTop;
     let trackFromCurrentContainerSelected = false;
     for (let i = 0; i < this.panelInfos.length; i++) {
