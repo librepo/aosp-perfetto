@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a798a39_d8d890c7",
+        "filename": "src/trace_processor/db/column.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-06T12:50:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad7b73cf_d5843600",
+      "range": {
+        "startLine": 500,
+        "startChar": 0,
+        "endLine": 510,
+        "endChar": 0
+      },
+      "revId": "ffc9dd3eb6e913c8056238f201703947c6c8d748",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30c8ace0_c92da9c4",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-05-06T09:44:56Z",
       "side": 1,
       "message": "Why do we need this?",
+      "range": {
+        "startLine": 495,
+        "startChar": 2,
+        "endLine": 498,
+        "endChar": 24
+      },
+      "revId": "ffc9dd3eb6e913c8056238f201703947c6c8d748",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d25747a2_3183bc02",
+        "filename": "src/trace_processor/db/column.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-06T12:50:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30c8ace0_c92da9c4",
       "range": {
         "startLine": 495,
         "startChar": 2,
@@ -104,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d1e590e_559ccc18",
+        "filename": "src/trace_processor/tables/macros_internal.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-06T12:50:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f255c34e_35c94b3a",
+      "range": {
+        "startLine": 241,
+        "startChar": 11,
+        "endLine": 241,
+        "endChar": 12
+      },
+      "revId": "ffc9dd3eb6e913c8056238f201703947c6c8d748",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7be598e6_11fe112f",
@@ -127,6 +199,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "446cef92_91b1cd7e",
+        "filename": "src/trace_processor/tables/macros_internal.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-06T12:50:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7be598e6_11fe112f",
+      "range": {
+        "startLine": 246,
+        "startChar": 11,
+        "endLine": 246,
+        "endChar": 12
+      },
+      "revId": "ffc9dd3eb6e913c8056238f201703947c6c8d748",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3d192d2_8125a3b1",
@@ -140,6 +236,30 @@
       "writtenOn": "2022-05-06T09:44:56Z",
       "side": 1,
       "message": "\"id\" always has the set id property? i.e. id \u003d\u003d row number?",
+      "range": {
+        "startLine": 441,
+        "startChar": 58,
+        "endLine": 441,
+        "endChar": 62
+      },
+      "revId": "ffc9dd3eb6e913c8056238f201703947c6c8d748",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "875a474f_f9e02b6e",
+        "filename": "src/trace_processor/tables/macros_internal.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-06T12:50:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3d192d2_8125a3b1",
       "range": {
         "startLine": 441,
         "startChar": 58,
