@@ -286,15 +286,12 @@ void HeapGraphModule::DeobfuscateClass(
     StringPool::Id obfuscated_class_name_id,
     const protos::pbzero::ObfuscatedClass::Decoder& cls) {
   auto* heap_graph_tracker = HeapGraphTracker::GetOrCreate(context_);
-  const std::vector<tables::HeapGraphClassTable::Id>* cls_objects =
+  const std::vector<tables::HeapGraphClassTable::RowReference>* cls_objects =
       heap_graph_tracker->RowsForType(package_name_id,
                                       obfuscated_class_name_id);
   if (cls_objects) {
-    for (tables::HeapGraphClassTable::Id id : *cls_objects) {
-      uint32_t row =
-          *context_->storage->heap_graph_class_table().id().IndexOf(id);
-      const StringPool::Id obfuscated_type_name_id =
-          context_->storage->heap_graph_class_table().name()[row];
+    for (tables::HeapGraphClassTable::RowReference row_ref : *cls_objects) {
+      const StringPool::Id obfuscated_type_name_id = row_ref.name();
       const base::StringView obfuscated_type_name =
           context_->storage->GetString(obfuscated_type_name_id);
       NormalizedType normalized_type = GetNormalizedType(obfuscated_type_name);
@@ -303,9 +300,7 @@ void HeapGraphModule::DeobfuscateClass(
       StringPool::Id deobfuscated_type_name_id =
           context_->storage->InternString(
               base::StringView(deobfuscated_type_name));
-      context_->storage->mutable_heap_graph_class_table()
-          ->mutable_deobfuscated_name()
-          ->Set(row, deobfuscated_type_name_id);
+      row_ref.set_deobfuscated_name(deobfuscated_type_name_id);
     }
   } else {
     PERFETTO_DLOG("Class %s not found",
@@ -356,15 +351,14 @@ void HeapGraphModule::ParseDeobfuscationMapping(protozero::ConstBytes blob) {
         continue;
       }
 
-      const std::vector<int64_t>* field_references =
-          heap_graph_tracker->RowsForField(*obfuscated_field_name_id);
+      const std::vector<tables::HeapGraphReferenceTable::RowReference>*
+          field_references =
+              heap_graph_tracker->RowsForField(*obfuscated_field_name_id);
       if (field_references) {
         auto interned_deobfuscated_name = context_->storage->InternString(
             base::StringView(merged_deobfuscated));
-        for (int64_t row : *field_references) {
-          context_->storage->mutable_heap_graph_reference_table()
-              ->mutable_deobfuscated_field_name()
-              ->Set(static_cast<uint32_t>(row), interned_deobfuscated_name);
+        for (auto& row_ref : *field_references) {
+          row_ref.set_deobfuscated_field_name(interned_deobfuscated_name);
         }
       } else {
         PERFETTO_DLOG("Field %s not found", merged_obfuscated.c_str());

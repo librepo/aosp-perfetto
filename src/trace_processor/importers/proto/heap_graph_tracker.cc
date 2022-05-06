@@ -16,6 +16,8 @@
 
 #include "src/trace_processor/importers/proto/heap_graph_tracker.h"
 
+#include <unordered_set>
+
 #include "perfetto/base/flat_set.h"
 #include "perfetto/ext/base/optional.h"
 #include "perfetto/ext/base/string_splitter.h"
@@ -35,33 +37,29 @@ namespace {
 // when there are no more rows owned by `id`), stops the iteration.
 template <typename F>
 void ForReferenceSet(TraceStorage* storage,
-                     tables::HeapGraphObjectTable::Id id,
+                     tables::HeapGraphObjectTable::ConstRowReference row_ref,
                      F fn) {
-  uint32_t row = *storage->heap_graph_object_table().id().IndexOf(id);
-  base::Optional<uint32_t> reference_set_id =
-      storage->heap_graph_object_table().reference_set_id()[row];
+  base::Optional<uint32_t> reference_set_id = row_ref.reference_set_id();
   if (!reference_set_id)
     return;
-  uint32_t cur_reference_set_id;
-  for (uint32_t reference_row = *reference_set_id;
-       reference_row < storage->heap_graph_reference_table().row_count();
-       ++reference_row) {
-    cur_reference_set_id =
-        storage->heap_graph_reference_table().reference_set_id()[reference_row];
-    if (cur_reference_set_id != *reference_set_id)
-      break;
-    if (!fn(reference_row))
+
+  auto* ref = storage->mutable_heap_graph_reference_table();
+  auto it =
+      ref->FilterToIterator({ref->reference_set_id().eq(*reference_set_id)});
+
+  for (; it; ++it) {
+    if (!fn(it))
       break;
   }
 }
 
 base::FlatSet<tables::HeapGraphObjectTable::Id> GetChildren(
     TraceStorage* storage,
-    tables::HeapGraphObjectTable::Id id) {
-  uint32_t obj_row = *storage->heap_graph_object_table().id().IndexOf(id);
-  uint32_t cls_row = *storage->heap_graph_class_table().id().IndexOf(
-      storage->heap_graph_object_table().type_id()[obj_row]);
-  StringPool::Id kind = storage->heap_graph_class_table().kind()[cls_row];
+    tables::HeapGraphObjectTable::RowReference obj_row_ref) {
+  auto cls_row_ref =
+      *storage->heap_graph_class_table().FindById(obj_row_ref.type_id());
+
+  StringPool::Id kind = cls_row_ref.kind();
   base::Optional<StringPool::Id> weakref_kind =
       storage->string_pool().GetId("KIND_WEAK_REFERENCE");
   base::Optional<StringPool::Id> softref_kind =
@@ -81,12 +79,11 @@ base::FlatSet<tables::HeapGraphObjectTable::Id> GetChildren(
 
   base::FlatSet<tables::HeapGraphObjectTable::Id> children;
   ForReferenceSet(
-      storage, id, [&storage, &children, id](uint32_t reference_row) {
-        PERFETTO_CHECK(
-            storage->heap_graph_reference_table().owner_id()[reference_row] ==
-            id);
-        auto opt_owned =
-            storage->heap_graph_reference_table().owned_id()[reference_row];
+      storage, obj_row_ref,
+      [obj_row_ref,
+       &children](const tables::HeapGraphReferenceTable::ConstIterator& it) {
+        PERFETTO_CHECK(it.owner_id() == obj_row_ref.id());
+        auto opt_owned = it.owned_id();
         if (opt_owned) {
           children.insert(*opt_owned);
         }
@@ -106,12 +103,10 @@ struct ClassDescriptor {
 
 ClassDescriptor GetClassDescriptor(const TraceStorage& storage,
                                    tables::HeapGraphObjectTable::Id obj_id) {
-  auto obj_idx = storage.heap_graph_object_table().id().IndexOf(obj_id).value();
-  auto type_id = storage.heap_graph_object_table().type_id()[obj_idx];
-  auto type_idx =
-      storage.heap_graph_class_table().id().IndexOf(type_id).value();
-  return {storage.heap_graph_class_table().name()[type_idx],
-          storage.heap_graph_class_table().location()[type_idx]};
+  auto obj_row_ref = *storage.heap_graph_object_table().FindById(obj_id);
+  auto type_row_ref =
+      *storage.heap_graph_class_table().FindById(obj_row_ref.type_id());
+  return {type_row_ref.name(), type_row_ref.location()};
 }
 
 base::Optional<tables::HeapGraphObjectTable::Id> GetReferredObj(
@@ -120,21 +115,13 @@ base::Optional<tables::HeapGraphObjectTable::Id> GetReferredObj(
     const std::string& field_name) {
   const auto& refs_tbl = storage.heap_graph_reference_table();
 
-  auto filtered = refs_tbl.Filter(
+  auto refs_it = refs_tbl.FilterToIterator(
       {refs_tbl.reference_set_id().eq(ref_set_id),
        refs_tbl.field_name().eq(NullTermStringView(field_name))});
-  auto refs_it = filtered.IterateRows();
   if (!refs_it) {
     return {};
   }
-
-  SqlValue sql_owned = refs_it.Get(static_cast<uint32_t>(
-      tables::HeapGraphReferenceTable::ColumnIndex::owned_id));
-  if (sql_owned.is_null()) {
-    return base::nullopt;
-  }
-  return tables::HeapGraphObjectTable::Id(
-      static_cast<uint32_t>(sql_owned.AsLong()));
+  return refs_it.owned_id();
 }
 
 // Maps from normalized class name and location, to superclass.
@@ -145,14 +132,10 @@ BuildSuperclassMap(UniquePid upid, int64_t ts, TraceStorage* storage) {
   // Resolve superclasses by iterating heap graph objects and identifying the
   // superClass field.
   const auto& objects_tbl = storage->heap_graph_object_table();
-  auto filtered = objects_tbl.Filter(
+  auto obj_it = objects_tbl.FilterToIterator(
       {objects_tbl.upid().eq(upid), objects_tbl.graph_sample_ts().eq(ts)});
-  for (auto obj_it = filtered.IterateRows(); obj_it; obj_it.Next()) {
-    auto obj_id = tables::HeapGraphObjectTable::Id(static_cast<uint32_t>(
-        obj_it
-            .Get(static_cast<uint32_t>(
-                tables::HeapGraphObjectTable::ColumnIndex::id))
-            .AsLong()));
+  for (; obj_it; ++obj_it) {
+    auto obj_id = obj_it.id();
     auto class_descriptor = GetClassDescriptor(*storage, obj_id);
     auto normalized =
         GetNormalizedType(storage->GetString(class_descriptor.name));
@@ -161,13 +144,11 @@ BuildSuperclassMap(UniquePid upid, int64_t ts, TraceStorage* storage) {
     if (!normalized.is_static_class || normalized.number_of_arrays > 0)
       continue;
 
-    auto opt_ref_set_id = obj_it.Get(static_cast<uint32_t>(
-        tables::HeapGraphObjectTable::ColumnIndex::reference_set_id));
-    if (opt_ref_set_id.is_null())
+    auto opt_ref_set_id = obj_it.reference_set_id();
+    if (!opt_ref_set_id)
       continue;
-    auto ref_set_id = static_cast<uint32_t>(opt_ref_set_id.AsLong());
     auto super_obj_id =
-        GetReferredObj(*storage, ref_set_id, "java.lang.Class.superClass");
+        GetReferredObj(*storage, *opt_ref_set_id, "java.lang.Class.superClass");
     if (!super_obj_id) {
       // This is expected to be missing for Object and primitive types
       continue;
@@ -196,40 +177,34 @@ int64_t GetSizeFromNativeAllocationRegistry(int64_t nar_size) {
 }  // namespace
 
 void MarkRoot(TraceStorage* storage,
-              tables::HeapGraphObjectTable::Id id,
+              tables::HeapGraphObjectTable::RowReference row_ref,
               StringPool::Id type) {
-  uint32_t row = *storage->heap_graph_object_table().id().IndexOf(id);
-  storage->mutable_heap_graph_object_table()->mutable_root_type()->Set(row,
-                                                                       type);
+  row_ref.set_root_type(type);
 
   // Calculate shortest distance to a GC root.
-  std::deque<std::pair<int32_t, tables::HeapGraphObjectTable::Id>>
-      reachable_nodes{{0, id}};
+  std::deque<std::pair<int32_t, tables::HeapGraphObjectTable::RowReference>>
+      reachable_nodes{{0, row_ref}};
   while (!reachable_nodes.empty()) {
-    tables::HeapGraphObjectTable::Id cur_node;
-    int32_t distance;
-    std::tie(distance, cur_node) = reachable_nodes.front();
+    auto pair = reachable_nodes.front();
+
+    int32_t distance = pair.first;
+    tables::HeapGraphObjectTable::RowReference cur_row_ref = pair.second;
+
     reachable_nodes.pop_front();
-    uint32_t cur_row =
-        *storage->heap_graph_object_table().id().IndexOf(cur_node);
-    int32_t cur_distance =
-        storage->heap_graph_object_table().root_distance()[cur_row];
+    int32_t cur_distance = cur_row_ref.root_distance();
     if (cur_distance == -1 || cur_distance > distance) {
       if (cur_distance == -1) {
-        storage->mutable_heap_graph_object_table()->mutable_reachable()->Set(
-            cur_row, 1);
+        cur_row_ref.set_reachable(1);
       }
-      storage->mutable_heap_graph_object_table()->mutable_root_distance()->Set(
-          cur_row, distance);
+      cur_row_ref.set_root_distance(distance);
 
       for (tables::HeapGraphObjectTable::Id child_node :
-           GetChildren(storage, cur_node)) {
-        uint32_t child_row =
-            *storage->heap_graph_object_table().id().IndexOf(child_node);
-        int32_t child_distance =
-            storage->heap_graph_object_table().root_distance()[child_row];
+           GetChildren(storage, cur_row_ref)) {
+        auto child_row_ref =
+            *storage->mutable_heap_graph_object_table()->FindById(child_node);
+        int32_t child_distance = child_row_ref.root_distance();
         if (child_distance == -1 || child_distance > distance + 1)
-          reachable_nodes.emplace_back(distance + 1, child_node);
+          reachable_nodes.emplace_back(distance + 1, child_row_ref);
       }
     }
   }
@@ -319,10 +294,10 @@ bool HeapGraphTracker::SetPidAndTimestamp(SequenceState* sequence_state,
   return true;
 }
 
-tables::HeapGraphObjectTable::Id HeapGraphTracker::GetOrInsertObject(
+tables::HeapGraphObjectTable::RowReference HeapGraphTracker::GetOrInsertObject(
     SequenceState* sequence_state,
     uint64_t object_id) {
-  auto ptr = sequence_state->object_id_to_db_id.Find(object_id);
+  auto* ptr = sequence_state->object_id_to_db_id.Find(object_id);
   if (!ptr) {
     auto id_and_row =
         context_->storage->mutable_heap_graph_object_table()->Insert(
@@ -337,12 +312,12 @@ tables::HeapGraphObjectTable::Id HeapGraphTracker::GetOrInsertObject(
              /*root_distance*/ -1});
     bool inserted;
     std::tie(ptr, inserted) = sequence_state->object_id_to_db_id.Insert(
-        object_id, std::move(id_and_row.id));
+        object_id, std::move(id_and_row.row_reference));
   }
   return *ptr;
 }
 
-tables::HeapGraphClassTable::Id HeapGraphTracker::GetOrInsertType(
+tables::HeapGraphClassTable::RowReference HeapGraphTracker::GetOrInsertType(
     SequenceState* sequence_state,
     uint64_t type_id) {
   auto* ptr = sequence_state->type_id_to_db_id.Find(type_id);
@@ -351,8 +326,8 @@ tables::HeapGraphClassTable::Id HeapGraphTracker::GetOrInsertType(
         context_->storage->mutable_heap_graph_class_table()->Insert(
             {StringPool::Id(), base::nullopt, base::nullopt});
     bool inserted;
-    std::tie(ptr, inserted) =
-        sequence_state->type_id_to_db_id.Insert(type_id, id_and_row.id);
+    std::tie(ptr, inserted) = sequence_state->type_id_to_db_id.Insert(
+        type_id, id_and_row.row_reference);
   }
   return *ptr;
 }
@@ -368,16 +343,17 @@ void HeapGraphTracker::AddObject(uint32_t seq_id,
 
   sequence_state.last_object_id = obj.object_id;
 
-  tables::HeapGraphObjectTable::Id owner_id =
+  tables::HeapGraphObjectTable::RowReference owner_row_ref =
       GetOrInsertObject(&sequence_state, obj.object_id);
-  tables::HeapGraphClassTable::Id type_id =
+  tables::HeapGraphClassTable::RowReference type_row_ref =
       GetOrInsertType(&sequence_state, obj.type_id);
 
-  auto* hgo = context_->storage->mutable_heap_graph_object_table();
-  uint32_t row = *hgo->id().IndexOf(owner_id);
+  tables::HeapGraphClassTable::Id type_id = type_row_ref.id();
 
-  hgo->mutable_self_size()->Set(row, static_cast<int64_t>(obj.self_size));
-  hgo->mutable_type_id()->Set(row, type_id);
+  owner_row_ref.set_self_size(static_cast<int64_t>(obj.self_size));
+  owner_row_ref.set_type_id(type_id);
+
+  tables::HeapGraphObjectTable::Id owner_id = owner_row_ref.id();
 
   if (obj.self_size == 0)
     sequence_state.deferred_size_objects_for_type_[type_id].push_back(owner_id);
@@ -389,15 +365,16 @@ void HeapGraphTracker::AddObject(uint32_t seq_id,
   for (size_t i = 0; i < obj.referred_objects.size(); ++i) {
     uint64_t owned_object_id = obj.referred_objects[i];
     // This is true for unset reference fields.
-    base::Optional<tables::HeapGraphObjectTable::Id> owned_id;
+    base::Optional<tables::HeapGraphObjectTable::RowReference> owned_row_ref;
     if (owned_object_id != 0)
-      owned_id = GetOrInsertObject(&sequence_state, owned_object_id);
+      owned_row_ref = GetOrInsertObject(&sequence_state, owned_object_id);
 
     auto ref_id_and_row =
         context_->storage->mutable_heap_graph_reference_table()->Insert(
             {reference_set_id,
              owner_id,
-             owned_id,
+             owned_row_ref ? base::make_optional(owned_row_ref->id())
+                           : base::nullopt,
              {},
              {},
              /*deobfuscated_field_name=*/base::nullopt});
@@ -408,14 +385,10 @@ void HeapGraphTracker::AddObject(uint32_t seq_id,
     any_references = true;
   }
   if (any_references) {
-    uint32_t owner_row =
-        *context_->storage->heap_graph_object_table().id().IndexOf(owner_id);
-    context_->storage->mutable_heap_graph_object_table()
-        ->mutable_reference_set_id()
-        ->Set(owner_row, reference_set_id);
+    owner_row_ref.set_reference_set_id(reference_set_id);
     if (obj.field_name_ids.empty()) {
       sequence_state.deferred_reference_objects_for_type_[type_id].push_back(
-          owner_id);
+          owner_row_ref);
     }
   }
 
@@ -485,11 +458,10 @@ void HeapGraphTracker::AddInternedFieldName(uint32_t seq_id,
   if (it != sequence_state.references_for_field_name_id.end()) {
     auto hgr = context_->storage->mutable_heap_graph_reference_table();
     for (const tables::HeapGraphReferenceTable::Id reference_id : it->second) {
-      uint32_t row = *hgr->id().IndexOf(reference_id);
-      hgr->mutable_field_name()->Set(row, field_name);
-      hgr->mutable_field_type_name()->Set(row, type_name);
-
-      field_to_rows_[field_name].emplace_back(row);
+      auto row_ref = *hgr->FindById(reference_id);
+      row_ref.set_field_name(field_name);
+      row_ref.set_field_type_name(type_name);
+      field_to_rows_[field_name].emplace_back(std::move(row_ref));
     }
   }
 }
@@ -562,17 +534,17 @@ void HeapGraphTracker::FinalizeProfile(uint32_t seq_id) {
         location_name = it->second;
       }
     }
-    tables::HeapGraphClassTable::Id type_id =
+    tables::HeapGraphClassTable::RowReference type_row_ref =
         GetOrInsertType(&sequence_state, id);
+    tables::HeapGraphClassTable::Id type_id = type_row_ref.id();
 
     auto sz_obj_it =
         sequence_state.deferred_size_objects_for_type_.find(type_id);
     if (sz_obj_it != sequence_state.deferred_size_objects_for_type_.end()) {
       for (tables::HeapGraphObjectTable::Id obj_id : sz_obj_it->second) {
         auto* hgo = context_->storage->mutable_heap_graph_object_table();
-        uint32_t row = *hgo->id().IndexOf(obj_id);
-        hgo->mutable_self_size()->Set(
-            row, static_cast<int64_t>(interned_type.object_size));
+        hgo->FindById(obj_id)->set_self_size(
+            static_cast<int64_t>(interned_type.object_size));
       }
       sequence_state.deferred_size_objects_for_type_.erase(sz_obj_it);
     }
@@ -581,16 +553,17 @@ void HeapGraphTracker::FinalizeProfile(uint32_t seq_id) {
         sequence_state.deferred_reference_objects_for_type_.find(type_id);
     if (ref_obj_it !=
         sequence_state.deferred_reference_objects_for_type_.end()) {
-      for (tables::HeapGraphObjectTable::Id obj_id : ref_obj_it->second) {
+      for (tables::HeapGraphObjectTable::RowReference obj_row_ref :
+           ref_obj_it->second) {
         const InternedType* current_type = &interned_type;
         if (interned_type.no_fields) {
           continue;
         }
         size_t field_offset_in_cls = 0;
         ForReferenceSet(
-            context_->storage.get(), obj_id,
-            [this, &current_type, &sequence_state,
-             &field_offset_in_cls](uint32_t reference_row) {
+            context_->storage.get(), obj_row_ref,
+            [this, &current_type, &sequence_state, &field_offset_in_cls](
+                tables::HeapGraphReferenceTable::Iterator& ref_set_it) {
               while (current_type && field_offset_in_cls >=
                                          current_type->field_name_ids.size()) {
                 size_t prev_type_size = current_type->field_name_ids.size();
@@ -613,29 +586,25 @@ void HeapGraphTracker::FinalizeProfile(uint32_t seq_id) {
                 return true;
               }
               const InternedField& field = *ptr;
-              auto* hgr =
-                  context_->storage->mutable_heap_graph_reference_table();
-              hgr->mutable_field_name()->Set(reference_row, field.name);
-              hgr->mutable_field_type_name()->Set(reference_row,
-                                                  field.type_name);
-              field_to_rows_[field.name].emplace_back(reference_row);
+              ref_set_it.set_field_name(field.name);
+              ref_set_it.set_field_type_name(field.type_name);
+              field_to_rows_[field.name].emplace_back(
+                  ref_set_it.row_reference());
               return true;
             });
       }
       sequence_state.deferred_reference_objects_for_type_.erase(ref_obj_it);
     }
 
-    auto* hgc = context_->storage->mutable_heap_graph_class_table();
-    uint32_t row = *hgc->id().IndexOf(type_id);
-    hgc->mutable_name()->Set(row, interned_type.name);
+    type_row_ref.set_name(interned_type.name);
     if (interned_type.classloader_id) {
-      auto classloader_object_id =
+      auto classloader_object_ref =
           GetOrInsertObject(&sequence_state, interned_type.classloader_id);
-      hgc->mutable_classloader_id()->Set(row, classloader_object_id.value);
+      type_row_ref.set_classloader_id(classloader_object_ref.id().value);
     }
     if (location_name)
-      hgc->mutable_location()->Set(row, *location_name);
-    hgc->mutable_kind()->Set(row, interned_type.kind);
+      type_row_ref.set_location(*location_name);
+    type_row_ref.set_kind(interned_type.kind);
 
     base::StringView normalized_type =
         NormalizeTypeName(context_->storage->GetString(interned_type.name));
@@ -666,7 +635,7 @@ void HeapGraphTracker::FinalizeProfile(uint32_t seq_id) {
     class_to_rows_[std::make_pair(
                        class_package,
                        context_->storage->InternString(normalized_type))]
-        .emplace_back(type_id);
+        .emplace_back(type_row_ref);
   }
 
   if (!sequence_state.deferred_size_objects_for_type_.empty() ||
@@ -678,18 +647,18 @@ void HeapGraphTracker::FinalizeProfile(uint32_t seq_id) {
 
   for (const SourceRoot& root : sequence_state.current_roots) {
     for (uint64_t obj_id : root.object_ids) {
-      auto* ptr = sequence_state.object_id_to_db_id.Find(obj_id);
+      auto ptr = sequence_state.object_id_to_db_id.Find(obj_id);
       // This can only happen for an invalid type string id, which is already
       // reported as an error. Silently continue here.
       if (!ptr)
         continue;
 
-      tables::HeapGraphObjectTable::Id db_id = *ptr;
+      tables::HeapGraphObjectTable::RowReference row_ref = *ptr;
       auto it_and_success = roots_[std::make_pair(sequence_state.current_upid,
                                                   sequence_state.current_ts)]
-                                .emplace(db_id);
+                                .emplace(row_ref.id());
       if (it_and_success.second)
-        MarkRoot(context_->storage.get(), db_id, root.root_type);
+        MarkRoot(context_->storage.get(), row_ref, root.root_type);
     }
   }
 
@@ -701,18 +670,18 @@ void HeapGraphTracker::FinalizeProfile(uint32_t seq_id) {
 base::Optional<tables::HeapGraphObjectTable::Id>
 HeapGraphTracker::GetReferenceByFieldName(tables::HeapGraphObjectTable::Id obj,
                                           StringPool::Id field) {
-  const auto& refs_tbl = context_->storage->heap_graph_reference_table();
-
   base::Optional<tables::HeapGraphObjectTable::Id> referred;
-
-  ForReferenceSet(context_->storage.get(), obj, [&](uint32_t ref_row) -> bool {
-    if (refs_tbl.field_name()[ref_row] == field) {
-      referred = refs_tbl.owned_id()[ref_row];
-      return false;
-    }
-    return true;
-  });
-
+  auto obj_row_ref =
+      *context_->storage->heap_graph_object_table().FindById(obj);
+  ForReferenceSet(
+      context_->storage.get(), obj_row_ref,
+      [&](const tables::HeapGraphReferenceTable::ConstIterator& it) -> bool {
+        if (it.field_name() == field) {
+          referred = it.owned_id();
+          return false;
+        }
+        return true;
+      });
   return referred;
 }
 
@@ -737,7 +706,7 @@ void HeapGraphTracker::PopulateNativeSize(const SequenceState& seq) {
   // `.size` should be attributed as the native size of Object
 
   const auto& class_tbl = context_->storage->heap_graph_class_table();
-  const auto& objects_tbl = context_->storage->heap_graph_object_table();
+  auto& objects_tbl = *context_->storage->mutable_heap_graph_object_table();
 
   struct Cleaner {
     tables::HeapGraphObjectTable::Id referent;
@@ -745,18 +714,16 @@ void HeapGraphTracker::PopulateNativeSize(const SequenceState& seq) {
   };
   std::vector<Cleaner> cleaners;
 
-  auto cleaner_classes =
-      class_tbl.FilterToRowMap({class_tbl.name().eq("sun.misc.Cleaner")});
-  for (auto class_it = cleaner_classes.IterateRows(); class_it;
-       class_it.Next()) {
-    auto class_id = class_tbl.id()[class_it.index()];
-    auto cleaner_objs = objects_tbl.FilterToRowMap(
+  auto class_it =
+      class_tbl.FilterToIterator({class_tbl.name().eq("sun.misc.Cleaner")});
+  for (; class_it; ++class_it) {
+    auto class_id = class_it.id();
+    auto obj_it = objects_tbl.FilterToIterator(
         {objects_tbl.type_id().eq(class_id.value),
          objects_tbl.upid().eq(seq.current_upid),
          objects_tbl.graph_sample_ts().eq(seq.current_ts)});
-    for (auto obj_it = cleaner_objs.IterateRows(); obj_it; obj_it.Next()) {
-      tables::HeapGraphObjectTable::Id cleaner_obj_id =
-          objects_tbl.id()[obj_it.index()];
+    for (; obj_it; ++obj_it) {
+      tables::HeapGraphObjectTable::Id cleaner_obj_id = obj_it.id();
       base::Optional<tables::HeapGraphObjectTable::Id> referent_id =
           GetReferenceByFieldName(cleaner_obj_id, referent_str_id_);
       base::Optional<tables::HeapGraphObjectTable::Id> thunk_id =
@@ -789,14 +756,11 @@ void HeapGraphTracker::PopulateNativeSize(const SequenceState& seq) {
       continue;
     }
 
-    uint32_t referent_row = *objects_tbl.id().IndexOf(cleaner.referent);
     int64_t native_size =
         GetSizeFromNativeAllocationRegistry(nar_size_it->second);
-    int64_t total_native_size =
-        objects_tbl.native_size()[referent_row] + native_size;
-    context_->storage->mutable_heap_graph_object_table()
-        ->mutable_native_size()
-        ->Set(referent_row, total_native_size);
+    auto referent_row_ref = *objects_tbl.FindById(cleaner.referent);
+    int64_t total_native_size = referent_row_ref.native_size() + native_size;
+    referent_row_ref.set_native_size(total_native_size);
   }
 }
 
@@ -846,13 +810,14 @@ void HeapGraphTracker::PopulateSuperClasses(const SequenceState& seq) {
 }
 
 void FindPathFromRoot(TraceStorage* storage,
-                      tables::HeapGraphObjectTable::Id id,
+                      tables::HeapGraphObjectTable::RowReference row_ref,
                       PathFromRoot* path) {
   // We have long retention chains (e.g. from LinkedList). If we use the stack
   // here, we risk running out of stack space. This is why we use a vector to
   // simulate the stack.
   struct StackElem {
-    tables::HeapGraphObjectTable::Id node;  // Node in the original graph.
+    tables::HeapGraphObjectTable::RowReference
+        node;          // Node in the original graph.
     size_t parent_id;  // id of parent node in the result tree.
     size_t i;          // Index of the next child of this node to handle.
     uint32_t depth;    // Depth in the resulting tree
@@ -860,31 +825,29 @@ void FindPathFromRoot(TraceStorage* storage,
     std::vector<tables::HeapGraphObjectTable::Id> children;
   };
 
-  std::vector<StackElem> stack{{id, PathFromRoot::kRoot, 0, 0, {}}};
+  std::vector<StackElem> stack{{row_ref, PathFromRoot::kRoot, 0, 0, {}}};
 
   while (!stack.empty()) {
-    tables::HeapGraphObjectTable::Id n = stack.back().node;
-    uint32_t row = *storage->heap_graph_object_table().id().IndexOf(n);
+    tables::HeapGraphObjectTable::RowReference object_row_ref =
+        stack.back().node;
+
     size_t parent_id = stack.back().parent_id;
     uint32_t depth = stack.back().depth;
     size_t& i = stack.back().i;
     std::vector<tables::HeapGraphObjectTable::Id>& children =
         stack.back().children;
 
-    tables::HeapGraphClassTable::Id type_id =
-        storage->heap_graph_object_table().type_id()[row];
+    tables::HeapGraphClassTable::Id type_id = object_row_ref.type_id();
 
-    uint32_t type_row =
-        *storage->heap_graph_class_table().id().IndexOf(type_id);
+    auto type_row_ref = *storage->heap_graph_class_table().FindById(type_id);
     base::Optional<StringPool::Id> opt_class_name_id =
-        storage->heap_graph_class_table().deobfuscated_name()[type_row];
+        type_row_ref.deobfuscated_name();
     if (!opt_class_name_id) {
-      opt_class_name_id = storage->heap_graph_class_table().name()[type_row];
+      opt_class_name_id = type_row_ref.name();
     }
     PERFETTO_CHECK(opt_class_name_id);
     StringPool::Id class_name_id = *opt_class_name_id;
-    base::Optional<StringPool::Id> root_type =
-        storage->heap_graph_object_table().root_type()[row];
+    base::Optional<StringPool::Id> root_type = object_row_ref.root_type();
     if (root_type) {
       class_name_id = storage->InternString(base::StringView(
           storage->GetString(class_name_id).ToStdString() + " [" +
@@ -906,15 +869,14 @@ void FindPathFromRoot(TraceStorage* storage,
     if (i == 0) {
       // This is the first time we are looking at this node, so add its
       // size to the relevant node in the resulting tree.
-      output_tree_node->size +=
-          storage->heap_graph_object_table().self_size()[row];
+      output_tree_node->size += object_row_ref.self_size();
       output_tree_node->count++;
       base::FlatSet<tables::HeapGraphObjectTable::Id> children_set =
-          GetChildren(storage, n);
+          GetChildren(storage, object_row_ref);
       children.assign(children_set.begin(), children_set.end());
       PERFETTO_CHECK(children.size() == children_set.size());
 
-      if (storage->heap_graph_object_table().native_size()[row]) {
+      if (object_row_ref.native_size()) {
         StringPool::Id native_class_name_id = storage->InternString(
             base::StringView(std::string("[native] ") +
                              storage->GetString(class_name_id).ToStdString()));
@@ -933,8 +895,7 @@ void FindPathFromRoot(TraceStorage* storage,
         PathFromRoot::Node* new_output_tree_node =
             &path->nodes[native_it->second];
 
-        new_output_tree_node->size +=
-            storage->heap_graph_object_table().native_size()[row];
+        new_output_tree_node->size += object_row_ref.native_size();
         new_output_tree_node->count++;
       }
     }
@@ -943,15 +904,13 @@ void FindPathFromRoot(TraceStorage* storage,
     if (!children.empty()) {
       PERFETTO_CHECK(i < children.size());
       tables::HeapGraphObjectTable::Id child = children[i];
-      uint32_t child_row =
-          *storage->heap_graph_object_table().id().IndexOf(child);
+      auto child_row_ref =
+          *storage->mutable_heap_graph_object_table()->FindById(child);
       if (++i == children.size())
         stack.pop_back();
 
-      int32_t child_distance =
-          storage->heap_graph_object_table().root_distance()[child_row];
-      int32_t n_distance =
-          storage->heap_graph_object_table().root_distance()[row];
+      int32_t child_distance = child_row_ref.root_distance();
+      int32_t n_distance = object_row_ref.root_distance();
       PERFETTO_CHECK(n_distance >= 0);
       PERFETTO_CHECK(child_distance >= 0);
 
@@ -959,7 +918,7 @@ void FindPathFromRoot(TraceStorage* storage,
 
       if (child_distance == n_distance + 1 && !visited) {
         path->visited.emplace(child);
-        stack.emplace_back(StackElem{child, path_id, 0, depth + 1, {}});
+        stack.emplace_back(StackElem{child_row_ref, path_id, 0, depth + 1, {}});
       }
     } else {
       stack.pop_back();
@@ -1006,7 +965,9 @@ HeapGraphTracker::BuildFlamegraph(const int64_t current_ts,
 
   PathFromRoot init_path;
   for (tables::HeapGraphObjectTable::Id root : roots) {
-    FindPathFromRoot(context_->storage.get(), root, &init_path);
+    auto root_row_ref =
+        *context_->storage->mutable_heap_graph_object_table()->FindById(root);
+    FindPathFromRoot(context_->storage.get(), root_row_ref, &init_path);
   }
 
   std::vector<int64_t> node_to_cumulative_size(init_path.nodes.size());
