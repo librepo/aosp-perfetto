@@ -317,6 +317,8 @@ export class TraceController extends Controller<States> {
       traceStream = new TraceHttpStream(engineCfg.source.url);
     } else if (engineCfg.source.type === 'HTTP_RPC') {
       traceStream = undefined;
+    } else if (engineCfg.source.type === 'RECORDING') {
+      traceStream = frontendGlobals.traceRecordingStream;
     } else {
       throw new Error(`Unknown source: ${JSON.stringify(engineCfg.source)}`);
     }
@@ -333,7 +335,7 @@ export class TraceController extends Controller<States> {
         await this.engine.parse(res.data);
         const elapsed = (performance.now() - tStart) / 1000;
         let status = 'Loading trace ';
-        if (res.bytesTotal > 0) {
+        if (res.bytesTotal) {
           const progress = Math.round(res.bytesRead / res.bytesTotal * 100);
           status += `${progress}%`;
         } else {

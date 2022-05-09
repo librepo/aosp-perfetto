@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {TraceConfig} from '../protos';
+import {ISlice, TraceConfig} from '../protos';
 
 /* TargetFactory connects, disconnects and keeps track of targets.
  * There is one factory for AndroidWebusb, AndroidWebsocket, Chrome etc.
@@ -126,11 +126,19 @@ export interface OnStreamCloseCallback {
   (): void;
 }
 
-/* OnTraceDataCallback will return the entire trace when it has been fully
- * assembled. This will be changed in the following CL aosp/2057640.
+/* Data returned by a TracingSession as part of a stream.
+ */
+export interface RecordingChunk {
+  slices: ISlice[];
+  isLastChunk: boolean;
+  isFirstChunk: boolean;
+}
+
+/* Returns a stream of trace packets, as they become available in the recording
+ * logic.
  */
 export interface OnTraceDataCallback {
-  (trace: Uint8Array): void;
+  (recordingChunk: RecordingChunk): void;
 }
 
 /* Handles messages that are useful in the UI and that occur at any layer of the

@@ -118,6 +118,13 @@ export interface CallsiteInfo {
   location?: string;
 }
 
+export interface TraceRecordingSource {
+  type: 'RECORDING';
+  title: string;
+  buffer?: ArrayBuffer;
+  fileName: string;
+}
+
 export interface TraceFileSource {
   type: 'FILE';
   file: File;
@@ -150,8 +157,8 @@ export interface TraceHttpRpcSource {
   type: 'HTTP_RPC';
 }
 
-export type TraceSource =
-    TraceFileSource|TraceArrayBufferSource|TraceUrlSource|TraceHttpRpcSource;
+export type TraceSource = TraceFileSource|TraceArrayBufferSource|TraceUrlSource|
+    TraceHttpRpcSource|TraceRecordingSource;
 
 export interface TrackState {
   id: string;
