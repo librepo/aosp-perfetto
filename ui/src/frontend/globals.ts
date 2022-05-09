@@ -33,6 +33,7 @@ import {
 import {CurrentSearchResults, SearchSummary} from '../common/search_data';
 import {CallsiteInfo, EngineConfig, State} from '../common/state';
 import {fromNs, toNs} from '../common/time';
+import {TraceRecordingStream} from '../controller/trace_stream';
 
 import {Analytics, initAnalytics} from './analytics';
 import {FrontendLocalState} from './frontend_local_state';
@@ -223,6 +224,7 @@ class Globals {
   private _recordingTargetV2?: RecordingTargetV2 = undefined;
   private _tracingSession?: Promise<TracingSession> = undefined;
   private _recordingConfigUtils?: RecordingConfigUtils = undefined;
+  private _traceRecordingStream?: TraceRecordingStream = undefined;
 
   // TODO(hjd): Remove once we no longer need to update UUID on redraw.
   private _publishRedraw?: () => void = undefined;
@@ -291,6 +293,15 @@ class Globals {
 
   set tracingSession(tracingSession: Promise<TracingSession>|undefined) {
     this._tracingSession = tracingSession;
+  }
+
+  get traceRecordingStream(): TraceRecordingStream|undefined {
+    return this._traceRecordingStream;
+  }
+
+  set traceRecordingStream(traceRecordingStream: TraceRecordingStream|
+                           undefined) {
+    this._traceRecordingStream = traceRecordingStream;
   }
 
   get router(): Router {

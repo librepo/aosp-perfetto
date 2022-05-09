@@ -59,6 +59,7 @@ import {
   SCROLLING_TRACK_GROUP,
   State,
   Status,
+  TraceRecordingSource,
   TraceTime,
   TrackKindPriority,
   TrackState,
@@ -187,6 +188,21 @@ export const StateActions = {
       ready: false,
       source: {type: 'HTTP_RPC'},
     };
+  },
+
+  openTraceFromRecording(
+      state: StateDraft, args: {title: string, fileName: string}): void {
+    clearTraceState(state);
+    const id = generateNextId(state);
+    state
+        .engines[id] = {id, ready: false, source: {type: 'RECORDING', ...args}};
+  },
+
+  setEngineBuffer(
+      state: StateDraft, args: {engineId: string, buffer: ArrayBuffer}) {
+    const source = state.engines[args.engineId].source;
+    assertTrue(source.type === 'RECORDING');
+    (source as TraceRecordingSource).buffer = args.buffer;
   },
 
   setTraceUuid(state: StateDraft, args: {traceUuid: string}) {
