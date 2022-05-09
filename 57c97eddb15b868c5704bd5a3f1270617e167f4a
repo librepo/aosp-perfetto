@@ -183,6 +183,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99edb15d_24b31ea5",
+        "filename": "ui/src/common/recordingV2/byte_stream.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-09T11:32:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85db79a2_7e9ac51b",
+      "range": {
+        "startLine": 22,
+        "startChar": 2,
+        "endLine": 22,
+        "endChar": 7
+      },
+      "revId": "57c97eddb15b868c5704bd5a3f1270617e167f4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f0e6945_734417df",
@@ -315,6 +339,30 @@
       "side": 1,
       "message": "Discussed offline.\n\n- Instead of having a setter and a boolean, just have a property like\n  `onDeviceChanged ?: OnTargetChangedCallback;` to the caller (the frontend) can just query the same to  avoid double registrations\n  \n - Rename this to onDevicesChanged, so it\u0027s clear it\u0027s an event callback.\n \n - Just add this to TargetFactory, the caller shouldn\u0027t have to know if the factory is a AndroidTargetFactory or not. Otherwise the caller needs to know all possible types that support the event. Just add the event to everything and don\u0027t use if unsupported.",
       "parentUuid": "73d19b7a_81720944",
+      "range": {
+        "startLine": 39,
+        "startChar": 5,
+        "endLine": 39,
+        "endChar": 69
+      },
+      "revId": "57c97eddb15b868c5704bd5a3f1270617e167f4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff3651e3_ce5f83f5",
+        "filename": "ui/src/common/recordingV2/recording_interfaces_v2.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-09T11:32:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "764338d1_712ffdd4",
       "range": {
         "startLine": 39,
         "startChar": 5,
@@ -480,6 +528,30 @@
       "side": 1,
       "message": "Changed the description to clarify that\u0027s an example",
       "parentUuid": "5ea9b529_a6ee446c",
+      "range": {
+        "startLine": 125,
+        "startChar": 20,
+        "endLine": 125,
+        "endChar": 23
+      },
+      "revId": "57c97eddb15b868c5704bd5a3f1270617e167f4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "617de7b7_db6ecff2",
+        "filename": "ui/src/common/recordingV2/recording_interfaces_v2.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-09T11:32:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "594fb3ed_cd80f8cf",
       "range": {
         "startLine": 125,
         "startChar": 20,
