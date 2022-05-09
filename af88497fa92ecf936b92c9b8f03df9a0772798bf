@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b643f38_3576d867",
+        "filename": "ui/src/frontend/pivot_table_redux_query_generator.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-05-09T09:57:53Z",
+      "side": 1,
+      "message": "Should this be a class with a method\n\n.column()\n\nwhere if type_ \u003d\u003d\u003d \u0027count\u0027 return 1 else return column_?\n\nThen most of these other functions would become\n\nallColumns.push(tableColumn.column());\n\nor tableColumn.key()\n\n?\n\nThen rather then the pivot table having to have logic about this special column most of it gets contained.\n\nThe only remainder is one where count isn\u0027t allowed as a pivot but that seems like a more special case of special cases.",
+      "revId": "af88497fa92ecf936b92c9b8f03df9a0772798bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
