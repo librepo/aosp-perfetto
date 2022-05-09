@@ -15,10 +15,10 @@
  */
 
 #include "src/trace_processor/dynamic/experimental_slice_layout_generator.h"
+
 #include "perfetto/ext/base/optional.h"
 #include "perfetto/ext/base/string_splitter.h"
 #include "perfetto/ext/base/string_utils.h"
-#include "src/trace_processor/sqlite/sqlite_utils.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -32,6 +32,11 @@ struct GroupInfo {
   uint32_t max_height;
   uint32_t layout_depth;
 };
+
+// Copy of function is sqlite_utils so we don't have circular deps.
+bool IsOpEq(int op) {
+  return op == SQLITE_INDEX_CONSTRAINT_EQ;
+}
 
 }  // namespace
 
@@ -65,7 +70,7 @@ uint32_t ExperimentalSliceLayoutGenerator::EstimateRowCount() {
 base::Status ExperimentalSliceLayoutGenerator::ValidateConstraints(
     const QueryConstraints& cs) {
   for (const auto& c : cs.constraints()) {
-    if (c.column == kFilterTrackIdsColumnIndex && sqlite_utils::IsOpEq(c.op)) {
+    if (c.column == kFilterTrackIdsColumnIndex && IsOpEq(c.op)) {
       return base::OkStatus();
     }
   }
