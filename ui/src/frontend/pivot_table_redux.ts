@@ -22,7 +22,8 @@ import {
   Area,
   PivotTableReduxAreaState,
   PivotTableReduxQuery,
-  PivotTableReduxResult
+  PivotTableReduxResult,
+  SortDirection
 } from '../common/state';
 import {PivotTree} from '../controller/pivot_table_redux_controller';
 
@@ -36,9 +37,11 @@ import {
   sliceAggregationColumns,
   Table,
   TableColumn,
+  tableColumnEquals,
   tables,
   threadSliceAggregationColumns
 } from './pivot_table_redux_query_generator';
+import {PopupMenuButton, PopupMenuItem} from './popup_menu';
 
 interface PathItem {
   tree: PivotTree;
@@ -285,6 +288,43 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
     return m('tr', overallValuesRow);
   }
 
+  sortingItem(column: TableColumn, order: SortDirection): PopupMenuItem {
+    const unicodeArrowUp = '\u25B2';
+    const unicodeArrowDown = '\u25BC';
+    const arrow = order === 'DESC' ? unicodeArrowDown : unicodeArrowUp;
+    return {
+      text: `Sort ${arrow}`,
+      callback() {
+        globals.dispatch(Actions.setPivotTableSortColumn({column, order}));
+        globals.dispatch(
+            Actions.setPivotTableQueryRequested({queryRequested: true}));
+      }
+    };
+  }
+
+  buildAggregationMenu(aggregation: TableColumn): PopupMenuItem[] {
+    const state = globals.state.nonSerializableState.pivotTableRedux;
+    if (state.sortCriteria === undefined ||
+        !tableColumnEquals(aggregation, state.sortCriteria.column)) {
+      return [
+        this.sortingItem(aggregation, 'DESC'),
+        this.sortingItem(aggregation, 'ASC')
+      ];
+    }
+    // Table is already sorted by the same column, return one item with opposite
+    // direction.
+    return [this.sortingItem(
+        aggregation, state.sortCriteria.order === 'DESC' ? 'ASC' : 'DESC')];
+  }
+
+  readableAggregationName(column: TableColumn) {
+    if (column === 'count') {
+      return 'Count';
+    } else {
+      return `SUM(${column.column})`;
+    }
+  }
+
   renderResultsTable(attrs: PivotTableReduxAttrs) {
     const state = globals.state.nonSerializableState.pivotTableRedux;
     if (state.queryResult === null) {
@@ -306,13 +346,24 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
         state.queryResult,
         renderedRows);
 
-    const allColumns = state.queryResult.metadata.pivotColumns.concat(
-        state.queryResult.metadata.aggregationColumns);
     return m(
         'table.query-table.pivot-table',
-        m('thead', m('tr', allColumns.map(column => m('td', column)), m('td'))),
+        m('thead',
+          m('tr',
+            state.queryResult.metadata.pivotColumns.map(
+                pivot => m('td', pivot)),
+            state.queryResult.metadata.aggregationColumns.map(
+                aggregation =>
+                    m('td',
+                      this.readableAggregationName(aggregation),
+                      m(PopupMenuButton, {
+                        icon: 'arrow_drop_down',
+                        items: this.buildAggregationMenu(aggregation),
+                      }))),
+            m('td'))),
         m('tbody', this.renderTotalsRow(state.queryResult), renderedRows));
   }
+
 
   renderQuery(attrs: PivotTableReduxAttrs): m.Vnode {
     // Prepare a button to switch to results mode.
