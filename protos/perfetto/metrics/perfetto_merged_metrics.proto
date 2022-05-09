@@ -20,6 +20,29 @@ message AndroidTrustyWorkqueues {}
 
 // End of protos/perfetto/metrics/android/android_trusty_workqueues.proto
 
+// Begin of protos/perfetto/metrics/android/app_deadline_missed_metric.proto
+
+// Measure app deadline missed.
+message AndroidAppDeadlineMissedMetric {
+  message  ProcessBreakdown {
+    // App deadline missed type
+    optional string type = 1;
+    // Process name
+    optional string process = 2;
+    // Count of app deadline missed in the process
+    optional int64 count = 3;
+  }
+
+  // Total count for app deadline missed
+  optional int64 total_count = 1;
+
+  // Information for app deadline missed
+  // removed field with id 2
+}
+
+
+// End of protos/perfetto/metrics/android/app_deadline_missed_metric.proto
+
 // Begin of protos/perfetto/metrics/android/batt_metric.proto
 
 message AndroidBatteryMetric {
@@ -1540,7 +1563,7 @@ message TraceAnalysisStats {
 
 // Root message for all Perfetto-based metrics.
 //
-// Next id: 47
+// Next id: 48
 message TraceMetrics {
   reserved 4, 10, 13, 14, 16, 19;
 
@@ -1665,6 +1688,9 @@ message TraceMetrics {
 
   // Per-process Binder transaction metrics.
   optional AndroidBinderMetric android_binder = 46;
+
+  // Metrics for RT runtime.
+  optional AndroidAppDeadlineMissedMetric android_app_deadline_missed = 47;
 
   // Demo extensions.
   extensions 450 to 499;
