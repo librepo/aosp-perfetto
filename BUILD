@@ -1051,6 +1051,7 @@ perfetto_cc_proto_descriptor(
 perfetto_genrule(
     name = "src_trace_processor_metrics_sql_gen_amalgamated_sql_metrics",
     srcs = [
+        "src/trace_processor/metrics/sql/android/android_app_deadline_missed.sql",
         "src/trace_processor/metrics/sql/android/android_batt.sql",
         "src/trace_processor/metrics/sql/android/android_binder.sql",
         "src/trace_processor/metrics/sql/android/android_camera.sql",
@@ -2784,6 +2785,7 @@ perfetto_proto_library(
     name = "protos_perfetto_metrics_android_protos",
     srcs = [
         "protos/perfetto/metrics/android/android_trusty_workqueues.proto",
+        "protos/perfetto/metrics/android/app_deadline_missed_metric.proto",
         "protos/perfetto/metrics/android/batt_metric.proto",
         "protos/perfetto/metrics/android/binder_metric.proto",
         "protos/perfetto/metrics/android/camera_metric.proto",
