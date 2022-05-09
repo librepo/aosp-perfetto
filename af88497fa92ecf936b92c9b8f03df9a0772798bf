@@ -16,6 +16,24 @@
       "message": "Should this be a class with a method\n\n.column()\n\nwhere if type_ \u003d\u003d\u003d \u0027count\u0027 return 1 else return column_?\n\nThen most of these other functions would become\n\nallColumns.push(tableColumn.column());\n\nor tableColumn.key()\n\n?\n\nThen rather then the pivot table having to have logic about this special column most of it gets contained.\n\nThe only remainder is one where count isn\u0027t allowed as a pivot but that seems like a more special case of special cases.",
       "revId": "af88497fa92ecf936b92c9b8f03df9a0772798bf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1f1f123_0747c041",
+        "filename": "ui/src/frontend/pivot_table_redux_query_generator.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-05-09T10:58:23Z",
+      "side": 1,
+      "message": "There\u0027s a bunch of special logic that has to check whether a column comes from slice table (or its subclass), I\u0027m not sure what would be your suggestion in this case - I guess I can make a similar method .table() that will return null for \u0027count\u0027 column, but that is going to result in the methods having the same knowledge about special column, but encoded in a more obscure way: instead of checking whether the column is special by explicit comparison, I rely on the fact that special column returns null for table()\n\nI\u0027ll submit it since you\u0027ve left +2, but feel free to reply here if that\u0027s not convincing - I can follow up with a separate refactoring",
+      "parentUuid": "0b643f38_3576d867",
+      "revId": "af88497fa92ecf936b92c9b8f03df9a0772798bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
