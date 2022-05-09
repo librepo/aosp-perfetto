@@ -1,0 +1,41 @@
+--
+-- Copyright 2022 The Android Open Source Project
+--
+-- Licensed under the Apache License, Version 2.0 (the "License");
+-- you may not use this file except in compliance with the License.
+-- You may obtain a copy of the License at
+--
+--     https://www.apache.org/licenses/LICENSE-2.0
+--
+-- Unless required by applicable law or agreed to in writing, software
+-- distributed under the License is distributed on an "AS IS" BASIS,
+-- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+-- See the License for the specific language governing permissions and
+-- limitations under the License.
+
+DROP VIEW IF EXISTS app_deadline_missed_table;
+
+CREATE VIEW app_deadline_missed_table
+AS
+SELECT 'App_Deadline_Missed' AS jank_type, p.name AS process, COUNT(jank_type) AS 'jank_count'
+FROM actual_frame_timeline_slice
+LEFT JOIN process AS p
+  USING (upid)
+WHERE jank_type LIKE '%App Deadline Missed%'
+GROUP BY process;
+
+DROP VIEW IF EXISTS android_app_deadline_missed_output;
+
+CREATE VIEW android_app_deadline_missed_output
+AS
+SELECT
+  AndroidAppDeadlineMissedMetric(
+    'total_count', (SELECT SUM(jank_count) FROM app_deadline_missed_table),
+    'jank',
+    (
+      SELECT
+        RepeatedField(
+          AndroidAppDeadlineMissedMetric_Item(
+            'name', jank_type, 'process', process, 'count', jank_count))
+      FROM app_deadline_missed_table
+    ));
