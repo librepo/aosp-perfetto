@@ -2,3 +2,6 @@
 irq_runtime_metric.textproto android_irq_runtime irq_runtime_metric.out
 # CPU frequency maximum & minimum limits change
 cpu_frequency_limits.textproto cpu_frequency_limits.sql cpu_frequency_limits.out
+# frame_timeline_metric collects App_Deadline_Missed metrics
+frame_timeline_metric.py frame_timeline_metric.sql frame_timeline_metric.out
+
