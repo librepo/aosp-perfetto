@@ -1,0 +1,14 @@
+android_frame_timeline_metric {
+  total_app_deadline_missed_count: 3
+  process {
+    app_deadline_missed_type: "App_Deadline_Missed"
+    process_name: "process1"
+    app_deadline_missed_count: 2
+  }
+  process {
+    app_deadline_missed_type: "App_Deadline_Missed"
+    process_name: "process2"
+    app_deadline_missed_count: 1
+  }
+}
+
