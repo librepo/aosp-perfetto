@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af01ff29_9837a04c",
+        "filename": "protos/perfetto/metrics/android/app_deadline_missed_metric.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1322947
+      },
+      "writtenOn": "2022-05-09T12:41:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2778673f_bb182c7b",
+      "range": {
+        "startLine": 21,
+        "startChar": 3,
+        "endLine": 21,
+        "endChar": 10
+      },
+      "revId": "8519a88bbfd3d7a137c3b3cb165cabae539c114a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "230b6894_01cf1ea7",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-05-09T11:17:05Z",
       "side": 1,
       "message": "nit: ProcessBreakdown seems a more descriptive name?",
+      "range": {
+        "startLine": 23,
+        "startChar": 11,
+        "endLine": 23,
+        "endChar": 15
+      },
+      "revId": "8519a88bbfd3d7a137c3b3cb165cabae539c114a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6174161_3116cb6f",
+        "filename": "protos/perfetto/metrics/android/app_deadline_missed_metric.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1322947
+      },
+      "writtenOn": "2022-05-09T12:41:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "230b6894_01cf1ea7",
       "range": {
         "startLine": 23,
         "startChar": 11,
@@ -151,6 +199,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f18f492_d5d84ef6",
+        "filename": "protos/perfetto/metrics/android/app_deadline_missed_metric.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1322947
+      },
+      "writtenOn": "2022-05-09T12:41:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9034431f_d3b3f58a",
+      "range": {
+        "startLine": 36,
+        "startChar": 16,
+        "endLine": 36,
+        "endChar": 20
+      },
+      "revId": "8519a88bbfd3d7a137c3b3cb165cabae539c114a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1aca55df_2ed0ed17",
@@ -174,6 +246,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "682089d1_b69ade5c",
+        "filename": "protos/perfetto/metrics/perfetto_merged_metrics.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1322947
+      },
+      "writtenOn": "2022-05-09T12:41:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1aca55df_2ed0ed17",
+      "range": {
+        "startLine": 29,
+        "startChar": 20,
+        "endLine": 29,
+        "endChar": 24
+      },
+      "revId": "8519a88bbfd3d7a137c3b3cb165cabae539c114a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01b01f24_0daa67dd",
@@ -187,6 +283,30 @@
       "writtenOn": "2022-05-09T11:17:05Z",
       "side": 1,
       "message": "nit: app_deadline_missed_view",
+      "range": {
+        "startLine": 16,
+        "startChar": 20,
+        "endLine": 16,
+        "endChar": 45
+      },
+      "revId": "8519a88bbfd3d7a137c3b3cb165cabae539c114a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a5714d3_6647ed24",
+        "filename": "src/trace_processor/metrics/sql/android/android_app_deadline_missed.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1322947
+      },
+      "writtenOn": "2022-05-09T12:41:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01b01f24_0daa67dd",
       "range": {
         "startLine": 16,
         "startChar": 20,
