@@ -24,7 +24,39 @@
 
 namespace perfetto {
 namespace trace_processor {
+namespace tables {
+
+#define PERFETTO_TP_ANCESTOR_SLICE_TABLE_DEF(NAME, PARENT, C) \
+  NAME(AncestorSliceTable, "ancestor_slice")                  \
+  PARENT(PERFETTO_TP_SLICE_TABLE_DEF, C)                      \
+  C(uint32_t, start_id, Column::Flag::kHidden)
+
+PERFETTO_TP_TABLE(PERFETTO_TP_ANCESTOR_SLICE_TABLE_DEF);
+
+#define PERFETTO_TP_ANCESTOR_STACK_PROFILE_CALLSITE_TABLE_DEF(NAME, PARENT, C) \
+  NAME(AncestorStackProfileCallsiteTable,                                      \
+       "experimental_ancestor_stack_profile_callsite")                         \
+  PARENT(PERFETTO_TP_STACK_PROFILE_CALLSITE_DEF, C)                            \
+  C(uint32_t, start_id, Column::Flag::kHidden)
+
+PERFETTO_TP_TABLE(PERFETTO_TP_ANCESTOR_STACK_PROFILE_CALLSITE_TABLE_DEF);
+
+#define PERFETTO_TP_ANCESTOR_SLICE_BY_STACK_TABLE_DEF(NAME, PARENT, C) \
+  NAME(AncestorSliceByStackTable, "ancestor_slice_by_stack")           \
+  PARENT(PERFETTO_TP_SLICE_TABLE_DEF, C)                               \
+  C(int64_t, start_id, Column::Flag::kHidden)
+
+PERFETTO_TP_TABLE(PERFETTO_TP_ANCESTOR_SLICE_BY_STACK_TABLE_DEF);
+
+AncestorSliceTable::~AncestorSliceTable() = default;
+AncestorStackProfileCallsiteTable::~AncestorStackProfileCallsiteTable() =
+    default;
+AncestorSliceByStackTable::~AncestorSliceByStackTable() = default;
+
+}  // namespace tables
+
 namespace {
+
 uint32_t GetConstraintColumnIndex(AncestorGenerator::Ancestor type,
                                   TraceProcessorContext* context) {
   switch (type) {
@@ -39,21 +71,9 @@ uint32_t GetConstraintColumnIndex(AncestorGenerator::Ancestor type,
 }
 
 template <typename T>
-Table ExtendTableWithStartId(const T& table, int64_t constraint_value) {
-  // Add a new column that includes the constraint.
-  std::unique_ptr<NullableVector<int64_t>> child_ids(
-      new NullableVector<int64_t>());
-  for (uint32_t i = 0; i < table.row_count(); ++i)
-    child_ids->Append(constraint_value);
-  return table.ExtendWithColumn(
-      "start_id", std::move(child_ids),
-      TypedColumn<uint32_t>::default_flags() | TypedColumn<uint32_t>::kHidden);
-}
-
-template <typename T>
 base::Status BuildAncestorsRowMap(const T& table,
                                   typename T::Id starting_id,
-                                  RowMap& rowmap_return) {
+                                  std::vector<uint32_t>& rows_return) {
   auto start_row = table.id().IndexOf(starting_id);
   if (!start_row) {
     return base::ErrStatus("no row with id %" PRIu32 "",
@@ -68,26 +88,34 @@ base::Status BuildAncestorsRowMap(const T& table,
     // Update the loop variable by looking up the next parent_id.
     maybe_parent_id = table.parent_id()[parent_row];
   }
-  rowmap_return = RowMap{parent_rows};
+  rows_return = std::move(parent_rows);
   return base::OkStatus();
 }
 
-// Constraint_value is used to construct the hidden column "start_id"
-// needed by SQL.
-// Starting_id refers to the id that is used to generate the ancestors.
-template <typename T>
-base::Status BuildAncestorsTable(int64_t constraint_value,
-                                 const T& table,
-                                 typename T::Id starting_id,
+template <typename ChildTable, typename ConstraintType, typename ParentTable>
+std::unique_ptr<Table> ExtendWithStartId(ConstraintType constraint_value,
+                                         const ParentTable& table,
+                                         std::vector<uint32_t> parent_rows) {
+  NullableVector<ConstraintType> start_ids;
+  for (uint32_t i = 0; i < parent_rows.size(); ++i)
+    start_ids.Append(constraint_value);
+  return ChildTable::SelectAndExtendParent(&table, std::move(parent_rows),
+                                           std::move(start_ids));
+}
+
+template <typename ChildTable, typename ParentTable>
+base::Status BuildAncestorsTable(uint32_t constraint_value,
+                                 const ParentTable& table,
                                  std::unique_ptr<Table>& table_return) {
   // Build up all the parents row ids.
-  RowMap ancestors;
-  RETURN_IF_ERROR(BuildAncestorsRowMap(table, starting_id, ancestors));
-
-  table_return.reset(new Table(ExtendTableWithStartId(
-      table.Apply(std::move(ancestors)), constraint_value)));
+  std::vector<uint32_t> ancestors;
+  RETURN_IF_ERROR(BuildAncestorsRowMap(
+      table, typename ParentTable::Id(constraint_value), ancestors));
+  table_return = ExtendWithStartId<ChildTable>(constraint_value, table,
+                                               std::move(ancestors));
   return base::OkStatus();
 }
+
 }  // namespace
 
 AncestorGenerator::AncestorGenerator(Ancestor type,
@@ -122,46 +150,37 @@ base::Status AncestorGenerator::ComputeTable(
       constraint_it->value.type != SqlValue::Type::kLong) {
     return base::ErrStatus("invalid start_id");
   }
-  auto start_id = constraint_it->value.AsLong();
 
+  int64_t start_id = constraint_it->value.AsLong();
+  uint32_t start_id_uint = static_cast<uint32_t>(start_id);
   switch (type_) {
-    case Ancestor::kSlice: {
-      RETURN_IF_ERROR(BuildAncestorsTable(
-          /* constraint_id = */ start_id, context_->storage->slice_table(),
-          /* starting_id = */ SliceId(static_cast<uint32_t>(start_id)),
-          table_return));
-      return base::OkStatus();
-    }
+    case Ancestor::kSlice:
+      return BuildAncestorsTable<tables::AncestorSliceTable>(
+          /* constraint_id = */ start_id_uint, context_->storage->slice_table(),
+          table_return);
 
-    case Ancestor::kStackProfileCallsite: {
-      RETURN_IF_ERROR(BuildAncestorsTable(
-          /* constraint_id = */ start_id,
-          context_->storage->stack_profile_callsite_table(),
-          /* starting_id = */ CallsiteId(static_cast<uint32_t>(start_id)),
-          table_return));
-      return base::OkStatus();
-    }
+    case Ancestor::kStackProfileCallsite:
+      return BuildAncestorsTable<tables::AncestorStackProfileCallsiteTable>(
+          /* constraint_id = */ start_id_uint,
+          context_->storage->stack_profile_callsite_table(), table_return);
 
     case Ancestor::kSliceByStack: {
       // Find the all slice ids that have the stack id and find all the
       // ancestors of the slice ids.
       const auto& slice_table = context_->storage->slice_table();
 
-      auto result = RowMap();
       auto slice_ids =
           slice_table.FilterToRowMap({slice_table.stack_id().eq(start_id)});
 
+      std::vector<uint32_t> rows;
       for (auto id_it = slice_ids.IterateRows(); id_it; id_it.Next()) {
         auto slice_id = slice_table.id()[id_it.index()];
-
-        auto ancestors = GetAncestorSlices(slice_table, slice_id);
-        for (auto row_it = ancestors->IterateRows(); row_it; row_it.Next()) {
-          result.Insert(row_it.index());
-        }
+        std::vector<uint32_t> ancestors =
+            std::move(*GetAncestorSlices(slice_table, slice_id));
+        rows.insert(rows.end(), ancestors.begin(), ancestors.end());
       }
-
-      table_return.reset(new Table(ExtendTableWithStartId(
-          slice_table.Apply(std::move(result)), start_id)));
+      table_return = ExtendWithStartId<tables::AncestorSliceByStackTable>(
+          start_id, slice_table, rows);
       return base::OkStatus();
     }
   }
@@ -169,34 +188,27 @@ base::Status AncestorGenerator::ComputeTable(
 }
 
 Table::Schema AncestorGenerator::CreateSchema() {
-  Table::Schema final_schema;
   switch (type_) {
     case Ancestor::kSlice:
-      final_schema = tables::SliceTable::Schema();
-      break;
+      return tables::AncestorSliceTable::Schema();
     case Ancestor::kStackProfileCallsite:
-      final_schema = tables::StackProfileCallsiteTable::Schema();
-      break;
+      return tables::StackProfileCallsiteTable::Schema();
     case Ancestor::kSliceByStack:
-      final_schema = tables::SliceTable::Schema();
-      break;
+      return tables::AncestorSliceByStackTable::Schema();
   }
-  final_schema.columns.push_back(Table::Schema::Column{
-      "start_id", SqlValue::Type::kLong, /* is_id = */ false,
-      /* is_sorted = */ false, /* is_hidden = */ true});
-  return final_schema;
+  PERFETTO_FATAL("For GCC");
 }
 
 std::string AncestorGenerator::TableName() {
   switch (type_) {
     case Ancestor::kSlice:
-      return "ancestor_slice";
+      return tables::AncestorSliceTable::Name();
     case Ancestor::kStackProfileCallsite:
-      return "experimental_ancestor_stack_profile_callsite";
+      return tables::StackProfileCallsiteTable::Name();
     case Ancestor::kSliceByStack:
-      return "ancestor_slice_by_stack";
+      return tables::AncestorSliceByStackTable::Name();
   }
-  return "ancestor_unknown";
+  PERFETTO_FATAL("For GCC");
 }
 
 uint32_t AncestorGenerator::EstimateRowCount() {
@@ -204,10 +216,10 @@ uint32_t AncestorGenerator::EstimateRowCount() {
 }
 
 // static
-base::Optional<RowMap> AncestorGenerator::GetAncestorSlices(
+base::Optional<std::vector<uint32_t>> AncestorGenerator::GetAncestorSlices(
     const tables::SliceTable& slices,
     SliceId slice_id) {
-  RowMap ret;
+  std::vector<uint32_t> ret;
   auto status = BuildAncestorsRowMap(slices, slice_id, ret);
   if (!status.ok())
     return base::nullopt;

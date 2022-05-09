@@ -54,7 +54,7 @@ class AncestorGenerator : public DynamicTableGenerator {
   // Returns a RowMap of slice IDs which are ancestors of |slice_id|. Returns
   // NULL if an invalid |slice_id| is given. This is used by
   // ConnectedFlowGenerator to traverse flow indirectly connected flow events.
-  static base::Optional<RowMap> GetAncestorSlices(
+  static base::Optional<std::vector<uint32_t>> GetAncestorSlices(
       const tables::SliceTable& slices,
       SliceId slice_id);
 

@@ -80,10 +80,14 @@ struct IdHelper<RootParentTable, Class> {
 // code size.
 class MacroTable : public Table {
  public:
-  MacroTable(const char* name, StringPool* pool, Table* parent)
-      : Table(pool, parent), name_(name), parent_(parent) {
-    row_maps_.emplace_back();
+  MacroTable(StringPool* pool,
+             Table* parent,
+             RowMap parent_selector,
+             bool allow_inserts)
+      : Table(pool), allow_inserts_(allow_inserts), parent_(parent) {
     if (!parent) {
+      PERFETTO_DCHECK(parent_selector.empty());
+      row_maps_.emplace_back();
       columns_.emplace_back(
           Column::IdColumn(this, static_cast<uint32_t>(columns_.size()),
                            static_cast<uint32_t>(row_maps_.size()) - 1));
@@ -91,6 +95,23 @@ class MacroTable : public Table {
           Column("type", &type_, Column::kNoFlag, this,
                  static_cast<uint32_t>(columns_.size()),
                  static_cast<uint32_t>(row_maps_.size()) - 1));
+      return;
+    }
+
+    if (PERFETTO_LIKELY(parent_selector.empty())) {
+      row_maps_.resize(parent->row_maps().size() + 1);
+    } else {
+      row_count_ = parent_selector.size();
+      for (const auto& rm : parent->row_maps()) {
+        row_maps_.emplace_back(rm.SelectRows(parent_selector));
+        PERFETTO_DCHECK(row_maps_.back().size() == row_count_);
+      }
+      row_maps_.emplace_back(RowMap(0, row_count_));
+    }
+
+    for (const Column& col : parent->columns()) {
+      columns_.emplace_back(col, this, static_cast<uint32_t>(columns_.size()),
+                            col.row_map_index());
     }
   }
   ~MacroTable() override;
@@ -103,10 +124,9 @@ class MacroTable : public Table {
   MacroTable(MacroTable&&) = delete;
   MacroTable& operator=(MacroTable&&) noexcept = delete;
 
-  const char* table_name() const { return name_; }
-
  protected:
   void UpdateRowMapsAfterParentInsert() {
+    PERFETTO_DCHECK(!allow_inserts_);
     if (parent_ != nullptr) {
       // If there is a parent table, add the last inserted row in each of the
       // parent row maps to the corresponding row map in the child.
@@ -119,6 +139,13 @@ class MacroTable : public Table {
     // the size.
     row_maps_.back().Insert(row_count_++);
   }
+
+  // Stores whether inserts are allowed into this macro table; by default
+  // inserts are allowed but they are disallowed when a parent table is extended
+  // with |ExtendParent|; the rationale for this is that extensions usually
+  // happen in dynamic tables and they should now be allowed to insert rows into
+  // the real (static) tables.
+  bool allow_inserts_ = true;
 
   // Stores the most specific "derived" type of this row in the table.
   //
@@ -133,7 +160,6 @@ class MacroTable : public Table {
   NullableVector<StringPool::Id> type_;
 
  private:
-  const char* name_ = nullptr;
   Table* parent_ = nullptr;
 };
 
@@ -245,7 +271,7 @@ class MacroTable : public Table {
 // Invokes the chosen column constructor by passing the given args.
 #define PERFETTO_TP_TABLE_CONSTRUCTOR_COLUMN(type, name, ...)               \
   columns_.emplace_back(#name, &name##_, FlagsForColumn(ColumnIndex::name), \
-                        this, static_cast<uint32_t>(columns_.size()), \
+                        this, static_cast<uint32_t>(columns_.size()),       \
                         static_cast<uint32_t>(row_maps_.size()) - 1);
 
 // Inserts the value into the corresponding column.
@@ -272,6 +298,19 @@ class MacroTable : public Table {
     return static_cast<TypedColumn<type>*>(                   \
         &columns_[static_cast<uint32_t>(ColumnIndex::name)]); \
   }
+
+// Defines the parameter for the |ExtendParent| function.
+#define PERFETTO_TP_TABLE_EXTEND_PARAM(type, name, ...) \
+  NullableVector<TypedColumn<type>::serialized_type> name,
+
+// Defines the parameter passing for the |ExtendParent| function.
+#define PERFETTO_TP_TABLE_EXTEND_PARAM_PASSING(type, name, ...) std::move(name),
+
+// Sets the table nullable vector to the parameter passed in the
+// |SelectAndExtendParent| function.
+#define PERFETTO_TP_TABLE_EXTEND_SET_NV(type, name, ...) \
+  PERFETTO_DCHECK(name.size() == parent_selector_size);  \
+  table->name##_ = std::move(name);
 
 // Definition used as the parent of root tables.
 #define PERFETTO_TP_ROOT_TABLE_PARENT_DEF(NAME, PARENT, C) \
@@ -353,7 +392,16 @@ class MacroTable : public Table {
     };                                                                        \
                                                                               \
     class_name(StringPool* pool, parent_class_name* parent)                   \
-        : macros_internal::MacroTable(table_name, pool, parent),              \
+        : class_name(pool, parent, RowMap(), true) {}                         \
+                                                                              \
+    class_name(StringPool* pool,                                              \
+               parent_class_name* parent,                                     \
+               RowMap parent_selector,                                        \
+               bool allow_inserts)                                            \
+        : macros_internal::MacroTable(pool,                                   \
+                                      parent,                                 \
+                                      std::move(parent_selector),             \
+                                      allow_inserts),                         \
           parent_(parent) {                                                   \
       /*                                                                      \
        * Expands to                                                           \
@@ -376,6 +424,7 @@ class MacroTable : public Table {
     ~class_name() override;                                                   \
                                                                               \
     IdAndRow Insert(const Row& row) {                                         \
+      PERFETTO_DCHECK(allow_inserts_);                                        \
       Id id;                                                                  \
       uint32_t row_number = row_count();                                      \
       if (parent_ == nullptr) {                                               \
@@ -416,6 +465,39 @@ class MacroTable : public Table {
       return schema;                                                          \
     }                                                                         \
                                                                               \
+    /* Returns the name of the table */                                       \
+    static constexpr const char* Name() { return table_name; }                \
+                                                                              \
+    /*                                                                        \
+     * Creates a filled instance of this class by selecting all rows in       \
+     * parent and filling the table columns with the provided vectors.        \
+     */                                                                       \
+    static std::unique_ptr<class_name> ExtendParent(                          \
+        const parent_class_name* parent,                                      \
+        PERFETTO_TP_TABLE_COLUMNS(DEF, PERFETTO_TP_TABLE_EXTEND_PARAM)        \
+            std::nullptr_t = nullptr) {                                       \
+      return SelectAndExtendParent(                                           \
+          parent, RowMap(0, parent->row_count()),                             \
+          PERFETTO_TP_TABLE_COLUMNS(                                          \
+              DEF, PERFETTO_TP_TABLE_EXTEND_PARAM_PASSING) nullptr);          \
+    }                                                                         \
+                                                                              \
+    /*                                                                        \
+     * Creates a filled instance of this class by first selecting all rows in \
+     * parent given by |rows| and filling the table columns with the provided \
+     * vectors.                                                               \
+     */                                                                       \
+    static std::unique_ptr<class_name> SelectAndExtendParent(                 \
+        const parent_class_name* parent,                                      \
+        std::vector<uint32_t> parent_row_selector,                            \
+        PERFETTO_TP_TABLE_COLUMNS(DEF, PERFETTO_TP_TABLE_EXTEND_PARAM)        \
+            std::nullptr_t = nullptr) {                                       \
+      return SelectAndExtendParent(                                           \
+          parent, RowMap(std::move(parent_row_selector)),                     \
+          PERFETTO_TP_TABLE_COLUMNS(                                          \
+              DEF, PERFETTO_TP_TABLE_EXTEND_PARAM_PASSING) nullptr);          \
+    }                                                                         \
+                                                                              \
     /*                                                                        \
      * Expands to                                                             \
      * const TypedColumn<col1_type>& col1() { return col1_; }                 \
@@ -444,6 +526,25 @@ class MacroTable : public Table {
           PERFETTO_TP_ALL_COLUMNS(DEF, PERFETTO_TP_COLUMN_FLAG)               \
       }                                                                       \
       PERFETTO_FATAL("For GCC");                                              \
+    }                                                                         \
+                                                                              \
+    static std::unique_ptr<class_name> SelectAndExtendParent(                 \
+        const parent_class_name* parent,                                      \
+        RowMap parent_row_selector,                                           \
+        PERFETTO_TP_TABLE_COLUMNS(DEF, PERFETTO_TP_TABLE_EXTEND_PARAM)        \
+            std::nullptr_t = nullptr) {                                       \
+      uint32_t parent_selector_size = parent_row_selector.size();             \
+      /*                                                                      \
+       * This is safe because we set |allow_inserts| to false meaning this    \
+       * should never be modified                                             \
+       */                                                                     \
+      parent_class_name* non_const_parent =                                   \
+          const_cast<parent_class_name*>(parent);                             \
+      std::unique_ptr<class_name> table(                                      \
+          new class_name(parent->string_pool(), non_const_parent,             \
+                         std::move(parent_row_selector), false));             \
+      PERFETTO_TP_TABLE_COLUMNS(DEF, PERFETTO_TP_TABLE_EXTEND_SET_NV)         \
+      return table;                                                           \
     }                                                                         \
                                                                               \
     parent_class_name* parent_;                                               \

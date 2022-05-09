@@ -26,6 +26,18 @@
 
 namespace perfetto {
 namespace trace_processor {
+namespace tables {
+
+#define PERFETTO_TP_CONNECTED_FLOW_TABLE_DEF(NAME, PARENT, C) \
+  NAME(ConnectedFlowTable, "not_exposed_to_sql")              \
+  PARENT(PERFETTO_TP_FLOW_TABLE_DEF, C)                       \
+  C(uint32_t, start_id, Column::Flag::kHidden)
+
+PERFETTO_TP_TABLE(PERFETTO_TP_CONNECTED_FLOW_TABLE_DEF);
+
+ConnectedFlowTable::~ConnectedFlowTable() = default;
+
+}  // namespace tables
 
 ConnectedFlowGenerator::ConnectedFlowGenerator(Mode mode,
                                                TraceProcessorContext* context)
@@ -79,9 +91,11 @@ enum RelativesVisitMode : uint8_t {
 //  bfs.TakeResultingFlows();
 class BFS {
  public:
-  BFS(TraceProcessorContext* context) : context_(context) {}
+  explicit BFS(TraceProcessorContext* context) : context_(context) {}
 
-  RowMap TakeResultingFlows() && { return RowMap(std::move(flow_rows_)); }
+  std::vector<uint32_t> TakeResultingFlows() && {
+    return std::move(flow_rows_);
+  }
 
   // Includes a starting slice ID to search.
   BFS& Start(SliceId start_id) {
@@ -119,16 +133,18 @@ class BFS {
   // Includes the relatives of |slice_id| to the list of slices to visit.
   BFS& GoToRelatives(SliceId slice_id, RelativesVisitMode visit_relatives) {
     if (visit_relatives & VISIT_ANCESTORS) {
-      base::Optional<RowMap> ancestors = AncestorGenerator::GetAncestorSlices(
-          context_->storage->slice_table(), slice_id);
+      base::Optional<std::vector<uint32_t>> ancestors =
+          AncestorGenerator::GetAncestorSlices(context_->storage->slice_table(),
+                                               slice_id);
       if (ancestors)
-        GoToRelativesImpl(ancestors->IterateRows());
+        GoToRelativesImpl(*ancestors);
     }
     if (visit_relatives & VISIT_DESCENDANTS) {
-      base::Optional<RowMap> descendants =
+      base::Optional<std::vector<uint32_t>> descendants =
           DescendantGenerator::GetDescendantSlices(
               context_->storage->slice_table(), slice_id);
-      GoToRelativesImpl(descendants->IterateRows());
+      if (descendants)
+        GoToRelativesImpl(*descendants);
     }
     return *this;
   }
@@ -175,10 +191,10 @@ class BFS {
     }
   }
 
-  void GoToRelativesImpl(RowMap::Iterator it) {
+  void GoToRelativesImpl(const std::vector<uint32_t> rows) {
     const auto& slice = context_->storage->slice_table();
-    for (; it; it.Next()) {
-      auto relative_slice_id = slice.id()[it.index()];
+    for (uint32_t row : rows) {
+      auto relative_slice_id = slice.id()[row];
       if (known_slices_.count(relative_slice_id))
         continue;
       known_slices_.insert(relative_slice_id);
@@ -233,30 +249,20 @@ base::Status ConnectedFlowGenerator::ComputeTable(
       break;
   }
 
-  RowMap result_rows = std::move(bfs).TakeResultingFlows();
+  std::vector<uint32_t> result_rows = std::move(bfs).TakeResultingFlows();
 
   // Aditional column for start_id
-  std::unique_ptr<NullableVector<uint32_t>> start_ids(
-      new NullableVector<uint32_t>());
-
+  NullableVector<uint32_t> start_ids;
   for (size_t i = 0; i < result_rows.size(); i++) {
-    start_ids->Append(start_id.value);
+    start_ids.Append(start_id.value);
   }
-
-  table_return.reset(
-      new Table(flow.Apply(RowMap(std::move(result_rows)))
-                    .ExtendWithColumn("start_id", std::move(start_ids),
-                                      TypedColumn<uint32_t>::default_flags() |
-                                          TypedColumn<uint32_t>::kHidden)));
+  table_return = tables::ConnectedFlowTable::SelectAndExtendParent(
+      &flow, result_rows, std::move(start_ids));
   return base::OkStatus();
 }
 
 Table::Schema ConnectedFlowGenerator::CreateSchema() {
-  auto schema = tables::FlowTable::Schema();
-  schema.columns.push_back(Table::Schema::Column{
-      "start_id", SqlValue::Type::kLong, /* is_id = */ false,
-      /* is_sorted = */ false, /* is_hidden = */ true});
-  return schema;
+  return tables::ConnectedFlowTable::Schema();
 }
 
 std::string ConnectedFlowGenerator::TableName() {

@@ -25,6 +25,21 @@
 
 namespace perfetto {
 namespace trace_processor {
+namespace tables {
+
+#define PERFETTO_TP_ANNOTATED_CALLSTACK_TABLE_DEF(NAME, PARENT, C) \
+  NAME(ExperimentalAnnotatedCallstackTable,                        \
+       "experimental_annotated_callstack")                         \
+  PARENT(PERFETTO_TP_STACK_PROFILE_CALLSITE_DEF, C)                \
+  C(StringId, annotation)                                          \
+  C(uint32_t, start_id, Column::Flag::kHidden)
+
+PERFETTO_TP_TABLE(PERFETTO_TP_ANNOTATED_CALLSTACK_TABLE_DEF);
+
+ExperimentalAnnotatedCallstackTable::~ExperimentalAnnotatedCallstackTable() =
+    default;
+
+}  // namespace tables
 
 namespace {
 
@@ -90,18 +105,11 @@ uint32_t GetConstraintColumnIndex(TraceProcessorContext* context) {
 }  // namespace
 
 std::string ExperimentalAnnotatedStackGenerator::TableName() {
-  return "experimental_annotated_callstack";
+  return tables::ExperimentalAnnotatedCallstackTable::Name();
 }
 
 Table::Schema ExperimentalAnnotatedStackGenerator::CreateSchema() {
-  auto schema = tables::StackProfileCallsiteTable::Schema();
-  schema.columns.push_back(Table::Schema::Column{
-      "annotation", SqlValue::Type::kString, /* is_id = */ false,
-      /* is_sorted = */ false, /* is_hidden = */ false});
-  schema.columns.push_back(Table::Schema::Column{
-      "start_id", SqlValue::Type::kLong, /* is_id = */ false,
-      /* is_sorted = */ false, /* is_hidden = */ true});
-  return schema;
+  return tables::ExperimentalAnnotatedCallstackTable::Schema();
 }
 
 base::Status ExperimentalAnnotatedStackGenerator::ValidateConstraints(
@@ -254,29 +262,22 @@ base::Status ExperimentalAnnotatedStackGenerator::ComputeTable(
   }
 
   // Build the dynamic table.
-  auto base_rowmap = RowMap(std::move(cs_rows));
-
-  PERFETTO_DCHECK(base_rowmap.size() == annotations_reversed.size());
-  std::unique_ptr<NullableVector<StringPool::Id>> annotation_vals(
-      new NullableVector<StringPool::Id>());
+  PERFETTO_DCHECK(cs_rows.size() == annotations_reversed.size());
+  NullableVector<StringPool::Id> annotation_vals;
   for (auto it = annotations_reversed.rbegin();
        it != annotations_reversed.rend(); ++it) {
-    annotation_vals->Append(*it);
+    annotation_vals.Append(*it);
   }
 
   // Hidden column - always the input, i.e. the callsite leaf.
-  std::unique_ptr<NullableVector<uint32_t>> start_id_vals(
-      new NullableVector<uint32_t>());
-  for (uint32_t i = 0; i < base_rowmap.size(); i++)
-    start_id_vals->Append(start_id);
+  NullableVector<uint32_t> start_id_vals;
+  for (uint32_t i = 0; i < cs_rows.size(); i++)
+    start_id_vals.Append(start_id);
 
-  table_return.reset(new Table(
-      cs_table.Apply(std::move(base_rowmap))
-          .ExtendWithColumn("annotation", std::move(annotation_vals),
-                            TypedColumn<StringPool::Id>::default_flags())
-          .ExtendWithColumn("start_id", std::move(start_id_vals),
-                            TypedColumn<uint32_t>::default_flags() |
-                                TypedColumn<uint32_t>::kHidden)));
+  table_return =
+      tables::ExperimentalAnnotatedCallstackTable::SelectAndExtendParent(
+          &cs_table, std::move(cs_rows), std::move(annotation_vals),
+          std::move(start_id_vals));
   return base::OkStatus();
 }
 
