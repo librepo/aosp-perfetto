@@ -22,6 +22,17 @@
 
 namespace perfetto {
 namespace trace_processor {
+namespace tables {
+
+#define PERFETTO_TP_COUNTER_DUR_TABLE_DEF(NAME, PARENT, C)      \
+  NAME(ExperimentalCounterDurTable, "experimental_counter_dur") \
+  PARENT(PERFETTO_TP_COUNTER_TABLE_DEF, C)                      \
+  C(int64_t, dur)                                               \
+  C(double, delta)
+
+PERFETTO_TP_TABLE(PERFETTO_TP_COUNTER_DUR_TABLE_DEF);
+
+}  // namespace tables
 
 class ExperimentalCounterDurGenerator : public DynamicTableGenerator {
  public:
@@ -43,8 +54,7 @@ class ExperimentalCounterDurGenerator : public DynamicTableGenerator {
 
  private:
   const tables::CounterTable* counter_table_ = nullptr;
-  std::unique_ptr<NullableVector<int64_t>> dur_column_;
-  std::unique_ptr<NullableVector<double>> delta_column_;
+  std::unique_ptr<tables::ExperimentalCounterDurTable> counter_dur_table_;
 };
 
 }  // namespace trace_processor

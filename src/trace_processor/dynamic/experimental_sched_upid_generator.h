@@ -24,6 +24,16 @@
 
 namespace perfetto {
 namespace trace_processor {
+namespace tables {
+
+#define PERFETTO_TP_SCHED_UPID_TABLE_DEF(NAME, PARENT, C)     \
+  NAME(ExperimentalSchedUpidTable, "experimental_sched_upid") \
+  PARENT(PERFETTO_TP_SCHED_SLICE_TABLE_DEF, C)                \
+  C(base::Optional<UniquePid>, upid)
+
+PERFETTO_TP_TABLE(PERFETTO_TP_SCHED_UPID_TABLE_DEF);
+
+}  // namespace tables
 
 class ExperimentalSchedUpidGenerator : public DynamicTableGenerator {
  public:
@@ -45,7 +55,7 @@ class ExperimentalSchedUpidGenerator : public DynamicTableGenerator {
 
   const tables::SchedSliceTable* sched_slice_table_;
   const tables::ThreadTable* thread_table_;
-  std::unique_ptr<NullableVector<uint32_t>> upid_column_;
+  std::unique_ptr<tables::ExperimentalSchedUpidTable> sched_upid_table_;
 };
 
 }  // namespace trace_processor
