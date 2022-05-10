@@ -1,0 +1,279 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ce52b1d_583aee8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-10T11:34:33Z",
+      "side": 1,
+      "message": "Some final comments!",
+      "revId": "4d1684706f3d1a8796ee8544223cc165f0729724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f97075c_67d106f2",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-10T11:34:33Z",
+      "side": 1,
+      "message": "// vs /* be consistent with comment style, it\u0027s mixed in here.\nPersonally I prefer //, as /*-style  is harder to maintain and leads to extra lines for no good reason.",
+      "range": {
+        "startLine": 77,
+        "startChar": 2,
+        "endLine": 79,
+        "endChar": 5
+      },
+      "revId": "4d1684706f3d1a8796ee8544223cc165f0729724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e086f71_61611209",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-10T11:34:33Z",
+      "side": 1,
+      "message": "can you add a comment saying who in the typical case sets these? makes the code easier to read.",
+      "revId": "4d1684706f3d1a8796ee8544223cc165f0729724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e0b64bf_28cde43b",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-10T11:34:33Z",
+      "side": 1,
+      "message": "nit: is this declaration necessary? Doesn\u0027t defer\u003cX\u003e yield precisely that type? Doens\u0027t seem to make the code more legible. ACK if there is some functional reason why you need this.",
+      "range": {
+        "startLine": 97,
+        "startChar": 26,
+        "endLine": 97,
+        "endChar": 57
+      },
+      "revId": "4d1684706f3d1a8796ee8544223cc165f0729724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "401e1600_2666613a",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-10T11:34:33Z",
+      "side": 1,
+      "message": "imho this comment adds very little. I am all for comments, but in this case these two lines are perfectly readable.",
+      "range": {
+        "startLine": 106,
+        "startChar": 6,
+        "endLine": 106,
+        "endChar": 53
+      },
+      "revId": "4d1684706f3d1a8796ee8544223cc165f0729724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bd27f2e_252f7a2a",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-10T11:34:33Z",
+      "side": 1,
+      "message": "this newline adds very little.\nInstead of doing \n```\n// start o setting up usb fields\n...\n..\n\n...\n// end of swetting up\n```\n\nI\u0027d just do:\n\n```\n// Setup USB endpoint.\n...\n...\n...\n(without \\n in the middle)\n```\n\nThe semantic of a // comment is that applies to the whole block below, until the next \\n",
+      "revId": "4d1684706f3d1a8796ee8544223cc165f0729724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3942204a_4c07fc01",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-10T11:34:33Z",
+      "side": 1,
+      "message": "here instead is important to add a comment like:\n\n// This can throw if the user is also running adb on the machine.\n// The adb server takes control over the same USB endpoint.",
+      "revId": "4d1684706f3d1a8796ee8544223cc165f0729724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b81092d_80b9a569",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-10T11:34:33Z",
+      "side": 1,
+      "message": "I\u0027d add some more context here to this point:\n\nThis is to prevent that the browser keeps holding onto the USB interface after having finished a trace recording, which would make it impossible to use \"adb shell\" from the same machine until the browser is closed.",
+      "range": {
+        "startLine": 173,
+        "startChar": 54,
+        "endLine": 173,
+        "endChar": 55
+      },
+      "revId": "4d1684706f3d1a8796ee8544223cc165f0729724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "096001f0_aa0e09fd",
+        "filename": "ui/src/common/recordingV2/target_factories/android_webusb_target_factory.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-10T11:34:33Z",
+      "side": 1,
+      "message": "imho this is a bit more readable if you do:\n\n```\nconst deviceValid \u003d checkDeviceValidity(device);\nif (!deviceValid.isValid) {\n  throw new Error(deviceValid.issues.join(\u0027\\n\u0027);)\n}\n```",
+      "range": {
+        "startLine": 61,
+        "startChar": 3,
+        "endLine": 66,
+        "endChar": 0
+      },
+      "revId": "4d1684706f3d1a8796ee8544223cc165f0729724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44e716be_a2e00191",
+        "filename": "ui/src/common/recordingV2/target_factories/android_webusb_target_factory.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-10T11:34:33Z",
+      "side": 1,
+      "message": "small note: rather than null-checking this all the times, you can just:\n\n- Initialize the onDevicesChanged to a no-op lambda: (`onDevicesChanged: OnTargetChangedCallback \u003d () \u003d\u003e {}`)\n- always invoke it unconditionally here.",
+      "range": {
+        "startLine": 85,
+        "startChar": 8,
+        "endLine": 85,
+        "endChar": 36
+      },
+      "revId": "4d1684706f3d1a8796ee8544223cc165f0729724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bd6f772_87e00ec4",
+        "filename": "ui/src/common/recordingV2/targets/android_webusb_target.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-10T11:34:33Z",
+      "side": 1,
+      "message": "nit comment style, // vs /*",
+      "range": {
+        "startLine": 40,
+        "startChar": 3,
+        "endLine": 40,
+        "endChar": 5
+      },
+      "revId": "4d1684706f3d1a8796ee8544223cc165f0729724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "baf23eba_78e7c4e3",
+        "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-10T11:34:33Z",
+      "side": 1,
+      "message": "this is very hard to read. I\u0027d just say:\n\n// If a buffer stats is pending and we finish tracing, it will be resolved as {} when closing the connection. In that case just ignore it rather than erroring.\n\nBut then I wonder if instead of having this special case here, we should just resolve as {0} in the other codepath where the cancellation is handlded.\n\nSo we have only one special case, not one there (where we resolve as {}) and one here (where we have the special if to match that behaviour)",
+      "range": {
+        "startLine": 133,
+        "startChar": 9,
+        "endLine": 135,
+        "endChar": 39
+      },
+      "revId": "4d1684706f3d1a8796ee8544223cc165f0729724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2173a068_e187bff5",
+        "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-10T11:34:33Z",
+      "side": 1,
+      "message": "hard to read. I\u0027d reword as:\n\n// GetTraceStats was introduced only on Android 10.",
+      "range": {
+        "startLine": 171,
+        "startChar": 9,
+        "endLine": 171,
+        "endChar": 63
+      },
+      "revId": "4d1684706f3d1a8796ee8544223cc165f0729724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

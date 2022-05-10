@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d446edf_62c65783",
+        "filename": "tools/gen_ui_imports",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-10T11:34:33Z",
+      "side": 1,
+      "message": "AH I see.\nAck.\nAlthough part of me feels this is a little bit overkill here. We are relying on some built-time generated file and this is just to avoid having one place in a root page (e.g. record.ts) to do 3 lines like:\n\nimport \u0027recordingV2/webusb\u0027;\nimport \u0027recordingV2/websocket\u0027;\nimport \u0027recordingV2/chrome\u0027;\n\n\nIt\u0027s not that we are going to add recording backends every day.",
+      "parentUuid": "6140de15_5cbf06db",
+      "range": {
+        "startLine": 37,
+        "startChar": 48,
+        "endLine": 37,
+        "endChar": 68
+      },
+      "revId": "277ced1fd956fea374fd4638e7fc5af8c0900906",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64723521_4b97bd29",
@@ -149,6 +173,30 @@
       "side": 1,
       "message": "I\u0027ve explained the in the previous CL:\n\nBecause `connectNewTarget`  is called as a direct consequence of a user\u0027s action in the webpage. I am rejecting the promise so the UI can show something to the user.\n\n`init` on the other hand is called at page load time, and I don\u0027t want to show any error message at that point because the user may not even access the record page. Instead, I am storing the error message in an array and which is rendered on the recording page.",
       "parentUuid": "605f9394_de6e7e65",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 0
+      },
+      "revId": "277ced1fd956fea374fd4638e7fc5af8c0900906",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c93620c_c7a942df",
+        "filename": "ui/src/common/recordingV2/target_factories/android_webusb_target_factory.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-10T11:34:33Z",
+      "side": 1,
+      "message": "Discussed offline. Makes sense. the only thing is that for consistency add it also here to the recordingProblems, so when we teach the UI to list them it will not lose track of this (without havng to worry to special case the denied promise)",
+      "parentUuid": "749b32f1_e1330734",
       "range": {
         "startLine": 60,
         "startChar": 0,
@@ -253,6 +301,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad34a3b4_3e2317c5",
+        "filename": "ui/src/common/recordingV2/target_factories/android_webusb_target_factory.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-10T11:34:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "189af319_dd0fa36b",
+      "range": {
+        "startLine": 78,
+        "startChar": 21,
+        "endLine": 78,
+        "endChar": 24
+      },
+      "revId": "277ced1fd956fea374fd4638e7fc5af8c0900906",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29f68654_b4d7e7fb",
@@ -295,6 +367,29 @@
         "startChar": 50,
         "endLine": 40,
         "endChar": 54
+      },
+      "revId": "277ced1fd956fea374fd4638e7fc5af8c0900906",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e41f54f9_71eb9bc9",
+        "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-10T11:34:33Z",
+      "side": 1,
+      "message": "can we get rid of this layer of functions and inline them?\nThey add 0 value, just add a layer of indirection when reading code.\nPlz just copy-past the `if(obj.type \u003d\u003d\u003d \u0027EnableTracingResponse\u0027)` below where they are used (and then we can kill that file once we get rid of recording v1)",
+      "range": {
+        "startLine": 20,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 23
       },
       "revId": "277ced1fd956fea374fd4638e7fc5af8c0900906",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
@@ -466,6 +561,30 @@
       "side": 1,
       "message": "You mean if `resolveBindingPromise` is resolved more than once(so if `msgBindServiceReply\u0027 is send twice). What error case are we checking for?",
       "parentUuid": "87e4e488_71903d66",
+      "range": {
+        "startLine": 150,
+        "startChar": 15,
+        "endLine": 150,
+        "endChar": 36
+      },
+      "revId": "277ced1fd956fea374fd4638e7fc5af8c0900906",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d70c75bb_ecc728a2",
+        "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-10T11:34:33Z",
+      "side": 1,
+      "message": "No, I meant if initConnection is called twice.\nTHe second time you will overwrite this.resolveBindingPromise, and the previous one will be left pending forever.\n\nEither:\n1) multiple calls can happen -\u003e resolveBindingPromise should be an array\n2) cannot happen -\u003e add an assertFalse(this.resolveBindingPromise) before assigning",
+      "parentUuid": "95888a55_f098b590",
       "range": {
         "startLine": 150,
         "startChar": 15,
@@ -659,6 +778,29 @@
         "startChar": 10,
         "endLine": 197,
         "endChar": 26
+      },
+      "revId": "277ced1fd956fea374fd4638e7fc5af8c0900906",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96b77117_5a61481b",
+        "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-10T11:34:33Z",
+      "side": 1,
+      "message": "\"Message\" here is redundant, as it\u0027s already the arg name.\nThis function should IMHO just be called raiseError() / reportError()",
+      "range": {
+        "startLine": 343,
+        "startChar": 10,
+        "endLine": 343,
+        "endChar": 24
       },
       "revId": "277ced1fd956fea374fd4638e7fc5af8c0900906",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
