@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "772822e4_dd800189",
+        "filename": "include/perfetto/base/compiler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-10T14:19:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2925fc02_d64379db",
+      "range": {
+        "startLine": 48,
+        "startChar": 8,
+        "endLine": 48,
+        "endChar": 32
+      },
+      "revId": "9cf02d94417a6b3bb3688ac1b0b5e4baea01a6e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80acd2b1_b1023b58",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c99c2f9_d8eea452",
+        "filename": "src/trace_processor/importers/proto/heap_graph_tracker.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-10T14:19:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80acd2b1_b1023b58",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 61
+      },
+      "revId": "9cf02d94417a6b3bb3688ac1b0b5e4baea01a6e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c353615_7b7c4274",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-05-10T12:46:03Z",
       "side": 1,
       "message": "UpdateShortestPaths was not in the anonymous namespace (it\u0027s not used yet, but we have it in the header).",
+      "range": {
+        "startLine": 201,
+        "startChar": 0,
+        "endLine": 201,
+        "endChar": 15
+      },
+      "revId": "9cf02d94417a6b3bb3688ac1b0b5e4baea01a6e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d822957_eba16147",
+        "filename": "src/trace_processor/importers/proto/heap_graph_tracker.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-10T14:19:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c353615_7b7c4274",
       "range": {
         "startLine": 201,
         "startChar": 0,
