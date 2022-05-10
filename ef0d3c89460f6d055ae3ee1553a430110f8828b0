@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a463cf1_4d27e8a6",
+        "filename": "src/trace_processor/metrics/sql/android/android_sysui_cuj_surfaceflinger.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1841918
+      },
+      "writtenOn": "2022-05-10T10:28:34Z",
+      "side": 1,
+      "message": "Actually we don\u0027t need this here, I\u0027ll remove it.",
+      "parentUuid": "5ddf4965_c8e52417",
+      "range": {
+        "startLine": 159,
+        "startChar": 11,
+        "endLine": 159,
+        "endChar": 45
+      },
+      "revId": "ef0d3c89460f6d055ae3ee1553a430110f8828b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf5b8b9b_48bf7858",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-05-06T08:25:55Z",
       "side": 1,
       "message": "can we match by vsync instead? https://screenshot.googleplex.com/3Ss3ai8Pub8hXvi",
+      "range": {
+        "startLine": 160,
+        "startChar": 6,
+        "endLine": 161,
+        "endChar": 105
+      },
+      "revId": "ef0d3c89460f6d055ae3ee1553a430110f8828b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "162db1d8_59f2ae9f",
+        "filename": "src/trace_processor/metrics/sql/android/android_sysui_cuj_surfaceflinger.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1841918
+      },
+      "writtenOn": "2022-05-10T10:28:34Z",
+      "side": 1,
+      "message": "Yes, eventually, but composite vsyncs were only introduced recently so I would like to maintain backward compatibility for now for older builds. I actually have a future change calculating this off lagging/leading slices on the main thread which should simplify things, I will finish that up and land it shortly after this one does.",
+      "parentUuid": "cf5b8b9b_48bf7858",
       "range": {
         "startLine": 160,
         "startChar": 6,
@@ -131,6 +179,30 @@
       "writtenOn": "2022-05-06T08:25:55Z",
       "side": 1,
       "message": "could you add a comment on why this is needed? what are the outliers we are filtering out here?",
+      "range": {
+        "startLine": 194,
+        "startChar": 107,
+        "endLine": 194,
+        "endChar": 194
+      },
+      "revId": "ef0d3c89460f6d055ae3ee1553a430110f8828b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4d977f7_8d2e45ce",
+        "filename": "src/trace_processor/metrics/sql/android/android_sysui_cuj_surfaceflinger.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1841918
+      },
+      "writtenOn": "2022-05-10T10:28:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b79b29de_022584fb",
       "range": {
         "startLine": 194,
         "startChar": 107,
