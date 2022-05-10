@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83f2f3d7_ce4a78ce",
+        "filename": "src/trace_processor/metrics/sql/android/android_sysui_cuj_surfaceflinger.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1841918
+      },
+      "writtenOn": "2022-05-10T12:35:11Z",
+      "side": 1,
+      "message": "Moved this down to ensure columns in same order as the composite for when we do the UNION ALL on :205",
+      "revId": "379fab86a9f6cc1c4ad215a260cfbfe59bf057e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
