@@ -338,6 +338,30 @@
       },
       "revId": "8519a88bbfd3d7a137c3b3cb165cabae539c114a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "516f8e94_0d486a71",
+        "filename": "src/trace_processor/metrics/sql/android/android_app_deadline_missed.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2022-05-10T12:06:20Z",
+      "side": 1,
+      "message": "re: android_jank metric - I would actually like to remove it so let\u0027s not add it there (b/232070787)\n\nBut I agree that app deadline missed might be too detailed to be a top-level metric here.\nWe are now taking a general look at what metrics we collect from the lab and how to move forward to reduce alert overload. It might make sense to migrate all of the non-CUJ metrics to be collected from Perfetto (instead of dumpsys) and to create a single metric to contain them - incl. app_deadline_missedd",
+      "parentUuid": "0f83dbfa_396a9998",
+      "range": {
+        "startLine": 29,
+        "startChar": 12,
+        "endLine": 29,
+        "endChar": 46
+      },
+      "revId": "8519a88bbfd3d7a137c3b3cb165cabae539c114a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
