@@ -33,6 +33,24 @@
       "message": "Side-note: might want to incldue the version of clang-format used in the patch description.",
       "revId": "c375fd47bbb3c042ebcbb832f9b958b3fc63f3c5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "957013af_975ae6d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-05-10T16:37:41Z",
+      "side": 1,
+      "message": "Thanks! Done.",
+      "parentUuid": "763af42d_f669571f",
+      "revId": "c375fd47bbb3c042ebcbb832f9b958b3fc63f3c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
