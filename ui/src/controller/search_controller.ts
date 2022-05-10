@@ -256,7 +256,7 @@ export class SearchController extends Controller<'main'> {
       0 as utid
       from slice
       where slice.name like ${searchLiteral}
-        ${isNaN(Number(search)) ? '' : `or sliceId = ${search}`}
+        or sliceId = CAST('${searchLiteral}' AS INT)
     union
     select
       slice_id as sliceId,
