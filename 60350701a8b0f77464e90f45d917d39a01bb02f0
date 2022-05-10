@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "964a8844_82ee14b1",
+        "filename": "CHANGELOG",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-05-10T16:55:44Z",
+      "side": 0,
+      "message": "err... oops, thanks!",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 9
+      },
+      "revId": "60350701a8b0f77464e90f45d917d39a01bb02f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

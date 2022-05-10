@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c789b9c_02f25c0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-05-10T16:55:44Z",
+      "side": 1,
+      "message": "Thanks, lgtm!",
+      "revId": "96ab48154897d0ba40584ad1f2ab55f86572cb8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bd456f3_e66a26f7",
+        "filename": "CHANGELOG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-05-10T16:55:44Z",
+      "side": 1,
+      "message": "nit: I think Primiano normally formats all the bullet points to be in the form:\n\n```\n  * {Added,Removed,Changed,Fixed} foo bar baz. Maybe some\n    more detailed description.\n```",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 5
+      },
+      "revId": "96ab48154897d0ba40584ad1f2ab55f86572cb8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
