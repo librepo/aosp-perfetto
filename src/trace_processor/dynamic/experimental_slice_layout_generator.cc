@@ -23,6 +23,21 @@
 
 namespace perfetto {
 namespace trace_processor {
+
+namespace tables {
+
+#define PERFETTO_TP_SLICE_LAYOUT_TABLE_DEF(NAME, PARENT, C)       \
+  NAME(ExperimentalSliceLayoutTable, "experimental_slice_layout") \
+  PARENT(PERFETTO_TP_SLICE_TABLE_DEF, C)                          \
+  C(uint32_t, layout_depth, Column::kHidden)                      \
+  C(StringPool::Id, filter_track_ids, Column::kHidden)
+
+PERFETTO_TP_TABLE(PERFETTO_TP_SLICE_LAYOUT_TABLE_DEF);
+
+ExperimentalSliceLayoutTable::~ExperimentalSliceLayoutTable() = default;
+
+}  // namespace tables
+
 namespace {
 
 struct GroupInfo {
@@ -45,18 +60,11 @@ ExperimentalSliceLayoutGenerator::ExperimentalSliceLayoutGenerator(
 ExperimentalSliceLayoutGenerator::~ExperimentalSliceLayoutGenerator() = default;
 
 Table::Schema ExperimentalSliceLayoutGenerator::CreateSchema() {
-  Table::Schema schema = tables::SliceTable::Schema();
-  schema.columns.emplace_back(Table::Schema::Column{
-      "layout_depth", SqlValue::Type::kLong, false /* is_id */,
-      false /* is_sorted */, false /* is_hidden */, false /* is_set_id */});
-  schema.columns.emplace_back(Table::Schema::Column{
-      "filter_track_ids", SqlValue::Type::kString, false /* is_id */,
-      false /* is_sorted */, true /* is_hidden */, false /* is_set_id */});
-  return schema;
+  return tables::ExperimentalSliceLayoutTable::Schema();
 }
 
 std::string ExperimentalSliceLayoutGenerator::TableName() {
-  return "experimental_slice_layout";
+  return tables::ExperimentalSliceLayoutTable::Name();
 }
 
 uint32_t ExperimentalSliceLayoutGenerator::EstimateRowCount() {
@@ -102,7 +110,7 @@ base::Status ExperimentalSliceLayoutGenerator::ComputeTable(
   // Try and find the table in the cache.
   auto it = layout_table_cache_.find(filter_id);
   if (it != layout_table_cache_.end()) {
-    table_return.reset(new Table(it->second.Copy()));
+    table_return.reset(new Table(it->second->Copy()));
     return base::OkStatus();
   }
 
@@ -114,22 +122,19 @@ base::Status ExperimentalSliceLayoutGenerator::ComputeTable(
   // Constraint and Table::Filter. We definitely want to wait until we have more
   // usecases before implementing that though because it will be a significant
   // amount of work.
-  RowMap rm;
+  std::vector<uint32_t> rows;
   for (uint32_t i = 0; i < slice_table_->row_count(); ++i) {
     if (selected_tracks.count(slice_table_->track_id()[i]) > 0) {
-      rm.Insert(i);
+      rows.emplace_back(i);
     }
   }
 
-  // Apply the row map to the table to cut down on the number of rows we have to
-  // go through.
-  Table filtered_table = slice_table_->Apply(std::move(rm));
-
   // Compute the table and add it to the cache for future use.
-  Table layout_table = ComputeLayoutTable(filtered_table, filter_id);
+  std::unique_ptr<Table> layout_table =
+      ComputeLayoutTable(std::move(rows), filter_id);
   auto res = layout_table_cache_.emplace(filter_id, std::move(layout_table));
 
-  table_return.reset(new Table(res.first->second.Copy()));
+  table_return.reset(new Table(res.first->second->Copy()));
   return base::OkStatus();
 }
 
@@ -178,26 +183,24 @@ tables::SliceTable::Id ExperimentalSliceLayoutGenerator::InsertSlice(
 // 3. Go though each slice and give it a layout_depth by summing it's
 //    current depth and the root layout_depth of the stalactite it belongs to.
 //
-Table ExperimentalSliceLayoutGenerator::ComputeLayoutTable(
-    const Table& table,
+std::unique_ptr<Table> ExperimentalSliceLayoutGenerator::ComputeLayoutTable(
+    std::vector<uint32_t> rows,
     StringPool::Id filter_id) {
   std::map<tables::SliceTable::Id, GroupInfo> groups;
   // Map of id -> root_id
   std::map<tables::SliceTable::Id, tables::SliceTable::Id> id_map;
 
-  const auto& id_col = table.GetIdColumnByName<tables::SliceTable::Id>("id");
-  const auto& parent_id_col =
-      table.GetTypedColumnByName<base::Optional<tables::SliceTable::Id>>(
-          "parent_id");
-  const auto& depth_col = table.GetTypedColumnByName<uint32_t>("depth");
-  const auto& ts_col = table.GetTypedColumnByName<int64_t>("ts");
-  const auto& dur_col = table.GetTypedColumnByName<int64_t>("dur");
+  const auto& id_col = slice_table_->id();
+  const auto& parent_id_col = slice_table_->parent_id();
+  const auto& depth_col = slice_table_->depth();
+  const auto& ts_col = slice_table_->ts();
+  const auto& dur_col = slice_table_->dur();
 
   // Step 1:
   // Find the bounding box (start ts, end ts, and max depth) for each group
   // TODO(lalitm): Update this to use iterator (as this code will be slow after
   // the event table is implemented)
-  for (uint32_t i = 0; i < table.row_count(); ++i) {
+  for (uint32_t i : rows) {
     tables::SliceTable::Id id = id_col[i];
     base::Optional<tables::SliceTable::Id> parent_id = parent_id_col[i];
     uint32_t depth = depth_col[i];
@@ -281,26 +284,22 @@ Table ExperimentalSliceLayoutGenerator::ComputeLayoutTable(
   }
 
   // Step 3: Add the two new columns layout_depth and filter_track_ids:
-  std::unique_ptr<NullableVector<int64_t>> layout_depth_column(
-      new NullableVector<int64_t>());
-  std::unique_ptr<NullableVector<StringPool::Id>> filter_column(
-      new NullableVector<StringPool::Id>());
+  NullableVector<uint32_t> layout_depth_column;
+  NullableVector<StringPool::Id> filter_column;
 
-  for (uint32_t i = 0; i < table.row_count(); ++i) {
+  for (uint32_t i : rows) {
     tables::SliceTable::Id id = id_col[i];
     uint32_t depth = depth_col[i];
     // Each slice depth is it's current slice depth + root slice depth of the
     // group:
-    layout_depth_column->Append(depth + groups.at(id_map[id]).layout_depth);
+    layout_depth_column.Append(depth + groups.at(id_map[id]).layout_depth);
     // We must set this to the value we got in the constraint to ensure our
     // rows are not filtered out:
-    filter_column->Append(filter_id);
+    filter_column.Append(filter_id);
   }
-  return table
-      .ExtendWithColumn("layout_depth", std::move(layout_depth_column),
-                        TypedColumn<int64_t>::default_flags())
-      .ExtendWithColumn("filter_track_ids", std::move(filter_column),
-                        TypedColumn<StringPool::Id>::default_flags());
+
+  return tables::ExperimentalSliceLayoutTable::ExtendParent(
+      slice_table_, std::move(layout_depth_column), std::move(filter_column));
 }
 
 }  // namespace trace_processor
