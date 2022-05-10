@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a800d9bd_3b0d6848",
+        "filename": "ui/src/common/recordingV2/adb_connection.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-10T11:49:56Z",
+      "side": 1,
+      "message": "as discussed offline: this file is redundant, the interface has been already introduced in the first CL in recording_interfaces.ts.",
+      "revId": "84d8200b0e710bc672be2f161bfe02e04f514feb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9aff230b_f60bd8f5",
+        "filename": "ui/src/common/recordingV2/byte_stream.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-10T11:49:56Z",
+      "side": 1,
+      "message": "ditto, delete this file",
+      "revId": "84d8200b0e710bc672be2f161bfe02e04f514feb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3165c594_34172e14",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-10T11:49:56Z",
+      "side": 1,
+      "message": "why all this stuff is plumbed via frontend globals? Why these are not just member fields in recording_page_v2?",
+      "range": {
+        "startLine": 274,
+        "startChar": 3,
+        "endLine": 294,
+        "endChar": 3
+      },
+      "revId": "84d8200b0e710bc672be2f161bfe02e04f514feb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7b022c7_9c56d49f",
+        "filename": "ui/src/frontend/record_page_v2.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-10T11:49:56Z",
+      "side": 1,
+      "message": "just to be clear, is this a pure copy-paste? if not what changed? I can\u0027t tell how this is different than the v1 and also don\u0027t feel I should re-review without knowing what changed.",
+      "revId": "84d8200b0e710bc672be2f161bfe02e04f514feb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
