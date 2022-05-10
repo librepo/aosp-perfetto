@@ -362,6 +362,30 @@
       },
       "revId": "8519a88bbfd3d7a137c3b3cb165cabae539c114a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc7e89b6_a8fa9710",
+        "filename": "src/trace_processor/metrics/sql/android/android_app_deadline_missed.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2022-05-10T17:40:28Z",
+      "side": 1,
+      "message": "I\u0027m thinking something like\n\nmessage AndroidActualTimelineAggMetric {\n  message  ProcessBreakdown {\n    optional AndroidProcessMetadata process \u003d 1;\n    optional int64 app_deadline_missed_count \u003d 2;\n  }\n  optional int64 app_deadline_missed_count \u003d 1;\n  repeated ProcessBreakdown processes \u003d 2;\n}\n\nand then we can extend it with other fields once we have that figured out. wdyt?",
+      "parentUuid": "516f8e94_0d486a71",
+      "range": {
+        "startLine": 29,
+        "startChar": 12,
+        "endLine": 29,
+        "endChar": 46
+      },
+      "revId": "8519a88bbfd3d7a137c3b3cb165cabae539c114a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
