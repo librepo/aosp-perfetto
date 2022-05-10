@@ -1,9 +1,14 @@
-CHANGELOGUnreleased:
+Unreleased:
   Tracing service and probes:
     * Android perf profiler ("linux.perf" data source) and Java heap snapshots
       ("android.java_hprof") now support a single wildcard (*) in the config
       options that name process command lines to target.
+    * Android perf profiler now retains callstacks samples from kernel threads,
+      and supports kernel-only callstacks (i.e. without userspace).
   Trace Processor:
+    * In Linux system traces, kernel threads are now properly represented as
+      single-thread processes, instead of the legacy behaviour of them
+      appearing as threads of kthreadd.
     * Added ABS_TIME_STR function which converts a trace timestamp to
       an ISO8601 string.
   UI:
