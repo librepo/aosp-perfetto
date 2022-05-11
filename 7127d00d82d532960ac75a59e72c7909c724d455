@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1fd2d674_ebff258a",
+        "filename": "protos/perfetto/metrics/android/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1322947
+      },
+      "writtenOn": "2022-05-11T08:27:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3504fe1c_4a83d9ed",
+      "range": {
+        "startLine": 23,
+        "startChar": 5,
+        "endLine": 23,
+        "endChar": 39
+      },
+      "revId": "7127d00d82d532960ac75a59e72c7909c724d455",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1fba3ab5_e7c9a1c8",
         "filename": "protos/perfetto/metrics/metrics.proto",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2022-05-11T00:20:10Z",
       "side": 1,
       "message": "typo?",
+      "range": {
+        "startLine": 230,
+        "startChar": 17,
+        "endLine": 230,
+        "endChar": 28
+      },
+      "revId": "7127d00d82d532960ac75a59e72c7909c724d455",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bad2e7a0_30432607",
+        "filename": "protos/perfetto/metrics/metrics.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1322947
+      },
+      "writtenOn": "2022-05-11T08:27:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1fba3ab5_e7c9a1c8",
       "range": {
         "startLine": 230,
         "startChar": 17,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "98f50858_06afc2e4",
+        "filename": "protos/perfetto/metrics/metrics.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1322947
+      },
+      "writtenOn": "2022-05-11T08:27:13Z",
+      "side": 1,
+      "message": "From Marcin\u0027comment \"re: android_jank metric - I would actually like to remove it so let\u0027s not add it there (b/232070787)\", it will be removed.",
+      "parentUuid": "b88395d7_20de7f1f",
+      "range": {
+        "startLine": 231,
+        "startChar": 42,
+        "endLine": 231,
+        "endChar": 69
+      },
+      "revId": "7127d00d82d532960ac75a59e72c7909c724d455",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "330331d1_416a8084",
         "filename": "protos/perfetto/metrics/perfetto_merged_metrics.proto",
         "patchSetId": 3
@@ -83,6 +155,30 @@
       "writtenOn": "2022-05-11T00:20:10Z",
       "side": 1,
       "message": "recommand to use more description naming because the fild name will also show on metrics. \n\ndeadline_miss_type\ndeadline_miss_count\ntotal_deadline_miss_count",
+      "range": {
+        "startLine": 29,
+        "startChar": 20,
+        "endLine": 29,
+        "endChar": 24
+      },
+      "revId": "7127d00d82d532960ac75a59e72c7909c724d455",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2ddb3f8_35758575",
+        "filename": "protos/perfetto/metrics/perfetto_merged_metrics.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1322947
+      },
+      "writtenOn": "2022-05-11T08:27:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "330331d1_416a8084",
       "range": {
         "startLine": 29,
         "startChar": 20,
