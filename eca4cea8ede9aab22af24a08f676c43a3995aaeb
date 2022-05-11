@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f085679e_100b957f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1651802
+      },
+      "writtenOn": "2022-05-11T22:20:00Z",
+      "side": 1,
+      "message": "Hector, can you guide me how to group all the counters with a specific \u003cdev_name\u003e?",
+      "revId": "eca4cea8ede9aab22af24a08f676c43a3995aaeb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
