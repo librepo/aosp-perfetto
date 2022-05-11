@@ -1081,13 +1081,9 @@ class TrackDecider {
   async addKernelThreadGrouping(): Promise<void> {
     // Identify kernel threads if this is a linux system trace, and sufficient
     // process information is available. Kernel threads are identified by being
-    // children of kthreadd (always pid 2).
+    // children of kthreadd (always pid 2), plus the idle process (pid 0).
     // The query will return the kthreadd process row first, which must exist
     // for any other kthreads to be returned by the query.
-    // TODO(rsavitski): figure out how to handle the idle process (swapper),
-    // which has pid 0 but appears as a distinct process (with its own comm) on
-    // each cpu. It'd make sense to exclude its thread state track, but still
-    // put process-scoped tracks in this group.
     const result = await this.engine.query(`
       select
         t.utid, p.upid, (case p.pid when 2 then 1 else 0 end) isKthreadd
@@ -1101,7 +1097,7 @@ class TrackDecider {
            union
            select 1 from (select true from sched limit 1))
       where
-        p.pid = 2 or parent.pid = 2
+        p.pid = 2 or parent.pid = 2 or p.pid = 0
       order by isKthreadd desc
     `);
 
