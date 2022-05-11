@@ -52,6 +52,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecb5e5fd_aca41c3b",
+        "filename": "ui/src/frontend/pivot_table_redux.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-05-11T12:12:28Z",
+      "side": 1,
+      "message": "Done, let me know if I need to comment the code further.",
+      "parentUuid": "5743a3fe_dc3986ed",
+      "revId": "12a9caacc5d8a95d2565a3e5b6dddc8928212bda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ca458da_2475f83e",
@@ -65,6 +83,24 @@
       "writtenOn": "2022-05-11T08:35:25Z",
       "side": 1,
       "message": "Would this be clearer?\n\n```\n  if (first \u003d\u003d\u003d \u0027count\u0027 || second \u003d\u003d\u003d \u0027count\u0027) {\n    return first \u003d\u003d\u003d second;\n  }\n  return first.table \u003d\u003d\u003d second.table \u0026\u0026 first.column \u003d\u003d\u003d second.column;\n```",
+      "revId": "12a9caacc5d8a95d2565a3e5b6dddc8928212bda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9599419_f078e154",
+        "filename": "ui/src/frontend/pivot_table_redux_query_generator.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-05-11T12:12:28Z",
+      "side": 1,
+      "message": "Thanks, that looks like an improvement!",
+      "parentUuid": "8ca458da_2475f83e",
       "revId": "12a9caacc5d8a95d2565a3e5b6dddc8928212bda",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
