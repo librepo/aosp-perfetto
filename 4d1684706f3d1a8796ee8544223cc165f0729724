@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1935c8d5_b3bb9e33",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-11T10:28:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f97075c_67d106f2",
+      "range": {
+        "startLine": 77,
+        "startChar": 2,
+        "endLine": 79,
+        "endChar": 5
+      },
+      "revId": "4d1684706f3d1a8796ee8544223cc165f0729724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e086f71_61611209",
@@ -58,6 +82,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c456ba5_b74f8642",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-11T10:28:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e086f71_61611209",
+      "revId": "4d1684706f3d1a8796ee8544223cc165f0729724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e0b64bf_28cde43b",
@@ -71,6 +113,30 @@
       "writtenOn": "2022-05-10T11:34:33Z",
       "side": 1,
       "message": "nit: is this declaration necessary? Doesn\u0027t defer\u003cX\u003e yield precisely that type? Doens\u0027t seem to make the code more legible. ACK if there is some functional reason why you need this.",
+      "range": {
+        "startLine": 97,
+        "startChar": 26,
+        "endLine": 97,
+        "endChar": 57
+      },
+      "revId": "4d1684706f3d1a8796ee8544223cc165f0729724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06a82178_86be0d9e",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-11T10:28:12Z",
+      "side": 1,
+      "message": "It\u0027s not strictly necessary, I made it to highlight the type.",
+      "parentUuid": "6e0b64bf_28cde43b",
       "range": {
         "startLine": 97,
         "startChar": 26,
@@ -104,6 +170,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "317ad9bc_e71bf541",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-11T10:28:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "401e1600_2666613a",
+      "range": {
+        "startLine": 106,
+        "startChar": 6,
+        "endLine": 106,
+        "endChar": 53
+      },
+      "revId": "4d1684706f3d1a8796ee8544223cc165f0729724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1bd27f2e_252f7a2a",
@@ -121,6 +211,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4fb4244_1bb88a7c",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-11T10:28:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1bd27f2e_252f7a2a",
+      "revId": "4d1684706f3d1a8796ee8544223cc165f0729724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3942204a_4c07fc01",
@@ -134,6 +242,24 @@
       "writtenOn": "2022-05-10T11:34:33Z",
       "side": 1,
       "message": "here instead is important to add a comment like:\n\n// This can throw if the user is also running adb on the machine.\n// The adb server takes control over the same USB endpoint.",
+      "revId": "4d1684706f3d1a8796ee8544223cc165f0729724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f398664e_0e2ab513",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-11T10:28:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3942204a_4c07fc01",
       "revId": "4d1684706f3d1a8796ee8544223cc165f0729724",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -161,6 +287,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbfd4da1_8d9c3514",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-11T10:28:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b81092d_80b9a569",
+      "range": {
+        "startLine": 173,
+        "startChar": 54,
+        "endLine": 173,
+        "endChar": 55
+      },
+      "revId": "4d1684706f3d1a8796ee8544223cc165f0729724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "096001f0_aa0e09fd",
@@ -174,6 +324,30 @@
       "writtenOn": "2022-05-10T11:34:33Z",
       "side": 1,
       "message": "imho this is a bit more readable if you do:\n\n```\nconst deviceValid \u003d checkDeviceValidity(device);\nif (!deviceValid.isValid) {\n  throw new Error(deviceValid.issues.join(\u0027\\n\u0027);)\n}\n```",
+      "range": {
+        "startLine": 61,
+        "startChar": 3,
+        "endLine": 66,
+        "endChar": 0
+      },
+      "revId": "4d1684706f3d1a8796ee8544223cc165f0729724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "702c69f4_e9da5b23",
+        "filename": "ui/src/common/recordingV2/target_factories/android_webusb_target_factory.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-11T10:28:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "096001f0_aa0e09fd",
       "range": {
         "startLine": 61,
         "startChar": 3,
@@ -209,6 +383,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "403ee911_f9f2eb42",
+        "filename": "ui/src/common/recordingV2/target_factories/android_webusb_target_factory.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-11T10:28:12Z",
+      "side": 1,
+      "message": "But then in the UI I won\u0027t be able to do:\n```\n    if (!androidWebusbTarget.onDevicesChanged) {\n      androidWebusbTarget.onDevicesChanged \u003d onDevicesChanged;\n    }\n```\n\nIn the UI, I would have to compare `androidWebusbTarget.onDevicesChanged` with the no-op lambda that we define as default here, which seems too coupled to me.",
+      "parentUuid": "44e716be_a2e00191",
+      "range": {
+        "startLine": 85,
+        "startChar": 8,
+        "endLine": 85,
+        "endChar": 36
+      },
+      "revId": "4d1684706f3d1a8796ee8544223cc165f0729724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0bd6f772_87e00ec4",
         "filename": "ui/src/common/recordingV2/targets/android_webusb_target.ts",
         "patchSetId": 15
@@ -220,6 +418,30 @@
       "writtenOn": "2022-05-10T11:34:33Z",
       "side": 1,
       "message": "nit comment style, // vs /*",
+      "range": {
+        "startLine": 40,
+        "startChar": 3,
+        "endLine": 40,
+        "endChar": 5
+      },
+      "revId": "4d1684706f3d1a8796ee8544223cc165f0729724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfd0f256_ebde4485",
+        "filename": "ui/src/common/recordingV2/targets/android_webusb_target.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-11T10:28:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bd6f772_87e00ec4",
       "range": {
         "startLine": 40,
         "startChar": 3,
@@ -255,6 +477,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1614115b_371fefc2",
+        "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-11T10:28:12Z",
+      "side": 1,
+      "message": "\"just resolve as {0} in the other codepath where the cancellation is handlded.\"\n\nBy \"other codepath\" I assume you mean:\n```\n  private clearState() {\n    for (const statsMessage of this.pendingStatsMessages) {\n      // Resolving with an empty object instead of rejecting because a rejection\n      // would trigger an \u0027unhandledRejection\u0027 event, causing the application\n      // to show an error modal in the UI, which is not necessary for stats\n      // messages because that would mean the error modal is shown on every\n      // successful recording.\n      statsMessage.resolve({});\n    }\n    this.pendingStatsMessages \u003d [];\n  }\n```\n\nIn the current state of this class, I can\u0027t handle this `traceStats` message in `clearState`. That\u0027s because `getTraceBufferUsage` is exposed to the caller(UI). So the UI can decide to invoke `getTraceBufferUsage` after `clearState`, as it currently does. Basically the UI calls this on every render, until the `traceSession` is made null.\n\nAn alternative would be to add a boolean state saying that we have terminated the connection. But then that would need to be set by `start` and it would increase complexity.",
+      "parentUuid": "baf23eba_78e7c4e3",
+      "range": {
+        "startLine": 133,
+        "startChar": 9,
+        "endLine": 135,
+        "endChar": 39
+      },
+      "revId": "4d1684706f3d1a8796ee8544223cc165f0729724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2173a068_e187bff5",
         "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
         "patchSetId": 15
@@ -266,6 +512,30 @@
       "writtenOn": "2022-05-10T11:34:33Z",
       "side": 1,
       "message": "hard to read. I\u0027d reword as:\n\n// GetTraceStats was introduced only on Android 10.",
+      "range": {
+        "startLine": 171,
+        "startChar": 9,
+        "endLine": 171,
+        "endChar": 63
+      },
+      "revId": "4d1684706f3d1a8796ee8544223cc165f0729724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14f74f66_21e1df4b",
+        "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-11T10:28:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2173a068_e187bff5",
       "range": {
         "startLine": 171,
         "startChar": 9,

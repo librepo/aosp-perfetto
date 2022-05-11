@@ -207,6 +207,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f396e3f9_c0ca489a",
+        "filename": "ui/src/common/recordingV2/target_factories/android_webusb_target_factory.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-11T10:28:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c93620c_c7a942df",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 0
+      },
+      "revId": "277ced1fd956fea374fd4638e7fc5af8c0900906",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "867ea61a_82eb602c",
@@ -244,6 +268,30 @@
       "side": 1,
       "message": "I can move the population of the initial list back into `init`.\n\nWhen a new device is connected/disconnected, `onDeviceChanged()`, will be called which is:\n\n```\nglobals.recordingTargetV2 \u003d targetFactoryRegistry.listTargets()[0];\n  // redraw, to add/remove connected/disconnected target\n  globals.rafScheduler.scheduleFullRedraw();\n```",
       "parentUuid": "867ea61a_82eb602c",
+      "range": {
+        "startLine": 74,
+        "startChar": 8,
+        "endLine": 74,
+        "endChar": 27
+      },
+      "revId": "277ced1fd956fea374fd4638e7fc5af8c0900906",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d009431_c592683c",
+        "filename": "ui/src/common/recordingV2/target_factories/android_webusb_target_factory.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-11T10:28:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d387dad_4afdaadf",
       "range": {
         "startLine": 74,
         "startChar": 8,
@@ -395,6 +443,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9e79db6_3bd17e12",
+        "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-11T10:28:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e41f54f9_71eb9bc9",
+      "range": {
+        "startLine": 20,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 23
+      },
+      "revId": "277ced1fd956fea374fd4638e7fc5af8c0900906",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "232e8edb_2a8eb8ce",
@@ -467,6 +539,30 @@
       "side": 1,
       "message": "You mean a comment saying how `byteStream` is created?\n\nI\u0027ve added a comment:\n```\n  /* The bytestream is obtained when creating a connection with a target.\n   * For instance, the AdbStream is obtained from a connection with an Adb device.\n   */\n   ```",
       "parentUuid": "f085b924_fd81d417",
+      "range": {
+        "startLine": 90,
+        "startChar": 2,
+        "endLine": 90,
+        "endChar": 13
+      },
+      "revId": "277ced1fd956fea374fd4638e7fc5af8c0900906",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4ad025e_e91e2207",
+        "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-11T10:28:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "509e91e2_b1a9a6bc",
       "range": {
         "startLine": 90,
         "startChar": 2,
@@ -585,6 +681,30 @@
       "side": 1,
       "message": "No, I meant if initConnection is called twice.\nTHe second time you will overwrite this.resolveBindingPromise, and the previous one will be left pending forever.\n\nEither:\n1) multiple calls can happen -\u003e resolveBindingPromise should be an array\n2) cannot happen -\u003e add an assertFalse(this.resolveBindingPromise) before assigning",
       "parentUuid": "95888a55_f098b590",
+      "range": {
+        "startLine": 150,
+        "startChar": 15,
+        "endLine": 150,
+        "endChar": 36
+      },
+      "revId": "277ced1fd956fea374fd4638e7fc5af8c0900906",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "117b92cc_85da671b",
+        "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-11T10:28:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d70c75bb_ecc728a2",
       "range": {
         "startLine": 150,
         "startChar": 15,
@@ -796,6 +916,30 @@
       "writtenOn": "2022-05-10T11:34:33Z",
       "side": 1,
       "message": "\"Message\" here is redundant, as it\u0027s already the arg name.\nThis function should IMHO just be called raiseError() / reportError()",
+      "range": {
+        "startLine": 343,
+        "startChar": 10,
+        "endLine": 343,
+        "endChar": 24
+      },
+      "revId": "277ced1fd956fea374fd4638e7fc5af8c0900906",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31074680_a658c93f",
+        "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-11T10:28:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96b77117_5a61481b",
       "range": {
         "startLine": 343,
         "startChar": 10,
