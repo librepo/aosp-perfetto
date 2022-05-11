@@ -39,6 +39,30 @@
       },
       "revId": "f2160b13c0a62fb380e5fc1baac403d97e0044cf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66bd1472_f22c5185",
+        "filename": "src/trace_processor/sqlite/create_view_function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-11T22:50:31Z",
+      "side": 1,
+      "message": "No we don\u0027t. stmt is a ScopedStmt so will be cleaned up when it goes out of scope.",
+      "parentUuid": "a1c7acfb_d75a1c2a",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 66
+      },
+      "revId": "f2160b13c0a62fb380e5fc1baac403d97e0044cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
