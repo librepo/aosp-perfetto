@@ -16,6 +16,29 @@
       "message": "PTAL thanks!",
       "revId": "f2160b13c0a62fb380e5fc1baac403d97e0044cf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1c7acfb_d75a1c2a",
+        "filename": "src/trace_processor/sqlite/create_view_function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2022-05-11T18:36:20Z",
+      "side": 1,
+      "message": "double checking - I assume we don\u0027t need to manage lifetime here (part of stmt)?",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 66
+      },
+      "revId": "f2160b13c0a62fb380e5fc1baac403d97e0044cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
