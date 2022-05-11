@@ -16,6 +16,57 @@
       "message": "For the context: here\u0027s where the menu is showing up https://screenshot.googleplex.com/9qoo9PuZkRwyFC4\n(needs Pivot Table V2 flag enabled)",
       "revId": "12a9caacc5d8a95d2565a3e5b6dddc8928212bda",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea9ceb1a_c5bf56b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-11T08:35:25Z",
+      "side": 1,
+      "message": "Thanks. A couple of small comments.",
+      "revId": "12a9caacc5d8a95d2565a3e5b6dddc8928212bda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5743a3fe_dc3986ed",
+        "filename": "ui/src/frontend/pivot_table_redux.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-11T08:35:25Z",
+      "side": 1,
+      "message": "To me these lines seem hard to parse because of using `map`/lambdas within mithril code. \n\nWhat do you think about moving the `map` statements outside of the mithril code and adding some comments?",
+      "revId": "12a9caacc5d8a95d2565a3e5b6dddc8928212bda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ca458da_2475f83e",
+        "filename": "ui/src/frontend/pivot_table_redux_query_generator.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-11T08:35:25Z",
+      "side": 1,
+      "message": "Would this be clearer?\n\n```\n  if (first \u003d\u003d\u003d \u0027count\u0027 || second \u003d\u003d\u003d \u0027count\u0027) {\n    return first \u003d\u003d\u003d second;\n  }\n  return first.table \u003d\u003d\u003d second.table \u0026\u0026 first.column \u003d\u003d\u003d second.column;\n```",
+      "revId": "12a9caacc5d8a95d2565a3e5b6dddc8928212bda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
