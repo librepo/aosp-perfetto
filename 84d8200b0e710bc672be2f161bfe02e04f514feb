@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c93688f_b2dfd029",
+        "filename": "ui/src/common/recordingV2/adb_connection.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-11T10:26:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a800d9bd_3b0d6848",
+      "revId": "84d8200b0e710bc672be2f161bfe02e04f514feb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9aff230b_f60bd8f5",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-05-10T11:49:56Z",
       "side": 1,
       "message": "ditto, delete this file",
+      "revId": "84d8200b0e710bc672be2f161bfe02e04f514feb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be296fba_d193967c",
+        "filename": "ui/src/common/recordingV2/byte_stream.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-11T10:26:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9aff230b_f60bd8f5",
       "revId": "84d8200b0e710bc672be2f161bfe02e04f514feb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -58,6 +94,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe079728_f6e98f49",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-11T10:26:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3165c594_34172e14",
+      "range": {
+        "startLine": 274,
+        "startChar": 3,
+        "endLine": 294,
+        "endChar": 3
+      },
+      "revId": "84d8200b0e710bc672be2f161bfe02e04f514feb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7b022c7_9c56d49f",
@@ -71,6 +131,24 @@
       "writtenOn": "2022-05-10T11:49:56Z",
       "side": 1,
       "message": "just to be clear, is this a pure copy-paste? if not what changed? I can\u0027t tell how this is different than the v1 and also don\u0027t feel I should re-review without knowing what changed.",
+      "revId": "84d8200b0e710bc672be2f161bfe02e04f514feb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d83ce47e_c626645b",
+        "filename": "ui/src/frontend/record_page_v2.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-11T10:26:57Z",
+      "side": 1,
+      "message": "I\u0027ve added the old file in revision 14. You can compare against that.",
+      "parentUuid": "d7b022c7_9c56d49f",
       "revId": "84d8200b0e710bc672be2f161bfe02e04f514feb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
