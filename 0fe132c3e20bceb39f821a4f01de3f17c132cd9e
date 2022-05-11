@@ -16,6 +16,23 @@
       "message": "PTAL thanks!",
       "revId": "0fe132c3e20bceb39f821a4f01de3f17c132cd9e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efdfc9a5_755be3ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-11T14:35:47Z",
+      "side": 1,
+      "message": "Doesn\u0027t affect Android",
+      "revId": "0fe132c3e20bceb39f821a4f01de3f17c132cd9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
