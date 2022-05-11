@@ -177,6 +177,14 @@ ClockTracker::ClockPath ClockTracker::FindPath(ClockId src, ClockId target) {
   std::queue<ClockPath> queue;
   queue.emplace(src);
 
+  // If we've never heard of the clock before there is no hope:
+  if (clocks_.find(target) == clocks_.end()) {
+    return ClockPath();
+  }
+  if (clocks_.find(src) == clocks_.end()) {
+    return ClockPath();
+  }
+
   while (!queue.empty()) {
     ClockPath cur_path = queue.front();
     queue.pop();
