@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5c88efa_174ae3a4",
+        "filename": "ui/src/assets/sidebar.scss",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-05-12T21:12:08Z",
+      "side": 1,
+      "message": "Ah, nice catch thanks!",
+      "parentUuid": "d7492858_7a08acac",
+      "range": {
+        "startLine": 88,
+        "startChar": 27,
+        "endLine": 88,
+        "endChar": 33
+      },
+      "revId": "f66ea9a9bd92c800c785b7d81a578a06f2a75a49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26478e33_1a97db52",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-05-12T20:51:23Z",
       "side": 1,
       "message": "do we really need a feature flag for this?",
+      "range": {
+        "startLine": 113,
+        "startChar": 27,
+        "endLine": 113,
+        "endChar": 39
+      },
+      "revId": "f66ea9a9bd92c800c785b7d81a578a06f2a75a49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e5687c9_46ec8fe0",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-05-12T21:12:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26478e33_1a97db52",
       "range": {
         "startLine": 113,
         "startChar": 27,
@@ -105,6 +153,54 @@
         "startChar": 69,
         "endLine": 783,
         "endChar": 70
+      },
+      "revId": "f66ea9a9bd92c800c785b7d81a578a06f2a75a49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67e037d7_ff6c703c",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-05-12T21:12:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c2678dc_e11bcae2",
+      "range": {
+        "startLine": 783,
+        "startChar": 69,
+        "endLine": 783,
+        "endChar": 70
+      },
+      "revId": "f66ea9a9bd92c800c785b7d81a578a06f2a75a49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d96840c1_00010c1e",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-05-12T21:12:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f53627b3_8b1302e6",
+      "range": {
+        "startLine": 783,
+        "startChar": 19,
+        "endLine": 783,
+        "endChar": 57
       },
       "revId": "f66ea9a9bd92c800c785b7d81a578a06f2a75a49",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
