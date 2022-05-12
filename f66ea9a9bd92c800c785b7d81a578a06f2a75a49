@@ -85,6 +85,29 @@
       },
       "revId": "f66ea9a9bd92c800c785b7d81a578a06f2a75a49",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c2678dc_e11bcae2",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-12T20:52:41Z",
+      "side": 1,
+      "message": "ah another thing, target: \u0027_blank\u0027\n\notherwise somebody will be annoyed by losing a trace while clicking on that 😊",
+      "range": {
+        "startLine": 783,
+        "startChar": 69,
+        "endLine": 783,
+        "endChar": 70
+      },
+      "revId": "f66ea9a9bd92c800c785b7d81a578a06f2a75a49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
