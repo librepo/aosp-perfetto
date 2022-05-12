@@ -1076,6 +1076,12 @@ export const StateActions = {
       column: args.column,
       order: args.order
     };
+  },
+
+  setPivotTableArgumentNames(
+      state: StateDraft, args: {argumentNames: string[]}) {
+    state.nonSerializableState.pivotTableRedux.argumentNames =
+        args.argumentNames;
   }
 };
 

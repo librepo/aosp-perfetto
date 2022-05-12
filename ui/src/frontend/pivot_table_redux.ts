@@ -15,6 +15,7 @@
  */
 
 import * as m from 'mithril';
+
 import {sqliteString} from '../base/string_utils';
 import {Actions, DeferredAction} from '../common/actions';
 import {ColumnType} from '../common/query_result';
@@ -28,7 +29,9 @@ import {
 import {PivotTree} from '../controller/pivot_table_redux_controller';
 
 import {globals} from './globals';
+import {RedrawHandler, showModal} from './modal';
 import {Panel} from './panel';
+import {ArgumentPopup} from './pivot_table_redux_argument_popup';
 import {
   aggregationIndex,
   areaFilter,
@@ -51,10 +54,20 @@ interface PathItem {
 // Used to convert TableColumn to a string in order to store it in a Map, as
 // ES6 does not support compound Set/Map keys.
 export function columnKey(tableColumn: TableColumn): string {
-  if (tableColumn === 'count') {
-    return '1';
+  switch (tableColumn.kind) {
+    case 'count': {
+      return 'count';
+    }
+    case 'argument': {
+      return `argument:${tableColumn.argument}`;
+    }
+    case 'regular': {
+      return `${tableColumn.table}.${tableColumn.column}`;
+    }
+    default: {
+      throw new Error(`malformed table column ${tableColumn}`);
+    }
   }
-  return `${tableColumn.table}.${tableColumn.column}`;
 }
 
 // Arguments to an action to toggle a table column in a particular part of
@@ -106,6 +119,37 @@ function renderDrillFilter(filter: DrillFilter): string {
   return `${filter.column} = ${sqliteString(filter.value)}`;
 }
 
+class ArgumentPopupWrapper {
+  argument = '';
+
+  start() {
+    showModal({
+      title: 'Add argument pivot',
+      content: (handler: RedrawHandler) => m(ArgumentPopup, {
+        knownArguments:
+            globals.state.nonSerializableState.pivotTableRedux.argumentNames,
+        onArgumentChange: (arg: string) => {
+          this.argument = arg;
+        },
+        handler
+      }),
+      buttons: [{
+        text: 'Add',
+        id: 'argument_add',
+        primary: true,
+        action: () => {
+          globals.dispatch(Actions.setPivotTablePivotSelected({
+            column: {kind: 'argument', argument: this.argument},
+            selected: true
+          }));
+          globals.dispatch(
+              Actions.setPivotTableQueryRequested({queryRequested: true}));
+        }
+      }]
+    });
+  }
+}
+
 export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
   get selectedPivotsMap() {
     return globals.state.nonSerializableState.pivotTableRedux.selectedPivotsMap;
@@ -141,7 +185,7 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
                     m(ColumnSetCheckbox, {
                       get: this.selectedPivotsMap,
                       set: Actions.setPivotTablePivotSelected,
-                      setKey: {table: t.name, column: col},
+                      setKey: {kind: 'regular', table: t.name, column: col},
                     }),
                     col))));
   }
@@ -302,10 +346,24 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
     };
   }
 
-  renderAggregationHeaderCell(aggregation: TableColumn): m.Child {
-    const readableName =
-        aggregation === 'count' ? 'Count' : `SUM(${aggregation.column})`;
+  readableAggregationName(column: TableColumn) {
+    switch (column.kind) {
+      case 'count': {
+        return 'Count';
+      }
+      case 'argument': {
+        return `SUM(arg.${column.argument})`;
+      }
+      case 'regular': {
+        return `SUM(${column.column})`;
+      }
+      default: {
+        throw new Error(`malformed table column ${column}`);
+      }
+    }
+  }
 
+  renderAggregationHeaderCell(aggregation: TableColumn): m.Child {
     const popupItems: PopupMenuItem[] = [];
     const state = globals.state.nonSerializableState.pivotTableRedux;
     if (state.sortCriteria === undefined ||
@@ -320,9 +378,22 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
           aggregation, state.sortCriteria.order === 'DESC' ? 'ASC' : 'DESC'));
     }
 
-    return m('td', readableName, m(PopupMenuButton, {
+    return m(
+        'td', this.readableAggregationName(aggregation), m(PopupMenuButton, {
+          icon: 'arrow_drop_down',
+          items: popupItems,
+        }));
+  }
+
+  renderPivotHeaderCell(pivot: string): m.Child {
+    return m('td', pivot, m(PopupMenuButton, {
                icon: 'arrow_drop_down',
-               items: popupItems,
+               items: [{
+                 text: 'Add argument pivot',
+                 callback() {
+                   new ArgumentPopupWrapper().start();
+                 }
+               }]
              }));
   }
 
@@ -347,8 +418,8 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
         state.queryResult,
         renderedRows);
 
-    const pivotTableHeaders =
-        state.queryResult.metadata.pivotColumns.map(pivot => m('td', pivot));
+    const pivotTableHeaders = state.queryResult.metadata.pivotColumns.map(
+        pivot => this.renderPivotHeaderCell(pivot));
     const aggregationTableHeaders =
         state.queryResult.metadata.aggregationColumns.map(
             aggregation => this.renderAggregationHeaderCell(aggregation));
@@ -430,7 +501,7 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
               m(ColumnSetCheckbox, {
                 get: this.selectedAggregations,
                 set: Actions.setPivotTableAggregationSelected,
-                setKey: 'count'
+                setKey: {kind: 'count'}
               }),
               'count'),
             ...sliceAggregationColumns.map(
@@ -439,7 +510,7 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
                       m(ColumnSetCheckbox, {
                         get: this.selectedAggregations,
                         set: Actions.setPivotTableAggregationSelected,
-                        setKey: {table: 'slice', column: t},
+                        setKey: {kind: 'regular', table: 'slice', column: t},
                       }),
                       t)),
             ...threadSliceAggregationColumns.map(
@@ -448,7 +519,8 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
                       m(ColumnSetCheckbox, {
                         get: this.selectedAggregations,
                         set: Actions.setPivotTableAggregationSelected,
-                        setKey: {table: 'thread_slice', column: t},
+                        setKey:
+                            {kind: 'regular', table: 'thread_slice', column: t},
                       }),
                       `thread_slice.${t}`)))),
         this.renderQuery(attrs));

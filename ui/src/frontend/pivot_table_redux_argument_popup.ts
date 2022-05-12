@@ -1,0 +1,79 @@
+/*
+ * Copyright (C) 2022 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+import * as m from 'mithril';
+import {RedrawHandler} from './modal';
+
+interface ArgumentPopupArgs {
+  onArgumentChange: (arg: string) => void;
+  knownArguments: string[];
+  handler: RedrawHandler;
+}
+
+export class ArgumentPopup implements m.ClassComponent<ArgumentPopupArgs> {
+  argument = '';
+
+  renderMatches(attrs: ArgumentPopupArgs): m.Child[] {
+    const result: m.Child[] = [];
+
+    for (const option of attrs.knownArguments) {
+      // Would be great to have smarter fuzzy matching, but in the meantime
+      // simple prefix check should work fine for most of the cases.
+      const index = option.indexOf(this.argument);
+      if (index !== -1) {
+        if (result.length === 10) {
+          // Don't display all the options after the cutoff, but indicate that
+          // there are more available.
+          result.push(m('div', '...'));
+          break;
+        }
+
+        else {
+          result.push(
+              m('div',
+                {
+                  onclick: () => {
+                    this.argument = option;
+                    attrs.onArgumentChange(this.argument);
+                    attrs.handler();
+                  }
+                },
+                option.substring(0, index),
+                // Highlight the matching part with bold font
+                m('strong', this.argument),
+                option.substring(index + this.argument.length)));
+        }
+      }
+    }
+
+    return result;
+  }
+
+  view({attrs}: m.Vnode<ArgumentPopupArgs>): m.Child {
+    return m(
+        'div',
+        m('input', {
+          onkeyup: (e: Event) => {
+            const input = e.target as HTMLInputElement;
+            this.argument = input.value;
+            attrs.onArgumentChange(this.argument);
+            attrs.handler();
+          },
+          value: this.argument
+        }),
+        this.renderMatches(attrs));
+  }
+}
