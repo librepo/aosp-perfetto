@@ -16,6 +16,24 @@
       "message": "Hector, can you guide me how to group all the counters with a specific \u003cdev_name\u003e?",
       "revId": "eca4cea8ede9aab22af24a08f676c43a3995aaeb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c063ab02_41576a7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-05-12T11:24:29Z",
+      "side": 1,
+      "message": "Hi Daeho!\n\nLand this CL first, then add some code similar to this:\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/ui/src/controller/track_decider.ts;l\u003d394\nin the UI. To build the UI follow instructions here:\nhttps://perfetto.dev/docs/contributing/build-instructions#ui-development\nPing me once this lands and we can look from there :)",
+      "parentUuid": "f085679e_100b957f",
+      "revId": "eca4cea8ede9aab22af24a08f676c43a3995aaeb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
