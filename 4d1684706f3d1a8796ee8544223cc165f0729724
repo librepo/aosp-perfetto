@@ -405,6 +405,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "411df4f0_5a090b65",
+        "filename": "ui/src/common/recordingV2/target_factories/android_webusb_target_factory.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-12T21:36:07Z",
+      "side": 1,
+      "message": "aaaah right. ignore my comment. ack.",
+      "parentUuid": "403ee911_f9f2eb42",
+      "range": {
+        "startLine": 85,
+        "startChar": 8,
+        "endLine": 85,
+        "endChar": 36
+      },
+      "revId": "4d1684706f3d1a8796ee8544223cc165f0729724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0bd6f772_87e00ec4",
@@ -489,6 +513,30 @@
       "side": 1,
       "message": "\"just resolve as {0} in the other codepath where the cancellation is handlded.\"\n\nBy \"other codepath\" I assume you mean:\n```\n  private clearState() {\n    for (const statsMessage of this.pendingStatsMessages) {\n      // Resolving with an empty object instead of rejecting because a rejection\n      // would trigger an \u0027unhandledRejection\u0027 event, causing the application\n      // to show an error modal in the UI, which is not necessary for stats\n      // messages because that would mean the error modal is shown on every\n      // successful recording.\n      statsMessage.resolve({});\n    }\n    this.pendingStatsMessages \u003d [];\n  }\n```\n\nIn the current state of this class, I can\u0027t handle this `traceStats` message in `clearState`. That\u0027s because `getTraceBufferUsage` is exposed to the caller(UI). So the UI can decide to invoke `getTraceBufferUsage` after `clearState`, as it currently does. Basically the UI calls this on every render, until the `traceSession` is made null.\n\nAn alternative would be to add a boolean state saying that we have terminated the connection. But then that would need to be set by `start` and it would increase complexity.",
       "parentUuid": "baf23eba_78e7c4e3",
+      "range": {
+        "startLine": 133,
+        "startChar": 9,
+        "endLine": 135,
+        "endChar": 39
+      },
+      "revId": "4d1684706f3d1a8796ee8544223cc165f0729724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72ed579e_1db5fc69",
+        "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-12T21:36:07Z",
+      "side": 1,
+      "message": "\u003eSo the UI can decide to invoke  getTraceBufferUsage  after  clearState\n\nso what happens in that case? What does getTraceStats() return if you call it after clearStatae? Does the promise stay unresolved forever?",
+      "parentUuid": "1614115b_371fefc2",
       "range": {
         "startLine": 133,
         "startChar": 9,
