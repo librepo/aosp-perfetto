@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2663c283_16251684",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-12T17:59:36Z",
+      "side": 1,
+      "message": "Ah hold on. I think you need to update package-lock.json as well.",
+      "revId": "3c19398ccf00db5f65ac8666d8cbe5913f9a50ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
