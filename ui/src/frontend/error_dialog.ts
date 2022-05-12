@@ -54,6 +54,11 @@ export function maybeShowErrorDialog(errLog: string) {
     timeLastReport = now;
   }
 
+  if (errLog.includes('Unexpected Websocket disconnect.')) {
+    showWebsocketDisconnectedError();
+    timeLastReport = now;
+  }
+
   if (errLog.includes('(ERR:fmt)')) {
     showUnknownFileError();
     return;
@@ -272,6 +277,18 @@ function showConnectionLostError(): void {
     content: m(
         'div',
         m('span', `Please connect the device again to restart the recording.`),
+        m('br')),
+    buttons: []
+  });
+}
+
+function showWebsocketDisconnectedError(): void {
+  showModal({
+    title: 'Connection with the ADB device lost',
+    content: m(
+        'div',
+        m('span',
+          'The websocket connecting to the ADB has been interrupted unexpectedly. Please refresh the page.'),
         m('br')),
     buttons: []
   });

@@ -34,7 +34,7 @@ export class AndroidWebusbTarget implements RecordingTargetV2 {
     const name = assertExists(this.device.productName) + ' ' +
         assertExists(this.device.serialNumber) + ' WebUsb';
     // TODO(octaviant): fetch the OS from the adb connection
-    return {targetType: 'ANDROID', osVersion: 'Q', name};
+    return {targetType: 'ANDROID', osVersion: 'Q', name, recordingMethod: 'WEBUSB'};
   }
 
   /* This is called when a usb USBConnectionEvent of type 'disconnect' event is
@@ -56,5 +56,13 @@ export class AndroidWebusbTarget implements RecordingTargetV2 {
         new TracedTracingSession(adbStream, tracingSessionListener);
     await tracingSession.initConnection();
     return tracingSession;
+  }
+
+  async isInterfaceAvailable(): Promise<boolean> {
+    return this.adbConnection.isInterfaceAvailable();
+  }
+
+  async resetDevice(): Promise<void> {
+    await this.adbConnection.resetDevice();
   }
 }
