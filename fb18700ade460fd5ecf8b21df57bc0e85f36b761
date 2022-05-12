@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a90328e_c7c0ed65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-05-12T11:41:12Z",
+      "side": 1,
+      "message": "Thanks! JavaScript strikes again, had no idea that Number(\u0027\u0027) \u003d\u003d\u003d 0",
+      "revId": "fb18700ade460fd5ecf8b21df57bc0e85f36b761",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
