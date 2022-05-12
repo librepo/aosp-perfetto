@@ -15,6 +15,16 @@
 import("gn/perfetto.gni")
 import("gn/test.gni")
 
+executable("ftrace_check") {
+  sources = [ "ftrace_check.cc" ]
+  configs -= [ "//gn/standalone:extra_warnings" ]
+  deps = [
+    "gn:default_deps",
+    "src/base",
+    "src/traced/probes/ftrace:ftrace",
+  ]
+}
+
 # +----------------------------------------------------------------------------+
 # | "all" targets definition: defines targets reachable by the various configs |
 # +----------------------------------------------------------------------------+

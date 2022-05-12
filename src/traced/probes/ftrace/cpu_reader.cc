@@ -862,4 +862,129 @@ void CpuReader::ParseSchedWakingCompact(const uint8_t* start,
   compact_buf->sched_waking().comm_index().Append(iid);
 }
 
+// static
+bool CpuReader::ValidateEventBounds(const uint8_t* page) {
+  const uint8_t* curr_page = page;
+  const uint8_t* curr_page_end = curr_page + base::kPageSize;
+  const uint8_t* parse_pos = curr_page;
+  base::Optional<PageHeader> page_header = ParsePageHeader(&parse_pos, 8u);
+
+  // todo: sz=0 valid?
+  if (!page_header.has_value() || page_header->size == 0 ||
+      parse_pos >= curr_page_end ||
+      parse_pos + page_header->size > curr_page_end) {
+    PERFETTO_ELOG("header incorrect");
+    return false;
+  }
+
+  size_t evt_size = ValidatePagePayload(parse_pos, &page_header.value());
+
+  if (evt_size != page_header->size) {
+    PERFETTO_ELOG("evt_sz[%zu] != hdr_sz[%zu]", evt_size, page_header->size);
+    return false;
+  }
+
+  return true;
+}
+
+// TODO: expand returns
+size_t CpuReader::ValidatePagePayload(const uint8_t* start_of_payload,
+                                      const PageHeader* page_header) {
+  const uint8_t* ptr = start_of_payload;
+  const uint8_t* const end = ptr + page_header->size;
+
+  uint64_t timestamp = page_header->timestamp;
+
+  while (ptr < end) {
+    EventHeader event_header;
+    if (!ReadAndAdvance(&ptr, end, &event_header)) {
+      PERFETTO_LOG("[%zu/%zu]: failed to read event_header",
+                   static_cast<size_t>(ptr - start_of_payload),
+                   page_header->size);
+      return 0;
+    }
+
+    timestamp += event_header.time_delta;
+
+    switch (event_header.type_or_length) {
+      case kTypePadding: {
+        // Left over page padding or discarded event.
+        if (event_header.time_delta == 0) {
+          // Not clear what the correct behaviour is in this case.
+          PERFETTO_DFATAL("Empty padding event.");
+          return 0;
+        }
+        uint32_t length = 0;
+        if (!ReadAndAdvance<uint32_t>(&ptr, end, &length))
+          return 0;
+        // length includes itself (4 bytes)
+        if (length < 4)
+          return 0;
+        ptr += length - 4;
+        break;
+      }
+      case kTypeTimeExtend: {
+        // Extend the time delta.
+        uint32_t time_delta_ext = 0;
+        if (!ReadAndAdvance<uint32_t>(&ptr, end, &time_delta_ext))
+          return 0;
+        timestamp += (static_cast<uint64_t>(time_delta_ext)) << 27;
+        break;
+      }
+      case kTypeTimeStamp: {
+        // Absolute timestamp. This was historically partially implemented, but
+        // not written. Kernels 4.17+ reimplemented this record, changing its
+        // size in the process. We assume the newer layout. Parsed the same as
+        // kTypeTimeExtend, except that the timestamp is interpreted as an
+        // absolute, instead of a delta on top of the previous state.
+        uint32_t time_delta_ext = 0;
+        if (!ReadAndAdvance<uint32_t>(&ptr, end, &time_delta_ext))
+          return 0;
+        timestamp = event_header.time_delta +
+                    (static_cast<uint64_t>(time_delta_ext) << 27);
+        break;
+      }
+      // Data record:
+      default: {
+        PERFETTO_CHECK(event_header.type_or_length <= kTypeDataTypeLengthMax);
+        // type_or_length is <=28 so it represents the length of a data
+        // record. if == 0, this is an extended record and the size of the
+        // record is stored in the first uint32_t word in the payload. See
+        // Kernel's include/linux/ring_buffer.h
+        uint32_t event_size = 0;
+        if (event_header.type_or_length == 0) {
+          if (!ReadAndAdvance<uint32_t>(&ptr, end, &event_size))
+            return 0;
+          // Size includes the size field itself.
+          if (event_size < 4) {
+            PERFETTO_LOG("[%zu/%zu]: event_size(%zu) < 4",
+                         static_cast<size_t>(ptr - start_of_payload),
+                         page_header->size, static_cast<size_t>(event_size));
+            return 0;
+          }
+          event_size -= 4;
+        } else {
+          event_size = 4 * event_header.type_or_length;
+        }
+        const uint8_t* start = ptr;
+        const uint8_t* next = ptr + event_size;
+
+        if (next > end)
+          return 0;
+
+        // < cut the actual event parse >
+        if (timestamp || start) {
+        }  // quiet!
+
+        // Jump to next event.
+        PERFETTO_LOG("advancing abs[%zx -> %zx]",
+                     static_cast<size_t>(ptr - start_of_payload + 16),
+                     static_cast<size_t>(next - start_of_payload + 16));
+        ptr = next;
+      }
+    }
+  }
+  return static_cast<size_t>(ptr - start_of_payload);
+}
+
 }  // namespace perfetto

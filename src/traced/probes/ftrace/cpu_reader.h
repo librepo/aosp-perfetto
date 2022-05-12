@@ -255,6 +255,10 @@ class CpuReader {
     ftrace_clock_ = clock;
   }
 
+  static bool ValidateEventBounds(const uint8_t* page);
+  static size_t ValidatePagePayload(const uint8_t* start_of_payload,
+                                    const PageHeader* page_header);
+
  private:
   CpuReader(const CpuReader&) = delete;
   CpuReader& operator=(const CpuReader&) = delete;
