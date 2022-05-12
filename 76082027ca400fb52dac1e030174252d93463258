@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b4ec137_90169395",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-12T15:34:15Z",
+      "side": 1,
+      "message": "LGTM but I\u0027ll let Marcin chime in as well.",
+      "revId": "76082027ca400fb52dac1e030174252d93463258",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad1ff9f8_6527f00a",
+        "filename": "protos/perfetto/metrics/android/android_frame_timeline_metric.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-12T15:34:15Z",
+      "side": 1,
+      "message": "nit: space",
+      "range": {
+        "startLine": 23,
+        "startChar": 10,
+        "endLine": 23,
+        "endChar": 11
+      },
+      "revId": "76082027ca400fb52dac1e030174252d93463258",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
