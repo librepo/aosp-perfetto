@@ -54,6 +54,47 @@
   z-index: 5;
 }
 
+.record-modal {
+
+  //.chip {
+  //  @include transition();
+  //  display: flex;
+  //  align-items: center;
+  //  border: 1px solid #eee;
+  //  outline: none;
+  //  margin: 4px;
+  //  border-radius: 20px;
+  //  padding: 4px;
+  //  height: 35px;
+  //  &:hover, &:active {
+  //    box-shadow: 0 0 4px 0 #ccc;
+  //    background-color: #fafafa;
+  //  }
+  //  i {
+  //    margin: 3px;
+  //    height: 24px;
+  //    align-items: center;
+  //  }
+  //}
+
+  h4 {
+    align-self: center;
+  }
+
+  input[type=text] {
+    flex-grow: 1;
+    border-radius: 4px;
+    border:1px solid #dcdcdc;
+    padding: 3px;
+    margin: 0 10px;
+    min-width: 170px;
+    &:focus {
+      outline: none;
+      box-shadow: 1px 1px 1px rgba(23, 32, 44, 0.3);
+    }
+  }
+}
+
 .record-header {
   grid-area: header;
   padding: 10px;

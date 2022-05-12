@@ -20,7 +20,7 @@ import * as m from 'mithril';
 export type AnyAttrsVnode = m.Vnode<any, {}>;
 
 interface ModalDefinition {
-  title: string;
+  title?: string;
   content: AnyAttrsVnode;
   buttons: Button[];
 }
@@ -54,10 +54,10 @@ export async function showModal(attrs: ModalDefinition): Promise<void> {
       m('.modal-overlay[data-micromodal-close]',
         {tabindex: -1},
         m('.modal-container[aria-labelledby=mm-title][aria-model][role=dialog]',
-          m('header.modal-header',
+          attrs.title ? m('header.modal-header',
             m('h2.modal-title', {id: 'mm-title'}, attrs.title),
             m('button.modal-close[aria-label=Close Modal]' +
-              '[data-micromodal-close]')),
+              '[data-micromodal-close]')) : [],
           m('main.modal-content', attrs.content),
           m('footer.modal-footer', ...makeButtons(attrs.buttons)))));
   return new Promise(resolve => {
@@ -88,6 +88,16 @@ function makeButtons(buttonDefinition: Button[]): Array<m.Vnode<Button>> {
 export function showPartialModal(attrs: ModalDefinition): m.Vnode {
   return m(
       '.partial-modal-overlay',
+      {tabindex: -1},
+      m('.partial-modal-container',
+        m('header.partial-modal-header', m('h2.modal-title', attrs.title)),
+        m('main.modal-content', attrs.content),
+        m('footer.modal-footer', ...makeButtons(attrs.buttons))));
+}
+
+export function showFullScreenModal(attrs: ModalDefinition): m.Vnode {
+  return m(
+      '.full-screen-modal-overlay',
       {tabindex: -1},
       m('.partial-modal-container',
         m('header.partial-modal-header', m('h2.modal-title', attrs.title)),

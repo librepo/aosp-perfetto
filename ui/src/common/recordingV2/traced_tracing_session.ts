@@ -211,10 +211,12 @@ export class TracedTracingSession implements TracingSession {
     for (let i = 0; i < frameLen; i++) {
       dv.setUint8(WIRE_PROTOCOL_HEADER_SIZE + i, frameProto[i]);
     }
+    console.log('writing to bytestream: ' + JSON.stringify(frame));
     this.byteStream.write(buf);
   }
 
   private handleReceivedData(rawData: Uint8Array): void {
+    console.log('handling received data: ' + rawData);
     // we parse the length of the next frame if it's available
     if (this.currentFrameLength === undefined &&
         this.canCompleteLengthHeader(rawData)) {
@@ -263,6 +265,7 @@ export class TracedTracingSession implements TracingSession {
 
   private parseFrame(frameBuffer: Uint8Array): void {
     const frame = IPCFrame.decode(frameBuffer);
+    console.log('have received frame: ' + frame);
     if (frame.msg === 'msgBindServiceReply') {
       const msgBindServiceReply = frame.msgBindServiceReply;
       if (msgBindServiceReply && msgBindServiceReply.methods &&
