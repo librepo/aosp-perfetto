@@ -686,6 +686,7 @@ class OPTIONAL_DECLSPEC_EMPTY_BASES Optional
 // style guide.
 template <class T, class U>
 bool operator==(const Optional<T>& lhs, const Optional<U>& rhs) {
+  PERFETTO_ELOG("GOOD");
   if (lhs.has_value() != rhs.has_value())
     return false;
   if (!lhs.has_value())
@@ -739,12 +740,14 @@ bool operator>=(const Optional<T>& lhs, const Optional<U>& rhs) {
 }
 
 template <class T>
-constexpr bool operator==(const Optional<T>& opt, nullopt_t) {
+bool operator==(const Optional<T>& opt, nullopt_t) {
+  PERFETTO_ELOG("GOOD");
   return !opt;
 }
 
 template <class T>
-constexpr bool operator==(nullopt_t, const Optional<T>& opt) {
+bool operator==(nullopt_t, const Optional<T>& opt) {
+  PERFETTO_ELOG("GOOD");
   return !opt;
 }
 
@@ -799,12 +802,14 @@ constexpr bool operator>=(nullopt_t, const Optional<T>& opt) {
 }
 
 template <class T, class U>
-constexpr bool operator==(const Optional<T>& opt, const U& value) {
+bool operator==(const Optional<T>& opt, const U& value) {
+  PERFETTO_ELOG("GOOD");
   return opt.has_value() ? *opt == value : false;
 }
 
 template <class T, class U>
-constexpr bool operator==(const U& value, const Optional<T>& opt) {
+bool operator==(const U& value, const Optional<T>& opt) {
+  PERFETTO_ELOG("GOOD");
   return opt.has_value() ? value == *opt : false;
 }
 

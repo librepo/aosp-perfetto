@@ -104,6 +104,8 @@ class SchedEventTracker : public Destructible {
                                     StringId next_comm_id,
                                     int32_t next_prio);
 
+  StringId TaskStateToStringId(int64_t task_state);
+
   void ClosePendingSlice(uint32_t slice_idx, int64_t ts, int64_t prev_state);
 
   // Information retained from the preceding sched_switch seen on a given cpu.
