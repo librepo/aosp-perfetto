@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5e80da3_fadb0985",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-12T20:51:23Z",
+      "side": 1,
+      "message": "Awesome! especially for the fact that is CSS-only\n\nLG with minor comments. \n\nI also touched a bit the doc",
+      "revId": "f66ea9a9bd92c800c785b7d81a578a06f2a75a49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7492858_7a08acac",
+        "filename": "ui/src/assets/sidebar.scss",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-12T20:51:23Z",
+      "side": 1,
+      "message": "transparent\n\nI noticed this creates more visible artifacts when animating and also partially hides the progress bar on the left (when loading tracks)",
+      "range": {
+        "startLine": 88,
+        "startChar": 27,
+        "endLine": 88,
+        "endChar": 33
+      },
+      "revId": "f66ea9a9bd92c800c785b7d81a578a06f2a75a49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26478e33_1a97db52",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-12T20:51:23Z",
+      "side": 1,
+      "message": "do we really need a feature flag for this?",
+      "range": {
+        "startLine": 113,
+        "startChar": 27,
+        "endLine": 113,
+        "endChar": 39
+      },
+      "revId": "f66ea9a9bd92c800c785b7d81a578a06f2a75a49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f53627b3_8b1302e6",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-12T20:51:23Z",
+      "side": 1,
+      "message": "http://go/\n\nIt\u0027s fine to have this link in the open repo, because the doc is not accessible.\nBut if you put corp.google we might get nagged by bots that scan sources to prevent accidental url leaks (not the case here, but then we\u0027d have to explain).",
+      "range": {
+        "startLine": 783,
+        "startChar": 19,
+        "endLine": 783,
+        "endChar": 57
+      },
+      "revId": "f66ea9a9bd92c800c785b7d81a578a06f2a75a49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
