@@ -16,6 +16,63 @@
       "message": "PTAL thanks!",
       "revId": "aad5bafcafa9cd8969f36184436f879fa8b9b8fd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19e9d440_0ff1a958",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-05-13T15:38:53Z",
+      "side": 1,
+      "message": "Basically LGTM, I want to take another look when unit tests are passing",
+      "revId": "aad5bafcafa9cd8969f36184436f879fa8b9b8fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "375de576_e7ceb29c",
+        "filename": "src/trace_processor/tables/macros_internal.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-05-13T15:38:53Z",
+      "side": 1,
+      "message": "Can we express this constraint by making row_maps_ const? The type won\u0027t be copyable and movable anymore",
+      "range": {
+        "startLine": 219,
+        "startChar": 2,
+        "endLine": 219,
+        "endChar": 71
+      },
+      "revId": "aad5bafcafa9cd8969f36184436f879fa8b9b8fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccf3198b_82e15764",
+        "filename": "src/trace_processor/tables/macros_internal.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-05-13T15:38:53Z",
+      "side": 1,
+      "message": "I think we can simplify (not sure if you agree that\u0027s a simplification) this by having only one template param:\n\ntemplate \u003ctypename MacroTable\u003e\nclass AbstractRowNumber {\n  MacroTable::ConstRowReference ToRowReference(const MacroTable\u0026 table) const {\n    return MacroTable::ConstRowReference(\u0026table, row_number_);\n  }\n  \n  // XXX enable this only if MacroTable::RowReference exists?\n  MacroTable::RowReference ToRowReference(const MacroTable\u0026) const {\n    return MacroTable::RowReference(\u0026table, row_number_);\n  }",
+      "revId": "aad5bafcafa9cd8969f36184436f879fa8b9b8fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
