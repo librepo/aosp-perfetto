@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5b5e7ea_d34cd2c1",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-05-13T16:31:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11c29831_716327cb",
+      "range": {
+        "startLine": 56,
+        "startChar": 10,
+        "endLine": 59,
+        "endChar": 43
+      },
+      "revId": "7ab3c1e679fbe915646dbff8c09d341f4f09a2a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e71cca4_b753d9c0",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-03-28T11:06:00Z",
       "side": 1,
       "message": "Think this should be watcher_notify_interface_tag? https://screenshot.googleplex.com/3UMfh6BFn6AUTyw\n\nI think this is where we get empty strings and hash\u003d0: https://screenshot.googleplex.com/B8ta3ZJPDgZe9Re\n\nNot sure also that empty string + \"message (hash\u003d0)\" is very descriptive.\n\nShould we consider\nmojo message: tag (hash\u003d0), and perhaps drop the hash if its zero?",
+      "revId": "7ab3c1e679fbe915646dbff8c09d341f4f09a2a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7327063_3d12e81f",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-05-13T16:31:27Z",
+      "side": 1,
+      "message": "Thanks for spotting!\n\nDone.",
+      "parentUuid": "6e71cca4_b753d9c0",
       "revId": "7ab3c1e679fbe915646dbff8c09d341f4f09a2a9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -66,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0e499ea0_36c5915c",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-05-13T16:31:27Z",
+      "side": 1,
+      "message": "They have different categories — namely, toplevel and mojo.",
+      "parentUuid": "cd041c40_50fb24e8",
+      "range": {
+        "startLine": 107,
+        "startChar": 2,
+        "endLine": 113,
+        "endChar": 4
+      },
+      "revId": "7ab3c1e679fbe915646dbff8c09d341f4f09a2a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6a424299_f77185f0",
         "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks.sql",
         "patchSetId": 4
@@ -77,6 +143,30 @@
       "writtenOn": "2022-03-23T10:49:26Z",
       "side": 1,
       "message": "would it make sense to extract file_name and function name as dedicated columns? For the other tasks that do not have them you could use a null value",
+      "range": {
+        "startLine": 122,
+        "startChar": 6,
+        "endLine": 124,
+        "endChar": 82
+      },
+      "revId": "7ab3c1e679fbe915646dbff8c09d341f4f09a2a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8af28db2_ac233ae9",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-05-13T16:31:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a424299_f77185f0",
       "range": {
         "startLine": 122,
         "startChar": 6,
@@ -171,6 +261,30 @@
       "side": 1,
       "message": "Yeah, I need to fix this, thanks for spotting.",
       "parentUuid": "00a534eb_f3c87b4b",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 26
+      },
+      "revId": "7ab3c1e679fbe915646dbff8c09d341f4f09a2a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96a79bab_272f8a0d",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-05-13T16:31:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4390e2c5_c4c3f699",
       "range": {
         "startLine": 172,
         "startChar": 0,
