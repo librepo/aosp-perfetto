@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa963353_9ebad12e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-05-13T13:06:00Z",
+      "side": 1,
+      "message": "Hector, do you happen to have better ideas on how to achieve redrawable popup components? The solution I have with passing a callback is rather messy and can be really cryptic to understand, but it was the best I came up with.",
+      "revId": "31fdf77b6dcc0fa0aac8073467c847785de77d70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
