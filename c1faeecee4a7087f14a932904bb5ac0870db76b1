@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0fdbc5d_0ff7f292",
+        "filename": "src/trace_processor/importers/ftrace/sched_event_tracker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-05-16T16:33:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91c20b91_160c66f2",
+      "range": {
+        "startLine": 199,
+        "startChar": 26,
+        "endLine": 199,
+        "endChar": 45
+      },
+      "revId": "c1faeecee4a7087f14a932904bb5ac0870db76b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b168b4ec_21898c84",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-05-16T12:41:38Z",
       "side": 1,
       "message": "This seems unused?",
+      "range": {
+        "startLine": 10,
+        "startChar": 63,
+        "endLine": 12,
+        "endChar": 66
+      },
+      "revId": "c1faeecee4a7087f14a932904bb5ac0870db76b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a0e5930_8d430249",
+        "filename": "src/trace_processor/importers/ftrace/thread_state_tracker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-05-16T16:33:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b168b4ec_21898c84",
       "range": {
         "startLine": 10,
         "startChar": 63,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b855acc_042fe22e",
+        "filename": "src/trace_processor/importers/ftrace/thread_state_tracker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-05-16T16:33:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2f0af4f_c90710c2",
+      "range": {
+        "startLine": 19,
+        "startChar": 68,
+        "endLine": 24,
+        "endChar": 10
+      },
+      "revId": "c1faeecee4a7087f14a932904bb5ac0870db76b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37fa52ad_8d7ec3a5",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-05-16T12:41:38Z",
       "side": 1,
       "message": "If it does have a state?",
+      "range": {
+        "startLine": 50,
+        "startChar": 64,
+        "endLine": 51,
+        "endChar": 69
+      },
+      "revId": "c1faeecee4a7087f14a932904bb5ac0870db76b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07152f94_71f8aa04",
+        "filename": "src/trace_processor/importers/ftrace/thread_state_tracker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-05-16T16:33:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37fa52ad_8d7ec3a5",
       "range": {
         "startLine": 50,
         "startChar": 64,
@@ -156,6 +252,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f6d9921_0cf3325a",
+        "filename": "src/trace_processor/importers/ftrace/thread_state_tracker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-05-16T16:33:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6652bd1_c8a0d7ed",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 24
+      },
+      "revId": "c1faeecee4a7087f14a932904bb5ac0870db76b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "afa999ba_2d2162b0",
@@ -169,6 +289,30 @@
       "writtenOn": "2022-05-16T12:41:38Z",
       "side": 1,
       "message": "I\u0027d just move this outside the if and then see below.",
+      "range": {
+        "startLine": 111,
+        "startChar": 27,
+        "endLine": 112,
+        "endChar": 54
+      },
+      "revId": "c1faeecee4a7087f14a932904bb5ac0870db76b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee260ae2_156f2e07",
+        "filename": "src/trace_processor/importers/ftrace/thread_state_tracker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-05-16T16:33:55Z",
+      "side": 1,
+      "message": "If it was runnable we shouldn\u0027t remove the blocked row.",
+      "parentUuid": "afa999ba_2d2162b0",
       "range": {
         "startLine": 111,
         "startChar": 27,
@@ -225,6 +369,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b5e5257_c4b0367d",
+        "filename": "src/trace_processor/importers/ftrace/thread_state_tracker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-05-16T16:33:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af25d7c0_1e8dd703",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 46
+      },
+      "revId": "c1faeecee4a7087f14a932904bb5ac0870db76b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c97fc2e1_1b66b94d",
@@ -238,6 +406,30 @@
       "writtenOn": "2022-05-16T12:41:38Z",
       "side": 1,
       "message": "Do even need to do this? Can we just *not* set the duration if there was data loss (since we\u0027ll have inserted -1 in the first place).\n\nJust thinking ahead to b/232094454",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 3
+      },
+      "revId": "c1faeecee4a7087f14a932904bb5ac0870db76b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85a3e4d8_1a94f450",
+        "filename": "src/trace_processor/importers/ftrace/thread_state_tracker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-05-16T16:33:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c97fc2e1_1b66b94d",
       "range": {
         "startLine": 136,
         "startChar": 0,
@@ -271,6 +463,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62c2e939_a98e9b47",
+        "filename": "src/trace_processor/importers/ftrace/thread_state_tracker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-05-16T16:33:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9b8633d_d0a884d8",
+      "range": {
+        "startLine": 25,
+        "startChar": 3,
+        "endLine": 29,
+        "endChar": 24
+      },
+      "revId": "c1faeecee4a7087f14a932904bb5ac0870db76b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a99ad734_4f0832d3",
@@ -284,6 +500,30 @@
       "writtenOn": "2022-05-16T12:41:38Z",
       "side": 1,
       "message": "As above.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 27
+      },
+      "revId": "c1faeecee4a7087f14a932904bb5ac0870db76b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd049951_f94ca5e4",
+        "filename": "src/trace_processor/importers/ftrace/thread_state_tracker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-05-16T16:33:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a99ad734_4f0832d3",
       "range": {
         "startLine": 35,
         "startChar": 0,
@@ -317,6 +557,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e2d9914_76a6b5c4",
+        "filename": "src/trace_processor/importers/ftrace/thread_state_tracker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-05-16T16:33:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d493cff2_6af93d44",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 56
+      },
+      "revId": "c1faeecee4a7087f14a932904bb5ac0870db76b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4fef20a6_f51465c0",
@@ -330,6 +594,30 @@
       "writtenOn": "2022-05-16T12:41:38Z",
       "side": 1,
       "message": "nit: PushBlockedReason to match the actual event name.",
+      "range": {
+        "startLine": 46,
+        "startChar": 7,
+        "endLine": 46,
+        "endChar": 25
+      },
+      "revId": "c1faeecee4a7087f14a932904bb5ac0870db76b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a459e44_9e098467",
+        "filename": "src/trace_processor/importers/ftrace/thread_state_tracker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-05-16T16:33:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fef20a6_f51465c0",
       "range": {
         "startLine": 46,
         "startChar": 7,
@@ -363,6 +651,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be9161c8_58649915",
+        "filename": "src/trace_processor/importers/ftrace/thread_state_tracker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-05-16T16:33:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa89dd49_cf04e9d6",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 54
+      },
+      "revId": "c1faeecee4a7087f14a932904bb5ac0870db76b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "442e1b8b_ddca21e7",
@@ -376,6 +688,30 @@
       "writtenOn": "2022-05-16T12:41:38Z",
       "side": 1,
       "message": "You don\u0027t need this struct. You can infer it from |state|",
+      "range": {
+        "startLine": 53,
+        "startChar": 9,
+        "endLine": 55,
+        "endChar": 56
+      },
+      "revId": "c1faeecee4a7087f14a932904bb5ac0870db76b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2b86ddf_23af6fc5",
+        "filename": "src/trace_processor/importers/ftrace/thread_state_tracker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-05-16T16:33:55Z",
+      "side": 1,
+      "message": "Yes, sorry, I left it from the prev version of algorithm.",
+      "parentUuid": "442e1b8b_ddca21e7",
       "range": {
         "startLine": 53,
         "startChar": 9,
@@ -409,6 +745,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94166b1f_ec8e731b",
+        "filename": "src/trace_processor/importers/ftrace/thread_state_tracker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-05-16T16:33:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7664c9ae_e63afc13",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 45
+      },
+      "revId": "c1faeecee4a7087f14a932904bb5ac0870db76b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05baf138_f0a3bf5e",
@@ -422,6 +782,30 @@
       "writtenOn": "2022-05-16T12:41:38Z",
       "side": 1,
       "message": "As above: you can infer this from |state|.",
+      "range": {
+        "startLine": 66,
+        "startChar": 46,
+        "endLine": 69,
+        "endChar": 50
+      },
+      "revId": "c1faeecee4a7087f14a932904bb5ac0870db76b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04bd3bf5_93932a13",
+        "filename": "src/trace_processor/importers/ftrace/thread_state_tracker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-05-16T16:33:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05baf138_f0a3bf5e",
       "range": {
         "startLine": 66,
         "startChar": 46,
@@ -457,6 +841,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "921de12b_bbecfc5e",
+        "filename": "src/trace_processor/importers/ftrace/thread_state_tracker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-05-16T16:33:55Z",
+      "side": 1,
+      "message": "They can\u0027t, they use \"runnable_string_id_\" and \"running_string_id\"",
+      "parentUuid": "491dadfc_6a6f13a4",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 0
+      },
+      "revId": "c1faeecee4a7087f14a932904bb5ac0870db76b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "18efb2da_5f40f932",
         "filename": "src/trace_processor/importers/ftrace/thread_state_tracker.h",
         "patchSetId": 6
@@ -468,6 +876,30 @@
       "writtenOn": "2022-05-16T12:41:38Z",
       "side": 1,
       "message": "Captitalize Utid. Also \"rows\" I don\u0027t think is very descriptive name. See below.",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 3
+      },
+      "revId": "c1faeecee4a7087f14a932904bb5ac0870db76b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a0b5c01_060eb1e5",
+        "filename": "src/trace_processor/importers/ftrace/thread_state_tracker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-05-16T16:33:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18efb2da_5f40f932",
       "range": {
         "startLine": 85,
         "startChar": 0,
@@ -501,6 +933,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d7bacd4_18b8b284",
+        "filename": "src/trace_processor/importers/ftrace/thread_state_tracker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-05-16T16:33:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71559910_1fb44def",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 37
+      },
+      "revId": "c1faeecee4a7087f14a932904bb5ac0870db76b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6ace917_bbb8692e",
@@ -514,6 +970,30 @@
       "writtenOn": "2022-05-16T12:41:38Z",
       "side": 1,
       "message": "last_blocked_row",
+      "range": {
+        "startLine": 105,
+        "startChar": 22,
+        "endLine": 106,
+        "endChar": 68
+      },
+      "revId": "c1faeecee4a7087f14a932904bb5ac0870db76b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e531760_92d106d5",
+        "filename": "src/trace_processor/importers/ftrace/thread_state_tracker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-05-16T16:33:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6ace917_bbb8692e",
       "range": {
         "startLine": 105,
         "startChar": 22,
@@ -547,6 +1027,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "821b7ad3_78a5b047",
+        "filename": "src/trace_processor/importers/ftrace/thread_state_tracker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-05-16T16:33:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca5ba8a3_06d1f804",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 49
+      },
+      "revId": "c1faeecee4a7087f14a932904bb5ac0870db76b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65e2fafa_f32113ea",
@@ -560,6 +1064,30 @@
       "writtenOn": "2022-05-16T12:41:38Z",
       "side": 1,
       "message": "Nit: ThreadStateIterator",
+      "range": {
+        "startLine": 52,
+        "startChar": 42,
+        "endLine": 52,
+        "endChar": 51
+      },
+      "revId": "c1faeecee4a7087f14a932904bb5ac0870db76b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff7ae7f6_0ce81979",
+        "filename": "src/trace_processor/importers/ftrace/thread_state_tracker_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-05-16T16:33:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65e2fafa_f32113ea",
       "range": {
         "startLine": 52,
         "startChar": 42,
@@ -593,6 +1121,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "873fb246_c98a1362",
+        "filename": "src/trace_processor/importers/ftrace/thread_state_tracker_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-05-16T16:33:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4c170c7_e09671c1",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 58
+      },
+      "revId": "c1faeecee4a7087f14a932904bb5ac0870db76b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f549375d_52204af9",
@@ -606,6 +1158,30 @@
       "writtenOn": "2022-05-16T12:41:38Z",
       "side": 1,
       "message": "All of these should be _ + moved under protected.",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 35
+      },
+      "revId": "c1faeecee4a7087f14a932904bb5ac0870db76b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3e62bf7_bd900158",
+        "filename": "src/trace_processor/importers/ftrace/thread_state_tracker_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-05-16T16:33:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f549375d_52204af9",
       "range": {
         "startLine": 80,
         "startChar": 0,
@@ -639,6 +1215,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fba1cc59_ee26cee0",
+        "filename": "src/trace_processor/importers/ftrace/thread_state_tracker_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-05-16T16:33:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43e948d4_184d7002",
+      "range": {
+        "startLine": 86,
+        "startChar": 47,
+        "endLine": 87,
+        "endChar": 32
+      },
+      "revId": "c1faeecee4a7087f14a932904bb5ac0870db76b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3202067_f503beef",
@@ -652,6 +1252,30 @@
       "writtenOn": "2022-05-16T12:41:38Z",
       "side": 1,
       "message": "here and below: you can merge these two lines into just:\nVerifyThreadState(++row_it, 10, base::nullopt, THREAD_B, kRunning);",
+      "range": {
+        "startLine": 111,
+        "startChar": 51,
+        "endLine": 113,
+        "endChar": 67
+      },
+      "revId": "c1faeecee4a7087f14a932904bb5ac0870db76b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5829801b_a17ad1bd",
+        "filename": "src/trace_processor/importers/ftrace/thread_state_tracker_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-05-16T16:33:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3202067_f503beef",
       "range": {
         "startLine": 111,
         "startChar": 51,
