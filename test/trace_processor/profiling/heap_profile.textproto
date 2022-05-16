@@ -1,3 +1,40 @@
+
+
+# Add some symbolization packets
+packet {
+  module_symbols {
+    path: "/liblib.so"
+    build_id: "build-id"
+    address_symbols {
+      address: 0x3000
+      lines {
+        function_name: "symbolized f3"
+        source_file_name: "f3.cc"
+        line_number: 33
+      }
+    }
+    address_symbols {
+      address: 0x2000
+      lines {
+        function_name: "symbolized f2"
+        source_file_name: "f2.cc"
+        line_number: 22
+      }
+    }
+    address_symbols {
+      address: 0x4000
+      lines {
+        function_name: "symbolized f2"
+        source_file_name: "f2.cc"
+        line_number: 23
+      }
+    }
+  }
+}
+
+
+
+
 packet {
   process_tree {
     processes {
@@ -51,7 +88,7 @@ packet {
       str: "liblib.so"
     }
     strings {
-      iid: 5
+      id: 5
       str: "build-id"
     }
     frames {
@@ -114,37 +151,6 @@ packet {
         self_freed: 10
         alloc_count: 10
         free_count: 1
-      }
-    }
-  }
-}
-# Add some symbolization packets
-packet {
-  module_symbols {
-    path: "/liblib.so"
-    build_id: "build-id"
-    address_symbols {
-      address: 0x3000
-      lines {
-        function_name: "symbolized f3"
-        source_file_name: "f3.cc"
-        line_number: 33
-      }
-    }
-    address_symbols {
-      address: 0x2000
-      lines {
-        function_name: "symbolized f2"
-        source_file_name: "f2.cc"
-        line_number: 22
-      }
-    }
-    address_symbols {
-      address: 0x4000
-      lines {
-        function_name: "symbolized f2"
-        source_file_name: "f2.cc"
-        line_number: 23
       }
     }
   }
