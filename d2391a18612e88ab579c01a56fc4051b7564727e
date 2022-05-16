@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d3b583c_6a8fea84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-05-16T08:36:18Z",
+      "side": 1,
+      "message": "Thanks! Primiano, did you want to take a look at this or are you happy to defer to Sami?",
+      "revId": "d2391a18612e88ab579c01a56fc4051b7564727e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
