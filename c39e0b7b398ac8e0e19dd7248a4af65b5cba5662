@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13175ab3_8fa957b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1651802
+      },
+      "writtenOn": "2022-05-16T20:15:59Z",
+      "side": 1,
+      "message": "Hi Hector,\n\nCan you check this CL?",
+      "revId": "c39e0b7b398ac8e0e19dd7248a4af65b5cba5662",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
