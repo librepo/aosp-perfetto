@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ec414f3_2a455295",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-16T14:01:01Z",
+      "side": 1,
+      "message": "After we fix the URLs to no longer point to non-existent objects, LGTM.",
+      "revId": "945606d1774f1d7430b984bb5b680060585eb2aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
