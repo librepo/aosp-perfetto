@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f27deec8_c1c4e90e",
+        "filename": "src/trace_processor/dynamic/thread_state_generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-16T12:41:38Z",
+      "side": 0,
+      "message": "Can we preserve this comment? Also I\u0027d add a test to make sure you preserve the old behaviour",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 69
+      },
+      "revId": "378c48e919baf08561d11f8261629bf007779131",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "677065e8_7d5506d9",
+        "filename": "src/trace_processor/dynamic/thread_state_generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-16T12:41:38Z",
+      "side": 0,
+      "message": "I\u0027d preserve this comment.",
+      "range": {
+        "startLine": 202,
+        "startChar": 0,
+        "endLine": 206,
+        "endChar": 69
+      },
+      "revId": "378c48e919baf08561d11f8261629bf007779131",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "601484e9_9991361f",
+        "filename": "src/trace_processor/dynamic/thread_state_generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-16T12:41:38Z",
+      "side": 0,
+      "message": "And this one.",
+      "range": {
+        "startLine": 210,
+        "startChar": 3,
+        "endLine": 222,
+        "endChar": 68
+      },
+      "revId": "378c48e919baf08561d11f8261629bf007779131",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

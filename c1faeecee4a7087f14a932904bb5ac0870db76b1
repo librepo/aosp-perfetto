@@ -1,0 +1,665 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eedfcd4f_d554d977",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-16T12:41:38Z",
+      "side": 1,
+      "message": "Great work! Algorithm-wise all looks great. My comments are mostly just stylistic + comments + formatting.",
+      "revId": "c1faeecee4a7087f14a932904bb5ac0870db76b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91c20b91_160c66f2",
+        "filename": "src/trace_processor/importers/ftrace/sched_event_tracker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-16T12:41:38Z",
+      "side": 1,
+      "message": "The fact that you\u0027re doing this both here and in ClosePendingSlice means task_state_invalid will be incremented twice unnecessarily.\n\nI\u0027d move this up before both of these calls and then make ClosePendingSlice take the TaskState StringId instead.",
+      "range": {
+        "startLine": 199,
+        "startChar": 26,
+        "endLine": 199,
+        "endChar": 45
+      },
+      "revId": "c1faeecee4a7087f14a932904bb5ac0870db76b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b168b4ec_21898c84",
+        "filename": "src/trace_processor/importers/ftrace/thread_state_tracker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-16T12:41:38Z",
+      "side": 1,
+      "message": "This seems unused?",
+      "range": {
+        "startLine": 10,
+        "startChar": 63,
+        "endLine": 12,
+        "endChar": 66
+      },
+      "revId": "c1faeecee4a7087f14a932904bb5ac0870db76b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2f0af4f_c90710c2",
+        "filename": "src/trace_processor/importers/ftrace/thread_state_tracker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-16T12:41:38Z",
+      "side": 1,
+      "message": "I\u0027m not sure this comment is correct. I don\u0027t see any check for \"runnable\" below?",
+      "range": {
+        "startLine": 19,
+        "startChar": 68,
+        "endLine": 24,
+        "endChar": 10
+      },
+      "revId": "c1faeecee4a7087f14a932904bb5ac0870db76b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37fa52ad_8d7ec3a5",
+        "filename": "src/trace_processor/importers/ftrace/thread_state_tracker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-16T12:41:38Z",
+      "side": 1,
+      "message": "If it does have a state?",
+      "range": {
+        "startLine": 50,
+        "startChar": 64,
+        "endLine": 51,
+        "endChar": 69
+      },
+      "revId": "c1faeecee4a7087f14a932904bb5ac0870db76b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5614970e_4f37f77c",
+        "filename": "src/trace_processor/importers/ftrace/thread_state_tracker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-16T12:41:38Z",
+      "side": 1,
+      "message": "This comment is not consistent in style with other comments in this file. Something more like:\n// Only a blocked thread can be made runnable.\n\nI\u0027d also copy my comment from thread_state_generator about back to back runnables appearing here.",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 40
+      },
+      "revId": "c1faeecee4a7087f14a932904bb5ac0870db76b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6652bd1_c8a0d7ed",
+        "filename": "src/trace_processor/importers/ftrace/thread_state_tracker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-16T12:41:38Z",
+      "side": 1,
+      "message": "This coomment doesn\u0027t seem useful",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 24
+      },
+      "revId": "c1faeecee4a7087f14a932904bb5ac0870db76b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afa999ba_2d2162b0",
+        "filename": "src/trace_processor/importers/ftrace/thread_state_tracker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-16T12:41:38Z",
+      "side": 1,
+      "message": "I\u0027d just move this outside the if and then see below.",
+      "range": {
+        "startLine": 111,
+        "startChar": 27,
+        "endLine": 112,
+        "endChar": 54
+      },
+      "revId": "c1faeecee4a7087f14a932904bb5ac0870db76b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b8351f5_1be2f306",
+        "filename": "src/trace_processor/importers/ftrace/thread_state_tracker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-16T12:41:38Z",
+      "side": 1,
+      "message": "You can then delete all of this.",
+      "range": {
+        "startLine": 113,
+        "startChar": 3,
+        "endLine": 118,
+        "endChar": 0
+      },
+      "revId": "c1faeecee4a7087f14a932904bb5ac0870db76b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af25d7c0_1e8dd703",
+        "filename": "src/trace_processor/importers/ftrace/thread_state_tracker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-16T12:41:38Z",
+      "side": 1,
+      "message": "To match the style everywhere else:\n// Set the duration to -1 if there\u0027s data loss.",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 46
+      },
+      "revId": "c1faeecee4a7087f14a932904bb5ac0870db76b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c97fc2e1_1b66b94d",
+        "filename": "src/trace_processor/importers/ftrace/thread_state_tracker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-16T12:41:38Z",
+      "side": 1,
+      "message": "Do even need to do this? Can we just *not* set the duration if there was data loss (since we\u0027ll have inserted -1 in the first place).\n\nJust thinking ahead to b/232094454",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 3
+      },
+      "revId": "c1faeecee4a7087f14a932904bb5ac0870db76b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9b8633d_d0a884d8",
+        "filename": "src/trace_processor/importers/ftrace/thread_state_tracker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-16T12:41:38Z",
+      "side": 1,
+      "message": "While these comments are nice, the level of detail belongs more in the implementation (i.e. in the CC file) rather than here. At the header file level, you should only write what is necessary for callers to understand: here that\u0027s the fact that sched_switch events will cause addition/updates of rows for |prev_utid| and |next_utid|.",
+      "range": {
+        "startLine": 25,
+        "startChar": 3,
+        "endLine": 29,
+        "endChar": 24
+      },
+      "revId": "c1faeecee4a7087f14a932904bb5ac0870db76b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a99ad734_4f0832d3",
+        "filename": "src/trace_processor/importers/ftrace/thread_state_tracker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-16T12:41:38Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 27
+      },
+      "revId": "c1faeecee4a7087f14a932904bb5ac0870db76b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d493cff2_6af93d44",
+        "filename": "src/trace_processor/importers/ftrace/thread_state_tracker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-16T12:41:38Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 56
+      },
+      "revId": "c1faeecee4a7087f14a932904bb5ac0870db76b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fef20a6_f51465c0",
+        "filename": "src/trace_processor/importers/ftrace/thread_state_tracker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-16T12:41:38Z",
+      "side": 1,
+      "message": "nit: PushBlockedReason to match the actual event name.",
+      "range": {
+        "startLine": 46,
+        "startChar": 7,
+        "endLine": 46,
+        "endChar": 25
+      },
+      "revId": "c1faeecee4a7087f14a932904bb5ac0870db76b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa89dd49_cf04e9d6",
+        "filename": "src/trace_processor/importers/ftrace/thread_state_tracker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-16T12:41:38Z",
+      "side": 1,
+      "message": "This comment doesn\u0027t add any meaningful info so I\u0027d remove it.",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 54
+      },
+      "revId": "c1faeecee4a7087f14a932904bb5ac0870db76b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "442e1b8b_ddca21e7",
+        "filename": "src/trace_processor/importers/ftrace/thread_state_tracker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-16T12:41:38Z",
+      "side": 1,
+      "message": "You don\u0027t need this struct. You can infer it from |state|",
+      "range": {
+        "startLine": 53,
+        "startChar": 9,
+        "endLine": 55,
+        "endChar": 56
+      },
+      "revId": "c1faeecee4a7087f14a932904bb5ac0870db76b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7664c9ae_e63afc13",
+        "filename": "src/trace_processor/importers/ftrace/thread_state_tracker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-16T12:41:38Z",
+      "side": 1,
+      "message": "I\u0027d rephrase this as:\n// Below fields are optional to remove find + if check in the Push* functions which\n// would be necessary to initialize the fields.",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 45
+      },
+      "revId": "c1faeecee4a7087f14a932904bb5ac0870db76b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05baf138_f0a3bf5e",
+        "filename": "src/trace_processor/importers/ftrace/thread_state_tracker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-16T12:41:38Z",
+      "side": 1,
+      "message": "As above: you can infer this from |state|.",
+      "range": {
+        "startLine": 66,
+        "startChar": 46,
+        "endLine": 69,
+        "endChar": 50
+      },
+      "revId": "c1faeecee4a7087f14a932904bb5ac0870db76b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "491dadfc_6a6f13a4",
+        "filename": "src/trace_processor/importers/ftrace/thread_state_tracker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-16T12:41:38Z",
+      "side": 1,
+      "message": "nit: all of these should have a capitalized Is. They should also live in the anonymous namespace in the cc file.",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 0
+      },
+      "revId": "c1faeecee4a7087f14a932904bb5ac0870db76b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18efb2da_5f40f932",
+        "filename": "src/trace_processor/importers/ftrace/thread_state_tracker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-16T12:41:38Z",
+      "side": 1,
+      "message": "Captitalize Utid. Also \"rows\" I don\u0027t think is very descriptive name. See below.",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 3
+      },
+      "revId": "c1faeecee4a7087f14a932904bb5ac0870db76b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71559910_1fb44def",
+        "filename": "src/trace_processor/importers/ftrace/thread_state_tracker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-16T12:41:38Z",
+      "side": 1,
+      "message": "This coment seems misplaced here.",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 37
+      },
+      "revId": "c1faeecee4a7087f14a932904bb5ac0870db76b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6ace917_bbb8692e",
+        "filename": "src/trace_processor/importers/ftrace/thread_state_tracker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-16T12:41:38Z",
+      "side": 1,
+      "message": "last_blocked_row",
+      "range": {
+        "startLine": 105,
+        "startChar": 22,
+        "endLine": 106,
+        "endChar": 68
+      },
+      "revId": "c1faeecee4a7087f14a932904bb5ac0870db76b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca5ba8a3_06d1f804",
+        "filename": "src/trace_processor/importers/ftrace/thread_state_tracker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-16T12:41:38Z",
+      "side": 1,
+      "message": "previous_row_number_per_thread_",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 49
+      },
+      "revId": "c1faeecee4a7087f14a932904bb5ac0870db76b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65e2fafa_f32113ea",
+        "filename": "src/trace_processor/importers/ftrace/thread_state_tracker_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-16T12:41:38Z",
+      "side": 1,
+      "message": "Nit: ThreadStateIterator",
+      "range": {
+        "startLine": 52,
+        "startChar": 42,
+        "endLine": 52,
+        "endChar": 51
+      },
+      "revId": "c1faeecee4a7087f14a932904bb5ac0870db76b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4c170c7_e09671c1",
+        "filename": "src/trace_processor/importers/ftrace/thread_state_tracker_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-16T12:41:38Z",
+      "side": 1,
+      "message": "nit: remove.",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 58
+      },
+      "revId": "c1faeecee4a7087f14a932904bb5ac0870db76b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f549375d_52204af9",
+        "filename": "src/trace_processor/importers/ftrace/thread_state_tracker_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-16T12:41:38Z",
+      "side": 1,
+      "message": "All of these should be _ + moved under protected.",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 35
+      },
+      "revId": "c1faeecee4a7087f14a932904bb5ac0870db76b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43e948d4_184d7002",
+        "filename": "src/trace_processor/importers/ftrace/thread_state_tracker_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-16T12:41:38Z",
+      "side": 1,
+      "message": "nit: context_",
+      "range": {
+        "startLine": 86,
+        "startChar": 47,
+        "endLine": 87,
+        "endChar": 32
+      },
+      "revId": "c1faeecee4a7087f14a932904bb5ac0870db76b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3202067_f503beef",
+        "filename": "src/trace_processor/importers/ftrace/thread_state_tracker_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-16T12:41:38Z",
+      "side": 1,
+      "message": "here and below: you can merge these two lines into just:\nVerifyThreadState(++row_it, 10, base::nullopt, THREAD_B, kRunning);",
+      "range": {
+        "startLine": 111,
+        "startChar": 51,
+        "endLine": 113,
+        "endChar": 67
+      },
+      "revId": "c1faeecee4a7087f14a932904bb5ac0870db76b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
