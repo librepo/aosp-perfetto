@@ -13,4 +13,4 @@
 -- See the License for the specific language governing permissions and
 -- limitations under the License.
 --
-SELECT name, mapping, rel_pc FROM stack_profile_frame ORDER BY name;
+SELECT * FROM stack_profile_frame;
