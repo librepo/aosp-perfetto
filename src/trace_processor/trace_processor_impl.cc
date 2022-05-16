@@ -658,7 +658,7 @@ base::Status AbsTimeStr::Run(ClockTracker* tracker,
   for (size_t i = 0; i < value.size(); ++i) {
     s.get()[i] = value[i];
   }
-  s.get()[value.size() + 1] = '\0';
+  s.get()[value.size()] = '\0';
 
   destructors.string_destructor = free;
   out = SqlValue::String(s.release());
