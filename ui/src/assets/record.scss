@@ -54,6 +54,112 @@
   z-index: 5;
 }
 
+//.material-icons-to-remove {
+//  //color: rgb(60, 60, 60);
+//  //font-size: 14px;
+//  @include material-icon('search');
+//  margin: 5px;
+//  color: #aaa;
+//  grid-area: icon;
+//}
+
+.record-modal {
+  display: flex;
+  flex-direction: column;
+
+  .record-modal-section {
+    display: flex;
+    flex-direction: row;
+
+    .record-modal-command {
+      display: flex;
+      flex-direction: row;
+      padding: 10px 0px 10px 0px;
+    }
+
+    h3 {
+      padding-top: 15px;
+      align-self: start;
+      font-size: 1.2rem;
+      color: #0000FF;
+    }
+
+    h4 {
+      align-self: start;
+      font-size: 1.1rem;
+    }
+
+
+    .line {
+      //width: 112px;
+      //height: 47px;
+      padding: 10px 10px 10px 10px;
+      border-bottom: 1px solid #808080;
+      //position: absolute;
+    }
+
+    text {
+      padding: 10px 0px 10px 0px;
+    }
+
+    .centered-text {
+      align-self: center;
+    }
+
+    .circular-wrapping {
+      border-radius: 50%;
+      background-color: #F0F0F0;
+      width: 150px;
+      height: 150px;
+      display: inline-block;
+
+      i.material-icons {
+        color: #0000FF;
+        font-size: 150px;
+      }
+    }
+
+    //.material-symbols-outlined {
+    //  @include material-icon('usb');
+    //}
+
+    //.material-symbols-outlined {
+    //  font-family: 'Material Symbols Outlined';
+    //  font-weight: normal;
+    //  font-style: normal;
+    //  font-size: 24px;  /* Preferred icon size */
+    //  display: inline-block;
+    //  line-height: 1;
+    //  text-transform: none;
+    //  letter-spacing: normal;
+    //  word-wrap: normal;
+    //  white-space: nowrap;
+    //  direction: ltr;
+    //  content: '&#xE87D';
+    //}
+    //
+    //.material-icons {
+    //  color: rgb(60, 60, 60);
+    //  font-size: 14px;
+    //  @include material-icon('usb');
+    //}
+
+    input[type=text] {
+      flex-grow: 1;
+      border-radius: 4px;
+      border: 1px solid #dcdcdc;
+      padding: 3px;
+      margin: 0 10px;
+      min-width: 130px;
+
+      &:focus {
+        outline: none;
+        box-shadow: 1px 1px 1px rgba(23, 32, 44, 0.3);
+      }
+    }
+  }
+}
+
 .record-header {
   grid-area: header;
   padding: 10px;
