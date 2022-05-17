@@ -101,6 +101,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc597e6e_7ca883f6",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-05-17T12:22:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b001937_b0205203",
+      "revId": "7ab3c1e679fbe915646dbff8c09d341f4f09a2a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd041c40_50fb24e8",
@@ -138,6 +156,30 @@
       "side": 1,
       "message": "They have different categories — namely, toplevel and mojo.",
       "parentUuid": "cd041c40_50fb24e8",
+      "range": {
+        "startLine": 107,
+        "startChar": 2,
+        "endLine": 113,
+        "endChar": 4
+      },
+      "revId": "7ab3c1e679fbe915646dbff8c09d341f4f09a2a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bacd49a1_966307fc",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-05-17T12:22:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e499ea0_36c5915c",
       "range": {
         "startLine": 107,
         "startChar": 2,
@@ -232,6 +274,30 @@
       "side": 1,
       "message": "I wonder if this is worth the complexity here (perfetto tables do this mostly to optimise the storage, which isn\u0027t really a big issue here)?\n\nIt seems that just adding a \"type\" column (with \"java\", \"scheduler\", \"mojo\" and \"other\" values should be enough here).",
       "parentUuid": "254d6ef1_9c1e3ca2",
+      "range": {
+        "startLine": 171,
+        "startChar": 20,
+        "endLine": 171,
+        "endChar": 32
+      },
+      "revId": "7ab3c1e679fbe915646dbff8c09d341f4f09a2a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc69c064_cd8ebe78",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-05-17T12:22:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4990a54_34ccf168",
       "range": {
         "startLine": 171,
         "startChar": 20,
