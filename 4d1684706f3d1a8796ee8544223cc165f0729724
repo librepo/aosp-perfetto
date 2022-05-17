@@ -549,6 +549,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "efc59eca_6a74b0f2",
+        "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-17T08:16:41Z",
+      "side": 1,
+      "message": "Yes, the promise stays unresolved.",
+      "parentUuid": "72ed579e_1db5fc69",
+      "range": {
+        "startLine": 133,
+        "startChar": 9,
+        "endLine": 135,
+        "endChar": 39
+      },
+      "revId": "4d1684706f3d1a8796ee8544223cc165f0729724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2173a068_e187bff5",
         "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
         "patchSetId": 15
