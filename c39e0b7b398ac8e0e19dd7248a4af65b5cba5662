@@ -52,6 +52,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8593b74_0d45b720",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1651802
+      },
+      "writtenOn": "2022-05-17T20:04:19Z",
+      "side": 1,
+      "message": "Thanks for comments.\n\nWhen I look into the counter grouping, my final goal is grouping counters using the same device number. So, I want to change all the counters\u0027 names like the below.\n\nf2fs_iostat:\u003c254:46\u003e:read_total\n...\nf2fs_iostat:\u003c254:46\u003e:other_fs_discard\n\nf2fs_iostat:\u003c254:50\u003e:read_total\n...\nf2fs_iostat:\u003c254:50\u003e:other_fs_discard\n\nEventually, I just want to show them using group tab on UI like the below.\n\nf2fs_iostat:\u003c254:46\u003e -\u003e read_total\n                     ...\n                     -\u003e other_fs_discard\nf2fs_iostat:\u003c254:50\u003e -\u003e read_total\n                     ...\n                     -\u003e other_fs_discard\n                     \nDoes this make sense to you?",
+      "revId": "c39e0b7b398ac8e0e19dd7248a4af65b5cba5662",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11fc4cbc_72bba6ce",
