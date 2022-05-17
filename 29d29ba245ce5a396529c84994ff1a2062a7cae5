@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84a047b9_519d59ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-05-17T13:04:12Z",
+      "side": 1,
+      "message": "Unless there are any objections I would like to remove Pivot Table V1 code - let me know what you have any",
+      "revId": "29d29ba245ce5a396529c84994ff1a2062a7cae5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
