@@ -18,6 +18,7 @@
     "@types/w3c-web-usb": "^1.0.4",
     "color-convert": "^2.0.1",
     "custom_utils": "file:src/base/utils",
+    "custom_reporter": "file:src/base/reporter",
     "devtools-protocol": "0.0.847576",
     "events": "^3.1.0",
     "hsluv": "^0.1.0",
