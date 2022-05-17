@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4055599_7b5f0baa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1651802
+      },
+      "writtenOn": "2022-05-17T23:26:43Z",
+      "side": 1,
+      "message": "Refer to how the final output looks like.\nhttps://screenshot.googleplex.com/A2kef47ZCgxLSWu",
+      "revId": "8a487da1554e9139914357d541646f984ce1d9fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
