@@ -24,6 +24,7 @@
 #include "src/trace_processor/importers/common/chunked_trace_reader.h"
 #include "src/trace_processor/importers/proto/proto_incremental_state.h"
 #include "src/trace_processor/importers/proto/proto_trace_tokenizer.h"
+#include "src/trace_processor/importers/proto/translation_table_module.h"
 
 namespace protozero {
 struct ConstBytes;
@@ -87,6 +88,7 @@ class ProtoTraceReader : public ChunkedTraceReader {
   TraceProcessorContext* context_;
 
   ProtoTraceTokenizer tokenizer_;
+  TranslationTableModule translation_table_module_;
 
   // Temporary. Currently trace packets do not have a timestamp, so the
   // timestamp given is latest_timestamp_.
