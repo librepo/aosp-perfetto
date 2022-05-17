@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1eba8ea7_b4d58ea0",
+        "filename": "test/trace_processor/performance/index",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1105075
+      },
+      "writtenOn": "2022-05-17T06:04:22Z",
+      "side": 1,
+      "message": "is it intentionally having 2 blank lines?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 0
+      },
+      "revId": "c6f3ba5b86eb2e38d42af28d98bbbffeb627ba20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
