@@ -16,6 +16,23 @@
       "message": "Hi Hector,\n\nCan you check this CL?",
       "revId": "c39e0b7b398ac8e0e19dd7248a4af65b5cba5662",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebdfdf28_00d0aff6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-05-17T11:36:25Z",
+      "side": 1,
+      "message": "lgtm!",
+      "revId": "c39e0b7b398ac8e0e19dd7248a4af65b5cba5662",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
