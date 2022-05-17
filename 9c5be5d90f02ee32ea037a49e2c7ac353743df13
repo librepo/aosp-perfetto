@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20092a8b_e3a94249",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-17T13:46:19Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "9c5be5d90f02ee32ea037a49e2c7ac353743df13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9a19f18_e3fcd372",
+        "filename": "src/trace_processor/importers/ftrace/thread_state_tracker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-17T13:46:19Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 70
+      },
+      "revId": "9c5be5d90f02ee32ea037a49e2c7ac353743df13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b25c207_dc60bc5f",
+        "filename": "src/trace_processor/importers/ftrace/thread_state_tracker.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-17T13:46:19Z",
+      "side": 1,
+      "message": "This file is missing copyright headers.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 68
+      },
+      "revId": "9c5be5d90f02ee32ea037a49e2c7ac353743df13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
