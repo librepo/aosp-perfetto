@@ -92,6 +92,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c44fed21_9b8b77f6",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_descriptors.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2737,
+      "author": {
+        "id": 1651802
+      },
+      "writtenOn": "2022-05-17T21:32:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "11fc4cbc_72bba6ce",
+      "range": {
+        "startLine": 2706,
+        "startChar": 6,
+        "endLine": 2737,
+        "endChar": 5
+      },
+      "revId": "c39e0b7b398ac8e0e19dd7248a4af65b5cba5662",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a50ed7f_f5ccc29f",
@@ -105,6 +129,30 @@
       "writtenOn": "2022-05-17T11:51:13Z",
       "side": 1,
       "message": "Why is this event moving?",
+      "range": {
+        "startLine": 3559,
+        "startChar": 10,
+        "endLine": 3569,
+        "endChar": 6
+      },
+      "revId": "c39e0b7b398ac8e0e19dd7248a4af65b5cba5662",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f7058d2_8a0d50e4",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_descriptors.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3569,
+      "author": {
+        "id": 1651802
+      },
+      "writtenOn": "2022-05-17T21:32:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6a50ed7f_f5ccc29f",
       "range": {
         "startLine": 3559,
         "startChar": 10,
@@ -140,6 +188,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c697b338_ebb1da89",
+        "filename": "src/traced/probes/ftrace/event_info.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4231,
+      "author": {
+        "id": 1651802
+      },
+      "writtenOn": "2022-05-17T21:32:15Z",
+      "side": 1,
+      "message": "Even though I followed the direction, this appeals at the same location.",
+      "parentUuid": "c1a207f3_8291bbb1",
+      "range": {
+        "startLine": 4230,
+        "startChar": 19,
+        "endLine": 4231,
+        "endChar": 21
+      },
+      "revId": "c39e0b7b398ac8e0e19dd7248a4af65b5cba5662",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "867bfac1_b24d666f",
         "filename": "test/trace_processor/fs/f2fs_iostat_app_bio.out",
         "patchSetId": 6
@@ -151,6 +223,30 @@
       "writtenOn": "2022-05-17T11:51:13Z",
       "side": 1,
       "message": "Instead of having one SQL + out file per event, can we instead having just a single SQL file + out file pair with the SQL query looking like:\n```\nSELECT\n  name,\n  ts,\n  value\nFROM\n  counter AS c\n  JOIN\n  counter_track AS ct\n  ON c.track_id \u003d ct.id\nORDER BY ts\n```\nThat way, you\u0027ll get coverage over all your events while not blowing up the number of tests.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 26
+      },
+      "revId": "c39e0b7b398ac8e0e19dd7248a4af65b5cba5662",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cd5ff76_618e7f09",
+        "filename": "test/trace_processor/fs/f2fs_iostat_app_bio.out",
+        "patchSetId": 6
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1651802
+      },
+      "writtenOn": "2022-05-17T21:32:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "867bfac1_b24d666f",
       "range": {
         "startLine": 1,
         "startChar": 0,
