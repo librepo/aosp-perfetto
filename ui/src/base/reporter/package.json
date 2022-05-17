@@ -1,0 +1,5 @@
+{
+  "name": "custom_reporter",
+  "description": "Custom test results reporter for Jest",
+  "version": "0.0.1"
+}
