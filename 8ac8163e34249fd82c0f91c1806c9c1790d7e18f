@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e946d201_7cc58f73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-05-17T15:08:11Z",
+      "side": 1,
+      "message": "Here\u0027s the data, BTW: https://docs.google.com/spreadsheets/d/1N8qqD5yQp5oLRI2yII7aT7FCk6Hc8ylQyYqkqmUbgT0/edit#gid\u003d0",
+      "parentUuid": "a1fd4af8_0cac8724",
+      "revId": "8ac8163e34249fd82c0f91c1806c9c1790d7e18f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "478f8646_074ea036",
@@ -66,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e21448f2_d819c441",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-05-17T15:08:11Z",
+      "side": 1,
+      "message": "Hm, I\u0027m not quite sure — we are capturing ContentView, which seems to be a bit more useful?\n\nUPD: added a list of child slices to https://docs.google.com/spreadsheets/d/1N8qqD5yQp5oLRI2yII7aT7FCk6Hc8ylQyYqkqmUbgT0/edit#gid\u003d1112153031",
+      "parentUuid": "d2425d97_63b73f87",
+      "range": {
+        "startLine": 181,
+        "startChar": 7,
+        "endLine": 181,
+        "endChar": 27
+      },
+      "revId": "8ac8163e34249fd82c0f91c1806c9c1790d7e18f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "074fcabe_95b0413b",
         "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks.sql",
         "patchSetId": 7
@@ -77,6 +119,24 @@
       "writtenOn": "2022-05-13T16:36:44Z",
       "side": 1,
       "message": "Does this ever fail when we have sub events? I would assume so, is it better to not have any event or one of the generic events so we know that a ChromeImageButton is on the screen?",
+      "revId": "8ac8163e34249fd82c0f91c1806c9c1790d7e18f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d34514e4_034f4b8f",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-05-17T15:08:11Z",
+      "side": 1,
+      "message": "Just to clarify your suggestion — if the list of slices is empty, we should take a look at the slices previously labelled as non-interesting and select one of those?\n\nIt sounds like a good idea, but I\u0027d like to do it as a follow-up.",
+      "parentUuid": "074fcabe_95b0413b",
       "revId": "8ac8163e34249fd82c0f91c1806c9c1790d7e18f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
