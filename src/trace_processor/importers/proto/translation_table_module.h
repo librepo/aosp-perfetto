@@ -27,15 +27,15 @@
 namespace perfetto {
 namespace trace_processor {
 
-class TranslationTableModule : public ProtoImporterModule {
+// Used directly in ProtoTraceReader, because it shouldn't go into TraceSorter.
+// Otherwise, trace events with negative timestamps (which happens for example
+// due to overflow) go before the translation table, and don't get translated.
+class TranslationTableModule {
  public:
-  explicit TranslationTableModule(TraceProcessorContext* context);
+  explicit TranslationTableModule(TraceProcessorContext* context)
+      : context_(context) {}
 
-  ~TranslationTableModule() override;
-
-  void ParsePacket(const protos::pbzero::TracePacket::Decoder& decoder,
-                   const TimestampedTracePiece& ttp,
-                   uint32_t field_id) override;
+  void ParseTranslationTable(protozero::ConstBytes translation_table_data);
 
  private:
   void ParseChromeHistogramRules(protozero::ConstBytes bytes);

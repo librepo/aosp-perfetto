@@ -52,7 +52,7 @@ namespace perfetto {
 namespace trace_processor {
 
 ProtoTraceReader::ProtoTraceReader(TraceProcessorContext* ctx)
-    : context_(ctx) {}
+    : context_(ctx), translation_table_module_(ctx) {}
 ProtoTraceReader::~ProtoTraceReader() = default;
 
 util::Status ProtoTraceReader::Parse(TraceBlobView blob) {
@@ -105,6 +105,11 @@ util::Status ProtoTraceReader::ParsePacket(TraceBlobView packet) {
   if (decoder.has_interned_data()) {
     auto field = decoder.interned_data();
     ParseInternedData(decoder, packet.slice(field.data, field.size));
+  }
+  if (decoder.has_translation_table()) {
+    translation_table_module_.ParseTranslationTable(
+        decoder.translation_table());
+    return util::OkStatus();
   }
 
   if (decoder.has_clock_snapshot()) {
