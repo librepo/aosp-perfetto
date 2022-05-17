@@ -33,6 +33,98 @@
       "message": "lgtm!",
       "revId": "c39e0b7b398ac8e0e19dd7248a4af65b5cba5662",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11fc4cbc_72bba6ce",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_descriptors.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2737,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-17T11:51:13Z",
+      "side": 1,
+      "message": "This should be at the end of the file - please do not manually edit this file but instead generate it with:\n```\ntools/gen_all \u003cout directory\u003e\n```\nas described at https://perfetto.dev/docs/contributing/common-tasks#add-a-new-ftrace-event",
+      "range": {
+        "startLine": 2706,
+        "startChar": 6,
+        "endLine": 2737,
+        "endChar": 5
+      },
+      "revId": "c39e0b7b398ac8e0e19dd7248a4af65b5cba5662",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a50ed7f_f5ccc29f",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_descriptors.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3569,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-17T11:51:13Z",
+      "side": 1,
+      "message": "Why is this event moving?",
+      "range": {
+        "startLine": 3559,
+        "startChar": 10,
+        "endLine": 3569,
+        "endChar": 6
+      },
+      "revId": "c39e0b7b398ac8e0e19dd7248a4af65b5cba5662",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1a207f3_8291bbb1",
+        "filename": "src/traced/probes/ftrace/event_info.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4231,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-17T11:51:13Z",
+      "side": 1,
+      "message": "As above: please do not manually edit this file.",
+      "range": {
+        "startLine": 4230,
+        "startChar": 19,
+        "endLine": 4231,
+        "endChar": 21
+      },
+      "revId": "c39e0b7b398ac8e0e19dd7248a4af65b5cba5662",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "867bfac1_b24d666f",
+        "filename": "test/trace_processor/fs/f2fs_iostat_app_bio.out",
+        "patchSetId": 6
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-17T11:51:13Z",
+      "side": 1,
+      "message": "Instead of having one SQL + out file per event, can we instead having just a single SQL file + out file pair with the SQL query looking like:\n```\nSELECT\n  name,\n  ts,\n  value\nFROM\n  counter AS c\n  JOIN\n  counter_track AS ct\n  ON c.track_id \u003d ct.id\nORDER BY ts\n```\nThat way, you\u0027ll get coverage over all your events while not blowing up the number of tests.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 26
+      },
+      "revId": "c39e0b7b398ac8e0e19dd7248a4af65b5cba5662",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
