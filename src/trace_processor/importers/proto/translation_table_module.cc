@@ -26,21 +26,10 @@ namespace trace_processor {
 
 using perfetto::protos::pbzero::TracePacket;
 
-TranslationTableModule::TranslationTableModule(TraceProcessorContext* context)
-    : context_(context) {
-  RegisterForField(TracePacket::kTranslationTableFieldNumber, context);
-}
-
-TranslationTableModule::~TranslationTableModule() = default;
-
-void TranslationTableModule::ParsePacket(const TracePacket::Decoder& decoder,
-                                         const TimestampedTracePiece& /*ttp*/,
-                                         uint32_t field_id) {
-  if (field_id != TracePacket::kTranslationTableFieldNumber) {
-    return;
-  }
+void TranslationTableModule::ParseTranslationTable(
+    protozero::ConstBytes translation_table_data) {
   const auto translation_table =
-      protos::pbzero::TranslationTable::Decoder(decoder.translation_table());
+      protos::pbzero::TranslationTable::Decoder(translation_table_data);
   if (translation_table.has_chrome_histogram()) {
     ParseChromeHistogramRules(translation_table.chrome_histogram());
   } else if (translation_table.has_chrome_user_event()) {
