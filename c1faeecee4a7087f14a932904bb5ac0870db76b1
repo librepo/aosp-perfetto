@@ -229,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce0b7763_68f4a6c2",
+        "filename": "src/trace_processor/importers/ftrace/thread_state_tracker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-05-17T13:32:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5614970e_4f37f77c",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 40
+      },
+      "revId": "c1faeecee4a7087f14a932904bb5ac0870db76b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6652bd1_c8a0d7ed",
@@ -323,6 +347,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23d8b639_376bef8e",
+        "filename": "src/trace_processor/importers/ftrace/thread_state_tracker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-05-17T13:32:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ee260ae2_156f2e07",
+      "range": {
+        "startLine": 111,
+        "startChar": 27,
+        "endLine": 112,
+        "endChar": 54
+      },
+      "revId": "c1faeecee4a7087f14a932904bb5ac0870db76b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b8351f5_1be2f306",
@@ -336,6 +384,30 @@
       "writtenOn": "2022-05-16T12:41:38Z",
       "side": 1,
       "message": "You can then delete all of this.",
+      "range": {
+        "startLine": 113,
+        "startChar": 3,
+        "endLine": 118,
+        "endChar": 0
+      },
+      "revId": "c1faeecee4a7087f14a932904bb5ac0870db76b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "883e2fcc_f983f577",
+        "filename": "src/trace_processor/importers/ftrace/thread_state_tracker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-05-17T13:32:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6b8351f5_1be2f306",
       "range": {
         "startLine": 113,
         "startChar": 3,
