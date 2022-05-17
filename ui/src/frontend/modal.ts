@@ -19,9 +19,11 @@ import * as m from 'mithril';
 // tslint:disable-next-line:no-any
 export type AnyAttrsVnode = m.Vnode<any, {}>;
 
+export type RedrawHandler = () => void;
+
 interface ModalDefinition {
   title: string;
-  content: AnyAttrsVnode;
+  content: AnyAttrsVnode|((handler: RedrawHandler) => AnyAttrsVnode);
   buttons: Button[];
 }
 
@@ -49,17 +51,34 @@ function getOrCreateDOM() {
 
 export async function showModal(attrs: ModalDefinition): Promise<void> {
   const modal = getOrCreateDOM();
-  m.render(
-      modal,
-      m('.modal-overlay[data-micromodal-close]',
-        {tabindex: -1},
-        m('.modal-container[aria-labelledby=mm-title][aria-model][role=dialog]',
-          m('header.modal-header',
-            m('h2.modal-title', {id: 'mm-title'}, attrs.title),
-            m('button.modal-close[aria-label=Close Modal]' +
-              '[data-micromodal-close]')),
-          m('main.modal-content', attrs.content),
-          m('footer.modal-footer', ...makeButtons(attrs.buttons)))));
+
+  function draw(content: AnyAttrsVnode) {
+    m.render(
+        modal,
+        m('.modal-overlay[data-micromodal-close]',
+          {tabindex: -1},
+          m('.modal-container[aria-labelledby=mm-title][aria-model][role=dialog]',
+            m('header.modal-header',
+              m('h2.modal-title', {id: 'mm-title'}, attrs.title),
+              m('button.modal-close[aria-label=Close Modal]' +
+                '[data-micromodal-close]')),
+            m('main.modal-content', content),
+            m('footer.modal-footer', ...makeButtons(attrs.buttons)))));
+  }
+
+  // Without a separate declaration, information about types is not propagated
+  // inside the conditionals.
+  const content = attrs.content;
+  if (typeof content === 'function') {
+    const contentFunction: (handler: RedrawHandler) => AnyAttrsVnode = content;
+    function callback() {
+      draw(contentFunction(callback));
+    }
+    callback();
+  } else {
+    draw(content);
+  }
+
   return new Promise(resolve => {
     MicroModal.show(
         'main-modal', {onClose: () => resolve(), awaitCloseAnimation: true});
