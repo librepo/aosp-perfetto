@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dadf4b1_66c52283",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-18T16:20:24Z",
+      "side": 1,
+      "message": "Marcin is out this week (will be back next) but once he gives LGTM, we can proceed with this.",
+      "revId": "190874dcee8492cb284049ad1f50678b30856ef6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
