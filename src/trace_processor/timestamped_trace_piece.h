@@ -102,11 +102,8 @@ struct PERFETTO_TTS_ALIGNMENT TimestampedTracePiece {
     kSystraceLine,
   };
 
-  TimestampedTracePiece(int64_t ts,
-                        uint64_t idx,
-                        TraceBlobView tbv,
-                        RefPtr<PacketSequenceStateGeneration> sequence_state)
-      : packet_data{std::move(tbv), std::move(sequence_state)},
+  TimestampedTracePiece(int64_t ts, uint64_t idx, TracePacketData tbd)
+      : packet_data{std::move(tbd.packet), std::move(tbd.sequence_state)},
         timestamp(ts),
         packet_idx(idx),
         type(Type::kTracePacket) {}

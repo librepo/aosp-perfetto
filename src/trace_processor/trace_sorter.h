@@ -93,42 +93,60 @@ class TraceSorter {
   inline void PushTracePacket(int64_t timestamp,
                               PacketSequenceState* state,
                               TraceBlobView packet) {
-    AppendNonFtraceEvent(TimestampedTracePiece(timestamp, packet_idx_++,
-                                               std::move(packet),
-                                               state->current_generation()));
+    uint64_t packet_idx = packet_idx_++;
+    trace_packets_.push_back(
+        TracePacketData{std::move(packet), state->current_generation()});
+    placements_.Insert(
+        packet_idx, Placement{Type::kTracePacket, trace_packets_.size() - 1});
+    AppendNonFtraceEvent(TsAndPackageIdx{timestamp, packet_idx});
   }
 
   inline void PushJsonValue(int64_t timestamp, std::string json_value) {
-    AppendNonFtraceEvent(
-        TimestampedTracePiece(timestamp, packet_idx_++, std::move(json_value)));
+    uint64_t packet_idx = packet_idx_++;
+    json_values_.push_back(std::move(json_value));
+    placements_.Insert(packet_idx,
+                       Placement{Type::kJsonValue, json_values_.size() - 1});
+    AppendNonFtraceEvent(TsAndPackageIdx{timestamp, packet_idx});
   }
 
   inline void PushFuchsiaRecord(int64_t timestamp,
                                 std::unique_ptr<FuchsiaRecord> record) {
-    AppendNonFtraceEvent(
-        TimestampedTracePiece(timestamp, packet_idx_++, std::move(record)));
+    uint64_t packet_idx = packet_idx_++;
+    fuchsia_records_.push_back(std::move(record));
+    placements_.Insert(
+        packet_idx, Placement{Type::kFuchsiaRecord, trace_packets_.size() - 1});
+    AppendNonFtraceEvent(TsAndPackageIdx{timestamp, packet_idx});
   }
 
   inline void PushSystraceLine(std::unique_ptr<SystraceLine> systrace_line) {
-    int64_t timestamp = systrace_line->ts;
-    AppendNonFtraceEvent(TimestampedTracePiece(timestamp, packet_idx_++,
-                                               std::move(systrace_line)));
+    uint64_t packet_idx = packet_idx_++;
+    systrace_lines_.push_back(std::move(systrace_line));
+    placements_.Insert(
+        packet_idx, Placement{Type::kSystraceLine, trace_packets_.size() - 1});
+    AppendNonFtraceEvent(TsAndPackageIdx{systrace_line->ts, packet_idx});
   }
 
   inline void PushTrackEventPacket(int64_t timestamp,
                                    std::unique_ptr<TrackEventData> data) {
-    AppendNonFtraceEvent(
-        TimestampedTracePiece(timestamp, packet_idx_++, std::move(data)));
+    uint64_t packet_idx = packet_idx_++;
+    track_events_.push_back(std::move(data));
+    placements_.Insert(packet_idx,
+                       Placement{Type::kTrackEvent, trace_packets_.size() - 1});
+    AppendNonFtraceEvent(TsAndPackageIdx{timestamp, packet_idx});
   }
 
   inline void PushFtraceEvent(uint32_t cpu,
                               int64_t timestamp,
                               TraceBlobView event,
                               PacketSequenceState* state) {
+    uint64_t packet_idx = packet_idx_++;
+    ftrace_events_.push_back(
+        FtraceEventData{std::move(event), state->current_generation()});
+    placements_.Insert(
+        packet_idx, Placement{Type::kFtraceEvent, trace_packets_.size() - 1});
+    // TODO(annaoz): What is going on?
     auto* queue = GetQueue(cpu + 1);
-    queue->Append(TimestampedTracePiece(
-        timestamp, packet_idx_++,
-        FtraceEventData{std::move(event), state->current_generation()}));
+    queue->Append(TsAndPackageIdx{timestamp, packet_idx});
     UpdateGlobalTs(queue);
   }
   inline void PushInlineFtraceEvent(uint32_t cpu,
@@ -140,17 +158,24 @@ class TraceSorter {
     // of the batch. We can do better as both sub-sequences are sorted however.
     // Consider adding extra queues, or pushing them in a merge-sort fashion
     // instead.
+    uint64_t packet_idx = packet_idx_++;
+    inline_sched_switches_.push_back(std::move(inline_sched_switch));
+
+    placements_.Insert(packet_idx, Placement{Type::kInlineSchedSwitch,
+                                             trace_packets_.size() - 1});
     auto* queue = GetQueue(cpu + 1);
-    queue->Append(
-        TimestampedTracePiece(timestamp, packet_idx_++, inline_sched_switch));
+    queue->Append(TsAndPackageIdx{timestamp, packet_idx});
     UpdateGlobalTs(queue);
   }
   inline void PushInlineFtraceEvent(uint32_t cpu,
                                     int64_t timestamp,
                                     InlineSchedWaking inline_sched_waking) {
+    uint64_t packet_idx = packet_idx_++;
+    inline_sched_wakings_.push_back(std::move(inline_sched_waking));
+    placements_.Insert(packet_idx, Placement{Type::kInlineSchedWaking,
+                                             trace_packets_.size() - 1});
     auto* queue = GetQueue(cpu + 1);
-    queue->Append(
-        TimestampedTracePiece(timestamp, packet_idx_++, inline_sched_waking));
+    queue->Append(TsAndPackageIdx{timestamp, packet_idx});
     UpdateGlobalTs(queue);
   }
 
@@ -180,8 +205,47 @@ class TraceSorter {
  private:
   static constexpr uint32_t kNoBatch = std::numeric_limits<uint32_t>::max();
 
+  struct TsAndPackageIdx {
+    int64_t timestamp;
+    uint64_t packet_idx;
+    // TsAndPackageIdx(const TsAndPackageIdx&) = delete;
+    // TsAndPackageIdx& operator=(const TsAndPackageIdx&) = delete;
+    // TsAndPackageIdx& operator=(TsAndPackageIdx&& ttp) {
+    //   if (this != &ttp) {
+    //     // First invoke the destructor and then invoke the move constructor
+    //     // inline via placement-new to implement move-assignment.
+    //     this->~TsAndPackageIdx();
+    //     new (this) TsAndPackageIdx(std::move(ttp));
+    //   }
+    //   return *this;
+    // }
+    // For std::lower_bound().
+    static inline bool Compare(const TsAndPackageIdx& x, int64_t ts) {
+      return x.timestamp < ts;
+    }
+
+    // For std::sort().
+    inline bool operator<(const TsAndPackageIdx& o) const {
+      return timestamp < o.timestamp ||
+             (timestamp == o.timestamp && packet_idx < o.packet_idx);
+    }
+
+    friend void swap(TsAndPackageIdx& a, TsAndPackageIdx& b) {
+      // We know that TimestampedTracePiece is 64-byte aligned (because of the
+      // alignas(64) in the declaration above). We also know that swapping it is
+      // trivial and we can just swap the memory without invoking move
+      // operators. The cast to aligned_storage below allows the compiler to
+      // turn this into a bunch of movaps with large XMM registers (128/256/512
+      // bit depending on -mavx).
+      using AS = typename std::aligned_storage<sizeof(TsAndPackageIdx),
+                                               alignof(TsAndPackageIdx)>::type;
+      using std::swap;
+      swap(reinterpret_cast<AS&>(a), reinterpret_cast<AS&>(b));
+    }
+  };
+
   struct Queue {
-    inline void Append(TimestampedTracePiece ttp) {
+    inline void Append(TsAndPackageIdx ttp) {
       const int64_t timestamp = ttp.timestamp;
       events_.emplace_back(std::move(ttp));
       min_ts_ = std::min(min_ts_, timestamp);
@@ -210,7 +274,7 @@ class TraceSorter {
     bool needs_sorting() const { return sort_start_idx_ != 0; }
     void Sort();
 
-    base::CircularQueue<TimestampedTracePiece> events_;
+    base::CircularQueue<TsAndPackageIdx> events_;
     int64_t min_ts_ = std::numeric_limits<int64_t>::max();
     int64_t max_ts_ = 0;
     size_t sort_start_idx_ = 0;
@@ -225,7 +289,7 @@ class TraceSorter {
     return &queues_[index];
   }
 
-  inline void AppendNonFtraceEvent(TimestampedTracePiece ttp) {
+  inline void AppendNonFtraceEvent(TsAndPackageIdx ttp) {
     Queue* queue = GetQueue(0);
     queue->Append(std::move(ttp));
     UpdateGlobalTs(queue);
@@ -236,8 +300,11 @@ class TraceSorter {
     global_max_ts_ = std::max(global_max_ts_, queue->max_ts_);
   }
 
+  TimestampedTracePiece createTimestampedTracePiece(
+      TsAndPackageIdx ts_and_package_idx);
+
   void MaybePushEvent(size_t queue_idx,
-                      TimestampedTracePiece ttp) PERFETTO_ALWAYS_INLINE;
+                      TsAndPackageIdx ttp) PERFETTO_ALWAYS_INLINE;
 
   TraceProcessorContext* context_;
   std::unique_ptr<TraceParser> parser_;
@@ -273,6 +340,34 @@ class TraceSorter {
 
   // max(e.ts for e pushed to next stage)
   int64_t latest_pushed_event_ts_ = std::numeric_limits<int64_t>::min();
+
+  enum class Type {
+    kInvalid = 0,
+    kFtraceEvent,
+    kTracePacket,
+    kInlineSchedSwitch,
+    kInlineSchedWaking,
+    kJsonValue,
+    kFuchsiaRecord,
+    kTrackEvent,
+    kSystraceLine,
+  };
+
+  std::vector<FtraceEventData> ftrace_events_;
+  std::vector<TracePacketData> trace_packets_;
+  std::vector<InlineSchedSwitch> inline_sched_switches_;
+  std::vector<InlineSchedWaking> inline_sched_wakings_;
+  std::vector<std::string> json_values_;
+  std::vector<std::unique_ptr<FuchsiaRecord>> fuchsia_records_;
+  std::vector<std::unique_ptr<TrackEventData>> track_events_;
+  std::vector<std::unique_ptr<SystraceLine>> systrace_lines_;
+
+  struct Placement {
+    Type type;
+    size_t idx;
+  };
+
+  base::FlatHashMap<uint64_t, Placement> placements_;
 };
 
 }  // namespace trace_processor

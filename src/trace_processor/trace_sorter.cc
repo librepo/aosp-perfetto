@@ -50,7 +50,7 @@ void TraceSorter::Queue::Sort() {
   auto sort_end = events_.begin() + static_cast<ssize_t>(sort_start_idx_);
   PERFETTO_DCHECK(std::is_sorted(events_.begin(), sort_end));
   auto sort_begin = std::lower_bound(events_.begin(), sort_end, sort_min_ts_,
-                                     &TimestampedTracePiece::Compare);
+                                     &TsAndPackageIdx::Compare);
   std::sort(sort_begin, events_.end());
   sort_start_idx_ = 0;
   sort_min_ts_ = 0;
@@ -174,7 +174,48 @@ void TraceSorter::SortAndExtractEventsUntilPacket(uint64_t limit_packet_idx) {
 #endif
 }
 
-void TraceSorter::MaybePushEvent(size_t queue_idx, TimestampedTracePiece ttp) {
+TimestampedTracePiece TraceSorter::createTimestampedTracePiece(
+    TsAndPackageIdx ts_and_package_idx) {
+  auto plc = placements_[ts_and_package_idx.packet_idx];
+  switch (plc.type) {
+    case Type::kInlineSchedSwitch:
+      return TimestampedTracePiece(ts_and_package_idx.timestamp,
+                                   ts_and_package_idx.packet_idx,
+                                   inline_sched_switches_[plc.idx]);
+    case Type::kInlineSchedWaking:
+      return TimestampedTracePiece(ts_and_package_idx.timestamp,
+                                   ts_and_package_idx.packet_idx,
+                                   inline_sched_wakings_[plc.idx]);
+    case Type::kFtraceEvent:
+      return TimestampedTracePiece(ts_and_package_idx.timestamp,
+                                   ts_and_package_idx.packet_idx,
+                                   std::move(ftrace_events_[plc.idx]));
+    case Type::kTracePacket:
+      return TimestampedTracePiece(ts_and_package_idx.timestamp,
+                                   ts_and_package_idx.packet_idx,
+                                   std::move(trace_packets_[plc.idx]));
+    case Type::kJsonValue:
+      return TimestampedTracePiece(ts_and_package_idx.timestamp,
+                                   ts_and_package_idx.packet_idx,
+                                   json_values_[plc.idx]);
+    case Type::kFuchsiaRecord:
+      return TimestampedTracePiece(ts_and_package_idx.timestamp,
+                                   ts_and_package_idx.packet_idx,
+                                   std::move(fuchsia_records_[plc.idx]));
+    case Type::kTrackEvent:
+      return TimestampedTracePiece(ts_and_package_idx.timestamp,
+                                   ts_and_package_idx.packet_idx,
+                                   std::move(track_events_[plc.idx]));
+    case Type::kSystraceLine:
+      return TimestampedTracePiece(ts_and_package_idx.timestamp,
+                                   ts_and_package_idx.packet_idx,
+                                   std::move(systrace_lines_[plc.idx]));
+    case Type::kInvalid:
+      PERFETTO_FATAL("Package type invalid");
+  }
+}
+
+void TraceSorter::MaybePushEvent(size_t queue_idx, TsAndPackageIdx ttp) {
   int64_t timestamp = ttp.timestamp;
   if (timestamp < latest_pushed_event_ts_)
     context_->storage->IncrementStats(stats::sorter_push_event_out_of_order);
@@ -186,11 +227,12 @@ void TraceSorter::MaybePushEvent(size_t queue_idx, TimestampedTracePiece ttp) {
 
   if (queue_idx == 0) {
     // queues_[0] is for non-ftrace packets.
-    parser_->ParseTracePacket(timestamp, std::move(ttp));
+    parser_->ParseTracePacket(timestamp, createTimestampedTracePiece(ttp));
   } else {
     // Ftrace queues start at offset 1. So queues_[1] = cpu[0] and so on.
     uint32_t cpu = static_cast<uint32_t>(queue_idx - 1);
-    parser_->ParseFtracePacket(cpu, timestamp, std::move(ttp));
+    parser_->ParseFtracePacket(cpu, timestamp,
+                               createTimestampedTracePiece(ttp));
   }
 }
 
