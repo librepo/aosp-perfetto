@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2992dee8_5cbad28a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-18T13:31:26Z",
+      "side": 1,
+      "message": "+1 from my side. Would like hjd@ to have a pass as well if possible, but overall makes sense. Thanks",
+      "revId": "794b13b2580609c70f92e012e80af29135bf996d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2981dc2b_ad075f2d",
+        "filename": "ui/src/frontend/record_page_v2.ts",
+        "patchSetId": 17
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-18T13:31:26Z",
+      "side": 1,
+      "message": "what happens if the v2 flag is off? isn\u0027t this going to stay undefined and hit the assert?",
+      "range": {
+        "startLine": 673,
+        "startChar": 19,
+        "endLine": 673,
+        "endChar": 36
+      },
+      "revId": "794b13b2580609c70f92e012e80af29135bf996d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
