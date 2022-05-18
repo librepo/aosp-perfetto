@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e580d47_eeb8e466",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-05-18T09:41:22Z",
+      "side": 1,
+      "message": "Thanks!\n\nI did a quick code search of the --trace-to_text_binary option and it appears to be referenced here:\n\nhttps://cs.android.com/android/platform/superproject/+/master:external/perfetto/docs/reference/heap_profile-cli.md\n\nCould you please update that as well?",
+      "revId": "853560bff0569291b2d57c5f920d804388bee618",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
