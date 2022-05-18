@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a43274d6_0111ffc7",
+        "filename": "src/trace_processor/importers/proto/proto_trace_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-18T17:05:02Z",
+      "side": 1,
+      "message": "You don\u0027t need to do this. You can override TokenizePacket directly in TranslationTableModule.",
+      "range": {
+        "startLine": 108,
+        "startChar": 3,
+        "endLine": 114,
+        "endChar": 0
+      },
+      "revId": "200b473582b843e3be13550786d2ac33b8fb3164",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09b013b8_92fc6d20",
+        "filename": "src/trace_processor/importers/proto/proto_trace_reader.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-18T17:05:02Z",
+      "side": 1,
+      "message": "This should not be necessary (see below).",
+      "range": {
+        "startLine": 90,
+        "startChar": 33,
+        "endLine": 92,
+        "endChar": 0
+      },
+      "revId": "200b473582b843e3be13550786d2ac33b8fb3164",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
