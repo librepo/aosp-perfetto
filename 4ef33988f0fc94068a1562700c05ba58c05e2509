@@ -33,6 +33,24 @@
       "message": "\u003e Patch Set 11: Code-Review-1\n\u003e \n\u003e FAIL:\n\u003e  https://ci.perfetto.dev/#!/logs/20220518194001--cls-2088903-11--ui-clang-x86_64-release (FAILED)\n\u003e PASS:\n\u003e  https://ci.perfetto.dev/#!/logs/20220518194001--cls-2088903-11--linux-clang-x86-asan_lsan\n\u003e  https://ci.perfetto.dev/#!/logs/20220518194001--cls-2088903-11--linux-gcc7-x86_64-release\n\u003e  https://ci.perfetto.dev/#!/logs/20220518194001--cls-2088903-11--android-clang-arm-release\n\u003e  https://ci.perfetto.dev/#!/logs/20220518194001--cls-2088903-11--linux-clang-x86_64-bazel\n\u003e  https://ci.perfetto.dev/#!/logs/20220518194001--cls-2088903-11--linux-clang-x86_64-debug\n\u003e  https://ci.perfetto.dev/#!/logs/20220518194001--cls-2088903-11--linux-clang-x86_64-tsan\n\u003e  https://ci.perfetto.dev/#!/logs/20220518194001--cls-2088903-11--linux-clang-x86_64-libfuzzer\n\u003e  https://ci.perfetto.dev/#!/logs/20220518194001--cls-2088903-11--linux-clang-x86_64-msan\n\u003e  https://ci.perfetto.dev/#!/logs/20220518194001--cls-2088903-11--linux-clang-x86_64-asan_lsan\n\u003e  https://ci.perfetto.dev/#!/logs/20220518194001--cls-2088903-11--android-clang-arm-asan\n\u003e Artifacts:\n\u003e  https://storage.googleapis.com/perfetto-ci-artifacts/20220518194001--cls-2088903-11--ui-clang-x86_64-release/ui/index.html\n\u003e CI page for this CL:\n\u003e  https://ci.perfetto.dev/#!/cls/2088903\n\nHmm, I don\u0027t get it. How can I make this passed?\nI followed this (https://perfetto.dev/docs/contributing/common-tasks#add-a-new-ftrace-event).\nAre these below files the cause of this failure? I am not sure when they are included in my CL.\ntest/data/ui-screenshots/ui-android_trace_30s_expand_camera.png.sha256 \ntest/data/ui-screenshots/ui-android_trace_30s_load.png.sha256 \ntest/data/ui-screenshots/ui-chrome_rendering_desktop_select_slice_with_flows.png.sha256 \ntest/data/ui-screenshots/ui-routing_navigate_navigate_back_and_forward.png.sha256 ",
       "revId": "4ef33988f0fc94068a1562700c05ba58c05e2509",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7d76867_a7d1515a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1651802
+      },
+      "writtenOn": "2022-05-18T20:24:13Z",
+      "side": 1,
+      "message": "Ah, maybe I need to rebaseline UI tests.",
+      "parentUuid": "c36639c5_f9031ad2",
+      "revId": "4ef33988f0fc94068a1562700c05ba58c05e2509",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
