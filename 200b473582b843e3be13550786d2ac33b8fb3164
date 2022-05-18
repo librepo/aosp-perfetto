@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9befe3ec_1288e775",
+        "filename": "src/trace_processor/importers/proto/proto_trace_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-05-18T17:22:27Z",
+      "side": 1,
+      "message": "Done.\n\nA quick question: why is this different for interned data - i.e. why is interned data not handled similarly in some module, rather than being parsed directly here?",
+      "parentUuid": "a43274d6_0111ffc7",
+      "range": {
+        "startLine": 108,
+        "startChar": 3,
+        "endLine": 114,
+        "endChar": 0
+      },
+      "revId": "200b473582b843e3be13550786d2ac33b8fb3164",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09b013b8_92fc6d20",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-05-18T17:05:02Z",
       "side": 1,
       "message": "This should not be necessary (see below).",
+      "range": {
+        "startLine": 90,
+        "startChar": 33,
+        "endLine": 92,
+        "endChar": 0
+      },
+      "revId": "200b473582b843e3be13550786d2ac33b8fb3164",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "461c994a_bb04458d",
+        "filename": "src/trace_processor/importers/proto/proto_trace_reader.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-05-18T17:22:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09b013b8_92fc6d20",
       "range": {
         "startLine": 90,
         "startChar": 33,
