@@ -210,6 +210,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b68f2f4_2273e2f1",
+        "filename": "src/traced/probes/ftrace/event_info.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4231,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-18T14:24:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c697b338_ebb1da89",
+      "range": {
+        "startLine": 4230,
+        "startChar": 19,
+        "endLine": 4231,
+        "endChar": 21
+      },
+      "revId": "c39e0b7b398ac8e0e19dd7248a4af65b5cba5662",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "867bfac1_b24d666f",
