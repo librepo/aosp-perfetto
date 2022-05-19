@@ -16,6 +16,23 @@
       "message": "Thanks! Just to clarify - afaics this only adds a new tool that can be used manually, not changing the current presubmit behaviour, is that correct?",
       "revId": "4dc1cdc8f80c59ea72cb472eb0b1f67ba2e324d2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f89a4d43_582f7ed7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-19T10:46:01Z",
+      "side": 1,
+      "message": "LGTM but 2 questions:\n\n1. Is there a way to make it so that git cl format ignores JS/TS files rather than saying \"please run git cl format --js\" ?\n\n2. Should we adopt some google-wide eslint config? Is there such at hing even?",
+      "revId": "4dc1cdc8f80c59ea72cb472eb0b1f67ba2e324d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
