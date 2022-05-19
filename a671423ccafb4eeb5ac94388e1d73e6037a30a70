@@ -34,6 +34,24 @@
       "parentUuid": "1df1830e_973323ab",
       "revId": "a671423ccafb4eeb5ac94388e1d73e6037a30a70",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7c0173a_268d1fa1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-19T10:55:11Z",
+      "side": 1,
+      "message": "Maybe do something windows-specific here.\nNot sure if there is a pythonic way to avoid the if + exec/subprocess\nFeels like this should be a more generic problem",
+      "parentUuid": "1df1830e_973323ab",
+      "revId": "a671423ccafb4eeb5ac94388e1d73e6037a30a70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
