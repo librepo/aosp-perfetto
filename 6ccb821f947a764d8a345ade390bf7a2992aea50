@@ -16,6 +16,29 @@
       "message": "PTAL?",
       "revId": "6ccb821f947a764d8a345ade390bf7a2992aea50",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dba0ec42_25e00d94",
+        "filename": "ui/src/frontend/trace_info_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-05-19T17:10:24Z",
+      "side": 1,
+      "message": "Nit: most of the queries are indented in the code, can you do that? I\u0027d write it in a way that the first line of query have two more spaces than the line above.",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 4
+      },
+      "revId": "6ccb821f947a764d8a345ade390bf7a2992aea50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
