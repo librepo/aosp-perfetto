@@ -89,6 +89,7 @@ import {
   TraceErrorController,
 } from './trace_error_controller';
 import {
+  TRACE_STREAMING_STOPPED,
   TraceBufferStream,
   TraceFileStream,
   TraceHttpStream,
@@ -146,17 +147,24 @@ export class TraceController extends Controller<States> {
     switch (this.state) {
       case 'init':
         this.loadTrace()
-          .then(mode => {
-            globals.dispatch(Actions.setEngineReady({
-              engineId: this.engineId,
-              ready: true,
-              mode,
-            }));
-          })
-          .catch(err => {
-            this.updateStatus(`${err}`);
-            throw err;
-          });
+            .then(mode => {
+              globals.dispatch(Actions.setEngineReady({
+                engineId: this.engineId,
+                ready: true,
+                mode,
+              }));
+            })
+            .catch(err => {
+              if (err.message === TRACE_STREAMING_STOPPED) {
+                globals.dispatch(Actions.setIndividualEngineFailed({
+                  engineId: this.engineId,
+                  failure: TRACE_STREAMING_STOPPED
+                }));
+                return;
+              }
+              this.updateStatus(`${err}`);
+              throw err;
+            });
         this.updateStatus('Opening trace');
         this.setState('loading_trace');
         break;
@@ -317,6 +325,8 @@ export class TraceController extends Controller<States> {
       traceStream = new TraceHttpStream(engineCfg.source.url);
     } else if (engineCfg.source.type === 'HTTP_RPC') {
       traceStream = undefined;
+    } else if (engineCfg.source.type === 'RECORDING') {
+      traceStream = frontendGlobals.traceRecordingStream;
     } else {
       throw new Error(`Unknown source: ${JSON.stringify(engineCfg.source)}`);
     }
@@ -333,7 +343,7 @@ export class TraceController extends Controller<States> {
         await this.engine.parse(res.data);
         const elapsed = (performance.now() - tStart) / 1000;
         let status = 'Loading trace ';
-        if (res.bytesTotal > 0) {
+        if (res.bytesTotal) {
           const progress = Math.round(res.bytesRead / res.bytesTotal * 100);
           status += `${progress}%`;
         } else {

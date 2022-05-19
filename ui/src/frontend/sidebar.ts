@@ -589,8 +589,9 @@ function downloadTrace(e: Event) {
   if (src.type === 'URL') {
     url = src.url;
     fileName = url.split('/').slice(-1)[0];
-  } else if (src.type === 'ARRAY_BUFFER') {
-    const blob = new Blob([src.buffer], {type: 'application/octet-stream'});
+  } else if (src.type === 'ARRAY_BUFFER' || src.type === 'RECORDING') {
+    const blob = new Blob(
+        [assertExists(src.buffer)], {type: 'application/octet-stream'});
     if (src.fileName) {
       fileName = src.fileName;
     }

@@ -92,7 +92,7 @@ class Omnibox implements m.ClassComponent {
     const msgTTL = globals.state.status.timestamp + 1 - Date.now() / 1e3;
     let enginesAreBusy = false;
     for (const engine of Object.values(globals.state.engines)) {
-      enginesAreBusy = enginesAreBusy || !engine.ready;
+      enginesAreBusy = enginesAreBusy || (!engine.ready && !engine.failed);
     }
 
     if (msgTTL > 0 || enginesAreBusy) {
@@ -176,8 +176,8 @@ class Progress implements m.ClassComponent {
   loadingAnimation() {
     if (this.progressBar === undefined) return;
     const engine = globals.getCurrentEngine();
-    if ((engine && !engine.ready) || globals.numQueuedQueries > 0 ||
-        taskTracker.hasPendingTasks()) {
+    if ((engine && !engine.ready && !engine.failed) ||
+        globals.numQueuedQueries > 0 || taskTracker.hasPendingTasks()) {
       this.progressBar.classList.add('progress-anim');
     } else {
       this.progressBar.classList.remove('progress-anim');
