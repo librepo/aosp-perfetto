@@ -33,6 +33,24 @@
       "message": "Are there active users of V1 that we need to alert about this? (I presume it\u0027s just our team if any?)",
       "revId": "29d29ba245ce5a396529c84994ff1a2062a7cae5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad5171d2_a67d8bd6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-05-19T11:03:16Z",
+      "side": 1,
+      "message": "I don\u0027t have information about anyone using it, I can ask on some mailing lists if you would like me to verify?",
+      "parentUuid": "79a4d93b_68de26f1",
+      "revId": "29d29ba245ce5a396529c84994ff1a2062a7cae5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
