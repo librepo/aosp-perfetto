@@ -12,8 +12,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import * as protobuf from 'protobufjs/minimal';
-
 import {defer, Deferred} from '../../base/deferred';
 import {assertExists, assertFalse, assertTrue} from '../../base/logging';
 import {
@@ -27,7 +25,6 @@ import {
   GetTraceStatsResponse,
   IMethodInfo,
   IPCFrame,
-  ISlice,
   ITraceStats,
   ReadBuffersRequest,
   ReadBuffersResponse,
@@ -45,10 +42,6 @@ const WIRE_PROTOCOL_HEADER_SIZE = 4;
 // See basic_types.h (kIPCBufferSize) for more details.
 const MAX_IPC_BUFFER_SIZE = 128 * 1024;
 
-const PROTO_LEN_DELIMITED_WIRE_TYPE = 2;
-const TRACE_PACKET_PROTO_ID = 1;
-const TRACE_PACKET_PROTO_TAG =
-    (TRACE_PACKET_PROTO_ID << 3) | PROTO_LEN_DELIMITED_WIRE_TYPE;
 
 function parseMessageSize(buffer: Uint8Array) {
   const dv = new DataView(buffer.buffer, buffer.byteOffset, buffer.length);
@@ -69,18 +62,15 @@ export class TracedTracingSession implements TracingSession {
   private resolveBindingPromise!: Deferred<void>;
   private requestMethods = new Map<number, string>();
 
-  // Needed for ReadBufferResponse: all the trace packets are split into
-  // several slices. |partialPacket| is the buffer for them. Once we receive a
-  // slice with the flag |lastSliceForPacket|, a new packet is created.
-  private partialPacket: ISlice[] = [];
-  // Accumulates trace packets into a proto trace file..
-  private traceProtoWriter = protobuf.Writer.create();
-
   // Wire protocol request ID. After each request it is increased. It is needed
   // to keep track of the type of request, and parse the response correctly.
   private requestId = 1;
 
   private pendingStatsMessages = new Array<Deferred<ITraceStats>>();
+
+  // Keeps track of whether we sent the first chunk of the trace to the
+  // onTraceData callback.
+  private streamedFirstChunk!: boolean;
 
   // The bytestream is obtained when creating a connection with a target.
   // For instance, the AdbStream is obtained from a connection with an Adb
@@ -96,6 +86,7 @@ export class TracedTracingSession implements TracingSession {
     const duration = config.durationMs;
     this.tracingSessionListener.onStatus(`Recording in progress${
         duration ? ' for ' + duration.toString() + ' ms' : ''}...`);
+    this.streamedFirstChunk = false;
 
     const enableTracingRequest = new EnableTracingRequest();
     enableTracingRequest.traceConfig = config;
@@ -105,6 +96,7 @@ export class TracedTracingSession implements TracingSession {
   }
 
   cancel(): void {
+    this.tracingSessionListener.onTraceCancelled();
     this.terminateConnection();
   }
 
@@ -295,33 +287,14 @@ export class TracedTracingSession implements TracingSession {
       const data = {...decoder(msgInvokeMethodReply.replyProto)};
 
       if (method === 'ReadBuffers') {
-        if (data.slices) {
-          for (const slice of data.slices) {
-            this.partialPacket.push(slice);
-            if (slice.lastSliceForPacket) {
-              let bufferSize = 0;
-              for (const slice of this.partialPacket) {
-                bufferSize += slice.data!.length;
-              }
-              const tracePacket = new Uint8Array(bufferSize);
-              let written = 0;
-              for (const slice of this.partialPacket) {
-                const data = slice.data!;
-                tracePacket.set(data, written);
-                written += data.length;
-              }
-              this.traceProtoWriter.uint32(TRACE_PACKET_PROTO_TAG);
-              this.traceProtoWriter.bytes(tracePacket);
-              this.partialPacket = [];
-            }
-          }
-        }
-        if (msgInvokeMethodReply.hasMore === false) {
-          // TODO(octaviant): b/227429044
-          // See if it's possible to stream the trace into the TP while still
-          // being able to cache the trace.
-          this.tracingSessionListener.onTraceData(
-              this.traceProtoWriter.finish());
+        const isLastChunk = msgInvokeMethodReply.hasMore === false;
+        this.tracingSessionListener.onTraceData({
+          slices: data.slices || [],
+          isFirstChunk: !this.streamedFirstChunk,
+          isLastChunk
+        });
+        this.streamedFirstChunk = true;
+        if (isLastChunk) {
           this.terminateConnection();
         }
       } else if (method === 'EnableTracing') {
@@ -346,6 +319,7 @@ export class TracedTracingSession implements TracingSession {
   }
 
   private raiseError(message: string): void {
+    this.tracingSessionListener.onTraceCancelled();
     this.terminateConnection();
     this.tracingSessionListener.onError(message);
   }

@@ -24,6 +24,7 @@ import {
 } from '../common/recordingV2/recording_config_utils';
 import {
   OnTargetChangedCallback,
+  RecordingChunk,
   RecordingTargetV2,
   TargetInfo,
   TracingSession
@@ -35,6 +36,7 @@ import {
   targetFactoryRegistry
 } from '../common/recordingV2/target_factory_registry';
 import {hasActiveProbes} from '../common/state';
+import {TraceRecordingStream} from '../controller/trace_stream';
 
 import {globals} from './globals';
 import {createPage, PageAttrs} from './pages';
@@ -399,15 +401,30 @@ async function onStartRecordingPressed(): Promise<void> {
     const traceConfig =
         genTraceConfig(globals.state.recordConfig, recordingTargetV2.getInfo());
 
-    const onTraceData = (trace: Uint8Array) => {
-      publishBufferUsage({percentage: 0});
-      globals.dispatch(Actions.openTraceFromBuffer({
-        title: 'Recorded trace',
-        buffer: trace.buffer,
-        fileName: `recorded_trace${TRACE_SUFFIX}`,
-      }));
-      tracingSession = undefined;
-      globals.dispatch(Actions.setRecordingStatus({status: undefined}));
+    const onTraceData = (recordingChunk: RecordingChunk) => {
+      if (recordingChunk.isFirstChunk) {
+        globals.traceRecordingStream = new TraceRecordingStream();
+        globals.dispatch(Actions.openTraceFromRecording({
+          title: 'Recorded trace',
+          fileName: `recorded_trace${TRACE_SUFFIX}`,
+        }));
+      }
+
+      assertExists(globals.traceRecordingStream).writeChunk(recordingChunk);
+
+      if (recordingChunk.isLastChunk) {
+        publishBufferUsage({percentage: 0});
+        tracingSession = undefined;
+        globals.dispatch(Actions.setRecordingStatus({status: undefined}));
+        const buffer =
+            assertExists(globals.traceRecordingStream).readWholeTrace();
+        globals.traceRecordingStream = undefined;
+        if (!buffer) {
+          return;
+        }
+        const engineId = assertExists(globals.state.currentEngineId);
+        globals.dispatch(Actions.setEngineBuffer({engineId, buffer}));
+      }
     };
 
     const onStatus = (message: string) => {
@@ -428,8 +445,14 @@ async function onStartRecordingPressed(): Promise<void> {
           Actions.setLastRecordingError({error: message.substr(0, 150)}));
     };
 
+    const onTraceCancelled = () => {
+      if (globals.traceRecordingStream) {
+        globals.traceRecordingStream.cancelTrace();
+      }
+    };
+
     const tracingSessionListener =
-        {onTraceData, onStatus, onDisconnect, onError};
+        {onTraceData, onTraceCancelled, onStatus, onDisconnect, onError};
     tracingSession =
         recordingTargetV2.createTracingSession(tracingSessionListener);
     tracingSession.then((tracingSession) => {

@@ -60,6 +60,7 @@ import {
   SortDirection,
   State,
   Status,
+  TraceRecordingSource,
   TraceTime,
   TrackKindPriority,
   TrackState,
@@ -188,6 +189,22 @@ export const StateActions = {
       ready: false,
       source: {type: 'HTTP_RPC'},
     };
+  },
+
+  openTraceFromRecording(
+      state: StateDraft, args: {title: string, fileName: string}): void {
+    clearTraceState(state);
+    const id = generateNextId(state);
+    state.currentEngineId = id;
+    state
+        .engines[id] = {id, ready: false, source: {type: 'RECORDING', ...args}};
+  },
+
+  setEngineBuffer(
+      state: StateDraft, args: {engineId: string, buffer: ArrayBuffer}) {
+    const source = state.engines[args.engineId].source;
+    assertTrue(source.type === 'RECORDING');
+    (source as TraceRecordingSource).buffer = args.buffer;
   },
 
   setTraceUuid(state: StateDraft, args: {traceUuid: string}) {
@@ -444,6 +461,15 @@ export const StateActions = {
           if (engine.mode === args.mode) engine.failed = args.failure;
         }
       },
+
+  setIndividualEngineFailed(
+      state: StateDraft, args: {engineId: string, failure: string}): void {
+    const engine = state.engines[args.engineId];
+    if (engine === undefined) {
+      return;
+    }
+    engine.failed = args.failure;
+  },
 
   createPermalink(state: StateDraft, args: {isRecordingConfig: boolean}): void {
     state.permalink = {
