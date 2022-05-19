@@ -292,9 +292,9 @@ config("default") {
       "--target=$android_abi_target",
     ]
     cflags_cc += [
-      "-I$android_ndk_root/sources/cxx-stl/llvm-libc++/include",
-      "-I$android_ndk_root/sources/android/support/include",
-      "-I$android_ndk_root/sources/cxx-stl/llvm-libc++abi/include",
+      "-isystem$android_ndk_root/sources/cxx-stl/llvm-libc++/include",
+      "-isystem$android_ndk_root/sources/android/support/include",
+      "-isystem$android_ndk_root/sources/cxx-stl/llvm-libc++abi/include",
 
       # This is needed for NDK libc++. Using -isystem instead of -I above
       # results in build breakage related to cmath.h.
