@@ -110,6 +110,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3b3bd73a_143a89d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-05-19T12:53:01Z",
+      "side": 1,
+      "message": "(java_views\u003d) just seems to be no java views under that event, which I suppose is fine. Good to tell people we tried to look but failed to find any. Though it does make a strange name I think its clear enough to leave.\nhttps://chrometto.googleplex.com/chrometto/open_trace?trace_id\u003dfd96becd92d3bbf9cb01220a323032322f30332f3138\n\nLooper.dispatch: ()\nThis just seems like that is the event name even though its not terribly useful so nothing for us to fix here.\nhttps://chrometto.googleplex.com/chrometto/open_trace?trace_id\u003d81edb8c5e3f0dda8d001220a323032322f30342f3236\n\nmessage (hash\u003d0): https://screenshot.googleplex.com/XbLmyhEkGS9MNj2\nslice ID: 1733\nhttps://chrometto.googleplex.com/chrometto/open_trace?trace_id\u003d998ac9c895a5c3ea7c220a323032322f30332f3136\nThis looks to be the fact that we have two names that can have mojo interface names\n\"chrome_mojo_event_info.mojo_interface_tag\" and \"chrome_mojo_event_info.watcher_notify_interface_tag\" Perhaps we should file a bug to unify them into one argument path? In either case I think we need a COALESCE(watcher_notify_interface_tag, mojo_interface_tag) somewhere in the query to fix these.\n\nReceive mojo message -\u003e https://screenshot.googleplex.com/4BYqs7WSpUDB6g9\nI think this is the same as message (hash\u003d0) we need a coalesce between two different mojo interface argument paths. Same probably with mojo Reply\nslice ID: 43377\nExample: https://chrometto.googleplex.com/chrometto/open_trace?trace_id\u003de9cdc7fde3d5c2d5af01220a323032322f30332f3235\n\ncontent.mojom.RenderMessageFilter (and other mojo messages like \"blink.mojom.PageBroadcast message\" with hash\u003d0): https://screenshot.googleplex.com/89arbLeAn3QoEKf\nslice ID: 16782\nhttps://chrometto.googleplex.com/chrometto/open_trace?trace_id\u003ddeb0b0fa9bbca795db01220a323032322f30332f3230\nThis looks these messages don\u0027t have the ipc_hash, should we file a bug to fix these events (nothing wrong with the logic in our sql query though).",
+      "parentUuid": "bfa5d31e_b6c3f4d2",
+      "revId": "8ac8163e34249fd82c0f91c1806c9c1790d7e18f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "70ddc23f_dd0c18f7",
         "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks.sql",
         "patchSetId": 7
@@ -145,6 +163,30 @@
       "side": 1,
       "message": "Hm, does chrome_processes.sql work correctly for the cases when we drop the process names?",
       "parentUuid": "70ddc23f_dd0c18f7",
+      "range": {
+        "startLine": 31,
+        "startChar": 5,
+        "endLine": 31,
+        "endChar": 17
+      },
+      "revId": "8ac8163e34249fd82c0f91c1806c9c1790d7e18f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2267b2c4_6b431ad1",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-05-19T12:53:01Z",
+      "side": 1,
+      "message": "Probably not",
+      "parentUuid": "c7f2baef_debebed9",
       "range": {
         "startLine": 31,
         "startChar": 5,
@@ -398,6 +440,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f30ac3c1_cb6c31a5",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-05-19T12:53:01Z",
+      "side": 1,
+      "message": "Hmm this isn\u0027t in my mind at all, but if its the base assumption perhaps call out in a comment on this view so users of this file will understand?\n\nThings like CopyRequest are async tasks, made of a bunch of short work.",
+      "parentUuid": "eb0cf4c7_c8cef6d8",
+      "range": {
+        "startLine": 370,
+        "startChar": 12,
+        "endLine": 370,
+        "endChar": 24
+      },
+      "revId": "8ac8163e34249fd82c0f91c1806c9c1790d7e18f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fee99d72_cff52242",
         "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks.sql",
         "patchSetId": 7
@@ -450,6 +516,24 @@
       "side": 1,
       "message": "Same question as above — how sure we are in the quality of \"chrome_process\" / \"chrome_thread\" metric?",
       "parentUuid": "496e0a56_93d78ca5",
+      "revId": "8ac8163e34249fd82c0f91c1806c9c1790d7e18f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c4ca412_10418ff9",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-05-19T12:53:01Z",
+      "side": 1,
+      "message": "Quality in the face of data lose? Unsure\n\nquality in face of quality trace? pretty sure.",
+      "parentUuid": "4249100b_310c7321",
       "revId": "8ac8163e34249fd82c0f91c1806c9c1790d7e18f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
