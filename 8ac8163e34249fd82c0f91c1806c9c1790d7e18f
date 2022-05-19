@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bfa5d31e_b6c3f4d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-05-19T12:35:00Z",
+      "side": 1,
+      "message": "Slice ID isn\u0027t consistent between versions though and I was using a custom trace processor, but if you want it, it\u0027s in the screenshot? 2226, 2372, etc",
+      "parentUuid": "0f356645_7fac882a",
+      "revId": "8ac8163e34249fd82c0f91c1806c9c1790d7e18f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "70ddc23f_dd0c18f7",
         "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks.sql",
         "patchSetId": 7
