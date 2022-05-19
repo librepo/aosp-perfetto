@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "306b94a7_a53bd9ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-05-19T12:04:53Z",
+      "side": 1,
+      "message": "Primiano\u0027s LGTM is sufficient, moving myself to cc.",
+      "revId": "673cfb3d0625cc1b3ba134f6a08654db4b3721e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
