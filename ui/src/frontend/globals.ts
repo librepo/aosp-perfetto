@@ -26,6 +26,7 @@ import {MetricResult} from '../common/metric_data';
 import {CurrentSearchResults, SearchSummary} from '../common/search_data';
 import {CallsiteInfo, EngineConfig, State} from '../common/state';
 import {fromNs, toNs} from '../common/time';
+import {TraceRecordingStream} from '../controller/trace_stream';
 
 import {Analytics, initAnalytics} from './analytics';
 import {FrontendLocalState} from './frontend_local_state';
@@ -214,6 +215,7 @@ class Globals {
   private _hasFtrace?: boolean = undefined;
   private _jobStatus?: Map<ConversionJobName, ConversionJobStatus> = undefined;
   private _router?: Router = undefined;
+  private _traceRecordingStream?: TraceRecordingStream = undefined;
 
   // TODO(hjd): Remove once we no longer need to update UUID on redraw.
   private _publishRedraw?: () => void = undefined;
@@ -261,6 +263,15 @@ class Globals {
     this._flamegraphDetails = {};
     this._cpuProfileDetails = {};
     this.engines.clear();
+  }
+
+  get traceRecordingStream(): TraceRecordingStream|undefined {
+    return this._traceRecordingStream;
+  }
+
+  set traceRecordingStream(traceRecordingStream: TraceRecordingStream|
+                           undefined) {
+    this._traceRecordingStream = traceRecordingStream;
   }
 
   get router(): Router {
