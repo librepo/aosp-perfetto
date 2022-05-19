@@ -1,0 +1,273 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "365a7f08_769d665a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-05-19T14:35:28Z",
+      "side": 1,
+      "message": "Awesome, happy at the idea of getting rid of micromodel already!",
+      "revId": "30ed1bf6574d48461db25fc2c48ec0f9576a16a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1c86f65_304cd1ef",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 6
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-05-19T14:35:28Z",
+      "side": 1,
+      "message": "nit: might be better to do in terms of vw/vh to avoid looking odd on very large/small screens.",
+      "range": {
+        "startLine": 869,
+        "startChar": 0,
+        "endLine": 870,
+        "endChar": 21
+      },
+      "revId": "30ed1bf6574d48461db25fc2c48ec0f9576a16a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02ceb8c1_e05450a8",
+        "filename": "ui/src/frontend/modal_component.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-05-19T14:35:28Z",
+      "side": 1,
+      "message": "nit: could this be a static field on ModalComponent? No worries if not.",
+      "range": {
+        "startLine": 17,
+        "startChar": 4,
+        "endLine": 17,
+        "endChar": 22
+      },
+      "revId": "30ed1bf6574d48461db25fc2c48ec0f9576a16a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bee68ca2_93e092e0",
+        "filename": "ui/src/frontend/modal_component.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-05-19T14:35:28Z",
+      "side": 1,
+      "message": "Awesome! Is it possible to have a dismiss button in the top/right corner?\nUsers could pass in an onDismiss callback to as an attr to Modal.\nThat way folks don\u0027t have to all implement dismiss themselves",
+      "revId": "30ed1bf6574d48461db25fc2c48ec0f9576a16a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77e344fb_6aff630b",
+        "filename": "ui/src/frontend/modal_component.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-05-19T14:35:28Z",
+      "side": 1,
+      "message": "nit: don\u0027t need div here",
+      "range": {
+        "startLine": 21,
+        "startChar": 14,
+        "endLine": 21,
+        "endChar": 17
+      },
+      "revId": "30ed1bf6574d48461db25fc2c48ec0f9576a16a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9f81d62_8696915c",
+        "filename": "ui/src/frontend/modal_component.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-05-19T14:35:28Z",
+      "side": 1,
+      "message": "dito here",
+      "range": {
+        "startLine": 21,
+        "startChar": 38,
+        "endLine": 21,
+        "endChar": 41
+      },
+      "revId": "30ed1bf6574d48461db25fc2c48ec0f9576a16a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dad1bcb9_04a52651",
+        "filename": "ui/src/frontend/modal_component.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-05-19T14:35:28Z",
+      "side": 1,
+      "message": "I would prefer to either throw an Error here (and then users have to figure out how to avoid multiple Modals appearing at once). Or handle the case where multiple folks try to so show a modal somehow in the way that is transparent to callers, a couple options for that:\n\n- if we\u0027re not the \u0027first\u0027 modal then we don\u0027t actually display the content\n- use z-index to ensure modals are displayed in the order they happen etc\n\nmaybe there are better options I\u0027m not thinking of also.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 62
+      },
+      "revId": "30ed1bf6574d48461db25fc2c48ec0f9576a16a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1f72173_34a2ce39",
+        "filename": "ui/src/frontend/pivot_table_redux_argument_popup.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-05-19T14:35:28Z",
+      "side": 1,
+      "message": "As you type the modal can shrink which is a bit jarring. A couple options for fixing that:\n\n - you could manually set min-width on the .arguments-popup class to something large enough that this rarely happens.\n - you do something like:\n   \n   const longestArgument \u003d ...find the argument with the longest length;\n   result.push(m(\u0027.arguments-popup-sizer\u0027, longestArgument.argument));\n   \n   where:\n   \n   .arguments-popup-sizer {\n     color: transparent;\n     user-select: none;\n     height: 0;\n   }",
+      "revId": "30ed1bf6574d48461db25fc2c48ec0f9576a16a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9739c23c_8432a79a",
+        "filename": "ui/src/frontend/pivot_table_redux_argument_popup.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-05-19T14:35:28Z",
+      "side": 1,
+      "message": "nit: ws",
+      "range": {
+        "startLine": 48,
+        "startChar": 6,
+        "endLine": 50,
+        "endChar": 8
+      },
+      "revId": "30ed1bf6574d48461db25fc2c48ec0f9576a16a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18dccf8e_97c0a164",
+        "filename": "ui/src/frontend/pivot_table_redux_argument_popup.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-05-19T14:35:28Z",
+      "side": 1,
+      "message": "Good job finding this! I discovered a more idiomatic way to do this avoiding querySelector recently, see comment below...",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 18
+      },
+      "revId": "30ed1bf6574d48461db25fc2c48ec0f9576a16a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "484552a9_aa4a8265",
+        "filename": "ui/src/frontend/pivot_table_redux_argument_popup.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-05-19T14:35:28Z",
+      "side": 1,
+      "message": "nit: div not necessary here.",
+      "range": {
+        "startLine": 76,
+        "startChar": 9,
+        "endLine": 76,
+        "endChar": 12
+      },
+      "revId": "30ed1bf6574d48461db25fc2c48ec0f9576a16a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ce481cb_e008e8de",
+        "filename": "ui/src/frontend/pivot_table_redux_argument_popup.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-05-19T14:35:28Z",
+      "side": 1,
+      "message": "...if here you put:\n\n  oncreate: vnode \u003d\u003e vnode.dom.focus(),\n  \nyou can avoid the `querySelector` above.",
+      "revId": "30ed1bf6574d48461db25fc2c48ec0f9576a16a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21b4da17_cfc949b3",
+        "filename": "ui/src/frontend/pivot_table_redux_argument_popup.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-05-19T14:35:28Z",
+      "side": 1,
+      "message": "Here you want to do some combination of:\n\n  e.stopPropagation();\n  \nand:\n\n  e.preventDefault();\n  \nso other things don\u0027t try to handle this event.",
+      "revId": "30ed1bf6574d48461db25fc2c48ec0f9576a16a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
