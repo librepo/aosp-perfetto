@@ -16,6 +16,24 @@
       "message": "I\u0027ll wait until the parent is submitted before rebasing this, because there are too many merge conflicts with the parent when I refactor it.",
       "revId": "26cbb71cd19f6c75dec85eb1a0c98d5a8579ff7a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4595eca0_34f364c8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-19T14:31:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "560082dd_dd367672",
+      "revId": "26cbb71cd19f6c75dec85eb1a0c98d5a8579ff7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

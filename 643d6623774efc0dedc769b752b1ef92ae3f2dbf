@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d2c1c4e_b313e662",
+        "filename": "ui/src/frontend/topbar.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-19T14:31:34Z",
+      "side": 1,
+      "message": "A possible drawback is that other failures won\u0027t be displayed any longer in the omnibox.\n\nHowever, that adds more consistency: we can handle errors with modals instead of both modals and the omnibox.",
+      "revId": "643d6623774efc0dedc769b752b1ef92ae3f2dbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
