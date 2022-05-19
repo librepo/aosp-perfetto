@@ -33,6 +33,24 @@
       "message": "LGTM but 2 questions:\n\n1. Is there a way to make it so that git cl format ignores JS/TS files rather than saying \"please run git cl format --js\" ?\n\n2. Should we adopt some google-wide eslint config? Is there such at hing even?",
       "revId": "4dc1cdc8f80c59ea72cb472eb0b1f67ba2e324d2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f48a22e4_bece3064",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-05-19T10:46:10Z",
+      "side": 1,
+      "message": "yep exactly!",
+      "parentUuid": "71fa119f_5eeff11a",
+      "revId": "4dc1cdc8f80c59ea72cb472eb0b1f67ba2e324d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
