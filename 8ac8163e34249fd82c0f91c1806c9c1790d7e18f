@@ -182,6 +182,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "383ca6f3_9dfb1610",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-05-19T18:26:13Z",
+      "side": 1,
+      "message": "(these \"receive mojo message\" / \"receive mojo reply\" specifically come from sync mojo replies and for them the right fix is to change how these events are generated)",
+      "parentUuid": "a18f727b_66f5c16d",
+      "revId": "8ac8163e34249fd82c0f91c1806c9c1790d7e18f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "70ddc23f_dd0c18f7",
         "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks.sql",
         "patchSetId": 7
