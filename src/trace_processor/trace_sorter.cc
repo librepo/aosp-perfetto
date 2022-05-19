@@ -34,6 +34,8 @@ TraceSorter::TraceSorter(TraceProcessorContext* context,
   bypass_next_stage_for_testing_ = env && !strcmp(env, "1");
   if (bypass_next_stage_for_testing_)
     PERFETTO_ELOG("TEST MODE: bypassing protobuf parsing stage");
+
+  metadata_blocks_.emplace_back();
 }
 
 void TraceSorter::Queue::Sort() {
@@ -50,7 +52,7 @@ void TraceSorter::Queue::Sort() {
   auto sort_end = events_.begin() + static_cast<ssize_t>(sort_start_idx_);
   PERFETTO_DCHECK(std::is_sorted(events_.begin(), sort_end));
   auto sort_begin = std::lower_bound(events_.begin(), sort_end, sort_min_ts_,
-                                     &TimestampedTracePiece::Compare);
+                                     &TsAndOffset::Compare);
   std::sort(sort_begin, events_.end());
   sort_start_idx_ = 0;
   sort_min_ts_ = 0;
@@ -79,7 +81,8 @@ void TraceSorter::Queue::Sort() {
 // to avoid re-scanning all the queues all the times) but doesn't seem worth it.
 // With Android traces (that have 8 CPUs) this function accounts for ~1-3% cpu
 // time in a profiler.
-void TraceSorter::SortAndExtractEventsUntilPacket(uint64_t limit_packet_idx) {
+void TraceSorter::SortAndExtractEventsUntilPacket(
+    uint64_t limit_metadata_offset) {
   constexpr int64_t kTsMax = std::numeric_limits<int64_t>::max();
   for (;;) {
     size_t min_queue_idx = 0;  // The index of the queue with the min(ts).
@@ -124,13 +127,13 @@ void TraceSorter::SortAndExtractEventsUntilPacket(uint64_t limit_packet_idx) {
     // limit, whichever comes first.
     size_t num_extracted = 0;
     for (auto& event : events) {
-      if (event.packet_idx >= limit_packet_idx ||
+      if (event.offset_and_type.offset() >= limit_metadata_offset ||
           event.timestamp > min_queue_ts[1]) {
         break;
       }
 
       ++num_extracted;
-      MaybePushEvent(min_queue_idx, std::move(event));
+      MaybePushEvent(min_queue_idx, event);
     }  // for (event: events)
 
     if (!num_extracted) {
@@ -142,6 +145,9 @@ void TraceSorter::SortAndExtractEventsUntilPacket(uint64_t limit_packet_idx) {
     // Now remove the entries from the event buffer and update the queue-local
     // and global time bounds.
     events.erase_front(num_extracted);
+
+    // TODO(annaoz): remove all metadata blocks from the front where
+    // |num_elements_moved_| == |num_elements_| and add count to |deleted_blocks_|.
 
     // Update the global_{min,max}_ts to reflect the bounds after extraction.
     if (events.empty()) {
@@ -174,7 +180,7 @@ void TraceSorter::SortAndExtractEventsUntilPacket(uint64_t limit_packet_idx) {
 #endif
 }
 
-void TraceSorter::MaybePushEvent(size_t queue_idx, TimestampedTracePiece ttp) {
+void TraceSorter::MaybePushEvent(size_t queue_idx, const TsAndOffset& ttp) {
   int64_t timestamp = ttp.timestamp;
   if (timestamp < latest_pushed_event_ts_)
     context_->storage->IncrementStats(stats::sorter_push_event_out_of_order);
@@ -184,13 +190,23 @@ void TraceSorter::MaybePushEvent(size_t queue_idx, TimestampedTracePiece ttp) {
   if (PERFETTO_UNLIKELY(bypass_next_stage_for_testing_))
     return;
 
+  PERFETTO_CHECK(ttp.offset_and_type.type() ==
+                 TimestampedTracePiece::Type::kInlineSchedWaking);
+
   if (queue_idx == 0) {
     // queues_[0] is for non-ftrace packets.
-    parser_->ParseTracePacket(timestamp, std::move(ttp));
+    parser_->ParseTracePacket(
+        timestamp, TimestampedTracePiece(ttp.timestamp,
+                                         MoveMetadata<InlineSchedWaking>(
+                                             ttp.offset_and_type.offset())));
   } else {
     // Ftrace queues start at offset 1. So queues_[1] = cpu[0] and so on.
     uint32_t cpu = static_cast<uint32_t>(queue_idx - 1);
-    parser_->ParseFtracePacket(cpu, timestamp, std::move(ttp));
+    parser_->ParseFtracePacket(
+        cpu, timestamp,
+        TimestampedTracePiece(
+            ttp.timestamp,
+            MoveMetadata<InlineSchedWaking>(ttp.offset_and_type.offset())));
   }
 }
 
