@@ -51,6 +51,24 @@
       "parentUuid": "71fa119f_5eeff11a",
       "revId": "4dc1cdc8f80c59ea72cb472eb0b1f67ba2e324d2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c832cef1_a3a31072",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-05-19T11:03:47Z",
+      "side": 1,
+      "message": "1. Yeah I\u0027ll look into it. At the moment this is just adding the initial config \u0026 script. I\u0027ll figure out the DevEx and workflow in a follow up.\n\n2. Yep, I actually did that one already, it\u0027s a bit hidden in the config but the\n\n  \u0027extends\u0027: [\n    \u0027google\u0027,\n  ],\n\nmeans we\u0027re inheriting the google eslint config.",
+      "parentUuid": "f89a4d43_582f7ed7",
+      "revId": "4dc1cdc8f80c59ea72cb472eb0b1f67ba2e324d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
