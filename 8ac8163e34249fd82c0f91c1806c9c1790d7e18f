@@ -164,6 +164,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a18f727b_66f5c16d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-05-19T18:11:52Z",
+      "side": 1,
+      "message": "In my experience, slice ids are reeeeeally unlikely to change and stay pretty stable between recent-ish version of trace processor (thanks for including them!).\n\n\nRe: message (hash\u003d0). Good catch, done!\nI\u0027ve refactored the events in question to be a bit more logical, but the old traces are still here and we need to support them still.\n\nRe: Receive mojo message:\nThe real issue there is actually the ring buffer and the missing parent \"ThreadControllerImpl::RunTask\" event (we just missed emitting the begin there).\n\nRe: content.mojom.RenderMessageFilter: yep, I have already fixed the underlying issue by refactoring the mojo trace events (and now we just need to deal with the old data).\n\n\nRe: \"Seems like when we have toplevel.flow but no other slices we drop quite a few events from thread_slice\":\n\nI believe that the main problem there is once again ring buffers — the toplevel event should be there, but isn\u0027t as we have missed the BEGIN event.\n \ngfx::SurfaceControlTransaction is a good find, but it just probably needs to be a toplevel slice rather than toplevel flow.",
+      "parentUuid": "ad615ebf_594bf9cb",
+      "revId": "8ac8163e34249fd82c0f91c1806c9c1790d7e18f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "70ddc23f_dd0c18f7",
         "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks.sql",
         "patchSetId": 7
@@ -500,6 +518,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "599dcaca_65f99624",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-05-19T18:11:52Z",
+      "side": 1,
+      "message": "Do you have a pointer to the CopyRequest thingy?",
+      "parentUuid": "f30ac3c1_cb6c31a5",
+      "range": {
+        "startLine": 370,
+        "startChar": 12,
+        "endLine": 370,
+        "endChar": 24
+      },
+      "revId": "8ac8163e34249fd82c0f91c1806c9c1790d7e18f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fee99d72_cff52242",
         "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks.sql",
         "patchSetId": 7
@@ -570,6 +612,24 @@
       "side": 1,
       "message": "Quality in the face of data lose? Unsure\n\nquality in face of quality trace? pretty sure.",
       "parentUuid": "4249100b_310c7321",
+      "revId": "8ac8163e34249fd82c0f91c1806c9c1790d7e18f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "750437fe_abf651e7",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-05-19T18:11:52Z",
+      "side": 1,
+      "message": "I\u0027m not sure I share your optimistic appraisal of the situation (c).\n\nFor example, for this trace [1] chrome_process seems to struggle with names like \"Extension Renderer\", \"Service: network.mojom.NetworkService\" etc.\n\nI think some care would be needed here before I\u0027m comfortable using chrome_process.\n\nOn that note, do you know a way to know from SQL whether a given trace is a system-one or Chrome-one? Would querying the presence of \"cr-product-version\" in the metadata would be a good idea?\n\n[1] https://chrometto.googleplex.com/chrometto/open_trace?trace_id\u003dfffffeddc0f0d78146220a323032322f30352f3132",
+      "parentUuid": "5c4ca412_10418ff9",
       "revId": "8ac8163e34249fd82c0f91c1806c9c1790d7e18f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
