@@ -38,6 +38,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "94473f43_17bcf177",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-05-19T10:38:20Z",
+      "side": 1,
+      "message": "Have you verified that all slices stacks get a top name?\n\nI.E. should the last join be\n\nthread_slice LEFT JOIN\n\nSo that if a chrome slice exists that does not get a full name its still included?\n\nI\u0027m also going to play around in Batch Trace Processor a litte, there are a few I\u0027m interested in checking out.\n\nI.E.\n\n\"Choreographer(java_views\u003d)\"\n\n\"SingleThreadProxy::BeginMainFrame(java_views\u003d)\"\n\n\"Looper.dispatch: ()\"\n\n\"message (hash\u003d0)\"\n\n\"Receive mojo reply\", \"Receive mojo message\" \"content.mojom.FrameHost message (hash\u003d0)\" \"blink.mojom.PageBroadcast message (hash\u003d0)\"\n\nOther than those everything looks great.",
+      "parentUuid": "e946d201_7cc58f73",
+      "revId": "8ac8163e34249fd82c0f91c1806c9c1790d7e18f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70ddc23f_dd0c18f7",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-05-19T10:38:20Z",
+      "side": 1,
+      "message": "Should we be using chrome_processes.sql to narrow down the thread slice table to only chrome slices?\n\n(its unlikely anyone would match these but it would save sql from having to scan everything after the initial process filtering.",
+      "range": {
+        "startLine": 31,
+        "startChar": 5,
+        "endLine": 31,
+        "endChar": 17
+      },
+      "revId": "8ac8163e34249fd82c0f91c1806c9c1790d7e18f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "478f8646_074ea036",
         "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks.sql",
         "patchSetId": 7
@@ -108,6 +149,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3c76deaf_98647a4e",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-05-19T10:38:20Z",
+      "side": 1,
+      "message": "Looks like its not super correlated with ContentView, \n\nBut some of this CompositorViewHolder is done inside C++ code and not always choregrapher. Unsure what you decided, but perhaps its fine to just maybe treat this as more special when you add support for adding generic things later.",
+      "parentUuid": "e21448f2_d819c441",
+      "range": {
+        "startLine": 181,
+        "startChar": 7,
+        "endLine": 181,
+        "endChar": 27
+      },
+      "revId": "8ac8163e34249fd82c0f91c1806c9c1790d7e18f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "074fcabe_95b0413b",
         "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks.sql",
         "patchSetId": 7
@@ -137,6 +202,24 @@
       "side": 1,
       "message": "Just to clarify your suggestion — if the list of slices is empty, we should take a look at the slices previously labelled as non-interesting and select one of those?\n\nIt sounds like a good idea, but I\u0027d like to do it as a follow-up.",
       "parentUuid": "074fcabe_95b0413b",
+      "revId": "8ac8163e34249fd82c0f91c1806c9c1790d7e18f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "287f2d87_169a1277",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-05-19T10:38:20Z",
+      "side": 1,
+      "message": "Yeah this is what I was suggesting, fine to leave as a follow up.",
+      "parentUuid": "d34514e4_034f4b8f",
       "revId": "8ac8163e34249fd82c0f91c1806c9c1790d7e18f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -184,6 +267,69 @@
         "endLine": 332,
         "endChar": 27
       },
+      "revId": "8ac8163e34249fd82c0f91c1806c9c1790d7e18f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3094e15_9ea6945a",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-05-19T10:38:20Z",
+      "side": 1,
+      "message": "Should this be called chrome_thread_tasks?\n\nI.E. some tasks as async and are not tracked in this view.",
+      "range": {
+        "startLine": 370,
+        "startChar": 12,
+        "endLine": 370,
+        "endChar": 24
+      },
+      "revId": "8ac8163e34249fd82c0f91c1806c9c1790d7e18f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fee99d72_cff52242",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-05-19T10:38:20Z",
+      "side": 1,
+      "message": "Should you use chrome_thread?",
+      "range": {
+        "startLine": 382,
+        "startChar": 5,
+        "endLine": 382,
+        "endChar": 11
+      },
+      "revId": "8ac8163e34249fd82c0f91c1806c9c1790d7e18f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "496e0a56_93d78ca5",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-05-19T10:38:20Z",
+      "side": 1,
+      "message": "Should you use chrome_process?",
       "revId": "8ac8163e34249fd82c0f91c1806c9c1790d7e18f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
