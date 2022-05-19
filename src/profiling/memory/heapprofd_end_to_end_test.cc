@@ -1787,6 +1787,8 @@ INSTANTIATE_TEST_CASE_P(
            std::make_tuple(TestMode::kCentral, AllocatorMode::kCustom)),
     TestSuffix);
 #endif
+#else
+GTEST_ALLOW_UNINSTANTIATED_PARAMETRIZED_TEST(HeapprofdEndToEnd);
 #endif
 
 }  // namespace
