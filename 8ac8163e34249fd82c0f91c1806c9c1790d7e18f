@@ -146,6 +146,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ad615ebf_594bf9cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-05-19T14:45:11Z",
+      "side": 1,
+      "message": "Sorry example trace: https://chrometto.googleplex.com/chrometto/open_trace?trace_id\u003dfd96becd92d3bbf9cb01220a323032322f30332f3138\nslice ID: 49368",
+      "parentUuid": "d891cb6a_0f0bdce6",
+      "revId": "8ac8163e34249fd82c0f91c1806c9c1790d7e18f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "70ddc23f_dd0c18f7",
         "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks.sql",
         "patchSetId": 7
