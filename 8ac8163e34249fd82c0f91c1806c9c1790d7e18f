@@ -128,6 +128,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d891cb6a_0f0bdce6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-05-19T14:40:17Z",
+      "side": 1,
+      "message": "```\nSELECT\n  thread_slice.id as slice_id,\n  thread_slice.track_id,\n  thread_slice.ts,\n  thread_slice.dur,\n  thread_slice.category,\n  thread_slice.name,\n  (\n    SELECT full_name\n    FROM chrome_tasks\n    WHERE\n      chrome_tasks.id \u003d thread_slice.id OR\n      chrome_tasks.id IN (SELECT id FROM ancestor_slice(thread_slice.id)) OR\n      chrome_tasks.id IN (SELECT id FROM descendant_slice(thread_slice.id))\n   ) as chrome_tasks_id\nFROM thread_slice\nWHERE chrome_tasks_id IS NULL\n```\n\nSeems like when we have toplevel.flow but no other slices we drop quite a few events from thread_slice. Should we consider a fall back to grabbing these toplevel flow as well? (there are a couple viz/benchmark (frameDisplayed) that apparently don\u0027t have any toplevel above them which seems a bit unfortunate?) https://screenshot.googleplex.com/6dJZLYpZEzq9FMp\n\nHow much do we care about chrome_tasks accurately portraying all tasks on all threads?",
+      "parentUuid": "3b3bd73a_143a89d4",
+      "revId": "8ac8163e34249fd82c0f91c1806c9c1790d7e18f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "70ddc23f_dd0c18f7",
         "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks.sql",
         "patchSetId": 7
