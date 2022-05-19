@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69be2476_a7d6d1fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101724
+      },
+      "writtenOn": "2022-05-19T22:56:12Z",
+      "side": 1,
+      "message": "Oops. I rebased in an attempt to restart CQ, and it lost the CR+2 bit.\n",
+      "revId": "440948d0b2e4741dd157545d5d8528644f03dc30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
