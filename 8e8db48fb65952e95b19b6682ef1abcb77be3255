@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6421c7e6_db542645",
+        "filename": "protos/perfetto/metrics/android/powrails_metric.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-20T10:55:28Z",
+      "side": 1,
+      "message": "Does doing a total of an average make sense from a metric perspective? Surely, it\u0027s better to do an average of the total?",
+      "range": {
+        "startLine": 41,
+        "startChar": 38,
+        "endLine": 44,
+        "endChar": 46
+      },
+      "revId": "8e8db48fb65952e95b19b6682ef1abcb77be3255",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
