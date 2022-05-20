@@ -22,6 +22,30 @@
       },
       "revId": "fcbaf65e96b7185e6239470aa82149491f6205ef",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82aa4096_8711a2b8",
+        "filename": "tools/install-build-deps",
+        "patchSetId": 4
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-05-20T10:42:11Z",
+      "side": 1,
+      "message": "Ah, fair point.\n\n952 is exactly //external/googletest.\n\n609 is what\u0027s written in //external/googletest/METADATA\n\n//external/googletest merged 609 from github and has some (I would say irrelevant for us) commits that touch android files or treehugger configurations on top.\n\nI think we should follow METADATA as you suggest. Also because METADATA replaced README.version in aosp/1105455",
+      "parentUuid": "576552d2_27310d9c",
+      "range": {
+        "startLine": 144,
+        "startChar": 9,
+        "endLine": 144,
+        "endChar": 49
+      },
+      "revId": "fcbaf65e96b7185e6239470aa82149491f6205ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
