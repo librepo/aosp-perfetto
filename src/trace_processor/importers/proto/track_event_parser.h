@@ -61,6 +61,8 @@ class TrackEventParser {
                        TrackEventData* event_data,
                        protozero::ConstBytes);
 
+  void NotifyEndOfFile();
+
  private:
   class EventImporter;
 
