@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44ec1169_f76aee99",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 6
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-05-20T10:30:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1c86f65_304cd1ef",
+      "range": {
+        "startLine": 869,
+        "startChar": 0,
+        "endLine": 870,
+        "endChar": 21
+      },
+      "revId": "30ed1bf6574d48461db25fc2c48ec0f9576a16a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02ceb8c1_e05450a8",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "313fb27d_fc2f8fb4",
+        "filename": "ui/src/frontend/modal_component.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-05-20T10:30:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02ceb8c1_e05450a8",
+      "range": {
+        "startLine": 17,
+        "startChar": 4,
+        "endLine": 17,
+        "endChar": 22
+      },
+      "revId": "30ed1bf6574d48461db25fc2c48ec0f9576a16a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bee68ca2_93e092e0",
@@ -77,6 +125,24 @@
       "writtenOn": "2022-05-19T14:35:28Z",
       "side": 1,
       "message": "Awesome! Is it possible to have a dismiss button in the top/right corner?\nUsers could pass in an onDismiss callback to as an attr to Modal.\nThat way folks don\u0027t have to all implement dismiss themselves",
+      "revId": "30ed1bf6574d48461db25fc2c48ec0f9576a16a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c900d004_226b44d7",
+        "filename": "ui/src/frontend/modal_component.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-05-20T10:30:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bee68ca2_93e092e0",
       "revId": "30ed1bf6574d48461db25fc2c48ec0f9576a16a1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -127,6 +193,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "210ad9ec_59fa42d8",
+        "filename": "ui/src/frontend/modal_component.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-05-20T10:30:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77e344fb_6aff630b",
+      "range": {
+        "startLine": 21,
+        "startChar": 14,
+        "endLine": 21,
+        "endChar": 17
+      },
+      "revId": "30ed1bf6574d48461db25fc2c48ec0f9576a16a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bce9821_c164c3e4",
+        "filename": "ui/src/frontend/modal_component.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-05-20T10:30:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9f81d62_8696915c",
+      "range": {
+        "startLine": 21,
+        "startChar": 38,
+        "endLine": 21,
+        "endChar": 41
+      },
+      "revId": "30ed1bf6574d48461db25fc2c48ec0f9576a16a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dad1bcb9_04a52651",
@@ -140,6 +254,30 @@
       "writtenOn": "2022-05-19T14:35:28Z",
       "side": 1,
       "message": "I would prefer to either throw an Error here (and then users have to figure out how to avoid multiple Modals appearing at once). Or handle the case where multiple folks try to so show a modal somehow in the way that is transparent to callers, a couple options for that:\n\n- if we\u0027re not the \u0027first\u0027 modal then we don\u0027t actually display the content\n- use z-index to ensure modals are displayed in the order they happen etc\n\nmaybe there are better options I\u0027m not thinking of also.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 62
+      },
+      "revId": "30ed1bf6574d48461db25fc2c48ec0f9576a16a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f87af498_11b1cf07",
+        "filename": "ui/src/frontend/modal_component.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-05-20T10:30:37Z",
+      "side": 1,
+      "message": "Changed to throw an error",
+      "parentUuid": "dad1bcb9_04a52651",
       "range": {
         "startLine": 26,
         "startChar": 0,
@@ -167,6 +305,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6db63ccc_ba4c5052",
+        "filename": "ui/src/frontend/pivot_table_redux_argument_popup.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-05-20T10:30:37Z",
+      "side": 1,
+      "message": "Went with the second one - AFAICS it\u0027s not going to work perfectly (e.g. string lllll have bigger length than mmmm, but the second is going to be visibly longer) but it should be a good approximation",
+      "parentUuid": "f1f72173_34a2ce39",
+      "revId": "30ed1bf6574d48461db25fc2c48ec0f9576a16a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9739c23c_8432a79a",
@@ -180,6 +336,30 @@
       "writtenOn": "2022-05-19T14:35:28Z",
       "side": 1,
       "message": "nit: ws",
+      "range": {
+        "startLine": 48,
+        "startChar": 6,
+        "endLine": 50,
+        "endChar": 8
+      },
+      "revId": "30ed1bf6574d48461db25fc2c48ec0f9576a16a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9770974b_170c1e92",
+        "filename": "ui/src/frontend/pivot_table_redux_argument_popup.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-05-20T10:30:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9739c23c_8432a79a",
       "range": {
         "startLine": 48,
         "startChar": 6,
@@ -213,6 +393,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ecb92db_fe5049da",
+        "filename": "ui/src/frontend/pivot_table_redux_argument_popup.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-05-20T10:30:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18dccf8e_97c0a164",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 18
+      },
+      "revId": "30ed1bf6574d48461db25fc2c48ec0f9576a16a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "484552a9_aa4a8265",
@@ -226,6 +430,30 @@
       "writtenOn": "2022-05-19T14:35:28Z",
       "side": 1,
       "message": "nit: div not necessary here.",
+      "range": {
+        "startLine": 76,
+        "startChar": 9,
+        "endLine": 76,
+        "endChar": 12
+      },
+      "revId": "30ed1bf6574d48461db25fc2c48ec0f9576a16a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0d3ada1_15b337ea",
+        "filename": "ui/src/frontend/pivot_table_redux_argument_popup.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-05-20T10:30:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "484552a9_aa4a8265",
       "range": {
         "startLine": 76,
         "startChar": 9,
@@ -253,6 +481,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc185d55_ba8ab6ef",
+        "filename": "ui/src/frontend/pivot_table_redux_argument_popup.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-05-20T10:30:37Z",
+      "side": 1,
+      "message": "Thanks! That looks better indeed.",
+      "parentUuid": "8ce481cb_e008e8de",
+      "revId": "30ed1bf6574d48461db25fc2c48ec0f9576a16a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21b4da17_cfc949b3",
@@ -266,6 +512,24 @@
       "writtenOn": "2022-05-19T14:35:28Z",
       "side": 1,
       "message": "Here you want to do some combination of:\n\n  e.stopPropagation();\n  \nand:\n\n  e.preventDefault();\n  \nso other things don\u0027t try to handle this event.",
+      "revId": "30ed1bf6574d48461db25fc2c48ec0f9576a16a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "942e38ee_61c98a0e",
+        "filename": "ui/src/frontend/pivot_table_redux_argument_popup.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-05-20T10:30:37Z",
+      "side": 1,
+      "message": "Neither seems to help against global keyboard handler to zoom the timeline etc if that\u0027s what you mean; I think the reason is that it actually handles keyboard events, not input one. Maybe you have some other event handler you\u0027d like me to prevent in mind?",
+      "parentUuid": "21b4da17_cfc949b3",
       "revId": "30ed1bf6574d48461db25fc2c48ec0f9576a16a1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
