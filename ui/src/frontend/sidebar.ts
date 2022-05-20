@@ -627,9 +627,9 @@ const EngineRPCWidget: m.Component = {
     assertTrue(engines.length <= 1);
     for (const engine of engines) {
       mode = engine.mode;
-      if (engine.failed !== undefined) {
+      if (engine.failureMessage !== undefined) {
         cssClass += '.red';
-        title = 'Query engine crashed\n' + engine.failed;
+        title = 'Query engine crashed\n' + engine.failureMessage;
         failed = true;
       }
     }
