@@ -49,6 +49,7 @@ import {
   Area,
   CallsiteInfo,
   EngineMode,
+  EngineState,
   FlamegraphStateViewingOption,
   LoadedConfig,
   LogsPagination,
@@ -152,7 +153,7 @@ export const StateActions = {
     state.currentEngineId = id;
     state.engines[id] = {
       id,
-      ready: false,
+      engineState: 'NOT_STARTED',
       source: {type: 'FILE', file: args.file},
     };
   },
@@ -163,7 +164,7 @@ export const StateActions = {
     state.currentEngineId = id;
     state.engines[id] = {
       id,
-      ready: false,
+      engineState: 'NOT_STARTED',
       source: {type: 'ARRAY_BUFFER', ...args},
     };
   },
@@ -174,7 +175,7 @@ export const StateActions = {
     state.currentEngineId = id;
     state.engines[id] = {
       id,
-      ready: false,
+      engineState: 'NOT_STARTED',
       source: {type: 'URL', url: args.url},
     };
   },
@@ -185,7 +186,7 @@ export const StateActions = {
     state.currentEngineId = id;
     state.engines[id] = {
       id,
-      ready: false,
+      engineState: 'NOT_STARTED',
       source: {type: 'HTTP_RPC'},
     };
   },
@@ -422,14 +423,14 @@ export const StateActions = {
 
   // TODO(hjd): engine.ready should be a published thing. If it's part
   // of the state it interacts badly with permalinks.
-  setEngineReady(
-      state: StateDraft,
-      args: {engineId: string; ready: boolean, mode: EngineMode}): void {
+  setEngineReady(state: StateDraft, args: {
+    engineId: string; engineState: EngineState, mode: EngineMode
+  }): void {
     const engine = state.engines[args.engineId];
     if (engine === undefined) {
       return;
     }
-    engine.ready = args.ready;
+    engine.engineState = args.engineState;
     engine.mode = args.mode;
   },
 
@@ -438,10 +439,13 @@ export const StateActions = {
   },
 
   // Marks all engines matching the given |mode| as failed.
-  setEngineFailed(state: StateDraft, args: {mode: EngineMode; failure: string}):
+  setEngineFailed(
+      state: StateDraft, args: {mode: EngineMode; failureMessage: string}):
       void {
         for (const engine of Object.values(state.engines)) {
-          if (engine.mode === args.mode) engine.failed = args.failure;
+          if (engine.mode === args.mode) {
+            engine.failureMessage = args.failureMessage;
+          }
         }
       },
 
@@ -490,7 +494,7 @@ export const StateActions = {
     // If we're loading from a permalink then none of the engines can
     // possibly be ready:
     for (const engine of Object.values(state.engines)) {
-      engine.ready = false;
+      engine.engineState = 'NOT_STARTED';
     }
   },
 
