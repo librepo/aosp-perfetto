@@ -22,6 +22,30 @@
       },
       "revId": "27351f9f1cc927d752ee1425c3aca8ad0c54c0fc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb9a0a3a_2f42bee5",
+        "filename": "protos/perfetto/metrics/android/powrails_metric.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2022-05-20T14:30:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14a6e320_a50f15da",
+      "range": {
+        "startLine": 43,
+        "startChar": 5,
+        "endLine": 43,
+        "endChar": 18
+      },
+      "revId": "27351f9f1cc927d752ee1425c3aca8ad0c54c0fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
