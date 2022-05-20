@@ -18,6 +18,7 @@ using std::memory_order_relaxed;
 
 #include "perfetto/public/abi/export.h"
 #include "perfetto/public/compiler.h"
+#include "perfetto/public/protozero_message.h"
 
 #ifdef __cplusplus
 #define PERFETTO_ATOMIC(TYPE) std::atomic<TYPE>

@@ -10,6 +10,7 @@
 #include "perfetto/tracing/tracing.h"
 #include "protos/perfetto/common/data_source_descriptor.gen.h"
 #include "protos/perfetto/config/trace_config.gen.h"
+#include "src/shared_lib/stream_writer.h"
 
 namespace {
 

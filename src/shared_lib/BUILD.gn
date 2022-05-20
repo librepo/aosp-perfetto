@@ -35,5 +35,8 @@ shared_library("libperfetto_c") {
     "../../src/tracing:client_api",
     "../../src/tracing:platform_impl",
   ]
-  sources = [ "perfetto_c_sdk.cc" ]
+  sources = [
+    "heap_buffer.cc",
+    "perfetto_c_sdk.cc",
+  ]
 }

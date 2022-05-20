@@ -1,0 +1,44 @@
+#include "perfetto/public/abi/heap_buffer.h"
+
+#include "perfetto/protozero/scattered_heap_buffer.h"
+#include "src/shared_lib/stream_writer.h"
+
+struct PerfettoHeapBuffer* perfetto_heap_buffer_create(
+    struct PerfettoStreamWriter* w) {
+  auto* shb = new protozero::ScatteredHeapBuffer(4096, 4096);
+  auto* sw = new protozero::ScatteredStreamWriter(shb);
+  shb->set_writer(sw);
+
+  w->impl = reinterpret_cast<PerfettoStreamWriterImpl*>(sw);
+  perfetto::UpdateStreamWriter(*sw, w);
+  return reinterpret_cast<PerfettoHeapBuffer*>(shb);
+}
+
+void perfetto_heap_buffer_copy_content(struct PerfettoHeapBuffer* buf,
+                                       struct PerfettoStreamWriter* w,
+                                       void* dst,
+                                       size_t size) {
+  auto* shb = reinterpret_cast<protozero::ScatteredHeapBuffer*>(buf);
+  auto* sw = reinterpret_cast<protozero::ScatteredStreamWriter*>(w->impl);
+  sw->set_write_ptr(w->write_ptr);
+
+  uint8_t* dst_ptr = reinterpret_cast<uint8_t*>(dst);
+  for (const protozero::ScatteredHeapBuffer::Slice& slice : shb->GetSlices()) {
+    if (size == 0) {
+      break;
+    }
+    protozero::ContiguousMemoryRange used_range = slice.GetUsedRange();
+    size_t to_copy = std::min(size, used_range.size());
+    memcpy(dst_ptr, used_range.begin, to_copy);
+    dst_ptr += to_copy;
+    size -= to_copy;
+  }
+}
+
+void perfetto_heap_buffer_destroy(struct PerfettoHeapBuffer* buf,
+                                  struct PerfettoStreamWriter* w) {
+  auto* shb = reinterpret_cast<protozero::ScatteredHeapBuffer*>(buf);
+  auto* sw = reinterpret_cast<protozero::ScatteredStreamWriter*>(w->impl);
+  delete sw;
+  delete shb;
+}
