@@ -35,4 +35,5 @@ android_powrails{
       }
       avg_used_power_mw: 7
     }
+    avg_total_used_power_mw: 105
 }
