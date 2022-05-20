@@ -39,6 +39,30 @@
       },
       "revId": "087ba14d1afb3ddb9423c0e75c2689078a733586",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7da65cd5_4011dd67",
+        "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-20T16:27:58Z",
+      "side": 1,
+      "message": "Thanks",
+      "parentUuid": "23bc2713_d928cc49",
+      "range": {
+        "startLine": 268,
+        "startChar": 10,
+        "endLine": 270,
+        "endChar": 25
+      },
+      "revId": "087ba14d1afb3ddb9423c0e75c2689078a733586",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
