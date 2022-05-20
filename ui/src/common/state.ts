@@ -84,7 +84,9 @@ export const MAX_TIME = 180;
 // - add currentEngineId to track the id of the current engine
 // - remove nextNoteId, nextAreaId and use nextId as a unique counter for all
 //   indexing except the indexing of the engines
-export const STATE_VERSION = 17;
+// 18: Add engineState, an enum indicating if the engine is not started, ready,
+// stopped, failed etc.
+export const STATE_VERSION = 18;
 
 export const SCROLLING_TRACK_GROUP = 'ScrollingTracks';
 
@@ -103,6 +105,8 @@ export enum TrackKindPriority {
 
 export type FlamegraphStateViewingOption =
     'SPACE'|'ALLOC_SPACE'|'OBJECTS'|'ALLOC_OBJECTS'|'PERF_SAMPLES';
+
+export type EngineState = 'NOT_STARTED'|'READY'|'FAILED'|'STOPPED';
 
 export interface CallsiteInfo {
   id: number;
@@ -177,8 +181,9 @@ export interface TrackGroupState {
 export interface EngineConfig {
   id: string;
   mode?: EngineMode;  // Is undefined until |ready| is true.
-  ready: boolean;
-  failed?: string;  // If defined the engine has crashed with the given message.
+  engineState: EngineState;
+  failureMessage?:
+      string;  // If defined the engine has crashed with the given message.
   source: TraceSource;
 }
 

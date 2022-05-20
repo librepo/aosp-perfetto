@@ -308,7 +308,7 @@ test('setEngineReady with missing engine is ignored', () => {
   const state = createEmptyState();
   produce(state, draft => {
     StateActions.setEngineReady(
-        draft, {engineId: '1', ready: true, mode: 'WASM'});
+        draft, {engineId: '1', engineState: 'READY', mode: 'WASM'});
   });
 });
 
@@ -322,9 +322,9 @@ test('setEngineReady', () => {
     });
     latestEngineId = assertExists(draft.currentEngineId);
     StateActions.setEngineReady(
-        draft, {engineId: latestEngineId, ready: true, mode: 'WASM'});
+        draft, {engineId: latestEngineId, engineState: 'READY', mode: 'WASM'});
   });
-  expect(after.engines[latestEngineId].ready).toBe(true);
+  expect(after.engines[latestEngineId].engineState).toEqual('READY');
 });
 
 test('sortTracksByPriority', () => {
