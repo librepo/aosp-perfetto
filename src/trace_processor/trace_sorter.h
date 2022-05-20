@@ -25,6 +25,7 @@
 #include "perfetto/ext/base/circular_queue.h"
 #include "perfetto/trace_processor/basic_types.h"
 #include "perfetto/trace_processor/trace_blob_view.h"
+#include "src/trace_processor/importers/common/trace_parser.h"
 #include "src/trace_processor/timestamped_trace_piece.h"
 
 namespace perfetto {
@@ -92,33 +93,38 @@ class TraceSorter {
 
   inline void PushTracePacket(int64_t timestamp,
                               PacketSequenceState* state,
-                              TraceBlobView packet) {
-    AppendNonFtraceEvent(TimestampedTracePiece(timestamp, packet_idx_++,
-                                               std::move(packet),
-                                               state->current_generation()));
+                              TraceBlobView event) {
+    uint64_t offset = AppendMemBlock(
+        TracePacketData{std::move(event), state->current_generation()});
+    AppendNonFtraceEvent(
+        {timestamp, MemBlockDescriptor(offset, Type::kJsonValue)});
   }
 
   inline void PushJsonValue(int64_t timestamp, std::string json_value) {
+    uint64_t offset = AppendMemBlock(std::move(json_value));
     AppendNonFtraceEvent(
-        TimestampedTracePiece(timestamp, packet_idx_++, std::move(json_value)));
+        {timestamp, MemBlockDescriptor(offset, Type::kJsonValue)});
   }
 
   inline void PushFuchsiaRecord(int64_t timestamp,
-                                std::unique_ptr<FuchsiaRecord> record) {
+                                std::unique_ptr<FuchsiaRecord> fuchsia_record) {
+    uint64_t offset = AppendMemBlock(std::move(fuchsia_record));
     AppendNonFtraceEvent(
-        TimestampedTracePiece(timestamp, packet_idx_++, std::move(record)));
+        {timestamp, MemBlockDescriptor(offset, Type::kFuchsiaRecord)});
   }
 
   inline void PushSystraceLine(std::unique_ptr<SystraceLine> systrace_line) {
-    int64_t timestamp = systrace_line->ts;
-    AppendNonFtraceEvent(TimestampedTracePiece(timestamp, packet_idx_++,
-                                               std::move(systrace_line)));
+    auto ts = systrace_line->ts;
+    uint64_t offset = AppendMemBlock(std::move(systrace_line));
+    AppendNonFtraceEvent({ts, MemBlockDescriptor(offset, Type::kSystraceLine)});
   }
 
-  inline void PushTrackEventPacket(int64_t timestamp,
-                                   std::unique_ptr<TrackEventData> data) {
+  inline void PushTrackEventPacket(
+      int64_t timestamp,
+      std::unique_ptr<TrackEventData> track_event) {
+    uint64_t offset = AppendMemBlock(std::move(track_event));
     AppendNonFtraceEvent(
-        TimestampedTracePiece(timestamp, packet_idx_++, std::move(data)));
+        {timestamp, MemBlockDescriptor(offset, Type::kTrackEvent)});
   }
 
   inline void PushFtraceEvent(uint32_t cpu,
@@ -126,9 +132,10 @@ class TraceSorter {
                               TraceBlobView event,
                               PacketSequenceState* state) {
     auto* queue = GetQueue(cpu + 1);
-    queue->Append(TimestampedTracePiece(
-        timestamp, packet_idx_++,
-        FtraceEventData{std::move(event), state->current_generation()}));
+    uint64_t offset = AppendMemBlock(
+        FtraceEventData{std::move(event), state->current_generation()});
+    queue->Append(TimestampedDescriptor{
+        timestamp, MemBlockDescriptor(offset, Type::kFtraceEvent)});
     UpdateGlobalTs(queue);
   }
   inline void PushInlineFtraceEvent(uint32_t cpu,
@@ -139,26 +146,32 @@ class TraceSorter {
     // sorted by timestamp. In such situations, we will have to sort at the end
     // of the batch. We can do better as both sub-sequences are sorted however.
     // Consider adding extra queues, or pushing them in a merge-sort fashion
-    // instead.
+    // // instead.
     auto* queue = GetQueue(cpu + 1);
-    queue->Append(
-        TimestampedTracePiece(timestamp, packet_idx_++, inline_sched_switch));
+    uint64_t offset = AppendMemBlock(inline_sched_switch);
+    queue->Append(TimestampedDescriptor{
+        timestamp, MemBlockDescriptor(offset, Type::kInlineSchedSwitch)});
     UpdateGlobalTs(queue);
   }
   inline void PushInlineFtraceEvent(uint32_t cpu,
                                     int64_t timestamp,
                                     InlineSchedWaking inline_sched_waking) {
     auto* queue = GetQueue(cpu + 1);
-    queue->Append(
-        TimestampedTracePiece(timestamp, packet_idx_++, inline_sched_waking));
+
+    uint64_t offset = AppendMemBlock(inline_sched_waking);
+    queue->Append(TimestampedDescriptor{
+        timestamp,
+        MemBlockDescriptor(offset,
+                           TimestampedTracePiece::Type::kInlineSchedWaking)});
     UpdateGlobalTs(queue);
   }
 
   void ExtractEventsForced() {
-    SortAndExtractEventsUntilPacket(packet_idx_);
+    uint64_t cur_mem_block_offset = CurrentMemBlockOffset();
+    SortAndExtractEventsUntilPacket(cur_mem_block_offset);
     queues_.resize(0);
 
-    packet_idx_for_extraction_ = packet_idx_;
+    mem_block_offset_for_extraction_ = cur_mem_block_offset;
     flushes_since_extraction_ = 0;
   }
 
@@ -170,25 +183,145 @@ class TraceSorter {
       return;
     }
 
-    SortAndExtractEventsUntilPacket(packet_idx_for_extraction_);
-    packet_idx_for_extraction_ = packet_idx_;
+    SortAndExtractEventsUntilPacket(mem_block_offset_for_extraction_);
+    mem_block_offset_for_extraction_ = CurrentMemBlockOffset();
     flushes_since_extraction_ = 0;
   }
 
   int64_t max_timestamp() const { return global_max_ts_; }
 
  private:
+  using Type = TimestampedTracePiece::Type;
   static constexpr uint32_t kNoBatch = std::numeric_limits<uint32_t>::max();
 
+  struct MemBlockDescriptor {
+   public:
+    static constexpr uint8_t kTypeBits = 4;
+
+    static constexpr uint64_t kTypeMask = (1 << kTypeBits) - 1;
+    static constexpr uint64_t kOffsetShift = kTypeBits;
+    static constexpr uint64_t kMaxType = kTypeMask;
+
+    static_assert(static_cast<uint8_t>(TimestampedTracePiece::Type::kSize) <=
+                      kTypeMask,
+                  "Too many bits for type");
+
+    MemBlockDescriptor(uint64_t offset, TimestampedTracePiece::Type type)
+        : packed_value_((offset << kOffsetShift) |
+                        static_cast<uint64_t>(type)) {}
+
+    uint64_t offset() const { return packed_value_ >> kOffsetShift; }
+
+    TimestampedTracePiece::Type type() const {
+      return static_cast<TimestampedTracePiece::Type>(packed_value_ &
+                                                      kTypeMask);
+    }
+
+   private:
+    uint64_t packed_value_ = 0;
+  };
+  struct TimestampedDescriptor {
+    int64_t ts;
+    MemBlockDescriptor descriptor;
+
+    // For std::lower_bound().
+    static inline bool Compare(const TimestampedDescriptor& x, int64_t ts) {
+      return x.ts < ts;
+    }
+
+    // For std::sort().
+    inline bool operator<(const TimestampedDescriptor& desc) const {
+      return ts < desc.ts ||
+             (ts == desc.ts && descriptor.offset() < desc.descriptor.offset());
+    }
+
+    // For std::sort(). Without this the compiler will fall back on invoking
+    // move operators on temporary objects.
+    friend void swap(TimestampedDescriptor& a, TimestampedDescriptor& b) {
+      // We know that TimestampedTracePiece is 64-byte aligned (because of the
+      // alignas(64) in the declaration above). We also know that swapping it is
+      // trivial and we can just swap the memory without invoking move
+      // operators. The cast to aligned_storage below allows the compiler to
+      // turn this into a bunch of movaps with large XMM registers (128/256/512
+      // bit depending on -mavx).
+      using AS =
+          typename std::aligned_storage<sizeof(TimestampedDescriptor),
+                                        alignof(TimestampedDescriptor)>::type;
+      using std::swap;
+      swap(reinterpret_cast<AS&>(a), reinterpret_cast<AS&>(b));
+    }
+  };
+
+  struct MemBlock {
+   public:
+    static constexpr uint32_t kSize = 1 * 1024 * 1024;  // 1MB
+
+    MemBlock() : storage_(base::PagedMemory::Allocate(kSize)) {}
+
+    template <typename T>
+    bool HasSpace() const {
+      return sizeof(T) <= storage_.size() - offset_;
+    }
+
+    template <typename T>
+    uint64_t Append(T value) {
+      static_assert(alignof(T) <= 8,
+                    "Class must have at most 8 byte alignment");
+
+      PERFETTO_DCHECK(offset_ % 8 == 0);
+      PERFETTO_DCHECK(HasSpace<T>());
+
+      uint64_t cur_offset = offset_;
+      char* ptr = static_cast<char*>(storage_.Get()) + cur_offset;
+      new (ptr) T(std::move(value));
+
+      offset_ = RoundUpToPowerOf8(offset_ + sizeof(T));
+      storage_.EnsureCommitted(offset_);
+
+      num_elements_++;
+      return cur_offset;
+    }
+
+    template <typename T>
+    T MoveOut(uint64_t offset) {
+      PERFETTO_DCHECK(offset < kSize);
+      PERFETTO_DCHECK(offset % 8 == 0);
+
+      char* ptr = static_cast<char*>(storage_.Get()) + offset;
+      T* type_ptr = reinterpret_cast<T*>(ptr);
+      T out(std::move(*type_ptr));
+      if (!std::is_trivially_destructible<T>::value) {
+        type_ptr->~T();
+      }
+
+      num_elements_moved_++;
+      return out;
+    }
+
+    uint64_t offset() const { return offset_; }
+
+    bool empty() { return num_elements_ == num_elements_moved_; }
+
+   private:
+    static inline uint64_t RoundUpToPowerOf8(uint64_t offset) {
+      return (offset + 7) & (~0u << 3);
+    }
+
+    uint32_t num_elements_ = 0;
+    uint32_t num_elements_moved_ = 0;
+    base::PagedMemory storage_;
+    uint64_t offset_ = 0;
+  };
+
   struct Queue {
-    inline void Append(TimestampedTracePiece ttp) {
-      const int64_t timestamp = ttp.timestamp;
-      events_.emplace_back(std::move(ttp));
-      min_ts_ = std::min(min_ts_, timestamp);
+    inline void Append(TimestampedDescriptor ts_desc) {
+      const int64_t ts = ts_desc.ts;
+      events_.emplace_back(std::move(ts_desc));
+      min_ts_ = std::min(min_ts_, ts);
 
       // Events are often seen in order.
-      if (PERFETTO_LIKELY(timestamp >= max_ts_)) {
-        max_ts_ = timestamp;
+      if (PERFETTO_LIKELY(ts >= max_ts_)) {
+        max_ts_ = ts;
       } else {
         // The event is breaking ordering. The first time it happens, keep
         // track of which index we are at. We know that everything before that
@@ -198,9 +331,9 @@ class TraceSorter {
         if (sort_start_idx_ == 0) {
           PERFETTO_DCHECK(events_.size() >= 2);
           sort_start_idx_ = events_.size() - 1;
-          sort_min_ts_ = timestamp;
+          sort_min_ts_ = ts;
         } else {
-          sort_min_ts_ = std::min(sort_min_ts_, timestamp);
+          sort_min_ts_ = std::min(sort_min_ts_, ts);
         }
       }
 
@@ -210,12 +343,37 @@ class TraceSorter {
     bool needs_sorting() const { return sort_start_idx_ != 0; }
     void Sort();
 
-    base::CircularQueue<TimestampedTracePiece> events_;
+    base::CircularQueue<TimestampedDescriptor> events_;
     int64_t min_ts_ = std::numeric_limits<int64_t>::max();
     int64_t max_ts_ = 0;
     size_t sort_start_idx_ = 0;
     int64_t sort_min_ts_ = std::numeric_limits<int64_t>::max();
   };
+
+  template <typename T>
+  uint64_t AppendMemBlock(T value) {
+    PERFETTO_DCHECK(!mem_blocks_.empty());
+
+    if (PERFETTO_UNLIKELY(!mem_blocks_.back().HasSpace<T>())) {
+      mem_blocks_.emplace_back();
+    }
+
+    auto& back = mem_blocks_.back();
+    PERFETTO_DCHECK(back.HasSpace<T>());
+    return GlobalMemOffsetFromLastBlockOffset(back.Append(std::move(value)));
+  }
+
+  template <typename T>
+  T MoveMemBlock(uint64_t global_offset) {
+    uint64_t block = (global_offset / MemBlock::kSize) - deleted_blocks_;
+    uint64_t block_offset = global_offset % MemBlock::kSize;
+    return mem_blocks_[block].MoveOut<T>(block_offset);
+  }
+
+  uint64_t CurrentMemBlockOffset() const {
+    PERFETTO_DCHECK(!mem_blocks_.empty());
+    return GlobalMemOffsetFromLastBlockOffset(mem_blocks_.back().offset());
+  }
 
   void SortAndExtractEventsUntilPacket(uint64_t limit_packet_idx);
 
@@ -225,9 +383,9 @@ class TraceSorter {
     return &queues_[index];
   }
 
-  inline void AppendNonFtraceEvent(TimestampedTracePiece ttp) {
+  inline void AppendNonFtraceEvent(TimestampedDescriptor ts_desc) {
     Queue* queue = GetQueue(0);
-    queue->Append(std::move(ttp));
+    queue->Append(std::move(ts_desc));
     UpdateGlobalTs(queue);
   }
 
@@ -236,8 +394,32 @@ class TraceSorter {
     global_max_ts_ = std::max(global_max_ts_, queue->max_ts_);
   }
 
-  void MaybePushEvent(size_t queue_idx,
-                      TimestampedTracePiece ttp) PERFETTO_ALWAYS_INLINE;
+  uint64_t GlobalMemOffsetFromLastBlockOffset(uint64_t block_offset) const {
+    return (deleted_blocks_ + mem_blocks_.size() - 1) * MemBlock::kSize +
+           block_offset;
+  }
+
+  template <typename T>
+  void ParseTracePacket(size_t queue_idx,
+                        const TimestampedDescriptor& ts_desc) {
+    if (queue_idx == 0) {
+      // queues_[0] is for non-ftrace packets.
+      parser_->ParseTracePacket(
+          ts_desc.ts,
+          TimestampedTracePiece(ts_desc.ts,
+                                MoveMemBlock<T>(ts_desc.descriptor.offset())));
+    } else {
+      // Ftrace queues start at offset 1. So queues_[1] = cpu[0] and so on.
+      uint32_t cpu = static_cast<uint32_t>(queue_idx - 1);
+      parser_->ParseFtracePacket(
+          cpu, ts_desc.ts,
+          TimestampedTracePiece(ts_desc.ts,
+                                MoveMemBlock<T>(ts_desc.descriptor.offset())));
+    }
+  }
+
+  void MaybePushEvent(size_t queue_idx, const TimestampedDescriptor& ts_desc)
+      PERFETTO_ALWAYS_INLINE;
 
   TraceProcessorContext* context_;
   std::unique_ptr<TraceParser> parser_;
@@ -246,13 +428,16 @@ class TraceSorter {
   // forced extractionn at the end of the trace.
   SortingMode sorting_mode_ = SortingMode::kDefault;
 
-  // The packet index until which events should be extracted. Set based
-  // on the packet index in |OnReadBuffer|.
-  uint64_t packet_idx_for_extraction_ = 0;
+  // The packet offset until which events should be extracted. Set based
+  // on the packet offset in |OnReadBuffer|.
+  uint64_t mem_block_offset_for_extraction_ = 0;
 
   // The number of flushes which have happened since the last incremental
   // extraction.
   uint32_t flushes_since_extraction_ = 0;
+
+  std::deque<MemBlock> mem_blocks_;
+  uint64_t deleted_blocks_ = 0;
 
   // queues_[0] is the general (non-ftrace) queue.
   // queues_[1] is the ftrace queue for CPU(0).
@@ -265,10 +450,8 @@ class TraceSorter {
   // min(e.timestamp for e in queues_).
   int64_t global_min_ts_ = std::numeric_limits<int64_t>::max();
 
-  // Monotonic increasing value used to index timestamped trace pieces.
-  uint64_t packet_idx_ = 0;
-
-  // Used for performance tests. True when setting TRACE_PROCESSOR_SORT_ONLY=1.
+  // Used for performance tests. True when setting
+  // TRACE_PROCESSOR_SORT_ONLY=1.
   bool bypass_next_stage_for_testing_ = false;
 
   // max(e.ts for e pushed to next stage)
