@@ -226,11 +226,29 @@ perfetto_internal_iterator_initialize(
        (ITERATOR).tracer.internal != NULL;                                    \
        perfetto_internal_iterate(&(ITERATOR), &(NAME), &NAME##_tls_state))
 
+struct protozero_heap_buffer {
+  void* impl;
+};
+
+struct protozero_stream_writer PERFETTO_SDK_EXPORT
+protozero_heap_buffer_init_internal(struct protozero_heap_buffer*);
+
+static inline struct protozero_message_writer protozero_heap_buffer_init(
+    struct protozero_heap_buffer* obj) {
+  struct protozero_message_writer ret;
+  ret.writer = protozero_heap_buffer_init_internal(obj);
+  return ret;
+}
+
 struct protozero_owned_buffer {
   // must be manually freed. XXX ugly.
   void* data;
   size_t size;
 };
+
+struct protozero_owned_buffer PERFETTO_SDK_EXPORT
+protozero_heap_buffer_delete(struct protozero_heap_buffer*,
+                             struct protozero_stream_writer*);
 
 struct perfetto_tracing_session {
   void* impl;
