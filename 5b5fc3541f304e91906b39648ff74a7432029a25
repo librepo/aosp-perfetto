@@ -22,6 +22,30 @@
       },
       "revId": "5b5fc3541f304e91906b39648ff74a7432029a25",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c57dadcc_bc8645ea",
+        "filename": "tools/install-build-deps",
+        "patchSetId": 3
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1863711
+      },
+      "writtenOn": "2022-05-20T15:54:02Z",
+      "side": 1,
+      "message": "Yes, -o is more compatible. It works on linux.",
+      "parentUuid": "bafe1dd8_c3b8a6be",
+      "range": {
+        "startLine": 616,
+        "startChar": 40,
+        "endLine": 616,
+        "endChar": 54
+      },
+      "revId": "5b5fc3541f304e91906b39648ff74a7432029a25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
