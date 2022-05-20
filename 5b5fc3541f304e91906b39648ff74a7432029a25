@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bafe1dd8_c3b8a6be",
+        "filename": "tools/install-build-deps",
+        "patchSetId": 3
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-20T15:10:35Z",
+      "side": 1,
+      "message": "could we use -o (make it -oxf) instead? It seems to work also on MacOS\n\notherwise we need to special-case this on linux vs mac.",
+      "range": {
+        "startLine": 616,
+        "startChar": 40,
+        "endLine": 616,
+        "endChar": 54
+      },
+      "revId": "5b5fc3541f304e91906b39648ff74a7432029a25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
