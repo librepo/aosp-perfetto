@@ -72,62 +72,73 @@ class TrackEventArgsParser : public util::ProtoToArgsParser::Delegate {
   TrackEventArgsParser(BoundInserter& inserter,
                        TraceStorage& storage,
                        PacketSequenceStateGeneration& sequence_state,
-                       ArgsTranslationTable& args_translation_table)
+                       ArgsTranslationTable& /*args_translation_table*/,
+                       TrackEventTracker& tracker)
       : inserter_(inserter),
         storage_(storage),
         sequence_state_(sequence_state),
-        args_translation_table_(args_translation_table) {}
+        // args_translation_table_(args_translation_table),
+        tracker_(tracker) {}
 
   ~TrackEventArgsParser() override;
 
   using Key = util::ProtoToArgsParser::Key;
 
   void AddInteger(const Key& key, int64_t value) final {
-    inserter_.AddArg(storage_.InternString(base::StringView(key.flat_key)),
-                     storage_.InternString(base::StringView(key.key)),
-                     Variadic::Integer(value));
+    tracker_.AddArg(inserter_.GetSliceId(),
+                    storage_.InternString(base::StringView(key.flat_key)),
+                    storage_.InternString(base::StringView(key.key)),
+                    Variadic::Integer(value), false);
   }
+
   void AddUnsignedInteger(const Key& key, uint64_t value) final {
+    /*
     if (args_translation_table_.TranslateUnsignedIntegerArg(key, value,
                                                             inserter_)) {
       return;
     }
-    inserter_.AddArg(storage_.InternString(base::StringView(key.flat_key)),
-                     storage_.InternString(base::StringView(key.key)),
-                     Variadic::UnsignedInteger(value));
+    */
+    // PERFETTO_ELOG("AddUnsignedInteger: %s %lu", key.key.c_str(), value);
+    tracker_.AddArg(inserter_.GetSliceId(),
+                    storage_.InternString(base::StringView(key.flat_key)),
+                    storage_.InternString(base::StringView(key.key)),
+                    Variadic::UnsignedInteger(value), false);
   }
   void AddString(const Key& key, const protozero::ConstChars& value) final {
-    inserter_.AddArg(storage_.InternString(base::StringView(key.flat_key)),
-                     storage_.InternString(base::StringView(key.key)),
-                     Variadic::String(storage_.InternString(value)));
+    tracker_.AddArg(inserter_.GetSliceId(),
+                    storage_.InternString(base::StringView(key.flat_key)),
+                    storage_.InternString(base::StringView(key.key)),
+                    Variadic::String(storage_.InternString(value)), false);
   }
   void AddDouble(const Key& key, double value) final {
-    inserter_.AddArg(storage_.InternString(base::StringView(key.flat_key)),
-                     storage_.InternString(base::StringView(key.key)),
-                     Variadic::Real(value));
+    tracker_.AddArg(inserter_.GetSliceId(),
+                    storage_.InternString(base::StringView(key.flat_key)),
+                    storage_.InternString(base::StringView(key.key)),
+                    Variadic::Real(value), false);
   }
   void AddPointer(const Key& key, const void* value) final {
-    inserter_.AddArg(storage_.InternString(base::StringView(key.flat_key)),
-                     storage_.InternString(base::StringView(key.key)),
-                     Variadic::Pointer(reinterpret_cast<uintptr_t>(value)));
+    tracker_.AddArg(inserter_.GetSliceId(),
+                    storage_.InternString(base::StringView(key.flat_key)),
+                    storage_.InternString(base::StringView(key.key)),
+                    Variadic::Pointer(reinterpret_cast<uintptr_t>(value)),
+                    false);
   }
   void AddBoolean(const Key& key, bool value) final {
-    inserter_.AddArg(storage_.InternString(base::StringView(key.flat_key)),
-                     storage_.InternString(base::StringView(key.key)),
-                     Variadic::Boolean(value));
+    tracker_.AddArg(inserter_.GetSliceId(),
+                    storage_.InternString(base::StringView(key.flat_key)),
+                    storage_.InternString(base::StringView(key.key)),
+                    Variadic::Boolean(value), false);
   }
-  bool AddJson(const Key& key, const protozero::ConstChars& value) final {
-    auto json_value = json::ParseJsonString(value);
-    if (!json_value)
-      return false;
-    return json::AddJsonValueToArgs(*json_value, base::StringView(key.flat_key),
-                                    base::StringView(key.key), &storage_,
-                                    &inserter_);
+  bool AddJson(const Key& /*key*/,
+               const protozero::ConstChars& /*value*/) final {
+    // TODO(kraskevich): do something out with this JSON thing.
+    return true;
   }
   void AddNull(const Key& key) final {
-    inserter_.AddArg(storage_.InternString(base::StringView(key.flat_key)),
-                     storage_.InternString(base::StringView(key.key)),
-                     Variadic::Null());
+    tracker_.AddArg(inserter_.GetSliceId(),
+                    storage_.InternString(base::StringView(key.flat_key)),
+                    storage_.InternString(base::StringView(key.key)),
+                    Variadic::Null(), false);
   }
 
   size_t GetArrayEntryIndex(const std::string& array_key) final {
@@ -145,11 +156,14 @@ class TrackEventArgsParser : public util::ProtoToArgsParser::Delegate {
     return sequence_state_.GetInternedMessageView(field_id, iid);
   }
 
+  void AddArg(StringId key, Variadic v) { inserter_.AddArg(key, v); }
+
  private:
   BoundInserter& inserter_;
   TraceStorage& storage_;
   PacketSequenceStateGeneration& sequence_state_;
-  ArgsTranslationTable& args_translation_table_;
+  // ArgsTranslationTable& args_translation_table_;
+  TrackEventTracker& tracker_;
 };
 
 TrackEventArgsParser::~TrackEventArgsParser() = default;
@@ -678,6 +692,8 @@ class TrackEventParser::EventImporter {
         ts_, track_id_, category_id_, name_id_,
         [this](BoundInserter* inserter) { ParseTrackEventArgs(inserter); });
     if (opt_slice_id.has_value()) {
+      track_event_tracker_->MaybeFlushArgs(*opt_slice_id);
+
       auto* thread_slices = storage_->mutable_thread_slice_table();
       auto maybe_row = thread_slices->id().IndexOf(*opt_slice_id);
       PERFETTO_DCHECK(maybe_row.has_value());
@@ -1115,23 +1131,26 @@ class TrackEventParser::EventImporter {
       PERFETTO_DLOG("ParseTrackEventArgs error: %s", status.c_message());
     };
 
+    TrackEventArgsParser args_writer(*inserter, *storage_, *sequence_state_,
+                                     *context_->args_translation_table,
+                                     *track_event_tracker_);
+
     if (event_.has_source_location_iid()) {
-      log_errors(AddSourceLocationArgs(event_.source_location_iid(), inserter));
+      log_errors(
+          AddSourceLocationArgs(event_.source_location_iid(), args_writer));
     }
 
     if (event_.has_task_execution()) {
-      log_errors(ParseTaskExecutionArgs(event_.task_execution(), inserter));
+      log_errors(ParseTaskExecutionArgs(event_.task_execution(), args_writer));
     }
     if (event_.has_log_message()) {
-      log_errors(ParseLogMessage(event_.log_message(), inserter));
+      log_errors(ParseLogMessage(event_.log_message(), args_writer));
     }
     if (event_.has_chrome_histogram_sample()) {
       log_errors(
-          ParseHistogramName(event_.chrome_histogram_sample(), inserter));
+          ParseHistogramName(event_.chrome_histogram_sample(), args_writer));
     }
 
-    TrackEventArgsParser args_writer(*inserter, *storage_, *sequence_state_,
-                                     *context_->args_translation_table);
     int unknown_extensions = 0;
     log_errors(parser_->args_parser_.ParseMessage(
         blob_, ".perfetto.protos.TrackEvent", &parser_->reflect_fields_,
@@ -1149,6 +1168,9 @@ class TrackEventParser::EventImporter {
       }
     }
 
+    // TODO(kraskevich): What should I do here? Do we really care about
+    // translation in legacy stuff at all - there're no translation tables
+    // there anyways, so probably not.
     if (legacy_passthrough_utid_) {
       inserter->AddArg(parser_->legacy_event_passthrough_utid_id_,
                        Variadic::UnsignedInteger(*legacy_passthrough_utid_),
@@ -1157,7 +1179,7 @@ class TrackEventParser::EventImporter {
   }
 
   util::Status ParseTaskExecutionArgs(ConstBytes task_execution,
-                                      BoundInserter* inserter) {
+                                      TrackEventArgsParser& args_parser) {
     protos::pbzero::TaskExecution::Decoder task(task_execution);
     uint64_t iid = task.posted_from_iid();
     if (!iid)
@@ -1177,16 +1199,17 @@ class TrackEventParser::EventImporter {
     function_name_id = storage_->InternString(decoder->function_name());
     line_number = decoder->line_number();
 
-    inserter->AddArg(parser_->task_file_name_args_key_id_,
-                     Variadic::String(file_name_id));
-    inserter->AddArg(parser_->task_function_name_args_key_id_,
-                     Variadic::String(function_name_id));
-    inserter->AddArg(parser_->task_line_number_args_key_id_,
-                     Variadic::UnsignedInteger(line_number));
+    args_parser.AddArg(parser_->task_file_name_args_key_id_,
+                       Variadic::String(file_name_id));
+    args_parser.AddArg(parser_->task_function_name_args_key_id_,
+                       Variadic::String(function_name_id));
+    args_parser.AddArg(parser_->task_line_number_args_key_id_,
+                       Variadic::UnsignedInteger(line_number));
     return util::OkStatus();
   }
 
-  util::Status AddSourceLocationArgs(uint64_t iid, BoundInserter* inserter) {
+  util::Status AddSourceLocationArgs(uint64_t iid,
+                                     TrackEventArgsParser& parser) {
     if (!iid)
       return util::ErrStatus("SourceLocation with invalid iid");
 
@@ -1204,16 +1227,16 @@ class TrackEventParser::EventImporter {
     function_name_id = storage_->InternString(decoder->function_name());
     line_number = decoder->line_number();
 
-    inserter->AddArg(parser_->source_location_file_name_key_id_,
-                     Variadic::String(file_name_id));
-    inserter->AddArg(parser_->source_location_function_name_key_id_,
-                     Variadic::String(function_name_id));
-    inserter->AddArg(parser_->source_location_line_number_key_id_,
-                     Variadic::UnsignedInteger(line_number));
+    parser.AddArg(parser_->source_location_file_name_key_id_,
+                  Variadic::String(file_name_id));
+    parser.AddArg(parser_->source_location_function_name_key_id_,
+                  Variadic::String(function_name_id));
+    parser.AddArg(parser_->source_location_line_number_key_id_,
+                  Variadic::UnsignedInteger(line_number));
     return util::OkStatus();
   }
 
-  util::Status ParseLogMessage(ConstBytes blob, BoundInserter* inserter) {
+  util::Status ParseLogMessage(ConstBytes blob, TrackEventArgsParser& parser) {
     if (!utid_)
       return util::ErrStatus("LogMessage without thread association");
 
@@ -1238,13 +1261,14 @@ class TrackEventParser::EventImporter {
                                     // "file_name:line_number".
          log_message_id});
 
-    inserter->AddArg(parser_->log_message_body_key_id_,
-                     Variadic::String(log_message_id));
+    parser.AddArg(parser_->log_message_body_key_id_,
+                  Variadic::String(log_message_id));
     // TODO(nicomazz): Add the source location as an argument.
     return util::OkStatus();
   }
 
-  util::Status ParseHistogramName(ConstBytes blob, BoundInserter* inserter) {
+  util::Status ParseHistogramName(ConstBytes blob,
+                                  TrackEventArgsParser& parser) {
     protos::pbzero::ChromeHistogramSample::Decoder sample(blob);
     if (!sample.has_name_iid())
       return util::OkStatus();
@@ -1261,8 +1285,8 @@ class TrackEventParser::EventImporter {
     if (!decoder)
       return util::ErrStatus("HistogramName with invalid name_iid");
 
-    inserter->AddArg(parser_->histogram_name_key_id_,
-                     Variadic::String(storage_->InternString(decoder->name())));
+    parser.AddArg(parser_->histogram_name_key_id_,
+                  Variadic::String(storage_->InternString(decoder->name())));
     return util::OkStatus();
   }
 
@@ -1459,6 +1483,10 @@ void TrackEventParser::ParseTrackDescriptor(
     StringId name_id = context_->storage->InternString(decoder.name());
     tracks->mutable_name()->Set(*tracks->id().IndexOf(track_id), name_id);
   }
+}
+
+void TrackEventParser::NotifyEndOfFile() {
+  track_event_tracker_->TranslateAndFlushArgs();
 }
 
 UniquePid TrackEventParser::ParseProcessDescriptor(
