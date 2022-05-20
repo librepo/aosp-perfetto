@@ -4,12 +4,14 @@
 #include <bitset>
 
 #include "perfetto/ext/base/utils.h"
+#include "perfetto/protozero/scattered_heap_buffer.h"
 #include "perfetto/tracing/backend_type.h"
 #include "perfetto/tracing/buffer_exhausted_policy.h"
 #include "perfetto/tracing/data_source.h"
 #include "perfetto/tracing/tracing.h"
 #include "protos/perfetto/common/data_source_descriptor.gen.h"
 #include "protos/perfetto/config/trace_config.gen.h"
+#include "src/shared_lib/stream_writer.h"
 
 namespace {
 
@@ -196,6 +198,33 @@ void perfetto_internal_iterate(
   if (!iterator->tls_inst) {
     (*tls)->root_tls->is_in_trace_point = false;
   }
+}
+
+struct PerfettoStreamWriter protozero_heap_buffer_init_internal(
+    struct protozero_heap_buffer* buf) {
+  auto* shb = new protozero::ScatteredHeapBuffer(4096, 4096);
+  auto* sw = new protozero::ScatteredStreamWriter(shb);
+  shb->set_writer(sw);
+  buf->impl = shb;
+
+  struct PerfettoStreamWriter ret;
+  ret.impl = reinterpret_cast<PerfettoStreamWriterImpl*>(sw);
+  perfetto::UpdateStreamWriter(*sw, &ret);
+  return ret;
+}
+
+struct protozero_owned_buffer protozero_heap_buffer_delete(
+    struct protozero_heap_buffer* buf,
+    struct PerfettoStreamWriter* w) {
+  auto* shb = static_cast<protozero::ScatteredHeapBuffer*>(buf->impl);
+  auto* sw = reinterpret_cast<protozero::ScatteredStreamWriter*>(w->impl);
+  sw->set_write_ptr(w->write_ptr);
+  std::vector<uint8_t> data = shb->StitchSlices();
+  void* ret = malloc(data.size());
+  memcpy(ret, data.data(), data.size());
+  delete sw;
+  delete shb;
+  return {ret, data.size()};
 }
 
 struct perfetto_tracing_session perfetto_tracing_session_new(uint32_t backend) {
