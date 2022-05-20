@@ -71,5 +71,6 @@ SELECT AndroidPowerRails(
   'power_rails', (
     SELECT RepeatedField(power_rails_proto)
     FROM power_rails_view
-  )
+  ),
+  'avg_total_used_power_mw', (SELECT SUM(avg_used_power) FROM avg_used_powerS)
 );
