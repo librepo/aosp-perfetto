@@ -87,6 +87,30 @@
       },
       "revId": "8e8db48fb65952e95b19b6682ef1abcb77be3255",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6d77f4c_ccfe0d0c",
+        "filename": "protos/perfetto/metrics/android/powrails_metric.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2022-05-20T11:38:18Z",
+      "side": 1,
+      "message": "oh I see, I was fooled by the unit of measurment: then avg_used_power_mw is not mw, but mw/ms, right?",
+      "parentUuid": "9ab85d58_75d2ee33",
+      "range": {
+        "startLine": 41,
+        "startChar": 38,
+        "endLine": 44,
+        "endChar": 46
+      },
+      "revId": "8e8db48fb65952e95b19b6682ef1abcb77be3255",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
