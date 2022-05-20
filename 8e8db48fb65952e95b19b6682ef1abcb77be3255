@@ -159,6 +159,30 @@
       },
       "revId": "8e8db48fb65952e95b19b6682ef1abcb77be3255",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac1442e8_830c3b15",
+        "filename": "protos/perfetto/metrics/android/powrails_metric.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-20T13:51:02Z",
+      "side": 1,
+      "message": "I think what you\u0027ve done makes sense to me tbh.",
+      "parentUuid": "a7f6c82d_2d4564ed",
+      "range": {
+        "startLine": 41,
+        "startChar": 38,
+        "endLine": 44,
+        "endChar": 46
+      },
+      "revId": "8e8db48fb65952e95b19b6682ef1abcb77be3255",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

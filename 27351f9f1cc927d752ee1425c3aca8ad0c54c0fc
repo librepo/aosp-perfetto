@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14a6e320_a50f15da",
+        "filename": "protos/perfetto/metrics/android/powrails_metric.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-20T13:51:02Z",
+      "side": 1,
+      "message": "The average used power between the first and last sampled rail across all the rails in milliwatts (mw).",
+      "range": {
+        "startLine": 43,
+        "startChar": 5,
+        "endLine": 43,
+        "endChar": 18
+      },
+      "revId": "27351f9f1cc927d752ee1425c3aca8ad0c54c0fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
