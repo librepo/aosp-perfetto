@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "576552d2_27310d9c",
+        "filename": "tools/install-build-deps",
+        "patchSetId": 4
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-20T09:31:09Z",
+      "side": 1,
+      "message": "out of curiosity where did you get this? //External/googletest seems at 609281088cfefc76f9d0ce82e1ff6c30cc3591e5",
+      "range": {
+        "startLine": 144,
+        "startChar": 9,
+        "endLine": 144,
+        "endChar": 49
+      },
+      "revId": "fcbaf65e96b7185e6239470aa82149491f6205ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
