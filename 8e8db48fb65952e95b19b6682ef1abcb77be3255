@@ -135,6 +135,30 @@
       },
       "revId": "8e8db48fb65952e95b19b6682ef1abcb77be3255",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7f6c82d_2d4564ed",
+        "filename": "protos/perfetto/metrics/android/powrails_metric.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2022-05-20T13:42:31Z",
+      "side": 1,
+      "message": "\u003e You can get away with it if all averages are computed over the same time period but I\u0027m not sure there\u0027s anything here that guarantees they will be.\n\noh ok, I was making this assumption when I wrote the initial version of the cl...\n\nWhat\u0027s the best way to compute `overall time` in this case? In the new version of the cl I\u0027m getting the delta between the first power rail event and the last one.\n\n\u003e Not sure what this means; I think it\u0027s mw. mw/ms would be a unit of rate of change of power which I don\u0027t think is relevant here.\n\nSorry, I confused watt definition, my wrong.",
+      "parentUuid": "2228920a_7b1c144d",
+      "range": {
+        "startLine": 41,
+        "startChar": 38,
+        "endLine": 44,
+        "endChar": 46
+      },
+      "revId": "8e8db48fb65952e95b19b6682ef1abcb77be3255",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
