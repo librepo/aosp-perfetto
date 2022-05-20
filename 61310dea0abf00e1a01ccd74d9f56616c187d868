@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80d2e842_187e8688",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-05-20T12:48:34Z",
+      "side": 1,
+      "message": "Hey Lalit, could you PTAL at the fix (the problematic trace is attached to the bug). I\u0027m hoping that we could cherry-pick it to the stable UI branch soon.\n\nI wasn\u0027t able to find a(n easy) way to write a test, so would welcome suggestions here.",
+      "revId": "61310dea0abf00e1a01ccd74d9f56616c187d868",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
