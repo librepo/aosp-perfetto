@@ -855,3 +855,24 @@ button.query-ctrl {
   white-space: pre
 }
 
+.arguments-popup {
+  button {
+    background-color: #d1d5da;
+    border-radius: 5px;
+    padding: 5px;
+  }
+
+  .name-completion {
+    input {
+      width: 90%;
+    }
+    min-height: 20vh;
+    min-width: 30vw;
+
+    .arguments-popup-sizer {
+      color: transparent;
+      user-select: none;
+      height: 0;
+    }
+  }
+}
