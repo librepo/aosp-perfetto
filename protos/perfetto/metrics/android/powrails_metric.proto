@@ -39,4 +39,7 @@ message AndroidPowerRails {
 
   // Energy data per Power Rail.
   repeated PowerRails power_rails = 1;
+
+  // Total average power used from all power rails in milliwatt (mw).
+  optional double avg_total_used_power_mw = 2;
 }
