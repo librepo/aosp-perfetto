@@ -111,6 +111,30 @@
       },
       "revId": "8e8db48fb65952e95b19b6682ef1abcb77be3255",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2228920a_7b1c144d",
+        "filename": "protos/perfetto/metrics/android/powrails_metric.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2022-05-20T12:03:17Z",
+      "side": 1,
+      "message": "So my work in rails hasn\u0027t touched this file and I am no expert on it, but like Lalit I\u0027m suspicious of summing averages.\n\nYou can get away with it if all averages are computed over the same time period but I\u0027m not sure there\u0027s anything here that guarantees they will be. (Think of a rail which reports high power for a short time period, and what that should do to your average.)\n\nI think if you want to do this you should compute (total energy) / (overall time).\n\n\u003e then avg_used_power_mw is not mw, but mw/ms\n\nNot sure what this means; I think it\u0027s mw. mw/ms would be a unit of rate of change of power which I don\u0027t think is relevant here.",
+      "parentUuid": "e6d77f4c_ccfe0d0c",
+      "range": {
+        "startLine": 41,
+        "startChar": 38,
+        "endLine": 44,
+        "endChar": 46
+      },
+      "revId": "8e8db48fb65952e95b19b6682ef1abcb77be3255",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
