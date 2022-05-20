@@ -14,6 +14,8 @@
  * limitations under the License.
  */
 
+#include "/d/scope.h"
+
 #include "src/trace_processor/util/descriptors.h"
 
 #include "perfetto/ext/base/string_utils.h"
@@ -105,21 +107,22 @@ util::Status DescriptorPool::AddNestedProtoDescriptors(
       parent_idx ? descriptors_[*parent_idx].full_name() : package_name;
   auto full_name =
       parent_name + "." + base::StringView(decoder.name()).ToStdString();
+  DEBUG_SCOPE("AddNestedProtoDescriptors parent_name=%s full_name=%s", parent_name.c_str(), full_name.data());
 
-  auto prev_idx = FindDescriptorIdx(full_name);
-  if (prev_idx.has_value() && !merge_existing_messages) {
-    const auto& existing_descriptor = descriptors_[*prev_idx];
+  auto idx = FindDescriptorIdx(full_name);
+  if (idx.has_value() && !merge_existing_messages) {
+    const auto& existing_descriptor = descriptors_[*idx];
     return util::ErrStatus("%s: %s was already defined in file %s",
                            file_name.c_str(), full_name.c_str(),
                            existing_descriptor.file_name().c_str());
   }
-  if (!prev_idx.has_value()) {
+  if (!idx.has_value()) {
     ProtoDescriptor proto_descriptor(file_name, package_name, full_name,
                                      ProtoDescriptor::Type::kMessage,
                                      parent_idx);
-    prev_idx = AddProtoDescriptor(std::move(proto_descriptor));
+    idx = AddProtoDescriptor(std::move(proto_descriptor));
   }
-  ProtoDescriptor& proto_descriptor = descriptors_[*prev_idx];
+  ProtoDescriptor& proto_descriptor = descriptors_[*idx];
   if (proto_descriptor.type() != ProtoDescriptor::Type::kMessage) {
     return util::ErrStatus("%s was enum, redefined as message",
                            full_name.c_str());
@@ -148,7 +151,6 @@ util::Status DescriptorPool::AddNestedProtoDescriptors(
     }
   }
 
-  auto idx = static_cast<uint32_t>(descriptors_.size()) - 1;
   for (auto it = decoder.enum_type(); it; ++it) {
     RETURN_IF_ERROR(AddEnumProtoDescriptors(file_name, package_name, idx, *it,
                                             merge_existing_messages));
@@ -176,6 +178,8 @@ util::Status DescriptorPool::AddEnumProtoDescriptors(
       parent_idx ? descriptors_[*parent_idx].full_name() : package_name;
   auto full_name =
       parent_name + "." + base::StringView(decoder.name()).ToStdString();
+
+  DEBUG_SCOPE("enum = %s, parent_name = %s", full_name.c_str(), parent_name.c_str());
 
   auto prev_idx = FindDescriptorIdx(full_name);
   if (prev_idx.has_value() && !merge_existing_messages) {
@@ -211,12 +215,14 @@ util::Status DescriptorPool::AddFromFileDescriptorSet(
     size_t size,
     const std::vector<std::string>& skip_prefixes,
     bool merge_existing_messages) {
+  DEBUG_SCOPE("AddFromFileDescriptorSet size=%zu merge_existing=%d", size, merge_existing_messages);
   protos::pbzero::FileDescriptorSet::Decoder proto(file_descriptor_set_proto,
                                                    size);
   std::vector<ExtensionInfo> extensions;
   for (auto it = proto.file(); it; ++it) {
     protos::pbzero::FileDescriptorProto::Decoder file(*it);
     const std::string file_name = file.name().ToStdString();
+    DEBUG_SCOPE("proto.file=%s", file_name.c_str());
     if (base::StartsWithAny(file_name, skip_prefixes))
       continue;
     if (processed_files_.find(file_name) != processed_files_.end()) {
