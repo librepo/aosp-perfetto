@@ -33,11 +33,11 @@ source_set("producer") {
 source_set("protozero") {
   deps = [
     "../../gn:default_deps",
-    "../../include/perfetto/base",
     "../../include/perfetto/protozero",
   ]
   public_deps = [ "../../include/perfetto/public:protozero" ]
   sources = [
+    "heap_buffer.cc",
     "stream_writer.cc",
     "stream_writer.h",
   ]
