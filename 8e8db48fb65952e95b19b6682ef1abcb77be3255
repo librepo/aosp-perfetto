@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfe29c08_435f9266",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-20T11:24:09Z",
+      "side": 1,
+      "message": "+Simon who has been working in power rails stuff recently.",
+      "revId": "8e8db48fb65952e95b19b6682ef1abcb77be3255",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6421c7e6_db542645",
@@ -38,6 +55,30 @@
       "side": 1,
       "message": "As we already have the avg consumption for each power rail in `avg_used_power_mw`, isn\u0027t enough to sum them to get the total consumption during the trace?",
       "parentUuid": "6421c7e6_db542645",
+      "range": {
+        "startLine": 41,
+        "startChar": 38,
+        "endLine": 44,
+        "endChar": 46
+      },
+      "revId": "8e8db48fb65952e95b19b6682ef1abcb77be3255",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ab85d58_75d2ee33",
+        "filename": "protos/perfetto/metrics/android/powrails_metric.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-20T11:24:09Z",
+      "side": 1,
+      "message": "Not really. If you just want the total power used, you should compute the total power per rail then sum those. Right now you\u0027re summing the avergages which feels wrong to me.",
+      "parentUuid": "9839833a_943fa52b",
       "range": {
         "startLine": 41,
         "startChar": 38,
