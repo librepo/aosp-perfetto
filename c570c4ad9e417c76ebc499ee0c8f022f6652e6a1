@@ -16,6 +16,24 @@
       "message": "Some overall comments:\n\n1. To begin with, this CL is too big and should be split in pieces.\n  For instance the /* vs // changes in this CL just add a lot of noise. Those\n  should be a different CL, which takes 3 seconds to review and removes review\n  clutter.\n  IMHO a good split here could be:\n   - /* vs // alone\n   - The TraceStream class with the glueing logic and ---changes to\n     traced_tracing_session.ts\n   - Add a new type of engine.source.type, with corresponding plumbing into\n     TraceController and cache manager\n\n  or something along these lines.\n\n\n2. IMHO one piece should be adding a new traceSource.type and the mechanics\n   around it in TraceController. In this regard here\u0027s are some comments:\n   (+) I see the need of a new source type (I\u0027d call it more STREAMING than \n       RECORDING, as one day can be repurposed for the postMessage API, but\n       it\u0027s mainly a naming thing)\n   (-) I don\u0027t understand why it takes an ArrayBuffer. To me the object in the\n       state should be a TraceStream (rather than plumbing via globals), so you\n       can attach a reader  (TraceController) and a writer (The recording logic)\n       on each side.\n\n3. The way I\u0027d do  TraceRecordingStream is a bit different:\n  - Glue data as you write it in TraceChunk and simply return those at read time.\n  - Say, allocate TraceChunk of fixed size (say 8MB or the like) and keep\n    appending onto that until you pass the 8MB mark (you might need to subclass\n    TraceChunk or wrap it to deal with tracking unfinished slices)\n  - In general most of the merging should be moved at write time, not read time.\n    That avoids keeping too many objects around in the JS heap. \n\nAlso, I think the way the logic should look like is:\n\n- Buffer the trace in memory for a while, say up to 100 MB.\n- If the trace ends before 100MB, just fall back on the open as ARRAY_BUFFER case.\n  That has various advantages in terms os shareability and download-ability.\n- If you discover that the trace is bigger, you switch to streaming mode.\n  You push those 100MB in TP, and then keep pushing the rest until the trace\n  ends.\n\n",
       "revId": "c570c4ad9e417c76ebc499ee0c8f022f6652e6a1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5613b23b_f6588942",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-20T11:59:24Z",
+      "side": 1,
+      "message": "Will split this CL into several in a chain.\n\n\u003e I don\u0027t understand why it takes an ArrayBuffer. To me the object in the\n\u003e state should be a TraceStream (rather than plumbing via globals), so you\n\u003e can attach a reader  (TraceController) and a writer (The recording logic)\n\u003e on each side.\n\nI can not add `TraceRecordingStream` to the `traceSource` because it needs to go into `state`, which needs to be serialisable and `TraceRecordingStream` is an object with methods, therefore not serialisable.\n\n\u003e Buffer the trace in memory for a while, say up to 100 MB.\n\u003e If the trace ends before 100MB, just fall back on the open as ARRAY_BUFFER case.\n\u003e That has various advantages in terms os shareability and download-ability.\n\nWhich advantage are you thinking about? I believe this would make the logic more complex(an additional branching somewhere and the traced_tracing_session streaming data that is compatible to TraceRecordingStream and can also later be merged into an `ArrayBuffer`), so I\u0027m trying to understand what benefits there are.",
+      "parentUuid": "cc8129ad_a83df6b4",
+      "revId": "c570c4ad9e417c76ebc499ee0c8f022f6652e6a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
