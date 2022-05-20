@@ -146,17 +146,17 @@ export class TraceController extends Controller<States> {
     switch (this.state) {
       case 'init':
         this.loadTrace()
-          .then(mode => {
-            globals.dispatch(Actions.setEngineReady({
-              engineId: this.engineId,
-              ready: true,
-              mode,
-            }));
-          })
-          .catch(err => {
-            this.updateStatus(`${err}`);
-            throw err;
-          });
+            .then(mode => {
+              globals.dispatch(Actions.setEngineReady({
+                engineId: this.engineId,
+                engineState: 'READY',
+                mode,
+              }));
+            })
+            .catch(err => {
+              this.updateStatus(`${err}`);
+              throw err;
+            });
         this.updateStatus('Opening trace');
         this.setState('loading_trace');
         break;
@@ -164,7 +164,9 @@ export class TraceController extends Controller<States> {
       case 'loading_trace':
         // Stay in this state until loadTrace() returns and marks the engine as
         // ready.
-        if (this.engine === undefined || !engineCfg.ready) return;
+        if (this.engine === undefined || engineCfg.engineState !== 'READY') {
+          return;
+        }
         this.setState('ready');
         break;
 
@@ -288,8 +290,8 @@ export class TraceController extends Controller<States> {
       engineMode = 'HTTP_RPC';
       engine = new HttpRpcEngine(this.engineId, LoadingManager.getInstance);
       engine.errorHandler = (err) => {
-        globals.dispatch(
-          Actions.setEngineFailed({ mode: 'HTTP_RPC', failure: `${err}` }));
+        globals.dispatch(Actions.setEngineFailed(
+            {mode: 'HTTP_RPC', failureMessage: `${err}`}));
         throw err;
       };
     } else {
@@ -304,7 +306,7 @@ export class TraceController extends Controller<States> {
     frontendGlobals.engines.set(this.engineId, engine);
     globals.dispatch(Actions.setEngineReady({
       engineId: this.engineId,
-      ready: false,
+      engineState: 'NOT_STARTED',
       mode: engineMode,
     }));
     const engineCfg = assertExists(globals.state.engines[this.engineId]);

@@ -100,8 +100,11 @@ export class PermalinkController extends Controller<'main'> {
       let maxEngineId = Number.MIN_SAFE_INTEGER;
       // Copy the URL of the trace into the empty state.
       for (const cfg of Object.values(state.engines)) {
-        newState
-            .engines[cfg.id] = {id: cfg.id, ready: false, source: cfg.source};
+        newState.engines[cfg.id] = {
+          id: cfg.id,
+          engineState: 'NOT_STARTED',
+          source: cfg.source
+        };
         maxEngineId = Math.max(maxEngineId, Number(cfg.id));
       }
       if (maxEngineId !== Number.MIN_SAFE_INTEGER) {

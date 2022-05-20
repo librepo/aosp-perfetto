@@ -104,6 +104,8 @@ export enum TrackKindPriority {
 export type FlamegraphStateViewingOption =
     'SPACE'|'ALLOC_SPACE'|'OBJECTS'|'ALLOC_OBJECTS'|'PERF_SAMPLES';
 
+export type EngineState = 'NOT_STARTED'|'READY'|'FAILED'|'STOPPED';
+
 export interface CallsiteInfo {
   id: number;
   parentId: number;
@@ -177,8 +179,10 @@ export interface TrackGroupState {
 export interface EngineConfig {
   id: string;
   mode?: EngineMode;  // Is undefined until |ready| is true.
-  ready: boolean;
-  failed?: string;  // If defined the engine has crashed with the given message.
+  engineState: EngineState;
+  // ready: boolean;
+  failureMessage?:
+      string;  // If defined the engine has crashed with the given message.
   source: TraceSource;
 }
 
