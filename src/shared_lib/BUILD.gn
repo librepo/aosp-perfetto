@@ -39,11 +39,11 @@ perfetto_component("producer") {
 perfetto_component("protozero") {
   deps = [
     "../../gn:default_deps",
-    "../../include/perfetto/base",
     "../../include/perfetto/protozero",
     "../../include/perfetto/public:protozero",
   ]
   sources = [
+    "heap_buffer.cc",
     "stream_writer.cc",
     "stream_writer.h",
   ]
