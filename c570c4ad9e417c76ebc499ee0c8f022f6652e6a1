@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3368b1b_6e03fa3a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 19
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-20T14:55:00Z",
+      "side": 1,
+      "message": "Discussed offline. This change is not needed at this point, because for everything but long traces we won\u0027t get over 512MB and we prefer having shareability and downloadability for these.\n\nFor long traces we need a different UX as well.",
+      "revId": "c570c4ad9e417c76ebc499ee0c8f022f6652e6a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "cc8129ad_a83df6b4",
@@ -50,6 +67,24 @@
       "side": 1,
       "message": "\u003e Will split this CL into several in a chain.\n\u003e \n\u003e \u003e I don\u0027t understand why it takes an ArrayBuffer. To me the object in the\n\u003e \u003e state should be a TraceStream (rather than plumbing via globals), so you\n\u003e \u003e can attach a reader  (TraceController) and a writer (The recording logic)\n\u003e \u003e on each side.\n\u003e \n\u003e I can not add `TraceRecordingStream` to the `traceSource` because it needs to go into `state`, which needs to be serialisable and `TraceRecordingStream` is an object with methods, therefore not serialisable.\n\n\nAh I see. btw +hjd I feel we need at some point to decouple this notion and have explicit state {de,}serialization. \n\nI guess for now we can just have the Stream outside and in the state keep only { type: \u0027STREAM\u0027} a bit like we do for TraceHttpRpcSource\n\n\u003e \n\u003e \u003e Buffer the trace in memory for a while, say up to 100 MB.\n\u003e \u003e If the trace ends before 100MB, just fall back on the open as ARRAY_BUFFER case.\n\u003e \u003e That has various advantages in terms os shareability and download-ability.\n\u003e \n\u003e Which advantage are you thinking about? \n\n\nThe advantage is that if one records a trace with the UI and the trace is small-ish, they expect to be able to use \"share\" and \"download\" on the sidebar. This requires keeping the arraybuffer around. BUt we cannot keep it around if it\u0027s too big because will bloat memory. \n\nInstead if you make it a stream from the first byte, you\u0027ll never be able to implement \"share\" and \"download\", as you can\u0027t get the data back from trace processor.\nUnless you have another plan for this I am not thinking about.\n\n\u003e I believe this would make the logic more complex(an additional branching somewhere and the traced_tracing_session streaming data that is compatible to TraceRecordingStream and can also later be merged into an `ArrayBuffer`), so I\u0027m trying to understand what benefits there are.",
       "parentUuid": "5613b23b_f6588942",
+      "revId": "c570c4ad9e417c76ebc499ee0c8f022f6652e6a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19b55606_d9b8c248",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-20T14:55:00Z",
+      "side": 1,
+      "message": "\u003e The advantage is that if one records a trace with the UI and the trace is small- \n\u003e ish, they expect to be able to use \"share\" and \"download\" on the sidebar. This \n\u003e requires keeping the arraybuffer around. But we cannot keep it around if it\u0027s too \n\u003e big because will bloat memory. \n\nFrom the above changes to `trace_attrs.ts`, you can see that I made the `RECORDING` engine type shareable and downloadable so they will work with this streaming.\n\n\u003e In general most of the merging should be moved at write time, not read time.\n\nThe issue with this approach is that in the trace encoding, we need to first store the packet name and only after the packet. So if we have slices which form a packet that has not ended we still need to store them.\n\nIs this what we want? Storing slices up until they form a packet and then writing them into a chunk.",
+      "parentUuid": "3ee7ba64_c4093924",
       "revId": "c570c4ad9e417c76ebc499ee0c8f022f6652e6a1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
