@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c090da4b_6f64e393",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1940675
+      },
+      "writtenOn": "2022-05-21T08:14:41Z",
+      "side": 1,
+      "message": "Hi Primiano, this patch fixes a few typos, please help reviewing it, thanks!",
+      "revId": "89895d0705a3a49aa585022fd36c3cd7bbcdb771",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
