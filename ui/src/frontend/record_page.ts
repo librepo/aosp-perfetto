@@ -42,6 +42,7 @@ import {
 } from '../controller/record_config_types';
 
 import {globals} from './globals';
+import {Modal, ModalDefinition} from './modal';
 import {createPage, PageAttrs} from './pages';
 import {
   autosaveConfigStore,
@@ -268,8 +269,9 @@ export function GpuSettings(cssClass: string) {
         descr: `Allows to track per process and global total GPU memory usages.
                 (Available on recent Android 12+ kernels)`,
         setEnabled: (cfg, val) => cfg.gpuMemTotal = val,
-        isEnabled: (cfg) => cfg.gpuMemTotal
-      } as ProbeAttrs));
+        isEnabled: (cfg) => cfg.gpuMemTotal,
+      } as ProbeAttrs),
+  );
 }
 
 export function CpuSettings(cssClass: string) {

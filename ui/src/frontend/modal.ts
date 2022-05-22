@@ -12,77 +12,239 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import * as MicroModal from 'micromodal';
+
+// This module deals with modal dialogs. Unlike most components, here we want to
+// render the DOM elements outside of the corresponding vdom tree. For instance
+// we might want to instantiate a modal dialog all the way down from a nested
+// Mithril sub-component, but we want the result dom element to be nested under
+// the root <body>.
+//
+// This is achieved by splitting:
+// 1. ModalContainer: it's the placeholder (e.g., the thing that should be added
+//    under <body>) where the DOM elements will be rendered into. This is NOT
+//    a mithril component itself.
+// 2. ModalDialog: is the Mithril component with the actual VDOM->DOM handling.
+//    This can be used directly in the cases where the modal DOM should be
+//    placed presicely where the corresponding Mithril VDOM is.
+
+// Usage (in the case of DOM not matching VDOM):
+// - Create a ModalContainer instance somewhere (e.g. a singleton for the case
+//   of the full-screen modal dialog).
+// - In the view() method of the component that should host the DOM elements
+//   (e.g. in the root pages.ts) do the following:
+//   view() {
+//     return m('main',
+//        m('h2', ...)
+//        modalContainerInstance.render();
+//   }
+//
+// - In the view() method of the nested component that wants to show the modal
+//   dialog do the following:
+//   view() {
+//     if (shouldShowModalDialog) {
+//       modalContainerInstance.update({title: 'Foo', content, buttons: ...});
+//     }
+//     return m('.nested-widget',
+//       m('div', ...));
+//   }
+//
+// For one-show use-cases it's still possible to just use:
+// showModal({title: 'Foo', content, buttons: ...});
+
 import * as m from 'mithril';
+import {defer, Deferred} from '../base/deferred';
+import {assertExists, assertTrue} from '../base/logging';
+import {globals} from './globals';
 
 // We need any here so we can accept vnodes with arbitrary attrs.
 // tslint:disable-next-line:no-any
-export type AnyAttrsVnode = m.Vnode<any, {}>;
+type AnyAttrsVnode = m.Vnode<any, {}>;
 
-interface ModalDefinition {
+export interface ModalDefinition {
   title: string;
   content: AnyAttrsVnode;
-  buttons: Button[];
+  buttons?: Button[];
+  onClose?: Deferred<void>;
 }
 
 export interface Button {
   text: string;
-  primary: boolean;
-  id: string;
+  primary?: boolean;
+  id?: string;
   action: () => void;
 }
 
-// We need to create a div outside of the mithril's render root (<main>), that's
-// why the manual DOM manipulation.
-function getOrCreateDOM() {
-  let div = document.getElementById('main-modal') as HTMLElement;
-  if (div) return div;
-  div = document.createElement('div');
-  div.id = 'main-modal';
-  div.classList.add('modal');
-  div.classList.add('micromodal-slide');
-  (div as {} as {ariaHidden: boolean}).ariaHidden = true;
-  document.body.appendChild(div);
-  MicroModal.init();
-  return div;
-}
-
-export async function showModal(attrs: ModalDefinition): Promise<void> {
-  const modal = getOrCreateDOM();
-  m.render(
-      modal,
-      m('.modal-overlay[data-micromodal-close]',
-        {tabindex: -1},
-        m('.modal-container[aria-labelledby=mm-title][aria-model][role=dialog]',
-          m('header.modal-header',
-            m('h2.modal-title', {id: 'mm-title'}, attrs.title),
-            m('button.modal-close[aria-label=Close Modal]' +
-              '[data-micromodal-close]')),
-          m('main.modal-content', attrs.content),
-          m('footer.modal-footer', ...makeButtons(attrs.buttons)))));
-  return new Promise(resolve => {
-    MicroModal.show(
-        'main-modal', {onClose: () => resolve(), awaitCloseAnimation: true});
-  });
-}
-
-export function hideModel() {
-  MicroModal.close();
-}
-
-function makeButtons(buttonDefinition: Button[]): Array<m.Vnode<Button>> {
-  const buttons: Array<m.Vnode<Button>> = [];
-  buttonDefinition.forEach(button => {
-    buttons.push(
-        m('button[data-micromodal-close].modal-btn',
+function makeButtons(buttons?: Button[], closeDialog?: () => void) {
+  const buttonVnodes: Array<m.Vnode<Button>> = [];
+  buttons = buttons || [];
+  buttons.forEach((button) => {
+    buttonVnodes.push(
+        m('button.modal-btn',
           {
             class: button.primary ? 'modal-btn-primary' : '',
             id: button.id,
-            onclick: button.action
+            onclick: () => {
+              button.action();
+              if (closeDialog !== undefined) closeDialog();
+            },
           },
           button.text));
   });
-  return buttons;
+  return buttonVnodes;
+}
+
+// This is deliberately NOT a Mithril component. We want to manage the lifetime
+// independently (outside of Mithril), so we can render from outside the current
+// vdom sub-tree.
+export class ModalContainer {
+  private attrs?: ModalDefinition&m.CommonAttributes<ModalDefinition, {}>;
+  private onCloseWrapper: Deferred<void> = defer<void>();
+  private generation = 0;
+
+
+  createNew(attrs: ModalDefinition&m.CommonAttributes<ModalDefinition, {}>) {
+    this.generation++;
+    this.update(attrs);
+  }
+
+  update(attrs: ModalDefinition&m.CommonAttributes<ModalDefinition, {}>) {
+    this.attrs = attrs;
+
+    // There are two onClose here:
+    // A) The one passed by the caller in attrs.onClose. For instance, when
+    //    invoking the one-shot showModal, this is the returned promise.
+    // B) The wrapper created below.
+    // The log is the following: when the user closes the dialog we want to do
+    // the following actions, in order:
+    //  1. Run the fade-out animation.
+    //  2. When the animation is done, destroy the mithril component. This is
+    //     achieved by clearing `this.attrs` and re-rendering.
+    //  3. Resolve the caller's onClose promise (A).
+    const onCloseCaller = attrs.onClose;
+    this.onCloseWrapper = defer<void>();
+    this.onCloseWrapper.then(() => {
+      this.attrs = undefined;  // Will return null in render().
+      globals.rafScheduler.scheduleFullRedraw();
+      if (onCloseCaller) onCloseCaller.resolve();
+    });
+  }
+
+  // This method should be called in the view() method of the Mithril component
+  // that will host the DOM elements. For instance, in the case of the
+  // full-screen dialog, that is `fullscreenModal` used by pages.ts.
+  render() {
+    if (this.attrs === undefined) return null;
+
+    // Here we return an array so that Mithril's diff engine destroys and
+    // recreates the component every time the generation (which becomes the
+    // Mithril's component key) changes. `key` works only when returning arrays.
+    return [m(Modal, {
+      ...this.attrs,
+      key: this.generation,
+      onClose: assertExists(this.onCloseWrapper),
+    })];
+  }
+}
+
+export class Modal implements m.ClassComponent<ModalDefinition> {
+  private closed = false;
+  private onClosePomise?: Deferred<void>;
+
+  oninit(vnode: m.Vnode<ModalDefinition>) {
+    this.onClosePomise = vnode.attrs.onClose;
+  }
+
+  view(vnode: m.Vnode<ModalDefinition>) {
+    const attrs = vnode.attrs;
+    return m(
+        `.modal-backdrop${this.closed ? '.modal-closed' : ''}`,
+        {
+          onclick: this.onclick.bind(this),
+          onkeyup: this.onkeyupdown.bind(this),
+          onkeydown: this.onkeyupdown.bind(this),
+          onanimationend: this.onanimationend.bind(this),
+          tabIndex: 0,
+        },
+        m(
+            '.modal-dialog[aria-labelledby=mm-title][aria-model][role=dialog]',
+            m(
+                'header',
+                m('h2', {id: 'mm-title'}, attrs.title),
+                m(
+                    'button[aria-label=Close Modal]',
+                    {onclick: () => this.close()},
+                    m.trust('&#x2715'),
+                    ),
+                ),
+            m('main', attrs.content),
+            m(
+                'footer',
+                ...makeButtons(attrs.buttons, () => this.close()),
+                ),
+            ));
+  }
+
+  oncreate(vnode: m.VnodeDOM<ModalDefinition>) {
+    if (vnode.dom instanceof HTMLElement) {
+      // Focus the newly created dialog, so that we react to Escape keydown
+      // even if the user has not clicked yet on any element.
+      // If there is a primary button, focus that, so Enter does the default
+      // action. If not just focus the whole dialog.
+      const primaryBtn = vnode.dom.querySelector('.modal-btn-primary');
+      if (primaryBtn) {
+        (primaryBtn as HTMLElement).focus();
+      } else {
+        vnode.dom.focus();
+      }
+    }
+  }
+
+  onanimationend(e: AnimationEvent) {
+    if (e.animationName === 'modalFadeOut' && this.onClosePomise) {
+      const promise = this.onClosePomise;
+      this.onClosePomise = undefined;
+      promise.resolve();
+    }
+  }
+
+  onclick(e: MouseEvent) {
+    e.stopPropagation();
+    const t = e.target;
+    // Only react when clicking on the backdrop. Don't close if the user clicks
+    // on the dialog itself.
+    if (t instanceof Element && t.classList.contains('modal-backdrop')) {
+      this.close();
+    }
+  }
+
+  onkeyupdown(e: KeyboardEvent) {
+    e.stopPropagation();
+    if (e.key === 'Escape' && e.type !== 'keyup') this.close();
+  }
+
+  close() {
+    this.closed = true;
+    globals.rafScheduler.scheduleFullRedraw();
+  }
+}
+
+// This is the default instance used for full-screen modal dialogs.
+// page.ts calls `fullscreenModal.render()` in the view() pass of the root.
+const fullscreenModal = new ModalContainer();
+
+export function fullscreenModalContainer() {
+  return fullscreenModal;
+}
+
+export async function showModal(attrs: ModalDefinition): Promise<void> {
+  // When using showModal, the caller cannot pass an onClose promise. It should
+  // use the returned promised instead. onClose is only for clients using the
+  // Mithril component directly.
+  assertTrue(attrs.onClose === undefined);
+  const promise = defer<void>();
+  fullscreenModal.createNew({...attrs, onClose: promise});
+  globals.rafScheduler.scheduleFullRedraw();
+  return promise;
 }
 
 export function showPartialModal(attrs: ModalDefinition): m.Vnode {

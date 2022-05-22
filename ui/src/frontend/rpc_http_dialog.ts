@@ -108,7 +108,6 @@ async function showDialogTraceProcessorTooOld(tpStatus: StatusResult) {
       {
         text: 'Use builtin Wasm',
         primary: true,
-        id: 'tp_old_wasm',
         action: () => {
           globals.dispatch(
               Actions.setNewEngineMode({mode: 'FORCE_BUILTIN_WASM'}));
@@ -117,7 +116,6 @@ async function showDialogTraceProcessorTooOld(tpStatus: StatusResult) {
       {
         text: 'Use old version regardless (might crash)',
         primary: false,
-        id: 'tp_old_cont',
         action: () => {
           forceUseOldVersion = true;
         }
