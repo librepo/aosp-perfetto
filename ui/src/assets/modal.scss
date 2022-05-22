@@ -247,3 +247,32 @@
   justify-content: center;
   align-items: center;
 }
+
+
+// //////////////////////////////////////////////////////////////////
+
+.modal2-backdrop {
+  position: fixed;
+  z-index: 99;
+  background-color: rgba(0, 0, 0, 0.6);
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  backdrop-filter: blur(2px);
+}
+
+
+.modal2 {
+  position: fixed;
+  z-index: 100;
+  border: 1px solid #333;
+  background: white;
+  margin: auto;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  min-width: 25vw;
+  min-height: 10vh;
+
+}

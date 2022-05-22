@@ -42,6 +42,7 @@ import {
 } from '../controller/record_config_types';
 
 import {globals} from './globals';
+import { Modal, ModalDefinition } from './modal';
 import {createPage, PageAttrs} from './pages';
 import {
   autosaveConfigStore,
@@ -253,6 +254,15 @@ export function PowerSettings(cssClass: string) {
 }
 
 export function GpuSettings(cssClass: string) {
+  const def = {
+    title: 'Titolo',
+    content: m('div', 'descr'),
+    buttons: [
+      {text: 'NO', id: 'a', primary: true, action: () => {}},
+      {text: 'YES', id: 'b', primary: false, action: () => alert('aaa')},
+    ],
+  } as ModalDefinition;
+
   return m(
       `.record-section${cssClass}`,
       m(Probe, {
@@ -268,8 +278,10 @@ export function GpuSettings(cssClass: string) {
         descr: `Allows to track per process and global total GPU memory usages.
                 (Available on recent Android 12+ kernels)`,
         setEnabled: (cfg, val) => cfg.gpuMemTotal = val,
-        isEnabled: (cfg) => cfg.gpuMemTotal
-      } as ProbeAttrs));
+        isEnabled: (cfg) => cfg.gpuMemTotal,
+      } as ProbeAttrs),
+      globals.state.recordConfig.gpuMemTotal ? m(Modal, def) : null,   // DNS
+    );
 }
 
 export function CpuSettings(cssClass: string) {
