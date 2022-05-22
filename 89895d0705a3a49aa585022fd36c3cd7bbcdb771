@@ -16,6 +16,23 @@
       "message": "Hi Primiano, this patch fixes a few typos, please help reviewing it, thanks!",
       "revId": "89895d0705a3a49aa585022fd36c3cd7bbcdb771",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b64ce05c_9be57ef1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-22T17:46:42Z",
+      "side": 1,
+      "message": "Ah nice thanks!",
+      "revId": "89895d0705a3a49aa585022fd36c3cd7bbcdb771",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
