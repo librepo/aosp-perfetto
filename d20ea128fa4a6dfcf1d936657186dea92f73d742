@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3210c82d_b5a93ede",
+        "filename": "src/trace_processor/metrics/sql/android/android_batt.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2022-05-23T09:10:40Z",
+      "side": 1,
+      "message": "We definitely have code in google3 that uses the \"trustworthy\" column, can you please keep it (hard coding to true) and add a TODO for me to get rid of it.",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 7
+      },
+      "revId": "d20ea128fa4a6dfcf1d936657186dea92f73d742",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
