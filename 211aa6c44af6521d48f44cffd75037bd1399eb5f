@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58d1aa0f_57507dc1",
+        "filename": "ui/release/channels.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-23T12:18:40Z",
+      "side": 0,
+      "message": "Nit: for next time it would be worth linking to the CLs that created the latest commits on each branch.",
+      "revId": "211aa6c44af6521d48f44cffd75037bd1399eb5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
