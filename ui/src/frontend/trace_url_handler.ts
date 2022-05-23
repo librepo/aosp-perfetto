@@ -140,7 +140,6 @@ async function maybeOpenCachedTrace(traceUuid: string) {
                 'for too long, or if you just mis-pasted the URL.'),
           m('pre', `Trace UUID: ${traceUuid}`),
           ),
-      buttons: [],
     });
     navigateToOldTraceUuid();
     return;
@@ -179,13 +178,12 @@ async function maybeOpenCachedTrace(traceUuid: string) {
       {
         text: 'Continue',
         primary: true,
-        id: 'trace_id_open',
         action: () => {
           hasOpenedNewTrace = true;
           globals.dispatch(Actions.openTraceFromBuffer(maybeTrace));
         }
       },
-      {text: 'Cancel', primary: false, id: 'trace_id_cancel', action: () => {}},
+      {text: 'Cancel'},
     ],
   });
 
