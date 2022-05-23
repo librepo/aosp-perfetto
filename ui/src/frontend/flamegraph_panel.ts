@@ -183,15 +183,12 @@ export class FlamegraphDetailsPanel extends Panel<FlamegraphDetailsPanelAttrs> {
         {
           text: 'Show the errors',
           primary: true,
-          id: 'incomplete_graph_show',
           action: () => {
             Router.navigate('#!/info');
           }
         },
         {
           text: 'Skip',
-          primary: false,
-          id: 'incomplete_graph_skip',
           action: () => {
             globals.dispatch(Actions.dismissFlamegraphModal({}));
             globals.rafScheduler.scheduleFullRedraw();
