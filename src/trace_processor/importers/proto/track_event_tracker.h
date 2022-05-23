@@ -17,6 +17,8 @@
 #ifndef SRC_TRACE_PROCESSOR_IMPORTERS_PROTO_TRACK_EVENT_TRACKER_H_
 #define SRC_TRACE_PROCESSOR_IMPORTERS_PROTO_TRACK_EVENT_TRACKER_H_
 
+#include "src/trace_processor/importers/common/args_tracker.h"
+#include "src/trace_processor/importers/common/args_translation_table.h"
 #include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/types/trace_processor_context.h"
 
@@ -26,6 +28,8 @@ namespace trace_processor {
 // Tracks and stores tracks based on track types, ids and scopes.
 class TrackEventTracker {
  public:
+  using UpdatePolicy = GlobalArgsTracker::UpdatePolicy;
+
   explicit TrackEventTracker(TraceProcessorContext*);
 
   // Associate a TrackDescriptor track identified by the given |uuid| with a
@@ -125,6 +129,47 @@ class TrackEventTracker {
   // packet sequence. Resets counter values for any incremental counters of
   // the sequence identified by |packet_sequence_id|.
   void OnIncrementalStateCleared(uint32_t packet_sequence_id);
+
+  void AddArg(SliceId id,
+              StringId flat_key,
+              StringId key,
+              Variadic val,
+              bool need_translation,
+              UpdatePolicy update_policy = UpdatePolicy::kAddOrUpdate) {
+    slice_args_[id].push_back(
+        Arg{key, flat_key, val, need_translation, update_policy});
+  }
+
+  void MaybeFlushArgs(SliceId /*id*/) {
+    // TODO(kraskevich): do an early flush if there're no args to translate.
+    // PERFETTO_ELOG("MaybeFlushArgs");
+  }
+
+  void TranslateAndFlushArgs() {
+    // TODO(kraskevich): implement real translation here
+    // This is basically the end of the trace, so all symbolization and
+    // translation tables are in memory at this point. The translation should
+    // look roughly like this: For each slice, take a list of args. Generate a
+    // new list of args with translation (might be the same as the initial one),
+    // and then do actual insertion into the args table + set the
+    // arg_set_id for the corresponding slice to refer to the newly
+    // inserted args set.
+    for (const auto& kv : slice_args_) {
+      if (kv.second.empty()) {
+        continue;
+      }
+      ArgsTracker tracker(context_);
+      auto inserter = tracker.AddArgsTo(kv.first);
+      auto* translation_table = context_->args_translation_table.get();
+      for (const auto& arg : kv.second) {
+        if (translation_table->TranslateArg(
+                context_->storage->GetString(arg.key), arg.val, inserter)) {
+          continue;
+        }
+        inserter.AddArg(arg.flat_key, arg.key, arg.val, arg.update_policy);
+      }
+    }
+  }
 
  private:
   struct DescriptorTrackReservation {
@@ -228,6 +273,15 @@ class TrackEventTracker {
   const StringId descriptor_source_ = kNullStringId;
 
   const StringId default_descriptor_track_name_ = kNullStringId;
+
+  struct Arg {
+    StringId key;
+    StringId flat_key;
+    Variadic val;
+    bool needs_translation;
+    UpdatePolicy update_policy;
+  };
+  std::map<SliceId, std::vector<Arg>> slice_args_;
 
   TraceProcessorContext* const context_;
 };
