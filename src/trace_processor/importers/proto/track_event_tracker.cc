@@ -534,6 +534,44 @@ void TrackEventTracker::OnIncrementalStateCleared(uint32_t packet_sequence_id) {
   }
 }
 
+void TrackEventTracker::MaybeFlushArgs(SliceId id) {
+  const auto it = pending_slice_args_.find(id);
+  if (it == pending_slice_args_.end()) {
+    return;
+  }
+  const bool need_translation =
+      std::any_of(it->second.begin(), it->second.end(), [&](const Arg& arg) {
+        return context_->args_translation_table->NeedsTranslation(
+            context_->storage->GetString(arg.key), arg.val.type);
+      });
+  if (need_translation) {
+    return;
+  }
+  FlushArgs(id, it->second);
+  pending_slice_args_.erase(it);
+}
+
+void TrackEventTracker::FlushArgs() {
+  for (const auto& slice_id_and_args : pending_slice_args_) {
+    FlushArgs(slice_id_and_args.first, slice_id_and_args.second);
+  }
+}
+
+void TrackEventTracker::FlushArgs(SliceId id, const std::vector<Arg>& args) {
+  if (args.empty()) {
+    return;
+  }
+  ArgsTracker tracker(context_);
+  auto inserter = tracker.AddArgsTo(id);
+  for (const auto& arg : args) {
+    if (context_->args_translation_table->TranslateArg(
+            context_->storage->GetString(arg.key), arg.val, inserter)) {
+      continue;
+    }
+    inserter.AddArg(arg.flat_key, arg.key, arg.val, arg.update_policy);
+  }
+}
+
 TrackEventTracker::ResolvedDescriptorTrack
 TrackEventTracker::ResolvedDescriptorTrack::Process(UniquePid upid,
                                                     bool is_counter,
