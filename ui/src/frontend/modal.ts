@@ -32,6 +32,12 @@ export interface Button {
   action: () => void;
 }
 
+interface FullScreenModalDefinition {
+  title: string;
+  content: AnyAttrsVnode;
+  closeAction: () => void;
+}
+
 // We need to create a div outside of the mithril's render root (<main>), that's
 // why the manual DOM manipulation.
 function getOrCreateDOM() {
@@ -54,10 +60,11 @@ export async function showModal(attrs: ModalDefinition): Promise<void> {
       m('.modal-overlay[data-micromodal-close]',
         {tabindex: -1},
         m('.modal-container[aria-labelledby=mm-title][aria-model][role=dialog]',
-          m('header.modal-header',
-            m('h2.modal-title', {id: 'mm-title'}, attrs.title),
-            m('button.modal-close[aria-label=Close Modal]' +
-              '[data-micromodal-close]')),
+          attrs.title ? m('header.modal-header',
+                          m('h2.modal-title', {id: 'mm-title'}, attrs.title),
+                          m('button.modal-close[aria-label=Close Modal]' +
+                            '[data-micromodal-close]')) :
+                        [],
           m('main.modal-content', attrs.content),
           m('footer.modal-footer', ...makeButtons(attrs.buttons)))));
   return new Promise(resolve => {
@@ -93,4 +100,15 @@ export function showPartialModal(attrs: ModalDefinition): m.Vnode {
         m('header.partial-modal-header', m('h2.modal-title', attrs.title)),
         m('main.modal-content', attrs.content),
         m('footer.modal-footer', ...makeButtons(attrs.buttons))));
+}
+
+export function showFullScreenModal(attrs: FullScreenModalDefinition): m.Vnode {
+  return m(
+      '.full-screen-modal-overlay',
+      {tabindex: -1},
+      m('.full-screen-modal-container',
+        m('.full-screen-modal-header',
+          m('.full-modal-title', attrs.title),
+          m('button.full-modal-close-btn', {onclick: attrs.closeAction})),
+        m('.full-modal-content', attrs.content)));
 }

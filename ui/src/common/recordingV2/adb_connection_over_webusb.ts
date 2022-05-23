@@ -385,6 +385,32 @@ export class AdbConnectionOverWebusb implements AdbConnection {
     }
     await Promise.all(sendPromises);
   }
+
+  async isInterfaceAvailable(): Promise<boolean> {
+    if (this.state !== AdbState.DISCONNECTED) {
+      return true;
+    }
+    console.log('YYY checking if interface available');
+    const usbInterfaceNumber =
+        assertExists(findInterfaceAndEndpoint(this.device)).usbInterfaceNumber;
+    try {
+      await this.device.open();
+      await this.device.claimInterface(usbInterfaceNumber);
+    } catch (e) {
+      return false;
+    }
+    this.device.releaseInterface(usbInterfaceNumber);
+    return true;
+  }
+
+  async resetDevice(): Promise<void> {
+    if (this.state !== AdbState.DISCONNECTED) {
+      return;
+    }
+    console.log('YYY resetting the device');
+    await this.device.open();
+    await this.device.reset();
+  }
 }
 
 // An AdbOverWebusbStream is instantiated after the creation of a socket to the

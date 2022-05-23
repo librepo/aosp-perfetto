@@ -14,12 +14,16 @@
 
 
 import * as m from 'mithril';
+import {Attributes} from 'mithril';
 
 import {assertExists} from '../base/logging';
 import {Actions} from '../common/actions';
 import {TRACE_SUFFIX} from '../common/constants';
 import {
-  genTraceConfig,
+  DEFAULT_ADB_WS_URL
+} from '../common/recordingV2/adb_over_websocket_utils';
+import {genTraceConfig} from '../common/recordingV2/recording_config_utils';
+import {
   RecordingConfigUtils
 } from '../common/recordingV2/recording_config_utils';
 import {
@@ -29,14 +33,23 @@ import {
   TracingSession
 } from '../common/recordingV2/recording_interfaces_v2';
 import {
+  ANDROID_WEBSOCKET_TARGET_FACTORY,
+  AndroidWebsocketTargetFactory
+} from
+    '../common/recordingV2/target_factories/android_websocket_target_factory';
+import {
   ANDROID_WEBUSB_TARGET_FACTORY
 } from '../common/recordingV2/target_factories/android_webusb_target_factory';
 import {
   targetFactoryRegistry
 } from '../common/recordingV2/target_factory_registry';
+import {
+  AndroidWebusbTarget
+} from '../common/recordingV2/targets/android_webusb_target';
 import {hasActiveProbes} from '../common/state';
 
 import {globals} from './globals';
+import {showFullScreenModal} from './modal';
 import {createPage, PageAttrs} from './pages';
 import {publishBufferUsage} from './publish';
 import {autosaveConfigStore, recordConfigStore} from './record_config';
@@ -50,7 +63,6 @@ import {
   MemorySettings,
   PERSIST_CONFIG_FLAG,
   PowerSettings,
-  RecordingStatusLabel,
   RecSettings
 } from './record_page';
 import {CodeSnippet} from './record_widgets';
@@ -58,7 +70,33 @@ import {CodeSnippet} from './record_widgets';
 const recordConfigUtils = new RecordingConfigUtils();
 let recordingTargetV2: RecordingTargetV2|undefined = undefined;
 let tracingSession: Promise<TracingSession>|undefined = undefined;
+const RUN_WEBSOCKET_CMD = 'curl -LO https://get.perfetto.dev/tracebox\n' +
+    'chmod +x ./tracebox\n' +
+    'adb start-server\n' +
+    './tracebox websocket_bridge\n';
 
+let showConnectDeviceModal = false;
+
+function assignRecordingTarget(target: RecordingTargetV2) {
+  recordingTargetV2 = target;
+  if (target && target.getInfo().recordingMethod === 'WEBUSB') {
+    console.log('XXX changed to webusb target');
+    (target as AndroidWebusbTarget)
+        .isInterfaceAvailable()
+        .then(isInterfaceAvailable => {
+          const status = isInterfaceAvailable ?
+              undefined :
+              'Connecting this target over WebUSB requires stopping the websocket connection to it.';
+          globals.dispatch(Actions.setTargetNeedsReset(
+              {status, needsReset: !isInterfaceAvailable}));
+          console.log('setting target status to: ' + status);
+          globals.rafScheduler.scheduleFullRedraw();  // TODO: remove this
+        });
+  } else {
+    globals.dispatch(
+        Actions.setTargetNeedsReset({status: undefined, needsReset: false}));
+  }
+}
 
 function RecordHeader() {
   return m(
@@ -66,7 +104,7 @@ function RecordHeader() {
       m('.top-part',
         m('.target-and-status',
           RecordingPlatformSelection(),
-          RecordingStatusLabel(),
+          StatusLabel(),
           ErrorLabel()),
         recordingButtons()),
       RecordingNotes());
@@ -75,49 +113,171 @@ function RecordHeader() {
 function RecordingPlatformSelection() {
   if (tracingSession) return [];
 
+  console.log('executing RecordingPlatformSelection');
   const components = [];
   components.push(
       m('.chip',
-        {onclick: addAndroidDevice},
-        m('button', 'Add ADB Device'),
+        {
+          onclick: () => {
+            console.log('XXX showConnectDeviceModal');
+            showConnectDeviceModal = true;
+            globals.rafScheduler.scheduleFullRedraw();
+          }
+        },
+        m('button', 'Connect new device'),
         m('i.material-icons', 'add')));
 
+
   if (recordingTargetV2) {
-    const targets = [];
-    let selectedIndex = 0;
-    for (const [i, target] of targetFactoryRegistry.listTargets().entries()) {
-      targets.push(m('option', target.getInfo().name));
-      if (recordingTargetV2 &&
-          target.getInfo().name === recordingTargetV2.getInfo().name) {
-        selectedIndex = i;
-      }
-    }
-    components.push(m(
-        'label',
-        'Target platform:',
-        m('select',
-          {
-            selectedIndex,
-            onchange: (e: Event) => {
-              onTargetChange((e.target as HTMLSelectElement).value);
-            },
-            onupdate: (select) => {
-              // Work around mithril bug
-              // (https://github.com/MithrilJS/mithril.js/issues/2107): We may
-              // update the select's options while also changing the
-              // selectedIndex at the same time. The update of selectedIndex
-              // may be applied before the new options are added to the select
-              // element. Because the new selectedIndex may be outside of the
-              // select's options at that time, we have to reselect the
-              // correct index here after any new children were added.
-              (select.dom as HTMLSelectElement).selectedIndex = selectedIndex;
-            }
-          },
-          ...targets),
-        ));
+    components.push(
+        m('label',
+          'Target platform:',
+          targetSelection(targetFactoryRegistry.listTargets())));
   }
 
   return m('.target', components);
+}
+
+export const WebsocketPathState = {
+  path: DEFAULT_ADB_WS_URL,
+  getPath: () => {
+    return WebsocketPathState.path;
+  },
+  setPath: (value: string) => {
+    WebsocketPathState.path = value;
+  }
+};
+
+function connectNewDeviceModal() {
+  const components = [];
+  components.push(m('text', 'Select platform'));
+
+  components.push(m(
+      '.record-modal-section',
+      m('div.logo-wrapping', m('i.material-icons', 'usb')),
+      m('div.record-modal-description',
+        m('h3', 'Android device over WebUSB'),
+        m('h4', 'JustWorks from the browser with one click'),
+        m('text',
+          'Android developers: this option cannot co-operate ' +
+              'with the adb host on your machine. Only one entity between the browser ' +
+              'and adb can control the USB endpoint. If adb is running, you will be ' +
+              'prompted to re-assign the device to the browser. Use the websocket option ' +
+              'below to use both simultaneously.'),
+        m('.full-modal-btn',
+          {
+            onclick: () => {
+              addAndroidDevice();
+              showConnectDeviceModal = false;
+              globals.rafScheduler.scheduleFullRedraw();
+            }
+          },
+          'Connect new WebUSB driver'))));
+
+  components.push(m('.line'));
+
+  const websocketComponents = [];
+  websocketComponents.push(
+      m('h3', 'Android / Linux / MacOS device via Websocket'));
+  websocketComponents.push(
+      m('text',
+        'This option assumes that the adb server is already ' +
+            'running on your machine.'));
+  websocketComponents.push(
+      m('.record-modal-command', m(CodeSnippet, {text: RUN_WEBSOCKET_CMD})));
+  websocketComponents.push(m(
+      '.record-modal-command',
+      m('text.centered-text', 'Websocket bridge address: '),
+      m('input[type=text]', {
+        value: WebsocketPathState.path,
+        oninput() {
+          WebsocketPathState.setPath(this.value);
+          globals.rafScheduler.scheduleFullRedraw();
+        }
+      }),
+      m('.logo-modal-button',
+        {
+          onclick: async () => {
+            await getWebsocketTargetFactory().initWebsocket(
+                WebsocketPathState.path);
+            globals.rafScheduler.scheduleFullRedraw();
+          }
+        },
+        m('i.material-icons', 'refresh')),
+      ));
+
+  const targets = [];
+  for (const target of getWebsocketTargetFactory().listTargets()) {
+    targets.push(m('option', target.getInfo().name));
+  }
+
+  if (targets.length > 0) {
+    websocketComponents.push(m('text', 'Select device:'));
+    websocketComponents.push(
+        m('.record-modal-command',
+          targetSelection(
+              getWebsocketTargetFactory().listTargets(),
+              {size: targets.length, multiple: 'multiple'}),
+          m('.full-modal-btn',
+            {
+              onclick: () => {
+                showConnectDeviceModal = false;
+                onStartRecordingPressed();
+              }
+            },
+            'Connect')));
+  }
+
+  components.push(
+      m('.record-modal-section',
+        m('div.logo-wrapping', m('i.material-icons', 'settings_ethernet')),
+        m('div.record-modal-description', ...websocketComponents)));
+
+  const closeAction = () => {
+    console.log('attempting to close the modal');
+    showConnectDeviceModal = false;
+    globals.rafScheduler.scheduleFullRedraw();
+  };
+
+  return showFullScreenModal({
+    title: 'Add new recording target',
+    content: m('.record-modal', components),
+    closeAction
+  });
+}
+
+function targetSelection(
+    targets: RecordingTargetV2[], attributes?: Attributes) {
+  let selectedIndex = 0;
+  const targetNames = [];
+  for (const [i, target] of targets.entries()) {
+    targetNames.push(m('option', target.getInfo().name));
+    if (recordingTargetV2 &&
+        target.getInfo().name === recordingTargetV2.getInfo().name) {
+      selectedIndex = i;
+    }
+  }
+  return m(
+      'select',
+      {
+        selectedIndex,
+        onchange: (e: Event) => {
+          onTargetChange((e.target as HTMLSelectElement).value);
+        },
+        onupdate: (select) => {
+          // Work around mithril bug
+          // (https://github.com/MithrilJS/mithril.js/issues/2107): We may
+          // update the select's options while also changing the
+          // selectedIndex at the same time. The update of selectedIndex
+          // may be applied before the new options are added to the select
+          // element. Because the new selectedIndex may be outside of the
+          // select's options at that time, we have to reselect the
+          // correct index here after any new children were added.
+          (select.dom as HTMLSelectElement).selectedIndex = selectedIndex;
+        },
+        ...attributes
+      },
+      ...targetNames);
 }
 
 async function addAndroidDevice(): Promise<void> {
@@ -134,13 +294,13 @@ async function addAndroidDevice(): Promise<void> {
     } else {
       throw e;
     }
-  }
+  };
 }
 
-function onTargetChange(targetName: string): void {
+async function onTargetChange(targetName: string): Promise<void> {
   const allTargets = targetFactoryRegistry.listTargets();
-  recordingTargetV2 =
-      allTargets.find(t => t.getInfo().name === targetName) || allTargets[0];
+  assignRecordingTarget(
+      allTargets.find(t => t.getInfo().name === targetName) || allTargets[0]);
   globals.rafScheduler.scheduleFullRedraw();
 }
 
@@ -323,7 +483,11 @@ function recordingButtons() {
       m(`button`,
         {
           class: tracingSession ? '' : 'selected',
-          onclick: onStartRecordingPressed
+          onclick: () => {
+            onStartRecordingPressed();
+            showConnectDeviceModal = false;
+            globals.rafScheduler.scheduleFullRedraw();
+          }
         },
         'Start Recording');
 
@@ -388,6 +552,12 @@ async function onStartRecordingPressed(): Promise<void> {
     return;
   }
 
+  if (globals.state.recordingTargetNeedsReset) {
+    await (recordingTargetV2 as AndroidWebusbTarget).resetDevice();
+    globals.dispatch(
+        Actions.setTargetNeedsReset({status: undefined, needsReset: false}));
+  }
+
   const targetInfo = recordingTargetV2.getInfo();
   if (targetInfo.targetType === 'ANDROID' ||
       targetInfo.targetType === 'CHROME') {
@@ -441,6 +611,13 @@ async function onStartRecordingPressed(): Promise<void> {
       tracingSession.start(traceConfig);
     });
   }
+}
+
+function StatusLabel() {
+  const status =
+      globals.state.recordingStatus || globals.state.recordingTargetStatus;
+  if (!status) return [];
+  return m('label', status);
 }
 
 function recordingLog() {
@@ -535,6 +712,12 @@ function recordMenu(routePage: string) {
       m('ul', probes));
 }
 
+function getWebsocketTargetFactory(): AndroidWebsocketTargetFactory {
+  return (
+      assertExists(targetFactoryRegistry.get(
+          ANDROID_WEBSOCKET_TARGET_FACTORY)) as AndroidWebsocketTargetFactory);
+}
+
 const onDevicesChanged: OnTargetChangedCallback = () => {
   recordingTargetV2 = targetFactoryRegistry.listTargets()[0];
   // redraw, to add/remove connected/disconnected target
@@ -545,13 +728,16 @@ export const RecordPageV2 = createPage({
   view({attrs}: m.Vnode<PageAttrs>): void |
   m.Children {
     if (!recordingTargetV2) {
-      recordingTargetV2 = targetFactoryRegistry.listTargets()[0];
+      assignRecordingTarget(targetFactoryRegistry.listTargets()[0]);
     }
 
-    const androidWebusbTarget =
-        targetFactoryRegistry.get(ANDROID_WEBUSB_TARGET_FACTORY);
-    if (!androidWebusbTarget.onDevicesChanged) {
-      androidWebusbTarget.onDevicesChanged = onDevicesChanged;
+    const androidFactoryKinds =
+        [ANDROID_WEBUSB_TARGET_FACTORY, ANDROID_WEBSOCKET_TARGET_FACTORY];
+    for (const factoryKind of androidFactoryKinds) {
+      const targetFactory = targetFactoryRegistry.get(factoryKind);
+      if (!targetFactory.onDevicesChanged) {
+        targetFactory.onDevicesChanged = onDevicesChanged;
+      }
     }
 
     const components: m.Children[] = [RecordHeader()];
@@ -580,6 +766,9 @@ export const RecordPageV2 = createPage({
       }
       components.push(recordMenu(routePage));
       components.push(...pages);
+    }
+    if (showConnectDeviceModal) {
+      components.push(connectNewDeviceModal());
     }
 
     return m(
