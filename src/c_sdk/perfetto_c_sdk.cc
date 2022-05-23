@@ -3,6 +3,7 @@
 #include <atomic>
 
 #include "perfetto/ext/base/utils.h"
+#include "perfetto/protozero/scattered_heap_buffer.h"
 #include "perfetto/tracing/backend_type.h"
 #include "perfetto/tracing/data_source.h"
 #include "perfetto/tracing/tracing.h"
@@ -216,6 +217,28 @@ void* perfetto_ds_instance_tls_init(
     assert(tls_inst.trace_writer);
   }
   return &tls_inst;
+}
+
+struct protozero_stream_writer* protozero_heap_buffer_init(
+    struct protozero_heap_buffer* buf) {
+  auto* shb = new protozero::ScatteredHeapBuffer(4096, 4096);
+  auto* ssw = new protozero::ScatteredStreamWriter(shb);
+  shb->set_writer(ssw);
+  buf->impl = shb;
+  buf->writer = ssw;
+  return ssw->mutable_writer();
+}
+
+struct protozero_owned_buffer protozero_heap_buffer_delete(
+    struct protozero_heap_buffer* buf) {
+  auto* shb = static_cast<protozero::ScatteredHeapBuffer*>(buf->impl);
+  auto* ssw = static_cast<protozero::ScatteredStreamWriter*>(buf->writer);
+  std::vector<uint8_t> data = shb->StitchSlices();
+  void* ret = malloc(data.size());
+  memcpy(ret, data.data(), data.size());
+  delete ssw;
+  delete shb;
+  return {ret, data.size()};
 }
 
 struct perfetto_tracing_session perfetto_tracing_session_new(uint32_t backend) {
