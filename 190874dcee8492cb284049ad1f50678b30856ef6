@@ -16,6 +16,52 @@
       "message": "Marcin is out this week (will be back next) but once he gives LGTM, we can proceed with this.",
       "revId": "190874dcee8492cb284049ad1f50678b30856ef6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0283e3a3_a25863e5",
+        "filename": "protos/perfetto/metrics/android/android_frame_timeline_metric.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2022-05-23T14:01:00Z",
+      "side": 1,
+      "message": "lets remove that since it\u0027s always \"App_Deadline_Missed\" anyway and once we add more fields/metrics it would not apply to them\n\nI\u0027d also remove the column holding \"App_Deadline_Missed\" from the sql",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 49
+      },
+      "revId": "190874dcee8492cb284049ad1f50678b30856ef6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6608e3d9_006a7832",
+        "filename": "test/trace_processor/performance/index",
+        "patchSetId": 9
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2022-05-23T14:01:00Z",
+      "side": 1,
+      "message": "shouldn\u0027t this run android_frame_timeline_metric?\n\nseems like we are just running the test sql against a test trace and not exercising the actual metric",
+      "range": {
+        "startLine": 6,
+        "startChar": 25,
+        "endLine": 6,
+        "endChar": 50
+      },
+      "revId": "190874dcee8492cb284049ad1f50678b30856ef6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
