@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9cef80b_013a99c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101724
+      },
+      "writtenOn": "2022-05-23T19:31:28Z",
+      "side": 1,
+      "message": "Hello Eric,\n\nThis is a relanding of CL#2097601. I verified that perfetto_unittests passes on Fuchsia x64. \n\nSorry for the inconvenience. I will make sure that I run that suite in the Chrome\ntree in the future.",
+      "revId": "2e73ef18944056ad92467532b08acde66765b756",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
