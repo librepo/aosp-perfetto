@@ -78,6 +78,10 @@ class ArgsTracker {
                                                              row_, key)];
     }
 
+    // Returns the corresponding slice id if this tracker is associated with a
+    // slice, and nullopt otherwise.
+    base::Optional<SliceId> GetSliceId() const { return slice_id_; }
+
    protected:
     BoundInserter(ArgsTracker* args_tracker,
                   Column* arg_set_id_column,
@@ -89,6 +93,7 @@ class ArgsTracker {
     ArgsTracker* args_tracker_ = nullptr;
     Column* arg_set_id_column_ = nullptr;
     uint32_t row_ = 0;
+    base::Optional<SliceId> slice_id_;
   };
 
   explicit ArgsTracker(TraceProcessorContext*);
@@ -104,7 +109,9 @@ class ArgsTracker {
   }
 
   BoundInserter AddArgsTo(SliceId id) {
-    return AddArgsTo(context_->storage->mutable_slice_table(), id);
+    auto inserter = AddArgsTo(context_->storage->mutable_slice_table(), id);
+    inserter.slice_id_ = id;
+    return inserter;
   }
 
   BoundInserter AddArgsTo(tables::FlowTable::Id id) {

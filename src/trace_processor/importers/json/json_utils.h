@@ -34,6 +34,9 @@ class Value {};
 
 namespace perfetto {
 namespace trace_processor {
+
+class TrackEventTracker;
+
 namespace json {
 
 // Returns whether JSON related functioanlity is supported with the current
@@ -59,8 +62,8 @@ bool AddJsonValueToArgs(const Json::Value& value,
                         base::StringView flat_key,
                         base::StringView key,
                         TraceStorage* storage,
-                        ArgsTracker::BoundInserter* inserter);
-
+                        ArgsTracker::BoundInserter* inserter,
+                        TrackEventTracker* tracker = nullptr);
 }  // namespace json
 }  // namespace trace_processor
 }  // namespace perfetto
