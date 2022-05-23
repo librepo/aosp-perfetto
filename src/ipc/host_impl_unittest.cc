@@ -33,6 +33,11 @@
 #include "protos/perfetto/ipc/wire_protocol.gen.h"
 #include "src/ipc/test/client_unittest_messages.gen.h"
 
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_FUCHSIA)
+#include "src/ipc/test/bound_socketpair.h"
+#include "src/ipc/test/test_socket_listener.h"
+#endif
+
 namespace perfetto {
 namespace ipc {
 namespace {
@@ -90,9 +95,15 @@ class FakeClient : public base::UnixSocket::EventListener {
   MOCK_METHOD0(OnRequestError, void());
 
   explicit FakeClient(base::TaskRunner* task_runner) {
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_FUCHSIA)
+    sock_ = base::UnixSocket::AdoptConnected(
+        std::move(GetBoundSocketPair().client_socket), this, task_runner,
+        kTestSocket.family(), base::SockType::kStream);
+#else
     sock_ = base::UnixSocket::Connect(kTestSocket.name(), this, task_runner,
                                       kTestSocket.family(),
                                       base::SockType::kStream);
+#endif  // PERFETTO_BUILDFLAG(PERFETTO_OS_FUCHSIA)
   }
 
   ~FakeClient() override = default;
@@ -167,11 +178,25 @@ class FakeClient : public base::UnixSocket::EventListener {
 
 class HostImplTest : public ::testing::Test {
  public:
+  HostImplTest() = default;
+  ~HostImplTest() override = default;
+
   void SetUp() override {
     kTestSocket.Destroy();
     task_runner_.reset(new base::TestTaskRunner());
+
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_FUCHSIA)
+    ipc::InitializeBoundSocketPair(base::SockFamily::kZircon);
+    fake_listener_ = std::make_unique<FakeSingleSocketListener>(
+        std::move(GetBoundSocketPair().server_socket), kTestSocket.family(),
+        task_runner_.get());
+    Host* host = Host::CreateInstance(fake_listener_.get(), task_runner_.get())
+                     .release();
+#else
     Host* host =
         Host::CreateInstance(kTestSocket.name(), task_runner_.get()).release();
+#endif  // PERFETTO_BUILDFLAG(PERFETTO_OS_FUCHSIA)
+
     ASSERT_NE(nullptr, host);
     host_.reset(static_cast<HostImpl*>(host));
     cli_.reset(new FakeClient(task_runner_.get()));
@@ -188,6 +213,10 @@ class HostImplTest : public ::testing::Test {
     task_runner_.reset();
     kTestSocket.Destroy();
   }
+
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_FUCHSIA)
+  std::unique_ptr<FakeSingleSocketListener> fake_listener_;
+#endif
 
   // ::testing::StrictMock<MockEventListener> proxy_events_;
   std::unique_ptr<base::TestTaskRunner> task_runner_;

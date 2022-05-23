@@ -36,7 +36,14 @@ class HostImpl : public Host, public base::UnixSocket::EventListener {
  public:
   HostImpl(const char* socket_name, base::TaskRunner*);
   HostImpl(base::ScopedSocketHandle, base::TaskRunner*);
+  HostImpl(AbstractSocketListener*, base::TaskRunner*);
   ~HostImpl() override;
+
+  const base::UnixSocket* sock() const { return sock_.get(); }
+
+  // Returns true if there is either a listening socket or a listening
+  // AbstractSocketListener.
+  bool IsListening() const;
 
   // Host implementation.
   bool ExposeService(std::unique_ptr<Service>) override;
@@ -46,8 +53,6 @@ class HostImpl : public Host, public base::UnixSocket::EventListener {
                                std::unique_ptr<base::UnixSocket>) override;
   void OnDisconnect(base::UnixSocket*) override;
   void OnDataAvailable(base::UnixSocket*) override;
-
-  const base::UnixSocket* sock() const { return sock_.get(); }
 
  private:
   // Owns the per-client receive buffer (BufferedFrameDeserializer).
@@ -83,6 +88,8 @@ class HostImpl : public Host, public base::UnixSocket::EventListener {
 
   base::TaskRunner* const task_runner_;
   std::map<ServiceID, ExposedService> services_;
+  AbstractSocketListener* abstract_listener_ = nullptr;
+  bool is_abstract_listener_listening_ = false;
   std::unique_ptr<base::UnixSocket> sock_;  // The listening socket.
   std::map<ClientID, std::unique_ptr<ClientConnection>> clients_;
   std::map<base::UnixSocket*, ClientConnection*> clients_by_socket_;

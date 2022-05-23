@@ -23,6 +23,11 @@
 #include "src/ipc/test/greeter_service.gen.h"
 #include "src/ipc/test/greeter_service.ipc.h"
 
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_FUCHSIA)
+#include "src/ipc/test/bound_socketpair.h"
+#include "src/ipc/test/test_socket_listener.h"
+#endif
+
 namespace ipc_test {
 namespace {
 
@@ -72,8 +77,17 @@ class IPCIntegrationTest : public ::testing::Test {
 };
 
 TEST_F(IPCIntegrationTest, SayHelloWaveGoodbye) {
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_FUCHSIA)
+  perfetto::ipc::InitializeBoundSocketPair(perfetto::base::SockFamily::kZircon);
+  perfetto::ipc::FakeSingleSocketListener fake_listener_(
+      std::move(perfetto::ipc::GetBoundSocketPair().server_socket),
+      kTestSocket.family(), &task_runner_);
+  std::unique_ptr<Host> host =
+      Host::CreateInstance(&fake_listener_, &task_runner_);
+#else
   std::unique_ptr<Host> host =
       Host::CreateInstance(kTestSocket.name(), &task_runner_);
+#endif  // PERFETTO_BUILDFLAG(PERFETTO_OS_FUCHSIA)
   ASSERT_TRUE(host);
 
   MockGreeterService* svc = new MockGreeterService();
@@ -81,8 +95,17 @@ TEST_F(IPCIntegrationTest, SayHelloWaveGoodbye) {
 
   auto on_connect = task_runner_.CreateCheckpoint("on_connect");
   EXPECT_CALL(svc_proxy_events_, OnConnect()).WillOnce(Invoke(on_connect));
+
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_FUCHSIA)
+  std::unique_ptr<Client> cli = Client::CreateInstance(
+      Client::ConnArgs(
+          std::move(perfetto::ipc::GetBoundSocketPair().client_socket),
+          perfetto::base::SockFamily::kZircon),
+      &task_runner_);
+#else
   std::unique_ptr<Client> cli = Client::CreateInstance(
       {kTestSocket.name(), /*retry=*/false}, &task_runner_);
+#endif  // PERFETTO_BUILDFLAG(PERFETTO_OS_FUCHSIA)
   std::unique_ptr<GreeterProxy> svc_proxy(new GreeterProxy(&svc_proxy_events_));
   cli->BindService(svc_proxy->GetWeakPtr());
   task_runner_.RunUntilCheckpoint("on_connect");

@@ -61,7 +61,14 @@ class TaskRunner;
 // assuming that these enum values match the sysroot's SOCK_xxx defines rather
 // than using GetSockType() / GetSockFamily().
 enum class SockType { kStream = 100, kDgram, kSeqPacket };
-enum class SockFamily { kUnix = 200, kInet, kInet6 };
+enum class SockFamily {
+  kUnix = 200,
+  kInet,
+  kInet6,
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_FUCHSIA)
+  kZircon,  // Fuchsia's kernel socket type.
+#endif  // PERFETTO_BUILDFLAG(PERFETTO_OS_FUCHSIA)
+};
 
 // Controls the getsockopt(SO_PEERCRED) behavior, which allows to obtain the
 // peer credentials.

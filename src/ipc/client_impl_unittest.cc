@@ -24,6 +24,7 @@
 #include "perfetto/ext/base/temp_file.h"
 #include "perfetto/ext/base/unix_socket.h"
 #include "perfetto/ext/base/utils.h"
+#include "perfetto/ext/base/weak_ptr.h"
 #include "perfetto/ext/ipc/service_descriptor.h"
 #include "perfetto/ext/ipc/service_proxy.h"
 #include "src/base/test/test_task_runner.h"
@@ -33,6 +34,11 @@
 
 #include "protos/perfetto/ipc/wire_protocol.gen.h"
 #include "src/ipc/test/client_unittest_messages.gen.h"
+
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_FUCHSIA)
+#include "src/ipc/test/bound_socketpair.h"
+#include "src/ipc/test/test_socket_listener.h"
+#endif
 
 namespace perfetto {
 namespace ipc {
@@ -103,12 +109,26 @@ class FakeHost : public base::UnixSocket::EventListener {
     MethodID last_method_id = 0;
   };  // FakeService.
 
-  explicit FakeHost(base::TaskRunner* task_runner) {
+  explicit FakeHost(base::TaskRunner* task_runner) : weak_ptr_factory_(this) {
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_FUCHSIA)
+    // Directly a Zircon socket connection event (no listen() needed).
+    task_runner->PostTask([weak_this = weak_ptr_factory_.GetWeakPtr(),
+                           task_runner]() {
+      if (weak_this) {
+        weak_this->OnNewIncomingConnection(
+            nullptr,
+            base::UnixSocket::AdoptConnected(
+                std::move(GetBoundSocketPair().server_socket), weak_this.get(),
+                task_runner, kTestSocket.family(), base::SockType::kStream));
+      }
+    });
+#else
     kTestSocket.Destroy();
     listening_sock =
         base::UnixSocket::Listen(kTestSocket.name(), this, task_runner,
                                  kTestSocket.family(), base::SockType::kStream);
     EXPECT_TRUE(listening_sock->is_listening());
+#endif  // PERFETTO_BUILDFLAG(PERFETTO_OS_FUCHSIA)
   }
   ~FakeHost() override { kTestSocket.Destroy(); }
 
@@ -191,21 +211,38 @@ class FakeHost : public base::UnixSocket::EventListener {
   }
 
   BufferedFrameDeserializer frame_deserializer;
+#if !PERFETTO_BUILDFLAG(PERFETTO_OS_FUCHSIA)
   std::unique_ptr<base::UnixSocket> listening_sock;
+#endif  // PERFETTO_BUILDFLAG(PERFETTO_OS_FUCHSIA)
   std::unique_ptr<base::UnixSocket> client_sock;
   std::map<std::string, std::unique_ptr<FakeService>> services;
   ServiceID last_service_id = 0;
   int next_reply_fd = -1;
   base::ScopedFile received_fd_;
+  base::WeakPtrFactory<FakeHost> weak_ptr_factory_;  // Keep last.
 };  // FakeHost.
 
 class ClientImplTest : public ::testing::Test {
  public:
   void SetUp() override {
     task_runner_.reset(new base::TestTaskRunner());
+
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_FUCHSIA)
+    ipc::InitializeBoundSocketPair(base::SockFamily::kZircon);
+#endif  // PERFETTO_BUILDFLAG(PERFETTO_OS_FUCHSIA)
+
     host_.reset(new FakeHost(task_runner_.get()));
+
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_FUCHSIA)
+    ipc::InitializeBoundSocketPair(base::SockFamily::kZircon);
+    cli_ = Client::CreateInstance(
+        Client::ConnArgs(std::move(GetBoundSocketPair().client_socket),
+                         kTestSocket.family()),
+        task_runner_.get());
+#else
     cli_ = Client::CreateInstance({kTestSocket.name(), /*retry=*/false},
                                   task_runner_.get());
+#endif  // PERFETTO_BUILDFLAG(PERFETTO_OS_FUCHSIA)
   }
 
   void TearDown() override {
@@ -549,18 +586,6 @@ TEST_F(ClientImplTest, ClientDestroyedBeforeProxy) {
   task_runner_->RunUntilCheckpoint("on_reject");
 }
 
-// Test that OnDisconnect() is invoked if the host is not reachable.
-TEST_F(ClientImplTest, HostNotReachable) {
-  host_.reset();
-
-  std::unique_ptr<FakeProxy> proxy(new FakeProxy("FakeSvc", &proxy_events_));
-
-  auto on_disconnect = task_runner_->CreateCheckpoint("on_disconnect");
-  EXPECT_CALL(proxy_events_, OnDisconnect()).WillOnce(Invoke(on_disconnect));
-  cli_->BindService(proxy->GetWeakPtr());
-  task_runner_->RunUntilCheckpoint("on_disconnect");
-}
-
 // Test that OnDisconnect() is invoked if the host shuts down prematurely.
 TEST_F(ClientImplTest, HostDisconnection) {
   host_->AddFakeService("FakeSvc");
@@ -579,6 +604,28 @@ TEST_F(ClientImplTest, HostDisconnection) {
   task_runner_->RunUntilCheckpoint("on_disconnect");
 }
 
+// Test that OnDisconnect() is invoked if the host is not reachable.
+TEST_F(ClientImplTest, HostNotReachable) {
+  host_.reset();
+
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_FUCHSIA)
+  // Fabricate a disconnected client socket handle by creating a brand new
+  // socket pair and immediately throwing away the server endpoint.
+  // That way there are no pending messages in the socket buffer, only errors.
+  InitializeBoundSocketPair(base::SockFamily::kZircon);
+  GetBoundSocketPair().server_socket.reset();
+#endif
+
+  std::unique_ptr<FakeProxy> proxy(new FakeProxy("FakeSvc", &proxy_events_));
+
+  auto on_disconnect = task_runner_->CreateCheckpoint("on_disconnect");
+  EXPECT_CALL(proxy_events_, OnDisconnect()).WillOnce(Invoke(on_disconnect));
+  cli_->BindService(proxy->GetWeakPtr());
+  task_runner_->RunUntilCheckpoint("on_disconnect");
+}
+
+// Disabled on Fuchsia because Fuchsia sockets are not connected by address.
+#if !PERFETTO_BUILDFLAG(PERFETTO_OS_FUCHSIA)
 TEST_F(ClientImplTest, HostConnectionFailure) {
   ipc::TestSocket kNonexistentSock{"client_impl_unittest_nonexistent"};
   std::unique_ptr<Client> client = Client::CreateInstance(
@@ -599,6 +646,7 @@ TEST_F(ClientImplTest, HostConnectionFailure) {
   EXPECT_CALL(proxy_events_, OnDisconnect()).WillOnce(Invoke(on_disconnect));
   task_runner_->RunUntilCheckpoint("on_disconnect");
 }
+#endif  // !PERFETTO_BUILDFLAG(PERFETTO_OS_FUCHSIA)
 
 // TODO(primiano): add the tests below.
 // TEST(ClientImplTest, UnparsableReply) {}

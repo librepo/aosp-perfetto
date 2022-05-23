@@ -114,11 +114,19 @@ if (enable_perfetto_stderr_crash_dump) {
 if (enable_perfetto_ipc) {
   # This cannot be in :base as it does not build on WASM.
   perfetto_component("unix_socket") {
+    sources = [ "unix_socket.cc" ]
+
     deps = [
       "../../gn:default_deps",
       "../../include/perfetto/ext/base",
     ]
-    sources = [ "unix_socket.cc" ]
+    if (is_fuchsia) {
+      deps += [
+        "${perfetto_fuchsia_lib_root}/fdio",
+        "${perfetto_fuchsia_lib_root}/zx",
+      ]
+    }
+
     if (is_win && perfetto_build_standalone) {
       libs = [ "Ws2_32.lib" ]
     }
