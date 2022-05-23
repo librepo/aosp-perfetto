@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3baf7c18_f4f8a6d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2022-05-23T10:07:37Z",
+      "side": 1,
+      "message": "Bypassing presubmits due to b/178498003. Double checked with Lalit it\u0027s safe to do so.",
+      "revId": "c5d1490f6a9e2da200feac4526135f396a198bd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
