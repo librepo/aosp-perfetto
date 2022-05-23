@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "495d9117_0db16e6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101724
+      },
+      "writtenOn": "2022-05-23T21:29:13Z",
+      "side": 1,
+      "message": "Added \"is_fuchsia\" OR clause so that enable_perfetto_ipc is enabled on Fuchsia/non-Chrome builds.",
+      "revId": "97f12d09e513d193eba92bbdbf6bb7f3665edc8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
