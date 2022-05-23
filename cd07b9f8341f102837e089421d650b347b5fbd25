@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee5b8a2c_a80a7cb8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2022-05-23T10:38:46Z",
+      "side": 1,
+      "message": "Happy with the workaround removal, will defer to Lalit for everything else.",
+      "revId": "cd07b9f8341f102837e089421d650b347b5fbd25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
