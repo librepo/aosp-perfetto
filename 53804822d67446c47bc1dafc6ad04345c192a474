@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a308e6ab_272129e6",
+        "filename": "ui/src/frontend/topbar.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-05-23T14:33:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54d3c218_9d8f3233",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 15
+      },
+      "revId": "53804822d67446c47bc1dafc6ad04345c192a474",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cae6e9a7_2847f5eb",
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7c835ada_0fff88eb",
+        "filename": "ui/src/frontend/topbar.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-05-23T14:33:33Z",
+      "side": 1,
+      "message": "onKeyUp seems to behave funny with this combination – it actually detects \"Meta\" key up event, while we want \"Enter\" with meta modifier, which happens only for onKeyDown.\n\nThis also makes this code consistent with how standalone SQL query page handles Ctrl/Cmd+Enter combination.",
+      "parentUuid": "cae6e9a7_2847f5eb",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 44
+      },
+      "revId": "53804822d67446c47bc1dafc6ad04345c192a474",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "455637c1_940469eb",
         "filename": "ui/src/frontend/topbar.ts",
         "patchSetId": 2
@@ -77,6 +125,30 @@
       "writtenOn": "2022-05-23T14:29:46Z",
       "side": 1,
       "message": "How about ${queryCount++} here so you don\u0027t need to increment it separately below?",
+      "range": {
+        "startLine": 66,
+        "startChar": 54,
+        "endLine": 66,
+        "endChar": 65
+      },
+      "revId": "53804822d67446c47bc1dafc6ad04345c192a474",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6355e2e1_2316d69f",
+        "filename": "ui/src/frontend/topbar.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-05-23T14:33:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "455637c1_940469eb",
       "range": {
         "startLine": 66,
         "startChar": 54,
