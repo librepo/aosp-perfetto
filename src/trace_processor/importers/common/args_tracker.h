@@ -78,6 +78,10 @@ class ArgsTracker {
                                                              row_, key)];
     }
 
+    // TODO(kraskevich): find a more sensible way to plumb this data through
+    base::Optional<SliceId> GetSliceId() const { return slice_id_; }
+    void SetSliceId(SliceId slice_id) { slice_id_ = slice_id; }
+
    protected:
     BoundInserter(ArgsTracker* args_tracker,
                   Column* arg_set_id_column,
@@ -89,6 +93,7 @@ class ArgsTracker {
     ArgsTracker* args_tracker_ = nullptr;
     Column* arg_set_id_column_ = nullptr;
     uint32_t row_ = 0;
+    base::Optional<SliceId> slice_id_;
   };
 
   explicit ArgsTracker(TraceProcessorContext*);
@@ -104,7 +109,10 @@ class ArgsTracker {
   }
 
   BoundInserter AddArgsTo(SliceId id) {
-    return AddArgsTo(context_->storage->mutable_slice_table(), id);
+    PERFETTO_ELOG("BoundInserter slice_id: %d", id.value);
+    auto inserter = AddArgsTo(context_->storage->mutable_slice_table(), id);
+    inserter.SetSliceId(id);
+    return inserter;
   }
 
   BoundInserter AddArgsTo(tables::FlowTable::Id id) {
