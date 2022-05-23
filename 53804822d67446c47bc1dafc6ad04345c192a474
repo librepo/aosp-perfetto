@@ -112,6 +112,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01cdb94e_bddd6e26",
+        "filename": "ui/src/frontend/topbar.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-05-23T14:47:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7c835ada_0fff88eb",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 44
+      },
+      "revId": "53804822d67446c47bc1dafc6ad04345c192a474",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "455637c1_940469eb",
