@@ -93,6 +93,7 @@ class ClientImpl : public Client, public base::UnixSocket::EventListener {
 
   bool invoking_method_reply_ = false;
   const char* socket_name_ = nullptr;
+  base::SockFamily socket_family_;
   bool socket_retry_ = false;
   uint32_t socket_backoff_ms_ = 0;
   std::unique_ptr<base::UnixSocket> sock_;

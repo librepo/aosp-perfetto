@@ -115,15 +115,12 @@ perfetto_unittest_source_set("unittests") {
     "client_impl_unittest.cc",
     "deferred_unittest.cc",
     "host_impl_unittest.cc",
+    "test/bound_socketpair.cc",
+    "test/bound_socketpair.h",
     "test/ipc_integrationtest.cc",
+    "test/test_socket_listener.cc",
+    "test/test_socket_listener.h",
   ]
-
-  if (is_fuchsia) {
-    deps += [
-      "//third_party/fuchsia-sdk/sdk/pkg/zx",
-      "//third_party/fuchsia-sdk/sdk/pkg/fdio",
-    ]
-  }
 }
 
 perfetto_proto_library("test_messages_@TYPE@") {

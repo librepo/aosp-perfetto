@@ -51,9 +51,13 @@ class Client {
   // 2. Adopt a connected socket.
   struct ConnArgs {
     ConnArgs(const char* sock_name, bool sock_retry)
-        : socket_name(sock_name), retry(sock_retry) {}
-    explicit ConnArgs(base::ScopedSocketHandle sock_fd)
-        : socket_fd(std::move(sock_fd)) {}
+        : socket_name(sock_name),
+          socket_family(kUseTCPSocket ? base::SockFamily::kInet
+                                      : base::SockFamily::kUnix),
+          retry(sock_retry) {}
+    explicit ConnArgs(base::ScopedSocketHandle sock_fd,
+                      base::SockFamily sock_family)
+        : socket_fd(std::move(sock_fd)), socket_family(sock_family) {}
 
     // Disallow copy. Only supports move.
     ConnArgs(const ConnArgs& other) = delete;
@@ -61,6 +65,7 @@ class Client {
 
     base::ScopedSocketHandle socket_fd;
     const char* socket_name = nullptr;
+    base::SockFamily socket_family;
     bool retry = false;  // Only for connecting with |socket_name|.
   };
 

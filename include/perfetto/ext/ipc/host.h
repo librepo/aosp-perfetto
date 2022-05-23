@@ -17,6 +17,7 @@
 #ifndef INCLUDE_PERFETTO_EXT_IPC_HOST_H_
 #define INCLUDE_PERFETTO_EXT_IPC_HOST_H_
 
+#include <functional>
 #include <memory>
 
 #include "perfetto/ext/base/scoped_file.h"
@@ -39,6 +40,23 @@ class Service;
 // Services exposed.
 class Host {
  public:
+  // Delegate interface for receiving connected sockets without the use of
+  // POSIX listen().
+  class AbstractSocketListener {
+   public:
+    virtual ~AbstractSocketListener() = default;
+
+    // Registers a callback to be invoked when a connected socket becomes
+    // available. Analogous to calling POSIX listen(2).
+    virtual bool StartListening(
+        std::function<void(base::ScopedSocketHandle, base::SockFamily family)>
+            on_connect) = 0;
+
+    // Indicates that the listener should no longer produce connected sockets.
+    // Analogous to calling POSIX close(2).
+    virtual void StopListening() = 0;
+  };
+
   // Creates an instance and starts listening on the given |socket_name|.
   // Returns nullptr if listening on the socket fails.
   static std::unique_ptr<Host> CreateInstance(const char* socket_name,
@@ -47,6 +65,11 @@ class Host {
   // Like the above but takes a file descriptor to a pre-bound unix socket.
   // Returns nullptr if listening on the socket fails.
   static std::unique_ptr<Host> CreateInstance(base::ScopedSocketHandle,
+                                              base::TaskRunner*);
+
+  // Like the above but receives sockets from an abstract listening interface.
+  // Returns nullptr if the listen operation fails.
+  static std::unique_ptr<Host> CreateInstance(AbstractSocketListener*,
                                               base::TaskRunner*);
 
   virtual ~Host();

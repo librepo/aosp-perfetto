@@ -46,6 +46,11 @@
 #include <sys/ucred.h>
 #endif
 
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_FUCHSIA)
+#include <lib/fdio/fd.h>
+#include <lib/zx/socket.h>
+#endif
+
 #include <algorithm>
 #include <memory>
 
@@ -103,6 +108,10 @@ inline int GetSockFamily(SockFamily family) {
       return AF_INET;
     case SockFamily::kInet6:
       return AF_INET6;
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_FUCHSIA)
+    case SockFamily::kZircon:
+      return AF_LOCAL;
+#endif  // PERFETTO_BUILDFLAG(PERFETTO_OS_FUCHSIA)
   }
   PERFETTO_CHECK(false);  // For GCC.
 }
@@ -183,6 +192,10 @@ SockaddrAny MakeSockAddr(SockFamily family, const std::string& socket_name) {
       freeaddrinfo(addr_info);
       return res;
     }
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_FUCHSIA)
+    case SockFamily::kZircon:
+      return SockaddrAny();
+#endif  // PERFETTO_BUILDFLAG(PERFETTO_OS_FUCHSIA)
   }
   PERFETTO_CHECK(false);  // For GCC.
 }
@@ -239,8 +252,25 @@ std::pair<UnixSocketRaw, UnixSocketRaw> UnixSocketRaw::CreatePairPosix(
     SockFamily family,
     SockType type) {
   int fds[2];
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_FUCHSIA)
+  zx::socket client_socket, server_socket;
+  zx_status_t status = zx::socket::create(0, &client_socket, &server_socket);
+  if (status != ZX_OK) {
+    return std::make_pair(UnixSocketRaw(), UnixSocketRaw());
+  }
+  status = fdio_fd_create(client_socket.release(), &fds[0]);
+  if (status != ZX_OK) {
+    return std::make_pair(UnixSocketRaw(), UnixSocketRaw());
+  }
+  status = fdio_fd_create(server_socket.release(), &fds[1]);
+  if (status != ZX_OK) {
+    close(fds[0]);
+    return std::make_pair(UnixSocketRaw(), UnixSocketRaw());
+  }
+#else
   if (socketpair(GetSockFamily(family), GetSockType(type), 0, fds) != 0)
     return std::make_pair(UnixSocketRaw(), UnixSocketRaw());
+#endif
 
   return std::make_pair(UnixSocketRaw(ScopedFile(fds[0]), family, type),
                         UnixSocketRaw(ScopedFile(fds[1]), family, type));
@@ -265,6 +295,16 @@ UnixSocketRaw::UnixSocketRaw(ScopedSocketHandle fd,
                              SockType type)
     : fd_(std::move(fd)), family_(family), type_(type) {
   PERFETTO_CHECK(fd_);
+
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_FUCHSIA)
+  if (family == SockFamily::kZircon) {
+    // No need to set options on Zircon IPC sockets.
+    // Like all process-local kernel objects, they are destroyed on process
+    // termination.
+    return;
+  }
+#endif
+
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_APPLE)
   const int no_sigpipe = 1;
   setsockopt(*fd_, SOL_SOCKET, SO_NOSIGPIPE, &no_sigpipe, sizeof(no_sigpipe));
@@ -698,6 +738,8 @@ UnixSocket::UnixSocket(EventListener* event_listener,
       task_runner_(task_runner),
       weak_ptr_factory_(this) {
   state_ = State::kDisconnected;
+  WeakPtr<UnixSocket> weak_ptr = weak_ptr_factory_.GetWeakPtr();
+
   if (adopt_state == State::kDisconnected) {
     PERFETTO_DCHECK(!adopt_fd);
     sock_raw_ = UnixSocketRaw::CreateMayFail(sock_family, sock_type);
@@ -707,10 +749,17 @@ UnixSocket::UnixSocket(EventListener* event_listener,
     PERFETTO_DCHECK(adopt_fd);
     sock_raw_ = UnixSocketRaw(std::move(adopt_fd), sock_family, sock_type);
     state_ = State::kConnected;
-#if !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+#if !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN) && \
+    !PERFETTO_BUILDFLAG(PERFETTO_OS_FUCHSIA)
     if (peer_cred_mode_ == SockPeerCredMode::kReadOnConnect)
       ReadPeerCredentialsPosix();
 #endif
+
+    task_runner_->PostTask([weak_ptr] {
+      if (weak_ptr) {
+        weak_ptr->event_listener_->OnConnect(&*weak_ptr, true /* connected */);
+      }
+    });
   } else if (adopt_state == State::kListening) {
     // We get here from Listen().
 
@@ -731,8 +780,6 @@ UnixSocket::UnixSocket(EventListener* event_listener,
   PERFETTO_CHECK(sock_raw_);
 
   sock_raw_.SetBlocking(false);
-
-  WeakPtr<UnixSocket> weak_ptr = weak_ptr_factory_.GetWeakPtr();
 
   task_runner_->AddFileDescriptorWatch(sock_raw_.watch_handle(), [weak_ptr] {
     if (weak_ptr)

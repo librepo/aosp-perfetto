@@ -69,7 +69,7 @@ pid_t GetLinuxPeerPid(base::UnixSocket* sock) {
 std::unique_ptr<Host> Host::CreateInstance(const char* socket_name,
                                            base::TaskRunner* task_runner) {
   std::unique_ptr<HostImpl> host(new HostImpl(socket_name, task_runner));
-  if (!host->sock() || !host->sock()->is_listening())
+  if (!host->sock() || !host->IsListening())
     return nullptr;
   return std::unique_ptr<Host>(std::move(host));
 }
@@ -79,9 +79,23 @@ std::unique_ptr<Host> Host::CreateInstance(base::ScopedSocketHandle socket_fd,
                                            base::TaskRunner* task_runner) {
   std::unique_ptr<HostImpl> host(
       new HostImpl(std::move(socket_fd), task_runner));
-  if (!host->sock() || !host->sock()->is_listening())
+  if (!host->sock() || !host->IsListening())
     return nullptr;
   return std::unique_ptr<Host>(std::move(host));
+}
+
+// static
+std::unique_ptr<Host> Host::CreateInstance(AbstractSocketListener* listener,
+                                           base::TaskRunner* task_runner) {
+  if (!listener || !task_runner) {
+    return nullptr;
+  }
+
+  auto host = std::make_unique<HostImpl>(listener, task_runner);
+  if (!host->IsListening()) {
+    return nullptr;
+  }
+  return host;
 }
 
 HostImpl::HostImpl(base::ScopedSocketHandle socket_fd,
@@ -102,7 +116,37 @@ HostImpl::HostImpl(const char* socket_name, base::TaskRunner* task_runner)
   }
 }
 
-HostImpl::~HostImpl() = default;
+HostImpl::HostImpl(AbstractSocketListener* listener,
+                   base::TaskRunner* task_runner)
+    : task_runner_(task_runner), weak_ptr_factory_(this) {
+  abstract_listener_ = listener;
+  is_abstract_listener_listening_ = abstract_listener_->StartListening(
+      [this](base::ScopedSocketHandle socket_fd, base::SockFamily family) {
+        auto unix_socket = base::UnixSocket::AdoptConnected(
+            std::move(socket_fd), this, task_runner_, family,
+            base::SockType::kStream);
+
+        // std::function<> objects must be copy-constructible and therefore are
+        // not compatible with move only types. The socket is retained as a raw
+        // pointer and rebound inside the callback.
+        auto connect_closure = [this,
+                                unix_socket_rawptr = unix_socket.release()]() {
+          OnNewIncomingConnection(
+              nullptr, std::unique_ptr<base::UnixSocket>(unix_socket_rawptr));
+        };
+        if (task_runner_->RunsTasksOnCurrentThread()) {
+          connect_closure();
+        } else {
+          task_runner_->PostTask(connect_closure);
+        }
+      });
+}
+
+HostImpl::~HostImpl() {
+  if (abstract_listener_ && is_abstract_listener_listening_) {
+    abstract_listener_->StopListening();
+  }
+}
 
 bool HostImpl::ExposeService(std::unique_ptr<Service> service) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
@@ -115,6 +159,14 @@ bool HostImpl::ExposeService(std::unique_ptr<Service> service) {
   ExposedService exposed_service(sid, service_name, std::move(service));
   services_.emplace(sid, std::move(exposed_service));
   return true;
+}
+
+bool HostImpl::IsListening() const {
+  if (abstract_listener_) {
+    return is_abstract_listener_listening_;
+  } else {
+    return sock_->is_listening();
+  }
 }
 
 void HostImpl::OnNewIncomingConnection(

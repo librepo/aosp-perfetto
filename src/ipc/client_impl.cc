@@ -36,11 +36,6 @@
 namespace perfetto {
 namespace ipc {
 
-namespace {
-constexpr base::SockFamily kClientSockFamily =
-    kUseTCPSocket ? base::SockFamily::kInet : base::SockFamily::kUnix;
-}  // namespace
-
 // static
 std::unique_ptr<Client> Client::CreateInstance(ConnArgs conn_args,
                                                base::TaskRunner* task_runner) {
@@ -54,11 +49,12 @@ ClientImpl::ClientImpl(ConnArgs conn_args, base::TaskRunner* task_runner)
       socket_retry_(conn_args.retry),
       task_runner_(task_runner),
       weak_ptr_factory_(this) {
+  socket_family_ = conn_args.socket_family;
   if (conn_args.socket_fd) {
     // Create the client using a connected socket. This code path will never hit
     // OnConnect().
     sock_ = base::UnixSocket::AdoptConnected(
-        std::move(conn_args.socket_fd), this, task_runner_, kClientSockFamily,
+        std::move(conn_args.socket_fd), this, task_runner_, socket_family_,
         base::SockType::kStream, base::SockPeerCredMode::kIgnore);
   } else {
     // Connect using the socket name.
@@ -76,7 +72,7 @@ ClientImpl::~ClientImpl() {
 void ClientImpl::TryConnect() {
   PERFETTO_DCHECK(socket_name_);
   sock_ = base::UnixSocket::Connect(socket_name_, this, task_runner_,
-                                    kClientSockFamily, base::SockType::kStream,
+                                    socket_family_, base::SockType::kStream,
                                     base::SockPeerCredMode::kIgnore);
 }
 
