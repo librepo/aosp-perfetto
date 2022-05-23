@@ -77,7 +77,9 @@ export const MAX_TIME = 180;
 // - add currentEngineId to track the id of the current engine
 // - remove nextNoteId, nextAreaId and use nextId as a unique counter for all
 //   indexing except the indexing of the engines
-export const STATE_VERSION = 17;
+// 18: Added boolean indicating if the recording is done over websocket or
+// webusdb.
+export const STATE_VERSION = 18;
 
 export const SCROLLING_TRACK_GROUP = 'ScrollingTracks';
 
@@ -467,6 +469,8 @@ export interface State {
   availableAdbDevices: AdbRecordingTarget[];
   lastRecordingError?: string;
   recordingStatus?: string;
+  recordingTargetStatus?: string;
+  recordingTargetNeedsReset?: boolean;
 
   fetchChromeCategories: boolean;
   chromeCategories: string[]|undefined;

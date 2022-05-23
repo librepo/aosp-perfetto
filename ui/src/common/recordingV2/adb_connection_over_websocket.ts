@@ -1,0 +1,99 @@
+// Copyright (C) 2022 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+import {_TextDecoder} from 'custom_utils';
+
+import {defer} from '../../base/deferred';
+
+import {
+  buildAbdWebsocketCommand,
+  DEFAULT_ADB_WS_URL
+} from './adb_over_websocket_utils';
+import {
+  AdbConnection,
+  ByteStream,
+  OnDisconnectCallback,
+  OnStreamCloseCallback,
+  OnStreamDataCallback
+} from './recording_interfaces_v2';
+
+const textDecoder = new _TextDecoder();
+
+export class AdbConnectionOverWebsocket implements AdbConnection {
+  private streams = new Set<AdbOverWebsocketStream>();
+
+  onDisconnect: OnDisconnectCallback = (_) => {};
+
+  constructor(private deviceSerialNumber: string) {}
+
+  async connectSocket(path: string): Promise<ByteStream> {
+    const webSocket = new WebSocket(DEFAULT_ADB_WS_URL);
+    const websocketConnected = defer<void>();
+    webSocket.onopen = () => webSocket.send(
+        buildAbdWebsocketCommand(`host:transport:${this.deviceSerialNumber}`));
+    const byteStream = new AdbOverWebsocketStream(webSocket);
+
+    webSocket.onmessage = async evt => {
+      if (!byteStream.hasConnected) {
+        const txt = await evt.data.text();
+        const prefix = txt.substr(0, 4);
+        if (prefix === 'OKAY') {
+          byteStream.hasConnected = true;
+          websocketConnected.resolve();
+        } else if (prefix === 'FAIL' && txt.includes('device unauthorized')) {
+          this.onDisconnect(
+              'Please allow USB debugging on device and try again.');
+        } else {
+          this.onDisconnect('Unable to connect to device via websocket.');
+        }
+        return;
+      }
+
+      const arrayBufferResponse = await evt.data.arrayBuffer();
+      if (textDecoder.decode(arrayBufferResponse.slice(0, 4)) !== 'OKAY') {
+        byteStream.onStreamData(new Uint8Array(arrayBufferResponse));
+      }
+    };
+
+    await websocketConnected;
+    webSocket.send(buildAbdWebsocketCommand(`localfilesystem:${path}`));
+    return byteStream;
+  }
+
+  // TODO: finish implementing disconnect
+  disconnect(disconnectMessage?: string): Promise<void> {
+    webs
+  }
+}
+
+
+// An AdbOverWebsocketStream is instantiated after the creation of a socket to
+// the device. Thanks to this, we can send commands and receive their output.
+// Messages are received in the main adb class, and are forwarded to an instance
+// of this class based on a stream id match.
+export class AdbOverWebsocketStream implements ByteStream {
+  onStreamData: OnStreamDataCallback = (_) => {};
+  onStreamClose: OnStreamCloseCallback = () => {};
+  hasConnected = false;
+
+  constructor(private websocket: WebSocket) {}
+
+  close(): void {
+    this.websocket.close();
+  }
+
+  write(msg: string|Uint8Array): void {
+    this.websocket.send(msg);
+  }
+}
