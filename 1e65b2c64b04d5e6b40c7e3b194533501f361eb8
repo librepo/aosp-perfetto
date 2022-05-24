@@ -16,6 +16,253 @@
       "message": "Please take a look.",
       "revId": "1e65b2c64b04d5e6b40c7e3b194533501f361eb8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "feddad70_217feb04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-24T13:46:30Z",
+      "side": 1,
+      "message": "Thanks, did a first pass. The logic overall looks good, but the design is a bit hard to follow. There are so many differnt types of keys around. See my other comment inline. I think some of the struct can be simplified, so you have only one type of AdbKey that you define and keep around (on top of the jbbn one) with a serialize/deserialize method.",
+      "revId": "1e65b2c64b04d5e6b40c7e3b194533501f361eb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16914a81_57452277",
+        "filename": "ui/src/common/recordingV2/auth/adb_auth.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-24T13:46:30Z",
+      "side": 1,
+      "message": "There are two problems here:\n\n1. Naming. this cannot be recording specific. At this level you know nothing about recording. Could be used for anything adb-related.\n\n2. So in this file I see: (1) this (RecordingKey); (2) RsaKey coming from jsbn; (3) AdbKey (below in this file); (4) the androidPublicKey:string below\n\nWhy do we really need 4 different concepts for a key?\nIt\u0027s not obvious to me how the relate to each other.",
+      "range": {
+        "startLine": 56,
+        "startChar": 10,
+        "endLine": 56,
+        "endChar": 22
+      },
+      "revId": "1e65b2c64b04d5e6b40c7e3b194533501f361eb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7394019_8858135b",
+        "filename": "ui/src/common/recordingV2/auth/adb_auth.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-24T13:46:30Z",
+      "side": 1,
+      "message": "can you explain the difference between these two keys? It\u0027s not obvious to me. Why it\u0027s not just one? Is the latter the string-serialized version of the former?",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 27
+      },
+      "revId": "1e65b2c64b04d5e6b40c7e3b194533501f361eb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "083f5e7b_cdc1864b",
+        "filename": "ui/src/common/recordingV2/auth/adb_auth.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-24T13:46:30Z",
+      "side": 1,
+      "message": "imho we could add a hexEncode(Uint8Array): str to string_utils.ts and turn this into:\n\nreturn hexEncode(base64Decode(b64)).\nAlso we could teach to deal with the web-safe dialect, so deals with both (i.e. move the replace inside that)",
+      "range": {
+        "startLine": 65,
+        "startChar": 9,
+        "endLine": 65,
+        "endChar": 27
+      },
+      "revId": "1e65b2c64b04d5e6b40c7e3b194533501f361eb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d89e8959_ec8043a8",
+        "filename": "ui/src/common/recordingV2/auth/adb_auth.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-24T13:46:30Z",
+      "side": 1,
+      "message": "doesn\u0027t seem too nice, shifting zeros one by one\nI think this could be a bit nicer if you did something like\n\nconst bnBytes \u003d Uint8array.from(bn.toByteArray());\nconst res \u003d new Uint8Array(size);\nassertTrue(bnBytes.size \u003c\u003d res.size);\nres.set(bnBytes, res.size - bytes.size);\n\nor similar",
+      "range": {
+        "startLine": 77,
+        "startChar": 2,
+        "endLine": 92,
+        "endChar": 15
+      },
+      "revId": "1e65b2c64b04d5e6b40c7e3b194533501f361eb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae594d58_cac64912",
+        "filename": "ui/src/common/recordingV2/auth/adb_auth.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-24T13:46:30Z",
+      "side": 1,
+      "message": "this really feels like a \"serializeKey\" to me. it takes a key and converts to text.",
+      "range": {
+        "startLine": 96,
+        "startChar": 9,
+        "endLine": 96,
+        "endChar": 33
+      },
+      "revId": "1e65b2c64b04d5e6b40c7e3b194533501f361eb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3de22215_2a2b522b",
+        "filename": "ui/src/common/recordingV2/auth/adb_auth.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-24T13:46:30Z",
+      "side": 1,
+      "message": "this is pure noise / visual clutter.\nThere is no way on earth Uint8Array.BYTES_PER_ELEMENT will ever be !\u003d 1.",
+      "range": {
+        "startLine": 107,
+        "startChar": 45,
+        "endLine": 107,
+        "endChar": 76
+      },
+      "revId": "1e65b2c64b04d5e6b40c7e3b194533501f361eb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5bc42c2_76af5ba4",
+        "filename": "ui/src/common/recordingV2/auth/adb_auth.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-24T13:46:30Z",
+      "side": 1,
+      "message": "binaryEncode from string_utils.ts",
+      "range": {
+        "startLine": 118,
+        "startChar": 14,
+        "endLine": 118,
+        "endChar": 61
+      },
+      "revId": "1e65b2c64b04d5e6b40c7e3b194533501f361eb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1e1ab46_74c4f8d9",
+        "filename": "ui/src/common/recordingV2/auth/adb_auth.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-24T13:46:30Z",
+      "side": 1,
+      "message": "base64Encode from string_utils?",
+      "range": {
+        "startLine": 118,
+        "startChar": 9,
+        "endLine": 118,
+        "endChar": 13
+      },
+      "revId": "1e65b2c64b04d5e6b40c7e3b194533501f361eb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccb8b132_11253385",
+        "filename": "ui/src/common/recordingV2/auth/adb_auth.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-24T13:46:30Z",
+      "side": 1,
+      "message": "why do we pre-cache the serialized version rather than making that a function of the returned class. Not sure why we need to carry around 2 things when 1 is a serialization of the other (assuming I am understanding the code)",
+      "range": {
+        "startLine": 149,
+        "startChar": 20,
+        "endLine": 149,
+        "endChar": 36
+      },
+      "revId": "1e65b2c64b04d5e6b40c7e3b194533501f361eb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bbef53a_fb5390d9",
+        "filename": "ui/src/common/recordingV2/auth/adb_auth.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-24T13:46:30Z",
+      "side": 1,
+      "message": "assertTrue(bitLength \u003d\u003d\u003d MODULUS_SIZE_BITS);",
+      "range": {
+        "startLine": 163,
+        "startChar": 4,
+        "endLine": 167,
+        "endChar": 5
+      },
+      "revId": "1e65b2c64b04d5e6b40c7e3b194533501f361eb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
