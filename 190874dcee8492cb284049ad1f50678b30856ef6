@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce6f2c7d_90e7cad2",
+        "filename": "protos/perfetto/metrics/android/android_frame_timeline_metric.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1322947
+      },
+      "writtenOn": "2022-05-24T06:59:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0283e3a3_a25863e5",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 49
+      },
+      "revId": "190874dcee8492cb284049ad1f50678b30856ef6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6608e3d9_006a7832",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-05-23T14:01:00Z",
       "side": 1,
       "message": "shouldn\u0027t this run android_frame_timeline_metric?\n\nseems like we are just running the test sql against a test trace and not exercising the actual metric",
+      "range": {
+        "startLine": 6,
+        "startChar": 25,
+        "endLine": 6,
+        "endChar": 50
+      },
+      "revId": "190874dcee8492cb284049ad1f50678b30856ef6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eadd0de2_7d8863fa",
+        "filename": "test/trace_processor/performance/index",
+        "patchSetId": 9
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1322947
+      },
+      "writtenOn": "2022-05-24T06:59:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6608e3d9_006a7832",
       "range": {
         "startLine": 6,
         "startChar": 25,
