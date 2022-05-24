@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4e2d773_55943cdf",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-05-24T13:50:47Z",
+      "side": 1,
+      "message": "I\u0027m a bit confused as to why this does not use fullscreenModalContainer? Or this is what \"partial\" refers to (e.g. this one is going to be displayed as a popup centered in a block as opposed to the whole page)?",
+      "range": {
+        "startLine": 241,
+        "startChar": 22,
+        "endLine": 241,
+        "endChar": 30
+      },
+      "revId": "6825134efca8059bc37c863831ad0b397ab5179c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
