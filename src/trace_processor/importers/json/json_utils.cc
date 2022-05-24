@@ -146,6 +146,21 @@ bool AddJsonValueToArgs(const Json::Value& value,
                         base::StringView key,
                         TraceStorage* storage,
                         ArgsTracker::BoundInserter* inserter) {
+  return AddJsonValueToArgs(value, flat_key, key, storage, inserter,
+                            [inserter](StringId leaf_flat_key,
+                                       StringId leaf_key, Variadic leaf_value) {
+                              inserter->AddArg(leaf_flat_key, leaf_key,
+                                               leaf_value);
+                            });
+}
+
+bool AddJsonValueToArgs(
+    const Json::Value& value,
+    base::StringView flat_key,
+    base::StringView key,
+    TraceStorage* storage,
+    ArgsTracker::BoundInserter* inserter,
+    std::function<void(StringId, StringId, Variadic)> args_callback) {
   PERFETTO_DCHECK(IsJsonSupported());
 
 #if PERFETTO_BUILDFLAG(PERFETTO_TP_JSON)
@@ -156,9 +171,9 @@ bool AddJsonValueToArgs(const Json::Value& value,
       std::string child_name = it.name();
       std::string child_flat_key = flat_key.ToStdString() + "." + child_name;
       std::string child_key = key.ToStdString() + "." + child_name;
-      inserted |=
-          AddJsonValueToArgs(*it, base::StringView(child_flat_key),
-                             base::StringView(child_key), storage, inserter);
+      inserted |= AddJsonValueToArgs(*it, base::StringView(child_flat_key),
+                                     base::StringView(child_key), storage,
+                                     inserter, args_callback);
     }
     return inserted;
   }
@@ -172,8 +187,9 @@ bool AddJsonValueToArgs(const Json::Value& value,
       size_t array_index = inserter->GetNextArrayEntryIndex(array_key_id);
       std::string child_key =
           array_key + "[" + std::to_string(array_index) + "]";
-      bool inserted = AddJsonValueToArgs(
-          *it, flat_key, base::StringView(child_key), storage, inserter);
+      bool inserted =
+          AddJsonValueToArgs(*it, flat_key, base::StringView(child_key),
+                             storage, inserter, args_callback);
       if (inserted)
         inserter->IncrementArrayEntryIndex(array_key_id);
       inserted_any |= inserted;
@@ -189,22 +205,24 @@ bool AddJsonValueToArgs(const Json::Value& value,
     case Json::ValueType::nullValue:
       break;
     case Json::ValueType::intValue:
-      inserter->AddArg(flat_key_id, key_id, Variadic::Integer(value.asInt64()));
+      args_callback(flat_key_id, key_id, Variadic::Integer(value.asInt64()));
       return true;
     case Json::ValueType::uintValue:
-      inserter->AddArg(flat_key_id, key_id,
-                       Variadic::UnsignedInteger(value.asUInt64()));
+      args_callback(flat_key_id, key_id,
+                    Variadic::UnsignedInteger(value.asUInt64()));
       return true;
     case Json::ValueType::realValue:
-      inserter->AddArg(flat_key_id, key_id, Variadic::Real(value.asDouble()));
+      args_callback(flat_key_id, key_id, Variadic::Real(value.asDouble()));
       return true;
-    case Json::ValueType::stringValue:
-      inserter->AddArg(flat_key_id, key_id,
-                       Variadic::String(storage->InternString(
-                           base::StringView(value.asString()))));
+    case Json::ValueType::stringValue: {
+      auto interned_value = Variadic::String(
+          storage->InternString(base::StringView(value.asString())));
+      args_callback(flat_key_id, key_id, interned_value);
       return true;
+    }
+
     case Json::ValueType::booleanValue:
-      inserter->AddArg(flat_key_id, key_id, Variadic::Boolean(value.asBool()));
+      args_callback(flat_key_id, key_id, Variadic::Boolean(value.asBool()));
       return true;
     case Json::ValueType::objectValue:
     case Json::ValueType::arrayValue:

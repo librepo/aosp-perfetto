@@ -33,8 +33,11 @@ using perfetto::protos::pbzero::TracePacket;
 
 TrackEventModule::TrackEventModule(TraceProcessorContext* context)
     : track_event_tracker_(new TrackEventTracker(context)),
+      pending_args_tracker_(new PendingArgsTracker(context)),
       tokenizer_(context, track_event_tracker_.get()),
-      parser_(context, track_event_tracker_.get()) {
+      parser_(context,
+              track_event_tracker_.get(),
+              pending_args_tracker_.get()) {
   RegisterForField(TracePacket::kTrackEventFieldNumber, context);
   RegisterForField(TracePacket::kTrackDescriptorFieldNumber, context);
   RegisterForField(TracePacket::kThreadDescriptorFieldNumber, context);
@@ -92,6 +95,10 @@ void TrackEventModule::ParsePacket(const TracePacket::Decoder& decoder,
 
 void TrackEventModule::OnIncrementalStateCleared(uint32_t packet_sequence_id) {
   track_event_tracker_->OnIncrementalStateCleared(packet_sequence_id);
+}
+
+void TrackEventModule::NotifyEndOfFile() {
+  pending_args_tracker_->FlushArgs();
 }
 
 }  // namespace trace_processor
