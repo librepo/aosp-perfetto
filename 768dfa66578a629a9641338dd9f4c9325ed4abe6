@@ -39,6 +39,30 @@
       },
       "revId": "768dfa66578a629a9641338dd9f4c9325ed4abe6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87c864b7_69bc1c1b",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-24T15:26:20Z",
+      "side": 1,
+      "message": "\u003e Thanks! I guess one thing that is not quite clear to me is that there seems to be no way to detect a situation when two or more parts of the UI want to draw a modal at the same time, the latest invocation would just override the previous ones?\n\n\nThat\u0027s correct. Only the last one (in .view() call order) will have effect.\n\n\u003e Probably the easiest way to address that is to have some kind of \"id\" that would be preserved in the modal container, and the logic should update vdom if id is the same as the previous invocation and throw an error about simultaneous popups otherwise\n\nTBH I think we can do the same without an id.\nAssuming on each cycle there is at most one updateVdom() call for each later render(), we can increment a counter every time we call updateVdom(), clear  every time we render() and throw if counter \u003e0.\n\nBut then I suspect there might be cases where this might (two modal dialogS) happen by accident. In those cases I\u0027m not sure if the  error would help much (would be thrown only if we hit the rare case in the first placE).\n\nI am more tempted to say: if that happens, imagine if they were 2 \u003cdiv\u003e overlapped, only one will have effect. IMHO we can live with that",
+      "parentUuid": "26708ff5_75b34d70",
+      "range": {
+        "startLine": 241,
+        "startChar": 6,
+        "endLine": 241,
+        "endChar": 41
+      },
+      "revId": "768dfa66578a629a9641338dd9f4c9325ed4abe6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
