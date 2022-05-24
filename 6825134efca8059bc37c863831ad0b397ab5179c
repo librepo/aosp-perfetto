@@ -22,6 +22,30 @@
       },
       "revId": "6825134efca8059bc37c863831ad0b397ab5179c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9fad157_827b05d3",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-24T14:29:58Z",
+      "side": 1,
+      "message": "Yeah the idea here was to show that you can use a Modal in a partial context (e.g. within a div, not whole page) .\n\nAhh I guess you wanted to see how one does a full-screen modal which keeps redrawing ? Let me create a variant of this example",
+      "parentUuid": "e4e2d773_55943cdf",
+      "range": {
+        "startLine": 241,
+        "startChar": 22,
+        "endLine": 241,
+        "endChar": 30
+      },
+      "revId": "6825134efca8059bc37c863831ad0b397ab5179c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
