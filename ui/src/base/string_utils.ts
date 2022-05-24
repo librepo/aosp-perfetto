@@ -55,10 +55,21 @@ export function base64Encode(buffer: Uint8Array): string {
 }
 
 export function base64Decode(str: string): Uint8Array {
-  const arr = new Uint8Array(b64Len(str));
-  const written = b64Decode(str, arr, 0);
+  // if the url is in base64url format, convert to base64
+  const b64 = str.replace(/-/g, '+').replace(/_/g, '/');
+  const arr = new Uint8Array(b64Len(b64));
+  const written = b64Decode(b64, arr, 0);
   assertTrue(written === arr.length);
   return arr;
+}
+
+export function hexEncode(bytes: Uint8Array): string {
+  let hex = '';
+  for (let i = 0; i < bytes.length; ++i) {
+    const b16 = bytes[i].toString(16);
+    hex += '0'.repeat(Math.max(0, 2 - b16.length)) + b16;
+  }
+  return hex;
 }
 
 export function utf8Encode(str: string): Uint8Array {
