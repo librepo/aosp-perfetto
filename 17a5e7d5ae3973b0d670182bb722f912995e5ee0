@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2709c763_46b618bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-05-24T16:58:03Z",
+      "side": 1,
+      "message": "Thanks! Modulo a couple of small issues LGTM, admittedly I only skimmed CSS changes because I\u0027m not that familiar with CSS animations",
+      "revId": "17a5e7d5ae3973b0d670182bb722f912995e5ee0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "056645f2_6ca9c0bc",
+        "filename": "ui/src/frontend/modal.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-05-24T16:58:03Z",
+      "side": 1,
+      "message": "Nit: tbh if you want to stick a bunch of attributes it\u0027s probably better to use an attributes dictionary on `m` instead of trying to stick them all into selector-like syntax, especially if you feel there\u0027s a need to factor those out to make the interpolation look shorter",
+      "range": {
+        "startLine": 117,
+        "startChar": 19,
+        "endLine": 117,
+        "endChar": 43
+      },
+      "revId": "17a5e7d5ae3973b0d670182bb722f912995e5ee0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3560ef92_0c80072a",
+        "filename": "ui/src/frontend/modal.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-05-24T16:58:03Z",
+      "side": 1,
+      "message": "I\u0027m a bit confused about why re-creating onCloseWrapper is necessary. Why not just remove it completely and pass a lambda, like\n\n  m(Modal, {\n    onClose: () \u003d\u003e {\n      let caller \u003d this.attrs \u003d\u003d\u003d undefined ? undefined : this.attrs.onClose;\n      this.attrs \u003d undefined();\n      if (caller !\u003d\u003d undefined()) {\n        caller();\n      }\n    }\n  })\n\nI guess the main reason I don\u0027t like the current version is that passing this.onCloseWrapper in a callback parameter makes me want to double-check whether it\u0027s a method that might be using `this` and therefore breaking some time later",
+      "range": {
+        "startLine": 231,
+        "startChar": 4,
+        "endLine": 235,
+        "endChar": 6
+      },
+      "revId": "17a5e7d5ae3973b0d670182bb722f912995e5ee0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
