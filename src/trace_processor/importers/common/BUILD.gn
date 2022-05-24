@@ -29,6 +29,8 @@ source_set("common") {
     "flow_tracker.h",
     "global_args_tracker.cc",
     "global_args_tracker.h",
+    "pending_args_tracker.cc",
+    "pending_args_tracker.h",
     "process_tracker.cc",
     "process_tracker.h",
     "slice_tracker.cc",
