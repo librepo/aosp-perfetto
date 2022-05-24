@@ -89,6 +89,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "88c523b4_606b8a7f",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-05-24T10:25:20Z",
+      "side": 1,
+      "message": "Say I add a SliceId parameter to ParseTrackEventArgs. This means that the signature for SetArgsCallback in SliceTracker::BeginTyped ,Begin, ScopeTyped etc. would need to change to include slice_id on top of BoundInserter*.\n\nThose SliceTracker method are used in a bunch of different places (not including the track event code), so this would require quite a lot of changes across the trace processor code. Is it what we want to do here, or am I missing a simple way to pass slice id only for track event parser, without modifying other slice tracker users?",
+      "parentUuid": "008fb38a_4ac66d2d",
+      "range": {
+        "startLine": 77,
+        "startChar": 58,
+        "endLine": 78,
+        "endChar": 46
+      },
+      "revId": "2528e374d89db9f8271ab4a9552f0ee47ca5b79f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c300c2f3_1d5efad3",
         "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
         "patchSetId": 11
@@ -100,6 +124,30 @@
       "writtenOn": "2022-05-24T08:33:16Z",
       "side": 1,
       "message": "By trying to minimally modify this file, I think we\u0027ve made this very difficult to reason about. Right here, we know that the args are being inserted for a slice. So why are we still passing a lambda above? Shouldn\u0027t we directly add it to the tracker instead?\n\nSame with a bunch of places below.",
+      "range": {
+        "startLine": 706,
+        "startChar": 5,
+        "endLine": 731,
+        "endChar": 0
+      },
+      "revId": "2528e374d89db9f8271ab4a9552f0ee47ca5b79f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4739f08_c55bd5e7",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-05-24T10:25:20Z",
+      "side": 1,
+      "message": "Surprisingly, the args are not always for a slice.\n\nMore specifically, if say I add PEFRETTO_DCHECK(slice_id) into that function/lambda I\u0027m calling here, it fails on a bunch of diff tests. The problematic chain of calls is (looks like the only one, at least I haven\u0027t seen any other so far): ParseLegacyEventAsRaw -\u003e ParseTrackEvent.\n\nObviously, we can try handling that path separately. But I\u0027m not sure if it\u0027s going to be simpler?",
+      "parentUuid": "c300c2f3_1d5efad3",
       "range": {
         "startLine": 706,
         "startChar": 5,
