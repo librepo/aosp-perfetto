@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d2668de_07e3f85d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-24T13:19:43Z",
+      "side": 1,
+      "message": "OK I think this looks better. PTAL, I still need to rebase tests, will do once we settle the rest.\n\nSee also aosp/2104330 as an example on how to use it in a view() context",
+      "revId": "c05ca8ef4c9b0e584a2bb6fb47cf5469e8eb8235",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
