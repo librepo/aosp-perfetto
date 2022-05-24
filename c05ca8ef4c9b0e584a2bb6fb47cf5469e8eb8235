@@ -16,6 +16,75 @@
       "message": "OK I think this looks better. PTAL, I still need to rebase tests, will do once we settle the rest.\n\nSee also aosp/2104330 as an example on how to use it in a view() context",
       "revId": "c05ca8ef4c9b0e584a2bb6fb47cf5469e8eb8235",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7eeb7cec_1ba9faf5",
+        "filename": "ui/src/frontend/modal.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-05-24T13:31:16Z",
+      "side": 1,
+      "message": "IMO those long literal signatures do not read well, extract a type synonym for that?",
+      "range": {
+        "startLine": 83,
+        "startChar": 18,
+        "endLine": 83,
+        "endChar": 56
+      },
+      "revId": "c05ca8ef4c9b0e584a2bb6fb47cf5469e8eb8235",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "511d06ff_2de65323",
+        "filename": "ui/src/frontend/modal.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-05-24T13:31:16Z",
+      "side": 1,
+      "message": "I don\u0027t like this pattern: if someone will create a vnode of Modal where onClose is updated for one reason or another, it seems like the component will still hold and invoke the outdated version of the callback.\n\nSomething like\n\n  m(Modal, {\n    onClose: condition ? callback1 : callback2\n  });\n\nBut if Modal is not a component anyone apart from ModalContaner going to use, maybe it\u0027s fine, but in this case I would not export it outside and add a comment that onClose callback should not be changed",
+      "range": {
+        "startLine": 87,
+        "startChar": 4,
+        "endLine": 87,
+        "endChar": 38
+      },
+      "revId": "c05ca8ef4c9b0e584a2bb6fb47cf5469e8eb8235",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b070c0a_7024dd8b",
+        "filename": "ui/src/frontend/modal.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-05-24T13:31:16Z",
+      "side": 1,
+      "message": "Nit: style is inconsistent, e.g. there is `button.action !\u003d\u003d undefined` above. I\u0027d change this to explicit long form here",
+      "range": {
+        "startLine": 171,
+        "startChar": 8,
+        "endLine": 171,
+        "endChar": 20
+      },
+      "revId": "c05ca8ef4c9b0e584a2bb6fb47cf5469e8eb8235",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
