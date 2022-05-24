@@ -42,6 +42,7 @@ import {
 } from '../controller/record_config_types';
 
 import {globals} from './globals';
+import { fullscreenModalContainer, Modal, ModalDefinition } from './modal';
 import {createPage, PageAttrs} from './pages';
 import {
   autosaveConfigStore,
@@ -202,8 +203,52 @@ export function RecSettings(cssClass: string) {
         unit: 'ms',
         set: (cfg, val) => cfg.fileWritePeriodMs = val,
         get: (cfg) => cfg.fileWritePeriodMs || 0
-      } as SliderAttrs));
+      } as SliderAttrs),
+      m(ComponentThatDoesModalThings),
+  );
 }
+
+
+class ComponentThatDoesModalThings implements m.ClassComponent {
+  private showModal = false;
+  private progress = 0;
+  private timer = 0;
+
+  view() {
+    const components = [
+      m('div',
+          m('input[type=button]', {
+            value: 'Click me to show an inner-modal dialog',
+            onclick: () => {
+              console.log('click');
+              this.showModal = true;
+              this.timer = self.setInterval(() => {
+                console.log('tick');
+                this.progress = (this.progress + 5) % 100;
+                globals.rafScheduler.scheduleFullRedraw();
+              }, 100);
+            },
+          }))];
+
+    const onClose = () => {
+      console.log('closed');
+      this.showModal = false;
+      self.clearInterval(this.timer);
+    };
+
+    console.log('showmodal', this.showModal);
+    if (this.showModal) {
+      fullscreenModalContainer.updateVdom({
+        title: 'Recording',
+        content: m('progress',
+            {value: this.progress, max: 100}, `${this.progress} %`),
+        onClose,
+      } as ModalDefinition);
+    }
+    return components;
+  }
+}
+
 
 export function PowerSettings(cssClass: string) {
   const DOC_URL = 'https://perfetto.dev/docs/data-sources/battery-counters';
