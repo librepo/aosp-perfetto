@@ -61,6 +61,20 @@ bool AddJsonValueToArgs(const Json::Value& value,
                         TraceStorage* storage,
                         ArgsTracker::BoundInserter* inserter);
 
+// The same as above, but for cases when args cannot be inserted directly to
+// BoundInserter. Most users should rely on the version above. This version
+// was added for track event JSON args parsing. For track events, sometimes
+// (for slices) args need translation using the packet that hasn't been parsed
+// yet, so they cannot be added to to the SQL table (and thus BoundInserter)
+// straight away.
+bool AddJsonValueToArgs(
+    const Json::Value& value,
+    base::StringView flat_key,
+    base::StringView key,
+    TraceStorage* storage,
+    ArgsTracker::BoundInserter* inserter,
+    std::function<void(StringId, StringId, Variadic)> args_callback);
+
 }  // namespace json
 }  // namespace trace_processor
 }  // namespace perfetto

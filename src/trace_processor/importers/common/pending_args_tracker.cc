@@ -1,0 +1,45 @@
+#include "src/trace_processor/importers/common/pending_args_tracker.h"
+
+namespace perfetto {
+namespace trace_processor {
+
+bool PendingArgSet::NeedsTranslation() const {
+  return std::any_of(args_.begin(), args_.end(), [this](const Arg& arg) {
+    return args_translation_table_->NeedsTranslation(arg.key, arg.val.type);
+  });
+}
+
+void PendingArgsTracker::MaybeFlushArgs(SliceId slice_id) {
+  const auto* arg_set = slice_args_.Find(slice_id);
+  if (arg_set && !arg_set->NeedsTranslation()) {
+    FlushArgs(slice_id, *arg_set);
+    slice_args_.Erase(slice_id);
+  }
+}
+
+void PendingArgsTracker::FlushArgs() {
+  for (auto it = slice_args_.GetIterator(); it; ++it) {
+    FlushArgs(it.key(), it.value());
+  }
+  slice_args_.Clear();
+}
+
+void PendingArgsTracker::FlushArgs(SliceId slice_id,
+                                   const PendingArgSet& arg_set) {
+  const auto& args = arg_set.GetArgs();
+  if (args.empty()) {
+    return;
+  }
+  ArgsTracker tracker(context_);
+  auto inserter = tracker.AddArgsTo(slice_id);
+  for (const auto& arg : args) {
+    if (context_->args_translation_table->TranslateArg(arg.key, arg.val,
+                                                       inserter)) {
+      continue;
+    }
+    inserter.AddArg(arg.flat_key, arg.key, arg.val, arg.update_policy);
+  }
+}
+
+}  // namespace trace_processor
+}  // namespace perfetto
