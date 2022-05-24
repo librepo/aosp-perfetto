@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab1f0991_7ed5475a",
+        "filename": "src/trace_processor/metrics/sql/android/android_frame_timeline_metric.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2022-05-24T09:03:03Z",
+      "side": 1,
+      "message": "nit: remove",
+      "range": {
+        "startLine": 20,
+        "startChar": 7,
+        "endLine": 20,
+        "endChar": 42
+      },
+      "revId": "de5359d9f1513da4a15209ac6c83935dde47612b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b10a13b_ea601cf9",
+        "filename": "test/trace_processor/performance/frame_timeline_metric.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2022-05-24T09:03:03Z",
+      "side": 1,
+      "message": "file can be removed",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 16
+      },
+      "revId": "de5359d9f1513da4a15209ac6c83935dde47612b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
