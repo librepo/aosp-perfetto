@@ -37,12 +37,15 @@ class ArgsTranslationTable {
 
   ArgsTranslationTable(TraceStorage* storage);
 
+  // Returns true if an arg with the given key and type requires translation.
+  bool NeedsTranslation(StringId key_id, Variadic::Type type) const;
+
   // Returns true if the translation table fully handles the arg, in which case
   // the original arg doesn't need to be processed. This function has not added
   // anything if returning false.
-  bool TranslateUnsignedIntegerArg(const Key& key,
-                                   uint64_t value,
-                                   ArgsTracker::BoundInserter& inserter);
+  bool TranslateArg(StringId key_id,
+                    Variadic value,
+                    ArgsTracker::BoundInserter& inserter);
 
   void AddChromeHistogramTranslationRule(uint64_t hash, base::StringView name) {
     chrome_histogram_hash_to_name_.Insert(hash, name.ToStdString());
