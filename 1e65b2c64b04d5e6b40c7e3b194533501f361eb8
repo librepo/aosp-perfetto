@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "06d85362_91e4cf46",
+        "filename": "ui/src/common/recordingV2/auth/adb_auth.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-24T16:29:44Z",
+      "side": 1,
+      "message": "1.I removed `RecordingKey` entirely.\n\n2.We need:\n- the rsa key for private key signing\n- androidPublicKey is the public key as defined by adb:\nhttps://source.corp.google.com/rvc-arc/system/core/libcrypto_utils/android_pubkey.c;l\u003d38-53\n- AdbKey -\u003e I made this class as an abstraction which only offers the `sign` and `getPublicKey` interfaces",
+      "parentUuid": "16914a81_57452277",
+      "range": {
+        "startLine": 56,
+        "startChar": 10,
+        "endLine": 56,
+        "endChar": 22
+      },
+      "revId": "1e65b2c64b04d5e6b40c7e3b194533501f361eb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d7394019_8858135b",
         "filename": "ui/src/common/recordingV2/auth/adb_auth.ts",
         "patchSetId": 2
@@ -71,6 +95,30 @@
       "writtenOn": "2022-05-24T13:46:30Z",
       "side": 1,
       "message": "can you explain the difference between these two keys? It\u0027s not obvious to me. Why it\u0027s not just one? Is the latter the string-serialized version of the former?",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 27
+      },
+      "revId": "1e65b2c64b04d5e6b40c7e3b194533501f361eb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dcef617_71e8b0eb",
+        "filename": "ui/src/common/recordingV2/auth/adb_auth.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-24T16:29:44Z",
+      "side": 1,
+      "message": "The latter takes `n` and `e` from the former and puts them in the structure read by adb:\nhttps://source.corp.google.com/rvc-arc/system/core/libcrypto_utils/android_pubkey.c;l\u003d38-53",
+      "parentUuid": "d7394019_8858135b",
       "range": {
         "startLine": 57,
         "startChar": 0,
@@ -104,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2def2ef7_e77183d9",
+        "filename": "ui/src/common/recordingV2/auth/adb_auth.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-24T16:29:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "083f5e7b_cdc1864b",
+      "range": {
+        "startLine": 65,
+        "startChar": 9,
+        "endLine": 65,
+        "endChar": 27
+      },
+      "revId": "1e65b2c64b04d5e6b40c7e3b194533501f361eb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d89e8959_ec8043a8",
@@ -117,6 +189,30 @@
       "writtenOn": "2022-05-24T13:46:30Z",
       "side": 1,
       "message": "doesn\u0027t seem too nice, shifting zeros one by one\nI think this could be a bit nicer if you did something like\n\nconst bnBytes \u003d Uint8array.from(bn.toByteArray());\nconst res \u003d new Uint8Array(size);\nassertTrue(bnBytes.size \u003c\u003d res.size);\nres.set(bnBytes, res.size - bytes.size);\n\nor similar",
+      "range": {
+        "startLine": 77,
+        "startChar": 2,
+        "endLine": 92,
+        "endChar": 15
+      },
+      "revId": "1e65b2c64b04d5e6b40c7e3b194533501f361eb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29aa4a4f_6f7aca74",
+        "filename": "ui/src/common/recordingV2/auth/adb_auth.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-24T16:29:44Z",
+      "side": 1,
+      "message": "I can do this, but I still need to find the first non-zero element.",
+      "parentUuid": "d89e8959_ec8043a8",
       "range": {
         "startLine": 77,
         "startChar": 2,
@@ -152,6 +248,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e2c9d6a1_c7d7f46f",
+        "filename": "ui/src/common/recordingV2/auth/adb_auth.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-24T16:29:44Z",
+      "side": 1,
+      "message": "Yes, but it converts it to text as read by adb so maybe `serializeToAdbPublicKeyFormat` encapsulates more of the meaning.\n\nhttps://source.corp.google.com/rvc-arc/system/core/libcrypto_utils/android_pubkey.c;l\u003d38-53",
+      "parentUuid": "ae594d58_cac64912",
+      "range": {
+        "startLine": 96,
+        "startChar": 9,
+        "endLine": 96,
+        "endChar": 33
+      },
+      "revId": "1e65b2c64b04d5e6b40c7e3b194533501f361eb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3de22215_2a2b522b",
         "filename": "ui/src/common/recordingV2/auth/adb_auth.ts",
         "patchSetId": 2
@@ -163,6 +283,30 @@
       "writtenOn": "2022-05-24T13:46:30Z",
       "side": 1,
       "message": "this is pure noise / visual clutter.\nThere is no way on earth Uint8Array.BYTES_PER_ELEMENT will ever be !\u003d 1.",
+      "range": {
+        "startLine": 107,
+        "startChar": 45,
+        "endLine": 107,
+        "endChar": 76
+      },
+      "revId": "1e65b2c64b04d5e6b40c7e3b194533501f361eb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "344dabeb_6471382b",
+        "filename": "ui/src/common/recordingV2/auth/adb_auth.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-24T16:29:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3de22215_2a2b522b",
       "range": {
         "startLine": 107,
         "startChar": 45,
@@ -219,6 +363,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7521e03_e561bcb5",
+        "filename": "ui/src/common/recordingV2/auth/adb_auth.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-24T16:29:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5bc42c2_76af5ba4",
+      "range": {
+        "startLine": 118,
+        "startChar": 14,
+        "endLine": 118,
+        "endChar": 61
+      },
+      "revId": "1e65b2c64b04d5e6b40c7e3b194533501f361eb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "733064a8_5dc42016",
+        "filename": "ui/src/common/recordingV2/auth/adb_auth.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-24T16:29:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1e1ab46_74c4f8d9",
+      "range": {
+        "startLine": 118,
+        "startChar": 9,
+        "endLine": 118,
+        "endChar": 13
+      },
+      "revId": "1e65b2c64b04d5e6b40c7e3b194533501f361eb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ccb8b132_11253385",
@@ -244,6 +436,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "37ff8be7_1d23a202",
+        "filename": "ui/src/common/recordingV2/auth/adb_auth.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-24T16:29:44Z",
+      "side": 1,
+      "message": "I can call `generateAndroidPublicKey` when returning the public key, since the public key should only be computed once during auth.",
+      "parentUuid": "ccb8b132_11253385",
+      "range": {
+        "startLine": 149,
+        "startChar": 20,
+        "endLine": 149,
+        "endChar": 36
+      },
+      "revId": "1e65b2c64b04d5e6b40c7e3b194533501f361eb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4bbef53a_fb5390d9",
         "filename": "ui/src/common/recordingV2/auth/adb_auth.ts",
         "patchSetId": 2
@@ -255,6 +471,30 @@
       "writtenOn": "2022-05-24T13:46:30Z",
       "side": 1,
       "message": "assertTrue(bitLength \u003d\u003d\u003d MODULUS_SIZE_BITS);",
+      "range": {
+        "startLine": 163,
+        "startChar": 4,
+        "endLine": 167,
+        "endChar": 5
+      },
+      "revId": "1e65b2c64b04d5e6b40c7e3b194533501f361eb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb3b3231_9c784e6f",
+        "filename": "ui/src/common/recordingV2/auth/adb_auth.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-24T16:29:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bbef53a_fb5390d9",
       "range": {
         "startLine": 163,
         "startChar": 4,
