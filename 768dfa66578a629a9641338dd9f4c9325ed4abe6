@@ -63,6 +63,30 @@
       },
       "revId": "768dfa66578a629a9641338dd9f4c9325ed4abe6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29ace91c_9fb8143c",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-05-24T15:31:39Z",
+      "side": 1,
+      "message": "Oh that counter is an interesting idea. Overall I don\u0027t think detecting multiple modals is a terribly important problem, but I do remember that we have talked about it in a meeting last week so that\u0027s why I brought it up, basically that\u0027s more JFYI",
+      "parentUuid": "87c864b7_69bc1c1b",
+      "range": {
+        "startLine": 241,
+        "startChar": 6,
+        "endLine": 241,
+        "endChar": 41
+      },
+      "revId": "768dfa66578a629a9641338dd9f4c9325ed4abe6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
