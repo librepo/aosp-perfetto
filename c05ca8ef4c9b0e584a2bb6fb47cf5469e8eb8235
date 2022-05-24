@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73255458_3eabd666",
+        "filename": "ui/src/frontend/modal.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-24T14:27:02Z",
+      "side": 1,
+      "message": "The problem is that I cannot define a type within a class AFAIK, moving them to a separate type definitio outside IMHO makes that hard to follow,as you have jump across more lines, for very little benefit. given those are self-contained I\u0027d keep as-is.",
+      "parentUuid": "7eeb7cec_1ba9faf5",
+      "range": {
+        "startLine": 83,
+        "startChar": 18,
+        "endLine": 83,
+        "endChar": 56
+      },
+      "revId": "c05ca8ef4c9b0e584a2bb6fb47cf5469e8eb8235",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "511d06ff_2de65323",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6741488c_a7057abe",
+        "filename": "ui/src/frontend/modal.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-24T14:27:02Z",
+      "side": 1,
+      "message": "Ah I see what you mean.\nso the main issue here is that I was clearing the onClose when the animation ends to avoid calling it more than once. I can\u0027t just re.assign it all the time.\nI think the right thing to do is to have a separate boolean (onCloseCalled) and use that to gate.",
+      "parentUuid": "511d06ff_2de65323",
+      "range": {
+        "startLine": 87,
+        "startChar": 4,
+        "endLine": 87,
+        "endChar": 38
+      },
+      "revId": "c05ca8ef4c9b0e584a2bb6fb47cf5469e8eb8235",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b070c0a_7024dd8b",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-05-24T13:31:16Z",
       "side": 1,
       "message": "Nit: style is inconsistent, e.g. there is `button.action !\u003d\u003d undefined` above. I\u0027d change this to explicit long form here",
+      "range": {
+        "startLine": 171,
+        "startChar": 8,
+        "endLine": 171,
+        "endChar": 20
+      },
+      "revId": "c05ca8ef4c9b0e584a2bb6fb47cf5469e8eb8235",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6ea1d9c_4589eb42",
+        "filename": "ui/src/frontend/modal.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-24T14:27:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b070c0a_7024dd8b",
       "range": {
         "startLine": 171,
         "startChar": 8,
