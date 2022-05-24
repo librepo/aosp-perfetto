@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79619fd7_de90b2ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-24T08:33:16Z",
+      "side": 1,
+      "message": "A few thoughts. My main concern right now is that there is a bit too much complexity in trying to reason in track_event_parser, a piece of code which already quite difficult to understad.",
+      "revId": "2528e374d89db9f8271ab4a9552f0ee47ca5b79f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb5cab71_5f47fb0a",
+        "filename": "src/trace_processor/importers/common/args_tracker.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-24T08:33:16Z",
+      "side": 1,
+      "message": "This is the first thing I see here and I *really* don\u0027t like this. Not sure how this is used but I\u0027d strongly want this to disappear (I\u0027ll comment further when I see the usage).",
+      "range": {
+        "startLine": 79,
+        "startChar": 5,
+        "endLine": 83,
+        "endChar": 68
+      },
+      "revId": "2528e374d89db9f8271ab4a9552f0ee47ca5b79f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2652bb8a_19441d15",
+        "filename": "src/trace_processor/importers/common/args_translation_table.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-24T08:33:16Z",
+      "side": 1,
+      "message": "This is going to get out of sync very quickly IMO.\n\nI\u0027d structure this as having a map or switch of translations instead of this.",
+      "range": {
+        "startLine": 59,
+        "startChar": 3,
+        "endLine": 62,
+        "endChar": 50
+      },
+      "revId": "2528e374d89db9f8271ab4a9552f0ee47ca5b79f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "008fb38a_4ac66d2d",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-24T08:33:16Z",
+      "side": 1,
+      "message": "Really this should be passed as a parameter rather storing this in the inserter.",
+      "range": {
+        "startLine": 77,
+        "startChar": 58,
+        "endLine": 78,
+        "endChar": 46
+      },
+      "revId": "2528e374d89db9f8271ab4a9552f0ee47ca5b79f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c300c2f3_1d5efad3",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-24T08:33:16Z",
+      "side": 1,
+      "message": "By trying to minimally modify this file, I think we\u0027ve made this very difficult to reason about. Right here, we know that the args are being inserted for a slice. So why are we still passing a lambda above? Shouldn\u0027t we directly add it to the tracker instead?\n\nSame with a bunch of places below.",
+      "range": {
+        "startLine": 706,
+        "startChar": 5,
+        "endLine": 731,
+        "endChar": 0
+      },
+      "revId": "2528e374d89db9f8271ab4a9552f0ee47ca5b79f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b19c9aca_aefaac9b",
+        "filename": "src/trace_processor/importers/proto/track_event_tracker.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-24T08:33:16Z",
+      "side": 1,
+      "message": "I\u0027m feeling given how complicated this class is, maybe it be worth splitting this into its own tracker. Plus by doing that, we can add comments to that class making it clear why we\u0027re doing all this.",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 157,
+        "endChar": 19
+      },
+      "revId": "2528e374d89db9f8271ab4a9552f0ee47ca5b79f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "318880aa_552751f6",
+        "filename": "src/trace_processor/importers/proto/track_event_tracker.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-24T08:33:16Z",
+      "side": 1,
+      "message": "base::SmallVector\u003cArg, 16\u003e + feels there should be a wrapping struct to remove the ugly any_of in he cc file.",
+      "range": {
+        "startLine": 277,
+        "startChar": 20,
+        "endLine": 277,
+        "endChar": 31
+      },
+      "revId": "2528e374d89db9f8271ab4a9552f0ee47ca5b79f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cebd06d_61794092",
+        "filename": "src/trace_processor/importers/proto/track_event_tracker.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-24T08:33:16Z",
+      "side": 1,
+      "message": "base::FlatHashMap",
+      "range": {
+        "startLine": 277,
+        "startChar": 0,
+        "endLine": 277,
+        "endChar": 10
+      },
+      "revId": "2528e374d89db9f8271ab4a9552f0ee47ca5b79f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
