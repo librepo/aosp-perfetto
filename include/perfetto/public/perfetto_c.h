@@ -36,13 +36,15 @@ extern "C" {
 #endif
 
 struct perfetto_data_source_state {
-  PERFETTO_ATOMIC(bool) enabled;
+  PERFETTO_ATOMIC(PERFETTO_ATOMIC(bool) *) enabled;
   void* internal;
 };
 
 struct perfetto_data_source_tls_state {
   void* internal;
 };
+
+extern PERFETTO_SDK_EXPORT PERFETTO_ATOMIC(bool) perfetto_disabled;
 
 // Connects to a previously-initialized perfetto tracing backend for
 // in-process. If the in-process backend has not been previously initialized
@@ -60,8 +62,9 @@ perfetto_ds_register(struct perfetto_data_source_state*,
 
 /* --- User friendly macros --- */
 
-#define PERFETTO_DATA_SOURCE(NAME)               \
-  static struct perfetto_data_source_state NAME; \
+#define PERFETTO_DATA_SOURCE(NAME)                  \
+  static struct perfetto_data_source_state NAME = { \
+      ATOMIC_VAR_INIT(&perfetto_disabled), NULL};   \
   static thread_local struct perfetto_data_source_tls_state NAME##_tls_state
 
 #define PERFETTO_DATA_SOURCE_REGISTER(NAME, str) \
@@ -89,8 +92,9 @@ perfetto_internal_iterator_initialize_fastpath(
     struct perfetto_data_source_state* ds_state,
     struct perfetto_data_source_tls_state* tls_state) {
   // XXX is relaxed ok?
-  if (PERFETTO_LIKELY(
-          !atomic_load_explicit(&ds_state->enabled, memory_order_relaxed))) {
+  PERFETTO_ATOMIC(bool)* enabled =
+      atomic_load_explicit(&ds_state->enabled, memory_order_relaxed);
+  if (PERFETTO_LIKELY(!atomic_load_explicit(enabled, memory_order_relaxed))) {
     struct perfetto_internal_iterator ret = {0, 0, NULL, NULL};
     return ret;
   }

@@ -24,7 +24,9 @@ class CustomDataSource : public perfetto::DataSourceBase {
     const bool was_enabled = enabled_instances_.any();
     enabled_instances_.set(args.internal_instance_index);
     if (!was_enabled && enabled_instances_.any()) {
-      ds_state_.enabled.store(true, std::memory_order_release);
+      std::atomic<bool>* enabled =
+          ds_state_.enabled.load(std::memory_order_relaxed);
+      enabled->store(true, std::memory_order_release);
     }
   }
 
@@ -39,7 +41,9 @@ class CustomDataSource : public perfetto::DataSourceBase {
     std::lock_guard<std::mutex> lock(mu_);
     enabled_instances_.reset(args.internal_instance_index);
     if (enabled_instances_.none()) {
-      ds_state_.enabled.store(false, std::memory_order_release);
+      std::atomic<bool>* enabled =
+          ds_state_.enabled.load(std::memory_order_relaxed);
+      enabled->store(false, std::memory_order_release);
     }
   }
 
@@ -90,6 +94,8 @@ struct TracePointTraits {
 
 }  // namespace
 
+PERFETTO_ATOMIC(bool) perfetto_disabled = ATOMIC_VAR_INIT(false);
+
 void perfetto_init(uint32_t backends) {
   perfetto::TracingInitArgs args;
   if (backends & PERFETTO_BACKEND_IN_PROCESS) {
@@ -119,6 +125,7 @@ bool perfetto_ds_register(struct perfetto_data_source_state* ds_state,
       dsd, factory, perfetto::BufferExhaustedPolicy::kDrop);
   if (success) {
     ds_state->internal = new_static_state.release();
+    ds_state->enabled.store(new std::atomic<bool>(false));
   }
   return success;
 }
