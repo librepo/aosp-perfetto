@@ -45,8 +45,11 @@ class TrackEventModule : public ProtoImporterModule {
                    const TimestampedTracePiece& ttp,
                    uint32_t field_id) override;
 
+  void NotifyEndOfFile() override;
+
  private:
   std::unique_ptr<TrackEventTracker> track_event_tracker_;
+  std::unique_ptr<PendingArgsTracker> pending_args_tracker_;
   TrackEventTokenizer tokenizer_;
   TrackEventParser parser_;
 };
