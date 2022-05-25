@@ -1,0 +1,164 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29cea7c5_8fcbf96a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-05-25T15:01:22Z",
+      "side": 1,
+      "message": "Thanks Omar! This is really cleanly implemented. Its nice to see that its be come so much easier to work with flow events.",
+      "revId": "da931cb92e8ca3b6469dc141874a1adfc0eb75fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d32297fa_b6212bdc",
+        "filename": "src/trace_processor/metrics/sql/chrome/input_arrived_to_processing_intervals.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-05-25T15:01:22Z",
+      "side": 1,
+      "message": "Should this file be called\n\ninput_to_browser_intervals.sql? input_to_browser_periods.sql?",
+      "range": {
+        "startLine": 20,
+        "startChar": 4,
+        "endLine": 21,
+        "endChar": 77
+      },
+      "revId": "da931cb92e8ca3b6469dc141874a1adfc0eb75fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13a5157a_3671242f",
+        "filename": "src/trace_processor/metrics/sql/chrome/input_arrived_to_processing_intervals.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-05-25T15:01:22Z",
+      "side": 1,
+      "message": "As discussed this seems to just be `SELECT * FROM scroll_flow_event WHERE step \u003d \"Begin\"`? https://screenshot.googleplex.com/AkefyRZVgBRyBVU\n\nExcept it includes GestureScrollUpdates that don\u0027t make it to the GPU \u0027COMPONENT_INPUT_EVENT_GPU_SWAP_BUFFER\u0027 and another thing this will include is scrolls that are incomplete (i.E. we don\u0027t have the GestureScrollBegin or GestureScrollEnd, however again for just looking at scheduling delay this seems like a fine trade off. https://chrometto.googleplex.com/chrometto/open_trace?trace_id\u003dd782d6e098a0f1ccce01220a323032322f30352f3037\n\nFor our analysis of scheduling delay it seems fine to include these where perhaps it doesn\u0027t for scroll_jank though so I don\u0027t think we need to change this.\n\nPerhaps we call out in a comment that all the tables before this are a reimplementation with less restrictions. Or perhaps we should refactor our queries such that this is the base, and then gesture_jank.sql filters out these additional things.\n\nCan you file a bug and a TODO(b/###) \n\nSo we track merging these double implementation into one.",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 0
+      },
+      "revId": "da931cb92e8ca3b6469dc141874a1adfc0eb75fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c4cec95_3cf60634",
+        "filename": "src/trace_processor/metrics/sql/chrome/input_arrived_to_processing_intervals.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-05-25T15:01:22Z",
+      "side": 1,
+      "message": "For debuggability it might be better to return id here as well as add a window_end_id, and then you can join with slice on id and get the ts in a final view.\n\nThis makes it a lot easier to know which event we\u0027re using for our analysis and to inspect the results.\n\n(currently in BTP when I was checking this I had to do a `SELECT * FROM slice WHERE ts \u003d window_start` and this can sometimes not be unique, so I already switched it locally to output id).\n\nI.E.\n\ncategorized_first_flow_events.id as window_end_id,\n\nid here and add id in valid_gesture_updates view\n\nand then you just (SELECT ts FROM slice WHERE id \u003d window_start_id) in the final table.",
+      "revId": "da931cb92e8ca3b6469dc141874a1adfc0eb75fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95cc00c2_bc6f022c",
+        "filename": "src/trace_processor/metrics/sql/chrome/input_arrived_to_processing_intervals.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-05-25T15:01:22Z",
+      "side": 1,
+      "message": "Sometimes (flings) this might select the previous task on the IO thread: https://screenshot.googleplex.com/BqC9JS2hefe2ADP\n\nI wonder if we need to be concerned about this? Since we control the scheduler we could change the order we run to generate the scroll sooner potentially.\n\nIts quite frequent: https://screenshot.googleplex.com/4SSUTwLNKGsX3z6\n\n\nExample: https://chrometto.googleplex.com/chrometto/open_trace?trace_id\u003db7d8d2c6f79ecd869a01220a323032322f30332f3236\n\nTrace_id: 52, 54, etc\nSliceID: 10898, 11629, etc",
+      "revId": "da931cb92e8ca3b6469dc141874a1adfc0eb75fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95b05bdf_b42eb2b8",
+        "filename": "src/trace_processor/metrics/sql/chrome/input_arrived_to_processing_intervals.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-05-25T15:01:22Z",
+      "side": 1,
+      "message": "I tend to like the format (and think we should continue to follow) that each sql file declares the final table to be the same as the file name.\n\nI.E. can we have\n\n```\nDROP VIEW IF EXISTS input_arrived_to_processing_intervals;\nCREATE VIEW IF NOT EXISTS input_arrived_to_processing_intervals AS\nSELECT\n  *,\n  (SELECT\n    ts\n   FROM slice\n   WHERE id \u003d begin_end_schedueling_window.window_start_id) AS window_start\nFROM begin_end_schedueling_window\n```\n\nOr whatever we rename the file to if we do that.",
+      "revId": "da931cb92e8ca3b6469dc141874a1adfc0eb75fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc5ab3f5_33df68c4",
+        "filename": "test/trace_processor/chrome/input_arrived_to_processing_intervals.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-05-25T15:01:22Z",
+      "side": 1,
+      "message": "nit: spelling: scheduling",
+      "range": {
+        "startLine": 22,
+        "startChar": 15,
+        "endLine": 22,
+        "endChar": 26
+      },
+      "revId": "da931cb92e8ca3b6469dc141874a1adfc0eb75fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "179be2a5_bc06757c",
+        "filename": "test/trace_processor/chrome/input_arrived_to_processing_intervals.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-05-25T15:01:22Z",
+      "side": 1,
+      "message": "Rather then limit 50, should we say something like\n\nbegin_end_scheduling_window.window_start \u003e\u003d ts and begin_end_scheduling_window.window_end \u003c\u003d ts\n\nthen this can be manually verified for the number of windows you\u0027ve selected.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 9
+      },
+      "revId": "da931cb92e8ca3b6469dc141874a1adfc0eb75fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
