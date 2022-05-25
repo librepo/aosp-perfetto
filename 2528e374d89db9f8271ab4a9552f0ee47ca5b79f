@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06de105f_ae0665e1",
+        "filename": "src/trace_processor/importers/common/args_tracker.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-05-25T19:04:14Z",
+      "side": 1,
+      "message": "This is not here anymore.",
+      "parentUuid": "eb5cab71_5f47fb0a",
+      "range": {
+        "startLine": 79,
+        "startChar": 5,
+        "endLine": 83,
+        "endChar": 68
+      },
+      "revId": "2528e374d89db9f8271ab4a9552f0ee47ca5b79f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2652bb8a_19441d15",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-05-24T08:33:16Z",
       "side": 1,
       "message": "This is going to get out of sync very quickly IMO.\n\nI\u0027d structure this as having a map or switch of translations instead of this.",
+      "range": {
+        "startLine": 59,
+        "startChar": 3,
+        "endLine": 62,
+        "endChar": 50
+      },
+      "revId": "2528e374d89db9f8271ab4a9552f0ee47ca5b79f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cfcd3d3_dd8da7ec",
+        "filename": "src/trace_processor/importers/common/args_translation_table.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-05-25T19:04:14Z",
+      "side": 1,
+      "message": "I\u0027ve changed it to use a map (the same for NeedsTranslation and TranslateArg). The intialization part looks somewhat scary, PTAL.",
+      "parentUuid": "2652bb8a_19441d15",
       "range": {
         "startLine": 59,
         "startChar": 3,
@@ -101,6 +149,30 @@
       "side": 1,
       "message": "Say I add a SliceId parameter to ParseTrackEventArgs. This means that the signature for SetArgsCallback in SliceTracker::BeginTyped ,Begin, ScopeTyped etc. would need to change to include slice_id on top of BoundInserter*.\n\nThose SliceTracker method are used in a bunch of different places (not including the track event code), so this would require quite a lot of changes across the trace processor code. Is it what we want to do here, or am I missing a simple way to pass slice id only for track event parser, without modifying other slice tracker users?",
       "parentUuid": "008fb38a_4ac66d2d",
+      "range": {
+        "startLine": 77,
+        "startChar": 58,
+        "endLine": 78,
+        "endChar": 46
+      },
+      "revId": "2528e374d89db9f8271ab4a9552f0ee47ca5b79f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71f03525_be555dc5",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-05-25T19:04:14Z",
+      "side": 1,
+      "message": "This is a parameter now.",
+      "parentUuid": "88c523b4_606b8a7f",
       "range": {
         "startLine": 77,
         "startChar": 58,
@@ -160,6 +232,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e764bf6b_ee94dbf2",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-05-25T19:04:14Z",
+      "side": 1,
+      "message": "I\u0027ve changed it based on our discussions, PTAL.",
+      "parentUuid": "e4739f08_c55bd5e7",
+      "range": {
+        "startLine": 706,
+        "startChar": 5,
+        "endLine": 731,
+        "endChar": 0
+      },
+      "revId": "2528e374d89db9f8271ab4a9552f0ee47ca5b79f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b19c9aca_aefaac9b",
         "filename": "src/trace_processor/importers/proto/track_event_tracker.h",
         "patchSetId": 11
@@ -171,6 +267,30 @@
       "writtenOn": "2022-05-24T08:33:16Z",
       "side": 1,
       "message": "I\u0027m feeling given how complicated this class is, maybe it be worth splitting this into its own tracker. Plus by doing that, we can add comments to that class making it clear why we\u0027re doing all this.",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 157,
+        "endChar": 19
+      },
+      "revId": "2528e374d89db9f8271ab4a9552f0ee47ca5b79f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c57e0978_9e7a8d6e",
+        "filename": "src/trace_processor/importers/proto/track_event_tracker.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-05-25T19:04:14Z",
+      "side": 1,
+      "message": "I\u0027ve moved it out to pending_args_tracker.{h, cc}.",
+      "parentUuid": "b19c9aca_aefaac9b",
       "range": {
         "startLine": 132,
         "startChar": 0,
@@ -217,6 +337,54 @@
       "writtenOn": "2022-05-24T08:33:16Z",
       "side": 1,
       "message": "base::FlatHashMap",
+      "range": {
+        "startLine": 277,
+        "startChar": 0,
+        "endLine": 277,
+        "endChar": 10
+      },
+      "revId": "2528e374d89db9f8271ab4a9552f0ee47ca5b79f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1f2c7ae_65a6c864",
+        "filename": "src/trace_processor/importers/proto/track_event_tracker.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-05-25T19:04:14Z",
+      "side": 1,
+      "message": "Done for base::SmallVector. any_of is still there, but in the wrapping struct. Do you see way to get rid of it completely?",
+      "parentUuid": "318880aa_552751f6",
+      "range": {
+        "startLine": 277,
+        "startChar": 20,
+        "endLine": 277,
+        "endChar": 31
+      },
+      "revId": "2528e374d89db9f8271ab4a9552f0ee47ca5b79f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "912f0f45_5351a388",
+        "filename": "src/trace_processor/importers/proto/track_event_tracker.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-05-25T19:04:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cebd06d_61794092",
       "range": {
         "startLine": 277,
         "startChar": 0,
