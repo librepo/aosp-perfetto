@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "33e38eb1_e1d0e665",
+        "filename": "ui/src/base/string_utils.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-25T09:04:33Z",
+      "side": 1,
+      "message": "Done, but I thought we are trying to avoid higher order functions like `map`, `reduce`, `flatMap` etc in the TS code, so it\u0027s more readable for devs with a systems background.\nIs this not the case?",
+      "parentUuid": "6e605c0a_15280ded",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 1
+      },
+      "revId": "c7d098b50b2a3a0b9124639ac60cc451c05023ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f9646a30_dd5676fc",
         "filename": "ui/src/common/recordingV2/auth/adb_auth.ts",
         "patchSetId": 4
@@ -71,6 +95,30 @@
       "writtenOn": "2022-05-24T20:09:56Z",
       "side": 1,
       "message": "not a big deal, but can we keep these in 1-2 lines? it creates a lot of vertical scrolling for no reason.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 2
+      },
+      "revId": "c7d098b50b2a3a0b9124639ac60cc451c05023ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9859f02_a5d2613f",
+        "filename": "ui/src/common/recordingV2/auth/adb_auth.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-25T09:04:33Z",
+      "side": 1,
+      "message": "I tried reducing to 1-2 lines but the formatting keeps breaking it apart.",
+      "parentUuid": "f9646a30_dd5676fc",
       "range": {
         "startLine": 40,
         "startChar": 0,
@@ -104,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88ed8609_dd464d61",
+        "filename": "ui/src/common/recordingV2/auth/adb_auth.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-25T09:04:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e9e6145_fde16746",
+      "range": {
+        "startLine": 62,
+        "startChar": 9,
+        "endLine": 62,
+        "endChar": 30
+      },
+      "revId": "c7d098b50b2a3a0b9124639ac60cc451c05023ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13e73b96_d09e68fa",
@@ -127,6 +199,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "182f0bc5_1f1b41b3",
+        "filename": "ui/src/common/recordingV2/auth/adb_auth.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-25T09:04:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13e73b96_d09e68fa",
+      "range": {
+        "startLine": 92,
+        "startChar": 1,
+        "endLine": 92,
+        "endChar": 57
+      },
+      "revId": "c7d098b50b2a3a0b9124639ac60cc451c05023ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e50d74f_d430aa80",
@@ -140,6 +236,30 @@
       "writtenOn": "2022-05-24T20:09:56Z",
       "side": 1,
       "message": "not a huge fan of this design, where you get the object but then need to await it. It creates more chances of races, where, if you are not carefulm, you have an object but is not ready yet.\n\nI think it\u0027s cleaner if you have an async factory method, something like\n\n```\nexport class AdbKey {\n  private rsaKey: RSAKey;\n  \n  private constructor(key: RSAKey) { this.rsaKey \u003d key; }\n\n  static async GenerateNewKeyPair() : Promise\u003cAdbKey\u003e {\n     return new AdbKey(generateNewKeyPair());\n  }\n  \n  async sign(...)\n  ...\n}\n```\n\nThis also makes it explicit that creaing a new key is a heavy/expensive operation. In your current design is not obvious that `new AdbKey()` does a lot of work.",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 3
+      },
+      "revId": "c7d098b50b2a3a0b9124639ac60cc451c05023ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9e02181_9a4723b3",
+        "filename": "ui/src/common/recordingV2/auth/adb_auth.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-25T09:04:33Z",
+      "side": 1,
+      "message": "Done, but if I understand correctly, the connection will have to instantiate the `AdbKey` like:\n\n`private key: Promise\u003cAdbKey\u003e \u003d AdbKey.GenerateNewKeyPair();`\n\n\nSo it in turn will have a `Promise` field.",
+      "parentUuid": "2e50d74f_d430aa80",
       "range": {
         "startLine": 129,
         "startChar": 0,

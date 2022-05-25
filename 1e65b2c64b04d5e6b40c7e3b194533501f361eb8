@@ -82,6 +82,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dddb0793_e14a3532",
+        "filename": "ui/src/common/recordingV2/auth/adb_auth.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-25T09:04:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06d85362_91e4cf46",
+      "range": {
+        "startLine": 56,
+        "startChar": 10,
+        "endLine": 56,
+        "endChar": 22
+      },
+      "revId": "1e65b2c64b04d5e6b40c7e3b194533501f361eb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7394019_8858135b",
@@ -119,6 +143,30 @@
       "side": 1,
       "message": "The latter takes `n` and `e` from the former and puts them in the structure read by adb:\nhttps://source.corp.google.com/rvc-arc/system/core/libcrypto_utils/android_pubkey.c;l\u003d38-53",
       "parentUuid": "d7394019_8858135b",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 27
+      },
+      "revId": "1e65b2c64b04d5e6b40c7e3b194533501f361eb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ea5e910_5b19f084",
+        "filename": "ui/src/common/recordingV2/auth/adb_auth.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-25T09:04:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1dcef617_71e8b0eb",
       "range": {
         "startLine": 57,
         "startChar": 0,
@@ -260,6 +308,30 @@
       "side": 1,
       "message": "Yes, but it converts it to text as read by adb so maybe `serializeToAdbPublicKeyFormat` encapsulates more of the meaning.\n\nhttps://source.corp.google.com/rvc-arc/system/core/libcrypto_utils/android_pubkey.c;l\u003d38-53",
       "parentUuid": "ae594d58_cac64912",
+      "range": {
+        "startLine": 96,
+        "startChar": 9,
+        "endLine": 96,
+        "endChar": 33
+      },
+      "revId": "1e65b2c64b04d5e6b40c7e3b194533501f361eb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2702c05_fe821cb5",
+        "filename": "ui/src/common/recordingV2/auth/adb_auth.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-25T09:04:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2c9d6a1_c7d7f46f",
       "range": {
         "startLine": 96,
         "startChar": 9,
