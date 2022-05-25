@@ -67,6 +67,8 @@ const TRACKS_V2_FLAG = featureFlags.register({
 const MEM_DMA_COUNTER_NAME = 'mem.dma_heap';
 const MEM_DMA = 'mem.dma_buffer';
 const MEM_ION = 'mem.ion';
+const F2FS_IOSTAT = 'f2fs_iostat.';
+const F2FS_IOSTAT_GROUP_NAME = 'f2fs_iostat';
 
 export async function decideTracks(
     engineId: string, engine: Engine): Promise<DeferredAction[]> {
@@ -429,6 +431,48 @@ class TrackDecider {
       engineId: this.engineId,
       summaryTrackId,
       name: MEM_DMA_COUNTER_NAME,
+      id,
+      collapsed: true,
+    });
+    this.addTrackGroupActions.push(addGroup);
+  }
+
+  async groupGlobalF2fsIostatTracks(): Promise<void> {
+    const f2fsIostatTracks: AddTrackArgs[] = [];
+
+    for (const track of this.tracksToAdd) {
+      if (track.name.startsWith(F2FS_IOSTAT)) {
+        f2fsIostatTracks.push(track);
+      }
+    }
+
+    if (f2fsIostatTracks.length === 0) {
+      return;
+    }
+
+    const id = uuidv4();
+    const summaryTrackId = uuidv4();
+
+    this.tracksToAdd.push({
+      id: summaryTrackId,
+      engineId: this.engineId,
+      kind: 'NullTrack',
+      trackKindPriority: TrackKindPriority.ORDINARY,
+      name: 'nulltrack_f2fs_iostat',
+      trackGroup: undefined,
+      config: {}
+    });
+
+    for (const track of f2fsIostatTracks) {
+      const name = track.name.split('.', 3);
+      track.name = name[2];
+      track.trackGroup = id;
+    }
+
+    const addGroup = Actions.addTrackGroup({
+      engineId: this.engineId,
+      summaryTrackId,
+      name: F2FS_IOSTAT_GROUP_NAME,
       id,
       collapsed: true,
     });
@@ -1310,6 +1354,7 @@ class TrackDecider {
     await this.addCpuPerfCounterTracks();
     await this.addAnnotationTracks();
     await this.groupGlobalIonTracks();
+    await this.groupGlobalF2fsIostatTracks();
 
     // Pre-group all kernel "threads" (actually processes) if this is a linux
     // system trace. Below, addProcessTrackGroups will skip them due to an
