@@ -163,7 +163,7 @@ export function publishSliceDetails(click: SliceDetails) {
   globals.sliceDetails = click;
   const id = click.id;
   if (id !== undefined && id === globals.state.pendingScrollId) {
-    findCurrentSelection();
+    findCurrentSelection(globals.state.currentSelection, globals.sliceDetails);
     globals.dispatch(Actions.clearPendingScrollId({id: undefined}));
   }
   globals.publishRedraw();

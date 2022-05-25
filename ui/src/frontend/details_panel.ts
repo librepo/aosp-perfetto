@@ -15,6 +15,7 @@
 import * as m from 'mithril';
 import {QueryResponse} from 'src/common/queries';
 
+import {isEmptyObject} from '../base/object_utils';
 import {Actions} from '../common/actions';
 import {isEmptyData} from '../common/aggregation_data';
 import {LogExists, LogExistsKey} from '../common/logs';
@@ -24,6 +25,7 @@ import {ChromeSliceDetailsPanel} from './chrome_slice_panel';
 import {CounterDetailsPanel} from './counter_panel';
 import {CpuProfileDetailsPanel} from './cpu_profile_panel';
 import {DragGestureHandler} from './drag_gesture_handler';
+import {FavoriteSlicesPanel} from './favorite_slices_panel';
 import {FlamegraphDetailsPanel} from './flamegraph_panel';
 import {
   FlowEventsAreaSelectedPanel,
@@ -347,6 +349,14 @@ export class DetailsPanel implements m.ClassComponent {
         key: 'selected_flows',
         name: 'Flow Events',
         vnode: m(FlowEventsAreaSelectedPanel, {key: 'flow_events_area'})
+      });
+    }
+
+    if (!isEmptyObject(globals.state.favoriteSlices)) {
+      detailsPanels.push({
+        key: 'favorite_slices',
+        name: 'Favorite slices',
+        vnode: m(FavoriteSlicesPanel, {key: 'favorite_slices_panel'})
       });
     }
 

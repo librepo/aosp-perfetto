@@ -13,9 +13,9 @@
 // limitations under the License.
 
 import {Actions} from '../common/actions';
-import {Area} from '../common/state';
+import {Area, Selection} from '../common/state';
 
-import {Flow, globals} from './globals';
+import {Flow, globals, SliceDetails} from './globals';
 import {toggleHelp} from './help_modal';
 import {
   horizontalScrollAndZoomToRange,
@@ -44,7 +44,7 @@ export function handleKey(e: KeyboardEvent, down: boolean) {
     }
   }
   if (down && 'f' === key && noModifiers) {
-    findCurrentSelection();
+    findCurrentSelection(globals.state.currentSelection, globals.sliceDetails);
   }
   if (down && 'b' === key && ctrlOrMeta) {
     globals.dispatch(Actions.toggleSidebar({}));
@@ -157,14 +157,14 @@ function moveByFocusedFlow(direction: Direction): void {
   }
 }
 
-function findTimeRangeOfSelection(): {startTs: number, endTs: number} {
-  const selection = globals.state.currentSelection;
+export function findTimeRangeOfSelection(
+    selection: Selection|null,
+    slice: SliceDetails): {startTs: number, endTs: number} {
   let startTs = -1;
   let endTs = -1;
   if (selection === null) {
     return {startTs, endTs};
   } else if (selection.kind === 'SLICE' || selection.kind === 'CHROME_SLICE') {
-    const slice = globals.sliceDetails;
     if (slice.ts && slice.dur !== undefined && slice.dur > 0) {
       startTs = slice.ts + globals.state.traceTime.startSec;
       endTs = startTs + slice.dur;
@@ -206,7 +206,8 @@ function findTimeRangeOfSelection(): {startTs: number, endTs: number} {
 
 
 function lockSliceSpan(persistent = false) {
-  const range = findTimeRangeOfSelection();
+  const range = findTimeRangeOfSelection(
+      globals.state.currentSelection, globals.sliceDetails);
   if (range.startTs !== -1 && range.endTs !== -1 &&
       globals.state.currentSelection !== null) {
     const tracks = globals.state.currentSelection.trackId ?
@@ -217,11 +218,12 @@ function lockSliceSpan(persistent = false) {
   }
 }
 
-export function findCurrentSelection() {
-  const selection = globals.state.currentSelection;
-  if (selection === null) return;
-
-  const range = findTimeRangeOfSelection();
+export function findCurrentSelection(
+    selection: Selection|null, slice: SliceDetails) {
+  if (selection === null) {
+    return;
+  }
+  const range = findTimeRangeOfSelection(selection, slice);
   if (range.startTs !== -1 && range.endTs !== -1) {
     horizontalScrollAndZoomToRange(range.startTs, range.endTs);
   }

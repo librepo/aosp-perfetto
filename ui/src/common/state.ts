@@ -14,6 +14,7 @@
 
 import {PivotTree} from '../controller/pivot_table_redux_controller';
 import {RecordConfig} from '../controller/record_config_types';
+import {SliceDetails} from '../frontend/globals';
 import {TableColumn} from '../frontend/pivot_table_redux_query_generator';
 
 /**
@@ -281,7 +282,7 @@ export interface ThreadStateSelection {
   id: number;
 }
 
-type Selection =
+export type Selection =
     (NoteSelection|SliceSelection|CounterSelection|HeapProfileSelection|
      CpuProfileSampleSelection|ChromeSliceSelection|ThreadStateSelection|
      AreaSelection|PerfSamplesSelection)&{trackId?: string};
@@ -386,6 +387,11 @@ export interface LoadedConfigNamed {
 export type LoadedConfig =
     LoadedConfigNone|LoadedConfigAutomatic|LoadedConfigNamed;
 
+export interface FavoriteSliceInfo {
+  selection: Selection|null;
+  slice: SliceDetails;
+}
+
 export interface NonSerializableState {
   pivotTableRedux: PivotTableReduxState;
 }
@@ -471,6 +477,8 @@ export interface State {
   fetchChromeCategories: boolean;
   chromeCategories: string[]|undefined;
   analyzePageQuery?: string;
+
+  favoriteSlices: {[id: number]: FavoriteSliceInfo};
 
   // Special key: this part of the state is not going to be serialized when
   // using permalink. Can be used to store those parts of the state that can't

@@ -18,6 +18,7 @@ import {Actions} from '../common/actions';
 import {Arg, ArgsTree, isArgTreeArray, isArgTreeMap} from '../common/arg_types';
 import {timeToCode} from '../common/time';
 
+import {SliceFavoriteButton} from './favorite_slice_button';
 import {globals, SliceDetails} from './globals';
 import {PanelSize} from './panel';
 import {verticalScrollToTrack} from './scroll_helper';
@@ -173,7 +174,7 @@ export class ChromeSliceDetailsPanel extends SlicePanel {
   view() {
     const sliceInfo = globals.sliceDetails;
     if (sliceInfo.ts !== undefined && sliceInfo.dur !== undefined &&
-        sliceInfo.name !== undefined) {
+        sliceInfo.name !== undefined && sliceInfo.id !== undefined) {
       const builder = new TableBuilder();
       builder.add('Name', sliceInfo.name);
       builder.add(
@@ -216,7 +217,9 @@ export class ChromeSliceDetailsPanel extends SlicePanel {
       this.fillArgs(sliceInfo, builder);
       return m(
           '.details-panel',
-          m('.details-panel-heading', m('h2', `Slice Details`)),
+          m('.details-panel-heading',
+            m(SliceFavoriteButton, {id: sliceInfo.id}),
+            m('h2', `Slice Details`)),
           m('.details-table', this.renderTable(builder)));
     } else {
       return m(
