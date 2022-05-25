@@ -22,6 +22,30 @@
       },
       "revId": "be1c7b17a791c4a1bb6f5c38d04cebf767517b7f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32081e5f_0a6a631a",
+        "filename": "protos/perfetto/metrics/android/android_frame_timeline_metric.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1322947
+      },
+      "writtenOn": "2022-05-25T06:14:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e87886b_728ff961",
+      "range": {
+        "startLine": 31,
+        "startChar": 17,
+        "endLine": 31,
+        "endChar": 48
+      },
+      "revId": "be1c7b17a791c4a1bb6f5c38d04cebf767517b7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
