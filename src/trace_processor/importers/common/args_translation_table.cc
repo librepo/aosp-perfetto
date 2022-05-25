@@ -48,61 +48,106 @@ ArgsTranslationTable::ArgsTranslationTable(TraceStorage* storage)
       interned_chrome_performance_mark_mark_hash_key_(
           storage->InternString(kChromePerformanceMarkMarkHashKey)),
       interned_chrome_performance_mark_mark_key_(
-          storage->InternString(kChromePerformanceMarkMarkKey)) {}
+          storage->InternString(kChromePerformanceMarkMarkKey)),
+      key_to_translation_func_{
+          {{interned_chrome_histogram_hash_key_, Variadic::Type::kUint},
+           std::bind(
+               &ArgsTranslationTable::ChromeHistogramHashTranslationFunction,
+               this,
+               std::placeholders::_1,
+               std::placeholders::_2)},
+          {{interned_chrome_user_event_hash_key_, Variadic::Type::kUint},
+           std::bind(
+               &ArgsTranslationTable::ChromeUserEventHashTranslationFunction,
+               this,
+               std::placeholders::_1,
+               std::placeholders::_2)},
+          {{interned_chrome_performance_mark_site_hash_key_,
+            Variadic::Type::kUint},
+           std::bind(&ArgsTranslationTable::
+                         ChromePerformanceMarkSiteHashTranslationFunction,
+                     this,
+                     std::placeholders::_1,
+                     std::placeholders::_2)},
+          {{interned_chrome_performance_mark_mark_hash_key_,
+            Variadic::Type::kUint},
+           std::bind(&ArgsTranslationTable::
+                         ChromePerformanceMarkMarkHashTranslationFunction,
+                     this,
+                     std::placeholders::_1,
+                     std::placeholders::_2)}} {}
 
-bool ArgsTranslationTable::TranslateUnsignedIntegerArg(
-    const Key& key,
-    uint64_t value,
+bool ArgsTranslationTable::NeedsTranslation(StringId key_id,
+                                            Variadic::Type type) const {
+  return key_to_translation_func_.find(std::make_pair(key_id, type)) !=
+         key_to_translation_func_.end();
+}
+
+bool ArgsTranslationTable::TranslateArg(StringId key_id,
+                                        Variadic value,
+                                        ArgsTracker::BoundInserter& inserter) {
+  const auto it =
+      key_to_translation_func_.find(std::make_pair(key_id, value.type));
+  if (it == key_to_translation_func_.end()) {
+    return false;
+  }
+  return it->second(value, inserter);
+}
+
+bool ArgsTranslationTable::ChromeHistogramHashTranslationFunction(
+    Variadic value,
     ArgsTracker::BoundInserter& inserter) {
-  if (key.key == kChromeHistogramHashKey) {
-    inserter.AddArg(interned_chrome_histogram_hash_key_,
-                    Variadic::UnsignedInteger(value));
-    const base::Optional<base::StringView> translated_value =
-        TranslateChromeHistogramHash(value);
-    if (translated_value) {
-      inserter.AddArg(
-          interned_chrome_histogram_name_key_,
-          Variadic::String(storage_->InternString(*translated_value)));
-    }
-    return true;
+  inserter.AddArg(interned_chrome_histogram_hash_key_, value);
+  const base::Optional<base::StringView> translated_value =
+      TranslateChromeHistogramHash(value.uint_value);
+  if (translated_value) {
+    inserter.AddArg(
+        interned_chrome_histogram_name_key_,
+        Variadic::String(storage_->InternString(*translated_value)));
   }
-  if (key.key == kChromeUserEventHashKey) {
-    inserter.AddArg(interned_chrome_user_event_hash_key_,
-                    Variadic::UnsignedInteger(value));
-    const base::Optional<base::StringView> translated_value =
-        TranslateChromeUserEventHash(value);
-    if (translated_value) {
-      inserter.AddArg(
-          interned_chrome_user_event_action_key_,
-          Variadic::String(storage_->InternString(*translated_value)));
-    }
-    return true;
+  return true;
+}
+
+bool ArgsTranslationTable::ChromeUserEventHashTranslationFunction(
+    Variadic value,
+    ArgsTracker::BoundInserter& inserter) {
+  inserter.AddArg(interned_chrome_user_event_hash_key_, value);
+  const base::Optional<base::StringView> translated_value =
+      TranslateChromeUserEventHash(value.uint_value);
+  if (translated_value) {
+    inserter.AddArg(
+        interned_chrome_user_event_action_key_,
+        Variadic::String(storage_->InternString(*translated_value)));
   }
-  if (key.key == kChromePerformanceMarkSiteHashKey) {
-    inserter.AddArg(interned_chrome_performance_mark_site_hash_key_,
-                    Variadic::UnsignedInteger(value));
-    const base::Optional<base::StringView> translated_value =
-        TranslateChromePerformanceMarkSiteHash(value);
-    if (translated_value) {
-      inserter.AddArg(
-          interned_chrome_performance_mark_site_key_,
-          Variadic::String(storage_->InternString(*translated_value)));
-    }
-    return true;
+  return true;
+}
+
+bool ArgsTranslationTable::ChromePerformanceMarkSiteHashTranslationFunction(
+    Variadic value,
+    ArgsTracker::BoundInserter& inserter) {
+  inserter.AddArg(interned_chrome_performance_mark_site_hash_key_, value);
+  const base::Optional<base::StringView> translated_value =
+      TranslateChromePerformanceMarkSiteHash(value.uint_value);
+  if (translated_value) {
+    inserter.AddArg(
+        interned_chrome_performance_mark_site_key_,
+        Variadic::String(storage_->InternString(*translated_value)));
   }
-  if (key.key == kChromePerformanceMarkMarkHashKey) {
-    inserter.AddArg(interned_chrome_performance_mark_mark_hash_key_,
-                    Variadic::UnsignedInteger(value));
-    const base::Optional<base::StringView> translated_value =
-        TranslateChromePerformanceMarkMarkHash(value);
-    if (translated_value) {
-      inserter.AddArg(
-          interned_chrome_performance_mark_mark_key_,
-          Variadic::String(storage_->InternString(*translated_value)));
-    }
-    return true;
+  return true;
+}
+
+bool ArgsTranslationTable::ChromePerformanceMarkMarkHashTranslationFunction(
+    Variadic value,
+    ArgsTracker::BoundInserter& inserter) {
+  inserter.AddArg(interned_chrome_performance_mark_mark_hash_key_, value);
+  const base::Optional<base::StringView> translated_value =
+      TranslateChromePerformanceMarkMarkHash(value.uint_value);
+  if (translated_value) {
+    inserter.AddArg(
+        interned_chrome_performance_mark_mark_key_,
+        Variadic::String(storage_->InternString(*translated_value)));
   }
-  return false;
+  return true;
 }
 
 base::Optional<base::StringView>
