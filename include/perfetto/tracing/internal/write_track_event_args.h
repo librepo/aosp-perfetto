@@ -83,7 +83,12 @@ template <typename ArgumentFunction,
               IsValidTraceLambda<ArgumentFunction>()>::type>
 PERFETTO_ALWAYS_INLINE void WriteTrackEventArgs(EventContext event_ctx,
                                                 ArgumentFunction arg_function) {
-  arg_function(std::move(event_ctx));
+  using internal::EventContextInternals;
+  if (!(EventContextInternals::GetTlsState(event_ctx)
+            ->filter_dynamic_event_name &&
+        EventContextInternals::GetStaticEventName(event_ctx) == nullptr)) {
+    arg_function(std::move(event_ctx));
+  }
 }
 
 // Forward-declare the specification for writing untyped arguments to ensure
@@ -111,8 +116,12 @@ PERFETTO_ALWAYS_INLINE void WriteTrackEventArgs(EventContext event_ctx,
                                                 Args&&... args) {
   // |arg_function| will capture EventContext by reference, so std::move isn't
   // needed.
-  arg_function(event_ctx);
-
+  using internal::EventContextInternals;
+  if (!(EventContextInternals::GetTlsState(event_ctx)
+            ->filter_dynamic_event_name &&
+        EventContextInternals::GetStaticEventName(event_ctx) == nullptr)) {
+    arg_function(event_ctx);
+  }
   WriteTrackEventArgs(std::move(event_ctx), std::forward<Args>(args)...);
 }
 
