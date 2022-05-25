@@ -16,6 +16,52 @@
       "message": "Adding Sami as optional reviewer/FYI",
       "revId": "983776ab55a21ec46058f8bd332858c7a35a4ef1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76c721e6_32f31f60",
+        "filename": "include/perfetto/ext/ipc/host.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-05-25T07:30:17Z",
+      "side": 1,
+      "message": "Is this interface just required for tests? If so, I wonder if we could split it out from the main implementation somehow?",
+      "range": {
+        "startLine": 45,
+        "startChar": 8,
+        "endLine": 45,
+        "endChar": 30
+      },
+      "revId": "983776ab55a21ec46058f8bd332858c7a35a4ef1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e5b0e94_85d2dad9",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-05-25T07:30:17Z",
+      "side": 1,
+      "message": "Is this a behavior change? Would it make sense to land this separately since it applies to other platforms too?",
+      "range": {
+        "startLine": 760,
+        "startChar": 35,
+        "endLine": 760,
+        "endChar": 44
+      },
+      "revId": "983776ab55a21ec46058f8bd332858c7a35a4ef1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
