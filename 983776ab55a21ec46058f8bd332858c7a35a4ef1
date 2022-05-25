@@ -35,6 +35,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18308c78_c3196fb8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-25T19:57:35Z",
+      "side": 1,
+      "message": "I am sorry folks but this is way too invasive. Can\u0027t fly as is\n\n\n1. To begin with, this is making lighthearted changes to the sequence of\n   callbacks of production code on all platforms outside of the fuchsia #ifdef.\n   For instance that \"weak_ptr-\u003eevent_listener_-\u003eOnConnect(\" in unix_socket.cc\n   I really don\u0027t want to go back and figure out the implication of that change\n   on Linux, Mac and Windows. \n\n2. I don\u0027t like the fact that the ipc/ layer needs to know the socket_family_.\n   We managed to avoid in the past where Android/Linux use AF_UNIX and windows\n   uses AF_INET. How come now we need to leak this concept down into client_impl?\n\n3. Likewise I don\u0027t understand why this leaks so many concepts into host_impl.h\n   Why do we have a new abstract_listener_? This part of the design makes little sense to me.\n\n\nThe only path forward I see for having this happening upstream, is to have a bunch\nof code that takes different paths in #ifdef OS_FUCHSIA to deal with fuchsia\nsockets. I really don\u0027t want to see the production code on all other OSes\ndiverge to what we to do today. A ton of software depends on this code today,\nthere is too much change of breaking everything altogether... for reasons I\ncannot understand.\n\nYou are subtly changing the semantics of socket callbacks.\nYou are also plubming way more concepts into the IPC layers and I really\nstruggle to understand why that should be the case, we managed to make all this\nwork on Windows, Mac, Linux and Android... why this now requires reshuffling\neverything?\n\nSorry but as-is this CL is a big no. Please figure out a more maintainable way\nto integrate this. If you cannot, write a drop-in replacement of socket\nthat emulates a BSD socket interface, like the ones that the\nliterally any other operating system supports (OpenBSD, FreeBSD, QNX, Windows, Linux, MaxOS, VxWorks, ...).\n",
+      "revId": "983776ab55a21ec46058f8bd332858c7a35a4ef1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76c721e6_32f31f60",
