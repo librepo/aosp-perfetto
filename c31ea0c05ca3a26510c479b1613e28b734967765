@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94cb21ee_7b393db2",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks_delaying_input_processing.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-05-25T15:33:56Z",
+      "side": 1,
+      "message": "This should create a view I think, again named after the file.\n\nHaving it just run a select means that you are always just doing\n\nSELECT RUN_METRIC() and then you have to put it into another view if you want to do further processing which seems unfortunate.",
+      "revId": "c31ea0c05ca3a26510c479b1613e28b734967765",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88168ae4_85acd623",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks_delaying_input_processing.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-05-25T15:33:56Z",
+      "side": 1,
+      "message": "Not related to this CL but I would be interested in joining this with scroll_jank and telling if this delay was during an input that was marked janky.",
+      "revId": "c31ea0c05ca3a26510c479b1613e28b734967765",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a457863_22ea8c20",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks_delaying_input_processing.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-05-25T15:33:56Z",
+      "side": 1,
+      "message": "MAX(tasks.dur)/MIN(tasks.dur) perhaps?",
+      "range": {
+        "startLine": 24,
+        "startChar": 42,
+        "endLine": 25,
+        "endChar": 44
+      },
+      "revId": "c31ea0c05ca3a26510c479b1613e28b734967765",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3906654_c6f43089",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks_delaying_input_processing.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-05-25T15:33:56Z",
+      "side": 1,
+      "message": "Also thread_dur might be an interesting one to have output as well (denotes if its descheduled or busy time)",
+      "revId": "c31ea0c05ca3a26510c479b1613e28b734967765",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50b55ac5_2ed430a4",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks_delaying_input_processing.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-05-25T15:33:56Z",
+      "side": 1,
+      "message": "nit: http://go/sqlstyle suggests 100 characters.\n\nThis seems like it might be over? I can\u0027t tell on the review thing here.\n\nPerhaps move the conditional down one line indented by 4.",
+      "revId": "c31ea0c05ca3a26510c479b1613e28b734967765",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbea01b1_14887c05",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks_delaying_input_processing.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-05-25T15:33:56Z",
+      "side": 1,
+      "message": "nit: put on one line? also ending \u0027;\u0027 for consistency.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 3
+      },
+      "revId": "c31ea0c05ca3a26510c479b1613e28b734967765",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
