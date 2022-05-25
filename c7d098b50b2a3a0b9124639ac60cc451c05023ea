@@ -268,6 +268,30 @@
       },
       "revId": "c7d098b50b2a3a0b9124639ac60cc451c05023ea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ec6f5c9_2525b5d6",
+        "filename": "ui/src/common/recordingV2/auth/adb_auth.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-25T17:24:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9e02181_9a4723b3",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 3
+      },
+      "revId": "c7d098b50b2a3a0b9124639ac60cc451c05023ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
