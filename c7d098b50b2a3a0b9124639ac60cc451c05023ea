@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ed04bfaf_c43ac433",
+        "filename": "ui/src/base/string_utils.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-25T22:29:18Z",
+      "side": 1,
+      "message": "TBH agree in the general case.\nHere IMHO it was so self-contained enough and the method name makes it clear so imho was a bit easier to follow.\nA for-loop would have been fine as well, I guess the slight improvement was the `\u00270\u0027 + cur.toString(16)).slice(-2), \u0027\u0027)` which reduces some of the clutter.",
+      "parentUuid": "33e38eb1_e1d0e665",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 1
+      },
+      "revId": "c7d098b50b2a3a0b9124639ac60cc451c05023ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f9646a30_dd5676fc",
         "filename": "ui/src/common/recordingV2/auth/adb_auth.ts",
         "patchSetId": 4
@@ -119,6 +143,30 @@
       "side": 1,
       "message": "I tried reducing to 1-2 lines but the formatting keeps breaking it apart.",
       "parentUuid": "f9646a30_dd5676fc",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 2
+      },
+      "revId": "c7d098b50b2a3a0b9124639ac60cc451c05023ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4df7bb23_9c34f1b5",
+        "filename": "ui/src/common/recordingV2/auth/adb_auth.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-25T22:29:18Z",
+      "side": 1,
+      "message": "ah no worries. Maybe will check again after hector switches to some other formatter.",
+      "parentUuid": "c9859f02_a5d2613f",
       "range": {
         "startLine": 40,
         "startChar": 0,
