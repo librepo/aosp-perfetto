@@ -32,6 +32,7 @@
 #include "src/trace_processor/importers/default_modules.h"
 #include "src/trace_processor/importers/ftrace/sched_event_tracker.h"
 #include "src/trace_processor/importers/proto/metadata_tracker.h"
+#include "src/trace_processor/importers/proto/proto_importer_module.h"
 #include "src/trace_processor/importers/proto/proto_trace_parser.h"
 #include "src/trace_processor/importers/proto/stack_profile_tracker.h"
 #include "src/trace_processor/storage/metadata.h"
@@ -281,6 +282,12 @@ class ProtoTraceParserTest : public ::testing::Test {
       }
     }
     return found;
+  }
+
+  void NotifyEndOfFile() {
+    for (auto& module : context_.modules) {
+      module->NotifyEndOfFile();
+    }
   }
 
  protected:
@@ -839,8 +846,6 @@ TEST_F(ProtoTraceParserTest, TrackEventWithoutInternedData) {
   row.upid = 1u;
   storage_->mutable_thread_table()->Insert(row);
 
-  MockBoundInserter inserter;
-
   StringId unknown_cat = storage_->InternString("unknown(1)");
 
   constexpr TrackId track{0u};
@@ -851,17 +856,15 @@ TEST_F(ProtoTraceParserTest, TrackEventWithoutInternedData) {
   EXPECT_CALL(*event_, PushCounter(1005000, testing::DoubleEq(2003000),
                                    thread_time_track));
   EXPECT_CALL(*slice_, StartSlice(1005000, track, _, _))
-      .WillOnce(DoAll(IgnoreResult(InvokeArgument<3>()),
-                      InvokeArgument<2>(&inserter), Return(SliceId(0u))));
+      .WillOnce(DoAll(IgnoreResult(InvokeArgument<3>()), Return(SliceId(0u))));
   EXPECT_CALL(*event_, PushCounter(1010000, testing::DoubleEq(2005000),
                                    thread_time_track));
   EXPECT_CALL(*slice_, StartSlice(1010000, track, _, _))
-      .WillOnce(DoAll(IgnoreResult(InvokeArgument<3>()),
-                      InvokeArgument<2>(&inserter), Return(SliceId(1u))));
+      .WillOnce(DoAll(IgnoreResult(InvokeArgument<3>()), Return(SliceId(1u))));
   EXPECT_CALL(*event_, PushCounter(1020000, testing::DoubleEq(2010000),
                                    thread_time_track));
   EXPECT_CALL(*slice_, End(1020000, track, unknown_cat, kNullStringId, _))
-      .WillOnce(DoAll(InvokeArgument<4>(&inserter), Return(SliceId(1u))));
+      .WillOnce(Return(SliceId(1u)));
 
   context_.sorter->ExtractEventsForced();
 
@@ -929,8 +932,6 @@ TEST_F(ProtoTraceParserTest, TrackEventWithoutInternedDataWithTypes) {
   row.upid = 1u;
   storage_->mutable_thread_table()->Insert(row);
 
-  MockBoundInserter inserter;
-
   StringId unknown_cat1 = storage_->InternString("unknown(1)");
 
   constexpr TrackId track{0u};
@@ -940,17 +941,15 @@ TEST_F(ProtoTraceParserTest, TrackEventWithoutInternedDataWithTypes) {
   EXPECT_CALL(*event_, PushCounter(1010000, testing::DoubleEq(2005000),
                                    thread_time_track));
   EXPECT_CALL(*slice_, StartSlice(1010000, track, _, _))
-      .WillOnce(DoAll(IgnoreResult(InvokeArgument<3>()),
-                      InvokeArgument<2>(&inserter), Return(SliceId(0u))));
+      .WillOnce(DoAll(IgnoreResult(InvokeArgument<3>()), Return(SliceId(0u))));
   EXPECT_CALL(*event_, PushCounter(1015000, testing::DoubleEq(2007000),
                                    thread_time_track));
   EXPECT_CALL(*slice_, StartSlice(1015000, track, _, _))
-      .WillOnce(DoAll(IgnoreResult(InvokeArgument<3>()),
-                      InvokeArgument<2>(&inserter), Return(SliceId(1u))));
+      .WillOnce(DoAll(IgnoreResult(InvokeArgument<3>()), Return(SliceId(1u))));
   EXPECT_CALL(*event_, PushCounter(1020000, testing::DoubleEq(2010000),
                                    thread_time_track));
   EXPECT_CALL(*slice_, End(1020000, track, unknown_cat1, kNullStringId, _))
-      .WillOnce(DoAll(InvokeArgument<4>(&inserter), Return(SliceId(0u))));
+      .WillOnce(Return(SliceId(0u)));
 
   context_.sorter->ExtractEventsForced();
 
@@ -1112,44 +1111,39 @@ TEST_F(ProtoTraceParserTest, TrackEventWithInternedData) {
   StringId ev_1 = storage_->InternString("ev1");
 
   InSequence in_sequence;  // Below slices should be sorted by timestamp.
-
-  MockBoundInserter inserter;
   // Only the begin timestamp counters can be imported into the counter table.
   EXPECT_CALL(*event_, PushCounter(1005000, testing::DoubleEq(2003000),
                                    thread_time_track));
   EXPECT_CALL(*event_, PushCounter(1005000, testing::DoubleEq(3010),
                                    thread_instruction_count_track));
   EXPECT_CALL(*slice_, StartSlice(1005000, thread_1_track, _, _))
-      .WillOnce(DoAll(IgnoreResult(InvokeArgument<3>()),
-                      InvokeArgument<2>(&inserter), Return(SliceId(0u))));
+      .WillOnce(DoAll(IgnoreResult(InvokeArgument<3>()), Return(SliceId(0u))));
 
   EXPECT_CALL(*event_, PushCounter(1010000, testing::DoubleEq(2005000),
                                    thread_time_track));
   EXPECT_CALL(*event_, PushCounter(1010000, testing::DoubleEq(3020),
                                    thread_instruction_count_track));
   EXPECT_CALL(*slice_, StartSlice(1010000, thread_1_track, _, _))
-      .WillOnce(DoAll(IgnoreResult(InvokeArgument<3>()),
-                      InvokeArgument<2>(&inserter), Return(SliceId(1u))));
+      .WillOnce(DoAll(IgnoreResult(InvokeArgument<3>()), Return(SliceId(1u))));
 
   EXPECT_CALL(*event_, PushCounter(1020000, testing::DoubleEq(2010000),
                                    thread_time_track));
   EXPECT_CALL(*event_, PushCounter(1020000, testing::DoubleEq(3040),
                                    thread_instruction_count_track));
   EXPECT_CALL(*slice_, End(1020000, thread_1_track, cat_1, ev_1, _))
-      .WillOnce(DoAll(InvokeArgument<4>(&inserter), Return(SliceId(1u))));
+      .WillOnce(Return(SliceId(1u)))
+
+      ;
 
   EXPECT_CALL(*event_, PushCounter(1040000, testing::DoubleEq(2030000),
                                    thread_time_track));
   EXPECT_CALL(*event_, PushCounter(1040000, testing::DoubleEq(3100),
                                    thread_instruction_count_track));
   EXPECT_CALL(*slice_, StartSlice(1040000, thread_1_track, _, _))
-      .WillOnce(DoAll(IgnoreResult(InvokeArgument<3>()),
-                      InvokeArgument<2>(&inserter), Return(SliceId(2u))));
+      .WillOnce(DoAll(IgnoreResult(InvokeArgument<3>()), Return(SliceId(2u))));
 
   EXPECT_CALL(*slice_, Scoped(1050000, process_2_track, cat_1, ev_1, 0, _))
-      .WillOnce(DoAll(InvokeArgument<5>(&inserter), Return(SliceId(3u))));
-  // Second slice should have a legacy_event.passthrough_utid arg.
-  EXPECT_CALL(inserter, AddArg(_, _, Variadic::UnsignedInteger(1u), _));
+      .WillOnce(Return(SliceId(3u)));
 
   context_.sorter->ExtractEventsForced();
 
@@ -1929,207 +1923,6 @@ TEST_F(ProtoTraceParserTest, TrackEventMultipleSequences) {
   context_.sorter->ExtractEventsForced();
 }
 
-TEST_F(ProtoTraceParserTest, TrackEventWithDebugAnnotations) {
-  MockBoundInserter inserter;
-
-  {
-    auto* packet = trace_->add_packet();
-    packet->set_trusted_packet_sequence_id(1);
-    packet->set_incremental_state_cleared(true);
-    auto* thread_desc = packet->set_thread_descriptor();
-    thread_desc->set_pid(15);
-    thread_desc->set_tid(16);
-    thread_desc->set_reference_timestamp_us(1000);
-  }
-  {
-    auto* packet = trace_->add_packet();
-    packet->set_trusted_packet_sequence_id(1);
-    auto* event = packet->set_track_event();
-    event->set_timestamp_delta_us(10);  // absolute: 1010.
-    event->add_category_iids(1);
-    auto* annotation1 = event->add_debug_annotations();
-    annotation1->set_name_iid(1);
-    annotation1->set_uint_value(10u);
-    auto* annotation2 = event->add_debug_annotations();
-    annotation2->set_name_iid(2);
-    auto* nested = annotation2->set_nested_value();
-    nested->set_nested_type(protos::pbzero::DebugAnnotation::NestedValue::DICT);
-    nested->add_dict_keys("child1");
-    nested->add_dict_keys("child2");
-    auto* child1 = nested->add_dict_values();
-    child1->set_nested_type(
-        protos::pbzero::DebugAnnotation::NestedValue::UNSPECIFIED);
-    child1->set_bool_value(true);
-    auto* child2 = nested->add_dict_values();
-    child2->set_nested_type(
-        protos::pbzero::DebugAnnotation::NestedValue::ARRAY);
-    auto* child21 = child2->add_array_values();
-    child21->set_nested_type(
-        protos::pbzero::DebugAnnotation::NestedValue::UNSPECIFIED);
-    child21->set_string_value("child21");
-    auto* child22 = child2->add_array_values();
-    child22->set_nested_type(
-        protos::pbzero::DebugAnnotation::NestedValue::UNSPECIFIED);
-    child22->set_double_value(2.2);
-    auto* child23 = child2->add_array_values();
-    child23->set_nested_type(
-        protos::pbzero::DebugAnnotation::NestedValue::UNSPECIFIED);
-    child23->set_int_value(23);
-    auto* legacy_event = event->set_legacy_event();
-    legacy_event->set_name_iid(1);
-    legacy_event->set_phase('B');
-
-    auto* interned_data = packet->set_interned_data();
-    auto cat1 = interned_data->add_event_categories();
-    cat1->set_iid(1);
-    cat1->set_name("cat1");
-    auto ev1 = interned_data->add_event_names();
-    ev1->set_iid(1);
-    ev1->set_name("ev1");
-    auto an1 = interned_data->add_debug_annotation_names();
-    an1->set_iid(1);
-    an1->set_name("an1");
-    auto an2 = interned_data->add_debug_annotation_names();
-    an2->set_iid(2);
-    an2->set_name("an2");
-  }
-  {
-    auto* packet = trace_->add_packet();
-    packet->set_trusted_packet_sequence_id(1);
-    auto* event = packet->set_track_event();
-    event->set_timestamp_delta_us(10);  // absolute: 1020.
-    event->add_category_iids(1);
-    auto* annotation3 = event->add_debug_annotations();
-    annotation3->set_name_iid(3);
-    annotation3->set_int_value(-3);
-    auto* annotation4 = event->add_debug_annotations();
-    annotation4->set_name_iid(4);
-    annotation4->set_bool_value(true);
-    auto* annotation5 = event->add_debug_annotations();
-    annotation5->set_name_iid(5);
-    annotation5->set_double_value(-5.5);
-    auto* annotation6 = event->add_debug_annotations();
-    annotation6->set_name_iid(6);
-    annotation6->set_pointer_value(20u);
-    auto* annotation7 = event->add_debug_annotations();
-    annotation7->set_name_iid(7);
-    annotation7->set_string_value("val7");
-    auto* annotation8 = event->add_debug_annotations();
-    annotation8->set_name_iid(8);
-    annotation8->set_legacy_json_value(
-        "{\"val8\": {\"a\": 42, \"b\": \"val8b\"}, \"arr8\": [1, 2, 3]}");
-    auto* annotation9 = event->add_debug_annotations();
-    annotation9->set_name_iid(9);
-    annotation9->set_int_value(15);
-    auto* legacy_event = event->set_legacy_event();
-    legacy_event->set_name_iid(1);
-    legacy_event->set_phase('E');
-
-    auto* interned_data = packet->set_interned_data();
-    auto an3 = interned_data->add_debug_annotation_names();
-    an3->set_iid(3);
-    an3->set_name("an3");
-    auto an4 = interned_data->add_debug_annotation_names();
-    an4->set_iid(4);
-    an4->set_name("an4");
-    auto an5 = interned_data->add_debug_annotation_names();
-    an5->set_iid(5);
-    an5->set_name("an5");
-    auto an6 = interned_data->add_debug_annotation_names();
-    an6->set_iid(6);
-    an6->set_name("an6");
-    auto an7 = interned_data->add_debug_annotation_names();
-    an7->set_iid(7);
-    an7->set_name("an7");
-    auto an8 = interned_data->add_debug_annotation_names();
-    an8->set_iid(8);
-    an8->set_name("an8");
-    auto an9 = interned_data->add_debug_annotation_names();
-    an9->set_iid(9);
-    an9->set_name("an8.foo");
-  }
-
-  Tokenize();
-
-  EXPECT_CALL(*process_, UpdateThread(16, 15)).WillRepeatedly(Return(1));
-
-  tables::ThreadTable::Row row(16);
-  row.upid = 1u;
-  storage_->mutable_thread_table()->Insert(row);
-
-  StringId cat_1 = storage_->InternString("cat1");
-  StringId ev_1 = storage_->InternString("ev1");
-  StringId debug_an_1 = storage_->InternString("debug.an1");
-  StringId debug_an_2_child_1 = storage_->InternString("debug.an2.child1");
-  StringId debug_an_2_child_2 = storage_->InternString("debug.an2.child2");
-  StringId debug_an_2_child_2_0 = storage_->InternString("debug.an2.child2[0]");
-  StringId child21 = storage_->InternString("child21");
-  StringId debug_an_2_child_2_1 = storage_->InternString("debug.an2.child2[1]");
-  StringId debug_an_2_child_2_2 = storage_->InternString("debug.an2.child2[2]");
-  StringId debug_an_3 = storage_->InternString("debug.an3");
-  StringId debug_an_4 = storage_->InternString("debug.an4");
-  StringId debug_an_5 = storage_->InternString("debug.an5");
-  StringId debug_an_6 = storage_->InternString("debug.an6");
-  StringId debug_an_7 = storage_->InternString("debug.an7");
-  StringId val_7 = storage_->InternString("val7");
-  StringId debug_an_8_val8_a = storage_->InternString("debug.an8.val8.a");
-  StringId debug_an_8_val8_b = storage_->InternString("debug.an8.val8.b");
-  StringId val_8b = storage_->InternString("val8b");
-  StringId debug_an_8_arr8 = storage_->InternString("debug.an8.arr8");
-  StringId debug_an_8_arr8_0 = storage_->InternString("debug.an8.arr8[0]");
-  StringId debug_an_8_arr8_1 = storage_->InternString("debug.an8.arr8[1]");
-  StringId debug_an_8_arr8_2 = storage_->InternString("debug.an8.arr8[2]");
-  StringId debug_an_8_foo = storage_->InternString("debug.an8_foo");
-
-  constexpr TrackId track{0u};
-
-  EXPECT_CALL(*slice_, StartSlice(1010000, track, _, _))
-      .WillOnce(DoAll(IgnoreResult(InvokeArgument<3>()),
-                      InvokeArgument<2>(&inserter), Return(SliceId(0u))));
-  EXPECT_CALL(inserter, AddArg(debug_an_1, debug_an_1,
-                               Variadic::UnsignedInteger(10u), _));
-
-  EXPECT_CALL(inserter, AddArg(debug_an_2_child_1, debug_an_2_child_1,
-                               Variadic::Boolean(true), _));
-
-  EXPECT_CALL(inserter, AddArg(debug_an_2_child_2, debug_an_2_child_2_0,
-                               Variadic::String(child21), _));
-
-  EXPECT_CALL(inserter, AddArg(debug_an_2_child_2, debug_an_2_child_2_1,
-                               Variadic::Real(2.2), _));
-
-  EXPECT_CALL(inserter, AddArg(debug_an_2_child_2, debug_an_2_child_2_2,
-                               Variadic::Integer(23), _));
-
-  EXPECT_CALL(*slice_, End(1020000, track, cat_1, ev_1, _))
-      .WillOnce(DoAll(InvokeArgument<4>(&inserter), Return(SliceId(0u))));
-
-  EXPECT_CALL(inserter,
-              AddArg(debug_an_3, debug_an_3, Variadic::Integer(-3), _));
-  EXPECT_CALL(inserter,
-              AddArg(debug_an_4, debug_an_4, Variadic::Boolean(true), _));
-  EXPECT_CALL(inserter,
-              AddArg(debug_an_5, debug_an_5, Variadic::Real(-5.5), _));
-  EXPECT_CALL(inserter,
-              AddArg(debug_an_6, debug_an_6, Variadic::Pointer(20u), _));
-  EXPECT_CALL(inserter,
-              AddArg(debug_an_7, debug_an_7, Variadic::String(val_7), _));
-  EXPECT_CALL(inserter, AddArg(debug_an_8_val8_a, debug_an_8_val8_a,
-                               Variadic::Integer(42), _));
-  EXPECT_CALL(inserter, AddArg(debug_an_8_val8_b, debug_an_8_val8_b,
-                               Variadic::String(val_8b), _));
-  EXPECT_CALL(inserter, AddArg(debug_an_8_arr8, debug_an_8_arr8_0,
-                               Variadic::Integer(1), _));
-  EXPECT_CALL(inserter, AddArg(debug_an_8_arr8, debug_an_8_arr8_1,
-                               Variadic::Integer(2), _));
-  EXPECT_CALL(inserter, AddArg(debug_an_8_arr8, debug_an_8_arr8_2,
-                               Variadic::Integer(3), _));
-  EXPECT_CALL(inserter,
-              AddArg(debug_an_8_foo, debug_an_8_foo, Variadic::Integer(15), _));
-
-  context_.sorter->ExtractEventsForced();
-}
-
 TEST_F(ProtoTraceParserTest, TrackEventWithTaskExecution) {
   {
     auto* packet = trace_->add_packet();
@@ -2176,20 +1969,21 @@ TEST_F(ProtoTraceParserTest, TrackEventWithTaskExecution) {
 
   constexpr TrackId track{0u};
 
-  StringId file_1 = storage_->InternString("file1");
-  StringId func_1 = storage_->InternString("func1");
-
   InSequence in_sequence;  // Below slices should be sorted by timestamp.
 
-  MockBoundInserter inserter;
   EXPECT_CALL(*slice_, StartSlice(1010000, track, _, _))
-      .WillOnce(DoAll(IgnoreResult(InvokeArgument<3>()),
-                      InvokeArgument<2>(&inserter), Return(SliceId(0u))));
-  EXPECT_CALL(inserter, AddArg(_, _, Variadic::String(file_1), _));
-  EXPECT_CALL(inserter, AddArg(_, _, Variadic::String(func_1), _));
-  EXPECT_CALL(inserter, AddArg(_, _, Variadic::UnsignedInteger(42), _));
+      .WillOnce(DoAll(IgnoreResult(InvokeArgument<3>()), Return(SliceId(0u))));
 
   context_.sorter->ExtractEventsForced();
+  // Force flush the args.
+  NotifyEndOfFile();
+  // Check that file, function, and line number from task.posted_from end up in
+  // the arg table.
+  EXPECT_TRUE(storage_->arg_table().string_value().IndexOf(
+      NullTermStringView("file1")));
+  EXPECT_TRUE(storage_->arg_table().string_value().IndexOf(
+      NullTermStringView("func1")));
+  EXPECT_TRUE(storage_->arg_table().int_value().IndexOf(42));
 }
 
 TEST_F(ProtoTraceParserTest, TrackEventWithLogMessage) {
@@ -2245,24 +2039,24 @@ TEST_F(ProtoTraceParserTest, TrackEventWithLogMessage) {
   row.upid = 1u;
   storage_->mutable_thread_table()->Insert(row);
 
-  StringId body_1 = storage_->InternString("body1");
-
   constexpr TrackId track{0};
   InSequence in_sequence;  // Below slices should be sorted by timestamp.
 
-  MockBoundInserter inserter;
   EXPECT_CALL(*slice_, StartSlice(1010000, track, _, _))
-      .WillOnce(DoAll(IgnoreResult(InvokeArgument<3>()),
-                      InvokeArgument<2>(&inserter), Return(SliceId(0u))));
-
-  // Call with logMessageBody (body1 in this case).
-  EXPECT_CALL(inserter, AddArg(_, _, Variadic::String(body_1), _));
+      .WillOnce(DoAll(IgnoreResult(InvokeArgument<3>()), Return(SliceId(0u))));
 
   context_.sorter->ExtractEventsForced();
 
+  // Force flush the args.
+  NotifyEndOfFile();
+  // logMessageBody should be in the args table in the end.
+  EXPECT_TRUE(storage_->arg_table().string_value().IndexOf(
+      NullTermStringView("body1")));
+
   EXPECT_GT(context_.storage->android_log_table().row_count(), 0u);
   EXPECT_EQ(context_.storage->android_log_table().ts()[0], 1010000);
-  EXPECT_EQ(context_.storage->android_log_table().msg()[0], body_1);
+  EXPECT_EQ(context_.storage->android_log_table().msg()[0],
+            storage_->InternString("body1"));
 }
 
 TEST_F(ProtoTraceParserTest, TrackEventParseLegacyEventIntoRawTable) {

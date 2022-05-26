@@ -35,6 +35,7 @@ class Value {};
 
 namespace perfetto {
 namespace trace_processor {
+
 namespace json {
 
 // Returns whether JSON related functioanlity is supported with the current
