@@ -175,8 +175,12 @@ Table::Schema AncestorGenerator::CreateSchema() {
       final_schema = tables::SliceTable::Schema();
       break;
     case Ancestor::kStackProfileCallsite:
+<<<<<<< HEAD   (b647cd [tp] Fix parsing nested types and enums for existing message)
       final_schema = tables::StackProfileCallsiteTable::Schema();
       break;
+=======
+      return tables::AncestorStackProfileCallsiteTable::Schema();
+>>>>>>> CHANGE (75d051 tp: fix wrong ancestor stack profile table name)
     case Ancestor::kSliceByStack:
       final_schema = tables::SliceTable::Schema();
       break;
@@ -192,7 +196,11 @@ std::string AncestorGenerator::TableName() {
     case Ancestor::kSlice:
       return "ancestor_slice";
     case Ancestor::kStackProfileCallsite:
+<<<<<<< HEAD   (b647cd [tp] Fix parsing nested types and enums for existing message)
       return "experimental_ancestor_stack_profile_callsite";
+=======
+      return tables::AncestorStackProfileCallsiteTable::Name();
+>>>>>>> CHANGE (75d051 tp: fix wrong ancestor stack profile table name)
     case Ancestor::kSliceByStack:
       return "ancestor_slice_by_stack";
   }
