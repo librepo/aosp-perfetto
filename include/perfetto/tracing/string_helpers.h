@@ -28,13 +28,6 @@ namespace perfetto {
 // time, but are in fact static.
 class PERFETTO_EXPORT_COMPONENT StaticString {
  public:
-  // Implicit constructor for string literals.
-  template <size_t N>
-  constexpr StaticString(const char (&str)[N]) : value(str) {}
-
-  // Implicit constructor for null strings.
-  constexpr StaticString(std::nullptr_t) : value(nullptr) {}
-
   constexpr explicit StaticString(const char* str) : value(str) {}
 
   const char* value;
@@ -62,6 +55,15 @@ namespace internal {
 //    DANGER: Using perfetto::StaticString with strings whose contents change
 //            dynamically can cause silent trace data corruption.
 //
+template <size_t N>
+constexpr const char* GetStaticString(const char (&string)[N]) {
+  return string;
+}
+
+constexpr nullptr_t GetStaticString(nullptr_t) {
+  return nullptr;
+}
+
 constexpr const char* GetStaticString(StaticString string) {
   return string.value;
 }
