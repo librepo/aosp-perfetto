@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2821f17a_b7872df4",
+        "filename": "src/trace_processor/db/typed_column.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-26T15:22:56Z",
+      "side": 1,
+      "message": "Agreed but this is too widely used to change in this patch IMO. Let me tackle this in a followup.",
+      "parentUuid": "e7c8261b_46af9041",
+      "range": {
+        "startLine": 57,
+        "startChar": 8,
+        "endLine": 57,
+        "endChar": 12
+      },
+      "revId": "10decc5cf7222168cae63ebfba71436c19f4c181",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "536e7bdc_239c8e4b",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-05-26T11:30:17Z",
       "side": 1,
       "message": "nit: TableNode* (explicit type)?\nIMHO makes the code a little easier to follow. There are so many layers of auto, I got lost at some point",
+      "range": {
+        "startLine": 78,
+        "startChar": 4,
+        "endLine": 78,
+        "endChar": 8
+      },
+      "revId": "10decc5cf7222168cae63ebfba71436c19f4c181",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca7c89af_98374075",
+        "filename": "src/trace_processor/db/view.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-26T15:22:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "536e7bdc_239c8e4b",
       "range": {
         "startLine": 78,
         "startChar": 4,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03dd31e9_22e1270d",
+        "filename": "src/trace_processor/db/view.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-26T15:22:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd5f6dea_942ec4be",
+      "range": {
+        "startLine": 99,
+        "startChar": 27,
+        "endLine": 99,
+        "endChar": 28
+      },
+      "revId": "10decc5cf7222168cae63ebfba71436c19f4c181",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28064e73_eca4ecf4",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-05-26T11:30:17Z",
       "side": 1,
       "message": "what a cliffhanger 😊",
+      "range": {
+        "startLine": 109,
+        "startChar": 23,
+        "endLine": 109,
+        "endChar": 29
+      },
+      "revId": "10decc5cf7222168cae63ebfba71436c19f4c181",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47abb10b_09f692bc",
+        "filename": "src/trace_processor/db/view.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-26T15:22:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28064e73_eca4ecf4",
       "range": {
         "startLine": 109,
         "startChar": 23,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a3802cb_e179d96e",
+        "filename": "src/trace_processor/db/view.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-26T15:22:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03835b6b_0671e2d6",
+      "range": {
+        "startLine": 112,
+        "startChar": 14,
+        "endLine": 112,
+        "endChar": 26
+      },
+      "revId": "10decc5cf7222168cae63ebfba71436c19f4c181",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9670107a_bbf551ef",
@@ -146,6 +266,30 @@
       "writtenOn": "2022-05-26T11:30:17Z",
       "side": 1,
       "message": "Add a comment above saying: all char* strings are supposed to be long lived literals (coming from the macros)",
+      "range": {
+        "startLine": 116,
+        "startChar": 27,
+        "endLine": 116,
+        "endChar": 28
+      },
+      "revId": "10decc5cf7222168cae63ebfba71436c19f4c181",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "518780e4_aef27081",
+        "filename": "src/trace_processor/db/view.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-26T15:22:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9670107a_bbf551ef",
       "range": {
         "startLine": 116,
         "startChar": 27,
@@ -179,6 +323,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "539c2455_df781b75",
+        "filename": "src/trace_processor/db/view.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-26T15:22:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d072b64_ae020c9e",
+      "range": {
+        "startLine": 124,
+        "startChar": 74,
+        "endLine": 125,
+        "endChar": 11
+      },
+      "revId": "10decc5cf7222168cae63ebfba71436c19f4c181",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3980ca17_c15a347c",
@@ -192,6 +360,30 @@
       "writtenOn": "2022-05-26T11:30:17Z",
       "side": 1,
       "message": "nit: remove",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 4
+      },
+      "revId": "10decc5cf7222168cae63ebfba71436c19f4c181",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dab406e9_154746a1",
+        "filename": "src/trace_processor/db/view.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-26T15:22:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3980ca17_c15a347c",
       "range": {
         "startLine": 137,
         "startChar": 0,
@@ -225,6 +417,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7926610_511bf8ce",
+        "filename": "src/trace_processor/db/view.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-26T15:22:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13a5ced8_f9230031",
+      "range": {
+        "startLine": 158,
+        "startChar": 22,
+        "endLine": 158,
+        "endChar": 33
+      },
+      "revId": "10decc5cf7222168cae63ebfba71436c19f4c181",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81ec8586_cf1eb222",
@@ -238,6 +454,30 @@
       "writtenOn": "2022-05-26T11:30:17Z",
       "side": 1,
       "message": "/*column_idx*/",
+      "range": {
+        "startLine": 216,
+        "startChar": 59,
+        "endLine": 216,
+        "endChar": 60
+      },
+      "revId": "10decc5cf7222168cae63ebfba71436c19f4c181",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3aa55d02_6cca9bb0",
+        "filename": "src/trace_processor/db/view.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-26T15:22:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81ec8586_cf1eb222",
       "range": {
         "startLine": 216,
         "startChar": 59,
@@ -271,6 +511,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91b65ac2_4da72b6a",
+        "filename": "src/trace_processor/views/macros.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-26T15:22:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03abeccf_4dd3b531",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "10decc5cf7222168cae63ebfba71436c19f4c181",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "525bd8fa_cb1be03e",
@@ -284,6 +548,30 @@
       "writtenOn": "2022-05-26T11:30:17Z",
       "side": 1,
       "message": "IMHO ratehr than calling this descructor I\u0027d call:\n\n1. The one above PERFETTO_TP_DECLARE_VIEW\n2. This one PERFETTO_TP_DEFINE_VIEW\n\nAs it matches more the C++ mental model of declare/define rather than being too specific to dtors",
+      "range": {
+        "startLine": 99,
+        "startChar": 8,
+        "endLine": 99,
+        "endChar": 35
+      },
+      "revId": "10decc5cf7222168cae63ebfba71436c19f4c181",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dc65831_602da511",
+        "filename": "src/trace_processor/views/macros.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-26T15:22:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "525bd8fa_cb1be03e",
       "range": {
         "startLine": 99,
         "startChar": 8,
