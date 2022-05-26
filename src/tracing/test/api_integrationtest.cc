@@ -3004,6 +3004,31 @@ TEST_P(PerfettoApiTest, FilterDebugAnnotations) {
   }
 }
 
+TEST_P(PerfettoApiTest, FilterDynamicEventName) {
+  for (auto flag : {false, true}) {
+    // Create a new trace session.
+    perfetto::protos::gen::TrackEventConfig te_cfg;
+    te_cfg.set_filter_dynamic_event_name(flag);
+    auto* tracing_session = NewTraceWithCategories({"test"}, te_cfg);
+    tracing_session->get()->StartBlocking();
+
+    TRACE_EVENT_BEGIN("test", "Event1");
+    TRACE_EVENT_BEGIN("test", nullptr, [&](perfetto::EventContext ctx) {
+      ctx.event()->set_name("Event2");
+    });
+    TRACE_EVENT_BEGIN("test", "Event3");
+    auto slices = StopSessionAndReadSlicesFromTrace(tracing_session);
+    ASSERT_EQ(3u, slices.size());
+    EXPECT_EQ("B:test.Event1", slices[0]);
+    EXPECT_EQ("B:test.Event3", slices[2]);
+    if (flag) {
+      EXPECT_EQ("B:test", slices[1]);
+    } else {
+      EXPECT_EQ("B:test.Event2", slices[1]);
+    }
+  }
+}
+
 TEST_P(PerfettoApiTest, TrackEventDebugAnnotations) {
   // Create a new trace session.
   auto* tracing_session = NewTraceWithCategories({"test"});
@@ -4589,7 +4614,7 @@ void EmitConsoleEvents() {
       "foo", "More annotations", "dict",
       [](perfetto::TracedValue context) {
         auto dict = std::move(context).WriteDictionary();
-        dict.Add("key", 123);
+        dict.Add(perfetto::StaticString{"key"}, 123);
       },
       "array",
       [](perfetto::TracedValue context) {

@@ -25,11 +25,13 @@ namespace perfetto {
 EventContext::EventContext(
     EventContext::TracePacketHandle trace_packet,
     internal::TrackEventIncrementalState* incremental_state,
-    const internal::TrackEventTlsState* tls_state)
+    const internal::TrackEventTlsState* tls_state,
+    const char* event_name)
     : trace_packet_(std::move(trace_packet)),
       event_(trace_packet_->set_track_event()),
       incremental_state_(incremental_state),
-      tls_state_(tls_state) {}
+      tls_state_(tls_state),
+      event_name_(event_name) {}
 
 EventContext::~EventContext() {
   if (!trace_packet_)

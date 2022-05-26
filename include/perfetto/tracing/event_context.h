@@ -31,6 +31,7 @@ class DebugAnnotation;
 
 namespace internal {
 class TrackEventInternal;
+class EventContextInternals;
 }
 
 // Allows adding custom arguments into track events. Example:
@@ -104,13 +105,15 @@ class PERFETTO_EXPORT_COMPONENT EventContext {
   template <typename, size_t, typename, typename>
   friend class TrackEventInternedDataIndex;
   friend class internal::TrackEventInternal;
+  friend class internal::EventContextInternals;
 
   using TracePacketHandle =
       ::protozero::MessageHandle<protos::pbzero::TracePacket>;
 
   EventContext(TracePacketHandle,
                internal::TrackEventIncrementalState*,
-               const internal::TrackEventTlsState*);
+               const internal::TrackEventTlsState*,
+               const char* event_name);
   EventContext(const EventContext&) = delete;
 
   protos::pbzero::DebugAnnotation* AddDebugAnnotation(const char* name);
@@ -122,6 +125,22 @@ class PERFETTO_EXPORT_COMPONENT EventContext {
   // are certain that it cannot be nullptr. Once we switch to client library in
   // chrome, we can make that happen.
   const internal::TrackEventTlsState* tls_state_ = nullptr;
+  const char* event_name_ = nullptr;
+};
+
+// A class designed to expose internal members of EventContext for other
+// internal methods/utilities in perfetto client library that should not be
+// exposed to end-user of perfetto.
+// EventContextInternals is friend class of EventContext.
+class internal::EventContextInternals {
+ public:
+  static const char* GetStaticEventName(const EventContext& ctx) {
+    return ctx.event_name_;
+  }
+  static const internal::TrackEventTlsState* GetTlsState(
+      const EventContext& ctx) {
+    return ctx.tls_state_;
+  }
 };
 
 }  // namespace perfetto
