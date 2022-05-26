@@ -112,6 +112,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a15c570_ff3ef3b8",
+        "filename": "src/trace_processor/importers/common/args_translation_table.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-05-26T16:25:43Z",
+      "side": 1,
+      "message": "This was resolved aosp/2108004.",
+      "parentUuid": "3cfcd3d3_dd8da7ec",
+      "range": {
+        "startLine": 59,
+        "startChar": 3,
+        "endLine": 62,
+        "endChar": 50
+      },
+      "revId": "2528e374d89db9f8271ab4a9552f0ee47ca5b79f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "008fb38a_4ac66d2d",
