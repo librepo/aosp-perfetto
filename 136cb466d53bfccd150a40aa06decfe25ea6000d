@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2d3ec06_77cafa14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-26T13:20:17Z",
+      "side": 1,
+      "message": "LG % nits.",
+      "revId": "136cb466d53bfccd150a40aa06decfe25ea6000d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e77f14cd_d0ad1439",
+        "filename": "src/trace_processor/importers/json/json_trace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-26T13:20:17Z",
+      "side": 1,
+      "message": "Please add a TODO on util::ProtoToArgsParser to move the delegate out of there into a top level class",
+      "range": {
+        "startLine": 62,
+        "startChar": 39,
+        "endLine": 62,
+        "endChar": 62
+      },
+      "revId": "136cb466d53bfccd150a40aa06decfe25ea6000d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaa5dbd7_9cd578aa",
+        "filename": "src/trace_processor/importers/json/json_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-26T13:20:17Z",
+      "side": 1,
+      "message": "nit: remove this.",
+      "revId": "136cb466d53bfccd150a40aa06decfe25ea6000d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
