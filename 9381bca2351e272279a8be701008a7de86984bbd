@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9965d814_1a412160",
+        "filename": "include/perfetto/tracing/event_context.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-05-26T07:53:26Z",
+      "side": 1,
+      "message": "If we do end up needing to stash this here (which I think we don\u0027t), let\u0027s only store the data we need (allow_arg_function_) rather than a full pointer.",
+      "range": {
+        "startLine": 128,
+        "startChar": 14,
+        "endLine": 128,
+        "endChar": 25
+      },
+      "revId": "9381bca2351e272279a8be701008a7de86984bbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e62ffb89_02511eb4",
+        "filename": "include/perfetto/tracing/internal/write_track_event_args.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-05-26T07:53:26Z",
+      "side": 1,
+      "message": "I\u0027m wondering if we could find a way to avoid this dynamic branch and generated code where it\u0027s not needed (since otherwise this will bloat the size of every trace point). One thing we could do is add a NameType template argument for TraceForCategoryImpl and propagate that here so that we only need to check when std::is_name\u003cNameType, std::nullptr_t\u003e.",
+      "range": {
+        "startLine": 87,
+        "startChar": 8,
+        "endLine": 87,
+        "endChar": 29
+      },
+      "revId": "9381bca2351e272279a8be701008a7de86984bbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56cb4d87_6655c124",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 1612,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-05-26T07:53:26Z",
+      "side": 1,
+      "message": "nit: `filter_dynamic_event_names`",
+      "range": {
+        "startLine": 1612,
+        "startChar": 16,
+        "endLine": 1612,
+        "endChar": 41
+      },
+      "revId": "9381bca2351e272279a8be701008a7de86984bbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e441ff87_f1fcb22a",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3015,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-05-26T07:53:26Z",
+      "side": 1,
+      "message": "Could we make this work for legacy events too? Could be a follow-up too.",
+      "range": {
+        "startLine": 3015,
+        "startChar": 4,
+        "endLine": 3015,
+        "endChar": 21
+      },
+      "revId": "9381bca2351e272279a8be701008a7de86984bbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
