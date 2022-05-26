@@ -23,6 +23,7 @@
 
 #include "perfetto/base/compiler.h"
 #include "perfetto/tracing/internal/track_event_data_source.h"
+#include "perfetto/tracing/string_helpers.h"
 #include "perfetto/tracing/track_event_category_registry.h"
 
 // Ignore GCC warning about a missing argument for a variadic macro parameter.
@@ -99,6 +100,23 @@
 #define PERFETTO_INTERNAL_DEFINE_TRACK_EVENT_DATA_SOURCE() \
   TrackEvent::~TrackEvent() = default;
 
+template <typename T>
+static constexpr auto IsValidEventNameType(T) -> std::false_type {
+  return {};
+}
+static constexpr auto IsValidEventNameType(nullptr_t) -> std::true_type {
+  return {};
+}
+static constexpr auto IsValidEventNameType(perfetto::StaticString)
+    -> std::true_type {
+  return {};
+}
+template <size_t N>
+static constexpr auto IsValidEventNameType(const char (&)[N])
+    -> std::true_type {
+  return {};
+}
+
 // At compile time, turns a category name represented by a static string into an
 // index into the current category registry. A build error will be generated if
 // the category hasn't been registered or added to the list of allowed dynamic
@@ -115,8 +133,9 @@
 
 // Efficiently determines whether tracing is enabled for the given category, and
 // if so, emits one trace event with the given arguments.
-#define PERFETTO_INTERNAL_TRACK_EVENT(category, ...)                           \
+#define PERFETTO_INTERNAL_TRACK_EVENT(category, name, ...)                     \
   do {                                                                         \
+    (std::enable_if<decltype(IsValidEventNameType(name))::value>::type)0;      \
     namespace tns = ::PERFETTO_TRACK_EVENT_NAMESPACE;                          \
     /* Compute the category index outside the lambda to work around a */       \
     /* GCC 7 bug */                                                            \
@@ -126,8 +145,9 @@
     if (tns::internal::IsDynamicCategory(category)) {                          \
       tns::TrackEvent::CallIfEnabled(                                          \
           [&](uint32_t instances) PERFETTO_NO_THREAD_SAFETY_ANALYSIS {         \
-            tns::TrackEvent::TraceForCategory(instances, category,             \
-                                              ##__VA_ARGS__);                  \
+            tns::TrackEvent::TraceForCategory(                                 \
+                instances, category,                                           \
+                perfetto::internal::GetStaticString(name), ##__VA_ARGS__);     \
           });                                                                  \
     } else {                                                                   \
       tns::TrackEvent::CallIfCategoryEnabled(                                  \
@@ -137,7 +157,7 @@
                 instances,                                                     \
                 PERFETTO_UID(                                                  \
                     kCatIndex_ADD_TO_PERFETTO_DEFINE_CATEGORIES_IF_FAILS_),    \
-                ##__VA_ARGS__);                                                \
+                perfetto::internal::GetStaticString(name), ##__VA_ARGS__);     \
           });                                                                  \
     }                                                                          \
   } while (false)
