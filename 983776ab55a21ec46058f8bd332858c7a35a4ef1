@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d3754d7f_3118f771",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101724
+      },
+      "writtenOn": "2022-05-26T22:34:13Z",
+      "side": 1,
+      "message": "Hi Primiano,\n\nThank you for your comment. I\u0027ve provided more context and an alternative suggestion below.\n\n\"We managed to avoid in the past where Android/Linux use AF_UNIX and window uses AF_INET. How come now we need to leak this concept down into client_impl?\"\n\n** Background context **\nThe reason why bind/listen/accept won\u0027t work for IPC has to do with Fuchsia\u0027s capability-based security model. On Mac/Win/Linux/Android, it is a widespread and acceptable practice for processes to connect with each other via global system namespace (e.g. IP ports on Win; domain socket paths on UNIX).\n\nFuchsia components communicate over point to point channel links, using socket handles that are passed in by other components. It\u0027s very much like how resources are provided to sandboxed child processes via Mojo services in Chrome. There isn\u0027t a notion of a systemwide address space in this world by design, since that would allow processes to escape the strict sandboxed handle-passing topology in order to establish arbitrary connections with other processes. Hence, no platform support for AF_UNIX.\n\nThere are more reasons why IP sockets are not a viable option. Creating POSIX sockets on Fuchsia requires access to networking capabilities. It would preclude us from being able to collect traces from processes which cannot have network access due to security reasons.\n\n** What we actually need ** \nWe have already solved the matter of how to plumb a Perfetto producer socket handle from a providing process into our trace daemon. What remains to be done is getting the service Host to accept the socket. The accept method we would like to invoke (OnNewIncomingConnection) is hidden behind an abstract interface. \n\n** Alternative suggestion **\nOne alternate solution might be to define a specialization of Host::CreateInstance that does not take an address or a socket. It would completely skip bind() and listen().\n\n\n`  auto host \u003d Host::CreateInstance(task_runner); `\n\nWe could promote HostImpl::OnNewIncomingConnection to Host, so that we can provide connected sockets directly to the Host.\n\n```\n  host-\u003eOnNewIncomingConnection(base::UnixSocket::AdoptConnected(\nstd::move(socket_fd), this, task_runner_, SockFamily::kLocal, base::SockType::kStream));\n```\n\nOr maybe we could avoid modifying Host by upcasting it to HostImpl*. What do you think? Or do you have any other suggestions? If so, I would love to hear them. Thanks.",
+      "parentUuid": "18308c78_c3196fb8",
+      "revId": "983776ab55a21ec46058f8bd332858c7a35a4ef1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "76c721e6_32f31f60",
         "filename": "include/perfetto/ext/ipc/host.h",
         "patchSetId": 2
