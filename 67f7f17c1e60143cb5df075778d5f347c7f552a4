@@ -16,6 +16,138 @@
       "message": "Ptal. Thank you.",
       "revId": "67f7f17c1e60143cb5df075778d5f347c7f552a4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f52a9fd9_64100eb9",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-05-26T17:22:39Z",
+      "side": 1,
+      "message": "nit: the way the formatter wraps this makes it super hard to read.\n\nYou can avoid the first cast like this:\n  \n  const options: PasswordCredentialRequestOptions \u003d {\n    password: true,\n    mediation: \u0027optional\u0027,\n  };\n  \nTo avoid the second cast you could do something like:\n\n  const credential \u003d await navigator.credentials.get(options);\n  if (isPasswordCredential(credential)) {\n    // something something\n  }\n  \n  function isPasswordCredential(cred: Something): cred is PasswordCredential {\n    return cred.type \u003d\u003d\u003d \u0027password\u0027;\n  }",
+      "range": {
+        "startLine": 292,
+        "startChar": 0,
+        "endLine": 296,
+        "endChar": 76
+      },
+      "revId": "67f7f17c1e60143cb5df075778d5f347c7f552a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0705ac7b_ecefcb42",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-05-26T17:22:39Z",
+      "side": 1,
+      "message": "we need to avoid crashing on browsers (like Firefox) which don\u0027t yet have PasswordCredential by doing something like: https://developer.mozilla.org/en-US/docs/Web/API/CredentialsContainer/store#examples",
+      "range": {
+        "startLine": 380,
+        "startChar": 27,
+        "endLine": 380,
+        "endChar": 45
+      },
+      "revId": "67f7f17c1e60143cb5df075778d5f347c7f552a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9ba1bfb_c970804a",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-05-26T17:22:39Z",
+      "side": 1,
+      "message": "From https://developer.mozilla.org/en-US/docs/Web/API/CredentialsContainer/store#examples it looks like this should be some developer facing string like \u0027webusb-adb-key\u0027 and the `name` below should be something human friendly like this.",
+      "range": {
+        "startLine": 381,
+        "startChar": 0,
+        "endLine": 381,
+        "endChar": 59
+      },
+      "revId": "67f7f17c1e60143cb5df075778d5f347c7f552a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e655a98b_e232099d",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-05-26T17:22:39Z",
+      "side": 1,
+      "message": "Isn\u0027t the idea it\u0027s one key no matter how many phones we\u0027re connecting to?",
+      "range": {
+        "startLine": 381,
+        "startChar": 32,
+        "endLine": 381,
+        "endChar": 56
+      },
+      "revId": "67f7f17c1e60143cb5df075778d5f347c7f552a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b15ed18b_6068e00a",
+        "filename": "ui/src/common/recordingV2/auth/adb_auth.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-05-26T17:22:39Z",
+      "side": 1,
+      "message": "it doesn\u0027t seems like this should need to be a promise",
+      "revId": "67f7f17c1e60143cb5df075778d5f347c7f552a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa47e977_6f28321b",
+        "filename": "ui/src/common/recordingV2/auth/adb_auth.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-05-26T17:22:39Z",
+      "side": 1,
+      "message": "it doesn\u0027t seems like this should need to be a promise",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 41
+      },
+      "revId": "67f7f17c1e60143cb5df075778d5f347c7f552a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

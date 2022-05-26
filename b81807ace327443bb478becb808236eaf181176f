@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4440af3_c45c8a24",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-05-26T17:22:39Z",
+      "side": 1,
+      "message": "nit: sometimes",
+      "range": {
+        "startLine": 248,
+        "startChar": 61,
+        "endLine": 248,
+        "endChar": 69
+      },
+      "revId": "b81807ace327443bb478becb808236eaf181176f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4f66b0b_9322cf02",
+        "filename": "ui/src/common/recordingV2/auth/adb_auth.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-05-26T17:22:39Z",
+      "side": 1,
+      "message": "Is this needed now given you put this in `JsonWebKey` variable? If is needed could we have a type guard to avoid all the asserts.",
+      "range": {
+        "startLine": 112,
+        "startChar": 31,
+        "endLine": 112,
+        "endChar": 45
+      },
+      "revId": "b81807ace327443bb478becb808236eaf181176f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
