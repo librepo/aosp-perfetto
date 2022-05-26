@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dde0f25_d60bc269",
+        "filename": "include/perfetto/tracing/internal/write_track_event_args.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-05-26T22:58:36Z",
+      "side": 1,
+      "message": "This is fine now as it doesn\u0027t add runtime if-check in usual case (when event_name !\u003d nullptr).\n\nPS: `if (!(false \u0026\u0026 Expr())) { F(); }` is reduced to `F();` by compiler.\n\nhttps://godbolt.org/z/ohcEYaGjq",
+      "revId": "04d6d83e6c693524ad4c8106c36f8892e900f779",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

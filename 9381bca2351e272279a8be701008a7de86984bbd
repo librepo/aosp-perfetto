@@ -95,6 +95,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f127148e_124f6bab",
+        "filename": "include/perfetto/tracing/internal/write_track_event_args.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-05-26T22:58:36Z",
+      "side": 1,
+      "message": "Though, I had to make changes at lot of places.\n\none of the major change is this:\n\nStaticString was eating static-type-info of the event_name. In this change, we implemented a separate helper function for ensuring static-ness of event_name, and using \"StaticString\" ONLY for it\u0027s original purpose, that is wrapping around a run-time-static-string-pointer.\n\nevent_name coming from macro could be one of the following:\n1. compile-time-string-constant.\n2. perfetto::StaticString{}\n3. nullptr\nthat is same as before.\n\nPlease note that static-array cannot be passed around in C++, hence it\u0027s type is implicitly changed from `const char(\u0026)[N]` to `const char*` when it\u0027s passed from one function to another. ( https://godbolt.org/z/T7z36qzr9 )",
+      "parentUuid": "3d18cdca_2d67ef73",
+      "range": {
+        "startLine": 87,
+        "startChar": 8,
+        "endLine": 87,
+        "endChar": 29
+      },
+      "revId": "9381bca2351e272279a8be701008a7de86984bbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56cb4d87_6655c124",
