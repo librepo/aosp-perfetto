@@ -97,6 +97,17 @@ base::Optional<SliceId> SliceTracker::End(int64_t timestamp,
                                           StringId category,
                                           StringId raw_name,
                                           SetArgsCallback args_callback) {
+  auto id_and_args_tracker = EndMaybePreservingArgs(
+      timestamp, track_id, category, raw_name, args_callback);
+  return id_and_args_tracker->id;
+}
+
+base::Optional<SliceTracker::IdAndArgsTracker>
+SliceTracker::EndMaybePreservingArgs(int64_t timestamp,
+                                     TrackId track_id,
+                                     StringId category,
+                                     StringId raw_name,
+                                     SetArgsCallback args_callback) {
   const StringId name =
       context_->slice_translation_table->TranslateName(raw_name);
   auto finder = [this, category, name](const SlicesStack& stack) {
@@ -203,7 +214,7 @@ base::Optional<SliceId> SliceTracker::StartSlice(
   return id;
 }
 
-base::Optional<SliceId> SliceTracker::CompleteSlice(
+base::Optional<SliceTracker::IdAndArgsTracker> SliceTracker::CompleteSlice(
     int64_t timestamp,
     TrackId track_id,
     SetArgsCallback args_callback,
@@ -239,7 +250,7 @@ base::Optional<SliceId> SliceTracker::CompleteSlice(
   PERFETTO_DCHECK(ref.dur() == kPendingDuration);
   ref.set_dur(timestamp - ref.ts());
 
-  ArgsTracker& tracker = stack[stack_idx.value()].args_tracker;
+  ArgsTracker tracker = std::move(stack[stack_idx.value()].args_tracker);
   if (args_callback) {
     auto bound_inserter = tracker.AddArgsTo(ref.id());
     args_callback(&bound_inserter);
@@ -257,9 +268,11 @@ base::Optional<SliceId> SliceTracker::CompleteSlice(
   }
 
   // If this slice is the top slice on the stack, pop it off.
-  if (*stack_idx == stack.size() - 1)
+  if (*stack_idx == stack.size() - 1) {
     stack.pop_back();
-  return ref.id();
+    return IdAndArgsTracker{ref.id(), std::move(tracker)};
+  }
+  return IdAndArgsTracker{ref.id(), base::nullopt};
 }
 
 // Returns the first incomplete slice in the stack with matching name and
