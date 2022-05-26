@@ -154,7 +154,7 @@ struct Foo {
     message->set_single_int(42);
 
     auto dict = std::move(message).AddDebugAnnotations();
-    dict.Add("arg", "value");
+    dict.Add(perfetto::StaticString{"arg"}, "value");
   }
 };
 
