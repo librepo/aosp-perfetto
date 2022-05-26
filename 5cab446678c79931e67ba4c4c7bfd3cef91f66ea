@@ -16,6 +16,46 @@
       "message": "ptal, thanks!",
       "revId": "5cab446678c79931e67ba4c4c7bfd3cef91f66ea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f1912fa_702816bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-26T13:38:02Z",
+      "side": 1,
+      "message": "LG with a comment",
+      "revId": "5cab446678c79931e67ba4c4c7bfd3cef91f66ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d337874_3ca5a328",
+        "filename": "ui/build.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-26T13:38:02Z",
+      "side": 1,
+      "message": "Given we are generating them programmatically can we make this cfg.outGenDir?\nIn this way we have a direct symlink, rather than a chain of 2 symlinks. (Wouldn\u0027t be surprised if that can confuse some vscode extension one day)",
+      "range": {
+        "startLine": 362,
+        "startChar": 9,
+        "endLine": 362,
+        "endChar": 24
+      },
+      "revId": "5cab446678c79931e67ba4c4c7bfd3cef91f66ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
