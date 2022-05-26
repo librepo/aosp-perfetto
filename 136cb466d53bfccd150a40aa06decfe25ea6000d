@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "09a38ee2_1f47d71c",
+        "filename": "src/trace_processor/importers/json/json_trace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-05-26T13:32:49Z",
+      "side": 1,
+      "message": "Done (and lost OWNERs approvals).",
+      "parentUuid": "e77f14cd_d0ad1439",
+      "range": {
+        "startLine": 62,
+        "startChar": 39,
+        "endLine": 62,
+        "endChar": 62
+      },
+      "revId": "136cb466d53bfccd150a40aa06decfe25ea6000d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aaa5dbd7_9cd578aa",
         "filename": "src/trace_processor/importers/json/json_utils.h",
         "patchSetId": 2
@@ -54,6 +78,24 @@
       "writtenOn": "2022-05-26T13:20:17Z",
       "side": 1,
       "message": "nit: remove this.",
+      "revId": "136cb466d53bfccd150a40aa06decfe25ea6000d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae5d3127_06809086",
+        "filename": "src/trace_processor/importers/json/json_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-05-26T13:32:49Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "aaa5dbd7_9cd578aa",
       "revId": "136cb466d53bfccd150a40aa06decfe25ea6000d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
