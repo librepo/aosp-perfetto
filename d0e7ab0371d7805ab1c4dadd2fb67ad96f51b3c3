@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3992abda_da2bd377",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-05-26T12:50:09Z",
+      "side": 1,
+      "message": "Is this true? It seems to just be a browser model I assume you are waiting for the full new model CL.",
+      "range": {
+        "startLine": 10,
+        "startChar": 37,
+        "endLine": 10,
+        "endChar": 53
+      },
+      "revId": "d0e7ab0371d7805ab1c4dadd2fb67ad96f51b3c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0b72a45_46a1f73a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-05-26T12:50:09Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem to be true currently. Perhaps update the CL description?",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 65
+      },
+      "revId": "d0e7ab0371d7805ab1c4dadd2fb67ad96f51b3c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3352c136_c4701b69",
+        "filename": "ui/src/frontend/pivot_table_redux.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-05-26T12:50:09Z",
+      "side": 1,
+      "message": "Discussion: I assume that in future we\u0027ll get to decide if we want this before or after the current pivot? Rather then the current set order of pivots.",
+      "range": {
+        "startLine": 431,
+        "startChar": 0,
+        "endLine": 432,
+        "endChar": 73
+      },
+      "revId": "d0e7ab0371d7805ab1c4dadd2fb67ad96f51b3c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
