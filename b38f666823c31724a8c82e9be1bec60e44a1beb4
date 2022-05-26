@@ -16,6 +16,24 @@
       "message": "I know that this patch makes things slower, and that\u0027s bad.  I actually profiled it myself and filed b/200903956.  In the bug, primiano@ told me that this was going to be addressed by ongoing work, so I didn\u0027t need to worry about fixing it a different way.\n\nI\u0027m no fan of the slowness resulting from this patch, but the functionality it adds is very useful to us at Waymo.\n\nWould you be willing to fix it, or let me fix it, rather than reverting the change?",
       "revId": "b38f666823c31724a8c82e9be1bec60e44a1beb4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "507e0329_bd861772",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-05-26T14:28:22Z",
+      "side": 1,
+      "message": "Notifying about rollback wasn\u0027t intentional as this patch isn\u0027t something I\u0027m actively working on; this was a quick morning hack because I was curious about whether disabling hsluv makes the UI visibly more performant (it actually does)",
+      "parentUuid": "2c67bf08_6146421c",
+      "revId": "b38f666823c31724a8c82e9be1bec60e44a1beb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
