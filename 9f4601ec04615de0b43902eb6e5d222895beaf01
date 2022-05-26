@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9edfc1e9_7bf43602",
+        "filename": "src/trace_processor/importers/common/args_translation_table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-26T13:24:19Z",
+      "side": 1,
+      "message": "Instead of this, I\u0027d do the following:\n1. Create an enum class with an entry for the name of each key you can handle\n2. Define a function base::Optional\u003cEnum\u003e HashToEnum(StringId) (names up to you) which translates the anme to the enum.\n3. Change NeedsTranslation to call this function + check has_value and change Translate to call this function and keep the switch that you had before.\n\nBy doing this, you\u0027ll never get out of sync because a) you need to add an enum to return true for HasTranslation b) if you add an enum, compiler will force you to add something in Translate as well.",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 31
+      },
+      "revId": "9f4601ec04615de0b43902eb6e5d222895beaf01",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
