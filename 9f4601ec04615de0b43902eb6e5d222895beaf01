@@ -22,6 +22,30 @@
       },
       "revId": "9f4601ec04615de0b43902eb6e5d222895beaf01",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c610988b_6869bb82",
+        "filename": "src/trace_processor/importers/common/args_translation_table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-05-26T14:13:53Z",
+      "side": 1,
+      "message": "Done, PTAL.\n\nThe only nuance here is arg type check - I decided to add that check to HashToEnum, but the question \"What should we here do if we get the right key, but the wrong value type?\" is open ended.",
+      "parentUuid": "9edfc1e9_7bf43602",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 31
+      },
+      "revId": "9f4601ec04615de0b43902eb6e5d222895beaf01",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
