@@ -23,6 +23,7 @@
 #include "perfetto/ext/base/string_view.h"
 
 #include "src/trace_processor/importers/common/args_tracker.h"
+#include "src/trace_processor/util/proto_to_args_parser.h"
 
 #if PERFETTO_BUILDFLAG(PERFETTO_TP_JSON)
 #include <json/value.h>
@@ -34,6 +35,7 @@ class Value {};
 
 namespace perfetto {
 namespace trace_processor {
+
 namespace json {
 
 // Returns whether JSON related functioanlity is supported with the current
@@ -59,7 +61,7 @@ bool AddJsonValueToArgs(const Json::Value& value,
                         base::StringView flat_key,
                         base::StringView key,
                         TraceStorage* storage,
-                        ArgsTracker::BoundInserter* inserter);
+                        util::ProtoToArgsParser::Delegate* delegate);
 
 }  // namespace json
 }  // namespace trace_processor
