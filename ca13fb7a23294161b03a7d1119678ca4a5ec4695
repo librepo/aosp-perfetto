@@ -33,6 +33,24 @@
       "message": "This makes sense to me, but should only chrome follow this format? Or should we change all tests?\n\nI\u0027m more a fan of consistency myself. I\u0027ve definitely had code search return the test file first, so adding _test (which mirrors cc files as well) make sense for me.\n\nBut I think we should just refactor all diff_tests to end in _test.sql.\n\n+lalitm@ for final thoughts.",
       "revId": "ca13fb7a23294161b03a7d1119678ca4a5ec4695",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26c08489_61ce6930",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-27T13:32:42Z",
+      "side": 1,
+      "message": "Yup I\u0027d be in favor of doing this for all tests. I\u0027d also add a presubmit check to make sure new tests also follow this format.",
+      "parentUuid": "e319a559_5c837c09",
+      "revId": "ca13fb7a23294161b03a7d1119678ca4a5ec4695",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
