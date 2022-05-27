@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "596a7024_e6ea3d78",
+        "filename": "protos/perfetto/trace/track_event/source_location.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-05-27T14:33:37Z",
+      "side": 1,
+      "message": "Did we conclude that this makes more sense vs. embedding the new fields in the existing SourceLocation? I wonder if having a way to emit the symbolized source location instead (e.g. in local builds / behind build flag / etc) would be useful, even for mojo methods, but also in other places. \n\n(Let\u0027s also document that in the commit message)",
+      "revId": "35e35640adecf16115affdd36e7efc6b71e6d725",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cb9002f_13837302",
+        "filename": "protos/perfetto/trace/track_event/source_location.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-05-27T14:33:37Z",
+      "side": 1,
+      "message": "Maybe this deserves updating 😊",
+      "revId": "35e35640adecf16115affdd36e7efc6b71e6d725",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
