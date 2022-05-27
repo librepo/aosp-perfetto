@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09956c20_b3cf9825",
+        "filename": "src/trace_processor/importers/common/slice_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-05-27T09:10:58Z",
+      "side": 1,
+      "message": "Unrelated to this CL:\n\n`stacks_` is a FlatHashMap. If `stacks_` changes, this reference could be invalidated.\n\nThere\u0027s a lot of code below that references `stacks_` (e.g. MaybeCloseStack()).\n\nIs this safe?",
+      "range": {
+        "startLine": 150,
+        "startChar": 8,
+        "endLine": 150,
+        "endChar": 13
+      },
+      "revId": "1108e2dc5e971cd00c40bc418d5ae65953f771c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
