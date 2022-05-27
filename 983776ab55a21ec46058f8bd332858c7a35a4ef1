@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0fba3db1_48bde146",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-05-27T03:28:50Z",
+      "side": 1,
+      "message": "Thanks for the context Kevin. If we do decide to support this, I think we could either 1) factor out socket operations (kind of like you did with `AbstractSocketListener`) and move all the platforms on top of that instead of having multiple parallel paths, or 2) don\u0027t try to pretend these are sockets to begin with and figure out some other way to run the IPC layer on top of the Fuchsia interface.\n\nI\u0027m sure this kind of thing comes up with porting other software to Fuchsia too, so maybe it\u0027d be worth having some kind of non-network-socket POSIX emulation layer in the OS to make this smoother.\n\nPrimiano, WDYT?",
+      "parentUuid": "d3754d7f_3118f771",
+      "revId": "983776ab55a21ec46058f8bd332858c7a35a4ef1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "76c721e6_32f31f60",
         "filename": "include/perfetto/ext/ipc/host.h",
         "patchSetId": 2
