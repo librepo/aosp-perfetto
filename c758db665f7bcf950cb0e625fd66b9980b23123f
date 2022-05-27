@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f139a70a_47e8bd32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-05-27T16:05:26Z",
+      "side": 1,
+      "message": "I guess the question is: where did this `--exclude-libs,libgcc.a` comes from?\n\nThe git history says original commit, so I\u0027m unsure.",
+      "revId": "c758db665f7bcf950cb0e625fd66b9980b23123f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
