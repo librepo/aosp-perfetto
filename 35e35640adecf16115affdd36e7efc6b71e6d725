@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6906d8ee_1d9eac3d",
+        "filename": "protos/perfetto/trace/track_event/source_location.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-05-27T16:29:27Z",
+      "side": 1,
+      "message": "No, I don\u0027t think that embedding it would break any use case - in the end, there\u0027s always an option of not using other SourceLocation fields at all. So if it boils to down having smaller field IDs, we can put this new message into SourceLocation.",
+      "parentUuid": "ce16aafc_cbed65ab",
+      "revId": "35e35640adecf16115affdd36e7efc6b71e6d725",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9cb9002f_13837302",
         "filename": "protos/perfetto/trace/track_event/source_location.proto",
         "patchSetId": 3
