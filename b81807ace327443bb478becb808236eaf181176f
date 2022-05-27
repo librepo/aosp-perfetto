@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0abec295_623ca057",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-27T09:52:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4440af3_c45c8a24",
+      "range": {
+        "startLine": 248,
+        "startChar": 61,
+        "endLine": 248,
+        "endChar": 69
+      },
+      "revId": "b81807ace327443bb478becb808236eaf181176f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4f66b0b_9322cf02",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-05-26T17:22:39Z",
       "side": 1,
       "message": "Is this needed now given you put this in `JsonWebKey` variable? If is needed could we have a type guard to avoid all the asserts.",
+      "range": {
+        "startLine": 112,
+        "startChar": 31,
+        "endLine": 112,
+        "endChar": 45
+      },
+      "revId": "b81807ace327443bb478becb808236eaf181176f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f28189b5_10940765",
+        "filename": "ui/src/common/recordingV2/auth/adb_auth.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-27T09:52:30Z",
+      "side": 1,
+      "message": "\u003e Is this needed now given you put this in  JsonWebKey  variable\nYes, the `JsonWebKey` doesn\u0027t have a `sign` method.\n\n\u003e could we have a type guard to avoid all the asserts\n\nYou mean something like this https://www.typescriptlang.org/docs/handbook/advanced-types.html#using-type-predicates for every field?\n\nOr maybe I could make another class that has the fields from JsonWebKey, only of type `string` instead of `string | undefined`?\n\n\nBut both of these options seem verbose.",
+      "parentUuid": "d4f66b0b_9322cf02",
       "range": {
         "startLine": 112,
         "startChar": 31,
