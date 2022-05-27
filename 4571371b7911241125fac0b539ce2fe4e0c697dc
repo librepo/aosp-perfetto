@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89862fc3_56db9c06",
+        "filename": "src/trace_processor/importers/common/slice_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-27T12:43:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0454441d_d71e5d0d",
+      "range": {
+        "startLine": 102,
+        "startChar": 2,
+        "endLine": 102,
+        "endChar": 33
+      },
+      "revId": "4571371b7911241125fac0b539ce2fe4e0c697dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec6ab832_4859baca",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-05-27T09:24:21Z",
       "side": 1,
       "message": "Why do we return nullopt in this case?\n\nMy understanding is:\n- In the old version (args translated before being added anywhere), the args would get translated in this mismatched slice end case - the args_callback above doesn\u0027t know or care about what\u0027s on top of the stack\n- In the new version, they don\u0027t get translated - the code that handles translation up the chain call sees nullopt, and doesn\u0027t attempt any translation. Then the args get flushed in the destructor (when the slice is eventually popped off, or the stack is destroyed in the end), so they go into the arg table untranslated.  \n\nAre there any downsides to also returning tracker here?",
+      "range": {
+        "startLine": 275,
+        "startChar": 36,
+        "endLine": 275,
+        "endChar": 49
+      },
+      "revId": "4571371b7911241125fac0b539ce2fe4e0c697dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a8a3526_dacb8abc",
+        "filename": "src/trace_processor/importers/common/slice_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-27T12:43:12Z",
+      "side": 1,
+      "message": "There was actually a small mistake here: see the new code.\n\nThe main point here is that, if we close a non-final top-level slice, we probably shouldn\u0027t return the args. This is because the trace is malformed and so we might reference this index *again* later in the trace and cause crashes because of it.\n\nIMO it\u0027s better to not translate args in this case than potentially have a silent, hard to debug failure.",
+      "parentUuid": "ec6ab832_4859baca",
       "range": {
         "startLine": 275,
         "startChar": 36,
