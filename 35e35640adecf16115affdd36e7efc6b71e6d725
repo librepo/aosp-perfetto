@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aca0dd5e_7a385798",
+        "filename": "protos/perfetto/trace/track_event/source_location.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-05-27T15:09:28Z",
+      "side": 1,
+      "message": "That would have to sit behind a build flag - otherwise, we\u0027d need to store those location strings in the binary, which is exactly what we\u0027re tying to avoid.\n\nWDYT about keeping these messages separate, and using `oneof` in the event field when we want to have both options?",
+      "parentUuid": "596a7024_e6ea3d78",
+      "revId": "35e35640adecf16115affdd36e7efc6b71e6d725",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9cb9002f_13837302",
         "filename": "protos/perfetto/trace/track_event/source_location.proto",
         "patchSetId": 3
@@ -31,6 +49,24 @@
       "writtenOn": "2022-05-27T14:33:37Z",
       "side": 1,
       "message": "Maybe this deserves updating 😊",
+      "revId": "35e35640adecf16115affdd36e7efc6b71e6d725",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4118dfe5_a3c7926c",
+        "filename": "protos/perfetto/trace/track_event/source_location.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-05-27T15:09:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9cb9002f_13837302",
       "revId": "35e35640adecf16115affdd36e7efc6b71e6d725",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
