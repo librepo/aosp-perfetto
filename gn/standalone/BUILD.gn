@@ -314,7 +314,6 @@ config("default") {
       "--sysroot=$android_ndk_root/$android_link_sysroot_subdir",
       "--target=$android_abi_target",
       "-Wl,--exclude-libs,libunwind.a",
-      "-Wl,--exclude-libs,libgcc.a",
       "-Wl,--exclude-libs,libc++_static.a",
       "-Wl,--no-undefined",
       "-Wl,-z,noexecstack",
