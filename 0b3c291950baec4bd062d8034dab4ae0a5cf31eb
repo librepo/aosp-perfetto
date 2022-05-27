@@ -22,6 +22,30 @@
       },
       "revId": "0b3c291950baec4bd062d8034dab4ae0a5cf31eb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "462ebd75_217c931d",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 7902,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-05-27T13:18:07Z",
+      "side": 1,
+      "message": "This is about Chromium binary.\n\nSay I generate source locations with a C++ macro that emits a file name and a function name as strings. I need to store those strings in the binary so that I can write them into a trace during tracing. Storing those strings causes a significant binary size increase for Chromium (~10x more than with emitting native symbols) - and it is important for Chromium to minimize this bloat.",
+      "parentUuid": "365be9dc_275a00b6",
+      "range": {
+        "startLine": 7902,
+        "startChar": 5,
+        "endLine": 7902,
+        "endChar": 52
+      },
+      "revId": "0b3c291950baec4bd062d8034dab4ae0a5cf31eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
