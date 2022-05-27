@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ce16aafc_cbed65ab",
+        "filename": "protos/perfetto/trace/track_event/source_location.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-05-27T16:11:57Z",
+      "side": 1,
+      "message": "The only downside I can see is the additional field in the parent message (means we run out of small, ie. efficient, field IDs earlier).\n\nMaybe another way to phrase this, are there any cases where we would want a separate message for some reason? 😊\n\n\n\u003e That would have to sit behind a build flag - otherwise, we\u0027d need to store those location strings in the binary, which is exactly what we\u0027re tying to avoid.\nYup correct.",
+      "parentUuid": "cff3ed0b_06a1d8dc",
+      "revId": "35e35640adecf16115affdd36e7efc6b71e6d725",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9cb9002f_13837302",
         "filename": "protos/perfetto/trace/track_event/source_location.proto",
         "patchSetId": 3
