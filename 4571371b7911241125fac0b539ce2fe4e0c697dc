@@ -16,6 +16,69 @@
       "message": "PTAL thanks!",
       "revId": "4571371b7911241125fac0b539ce2fe4e0c697dc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b777bc0_4d28bd49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-05-27T09:24:21Z",
+      "side": 1,
+      "message": "Thanks for doing this! This indeed looks simpler than my initial CL.",
+      "revId": "4571371b7911241125fac0b539ce2fe4e0c697dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0454441d_d71e5d0d",
+        "filename": "src/trace_processor/importers/common/slice_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-05-27T09:24:21Z",
+      "side": 1,
+      "message": "Given that CompleteSlice, and thus EndMaybePreservingArgs can return nullopt, I think this should like \"return id_and_args_tracker ? id_and_args_tracker-\u003eid : base::nullopt`.\n\nI suspect that the unit test crash is because of this.",
+      "range": {
+        "startLine": 102,
+        "startChar": 2,
+        "endLine": 102,
+        "endChar": 33
+      },
+      "revId": "4571371b7911241125fac0b539ce2fe4e0c697dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec6ab832_4859baca",
+        "filename": "src/trace_processor/importers/common/slice_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-05-27T09:24:21Z",
+      "side": 1,
+      "message": "Why do we return nullopt in this case?\n\nMy understanding is:\n- In the old version (args translated before being added anywhere), the args would get translated in this mismatched slice end case - the args_callback above doesn\u0027t know or care about what\u0027s on top of the stack\n- In the new version, they don\u0027t get translated - the code that handles translation up the chain call sees nullopt, and doesn\u0027t attempt any translation. Then the args get flushed in the destructor (when the slice is eventually popped off, or the stack is destroyed in the end), so they go into the arg table untranslated.  \n\nAre there any downsides to also returning tracker here?",
+      "range": {
+        "startLine": 275,
+        "startChar": 36,
+        "endLine": 275,
+        "endChar": 49
+      },
+      "revId": "4571371b7911241125fac0b539ce2fe4e0c697dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
