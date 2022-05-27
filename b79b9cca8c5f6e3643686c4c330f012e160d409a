@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6c0bc03_b1468179",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-05-27T11:59:38Z",
+      "side": 1,
+      "message": "Do we have a bug tracking this work? Maybe we could reference it here.",
+      "revId": "b79b9cca8c5f6e3643686c4c330f012e160d409a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97fcc23b_e49e4c37",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-05-27T11:59:38Z",
+      "side": 1,
+      "message": "nit: indent seems a bit off",
+      "range": {
+        "startLine": 353,
+        "startChar": 6,
+        "endLine": 353,
+        "endChar": 7
+      },
+      "revId": "b79b9cca8c5f6e3643686c4c330f012e160d409a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36c00634_7c112b8a",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 1609,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-05-27T11:59:38Z",
+      "side": 1,
+      "message": "nit: names are",
+      "range": {
+        "startLine": 1609,
+        "startChar": 40,
+        "endLine": 1609,
+        "endChar": 47
+      },
+      "revId": "b79b9cca8c5f6e3643686c4c330f012e160d409a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95c96baa_8a92bb31",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 1610,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-05-27T11:59:38Z",
+      "side": 1,
+      "message": "nit: add \"any\"",
+      "range": {
+        "startLine": 1610,
+        "startChar": 48,
+        "endLine": 1610,
+        "endChar": 49
+      },
+      "revId": "b79b9cca8c5f6e3643686c4c330f012e160d409a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77505829_7fc4e4b4",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 1611,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-05-27T11:59:38Z",
+      "side": 1,
+      "message": "nit: add \"a\" or \"any\" (or pluralize it)",
+      "range": {
+        "startLine": 1611,
+        "startChar": 46,
+        "endLine": 1611,
+        "endChar": 47
+      },
+      "revId": "b79b9cca8c5f6e3643686c4c330f012e160d409a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "684c0ca3_d76939a2",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3025,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-05-27T11:59:38Z",
+      "side": 1,
+      "message": "I believe chromium replaces these names when they are filtered (with \"PRIVACY_FILTERED\": https://source.chromium.org/chromium/chromium/src/+/main:services/tracing/public/cpp/perfetto/track_event_thread_local_event_sink.cc;drc\u003d095ed153e899da128a90612f356e5f5d3886289d;l\u003d453). I think just removing them is probably OK, but wanted to call this out in case you see test failures in chromium later when enabling this.",
+      "range": {
+        "startLine": 3025,
+        "startChar": 23,
+        "endLine": 3025,
+        "endChar": 24
+      },
+      "revId": "b79b9cca8c5f6e3643686c4c330f012e160d409a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

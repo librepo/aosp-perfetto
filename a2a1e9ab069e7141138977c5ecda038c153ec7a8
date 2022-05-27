@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1e61b52d_0f738954",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-05-27T11:59:38Z",
+      "side": 1,
+      "message": "You can upload a CL to chromium that pulls in this patch on top of third_party/perfetto. You can follow these instructions, but replace all references of skia with respective perfetto paths: https://skia.org/docs/dev/chrome/multi_repo_trybots/\n\nThen, you should be able to trigger the linux-perfetto-rel bot there (and the rest of a CQ dry run).",
+      "parentUuid": "c2d5ffb6_654190a4",
+      "revId": "a2a1e9ab069e7141138977c5ecda038c153ec7a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "54ea2f2c_0cd99bba",
         "filename": "include/perfetto/tracing/internal/track_event_macros.h",
         "patchSetId": 9

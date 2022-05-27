@@ -259,6 +259,30 @@
       },
       "revId": "9381bca2351e272279a8be701008a7de86984bbd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73049554_e40f8bb6",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3015,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-05-27T11:59:38Z",
+      "side": 1,
+      "message": "While we\u0027re at it, we should also fix that to copy the even name (and arg names) when name-dropping is disabled. IIRC it currently doesn\u0027t, which means it has weird effects when combines with interning 😊\n\nWhen integrating all of this with chromium, we\u0027ll also need a way to bypass the filtering for java event names, which are allowed for privacy filtering even though they are dynamic strings on the C++ level.",
+      "parentUuid": "9cde5008_e959b8e0",
+      "range": {
+        "startLine": 3015,
+        "startChar": 4,
+        "endLine": 3015,
+        "endChar": 21
+      },
+      "revId": "9381bca2351e272279a8be701008a7de86984bbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
