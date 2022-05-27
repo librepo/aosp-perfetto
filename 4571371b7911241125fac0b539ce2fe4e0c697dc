@@ -127,6 +127,30 @@
       },
       "revId": "4571371b7911241125fac0b539ce2fe4e0c697dc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54e2a29a_dbe18c18",
+        "filename": "src/trace_processor/importers/common/slice_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-05-27T13:14:51Z",
+      "side": 1,
+      "message": "The latest version without move (i.e. keeping the tracker in case we try to use it again later) makes sense.",
+      "parentUuid": "1a8a3526_dacb8abc",
+      "range": {
+        "startLine": 275,
+        "startChar": 36,
+        "endLine": 275,
+        "endChar": 49
+      },
+      "revId": "4571371b7911241125fac0b539ce2fe4e0c697dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
