@@ -18,6 +18,8 @@ syntax = "proto2";
 
 package perfetto.protos;
 
+import "protos/perfetto/trace/track_event/source_location.proto";
+
 // Contains information to identify mojo handling events. The trace events in
 // mojo are common for all mojo interfaces and this information is used to
 // identify who is the caller or callee.
@@ -33,4 +35,11 @@ message ChromeMojoEventInfo {
   // A static string representing the mojo interface name of the message that is
   // being handled.
   optional string mojo_interface_tag = 3;
+
+  // The interface method that's being handled, represented as a native symbol.
+  // The native symbol can be symbolized after the trace is recorded.
+  // Not using SourceLocation to reduce binary size - emitting file/function
+  // names as strings into the trace requires storing them in the binary,
+  // which causes a significant binary size bloat for Chromium.
+  optional UnsymbolizedSourceLocation mojo_interface_method = 4;
 }
