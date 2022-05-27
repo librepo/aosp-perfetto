@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "365be9dc_275a00b6",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 7902,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-27T12:30:40Z",
+      "side": 1,
+      "message": "What do you mean by this?",
+      "range": {
+        "startLine": 7902,
+        "startChar": 5,
+        "endLine": 7902,
+        "endChar": 52
+      },
+      "revId": "0b3c291950baec4bd062d8034dab4ae0a5cf31eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
