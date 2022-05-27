@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c85ba634_0c276233",
+        "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_caused_by_scheduling.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-05-27T15:11:20Z",
+      "side": 1,
+      "message": "A diff test wouldn\u0027t go amiss (on a small trace)",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 49
+      },
+      "revId": "82aadf5f490e60b46d78dd8c734463e5ec6acd45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d9df4dc_3d04ec9b",
         "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_caused_by_scheduling.sql",
         "patchSetId": 2
