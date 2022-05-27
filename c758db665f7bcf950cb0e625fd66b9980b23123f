@@ -16,6 +16,23 @@
       "message": "I guess the question is: where did this `--exclude-libs,libgcc.a` comes from?\n\nThe git history says original commit, so I\u0027m unsure.",
       "revId": "c758db665f7bcf950cb0e625fd66b9980b23123f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee384210_20701379",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-27T16:37:50Z",
+      "side": 1,
+      "message": "Let\u0027s talk about this in person. It\u0027s not much about libgcc.a * . \nBut having an exported thread_local function... I have no idea how that is going to work (and if there are cathces with that). Sounds a very niche case, wouldn\u0027t be surprised if it doesn\u0027t work everywhere.\n\n\n* I remember I added since day 0 because some STL code depends on some historical gcc func that on clang requires libgcc. The name of that library is very misleading, libgcc is \"a library for clang that provides a bunch of functions that are builtins in gcc\"",
+      "revId": "c758db665f7bcf950cb0e625fd66b9980b23123f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
