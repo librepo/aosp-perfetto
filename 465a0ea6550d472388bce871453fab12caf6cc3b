@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7942fbb1_81deedaf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1874250
+      },
+      "writtenOn": "2022-05-27T15:53:12Z",
+      "side": 1,
+      "message": "I think you need to run the `tools/gen_all` script to update an auto-generated merged proto file. The presubmits will fail otherwise.",
+      "revId": "465a0ea6550d472388bce871453fab12caf6cc3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
