@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c2d5ffb6_654190a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-05-27T11:35:50Z",
+      "side": 1,
+      "message": "Can you suggest which trybot should I try to ensure chrome builds ?\n\nOr what set of targets I should try building in chrome ?\n\nI guess building `services_unittests` is not sufficient.",
+      "parentUuid": "2eb1fedd_f80efa0d",
+      "revId": "a2a1e9ab069e7141138977c5ecda038c153ec7a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "54ea2f2c_0cd99bba",
         "filename": "include/perfetto/tracing/internal/track_event_macros.h",
         "patchSetId": 9
@@ -31,6 +49,30 @@
       "writtenOn": "2022-05-27T03:18:49Z",
       "side": 1,
       "message": "Could we move these to perfetto/tracing/internal/track_event_data_source.h next to the other similar helpers, and also to ensure they end up in the right namespace?",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 6
+      },
+      "revId": "a2a1e9ab069e7141138977c5ecda038c153ec7a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "954330eb_beb68caa",
+        "filename": "include/perfetto/tracing/internal/track_event_macros.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-05-27T11:35:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54ea2f2c_0cd99bba",
       "range": {
         "startLine": 104,
         "startChar": 0,
@@ -66,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ae4a6980_ae673c65",
+        "filename": "include/perfetto/tracing/internal/track_event_macros.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-05-27T11:35:50Z",
+      "side": 1,
+      "message": "That won\u0027t work ( https://godbolt.org/z/bdevzhTG4 ).\n\nbecause \"read of non-constexpr variable in a constant expression\"\n\n```\nconst char* x \u003d \"ABC\";  // Computed at runtime.\nstatic_assert(IsValid(StaticString(x)));\n```\n\nSo `IsValid` needs to be used in `decltype` scope only... and from a `decltype` scope we cannot take out value (boolean). we can only take out `types`.",
+      "parentUuid": "40a7b183_794e994e",
+      "range": {
+        "startLine": 107,
+        "startChar": 32,
+        "endLine": 107,
+        "endChar": 52
+      },
+      "revId": "a2a1e9ab069e7141138977c5ecda038c153ec7a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9269ba73_f46d8c5d",
         "filename": "include/perfetto/tracing/internal/track_event_macros.h",
         "patchSetId": 9
@@ -77,6 +143,30 @@
       "writtenOn": "2022-05-27T03:18:49Z",
       "side": 1,
       "message": "Let\u0027s make this a bit more helpful:\n\n  \"Event names must be static strings. To use dynamic event names, see https://perfetto.dev/docs/instrumentation/track-events#dynamic-and-test-only-categories\"\n  \n(we should add an actual code example there too :)",
+      "range": {
+        "startLine": 137,
+        "startChar": 19,
+        "endLine": 137,
+        "endChar": 40
+      },
+      "revId": "a2a1e9ab069e7141138977c5ecda038c153ec7a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "772956cc_13acbc66",
+        "filename": "include/perfetto/tracing/internal/track_event_macros.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-05-27T11:35:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9269ba73_f46d8c5d",
       "range": {
         "startLine": 137,
         "startChar": 19,
@@ -110,6 +200,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c2d5694_79218283",
+        "filename": "include/perfetto/tracing/internal/write_track_event_args.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-05-27T11:35:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdb7efe4_5bd5e413",
+      "range": {
+        "startLine": 92,
+        "startChar": 8,
+        "endLine": 92,
+        "endChar": 29
+      },
+      "revId": "a2a1e9ab069e7141138977c5ecda038c153ec7a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a77ad49_d99ad545",
@@ -123,6 +237,30 @@
       "writtenOn": "2022-05-27T03:18:49Z",
       "side": 1,
       "message": "nit: the track event field is called just `name` -- there\u0027s no `dynamic_event_name`. (Same below.)",
+      "range": {
+        "startLine": 1609,
+        "startChar": 26,
+        "endLine": 1609,
+        "endChar": 44
+      },
+      "revId": "a2a1e9ab069e7141138977c5ecda038c153ec7a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb5cc229_d1217d1e",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 1609,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-05-27T11:35:50Z",
+      "side": 1,
+      "message": "Yeah.. My bad. Was not intending to use underscore in between.",
+      "parentUuid": "7a77ad49_d99ad545",
       "range": {
         "startLine": 1609,
         "startChar": 26,
