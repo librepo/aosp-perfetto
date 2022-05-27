@@ -17,6 +17,7 @@ import {_TextDecoder, _TextEncoder} from 'custom_utils';
 import {defer, Deferred} from '../../base/deferred';
 import {assertExists, assertFalse, assertTrue} from '../../base/logging';
 import {CmdType} from '../../controller/adb_interfaces';
+import {globals} from '../../frontend/globals';
 
 import {findInterfaceAndEndpoint} from './adb_over_webusb_utils';
 import {AdbKey} from './auth/adb_auth';
@@ -39,9 +40,9 @@ export const DEFAULT_MAX_PAYLOAD_BYTES = 256 * 1024;
 export enum AdbState {
   DISCONNECTED = 0,
   // Authentication steps, see AdbConnectionOverWebUsb's handleAuthentication().
-  AUTH_STEP1 = 1,
-  AUTH_STEP2 = 2,
-  AUTH_STEP3 = 3,
+  AUTH_STARTED = 1,
+  AUTH_WITH_PRIVATE = 2,
+  AUTH_WITH_PUBLIC = 3,
 
   CONNECTED = 4,
 }
@@ -81,8 +82,6 @@ export class AdbConnectionOverWebusb implements AdbConnection {
   // Once we've sent the public key, for future recordings we only need to
   // sign with the private key, so the user doesn't need to give permissions
   // again.
-  // TODO(octaviant): implement storing of the key so we can reuse it after
-  // the device is unplugged.
   private key?: AdbKey;
 
   // Devices after Dec 2017 don't use checksum. This will be auto-detected
@@ -215,7 +214,7 @@ export class AdbConnectionOverWebusb implements AdbConnection {
   private async startAdbAuth(): Promise<void> {
     const VERSION =
         this.useChecksum ? VERSION_WITH_CHECKSUM : VERSION_NO_CHECKSUM;
-    this.state = AdbState.AUTH_STEP1;
+    this.state = AdbState.AUTH_STARTED;
     await this.sendMessage('CNXN', VERSION, this.maxPayload, 'host:1:UsbADB');
   }
 
@@ -244,10 +243,12 @@ export class AdbConnectionOverWebusb implements AdbConnection {
         msg.data = new Uint8Array(
             resp.data!.buffer, resp.data!.byteOffset, resp.data!.byteLength);
       }
-      if (this.useChecksum) {
-        assertTrue(generateChecksum(msg.data) === msg.dataChecksum);
-      }
 
+      if (this.useChecksum && generateChecksum(msg.data) !== msg.dataChecksum) {
+        // We ignore message with an invalid checksum. These sometimes appear
+        // when the page is re-loaded in a middle of a recording.
+        continue;
+      }
       // The server can still send messages streams for previous streams.
       // This happens for instance if we record, reload the recording page and
       // then record again. We can also receive a 'WRTE' or 'OKAY' after
@@ -261,7 +262,7 @@ export class AdbConnectionOverWebusb implements AdbConnection {
         continue;
       } else if (
           msg.cmd === 'AUTH' && msg.arg0 === AuthCmd.TOKEN &&
-          this.state === AdbState.AUTH_STEP3) {
+          this.state === AdbState.AUTH_WITH_PUBLIC) {
         // If we start a recording but fail because of a faulty physical
         // connection to the device, when we start a new recording, we will
         // received multiple AUTH tokens, of which we should ignore all but
@@ -274,32 +275,55 @@ export class AdbConnectionOverWebusb implements AdbConnection {
         assertExists(this.getStreamForLocalStreamId(msg.arg1)).close();
       } else if (msg.cmd === 'AUTH' && msg.arg0 === AuthCmd.TOKEN) {
         const token = msg.data;
-        if (this.state === AdbState.AUTH_STEP1) {
+        if (this.state === AdbState.AUTH_STARTED) {
           // During this step, we send back the token received signed with our
           // private key. If the device has previously received our public key,
-          // the dialog will not be displayed. Otherwise we will receive another
-          // message ending up in AUTH_STEP3.
-          this.state = AdbState.AUTH_STEP2;
+          // the dialog asking for user confirmation will not be displayed on
+          // the device.
+          // If we do not have a private key stored either in memory or in the
+          // browser, we sign with the public key.
+          this.state = AdbState.AUTH_WITH_PRIVATE;
 
-          if (!this.key) {
-            this.key = await AdbKey.GenerateNewKeyPair();
+          // 1. If we have a private key in memory, we sign with it.
+          if (this.key) {
+            this.sendMessage(
+                'AUTH', AuthCmd.SIGNATURE, 0, this.key.sign(token));
+          } else if ('PasswordCredential' in window) {
+            // 2. We try to get the private key from the browser.
+            // The mediation is set as 'optional', because we use
+            // 'preventSilentAccess', which sometimes requests the user to click
+            // on a button to allow the auth, but sometimes only shows a
+            // notification and does not require the user to click on anything.
+            // If we had set mediation to 'required', the user would have been
+            // asked to click on a button every time.
+            const options: PasswordCredentialRequestOptions = {
+              password: true,
+              mediation: 'optional',
+            };
+            const passwordCredential: PasswordCredential =
+                (await navigator.credentials.get(options) as
+                 PasswordCredential);
+            if (!passwordCredential || !passwordCredential.password) {
+              // 2a. If we don't find a key in the browser, we send the public
+              // key to the device.
+              await this.authWithPublic();
+              continue;
+            }
+            // 2b. If we find a key in the browser, we sign with its private
+            // key.
+            this.key = AdbKey.DeserializeKey(passwordCredential.password);
+            this.sendMessage(
+                'AUTH', AuthCmd.SIGNATURE, 0, this.key.sign(token));
           }
-          const signature = this.key.sign(token);
-          this.sendMessage('AUTH', AuthCmd.SIGNATURE, 0, signature);
         } else {
-          // During this step, we send our public key. The dialog asking for
-          // authorisation will appear on device, and if the user chooses to
-          // remember our public key, it will be saved, so that the next time we
-          // will only pass through AUTH_STEP1.
-
-          this.state = AdbState.AUTH_STEP3;
-          const publicKey = assertExists(this.key).getPublicKey();
-          this.sendMessage('AUTH', AuthCmd.RSAPUBLICKEY, 0, publicKey + '\0');
-          this.onStatus('Please allow USB debugging on device.');
+          // 3. If our signature with the private key is not accepted by the
+          // device, we generate a new keypair and send the public key.
+          await this.authWithPublic();
         }
       } else if (msg.cmd === 'CNXN') {
         assertTrue(
-            [AdbState.AUTH_STEP2, AdbState.AUTH_STEP3].includes(this.state));
+            [AdbState.AUTH_WITH_PRIVATE, AdbState.AUTH_WITH_PUBLIC].includes(
+                this.state));
         this.state = AdbState.CONNECTED;
         this.maxPayload = msg.arg1;
 
@@ -349,6 +373,37 @@ export class AdbConnectionOverWebusb implements AdbConnection {
       }
     }
     this.isUsbReceiveLoopRunning = false;
+  }
+
+  private async authWithPublic(): Promise<void> {
+    // We generate a new key pair and send the public key to the device. The
+    // dialog asking for authorisation will appear on device, and if the user
+    // chooses to remember this public key, it will be saved on device.
+    // Therefore, the next time we connect to the device, we will only need to
+    // sign with our private key, which won't require any user input.
+    this.state = AdbState.AUTH_WITH_PUBLIC;
+    this.key = await AdbKey.GenerateNewKeyPair();
+    const publicKey = this.key.getPublicKey();
+    this.sendMessage('AUTH', AuthCmd.RSAPUBLICKEY, 0, publicKey + '\0');
+    this.onStatus('Please allow USB debugging on device.');
+
+    if (!('PasswordCredential' in window)) {
+      // the Credential Management API is only supported by some browsers
+      return;
+    }
+
+    const credential = new PasswordCredential({
+      id: `webusb-adb-key-${this.device.serialNumber}`,
+      password: this.key.serializeKey(),
+      name: `WebUSB ADB Key for ${this.device.productName}`,
+      iconURL: `${globals.root}assets/favicon.png`
+    });
+
+    await navigator.credentials.store(credential);
+    // 'preventSilentAccess' guarantees the user is always notified when
+    // credentials are accessed. Sometimes the user is asked to click a button
+    // and other times only a notification is shown temporarily.
+    await navigator.credentials.preventSilentAccess();
   }
 
   private getStreamForLocalStreamId(localStreamId: number): AdbOverWebusbStream
