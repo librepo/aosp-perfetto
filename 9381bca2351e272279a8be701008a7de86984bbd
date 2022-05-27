@@ -283,6 +283,30 @@
       },
       "revId": "9381bca2351e272279a8be701008a7de86984bbd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb45ab19_9096cb29",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3015,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-05-27T14:15:13Z",
+      "side": 1,
+      "message": "Makes sense. Will incorporate it in the CL which fixes it for legacy events.",
+      "parentUuid": "73049554_e40f8bb6",
+      "range": {
+        "startLine": 3015,
+        "startChar": 4,
+        "endLine": 3015,
+        "endChar": 21
+      },
+      "revId": "9381bca2351e272279a8be701008a7de86984bbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
