@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25eda0cf_93cb8d40",
+        "filename": "ui/src/frontend/pivot_table_redux.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-05-27T10:04:35Z",
+      "side": 1,
+      "message": "We should add a comment here, I was very confused by this division, thinking the function would just handle it (most things in perfetto land just take ns), but apparently [timeToCode()](https://cs.android.com/android/platform/superproject/+/master:external/perfetto/ui/src/common/time.ts;l\u003d57;drc\u003da2ab10155fa5ee8463dbca8824fc03b2500efaaa) multiples the number by 1e9 (I assume the UI normally stores it as fractional seconds).\n\nOr potentially we could add a different overload? We\u0027re effectively dividing by 1e9 to then multiple and then round by 1e9. Seems less than ideal.\n\nCould we have a\n\n```\ntimeToCode(time, units) {\n  let result \u003d \u0027\u0027\n  let ns \u003d Math.round(time * units)\n  ... unchanged ...\n}\n\ntimeToCode(sec) {\n  return timeToCode(sec, SEC_UNITS);\n}\n\n// We would call\ntimeToCode(value, NS_UNITS);\n```\n\nOr am I missing something that makes this unideal?",
+      "revId": "9a351b566554d5fdbe2b70b49cbde7cda53f9386",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
