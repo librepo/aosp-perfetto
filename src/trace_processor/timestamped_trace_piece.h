@@ -90,8 +90,7 @@ struct TrackEventData : public TracePacketData {
 // A TimestampedTracePiece is (usually a reference to) a piece of a trace that
 // is sorted by TraceSorter.
 struct PERFETTO_TTS_ALIGNMENT TimestampedTracePiece {
-  enum class Type {
-    kInvalid = 0,
+  enum class Type : uint8_t {
     kFtraceEvent,
     kTracePacket,
     kInlineSchedSwitch,
@@ -100,63 +99,42 @@ struct PERFETTO_TTS_ALIGNMENT TimestampedTracePiece {
     kFuchsiaRecord,
     kTrackEvent,
     kSystraceLine,
+    kInvalid,
+    kSize = kInvalid,
   };
 
-  TimestampedTracePiece(int64_t ts,
-                        uint64_t idx,
-                        TraceBlobView tbv,
-                        RefPtr<PacketSequenceStateGeneration> sequence_state)
-      : packet_data{std::move(tbv), std::move(sequence_state)},
-        timestamp(ts),
-        packet_idx(idx),
-        type(Type::kTracePacket) {}
+  TimestampedTracePiece(int64_t ts, TracePacketData tpd)
+      : packet_data(std::move(tpd)), timestamp(ts), type(Type::kTracePacket) {}
 
-  TimestampedTracePiece(int64_t ts, uint64_t idx, FtraceEventData fed)
-      : ftrace_event(std::move(fed)),
-        timestamp(ts),
-        packet_idx(idx),
-        type(Type::kFtraceEvent) {}
+  TimestampedTracePiece(int64_t ts, FtraceEventData fed)
+      : ftrace_event(std::move(fed)), timestamp(ts), type(Type::kFtraceEvent) {}
 
-  TimestampedTracePiece(int64_t ts, uint64_t idx, std::string value)
-      : json_value(std::move(value)),
-        timestamp(ts),
-        packet_idx(idx),
-        type(Type::kJsonValue) {}
+  TimestampedTracePiece(int64_t ts, std::string value)
+      : json_value(std::move(value)), timestamp(ts), type(Type::kJsonValue) {}
 
-  TimestampedTracePiece(int64_t ts,
-                        uint64_t idx,
-                        std::unique_ptr<FuchsiaRecord> fr)
+  TimestampedTracePiece(int64_t ts, std::unique_ptr<FuchsiaRecord> fr)
       : fuchsia_record(std::move(fr)),
         timestamp(ts),
-        packet_idx(idx),
         type(Type::kFuchsiaRecord) {}
 
-  TimestampedTracePiece(int64_t ts,
-                        uint64_t idx,
-                        std::unique_ptr<TrackEventData> ted)
+  TimestampedTracePiece(int64_t ts, std::unique_ptr<TrackEventData> ted)
       : track_event_data(std::move(ted)),
         timestamp(ts),
-        packet_idx(idx),
         type(Type::kTrackEvent) {}
 
-  TimestampedTracePiece(int64_t ts,
-                        uint64_t idx,
-                        std::unique_ptr<SystraceLine> ted)
+  TimestampedTracePiece(int64_t ts, std::unique_ptr<SystraceLine> ted)
       : systrace_line(std::move(ted)),
         timestamp(ts),
-        packet_idx(idx),
         type(Type::kSystraceLine) {}
 
-  TimestampedTracePiece(int64_t ts, uint64_t idx, InlineSchedSwitch iss)
+  TimestampedTracePiece(int64_t ts, InlineSchedSwitch iss)
       : sched_switch(std::move(iss)),
         timestamp(ts),
-        packet_idx(idx),
         type(Type::kInlineSchedSwitch) {}
 
-  TimestampedTracePiece(int64_t ts, uint64_t idx, InlineSchedWaking isw)
+  TimestampedTracePiece(int64_t ts, InlineSchedWaking isw)
       : sched_waking(std::move(isw)),
         timestamp(ts),
-        packet_idx(idx),
         type(Type::kInlineSchedWaking) {}
 
   TimestampedTracePiece(TimestampedTracePiece&& ttp) noexcept {
@@ -194,7 +172,6 @@ struct PERFETTO_TTS_ALIGNMENT TimestampedTracePiece {
             std::unique_ptr<SystraceLine>(std::move(ttp.systrace_line));
     }
     timestamp = ttp.timestamp;
-    packet_idx = ttp.packet_idx;
     type = ttp.type;
 
     // Invalidate |ttp|.
@@ -241,33 +218,6 @@ struct PERFETTO_TTS_ALIGNMENT TimestampedTracePiece {
     }
   }
 
-  // For std::lower_bound().
-  static inline bool Compare(const TimestampedTracePiece& x, int64_t ts) {
-    return x.timestamp < ts;
-  }
-
-  // For std::sort().
-  inline bool operator<(const TimestampedTracePiece& o) const {
-    return timestamp < o.timestamp ||
-           (timestamp == o.timestamp && packet_idx < o.packet_idx);
-  }
-
-  // For std::sort(). Without this the compiler will fall back on invoking
-  // move operators on temporary objects.
-  friend void swap(TimestampedTracePiece& a, TimestampedTracePiece& b) {
-    // We know that TimestampedTracePiece is 64-byte aligned (because of the
-    // alignas(64) in the declaration above). We also know that swapping it is
-    // trivial and we can just swap the memory without invoking move operators.
-    // The cast to aligned_storage below allows the compiler to turn this into
-    // a bunch of movaps with large XMM registers (128/256/512 bit depending on
-    // -mavx).
-    using AS =
-        typename std::aligned_storage<sizeof(TimestampedTracePiece),
-                                      alignof(TimestampedTracePiece)>::type;
-    using std::swap;
-    swap(reinterpret_cast<AS&>(a), reinterpret_cast<AS&>(b));
-  }
-
   // Fields ordered for packing.
 
   // Data for different types of TimestampedTracePiece.
@@ -283,7 +233,6 @@ struct PERFETTO_TTS_ALIGNMENT TimestampedTracePiece {
   };
 
   int64_t timestamp;
-  uint64_t packet_idx;
   Type type;
 };
 
