@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d9df4dc_3d04ec9b",
+        "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_caused_by_scheduling.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-05-27T15:10:41Z",
+      "side": 1,
+      "message": "Since this is joining on the window and the window is once per LatencyInfo for a GestureScrollUpdate and GestureScrollUpdates overlap, we\u0027ll add the same tasks repeatedly (when some blockage makes). Now this isn\u0027t inherently a problem. This is the same as we\u0027ve done in the past but we added it only for janky events, as a way to weight on how much jank it causes (the longer the jank the more LatencyInfo events are blocked on it).\n\nWas this a conscious decision here as well to count everything with a weight tied to how many GestureScrollUpdates it blocked?\n\nThis applies in the other CL as well I just thought about it on this CL though.",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 107
+      },
+      "revId": "82aadf5f490e60b46d78dd8c734463e5ec6acd45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95065f39_9ef9364a",
+        "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_caused_by_scheduling.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-05-27T15:10:41Z",
+      "side": 1,
+      "message": "nit: I think this would be better on multiple lines to make it readable. Also go/sqlstyle suggests at most 100.",
+      "range": {
+        "startLine": 46,
+        "startChar": 9,
+        "endLine": 46,
+        "endChar": 107
+      },
+      "revId": "82aadf5f490e60b46d78dd8c734463e5ec6acd45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12340490_72ae5ef8",
+        "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_caused_by_scheduling.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-05-27T15:10:41Z",
+      "side": 1,
+      "message": "This should be named after the file (or the file named after this view)",
+      "range": {
+        "startLine": 56,
+        "startChar": 12,
+        "endLine": 56,
+        "endChar": 51
+      },
+      "revId": "82aadf5f490e60b46d78dd8c734463e5ec6acd45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
