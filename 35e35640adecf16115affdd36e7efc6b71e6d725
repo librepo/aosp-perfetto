@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cff3ed0b_06a1d8dc",
+        "filename": "protos/perfetto/trace/track_event/source_location.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-05-27T15:12:07Z",
+      "side": 1,
+      "message": "Answering the first question: I think we haven\u0027t come to a concrete conclusion during the initial broader discussions, so we can discuss it here.\n\nAt the moment, I don\u0027t see any downsides to having separate message types for symbolized vs unsymbolized source locations.",
+      "parentUuid": "aca0dd5e_7a385798",
+      "revId": "35e35640adecf16115affdd36e7efc6b71e6d725",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9cb9002f_13837302",
         "filename": "protos/perfetto/trace/track_event/source_location.proto",
         "patchSetId": 3
