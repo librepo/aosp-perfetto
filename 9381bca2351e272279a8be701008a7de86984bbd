@@ -211,6 +211,30 @@
       },
       "revId": "9381bca2351e272279a8be701008a7de86984bbd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9f1d165_0a19db05",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3015,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-05-27T03:18:49Z",
+      "side": 1,
+      "message": "It basically boils down to wrapping the name with `TRACE_STR_COPY`, which sets `TRACE_EVENT_FLAG_COPY`. We should just make sure if that flag is set, we respect this setting and drop the name if it\u0027s enabled.",
+      "parentUuid": "814937b7_072d7d6c",
+      "range": {
+        "startLine": 3015,
+        "startChar": 4,
+        "endLine": 3015,
+        "endChar": 21
+      },
+      "revId": "9381bca2351e272279a8be701008a7de86984bbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
