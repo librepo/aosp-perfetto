@@ -22,6 +22,30 @@
       },
       "revId": "1108e2dc5e971cd00c40bc418d5ae65953f771c4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c77200c_8b9291ca",
+        "filename": "src/trace_processor/importers/common/slice_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-27T12:28:59Z",
+      "side": 1,
+      "message": "Yes it\u0027s safe because:\n1) we never remove from this map\n2) we never create a new entry after the above line (`auto\u0026 track_info \u003d stacks_[track_id];`) because we don\u0027t have another track_id to use.",
+      "parentUuid": "09956c20_b3cf9825",
+      "range": {
+        "startLine": 150,
+        "startChar": 8,
+        "endLine": 150,
+        "endChar": 13
+      },
+      "revId": "1108e2dc5e971cd00c40bc418d5ae65953f771c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
