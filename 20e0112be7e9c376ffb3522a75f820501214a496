@@ -16,6 +16,24 @@
       "message": "Should this component expose a method which closes the modal?\n\nI\u0027m making a modal on using this ModalContainer. In this modal there is a button \u0027Connect USB device\u0027 which will trigger another popular. When that button is pressed, the existing modal should disappear.\n\nAt the moment I don\u0027t know how to make the modal disappear, so I hacked something like:\n\n```\nupdateVdom(attrs: ModalDefinition | undefined) {\n```\n\n```\nfullscreenModalContainer.updateVdom(undefined);\n```",
       "revId": "20e0112be7e9c376ffb3522a75f820501214a496",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53012768_bc34e81f",
+        "filename": "ui/src/frontend/modal.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-27T17:01:37Z",
+      "side": 1,
+      "message": "In the current implementaiton any button will always by default close the modal dialog regardless. In which case do we need the explicit close?",
+      "parentUuid": "c7f723a4_14097856",
+      "revId": "20e0112be7e9c376ffb3522a75f820501214a496",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
