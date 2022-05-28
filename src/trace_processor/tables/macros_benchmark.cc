@@ -45,6 +45,8 @@ RootTestTable::~RootTestTable() = default;
 ChildTestTable::~ChildTestTable() = default;
 
 }  // namespace
+BitVector FilterIntFastest(const std::vector<uint32_t>& data, uint32_t res);
+
 }  // namespace trace_processor
 }  // namespace perfetto
 
@@ -226,9 +228,31 @@ static void BM_TableFilterRootNonNullEqMatchMany(benchmark::State& state) {
 
   for (auto _ : state) {
     benchmark::DoNotOptimize(root.Filter({root.root_non_null().eq(0)}));
+    benchmark::ClobberMemory();
   }
 }
 BENCHMARK(BM_TableFilterRootNonNullEqMatchMany)->Apply(TableFilterArgs);
+
+static void BM_TableFilterFast(benchmark::State& state) {
+  StringPool pool;
+  RootTestTable root(&pool, nullptr);
+
+  uint32_t size = static_cast<uint32_t>(state.range(0));
+  uint32_t partitions = size / 1024;
+
+  std::minstd_rand0 rnd_engine;
+  for (uint32_t i = 0; i < size; ++i) {
+    RootTestTable::Row row(static_cast<uint32_t>(rnd_engine() % partitions));
+    root.Insert(row);
+  }
+
+  std::vector<uint32_t> x = root.root_non_null().ToVectorForTesting();
+  for (auto _ : state) {
+    benchmark::DoNotOptimize(
+        perfetto::trace_processor::FilterIntFastest(x, size));
+  }
+}
+BENCHMARK(BM_TableFilterFast)->Apply(TableFilterArgs);
 
 static void BM_TableFilterRootMultipleNonNull(benchmark::State& state) {
   StringPool pool;

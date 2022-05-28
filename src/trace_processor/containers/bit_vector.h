@@ -369,6 +369,9 @@ class BitVector {
    public:
     static constexpr uint32_t kBits = 64;
 
+    BitWord() = default;
+    explicit BitWord(uint64_t word) : word_(word) {}
+
     // Returns whether the bit at the given index is set.
     bool IsSet(uint32_t idx) const {
       PERFETTO_DCHECK(idx < kBits);
@@ -517,12 +520,7 @@ class BitVector {
   };
 
   // Represents a group of bits with a bitcount such that it is
-  // efficient to work on these bits.
-  //
-  // On x86 architectures we generally target for trace processor, the
-  // size of a cache line is 64 bytes (or 512 bits). For this reason,
-  // we make the size of the block contain 8 atoms as 8 * 64 == 512.
-  //
+  // efficient to work on these bits.AppendWord
   // TODO(lalitm): investigate whether we should tune this value for
   // WASM and ARM.
   class Block {
@@ -576,6 +574,15 @@ class BitVector {
         return BlockOffset{i, bit_idx};
       }
       PERFETTO_FATAL("Index out of bounds");
+    }
+
+    // Gets the number of set bits within a block.
+    uint32_t GetNumBitsSet() const {
+      uint32_t count = 0;
+      for (uint32_t i = 0; i < Block::kWords; ++i) {
+        count += words_[i].GetNumBitsSet();
+      }
+      return count;
     }
 
     // Gets the number of set bits within a block up to and including the bit
@@ -651,6 +658,8 @@ class BitVector {
       }
       return b;
     }
+
+    void SetWord(uint16_t word, uint64_t w) { words_[word] = BitWord(w); }
 
    private:
     std::array<BitWord, kWords> words_{};
@@ -747,6 +756,33 @@ class BitVector {
   uint32_t size_ = 0;
   std::vector<uint32_t> counts_;
   std::vector<Block> blocks_;
+
+ public:
+  class Builder {
+   public:
+    explicit Builder(uint32_t size) : blocks_(BlockCeil(size)), size_(size) {
+      PERFETTO_DCHECK(size % BitWord::kBits == 0);
+    }
+
+    void AppendWord(uint64_t word) {
+      blocks_[index_ / Block::kWords].SetWord(index_ % Block::kWords, word);
+      index_++;
+    }
+
+    BitVector Build() && {
+      std::vector<uint32_t> counts(blocks_.size());
+      for (uint32_t i = 1; i < blocks_.size(); ++i) {
+        counts[i] = blocks_[i - 1].GetNumBitsSet();
+        counts[i] += counts[i - 1];
+      }
+      return BitVector(std::move(blocks_), std::move(counts), size_);
+    }
+
+   private:
+    std::vector<Block> blocks_;
+    uint32_t index_ = 0;
+    uint32_t size_ = 0;
+  };
 };
 
 }  // namespace trace_processor

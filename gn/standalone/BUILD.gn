@@ -248,6 +248,7 @@ config("default") {
       # be updated accordingly.
       cflags += [
         "-mavx2",
+        "-mbmi2",
         "-mpopcnt",
         "-msse4.2",
       ]

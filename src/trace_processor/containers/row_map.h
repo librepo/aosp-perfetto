@@ -20,6 +20,7 @@
 #include <stdint.h>
 
 #include <memory>
+#include <numeric>
 #include <vector>
 
 #include "perfetto/base/logging.h"
@@ -521,6 +522,14 @@ class RowMap {
 
   // Returns if the RowMap is internally represented using a range.
   bool IsRange() const { return mode_ == Mode::kRange; }
+
+  void ToArray(uint32_t* begin, uint32_t* end, uint32_t i) const {
+    PERFETTO_DCHECK(IsRange());
+    PERFETTO_DCHECK(i + start_index_ < end_index_);
+
+    uint32_t start = start_index_ + i;
+    std::iota(begin, end, start);
+  }
 
  private:
   enum class Mode {
