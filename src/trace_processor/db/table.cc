@@ -16,8 +16,182 @@
 
 #include "src/trace_processor/db/table.h"
 
+#include <immintrin.h>
+
 namespace perfetto {
 namespace trace_processor {
+
+void FilterInt(const RowMap& in,
+               RowMap* out,
+               const NullableVector<uint32_t>& data,
+               uint32_t res);
+void FilterIntFaster(const RowMap& in,
+                     RowMap* out,
+                     const NullableVector<uint32_t>& data,
+                     uint32_t res);
+
+inline uint64_t u8tou64(std::array<uint8_t, 8>& r) {
+  uint64_t u64;
+  memcpy(&u64, r.begin(), sizeof(u64));
+  return u64;
+}
+
+void FilterInt(const RowMap& in,
+               RowMap* out,
+               const NullableVector<uint32_t>& data,
+               uint32_t res) {
+  PERFETTO_CHECK(in.IsRange());
+  PERFETTO_CHECK(out->IsRange());
+
+  static constexpr uint8_t kIterations = 8;
+  static constexpr uint8_t kProcessed = (256 / 32);
+  static constexpr uint8_t kIndices = kProcessed * kIterations;
+
+  uint32_t out_size = out->size();
+
+  uint32_t div = out_size / kIndices;
+  uint32_t mod = out_size % kIndices;
+
+  uint32_t div_mul = div * kIndices;
+
+  __m256i n = _mm256_set1_epi32(static_cast<int32_t>(res));
+
+  BitVector::Builder builder(div_mul);
+
+  for (uint32_t o = 0; o < div_mul; o += kIndices) {
+    alignas(32) std::array<uint32_t, kIndices> indices;
+    alignas(32) std::array<uint32_t, kIndices> values;
+    in.ToArray(indices.begin(), indices.end(), o);
+    for (uint32_t i = 0; i < kIndices; ++i) {
+      values[i] = data.Deref(indices[i]);
+    }
+
+    std::array<uint8_t, kIterations> mask;
+    uint32_t* offset = values.begin();
+    for (uint32_t i = 0; i < kIterations; ++i) {
+      __m256i h = _mm256_load_si256(reinterpret_cast<__m256i*>(offset));
+      __m256i r = _mm256_cmpeq_epi32(n, h);
+      int m = _mm256_movemask_epi8(r);
+      mask[i] =
+          static_cast<uint8_t>(_pext_u32(static_cast<uint32_t>(m), 0x88888888));
+      offset += kProcessed;
+    }
+    builder.AppendWord(u8tou64(mask));
+  }
+
+  BitVector bv = std::move(builder).Build();
+
+  alignas(32) std::array<uint32_t, kIndices> indices;
+  in.ToArray(indices.begin(), indices.begin() + mod, div_mul);
+  for (uint32_t i = 0; i < mod; ++i) {
+    if (res == data.Deref(indices[i])) {
+      bv.AppendTrue();
+    } else {
+      bv.AppendFalse();
+    }
+  }
+  *out = RowMap(std::move(bv));
+}
+
+PERFETTO_NO_INLINE inline void Iterate(const uint32_t* offset,
+                                       __m256i& n,
+                                       std::array<uint8_t, 8>& mask) {
+  static constexpr uint8_t kIterations = 8;
+  static constexpr uint8_t kProcessed = (256 / 32);
+
+  for (uint32_t i = 0; i < kIterations; ++i) {
+    __m256i h = _mm256_load_si256(reinterpret_cast<const __m256i*>(offset));
+    __m256i r = _mm256_cmpeq_epi32(n, h);
+    int m = _mm256_movemask_epi8(r);
+    mask[i] =
+        static_cast<uint8_t>(_pext_u32(static_cast<uint32_t>(m), 0x88888888));
+    offset += kProcessed;
+  }
+}
+
+template <typename T>
+class Compare {};
+
+void FilterIntFaster(const RowMap&,
+                     RowMap* out,
+                     const NullableVector<uint32_t>& data,
+                     uint32_t res) {
+  PERFETTO_CHECK(out->IsRange());
+
+  static constexpr uint8_t kIterations = 8;
+  static constexpr uint8_t kProcessed = (256 / 32);
+  static constexpr uint8_t kIndices = kProcessed * kIterations;
+
+  uint32_t out_size = out->size();
+
+  uint32_t div = out_size / kIndices;
+  uint32_t mod = out_size % kIndices;
+
+  uint32_t div_mul = div * kIndices;
+
+  __m256i n = _mm256_set1_epi32(static_cast<int32_t>(res));
+
+  BitVector::Builder builder(div_mul);
+
+  for (uint32_t o = 0; o < div_mul; o += kIndices) {
+    std::array<uint8_t, kIterations> mask;
+    const uint32_t* offset = &data.vector()[o];
+    Iterate(offset, n, mask);
+    builder.AppendWord(u8tou64(mask));
+  }
+
+  BitVector bv = std::move(builder).Build();
+
+  for (uint32_t i = div_mul; i < div_mul + mod; ++i) {
+    if (res == data.Deref(i)) {
+      bv.AppendTrue();
+    } else {
+      bv.AppendFalse();
+    }
+  }
+  *out = RowMap(std::move(bv));
+}
+
+BitVector FilterIntFastest(const std::vector<uint32_t>& data, uint32_t res);
+
+BitVector FilterIntFastest(const std::vector<uint32_t>& data, uint32_t res) {
+  static constexpr uint8_t kIterations = 8;
+  static constexpr uint8_t kProcessed = (256 / 32);
+  static constexpr uint8_t kIndices = kProcessed * kIterations;
+
+  uint32_t div = static_cast<uint32_t>(data.size()) / kIndices;
+  uint32_t mod = data.size() % kIndices;
+
+  uint32_t div_mul = div * kIndices;
+
+  __m256i n = _mm256_set1_epi32(static_cast<int32_t>(res));
+
+  BitVector::Builder builder(div_mul);
+
+  for (uint32_t o = 0; o < div_mul; o += kIndices) {
+    std::array<uint8_t, kIterations> mask;
+    const uint32_t* offset = &data[o];
+    for (uint32_t i = 0; i < kIterations; ++i) {
+      __m256i h = _mm256_load_si256(reinterpret_cast<const __m256i*>(offset));
+      __m256i r = _mm256_cmpeq_epi32(n, h);
+      int m = _mm256_movemask_epi8(r);
+      mask[i] =
+          static_cast<uint8_t>(_pext_u32(static_cast<uint32_t>(m), 0x88888888));
+      offset += kProcessed;
+    }
+    builder.AppendWord(u8tou64(mask));
+  }
+
+  BitVector bv = std::move(builder).Build();
+  for (uint32_t i = div_mul; i < div_mul + mod; ++i) {
+    if (res == data[i]) {
+      bv.AppendTrue();
+    } else {
+      bv.AppendFalse();
+    }
+  }
+  return bv;
+}
 
 Table::Table() = default;
 Table::~Table() = default;
