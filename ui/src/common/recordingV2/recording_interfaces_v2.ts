@@ -46,6 +46,8 @@ export interface TargetInfo {
   targetType: 'ANDROID'|'CHROME'|'CHROME_OS'|'LINUX';
   // This is the os version. For example for ANDROID it can be 'P', 'Q', etc.
   osVersion?: string;
+  // Indicates how an Android device is recorded.
+  recordingMethod?: 'WEBSOCKET'|'WEBUSB';
 }
 
 // RecordingTargetV2 is subclassed by Android devices and the Chrome browser/OS.
