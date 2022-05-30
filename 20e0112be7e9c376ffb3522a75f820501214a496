@@ -88,6 +88,23 @@
       "parentUuid": "ff318274_2b230923",
       "revId": "20e0112be7e9c376ffb3522a75f820501214a496",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c4c14f5_1f1134cc",
+        "filename": "ui/src/frontend/modal.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-30T14:31:19Z",
+      "side": 1,
+      "message": "As discussed verbally, can you add a `close` which will call the `close` method of the Modal. This is so we can have buttons nested within the modal that will close it.",
+      "revId": "20e0112be7e9c376ffb3522a75f820501214a496",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
