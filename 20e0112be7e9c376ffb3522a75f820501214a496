@@ -34,6 +34,24 @@
       "parentUuid": "c7f723a4_14097856",
       "revId": "20e0112be7e9c376ffb3522a75f820501214a496",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff3067f9_d09a5f1e",
+        "filename": "ui/src/frontend/modal.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-30T07:40:26Z",
+      "side": 1,
+      "message": "I\u0027m not passing the buttons to the modal in the ModalDefinition because they should appear somewhere in the middle like: https://screenshot.googleplex.com/6cNq4TfLrh3ceFX, so the modal doesn\u0027t know when they are clicked.\n\nIs this alignment possible if I pass the buttons in ModalDefinition?",
+      "parentUuid": "53012768_bc34e81f",
+      "revId": "20e0112be7e9c376ffb3522a75f820501214a496",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
