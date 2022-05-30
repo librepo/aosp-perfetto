@@ -16,6 +16,24 @@
       "message": "There appears to be a conflict?",
       "revId": "3925fde74cf2c79719292f795cead18e46bcb162",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a6042bc_765bcabe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-05-30T08:19:15Z",
+      "side": 1,
+      "message": "Ah yes thanks! I think stable doesn\u0027t have the cl that this change fixes. So this is not needed.",
+      "parentUuid": "a9a659fa_79781e60",
+      "revId": "3925fde74cf2c79719292f795cead18e46bcb162",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
