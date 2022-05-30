@@ -1,6 +1,143 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bf68586_ff03b012",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-05-30T18:40:49Z",
+      "side": 1,
+      "message": "Awesome! Looking forwards to getting rid of micromodal",
+      "revId": "20e0112be7e9c376ffb3522a75f820501214a496",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5734423d_65b66b2f",
+        "filename": "ui/src/frontend/modal.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-05-30T18:40:49Z",
+      "side": 1,
+      "message": "Code below implies something should call modalContainerInstance.createNew at some point but I\u0027m not sure where.",
+      "revId": "20e0112be7e9c376ffb3522a75f820501214a496",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f9d0891_328f243b",
+        "filename": "ui/src/frontend/modal.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-05-30T18:40:49Z",
+      "side": 1,
+      "message": "So I was wondering if the API can be:\n\n  shouldShowModalDialog ? m(modalContainerInstance.foo, m(\"div\",\n    \"This is actually rendered when modalContainerInstance.render() is called at the bottom of the page.\",\n  )) : null;\n  \nThis would help ensure people don\u0027t call `modalContainerInstance.update` from places other than view()",
+      "range": {
+        "startLine": 48,
+        "startChar": 17,
+        "endLine": 48,
+        "endChar": 21
+      },
+      "revId": "20e0112be7e9c376ffb3522a75f820501214a496",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36e02406_b3595b6c",
+        "filename": "ui/src/frontend/modal.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-05-30T18:40:49Z",
+      "side": 1,
+      "message": "I think now you can use `unknown` and kill the tslint supression above. No worries if not.",
+      "range": {
+        "startLine": 61,
+        "startChar": 29,
+        "endLine": 61,
+        "endChar": 32
+      },
+      "revId": "20e0112be7e9c376ffb3522a75f820501214a496",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08a3516b_c64bf087",
+        "filename": "ui/src/frontend/modal.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-05-30T18:40:49Z",
+      "side": 1,
+      "message": "nit: extra newline",
+      "revId": "20e0112be7e9c376ffb3522a75f820501214a496",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a43f1e3f_0c5e358c",
+        "filename": "ui/src/frontend/modal.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-05-30T18:40:49Z",
+      "side": 1,
+      "message": "mithril has an onbeforeremove hook: https://mithril.js.org/lifecycle-methods.html#onbeforeremove which is supposed to help with exit animations specifically https://mithril.js.org/animation.html#animation-on-element-removal",
+      "revId": "20e0112be7e9c376ffb3522a75f820501214a496",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0009fa5a_1d8654c5",
+        "filename": "ui/src/frontend/modal.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-05-30T18:40:49Z",
+      "side": 1,
+      "message": "Is the idea that onClose is always called? I guess so because of the oneShot API? I think in this case this can be moved to the onremove() lifecycle hook (and should be less error prone there since it will always happen eventually)",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 5
+      },
+      "revId": "20e0112be7e9c376ffb3522a75f820501214a496",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7f723a4_14097856",
@@ -103,6 +240,29 @@
       "writtenOn": "2022-05-30T14:31:19Z",
       "side": 1,
       "message": "As discussed verbally, can you add a `close` which will call the `close` method of the Modal. This is so we can have buttons nested within the modal that will close it.",
+      "revId": "20e0112be7e9c376ffb3522a75f820501214a496",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45fc65d7_a17e8939",
+        "filename": "ui/src/frontend/modal.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-05-30T18:40:49Z",
+      "side": 1,
+      "message": "I hope the wrapper will not be needed if we use onbeforeremove/onremove above.",
+      "range": {
+        "startLine": 239,
+        "startChar": 7,
+        "endLine": 239,
+        "endChar": 38
+      },
       "revId": "20e0112be7e9c376ffb3522a75f820501214a496",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
