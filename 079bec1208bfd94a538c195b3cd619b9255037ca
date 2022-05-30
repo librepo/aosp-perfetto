@@ -95,6 +95,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d74455cd_63c040cd",
+        "filename": "test/trace_processor/PRESUBMIT.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-05-30T11:44:11Z",
+      "side": 1,
+      "message": "Yep, this seems to be the case (also see my reply to Lalit below).",
+      "parentUuid": "00938d64_229611c8",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 31
+      },
+      "revId": "079bec1208bfd94a538c195b3cd619b9255037ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11d6764d_7c72e77a",
