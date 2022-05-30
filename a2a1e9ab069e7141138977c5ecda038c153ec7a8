@@ -148,6 +148,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89c4b56e_72b08ac4",
+        "filename": "include/perfetto/tracing/internal/track_event_macros.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-05-30T04:35:00Z",
+      "side": 1,
+      "message": "Ah, good point, I seemed to remember you can pass non-constexpr pointers to constexpr functions as long as you don\u0027t dereference them, but turns out you do need some template indirection for that.",
+      "parentUuid": "ae4a6980_ae673c65",
+      "range": {
+        "startLine": 107,
+        "startChar": 32,
+        "endLine": 107,
+        "endChar": 52
+      },
+      "revId": "a2a1e9ab069e7141138977c5ecda038c153ec7a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9269ba73_f46d8c5d",
