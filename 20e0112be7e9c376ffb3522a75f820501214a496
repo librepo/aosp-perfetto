@@ -52,6 +52,24 @@
       "parentUuid": "53012768_bc34e81f",
       "revId": "20e0112be7e9c376ffb3522a75f820501214a496",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff318274_2b230923",
+        "filename": "ui/src/frontend/modal.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-30T13:39:00Z",
+      "side": 1,
+      "message": "I think what you need is a way to style them in CSS right?\nIMHO we should add a \"class\" to the ModalDefinition, so get propagated down.\nThat way you can define style for `.adbModalDialog button`  in css. Would that solve your problem?",
+      "parentUuid": "ff3067f9_d09a5f1e",
+      "revId": "20e0112be7e9c376ffb3522a75f820501214a496",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
