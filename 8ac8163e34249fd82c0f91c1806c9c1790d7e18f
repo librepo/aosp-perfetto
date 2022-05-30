@@ -234,6 +234,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59f0b9eb_8057182a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-05-30T14:30:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8d13d7f2_7521c126",
+      "revId": "8ac8163e34249fd82c0f91c1806c9c1790d7e18f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70ddc23f_dd0c18f7",
@@ -704,6 +722,30 @@
       "side": 1,
       "message": "That\u0027s personal, but to me, the appropriate name for these async slices are \"events\", while \"task\" is a unit of work a scheduler somewhere is responsible for.\n\nIt can go either way, I think, but I think we can make an opinionated choice here and the users will follow.",
       "parentUuid": "fa919b66_533716fa",
+      "range": {
+        "startLine": 370,
+        "startChar": 12,
+        "endLine": 370,
+        "endChar": 24
+      },
+      "revId": "8ac8163e34249fd82c0f91c1806c9c1790d7e18f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "beb1149f_ebd235c0",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-05-30T14:30:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "49d5dcc5_43f829db",
       "range": {
         "startLine": 370,
         "startChar": 12,
