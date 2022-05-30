@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "772034d9_1946b18b",
+        "filename": "src/trace_processor/metrics/sql/chrome/gesture_flow_event.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-05-30T17:26:17Z",
+      "side": 1,
+      "message": "ANCESTOR_ID here is a little confusing, since it\u0027s searching for the root ancestor, maybe rename to ROOT_ANCESTOR_ID?",
+      "revId": "0b13f8979146b570c2e12bb2b6e1d5992944460c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d293864f_04409350",
+        "filename": "src/trace_processor/metrics/sql/chrome/gesture_flow_event.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-05-30T17:26:17Z",
+      "side": 1,
+      "message": "nit: casing",
+      "range": {
+        "startLine": 255,
+        "startChar": 36,
+        "endLine": 255,
+        "endChar": 38
+      },
+      "revId": "0b13f8979146b570c2e12bb2b6e1d5992944460c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0382a980_dc307ba1",
+        "filename": "src/trace_processor/metrics/sql/chrome/gesture_flow_event.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-05-30T17:26:17Z",
+      "side": 1,
+      "message": "Did you mean to order by timestamp here?",
+      "range": {
+        "startLine": 266,
+        "startChar": 53,
+        "endLine": 266,
+        "endChar": 61
+      },
+      "revId": "0b13f8979146b570c2e12bb2b6e1d5992944460c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
