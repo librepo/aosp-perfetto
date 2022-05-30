@@ -7337,17 +7337,25 @@ message LogMessageBody {
 
 // Begin of protos/perfetto/trace/track_event/source_location.proto
 
+// A source location, represented as a native symbol.
+// This is similar to `message Frame` from
+// protos/perfetto/trace/profiling/profile_common.proto, but for abitrary
+// source code locations (for example in track event args), not stack frames.
+message UnsymbolizedSourceLocation {
+  optional uint64 mapping_id = 1;
+  optional uint64 rel_pc = 2;
+};
+
 // --------------------
 // Interned data types:
 // --------------------
 
 message SourceLocation {
   optional uint64 iid = 1;
-
-  // We intend to add a binary symbol version of this in the future.
   optional string file_name = 2;
   optional string function_name = 3;
   optional uint32 line_number = 4;
+  optional UnsymbolizedSourceLocation unsymbolized_location = 5;
 }
 
 // End of protos/perfetto/trace/track_event/source_location.proto
@@ -7888,6 +7896,16 @@ message ChromeMojoEventInfo {
   // A static string representing the mojo interface name of the message that is
   // being handled.
   optional string mojo_interface_tag = 3;
+
+  // The interface method that's being handled, represented as:
+  // - A native symbol for official Chromium builds.
+  // - A fully symbolized source location for local/debug builds.
+  // The native symbol can be symbolized after the trace is recorded.
+  // Not using a symbolized source location for official builds to reduce
+  // binary size - emitting file/function names as strings into the trace
+  // requires storing them in the binary, which causes a significant binary size
+  // bloat for Chromium.
+  optional SourceLocation mojo_interface_method = 4;
 }
 
 // End of protos/perfetto/trace/track_event/chrome_mojo_event_info.proto
