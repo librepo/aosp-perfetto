@@ -63,6 +63,30 @@
       },
       "revId": "7849c06222b21807f818505a59fc0b9546c96eb0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "032127bf_3e07d4c4",
+        "filename": "protos/perfetto/trace/track_event/chrome_mojo_event_info.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-05-30T15:01:51Z",
+      "side": 1,
+      "message": "I\u0027ve changed to reference an interned source location instead.\n\nNo, I don\u0027t think that this would make trace loading slower, it\u0027s only about having (slightly) more code for handling this arg.",
+      "parentUuid": "704768dd_eccdfca6",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 51
+      },
+      "revId": "7849c06222b21807f818505a59fc0b9546c96eb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
