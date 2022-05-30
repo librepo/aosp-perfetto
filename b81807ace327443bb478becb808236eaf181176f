@@ -93,6 +93,30 @@
       },
       "revId": "b81807ace327443bb478becb808236eaf181176f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6565d56f_b016d5db",
+        "filename": "ui/src/common/recordingV2/auth/adb_auth.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-05-30T14:43:24Z",
+      "side": 1,
+      "message": "So the fields are optional in the type: https://github.com/microsoft/TypeScript/blob/main/lib/lib.dom.d.ts#L633\n\nAs discussed on VC could we should:\n- handle errors somehow\n- use if/typeguard to narrow the type and avoid the assertExists\n\nIn general we should try to avoid assertExists when dealing with code we don\u0027t control like 3rd party and browser APIs",
+      "parentUuid": "f28189b5_10940765",
+      "range": {
+        "startLine": 112,
+        "startChar": 31,
+        "endLine": 112,
+        "endChar": 45
+      },
+      "revId": "b81807ace327443bb478becb808236eaf181176f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

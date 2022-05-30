@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfec8901_b1094740",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-05-30T14:43:24Z",
+      "side": 1,
+      "message": "nit: Could we do this check only in one place?",
+      "range": {
+        "startLine": 291,
+        "startChar": 21,
+        "endLine": 291,
+        "endChar": 51
+      },
+      "revId": "1090dee477a3c6e3a6e52ea3df61f155993279ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7767c36f_fb42ebb2",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-05-30T14:43:24Z",
+      "side": 1,
+      "message": "I would consider extracting this into some class which handles:\n\n- Saving/loading using navigator.credentials\n- Remembering the current |key| value\n\nit could have just two methods:\n\n  // Finds a key, by priority:\n  // - looking in memory (i.e. this.key)\n  // - looking in the credential store\n  // - and finally creating one from scratch if needed\n  async getKey(): AdbKey {\n     ...\n  }\n  // Update credential store if needed:\n  async maybeStoreKey(): void {\n    // ...\n  }",
+      "range": {
+        "startLine": 299,
+        "startChar": 0,
+        "endLine": 306,
+        "endChar": 70
+      },
+      "revId": "1090dee477a3c6e3a6e52ea3df61f155993279ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10843ca6_73026dc5",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-05-30T14:43:24Z",
+      "side": 1,
+      "message": "The control flow in this method is very complicated I think it could be simpler if it was like:\n\n  const key \u003d await getKey();\n  if (await authWithPrivate(key)) {\n    continue;\n  }\n  await authWithPublic(key);\n  await maybeStoreKey(key);",
+      "range": {
+        "startLine": 317,
+        "startChar": 10,
+        "endLine": 317,
+        "endChar": 11
+      },
+      "revId": "1090dee477a3c6e3a6e52ea3df61f155993279ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c70cf774_8b66edc8",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-05-30T14:43:24Z",
+      "side": 1,
+      "message": "As discussed over VC lets make one key in total vs one per device.",
+      "range": {
+        "startLine": 396,
+        "startChar": 22,
+        "endLine": 396,
+        "endChar": 53
+      },
+      "revId": "1090dee477a3c6e3a6e52ea3df61f155993279ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34d5c4b4_6118e847",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-05-30T14:43:24Z",
+      "side": 1,
+      "message": "As discussed over VC lets make one key in total vs one per device.",
+      "range": {
+        "startLine": 398,
+        "startChar": 32,
+        "endLine": 398,
+        "endChar": 57
+      },
+      "revId": "1090dee477a3c6e3a6e52ea3df61f155993279ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
