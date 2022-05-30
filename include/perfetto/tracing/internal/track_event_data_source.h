@@ -97,6 +97,21 @@ static constexpr bool IsValidTimestamp() {
   return true;
 }
 
+template <typename T>
+static constexpr std::false_type IsValidEventNameType(T) {
+  return {};
+}
+static constexpr std::true_type IsValidEventNameType(std::nullptr_t) {
+  return {};
+}
+template <size_t N>
+static constexpr std::true_type IsValidEventNameType(const char (&)[N]) {
+  return {};
+}
+static constexpr std::true_type IsValidEventNameType(perfetto::StaticString) {
+  return {};
+}
+
 }  // namespace
 
 // Traits for dynamic categories.
@@ -234,10 +249,12 @@ class TrackEventDataSource
   // - Zero or one lambda.
 
   // Trace point which does not take a track or timestamp.
-  template <typename CategoryType, typename... Arguments>
+  template <typename CategoryType,
+            typename EventNameType,
+            typename... Arguments>
   static void TraceForCategory(uint32_t instances,
                                const CategoryType& category,
-                               const char* event_name,
+                               EventNameType event_name,
                                perfetto::protos::pbzero::TrackEvent::Type type,
                                Arguments&&... args) PERFETTO_NO_INLINE {
     TraceForCategoryImpl(instances, category, event_name, type,
@@ -253,12 +270,13 @@ class TrackEventDataSource
   // parsing track as a part of Arguments...).
   template <typename TrackType,
             typename CategoryType,
+            typename EventNameType,
             typename... Arguments,
             typename TrackTypeCheck = typename std::enable_if<
                 std::is_convertible<TrackType, Track>::value>::type>
   static void TraceForCategory(uint32_t instances,
                                const CategoryType& category,
-                               const char* event_name,
+                               EventNameType event_name,
                                perfetto::protos::pbzero::TrackEvent::Type type,
                                TrackType&& track,
                                Arguments&&... args) PERFETTO_NO_INLINE {
@@ -269,13 +287,14 @@ class TrackEventDataSource
 
   // Trace point which takes a timestamp, but not track.
   template <typename CategoryType,
+            typename EventNameType,
             typename TimestampType = uint64_t,
             typename... Arguments,
             typename TimestampTypeCheck = typename std::enable_if<
                 IsValidTimestamp<TimestampType>()>::type>
   static void TraceForCategory(uint32_t instances,
                                const CategoryType& category,
-                               const char* event_name,
+                               EventNameType event_name,
                                perfetto::protos::pbzero::TrackEvent::Type type,
                                TimestampType&& timestamp,
                                Arguments&&... args) PERFETTO_NO_INLINE {
@@ -288,6 +307,7 @@ class TrackEventDataSource
   // Trace point which takes a timestamp and a track.
   template <typename TrackType,
             typename CategoryType,
+            typename EventNameType,
             typename TimestampType = uint64_t,
             typename... Arguments,
             typename TrackTypeCheck = typename std::enable_if<
@@ -296,7 +316,7 @@ class TrackEventDataSource
                 IsValidTimestamp<TimestampType>()>::type>
   static void TraceForCategory(uint32_t instances,
                                const CategoryType& category,
-                               const char* event_name,
+                               EventNameType event_name,
                                perfetto::protos::pbzero::TrackEvent::Type type,
                                TrackType&& track,
                                TimestampType&& timestamp,
@@ -308,10 +328,10 @@ class TrackEventDataSource
   }
 
   // Trace point with with a counter sample.
-  template <typename CategoryType, typename ValueType>
+  template <typename CategoryType, typename EventNameType, typename ValueType>
   static void TraceForCategory(uint32_t instances,
                                const CategoryType& category,
-                               const char*,
+                               EventNameType,
                                perfetto::protos::pbzero::TrackEvent::Type type,
                                CounterTrack track,
                                ValueType value) PERFETTO_ALWAYS_INLINE {
@@ -322,13 +342,14 @@ class TrackEventDataSource
 
   // Trace point with with a timestamp and a counter sample.
   template <typename CategoryType,
+            typename EventNameType,
             typename TimestampType = uint64_t,
             typename TimestampTypeCheck = typename std::enable_if<
                 IsValidTimestamp<TimestampType>()>::type,
             typename ValueType>
   static void TraceForCategory(uint32_t instances,
                                const CategoryType& category,
-                               const char*,
+                               EventNameType,
                                perfetto::protos::pbzero::TrackEvent::Type type,
                                CounterTrack track,
                                TimestampType timestamp,
@@ -435,6 +456,7 @@ class TrackEventDataSource
   };
 
   template <typename CategoryType,
+            typename EventNameType,
             typename TrackType = Track,
             typename TimestampType = uint64_t,
             typename TimestampTypeCheck = typename std::enable_if<
@@ -445,7 +467,7 @@ class TrackEventDataSource
   static void TraceForCategoryImpl(
       uint32_t instances,
       const CategoryType& category,
-      const char* event_name,
+      EventNameType event_name,
       perfetto::protos::pbzero::TrackEvent::Type type,
       const TrackType& track,
       const TimestampType& timestamp,
@@ -503,7 +525,7 @@ class TrackEventDataSource
             }
             if (!on_current_thread_track)
               event_ctx.event()->set_track_uuid(track.uuid);
-            WriteTrackEventArgs(std::move(event_ctx),
+            WriteTrackEventArgs(event_name, std::move(event_ctx),
                                 std::forward<Arguments>(args)...);
           }  // event_ctx
         });
