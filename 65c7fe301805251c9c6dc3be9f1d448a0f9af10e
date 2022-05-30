@@ -16,6 +16,23 @@
       "message": "PTAL thanks!",
       "revId": "65c7fe301805251c9c6dc3be9f1d448a0f9af10e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4be0c292_8d58f833",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-05-30T16:42:30Z",
+      "side": 1,
+      "message": "+2 based on a surface level understanding of LUCI wiring. Thanks!",
+      "revId": "65c7fe301805251c9c6dc3be9f1d448a0f9af10e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
