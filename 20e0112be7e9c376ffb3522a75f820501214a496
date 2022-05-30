@@ -70,6 +70,24 @@
       "parentUuid": "ff3067f9_d09a5f1e",
       "revId": "20e0112be7e9c376ffb3522a75f820501214a496",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e1c2b1c_946d8507",
+        "filename": "ui/src/frontend/modal.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-30T13:40:58Z",
+      "side": 1,
+      "message": "It\u0027s styling of the button, but also placement with respect to the other text(for instance in a flexbox container). Can that be achieved only with a css class?",
+      "parentUuid": "ff318274_2b230923",
+      "revId": "20e0112be7e9c376ffb3522a75f820501214a496",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
