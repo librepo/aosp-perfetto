@@ -39,6 +39,30 @@
       },
       "revId": "7849c06222b21807f818505a59fc0b9546c96eb0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "704768dd_eccdfca6",
+        "filename": "protos/perfetto/trace/track_event/chrome_mojo_event_info.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-05-30T14:29:56Z",
+      "side": 1,
+      "message": "I think supporting interning makes sense myself, for really common mojo methods we see them super frequently, and will save a fair bit here. Since we\u0027re switching from a small iid (varint encoded) for two uint64s which probably are much larger offsets then the iid (since the binary is unlikely to be as small as the arbitrary offsets we need).\n\nUnless we think the complexity in trace_processor is going to lead to a large loading slow down, we should intern it. The proto format is geared towards efficient to write not efficient to parse, but if it isn\u0027t a huge saving in writing but a huge regression in import time I could see the argument against.",
+      "parentUuid": "3587c559_068a03bd",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 51
+      },
+      "revId": "7849c06222b21807f818505a59fc0b9546c96eb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
