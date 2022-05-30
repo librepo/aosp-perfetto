@@ -890,6 +890,24 @@
       "parentUuid": "750437fe_abf651e7",
       "revId": "8ac8163e34249fd82c0f91c1806c9c1790d7e18f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "821bc821_06b7d84a",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-05-30T14:33:58Z",
+      "side": 1,
+      "message": "Ack.\n\nI\u0027ll continue looking into how to make chrome_process more reliable.",
+      "parentUuid": "f1384610_dcc228a4",
+      "revId": "8ac8163e34249fd82c0f91c1806c9c1790d7e18f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
