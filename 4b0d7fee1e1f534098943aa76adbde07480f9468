@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "375a032a_beb1b00d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-05-30T17:34:51Z",
+      "side": 1,
+      "message": "[Decided to not merge it for time being. Giving self \"-2\" to avoid merging it by mistake]",
+      "revId": "4b0d7fee1e1f534098943aa76adbde07480f9468",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
