@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3587c559_068a03bd",
+        "filename": "protos/perfetto/trace/track_event/chrome_mojo_event_info.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-05-30T09:43:57Z",
+      "side": 1,
+      "message": "Now there\u0027s also a question of whether we want to intern this.\n\nInterning could potentially make the trace smaller (or more like leave more space for other data), but would require some extra steps in Trace Processor for the new arg.",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 51
+      },
+      "revId": "7849c06222b21807f818505a59fc0b9546c96eb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
