@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac4d18d7_89817029",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-05-31T11:13:10Z",
+      "side": 1,
+      "message": "Right but you can extract the code into a common method I think, see comments in new file.",
+      "parentUuid": "dae1cd76_c1b73332",
+      "range": {
+        "startLine": 291,
+        "startChar": 21,
+        "endLine": 291,
+        "endChar": 51
+      },
+      "revId": "1090dee477a3c6e3a6e52ea3df61f155993279ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7767c36f_fb42ebb2",
