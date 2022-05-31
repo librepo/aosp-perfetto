@@ -26,6 +26,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3a057d4a_73da7dfe",
+        "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_caused_by_scheduling.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-05-31T13:49:54Z",
+      "side": 1,
+      "message": "Given that we now are looking at:\na) long tasks and\nb) scheduling delay\n\nI would recommend finding a way to measure both them in a way that can be directly compared (so we would be able to directly answer the question of \"how scheduling issues compare with long tasks\").\n\nOne way to achieve that would be to start at the root of the problem (\"input handling intervals of longer than 8 ms\") and split it into several parts:\n1. The intersection of the first task with the left boundary of the processing interval. \n2. The other non-java tasks.\n3. The other java tasks.\n\nThen we would be able to compute sums of the sums of all categories and directly compare them.\n\nWDYT?",
+      "range": {
+        "startLine": 26,
+        "startChar": 20,
+        "endLine": 26,
+        "endChar": 46
+      },
+      "revId": "82aadf5f490e60b46d78dd8c734463e5ec6acd45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b20312de_1fb61416",
+        "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_caused_by_scheduling.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-05-31T13:49:54Z",
+      "side": 1,
+      "message": "nit: could we have a more unique name here as well (ideally prefixed with \"chrome_\").",
+      "range": {
+        "startLine": 26,
+        "startChar": 20,
+        "endLine": 26,
+        "endChar": 46
+      },
+      "revId": "82aadf5f490e60b46d78dd8c734463e5ec6acd45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4c5ae64_e3b68161",
+        "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_caused_by_scheduling.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-05-31T13:49:54Z",
+      "side": 1,
+      "message": "You probably would also want to exclude choreographer as well.",
+      "range": {
+        "startLine": 44,
+        "startChar": 27,
+        "endLine": 44,
+        "endChar": 31
+      },
+      "revId": "82aadf5f490e60b46d78dd8c734463e5ec6acd45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d9df4dc_3d04ec9b",
         "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_caused_by_scheduling.sql",
         "patchSetId": 2
