@@ -29,9 +29,13 @@ REGEX = re.compile(
 
 
 def run_tp_until_ingestion(args, env):
-  tp_args = [os.path.join(args.out, 'trace_processor_shell'), args.trace_file]
+  tp_args = [
+      "perf", "record", "-g", "--",
+      os.path.join(args.out, 'trace_processor_shell'), args.trace_file
+  ]
   if not args.ftrace_raw:
     tp_args.append('--no-ftrace-raw')
+  print(' '.join(tp_args))
   tp = subprocess.Popen(
       tp_args,
       stdin=subprocess.PIPE,
@@ -68,6 +72,7 @@ def heap_profile_run(args, dump_at_max: bool):
   ]
   if dump_at_max:
     profile_args.append('--dump-at-max')
+  print(profile_args)
   config = subprocess.check_output(
       profile_args,
       stderr=subprocess.DEVNULL,
