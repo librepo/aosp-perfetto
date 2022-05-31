@@ -60,6 +60,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3a5c10d4_3530f62d",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks_delaying_input_processing.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-05-31T13:35:48Z",
+      "side": 1,
+      "message": "Working with concat\u0027ed slice ids is hard (and usually we would want to perform various analysis on the slice ids, so I\u0027d recommend creating a separate unaggregated view here, which would just have a separate rows for each (gesture_scroll_update_id, trace_id) and then building helper views on top of it.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 37
+      },
+      "revId": "c31ea0c05ca3a26510c479b1613e28b734967765",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f3906654_c6f43089",
         "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks_delaying_input_processing.sql",
         "patchSetId": 1
@@ -71,6 +94,29 @@
       "writtenOn": "2022-05-25T15:33:56Z",
       "side": 1,
       "message": "Also thread_dur might be an interesting one to have output as well (denotes if its descheduled or busy time)",
+      "revId": "c31ea0c05ca3a26510c479b1613e28b734967765",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "290bafda_d4c2961f",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks_delaying_input_processing.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-05-31T13:35:48Z",
+      "side": 1,
+      "message": "One thing to keep in mind here are system traces – there we can have multiple instance of chrome running (i.e. canary / dev / beta / stable are all different Android apps), so we should tie a given window to a specific thread and filter by utid here.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 0
+      },
       "revId": "c31ea0c05ca3a26510c479b1613e28b734967765",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
