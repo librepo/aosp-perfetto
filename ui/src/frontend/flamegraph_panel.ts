@@ -176,8 +176,8 @@ export class FlamegraphDetailsPanel extends Panel<FlamegraphDetailsPanelAttrs> {
     return m(Modal, {
       title: 'The flamegraph is incomplete',
       vAlign: 'TOP',
-      content: m('div',
-          'The current trace does not have a fully formed flamegraph'),
+      content:
+          m('div', 'The current trace does not have a fully formed flamegraph'),
       buttons: [
         {
           text: 'Show the errors',

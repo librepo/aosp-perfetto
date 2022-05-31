@@ -1,0 +1,105 @@
+// Copyright (C) 2022 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+import {
+  showConnectionLostError,
+  showNoDeviceSelected,
+  showWebUSBError
+} from '../../frontend/error_dialog';
+import {OnMessageCallback} from './recording_interfaces_v2';
+import {
+  PARSING_UNABLE_TO_DECODE_METHOD,
+  PARSING_UNKNWON_REQUEST_ID,
+  PARSING_UNRECOGNIZED_MESSAGE,
+  PARSING_UNRECOGNIZED_PORT
+} from './traced_tracing_session';
+
+export function showRecordingModal(message: string): void {
+  if (message === 'Unable to claim interface.') {
+    showWebUSBError();
+  } else if (
+      [
+        'A transfer error has occurred.',
+        'The device was disconnected.',
+        'The transfer was cancelled.'
+      ].includes(message) ||
+      isDeviceDisconnectedError(message)) {
+    showConnectionLostError();
+  } else if (message === 'No device selected.') {
+    showNoDeviceSelected();
+  } else if (isParsingError(message)) {
+  } else {
+    // wrap the message in an Error object so it gets a stack
+    throw new Error(`${message}`);
+  }
+}
+
+// Map an error thrown by a WebUSB API to a ErrorMetadataType
+export async function wrapRecordingError<T>(
+    promise: Promise<T>, callback: OnMessageCallback): Promise<T|undefined> {
+  try {
+    return await promise;
+  } catch (e) {
+    // sometimes the message is wrapped in an Error object, sometimes not
+    callback(getErrorMessage(e));
+    return undefined;
+  }
+}
+
+interface ErrorLikeObject {
+  message?: unknown;
+  error?: {message?: unknown};
+  stack?: unknown;
+  code?: unknown;
+}
+
+// Attempt to coerce an error object into a string message.
+// Sometimes an error message is wrapped in an Error object, sometimes not.
+function getErrorMessage(e: unknown|undefined|null) {
+  if (e && typeof e === 'object') {
+    const errorObject = e as ErrorLikeObject;
+    if (errorObject.message) {  // regular Error Object
+      return String(errorObject.message);
+    } else if (errorObject.error?.message) {  // API result
+      return String(errorObject.error.message);
+    }
+  }
+  const asString = String(e);
+  if (asString === '[object Object]') {
+    try {
+      return JSON.stringify(e);
+    } catch (stringifyError) {
+      // ignore failures and just fall through
+    }
+  }
+  return asString;
+}
+
+function isDeviceDisconnectedError(message: string) {
+  return message.includes('Device with serial') &&
+      message.includes('was disconnected.');
+}
+
+function isParsingError(message: string) {
+  for (const parsingIssue
+           of [PARSING_UNKNWON_REQUEST_ID,
+               PARSING_UNABLE_TO_DECODE_METHOD,
+               PARSING_UNRECOGNIZED_PORT,
+               PARSING_UNRECOGNIZED_MESSAGE]) {
+    if (message.includes(parsingIssue)) {
+      return true;
+    }
+  }
+  return false;
+}

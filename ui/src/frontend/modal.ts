@@ -63,7 +63,7 @@ type AnyAttrsVnode = m.Vnode<any, {}>;
 export interface ModalDefinition {
   title: string;
   content: AnyAttrsVnode;
-  vAlign?: 'MIDDLE' /* default */ | 'TOP';
+  vAlign?: 'MIDDLE' /* default */|'TOP';
   buttons?: Button[];
   onClose?: () => void;
 }
@@ -80,7 +80,7 @@ export interface Button {
 // position: absolute, so the modal dialog will be relative to the surrounding
 // DOM.
 export class Modal implements m.ClassComponent<ModalDefinition> {
-  private state : 'VISIBLE' | 'FADING_OUT' | 'DISMISSED' = 'VISIBLE';
+  private state: 'VISIBLE'|'FADING_OUT'|'DISMISSED' = 'VISIBLE';
   private onClose?: () => void;
   private onCloseCalled = false;
 
@@ -102,15 +102,17 @@ export class Modal implements m.ClassComponent<ModalDefinition> {
 
     const buttons: Array<m.Vnode<Button>> = [];
     for (const button of vnode.attrs.buttons || []) {
-      buttons.push(m('button.modal-btn', {
-        class: button.primary ? 'modal-btn-primary' : '',
-        id: button.id,
-        onclick: () => {
-          this.close();
-          if (button.action !== undefined) button.action();
-        },
-      },
-      button.text));
+      buttons.push(
+          m('button.modal-btn',
+            {
+              class: button.primary ? 'modal-btn-primary' : '',
+              id: button.id,
+              onclick: () => {
+                this.close();
+                if (button.action !== undefined) button.action();
+              },
+            },
+            button.text));
     }
 
     const attrs = vnode.attrs;
@@ -134,11 +136,11 @@ export class Modal implements m.ClassComponent<ModalDefinition> {
                     'button[aria-label=Close Modal]',
                     {onclick: () => this.close()},
                     m.trust('&#x2715'),
+                    ),
                 ),
-            ),
             m('main', attrs.content),
             m('footer', buttons),
-        ));
+            ));
   }
 
   oncreate(vnode: m.VnodeDOM<ModalDefinition>) {
@@ -246,12 +248,12 @@ export class ModalContainer {
         //     This is achieved by clearing `this.attrs` and re-rendering.
         //  3. Resolve the caller's onClose promise (A).
         const callerOnClose = (this.attrs || {}).onClose;
-        this.attrs = undefined; // Will cause the next render() to return null.
+        this.attrs = undefined;  // Will cause the next render() to return null.
         globals.rafScheduler.scheduleFullRedraw();
         if (callerOnClose !== undefined) {
           callerOnClose();
         }
-      }, // onClose.
+      },  // onClose.
     })];
   }
 }
