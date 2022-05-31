@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "562f426e_038226ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1651802
+      },
+      "writtenOn": "2022-05-31T15:56:51Z",
+      "side": 1,
+      "message": "Hector,\n\nCan you help me with the perfetto CI failure?\nI have no clue of it.",
+      "revId": "d4ca5d1ce9c64c3f6391e67f02da574dc8ed7ec6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
