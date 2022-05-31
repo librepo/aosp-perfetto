@@ -52,6 +52,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a81c201_1dc21f32",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-31T14:14:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "802c3f97_1167a58c",
+      "revId": "a381119bb309c820e135a36daee51b0592dad5dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59fa7c99_36d3bbc8",
@@ -65,6 +83,30 @@
       "writtenOn": "2022-05-31T11:05:20Z",
       "side": 1,
       "message": "Why does it matter if it\u0027s a new key or not?\nIf it\u0027s new we know the authWithPrivate will fail ...but it could fail in any case. Can we always try the private key then the public auth?\nafaik there is no downside to that (other than one more RTT)\nand then we\u0027ll have one less codepath to maintain.",
+      "range": {
+        "startLine": 287,
+        "startChar": 0,
+        "endLine": 287,
+        "endChar": 38
+      },
+      "revId": "a381119bb309c820e135a36daee51b0592dad5dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c9023e2_0dead582",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-31T14:14:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59fa7c99_36d3bbc8",
       "range": {
         "startLine": 287,
         "startChar": 0,
@@ -98,6 +140,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e02307ee_b0bf79c7",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-31T14:14:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8dc220e7_8bf561b2",
+      "range": {
+        "startLine": 295,
+        "startChar": 22,
+        "endLine": 295,
+        "endChar": 59
+      },
+      "revId": "a381119bb309c820e135a36daee51b0592dad5dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fec428a9_df6cca68",
@@ -111,6 +177,30 @@
       "writtenOn": "2022-05-31T11:05:20Z",
       "side": 1,
       "message": "hopefully we can get to the stage where both of these are used exactly once above. If so we can inline these.",
+      "range": {
+        "startLine": 353,
+        "startChar": 2,
+        "endLine": 364,
+        "endChar": 3
+      },
+      "revId": "a381119bb309c820e135a36daee51b0592dad5dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5b7af21_7b4a3ad4",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-31T14:14:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fec428a9_df6cca68",
       "range": {
         "startLine": 353,
         "startChar": 2,
@@ -168,6 +258,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f037ece_2b29d5ac",
+        "filename": "ui/src/common/recordingV2/auth/adb_auth.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-31T14:14:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2eb3f12_bf9aa6b6",
+      "range": {
+        "startLine": 116,
+        "startChar": 2,
+        "endLine": 116,
+        "endChar": 69
+      },
+      "revId": "a381119bb309c820e135a36daee51b0592dad5dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e66ead59_f191743e",
@@ -209,6 +323,54 @@
         "startChar": 24,
         "endLine": 209,
         "endChar": 46
+      },
+      "revId": "a381119bb309c820e135a36daee51b0592dad5dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4025e276_4299904f",
+        "filename": "ui/src/common/recordingV2/auth/adb_auth.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-31T14:14:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e00aaa7_d5faa887",
+      "range": {
+        "startLine": 209,
+        "startChar": 24,
+        "endLine": 209,
+        "endChar": 46
+      },
+      "revId": "a381119bb309c820e135a36daee51b0592dad5dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5ae45bd_d7ed7506",
+        "filename": "ui/src/common/recordingV2/auth/adb_auth.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-31T14:14:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e66ead59_f191743e",
+      "range": {
+        "startLine": 209,
+        "startChar": 52,
+        "endLine": 209,
+        "endChar": 53
       },
       "revId": "a381119bb309c820e135a36daee51b0592dad5dd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
@@ -261,6 +423,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a113e45_92b30f13",
+        "filename": "ui/src/common/recordingV2/auth/adb_key_manager.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-31T14:14:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9973be28_552a4b50",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 41
+      },
+      "revId": "a381119bb309c820e135a36daee51b0592dad5dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e57a82d3_31443e66",
@@ -274,6 +460,30 @@
       "writtenOn": "2022-05-31T10:57:13Z",
       "side": 1,
       "message": "what if the deswerialization fails? Eg. what if the user accidentally types some random stuff in the password field? We should tell users that it happened with some graceful dialog. In that case we should also wipe the credentials and start with a new one (As if we never stored it)",
+      "range": {
+        "startLine": 59,
+        "startChar": 26,
+        "endLine": 59,
+        "endChar": 40
+      },
+      "revId": "a381119bb309c820e135a36daee51b0592dad5dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8bd21de_11a26492",
+        "filename": "ui/src/common/recordingV2/auth/adb_key_manager.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-31T14:14:58Z",
+      "side": 1,
+      "message": "The deserialisation can fail here. But also it can fail on sign, where we create the RSA key.\n\nI\u0027ll add TODOs for now in both places, and handle them in a consistent way with other errors from webusb and other parts.That will be in a CL I\u0027m working on in parallel at the moment.",
+      "parentUuid": "e57a82d3_31443e66",
       "range": {
         "startLine": 59,
         "startChar": 26,
@@ -307,6 +517,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cbdc368_02b3747c",
+        "filename": "ui/src/common/recordingV2/auth/adb_key_manager.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-31T14:14:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "585ce81b_45ac6b0d",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 5
+      },
+      "revId": "a381119bb309c820e135a36daee51b0592dad5dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb130f6a_5006568b",
@@ -320,6 +554,30 @@
       "writtenOn": "2022-05-31T11:13:10Z",
       "side": 1,
       "message": "Avoid assertExists here. It means there is a temporal dependence between this method and the one above (you have to call them in order). It\u0027s better if we can avoid this[1].\n\nwe can do:\n\n  password: await this.getKey()\n  \ninstead, or we can make this method take the key:\n\n  async maybeStoreKey(key) {\n    // ...\n  }\n  \nthat way people can\u0027t call the method wrong.\n\n\n[1] https://blog.ploeh.dk/2011/05/24/DesignSmellTemporalCoupling/",
+      "range": {
+        "startLine": 78,
+        "startChar": 16,
+        "endLine": 78,
+        "endChar": 29
+      },
+      "revId": "a381119bb309c820e135a36daee51b0592dad5dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f16b411_454ca089",
+        "filename": "ui/src/common/recordingV2/auth/adb_key_manager.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-31T14:14:58Z",
+      "side": 1,
+      "message": "I was balancing between having this coupling and caching another key than the one stored as a field. The second approach is problematic too because the two datastores can become inconsistent.\n\nAnyway, I will do the option you suggested and also extract the method as a standalone function. It won\u0027t solve the possible data inconsistencies, but at least it will highlight that we\u0027re not caching the key kept as a field in `AdbKeyManager`.",
+      "parentUuid": "bb130f6a_5006568b",
       "range": {
         "startLine": 78,
         "startChar": 16,
@@ -376,6 +634,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2035865d_b4d7c5f3",
+        "filename": "ui/src/common/recordingV2/auth/credentials_interfaces.d.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-31T14:14:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68dd26ba_9dccb8f0",
+      "range": {
+        "startLine": 16,
+        "startChar": 3,
+        "endLine": 16,
+        "endChar": 19
+      },
+      "revId": "a381119bb309c820e135a36daee51b0592dad5dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3305dd45_64637c4c",
@@ -389,6 +671,24 @@
       "writtenOn": "2022-05-31T10:57:13Z",
       "side": 1,
       "message": "Add a comment\n\n// Make sure we\u0027re a module\n\nWhen I saw this I initially thought \"this is a leftover\". But then I realized you actually need this.",
+      "revId": "a381119bb309c820e135a36daee51b0592dad5dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c7dbcde_72e22b7f",
+        "filename": "ui/src/common/recordingV2/auth/credentials_interfaces.d.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-31T14:14:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3305dd45_64637c4c",
       "revId": "a381119bb309c820e135a36daee51b0592dad5dd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
