@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f8ea5c4_8e63ffe7",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-31T09:48:38Z",
+      "side": 1,
+      "message": "As discussed, we can\u0027t pass the id as an argument. The user has to choose the credentials.",
+      "parentUuid": "c653cab9_0de6056d",
+      "range": {
+        "startLine": 295,
+        "startChar": 19,
+        "endLine": 295,
+        "endChar": 58
+      },
+      "revId": "67f7f17c1e60143cb5df075778d5f347c7f552a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f52a9fd9_64100eb9",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "As discussed on VC could we use a typeguard here.",
       "parentUuid": "7eda9dec_8e4bf9e9",
+      "range": {
+        "startLine": 292,
+        "startChar": 0,
+        "endLine": 296,
+        "endChar": 76
+      },
+      "revId": "67f7f17c1e60143cb5df075778d5f347c7f552a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1079ba5a_e9c32017",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-31T09:48:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfa7055c_218d5fc0",
       "range": {
         "startLine": 292,
         "startChar": 0,
@@ -267,6 +315,30 @@
       "side": 1,
       "message": "As discussed on VC could we use a single key rather than a key per device.",
       "parentUuid": "2b2217bc_ab177cf9",
+      "range": {
+        "startLine": 381,
+        "startChar": 32,
+        "endLine": 381,
+        "endChar": 56
+      },
+      "revId": "67f7f17c1e60143cb5df075778d5f347c7f552a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39eaa8a4_f8e2b886",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-05-31T09:48:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d231027c_26a63e06",
       "range": {
         "startLine": 381,
         "startChar": 32,
