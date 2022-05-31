@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08b3c227_1d1429cc",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-05-31T16:30:59Z",
+      "side": 1,
+      "message": "I\u0027d recommend explicitly checking GetStaticString / StaticString and DynamicString here separately (probably by specialising this template for DynamicStrings) rather than supporting GetStaticString(DynamicString), which is confusing.",
+      "range": {
+        "startLine": 111,
+        "startChar": 20,
+        "endLine": 111,
+        "endChar": 35
+      },
+      "revId": "add4603cf8fd8976f7799795bf958b68f5a70828",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e959ec6a_4941bca0",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-05-31T16:30:59Z",
+      "side": 1,
+      "message": "nit: \u0026 as it can\u0027t be null?",
+      "range": {
+        "startLine": 468,
+        "startChar": 72,
+        "endLine": 468,
+        "endChar": 73
+      },
+      "revId": "add4603cf8fd8976f7799795bf958b68f5a70828",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2932c08f_2201472d",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-05-31T16:30:59Z",
+      "side": 1,
+      "message": "We currently write static names inside TrackEventInternal::WriteEvent.\n\nCould we ensure that we write static and dynamic names in the same place (or next to each other)?\n\nMaybe by having WriteTrackEventName(event, StaticString) and WriteTrackEventName(event, DynamicString) and just calling WriteTrackEventName at the appropriate point in time.",
+      "range": {
+        "startLine": 545,
+        "startChar": 0,
+        "endLine": 545,
+        "endChar": 75
+      },
+      "revId": "add4603cf8fd8976f7799795bf958b68f5a70828",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07e12b36_84fc6483",
+        "filename": "include/perfetto/tracing/string_helpers.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-05-31T16:30:59Z",
+      "side": 1,
+      "message": "Hm, why do we support GetStaticString(DynamicString) here? This is misleading as we can\u0027t really cast a DynamicString to a static one.",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 0
+      },
+      "revId": "add4603cf8fd8976f7799795bf958b68f5a70828",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8a5fd80_8205700d",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-05-31T16:30:59Z",
+      "side": 1,
+      "message": "Why do we need to add this overload? Is it because of the overload issues?\n\nI\u0027d hope that StaticString being implicitly-constructible from static char arrays should be enough?\n\nAlso, why didn\u0027t we need this before?",
+      "range": {
+        "startLine": 263,
+        "startChar": 0,
+        "endLine": 267,
+        "endChar": 0
+      },
+      "revId": "add4603cf8fd8976f7799795bf958b68f5a70828",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c33d09e7_fc6b051e",
+        "filename": "include/perfetto/tracing/track_event_legacy.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-05-31T16:30:59Z",
+      "side": 1,
+      "message": "I\u0027m not quite sure we would want to use ::perfetto::StaticString here now — we would want to support dynamic strings as well and correctly plumb them further down.",
+      "range": {
+        "startLine": 445,
+        "startChar": 16,
+        "endLine": 445,
+        "endChar": 46
+      },
+      "revId": "add4603cf8fd8976f7799795bf958b68f5a70828",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05c0e2f6_51a09a7f",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3233,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-05-31T16:30:59Z",
+      "side": 1,
+      "message": "Could we add a test for legacy macros as well?",
+      "range": {
+        "startLine": 3233,
+        "startChar": 2,
+        "endLine": 3233,
+        "endChar": 19
+      },
+      "revId": "add4603cf8fd8976f7799795bf958b68f5a70828",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
