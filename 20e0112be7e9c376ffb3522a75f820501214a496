@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "873994b1_75e23003",
+        "filename": "ui/src/frontend/modal.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-31T18:55:26Z",
+      "side": 1,
+      "message": "createNew is really only called by the one-shot showModal() method. This is to guarantee that if you call showModal() N times in rapid succession, the last one has effect.",
+      "parentUuid": "5734423d_65b66b2f",
+      "revId": "20e0112be7e9c376ffb3522a75f820501214a496",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f9d0891_328f243b",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-05-30T18:40:49Z",
       "side": 1,
       "message": "So I was wondering if the API can be:\n\n  shouldShowModalDialog ? m(modalContainerInstance.foo, m(\"div\",\n    \"This is actually rendered when modalContainerInstance.render() is called at the bottom of the page.\",\n  )) : null;\n  \nThis would help ensure people don\u0027t call `modalContainerInstance.update` from places other than view()",
+      "range": {
+        "startLine": 48,
+        "startChar": 17,
+        "endLine": 48,
+        "endChar": 21
+      },
+      "revId": "20e0112be7e9c376ffb3522a75f820501214a496",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b6b8645_38e64908",
+        "filename": "ui/src/frontend/modal.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-31T18:55:26Z",
+      "side": 1,
+      "message": "Hmm it\u0027s not that easy because the thing that m() expects must be a class, not an instnace. (I tried to cheat and very bad/subtle things happened to |this|)",
+      "parentUuid": "6f9d0891_328f243b",
       "range": {
         "startLine": 48,
         "startChar": 17,
@@ -81,6 +123,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "987c9760_0eba09c4",
+        "filename": "ui/src/frontend/modal.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-31T18:55:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36e02406_b3595b6c",
+      "range": {
+        "startLine": 61,
+        "startChar": 29,
+        "endLine": 61,
+        "endChar": 32
+      },
+      "revId": "20e0112be7e9c376ffb3522a75f820501214a496",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08a3516b_c64bf087",
@@ -94,6 +160,24 @@
       "writtenOn": "2022-05-30T18:40:49Z",
       "side": 1,
       "message": "nit: extra newline",
+      "revId": "20e0112be7e9c376ffb3522a75f820501214a496",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43de7750_e1d7911e",
+        "filename": "ui/src/frontend/modal.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-31T18:55:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08a3516b_c64bf087",
       "revId": "20e0112be7e9c376ffb3522a75f820501214a496",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -115,6 +199,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7abc4b0a_3d3fadc9",
+        "filename": "ui/src/frontend/modal.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-31T18:55:26Z",
+      "side": 1,
+      "message": "Great idea. I had to decouple in an outer/inner component but worked and it\u0027s nicer.",
+      "parentUuid": "a43f1e3f_0c5e358c",
+      "revId": "20e0112be7e9c376ffb3522a75f820501214a496",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0009fa5a_1d8654c5",
@@ -128,6 +230,30 @@
       "writtenOn": "2022-05-30T18:40:49Z",
       "side": 1,
       "message": "Is the idea that onClose is always called? I guess so because of the oneShot API? I think in this case this can be moved to the onremove() lifecycle hook (and should be less error prone there since it will always happen eventually)",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 5
+      },
+      "revId": "20e0112be7e9c376ffb3522a75f820501214a496",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccb460a4_4a31ae14",
+        "filename": "ui/src/frontend/modal.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-31T18:55:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0009fa5a_1d8654c5",
       "range": {
         "startLine": 171,
         "startChar": 0,
@@ -227,6 +353,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "118344e1_4ec51298",
+        "filename": "ui/src/frontend/modal.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-31T18:55:26Z",
+      "side": 1,
+      "message": "discussed offline, for now exposing the close() method.",
+      "parentUuid": "1e1c2b1c_946d8507",
+      "revId": "20e0112be7e9c376ffb3522a75f820501214a496",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c4c14f5_1f1134cc",
@@ -244,6 +388,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69f67e89_65003dbc",
+        "filename": "ui/src/frontend/modal.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-31T18:55:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c4c14f5_1f1134cc",
+      "revId": "20e0112be7e9c376ffb3522a75f820501214a496",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45fc65d7_a17e8939",
@@ -257,6 +419,30 @@
       "writtenOn": "2022-05-30T18:40:49Z",
       "side": 1,
       "message": "I hope the wrapper will not be needed if we use onbeforeremove/onremove above.",
+      "range": {
+        "startLine": 239,
+        "startChar": 7,
+        "endLine": 239,
+        "endChar": 38
+      },
+      "revId": "20e0112be7e9c376ffb3522a75f820501214a496",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8f69083_4f682c76",
+        "filename": "ui/src/frontend/modal.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-31T18:55:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45fc65d7_a17e8939",
       "range": {
         "startLine": 239,
         "startChar": 7,
