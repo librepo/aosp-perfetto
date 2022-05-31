@@ -37,6 +37,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "59fa7c99_36d3bbc8",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-05-31T11:05:20Z",
+      "side": 1,
+      "message": "Why does it matter if it\u0027s a new key or not?\nIf it\u0027s new we know the authWithPrivate will fail ...but it could fail in any case. Can we always try the private key then the public auth?\nafaik there is no downside to that (other than one more RTT)\nand then we\u0027ll have one less codepath to maintain.",
+      "range": {
+        "startLine": 287,
+        "startChar": 0,
+        "endLine": 287,
+        "endChar": 38
+      },
+      "revId": "a381119bb309c820e135a36daee51b0592dad5dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dc220e7_8bf561b2",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-05-31T11:05:20Z",
+      "side": 1,
+      "message": "I think we do this in both branches of the if. Can we do it once before the if statement.",
+      "range": {
+        "startLine": 295,
+        "startChar": 22,
+        "endLine": 295,
+        "endChar": 59
+      },
+      "revId": "a381119bb309c820e135a36daee51b0592dad5dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fec428a9_df6cca68",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-05-31T11:05:20Z",
+      "side": 1,
+      "message": "hopefully we can get to the stage where both of these are used exactly once above. If so we can inline these.",
+      "range": {
+        "startLine": 353,
+        "startChar": 2,
+        "endLine": 364,
+        "endChar": 3
+      },
+      "revId": "a381119bb309c820e135a36daee51b0592dad5dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7dff3056_11d1ddfe",
         "filename": "ui/src/common/recordingV2/auth/adb_auth.ts",
         "patchSetId": 12
@@ -48,6 +117,30 @@
       "writtenOn": "2022-05-31T10:57:13Z",
       "side": 1,
       "message": "Uh where did you get that?\nAFAIK the fact that they are undefined or not depends on the key type and algo used. \nI don\u0027t see why we should do N attempts here. If you don\u0027t get all the RSA factors, trying again will likely yield to the same result.\nJust throw here if the details you need are missing, i.e. add a assertExists(jwkPrivate) and add a comment explaining that we need to get the intermediate Chinese Remainder Theorem exponents/coefficient (dp, dq, ...)\n\n(In all this I assume they are needed by JSBN, did you check it\u0027s the case?)",
+      "range": {
+        "startLine": 116,
+        "startChar": 2,
+        "endLine": 116,
+        "endChar": 69
+      },
+      "revId": "a381119bb309c820e135a36daee51b0592dad5dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2eb3f12_bf9aa6b6",
+        "filename": "ui/src/common/recordingV2/auth/adb_auth.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-05-31T11:05:20Z",
+      "side": 1,
+      "message": "The types given by TypeScript definition have all the fields as being optional. assertExists was what Octiavian had before and I asked them to change it. I think we shouldn\u0027t use assertExists with third party code (especially npm modules but also platform APIs) otherwise on a new version of Chrome/npm module we run the risk the code will typecheck but crash at runtime.",
+      "parentUuid": "7dff3056_11d1ddfe",
       "range": {
         "startLine": 116,
         "startChar": 2,
@@ -106,6 +199,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "09a6f18a_dc7e9101",
+        "filename": "ui/src/common/recordingV2/auth/adb_key_manager.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-05-31T11:05:20Z",
+      "side": 1,
+      "message": "Can we do this in one place?\n\nWhich is to say we have a function:\n\nisSavingAd() {\n  return \u0027PasswordCredential\u0027 in window;\n}",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 41
+      },
+      "revId": "a381119bb309c820e135a36daee51b0592dad5dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e57a82d3_31443e66",
         "filename": "ui/src/common/recordingV2/auth/adb_key_manager.ts",
         "patchSetId": 12
@@ -122,6 +238,29 @@
         "startChar": 26,
         "endLine": 59,
         "endChar": 40
+      },
+      "revId": "a381119bb309c820e135a36daee51b0592dad5dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "585ce81b_45ac6b0d",
+        "filename": "ui/src/common/recordingV2/auth/adb_key_manager.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-05-31T11:05:20Z",
+      "side": 1,
+      "message": "see above",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 5
       },
       "revId": "a381119bb309c820e135a36daee51b0592dad5dd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
