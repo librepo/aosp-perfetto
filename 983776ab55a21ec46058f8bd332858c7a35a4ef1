@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "127cd4b4_d82fcb65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-31T13:22:43Z",
+      "side": 1,
+      "message": "Hey some clarifications from my side and replies inline.\n\nI understand that you cannot use AF_UNIX in Fuchsia, i am NOT advocating for that. I am fine adding a new AF_ type. Let me restate my objection: we are already in a state where in some platforms (windows) use use AF_INET, on others (Linux/mac) we use AF_UNIX. Today that information (kInet vs kUnix ) doesn\u0027t bleed in too many layers. Now you are adding kZircon (which, again, I am fine with). Why adding a 3rd AF_ type requires the socket type to bleed into other places like ipc/client*?\n\n\u003e We have already solved the matter of how to plumb a Perfetto producer socket handle from a providing process into our trace daemon. \n\nYeah I see that. But it feels that could be just a new method in host.h / host_impl.cc. A bunch of question here:\n\n1. Why do you need a socket pair? Why don\u0027t you push only one end into HostImpl?\n2. Why are we creating awhole new AbstractSocketListener interface? This is the part of the design I cannot understand. Feels like what you want is a way to tell the host \"take this new socket connection and deal with it, rather than going via Listen()\". BUt that should be a quite contained changed.\n\n3. Tangentially related: what/who will take care of getting these inbound connections and routing them into the tracing service (e.g. calling the new AcceptNewConnection() method). I think I still don\u0027t have a good understanding on how this part of the desing is suppoised to work. How does everything going to work in fuchsia? Will you run traced as a standalone procesS? Will it run as part of chrome? Is there some doc / readme I can read to understand how this will work end-to-end?",
+      "parentUuid": "0fba3db1_48bde146",
+      "revId": "983776ab55a21ec46058f8bd332858c7a35a4ef1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "76c721e6_32f31f60",
         "filename": "include/perfetto/ext/ipc/host.h",
         "patchSetId": 2
