@@ -16,6 +16,178 @@
       "message": "Please take a look.",
       "revId": "a381119bb309c820e135a36daee51b0592dad5dd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74cb248a_93933bda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-31T10:57:13Z",
+      "side": 1,
+      "message": "Looks great, only a few comments",
+      "revId": "a381119bb309c820e135a36daee51b0592dad5dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dff3056_11d1ddfe",
+        "filename": "ui/src/common/recordingV2/auth/adb_auth.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-31T10:57:13Z",
+      "side": 1,
+      "message": "Uh where did you get that?\nAFAIK the fact that they are undefined or not depends on the key type and algo used. \nI don\u0027t see why we should do N attempts here. If you don\u0027t get all the RSA factors, trying again will likely yield to the same result.\nJust throw here if the details you need are missing, i.e. add a assertExists(jwkPrivate) and add a comment explaining that we need to get the intermediate Chinese Remainder Theorem exponents/coefficient (dp, dq, ...)\n\n(In all this I assume they are needed by JSBN, did you check it\u0027s the case?)",
+      "range": {
+        "startLine": 116,
+        "startChar": 2,
+        "endLine": 116,
+        "endChar": 69
+      },
+      "revId": "a381119bb309c820e135a36daee51b0592dad5dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e66ead59_f191743e",
+        "filename": "ui/src/common/recordingV2/auth/adb_auth.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-31T10:57:13Z",
+      "side": 1,
+      "message": "nit: ui.perfetto.dev",
+      "range": {
+        "startLine": 209,
+        "startChar": 52,
+        "endLine": 209,
+        "endChar": 53
+      },
+      "revId": "a381119bb309c820e135a36daee51b0592dad5dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e00aaa7_d5faa887",
+        "filename": "ui/src/common/recordingV2/auth/adb_auth.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-31T10:57:13Z",
+      "side": 1,
+      "message": "isn\u0027t this just dvU8?",
+      "range": {
+        "startLine": 209,
+        "startChar": 24,
+        "endLine": 209,
+        "endChar": 46
+      },
+      "revId": "a381119bb309c820e135a36daee51b0592dad5dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e57a82d3_31443e66",
+        "filename": "ui/src/common/recordingV2/auth/adb_key_manager.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-31T10:57:13Z",
+      "side": 1,
+      "message": "what if the deswerialization fails? Eg. what if the user accidentally types some random stuff in the password field? We should tell users that it happened with some graceful dialog. In that case we should also wipe the credentials and start with a new one (As if we never stored it)",
+      "range": {
+        "startLine": 59,
+        "startChar": 26,
+        "endLine": 59,
+        "endChar": 40
+      },
+      "revId": "a381119bb309c820e135a36daee51b0592dad5dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6198679_4a8ad4b1",
+        "filename": "ui/src/common/recordingV2/auth/adb_key_manager.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-31T10:57:13Z",
+      "side": 1,
+      "message": "neat 😊",
+      "range": {
+        "startLine": 80,
+        "startChar": 16,
+        "endLine": 80,
+        "endChar": 49
+      },
+      "revId": "a381119bb309c820e135a36daee51b0592dad5dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68dd26ba_9dccb8f0",
+        "filename": "ui/src/common/recordingV2/auth/credentials_interfaces.d.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-31T10:57:13Z",
+      "side": 1,
+      "message": "minor nit, I don\u0027t think this is quite a matter of the TS version, I think it\u0027s more a matter of the libdom version. We currently use es2018. But I suggest we keep this code as-is, because my experience is that upgrading that es2018 requires changing a bunch of other places as well. Just update the comment to reflect \"es2018 (see tsconfig.json)\"",
+      "range": {
+        "startLine": 16,
+        "startChar": 3,
+        "endLine": 16,
+        "endChar": 19
+      },
+      "revId": "a381119bb309c820e135a36daee51b0592dad5dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3305dd45_64637c4c",
+        "filename": "ui/src/common/recordingV2/auth/credentials_interfaces.d.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-31T10:57:13Z",
+      "side": 1,
+      "message": "Add a comment\n\n// Make sure we\u0027re a module\n\nWhen I saw this I initially thought \"this is a leftover\". But then I realized you actually need this.",
+      "revId": "a381119bb309c820e135a36daee51b0592dad5dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
