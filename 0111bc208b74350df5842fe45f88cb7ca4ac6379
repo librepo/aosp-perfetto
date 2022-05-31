@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65b894e9_d3089e34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-31T16:34:02Z",
+      "side": 1,
+      "message": "LGTM - thanks for the the work here. Much cleaner than where we started!",
+      "revId": "0111bc208b74350df5842fe45f88cb7ca4ac6379",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
