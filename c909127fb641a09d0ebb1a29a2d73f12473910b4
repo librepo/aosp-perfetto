@@ -494,6 +494,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8e4e3bc_569a2f40",
+        "filename": "src/trace_processor/trace_sorter_queue_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-31T16:32:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "927a5563_1e905b81",
+      "range": {
+        "startLine": 26,
+        "startChar": 19,
+        "endLine": 26,
+        "endChar": 36
+      },
+      "revId": "c909127fb641a09d0ebb1a29a2d73f12473910b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "770f6735_23e85816",
@@ -507,6 +531,30 @@
       "writtenOn": "2022-05-31T16:13:45Z",
       "side": 1,
       "message": "I\u0027d add at least a few more tests:\n1. Appending after evicting and freeing everything\n2. Appending after evicting only partially\n3. Appending after full evict + compact\n4. Appending type which takes up an entire block.\n5. Appending different size types (a char, uint16, uint32 and uint64).",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 1
+      },
+      "revId": "c909127fb641a09d0ebb1a29a2d73f12473910b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8327b42e_482ef6cd",
+        "filename": "src/trace_processor/trace_sorter_queue_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-31T16:32:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "770f6735_23e85816",
       "range": {
         "startLine": 48,
         "startChar": 0,
