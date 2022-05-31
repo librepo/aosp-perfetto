@@ -108,6 +108,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0019a5e2_79a76d71",
+        "filename": "protos/perfetto/trace/track_event/source_location.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-05-31T16:27:00Z",
+      "side": 1,
+      "message": "Discussed it with Lalit, we think that:\n1. Embedding UnsymbolizedSourceLocation into SourceLocation creates confusion.\n2. It\u0027s very unlikely that this one extra ID will make any practical difference for trace size.\n\nSo we want to go with the original, non-embedded version.",
+      "parentUuid": "2ec48893_84104187",
+      "revId": "35e35640adecf16115affdd36e7efc6b71e6d725",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9cb9002f_13837302",

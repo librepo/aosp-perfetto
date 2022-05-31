@@ -87,6 +87,30 @@
       },
       "revId": "7849c06222b21807f818505a59fc0b9546c96eb0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99f0aa04_ccc71dfe",
+        "filename": "protos/perfetto/trace/track_event/chrome_mojo_event_info.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-05-31T16:27:00Z",
+      "side": 1,
+      "message": "Chatted with Lalit, interning should be fine for Trace Processor. So marking this as resolved.",
+      "parentUuid": "032127bf_3e07d4c4",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 51
+      },
+      "revId": "7849c06222b21807f818505a59fc0b9546c96eb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
