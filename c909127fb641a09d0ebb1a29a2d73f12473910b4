@@ -1,0 +1,280 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4252a2d_53cb1cb9",
+        "filename": "src/trace_processor/trace_sorter.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-31T16:13:45Z",
+      "side": 1,
+      "message": "limit_offset",
+      "range": {
+        "startLine": 86,
+        "startChar": 13,
+        "endLine": 86,
+        "endChar": 35
+      },
+      "revId": "c909127fb641a09d0ebb1a29a2d73f12473910b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8715a7a3_b8441aa0",
+        "filename": "src/trace_processor/trace_sorter.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-31T16:13:45Z",
+      "side": 1,
+      "message": "elements",
+      "range": {
+        "startLine": 150,
+        "startChar": 25,
+        "endLine": 150,
+        "endChar": 40
+      },
+      "revId": "c909127fb641a09d0ebb1a29a2d73f12473910b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "840a01e9_1e0d41dd",
+        "filename": "src/trace_processor/trace_sorter.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-31T16:13:45Z",
+      "side": 1,
+      "message": "Similar to what we used to have in TimestampedTracePiece, we should add a static_assert that TimestampedDescriptor is 16 bytes.",
+      "range": {
+        "startLine": 233,
+        "startChar": 5,
+        "endLine": 235,
+        "endChar": 0
+      },
+      "revId": "c909127fb641a09d0ebb1a29a2d73f12473910b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0800cdfa_3888376d",
+        "filename": "src/trace_processor/trace_sorter.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-31T16:13:45Z",
+      "side": 1,
+      "message": "Just offset_for_extraction_",
+      "range": {
+        "startLine": 326,
+        "startChar": 11,
+        "endLine": 326,
+        "endChar": 43
+      },
+      "revId": "c909127fb641a09d0ebb1a29a2d73f12473910b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f473c1e_b29d803b",
+        "filename": "src/trace_processor/trace_sorter.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-31T16:13:45Z",
+      "side": 1,
+      "message": "This is too generic a name. I\u0027d call this varidic_queue_ to match the type name.\n\nAlso add a comment about what data is being stored here. Something like:\n```\n// Stores the metadata for each event type in a memory efficient manner.\n```",
+      "range": {
+        "startLine": 332,
+        "startChar": 16,
+        "endLine": 332,
+        "endChar": 27
+      },
+      "revId": "c909127fb641a09d0ebb1a29a2d73f12473910b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "170a1bb0_66b73f66",
+        "filename": "src/trace_processor/trace_sorter_queue.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-31T16:13:45Z",
+      "side": 1,
+      "message": "Delete this file?",
+      "range": {
+        "startLine": 5,
+        "startChar": 45,
+        "endLine": 36,
+        "endChar": 20
+      },
+      "revId": "c909127fb641a09d0ebb1a29a2d73f12473910b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d57fbe34_0d64e6a1",
+        "filename": "src/trace_processor/trace_sorter_queue.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-31T16:13:45Z",
+      "side": 1,
+      "message": "I\u0027d just call this descriptor. Also add a comment about what this class is storing.",
+      "range": {
+        "startLine": 73,
+        "startChar": 9,
+        "endLine": 73,
+        "endChar": 27
+      },
+      "revId": "c909127fb641a09d0ebb1a29a2d73f12473910b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc44f992_62211b93",
+        "filename": "src/trace_processor/trace_sorter_queue.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-31T16:13:45Z",
+      "side": 1,
+      "message": "This should be at the top of this file (class declarations *always* come before constructors which come before functions and then getters/setters)",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 0
+      },
+      "revId": "c909127fb641a09d0ebb1a29a2d73f12473910b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4b11153_a09e00b3",
+        "filename": "src/trace_processor/trace_sorter_queue.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-31T16:13:45Z",
+      "side": 1,
+      "message": "At this point, maybe we can just call this Block?\n\nI\u0027d also add a comment being like:\n```\n// Implementation note: this class stores an extra 8 bytes in debug builds to\n// store the size of the type stored inside. \n```",
+      "range": {
+        "startLine": 106,
+        "startChar": 8,
+        "endLine": 106,
+        "endChar": 16
+      },
+      "revId": "c909127fb641a09d0ebb1a29a2d73f12473910b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f0e46a1_b849450e",
+        "filename": "src/trace_processor/trace_sorter_queue.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-31T16:13:45Z",
+      "side": 1,
+      "message": "nit: remove this.",
+      "range": {
+        "startLine": 111,
+        "startChar": 14,
+        "endLine": 111,
+        "endChar": 36
+      },
+      "revId": "c909127fb641a09d0ebb1a29a2d73f12473910b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "927a5563_1e905b81",
+        "filename": "src/trace_processor/trace_sorter_queue_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-31T16:13:45Z",
+      "side": 1,
+      "message": "RESERVED_SIZE_BYTES",
+      "range": {
+        "startLine": 26,
+        "startChar": 19,
+        "endLine": 26,
+        "endChar": 36
+      },
+      "revId": "c909127fb641a09d0ebb1a29a2d73f12473910b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "770f6735_23e85816",
+        "filename": "src/trace_processor/trace_sorter_queue_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-31T16:13:45Z",
+      "side": 1,
+      "message": "I\u0027d add at least a few more tests:\n1. Appending after evicting and freeing everything\n2. Appending after evicting only partially\n3. Appending after full evict + compact\n4. Appending type which takes up an entire block.\n5. Appending different size types (a char, uint16, uint32 and uint64).",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 1
+      },
+      "revId": "c909127fb641a09d0ebb1a29a2d73f12473910b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
