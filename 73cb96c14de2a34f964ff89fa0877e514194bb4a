@@ -1,0 +1,412 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9019b6f4_aecaa408",
+        "filename": "src/trace_processor/timestamped_trace_piece.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-31T13:24:32Z",
+      "side": 1,
+      "message": "This can be removed",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 6
+      },
+      "revId": "73cb96c14de2a34f964ff89fa0877e514194bb4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7f84dab_b9f5093f",
+        "filename": "src/trace_processor/timestamped_trace_piece.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-31T13:24:32Z",
+      "side": 1,
+      "message": "This can be removed",
+      "range": {
+        "startLine": 92,
+        "startChar": 7,
+        "endLine": 92,
+        "endChar": 29
+      },
+      "revId": "73cb96c14de2a34f964ff89fa0877e514194bb4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf18a364_bfbcc794",
+        "filename": "src/trace_processor/timestamped_trace_piece.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-31T13:24:32Z",
+      "side": 1,
+      "message": "In a follow up, we should remove std::unique_ptr here and below. I\u0027d maybe add a TODO for that?",
+      "range": {
+        "startLine": 120,
+        "startChar": 36,
+        "endLine": 120,
+        "endChar": 72
+      },
+      "revId": "73cb96c14de2a34f964ff89fa0877e514194bb4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d259283_530fe3aa",
+        "filename": "src/trace_processor/timestamped_trace_piece.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-31T13:24:32Z",
+      "side": 1,
+      "message": "This can be removed",
+      "range": {
+        "startLine": 238,
+        "startChar": 0,
+        "endLine": 246,
+        "endChar": 0
+      },
+      "revId": "73cb96c14de2a34f964ff89fa0877e514194bb4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0107ee9d_4366353c",
+        "filename": "src/trace_processor/trace_sorter.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-31T13:24:32Z",
+      "side": 1,
+      "message": "nit: add a comment here describing why we\u0027re doing this.",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 0
+      },
+      "revId": "73cb96c14de2a34f964ff89fa0877e514194bb4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02f40357_ea810cf8",
+        "filename": "src/trace_processor/trace_sorter_queue.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-31T13:24:32Z",
+      "side": 1,
+      "message": "nit: 2022",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "73cb96c14de2a34f964ff89fa0877e514194bb4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c737cb5e_c8de7daa",
+        "filename": "src/trace_processor/trace_sorter_queue.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-31T13:24:32Z",
+      "side": 1,
+      "message": "stdint.h",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 18
+      },
+      "revId": "73cb96c14de2a34f964ff89fa0877e514194bb4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e512ae4_0c6ffda6",
+        "filename": "src/trace_processor/trace_sorter_queue.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-31T13:24:32Z",
+      "side": 1,
+      "message": "nit: space above this.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 56
+      },
+      "revId": "73cb96c14de2a34f964ff89fa0877e514194bb4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f66862a7_eb1692a7",
+        "filename": "src/trace_processor/trace_sorter_queue.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-31T13:24:32Z",
+      "side": 1,
+      "message": "nit: kDefaultSize (and add a comment about why we chose this.",
+      "range": {
+        "startLine": 27,
+        "startChar": 26,
+        "endLine": 27,
+        "endChar": 31
+      },
+      "revId": "73cb96c14de2a34f964ff89fa0877e514194bb4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9152456c_842eb70d",
+        "filename": "src/trace_processor/trace_sorter_queue.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-31T13:24:32Z",
+      "side": 1,
+      "message": "Add a comment above this describing the purpose of this class",
+      "range": {
+        "startLine": 29,
+        "startChar": 6,
+        "endLine": 29,
+        "endChar": 19
+      },
+      "revId": "73cb96c14de2a34f964ff89fa0877e514194bb4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3c1d609_ff1c5bc3",
+        "filename": "src/trace_processor/trace_sorter_queue.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-31T13:24:32Z",
+      "side": 1,
+      "message": "nit: generally we place these sort of static methods at the bottom.",
+      "range": {
+        "startLine": 31,
+        "startChar": 43,
+        "endLine": 35,
+        "endChar": 0
+      },
+      "revId": "73cb96c14de2a34f964ff89fa0877e514194bb4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6cf4fbb_51fa53e6",
+        "filename": "src/trace_processor/trace_sorter_queue.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-31T13:24:32Z",
+      "side": 1,
+      "message": "I don\u0027t think this should come under the definition of empty :D",
+      "range": {
+        "startLine": 38,
+        "startChar": 11,
+        "endLine": 38,
+        "endChar": 67
+      },
+      "revId": "73cb96c14de2a34f964ff89fa0877e514194bb4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fde339c_6fc6e6cb",
+        "filename": "src/trace_processor/trace_sorter_queue.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-31T13:24:32Z",
+      "side": 1,
+      "message": "What you\u0027re appending here is not a MemBlock so this function is not correctly named. Honestly, I\u0027d just call this Append - simple and to the point.\n\nAlso add a comment about what this function is doing.",
+      "range": {
+        "startLine": 42,
+        "startChar": 11,
+        "endLine": 42,
+        "endChar": 25
+      },
+      "revId": "73cb96c14de2a34f964ff89fa0877e514194bb4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9ba68cf_e50ed8cd",
+        "filename": "src/trace_processor/trace_sorter_queue.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-31T13:24:32Z",
+      "side": 1,
+      "message": "Again you\u0027re not evicting a memblock but a value - I\u0027d just call this Evict.\n\nAlso you should add some comments about what this method is doing.",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 17
+      },
+      "revId": "73cb96c14de2a34f964ff89fa0877e514194bb4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6666ca9d_9409c0e1",
+        "filename": "src/trace_processor/trace_sorter_queue.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-31T13:24:32Z",
+      "side": 1,
+      "message": "This should be private.",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 3
+      },
+      "revId": "73cb96c14de2a34f964ff89fa0877e514194bb4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bd5fb75_13c8ff5e",
+        "filename": "src/trace_processor/trace_sorter_queue.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-31T13:24:32Z",
+      "side": 1,
+      "message": "Add a comment about what this function is doing.\n\nAlso I\u0027d maybe call this Compact? Short and to the point.",
+      "revId": "73cb96c14de2a34f964ff89fa0877e514194bb4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a6c726c_5b7cec9b",
+        "filename": "src/trace_processor/trace_sorter_queue.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-31T13:24:32Z",
+      "side": 1,
+      "message": "Class definitions should come before any other functions.",
+      "range": {
+        "startLine": 109,
+        "startChar": 8,
+        "endLine": 109,
+        "endChar": 16
+      },
+      "revId": "73cb96c14de2a34f964ff89fa0877e514194bb4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdbfb474_e89feb9c",
+        "filename": "tools/measure_tp_performance.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-05-31T13:24:32Z",
+      "side": 1,
+      "message": "We should revert the changes in this file.",
+      "range": {
+        "startLine": 31,
+        "startChar": 38,
+        "endLine": 38,
+        "endChar": 26
+      },
+      "revId": "73cb96c14de2a34f964ff89fa0877e514194bb4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
