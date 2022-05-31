@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdac5e3e_64ae8b21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-31T14:02:44Z",
+      "side": 1,
+      "message": "We had a chat offline:\n\n1. c_sdk -\u003e public\n2. Let\u0027s keep following the model of public/base/ public/protozero/ etc for things like compiler.h that need to be \"truly\" public\n3. just use perfetto_ as a prefix for ABI, don\u0027t expose protozero_ as if it\u0027s a different thing, it just adds confusion.\n",
+      "revId": "818f6667a58343f0e167b10ca39cf30afb365f9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40e24bcd_7120ec7f",
+        "filename": "include/perfetto/base/BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-05-31T14:02:44Z",
+      "side": 1,
+      "message": "this should be \u0027public/base/\u0027 to avoid that then include/base/ can depend on include/public/protozero.",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 13
+      },
+      "revId": "818f6667a58343f0e167b10ca39cf30afb365f9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
