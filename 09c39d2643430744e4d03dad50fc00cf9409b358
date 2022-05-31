@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fbe735d_902d385c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-05-31T18:16:02Z",
+      "side": 1,
+      "message": "Hi Sami, Primiano\n\nI have kept the this CL on hold (aosp/2105467).\n\nThe reason being, it was getting a bit complicated in chrome, since chrome\u0027s\ntracing use some of the internal methods of perfetto. Chrome is using\nperfetto::StaticString as a function param type for passing event names\n(example TaskRunner::RunTask(StaticString event_name, task_args)). Ideally\nit should be templated parameter (which is anyway required now after the\nsupport for perfetto::DynamicString).\n\nAnother issue was, chrome is using perfetto\u0027s internal method\n`TrackEventWriteArgs` in it\u0027s own tracing infra. In the aosp/2105467\nwe are adding another param in `TrackEventWriteArgs` and hence chrome\ndoesn\u0027t compile.\n\nWe can actually fix these issues by fixing chrome and perfetto in a appropriate\nsequence/chronology, while each fix will be blocked on perfetto\u0027s change\nreaching chrome and autoroller happy with it (~7 day in worst case)\n\nbut.. but.. the output doesn\u0027t look like worth the effort... Given that in\nthis CL we are using this hack and when event_name \u003d\u003d nullptr, we are\ndeciding to not execute the entire track-lambda. Which can have serious\nconsequence potentially. (Imagine someone doing `condition_variable.notify()`)\nin that track-lambda, and not running it could lead to a deadlock.\n\nSo here is what looks fair to me:\n\n1). [Done] Add support for `perfetto::DynamicString{}` (aosp/2111624)\n\n2). Once #1 is merged and reaches chrome, replace all the existing usage of\n    dynamic name setting via lambda to `perfetto::DynamicString{}`.\n\n3). Apply privacy filtering on the perfetto::DynamicString param.\n\n4). Add support for `perfetto::DynamicStringDontPrivacyFilter`\n    or probably `perfetto::PrivacySensitiveDynamicString` to support the\n    dynamic java event names which should not be privacy filtered.\n    Or we can say `perfetto::DynamicString` will always be privacy filtered..\n    if you don\u0027t want to privacy filter a dynamic event name, then continue to\n    use the old method: `[\u0026](){ev.event()-\u003eset_name(...)}`\n\n",
+      "revId": "09c39d2643430744e4d03dad50fc00cf9409b358",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
