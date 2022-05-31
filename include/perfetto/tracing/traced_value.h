@@ -260,8 +260,17 @@ class PERFETTO_EXPORT_COMPONENT TracedDictionary {
   // In other cases, either StaticString or DynamicString declarations are
   // needed.
 
+  template <size_t N>
+  TracedValue AddItem(const char (&key)[N]) {
+    return AddItem(StaticString(key));
+  }
   TracedValue AddItem(StaticString key);
   TracedValue AddItem(DynamicString key);
+
+  template <size_t N, typename T>
+  void Add(const char (&key)[N], T&& value) {
+    WriteIntoTracedValue(AddItem(StaticString(key)), std::forward<T>(value));
+  }
 
   template <typename T>
   void Add(StaticString key, T&& value) {
@@ -273,8 +282,17 @@ class PERFETTO_EXPORT_COMPONENT TracedDictionary {
     WriteIntoTracedValue(AddItem(key), std::forward<T>(value));
   }
 
+  template <size_t N>
+  TracedDictionary AddDictionary(const char (&key)[N]) {
+    return AddDictionary(StaticString(key));
+  }
   TracedDictionary AddDictionary(StaticString key);
   TracedDictionary AddDictionary(DynamicString key);
+
+  template <size_t N>
+  TracedArray AddArray(const char (&key)[N]) {
+    return AddArray(StaticString(key));
+  }
   TracedArray AddArray(StaticString key);
   TracedArray AddArray(DynamicString key);
 

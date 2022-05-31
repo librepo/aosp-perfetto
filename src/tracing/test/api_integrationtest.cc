@@ -3226,6 +3226,19 @@ TEST_P(PerfettoApiTest, TrackEventComputedName) {
                                   "B:test.Even", "B:test.Odd", "B:test.Even"));
 }
 
+TEST_P(PerfettoApiTest, TrackEventDynamicEventName) {
+  // Create a new trace session.
+  auto* tracing_session = NewTraceWithCategories({"foo"});
+  tracing_session->get()->StartBlocking();
+  TRACE_EVENT_BEGIN("foo", perfetto::DynamicString{std::string("Event1")});
+  TRACE_EVENT_BEGIN("foo", perfetto::DynamicString{std::string("Event2")});
+  auto slices = StopSessionAndReadSlicesFromTrace(tracing_session);
+  for (auto& slice : slices) {
+    std::cout << "slice[] = " << slice << std::endl;
+  }
+  std::cout << "----" << std::endl;
+}
+
 TEST_P(PerfettoApiTest, TrackEventArgumentsNotEvaluatedWhenDisabled) {
   // Create a new trace session.
   auto* tracing_session = NewTraceWithCategories({"foo"});
