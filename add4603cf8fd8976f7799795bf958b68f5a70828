@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb2c4d77_cc1aed6c",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-05-31T18:59:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08b3c227_1d1429cc",
+      "range": {
+        "startLine": 111,
+        "startChar": 20,
+        "endLine": 111,
+        "endChar": 35
+      },
+      "revId": "add4603cf8fd8976f7799795bf958b68f5a70828",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e959ec6a_4941bca0",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb41f8b0_69570cc5",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-05-31T18:59:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e959ec6a_4941bca0",
+      "range": {
+        "startLine": 468,
+        "startChar": 72,
+        "endLine": 468,
+        "endChar": 73
+      },
+      "revId": "add4603cf8fd8976f7799795bf958b68f5a70828",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2932c08f_2201472d",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-05-31T16:30:59Z",
       "side": 1,
       "message": "We currently write static names inside TrackEventInternal::WriteEvent.\n\nCould we ensure that we write static and dynamic names in the same place (or next to each other)?\n\nMaybe by having WriteTrackEventName(event, StaticString) and WriteTrackEventName(event, DynamicString) and just calling WriteTrackEventName at the appropriate point in time.",
+      "range": {
+        "startLine": 545,
+        "startChar": 0,
+        "endLine": 545,
+        "endChar": 75
+      },
+      "revId": "add4603cf8fd8976f7799795bf958b68f5a70828",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a710c9b0_992403e0",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-05-31T18:59:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2932c08f_2201472d",
       "range": {
         "startLine": 545,
         "startChar": 0,
@@ -95,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b27d834b_c18033fe",
+        "filename": "include/perfetto/tracing/string_helpers.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-05-31T18:59:31Z",
+      "side": 1,
+      "message": "Fix it now.\nPreviously it was done to match how dynamic-names were handled earlier (their static-name being nullptr, and dynamic name being set later)..\nbut your suggestion makes much more sense. So implemented it that way.",
+      "parentUuid": "07e12b36_84fc6483",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 0
+      },
+      "revId": "add4603cf8fd8976f7799795bf958b68f5a70828",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f8a5fd80_8205700d",
         "filename": "include/perfetto/tracing/traced_value.h",
         "patchSetId": 5
@@ -106,6 +202,30 @@
       "writtenOn": "2022-05-31T16:30:59Z",
       "side": 1,
       "message": "Why do we need to add this overload? Is it because of the overload issues?\n\nI\u0027d hope that StaticString being implicitly-constructible from static char arrays should be enough?\n\nAlso, why didn\u0027t we need this before?",
+      "range": {
+        "startLine": 263,
+        "startChar": 0,
+        "endLine": 267,
+        "endChar": 0
+      },
+      "revId": "add4603cf8fd8976f7799795bf958b68f5a70828",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2b30bfe_b7de01ba",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-05-31T18:59:31Z",
+      "side": 1,
+      "message": "yeah, right... but one of the proposal in the original CL (aosp/2105467) was to remove those implicit ctr from perfetto::StaticString.. Currently we cannot remove  them directly because chrome depends on them. Hence we are keeping them as of now, and deleting them in subsequent CL once chrome replace perfetto::StaticString to templated type for passing around event-names.\n\nNote: That original CL (aosp/2105467) is on hold for now. Sami approved the CL but it breaks the chrome, so keeping it hold and following a slightly different route (details mentioned in the last comment in that CL).",
+      "parentUuid": "f8a5fd80_8205700d",
       "range": {
         "startLine": 263,
         "startChar": 0,
@@ -141,6 +261,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6b99d879_54b543b4",
+        "filename": "include/perfetto/tracing/track_event_legacy.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-05-31T18:59:31Z",
+      "side": 1,
+      "message": "yeah. It\u0027s covered in follow up CL : aosp/2111609\n\nIn this CL\u0027s commit message, we have mentioned - `Note: This is not supported in legacy events as of yet.`",
+      "parentUuid": "c33d09e7_fc6b051e",
+      "range": {
+        "startLine": 445,
+        "startChar": 16,
+        "endLine": 445,
+        "endChar": 46
+      },
+      "revId": "add4603cf8fd8976f7799795bf958b68f5a70828",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "05c0e2f6_51a09a7f",
         "filename": "src/tracing/test/api_integrationtest.cc",
         "patchSetId": 5
@@ -152,6 +296,30 @@
       "writtenOn": "2022-05-31T16:30:59Z",
       "side": 1,
       "message": "Could we add a test for legacy macros as well?",
+      "range": {
+        "startLine": 3233,
+        "startChar": 2,
+        "endLine": 3233,
+        "endChar": 19
+      },
+      "revId": "add4603cf8fd8976f7799795bf958b68f5a70828",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4868f01a_267286aa",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3233,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-05-31T18:59:31Z",
+      "side": 1,
+      "message": "yeah. It\u0027s covered in follow up CL : aosp/2111609\n\nIn this CL\u0027s commit message, we have mentioned - `Note: This is not supported in legacy events as of yet.`",
+      "parentUuid": "05c0e2f6_51a09a7f",
       "range": {
         "startLine": 3233,
         "startChar": 2,
