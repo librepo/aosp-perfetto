@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5ccbc986_13811de5",
+        "filename": "src/trace_processor/metrics/sql/chrome/input_arrived_to_processing_intervals.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-05-31T12:22:02Z",
+      "side": 1,
+      "message": "Should we name it \"experimental_$FOO.sql\" then to make it clear?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 0
+      },
+      "revId": "da931cb92e8ca3b6469dc141874a1adfc0eb75fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d32297fa_b6212bdc",
         "filename": "src/trace_processor/metrics/sql/chrome/input_arrived_to_processing_intervals.sql",
         "patchSetId": 4
@@ -43,6 +66,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bf8892aa_f63b2596",
+        "filename": "src/trace_processor/metrics/sql/chrome/input_arrived_to_processing_intervals.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-05-31T12:22:02Z",
+      "side": 1,
+      "message": "I wonder if should prefix our views and tables with \"chrome_\"? \n\nOtherwise the risk of the collision with other metrics (i.e. Android) would be rather high over time.",
+      "range": {
+        "startLine": 27,
+        "startChar": 20,
+        "endLine": 27,
+        "endChar": 41
+      },
+      "revId": "da931cb92e8ca3b6469dc141874a1adfc0eb75fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "deca4a4f_e4156e04",
+        "filename": "src/trace_processor/metrics/sql/chrome/input_arrived_to_processing_intervals.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-05-31T12:22:02Z",
+      "side": 1,
+      "message": "Ultra-nit: you can use the variables you\u0027ve defined in SELECT here, so you can just write \"trace_id !\u003d -1\" here.",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 5
+      },
+      "revId": "da931cb92e8ca3b6469dc141874a1adfc0eb75fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "13a5157a_3671242f",
         "filename": "src/trace_processor/metrics/sql/chrome/input_arrived_to_processing_intervals.sql",
         "patchSetId": 4
@@ -59,6 +128,52 @@
         "startChar": 0,
         "endLine": 93,
         "endChar": 0
+      },
+      "revId": "da931cb92e8ca3b6469dc141874a1adfc0eb75fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2fab5a8_f1e3f9e2",
+        "filename": "src/trace_processor/metrics/sql/chrome/input_arrived_to_processing_intervals.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-05-31T12:22:02Z",
+      "side": 1,
+      "message": "This name is really generic and I think will collide with some other metrics sooner rather than later.\n\nGiven that it\u0027s an internal name that it unlikely to be used outside of this file, we might as well err on the longer-and-more-readable name.",
+      "range": {
+        "startLine": 119,
+        "startChar": 20,
+        "endLine": 119,
+        "endChar": 48
+      },
+      "revId": "da931cb92e8ca3b6469dc141874a1adfc0eb75fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "614a738e_b04fdeff",
+        "filename": "src/trace_processor/metrics/sql/chrome/input_arrived_to_processing_intervals.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-05-31T12:22:02Z",
+      "side": 1,
+      "message": "nit: scheduling",
+      "range": {
+        "startLine": 119,
+        "startChar": 30,
+        "endLine": 119,
+        "endChar": 41
       },
       "revId": "da931cb92e8ca3b6469dc141874a1adfc0eb75fd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
@@ -100,6 +215,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "79166636_ac0787c9",
+        "filename": "src/trace_processor/metrics/sql/chrome/input_arrived_to_processing_intervals.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-05-31T12:22:02Z",
+      "side": 1,
+      "message": "IMO, this is fine for the \"minimise scroll jank caused by the browser UI thread issues\" part of the problem. However, we probably should explicitly quantify and measure the impact caused by the",
+      "parentUuid": "95cc00c2_bc6f022c",
+      "revId": "da931cb92e8ca3b6469dc141874a1adfc0eb75fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "95b05bdf_b42eb2b8",
         "filename": "src/trace_processor/metrics/sql/chrome/input_arrived_to_processing_intervals.sql",
         "patchSetId": 4
@@ -111,6 +244,24 @@
       "writtenOn": "2022-05-25T15:01:22Z",
       "side": 1,
       "message": "I tend to like the format (and think we should continue to follow) that each sql file declares the final table to be the same as the file name.\n\nI.E. can we have\n\n```\nDROP VIEW IF EXISTS input_arrived_to_processing_intervals;\nCREATE VIEW IF NOT EXISTS input_arrived_to_processing_intervals AS\nSELECT\n  *,\n  (SELECT\n    ts\n   FROM slice\n   WHERE id \u003d begin_end_schedueling_window.window_start_id) AS window_start\nFROM begin_end_schedueling_window\n```\n\nOr whatever we rename the file to if we do that.",
+      "revId": "da931cb92e8ca3b6469dc141874a1adfc0eb75fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8773f881_0c4e4b81",
+        "filename": "src/trace_processor/metrics/sql/chrome/input_arrived_to_processing_intervals.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-05-31T12:22:02Z",
+      "side": 1,
+      "message": "+1.",
+      "parentUuid": "95b05bdf_b42eb2b8",
       "revId": "da931cb92e8ca3b6469dc141874a1adfc0eb75fd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
