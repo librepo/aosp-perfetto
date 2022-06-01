@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "781f0676_47e476e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-06-01T01:53:57Z",
+      "side": 1,
+      "message": "Nice!",
+      "revId": "77b3424b0beb42dacd27214824936f72559f02f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75c74ce6_d3c7b875",
+        "filename": "include/perfetto/tracing/track_event_legacy.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-06-01T01:53:57Z",
+      "side": 1,
+      "message": "Can we put these in the ::perfetto::internal namespace rather than the global one?",
+      "range": {
+        "startLine": 445,
+        "startChar": 32,
+        "endLine": 445,
+        "endChar": 62
+      },
+      "revId": "77b3424b0beb42dacd27214824936f72559f02f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
