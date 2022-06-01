@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "045ffcf1_612892c5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-06-01T00:58:11Z",
+      "side": 1,
+      "message": "I\u0027m confused about why this needs to change? Isn\u0027t the `StaticString` type enough to tell us that the string is actually static? Or are you worried about someone using it accidentally with an std::string?\n\nNote that there are also existing uses of StaticString outside of Chrome (search for \"perfetto::StaticString -f:third_party/perfetto\" in code search). Can we somehow keep the existing API semantics to avoid breaking these?\n\n(Might be good to add a test for those uses too)",
+      "range": {
+        "startLine": 27,
+        "startChar": 42,
+        "endLine": 28,
+        "endChar": 20
+      },
+      "revId": "92b21f0b26ea3e094a7e86c9b0def54dad57a4d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06f9f5df_ea6f177a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-06-01T00:58:11Z",
+      "side": 1,
+      "message": "I think this approach makes sense. Left a couple of questions",
+      "revId": "92b21f0b26ea3e094a7e86c9b0def54dad57a4d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b4d0c52_597c4543",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-06-01T00:58:11Z",
+      "side": 1,
+      "message": "Could we inline these since they\u0027re called for basically every trace event? (And the compiler might be able to avoid a strlen for the name)",
+      "range": {
+        "startLine": 441,
+        "startChar": 25,
+        "endLine": 441,
+        "endChar": 45
+      },
+      "revId": "92b21f0b26ea3e094a7e86c9b0def54dad57a4d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba8eb448_e875cd28",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-06-01T00:58:11Z",
+      "side": 1,
+      "message": "\"points to a string\"",
+      "range": {
+        "startLine": 484,
+        "startChar": 31,
+        "endLine": 484,
+        "endChar": 36
+      },
+      "revId": "92b21f0b26ea3e094a7e86c9b0def54dad57a4d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
