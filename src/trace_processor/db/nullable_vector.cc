@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-#include "src/trace_processor/containers/nullable_vector.h"
+#include "src/trace_processor/db/nullable_vector.h"
 
 namespace perfetto {
 namespace trace_processor {
