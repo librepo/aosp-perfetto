@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "874b4794_8a1ad334",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1336478
+      },
+      "writtenOn": "2022-06-01T19:34:11Z",
+      "side": 1,
+      "message": "Hi Primiano,\n\nIt has been a while since I last updated this CL. I am sorry that I was away from this for quite a while.\n\nRegarding the feedback you gave in patchset 7, I have updated some of the files in patchset 13 according to it:\n\n1. I have removed the headers and .cc file for the parser and put them under data_source.* files\n2. I think I did forward declaration for the protos properly this time in the header file\n3. The trailing \u0027\\n\u0027 is processed and CStringTo* functions is adopted in parsing part\n4. Filling in protos inline and removing the intermediate structure\n\nI keep the parsing functions out of AndroidGameInterventionListDataSource class for testing. If I understand correctly, we just need to test if the lines in file is parsed and filled to proto correctly. So my previous patch was mainly testing again that part, which is why I creates some intermediate structures to record the parsed data, but it does create confusion and decrease the readability of the code.\nI am working on reworking the unittest. Please let me know if the changes above makes sense.",
+      "revId": "f534017d64ba78e0e472c8ff3dd700685d1a1179",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
