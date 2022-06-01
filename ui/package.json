@@ -7,7 +7,6 @@
   "author": "Perfetto Team",
   "license": "Apache-2.0",
   "dependencies": {
-    "@tsundoku/micromodal_types": "^0.0.1",
     "@types/chrome": "0.0.186",
     "@types/color-convert": "^1.9.0",
     "@types/filesystem": "^0.0.32",
