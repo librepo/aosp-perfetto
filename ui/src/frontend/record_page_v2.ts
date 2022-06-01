@@ -23,6 +23,10 @@ import {
   RecordingConfigUtils
 } from '../common/recordingV2/recording_config_utils';
 import {
+  showRecordingModal,
+  wrapRecordingError
+} from '../common/recordingV2/recording_error_handling';
+import {
   OnTargetChangedCallback,
   RecordingTargetV2,
   TargetInfo,
@@ -121,19 +125,13 @@ function RecordingPlatformSelection() {
 }
 
 async function addAndroidDevice(): Promise<void> {
-  try {
-    recordingTargetV2 =
-        await targetFactoryRegistry.get(ANDROID_WEBUSB_TARGET_FACTORY)
-            .connectNewTarget();
+  const target = await wrapRecordingError(
+      targetFactoryRegistry.get(ANDROID_WEBUSB_TARGET_FACTORY)
+          .connectNewTarget(),
+      (message) => showRecordingModal(message));
+  if (target) {
+    recordingTargetV2 = target;
     globals.rafScheduler.scheduleFullRedraw();
-  } catch (e) {
-    if (e.name === 'NotFoundError') {
-      const errorMessage = `No device found. ${e.name}: ${e.message}`;
-      console.error(errorMessage);
-      alert(errorMessage);
-    } else {
-      throw e;
-    }
   }
 }
 
@@ -369,9 +367,8 @@ function StopCancelButtons() {
           onclick: async () => {
             assertExists(tracingSession).then(session => session.cancel());
             tracingSession = undefined;
-            globals.dispatch(
-                Actions.setLastRecordingError({error: 'Recording cancelled.'}));
             publishBufferUsage({percentage: 0});
+            globals.dispatch(Actions.setRecordingStatus({status: undefined}));
           }
         },
         'Cancel');
@@ -394,7 +391,6 @@ async function onStartRecordingPressed(): Promise<void> {
     globals.logging.logEvent(
         'Record Trace',
         `Record trace (${targetInfo.targetType}${targetInfo.targetType})`);
-    Actions.setLastRecordingError({error: undefined});
 
     const traceConfig =
         genTraceConfig(globals.state.recordConfig, recordingTargetV2.getInfo());
@@ -418,14 +414,15 @@ async function onStartRecordingPressed(): Promise<void> {
       publishBufferUsage({percentage: 0});
       tracingSession = undefined;
       if (errorMessage) {
-        globals.dispatch(Actions.setLastRecordingError({error: errorMessage}));
+        showRecordingModal(errorMessage);
       }
+      globals.dispatch(Actions.setRecordingStatus({status: undefined}));
     };
 
     const onError = (message: string) => {
       publishBufferUsage({percentage: 0});
-      globals.dispatch(
-          Actions.setLastRecordingError({error: message.substr(0, 150)}));
+      showRecordingModal(message);
+      globals.dispatch(Actions.setRecordingStatus({status: undefined}));
     };
 
     const tracingSessionListener =
@@ -440,6 +437,7 @@ async function onStartRecordingPressed(): Promise<void> {
       }
       tracingSession.start(traceConfig);
     });
+    await wrapRecordingError(tracingSession, onError);
   }
 }
 
