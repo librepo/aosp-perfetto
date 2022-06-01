@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a716d3d_04a7e112",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-06-01T09:53:02Z",
+      "side": 1,
+      "message": "This change won\u0027t break anything and won\u0027t allow std::string to pass as static string. We are safe there.\n\nI was talking about:\n\n\n```\nvoid TaskRunner::RunTask(StaticString str, task_args) {\n  TRACE_EVENT(\"cat\", str);\n  exec_task(task_args);\n}\n\nRunTask(\"Abc\", ...); // Works as usual.\nRunTask(StaticString(str_ptr), ...); // Works as usual.\nRunTask(DynamicString(std::string(\"ABC\")), ...); // Won\u0027t work.\n```\n\n`RunTask(DynamicString(std::string(\"ABC\")))` was not working before this change also, but that was the expected norm. After introduction of DynamicString, `RunTask(DynamicString(std::string(\"ABC\")))` is expected to work (ideally). To make that work, RunTask\u0027s StaticString should be replaced by templated `EventNameType`. Which can be done anytime. It doesn\u0027t block anything.",
+      "parentUuid": "045ffcf1_612892c5",
+      "range": {
+        "startLine": 27,
+        "startChar": 42,
+        "endLine": 28,
+        "endChar": 20
+      },
+      "revId": "92b21f0b26ea3e094a7e86c9b0def54dad57a4d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "06f9f5df_ea6f177a",
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f35623a3_4b735c3e",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-06-01T09:53:02Z",
+      "side": 1,
+      "message": "It would be very difficult to move this in header file, because it would be difficult to pull the relevant headers for `InternedEventName` in track_event_internal.h because it introduces cyclic dependency ( `track_event_interned_data_index.h` already includes `track_event_internal.h`).\n\nAlso note that we are not paying huge cost here by this run-time-function-call..\n\ncompile-time-strlen-avoidance will anyway not happen (and was not happening earlier also), because `InternedEventName::Add` pass the `const char*` to a non-inlined method (defined in cc).",
+      "parentUuid": "4b4d0c52_597c4543",
+      "range": {
+        "startLine": 441,
+        "startChar": 25,
+        "endLine": 441,
+        "endChar": 45
+      },
+      "revId": "92b21f0b26ea3e094a7e86c9b0def54dad57a4d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ba8eb448_e875cd28",
         "filename": "src/tracing/internal/track_event_internal.cc",
         "patchSetId": 8
@@ -77,6 +125,30 @@
       "writtenOn": "2022-06-01T00:58:11Z",
       "side": 1,
       "message": "\"points to a string\"",
+      "range": {
+        "startLine": 484,
+        "startChar": 31,
+        "endLine": 484,
+        "endChar": 36
+      },
+      "revId": "92b21f0b26ea3e094a7e86c9b0def54dad57a4d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "589c4ebc_bf4134b7",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-06-01T09:53:02Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "ba8eb448_e875cd28",
       "range": {
         "startLine": 484,
         "startChar": 31,
