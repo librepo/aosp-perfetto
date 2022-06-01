@@ -20,6 +20,7 @@ import {CmdType} from '../../controller/adb_interfaces';
 
 import {findInterfaceAndEndpoint} from './adb_over_webusb_utils';
 import {AdbKey} from './auth/adb_auth';
+import {wrapRecordingError} from './recording_error_handling';
 import {
   AdbConnection,
   ByteStream,
@@ -119,7 +120,7 @@ export class AdbConnectionOverWebusb implements AdbConnection {
     }
 
     if (this.state === AdbState.DISCONNECTED) {
-      await this.device.open();
+      await wrapRecordingError(this.device.open(), this.onDisconnect);
       // Setup USB endpoint.
       const interfaceAndEndpoint = findInterfaceAndEndpoint(this.device);
       const {configurationValue, usbInterfaceNumber, endpoints} =
@@ -129,19 +130,11 @@ export class AdbConnectionOverWebusb implements AdbConnection {
       this.usbWriteEpEndpoint = this.findEndpointNumber(endpoints, 'out');
       assertTrue(this.usbReadEndpoint >= 0 && this.usbWriteEpEndpoint >= 0);
 
-      await this.device.selectConfiguration(configurationValue);
-      try {
-        // This can throw if the user is also running adb on the machine.
-        // The adb server takes control over the same USB endpoint.
-        await this.device.claimInterface(usbInterfaceNumber);
-      } catch (e) {
-        // Here, we are unable to claim the interface so we don't need to
-        // disconnect. However, we signal to the code that the connection ended.
-        this.onDisconnect('Unable to claim adb interface.');
-        // TODO(octaviant) from aosp/1918377 - look at handling adb errors
-        // uniformly in the adb logic
-        throw e;
-      }
+      await wrapRecordingError(
+          this.device.selectConfiguration(configurationValue),
+          this.onDisconnect);
+      await wrapRecordingError(
+          this.device.claimInterface(usbInterfaceNumber), this.onDisconnect);
     }
 
     await this.startAdbAuth();
@@ -203,12 +196,9 @@ export class AdbConnectionOverWebusb implements AdbConnection {
     this.streams.forEach(stream => stream.close());
     this.onDisconnect(disconnectMessage);
 
-    try {
-      await this.device.releaseInterface(assertExists(this.usbInterfaceNumber));
-    } catch (_) {
-      // We may not be able to release the interface because the device has been
-      // already disconnected.
-    }
+    await wrapRecordingError(
+        this.device.releaseInterface(assertExists(this.usbInterfaceNumber)),
+        this.onDisconnect);
     this.usbInterfaceNumber = undefined;
   }
 
@@ -233,14 +223,22 @@ export class AdbConnectionOverWebusb implements AdbConnection {
     assertFalse(this.isUsbReceiveLoopRunning);
     this.isUsbReceiveLoopRunning = true;
     for (; this.state !== AdbState.DISCONNECTED;) {
-      const res =
-          await this.device.transferIn(this.usbReadEndpoint, ADB_MSG_SIZE);
+      const res = await wrapRecordingError(
+          this.device.transferIn(this.usbReadEndpoint, ADB_MSG_SIZE),
+          this.onDisconnect);
+      if (!res) {
+        return;
+      }
       assertTrue(res.status === 'ok');
 
       const msg = AdbMsg.decodeHeader(res.data!);
       if (msg.dataLen > 0) {
-        const resp =
-            await this.device.transferIn(this.usbReadEndpoint, msg.dataLen);
+        const resp = await wrapRecordingError(
+            this.device.transferIn(this.usbReadEndpoint, msg.dataLen),
+            this.onDisconnect);
+        if (!resp) {
+          return;
+        }
         msg.data = new Uint8Array(
             resp.data!.buffer, resp.data!.byteOffset, resp.data!.byteLength);
       }
@@ -377,11 +375,13 @@ export class AdbConnectionOverWebusb implements AdbConnection {
         msgHeader.length <= this.maxPayload &&
         msgData.length <= this.maxPayload);
 
-    const sendPromises =
-        [this.device.transferOut(this.usbWriteEpEndpoint, msgHeader.buffer)];
+    const sendPromises = [wrapRecordingError(
+        this.device.transferOut(this.usbWriteEpEndpoint, msgHeader.buffer),
+        this.onDisconnect)];
     if (msg.data.length > 0) {
-      sendPromises.push(
-          this.device.transferOut(this.usbWriteEpEndpoint, msgData.buffer));
+      sendPromises.push(wrapRecordingError(
+          this.device.transferOut(this.usbWriteEpEndpoint, msgData.buffer),
+          this.onDisconnect));
     }
     await Promise.all(sendPromises);
   }
