@@ -8735,6 +8735,7 @@ filegroup {
         "src/trace_processor/trace_processor_storage.cc",
         "src/trace_processor/trace_processor_storage_impl.cc",
         "src/trace_processor/trace_sorter.cc",
+        "src/trace_processor/trace_sorter_queue.cc",
         "src/trace_processor/virtual_destructors.cc",
     ],
 }
@@ -8800,6 +8801,7 @@ filegroup {
         "src/trace_processor/importers/syscalls/syscall_tracker_unittest.cc",
         "src/trace_processor/importers/systrace/systrace_parser_unittest.cc",
         "src/trace_processor/ref_counted_unittest.cc",
+        "src/trace_processor/trace_sorter_queue_unittest.cc",
         "src/trace_processor/trace_sorter_unittest.cc",
     ],
 }
