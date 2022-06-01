@@ -16,6 +16,29 @@
       "message": "PTAL thanks!",
       "revId": "95e04474c7e26ff7d9433c263855c4cc1b6b173f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34992e83_a45e68cb",
+        "filename": "docs/analysis/common-queries.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-01T15:02:02Z",
+      "side": 1,
+      "message": "nit:",
+      "range": {
+        "startLine": 16,
+        "startChar": 6,
+        "endLine": 16,
+        "endChar": 7
+      },
+      "revId": "95e04474c7e26ff7d9433c263855c4cc1b6b173f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
