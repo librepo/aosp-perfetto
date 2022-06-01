@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36ae3165_bba166cc",
+        "filename": "src/trace_processor/trace_sorter.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-06-01T08:45:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97b3c4c1_20c4ab0d",
+      "range": {
+        "startLine": 20,
+        "startChar": 20,
+        "endLine": 21,
+        "endChar": 18
+      },
+      "revId": "f90d93f4979535d5d23e395eb9cc1dc1f46f5671",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad256241_d359f58e",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-05-31T16:32:43Z",
       "side": 1,
       "message": "nit: I\u0027d simplify this comment by just saying TimestampedDescriptor is 16 bytes + trivially swappable so can be done without doing any moving.",
+      "range": {
+        "startLine": 220,
+        "startChar": 74,
+        "endLine": 226,
+        "endChar": 33
+      },
+      "revId": "f90d93f4979535d5d23e395eb9cc1dc1f46f5671",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "221fda81_26985a37",
+        "filename": "src/trace_processor/trace_sorter.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-06-01T08:45:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad256241_d359f58e",
       "range": {
         "startLine": 220,
         "startChar": 74,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae1f98a5_5f55713a",
+        "filename": "src/trace_processor/trace_sorter.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-06-01T08:45:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b21a2a1_53170ae3",
+      "range": {
+        "startLine": 235,
+        "startChar": 45,
+        "endLine": 235,
+        "endChar": 48
+      },
+      "revId": "f90d93f4979535d5d23e395eb9cc1dc1f46f5671",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d45cf39_ad3ede6a",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-05-31T16:32:43Z",
       "side": 1,
       "message": "This should be moved to TraceSorter",
+      "range": {
+        "startLine": 33,
+        "startChar": 8,
+        "endLine": 61,
+        "endChar": 4
+      },
+      "revId": "f90d93f4979535d5d23e395eb9cc1dc1f46f5671",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c6e2e03_f4ec4c3a",
+        "filename": "src/trace_processor/trace_sorter_queue.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-06-01T08:45:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d45cf39_ad3ede6a",
       "range": {
         "startLine": 33,
         "startChar": 8,
