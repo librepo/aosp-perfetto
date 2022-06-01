@@ -31,6 +31,7 @@
 #include "src/trace_processor/importers/common/track_tracker.h"
 #include "src/trace_processor/importers/json/json_utils.h"
 #include "src/trace_processor/importers/proto/packet_sequence_state.h"
+#include "src/trace_processor/importers/proto/profile_packet_utils.h"
 #include "src/trace_processor/importers/proto/track_event_tracker.h"
 #include "src/trace_processor/util/debug_annotation_parser.h"
 #include "src/trace_processor/util/proto_to_args_parser.h"
@@ -146,6 +147,9 @@ class TrackEventArgsParser : public util::ProtoToArgsParser::Delegate {
     return sequence_state_.GetInternedMessageView(field_id, iid);
   }
 
+  // TODO: should this actually be here?
+  PacketSequenceStateGeneration* seq_state() final { return &sequence_state_; }
+
  private:
   BoundInserter& inserter_;
   TraceStorage& storage_;
@@ -154,6 +158,42 @@ class TrackEventArgsParser : public util::ProtoToArgsParser::Delegate {
 };
 
 TrackEventArgsParser::~TrackEventArgsParser() = default;
+
+base::Optional<base::Status> MaybeParseUnsymbolizedSourceLocation(
+    std::string prefix,
+    const protozero::Field& field,
+    util::ProtoToArgsParser::Delegate& delegate) {
+  auto* decoder = delegate.GetInternedMessage(
+      protos::pbzero::InternedData::kUnsymbolizedSourceLocations,
+      field.as_uint64());
+  if (!decoder) {
+    // Lookup failed fall back on default behaviour which will just put
+    // the iid into the args table.
+    return base::nullopt;
+  }
+  // Interned mapping_id loses it's meaning when the sequence ends. So we need
+  // to get an id from stack_profile_mapping table.
+  /*
+  auto* entry = delegate.GetInternedMessage(
+      protos::pbzero::InternedData::kMappings, decoder->mapping_id());
+  SequenceStackProfileTracker::SourceMapping src_mapping =
+      ProfilePacketUtils::MakeSourceMapping(*entry);
+      */
+  ProfilePacketInternLookup intern_lookup(delegate.seq_state());
+  auto mapping_id =
+      delegate.seq_state()
+          ->state()
+          ->sequence_stack_profile_tracker()
+          .FindOrInsertMapping(decoder->mapping_id(), &intern_lookup);
+  if (!mapping_id) {
+    return base::nullopt;
+  }
+  delegate.AddUnsignedInteger(
+      util::ProtoToArgsParser::Key(prefix + ".mapping_id"), mapping_id->value);
+  delegate.AddUnsignedInteger(util::ProtoToArgsParser::Key(prefix + ".rel_pc"),
+                              decoder->rel_pc());
+  return base::OkStatus();
+}
 
 base::Optional<base::Status> MaybeParseSourceLocation(
     std::string prefix,
@@ -674,7 +714,6 @@ class TrackEventParser::EventImporter {
       return util::ErrStatus(
           "TrackEvent with phase E without thread association");
     }
-
     auto opt_slice_id_and_args_tracker =
         context_->slice_tracker->EndMaybePreservingArgs(
             ts_, track_id_, category_id_, name_id_,
@@ -904,6 +943,7 @@ class TrackEventParser::EventImporter {
   }
 
   util::Status ParseAsyncEndEvent() {
+    PERFETTO_ELOG("ParseAsyncEndEvent");
     auto opt_slice_id_and_args_tracker =
         context_->slice_tracker->EndMaybePreservingArgs(
             ts_, track_id_, category_id_, name_id_,
@@ -1288,6 +1328,7 @@ class TrackEventParser::EventImporter {
 
   void MaybeTranslateArgsForSlice(SliceId id,
                                   base::Optional<ArgsTracker> args_tracker) {
+    PERFETTO_ELOG("MaybeTranslateArgsForSlice: %d", id.value);
     if (!args_tracker ||
         !args_tracker->NeedsTranslation(*args_translation_table_)) {
       return;
@@ -1406,6 +1447,14 @@ TrackEventParser::TrackEventParser(TraceProcessorContext* context,
       counter_unit_ids_{{kNullStringId, context_->storage->InternString("ns"),
                          context_->storage->InternString("count"),
                          context_->storage->InternString("bytes")}} {
+  args_parser_.AddParsingOverrideForField(
+      "chrome_mojo_event_info.mojo_interface_method_iid",
+      [](const protozero::Field& field,
+         util::ProtoToArgsParser::Delegate& delegate) {
+        return MaybeParseUnsymbolizedSourceLocation(
+            "chrome_mojo_event_info.mojo_interface_method.native_symbol", field,
+            delegate);
+      });
   // Switch |source_location_iid| into its interned data variant.
   args_parser_.AddParsingOverrideForField(
       "begin_impl_frame_args.current_args.source_location_iid",

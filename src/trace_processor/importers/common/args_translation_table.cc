@@ -52,6 +52,11 @@ ArgsTranslationTable::ArgsTranslationTable(TraceStorage* storage)
 
 bool ArgsTranslationTable::NeedsTranslation(StringId key_id,
                                             Variadic::Type type) const {
+  // TODO(implement this properly)
+  if (key_id == storage_->InternString("chrome_mojo_event_info.mojo_interface_"
+                                       "method.native_symbol.rel_pc")) {
+    return true;
+  }
   return KeyIdAndTypeToEnum(key_id, type).has_value();
 }
 

@@ -34,6 +34,12 @@ namespace trace_processor {
 class ArgsTranslationTable {
  public:
   using Key = util::ProtoToArgsParser::Key;
+  using NativeSymbolKey = std::tuple<MappingId, uint64_t>;
+  struct SourceLocation {
+    std::string file_name;
+    std::string function_name;
+    uint32_t line_number;
+  };
 
   explicit ArgsTranslationTable(TraceStorage* storage);
 
@@ -61,6 +67,28 @@ class ArgsTranslationTable {
   void AddChromePerformanceMarkMarkTranslationRule(uint64_t hash,
                                                    base::StringView name) {
     chrome_performance_mark_mark_hash_to_name_.Insert(hash, name.ToStdString());
+  }
+  void AddNativeSymbolTranslationRule(MappingId mapping_id,
+                                      uint64_t rel_pc,
+                                      const SourceLocation& loc) {
+    native_symbol_to_location_.emplace(std::tie(mapping_id, rel_pc), loc);
+  }
+
+  // TODO: Figure out how to do actual args translation.
+  // Conceptual difficulty: at the moment, this translation table works like:
+  // given exactly one arg, emit zero or more translated args.
+  // What we really need here is: given a list of args (module path, module
+  // build id, symbol rel_pc), emit several translated args (basically, the
+  // source location).
+  base::Optional<SourceLocation> TranslateNativeSymbolForTesting(
+      MappingId mapping_id,
+      uint64_t rel_pc) const {
+    const auto it =
+        native_symbol_to_location_.find(std::tie(mapping_id, rel_pc));
+    if (it == native_symbol_to_location_.end()) {
+      return base::nullopt;
+    }
+    return it->second;
   }
 
   base::Optional<base::StringView> TranslateChromeHistogramHashForTesting(
@@ -123,6 +151,7 @@ class ArgsTranslationTable {
       chrome_performance_mark_site_hash_to_name_;
   base::FlatHashMap<uint64_t, std::string>
       chrome_performance_mark_mark_hash_to_name_;
+  std::map<NativeSymbolKey, SourceLocation> native_symbol_to_location_;
 
   // Returns the corresponding SupportedKey enum if the table knows how to
   // translate the argument with the given key and type, and nullopt otherwise.
