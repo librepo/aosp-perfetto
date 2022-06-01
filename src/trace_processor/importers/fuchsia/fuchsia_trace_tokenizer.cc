@@ -280,8 +280,7 @@ void FuchsiaTraceTokenizer::ParseRecord(TraceBlobView tbv) {
       // Build the FuchsiaRecord for the event, i.e. extract the thread
       // information if not inline, and any non-inline strings (name, category
       // for now, arg names and string values in the future).
-      auto record =
-          std::unique_ptr<FuchsiaRecord>(new FuchsiaRecord(std::move(tbv)));
+      auto record = new FuchsiaRecord(std::move(tbv));
       record->set_ticks_per_second(current_provider_->ticks_per_second);
 
       uint64_t ticks;
@@ -358,7 +357,7 @@ void FuchsiaTraceTokenizer::ParseRecord(TraceBlobView tbv) {
         cursor.SetWordIndex(arg_base + arg_size_words);
       }
 
-      sorter->PushFuchsiaRecord(ts, std::move(record));
+      sorter->PushFuchsiaRecord(ts, std::move(*record));
       break;
     }
     case kKernelObject: {
