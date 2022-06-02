@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad7bc9c4_ea4dc9a5",
+        "filename": "protos/perfetto/trace/android/camera_event.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1874250
+      },
+      "writtenOn": "2022-06-02T18:38:20Z",
+      "side": 1,
+      "message": "Actually I think this comment is wrong and we skipped 5. I\u0027ll upload a new version :)",
+      "range": {
+        "startLine": 90,
+        "startChar": 14,
+        "endLine": 90,
+        "endChar": 15
+      },
+      "revId": "bb95c88e88c1ded4100e3d47e166c3728a059fd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
