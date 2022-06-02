@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "84780338_8b2510c4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-06-02T07:30:34Z",
+      "side": 1,
+      "message": "I see, I don\u0027t think anyone should be expecting DynamicString to be convertible to a StaticString, so I think this is fine (and almost not worth mentioning here).",
+      "parentUuid": "0a716d3d_04a7e112",
+      "range": {
+        "startLine": 27,
+        "startChar": 42,
+        "endLine": 28,
+        "endChar": 20
+      },
+      "revId": "92b21f0b26ea3e094a7e86c9b0def54dad57a4d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "06f9f5df_ea6f177a",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 8
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "It would be very difficult to move this in header file, because it would be difficult to pull the relevant headers for `InternedEventName` in track_event_internal.h because it introduces cyclic dependency ( `track_event_interned_data_index.h` already includes `track_event_internal.h`).\n\nAlso note that we are not paying huge cost here by this run-time-function-call..\n\ncompile-time-strlen-avoidance will anyway not happen (and was not happening earlier also), because `InternedEventName::Add` pass the `const char*` to a non-inlined method (defined in cc).",
       "parentUuid": "4b4d0c52_597c4543",
+      "range": {
+        "startLine": 441,
+        "startChar": 25,
+        "endLine": 441,
+        "endChar": 45
+      },
+      "revId": "92b21f0b26ea3e094a7e86c9b0def54dad57a4d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f03eee01_6addc9f5",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-06-02T07:30:34Z",
+      "side": 1,
+      "message": "Fair enough, moving the interning dictionary would be hard. Maybe later we can start using string slices here so the strlen issue goes away too.",
+      "parentUuid": "f35623a3_4b735c3e",
       "range": {
         "startLine": 441,
         "startChar": 25,
