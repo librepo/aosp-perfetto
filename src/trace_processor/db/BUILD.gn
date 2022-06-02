@@ -20,6 +20,8 @@ source_set("db") {
     "column.cc",
     "column.h",
     "compare.h",
+    "nullable_vector.cc",
+    "nullable_vector.h",
     "table.cc",
     "table.h",
     "typed_column.h",
@@ -40,6 +42,7 @@ perfetto_unittest_source_set("unittests") {
   testonly = true
   sources = [
     "compare_unittest.cc",
+    "nullable_vector_unittest.cc",
     "table_unittest.cc",
     "view_unittest.cc",
   ]
@@ -51,4 +54,16 @@ perfetto_unittest_source_set("unittests") {
     "../tables",
     "../views",
   ]
+}
+
+if (enable_perfetto_benchmarks) {
+  source_set("benchmarks") {
+    testonly = true
+    deps = [
+      ":db",
+      "../../../gn:benchmark",
+      "../../../gn:default_deps",
+    ]
+    sources = [ "nullable_vector_benchmark.cc" ]
+  }
 }

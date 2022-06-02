@@ -14,8 +14,8 @@
  * limitations under the License.
  */
 
-#ifndef SRC_TRACE_PROCESSOR_CONTAINERS_NULLABLE_VECTOR_H_
-#define SRC_TRACE_PROCESSOR_CONTAINERS_NULLABLE_VECTOR_H_
+#ifndef SRC_TRACE_PROCESSOR_DB_NULLABLE_VECTOR_H_
+#define SRC_TRACE_PROCESSOR_DB_NULLABLE_VECTOR_H_
 
 #include <stdint.h>
 
@@ -176,4 +176,4 @@ class NullableVector : public NullableVectorBase {
 }  // namespace trace_processor
 }  // namespace perfetto
 
-#endif  // SRC_TRACE_PROCESSOR_CONTAINERS_NULLABLE_VECTOR_H_
+#endif  // SRC_TRACE_PROCESSOR_DB_NULLABLE_VECTOR_H_
