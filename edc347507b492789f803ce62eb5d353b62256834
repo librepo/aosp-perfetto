@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed08da04_283f799c",
+        "filename": "include/perfetto/tracing/track_event_legacy.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1249,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-06-02T07:42:58Z",
+      "side": 1,
+      "message": "::perfetto just in case. Macros can be evaluated anywhere.",
+      "range": {
+        "startLine": 1249,
+        "startChar": 29,
+        "endLine": 1249,
+        "endChar": 37
+      },
+      "revId": "edc347507b492789f803ce62eb5d353b62256834",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
