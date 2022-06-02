@@ -16,6 +16,24 @@
       "message": "I think you need to run the `tools/gen_all` script to update an auto-generated merged proto file. The presubmits will fail otherwise.",
       "revId": "465a0ea6550d472388bce871453fab12caf6cc3b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c038bce5_89e968c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1871191
+      },
+      "writtenOn": "2022-06-02T05:39:23Z",
+      "side": 1,
+      "message": "Could you help adding some details on how to run this? I checked the docs and it says YOUR_BUILD_DIRECTORY. What will be the build directory? I tried many stuffs and it says no directory...",
+      "parentUuid": "7942fbb1_81deedaf",
+      "revId": "465a0ea6550d472388bce871453fab12caf6cc3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
