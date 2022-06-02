@@ -108,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eb66ed75_3d29de6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101724
+      },
+      "writtenOn": "2022-06-02T02:58:04Z",
+      "side": 1,
+      "message": "\u003e Today that information (kInet vs kUnix ) doesn\u0027t bleed in too many layers. Now you are adding kZircon (which, again, I am fine with). Why adding a 3rd AF_ type requires the socket type to bleed into other places like ipc/client*?\n\nIt\u0027s that we get correct sockopt handling for kernel sockets. I think kUnix might behave properly, but it seems like a pretty egregious misnomer since it\u0027s not a UNIX domain socket. 😊\n\nI found it necessary because I hit some baked-in assumptions that conflate OS and socket family during my explorations. \n\n\u003e Why do you need a socket pair? Why don\u0027t you push only one end into HostImpl?\n\nHostImpl only takes one end of the socket, not a pair. Sorry if that was unclear.\n\n\u003e Why are we creating awhole new AbstractSocketListener interface? This is the part of the design I cannot understand. Feels like what you want is a way to tell the host \"take this new socket connection and deal with it, rather than going via Listen()\". BUt that should be a quite contained changed.\n\nI thought that the approach in this CL would be less disruptive in that the abstract Host interface would remain unchanged. But I am very happy to do away with the listener idea and simply add a \"take this socket please\" method to Host instead.\n\n\u003e(standalone process? \u0026 plea for docs \u0026 details)\nIt\u0027s a standalone process, a moral equivalent to traced but not built off of traced. Please visit go/fuchsetto and take a look at the subsection \"Detailed Design\u003ePerfettoBridge\". Hopefully that clears things up.",
+      "parentUuid": "127cd4b4_d82fcb65",
+      "revId": "983776ab55a21ec46058f8bd332858c7a35a4ef1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "76c721e6_32f31f60",
         "filename": "include/perfetto/ext/ipc/host.h",
         "patchSetId": 2
