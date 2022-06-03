@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f2b002ab_47eaa0b7",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_websocket.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-03T15:42:56Z",
+      "side": 1,
+      "message": "The OKAY is only received the first time. After that it\u0027s only binary for traced. Here are the messages: \nhttps://screenshot.googleplex.com/7oxe8inzGTX3MWv\n\nActually I don\u0027t need to slice the response.",
+      "parentUuid": "1e3f9cba_5bc0b237",
+      "range": {
+        "startLine": 65,
+        "startChar": 47,
+        "endLine": 65,
+        "endChar": 66
+      },
+      "revId": "b00954dea1e329ed24fb6a2be3c74b6a6f639cbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2df09576_aa849284",
         "filename": "ui/src/common/recordingV2/adb_connection_over_websocket.ts",
         "patchSetId": 4
@@ -71,6 +95,30 @@
       "writtenOn": "2022-06-01T09:49:42Z",
       "side": 1,
       "message": "Don\u0027t we need to tell the stream to close?",
+      "range": {
+        "startLine": 83,
+        "startChar": 26,
+        "endLine": 83,
+        "endChar": 32
+      },
+      "revId": "b00954dea1e329ed24fb6a2be3c74b6a6f639cbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7fe3988_ee2b66b4",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_websocket.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-03T15:42:56Z",
+      "side": 1,
+      "message": "The `close` method of `AdbOverWebsocketStream` is calling this, so the call chain is reversed.",
+      "parentUuid": "2df09576_aa849284",
       "range": {
         "startLine": 83,
         "startChar": 26,
@@ -98,6 +146,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7198dbff_8d13039a",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_websocket.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-03T15:42:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f24d251_c67f5373",
+      "revId": "b00954dea1e329ed24fb6a2be3c74b6a6f639cbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74f2d2ff_059f2564",
@@ -111,6 +177,30 @@
       "writtenOn": "2022-06-01T09:49:42Z",
       "side": 1,
       "message": "nit: missing white space",
+      "range": {
+        "startLine": 184,
+        "startChar": 6,
+        "endLine": 184,
+        "endChar": 8
+      },
+      "revId": "b00954dea1e329ed24fb6a2be3c74b6a6f639cbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6773e5e2_06ec9a48",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-03T15:42:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74f2d2ff_059f2564",
       "range": {
         "startLine": 184,
         "startChar": 6,
@@ -144,6 +234,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31f55ebb_99a63d1a",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-03T15:42:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "235e0428_a65f935d",
+      "range": {
+        "startLine": 188,
+        "startChar": 6,
+        "endLine": 188,
+        "endChar": 8
+      },
+      "revId": "b00954dea1e329ed24fb6a2be3c74b6a6f639cbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03d2cac5_a849fb8b",
@@ -161,6 +275,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dc57522_75336b69",
+        "filename": "ui/src/common/recordingV2/adb_over_websocket_utils.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-03T15:42:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03d2cac5_a849fb8b",
+      "revId": "b00954dea1e329ed24fb6a2be3c74b6a6f639cbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5075d14_f32a22aa",
@@ -174,6 +306,30 @@
       "writtenOn": "2022-06-01T09:49:42Z",
       "side": 1,
       "message": "How come we expose this? It seems like outside users shouldn\u0027t care how something was recorded.",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 41
+      },
+      "revId": "b00954dea1e329ed24fb6a2be3c74b6a6f639cbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75a00bf0_b02d78e3",
+        "filename": "ui/src/common/recordingV2/recording_interfaces_v2.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-03T15:42:56Z",
+      "side": 1,
+      "message": "The UI doesn\u0027t treat both types of targets the same.\nFor instance:\n\nWhen connecting to a \u0027WEBUSB\u0027 target, the UI needs to check if the interface is available and then possibly reset it.",
+      "parentUuid": "f5075d14_f32a22aa",
       "range": {
         "startLine": 49,
         "startChar": 0,
@@ -207,6 +363,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5798ce7c_d8e078e3",
+        "filename": "ui/src/common/recordingV2/target_factories/android_websocket_target_factory.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-03T15:42:56Z",
+      "side": 1,
+      "message": "#e discussed offline about attempting to connect in the \u0027oninit\u0027 method of the `record_page`.",
+      "parentUuid": "26d93b71_30dc8ce1",
+      "range": {
+        "startLine": 28,
+        "startChar": 13,
+        "endLine": 28,
+        "endChar": 42
+      },
+      "revId": "b00954dea1e329ed24fb6a2be3c74b6a6f639cbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6c555df_d4aed1e8",
@@ -220,6 +400,30 @@
       "writtenOn": "2022-06-01T09:49:42Z",
       "side": 1,
       "message": "Ideally we could make these not optional then we wouldn\u0027t need assert exists below.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 32
+      },
+      "revId": "b00954dea1e329ed24fb6a2be3c74b6a6f639cbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53d13415_e6c25214",
+        "filename": "ui/src/common/recordingV2/target_factories/android_websocket_target_factory.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-03T15:42:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6c555df_d4aed1e8",
       "range": {
         "startLine": 33,
         "startChar": 0,
@@ -253,6 +457,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ef90319_46c72f95",
+        "filename": "ui/src/common/recordingV2/target_factories/android_websocket_target_factory.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-03T15:42:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a8f9e95_dbf40183",
+      "range": {
+        "startLine": 36,
+        "startChar": 13,
+        "endLine": 36,
+        "endChar": 15
+      },
+      "revId": "b00954dea1e329ed24fb6a2be3c74b6a6f639cbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5991a23d_a3723023",
@@ -276,6 +504,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac06935d_5987b32c",
+        "filename": "ui/src/common/recordingV2/target_factories/android_websocket_target_factory.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-03T15:42:56Z",
+      "side": 1,
+      "message": "We\u0027ve discussed to have the url and the websocket in a separate object.",
+      "parentUuid": "5991a23d_a3723023",
+      "range": {
+        "startLine": 65,
+        "startChar": 2,
+        "endLine": 65,
+        "endChar": 21
+      },
+      "revId": "b00954dea1e329ed24fb6a2be3c74b6a6f639cbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e5a4dd9_08ebfa6b",
@@ -289,6 +541,30 @@
       "writtenOn": "2022-06-01T09:49:42Z",
       "side": 1,
       "message": "It seems like there is quite a lot of similarities between the two messages, it would be good if we could extract the common code.",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 51
+      },
+      "revId": "b00954dea1e329ed24fb6a2be3c74b6a6f639cbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3daca5ba_b426af72",
+        "filename": "ui/src/common/recordingV2/target_factories/android_websocket_target_factory.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-03T15:42:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e5a4dd9_08ebfa6b",
       "range": {
         "startLine": 104,
         "startChar": 0,
@@ -324,6 +600,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cba92311_dc07be64",
+        "filename": "ui/src/common/recordingV2/target_factories/android_websocket_target_factory.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-03T15:42:56Z",
+      "side": 1,
+      "message": "I haven\u0027t seen that happening in practice and from the API description, I believe that is not the case: https://source.corp.google.com/aosp-android11/system/core/adb/SERVICES.TXT;l\u003d23-29\n\n\u003e a new device list description is sent\n\u003e each time a device is added/removed or the state of a given\n\u003e device changes (hex4 + content)",
+      "parentUuid": "f9c711c5_791d07bb",
+      "range": {
+        "startLine": 128,
+        "startChar": 12,
+        "endLine": 128,
+        "endChar": 28
+      },
+      "revId": "b00954dea1e329ed24fb6a2be3c74b6a6f639cbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "abbe87f6_5e7d97e9",
         "filename": "ui/src/common/recordingV2/target_factories/android_websocket_target_factory.ts",
         "patchSetId": 4
@@ -335,6 +635,30 @@
       "writtenOn": "2022-06-01T09:49:42Z",
       "side": 1,
       "message": "In typescript a nicer way to write this:\n\n  const target \u003d this.targets.get(serial);\n  if (target \u003d\u003d\u003d undefined) {\n    return;\n  }\n  // here target is for sure not undefined and so can be used without\n  // assertExists;",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 64
+      },
+      "revId": "b00954dea1e329ed24fb6a2be3c74b6a6f639cbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d29f6e51_40c79432",
+        "filename": "ui/src/common/recordingV2/target_factories/android_websocket_target_factory.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-03T15:42:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abbe87f6_5e7d97e9",
       "range": {
         "startLine": 139,
         "startChar": 0,
@@ -358,6 +682,30 @@
       "writtenOn": "2022-06-01T09:49:42Z",
       "side": 1,
       "message": "nit: the adb websocket server",
+      "range": {
+        "startLine": 153,
+        "startChar": 43,
+        "endLine": 153,
+        "endChar": 52
+      },
+      "revId": "b00954dea1e329ed24fb6a2be3c74b6a6f639cbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b1cbf39_c87e9ed4",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-03T15:42:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29a6900c_0d426aba",
       "range": {
         "startLine": 153,
         "startChar": 43,
