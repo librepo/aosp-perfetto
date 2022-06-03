@@ -46,6 +46,8 @@ export interface TargetInfo {
   targetType: 'ANDROID'|'CHROME'|'CHROME_OS'|'LINUX';
   // This is the os version. For example for ANDROID it can be 'P', 'Q', etc.
   osVersion?: string;
+  // Indicates how an Android device is recorded.
+  recordingMethod?: 'WEBSOCKET'|'WEBUSB';
 }
 
 // RecordingTargetV2 is subclassed by Android devices and the Chrome browser/OS.
@@ -56,7 +58,7 @@ export interface RecordingTargetV2 {
   // well known key/value pairs: OS, targetType('ANDROID', 'CHROME', etc.)
   getInfo(): TargetInfo;
 
-  disconnect(disconnectMessage?: string): Promise<void>;
+  disconnect(disconnectMessage?: string): Promise<void>|void;
 
   createTracingSession(tracingSessionListener: TracingSessionListener):
       Promise<TracingSession>;
