@@ -104,12 +104,20 @@ export class AdbConnectionOverWebusb implements AdbConnection {
 
   constructor(private device: USBDevice) {}
 
+  async shell(cmd: string): Promise<AdbOverWebusbStream> {
+    return this.openStream('shell:' + cmd);
+  }
+
   async connectSocket(path: string): Promise<AdbOverWebusbStream> {
+    return this.openStream('localfilesystem:' + path);
+  }
+
+  private async openStream(destination: string): Promise<AdbOverWebusbStream> {
     await this.ensureConnectionEstablished();
     const streamId = ++this.lastStreamId;
     const connectingStream = defer<AdbOverWebusbStream>();
     this.connectingStreams.set(streamId, connectingStream);
-    this.sendMessage('OPEN', streamId, 0, 'localfilesystem:' + path);
+    this.sendMessage('OPEN', streamId, 0, destination);
     return connectingStream;
   }
 
