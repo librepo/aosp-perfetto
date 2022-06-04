@@ -153,7 +153,7 @@ class TypedColumn : public Column {
   template <bool is_string = TH::is_string>
   typename std::enable_if<is_string, NullTermStringView>::type GetStringAtIdx(
       uint32_t idx) const {
-    return string_pool().Get(storage().GetNonNull(idx));
+    return string_pool().Get(storage().Get(idx));
   }
 
  private:

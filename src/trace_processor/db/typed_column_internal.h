@@ -107,7 +107,7 @@ struct TypeHandler {
   }
 
   static serialized_type Get(const storage_type& nv, uint32_t idx) {
-    return nv.GetNonNull(idx);
+    return nv.Get(idx);
   }
 
   static bool Equals(T a, T b) {
@@ -125,7 +125,7 @@ struct TypeHandler<base::Optional<T>> {
   using serialized_type =
       typename Serializer<non_optional_type>::serialized_type;
   using sql_value_type = serialized_type;
-  using storage_type = ColumnStorage<serialized_type>;
+  using storage_type = ColumnStorage<base::Optional<serialized_type>>;
 
   static constexpr bool is_optional = true;
   static constexpr bool is_string = false;
@@ -168,7 +168,7 @@ struct TypeHandler<StringPool::Id> {
   }
 
   static StringPool::Id Get(const storage_type& nv, uint32_t idx) {
-    return nv.GetNonNull(idx);
+    return nv.Get(idx);
   }
 
   static bool Equals(StringPool::Id a, StringPool::Id b) { return a == b; }
@@ -196,7 +196,7 @@ struct TypeHandler<base::Optional<StringPool::Id>> {
 
   static base::Optional<StringPool::Id> Get(const storage_type& nv,
                                             uint32_t idx) {
-    StringPool::Id id = nv.GetNonNull(idx);
+    StringPool::Id id = nv.Get(idx);
     return id.is_null() ? base::nullopt : base::make_optional(id);
   }
 

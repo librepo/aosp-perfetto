@@ -229,7 +229,7 @@ void Column::FilterIntoNumericWithComparatorSlow(FilterOp op,
           auto opt_value = storage<T, true>().Get(idx);
           return opt_value && cmp(*opt_value) < 0;
         }
-        return cmp(storage<T, false>().GetNonNull(idx)) < 0;
+        return cmp(storage<T, false>().Get(idx)) < 0;
       });
       break;
     case FilterOp::kEq:
@@ -238,7 +238,7 @@ void Column::FilterIntoNumericWithComparatorSlow(FilterOp op,
           auto opt_value = storage<T, true>().Get(idx);
           return opt_value && cmp(*opt_value) == 0;
         }
-        return cmp(storage<T, false>().GetNonNull(idx)) == 0;
+        return cmp(storage<T, false>().Get(idx)) == 0;
       });
       break;
     case FilterOp::kGt:
@@ -247,7 +247,7 @@ void Column::FilterIntoNumericWithComparatorSlow(FilterOp op,
           auto opt_value = storage<T, true>().Get(idx);
           return opt_value && cmp(*opt_value) > 0;
         }
-        return cmp(storage<T, false>().GetNonNull(idx)) > 0;
+        return cmp(storage<T, false>().Get(idx)) > 0;
       });
       break;
     case FilterOp::kNe:
@@ -256,7 +256,7 @@ void Column::FilterIntoNumericWithComparatorSlow(FilterOp op,
           auto opt_value = storage<T, true>().Get(idx);
           return opt_value && cmp(*opt_value) != 0;
         }
-        return cmp(storage<T, false>().GetNonNull(idx)) != 0;
+        return cmp(storage<T, false>().Get(idx)) != 0;
       });
       break;
     case FilterOp::kLe:
@@ -265,7 +265,7 @@ void Column::FilterIntoNumericWithComparatorSlow(FilterOp op,
           auto opt_value = storage<T, true>().Get(idx);
           return opt_value && cmp(*opt_value) <= 0;
         }
-        return cmp(storage<T, false>().GetNonNull(idx)) <= 0;
+        return cmp(storage<T, false>().Get(idx)) <= 0;
       });
       break;
     case FilterOp::kGe:
@@ -274,7 +274,7 @@ void Column::FilterIntoNumericWithComparatorSlow(FilterOp op,
           auto opt_value = storage<T, true>().Get(idx);
           return opt_value && cmp(*opt_value) >= 0;
         }
-        return cmp(storage<T, false>().GetNonNull(idx)) >= 0;
+        return cmp(storage<T, false>().Get(idx)) >= 0;
       });
       break;
     case FilterOp::kIsNull:
@@ -477,8 +477,8 @@ void Column::StableSortNumeric(std::vector<uint32_t>* out) const {
       int res = compare::NullableNumeric(a_val, b_val);
       return desc ? res > 0 : res < 0;
     }
-    auto a_val = storage<T, false>().GetNonNull(a_idx);
-    auto b_val = storage<T, false>().GetNonNull(b_idx);
+    auto a_val = storage<T, false>().Get(a_idx);
+    auto b_val = storage<T, false>().Get(b_idx);
 
     int res = compare::Numeric(a_val, b_val);
     return desc ? res > 0 : res < 0;
