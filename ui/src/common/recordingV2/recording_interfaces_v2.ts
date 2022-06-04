@@ -44,8 +44,10 @@ export interface TargetFactory {
 export interface TargetInfo {
   name: string;
   targetType: 'ANDROID'|'CHROME'|'CHROME_OS'|'LINUX';
-  // This is the os version. For example for ANDROID it can be 'P', 'Q', etc.
-  osVersion?: string;
+  // This is the os major version. For example for ANDROID it can be 8, 9, 10,
+  // etc. It is the integral part of the "Version" column here:
+  // https://source.android.com/setup/start/build-numbers
+  osMajorVersion?: number;
 }
 
 // RecordingTargetV2 is subclassed by Android devices and the Chrome browser/OS.
