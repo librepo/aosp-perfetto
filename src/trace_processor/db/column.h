@@ -225,7 +225,8 @@ class Column {
          uint32_t col_idx_in_table,
          uint32_t row_map_idx)
       : Column(name,
-               ColumnTypeHelper<T>::ToColumnType(),
+               ColumnTypeHelper<typename tc_internal::TypeHandler<
+                   T>::serialized_type>::ToColumnType(),
                flags,
                table,
                col_idx_in_table,
@@ -437,7 +438,12 @@ class Column {
 
  protected:
   template <typename T, bool is_nullable>
-  using storage_t = typename tc_internal::TypeHandler<T>::storage_type;
+  using optional_wrapped_t =
+      typename std::conditional<is_nullable, base::Optional<T>, T>::type;
+
+  template <typename T, bool is_nullable>
+  using storage_t = typename tc_internal::TypeHandler<
+      optional_wrapped_t<T, is_nullable>>::storage_type;
 
   // Returns the backing sparse vector cast to contain data of type T.
   // Should only be called when |type_| == ToColumnType<T>().
@@ -524,7 +530,7 @@ class Column {
       auto opt_value = storage<T, true>().Get(idx);
       return opt_value ? ToSqlValue(*opt_value) : SqlValue();
     }
-    return ToSqlValue(storage<T, false>().GetNonNull(idx));
+    return ToSqlValue(storage<T, false>().Get(idx));
   }
 
   // Optimized filter method for sorted columns.
@@ -590,7 +596,7 @@ class Column {
       return;
     }
 
-    uint32_t set_id = nv.GetNonNull(col_rm.Get(filter_set_id));
+    uint32_t set_id = nv.Get(col_rm.Get(filter_set_id));
 
     // If the set at that index does not equal the set id we're looking for, the
     // set id doesn't exist either.
@@ -602,7 +608,7 @@ class Column {
 
     // Otherwise, find the end of the set and return the intersection for this.
     for (uint32_t i = set_id + 1; i < col_rm.size(); ++i) {
-      if (nv.GetNonNull(col_rm.Get(i)) != filter_set_id) {
+      if (nv.Get(col_rm.Get(i)) != filter_set_id) {
         rm->Intersect(RowMap(set_id, i));
         return;
       }
@@ -691,7 +697,7 @@ class Column {
   // Should only be called when |type_| == ColumnType::kString.
   NullTermStringView GetStringPoolStringAtIdx(uint32_t idx) const {
     PERFETTO_DCHECK(type_ == ColumnType::kString);
-    return string_pool_->Get(storage<StringPool::Id, false>().GetNonNull(idx));
+    return string_pool_->Get(storage<StringPool::Id, false>().Get(idx));
   }
 
   // type_ is used to cast nullable_vector_ to the correct type.
