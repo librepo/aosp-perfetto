@@ -16,6 +16,109 @@
       "message": "Ptal.",
       "revId": "25d971dc5ecdf251469e52a46d7fcbd7bd3026ac",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6c406f6_c424555a",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-05T16:36:02Z",
+      "side": 1,
+      "message": "Does this always cause the dialog to appear? I read over the implementation of |maybeStoreKey| and I\u0027m not clear. Would be ideal if the |maybeStoreKey| only had the dialog if the key needs to be saved (but without this class being exposed to weather the key is new or not as was the case in the previous PS since it shouldn\u0027t have to care).",
+      "revId": "25d971dc5ecdf251469e52a46d7fcbd7bd3026ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e7d2758_01c16fcc",
+        "filename": "ui/src/common/recordingV2/auth/adb_key_manager.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-05T16:36:02Z",
+      "side": 1,
+      "message": "nit: Comment not needed",
+      "revId": "25d971dc5ecdf251469e52a46d7fcbd7bd3026ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53d97290_96fb36b4",
+        "filename": "ui/src/common/recordingV2/auth/adb_key_manager.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-05T16:36:02Z",
+      "side": 1,
+      "message": "The Credential super class as a type field for this: https://developer.mozilla.org/en-US/docs/Web/API/Credential/type",
+      "range": {
+        "startLine": 22,
+        "startChar": 26,
+        "endLine": 22,
+        "endChar": 73
+      },
+      "revId": "25d971dc5ecdf251469e52a46d7fcbd7bd3026ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9ada011_dec6c0de",
+        "filename": "ui/src/common/recordingV2/auth/adb_key_manager.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-05T16:36:02Z",
+      "side": 1,
+      "message": "I think this fits on a single line.",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 7
+      },
+      "revId": "25d971dc5ecdf251469e52a46d7fcbd7bd3026ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45dae584_621eb8b8",
+        "filename": "ui/src/common/recordingV2/auth/credentials_interfaces.d.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-05T16:36:02Z",
+      "side": 1,
+      "message": "nit: missing ws",
+      "range": {
+        "startLine": 16,
+        "startChar": 17,
+        "endLine": 16,
+        "endChar": 18
+      },
+      "revId": "25d971dc5ecdf251469e52a46d7fcbd7bd3026ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
