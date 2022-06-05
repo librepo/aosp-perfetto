@@ -16,6 +16,22 @@ module.exports = {
     '@typescript-eslint',
   ],
   'rules': {
+    // We don't want to enforce jsdoc everywhere:
     'require-jsdoc': 'off',
+
+    // Max line length is 80 with 2 space tabs. This must match the
+    // ui/.clang-format definition:
+    'max-len': ['error', {'code': 80, 'tabWidth': 2}],
+
+    // Indentation handled by clang-format --js:
+    'indent': 'off',
+
+    // clang-format --js formats EOL comments after (e.g.) an if like:
+    // if (foo) {  // insightful comment
+    // with two spaces between the slash and the brace. Turn
+    // ]ignoreEOLComments on to allow that. We still want
+    // no-multi-spaces turned on in general as it fixes issues like:
+    // if (a ===   b)
+    'no-multi-spaces': ['error', {ignoreEOLComments: true}],
   },
 };
