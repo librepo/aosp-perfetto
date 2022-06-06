@@ -45,6 +45,6 @@ export class GenericSliceTrack extends NamedSliceTrack<GenericSliceTrackTypes> {
   }
 }
 
-trackRegistry.register(GenericSliceTrack);
-
-export function activate() {}
+export function activate() {
+  trackRegistry.register(GenericSliceTrack);
+}
