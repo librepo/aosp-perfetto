@@ -49,6 +49,10 @@ class Host {
   static std::unique_ptr<Host> CreateInstance(base::ScopedSocketHandle,
                                               base::TaskRunner*);
 
+  // Creates a Host which is not backed by a POSIX listening socket.
+  // Instead, it accepts sockets passed in via AdoptConnectedSocket().
+  static std::unique_ptr<Host> CreateInstance(base::TaskRunner*);
+
   virtual ~Host();
 
   // Registers a new service and makes it available to remote IPC peers.
@@ -59,6 +63,11 @@ class Host {
   // case of errors (e.g., another service with the same name is already
   // registered).
   virtual bool ExposeService(std::unique_ptr<Service>) = 0;
+
+  // Accepts a pre-connected socket handle.
+  // Should only be used for the non-listening variant of CreateInstance().
+  virtual void AdoptConnectedSocket(base::ScopedSocketHandle,
+                                    base::SockType socket_type) = 0;
 };
 
 }  // namespace ipc
