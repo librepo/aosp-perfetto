@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "30a71dab_31b8c5c2",
+        "filename": "include/perfetto/tracing/track_event_legacy.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-06T12:40:31Z",
+      "side": 1,
+      "message": "I wonder if we really need templates here? (as a general rule of thumb, not using templates makes code easier to read and understand).\n\nSpecifically, should something like that work:\n\n```\n::perfetto::DynamicString GetEventNameTypeForLegacyEvents(DynamicString) {...}\n::perfetto::StaticString GetEventNameTypeForLegacyEvents(StaticString) {...}\n\n// For legacy events, const char* are assumed to be static strings...\n::perfetto::StaticString GetEventNameTypeForLegacyEvents(const char*) {...}\n```",
+      "range": {
+        "startLine": 441,
+        "startChar": 0,
+        "endLine": 441,
+        "endChar": 21
+      },
+      "revId": "edc347507b492789f803ce62eb5d353b62256834",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65d18e35_61a1c634",
+        "filename": "include/perfetto/tracing/track_event_legacy.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-06T12:40:31Z",
+      "side": 1,
+      "message": "Maybe GetEventNameTypeForLegacyEvents would be a better name here?",
+      "range": {
+        "startLine": 442,
+        "startChar": 32,
+        "endLine": 442,
+        "endChar": 62
+      },
+      "revId": "edc347507b492789f803ce62eb5d353b62256834",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ed08da04_283f799c",
         "filename": "include/perfetto/tracing/track_event_legacy.h",
         "patchSetId": 3
