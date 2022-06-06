@@ -70,6 +70,30 @@
       },
       "revId": "6e164bb9d1ac98e6db66dda1b001c611d6384cf8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61f63066_4626d26c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-06-06T14:03:02Z",
+      "side": 1,
+      "message": "```\n../../include/perfetto/tracing/traced_value.h:477:3: error: static_assert failed due to requirement \u0027internal::has_traced_value_support\u003cperfetto::DynamicString \u0026\u003e::value\u0027 \"The provided type (passed to TRACE_EVENT argument / TracedArray::Append / TracedDictionary::Add) does not support being written in a trace format. Please see the comment in traced_value.h for more details.\"\n  static_assert(\n```",
+      "parentUuid": "3c187111_0dd66e99",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 0
+      },
+      "revId": "6e164bb9d1ac98e6db66dda1b001c611d6384cf8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
