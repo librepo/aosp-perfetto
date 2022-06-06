@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff1c1a3b_97979ed5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-06T15:46:14Z",
+      "side": 1,
+      "message": "Andrew, PTAL?\n\nHector, Octavian — FYI, in case you have an opinion here.",
+      "revId": "fed11aec5d87a7cb2408797f43fae538f6e147ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
