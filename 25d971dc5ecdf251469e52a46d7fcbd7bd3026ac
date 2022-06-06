@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b8b19ad9_8a5665a8",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-06T10:21:18Z",
+      "side": 1,
+      "message": "\u003e Does this always cause the dialog to appear?\n\nI see two possible interpretations to your question:\n\n\u003e I. \u0027Does it appear every time you record?\u0027\n\nNo. When you have a key for which the private key signature is accepted by the device, we don\u0027t get to the \u0027else\u0027 statement. So we only get here when we have\neither a newly created key or when the key we store wasn\u0027t actually accepted on the device \u0027Always allow from this computer\u0027.\n\n\n\u003e II. \u0027Does the dialog appear every time a key is stored\u0027.\n\nNo. It doesn\u0027t for a key that\u0027s already stored:\n\nA. Create KEY1 and save it in the browser but not on the device \u0027Always allow from this computer\u0027.\nB. Record again, but this time save KEY1 on the device. -\u003e this time the user won\u0027t be shown a dialogue asking for confirmation",
+      "parentUuid": "d6c406f6_c424555a",
+      "revId": "25d971dc5ecdf251469e52a46d7fcbd7bd3026ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0e7d2758_01c16fcc",
         "filename": "ui/src/common/recordingV2/auth/adb_key_manager.ts",
         "patchSetId": 14
@@ -48,6 +66,24 @@
       "writtenOn": "2022-06-05T16:36:02Z",
       "side": 1,
       "message": "nit: Comment not needed",
+      "revId": "25d971dc5ecdf251469e52a46d7fcbd7bd3026ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d90acee_f4a3be51",
+        "filename": "ui/src/common/recordingV2/auth/adb_key_manager.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-06T10:21:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e7d2758_01c16fcc",
       "revId": "25d971dc5ecdf251469e52a46d7fcbd7bd3026ac",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -65,6 +101,30 @@
       "writtenOn": "2022-06-05T16:36:02Z",
       "side": 1,
       "message": "The Credential super class as a type field for this: https://developer.mozilla.org/en-US/docs/Web/API/Credential/type",
+      "range": {
+        "startLine": 22,
+        "startChar": 26,
+        "endLine": 22,
+        "endChar": 73
+      },
+      "revId": "25d971dc5ecdf251469e52a46d7fcbd7bd3026ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb6af825_1ab5321d",
+        "filename": "ui/src/common/recordingV2/auth/adb_key_manager.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-06T10:21:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53d97290_96fb36b4",
       "range": {
         "startLine": 22,
         "startChar": 26,
@@ -98,6 +158,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36e5b510_35f0639d",
+        "filename": "ui/src/common/recordingV2/auth/adb_key_manager.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-06T10:21:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9ada011_dec6c0de",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 7
+      },
+      "revId": "25d971dc5ecdf251469e52a46d7fcbd7bd3026ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45dae584_621eb8b8",
@@ -111,6 +195,30 @@
       "writtenOn": "2022-06-05T16:36:02Z",
       "side": 1,
       "message": "nit: missing ws",
+      "range": {
+        "startLine": 16,
+        "startChar": 17,
+        "endLine": 16,
+        "endChar": 18
+      },
+      "revId": "25d971dc5ecdf251469e52a46d7fcbd7bd3026ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49188e15_59cba112",
+        "filename": "ui/src/common/recordingV2/auth/credentials_interfaces.d.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-06T10:21:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45dae584_621eb8b8",
       "range": {
         "startLine": 16,
         "startChar": 17,
