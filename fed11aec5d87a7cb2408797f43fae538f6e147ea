@@ -16,6 +16,23 @@
       "message": "Andrew, PTAL?\n\nHector, Octavian — FYI, in case you have an opinion here.",
       "revId": "fed11aec5d87a7cb2408797f43fae538f6e147ea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d61c1fe_c7794af0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-06-06T15:48:25Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "fed11aec5d87a7cb2408797f43fae538f6e147ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
