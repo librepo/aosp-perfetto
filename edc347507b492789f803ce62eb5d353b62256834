@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfdab215_db6acd1e",
+        "filename": "include/perfetto/tracing/track_event_legacy.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-06-06T15:05:05Z",
+      "side": 1,
+      "message": "aosp/2117260",
+      "parentUuid": "110e7c8d_3c3de43d",
+      "range": {
+        "startLine": 441,
+        "startChar": 0,
+        "endLine": 441,
+        "endChar": 21
+      },
+      "revId": "edc347507b492789f803ce62eb5d353b62256834",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65d18e35_61a1c634",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "Done. Thanks.",
       "parentUuid": "65d18e35_61a1c634",
+      "range": {
+        "startLine": 442,
+        "startChar": 32,
+        "endLine": 442,
+        "endChar": 62
+      },
+      "revId": "edc347507b492789f803ce62eb5d353b62256834",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58c4041d_e7626943",
+        "filename": "include/perfetto/tracing/track_event_legacy.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-06-06T15:05:05Z",
+      "side": 1,
+      "message": "aosp/2117260",
+      "parentUuid": "65ab319f_45d68317",
       "range": {
         "startLine": 442,
         "startChar": 32,
