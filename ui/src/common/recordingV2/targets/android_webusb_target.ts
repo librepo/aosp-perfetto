@@ -12,8 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {assertExists} from '../../../base/logging';
+import {_TextDecoder} from 'custom_utils';
 
+import {assertExists} from '../../../base/logging';
 import {AdbConnectionOverWebusb} from '../adb_connection_over_webusb';
 import {
   RecordingTargetV2,
@@ -23,18 +24,27 @@ import {
 } from '../recording_interfaces_v2';
 import {TracedTracingSession} from '../traced_tracing_session';
 
+const textDecoder = new _TextDecoder();
+
 export class AndroidWebusbTarget implements RecordingTargetV2 {
   private adbConnection: AdbConnectionOverWebusb;
+  private osMajorVersion?: number;
 
   constructor(private device: USBDevice) {
     this.adbConnection = new AdbConnectionOverWebusb(device);
+    this.fetchOsVersion();
   }
 
   getInfo(): TargetInfo {
     const name = assertExists(this.device.productName) + ' ' +
         assertExists(this.device.serialNumber) + ' WebUsb';
-    // TODO(octaviant): fetch the OS from the adb connection
-    return {targetType: 'ANDROID', osMajorVersion: 12, name};
+    // We show a default OS version until we fetch the OS property from the
+    // device.
+    return {
+      targetType: 'ANDROID',
+      osMajorVersion: this.osMajorVersion || 8,
+      name
+    };
   }
 
   // This is called when a usb USBConnectionEvent of type 'disconnect' event is
@@ -55,5 +65,15 @@ export class AndroidWebusbTarget implements RecordingTargetV2 {
         new TracedTracingSession(adbStream, tracingSessionListener);
     await tracingSession.initConnection();
     return tracingSession;
+  }
+
+  async fetchOsVersion(): Promise<void> {
+    const adbStream =
+        await this.adbConnection.shell('getprop ro.build.version.release');
+    adbStream.onStreamData = (data) => {
+      const fullVersion: string = textDecoder.decode(data);
+      this.osMajorVersion = Number(fullVersion.split('.')[0]);
+      adbStream.close();
+    };
   }
 }
