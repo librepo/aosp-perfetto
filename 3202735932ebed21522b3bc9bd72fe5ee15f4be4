@@ -39,6 +39,30 @@
       },
       "revId": "3202735932ebed21522b3bc9bd72fe5ee15f4be4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ef7d661_ebc359d2",
+        "filename": "ui/src/frontend/chrome_slice_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-06T15:52:51Z",
+      "side": 1,
+      "message": "This has two nuances:\na) currently \"Slice details\" bit is sticky (and it would stop being sticky if we move it out of the details-panel-heading).\nb) I\u0027m planning to add more stuff to the right column in addition to arguments (specifically, for PostTask some metadata about the connected RunTask).\n\nAlso IMO \"Arguments\" can be considered a part of \"Slice Details\", so that\u0027s why I\u0027ve kept the Slice Details in the sticky bit in the initial iteration.",
+      "parentUuid": "8da0d3ee_d2a3e7cc",
+      "range": {
+        "startLine": 220,
+        "startChar": 10,
+        "endLine": 224,
+        "endChar": 14
+      },
+      "revId": "3202735932ebed21522b3bc9bd72fe5ee15f4be4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
