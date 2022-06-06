@@ -19,21 +19,21 @@ import {RecordConfig} from '../controller/record_config_types';
 import {globals} from '../frontend/globals';
 import {columnKey} from '../frontend/pivot_table_redux';
 import {TableColumn} from '../frontend/pivot_table_redux_query_generator';
-import {ACTUAL_FRAMES_SLICE_TRACK_KIND} from '../tracks/actual_frames/common';
-import {ASYNC_SLICE_TRACK_KIND} from '../tracks/async_slices/common';
-import {COUNTER_TRACK_KIND} from '../tracks/counter/common';
-import {DEBUG_SLICE_TRACK_KIND} from '../tracks/debug_slices/common';
+import {ACTUAL_FRAMES_SLICE_TRACK_KIND} from '../tracks/actual_frames';
+import {ASYNC_SLICE_TRACK_KIND} from '../tracks/async_slices';
+import {COUNTER_TRACK_KIND} from '../tracks/counter';
+import {DEBUG_SLICE_TRACK_KIND} from '../tracks/debug_slices';
 import {
   EXPECTED_FRAMES_SLICE_TRACK_KIND,
-} from '../tracks/expected_frames/common';
-import {HEAP_PROFILE_TRACK_KIND} from '../tracks/heap_profile/common';
+} from '../tracks/expected_frames';
+import {HEAP_PROFILE_TRACK_KIND} from '../tracks/heap_profile';
 import {
   PERF_SAMPLES_PROFILE_TRACK_KIND,
-} from '../tracks/perf_samples_profile/common';
+} from '../tracks/perf_samples_profile';
 import {
   PROCESS_SCHEDULING_TRACK_KIND,
-} from '../tracks/process_scheduling/common';
-import {PROCESS_SUMMARY_TRACK} from '../tracks/process_summary/common';
+} from '../tracks/process_scheduling';
+import {PROCESS_SUMMARY_TRACK} from '../tracks/process_summary';
 
 import {randomColor} from './colorizer';
 import {createEmptyState} from './empty_state';
