@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffa85850_d62cc778",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1903245
+      },
+      "writtenOn": "2022-06-06T22:30:54Z",
+      "side": 1,
+      "message": "I think it is better not to mention this value explicitly here because 1. the threshold value is not part of this CL and 2. the mechanism to determine high latency may be subject to change in the future. \n\nYou can simply state the purpose of this field without going into the implementation details.",
+      "range": {
+        "startLine": 10,
+        "startChar": 19,
+        "endLine": 10,
+        "endChar": 35
+      },
+      "revId": "9c909781668dcc8eb6ebe27778b6f43782309c65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "826bf3f1_25fcb501",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1903245
+      },
+      "writtenOn": "2022-06-06T22:30:54Z",
+      "side": 1,
+      "message": "Use `chromium:1332345` instead here.",
+      "range": {
+        "startLine": 13,
+        "startChar": 4,
+        "endLine": 13,
+        "endChar": 11
+      },
+      "revId": "9c909781668dcc8eb6ebe27778b6f43782309c65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
