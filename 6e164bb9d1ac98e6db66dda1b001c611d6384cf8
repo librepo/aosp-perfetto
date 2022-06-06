@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d02d122_492be72b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-06T12:42:55Z",
+      "side": 1,
+      "message": "Could you add a link to a example of such a failure? (either to a buildbot entry or just an paste upload).",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 0
+      },
+      "revId": "6e164bb9d1ac98e6db66dda1b001c611d6384cf8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
