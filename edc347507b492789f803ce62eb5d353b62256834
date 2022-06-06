@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "110e7c8d_3c3de43d",
+        "filename": "include/perfetto/tracing/track_event_legacy.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-06-06T14:59:29Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "30a71dab_31b8c5c2",
+      "range": {
+        "startLine": 441,
+        "startChar": 0,
+        "endLine": 441,
+        "endChar": 21
+      },
+      "revId": "edc347507b492789f803ce62eb5d353b62256834",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65d18e35_61a1c634",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65ab319f_45d68317",
+        "filename": "include/perfetto/tracing/track_event_legacy.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-06-06T14:59:29Z",
+      "side": 1,
+      "message": "Done. Thanks.",
+      "parentUuid": "65d18e35_61a1c634",
+      "range": {
+        "startLine": 442,
+        "startChar": 32,
+        "endLine": 442,
+        "endChar": 62
+      },
+      "revId": "edc347507b492789f803ce62eb5d353b62256834",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed08da04_283f799c",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-06-02T07:42:58Z",
       "side": 1,
       "message": "::perfetto just in case. Macros can be evaluated anywhere.",
+      "range": {
+        "startLine": 1249,
+        "startChar": 29,
+        "endLine": 1249,
+        "endChar": 37
+      },
+      "revId": "edc347507b492789f803ce62eb5d353b62256834",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74246b69_1b5529af",
+        "filename": "include/perfetto/tracing/track_event_legacy.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1249,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-06-06T14:59:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed08da04_283f799c",
       "range": {
         "startLine": 1249,
         "startChar": 29,
