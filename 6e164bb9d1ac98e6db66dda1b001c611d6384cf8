@@ -46,6 +46,30 @@
       },
       "revId": "6e164bb9d1ac98e6db66dda1b001c611d6384cf8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c187111_0dd66e99",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-06-06T14:01:25Z",
+      "side": 1,
+      "message": "```\n  TRACE_EVENT_NESTABLE_ASYNC_BEGIN1(\"foo\", \"ProcessMemoryDump\",\n                                  TRACE_ID_WITH_SCOPE(\"foo\", 1),\n                                  \"arg_name\",\n                                  TRACE_STR_COPY(std::string(\"arg_value\")));\n```",
+      "parentUuid": "da9aa8e8_64ba309c",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 0
+      },
+      "revId": "6e164bb9d1ac98e6db66dda1b001c611d6384cf8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
