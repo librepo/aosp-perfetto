@@ -135,8 +135,17 @@ export class SelectionController extends Controller<'main'> {
     }
 
     const promisedDetails = this.args.engine.query(`
-      SELECT *, ABS_TIME_STR(ts) as absTime FROM ${leafTable} WHERE id = ${
-        selectedId};
+      SELECT
+        ts,
+        thread_ts, 
+        ABS_TIME_STR(ts) as absTime,
+        name,
+        dur,
+        thread_dur,
+        category,
+        track_id
+      FROM ${leafTable}
+      WHERE id = ${selectedId};
     `);
 
     const [details, args, description] =
