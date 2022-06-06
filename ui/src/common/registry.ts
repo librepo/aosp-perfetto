@@ -41,6 +41,10 @@ export class Registry<T extends HasKind> {
     return registrant;
   }
 
+  * values() {
+    yield* this.registry.values();
+  }
+
   unregisterAllForTesting(): void {
     this.registry.clear();
   }

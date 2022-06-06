@@ -35,3 +35,5 @@ export class NullTrack extends Track {
 }
 
 trackRegistry.register(NullTrack);
+
+export function activate() {}

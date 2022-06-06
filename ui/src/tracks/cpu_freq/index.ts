@@ -14,3 +14,5 @@
 
 import './controller';
 import './frontend';
+
+export function activate() {}
