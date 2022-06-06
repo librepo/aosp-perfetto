@@ -64,6 +64,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afac5faf_3c60bda9",
+        "filename": "src/trace_processor/metrics/sql/chrome/input_arrived_to_processing_intervals.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-06-06T14:08:33Z",
+      "side": 1,
+      "message": "No preference here, done.",
+      "parentUuid": "d32297fa_b6212bdc",
+      "range": {
+        "startLine": 20,
+        "startChar": 4,
+        "endLine": 21,
+        "endChar": 77
+      },
+      "revId": "da931cb92e8ca3b6469dc141874a1adfc0eb75fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf8892aa_f63b2596",
@@ -77,6 +101,30 @@
       "writtenOn": "2022-05-31T12:22:02Z",
       "side": 1,
       "message": "I wonder if should prefix our views and tables with \"chrome_\"? \n\nOtherwise the risk of the collision with other metrics (i.e. Android) would be rather high over time.",
+      "range": {
+        "startLine": 27,
+        "startChar": 20,
+        "endLine": 27,
+        "endChar": 41
+      },
+      "revId": "da931cb92e8ca3b6469dc141874a1adfc0eb75fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af191803_d9ac509f",
+        "filename": "src/trace_processor/metrics/sql/chrome/input_arrived_to_processing_intervals.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-06-06T14:08:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf8892aa_f63b2596",
       "range": {
         "startLine": 27,
         "startChar": 20,
@@ -110,6 +158,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15a57f1a_3d9d1a98",
+        "filename": "src/trace_processor/metrics/sql/chrome/input_arrived_to_processing_intervals.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-06-06T14:08:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "deca4a4f_e4156e04",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 5
+      },
+      "revId": "da931cb92e8ca3b6469dc141874a1adfc0eb75fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13a5157a_3671242f",
@@ -123,6 +195,30 @@
       "writtenOn": "2022-05-25T15:01:22Z",
       "side": 1,
       "message": "As discussed this seems to just be `SELECT * FROM scroll_flow_event WHERE step \u003d \"Begin\"`? https://screenshot.googleplex.com/AkefyRZVgBRyBVU\n\nExcept it includes GestureScrollUpdates that don\u0027t make it to the GPU \u0027COMPONENT_INPUT_EVENT_GPU_SWAP_BUFFER\u0027 and another thing this will include is scrolls that are incomplete (i.E. we don\u0027t have the GestureScrollBegin or GestureScrollEnd, however again for just looking at scheduling delay this seems like a fine trade off. https://chrometto.googleplex.com/chrometto/open_trace?trace_id\u003dd782d6e098a0f1ccce01220a323032322f30352f3037\n\nFor our analysis of scheduling delay it seems fine to include these where perhaps it doesn\u0027t for scroll_jank though so I don\u0027t think we need to change this.\n\nPerhaps we call out in a comment that all the tables before this are a reimplementation with less restrictions. Or perhaps we should refactor our queries such that this is the base, and then gesture_jank.sql filters out these additional things.\n\nCan you file a bug and a TODO(b/###) \n\nSo we track merging these double implementation into one.",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 0
+      },
+      "revId": "da931cb92e8ca3b6469dc141874a1adfc0eb75fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04034432_c12bab1a",
+        "filename": "src/trace_processor/metrics/sql/chrome/input_arrived_to_processing_intervals.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-06-06T14:08:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13a5157a_3671242f",
       "range": {
         "startLine": 85,
         "startChar": 0,
@@ -179,6 +275,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc994e01_581cb432",
+        "filename": "src/trace_processor/metrics/sql/chrome/input_arrived_to_processing_intervals.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-06-06T14:08:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "614a738e_b04fdeff",
+      "range": {
+        "startLine": 119,
+        "startChar": 30,
+        "endLine": 119,
+        "endChar": 41
+      },
+      "revId": "da931cb92e8ca3b6469dc141874a1adfc0eb75fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef39cbf5_49ca9b0b",
+        "filename": "src/trace_processor/metrics/sql/chrome/input_arrived_to_processing_intervals.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-06-06T14:08:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2fab5a8_f1e3f9e2",
+      "range": {
+        "startLine": 119,
+        "startChar": 20,
+        "endLine": 119,
+        "endChar": 48
+      },
+      "revId": "da931cb92e8ca3b6469dc141874a1adfc0eb75fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c4cec95_3cf60634",
@@ -192,6 +336,24 @@
       "writtenOn": "2022-05-25T15:01:22Z",
       "side": 1,
       "message": "For debuggability it might be better to return id here as well as add a window_end_id, and then you can join with slice on id and get the ts in a final view.\n\nThis makes it a lot easier to know which event we\u0027re using for our analysis and to inspect the results.\n\n(currently in BTP when I was checking this I had to do a `SELECT * FROM slice WHERE ts \u003d window_start` and this can sometimes not be unique, so I already switched it locally to output id).\n\nI.E.\n\ncategorized_first_flow_events.id as window_end_id,\n\nid here and add id in valid_gesture_updates view\n\nand then you just (SELECT ts FROM slice WHERE id \u003d window_start_id) in the final table.",
+      "revId": "da931cb92e8ca3b6469dc141874a1adfc0eb75fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23cf12aa_7fd92fa7",
+        "filename": "src/trace_processor/metrics/sql/chrome/input_arrived_to_processing_intervals.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-06-06T14:08:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c4cec95_3cf60634",
       "revId": "da931cb92e8ca3b6469dc141874a1adfc0eb75fd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -233,6 +395,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3175947b_bc37bfc6",
+        "filename": "src/trace_processor/metrics/sql/chrome/input_arrived_to_processing_intervals.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-06-06T14:08:33Z",
+      "side": 1,
+      "message": "I would prefer to have this script handle this case of scheduling delay.\n\nTo simplify how this would like like, what about getting the MAX TS of a OnLibEvent, that happened on the IO thread before this event, when the input gesture is blocked?\n\nhttps://screenshot.googleplex.com/BLKf3Nbr8DqHkAQ\n\nThe current implementation will make us miss when it\u0027s a combination of a scheduling\nand a long running task issue, as the long running task wouldn\u0027t fall in the interval since it\u0027s running on the main thread.",
+      "parentUuid": "79166636_ac0787c9",
+      "revId": "da931cb92e8ca3b6469dc141874a1adfc0eb75fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "95b05bdf_b42eb2b8",
         "filename": "src/trace_processor/metrics/sql/chrome/input_arrived_to_processing_intervals.sql",
         "patchSetId": 4
@@ -262,6 +442,24 @@
       "side": 1,
       "message": "+1.",
       "parentUuid": "95b05bdf_b42eb2b8",
+      "revId": "da931cb92e8ca3b6469dc141874a1adfc0eb75fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd827e0e_137207d6",
+        "filename": "src/trace_processor/metrics/sql/chrome/input_arrived_to_processing_intervals.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-06-06T14:08:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8773f881_0c4e4b81",
       "revId": "da931cb92e8ca3b6469dc141874a1adfc0eb75fd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
