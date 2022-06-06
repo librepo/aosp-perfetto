@@ -33,6 +33,29 @@
       "message": "LGTM",
       "revId": "fed11aec5d87a7cb2408797f43fae538f6e147ea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3774bba_0b248ab6",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-06T17:08:17Z",
+      "side": 1,
+      "message": "I\u0027m not sure all things that can be selected and end up doing this query have these columns. The root `slice` table doesn\u0027t have them for example: https://perfetto.dev/docs/analysis/sql-tables#slice\n\nIn general the `*` was added along with the `leafTable` logic deliberately to pick up columns for say https://perfetto.dev/docs/analysis/sql-tables#gpu_slice or https://perfetto.dev/docs/analysis/sql-tables#frame_slice without having to have the UI know about them all upfront.\n\ntotally on board with hiding `depth`, `arg_set_id`, and the like. Maybe this could be a block list so we get the best of both worlds?",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 17
+      },
+      "revId": "fed11aec5d87a7cb2408797f43fae538f6e147ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
