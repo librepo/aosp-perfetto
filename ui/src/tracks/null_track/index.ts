@@ -12,8 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {PluginContext} from '../../common/plugin_api';
 import {NewTrackArgs, Track} from '../../frontend/track';
-import {trackRegistry} from '../../frontend/track_registry';
 
 
 export class NullTrack extends Track {
@@ -34,6 +34,6 @@ export class NullTrack extends Track {
   renderCanvas(_: CanvasRenderingContext2D): void {}
 }
 
-export function activate() {
-  trackRegistry.register(NullTrack);
+export function activate(ctx: PluginContext) {
+  ctx.registerTrack(NullTrack);
 }

@@ -17,17 +17,16 @@ import {hsluvToHex} from 'hsluv';
 import {searchSegment} from '../../base/binary_search';
 import {Actions} from '../../common/actions';
 import {hslForSlice} from '../../common/colorizer';
+import {PluginContext} from '../../common/plugin_api';
 import {NUM} from '../../common/query_result';
 import {fromNs, toNs} from '../../common/time';
 import {TrackData} from '../../common/track_data';
 import {
   TrackController,
-  trackControllerRegistry,
 } from '../../controller/track_controller';
 import {globals} from '../../frontend/globals';
 import {TimeScale} from '../../frontend/time_scale';
 import {NewTrackArgs, Track} from '../../frontend/track';
-import {trackRegistry} from '../../frontend/track_registry';
 
 const BAR_HEIGHT = 3;
 const MARGIN_TOP = 4.5;
@@ -226,7 +225,7 @@ class CpuProfileTrack extends Track<Config, Data> {
   }
 }
 
-export function activate() {
-  trackControllerRegistry.register(CpuProfileTrackController);
-  trackRegistry.register(CpuProfileTrack);
+export function activate(ctx: PluginContext) {
+  ctx.registerTrackController(CpuProfileTrackController);
+  ctx.registerTrack(CpuProfileTrack);
 }

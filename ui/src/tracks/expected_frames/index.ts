@@ -17,15 +17,14 @@ import {TrackData} from '../../common/track_data';
 export const EXPECTED_FRAMES_SLICE_TRACK_KIND = 'ExpectedFramesSliceTrack';
 
 import {NewTrackArgs, Track} from '../../frontend/track';
-import {trackRegistry} from '../../frontend/track_registry';
 import {ChromeSliceTrack} from '../chrome_slices';
 
 import {NUM, NUM_NULL, STR} from '../../common/query_result';
 import {fromNs, toNs} from '../../common/time';
 import {
   TrackController,
-  trackControllerRegistry,
 } from '../../controller/track_controller';
+import {PluginContext} from '../../common/plugin_api';
 
 export interface Config {
   maxDepth: number;
@@ -157,7 +156,7 @@ export class ExpectedFramesSliceTrack extends ChromeSliceTrack {
   }
 }
 
-export function activate() {
-  trackControllerRegistry.register(ExpectedFramesSliceTrackController);
-  trackRegistry.register(ExpectedFramesSliceTrack);
+export function activate(ctx: PluginContext) {
+  ctx.registerTrackController(ExpectedFramesSliceTrackController);
+  ctx.registerTrack(ExpectedFramesSliceTrack);
 }
