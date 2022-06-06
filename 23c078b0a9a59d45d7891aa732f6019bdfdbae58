@@ -16,6 +16,29 @@
       "message": "ptal, thanks!",
       "revId": "23c078b0a9a59d45d7891aa732f6019bdfdbae58",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e80cc17f_3df3f744",
+        "filename": "ui/src/frontend/query_table.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-06T06:58:39Z",
+      "side": 1,
+      "message": "how come this, out of curiosity? Seems a bit weird",
+      "range": {
+        "startLine": 96,
+        "startChar": 9,
+        "endLine": 96,
+        "endChar": 11
+      },
+      "revId": "23c078b0a9a59d45d7891aa732f6019bdfdbae58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
