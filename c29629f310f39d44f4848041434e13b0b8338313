@@ -33,6 +33,24 @@
       "message": "LG but maybe we should stop using clang-format and just use eslint-all in presubmit on changed files?",
       "revId": "c29629f310f39d44f4848041434e13b0b8338313",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "338bd6a9_487c709a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-06T08:42:21Z",
+      "side": 1,
+      "message": "Yeah I would like to stop using clang-format but I couldn\u0027t work out how to disable it for those files. Since then I did find the ui/.clang-format file though so it\u0027s probably possible via that. I will check after this lands.",
+      "parentUuid": "96945a5a_6e26bcfd",
+      "revId": "c29629f310f39d44f4848041434e13b0b8338313",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
