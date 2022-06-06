@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7da1f224_6319280c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101724
+      },
+      "writtenOn": "2022-06-06T23:27:50Z",
+      "side": 1,
+      "message": "Primiano, Sami: I went ahead and redid the CL from scratch in a way which results in far fewer changes to the interfaces and core logic, and does not necessitate the creation of a new SockFamily. This new PS is 70% smaller than before. PTAL!\n\nSince this CL is required by my team for some time sensitive followup work, if you have major overarching questions or concerns, then we should set up a meeting to discuss them and hash out the issues in real time.\n\nThanks.",
+      "revId": "52d7dcce127b876c657cb44584cb0d641a821d3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
