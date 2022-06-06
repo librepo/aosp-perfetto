@@ -34,6 +34,6 @@ export class NullTrack extends Track {
   renderCanvas(_: CanvasRenderingContext2D): void {}
 }
 
-trackRegistry.register(NullTrack);
-
-export function activate() {}
+export function activate() {
+  trackRegistry.register(NullTrack);
+}
