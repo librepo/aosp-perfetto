@@ -16,6 +16,138 @@
       "message": "Primiano, Sami: I went ahead and redid the CL from scratch in a way which results in far fewer changes to the interfaces and core logic, and does not necessitate the creation of a new SockFamily. This new PS is 70% smaller than before. PTAL!\n\nSince this CL is required by my team for some time sensitive followup work, if you have major overarching questions or concerns, then we should set up a meeting to discuss them and hash out the issues in real time.\n\nThanks.",
       "revId": "52d7dcce127b876c657cb44584cb0d641a821d3c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6924854_bcff5806",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-07T10:26:20Z",
+      "side": 1,
+      "message": "Okay this looks waaaaay waaaaay better. I have a bunch of small comments but they are all minor. I can see this flying. Thanks a lot for listening to feedback and finding an alternative design, this makes it all way more maintainable.",
+      "revId": "52d7dcce127b876c657cb44584cb0d641a821d3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be604be7_b8e9aa5a",
+        "filename": "include/perfetto/ext/ipc/host.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-07T10:26:20Z",
+      "side": 1,
+      "message": "can we call this CreateInstance_Fuchsia (or _Zircon) so it\u0027s explicit this code path should not be used anywhere else?  (it\u0027s fine to keep it without ifdefs so the code doesn\u0027t bitrot with refactorings)\n\nAlso can you add a link to go/fuchsetto in the comment? No worries if the doc is not public. At very least it will be useful to googlers.",
+      "range": {
+        "startLine": 54,
+        "startChar": 31,
+        "endLine": 54,
+        "endChar": 45
+      },
+      "revId": "52d7dcce127b876c657cb44584cb0d641a821d3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fc1ebfc_4f8de0db",
+        "filename": "include/perfetto/ext/ipc/host.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-07T10:26:20Z",
+      "side": 1,
+      "message": "same here. Also would probably call this AcceptClient_{Fuchsia,Zircon}",
+      "range": {
+        "startLine": 69,
+        "startChar": 15,
+        "endLine": 69,
+        "endChar": 35
+      },
+      "revId": "52d7dcce127b876c657cb44584cb0d641a821d3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0231025_493e4661",
+        "filename": "include/perfetto/ext/ipc/host.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-07T10:26:20Z",
+      "side": 1,
+      "message": "how come do you need the SockType here? Don\u0027t you know upfront that yo are going to use kStream here? IIRC HostIMpl assumes kStream everywhere, I don\u0027t think it will ever work if you pass kDatagram.\n \n(plz don\u0027t over-generalize code unless it\u0027s required, e.g. for testing. THis should be special-cased for fuchsia only)",
+      "range": {
+        "startLine": 70,
+        "startChar": 42,
+        "endLine": 70,
+        "endChar": 50
+      },
+      "revId": "52d7dcce127b876c657cb44584cb0d641a821d3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c2d3813_38621d41",
+        "filename": "src/ipc/client_impl_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-07T10:26:20Z",
+      "side": 1,
+      "message": "this doesn\u0027t seem to be used anywhere? Probably a leftover from some previous attempt. Remove it (also the #include)?",
+      "range": {
+        "startLine": 208,
+        "startChar": 33,
+        "endLine": 208,
+        "endChar": 50
+      },
+      "revId": "52d7dcce127b876c657cb44584cb0d641a821d3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8e48ef1_8af75c0f",
+        "filename": "src/ipc/host_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-07T10:26:20Z",
+      "side": 1,
+      "message": "see my other comment, this should just be base::SockType::kStream like the other code within this translation unit does.",
+      "range": {
+        "startLine": 139,
+        "startChar": 6,
+        "endLine": 139,
+        "endChar": 15
+      },
+      "revId": "52d7dcce127b876c657cb44584cb0d641a821d3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
