@@ -206,16 +206,16 @@ void TraceSorter::MaybePushEvent(size_t queue_idx,
       ParseTracePacket<TracePacketData>(queue_idx, ts_desc);
       return;
     case Type::kTrackEvent:
-      ParseTracePacket<std::unique_ptr<TrackEventData>>(queue_idx, ts_desc);
+      ParseTracePacket<TrackEventData>(queue_idx, ts_desc);
       return;
     case Type::kFuchsiaRecord:
-      ParseTracePacket<std::unique_ptr<FuchsiaRecord>>(queue_idx, ts_desc);
+      ParseTracePacket<FuchsiaRecord>(queue_idx, ts_desc);
       return;
     case Type::kJsonValue:
       ParseTracePacket<std::string>(queue_idx, ts_desc);
       return;
     case Type::kSystraceLine:
-      ParseTracePacket<std::unique_ptr<SystraceLine>>(queue_idx, ts_desc);
+      ParseTracePacket<SystraceLine>(queue_idx, ts_desc);
       return;
     case Type::kInvalid:
       PERFETTO_DFATAL("Invalid TimestampedTracePiece type");
