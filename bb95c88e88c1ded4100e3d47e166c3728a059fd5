@@ -22,6 +22,30 @@
       },
       "revId": "bb95c88e88c1ded4100e3d47e166c3728a059fd5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "315bdee0_7d3a7a9b",
+        "filename": "protos/perfetto/trace/android/camera_event.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-07T17:10:52Z",
+      "side": 1,
+      "message": "feel free to backfill 5 and keep it as 6. They don\u0027t have to be in historical order. Just make sure they don\u0027t overlap 😊",
+      "parentUuid": "ad7bc9c4_ea4dc9a5",
+      "range": {
+        "startLine": 90,
+        "startChar": 14,
+        "endLine": 90,
+        "endChar": 15
+      },
+      "revId": "bb95c88e88c1ded4100e3d47e166c3728a059fd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
