@@ -125,7 +125,7 @@ export function genTraceConfig(
     procThreadAssociationFtrace = true;
     uiCfg.ftrace = true;
     if (targetInfo.targetType === 'ANDROID' &&
-        assertExists(targetInfo.osVersion) >= 'S') {
+        assertExists(targetInfo.apiLevel) >= 31) {
       uiCfg.symbolizeKsyms = true;
     }
     ftraceEvents.add('sched/sched_switch');
@@ -548,7 +548,7 @@ export function genTraceConfig(
 
     let ftraceEventsArray: string[] = [];
     if (targetInfo.targetType === 'ANDROID' &&
-        assertExists(targetInfo.osVersion) === 'P') {
+        assertExists(targetInfo.apiLevel) === 28) {
       for (const ftraceEvent of ftraceEvents) {
         // On P, we don't support groups so strip all group names from ftrace
         // events.
@@ -573,7 +573,7 @@ export function genTraceConfig(
     ds.config.ftraceConfig.atraceApps = Array.from(atraceApps);
 
     if (targetInfo.targetType === 'ANDROID' &&
-        assertExists(targetInfo.osVersion) >= 'S') {
+        assertExists(targetInfo.apiLevel) >= 31) {
       const compact = new FtraceConfig.CompactSchedConfig();
       compact.enabled = true;
       ds.config.ftraceConfig.compactSched = compact;
