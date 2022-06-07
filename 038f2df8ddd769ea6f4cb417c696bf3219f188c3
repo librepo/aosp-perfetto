@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2cc8711_96f952ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-07T12:18:18Z",
+      "side": 1,
+      "message": "Removing the SLICE_END check lgtm, but I have a question below whether we really need a template overload there now.",
+      "revId": "038f2df8ddd769ea6f4cb417c696bf3219f188c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81993253_578b38cd",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-07T12:18:18Z",
+      "side": 1,
+      "message": "Let\u0027s add a brief comment here?",
+      "range": {
+        "startLine": 518,
+        "startChar": 0,
+        "endLine": 521,
+        "endChar": 0
+      },
+      "revId": "038f2df8ddd769ea6f4cb417c696bf3219f188c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a12d439d_e7284129",
+        "filename": "include/perfetto/tracing/internal/track_event_internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-07T12:18:18Z",
+      "side": 1,
+      "message": "Hm, do we really need a template here?\n\nI wonder if the following would work:\n\nstatic void WriteEventName(const perfetto::DynamicString\u0026...);\nstatic void WriteEventName(const perfetto::StaticString\u0026...);\n\nAnd then we would be able to just call WriteEventName from TraceForCategoryImpl?",
+      "range": {
+        "startLine": 191,
+        "startChar": 1,
+        "endLine": 200,
+        "endChar": 3
+      },
+      "revId": "038f2df8ddd769ea6f4cb417c696bf3219f188c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
