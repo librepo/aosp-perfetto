@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc0cf8c8_7f34f35d",
+        "filename": "ui/src/tracks/cpu_profile/frontend.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1088174
+      },
+      "writtenOn": "2022-06-07T20:18:05Z",
+      "side": 1,
+      "message": "Why +1? Doesn\u0027t this allow overflow? i.e. sampling `data.callsiteId[data.tsStarts.length]` on the next line?",
+      "range": {
+        "startLine": 87,
+        "startChar": 13,
+        "endLine": 87,
+        "endChar": 55
+      },
+      "revId": "eb41ab64c4c9e696f0791a7bb25541710bbb6ca6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
