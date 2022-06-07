@@ -20,6 +20,7 @@ import {timeToCode} from '../common/time';
 
 import {globals, SliceDetails} from './globals';
 import {PanelSize} from './panel';
+import { PopupMenuButton, PopupMenuItem } from './popup_menu';
 import {verticalScrollToTrack} from './scroll_helper';
 import {SlicePanel} from './slice_panel';
 
@@ -250,6 +251,17 @@ export class ChromeSliceDetailsPanel extends SlicePanel {
     }
   }
 
+  private getArgumentContextMenuItems(argument: KVPair): PopupMenuItem[] {
+    const items = [{
+      text: "Copy full key",
+      callback: () => {
+        navigator.clipboard.writeText(argument.key);
+      },
+    }];
+
+    return items;
+  }
+
   renderTable(builder: TableBuilder): m.Vnode {
     const rows: m.Vnode[] = [];
     const keyColumnCount = builder.maxIndent + 1;
@@ -279,7 +291,11 @@ export class ChromeSliceDetailsPanel extends SlicePanel {
         renderedRow.push(
             m('th',
               {colspan: keyColumnCount - row.indentLevel, title: row.tooltip},
-              row.contents.key));
+              row.contents.key,
+              m(PopupMenuButton,
+                {icon: 'arrow_drop_down',
+                 items: this.getArgumentContextMenuItems(row.contents)})
+              ));
         const value = row.contents.value;
         if (typeof value === 'string') {
           renderedRow.push(m('td.value', value));
