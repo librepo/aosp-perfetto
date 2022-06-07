@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5ff0e902_8f08d954",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 20
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-07T14:29:22Z",
+      "side": 1,
+      "message": "Yeah, maybe we PrivacySafeDynamicString is not the ideal name and we should iterate on that, but I believe that with an appropriate name (NonFilterable?) this idea would work better than having users call set_name explicitly.",
+      "parentUuid": "1d88cb35_6cf253fb",
+      "range": {
+        "startLine": 32,
+        "startChar": 13,
+        "endLine": 33,
+        "endChar": 61
+      },
+      "revId": "adbf8fdb65307888751b5be3a5539035c4fdd917",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d9841855_122b1918",
         "filename": "protos/perfetto/trace/perfetto_trace.proto",
         "patchSetId": 20
