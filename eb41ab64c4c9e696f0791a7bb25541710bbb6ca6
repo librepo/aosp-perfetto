@@ -46,6 +46,30 @@
       },
       "revId": "eb41ab64c4c9e696f0791a7bb25541710bbb6ca6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8212552e_c5d3c9b4",
+        "filename": "ui/src/tracks/cpu_profile/frontend.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1088174
+      },
+      "writtenOn": "2022-06-07T20:25:54Z",
+      "side": 1,
+      "message": "Alternatively making `clusterEndIndex` exclusive (like most ends in C++), and then `const endX \u003d data.tsStarts[clusterEndIndex - 1];`",
+      "parentUuid": "c56f659b_882000ce",
+      "range": {
+        "startLine": 87,
+        "startChar": 13,
+        "endLine": 87,
+        "endChar": 55
+      },
+      "revId": "eb41ab64c4c9e696f0791a7bb25541710bbb6ca6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
