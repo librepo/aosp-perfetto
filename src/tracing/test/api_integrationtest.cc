@@ -3233,7 +3233,7 @@ TEST_P(PerfettoApiTest, TrackEventEventNameDynamicString) {
   TRACE_EVENT_BEGIN("foo", perfetto::DynamicString{std::string("Event1")});
   TRACE_EVENT_BEGIN("foo", perfetto::DynamicString{std::string("Event2")});
 
-  TRACE_EVENT0("foo", TRACE_STR_COPY(std::string("Event3")));
+  TRACE_EVENT0("foo", perfetto::DynamicString(std::string("Event3")));
   const char* event4 = "Event4";
   TRACE_EVENT0("foo", event4);
 
