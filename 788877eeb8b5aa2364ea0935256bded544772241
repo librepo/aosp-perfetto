@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "979ef3a4_e90ba904",
+        "filename": "src/trace_processor/importers/proto/track_event_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-07T20:40:46Z",
+      "side": 1,
+      "message": "nit: space",
+      "revId": "788877eeb8b5aa2364ea0935256bded544772241",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d600a49d_3fc6a4bf",
+        "filename": "src/trace_processor/importers/proto/track_event_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-07T20:40:46Z",
+      "side": 1,
+      "message": "nit: You can just do this above the if(parent_id) block and share it.",
+      "range": {
+        "startLine": 236,
+        "startChar": 69,
+        "endLine": 237,
+        "endChar": 45
+      },
+      "revId": "788877eeb8b5aa2364ea0935256bded544772241",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23f6173a_d0bdcf90",
+        "filename": "test/trace_processor/track_event/index",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-07T20:40:46Z",
+      "side": 1,
+      "message": "Where are the files for this test?",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 79
+      },
+      "revId": "788877eeb8b5aa2364ea0935256bded544772241",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
