@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "712a567b_19c44f28",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-07T15:41:10Z",
+      "side": 1,
+      "message": "destination (just to match adb/protocol.txt)\nAlso `data` somehow misleadingly suggests this contains the stream data, which is not.",
+      "range": {
+        "startLine": 115,
+        "startChar": 27,
+        "endLine": 115,
+        "endChar": 31
+      },
+      "revId": "5d2c45021e0a5763cd7e90a969812861328d5129",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "471aa887_292b3fff",
+        "filename": "ui/src/common/recordingV2/targets/android_webusb_target.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-07T15:41:10Z",
+      "side": 1,
+      "message": "see my other comment in the other CL, I\u0027d use apiLevel (from ro.build.version.sdk) since we are here.",
+      "range": {
+        "startLine": 31,
+        "startChar": 10,
+        "endLine": 31,
+        "endChar": 24
+      },
+      "revId": "5d2c45021e0a5763cd7e90a969812861328d5129",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebc021fc_e37b695b",
+        "filename": "ui/src/common/recordingV2/targets/android_webusb_target.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-07T15:41:10Z",
+      "side": 1,
+      "message": "isn\u0027t this going to create races / bugs if somebody takes a decision before this is set? Seems a bit error-prone to set this to an arbitrary value until the real value is known. Better to leave it to an explicily UNWKONWN constant rather than pretending we know. Not 100% sure what are the repercussions of this thoguh.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 77
+      },
+      "revId": "5d2c45021e0a5763cd7e90a969812861328d5129",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "708a4a1d_1fadca67",
+        "filename": "ui/src/common/recordingV2/targets/android_webusb_target.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-07T15:41:10Z",
+      "side": 1,
+      "message": "here you have a problem: theoretically the stream can return data in 1 byte each. Practically is not going to happen, but if a command result is long enough, it will be truncated around something like 64.\n\nWhat I\u0027d do here is:\n\nAt the adb_connection_over_webusb.ts level, create a helper like shellAndGetOutput(cmd:string) : Promise\u003cstring\u003e which:\n  - Invokes the shell() method you have that returns a stream.\n  - accumulates all the data received until the stream is closed\n  - waits that the stream has been closed\n  - decodes it via text decored\n  - only then resolves the promise.\n  \n(I named it after python\u0027s subprocess.getoutput) \n\nThen here simply use shellAndGetOutput. I feel in future more things will want to do this, we shouldn\u0027t replicate the buffering and conversion.",
+      "range": {
+        "startLine": 73,
+        "startChar": 14,
+        "endLine": 73,
+        "endChar": 26
+      },
+      "revId": "5d2c45021e0a5763cd7e90a969812861328d5129",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
