@@ -3233,7 +3233,7 @@ TEST_P(PerfettoApiTest, TrackEventEventNameDynamicString) {
   TRACE_EVENT_BEGIN("foo", perfetto::DynamicString{std::string("Event1")});
   TRACE_EVENT_BEGIN("foo", perfetto::DynamicString{std::string("Event2")});
 
-  TRACE_EVENT0("foo", TRACE_STR_COPY(std::string("Event3")));
+  TRACE_EVENT0("foo", perfetto::DynamicString(std::string("Event3")));
   const char* event4 = "Event4";
   TRACE_EVENT0("foo", event4);
 
@@ -3264,15 +3264,15 @@ TEST_P(PerfettoApiTest, TrackEventDynamicStringInDebugArgs) {
   TRACE_EVENT1("foo", "Event2", "arg1", value2);
   const char* value4 = "arg1_value4";
   TRACE_EVENT1("foo", "Event3", "arg1",
-               perfetto::DynamicString(std::string("arg1_value3")));
-  TRACE_EVENT1("foo", "Event4", "arg1", perfetto::StaticString(value4));
+               TRACE_STR_COPY(std::string("arg1_value3")));
+  TRACE_EVENT1("foo", "Event4", "arg1", TRACE_STR_COPY(value4));
 
   TRACE_EVENT_BEGIN("foo", "Event5", "arg1",
                     TRACE_STR_COPY(std::string("arg1_value5")));
   TRACE_EVENT_BEGIN("foo", "Event6", "arg1",
-                    perfetto::DynamicString(std::string("arg1_value6")));
+                    TRACE_STR_COPY(std::string("arg1_value6")));
   const char* value7 = "arg1_value7";
-  TRACE_EVENT_BEGIN("foo", "Event7", "arg1", perfetto::StaticString(value7));
+  TRACE_EVENT_BEGIN("foo", "Event7", "arg1", TRACE_STR_COPY(value7));
 
   auto slices = StopSessionAndReadSlicesFromTrace(tracing_session);
   ASSERT_EQ(7u, slices.size());
