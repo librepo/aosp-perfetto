@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f68712d_30e1f399",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-06-07T08:32:23Z",
+      "side": 1,
+      "message": "Thanks, lgtm. Anywhere where we don\u0027t care about the return value we could\u0027ve also just called snprintf directly, but I don\u0027t think the distinction matters all that much.",
+      "revId": "85f25b82dbaf144756bf3bcfd81c8a40b3a24c09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
