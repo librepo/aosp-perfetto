@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9959afc_891e9164",
+        "filename": "include/perfetto/ext/ipc/host.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1101724
+      },
+      "writtenOn": "2022-06-07T17:24:38Z",
+      "side": 1,
+      "message": "Done. I\u0027ll use \"Fuchsia\" because the name Zircon is not as well-known.",
+      "parentUuid": "be604be7_b8e9aa5a",
+      "range": {
+        "startLine": 54,
+        "startChar": 31,
+        "endLine": 54,
+        "endChar": 45
+      },
+      "revId": "52d7dcce127b876c657cb44584cb0d641a821d3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8fc1ebfc_4f8de0db",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-06-07T10:26:20Z",
       "side": 1,
       "message": "same here. Also would probably call this AcceptClient_{Fuchsia,Zircon}",
+      "range": {
+        "startLine": 69,
+        "startChar": 15,
+        "endLine": 69,
+        "endChar": 35
+      },
+      "revId": "52d7dcce127b876c657cb44584cb0d641a821d3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6371d77d_a119f59c",
+        "filename": "include/perfetto/ext/ipc/host.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1101724
+      },
+      "writtenOn": "2022-06-07T17:24:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fc1ebfc_4f8de0db",
       "range": {
         "startLine": 69,
         "startChar": 15,
@@ -104,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9562f588_d89e13f6",
+        "filename": "include/perfetto/ext/ipc/host.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1101724
+      },
+      "writtenOn": "2022-06-07T17:24:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0231025_493e4661",
+      "range": {
+        "startLine": 70,
+        "startChar": 42,
+        "endLine": 70,
+        "endChar": 50
+      },
+      "revId": "52d7dcce127b876c657cb44584cb0d641a821d3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c2d3813_38621d41",
@@ -127,6 +199,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c7f2d1d_28e4717f",
+        "filename": "src/ipc/client_impl_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1101724
+      },
+      "writtenOn": "2022-06-07T17:24:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c2d3813_38621d41",
+      "range": {
+        "startLine": 208,
+        "startChar": 33,
+        "endLine": 208,
+        "endChar": 50
+      },
+      "revId": "52d7dcce127b876c657cb44584cb0d641a821d3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8e48ef1_8af75c0f",
@@ -140,6 +236,30 @@
       "writtenOn": "2022-06-07T10:26:20Z",
       "side": 1,
       "message": "see my other comment, this should just be base::SockType::kStream like the other code within this translation unit does.",
+      "range": {
+        "startLine": 139,
+        "startChar": 6,
+        "endLine": 139,
+        "endChar": 15
+      },
+      "revId": "52d7dcce127b876c657cb44584cb0d641a821d3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a3462b4_b441b116",
+        "filename": "src/ipc/host_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1101724
+      },
+      "writtenOn": "2022-06-07T17:24:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8e48ef1_8af75c0f",
       "range": {
         "startLine": 139,
         "startChar": 6,
