@@ -16,6 +16,121 @@
       "message": "PTAL?\n\n(Still figuring out how to test it. Seems fine locally)",
       "revId": "658109a27279742fdc21c891293182b84800d550",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cad420d_da307f55",
+        "filename": "src/trace_processor/importers/proto/track_event_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-07T19:53:10Z",
+      "side": 1,
+      "message": "nit: !resolved_track-\u003eis_root_in_scope()",
+      "range": {
+        "startLine": 218,
+        "startChar": 6,
+        "endLine": 218,
+        "endChar": 34
+      },
+      "revId": "658109a27279742fdc21c891293182b84800d550",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc18ea57_5a798455",
+        "filename": "src/trace_processor/importers/proto/track_event_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-07T19:53:10Z",
+      "side": 1,
+      "message": "Then you can DCHECK here that reservation.parent_uuid !\u003d 0",
+      "range": {
+        "startLine": 219,
+        "startChar": 0,
+        "endLine": 219,
+        "endChar": 39
+      },
+      "revId": "658109a27279742fdc21c891293182b84800d550",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea0478ad_48fc08ba",
+        "filename": "src/trace_processor/importers/proto/track_event_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-07T19:53:10Z",
+      "side": 1,
+      "message": "You can change this to:\n\n```\nauto row_ref \u003d *table-\u003eFindById(track_id);\nrow_ref.set_parent_id(*parent_id);\n```",
+      "range": {
+        "startLine": 221,
+        "startChar": 20,
+        "endLine": 223,
+        "endChar": 58
+      },
+      "revId": "658109a27279742fdc21c891293182b84800d550",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5debbcd_5d589a6d",
+        "filename": "src/trace_processor/importers/proto/track_event_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-07T19:53:10Z",
+      "side": 1,
+      "message": "While you\u0027re here, this can also just be changed to ````row_ref.set_name(reservation.name);```\n\nonce you\u0027ve done the above.",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 233,
+        "endChar": 48
+      },
+      "revId": "658109a27279742fdc21c891293182b84800d550",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb5ca447_e78ebab9",
+        "filename": "src/trace_processor/tables/track_tables.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-07T19:53:10Z",
+      "side": 1,
+      "message": "Please add some documentation about what parent_id represents.",
+      "range": {
+        "startLine": 26,
+        "startChar": 21,
+        "endLine": 27,
+        "endChar": 55
+      },
+      "revId": "658109a27279742fdc21c891293182b84800d550",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
