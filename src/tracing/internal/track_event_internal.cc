@@ -448,8 +448,11 @@ void TrackEventInternal::WriteStaticEventName(
 // static
 void TrackEventInternal::WriteEventName(
     const perfetto::DynamicString& event_name,
-    perfetto::EventContext& event_ctx) {
-  event_ctx.event()->set_name(event_name.value, event_name.length);
+    perfetto::EventContext& event_ctx,
+    const TrackEventTlsState& tls_state) {
+  if (!tls_state.filter_dynamic_event_names) {
+    event_ctx.event()->set_name(event_name.value, event_name.length);
+  }
 }
 
 // static

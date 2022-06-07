@@ -96,8 +96,9 @@ class PERFETTO_EXPORT_COMPONENT BaseTrackEventInternedDataIndex {
 struct TrackEventTlsState {
   template <typename TraceContext>
   explicit TrackEventTlsState(const TraceContext& trace_context);
-  bool filter_debug_annotations = false;
   bool enable_thread_time_sampling = false;
+  bool filter_debug_annotations = false;
+  bool filter_dynamic_event_names = false;
   uint64_t timestamp_unit_multiplier = 1;
   uint32_t default_clock;
 };
@@ -183,7 +184,8 @@ class PERFETTO_EXPORT_COMPONENT TrackEventInternal {
                                 const Category& category);
 
   static void WriteEventName(const perfetto::DynamicString& event_name,
-                             perfetto::EventContext& event_ctx);
+                             perfetto::EventContext& event_ctx,
+                             const TrackEventTlsState& tls_state);
 
   static void WriteStaticEventName(const char* static_event_name,
                                    perfetto::EventContext& event_ctx);
@@ -192,7 +194,8 @@ class PERFETTO_EXPORT_COMPONENT TrackEventInternal {
             typename Checker =
                 decltype(GetStaticString(std::declval<const EventNameType&>()))>
   static void WriteEventName(const EventNameType& event_name,
-                             perfetto::EventContext& event_ctx) {
+                             perfetto::EventContext& event_ctx,
+                             const TrackEventTlsState&) {
     auto static_name = GetStaticString(event_name);
     if (static_name != nullptr) {
       WriteStaticEventName(static_name, event_ctx);
@@ -308,6 +311,7 @@ TrackEventTlsState::TrackEventTlsState(const TraceContext& trace_context) {
     const auto& config = locked_ds->GetConfig();
     disable_incremental_timestamps = config.disable_incremental_timestamps();
     filter_debug_annotations = config.filter_debug_annotations();
+    filter_dynamic_event_names = config.filter_dynamic_event_names();
     enable_thread_time_sampling = config.enable_thread_time_sampling();
     if (config.has_timestamp_unit_multiplier()) {
       timestamp_unit_multiplier = config.timestamp_unit_multiplier();
