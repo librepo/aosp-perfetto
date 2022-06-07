@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26e62c59_228662d0",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-06-07T09:55:20Z",
+      "side": 1,
+      "message": "nit: // Specialization for Perfetto strings.",
+      "revId": "3bcae06c5e8e60912de3e7a09aa669f015820726",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e4274ff_41e4dee3",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3268,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-06-07T09:55:20Z",
+      "side": 1,
+      "message": "I would consider making the values in these tests different. This ensures the right strings make it into args.\n\nI.E.value_1 value_2, value_3, ..., value_# where # matches the event number.",
+      "range": {
+        "startLine": 3268,
+        "startChar": 39,
+        "endLine": 3268,
+        "endChar": 49
+      },
+      "revId": "3bcae06c5e8e60912de3e7a09aa669f015820726",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
