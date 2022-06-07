@@ -51,7 +51,8 @@ class Host {
 
   // Creates a Host which is not backed by a POSIX listening socket.
   // Instead, it accepts sockets passed in via AdoptConnectedSocket().
-  static std::unique_ptr<Host> CreateInstance(base::TaskRunner*);
+  // See go/fuchsetto for more details.
+  static std::unique_ptr<Host> CreateInstance_Fuchsia(base::TaskRunner*);
 
   virtual ~Host();
 
@@ -66,8 +67,7 @@ class Host {
 
   // Accepts a pre-connected socket handle.
   // Should only be used for the non-listening variant of CreateInstance().
-  virtual void AdoptConnectedSocket(base::ScopedSocketHandle,
-                                    base::SockType socket_type) = 0;
+  virtual void AdoptConnectedSocket_Fuchsia(base::ScopedSocketHandle) = 0;
 };
 
 }  // namespace ipc

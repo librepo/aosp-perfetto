@@ -85,7 +85,8 @@ std::unique_ptr<Host> Host::CreateInstance(base::ScopedSocketHandle socket_fd,
 }
 
 // static
-std::unique_ptr<Host> Host::CreateInstance(base::TaskRunner* task_runner) {
+std::unique_ptr<Host> Host::CreateInstance_Fuchsia(
+    base::TaskRunner* task_runner) {
   return std::make_unique<HostImpl>(task_runner);
 }
 
@@ -127,8 +128,8 @@ bool HostImpl::ExposeService(std::unique_ptr<Service> service) {
   return true;
 }
 
-void HostImpl::AdoptConnectedSocket(base::ScopedSocketHandle connected_socket,
-                                    base::SockType sock_type) {
+void HostImpl::AdoptConnectedSocket_Fuchsia(
+    base::ScopedSocketHandle connected_socket) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   PERFETTO_DCHECK(connected_socket);
   // Should not be used in conjunction with listen sockets.
@@ -136,7 +137,7 @@ void HostImpl::AdoptConnectedSocket(base::ScopedSocketHandle connected_socket,
 
   auto unix_socket = base::UnixSocket::AdoptConnected(
       std::move(connected_socket), this, task_runner_, kHostSockFamily,
-      sock_type);
+      base::SockType::kStream);
 
   OnNewIncomingConnection(nullptr, std::move(unix_socket));
 }

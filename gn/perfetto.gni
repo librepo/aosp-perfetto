@@ -315,11 +315,6 @@ declare_args() {
   perfetto_use_system_protobuf = false
 
   perfetto_use_system_zlib = false
-
-  if (is_fuchsia) {
-    # The location in the build tree which holds the Fuchsia platform libraries.
-    perfetto_fuchsia_lib_root = "//third_party/fuchsia-sdk/sdk/pkg"
-  }
 }
 
 if (is_win) {

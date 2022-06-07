@@ -41,7 +41,7 @@ class HostImpl : public Host, public base::UnixSocket::EventListener {
 
   // Host implementation.
   bool ExposeService(std::unique_ptr<Service>) override;
-  void AdoptConnectedSocket(base::ScopedSocketHandle, base::SockType) override;
+  void AdoptConnectedSocket_Fuchsia(base::ScopedSocketHandle) override;
 
   // base::UnixSocket::EventListener implementation.
   void OnNewIncomingConnection(base::UnixSocket*,

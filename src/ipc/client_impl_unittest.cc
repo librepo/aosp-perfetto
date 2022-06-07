@@ -24,7 +24,6 @@
 #include "perfetto/ext/base/temp_file.h"
 #include "perfetto/ext/base/unix_socket.h"
 #include "perfetto/ext/base/utils.h"
-#include "perfetto/ext/base/weak_ptr.h"
 #include "perfetto/ext/ipc/service_descriptor.h"
 #include "perfetto/ext/ipc/service_proxy.h"
 #include "src/base/test/test_task_runner.h"
@@ -107,8 +106,7 @@ class FakeHost : public base::UnixSocket::EventListener {
   // If |should_listen| is set, then a listening socket is created.
   // Otherwise, incoming connections should be delivered via
   // OnNewIncomingConnection().
-  FakeHost(bool should_listen, base::TaskRunner* task_runner)
-      : weak_ptr_factory_(this) {
+  FakeHost(bool should_listen, base::TaskRunner* task_runner) {
     if (should_listen) {
       kTestSocket.Destroy();
       listening_sock_ = base::UnixSocket::Listen(
@@ -205,7 +203,6 @@ class FakeHost : public base::UnixSocket::EventListener {
   ServiceID last_service_id_ = 0;
   int next_reply_fd_ = -1;
   base::ScopedFile received_fd_;
-  base::WeakPtrFactory<FakeHost> weak_ptr_factory_;  // Keep last.
 };  // FakeHost.
 
 class ClientImplTest : public ::testing::Test {
