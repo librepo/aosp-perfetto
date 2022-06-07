@@ -16,6 +16,23 @@
       "message": "Ptal",
       "revId": "24c622077123d3efadea97957f4ced72e73eca8f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f15a8f24_e367d40d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-07T15:31:07Z",
+      "side": 1,
+      "message": "TBH if we really had to change it, we should use the Android API level (ro.build.version.sdk). Everything else is too unreliable. There have been in the history of android releases with the same major number but largely different system image versions, or two major numbers, but very closed desserts. see https://en.wikipedia.org/wiki/Android_version_history\n\nAPI level is the most reliable source AFAIK as it tends to maps to \"a point in time when we branched android and created a release\". It\u0027s not perfect (Because, say, when we release a QPR we can theoretically change code without bumping API level) but it\u0027s the closest observable property I know of.",
+      "revId": "24c622077123d3efadea97957f4ced72e73eca8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
