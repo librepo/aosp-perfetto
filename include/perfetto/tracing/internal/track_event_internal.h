@@ -183,8 +183,7 @@ class PERFETTO_EXPORT_COMPONENT TrackEventInternal {
                                 const Category& category);
 
   static void WriteEventName(const perfetto::DynamicString& event_name,
-                             perfetto::EventContext& event_ctx,
-                             perfetto::protos::pbzero::TrackEvent::Type);
+                             perfetto::EventContext& event_ctx);
 
   static void WriteStaticEventName(const char* static_event_name,
                                    perfetto::EventContext& event_ctx);
@@ -193,11 +192,9 @@ class PERFETTO_EXPORT_COMPONENT TrackEventInternal {
             typename Checker =
                 decltype(GetStaticString(std::declval<const EventNameType&>()))>
   static void WriteEventName(const EventNameType& event_name,
-                             perfetto::EventContext& event_ctx,
-                             perfetto::protos::pbzero::TrackEvent::Type type) {
+                             perfetto::EventContext& event_ctx) {
     auto static_name = GetStaticString(event_name);
-    if (static_name != nullptr &&
-        type != protos::pbzero::TrackEvent::TYPE_SLICE_END) {
+    if (static_name != nullptr) {
       WriteStaticEventName(static_name, event_ctx);
     }
   }

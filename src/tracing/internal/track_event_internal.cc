@@ -448,8 +448,7 @@ void TrackEventInternal::WriteStaticEventName(
 // static
 void TrackEventInternal::WriteEventName(
     const perfetto::DynamicString& event_name,
-    perfetto::EventContext& event_ctx,
-    perfetto::protos::pbzero::TrackEvent::Type) {
+    perfetto::EventContext& event_ctx) {
   event_ctx.event()->set_name(event_name.value, event_name.length);
 }
 

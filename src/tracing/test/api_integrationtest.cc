@@ -3232,10 +3232,18 @@ TEST_P(PerfettoApiTest, TrackEventEventNameDynamicString) {
   tracing_session->get()->StartBlocking();
   TRACE_EVENT_BEGIN("foo", perfetto::DynamicString{std::string("Event1")});
   TRACE_EVENT_BEGIN("foo", perfetto::DynamicString{std::string("Event2")});
+  // Ensure that event-name is not emitted in case of `_END` events.
+  PERFETTO_INTERNAL_TRACK_EVENT(
+      "foo", perfetto::DynamicString{std::string("Event3")},
+      ::perfetto::protos::pbzero::TrackEvent::TYPE_SLICE_END);
+  PERFETTO_INTERNAL_TRACK_EVENT(
+      "foo", "Event4", ::perfetto::protos::pbzero::TrackEvent::TYPE_SLICE_END);
   auto slices = StopSessionAndReadSlicesFromTrace(tracing_session);
-  ASSERT_EQ(2u, slices.size());
+  ASSERT_EQ(4u, slices.size());
   EXPECT_EQ("B:foo.Event1", slices[0]);
   EXPECT_EQ("B:foo.Event2", slices[1]);
+  EXPECT_EQ("E", slices[2]);
+  EXPECT_EQ("E", slices[3]);
 }
 
 TEST_P(PerfettoApiTest, TrackEventArgumentsNotEvaluatedWhenDisabled) {
