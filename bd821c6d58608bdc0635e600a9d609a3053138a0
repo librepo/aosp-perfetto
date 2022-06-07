@@ -1,5 +1,29 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccbaac7c_8c4f4f95",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-07T12:25:40Z",
+      "side": 1,
+      "message": "Hm, do you know whether we need that?\n\nI\u0027m a bit afraid that supporting serialisation of StaticString and DynamicString would make it easier to write incorrect macros, as currently the logic relies on StaticString being the arg key (and with WriteIntoTrace support it might be easy to mistake it with an arg value).",
+      "range": {
+        "startLine": 606,
+        "startChar": 0,
+        "endLine": 613,
+        "endChar": 0
+      },
+      "revId": "bd821c6d58608bdc0635e600a9d609a3053138a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
