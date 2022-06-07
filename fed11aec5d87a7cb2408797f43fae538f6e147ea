@@ -56,6 +56,30 @@
       },
       "revId": "fed11aec5d87a7cb2408797f43fae538f6e147ea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e03102e5_7f88889e",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-07T11:18:50Z",
+      "side": 1,
+      "message": "Good idea, done (and added a comment about the intentions here).",
+      "parentUuid": "e3774bba_0b248ab6",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 17
+      },
+      "revId": "fed11aec5d87a7cb2408797f43fae538f6e147ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
