@@ -44,8 +44,10 @@ export interface TargetFactory {
 export interface TargetInfo {
   name: string;
   targetType: 'ANDROID'|'CHROME'|'CHROME_OS'|'LINUX';
-  // This is the os version. For example for ANDROID it can be 'P', 'Q', etc.
-  osVersion?: string;
+  // For Android, this is the API level. For instance, it can be 32, 31, 30 etc.
+  // It is the "API level" column here:
+  // https://source.android.com/setup/start/build-numbers
+  apiLevel?: number;
 }
 
 // RecordingTargetV2 is subclassed by Android devices and the Chrome browser/OS.

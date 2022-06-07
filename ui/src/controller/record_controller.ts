@@ -63,6 +63,7 @@ export function genConfigProto(
 function convertToRecordingV2Input(
     uiCfg: RecordConfig, target: RecordingTarget): TraceConfig {
   let targetType: 'ANDROID'|'CHROME'|'CHROME_OS'|'LINUX';
+  let apiLevel: number|undefined = undefined;
   switch (target.os) {
     case 'L':
       targetType = 'LINUX';
@@ -73,10 +74,28 @@ function convertToRecordingV2Input(
     case 'CrOS':
       targetType = 'CHROME_OS';
       break;
+    case 'S':
+      apiLevel = 31;
+      targetType = 'ANDROID';
+      break;
+    case 'R':
+      apiLevel = 30;
+      targetType = 'ANDROID';
+      break;
+    case 'Q':
+      apiLevel = 29;
+      targetType = 'ANDROID';
+      break;
+    case 'P':
+      apiLevel = 28;
+      targetType = 'ANDROID';
+      break;
     default:
+      apiLevel = 26;
       targetType = 'ANDROID';
   }
-  const targetInfo: TargetInfo = {targetType, osVersion: target.os, name: ''};
+
+  const targetInfo: TargetInfo = {targetType, apiLevel, name: ''};
   return genTraceConfig(uiCfg, targetInfo);
 }
 
