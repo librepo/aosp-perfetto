@@ -1246,7 +1246,10 @@ inline ::perfetto::StaticString GetEventNameTypeForLegacyEvents(
 // involvement from the embedder. APIs such as TRACE_EVENT_API_ADD_TRACE_EVENT
 // are still up to the embedder to define.
 
-#define TRACE_STR_COPY(str) (::perfetto::DynamicString{str})
+// TRACE_STR_COPY macro was used in chrome's old tracing setup for wrapping
+// debug-args-values. Which is not required in perfetto because debug-values
+// are not interned. Hence TRACE_STR_COPY is a nop wrapper here.
+#define TRACE_STR_COPY(str) (str)
 
 #define TRACE_ID_WITH_SCOPE(scope, ...) \
   ::perfetto::internal::LegacyTraceId::WithScope(scope, ##__VA_ARGS__)
