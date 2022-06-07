@@ -16,6 +16,24 @@
       "message": "https://godbolt.org/z/5cehxsWoW",
       "revId": "5951c8a8726d547af5064060f29896985efb1abb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0302d10d_e262d866",
+        "filename": "include/perfetto/tracing/internal/track_event_macros.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-06-07T18:15:23Z",
+      "side": 1,
+      "message": "Outdated comment thread. Resolving.",
+      "parentUuid": "2a3d05f7_1d44b8c7",
+      "revId": "5951c8a8726d547af5064060f29896985efb1abb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
