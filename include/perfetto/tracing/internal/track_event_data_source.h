@@ -516,7 +516,8 @@ class TrackEventDataSource
                 trace_writer, incr_state, tls_state, static_category, type,
                 trace_timestamp, on_current_thread_track);
             if (type != protos::pbzero::TrackEvent::TYPE_SLICE_END) {
-              TrackEventInternal::WriteEventName(event_name, event_ctx);
+              TrackEventInternal::WriteEventName(event_name, event_ctx,
+                                                 tls_state);
             }
             // Write dynamic categories (except for events that don't require
             // categories). For counter events, the counter name (and optional
