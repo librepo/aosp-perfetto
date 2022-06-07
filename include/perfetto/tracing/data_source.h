@@ -184,7 +184,18 @@ class DataSource : public DataSourceBase {
         Flush();
     }
 
+    void NewEmptyTracePacket() {
+      // Only add a new empty packet if the previous packet wasn't empty.
+      // Otherwise, there's nothing to flush, so adding more empty packets
+      // serves no purpose.
+      if (tls_inst_->last_packet_was_empty)
+        return;
+      tls_inst_->last_packet_was_empty = true;
+      tls_inst_->trace_writer->NewTracePacket();
+    }
+
     TracePacketHandle NewTracePacket() {
+      tls_inst_->last_packet_was_empty = false;
       return tls_inst_->trace_writer->NewTracePacket();
     }
 
