@@ -134,6 +134,30 @@
       },
       "revId": "038f2df8ddd769ea6f4cb417c696bf3219f188c3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6bc74c2_014cbd52",
+        "filename": "include/perfetto/tracing/internal/track_event_internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-06-07T15:08:46Z",
+      "side": 1,
+      "message": "Resolving the thread.",
+      "parentUuid": "2f020cc7_5ceb9eb0",
+      "range": {
+        "startLine": 191,
+        "startChar": 1,
+        "endLine": 200,
+        "endChar": 3
+      },
+      "revId": "038f2df8ddd769ea6f4cb417c696bf3219f188c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
