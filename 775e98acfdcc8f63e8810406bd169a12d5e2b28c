@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bdecd10_688dea85",
+        "filename": "include/perfetto/public/abi/export.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-07T16:51:52Z",
+      "side": 1,
+      "message": "maybe I am being a bit too nitpicky but IMHO export.h should be in public/ not public/abi/. This header itself does not contain any ABI. it\u0027s more \"methods that use EXPORT are ABI\".\nVery weak on this, up to you. It just felt a bit odd to see \"import abi/...\" from base/export.h",
+      "revId": "775e98acfdcc8f63e8810406bd169a12d5e2b28c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
