@@ -33,6 +33,23 @@
       "message": "LGTM",
       "revId": "1d2c4f148ab2f52b628a6e4636b4c5c5842fece3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6be1b4d5_26dae6b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903245
+      },
+      "writtenOn": "2022-06-07T18:02:13Z",
+      "side": 1,
+      "message": "+lalitm@ for owner review. The purpose of the current CL is to support an additional field in the PipelineReporter events (see https://crrev.com/c/3691627 for the change on the Chromium side).",
+      "revId": "1d2c4f148ab2f52b628a6e4636b4c5c5842fece3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
