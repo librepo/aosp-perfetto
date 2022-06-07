@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1df55db_5e488c35",
+        "filename": "src/trace_processor/importers/proto/track_event_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-07T20:36:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cad420d_da307f55",
+      "range": {
+        "startLine": 218,
+        "startChar": 6,
+        "endLine": 218,
+        "endChar": 34
+      },
+      "revId": "658109a27279742fdc21c891293182b84800d550",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc18ea57_5a798455",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-06-07T19:53:10Z",
       "side": 1,
       "message": "Then you can DCHECK here that reservation.parent_uuid !\u003d 0",
+      "range": {
+        "startLine": 219,
+        "startChar": 0,
+        "endLine": 219,
+        "endChar": 39
+      },
+      "revId": "658109a27279742fdc21c891293182b84800d550",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23d2e754_9f75a4b9",
+        "filename": "src/trace_processor/importers/proto/track_event_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-07T20:36:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc18ea57_5a798455",
       "range": {
         "startLine": 219,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e057c61_f70bd19a",
+        "filename": "src/trace_processor/importers/proto/track_event_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-07T20:36:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea0478ad_48fc08ba",
+      "range": {
+        "startLine": 221,
+        "startChar": 20,
+        "endLine": 223,
+        "endChar": 58
+      },
+      "revId": "658109a27279742fdc21c891293182b84800d550",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5debbcd_5d589a6d",
@@ -110,6 +182,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddc23bb5_a04ac255",
+        "filename": "src/trace_processor/importers/proto/track_event_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-07T20:36:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5debbcd_5d589a6d",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 233,
+        "endChar": 48
+      },
+      "revId": "658109a27279742fdc21c891293182b84800d550",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb5ca447_e78ebab9",
@@ -123,6 +219,30 @@
       "writtenOn": "2022-06-07T19:53:10Z",
       "side": 1,
       "message": "Please add some documentation about what parent_id represents.",
+      "range": {
+        "startLine": 26,
+        "startChar": 21,
+        "endLine": 27,
+        "endChar": 55
+      },
+      "revId": "658109a27279742fdc21c891293182b84800d550",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57b12f8e_44f306ec",
+        "filename": "src/trace_processor/tables/track_tables.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-07T20:36:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb5ca447_e78ebab9",
       "range": {
         "startLine": 26,
         "startChar": 21,
