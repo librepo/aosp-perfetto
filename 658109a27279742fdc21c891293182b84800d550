@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c6ba52b_6047f73d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-07T19:49:47Z",
+      "side": 1,
+      "message": "PTAL?\n\n(Still figuring out how to test it. Seems fine locally)",
+      "revId": "658109a27279742fdc21c891293182b84800d550",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
