@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2fd006d_0fca1469",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-06-07T12:35:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "81993253_578b38cd",
+      "range": {
+        "startLine": 518,
+        "startChar": 0,
+        "endLine": 521,
+        "endChar": 0
+      },
+      "revId": "038f2df8ddd769ea6f4cb417c696bf3219f188c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a12d439d_e7284129",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-06-07T12:18:18Z",
       "side": 1,
       "message": "Hm, do we really need a template here?\n\nI wonder if the following would work:\n\nstatic void WriteEventName(const perfetto::DynamicString\u0026...);\nstatic void WriteEventName(const perfetto::StaticString\u0026...);\n\nAnd then we would be able to just call WriteEventName from TraceForCategoryImpl?",
+      "range": {
+        "startLine": 191,
+        "startChar": 1,
+        "endLine": 200,
+        "endChar": 3
+      },
+      "revId": "038f2df8ddd769ea6f4cb417c696bf3219f188c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a11daf9_4e80a123",
+        "filename": "include/perfetto/tracing/internal/track_event_internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-06-07T12:35:57Z",
+      "side": 1,
+      "message": "We can do that.\nReason for this templating here (and in previous legacy macro CL also):\n\nOne of the initial proposal was to get rid of StaticString\u0027s implicit constructor  which takes `string-constant` and `nullptr_t`. This constructor eats the static-type-info of the event-name passed in the macro, which is useful in compile-time-checks, because it adds zero runtime cost.\n\nFor example, `if (event_name \u003d\u003d nullptr)` \u003d\u003e This check can be resolved at compile time if event_name is passed as template as is, (i.e. not via StaticString, which is passed across functions in different TU).\n\nIn fact, we can write it this way -`if (std::is_same\u003cevent_name, nullptr_t\u003e::value)` to guarantee compile time evaluation.\n\nSimilar thing for `const char (\u0026)[N]` (i.e. string-constants). If we know the exact type (which encodes the value `N`), we can actually avoid `strlen` computation at runtime. Which is not possible in general case of StaticString.\n\nStaticString was design to be an explicit wrapper over `const char*` string-pointer, whose content is static (guaranteed by the developer). We don\u0027t need to reuse StaticString for another purpose..\n\nOnce StaticString stops auto-consuming string-constants, event-name could be of following different types:\n1. nullptr_t\n2. const char (\u0026)[N]\n3. StaticString.\n4. DynamicString.\n\nAll of which are mutually disjoint.",
+      "parentUuid": "a12d439d_e7284129",
       "range": {
         "startLine": 191,
         "startChar": 1,
