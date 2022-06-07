@@ -29,6 +29,7 @@ namespace tables {
   NAME(TrackTable, "track")                          \
   PERFETTO_TP_ROOT_TABLE(PARENT, C)                  \
   C(StringPool::Id, name)                            \
+  C(base::Optional<TrackTable::Id>, parent_id)       \
   C(base::Optional<uint32_t>, source_arg_set_id)
 
 PERFETTO_TP_TABLE(PERFETTO_TP_TRACK_TABLE_DEF);

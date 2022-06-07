@@ -213,12 +213,22 @@ base::Optional<TrackId> TrackEventTracker::GetDescriptorTrackImpl(
   if (!reservation.category.is_null())
     args.AddArg(category_key_, Variadic::String(reservation.category));
 
+  auto* tracks = context_->storage->mutable_track_table();
+
+  if (reservation.parent_uuid != 0) {
+    base::Optional<TrackId> parent_id =
+        GetDescriptorTrackImpl(reservation.parent_uuid);
+    if (parent_id) {
+      tracks->mutable_parent_id()->Set(*tracks->id().IndexOf(track_id),
+                                       parent_id.value());
+    }
+  }
+
   if (reservation.name.is_null())
     return track_id;
 
   // Initialize the track name here, so that, if a name was given in the
   // reservation, it is set immediately after resolution takes place.
-  auto* tracks = context_->storage->mutable_track_table();
   tracks->mutable_name()->Set(*tracks->id().IndexOf(track_id),
                               reservation.name);
   return track_id;
