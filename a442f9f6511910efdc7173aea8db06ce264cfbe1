@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "985a219a_e77f560a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-07T15:32:09Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "a442f9f6511910efdc7173aea8db06ce264cfbe1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ffc52f8_77033a35",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-07T15:32:09Z",
+      "side": 1,
+      "message": "nit: emitted?",
+      "range": {
+        "startLine": 518,
+        "startChar": 36,
+        "endLine": 518,
+        "endChar": 43
+      },
+      "revId": "a442f9f6511910efdc7173aea8db06ce264cfbe1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
