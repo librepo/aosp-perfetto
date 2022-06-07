@@ -110,6 +110,30 @@
       },
       "revId": "038f2df8ddd769ea6f4cb417c696bf3219f188c3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f020cc7_5ceb9eb0",
+        "filename": "include/perfetto/tracing/internal/track_event_internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-06-07T15:08:07Z",
+      "side": 1,
+      "message": "As of now, I have done it the way you suggested:\n\ni.e.\nstatic void WriteEventName(const perfetto::DynamicString\u0026...);\nstatic void WriteEventName(const perfetto::StaticString\u0026...);",
+      "parentUuid": "1a11daf9_4e80a123",
+      "range": {
+        "startLine": 191,
+        "startChar": 1,
+        "endLine": 200,
+        "endChar": 3
+      },
+      "revId": "038f2df8ddd769ea6f4cb417c696bf3219f188c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
