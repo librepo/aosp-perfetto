@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bcaf4c5_2e0a7acd",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 1
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-06-07T13:42:19Z",
+      "side": 1,
+      "message": "And replace `button` with `button.open-menu` here",
+      "range": {
+        "startLine": 297,
+        "startChar": 2,
+        "endLine": 297,
+        "endChar": 8
+      },
+      "revId": "ea9d473af496e4442479786cec7ff9f5e03c6fd7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "892a5e3a_a2dcc23a",
+        "filename": "ui/src/frontend/popup_menu.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-06-07T13:42:19Z",
+      "side": 1,
+      "message": "Use a different class name here instead of reusing popup-menu, e.g.\n\n  m(\u0027button.open-menu\u0027, ...)",
+      "range": {
+        "startLine": 110,
+        "startChar": 21,
+        "endLine": 110,
+        "endChar": 38
+      },
+      "revId": "ea9d473af496e4442479786cec7ff9f5e03c6fd7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
