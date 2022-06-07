@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1d88cb35_6cf253fb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 20
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-06-07T12:39:58Z",
+      "side": 1,
+      "message": "Yeah.. I proposed that.. but Primiano and Sami suggested it\u0027s not that good idea.\n\nHe was saying: `PrivacySafeDynamicString sounds like a can of worms that\u0027s hard to explain in a supposedly unopinionated tracing API`",
+      "parentUuid": "e28bbbf3_7ce8c1dc",
+      "range": {
+        "startLine": 32,
+        "startChar": 13,
+        "endLine": 33,
+        "endChar": 61
+      },
+      "revId": "adbf8fdb65307888751b5be3a5539035c4fdd917",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d9841855_122b1918",
         "filename": "protos/perfetto/trace/perfetto_trace.proto",
         "patchSetId": 20
@@ -37,6 +61,30 @@
       "writtenOn": "2022-06-07T12:22:53Z",
       "side": 1,
       "message": "I wonder if we need separate switches for |filter_dynamic_event_names| and |filter_debug_annotations| or whether what we really want is a single |privacy_filtering_enabled| flag?",
+      "range": {
+        "startLine": 1620,
+        "startChar": 0,
+        "endLine": 1625,
+        "endChar": 0
+      },
+      "revId": "adbf8fdb65307888751b5be3a5539035c4fdd917",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b01681c_4b51f96b",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 20
+      },
+      "lineNbr": 1625,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-06-07T12:39:58Z",
+      "side": 1,
+      "message": "Makes sense. Both are good options.\n\nNot sure if the naming ( `privacy_filtering_enabled`  ) can capture the fact that privacy_filtering is only for 2 things - `event-name` and `debug-annotations`.",
+      "parentUuid": "d9841855_122b1918",
       "range": {
         "startLine": 1620,
         "startChar": 0,
