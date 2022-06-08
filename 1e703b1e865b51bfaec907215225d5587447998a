@@ -19,6 +19,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd42c2f2_b40646d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-08T20:50:16Z",
+      "side": 1,
+      "message": "Uh it seems to me that each top-level describe()  (e.g. routing vs chrome_rendering_desktop vs android_trace_30s) is independent of the others and starts fresh. \nYou cannot test only some test() in the middle, as that depends on previous state. But different describe() groups seem to start fresh with \n\n`await page.goto(\u0027http://localhost:10000/?testing\u003d1\u0027);`",
+      "parentUuid": "1f753fbb_468e2f47",
+      "revId": "1e703b1e865b51bfaec907215225d5587447998a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d285f6cb_bb733104",
