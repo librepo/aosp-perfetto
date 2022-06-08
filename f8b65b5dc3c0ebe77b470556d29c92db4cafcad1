@@ -16,6 +16,24 @@
       "message": "I think the plan for the SDK is to actually fix the packet writing logic such that the last packet can be scrapped. I believe the idea was the switch when we write the packet ID from the beginning to the end so we could tell if the packet was finished writing.\n\nDo we actually want to include this workaround in the SDK? My intuition is no, but perhaps I\u0027m lacking context?",
       "revId": "f8b65b5dc3c0ebe77b470556d29c92db4cafcad1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "643e84ee_6b03e364",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2022-06-08T12:12:17Z",
+      "side": 1,
+      "message": "Well, actually it\u0027s me who lacks context in this case :) Thanks for the info!\n\nThe packet writing logic change makes more sense to me than this workaround, but sounds like a major change that can break something else. So it\u0027s not a bug for a fixit. I\u0027ll update the bug to mention that. Do you happen to have any links to design docs/mail threads that discuss the idea?",
+      "parentUuid": "bc07c780_3751ce52",
+      "revId": "f8b65b5dc3c0ebe77b470556d29c92db4cafcad1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
