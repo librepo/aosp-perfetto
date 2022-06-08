@@ -34,6 +34,24 @@
       "parentUuid": "9bdecd10_688dea85",
       "revId": "775e98acfdcc8f63e8810406bd169a12d5e2b28c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31c91695_41ce9784",
+        "filename": "include/perfetto/public/abi/export.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-08T22:41:27Z",
+      "side": 1,
+      "message": "aaaaaah yes that makes totally sense. Didn\u0027t think to that. ack",
+      "parentUuid": "a2920d26_e64f57d8",
+      "revId": "775e98acfdcc8f63e8810406bd169a12d5e2b28c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
