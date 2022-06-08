@@ -19,6 +19,7 @@ import {assertExists, assertFalse, assertTrue} from '../../base/logging';
 import {CmdType} from '../../controller/adb_interfaces';
 
 import {findInterfaceAndEndpoint} from './adb_over_webusb_utils';
+import {ArrayBufferBuilder} from './array_buffer_builder';
 import {AdbKey} from './auth/adb_auth';
 import {
   AdbConnection,
@@ -104,12 +105,37 @@ export class AdbConnectionOverWebusb implements AdbConnection {
 
   constructor(private device: USBDevice) {}
 
-  async connectSocket(path: string): Promise<AdbOverWebusbStream> {
+  // Starts a shell command, then gathers all its output and returns it as
+  // a string.
+  async shellAndGetOutput(cmd: string): Promise<string> {
+    const adbStream = await this.shell(cmd);
+    const commandOutput = new ArrayBufferBuilder();
+    const onStreamingEnded = defer<void>();
+
+    adbStream.onStreamData = (data) => {
+      commandOutput.append(data);
+    };
+    adbStream.onStreamClose = () => {
+      onStreamingEnded.resolve();
+    };
+    await onStreamingEnded;
+    return textDecoder.decode(commandOutput.toArrayBuffer());
+  }
+
+  shell(cmd: string): Promise<AdbOverWebusbStream> {
+    return this.openStream('shell:' + cmd);
+  }
+
+  connectSocket(path: string): Promise<AdbOverWebusbStream> {
+    return this.openStream('localfilesystem:' + path);
+  }
+
+  private async openStream(destination: string): Promise<AdbOverWebusbStream> {
     await this.ensureConnectionEstablished();
     const streamId = ++this.lastStreamId;
     const connectingStream = defer<AdbOverWebusbStream>();
     this.connectingStreams.set(streamId, connectingStream);
-    this.sendMessage('OPEN', streamId, 0, 'localfilesystem:' + path);
+    this.sendMessage('OPEN', streamId, 0, destination);
     return connectingStream;
   }
 
@@ -154,6 +180,7 @@ export class AdbConnectionOverWebusb implements AdbConnection {
   }
 
   streamClose(stream: AdbOverWebusbStream): void {
+    stream.onStreamClose();
     const otherStreamsQueue = this.writeQueue.filter(
         (queueElement) => queueElement.localStreamId !== stream.localStreamId);
     const droppedPacketCount =
