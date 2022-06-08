@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23eb91a7_bec73408",
+        "filename": "ui/src/frontend/modal.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-08T18:14:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66acaf7e_09b83802",
+      "range": {
+        "startLine": 267,
+        "startChar": 12,
+        "endLine": 267,
+        "endChar": 72
+      },
+      "revId": "46b3167af15aa2783423ed5c246b34744ad6e5ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5497bd3f_18ba65af",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-06-08T18:04:50Z",
       "side": 1,
       "message": "Should these be in a single test case? Order-dependent are problematic. If these tests end up running in separate shards, they may not test what was intended.",
+      "range": {
+        "startLine": 290,
+        "startChar": 2,
+        "endLine": 313,
+        "endChar": 5
+      },
+      "revId": "46b3167af15aa2783423ed5c246b34744ad6e5ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8df38dcd_746b3c8d",
+        "filename": "ui/src/test/ui_integrationtest.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-08T18:14:22Z",
+      "side": 1,
+      "message": "The way this works for us is that each \"test\" defines a \"screenshot\", which then gets automatically diff-tested.\n\nThe top-level \"describe\" defines isolation between scenarios and potentially sharding (but there is no sharding in reality)",
+      "parentUuid": "5497bd3f_18ba65af",
       "range": {
         "startLine": 290,
         "startChar": 2,
