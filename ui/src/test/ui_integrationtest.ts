@@ -276,3 +276,39 @@ describe('routing', () => {
     await waitForPerfettoIdle(page);
   });
 });
+
+// Regression test for b/235335853.
+describe('modal_dialog', () => {
+  let page: puppeteer.Page;
+
+  beforeAll(async () => {
+    page = await getPage();
+    await page.goto('http://localhost:10000/?testing=1');
+    await waitForPerfettoIdle(page);
+  });
+
+  test('show dialog', async () => {
+    await page.click('#keyboard_shortcuts');
+    await waitForPerfettoIdle(page);
+  });
+
+  test('dismiss escape', async () => {
+    await page.click('.modal-backdrop');
+    await waitForPerfettoIdle(page);
+  });
+
+  test('show to record page', async () => {
+    await page.click('#record_new_trace');
+    await waitForPerfettoIdle(page);
+  });
+
+  test('show dialog', async () => {
+    await page.click('#keyboard_shortcuts');
+    await waitForPerfettoIdle(page);
+  });
+
+  test('dismiss click shade', async () => {
+    await page.keyboard.press('Escape');
+    await waitForPerfettoIdle(page);
+  });
+});
