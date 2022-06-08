@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d61aaee_d19bacab",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-06-08T14:11:15Z",
+      "side": 1,
+      "message": "Ah...\n\nThe next line was `#define ....`\n\nwhich got trimmed out from git\u0027s commit message because git thought  it\u0027s a commented line :D",
+      "parentUuid": "dbd2474e_204e3225",
+      "range": {
+        "startLine": 10,
+        "startChar": 10,
+        "endLine": 10,
+        "endChar": 11
+      },
+      "revId": "f12094c660b4940873aa44f9b0e361b458b1f96e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "459147a3_a03d7548",
