@@ -16,6 +16,138 @@
       "message": "Ptal.",
       "revId": "512888666867be5e46b871be25b037dbbf3349c6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07dc9516_ca83a0d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-08T11:49:43Z",
+      "side": 1,
+      "message": "generally lgtm % nits rebase I\u0027ll take a final look before stamping.",
+      "revId": "512888666867be5e46b871be25b037dbbf3349c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91154e0f_47ab3a7c",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-08T11:49:43Z",
+      "side": 1,
+      "message": "nit: missing ws",
+      "range": {
+        "startLine": 174,
+        "startChar": 6,
+        "endLine": 174,
+        "endChar": 8
+      },
+      "revId": "512888666867be5e46b871be25b037dbbf3349c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f92a0472_0247790d",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-08T11:49:43Z",
+      "side": 1,
+      "message": "nit: missing ws",
+      "range": {
+        "startLine": 177,
+        "startChar": 42,
+        "endLine": 177,
+        "endChar": 45
+      },
+      "revId": "512888666867be5e46b871be25b037dbbf3349c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f73ebc9b_84ba9a98",
+        "filename": "ui/src/common/recordingV2/recording_error_handling.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-08T11:49:43Z",
+      "side": 1,
+      "message": "nit: a",
+      "range": {
+        "startLine": 30,
+        "startChar": 34,
+        "endLine": 30,
+        "endChar": 36
+      },
+      "revId": "512888666867be5e46b871be25b037dbbf3349c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e65a7d1a_833eb002",
+        "filename": "ui/src/common/recordingV2/recording_error_handling.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-08T11:49:43Z",
+      "side": 1,
+      "message": "nit: is?",
+      "range": {
+        "startLine": 32,
+        "startChar": 61,
+        "endLine": 32,
+        "endChar": 63
+      },
+      "revId": "512888666867be5e46b871be25b037dbbf3349c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54a59fee_4b4a24a6",
+        "filename": "ui/src/common/recordingV2/recording_error_handling.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-08T11:49:43Z",
+      "side": 1,
+      "message": "nit: missing ws",
+      "range": {
+        "startLine": 33,
+        "startChar": 63,
+        "endLine": 33,
+        "endChar": 65
+      },
+      "revId": "512888666867be5e46b871be25b037dbbf3349c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
