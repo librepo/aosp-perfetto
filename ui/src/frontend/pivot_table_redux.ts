@@ -33,7 +33,10 @@ import {
 } from '../controller/pivot_table_redux_controller';
 
 import {globals} from './globals';
+import {showModal} from './modal';
 import {Panel} from './panel';
+import {AnyAttrsVnode} from './panel_container';
+import {ArgumentPopup} from './pivot_table_redux_argument_popup';
 import {
   aggregationIndex,
   areaFilter,
@@ -444,15 +447,23 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
       const items = [{
         text: 'Add argument pivot',
         callback: () => {
-          // TODO(ddrone): Replace this with modal using argument name
-          // completion after the modal mithrilization CL is landed.
-          const argument = prompt('Enter argument name');
-          if (argument !== null) {
-            globals.dispatch(Actions.setPivotTablePivotSelected(
-                {column: {kind: 'argument', argument}, selected: true}));
-            globals.dispatch(
-                Actions.setPivotTableQueryRequested({queryRequested: true}));
-          }
+          showModal({
+            title: 'Enter argument name',
+            content: m(ArgumentPopup, {
+                       knownArguments: ['one', 'another'],
+                       onArgumentChange: (arg) => {
+                         console.log(arg);
+                       },
+                     }) as AnyAttrsVnode,
+            buttons: [
+              {
+                text: 'Add',
+                action: () => {
+                  console.log('Test');
+                },
+              },
+            ],
+          });
         },
       }];
       if (state.queryResult.metadata.pivotColumns.length > 1) {
