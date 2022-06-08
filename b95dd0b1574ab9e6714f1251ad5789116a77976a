@@ -22,6 +22,53 @@
       },
       "revId": "b95dd0b1574ab9e6714f1251ad5789116a77976a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2659dce6_cddfbb07",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 23
+      },
+      "lineNbr": 1622,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-06-08T11:05:10Z",
+      "side": 1,
+      "message": "Yeah if the intended implementation is to not execute the arg_function it would be good to include that in a test.",
+      "parentUuid": "8dd955e3_8fbc9f91",
+      "range": {
+        "startLine": 1622,
+        "startChar": 19,
+        "endLine": 1622,
+        "endChar": 47
+      },
+      "revId": "b95dd0b1574ab9e6714f1251ad5789116a77976a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc4971a9_a989859f",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-06-08T11:05:10Z",
+      "side": 1,
+      "message": "Question: can this just be\n\nPERFETTO_LIKELY(event_name.value)\n\nOr does that cause some compiler error that nullptr isn\u0027t a boolean and thus isn\u0027t 1?",
+      "range": {
+        "startLine": 444,
+        "startChar": 38,
+        "endLine": 444,
+        "endChar": 49
+      },
+      "revId": "b95dd0b1574ab9e6714f1251ad5789116a77976a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
