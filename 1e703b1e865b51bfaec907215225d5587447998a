@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d285f6cb_bb733104",
+        "filename": "ui/build.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-08T18:27:37Z",
+      "side": 1,
+      "message": "The regex should match a substring rather than the entire test name right?\n\n(From my experience with --gtest-filter I would expect the entire test name, so it might be worth calling it out explicitly).",
+      "range": {
+        "startLine": 147,
+        "startChar": 49,
+        "endLine": 147,
+        "endChar": 62
+      },
+      "revId": "1e703b1e865b51bfaec907215225d5587447998a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
