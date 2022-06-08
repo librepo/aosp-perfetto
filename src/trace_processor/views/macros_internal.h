@@ -78,25 +78,26 @@ class ViewColumnBlueprint {
   FN(col_name, from_table, col_name)
 
 // Invokes FN on the name and class name declaration of the view.
-#define PERFETTO_TP_VIEW_NAME(DEF, FN) \
-  DEF(FN, PERFETTO_TP_NOOP, PERFETTO_TP_NOOP, PERFETTO_TP_NOOP)
+#define PERFETTO_TP_VIEW_NAME(DEF, FN)                          \
+  DEF(FN, PERFETTO_TP_NOOP, PERFETTO_TP_NOOP, PERFETTO_TP_NOOP, \
+      PERFETTO_TP_NOOP)
 
 // Invokes FN on every table which is part of the view definition.
-#define PERFETTO_TP_VIEW_FROM(DEF, FN) \
-  DEF(PERFETTO_TP_NOOP, FN, PERFETTO_TP_NOOP, PERFETTO_TP_NOOP)
+#define PERFETTO_TP_VIEW_FROM(DEF, FN)                          \
+  DEF(PERFETTO_TP_NOOP, FN, PERFETTO_TP_NOOP, PERFETTO_TP_NOOP, \
+      PERFETTO_TP_NOOP)
 
 // Invokes FN on every join which is part of the view definition.
-#define PERFETTO_TP_VIEW_JOINS(DEF, FN) \
-  DEF(PERFETTO_TP_NOOP, PERFETTO_TP_NOOP, FN, PERFETTO_TP_NOOP)
+#define PERFETTO_TP_VIEW_JOINS(DEF, FN)                         \
+  DEF(PERFETTO_TP_NOOP, PERFETTO_TP_NOOP, FN, PERFETTO_TP_NOOP, \
+      PERFETTO_TP_NOOP)
 
-// Returns the DEF for a FROM macro.
-#define PERFETTO_TP_VIEW_FROM_DEF(_, __, DEF) DEF
-
-// Invokes FN on every join which is part of the view definition.
-#define PERFETTO_TP_VIEW_COLS(DEF, FROM_FN, FN)                       \
-  PERFETTO_TP_ALL_COLUMNS(                                            \
-      PERFETTO_TP_VIEW_FROM(DEF, PERFETTO_TP_VIEW_FROM_DEF), FROM_FN) \
-  DEF(PERFETTO_TP_NOOP, PERFETTO_TP_NOOP, PERFETTO_TP_NOOP, FN)
+// Invokes FN on every column which is part of the view definition.
+#define PERFETTO_TP_VIEW_COLS(DEF, FROM_COLS_FN, FN)                          \
+  DEF(PERFETTO_TP_NOOP, PERFETTO_TP_NOOP, PERFETTO_TP_NOOP, PERFETTO_TP_NOOP, \
+      FROM_COLS_FN)                                                           \
+  DEF(PERFETTO_TP_NOOP, PERFETTO_TP_NOOP, PERFETTO_TP_NOOP, FN,               \
+      PERFETTO_TP_NOOP)
 
 // Gets the class name from a view definition.
 #define PERFETTO_TP_VIEW_CLASS_EXTRACT(class_name, ...) class_name
@@ -127,7 +128,7 @@ class ViewColumnBlueprint {
   View::OutputColumn{#col_name, TableName::source_table(), #source_col},
 
 // Defines a View::Column struct for a column defined in the FROM table.
-#define PERFETTO_TP_VIEW_FROM_COL_DEFN(_, col_name, ...)                    \
+#define PERFETTO_TP_VIEW_FROM_COLUMN_DEFN(_, col_name, ...)                 \
   PERFETTO_TP_VIEW_INVOKE_VIEW_COL_FN_FROM_TABLE(PERFETTO_TP_VIEW_COL_DEFN, \
                                                  col_name)
 
@@ -173,25 +174,25 @@ class ViewColumnBlueprint {
   PERFETTO_TP_VIEW_INVOKE_VIEW_COL_FN_FROM_TABLE(                 \
       PERFETTO_TP_VIEW_COLUMN_ENUM_INDEX, col_name)
 
-// Defines a column index alias.
+// Defines a column index alias for a column in the view.
 #define PERFETTO_TP_VIEW_COLUMN_INDEX(col_name, ...) \
   static constexpr uint32_t col_name =               \
       static_cast<uint32_t>(ColumnEnumIndex::col_name);
 
-// Defines a column index alias for columns from the FROM table.
+// Defines a column index alias for a column in the FROM table.
 #define PERFETTO_TP_VIEW_FROM_COLUMN_INDEX(_, col_name, ...) \
   PERFETTO_TP_VIEW_INVOKE_VIEW_COL_FN_FROM_TABLE(            \
       PERFETTO_TP_VIEW_COLUMN_INDEX, col_name)
 
-// Defines a getter for the column in QueryResult.
+// Defines a getter in QueryResult for a column in the view.
 #define PERFETTO_TP_VIEW_QUERY_RESULT_COL_GETTER(col_name, ...) \
   const ColumnType::col_name& col_name() const {                \
     return *ColumnType::col_name::FromColumn(                   \
         &columns()[ColumnIndex::col_name]);                     \
   }
 
-// Defines a getter for the FROM column in QueryResult.
-#define PERFETTO_TP_VIEW_FROM_QUERY_RESULT_COL_GETTER(_, col_name, ...) \
+// Defines a getter in QueryResult for a column in the FROM table.
+#define PERFETTO_TP_VIEW_COLS_QUERY_RESULT_COL_GETTER(_, col_name, ...) \
   PERFETTO_TP_VIEW_INVOKE_VIEW_COL_FN_FROM_TABLE(                       \
       PERFETTO_TP_VIEW_QUERY_RESULT_COL_GETTER, col_name)
 
@@ -204,8 +205,8 @@ class ViewColumnBlueprint {
   }
 
 // Defines a getter for the blueprint for each column in the FROM table.
-#define PERFETTO_TP_VIEW_FROM_COL_BLUEPRINT_GETTER(_, col_name, ...) \
-  PERFETTO_TP_VIEW_INVOKE_VIEW_COL_FN_FROM_TABLE(                    \
+#define PERFETTO_TP_VIEW_FROM_COLUMN_BLUEPRINT_GETTER(_, col_name, ...) \
+  PERFETTO_TP_VIEW_INVOKE_VIEW_COL_FN_FROM_TABLE(                       \
       PERFETTO_TP_VIEW_COL_BLUEPRINT_GETTER, col_name)
 
 // Defines a getter for a column in the RowReference.
@@ -214,7 +215,7 @@ class ViewColumnBlueprint {
     return table_->col_name()[row_number_];            \
   }
 // Defines a getter for a FROM column in the RowReference.
-#define PERFETTO_TP_VIEW_FROM_ROW_REF_GETTER(_, col_name, ...) \
+#define PERFETTO_TP_VIEW_COLS_ROW_REF_GETTER(_, col_name, ...) \
   PERFETTO_TP_VIEW_INVOKE_VIEW_COL_FN_FROM_TABLE(              \
       PERFETTO_TP_VIEW_ROW_REF_GETTER, col_name)
 
@@ -225,7 +226,7 @@ class ViewColumnBlueprint {
     return col.GetAtIdx(its_[col.row_map_index()].index()); \
   }
 // Defines a getter for a FROM column in the RowReference.
-#define PERFETTO_TP_VIEW_FROM_IT_GETTER(_, col_name, ...)                    \
+#define PERFETTO_TP_VIEW_COLS_IT_GETTER(_, col_name, ...)                    \
   PERFETTO_TP_VIEW_INVOKE_VIEW_COL_FN_FROM_TABLE(PERFETTO_TP_VIEW_IT_GETTER, \
                                                  col_name)
 
@@ -309,7 +310,7 @@ class ViewColumnBlueprint {
           : AbstractConstRowReference(table, row_number) {}                    \
                                                                                \
       PERFETTO_TP_VIEW_COLS(DEF,                                               \
-                            PERFETTO_TP_VIEW_FROM_ROW_REF_GETTER,              \
+                            PERFETTO_TP_VIEW_COLS_ROW_REF_GETTER,              \
                             PERFETTO_TP_VIEW_ROW_REF_GETTER)                   \
     };                                                                         \
     static_assert(std::is_trivially_destructible<RowReference>::value,         \
@@ -318,7 +319,7 @@ class ViewColumnBlueprint {
     class Iterator : public AbstractConstIterator {                            \
      public:                                                                   \
       PERFETTO_TP_VIEW_COLS(DEF,                                               \
-                            PERFETTO_TP_VIEW_FROM_IT_GETTER,                   \
+                            PERFETTO_TP_VIEW_COLS_IT_GETTER,                   \
                             PERFETTO_TP_VIEW_IT_GETTER)                        \
                                                                                \
       Iterator& operator++() {                                                 \
@@ -351,7 +352,7 @@ class ViewColumnBlueprint {
       ~QueryResult() override;                                                 \
                                                                                \
       PERFETTO_TP_VIEW_COLS(DEF,                                               \
-                            PERFETTO_TP_VIEW_FROM_QUERY_RESULT_COL_GETTER,     \
+                            PERFETTO_TP_VIEW_COLS_QUERY_RESULT_COL_GETTER,     \
                             PERFETTO_TP_VIEW_QUERY_RESULT_COL_GETTER)          \
                                                                                \
       class_name::Iterator IterateRows() {                                     \
@@ -373,7 +374,7 @@ class ViewColumnBlueprint {
         : View(PERFETTO_TP_VIEW_FROM(DEF, PERFETTO_TP_VIEW_FROM_PTR_NAME),     \
                {PERFETTO_TP_VIEW_JOINS(DEF, PERFETTO_TP_VIEW_JOIN_DEFN)},      \
                {PERFETTO_TP_VIEW_COLS(DEF,                                     \
-                                      PERFETTO_TP_VIEW_FROM_COL_DEFN,          \
+                                      PERFETTO_TP_VIEW_FROM_COLUMN_DEFN,       \
                                       PERFETTO_TP_VIEW_COL_DEFN)}) {           \
       PERFETTO_TP_VIEW_JOINS(DEF, PERFETTO_TP_VIEW_JOIN_STATIC_ASSERT)         \
     }                                                                          \
@@ -388,7 +389,7 @@ class ViewColumnBlueprint {
     }                                                                          \
                                                                                \
     PERFETTO_TP_VIEW_COLS(DEF,                                                 \
-                          PERFETTO_TP_VIEW_FROM_COL_BLUEPRINT_GETTER,          \
+                          PERFETTO_TP_VIEW_FROM_COLUMN_BLUEPRINT_GETTER,       \
                           PERFETTO_TP_VIEW_COL_BLUEPRINT_GETTER)               \
                                                                                \
     static const char* Name() { return view_name; }                            \
