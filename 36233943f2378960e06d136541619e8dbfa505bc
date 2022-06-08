@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31c00b89_6ef79e26",
+        "filename": "ui/src/frontend/help_modal.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-08T18:04:33Z",
+      "side": 0,
+      "message": "Not for this CL but I think we should show \u0027CMD\u0027 to macos users, so we should query the OS system from the browser.\nMaybe by using https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/runtime/getPlatformInfo",
+      "revId": "36233943f2378960e06d136541619e8dbfa505bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

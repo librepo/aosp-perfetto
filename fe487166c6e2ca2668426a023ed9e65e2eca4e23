@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c22b2e4a_31a67cfb",
+        "filename": "ui/src/frontend/help_modal.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-08T18:04:33Z",
+      "side": 1,
+      "message": "The existing menus have easier to read titles for someone unfamiliar to Perfetto: \u0027Navigation\u0027, \u0027Mouse Controls\u0027.\nCould we make these easier to read as well?\nMaybe:\n\u0027Timeline query input\u0027 -\u003e \u0027Making SQL queries from the viewer page\u0027\n\u0027Standalone query input\u0027 -\u003e \u0027Making SQL queries from the query page\u0027",
+      "revId": "fe487166c6e2ca2668426a023ed9e65e2eca4e23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "daf12445_1509b74e",
+        "filename": "ui/src/frontend/help_modal.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-08T18:04:33Z",
+      "side": 1,
+      "message": "Nit: \u0027in empty search box\u0027 -\u003e \u0027in the (empty) search box\u0027",
+      "revId": "fe487166c6e2ca2668426a023ed9e65e2eca4e23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "760ac4a4_c061197f",
+        "filename": "ui/src/frontend/help_modal.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-08T18:04:33Z",
+      "side": 1,
+      "message": "\u003e \u0027(output will not be replaced by regular query input)\u0027\n\nActually what is different? I\u0027ve tried both in succession and couldn\u0027t tell the difference.\n\nMaybe also this description could be a bit more readable.",
+      "revId": "fe487166c6e2ca2668426a023ed9e65e2eca4e23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
