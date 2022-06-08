@@ -41,12 +41,13 @@ PERFETTO_TP_TABLE(PERFETTO_TP_TEST_EVENT_TABLE_DEF);
 TestEventTable::~TestEventTable() = default;
 TestThreadTable::~TestThreadTable() = default;
 
-#define PERFETTO_TP_EVENT_VIEW_DEF(NAME, FROM, JOIN, COL)                     \
-  NAME(TestEventView, "event_view")                                           \
-  FROM(TestEventTable, event, PERFETTO_TP_TEST_EVENT_TABLE_DEF)               \
-  JOIN(TestThreadTable, thread, id, event, thread_id, View::kIdAlwaysPresent) \
-  COL(thread_name, thread, name)                                              \
-  COL(thread_start_ts, thread, start_ts)
+#define PERFETTO_TP_EVENT_VIEW_DEF(NAME, FROM, JOIN, COL, FCOL)             \
+  NAME(TestEventView, "event_view")                                         \
+  PERFETTO_TP_VIEW_EXPORT_FROM_COLS(PERFETTO_TP_TEST_EVENT_TABLE_DEF, FCOL) \
+  COL(thread_name, thread, name)                                            \
+  COL(thread_start_ts, thread, start_ts)                                    \
+  FROM(TestEventTable, event)                                               \
+  JOIN(TestThreadTable, thread, id, event, thread_id, View::kIdAlwaysPresent)
 PERFETTO_TP_DECLARE_VIEW(PERFETTO_TP_EVENT_VIEW_DEF);
 PERFETTO_TP_DEFINE_VIEW(TestEventView);
 
