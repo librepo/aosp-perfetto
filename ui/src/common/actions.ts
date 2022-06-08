@@ -123,7 +123,19 @@ function rank(ts: TrackState): number[] {
   const lpRank = rankIndex(ts.kind, lowPriorityTrackOrder);
   // TODO(hjd): Create sortBy object on TrackState to avoid this cast.
   const tid = (ts.config as {tid?: number}).tid || 0;
-  return [hpRank, ts.trackKindPriority.valueOf(), lpRank, tid];
+  const isDefaultTrackForScope =
+      (ts.config as {isDefaultTrackForScope?: number}).isDefaultTrackForScope ||
+      0;
+  // Within the same |tid|, the default track should be the last one, as the
+  // rest typically contain the properties associated with the thread and so
+  // should be displayed above.
+  return [
+    hpRank,
+    ts.trackKindPriority.valueOf(),
+    lpRank,
+    tid,
+    isDefaultTrackForScope
+  ];
 }
 
 function rankIndex<T>(element: T, array: T[]): number {
@@ -1002,6 +1014,11 @@ export const StateActions = {
       order: args.order,
     };
   },
+
+  addVisualisedArg(state: StateDraft, args: {argName: string}) {
+    if (!state.visualisedArgs.includes(args.argName))
+      state.visualisedArgs.push(args.argName);
+  }
 };
 
 // When we are on the frontend side, we don't really want to execute the

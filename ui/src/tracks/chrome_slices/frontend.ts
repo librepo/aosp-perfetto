@@ -64,7 +64,6 @@ export class ChromeSliceTrack extends Track<Config, Data> {
         timeScale.timeToPx(data.end),
     );
 
-    ctx.font = '12px Roboto Condensed';
     ctx.textAlign = 'center';
 
     // measuretext is expensive so we only use it once.
@@ -188,6 +187,11 @@ export class ChromeSliceTrack extends Track<Config, Data> {
       const displayText = cropText(title, charWidth, rect.width);
       const rectXCenter = rect.left + rect.width / 2;
       ctx.textBaseline = 'middle';
+      if (this.config.isDerived) {
+        ctx.font = 'italic 11px Roboto';
+      } else {
+        ctx.font = '12px Roboto Condensed';
+      }
       ctx.fillText(displayText, rectXCenter, rect.top + SLICE_HEIGHT / 2);
     }
     drawRectOnSelected();

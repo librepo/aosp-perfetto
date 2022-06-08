@@ -21,6 +21,7 @@ export interface Config {
   namespace: string;
   trackId: number;
   isThreadSlice?: boolean;
+  isDerived?: boolean;
 }
 
 export interface Data extends TrackData {

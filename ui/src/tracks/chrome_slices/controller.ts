@@ -47,6 +47,8 @@ class ChromeSliceTrackController extends TrackController<Config, Data> {
       threadDurQuery = ', iif(thread_dur IS NULL, dur, thread_dur)';
     }
 
+    console.log(tableName);
+
     if (this.maxDurNs === 0) {
       const query = `
           SELECT max(iif(dur = -1, (SELECT end_ts FROM trace_bounds) - ts, dur))
