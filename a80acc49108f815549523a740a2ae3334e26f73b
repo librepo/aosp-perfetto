@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce11f7fc_b806c4a8",
+        "filename": "ui/src/frontend/chrome_slice_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-06-08T12:49:43Z",
+      "side": 1,
+      "message": "No need to declare a constant when you immediately return it, just use `return` here",
+      "range": {
+        "startLine": 272,
+        "startChar": 4,
+        "endLine": 272,
+        "endChar": 15
+      },
+      "revId": "a80acc49108f815549523a740a2ae3334e26f73b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f6f36c6_b19b3cc4",
+        "filename": "ui/src/frontend/chrome_slice_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-06-08T12:49:43Z",
+      "side": 1,
+      "message": "Use a function `sqliteString` here in order to escape the quotes if an argument would happen to have one. Probably do that for fullKey too",
+      "range": {
+        "startLine": 288,
+        "startChar": 56,
+        "endLine": 288,
+        "endChar": 70
+      },
+      "revId": "a80acc49108f815549523a740a2ae3334e26f73b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
