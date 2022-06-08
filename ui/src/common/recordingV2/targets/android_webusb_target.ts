@@ -13,7 +13,6 @@
 // limitations under the License.
 
 import {assertExists} from '../../../base/logging';
-
 import {AdbConnectionOverWebusb} from '../adb_connection_over_webusb';
 import {
   RecordingTargetV2,
@@ -25,16 +24,23 @@ import {TracedTracingSession} from '../traced_tracing_session';
 
 export class AndroidWebusbTarget implements RecordingTargetV2 {
   private adbConnection: AdbConnectionOverWebusb;
+  private androidApiLevel?: number;
 
   constructor(private device: USBDevice) {
     this.adbConnection = new AdbConnectionOverWebusb(device);
+    this.fetchOsVersion();
   }
 
   getInfo(): TargetInfo {
     const name = assertExists(this.device.productName) + ' ' +
         assertExists(this.device.serialNumber) + ' WebUsb';
-    // TODO(octaviant): fetch the OS from the adb connection
-    return {targetType: 'ANDROID', androidApiLevel: 31, name};
+    // We show a default OS version until we fetch the build version from the
+    // device.
+    return {
+      targetType: 'ANDROID',
+      androidApiLevel: this.androidApiLevel || 'UNKNOWN',
+      name,
+    };
   }
 
   // This is called when a usb USBConnectionEvent of type 'disconnect' event is
@@ -55,5 +61,11 @@ export class AndroidWebusbTarget implements RecordingTargetV2 {
         new TracedTracingSession(adbStream, tracingSessionListener);
     await tracingSession.initConnection();
     return tracingSession;
+  }
+
+  async fetchOsVersion(): Promise<void> {
+    const version = await this.adbConnection.shellAndGetOutput(
+        'getprop ro.build.version.sdk');
+    this.androidApiLevel = Number(version);
   }
 }
