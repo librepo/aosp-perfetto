@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23756f9f_bd90b5b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101724
+      },
+      "writtenOn": "2022-06-08T18:25:03Z",
+      "side": 1,
+      "message": "The suite definitely passes on Fuchsia now.",
+      "revId": "a2bfb9a03c353d0c7465a1be2e0afc18ee576c00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
