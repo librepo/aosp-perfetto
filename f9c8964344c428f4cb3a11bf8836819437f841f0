@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "85349b59_f6bf7168",
+        "filename": "ui/src/common/recordingV2/auth/adb_auth.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-08T14:04:12Z",
+      "side": 1,
+      "message": "I\u0027ll wrap it in an error like:\n```\nPromise.reject(new Error(\u0027Could not generate a valid private key.\u0027));\n```\n\nSince we\u0027re in the body of a function a Promise instead of throwing an error, it makes sense to me to reject the promise, unless you think otherwise.",
+      "parentUuid": "a9177f54_d025c0d6",
+      "range": {
+        "startLine": 126,
+        "startChar": 26,
+        "endLine": 126,
+        "endChar": 67
+      },
+      "revId": "f9c8964344c428f4cb3a11bf8836819437f841f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6d156c68_3c1d224e",
         "filename": "ui/src/common/recordingV2/auth/adb_key_manager.ts",
         "patchSetId": 16
@@ -71,6 +95,30 @@
       "writtenOn": "2022-06-07T14:54:11Z",
       "side": 1,
       "message": "imho rather than being a singleton imho a cleaner layering would be:\n\n1. AndroidWebusbTargetFactory (which is long lived) owns the AdbKeyManager\n2. AndroidWebusbTargetFactory passes it when creating `new AndroidWebusbTarget`\n3. AndroidWebusbTarget passes it down when creating new AdbConnectionOverWebusb\n\n(fine to address in another CL, just I feel I like to try to avoid singletons when we can as it makes testing trickier)",
+      "range": {
+        "startLine": 55,
+        "startChar": 3,
+        "endLine": 62,
+        "endChar": 0
+      },
+      "revId": "f9c8964344c428f4cb3a11bf8836819437f841f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0a01011_3e3811f2",
+        "filename": "ui/src/common/recordingV2/auth/adb_key_manager.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-08T14:04:12Z",
+      "side": 1,
+      "message": "Done, but I think this is a good usage for dependency injection. This would have been a normal object marked a singleton bean. Then, there would be no need for AndroidWebusbTargetFactory and AndroidWebusbTarget to reference it.",
+      "parentUuid": "6d156c68_3c1d224e",
       "range": {
         "startLine": 55,
         "startChar": 3,
@@ -94,6 +142,30 @@
       "writtenOn": "2022-06-07T14:54:11Z",
       "side": 1,
       "message": "can we setTimeout and expire this after 1h or so? Otherwise this defeats the point of having the key in the browser credential storage. If you cache into here indefinitely, then somebody can just take it from here.  adding a TTL reduces the attack window sensibly",
+      "range": {
+        "startLine": 68,
+        "startChar": 38,
+        "endLine": 68,
+        "endChar": 44
+      },
+      "revId": "f9c8964344c428f4cb3a11bf8836819437f841f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2098c934_7454326c",
+        "filename": "ui/src/common/recordingV2/auth/adb_key_manager.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-08T14:04:12Z",
+      "side": 1,
+      "message": "Done for 30 minutes.",
+      "parentUuid": "e2cb14d7_8056913e",
       "range": {
         "startLine": 68,
         "startChar": 38,
