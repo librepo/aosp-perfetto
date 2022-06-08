@@ -164,6 +164,30 @@
       },
       "revId": "f12094c660b4940873aa44f9b0e361b458b1f96e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7afce580_a4618f54",
+        "filename": "include/perfetto/tracing/track_event_legacy.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1250,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-06-08T14:28:39Z",
+      "side": 1,
+      "message": "Also note that, if we decide to continue with `TRACE_STR_COPY(str) (::perfetto::DynamicString{str})`\n\nwe need to support `perfetto::DynamicString(nullptr)` as well, because in chrome we are using `TRACE_STR_COPY(nullptr)` at places for debug-args-values.\n\nand chrome have unit-tests as well for this, which ensures that `TRACE_STR_COPY(run_time_expr_which_might_eval_to_nullptr)` works fine when passed as debug-args-value.\n\nWhich is quite concerning to me, because from the impl of DynamicString, it seems we don\u0027t want it to hold `nullptr`.. ( we are storing length, by doing strlen(), and what should be length in case of nullptr ? -1 ? ).. Also, are we making sure every place where DynamicString is being used, they are doing nullptr-check ? Isn\u0027t that unnecessary waste of CPU cycles ? If we don\u0027t do that, we might be compromising correctness...",
+      "parentUuid": "da4c32ba_509c578f",
+      "range": {
+        "startLine": 1250,
+        "startChar": 58,
+        "endLine": 1250,
+        "endChar": 74
+      },
+      "revId": "f12094c660b4940873aa44f9b0e361b458b1f96e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
