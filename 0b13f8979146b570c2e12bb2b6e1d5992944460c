@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "00cbbf97_34f2904a",
+        "filename": "src/trace_processor/metrics/sql/chrome/gesture_flow_event.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-06-08T15:51:52Z",
+      "side": 1,
+      "message": "ultra nit: single quote here and up for consistency",
+      "range": {
+        "startLine": 131,
+        "startChar": 7,
+        "endLine": 131,
+        "endChar": 8
+      },
+      "revId": "0b13f8979146b570c2e12bb2b6e1d5992944460c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d293864f_04409350",
         "filename": "src/trace_processor/metrics/sql/chrome/gesture_flow_event.sql",
         "patchSetId": 1
