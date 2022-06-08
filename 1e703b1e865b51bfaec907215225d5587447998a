@@ -22,6 +22,30 @@
       },
       "revId": "1e703b1e865b51bfaec907215225d5587447998a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08a98b7a_290623d5",
+        "filename": "ui/build.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-08T18:31:16Z",
+      "side": 1,
+      "message": "\u003e The regex should match a substring rather than the entire test name right?\n\nCorrect\n\nI made this example precisely to make it clear you can have a partial match.\n\n\u003e o it might be worth calling it out explicitly).\n\nWhat do you want me to call out? THis works in more cases than what you expect. Just try an dsee how it works no? What do you want me to write?",
+      "parentUuid": "d285f6cb_bb733104",
+      "range": {
+        "startLine": 147,
+        "startChar": 49,
+        "endLine": 147,
+        "endChar": 62
+      },
+      "revId": "1e703b1e865b51bfaec907215225d5587447998a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
