@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dbd2474e_204e3225",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-06-08T10:57:32Z",
+      "side": 1,
+      "message": "nit: missing word?",
+      "range": {
+        "startLine": 10,
+        "startChar": 10,
+        "endLine": 10,
+        "endChar": 11
+      },
+      "revId": "f12094c660b4940873aa44f9b0e361b458b1f96e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "459147a3_a03d7548",
+        "filename": "include/perfetto/tracing/track_event_legacy.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1249,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-06-08T10:57:32Z",
+      "side": 1,
+      "message": "nit: it isn\u0027t defined yet. \"This macro was used\" reads better.",
+      "range": {
+        "startLine": 1249,
+        "startChar": 2,
+        "endLine": 1249,
+        "endChar": 5
+      },
+      "revId": "f12094c660b4940873aa44f9b0e361b458b1f96e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "077b710a_eb49c610",
         "filename": "include/perfetto/tracing/track_event_legacy.h",
         "patchSetId": 3
@@ -14,6 +60,30 @@
       "writtenOn": "2022-06-08T02:21:37Z",
       "side": 1,
       "message": "This is just the current state of things since we didn\u0027t get around to doing this yet. If we ended up doing this interning, would it make sense to keep this a DynamicString? Is there any downside to it?",
+      "range": {
+        "startLine": 1250,
+        "startChar": 58,
+        "endLine": 1250,
+        "endChar": 74
+      },
+      "revId": "f12094c660b4940873aa44f9b0e361b458b1f96e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82aa4380_fa959477",
+        "filename": "include/perfetto/tracing/track_event_legacy.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1250,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-06-08T10:57:32Z",
+      "side": 1,
+      "message": "Yeah if we have easy support might make sense to keep it if its closer to expected behaviour.\n\nlegacy tracing API is really just what we need in Chrome so I think its fine to remove it, but if its less surprising to have DynamicString for the TRACE_STR_COPY we can just leave it unless it has a downside.",
+      "parentUuid": "077b710a_eb49c610",
       "range": {
         "startLine": 1250,
         "startChar": 58,
