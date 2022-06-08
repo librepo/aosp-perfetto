@@ -1,6 +1,24 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f753fbb_468e2f47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-08T20:31:44Z",
+      "side": 1,
+      "message": "Like I said on the chat I\u0027m not sure this can work for the integration tests (unless they have changed since the last time I looked). The integration tests are written in a way where each test case relies on the previous tests in the group to have been run. You can see this for example if you comment out a test in the middle and try running the suite.",
+      "tag": "mailMessageId\u003d\u003cCALS-y5-_fQC-\u003djwZ_jHfFnyREYGLfk\u003d59\u003djfa-ziGo0uH-+jBQ@mail.gmail.com\u003e",
+      "revId": "1e703b1e865b51bfaec907215225d5587447998a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d285f6cb_bb733104",
