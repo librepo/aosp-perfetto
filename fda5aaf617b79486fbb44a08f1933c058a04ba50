@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3fc3a7be_67b4ab4b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-08T15:50:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19461d84_9d4e82e3",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 50
+      },
+      "revId": "fda5aaf617b79486fbb44a08f1933c058a04ba50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f8cb7aa9_9f8ed053",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -54,6 +78,30 @@
       "writtenOn": "2022-06-08T12:17:37Z",
       "side": 1,
       "message": "FCOL doesn\u0027t seem to be a particularly intuitive name.\n\nMaybe SHOULD_EXPORT_ALL_COLUMNS (or just EXPORT_COLUMNS) or something similar would work better here?",
+      "range": {
+        "startLine": 63,
+        "startChar": 59,
+        "endLine": 63,
+        "endChar": 63
+      },
+      "revId": "fda5aaf617b79486fbb44a08f1933c058a04ba50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf01c9cb_13cbb02b",
+        "filename": "src/trace_processor/views/macros.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-08T15:50:11Z",
+      "side": 1,
+      "message": "IMO it\u0027s an opaque agument which should be passed directly to PERFETTO_TP_VIEW_EXPORT_FROM_COLS so the name doesn\u0027t matter per se. I\u0027d prefer something shorter so that we don\u0027t have to deal with line length wrapping.",
+      "parentUuid": "1f9c2414_2dc98a1a",
       "range": {
         "startLine": 63,
         "startChar": 59,
