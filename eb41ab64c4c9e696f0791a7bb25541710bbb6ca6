@@ -70,6 +70,30 @@
       },
       "revId": "eb41ab64c4c9e696f0791a7bb25541710bbb6ca6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "013c0fe3_a894d8e2",
+        "filename": "ui/src/tracks/cpu_profile/frontend.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1954625
+      },
+      "writtenOn": "2022-06-08T14:43:20Z",
+      "side": 1,
+      "message": "I don\u0027t like making the clusterEndIndex exclusive. We just move the -1 to the computation of EndX (previous inclusive offset).\n\nI\u0027ll update the comment.",
+      "parentUuid": "8212552e_c5d3c9b4",
+      "range": {
+        "startLine": 87,
+        "startChar": 13,
+        "endLine": 87,
+        "endChar": 55
+      },
+      "revId": "eb41ab64c4c9e696f0791a7bb25541710bbb6ca6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
