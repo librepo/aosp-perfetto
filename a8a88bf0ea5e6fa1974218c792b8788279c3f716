@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51d0c94f_9a2eae41",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-08T22:33:30Z",
+      "side": 1,
+      "message": "can you explain a bit the rationale behind the design of this arraybufferbuilder?\n\nIt seems that we only need something to concatenate two Uint8Array. This seems over-engineered for the needs.\n\nWhy all this is not just:\n```\nonStreamData(data) {\n   commandOutput \u003d new Uint8Array([...commandOutput, ...data])\n}\n```\n\nCan\u0027t tell why we need the whole ArrBufBuilder machinery.",
+      "range": {
+        "startLine": 113,
+        "startChar": 30,
+        "endLine": 113,
+        "endChar": 48
+      },
+      "revId": "a8a88bf0ea5e6fa1974218c792b8788279c3f716",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a1eb109_230bd6d8",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-08T22:33:30Z",
+      "side": 1,
+      "message": "this is a very weird pattern, awaiting on some async thing you yourself create\nI feel it\u0027s easier to follow if you\n\n1. Create a deferred\u003cstring\u003e() which will be the final result\n2. Return that from shellAndGetOutput()\n3. onStreamClose you decode the string and resolve the deferred object.",
+      "range": {
+        "startLine": 122,
+        "startChar": 3,
+        "endLine": 123,
+        "endChar": 61
+      },
+      "revId": "a8a88bf0ea5e6fa1974218c792b8788279c3f716",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1152a91a_d724f5f3",
+        "filename": "ui/src/common/recordingV2/recording_interfaces_v2.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-08T22:33:30Z",
+      "side": 1,
+      "message": "btw since we have a number now, I think 0 is a good valid number for unknown (i suggsted unknown when we were still using letters)",
+      "range": {
+        "startLine": 48,
+        "startChar": 19,
+        "endLine": 48,
+        "endChar": 35
+      },
+      "revId": "a8a88bf0ea5e6fa1974218c792b8788279c3f716",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
