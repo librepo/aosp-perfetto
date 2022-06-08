@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "00132d69_5474f162",
+        "filename": "src/trace_processor/metrics/sql/chrome/input_arrived_to_processing_intervals.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-06-08T15:56:27Z",
+      "side": 1,
+      "message": "I thought this is a disclaimer we put at the beginning of all metrics for warning, you think we should prefix this one specifically?",
+      "parentUuid": "5ccbc986_13811de5",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 0
+      },
+      "revId": "da931cb92e8ca3b6469dc141874a1adfc0eb75fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d32297fa_b6212bdc",
         "filename": "src/trace_processor/metrics/sql/chrome/input_arrived_to_processing_intervals.sql",
         "patchSetId": 4
@@ -505,6 +529,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "418e3f17_8f6cb9c3",
+        "filename": "test/trace_processor/chrome/input_arrived_to_processing_intervals.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-06-08T15:56:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc5ab3f5_33df68c4",
+      "range": {
+        "startLine": 22,
+        "startChar": 15,
+        "endLine": 22,
+        "endChar": 26
+      },
+      "revId": "da931cb92e8ca3b6469dc141874a1adfc0eb75fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "179be2a5_bc06757c",
@@ -518,6 +566,30 @@
       "writtenOn": "2022-05-25T15:01:22Z",
       "side": 1,
       "message": "Rather then limit 50, should we say something like\n\nbegin_end_scheduling_window.window_start \u003e\u003d ts and begin_end_scheduling_window.window_end \u003c\u003d ts\n\nthen this can be manually verified for the number of windows you\u0027ve selected.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 9
+      },
+      "revId": "da931cb92e8ca3b6469dc141874a1adfc0eb75fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98c7547a_ef60e921",
+        "filename": "test/trace_processor/chrome/input_arrived_to_processing_intervals.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-06-08T15:56:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "179be2a5_bc06757c",
       "range": {
         "startLine": 23,
         "startChar": 0,
