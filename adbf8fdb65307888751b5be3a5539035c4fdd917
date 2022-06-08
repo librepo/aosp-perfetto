@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9fd93f53_62a6e244",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 20
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-06-08T00:33:33Z",
+      "side": 1,
+      "message": "IMO `PrivacySafeDynamicString` would be needed rarely enough that it\u0027s almost better to only have the clunkier API to do it (i.e., `nullptr` name), because then you need to think a bit harder whether you really want to use it and it will really clearly stand out in a code review too (plus can be checked with a presubmit check).",
+      "parentUuid": "5ff0e902_8f08d954",
+      "range": {
+        "startLine": 32,
+        "startChar": 13,
+        "endLine": 33,
+        "endChar": 61
+      },
+      "revId": "adbf8fdb65307888751b5be3a5539035c4fdd917",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d9841855_122b1918",
         "filename": "protos/perfetto/trace/perfetto_trace.proto",
         "patchSetId": 20
@@ -109,6 +133,30 @@
       "side": 1,
       "message": "Makes sense. Both are good options.\n\nNot sure if the naming ( `privacy_filtering_enabled`  ) can capture the fact that privacy_filtering is only for 2 things - `event-name` and `debug-annotations`.",
       "parentUuid": "d9841855_122b1918",
+      "range": {
+        "startLine": 1620,
+        "startChar": 0,
+        "endLine": 1625,
+        "endChar": 0
+      },
+      "revId": "adbf8fdb65307888751b5be3a5539035c4fdd917",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bc1659a_6e89569b",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 20
+      },
+      "lineNbr": 1625,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-06-08T00:33:33Z",
+      "side": 1,
+      "message": "I think `privacy_filtering_enabled` doesn\u0027t really explain what the logic is and could lead to incorrect assumptions, so I would prefer something that concretely matches the implementation and doesn\u0027t imply anything else.\n\nIt feels like `filter_dynamic_event_names` is a pretty good match since all of this is driven by whether the event name is static or not.",
+      "parentUuid": "7b01681c_4b51f96b",
       "range": {
         "startLine": 1620,
         "startChar": 0,

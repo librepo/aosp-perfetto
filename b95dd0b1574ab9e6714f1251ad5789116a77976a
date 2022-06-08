@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dd955e3_8fbc9f91",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 23
+      },
+      "lineNbr": 1622,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-06-08T00:33:33Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem to match the implementation any longer.",
+      "range": {
+        "startLine": 1622,
+        "startChar": 19,
+        "endLine": 1622,
+        "endChar": 47
+      },
+      "revId": "b95dd0b1574ab9e6714f1251ad5789116a77976a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
