@@ -16,6 +16,24 @@
       "message": "For future reference: Alex has found that the code doesn\u0027t focus the slice panel as intended, the main reason for that seems to be this line of code https://crsrc.org/c/third_party/perfetto/ui/src/frontend/details_panel.ts;l\u003d166?q\u003ddetails_panel.ts that keeps re-focusing \u0027android_logs\u0027 panel. I haven\u0027t figured a good way to fix this problem yet.",
       "revId": "e58bf9ba6d3c15962a4106d7b83e939a02902d8c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1e3d310_eb6c5dfd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-06-08T12:02:59Z",
+      "side": 1,
+      "message": "This problem has been addressed in a separate CL, and the current one seems to be working fine now",
+      "parentUuid": "65e6ef69_b99d2313",
+      "revId": "e58bf9ba6d3c15962a4106d7b83e939a02902d8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
