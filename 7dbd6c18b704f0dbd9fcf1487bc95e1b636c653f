@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5203275b_2809496b",
+        "filename": "ui/src/common/recordingV2/recording_interfaces_v2.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-08T08:52:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f386e65a_9b4cb434",
+      "range": {
+        "startLine": 50,
+        "startChar": 2,
+        "endLine": 50,
+        "endChar": 10
+      },
+      "revId": "7dbd6c18b704f0dbd9fcf1487bc95e1b636c653f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58f8bac0_f07991c2",
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "012b2799_32f9aabc",
+        "filename": "ui/src/common/recordingV2/targets/android_webusb_target.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-08T08:52:21Z",
+      "side": 1,
+      "message": "When that was first written, Q was a placeholder for the latest OS, so I replaced it with \u0027S\u0027.\n\nBut anyway, it doesn\u0027t matter, I\u0027ll change this in the next CL in the chain.",
+      "parentUuid": "58f8bac0_f07991c2",
+      "range": {
+        "startLine": 37,
+        "startChar": 45,
+        "endLine": 37,
+        "endChar": 47
+      },
+      "revId": "7dbd6c18b704f0dbd9fcf1487bc95e1b636c653f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b7de32db_a19a145d",
         "filename": "ui/src/controller/record_controller.ts",
         "patchSetId": 6
@@ -60,6 +108,30 @@
       "writtenOn": "2022-06-07T17:52:18Z",
       "side": 1,
       "message": "looks like you always define it at the end. why the undefined here?",
+      "range": {
+        "startLine": 66,
+        "startChar": 23,
+        "endLine": 66,
+        "endChar": 32
+      },
+      "revId": "7dbd6c18b704f0dbd9fcf1487bc95e1b636c653f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "442a2200_9986c82c",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-08T08:52:21Z",
+      "side": 1,
+      "message": "It\u0027s not always defined. It\u0027s not defined for LINUX, CHROME, CHROME_OS.",
+      "parentUuid": "b7de32db_a19a145d",
       "range": {
         "startLine": 66,
         "startChar": 23,
