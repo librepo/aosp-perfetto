@@ -46,6 +46,30 @@
       },
       "revId": "1e703b1e865b51bfaec907215225d5587447998a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a640ce35_6510a47c",
+        "filename": "ui/build.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-08T18:58:05Z",
+      "side": 1,
+      "message": "Ah, good point that example actually helps here.\n\nAlternatively, I was thinking just calling it \"substring regex\"",
+      "parentUuid": "08a98b7a_290623d5",
+      "range": {
+        "startLine": 147,
+        "startChar": 49,
+        "endLine": 147,
+        "endChar": 62
+      },
+      "revId": "1e703b1e865b51bfaec907215225d5587447998a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
