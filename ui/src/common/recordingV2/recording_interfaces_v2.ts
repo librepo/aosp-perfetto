@@ -45,7 +45,7 @@ export interface AndroidTargetInfo {
   // This is the Android API level. For instance, it can be 32, 31, 30 etc.
   // It is the "API level" column here:
   // https://source.android.com/setup/start/build-numbers
-  androidApiLevel: number;
+  androidApiLevel: number|'UNKNOWN';
 }
 
 export interface OtherTargetInfo {
