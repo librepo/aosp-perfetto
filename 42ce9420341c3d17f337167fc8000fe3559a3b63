@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed3cc93f_99b81b62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101724
+      },
+      "writtenOn": "2022-06-09T23:21:28Z",
+      "side": 1,
+      "message": "Perfetto CI rejected the previous PS due to what looks like a flake.\n\nI wrote a targeted fix to the Fuchsia kernel for FD_CLOEXEC handling yesterday, so I took the opportunity to remove the Fuchsia FD_CLOEXEC workaround given that this CL\u0027s still pending.",
+      "revId": "42ce9420341c3d17f337167fc8000fe3559a3b63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
