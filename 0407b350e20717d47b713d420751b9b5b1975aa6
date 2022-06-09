@@ -16,6 +16,23 @@
       "message": "Test should now be fixed.",
       "revId": "0407b350e20717d47b713d420751b9b5b1975aa6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27d1ddfa_abe111d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-06-09T11:43:33Z",
+      "side": 1,
+      "message": "Please, fix the CI errors.",
+      "revId": "0407b350e20717d47b713d420751b9b5b1975aa6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
