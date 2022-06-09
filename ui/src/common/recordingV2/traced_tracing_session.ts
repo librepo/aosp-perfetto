@@ -60,6 +60,11 @@ function parseMessageSize(buffer: Uint8Array) {
   return dv.getUint32(0, true);
 }
 
+enum TracedState {
+  DISCONNECTED = 0,
+  CONNECTED = 1
+}
+
 // This class implements the protocol described in
 // https://perfetto.dev/docs/design-docs/api-and-abi#tracing-protocol-abi
 export class TracedTracingSession implements TracingSession {
@@ -71,6 +76,7 @@ export class TracedTracingSession implements TracingSession {
   private availableMethods: IMethodInfo[] = [];
   private serviceId = -1;
 
+  private state = TracedState.DISCONNECTED;
   private resolveBindingPromise!: Deferred<void>;
   private requestMethods = new Map<number, string>();
 
@@ -120,6 +126,9 @@ export class TracedTracingSession implements TracingSession {
   }
 
   async getTraceBufferUsage(): Promise<number> {
+    if (this.state === TracedState.DISCONNECTED) {
+      return 0;
+    }
     const traceStats = await this.getTraceStats();
     if (!traceStats.bufferStats) {
       // // If a buffer stats is pending and we finish tracing, it will be
@@ -155,7 +164,7 @@ export class TracedTracingSession implements TracingSession {
     // session.
     assertFalse(!!this.resolveBindingPromise);
     this.resolveBindingPromise = defer<void>();
-    await this.resolveBindingPromise;
+    return this.resolveBindingPromise;
   }
 
   private getTraceStats(): Promise<ITraceStats> {
@@ -190,10 +199,17 @@ export class TracedTracingSession implements TracingSession {
       statsMessage.resolve({});
     }
     this.pendingStatsMessages = [];
+    this.state = TracedState.DISCONNECTED;
   }
 
   private async rpcInvoke(methodName: string, argsProto: Uint8Array):
       Promise<void> {
+    if (this.state === TracedState.DISCONNECTED) {
+      // The caller may still tracing session methods after the connection was
+      // closed. However, this component will not send messages to the TraceD
+      // server.
+      return;
+    }
     const method = this.availableMethods.find((m) => m.name === methodName);
     if (!method || !method.id) {
       throw new Error(`Method ${methodName} not supported by the target`);
@@ -279,6 +295,7 @@ export class TracedTracingSession implements TracingSession {
         this.availableMethods = msgBindServiceReply.methods;
         this.serviceId = msgBindServiceReply.serviceId;
         this.resolveBindingPromise.resolve();
+        this.state = TracedState.CONNECTED;
       }
     } else if (frame.msg === 'msgInvokeMethodReply') {
       const msgInvokeMethodReply = frame.msgInvokeMethodReply;
