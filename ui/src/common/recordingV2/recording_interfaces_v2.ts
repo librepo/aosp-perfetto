@@ -103,6 +103,7 @@ export interface AdbConnection {
 export interface ByteStream {
   onStreamData: OnStreamDataCallback;
   onStreamClose: OnStreamCloseCallback;
+  isStreamOpen(): boolean;
   write(data: string|Uint8Array): void;
   close(): void;
 }
