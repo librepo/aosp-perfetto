@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48049ca3_108c6953",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-09T13:06:14Z",
+      "side": 1,
+      "message": "A general request: can you add comments to all of these explaining which slice is it. Maybe even just a link to a screenshot. I can never tell say the diff between ThreadSliceTrack an ThreadStateTrack",
+      "revId": "1eef2ae0cf4a1e2e9904d5636b52b4ca608b3c3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "367f4448_f971fddd",
+        "filename": "ui/src/tracks/sched_track_v2/index.ts",
+        "patchSetId": 17
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-09T13:06:14Z",
+      "side": 1,
+      "message": "this is weird for various reasons:\n\n1. Seems mostly a copy of Slice (in slice.ts) + the x argument\n2. Unclear why there is a separation here between InternalSlice and CpuSchedSlice as they both live in the same class\n\n3. Maybe it\u0027s all cleaner if for now drawSchedLatencyArrow lives in the BaseSliceTrack?\n\n4. Wait, who calls drawSchedLatencyArrow here?",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 1
+      },
+      "revId": "1eef2ae0cf4a1e2e9904d5636b52b4ca608b3c3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

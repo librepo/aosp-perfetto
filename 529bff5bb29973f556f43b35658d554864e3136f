@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66b10dcf_e5509028",
+        "filename": "ui/src/tracks/annotation_slice_track_v2/index.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-09T13:06:14Z",
+      "side": 1,
+      "message": "nit: 2022",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "529bff5bb29973f556f43b35658d554864e3136f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1ac3146_fcc07f92",
+        "filename": "ui/src/tracks/process_scheduling_track_v2/index.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-09T13:06:14Z",
+      "side": 1,
+      "message": "can you add a comment saying this is only for generating previews for compressed track groups? This one always confuses me as I always mistake it for the other sched one",
+      "revId": "529bff5bb29973f556f43b35658d554864e3136f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01e7535a_c98dcd61",
+        "filename": "ui/src/tracks/thread_state_track_v2/index.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-09T13:06:14Z",
+      "side": 1,
+      "message": "remove this comment. Not surprising TBH. BEcause the CPU is only meaningful when a thread is in the running state. In any other state a thread has no meaningful \"cpu\"",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 61
+      },
+      "revId": "529bff5bb29973f556f43b35658d554864e3136f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b547dd15_4ae63af1",
+        "filename": "ui/src/tracks/thread_state_track_v2/index.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-09T13:06:14Z",
+      "side": 1,
+      "message": "ah good point",
+      "range": {
+        "startLine": 79,
+        "startChar": 7,
+        "endLine": 79,
+        "endChar": 59
+      },
+      "revId": "529bff5bb29973f556f43b35658d554864e3136f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
