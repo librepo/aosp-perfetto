@@ -270,17 +270,31 @@ export class ChromeSliceDetailsPanel extends SlicePanel {
   }
 
   private getArgumentContextMenuItems(argument: TableRow): PopupMenuItem[] {
-    const items = [];
+    if (argument.full_key === undefined) return [];
 
-    if (argument.full_key !== undefined) {
-      const fullKey = argument.full_key;
-      items.push({
+    const fullKey = argument.full_key;
+    const items = [
+      {
         text: 'Copy full key',
         callback: () => {
           navigator.clipboard.writeText(fullKey);
         },
-      });
-    }
+      },
+      {
+        text: 'Find slices with the same value',
+        callback: () => {
+          globals.dispatch(Actions.executeQuery({
+            queryId: `slices_with_arg_value_${fullKey}=${argument.value}`,
+            query: `
+            select slice.* 
+            from slice
+            join args using (arg_set_id)
+            where key='${fullKey}' and display_value='${argument.value}'
+          `,
+          }));
+        },
+      },
+    ];
 
     return items;
   }
