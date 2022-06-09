@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7cedfdcb_803451cb",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-09T08:55:00Z",
+      "side": 1,
+      "message": "`arraybufferbuilder` is actually from the following CL but I moved it here because I wanted to reuse it: https://android-review.googlesource.com/c/platform/external/perfetto/+/2119289/3/ui/src/common/recordingV2/android_binary_uploader.ts\n\nThere, I use it as:\n\n```\nconst MODE \u003d 2 ** 15 + 0o644;\n\nlet output \u003d new ArrayBufferBuilder();\noutput.append(\u0027SEND\u0027);\noutput.append(path.length + 6);\noutput.append(path);\noutput.append(\u0027,\u0027);\noutput.append(MODE.toString());\n\noutput.append(\u0027DATA\u0027);\noutput.append(chunkLength);\noutput.append(new Uint8Array(chunk.buffer, chunk.byteOffset, chunkLength));\n\nthis.byteStream.write(new Uint8Array(output.toArrayBuffer()));\n```\n\nI saw something like this in Flashstation and realised it\u0027s a very useful pattern because it simplifies building an ArrayBuffer. You don\u0027t need to first compute the size, maybe have a dataView and an Uint8Array. You just have an object into which you write stuff and you just query for the result.\n\nIt can also be used in streaming, maybe in auth and other places where I have to assemble an `ArrayBuffer`.",
+      "parentUuid": "51d0c94f_9a2eae41",
+      "range": {
+        "startLine": 113,
+        "startChar": 30,
+        "endLine": 113,
+        "endChar": 48
+      },
+      "revId": "a8a88bf0ea5e6fa1974218c792b8788279c3f716",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1a1eb109_230bd6d8",
         "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
         "patchSetId": 13
@@ -37,6 +61,30 @@
       "writtenOn": "2022-06-08T22:33:30Z",
       "side": 1,
       "message": "this is a very weird pattern, awaiting on some async thing you yourself create\nI feel it\u0027s easier to follow if you\n\n1. Create a deferred\u003cstring\u003e() which will be the final result\n2. Return that from shellAndGetOutput()\n3. onStreamClose you decode the string and resolve the deferred object.",
+      "range": {
+        "startLine": 122,
+        "startChar": 3,
+        "endLine": 123,
+        "endChar": 61
+      },
+      "revId": "a8a88bf0ea5e6fa1974218c792b8788279c3f716",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5db5a453_ac14ec7d",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-09T08:55:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a1eb109_230bd6d8",
       "range": {
         "startLine": 122,
         "startChar": 3,
@@ -60,6 +108,30 @@
       "writtenOn": "2022-06-08T22:33:30Z",
       "side": 1,
       "message": "btw since we have a number now, I think 0 is a good valid number for unknown (i suggsted unknown when we were still using letters)",
+      "range": {
+        "startLine": 48,
+        "startChar": 19,
+        "endLine": 48,
+        "endChar": 35
+      },
+      "revId": "a8a88bf0ea5e6fa1974218c792b8788279c3f716",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d300b43a_0ff0d554",
+        "filename": "ui/src/common/recordingV2/recording_interfaces_v2.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-09T08:55:00Z",
+      "side": 1,
+      "message": "I understand that you made the suggestion when the values were letters.\n\nHowever, I realised that \u0027UNKNOWN\u0027 will return false on all arithmetic comparisons: \u0027\u003d\u003d\u003d\u0027 \u0027\u003c\u003d\u0027, \u0027\u003e\u0027  etc.\n\nTo me this makes more sense than \u00270\u0027, which will be true for is API \u003c\u003d 28 for instance.",
+      "parentUuid": "1152a91a_d724f5f3",
       "range": {
         "startLine": 48,
         "startChar": 19,
