@@ -58,7 +58,9 @@ export function postMessageHandler(messageEvent: MessageEvent) {
 
   const fromOpener = messageEvent.source === window.opener;
   const fromIframeHost = messageEvent.source === window.parent;
-  if (messageEvent.source === null || !(fromOpener || fromIframeHost)) {
+
+  if (messageEvent.source === null ||
+      !(fromOpener || fromIframeHost || isFromOpenee(messageEvent))) {
     // This can happen if an extension tries to postMessage.
     return;
   }
@@ -153,4 +155,8 @@ function isPostedTraceWrapped(obj: any): obj is PostedTraceWrapped {
   }
   return wrapped.perfetto.buffer !== undefined &&
       wrapped.perfetto.title !== undefined;
+}
+
+function isFromOpenee(msg: MessageEvent): boolean {
+  return (msg.source as WindowProxy).opener === window;
 }
