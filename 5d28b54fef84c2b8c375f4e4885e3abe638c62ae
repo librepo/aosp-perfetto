@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "303dd8b0_0e474945",
+        "filename": "src/trace_processor/trace_sorter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-06-09T17:39:06Z",
+      "side": 1,
+      "message": "\"without\", simpler",
+      "range": {
+        "startLine": 48,
+        "startChar": 31,
+        "endLine": 48,
+        "endChar": 38
+      },
+      "revId": "5d28b54fef84c2b8c375f4e4885e3abe638c62ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "301a93c8_d0bdbc84",
+        "filename": "src/trace_processor/trace_sorter.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-06-09T17:39:06Z",
+      "side": 1,
+      "message": "NIT: Variadic",
+      "range": {
+        "startLine": 318,
+        "startChar": 29,
+        "endLine": 318,
+        "endChar": 36
+      },
+      "revId": "5d28b54fef84c2b8c375f4e4885e3abe638c62ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11b84399_579baf31",
+        "filename": "src/trace_processor/trace_sorter.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-06-09T17:39:06Z",
+      "side": 1,
+      "message": "Maybe better EvictVariadicAsTtp?",
+      "range": {
+        "startLine": 318,
+        "startChar": 24,
+        "endLine": 318,
+        "endChar": 41
+      },
+      "revId": "5d28b54fef84c2b8c375f4e4885e3abe638c62ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "787b51e9_cb4a06bf",
+        "filename": "src/trace_processor/trace_sorter.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-06-09T17:39:06Z",
+      "side": 1,
+      "message": "Same",
+      "range": {
+        "startLine": 344,
+        "startChar": 24,
+        "endLine": 344,
+        "endChar": 46
+      },
+      "revId": "5d28b54fef84c2b8c375f4e4885e3abe638c62ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
