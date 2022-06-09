@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03b2a653_10558a17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-09T12:11:42Z",
+      "side": 1,
+      "message": "Ptal.",
+      "revId": "60361c68f3581451a0c859c56b85078a85211325",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
