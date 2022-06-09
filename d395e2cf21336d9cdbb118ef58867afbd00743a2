@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "01680afa_ca11d3a8",
+        "filename": "ui/src/common/recordingV2/recording_interfaces_v2.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-09T14:42:27Z",
+      "side": 1,
+      "message": "I can\u0027t make it `readonly` because that would prohibit me from modifying it in the `close()` method, so I\u0027ll expose a method instead.",
+      "parentUuid": "762f8839_43267ff1",
+      "range": {
+        "startLine": 104,
+        "startChar": 2,
+        "endLine": 104,
+        "endChar": 8
+      },
+      "revId": "d395e2cf21336d9cdbb118ef58867afbd00743a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c57cc60d_6bdf4442",
         "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
         "patchSetId": 6
@@ -54,6 +78,24 @@
       "writtenOn": "2022-06-09T14:14:13Z",
       "side": 1,
       "message": "Can we try the immediate close we discussed offline also? In a follow up is fine.",
+      "revId": "d395e2cf21336d9cdbb118ef58867afbd00743a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dc1bcd6_450b628c",
+        "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-09T14:42:27Z",
+      "side": 1,
+      "message": "Yes, was planning a follow up but I\u0027ll put it here since it\u0027s a 2 line change anyway.",
+      "parentUuid": "c57cc60d_6bdf4442",
       "revId": "d395e2cf21336d9cdbb118ef58867afbd00743a2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
