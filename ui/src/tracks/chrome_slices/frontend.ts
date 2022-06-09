@@ -40,9 +40,16 @@ export class ChromeSliceTrack extends Track<Config, Data> {
   }
 
   private hoveredTitleId = -1;
+  private isCollapsed = true;
 
   constructor(args: NewTrackArgs) {
     super(args);
+  }
+
+  private getSliceHeight() {
+    if (this.isCollapsed)
+      return 1;
+    return SLICE_HEIGHT;
   }
 
   renderCanvas(ctx: CanvasRenderingContext2D): void {
@@ -123,6 +130,11 @@ export class ChromeSliceTrack extends Track<Config, Data> {
       // D       B
       // Then B, C, D and back to A:
       if (isInstant) {
+        if (this.isCollapsed) {
+          ctx.fillRect(rect.left, rect.top, 1, this.getSliceHeight());
+          continue;
+        }
+
         if (isSelected) {
           drawRectOnSelected = () => {
             ctx.save();
@@ -152,24 +164,24 @@ export class ChromeSliceTrack extends Track<Config, Data> {
         continue;
       }
 
-      if (isIncomplete && rect.width > SLICE_HEIGHT / 4) {
-        drawIncompleteSlice(ctx, rect.left, rect.top, rect.width, SLICE_HEIGHT);
-      } else if (isThreadSlice) {
+      if (isIncomplete && rect.width > this.getSliceHeight() / 4) {
+        drawIncompleteSlice(ctx, rect.left, rect.top, rect.width, this.getSliceHeight());
+      } else if (isThreadSlice && !this.isCollapsed) {
         // We draw two rectangles, representing the ratio between wall time and
         // time spent on cpu.
         const cpuTimeRatio = data.cpuTimeRatio![i];
         const firstPartWidth = rect.width * cpuTimeRatio;
         const secondPartWidth = rect.width * (1 - cpuTimeRatio);
-        ctx.fillRect(rect.left, rect.top, firstPartWidth, SLICE_HEIGHT);
+        ctx.fillRect(rect.left, rect.top, firstPartWidth, this.getSliceHeight());
         ctx.fillStyle = hsluvToHex(
             hslForThreadIdleSlice(hue, saturation, lightness, hasFocus));
         ctx.fillRect(
             rect.left + firstPartWidth,
             rect.top,
             secondPartWidth,
-            SLICE_HEIGHT);
+            this.getSliceHeight());
       } else {
-        ctx.fillRect(rect.left, rect.top, rect.width, SLICE_HEIGHT);
+        ctx.fillRect(rect.left, rect.top, rect.width, this.getSliceHeight());
       }
 
       // Selected case
@@ -179,16 +191,18 @@ export class ChromeSliceTrack extends Track<Config, Data> {
           ctx.beginPath();
           ctx.lineWidth = 3;
           ctx.strokeRect(
-              rect.left, rect.top - 1.5, rect.width, SLICE_HEIGHT + 3);
+              rect.left, rect.top - 1.5, rect.width, this.getSliceHeight() + 3);
           ctx.closePath();
         };
       }
 
-      ctx.fillStyle = lightness > 65 ? '#404040' : 'white';
-      const displayText = cropText(title, charWidth, rect.width);
-      const rectXCenter = rect.left + rect.width / 2;
-      ctx.textBaseline = 'middle';
-      ctx.fillText(displayText, rectXCenter, rect.top + SLICE_HEIGHT / 2);
+      if (!this.isCollapsed) {
+        ctx.fillStyle = lightness > 65 ? '#404040' : 'white';
+        const displayText = cropText(title, charWidth, rect.width);
+        const rectXCenter = rect.left + rect.width / 2;
+        ctx.textBaseline = 'middle';
+        ctx.fillText(displayText, rectXCenter, rect.top + this.getSliceHeight() / 2);
+      }
     }
     drawRectOnSelected();
   }
@@ -198,9 +212,9 @@ export class ChromeSliceTrack extends Track<Config, Data> {
     // ctx.translate and ctx.scale to alter location and size.
     ctx.beginPath();
     ctx.moveTo(0, 0);
-    ctx.lineTo(HALF_CHEVRON_WIDTH_PX, SLICE_HEIGHT);
-    ctx.lineTo(0, SLICE_HEIGHT - HALF_CHEVRON_WIDTH_PX);
-    ctx.lineTo(-HALF_CHEVRON_WIDTH_PX, SLICE_HEIGHT);
+    ctx.lineTo(HALF_CHEVRON_WIDTH_PX, this.getSliceHeight());
+    ctx.lineTo(0, this.getSliceHeight() - HALF_CHEVRON_WIDTH_PX);
+    ctx.lineTo(-HALF_CHEVRON_WIDTH_PX, this.getSliceHeight());
     ctx.lineTo(0, 0);
     ctx.fill();
   }
@@ -212,7 +226,7 @@ export class ChromeSliceTrack extends Track<Config, Data> {
     if (y < TRACK_PADDING) return;
     const instantWidthTime = timeScale.deltaPxToDuration(HALF_CHEVRON_WIDTH_PX);
     const t = timeScale.pxToTime(x);
-    const depth = Math.floor((y - TRACK_PADDING) / SLICE_HEIGHT);
+    const depth = Math.floor((y - TRACK_PADDING) / this.getSliceHeight());
     for (let i = 0; i < data.starts.length; i++) {
       if (depth !== data.depths[i]) {
         continue;
@@ -235,6 +249,9 @@ export class ChromeSliceTrack extends Track<Config, Data> {
   }
 
   onMouseMove({x, y}: {x: number, y: number}) {
+    if (this.isCollapsed)
+      return;
+
     this.hoveredTitleId = -1;
     globals.dispatch(Actions.setHighlightedSliceId({sliceId: -1}));
     const sliceIndex = this.getSliceIndex({x, y});
@@ -247,11 +264,17 @@ export class ChromeSliceTrack extends Track<Config, Data> {
   }
 
   onMouseOut() {
+    if (this.isCollapsed)
+      return;
+
     this.hoveredTitleId = -1;
     globals.dispatch(Actions.setHighlightedSliceId({sliceId: -1}));
   }
 
   onMouseClick({x, y}: {x: number, y: number}): boolean {
+    if (this.isCollapsed)
+      return false;
+
     const sliceIndex = this.getSliceIndex({x, y});
     if (sliceIndex === undefined) return false;
     const data = this.data();
@@ -269,7 +292,7 @@ export class ChromeSliceTrack extends Track<Config, Data> {
   }
 
   getHeight() {
-    return SLICE_HEIGHT * (this.config.maxDepth + 1) + 2 * TRACK_PADDING;
+    return this.getSliceHeight() * (this.config.maxDepth + 1) + 2 * TRACK_PADDING;
   }
 
   getSliceRect(tStart: number, tEnd: number, depth: number): SliceRect
@@ -281,8 +304,8 @@ export class ChromeSliceTrack extends Track<Config, Data> {
     return {
       left,
       width: Math.max(right - left, 1),
-      top: TRACK_PADDING + depth * SLICE_HEIGHT,
-      height: SLICE_HEIGHT,
+      top: TRACK_PADDING + depth * this.getSliceHeight(),
+      height: this.getSliceHeight(),
       visible:
           !(tEnd <= visibleWindowTime.start || tStart >= visibleWindowTime.end),
     };
