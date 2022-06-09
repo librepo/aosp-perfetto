@@ -16,6 +16,46 @@
       "message": "Ptal.",
       "revId": "d395e2cf21336d9cdbb118ef58867afbd00743a2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "762f8839_43267ff1",
+        "filename": "ui/src/common/recordingV2/recording_interfaces_v2.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-09T14:14:13Z",
+      "side": 1,
+      "message": "Can we make this readonly? either via the `readonly` keyword or via making it a method.",
+      "range": {
+        "startLine": 104,
+        "startChar": 2,
+        "endLine": 104,
+        "endChar": 8
+      },
+      "revId": "d395e2cf21336d9cdbb118ef58867afbd00743a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c57cc60d_6bdf4442",
+        "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-09T14:14:13Z",
+      "side": 1,
+      "message": "Can we try the immediate close we discussed offline also? In a follow up is fine.",
+      "revId": "d395e2cf21336d9cdbb118ef58867afbd00743a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
