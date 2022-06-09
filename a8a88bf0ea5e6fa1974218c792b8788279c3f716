@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2d56bd9c_8e9f21d5",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-09T09:14:02Z",
+      "side": 1,
+      "message": "Ah I see.\nOk but then if you want to do that, I\u0027d do something a little bit more clever, i.e. allocating arraybuffers in chunks (say of 4KB or such). If you allocate a new arraybuffer every time there is a tiny new string, that will kill performance and cause a lot of fragmentation (IIRC each arraybuf has a non-negligible creation cost)",
+      "parentUuid": "7cedfdcb_803451cb",
+      "range": {
+        "startLine": 113,
+        "startChar": 30,
+        "endLine": 113,
+        "endChar": 48
+      },
+      "revId": "a8a88bf0ea5e6fa1974218c792b8788279c3f716",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1a1eb109_230bd6d8",
         "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
         "patchSetId": 13
