@@ -120,6 +120,9 @@ export class TracedTracingSession implements TracingSession {
   }
 
   async getTraceBufferUsage(): Promise<number> {
+    if (!this.byteStream.isOpen) {
+      return 0;
+    }
     const traceStats = await this.getTraceStats();
     if (!traceStats.bufferStats) {
       // // If a buffer stats is pending and we finish tracing, it will be
@@ -155,7 +158,7 @@ export class TracedTracingSession implements TracingSession {
     // session.
     assertFalse(!!this.resolveBindingPromise);
     this.resolveBindingPromise = defer<void>();
-    await this.resolveBindingPromise;
+    return this.resolveBindingPromise;
   }
 
   private getTraceStats(): Promise<ITraceStats> {
@@ -194,6 +197,9 @@ export class TracedTracingSession implements TracingSession {
 
   private async rpcInvoke(methodName: string, argsProto: Uint8Array):
       Promise<void> {
+    if (!this.byteStream.isOpen) {
+      return;
+    }
     const method = this.availableMethods.find((m) => m.name === methodName);
     if (!method || !method.id) {
       throw new Error(`Method ${methodName} not supported by the target`);
