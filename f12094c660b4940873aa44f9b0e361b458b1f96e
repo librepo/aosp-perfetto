@@ -188,6 +188,30 @@
       },
       "revId": "f12094c660b4940873aa44f9b0e361b458b1f96e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef160da8_9f8c15d1",
+        "filename": "include/perfetto/tracing/track_event_legacy.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1250,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-06-09T04:40:10Z",
+      "side": 1,
+      "message": "Could we fix the instances of TRACE_STR_COPY(nullptr)? Those seem like a bug anyway.\n\nRe: interning debug args, this could also be useful for reducing trace file size on perf bots. I think we\u0027re currently using absurdly large buffer sizes (hundreds of megs) to accommodate longer traces.",
+      "parentUuid": "7afce580_a4618f54",
+      "range": {
+        "startLine": 1250,
+        "startChar": 58,
+        "endLine": 1250,
+        "endChar": 74
+      },
+      "revId": "f12094c660b4940873aa44f9b0e361b458b1f96e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
