@@ -1,0 +1,268 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2c4a8ca_bf994433",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-09T15:10:08Z",
+      "side": 1,
+      "message": "lg with some minor comments",
+      "revId": "437bf8cfcd4f434961785fd248cebbad78da6022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "147471d4_2a9bc2ad",
+        "filename": "include/perfetto/protozero/scattered_stream_writer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-09T15:10:08Z",
+      "side": 1,
+      "message": "should we add a DCHECK to make sure it\u0027s within cur_range_ ?",
+      "range": {
+        "startLine": 114,
+        "startChar": 42,
+        "endLine": 114,
+        "endChar": 43
+      },
+      "revId": "437bf8cfcd4f434961785fd248cebbad78da6022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb26686d_08e9df92",
+        "filename": "include/perfetto/public/abi/stream_writer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-09T15:10:08Z",
+      "side": 1,
+      "message": "should we still keep using C++ style-guide names (i.e. PerfettoStreamWriterImpl) for structs? Same below for PSW",
+      "range": {
+        "startLine": 31,
+        "startChar": 7,
+        "endLine": 31,
+        "endChar": 34
+      },
+      "revId": "437bf8cfcd4f434961785fd248cebbad78da6022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eac81bec_a231c89f",
+        "filename": "include/perfetto/public/abi/stream_writer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-09T15:10:08Z",
+      "side": 1,
+      "message": "nit: mind adding \\n to separate these? I always find a little bit confusing when there is line-comment-line-comment without spaces in the middle",
+      "range": {
+        "startLine": 45,
+        "startChar": 42,
+        "endLine": 45,
+        "endChar": 43
+      },
+      "revId": "437bf8cfcd4f434961785fd248cebbad78da6022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edbd9bdc_c5084fac",
+        "filename": "include/perfetto/public/abi/stream_writer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-09T15:10:08Z",
+      "side": 1,
+      "message": "can we use explicitly size types (uint32_t is  fine in this case and below) on the ABI headers? IMHO reduces the chances of mistakes of people using this for interop (e.g. for writing JNI)",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 8
+      },
+      "revId": "437bf8cfcd4f434961785fd248cebbad78da6022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "075ee25b_68f5dc02",
+        "filename": "include/perfetto/public/stream_writer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-09T15:10:08Z",
+      "side": 1,
+      "message": "could we call this file stream_writer_inline.h (or call the other stream_writer_abi.h) just to avoid confusion about having 2 stream_writer.h under public/  (mainly thinkint to codesearch collisions and tab names in editors)",
+      "revId": "437bf8cfcd4f434961785fd248cebbad78da6022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4da918c9_a86a11c7",
+        "filename": "include/perfetto/public/stream_writer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-09T15:10:08Z",
+      "side": 1,
+      "message": "rather than plumbing a bunch of exclusions could we have something like\n\n#ifdef __cplusplus\n#define PERFETTO_CAST(x) static_cast\u003cx\u003e\n#else\n#define PERFETTO_CAST(x) x\n#endif\n\nand likewise for nullptr?",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 6
+      },
+      "revId": "437bf8cfcd4f434961785fd248cebbad78da6022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c356bf15_afd37915",
+        "filename": "include/perfetto/public/stream_writer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-09T15:10:08Z",
+      "side": 1,
+      "message": "could we use some assert (from assert.h) to check we stay in bounds? (as if was a DCHECK). IIRC assert.h is a NOOP if NDEBUG is defined",
+      "range": {
+        "startLine": 41,
+        "startChar": 17,
+        "endLine": 41,
+        "endChar": 18
+      },
+      "revId": "437bf8cfcd4f434961785fd248cebbad78da6022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2124d28_7999e9fa",
+        "filename": "include/perfetto/public/stream_writer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-09T15:10:08Z",
+      "side": 1,
+      "message": "btw as much as I like descriptive names, these functions are very long. These will likely cause trees of indentation whenever you use them.\nHow about perfetto_wr_avail() ?",
+      "range": {
+        "startLine": 47,
+        "startChar": 21,
+        "endLine": 47,
+        "endChar": 59
+      },
+      "revId": "437bf8cfcd4f434961785fd248cebbad78da6022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7118a9ac_3bc2f97d",
+        "filename": "include/perfetto/public/stream_writer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-09T15:10:08Z",
+      "side": 1,
+      "message": "perfetto_stream_writer_available_bytes() \u003c 1?\n\nThe compiler will figure out, but makes it imho slighly easier to read",
+      "range": {
+        "startLine": 68,
+        "startChar": 6,
+        "endLine": 68,
+        "endChar": 28
+      },
+      "revId": "437bf8cfcd4f434961785fd248cebbad78da6022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7aa3cd6_fbf9ba87",
+        "filename": "include/perfetto/public/stream_writer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-09T15:10:08Z",
+      "side": 1,
+      "message": "add an assert()?",
+      "range": {
+        "startLine": 78,
+        "startChar": 10,
+        "endLine": 78,
+        "endChar": 11
+      },
+      "revId": "437bf8cfcd4f434961785fd248cebbad78da6022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c5423b0_facdda32",
+        "filename": "src/shared_lib/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-09T15:10:08Z",
+      "side": 1,
+      "message": "nothing seems to be depending on src/base. I think just inlucde/perfetto/public:base is enough.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 14
+      },
+      "revId": "437bf8cfcd4f434961785fd248cebbad78da6022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
