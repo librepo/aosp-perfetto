@@ -16,6 +16,103 @@
       "message": "PTAL",
       "revId": "8a4f7e7e28c467fbef70b832391e55ce7cda6811",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1606b97_2d104d79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-09T17:07:12Z",
+      "side": 1,
+      "message": "Thanks for improving this! lgtm % nits",
+      "revId": "8a4f7e7e28c467fbef70b832391e55ce7cda6811",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "146c481d_682225bd",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-09T17:07:12Z",
+      "side": 1,
+      "message": "nit: remove",
+      "revId": "8a4f7e7e28c467fbef70b832391e55ce7cda6811",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc26d094_aed713d6",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-09T17:07:12Z",
+      "side": 1,
+      "message": "nit: remove",
+      "revId": "8a4f7e7e28c467fbef70b832391e55ce7cda6811",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7ebfdec_8b209325",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-09T17:07:12Z",
+      "side": 1,
+      "message": "Is this the same as:\n  \n  state.uiTrackIdByTraceTrackId[trackId] !\u003d\u003d uiTrackId\n  \n?",
+      "range": {
+        "startLine": 202,
+        "startChar": 10,
+        "endLine": 203,
+        "endChar": 61
+      },
+      "revId": "8a4f7e7e28c467fbef70b832391e55ce7cda6811",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79a52b47_257de79d",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-09T17:07:12Z",
+      "side": 1,
+      "message": "nit: almost always want !\u003d\u003d or \u003d\u003d\u003d",
+      "range": {
+        "startLine": 203,
+        "startChar": 49,
+        "endLine": 203,
+        "endChar": 51
+      },
+      "revId": "8a4f7e7e28c467fbef70b832391e55ce7cda6811",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
