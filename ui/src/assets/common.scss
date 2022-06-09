@@ -334,7 +334,6 @@ button.close {
         grid-template-columns: 1fr auto;
         align-items: center;
         width: var(--track-shell-width);
-        background: #fff;
         border-right: 1px solid #c7d0db;
 
         &.drag {
@@ -390,6 +389,10 @@ button.close {
           background-color: #ffe263;
         }
     }
+}
+
+.alternating-thread-track {
+  background: 'hsl(214, 22%, 95%);';
 }
 
 .scrolling-panel-container {

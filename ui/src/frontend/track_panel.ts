@@ -239,7 +239,7 @@ interface TrackComponentAttrs {
 class TrackComponent implements m.ClassComponent<TrackComponentAttrs> {
   view({attrs}: m.CVnode<TrackComponentAttrs>) {
     return m(
-        '.track',
+        attrs.trackState.alternatingBackgroundColor ? '.track.alternating-thread-track' : '.track',
         {
           style: {
             height: `${Math.max(24, attrs.track.getHeight())}px`,

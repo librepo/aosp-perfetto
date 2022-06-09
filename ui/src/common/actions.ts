@@ -121,12 +121,27 @@ function clearTraceState(state: StateDraft) {
   state.newEngineMode = newEngineMode;
 }
 
-function rank(ts: TrackState): number[] {
+// Rank returns two keys - both are used for sorting, but only the primary one
+// is used to generate alternating background colours for tracks.
+function rank(ts: TrackState): {primaryKey: number[], secondaryKey: number[]} {
   const hpRank = rankIndex(ts.kind, highPriorityTrackOrder);
   const lpRank = rankIndex(ts.kind, lowPriorityTrackOrder);
   // TODO(hjd): Create sortBy object on TrackState to avoid this cast.
   const tid = (ts.config as {tid?: number}).tid || 0;
-  return [hpRank, ts.trackKindPriority.valueOf(), lpRank, tid];
+  const isDefaultTrackForScope =
+      (ts.config as {isDefaultTrackForScope?: number}).isDefaultTrackForScope ||
+      0;
+  // Within the same |tid|, the default track should be the last one, as the
+  // rest typically contain the properties associated with the thread and so
+  // should be displayed above.
+  return { primaryKey: [
+    hpRank,
+    ts.trackKindPriority.valueOf(),
+    lpRank,
+    tid,
+  ], secondaryKey: [
+    isDefaultTrackForScope
+  ]};
 }
 
 function rankIndex<T>(element: T, array: T[]): number {
@@ -304,14 +319,29 @@ export const StateActions = {
       group.tracks.sort((a: string, b: string) => {
         const aRank = rank(state.tracks[a]);
         const bRank = rank(state.tracks[b]);
-        for (let i = 0; i < aRank.length; i++) {
-          if (aRank[i] !== bRank[i]) return aRank[i] - bRank[i];
+
+        for (let i = 0; i < aRank.primaryKey.length; i++) {
+          if (aRank.primaryKey[i] !== bRank.primaryKey[i]) return aRank.primaryKey[i] - bRank.primaryKey[i];
+        }
+        for (let i = 0; i < aRank.secondaryKey.length; i++) {
+          if (aRank.secondaryKey[i] !== bRank.secondaryKey[i]) return aRank.secondaryKey[i] - bRank.secondaryKey[i];
         }
 
         const aName = state.tracks[a].name.toLocaleLowerCase();
         const bName = state.tracks[b].name.toLocaleLowerCase();
         return coll.compare(aName, bName);
       });
+
+      let backgroundColor = true;
+      let lastRank = undefined; 
+      for (const track of group.tracks) {
+        const newRank = rank(state.tracks[track]);
+        if (lastRank !== newRank) {
+          backgroundColor = !backgroundColor;
+        }
+        state.tracks[track].alternatingBackgroundColor = backgroundColor; 
+        lastRank = newRank;
+      }
     }
   },
 

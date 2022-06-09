@@ -160,6 +160,7 @@ export interface TrackState {
     trackId?: number;
     trackIds?: number[];
   };
+  alternatingBackgroundColor?: boolean;
 }
 
 export interface TrackGroupState {
