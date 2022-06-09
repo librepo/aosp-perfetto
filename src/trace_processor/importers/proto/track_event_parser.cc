@@ -183,7 +183,7 @@ class TrackEventParser::EventImporter {
  public:
   EventImporter(TrackEventParser* parser,
                 int64_t ts,
-                TrackEventData* event_data,
+                const TrackEventData* event_data,
                 ConstBytes blob)
       : context_(parser->context_),
         track_event_tracker_(parser->track_event_tracker_),
@@ -195,7 +195,9 @@ class TrackEventParser::EventImporter {
         blob_(std::move(blob)),
         event_(blob_),
         legacy_event_(event_.legacy_event()),
-        defaults_(event_data->sequence_state->GetTrackEventDefaults()) {}
+        defaults_(event_data->sequence_state->GetTrackEventDefaults()),
+        thread_timestamp_(event_data->thread_timestamp),
+        thread_instruction_count_(event_data->thread_instruction_count) {}
 
   util::Status Import() {
     // TODO(eseckler): This legacy event field will eventually be replaced by
@@ -575,18 +577,17 @@ class TrackEventParser::EventImporter {
     // import the counter values from the end of a complete event, because the
     // EventTracker expects counters to be pushed in order of their timestamps.
     // One more reason to switch to split begin/end events.
-    if (event_data_->thread_timestamp) {
+    if (thread_timestamp_) {
       TrackId track_id = context_->track_tracker->InternThreadCounterTrack(
           parser_->counter_name_thread_time_id_, *utid_);
       context_->event_tracker->PushCounter(
-          ts_, static_cast<double>(*event_data_->thread_timestamp), track_id);
+          ts_, static_cast<double>(*thread_timestamp_), track_id);
     }
-    if (event_data_->thread_instruction_count) {
+    if (thread_instruction_count_) {
       TrackId track_id = context_->track_tracker->InternThreadCounterTrack(
           parser_->counter_name_thread_instruction_count_id_, *utid_);
       context_->event_tracker->PushCounter(
-          ts_, static_cast<double>(*event_data_->thread_instruction_count),
-          track_id);
+          ts_, static_cast<double>(*thread_instruction_count_), track_id);
     }
   }
 
@@ -644,10 +645,10 @@ class TrackEventParser::EventImporter {
     StringId counter_name =
         storage_->counter_track_table().name()[*counter_row];
     if (counter_name == parser_->counter_name_thread_time_id_) {
-      event_data_->thread_timestamp = static_cast<int64_t>(value);
+      thread_timestamp_ = static_cast<int64_t>(value);
     } else if (counter_name ==
                parser_->counter_name_thread_instruction_count_id_) {
-      event_data_->thread_instruction_count = static_cast<int64_t>(value);
+      thread_instruction_count_ = static_cast<int64_t>(value);
     }
   }
 
@@ -687,14 +688,13 @@ class TrackEventParser::EventImporter {
 
     auto tts = row_ref.thread_ts();
     if (tts) {
-      PERFETTO_DCHECK(event_data_->thread_timestamp);
-      row_ref.set_thread_dur(*event_data_->thread_timestamp - *tts);
+      PERFETTO_DCHECK(thread_timestamp_);
+      row_ref.set_thread_dur(*thread_timestamp_ - *tts);
     }
     auto tic = row_ref.thread_instruction_count();
     if (tic) {
-      PERFETTO_DCHECK(event_data_->thread_instruction_count);
-      row_ref.set_thread_instruction_delta(
-          *event_data_->thread_instruction_count - *tic);
+      PERFETTO_DCHECK(thread_instruction_count_);
+      row_ref.set_thread_instruction_delta(*thread_instruction_count_ - *tic);
     }
     MaybeParseFlowEvents(opt_slice_id.value());
 
@@ -844,10 +844,10 @@ class TrackEventParser::EventImporter {
       auto* thread_slices = storage_->mutable_thread_slice_table();
       tables::ThreadSliceTable::Row row = MakeThreadSliceRow();
       row.dur = duration_ns;
-      if (event_data_->thread_timestamp) {
+      if (thread_timestamp_) {
         row.thread_dur = duration_ns;
       }
-      if (event_data_->thread_instruction_count) {
+      if (thread_instruction_count_) {
         row.thread_instruction_delta = tidelta;
       }
       opt_slice_id = context_->slice_tracker->ScopedTyped(
@@ -889,11 +889,8 @@ class TrackEventParser::EventImporter {
       auto* vtrack_slices = storage_->mutable_virtual_track_slices();
       PERFETTO_DCHECK(!vtrack_slices->slice_count() ||
                       vtrack_slices->slice_ids().back() < opt_slice_id.value());
-      int64_t tts =
-          event_data_->thread_timestamp ? *event_data_->thread_timestamp : 0;
-      int64_t tic = event_data_->thread_instruction_count
-                        ? *event_data_->thread_instruction_count
-                        : 0;
+      int64_t tts = thread_timestamp_ ? *thread_timestamp_ : 0;
+      int64_t tic = thread_instruction_count_ ? *thread_instruction_count_ : 0;
       vtrack_slices->AddVirtualTrackSlice(opt_slice_id.value(), tts,
                                           kPendingThreadDuration, tic,
                                           kPendingThreadInstructionDelta);
@@ -958,11 +955,8 @@ class TrackEventParser::EventImporter {
       auto* vtrack_slices = storage_->mutable_virtual_track_slices();
       PERFETTO_DCHECK(!vtrack_slices->slice_count() ||
                       vtrack_slices->slice_ids().back() < opt_slice_id.value());
-      int64_t tts =
-          event_data_->thread_timestamp ? *event_data_->thread_timestamp : 0;
-      int64_t tic = event_data_->thread_instruction_count
-                        ? *event_data_->thread_instruction_count
-                        : 0;
+      int64_t tts = thread_timestamp_ ? *thread_timestamp_ : 0;
+      int64_t tic = thread_instruction_count_ ? *thread_instruction_count_ : 0;
       vtrack_slices->AddVirtualTrackSlice(opt_slice_id.value(), tts,
                                           duration_ns, tic, tidelta);
     }
@@ -1049,9 +1043,9 @@ class TrackEventParser::EventImporter {
                       Variadic::Integer(legacy_event_.duration_us() * 1000));
     }
 
-    if (event_data_->thread_timestamp) {
+    if (thread_timestamp_) {
       inserter.AddArg(parser_->legacy_event_thread_timestamp_ns_key_id_,
-                      Variadic::Integer(*event_data_->thread_timestamp));
+                      Variadic::Integer(*thread_timestamp_));
       if (legacy_event_.has_thread_duration_us()) {
         inserter.AddArg(
             parser_->legacy_event_thread_duration_ns_key_id_,
@@ -1059,10 +1053,9 @@ class TrackEventParser::EventImporter {
       }
     }
 
-    if (event_data_->thread_instruction_count) {
-      inserter.AddArg(
-          parser_->legacy_event_thread_instruction_count_key_id_,
-          Variadic::Integer(*event_data_->thread_instruction_count));
+    if (thread_instruction_count_) {
+      inserter.AddArg(parser_->legacy_event_thread_instruction_count_key_id_,
+                      Variadic::Integer(*thread_instruction_count_));
       if (legacy_event_.has_thread_instruction_delta()) {
         inserter.AddArg(
             parser_->legacy_event_thread_instruction_delta_key_id_,
@@ -1272,9 +1265,9 @@ class TrackEventParser::EventImporter {
     row.track_id = track_id_;
     row.category = category_id_;
     row.name = name_id_;
-    row.thread_ts = event_data_->thread_timestamp;
+    row.thread_ts = thread_timestamp_;
     row.thread_dur = base::nullopt;
-    row.thread_instruction_count = event_data_->thread_instruction_count;
+    row.thread_instruction_count = thread_instruction_count_;
     row.thread_instruction_delta = base::nullopt;
     return row;
   }
@@ -1284,7 +1277,7 @@ class TrackEventParser::EventImporter {
   TraceStorage* storage_;
   TrackEventParser* parser_;
   int64_t ts_;
-  TrackEventData* event_data_;
+  const TrackEventData* event_data_;
   PacketSequenceStateGeneration* sequence_state_;
   ConstBytes blob_;
   TrackEvent::Decoder event_;
@@ -1298,6 +1291,8 @@ class TrackEventParser::EventImporter {
   TrackId track_id_;
   base::Optional<UniqueTid> utid_;
   base::Optional<UniqueTid> upid_;
+  base::Optional<int64_t> thread_timestamp_;
+  base::Optional<int64_t> thread_instruction_count_;
   // All events in legacy JSON require a thread ID, but for some types of
   // events (e.g. async events or process/global-scoped instants), we don't
   // store it in the slice/track model. To pass the utid through to the json
@@ -1590,7 +1585,7 @@ void TrackEventParser::ParseCounterDescriptor(
 }
 
 void TrackEventParser::ParseTrackEvent(int64_t ts,
-                                       TrackEventData* event_data,
+                                       const TrackEventData* event_data,
                                        ConstBytes blob) {
   util::Status status =
       EventImporter(this, ts, event_data, std::move(blob)).Import();

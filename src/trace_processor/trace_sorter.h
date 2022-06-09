@@ -114,20 +114,19 @@ class TraceSorter {
   }
 
   inline void PushFuchsiaRecord(int64_t timestamp,
-                                std::unique_ptr<FuchsiaRecord> fuchsia_record) {
+                                FuchsiaRecord fuchsia_record) {
     uint32_t offset = variadic_queue_.Append(std::move(fuchsia_record));
     AppendNonFtraceEvent(timestamp, offset, Type::kFuchsiaRecord);
   }
 
-  inline void PushSystraceLine(std::unique_ptr<SystraceLine> systrace_line) {
-    auto ts = systrace_line->ts;
+  inline void PushSystraceLine(SystraceLine systrace_line) {
+    auto ts = systrace_line.ts;
     auto offset = variadic_queue_.Append(std::move(systrace_line));
     AppendNonFtraceEvent(ts, offset, Type::kSystraceLine);
   }
 
-  inline void PushTrackEventPacket(
-      int64_t timestamp,
-      std::unique_ptr<TrackEventData> track_event) {
+  inline void PushTrackEventPacket(int64_t timestamp,
+                                   TrackEventData track_event) {
     uint32_t offset = variadic_queue_.Append(std::move(track_event));
     AppendNonFtraceEvent(timestamp, offset, Type::kTrackEvent);
   }
