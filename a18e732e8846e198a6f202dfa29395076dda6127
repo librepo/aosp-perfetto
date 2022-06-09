@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4649b429_c49e187c",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 20
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-09T11:03:13Z",
+      "side": 1,
+      "message": "nit: ws",
+      "range": {
+        "startLine": 97,
+        "startChar": 43,
+        "endLine": 97,
+        "endChar": 45
+      },
+      "revId": "a18e732e8846e198a6f202dfa29395076dda6127",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e2ba0ab_68bf9282",
+        "filename": "ui/src/common/recordingV2/auth/adb_auth.ts",
+        "patchSetId": 20
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-09T11:03:13Z",
+      "side": 1,
+      "message": "Could we use a type guard for this?\n\nFor example:\n\nhttps://www.typescriptlang.org/play?#code/JYOwLgpgTgZghgYwgAgFIGcD2IDqEBGA0hAJ7IDeAUMjcnAPwBcy6YUoA5gNzW35Ms2nHrWQIBrdiG6UAvpQWhIsRCgBqcADbAAJhmx4ipZBAAekEDvRosuAsTJVRcZpOG8a+V0Ok95lGABXEAQwYGxkYHQNbT1bQwcACgBrUmZ9OyMSAEpmVLIo5BjdDITjJ1ooCDBAqBBkfIA6OGQAQgBeduRgnQgYUAgdZAAyYYbSRvw2zu7LPoGdPwUgkLCImExMFLSbA3tSXOQAN0xdCg9kAHpL5AAVAAtCwrh66ChMKBZQJDpkAFs4GR8CgevMQINGBcmnBGpoINIwPceBdgDBkIlWlFinE9lltjlsudRKIqjU6iJaP5RNc7o9rIV+uDkDpAigwJhkIi2SQAA4QDiBOBQHSQ0TQ2HwjiIvxAA",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 1
+      },
+      "revId": "a18e732e8846e198a6f202dfa29395076dda6127",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a99a97ab_67b76e2a",
+        "filename": "ui/src/common/recordingV2/auth/adb_key_manager.ts",
+        "patchSetId": 20
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-09T11:03:13Z",
+      "side": 1,
+      "message": "We should be able to avoid this somehow. Either by doing:\n\n  window.setTimeout\n\nfixing how we set up the types or using:\n\n  ReturnType\u003csetTimeout\u003e",
+      "range": {
+        "startLine": 98,
+        "startChar": 4,
+        "endLine": 98,
+        "endChar": 72
+      },
+      "revId": "a18e732e8846e198a6f202dfa29395076dda6127",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05f9d1a1_c61a1b80",
+        "filename": "ui/src/common/recordingV2/target_factories/android_webusb_target_factory.ts",
+        "patchSetId": 20
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-09T11:03:13Z",
+      "side": 1,
+      "message": "I think in async functions you can throw:\n\n  https://www.typescriptlang.org/play?#code/IYZwngdgxgBAZgV2gFwJYHsL3egFASgC4YAFAJ3QFtUQBTAHggUoCNayA+GAbwCgYYyABYUA7jAi1xAUTIUyuAERDaAG1XoANDFHoyqgCaL8Abl4BfXrzg4CAOijBkUIblowAvFyiYQ6VbR2GgDmbvimQA",
+      "revId": "a18e732e8846e198a6f202dfa29395076dda6127",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
