@@ -17,6 +17,7 @@ import {_TextDecoder, _TextEncoder} from 'custom_utils';
 import {defer, Deferred} from '../../base/deferred';
 import {assertExists, assertFalse, assertTrue} from '../../base/logging';
 import {CmdType} from '../../controller/adb_interfaces';
+import {ArrayBufferBuilder} from '../array_buffer_builder';
 
 import {findInterfaceAndEndpoint} from './adb_over_webusb_utils';
 import {AdbKey} from './auth/adb_auth';
@@ -105,12 +106,37 @@ export class AdbConnectionOverWebusb implements AdbConnection {
 
   constructor(private device: USBDevice) {}
 
-  async connectSocket(path: string): Promise<AdbOverWebusbStream> {
+  // Starts a shell command, then gathers all its output and returns it as
+  // a string.
+  async shellAndGetOutput(cmd: string): Promise<string> {
+    const adbStream = await this.shell(cmd);
+    const commandOutput = new ArrayBufferBuilder();
+    const onStreamingEnded = defer<string>();
+
+    adbStream.onStreamData = (data) => {
+      commandOutput.append(data);
+    };
+    adbStream.onStreamClose = () => {
+      onStreamingEnded.resolve(
+          textDecoder.decode(commandOutput.toArrayBuffer()));
+    };
+    return onStreamingEnded;
+  }
+
+  shell(cmd: string): Promise<AdbOverWebusbStream> {
+    return this.openStream('shell:' + cmd);
+  }
+
+  connectSocket(path: string): Promise<AdbOverWebusbStream> {
+    return this.openStream('localfilesystem:' + path);
+  }
+
+  private async openStream(destination: string): Promise<AdbOverWebusbStream> {
     await this.ensureConnectionEstablished();
     const streamId = ++this.lastStreamId;
     const connectingStream = defer<AdbOverWebusbStream>();
     this.connectingStreams.set(streamId, connectingStream);
-    this.sendMessage('OPEN', streamId, 0, 'localfilesystem:' + path);
+    this.sendMessage('OPEN', streamId, 0, destination);
     return connectingStream;
   }
 
@@ -143,7 +169,7 @@ export class AdbConnectionOverWebusb implements AdbConnection {
     await connPromise;
   }
 
-  streamClose(stream: AdbOverWebusbStream): void {
+  async streamClose(stream: AdbOverWebusbStream): Promise<void> {
     const otherStreamsQueue = this.writeQueue.filter(
         (queueElement) => queueElement.localStreamId !== stream.localStreamId);
     const droppedPacketCount =
@@ -156,8 +182,15 @@ export class AdbConnectionOverWebusb implements AdbConnection {
 
     this.streams.delete(stream);
     if (this.streams.size === 0) {
-      this.disconnect();
+      // We disconnect BEFORE calling `onStreamClose`. Otherwise there can be a
+      // race condition:
+      // Stream A: streamA.onStreamClose
+      // Stream B: device.open
+      // Stream A: device.releaseInterface
+      // Stream B: device.transferOut -> CRASH
+      await this.disconnect();
     }
+    stream.onStreamClose();
   }
 
   streamWrite(msg: string|Uint8Array, stream: AdbOverWebusbStream): void {
