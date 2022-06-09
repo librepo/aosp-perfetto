@@ -82,6 +82,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a0f8e77_cd30e30f",
+        "filename": "ui/src/common/recordingV2/auth/adb_auth.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-09T15:59:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85349b59_f6bf7168",
+      "range": {
+        "startLine": 126,
+        "startChar": 26,
+        "endLine": 126,
+        "endChar": 67
+      },
+      "revId": "f9c8964344c428f4cb3a11bf8836819437f841f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d156c68_3c1d224e",
