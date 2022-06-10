@@ -120,6 +120,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "429adc0a_948cdf97",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-10T12:41:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9580098_a85bc65d",
+      "range": {
+        "startLine": 113,
+        "startChar": 30,
+        "endLine": 113,
+        "endChar": 48
+      },
+      "revId": "a8a88bf0ea5e6fa1974218c792b8788279c3f716",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a1eb109_230bd6d8",

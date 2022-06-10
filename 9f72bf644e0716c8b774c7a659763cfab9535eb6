@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bddcd65_4e07f5a4",
+        "filename": "ui/src/common/array_buffer_builder.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-10T12:41:50Z",
+      "side": 1,
+      "message": "I\u0027ll write to utf8 at the end.\n\nWe don\u0027t want to allocate `uint8Array` for every string, right?",
+      "parentUuid": "6dcf23dc_503fd778",
+      "range": {
+        "startLine": 21,
+        "startChar": 9,
+        "endLine": 21,
+        "endChar": 17
+      },
+      "revId": "9f72bf644e0716c8b774c7a659763cfab9535eb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a37dd161_ed468b15",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-06-10T09:42:15Z",
       "side": 1,
       "message": "assertTrue(token \u003c 0xFFFFFFFF). If somebody tries to add a bigger number, this will fail silently in a way that is very hard to debug.",
+      "range": {
+        "startLine": 59,
+        "startChar": 35,
+        "endLine": 59,
+        "endChar": 40
+      },
+      "revId": "9f72bf644e0716c8b774c7a659763cfab9535eb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92de7495_09c16277",
+        "filename": "ui/src/common/array_buffer_builder.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-10T12:41:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a37dd161_ed468b15",
       "range": {
         "startLine": 59,
         "startChar": 35,
@@ -81,6 +129,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be24df66_d03193f3",
+        "filename": "ui/src/common/array_buffer_builder.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-10T12:41:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "404cb5e7_e2c0978c",
+      "revId": "9f72bf644e0716c8b774c7a659763cfab9535eb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af46a9cf_077616ad",
@@ -94,6 +160,24 @@
       "writtenOn": "2022-06-10T09:42:15Z",
       "side": 1,
       "message": "how does timing work here? It feels like getInfo() wil lreturn either a number of UNKNOWN depending on the specific timing on when this is called (i.e. vs promise resolution). How are callers supposed to deal with this?",
+      "revId": "9f72bf644e0716c8b774c7a659763cfab9535eb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90e948b7_6b5f6d32",
+        "filename": "ui/src/common/recordingV2/targets/android_webusb_target.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-10T12:41:50Z",
+      "side": 1,
+      "message": "I\u0027ll put the UI bit in this CL as well since it\u0027s not large.\n\nBasically the UI will show a message:\n\n\u003e Pending reading the Android API version from the selected device.\n\nThen, it will redraw when we read the version number via a callback passed to the target.",
+      "parentUuid": "af46a9cf_077616ad",
       "revId": "9f72bf644e0716c8b774c7a659763cfab9535eb6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
