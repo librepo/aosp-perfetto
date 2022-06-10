@@ -537,8 +537,12 @@ function recordMenu(routePage: string) {
       m('ul', probes));
 }
 
+function assignRecordingTarget(selectedTarget: RecordingTargetV2) {
+  recordingTargetV2 = selectedTarget;
+}
+
 const onDevicesChanged: OnTargetChangedCallback = () => {
-  recordingTargetV2 = targetFactoryRegistry.listTargets()[0];
+  assignRecordingTarget(targetFactoryRegistry.listTargets()[0]);
   // redraw, to add/remove connected/disconnected target
   globals.rafScheduler.scheduleFullRedraw();
 };
@@ -549,7 +553,6 @@ export const RecordPageV2 = createPage({
         if (!recordingTargetV2) {
           recordingTargetV2 = targetFactoryRegistry.listTargets()[0];
         }
-
         const androidWebusbTarget =
             targetFactoryRegistry.get(ANDROID_WEBUSB_TARGET_FACTORY);
         if (!androidWebusbTarget.onDevicesChanged) {

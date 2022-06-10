@@ -89,6 +89,7 @@ export class AndroidWebusbTarget implements RecordingTargetV2 {
     if (this.androidApiLevel < 29) {
       await this.pushTracebox();
     }
+    await this.queryServiceState();
   }
 
   async pushTracebox() {
@@ -121,5 +122,21 @@ export class AndroidWebusbTarget implements RecordingTargetV2 {
     // Most devices have arm64 architectures, so we should return this if
     // nothing else is found.
     return 'android-arm64';
+  }
+
+  async queryServiceState() {
+    const qssStream =
+        await this.adbConnection.connectSocket('/dev/socket/traced_consumer');
+    // dummy tracingSessionListener
+    const tracingSessionListener = {
+      onTraceData: () => {},
+      onStatus: () => {},
+      onDisconnect: () => {},
+      onError: () => {},
+    } as TracingSessionListener;
+    const tracingSession =
+        new TracedTracingSession(qssStream, tracingSessionListener);
+    await tracingSession.initConnection();
+    tracingSession.queryServiceState();
   }
 }

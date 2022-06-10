@@ -117,7 +117,7 @@ export interface ByteStream {
   onStreamData: OnStreamDataCallback;
   onStreamClose: OnStreamCloseCallback;
   write(data: string|Uint8Array): void;
-  close(): void;
+  close(): Promise<void>;
 }
 
 // Handles binary messages received over the ByteStream.

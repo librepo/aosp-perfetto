@@ -29,6 +29,8 @@ import {
   IPCFrame,
   ISlice,
   ITraceStats,
+  QueryServiceStateRequest,
+  QueryServiceStateResponse,
   ReadBuffersRequest,
   ReadBuffersResponse,
   TraceConfig,
@@ -97,6 +99,13 @@ export class TracedTracingSession implements TracingSession {
     this.byteStream.onStreamClose = () => this.clearState();
   }
 
+  queryServiceState(): void {
+    const requestProto =
+        QueryServiceStateRequest.encode(new QueryServiceStateRequest())
+            .finish();
+    this.rpcInvoke('QueryServiceState', requestProto);
+  }
+
   start(config: TraceConfig): void {
     const duration = config.durationMs;
     this.tracingSessionListener.onStatus(`Recording in progress${
@@ -143,6 +152,7 @@ export class TracedTracingSession implements TracingSession {
   }
 
   async initConnection(): Promise<void> {
+    console.log('will initialise the connection');
     // bind IPC methods
     const requestId = this.requestId++;
     const frame = new IPCFrame({
@@ -277,6 +287,8 @@ export class TracedTracingSession implements TracingSession {
           msgBindServiceReply.serviceId) {
         assertTrue(msgBindServiceReply.success === true);
         this.availableMethods = msgBindServiceReply.methods;
+        console.log(
+            'available methods: ' + JSON.stringify(this.availableMethods));
         this.serviceId = msgBindServiceReply.serviceId;
         this.resolveBindingPromise.resolve();
       }
@@ -341,6 +353,8 @@ export class TracedTracingSession implements TracingSession {
         this.byteStream.close();
       } else if (method === 'DisableTracing') {
         // No action required.
+      } else if (method === 'QueryServiceState') {
+        console.log('received QSS data: ' + JSON.stringify(data));
       } else {
         this.raiseError(`${PARSING_UNRECOGNIZED_PORT}: ${method}`);
       }
@@ -355,9 +369,11 @@ export class TracedTracingSession implements TracingSession {
   }
 }
 
-const decoders = new Map<string, Function>()
-                     .set('EnableTracing', EnableTracingResponse.decode)
-                     .set('FreeBuffers', FreeBuffersResponse.decode)
-                     .set('ReadBuffers', ReadBuffersResponse.decode)
-                     .set('DisableTracing', DisableTracingResponse.decode)
-                     .set('GetTraceStats', GetTraceStatsResponse.decode);
+const decoders =
+    new Map<string, Function>()
+        .set('EnableTracing', EnableTracingResponse.decode)
+        .set('FreeBuffers', FreeBuffersResponse.decode)
+        .set('ReadBuffers', ReadBuffersResponse.decode)
+        .set('DisableTracing', DisableTracingResponse.decode)
+        .set('GetTraceStats', GetTraceStatsResponse.decode)
+        .set('QueryServiceState', QueryServiceStateResponse.decode);
