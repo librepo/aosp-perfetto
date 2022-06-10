@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "08b0207a_614cd172",
+        "filename": "ui/src/common/array_buffer_builder.ts",
+        "patchSetId": 20
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-10T17:08:54Z",
+      "side": 1,
+      "message": "I understand this is good in case we extend the type, but on the other hand it\u0027s not needed at the moment and it\u0027s actually highlighted by the Typescript Intellisense:\n\nhttps://screenshot.googleplex.com/9RUhB732PPKZSMf",
+      "parentUuid": "9dcbe10c_33d5f354",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 8
+      },
+      "revId": "da1cf2204cb3e359fae5db440206f86dfdd51d39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ac3de700_c2fb3da5",
         "filename": "ui/src/common/array_buffer_builder.ts",
         "patchSetId": 20
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b9e1c489_931c84a4",
+        "filename": "ui/src/common/array_buffer_builder.ts",
+        "patchSetId": 20
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-10T17:08:54Z",
+      "side": 1,
+      "message": "Same as above.",
+      "parentUuid": "ac3de700_c2fb3da5",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 8
+      },
+      "revId": "da1cf2204cb3e359fae5db440206f86dfdd51d39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6a5933f7_e7d25237",
         "filename": "ui/src/common/recordingV2/recording_interfaces_v2.ts",
         "patchSetId": 20
@@ -60,6 +108,30 @@
       "writtenOn": "2022-06-10T16:06:47Z",
       "side": 1,
       "message": "Let me see if I understand, now the design is:\n\n1. A target exposes getInfo()\n2. Because of the asynchronicity, in some cases getInfo() might return \u0027UNKNOWN\u0027\n3. So now callers need to watch out for OnTargetInfoUpdate to linearize with the point when that information is there.\n\nOut of curiosity why all this vs making the targetInfo a function (Rather than a getter) which returns a promise?\n\nCan we at least reuse the OnTargetChangedCallback for this rather than introducing a new callback?\n\nIt just feels weird to add more complexity onto the caller.",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 27
+      },
+      "revId": "da1cf2204cb3e359fae5db440206f86dfdd51d39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1aae8c1_147264a0",
+        "filename": "ui/src/common/recordingV2/recording_interfaces_v2.ts",
+        "patchSetId": 20
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-10T17:08:54Z",
+      "side": 1,
+      "message": "\u003e Out of curiosity why all this vs making the targetInfo a function (Rather than a getter) which returns a promise?\n\nBecause `getInfo` is called in various places in the UI: https://source.corp.google.com/search?q\u003df:record_page_v2.ts%20%20%22getInfo%22\u0026sq\u003dpackage:android$%20f:perfetto, which are then called by the Mithril \u0027view\u0027 component which can\u0027t be asynchronous.\n\nOne thing I could do is separate the \u0027androidApiLevel\u0027 from the rest of \u0027TargetInfo\u0027 and return it as a Promise. Then, the UI parts which depend on it(the recording command and recording notes) will be displayed later.\n\n\u003e Can we at least reuse the OnTargetChangedCallback for this rather than introducing a new callback?\n\nOnTargetChangedCallback was used for connecting/disconnecting targets. Sure, I can make it into something more generic and use it in both places once we agree on the rest.",
+      "parentUuid": "6a5933f7_e7d25237",
       "range": {
         "startLine": 151,
         "startChar": 0,

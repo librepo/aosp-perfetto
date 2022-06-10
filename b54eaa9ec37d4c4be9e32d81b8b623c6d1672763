@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "76c1b142_4af31a55",
+        "filename": "ui/src/common/recordingV2/targets/android_webusb_target.ts",
+        "patchSetId": 19
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-10T17:08:54Z",
+      "side": 1,
+      "message": "This is the same as in lines 59-60. Only there, we add callbacks defined by the caller(UI) to the adb connection before creating a tracing session.\n\nHere, we make a shell command (which involves much the same logic as making a stream/tracing session) but we make the shell command prior to any tracing session so the callbacks of the adb connection will not be initialised. Therefore, I\u0027m instantiating the callbacks so that they will show in a modal messages such as:\n- run `adb kill-server`\n- allow connection on device",
+      "parentUuid": "a87f8668_d8ce2bfd",
+      "revId": "b54eaa9ec37d4c4be9e32d81b8b623c6d1672763",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "71ba437f_95aed1b1",
         "filename": "ui/src/frontend/record_page_v2.ts",
         "patchSetId": 19
