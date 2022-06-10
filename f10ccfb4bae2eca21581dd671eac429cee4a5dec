@@ -159,6 +159,24 @@
       "parentUuid": "23d4e2c6_39233494",
       "revId": "f10ccfb4bae2eca21581dd671eac429cee4a5dec",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f6371d1_9840b4f2",
+        "filename": "ui/src/frontend/post_message_handler.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2022-06-10T10:50:32Z",
+      "side": 1,
+      "message": "Ohh I see. Done. I removed the new method so that the comment is close to where it is relevant.\n\nThnaks!",
+      "parentUuid": "5c00c7fd_cdffb2c7",
+      "revId": "f10ccfb4bae2eca21581dd671eac429cee4a5dec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
