@@ -37,6 +37,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ee475f32_0d215d09",
+        "filename": "ui/src/common/recordingV2/targets/android_webusb_target.ts",
+        "patchSetId": 19
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-10T13:51:26Z",
+      "side": 1,
+      "message": "At the moment, both `fetchOsVersion` and `createTracingSession` write the callbacks on `this.adbConnection`. That\u0027s fine now because the two methods don\u0027t race(`fetchOsVersion` is at the beginning and `createTracingSession` on user click). We could have a more complex solution to avoid the race if/when we want to handle the race case.",
+      "revId": "b54eaa9ec37d4c4be9e32d81b8b623c6d1672763",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "71ba437f_95aed1b1",
         "filename": "ui/src/frontend/record_page_v2.ts",
         "patchSetId": 19
