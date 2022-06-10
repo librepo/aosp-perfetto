@@ -1,0 +1,123 @@
+/*
+ * Copyright (C) 2022 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+#include "src/traced/probes/statsd/statsd_data_source.h"
+
+#include <stdlib.h>
+
+#include "perfetto/base/task_runner.h"
+#include "perfetto/ext/base/string_utils.h"
+#include "perfetto/ext/base/subprocess.h"
+#include "perfetto/protozero/scattered_heap_buffer.h"
+#include "perfetto/tracing/core/data_source_config.h"
+
+#include "protos/perfetto/config/statsd/statsd_config.pbzero.h"
+#include "protos/perfetto/trace/statsd/statsd.pbzero.h"
+#include "protos/perfetto/trace/trace_packet.pbzero.h"
+#include "protos/third_party/statsd/shell_config.pbzero.h"
+#include "protos/third_party/statsd/statsd_config.pbzero.h"
+
+namespace perfetto {
+
+// static
+const ProbesDataSource::Descriptor StatsdDataSource::descriptor = {
+    /*name*/ "android.statsd",
+    /*flags*/ Descriptor::kHandlesIncrementalState,
+    /*fill_descriptor_func*/ nullptr,
+};
+
+StatsdDataSource::StatsdDataSource(base::TaskRunner* task_runner,
+                                   TracingSessionID session_id,
+                                   std::unique_ptr<TraceWriter> writer,
+                                   const DataSourceConfig& ds_config)
+    : ProbesDataSource(session_id, &descriptor),
+      task_runner_(task_runner),
+      writer_(std::move(writer)),
+      subprocess_({"/system/bin/cmd", "stats", "data-subscribe"}),
+      pipe_(base::Pipe::Create(base::Pipe::Flags::kRdNonBlock)),
+      weak_factory_(this) {
+  using protos::pbzero::StatsdConfig;
+  StatsdConfig::Decoder cfg(ds_config.statsd_config_raw());
+}
+
+StatsdDataSource::~StatsdDataSource() = default;
+
+void StatsdDataSource::Start() {
+  PERFETTO_ELOG("StatsdDataSource::Start()");
+
+  subprocess_.args.stdin_mode = base::Subprocess::InputMode::kBuffer;
+  subprocess_.args.stdout_mode = base::Subprocess::OutputMode::kFd;
+  subprocess_.args.stderr_mode = base::Subprocess::OutputMode::kInherit;
+  subprocess_.args.out_fd = std::move(pipe_.wr);
+
+  protozero::HeapBuffered<::android::os::statsd::pbzero::ShellSubscription> msg;
+
+  for (int i = 2; i < 465; ++i) {
+    auto* matcher_msg = msg->add_pushed();
+    matcher_msg->set_atom_id(i);
+  }
+  std::string body = msg.SerializeAsString();
+
+  // TODO(hjd): Deeply suspect:
+  size_t size = body.size();
+  std::string input(size + sizeof(size), '\0');
+  memcpy(&input[0], &size, sizeof(size));
+  memcpy(&input[0] + sizeof(size), body.data(), size);
+
+  subprocess_.args.input = input;
+  subprocess_.Start();
+
+  Poll();
+}
+
+void StatsdDataSource::Poll() {
+  constexpr uint64_t kPollDelayMs = 1000;
+  PERFETTO_ELOG("StatsdDataSource::Poll()");
+  base::Subprocess::Status status = subprocess_.Poll();
+  if (status == base::Subprocess::kTerminated) {
+    PERFETTO_ELOG("statsd %d", subprocess_.returncode());
+    return;
+  }
+
+  char buf[1024];
+  ssize_t rd = PERFETTO_EINTR(read(pipe_.rd.get(), &buf, sizeof(buf)));
+  if (rd < 0 && !base::IsAgain(errno)) {
+    PERFETTO_PLOG("Bad read! %zd", rd);
+  }
+
+  auto weak_this = weak_factory_.GetWeakPtr();
+  task_runner_->PostDelayedTask(
+      [weak_this] {
+        if (weak_this) {
+          weak_this->Poll();
+        }
+      },
+      kPollDelayMs);
+}
+
+base::WeakPtr<StatsdDataSource> StatsdDataSource::GetWeakPtr() const {
+  return weak_factory_.GetWeakPtr();
+}
+
+void StatsdDataSource::Flush(FlushRequestID, std::function<void()> callback) {
+  writer_->Flush(callback);
+}
+
+void StatsdDataSource::ClearIncrementalState() {
+  PERFETTO_DLOG("StatsdDataSource clearing incremental state.");
+}
+
+}  // namespace perfetto
