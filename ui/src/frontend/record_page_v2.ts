@@ -29,7 +29,6 @@ import {
 import {
   OnTargetChangedCallback,
   RecordingTargetV2,
-  TargetInfo,
   TracingSession,
 } from '../common/recordingV2/recording_interfaces_v2';
 import {
@@ -281,12 +280,20 @@ function RecordingSnippet() {
          'Start Recording'.`)) :
         [];
   }
-  return m(CodeSnippet, {text: getRecordCommand(targetInfo)});
+  return m(CodeSnippet, {text: getRecordCommand()});
 }
 
-function getRecordCommand(targetInfo: TargetInfo): string {
+function getRecordCommand(): string {
+  const target = assertExists(recordingTargetV2);
+  const targetInfo = target.getInfo();
+  if (targetInfo.targetType === 'ANDROID' &&
+      targetInfo.androidApiLevel === 'UNKNOWN') {
+    target.onTargetInfoUpdate = () => globals.rafScheduler.scheduleFullRedraw();
+    return 'Pending reading the Android API version from the selected device.';
+  }
+
   const data = recordConfigUtils.fetchLatestRecordCommand(
-      globals.state.recordConfig, assertExists(recordingTargetV2));
+      globals.state.recordConfig, target);
 
   const pbBase64 = data ? data.configProtoBase64 : '';
   const pbtx = data ? data.configProtoText : '';
