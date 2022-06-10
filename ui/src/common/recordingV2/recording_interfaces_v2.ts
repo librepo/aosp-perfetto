@@ -98,6 +98,11 @@ export interface TracingSession {
   getTraceBufferUsage(): Promise<number>;
 }
 
+// Pushes a binary to a specified path on a target
+export interface BinaryUploader {
+  pushBinary(binary: ArrayBuffer, path: string): Promise<void>;
+}
+
 // Connection with an Adb device. Implementations will have logic specific to
 // the connection protocol used(Ex: WebSocket, WebUsb).
 export interface AdbConnection {

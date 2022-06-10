@@ -13,7 +13,9 @@
 // limitations under the License.
 
 import {assertExists} from '../../../base/logging';
+import {VERSION} from '../../../gen/perfetto_version';
 import {AdbConnectionOverWebusb} from '../adb_connection_over_webusb';
+import {AndroidBinaryUploader} from '../android_binary_uploader';
 import {AdbKeyManager} from '../auth/adb_key_manager';
 import {showRecordingModal} from '../recording_error_handling';
 import {
@@ -81,5 +83,43 @@ export class AndroidWebusbTarget implements RecordingTargetV2 {
     if (this.onTargetInfoUpdate) {
       this.onTargetInfoUpdate();
     }
+
+    // For older OS versions we push the Tracebox binary
+    if (this.androidApiLevel < 29) {
+      await this.pushTracebox();
+    }
+  }
+
+  async pushTracebox() {
+    const arch = await this.fetchArchitecture();
+    const shortVersion = VERSION.split('-')[0];
+    const traceboxBin =
+        await (
+            await fetch(
+                `https://commondatastorage.googleapis.com/perfetto-luci-artifacts/${
+                    shortVersion}/${arch}/tracebox`))
+            .arrayBuffer();
+    const adbStream = await this.adbConnection.pushBinary();
+
+    await (new AndroidBinaryUploader(adbStream))
+        .pushBinary(new Uint8Array(traceboxBin), '/data/local/tmp/tracebox');
+  }
+
+  async fetchArchitecture() {
+    const abiList = await this.adbConnection.shellAndGetOutput(
+        'getprop ro.vendor.product.cpu.abilist');
+    // if multiple ABIs are allowed, the 64bit ones should have higher priority
+    if (abiList.includes('arm64-v8a')) {
+      return 'android-arm64';
+    } else if (abiList.includes('x86')) {
+      return 'android-x86';
+    } else if (abiList.includes('armeabi-v7a') || abiList.includes('armeabi')) {
+      return 'android-arm';
+    } else if (abiList.includes('x86_64')) {
+      return 'android-x64';
+    }
+    // Most devices have arm64 architectures, so we should return this if
+    // nothing else is found.
+    return 'android-arm64';
   }
 }
