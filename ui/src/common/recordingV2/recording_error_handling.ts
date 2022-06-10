@@ -14,9 +14,16 @@
 
 import {
   showConnectionLostError,
+  showIssueParsingTheTracedResponse,
   showNoDeviceSelected,
+  showWebsocketConnectionIssue,
   showWebUSBError,
 } from '../../frontend/error_dialog';
+
+import {
+  WEBSOCKET_UNABLE_TO_CONNECT,
+  WEBSOCKET_UNAUTHORIZED_ERROR,
+} from './adb_connection_over_websocket';
 import {OnMessageCallback} from './recording_interfaces_v2';
 import {
   PARSING_UNABLE_TO_DECODE_METHOD,
@@ -75,7 +82,11 @@ export function showRecordingModal(message: string): void {
     showConnectionLostError();
   } else if (message === 'No device selected.') {
     showNoDeviceSelected();
+  } else if ([WEBSOCKET_UNAUTHORIZED_ERROR, WEBSOCKET_UNABLE_TO_CONNECT]
+                 .includes(message)) {
+    showWebsocketConnectionIssue(message);
   } else if (isParsingError(message)) {
+    showIssueParsingTheTracedResponse(message);
   } else {
     throw new Error(`${message}`);
   }

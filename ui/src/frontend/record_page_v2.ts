@@ -33,6 +33,11 @@ import {
   TracingSession,
 } from '../common/recordingV2/recording_interfaces_v2';
 import {
+  ANDROID_WEBSOCKET_TARGET_FACTORY,
+  AndroidWebsocketTargetFactory,
+} from
+    '../common/recordingV2/target_factories/android_websocket_target_factory';
+import {
   ANDROID_WEBUSB_TARGET_FACTORY,
 } from '../common/recordingV2/target_factories/android_webusb_target_factory';
 import {
@@ -62,7 +67,7 @@ import {CodeSnippet} from './record_widgets';
 const recordConfigUtils = new RecordingConfigUtils();
 let recordingTargetV2: RecordingTargetV2|undefined = undefined;
 let tracingSession: Promise<TracingSession>|undefined = undefined;
-
+const adbWebsocketUrl = 'ws://127.0.0.1:8037/adb';
 
 function RecordHeader() {
   return m(
@@ -166,9 +171,13 @@ function BufferUsageProgressBar() {
   if (!tracingSession) return [];
 
   tracingSession.then((session) => session.getTraceBufferUsage())
-      .then((percentage) => {
-        publishBufferUsage({percentage});
-      });
+      .then(
+          (percentage) => {
+            publishBufferUsage({percentage});
+          },
+          // We don't do anything in case of rejection. We've alredy handled the
+          // error message when wrapping the tracingSession promise.
+          (_) => {});
 
   const bufferUsage = globals.bufferUsage ? globals.bufferUsage : 0.0;
   // Buffer usage is not available yet on Android.
@@ -417,14 +426,18 @@ async function onStartRecordingPressed(): Promise<void> {
         {onTraceData, onStatus, onDisconnect, onError};
     tracingSession =
         recordingTargetV2.createTracingSession(tracingSessionListener);
-    tracingSession.then((tracingSession) => {
-      if (tracingSession === undefined) {
-        // if the tracing session was stopped/cancelled, then we don't
-        // start the tracing session
-        return;
-      }
-      tracingSession.start(traceConfig);
-    });
+    tracingSession.then(
+        (tracingSession) => {
+          if (tracingSession === undefined) {
+            // if the tracing session was stopped/cancelled, then we don't
+            // start the tracing session
+            return;
+          }
+          tracingSession.start(traceConfig);
+        },
+        // We don't do anything in case of rejection. We've alredy handled the
+        // error message when wrapping the tracingSession promise.
+        (_) => {});
     wrapRecordingError(tracingSession, onError);
   }
 }
@@ -534,16 +547,29 @@ const onDevicesChanged: OnTargetChangedCallback = () => {
 };
 
 export const RecordPageV2 = createPage({
+
+  oninit(): void {
+    for (const kind
+             of [ANDROID_WEBSOCKET_TARGET_FACTORY,
+                 ANDROID_WEBUSB_TARGET_FACTORY]) {
+      const target = targetFactoryRegistry.get(kind);
+      if (target && !target.onDevicesChanged) {
+        target.onDevicesChanged = onDevicesChanged;
+      }
+    }
+
+    if (targetFactoryRegistry.has(ANDROID_WEBSOCKET_TARGET_FACTORY)) {
+      const websocketTarget =
+          targetFactoryRegistry.get(ANDROID_WEBSOCKET_TARGET_FACTORY) as
+          AndroidWebsocketTargetFactory;
+      websocketTarget.tryEstablishWebsocket(adbWebsocketUrl);
+    }
+  },
+
   view({attrs}: m.Vnode<PageAttrs>): void |
       m.Children {
         if (!recordingTargetV2) {
           recordingTargetV2 = targetFactoryRegistry.listTargets()[0];
-        }
-
-        const androidWebusbTarget =
-            targetFactoryRegistry.get(ANDROID_WEBUSB_TARGET_FACTORY);
-        if (!androidWebusbTarget.onDevicesChanged) {
-          androidWebusbTarget.onDevicesChanged = onDevicesChanged;
         }
 
         const components: m.Children[] = [RecordHeader()];
