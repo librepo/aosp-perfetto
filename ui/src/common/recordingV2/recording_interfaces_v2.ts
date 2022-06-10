@@ -45,7 +45,9 @@ export interface AndroidTargetInfo {
   // This is the Android API level. For instance, it can be 32, 31, 30 etc.
   // It is the "API level" column here:
   // https://source.android.com/setup/start/build-numbers
-  androidApiLevel: number;
+  // The default value is 'UNKNOWN' because it will return false on all
+  // arithmetic comparisons: '===' '<=', '>'  etc.
+  androidApiLevel: number|'UNKNOWN';
 }
 
 export interface OtherTargetInfo {
@@ -61,6 +63,10 @@ export type TargetInfo = AndroidTargetInfo|OtherTargetInfo;
 // It creates tracing sessions which are used by the UI. For Android, it manages
 // the connection with the device.
 export interface RecordingTargetV2 {
+  // Executed when the target info is updated. This is used by Android targets
+  // connected through WebUSB, where we fetch the API version from the device.
+  onTargetInfoUpdate?: OnTargetChangedCallback;
+
   // Allows targets to surface target specific information such as
   // well known key/value pairs: OS, targetType('ANDROID', 'CHROME', etc.)
   getInfo(): TargetInfo;
@@ -141,6 +147,14 @@ export interface OnDisconnectCallback {
 export interface OnTargetChangedCallback {
   (): void;
 }
+
+// Called when there is a change in a target's information. For instance, this
+// is used by Android targets connected through WebUSB, where we fetch the API
+// version from the device.
+export interface OnTargetInfoUpdate {
+  (): void;
+}
+
 
 // A collection of callbacks that is passed to RecordingTargetV2 and
 // subsequently to TracingSession. The callbacks are decided by the UI, so the
