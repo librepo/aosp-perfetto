@@ -298,6 +298,12 @@ export class ChromeSliceDetailsPanel extends SlicePanel {
           }));
         },
       },
+      {
+        text: 'Visualise arg values',
+        callback: () => {
+          globals.dispatch(Actions.addVisualisedArg({argName: fullKey}));
+        },
+      },
     ];
   }
 
