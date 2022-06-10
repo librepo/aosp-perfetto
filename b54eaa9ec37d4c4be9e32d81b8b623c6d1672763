@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a87f8668_d8ce2bfd",
+        "filename": "ui/src/common/recordingV2/targets/android_webusb_target.ts",
+        "patchSetId": 19
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-10T16:06:47Z",
+      "side": 1,
+      "message": "I am sorry I cannot really follow this code (specifically the part where it sets the adbConnection.onDisconnect). Seems all spaghetti.\nSo you have an async method which, when invoked, sets a onDisconect handler which shows a dialog. The showRecordingMessage takes an optional message and is not even clear to me how that is plumbed.\n\nThe layering seems all very weird. This seems to be the wrong place to handle onDisconnect. This code will is very hard to reason about",
+      "parentUuid": "ee475f32_0d215d09",
+      "revId": "b54eaa9ec37d4c4be9e32d81b8b623c6d1672763",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "71ba437f_95aed1b1",
         "filename": "ui/src/frontend/record_page_v2.ts",
         "patchSetId": 19

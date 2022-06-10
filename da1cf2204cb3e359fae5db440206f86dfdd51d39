@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dcbe10c_33d5f354",
+        "filename": "ui/src/common/array_buffer_builder.ts",
+        "patchSetId": 20
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-10T16:06:47Z",
+      "side": 1,
+      "message": "can you  assertTrue(typeof  token \u003d\u003d\u003d \u0027number\u0027)? (or elseif and return 0 in the else case)?",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 8
+      },
+      "revId": "da1cf2204cb3e359fae5db440206f86dfdd51d39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac3de700_c2fb3da5",
+        "filename": "ui/src/common/array_buffer_builder.ts",
+        "patchSetId": 20
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-10T16:06:47Z",
+      "side": 1,
+      "message": "same here. plz check the type or else-if and throw in else.",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 8
+      },
+      "revId": "da1cf2204cb3e359fae5db440206f86dfdd51d39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a5933f7_e7d25237",
+        "filename": "ui/src/common/recordingV2/recording_interfaces_v2.ts",
+        "patchSetId": 20
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-10T16:06:47Z",
+      "side": 1,
+      "message": "Let me see if I understand, now the design is:\n\n1. A target exposes getInfo()\n2. Because of the asynchronicity, in some cases getInfo() might return \u0027UNKNOWN\u0027\n3. So now callers need to watch out for OnTargetInfoUpdate to linearize with the point when that information is there.\n\nOut of curiosity why all this vs making the targetInfo a function (Rather than a getter) which returns a promise?\n\nCan we at least reuse the OnTargetChangedCallback for this rather than introducing a new callback?\n\nIt just feels weird to add more complexity onto the caller.",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 27
+      },
+      "revId": "da1cf2204cb3e359fae5db440206f86dfdd51d39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
