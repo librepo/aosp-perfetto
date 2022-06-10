@@ -16,6 +16,86 @@
       "message": "Ptal.",
       "revId": "9f72bf644e0716c8b774c7a659763cfab9535eb6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dcf23dc_503fd778",
+        "filename": "ui/src/common/array_buffer_builder.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-10T09:42:15Z",
+      "side": 1,
+      "message": "if the string is non-ascii, rather than failing, I\u0027d use utf8Encode. Or maybe just use that upfront all the time (and keep the resulting uint8Array in the tokens array)",
+      "range": {
+        "startLine": 21,
+        "startChar": 9,
+        "endLine": 21,
+        "endChar": 17
+      },
+      "revId": "9f72bf644e0716c8b774c7a659763cfab9535eb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a37dd161_ed468b15",
+        "filename": "ui/src/common/array_buffer_builder.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-10T09:42:15Z",
+      "side": 1,
+      "message": "assertTrue(token \u003c 0xFFFFFFFF). If somebody tries to add a bigger number, this will fail silently in a way that is very hard to debug.",
+      "range": {
+        "startLine": 59,
+        "startChar": 35,
+        "endLine": 59,
+        "endChar": 40
+      },
+      "revId": "9f72bf644e0716c8b774c7a659763cfab9535eb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "404cb5e7_e2c0978c",
+        "filename": "ui/src/common/array_buffer_builder.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-10T09:42:15Z",
+      "side": 1,
+      "message": "at this point you should check that byteOffset is \u003d\u003d\u003d byteLength. If not something went wrong",
+      "revId": "9f72bf644e0716c8b774c7a659763cfab9535eb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af46a9cf_077616ad",
+        "filename": "ui/src/common/recordingV2/targets/android_webusb_target.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-10T09:42:15Z",
+      "side": 1,
+      "message": "how does timing work here? It feels like getInfo() wil lreturn either a number of UNKNOWN depending on the specific timing on when this is called (i.e. vs promise resolution). How are callers supposed to deal with this?",
+      "revId": "9f72bf644e0716c8b774c7a659763cfab9535eb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
