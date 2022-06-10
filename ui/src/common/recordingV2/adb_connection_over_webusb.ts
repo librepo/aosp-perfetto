@@ -121,6 +121,10 @@ export class AdbConnectionOverWebusb implements AdbConnection {
     return onStreamingEnded;
   }
 
+  pushBinary(): Promise<AdbOverWebusbStream> {
+    return this.openStream('sync:');
+  }
+
   shell(cmd: string): Promise<AdbOverWebusbStream> {
     return this.openStream('shell:' + cmd);
   }
@@ -269,6 +273,7 @@ export class AdbConnectionOverWebusb implements AdbConnection {
       const res = await this.wrapUsb(
           this.device.transferIn(this.usbReadEndpoint, ADB_MSG_SIZE));
       if (!res) {
+        this.isUsbReceiveLoopRunning = false;
         return;
       }
       assertTrue(res.status === 'ok');
@@ -278,6 +283,7 @@ export class AdbConnectionOverWebusb implements AdbConnection {
         const resp = await this.wrapUsb(
             this.device.transferIn(this.usbReadEndpoint, msg.dataLen));
         if (!resp) {
+          this.isUsbReceiveLoopRunning = false;
           return;
         }
         msg.data = new Uint8Array(
@@ -378,7 +384,8 @@ export class AdbConnectionOverWebusb implements AdbConnection {
         }
       } else if (msg.cmd === 'WRTE') {
         const stream = assertExists(this.getStreamForLocalStreamId(msg.arg1));
-        this.sendMessage('OKAY', stream.localStreamId, stream.remoteStreamId);
+        await this.sendMessage(
+            'OKAY', stream.localStreamId, stream.remoteStreamId);
         stream.onStreamData(msg.data);
       } else {
         this.isUsbReceiveLoopRunning = false;
