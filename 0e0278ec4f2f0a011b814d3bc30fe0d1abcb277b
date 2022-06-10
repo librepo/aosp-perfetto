@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f25087f_6a6fce8a",
+        "filename": "ui/src/frontend/chrome_slice_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-06-10T15:29:21Z",
+      "side": 1,
+      "message": "Nit: I\u0027m surprised that you need this cast here, I think flow-dependent type checking should make sure that it has type string here, can you avoid it? E.g., does writing\n\n  const argValue: string \u003d argument.value;\n\ngives you a type error?",
+      "range": {
+        "startLine": 276,
+        "startChar": 36,
+        "endLine": 276,
+        "endChar": 45
+      },
+      "revId": "0e0278ec4f2f0a011b814d3bc30fe0d1abcb277b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75cfa366_5ebf74fd",
+        "filename": "ui/src/frontend/chrome_slice_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-06-10T15:29:21Z",
+      "side": 1,
+      "message": "Nit: does not change the logic, but it would look a bit nicer if those lines would have +1 level of indentation",
+      "range": {
+        "startLine": 292,
+        "startChar": 12,
+        "endLine": 297,
+        "endChar": 12
+      },
+      "revId": "0e0278ec4f2f0a011b814d3bc30fe0d1abcb277b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
