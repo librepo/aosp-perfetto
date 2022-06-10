@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a9796ac_1210f44f",
+        "filename": "include/perfetto/protozero/scattered_stream_writer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-06-10T13:24:04Z",
+      "side": 1,
+      "message": "I added an assert, like elsewhere in the file.",
+      "parentUuid": "147471d4_2a9bc2ad",
+      "range": {
+        "startLine": 114,
+        "startChar": 42,
+        "endLine": 114,
+        "endChar": 43
+      },
+      "revId": "437bf8cfcd4f434961785fd248cebbad78da6022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb26686d_08e9df92",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a31ea6e_3547edff",
+        "filename": "include/perfetto/public/abi/stream_writer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-06-10T13:24:04Z",
+      "side": 1,
+      "message": "I have no idea why I chose this different naming style.\n\nDone, thanks.",
+      "parentUuid": "cb26686d_08e9df92",
+      "range": {
+        "startLine": 31,
+        "startChar": 7,
+        "endLine": 31,
+        "endChar": 34
+      },
+      "revId": "437bf8cfcd4f434961785fd248cebbad78da6022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eac81bec_a231c89f",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-06-09T15:10:08Z",
       "side": 1,
       "message": "nit: mind adding \\n to separate these? I always find a little bit confusing when there is line-comment-line-comment without spaces in the middle",
+      "range": {
+        "startLine": 45,
+        "startChar": 42,
+        "endLine": 45,
+        "endChar": 43
+      },
+      "revId": "437bf8cfcd4f434961785fd248cebbad78da6022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdd49cdc_34bd893a",
+        "filename": "include/perfetto/public/abi/stream_writer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-06-10T13:24:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eac81bec_a231c89f",
       "range": {
         "startLine": 45,
         "startChar": 42,
@@ -112,6 +184,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e9539adb_b79b1dca",
+        "filename": "include/perfetto/public/abi/stream_writer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-06-10T13:24:04Z",
+      "side": 1,
+      "message": "I think the recommendation, even from android NDK API guidelines, is to use size_t:\n\nhttps://android.googlesource.com/platform/developers/docs/+/refs/heads/master/api-guidelines/ndk.md#fixed-size-types",
+      "parentUuid": "edbd9bdc_c5084fac",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 8
+      },
+      "revId": "437bf8cfcd4f434961785fd248cebbad78da6022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "075ee25b_68f5dc02",
         "filename": "include/perfetto/public/stream_writer.h",
         "patchSetId": 3
@@ -123,6 +219,24 @@
       "writtenOn": "2022-06-09T15:10:08Z",
       "side": 1,
       "message": "could we call this file stream_writer_inline.h (or call the other stream_writer_abi.h) just to avoid confusion about having 2 stream_writer.h under public/  (mainly thinkint to codesearch collisions and tab names in editors)",
+      "revId": "437bf8cfcd4f434961785fd248cebbad78da6022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66f3ed41_d25a309c",
+        "filename": "include/perfetto/public/stream_writer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-06-10T13:24:04Z",
+      "side": 1,
+      "message": "Good point, I think I prefer calling stream_writer_abi.h the ABI file.\n\nDone.",
+      "parentUuid": "075ee25b_68f5dc02",
       "revId": "437bf8cfcd4f434961785fd248cebbad78da6022",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -150,6 +264,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "968011fb_9dc30cef",
+        "filename": "include/perfetto/public/stream_writer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-06-10T13:24:04Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "4da918c9_a86a11c7",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 6
+      },
+      "revId": "437bf8cfcd4f434961785fd248cebbad78da6022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c356bf15_afd37915",
@@ -163,6 +301,30 @@
       "writtenOn": "2022-06-09T15:10:08Z",
       "side": 1,
       "message": "could we use some assert (from assert.h) to check we stay in bounds? (as if was a DCHECK). IIRC assert.h is a NOOP if NDEBUG is defined",
+      "range": {
+        "startLine": 41,
+        "startChar": 17,
+        "endLine": 41,
+        "endChar": 18
+      },
+      "revId": "437bf8cfcd4f434961785fd248cebbad78da6022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "739290b1_d08dc646",
+        "filename": "include/perfetto/public/stream_writer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-06-10T13:24:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c356bf15_afd37915",
       "range": {
         "startLine": 41,
         "startChar": 17,
@@ -198,6 +360,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "25019121_98d5f6f4",
+        "filename": "include/perfetto/public/stream_writer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-06-10T13:24:04Z",
+      "side": 1,
+      "message": "Not sure, I think this way of doing OOP in C works better if the methods are prefixed by the object name.\n\nMaybe I should rename `perfetto_stream_writer` to something shorter?\n\nTo be honest I\u0027m not too concerned about this, because the perfetto_stream_writer is not going to be used directly by users.",
+      "parentUuid": "e2124d28_7999e9fa",
+      "range": {
+        "startLine": 47,
+        "startChar": 21,
+        "endLine": 47,
+        "endChar": 59
+      },
+      "revId": "437bf8cfcd4f434961785fd248cebbad78da6022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7118a9ac_3bc2f97d",
         "filename": "include/perfetto/public/stream_writer.h",
         "patchSetId": 3
@@ -209,6 +395,30 @@
       "writtenOn": "2022-06-09T15:10:08Z",
       "side": 1,
       "message": "perfetto_stream_writer_available_bytes() \u003c 1?\n\nThe compiler will figure out, but makes it imho slighly easier to read",
+      "range": {
+        "startLine": 68,
+        "startChar": 6,
+        "endLine": 68,
+        "endChar": 28
+      },
+      "revId": "437bf8cfcd4f434961785fd248cebbad78da6022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0981813d_d27415f6",
+        "filename": "include/perfetto/public/stream_writer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-06-10T13:24:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7118a9ac_3bc2f97d",
       "range": {
         "startLine": 68,
         "startChar": 6,
@@ -242,6 +452,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbb6908e_a0660ee5",
+        "filename": "include/perfetto/public/stream_writer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-06-10T13:24:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7aa3cd6_fbf9ba87",
+      "range": {
+        "startLine": 78,
+        "startChar": 10,
+        "endLine": 78,
+        "endChar": 11
+      },
+      "revId": "437bf8cfcd4f434961785fd248cebbad78da6022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c5423b0_facdda32",
@@ -255,6 +489,30 @@
       "writtenOn": "2022-06-09T15:10:08Z",
       "side": 1,
       "message": "nothing seems to be depending on src/base. I think just inlucde/perfetto/public:base is enough.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 14
+      },
+      "revId": "437bf8cfcd4f434961785fd248cebbad78da6022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab8ea5e9_6e5c76cf",
+        "filename": "src/shared_lib/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-06-10T13:24:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c5423b0_facdda32",
       "range": {
         "startLine": 22,
         "startChar": 0,
