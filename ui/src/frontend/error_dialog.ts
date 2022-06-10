@@ -263,6 +263,15 @@ export function showConnectionLostError(): void {
   });
 }
 
+export function showAllowUSBDebugging(): void {
+  showModal({
+    title: 'Could not connect to the device',
+    content: m(
+        'div', m('span', 'Please allow USB debugging on the device.'), m('br')),
+    buttons: [],
+  });
+}
+
 export function showNoDeviceSelected(): void {
   showModal({
     title: 'No device was selected for recording',
