@@ -126,6 +126,16 @@ function setExtensionAvailability(available: boolean) {
   }));
 }
 
+function initGlobalsFromQueryString() {
+  const queryString = window.location.search;
+  if (queryString.includes('mode=embedded')) {
+    globals.embeddedMode = true;
+  }
+  if (queryString.includes('hideSidebar=true')) {
+    globals.hideSidebar = true;
+  }
+}
+
 function setupContentSecurityPolicy() {
   // Note: self and sha-xxx must be quoted, urls data: and blob: must not.
   const policy = {
@@ -302,6 +312,8 @@ function onCssLoaded() {
   globals.rafScheduler.domRedraw = () => {
     m.render(main, globals.router.resolve());
   };
+
+  initGlobalsFromQueryString();
 
   initLiveReloadIfLocalhost();
 
