@@ -37,6 +37,7 @@ function isTrustedOrigin(origin: string): boolean {
   return false;
 }
 
+let singleUseApi = false;
 
 // The message handler supports loading traces from an ArrayBuffer.
 // There is no other requirement than sending the ArrayBuffer as the |data|
@@ -85,6 +86,11 @@ export function postMessageHandler(messageEvent: MessageEvent) {
     return;
   }
 
+  if (messageEvent.data === 'SINGLE-MESSAGE-API') {
+    singleUseApi = true;
+    return;
+  }
+
   let postedTrace: PostedTrace;
 
   if (isPostedTraceWrapped(messageEvent.data)) {
@@ -104,13 +110,15 @@ export function postMessageHandler(messageEvent: MessageEvent) {
     throw new Error('Incoming message trace buffer is empty');
   }
 
-  /* Removing this event listener to avoid callers posting the trace multiple
-   * times. If the callers add an event listener which upon receiving 'PONG'
-   * posts the trace to ui.perfetto.dev, the callers can receive multiple 'PONG'
-   * messages and accidentally post the trace multiple times. This was part of
-   * the cause of b/182502595.
-   */
-  window.removeEventListener('message', postMessageHandler);
+  if (singleUseApi) {
+    /* Removing this event listener to avoid callers posting the trace multiple
+     * times. If the callers add an event listener which upon receiving 'PONG'
+     * posts the trace to ui.perfetto.dev, the callers can receive multiple
+     * 'PONG' messages and accidentally post the trace multiple times. This was
+     * part of the cause of b/182502595.
+     */
+    window.removeEventListener('message', postMessageHandler);
+  }
 
   const openTrace = () => {
     // For external traces, we need to disable other features such as
