@@ -215,9 +215,21 @@ export class SearchController extends Controller<'main'> {
     // TODO(hjd): we should avoid recomputing this every time. This will be
     // easier once the track table has entries for all the tracks.
     const cpuToTrackId = new Map();
+    const engineTrackIdToTrackId = new Map();
     for (const track of Object.values(this.app.state.tracks)) {
       if (track.kind === 'CpuSliceTrack') {
         cpuToTrackId.set((track.config as {cpu: number}).cpu, track.id);
+        continue;
+      }
+      const config = track.config || {};
+      if (config.trackId !== undefined) {
+        engineTrackIdToTrackId.set(config.trackId, track.id);
+        continue;
+      }
+      if (config.trackIds !== undefined) {
+        for (const trackId of config.trackIds) {
+          engineTrackIdToTrackId.set(trackId, track.id);
+        }
         continue;
       }
     }
@@ -281,7 +293,7 @@ export class SearchController extends Controller<'main'> {
       if (it.source === 'cpu') {
         trackId = cpuToTrackId.get(it.sourceId);
       } else if (it.source === 'track') {
-        trackId = this.app.state.uiTrackIdByTraceTrackId[it.sourceId];
+        trackId = engineTrackIdToTrackId.get(it.sourceId);
       }
 
       // The .get() calls above could return undefined, this isn't just an else.
