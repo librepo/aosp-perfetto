@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f33ff6f6_f4346464",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks_delaying_input_processing.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-13T20:28:17Z",
+      "side": 1,
+      "message": "(same comment about adding some documentation on the parameters here as well)",
+      "range": {
+        "startLine": 44,
+        "startChar": 30,
+        "endLine": 44,
+        "endChar": 51
+      },
+      "revId": "a94507601ba7c4d7f8b9163ab40ffe353cc34943",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a433fe7_6d39e2d6",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks_delaying_input_processing.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-13T20:28:17Z",
+      "side": 1,
+      "message": "nit: I\u0027d recommend making the main table return the table/view where each row corresponds to a slice for easier analysis and add a separate _summary view for, well, summary on top of that.",
+      "range": {
+        "startLine": 68,
+        "startChar": 20,
+        "endLine": 68,
+        "endChar": 58
+      },
+      "revId": "a94507601ba7c4d7f8b9163ab40ffe353cc34943",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
