@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c07bb3f_0dce0950",
+        "filename": "ui/src/frontend/help_modal.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-06-13T15:12:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c22b2e4a_31a67cfb",
+      "revId": "fe487166c6e2ca2668426a023ed9e65e2eca4e23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "daf12445_1509b74e",
@@ -35,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cf7b3d7_4ee12dd0",
+        "filename": "ui/src/frontend/help_modal.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-06-13T15:12:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "daf12445_1509b74e",
+      "revId": "fe487166c6e2ca2668426a023ed9e65e2eca4e23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "760ac4a4_c061197f",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-06-08T18:04:33Z",
       "side": 1,
       "message": "\u003e \u0027(output will not be replaced by regular query input)\u0027\n\nActually what is different? I\u0027ve tried both in succession and couldn\u0027t tell the difference.\n\nMaybe also this description could be a bit more readable.",
+      "revId": "fe487166c6e2ca2668426a023ed9e65e2eca4e23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae1e6c89_0cd13645",
+        "filename": "ui/src/frontend/help_modal.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-06-13T15:12:41Z",
+      "side": 1,
+      "message": "Basically when you run query using Ctrl+Enter, it\u0027s not going to go away when you run another query using Enter. That way, you can have several query results at the same time. This is a fairly recent change and might require you to be on autopush channel.\n\nAny suggestions on how to phrase that better?",
+      "parentUuid": "760ac4a4_c061197f",
       "revId": "fe487166c6e2ca2668426a023ed9e65e2eca4e23",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
