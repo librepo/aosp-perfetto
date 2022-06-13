@@ -90,6 +90,7 @@ sql_files = [
   "chrome/chrome_histogram_hashes.sql",
   "chrome/chrome_performance_mark_hashes.sql",
   "chrome/chrome_processes.sql",
+  "chrome/chrome_scroll_jank_caused_by_scheduling",
   "chrome/chrome_slice_names.sql",
   "chrome/chrome_tasks.sql",
   "chrome/chrome_thread_slice.sql",
