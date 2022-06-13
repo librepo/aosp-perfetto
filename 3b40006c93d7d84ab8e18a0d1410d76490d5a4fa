@@ -267,6 +267,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8986d110_fd34e46f",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_input_to_browser_intervals.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-13T20:20:09Z",
+      "side": 1,
+      "message": "Also, it might be a good idea to explicitly export the `type` column here (with the `regular` / `blocking_touch_moves` / `fling` values).",
+      "parentUuid": "710cb29c_29307805",
+      "range": {
+        "startLine": 151,
+        "startChar": 15,
+        "endLine": 151,
+        "endChar": 38
+      },
+      "revId": "3b40006c93d7d84ab8e18a0d1410d76490d5a4fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "70148aa7_50cc3e64",
         "filename": "src/trace_processor/metrics/sql/chrome/chrome_input_to_browser_intervals.sql",
         "patchSetId": 9
