@@ -37,6 +37,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b7a70c69_2eed5582",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-06-13T08:55:00Z",
+      "side": 1,
+      "message": "Fix perfetto CI",
+      "revId": "b126a0f9a0935fdd4a4a24e1f86499f5970cde0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bda327b7_3ab71d95",
         "filename": "src/trace_processor/containers/bit_vector.cc",
         "patchSetId": 3
