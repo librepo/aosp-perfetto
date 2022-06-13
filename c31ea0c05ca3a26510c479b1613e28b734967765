@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "164803c1_83f9ea3a",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks_delaying_input_processing.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-06-13T09:19:46Z",
+      "side": 1,
+      "message": "You are right, I probably forgot to add the view after using it this way in BTP.",
+      "parentUuid": "94cb21ee_7b393db2",
+      "revId": "c31ea0c05ca3a26510c479b1613e28b734967765",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a457863_22ea8c20",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-05-25T15:33:56Z",
       "side": 1,
       "message": "MAX(tasks.dur)/MIN(tasks.dur) perhaps?",
+      "range": {
+        "startLine": 24,
+        "startChar": 42,
+        "endLine": 25,
+        "endChar": 44
+      },
+      "revId": "c31ea0c05ca3a26510c479b1613e28b734967765",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1fc8317_ac6a7b72",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks_delaying_input_processing.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-06-13T09:19:46Z",
+      "side": 1,
+      "message": "Why? :D",
+      "parentUuid": "2a457863_22ea8c20",
       "range": {
         "startLine": 24,
         "startChar": 42,
@@ -81,6 +123,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a095d36_736d2854",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks_delaying_input_processing.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-06-13T09:19:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a5c10d4_3530f62d",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 37
+      },
+      "revId": "c31ea0c05ca3a26510c479b1613e28b734967765",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3906654_c6f43089",
@@ -94,6 +160,24 @@
       "writtenOn": "2022-05-25T15:33:56Z",
       "side": 1,
       "message": "Also thread_dur might be an interesting one to have output as well (denotes if its descheduled or busy time)",
+      "revId": "c31ea0c05ca3a26510c479b1613e28b734967765",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2596b2b1_a911ee09",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks_delaying_input_processing.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-06-13T09:19:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3906654_c6f43089",
       "revId": "c31ea0c05ca3a26510c479b1613e28b734967765",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -121,6 +205,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f08feb16_724d77bd",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks_delaying_input_processing.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-06-13T09:19:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "290bafda_d4c2961f",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 0
+      },
+      "revId": "c31ea0c05ca3a26510c479b1613e28b734967765",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50b55ac5_2ed430a4",
@@ -138,6 +246,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3acae44_ef5721c2",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks_delaying_input_processing.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-06-13T09:19:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50b55ac5_2ed430a4",
+      "revId": "c31ea0c05ca3a26510c479b1613e28b734967765",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fbea01b1_14887c05",
@@ -151,6 +277,30 @@
       "writtenOn": "2022-05-25T15:33:56Z",
       "side": 1,
       "message": "nit: put on one line? also ending \u0027;\u0027 for consistency.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 3
+      },
+      "revId": "c31ea0c05ca3a26510c479b1613e28b734967765",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c950223c_44cb8138",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks_delaying_input_processing.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-06-13T09:19:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbea01b1_14887c05",
       "range": {
         "startLine": 45,
         "startChar": 0,
