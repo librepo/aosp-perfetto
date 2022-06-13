@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48957433_f760a5f2",
+        "filename": "src/trace_processor/db/typed_column.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-06-13T18:18:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd564175_2469ebb6",
+      "range": {
+        "startLine": 65,
+        "startChar": 9,
+        "endLine": 65,
+        "endChar": 13
+      },
+      "revId": "2d189628d80b17caa9dca8a8e2d592971c42155b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "265a3866_04f21e54",
