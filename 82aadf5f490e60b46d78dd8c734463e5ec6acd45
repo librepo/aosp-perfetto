@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "02114dc5_7417654b",
+        "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_caused_by_scheduling.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-06-13T09:12:24Z",
+      "side": 1,
+      "message": "I tried reproducing a trace with scheduling delay and failed, do you have any traces I could use?\n\nI tested this script with traces collected from the field, but can\u0027t use those for upload...",
+      "parentUuid": "c85ba634_0c276233",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 49
+      },
+      "revId": "82aadf5f490e60b46d78dd8c734463e5ec6acd45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3a057d4a_73da7dfe",
         "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_caused_by_scheduling.sql",
         "patchSetId": 2
@@ -70,6 +94,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a8429fa_814f4a9b",
+        "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_caused_by_scheduling.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-06-13T09:12:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b20312de_1fb61416",
+      "range": {
+        "startLine": 26,
+        "startChar": 20,
+        "endLine": 26,
+        "endChar": 46
+      },
+      "revId": "82aadf5f490e60b46d78dd8c734463e5ec6acd45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d146522_026ceadb",
+        "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_caused_by_scheduling.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-06-13T09:12:24Z",
+      "side": 1,
+      "message": "The script to get task barrages is much slower than the script to get single longer tasks, so i would keep them separate for ease of use, it\u0027s pretty easy to sum janky durations for both script results in the BTP and get a comparable result.\n\nas for java and non java tasks when it comes to scheduling, I would vote to write a separate analysis script for that, as it requires some logic to exclude tasks that has to do with the scroll itself, and look at scheduling delay specifically within the java scheduler.",
+      "parentUuid": "3a057d4a_73da7dfe",
+      "range": {
+        "startLine": 26,
+        "startChar": 20,
+        "endLine": 26,
+        "endChar": 46
+      },
+      "revId": "82aadf5f490e60b46d78dd8c734463e5ec6acd45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4c5ae64_e3b68161",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-05-31T13:49:54Z",
       "side": 1,
       "message": "You probably would also want to exclude choreographer as well.",
+      "range": {
+        "startLine": 44,
+        "startChar": 27,
+        "endLine": 44,
+        "endChar": 31
+      },
+      "revId": "82aadf5f490e60b46d78dd8c734463e5ec6acd45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "391e3250_03f3f6bb",
+        "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_caused_by_scheduling.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-06-13T09:12:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4c5ae64_e3b68161",
       "range": {
         "startLine": 44,
         "startChar": 27,
@@ -141,6 +237,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "29f34b25_0b8e365c",
+        "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_caused_by_scheduling.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-06-13T09:12:24Z",
+      "side": 1,
+      "message": "You are right, we will calculate slices delaying multiple inputs more than once,\nbut for the sake of debug-ability to have all slices within a window accurate I\u0027ll leave it here.\n\nThough for the other CL finding chrome tasks delaying inputs https://r.android.com/2098866, I deduped events causing delays for multiple GestureUpdates, so thanks for pointing that out.",
+      "parentUuid": "0d9df4dc_3d04ec9b",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 107
+      },
+      "revId": "82aadf5f490e60b46d78dd8c734463e5ec6acd45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "949e821f_de01c87f",
+        "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_caused_by_scheduling.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-06-13T09:12:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95065f39_9ef9364a",
+      "range": {
+        "startLine": 46,
+        "startChar": 9,
+        "endLine": 46,
+        "endChar": 107
+      },
+      "revId": "82aadf5f490e60b46d78dd8c734463e5ec6acd45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "12340490_72ae5ef8",
         "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_caused_by_scheduling.sql",
         "patchSetId": 2
@@ -152,6 +296,30 @@
       "writtenOn": "2022-05-27T15:10:41Z",
       "side": 1,
       "message": "This should be named after the file (or the file named after this view)",
+      "range": {
+        "startLine": 56,
+        "startChar": 12,
+        "endLine": 56,
+        "endChar": 51
+      },
+      "revId": "82aadf5f490e60b46d78dd8c734463e5ec6acd45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b218f20_dd0c790f",
+        "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_caused_by_scheduling.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-06-13T09:12:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12340490_72ae5ef8",
       "range": {
         "startLine": 56,
         "startChar": 12,
