@@ -144,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bad1f709_5756662a",
+        "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_caused_by_scheduling.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-13T20:19:21Z",
+      "side": 1,
+      "message": "Re: task barrages vs long tasks:\nI\u0027m not worried how many scripts we use to achieve the objective, but rather I want to ensure that we are getting directly comparable numbers for both of the sources.\n\nIn particular, this script selects all task barrages where the total duration of the tasks is greater than the threshold and the aosp/2098866 selects all chrome tasks with their duration greater than the threshold.\n\nThe sum of these values can\u0027t really be directly compared, IMO.\n\nMy proposal here would be to focus on the _all input handling interval longer than |threshold| and then see how these slow intervals are affected by various issues. \"The portion of the input handling interval attributed to a specific cause\" is a good way to think about this, IMO.\n\nRe: speed:\nThis is surprising — probably it\u0027s a sign that our join isn\u0027t as effective as it can be.\nWe might want to explicitly sort the `chrome_tasks` by upid/utid and ts before joining them.",
+      "parentUuid": "0d146522_026ceadb",
+      "range": {
+        "startLine": 26,
+        "startChar": 20,
+        "endLine": 26,
+        "endChar": 46
+      },
+      "revId": "82aadf5f490e60b46d78dd8c734463e5ec6acd45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e4c5ae64_e3b68161",
         "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_caused_by_scheduling.sql",
         "patchSetId": 2
