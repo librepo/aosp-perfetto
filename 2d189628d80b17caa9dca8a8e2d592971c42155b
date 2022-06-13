@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bd564175_2469ebb6",
+        "filename": "src/trace_processor/db/typed_column.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-13T11:21:48Z",
+      "side": 1,
+      "message": "The problem is that this is a \"type\" (in the C++ definition of the word type). I\u0027ve reworded to make this clearer - PTAL.",
+      "parentUuid": "36c24b07_9c4d8854",
+      "range": {
+        "startLine": 65,
+        "startChar": 9,
+        "endLine": 65,
+        "endChar": 13
+      },
+      "revId": "2d189628d80b17caa9dca8a8e2d592971c42155b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "265a3866_04f21e54",
         "filename": "src/trace_processor/db/typed_column_internal.h",
         "patchSetId": 1
@@ -54,6 +78,30 @@
       "writtenOn": "2022-06-09T11:47:49Z",
       "side": 1,
       "message": "Maybe this can be refactored? You mentioned it during our conversation.",
+      "range": {
+        "startLine": 92,
+        "startChar": 22,
+        "endLine": 92,
+        "endChar": 44
+      },
+      "revId": "2d189628d80b17caa9dca8a8e2d592971c42155b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21f6367f_0f2b4b7b",
+        "filename": "src/trace_processor/db/typed_column_internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-13T11:21:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "265a3866_04f21e54",
       "range": {
         "startLine": 92,
         "startChar": 22,
