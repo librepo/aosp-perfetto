@@ -75,6 +75,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5ad7e7e_b497f1dc",
+        "filename": "src/trace_processor/containers/bit_vector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-13T12:17:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bda327b7_3ab71d95",
+      "range": {
+        "startLine": 98,
+        "startChar": 32,
+        "endLine": 98,
+        "endChar": 41
+      },
+      "revId": "b126a0f9a0935fdd4a4a24e1f86499f5970cde0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c44e7ef_cac005e3",
@@ -98,6 +122,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccebb05f_c17d5d51",
+        "filename": "src/trace_processor/containers/bit_vector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-13T12:17:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c44e7ef_cac005e3",
+      "range": {
+        "startLine": 99,
+        "startChar": 61,
+        "endLine": 99,
+        "endChar": 62
+      },
+      "revId": "b126a0f9a0935fdd4a4a24e1f86499f5970cde0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2030cfce_b8c8c28f",
@@ -111,6 +159,30 @@
       "writtenOn": "2022-06-13T08:54:38Z",
       "side": 1,
       "message": "Isn\u0027t CountBitsSet() cleaner?",
+      "range": {
+        "startLine": 599,
+        "startChar": 13,
+        "endLine": 599,
+        "endChar": 19
+      },
+      "revId": "b126a0f9a0935fdd4a4a24e1f86499f5970cde0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e47c4cc_e2414e16",
+        "filename": "src/trace_processor/containers/bit_vector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-13T12:17:46Z",
+      "side": 1,
+      "message": "I\u0027d prefer to change this in a follow up as GetNumBitsSet is used in a lot of places in the codebase. Sent aosp/2123374 for this.",
+      "parentUuid": "2030cfce_b8c8c28f",
       "range": {
         "startLine": 599,
         "startChar": 13,
