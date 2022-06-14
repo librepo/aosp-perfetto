@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba60fc02_265aaf19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-06-14T14:22:23Z",
+      "side": 1,
+      "message": "Overall this looks like a useful improvement, but I would like for Perfetto folks to weigh in as well to comment on whether they\u0027re OK with Chrome-specific names to be implemented in this way",
+      "revId": "b50c76e58ff7d9f8280d0925229757494b7c2467",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d5e2bb0_b11c373e",
+        "filename": "ui/src/controller/flow_events_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-06-14T14:22:23Z",
+      "side": 1,
+      "message": "Some comment about what exactly this is? Especially that this chunk looks like a query, but is not a query by itself (e.g. which place it should be interpolated in when using as a part of a query?)",
+      "range": {
+        "startLine": 52,
+        "startChar": 10,
+        "endLine": 52,
+        "endChar": 31
+      },
+      "revId": "b50c76e58ff7d9f8280d0925229757494b7c2467",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "721970de_5f242838",
+        "filename": "ui/src/controller/flow_events_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-06-14T14:22:23Z",
+      "side": 1,
+      "message": "Do you actually need to order this subclause?",
+      "range": {
+        "startLine": 71,
+        "startChar": 6,
+        "endLine": 71,
+        "endChar": 17
+      },
+      "revId": "b50c76e58ff7d9f8280d0925229757494b7c2467",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
