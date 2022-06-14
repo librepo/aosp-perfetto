@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ae809f3f_1d84da04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-14T16:03:24Z",
+      "side": 1,
+      "message": "I\u0027ve briefly talked with Hector about this last week and he seemed okay with it. I\u0027ll still wait for an lgtm from him, however.",
+      "parentUuid": "ba60fc02_265aaf19",
+      "revId": "b50c76e58ff7d9f8280d0925229757494b7c2467",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6d5e2bb0_b11c373e",
         "filename": "ui/src/controller/flow_events_controller.ts",
         "patchSetId": 4
@@ -31,6 +49,30 @@
       "writtenOn": "2022-06-14T14:22:23Z",
       "side": 1,
       "message": "Some comment about what exactly this is? Especially that this chunk looks like a query, but is not a query by itself (e.g. which place it should be interpolated in when using as a part of a query?)",
+      "range": {
+        "startLine": 52,
+        "startChar": 10,
+        "endLine": 52,
+        "endChar": 31
+      },
+      "revId": "b50c76e58ff7d9f8280d0925229757494b7c2467",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e46d1c24_c8c221d1",
+        "filename": "ui/src/controller/flow_events_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-14T16:03:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d5e2bb0_b11c373e",
       "range": {
         "startLine": 52,
         "startChar": 10,
@@ -54,6 +96,30 @@
       "writtenOn": "2022-06-14T14:22:23Z",
       "side": 1,
       "message": "Do you actually need to order this subclause?",
+      "range": {
+        "startLine": 71,
+        "startChar": 6,
+        "endLine": 71,
+        "endChar": 17
+      },
+      "revId": "b50c76e58ff7d9f8280d0925229757494b7c2467",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abdb3b79_fbc18728",
+        "filename": "ui/src/controller/flow_events_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-14T16:03:24Z",
+      "side": 1,
+      "message": "I\u0027m joining by the id down below — in my experience, joins can become really slow without this explicit sort.",
+      "parentUuid": "721970de_5f242838",
       "range": {
         "startLine": 71,
         "startChar": 6,
