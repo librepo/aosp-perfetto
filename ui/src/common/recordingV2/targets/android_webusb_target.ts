@@ -16,6 +16,7 @@ import {assertExists} from '../../../base/logging';
 import {AdbConnectionOverWebusb} from '../adb_connection_over_webusb';
 import {AdbKeyManager} from '../auth/adb_key_manager';
 import {
+  OnTargetUpdatesCallback,
   RecordingTargetV2,
   TargetInfo,
   TracingSession,
@@ -24,7 +25,10 @@ import {
 import {TracedTracingSession} from '../traced_tracing_session';
 
 export class AndroidWebusbTarget implements RecordingTargetV2 {
+  onTargetChanged?: OnTargetUpdatesCallback;
   private adbConnection: AdbConnectionOverWebusb;
+  private androidApiLevel?: number;
+  private hasFetchedDeviceInfo = false;
 
   constructor(private device: USBDevice, keyManager: AdbKeyManager) {
     this.adbConnection = new AdbConnectionOverWebusb(device, keyManager);
@@ -33,8 +37,14 @@ export class AndroidWebusbTarget implements RecordingTargetV2 {
   getInfo(): TargetInfo {
     const name = assertExists(this.device.productName) + ' ' +
         assertExists(this.device.serialNumber) + ' WebUsb';
-    // TODO(octaviant): fetch the OS from the adb connection
-    return {targetType: 'ANDROID', androidApiLevel: 31, name};
+    // We show a default OS version until we fetch the build version from the
+    // device.
+    return {
+      targetType: 'ANDROID',
+      androidApiLevel: this.androidApiLevel || 'UNKNOWN',
+      hasFetchedDeviceInfo: this.hasFetchedDeviceInfo,
+      name,
+    };
   }
 
   // This is called when a usb USBConnectionEvent of type 'disconnect' event is
@@ -48,12 +58,29 @@ export class AndroidWebusbTarget implements RecordingTargetV2 {
       Promise<TracingSession> {
     this.adbConnection.onStatus = tracingSessionListener.onStatus;
     this.adbConnection.onDisconnect = tracingSessionListener.onDisconnect;
+
     const adbStream =
         await this.adbConnection.connectSocket('/dev/socket/traced_consumer');
+
+    if (!this.hasFetchedDeviceInfo) {
+      await this.fetchInfo();
+    }
 
     const tracingSession =
         new TracedTracingSession(adbStream, tracingSessionListener);
     await tracingSession.initConnection();
     return tracingSession;
+  }
+
+  async fetchInfo(): Promise<void> {
+    const version = await this.adbConnection.shellAndGetOutput(
+        'getprop ro.build.version.sdk');
+    this.androidApiLevel = Number(version);
+    this.hasFetchedDeviceInfo = true;
+    console.log('got androidApiLevel: ' + this.androidApiLevel);
+    if (this.onTargetChanged) {
+      console.log('calling onTargetChanged');
+      this.onTargetChanged();
+    }
   }
 }

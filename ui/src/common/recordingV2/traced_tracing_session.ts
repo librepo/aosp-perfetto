@@ -87,6 +87,10 @@ export class TracedTracingSession implements TracingSession {
 
   private pendingStatsMessages = new Array<Deferred<ITraceStats>>();
 
+  // Keeps track if a tracing session has started.
+  // TODO: check if I really need this
+  private hasStarted = false;
+
   // The bytestream is obtained when creating a connection with a target.
   // For instance, the AdbStream is obtained from a connection with an Adb
   // device.
@@ -107,6 +111,12 @@ export class TracedTracingSession implements TracingSession {
     const enableTracingRequestProto =
         EnableTracingRequest.encode(enableTracingRequest).finish();
     this.rpcInvoke('EnableTracing', enableTracingRequestProto);
+    this.hasStarted = true;
+    this.tracingSessionListener.onTraceStarted();
+  }
+
+  hasStartedTracing(): boolean {
+    return this.hasStarted;
   }
 
   cancel(): void {
