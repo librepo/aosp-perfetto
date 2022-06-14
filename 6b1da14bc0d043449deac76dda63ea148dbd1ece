@@ -16,6 +16,24 @@
       "message": "Please, fix the merge conflict.",
       "revId": "6b1da14bc0d043449deac76dda63ea148dbd1ece",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6da08a95_33fe07af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-14T13:58:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b36c6b22_b778e097",
+      "revId": "6b1da14bc0d043449deac76dda63ea148dbd1ece",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
