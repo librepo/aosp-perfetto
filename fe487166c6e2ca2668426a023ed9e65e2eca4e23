@@ -104,6 +104,24 @@
       "parentUuid": "760ac4a4_c061197f",
       "revId": "fe487166c6e2ca2668426a023ed9e65e2eca4e23",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee048fd6_5294c17e",
+        "filename": "ui/src/frontend/help_modal.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-14T17:44:55Z",
+      "side": 1,
+      "message": "I don\u0027t have any better ideas.",
+      "parentUuid": "ae1e6c89_0cd13645",
+      "revId": "fe487166c6e2ca2668426a023ed9e65e2eca4e23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
