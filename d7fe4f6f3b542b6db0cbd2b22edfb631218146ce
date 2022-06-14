@@ -16,6 +16,29 @@
       "message": "ptal, thanks!",
       "revId": "d7fe4f6f3b542b6db0cbd2b22edfb631218146ce",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95fd542f_0bd5cf77",
+        "filename": "gn/standalone/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-14T22:29:02Z",
+      "side": 1,
+      "message": "We should also remove these as well (I added them just yesterday).",
+      "range": {
+        "startLine": 249,
+        "startChar": 17,
+        "endLine": 251,
+        "endChar": 17
+      },
+      "revId": "d7fe4f6f3b542b6db0cbd2b22edfb631218146ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
