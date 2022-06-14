@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22836bb0_a0817410",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-14T11:55:32Z",
+      "side": 1,
+      "message": "Great! Thanks for looking into this. I think it might be better to work the other way round (e.g. new clients opt-in to the new behaviour rather than old clients update to keep the current behaviour) but otherwise just one minor comment.",
+      "revId": "7c70957aec6deda4ff615200b9f742d5b7eb8973",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c61ded24_7c941f19",
+        "filename": "ui/src/frontend/post_message_handler.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-14T11:55:32Z",
+      "side": 1,
+      "message": "If I understand this correctly the idea is that folks who *don\u0027t* want the \u0027multiple messages\u0027 behaviour have to send a \u0027SINGLE-MESSAGE-API\u0027 message before they send the trace in order to remove the listener.\n\nAssuming thats the case:\n\nI think this needs to work the other way round unfortunately. We don\u0027t want to have to go around all the current people who use this API and ask them to change the code to preserve the current behaviour[1]. To be honest I don\u0027t even know all the users, people have an alarming habit of just turning up one day saying they use it. I think it has to work the other-way round: new clients (like Dart) opt-in to the new behaviour.\n\n[1]: https://source.corp.google.com/search?q\u003dperfetto%20PING%20PONG%20f:%5Bjt%5Ds$\u0026sq\u003dpackage:piper%20file:%2F%2Fdepot%2Fgoogle3%20-file:google3%2Fexperimental",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 3
+      },
+      "revId": "7c70957aec6deda4ff615200b9f742d5b7eb8973",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0671a0d_c6f20f28",
+        "filename": "ui/src/frontend/post_message_handler.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-14T11:55:32Z",
+      "side": 1,
+      "message": "Maybe instead of a new message we could add an argument to the \u0027PostedTrace\u0027 data type? (Like `holdOpen`, `keepOpen`, `dontClose` or something). That makes stuff a bit less stateful here.\n\nDon\u0027t worry about the `ArrayBuffer` case that\u0027s just backwards compatibility for old clients.",
+      "range": {
+        "startLine": 97,
+        "startChar": 38,
+        "endLine": 97,
+        "endChar": 64
+      },
+      "revId": "7c70957aec6deda4ff615200b9f742d5b7eb8973",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
