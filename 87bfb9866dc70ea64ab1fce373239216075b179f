@@ -16,6 +16,29 @@
       "message": "PTAL thanks!",
       "revId": "87bfb9866dc70ea64ab1fce373239216075b179f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a2e7398_62503410",
+        "filename": "src/trace_processor/sqlite/create_function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-06-14T13:45:57Z",
+      "side": 1,
+      "message": "Optional: size_t",
+      "range": {
+        "startLine": 75,
+        "startChar": 9,
+        "endLine": 75,
+        "endChar": 17
+      },
+      "revId": "87bfb9866dc70ea64ab1fce373239216075b179f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
