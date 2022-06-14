@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b63b12ad_525dfec6",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-14T16:17:30Z",
+      "side": 1,
+      "message": "Good point — for now this should work only with visualised arg tracks (the code is not too far from being more general, but things would probably fall apart if we ask ).",
+      "parentUuid": "8871c02a_81a26c99",
+      "range": {
+        "startLine": 249,
+        "startChar": 2,
+        "endLine": 249,
+        "endChar": 14
+      },
+      "revId": "9d3437ab086fb66fd04df9b9c156ff175a63d413",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8fc607c0_138aae18",
         "filename": "ui/src/common/state.ts",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2022-06-14T14:06:11Z",
       "side": 1,
       "message": "You\u0027ll have to bump up the state version in order for permalinks not to break",
+      "range": {
+        "startLine": 444,
+        "startChar": 2,
+        "endLine": 444,
+        "endChar": 16
+      },
+      "revId": "9d3437ab086fb66fd04df9b9c156ff175a63d413",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1b0cad3_9f54fb62",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-14T16:17:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fc607c0_138aae18",
       "range": {
         "startLine": 444,
         "startChar": 2,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "42949916_1a30c9d1",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 983,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-14T16:17:30Z",
+      "side": 1,
+      "message": "It\u0027s a boolean, but it\u0027s encoded as a 0/1 value in the args.",
+      "parentUuid": "b563a580_9fb3d7bd",
+      "range": {
+        "startLine": 983,
+        "startChar": 12,
+        "endLine": 983,
+        "endChar": 34
+      },
+      "revId": "9d3437ab086fb66fd04df9b9c156ff175a63d413",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a1a6e9b0_36ef5c04",
         "filename": "ui/src/controller/visualised_args_controller.ts",
         "patchSetId": 3
@@ -95,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "92a8e28a_d4a3d863",
+        "filename": "ui/src/controller/visualised_args_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-14T16:17:30Z",
+      "side": 1,
+      "message": "It tells me that replaceAll doesn\u0027t exist.",
+      "parentUuid": "a1a6e9b0_36ef5c04",
+      "range": {
+        "startLine": 43,
+        "startChar": 39,
+        "endLine": 43,
+        "endChar": 60
+      },
+      "revId": "9d3437ab086fb66fd04df9b9c156ff175a63d413",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cc843b31_fd00412d",
         "filename": "ui/src/controller/visualised_args_controller.ts",
         "patchSetId": 3
@@ -106,6 +202,30 @@
       "writtenOn": "2022-06-14T14:06:11Z",
       "side": 1,
       "message": "Any reason this is an explicit join instead of EXTRACT_ARG?",
+      "range": {
+        "startLine": 70,
+        "startChar": 14,
+        "endLine": 70,
+        "endChar": 42
+      },
+      "revId": "9d3437ab086fb66fd04df9b9c156ff175a63d413",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8341c155_518f74dd",
+        "filename": "ui/src/controller/visualised_args_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-14T16:17:30Z",
+      "side": 1,
+      "message": "Yes – |display_value| is available only through querying args directly (EXTRACT_ARG returns the value of the corresponding type).",
+      "parentUuid": "cc843b31_fd00412d",
       "range": {
         "startLine": 70,
         "startChar": 14,
@@ -141,6 +261,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e351bfa8_2a530dd0",
+        "filename": "ui/src/controller/visualised_args_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-14T16:17:30Z",
+      "side": 1,
+      "message": "run() is an override from the parent Controller class, so I don\u0027t think that this is actually possible?",
+      "parentUuid": "1b506031_3e3d7c86",
+      "range": {
+        "startLine": 85,
+        "startChar": 11,
+        "endLine": 85,
+        "endChar": 15
+      },
+      "revId": "9d3437ab086fb66fd04df9b9c156ff175a63d413",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2d0b138b_a0ef1d63",
         "filename": "ui/src/frontend/chrome_slice_panel.ts",
         "patchSetId": 3
@@ -152,6 +296,30 @@
       "writtenOn": "2022-06-14T14:06:11Z",
       "side": 1,
       "message": "Nit: \"argument\"",
+      "range": {
+        "startLine": 302,
+        "startChar": 25,
+        "endLine": 302,
+        "endChar": 28
+      },
+      "revId": "9d3437ab086fb66fd04df9b9c156ff175a63d413",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bbbf7d7_d0dc6bbf",
+        "filename": "ui/src/frontend/chrome_slice_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-14T16:17:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d0b138b_a0ef1d63",
       "range": {
         "startLine": 302,
         "startChar": 25,
