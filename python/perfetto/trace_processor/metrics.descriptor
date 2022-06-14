@@ -563,8 +563,8 @@ maxRuntime$
 0protos/perfetto/metrics/android/simpleperf.protoperfetto.protos"<
 AndroidSimpleperfMetric!
 urgent_ratio (RurgentRatio
-ž'
-4protos/perfetto/metrics/android/startup_metric.protoperfetto.protos6protos/perfetto/metrics/android/process_metadata.proto"œ&
+—(
+4protos/perfetto/metrics/android/startup_metric.protoperfetto.protos6protos/perfetto/metrics/android/process_metadata.proto"•'
 AndroidStartupMetricG
 startup (2-.perfetto.protos.AndroidStartupMetric.StartupRstartupà
 TaskStateBreakdown$
@@ -635,10 +635,12 @@ odexStatus-
 EventTimestamps'
 intent_received (RintentReceived
 first_frame (R
-firstFramea
+firstFrameÙ
 SystemState'
 dex2oat_running (Rdex2oatRunning)
-installd_running (RinstalldRunning‰
+installd_running (RinstalldRunning<
+broadcast_dispatched_count (RbroadcastDispatchedCount8
+broadcast_received_count (RbroadcastReceivedCount‰
 Startup
 
 startup_id (R	startupId!
