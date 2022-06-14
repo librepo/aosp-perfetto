@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8871c02a_81a26c99",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-06-14T14:06:11Z",
+      "side": 1,
+      "message": "Is this something that you should be able to call for arbitrary track, or just a custom one? (e.g. those argument tracks you\u0027re adding in this CL)",
+      "range": {
+        "startLine": 249,
+        "startChar": 2,
+        "endLine": 249,
+        "endChar": 14
+      },
+      "revId": "9d3437ab086fb66fd04df9b9c156ff175a63d413",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fc607c0_138aae18",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-06-14T14:06:11Z",
+      "side": 1,
+      "message": "You\u0027ll have to bump up the state version in order for permalinks not to break",
+      "range": {
+        "startLine": 444,
+        "startChar": 2,
+        "endLine": 444,
+        "endChar": 16
+      },
+      "revId": "9d3437ab086fb66fd04df9b9c156ff175a63d413",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b563a580_9fb3d7bd",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 983,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-06-14T14:06:11Z",
+      "side": 1,
+      "message": "I am really confused by this. You use NUM_NULL before, suggesting that this should be a number, but using false here? Also if this is supposed to be a number, \"is\" is a bad prefix for a name",
+      "range": {
+        "startLine": 983,
+        "startChar": 12,
+        "endLine": 983,
+        "endChar": 34
+      },
+      "revId": "9d3437ab086fb66fd04df9b9c156ff175a63d413",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1a6e9b0_36ef5c04",
+        "filename": "ui/src/controller/visualised_args_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-06-14T14:06:11Z",
+      "side": 1,
+      "message": "Use replaceAll instead",
+      "range": {
+        "startLine": 43,
+        "startChar": 39,
+        "endLine": 43,
+        "endChar": 60
+      },
+      "revId": "9d3437ab086fb66fd04df9b9c156ff175a63d413",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc843b31_fd00412d",
+        "filename": "ui/src/controller/visualised_args_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-06-14T14:06:11Z",
+      "side": 1,
+      "message": "Any reason this is an explicit join instead of EXTRACT_ARG?",
+      "range": {
+        "startLine": 70,
+        "startChar": 14,
+        "endLine": 70,
+        "endChar": 42
+      },
+      "revId": "9d3437ab086fb66fd04df9b9c156ff175a63d413",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b506031_3e3d7c86",
+        "filename": "ui/src/controller/visualised_args_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-06-14T14:06:11Z",
+      "side": 1,
+      "message": "If you mark the run() function as async, you should be able to just use await on this.engine.query call in order to avoid nesting level here",
+      "range": {
+        "startLine": 85,
+        "startChar": 11,
+        "endLine": 85,
+        "endChar": 15
+      },
+      "revId": "9d3437ab086fb66fd04df9b9c156ff175a63d413",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d0b138b_a0ef1d63",
+        "filename": "ui/src/frontend/chrome_slice_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-06-14T14:06:11Z",
+      "side": 1,
+      "message": "Nit: \"argument\"",
+      "range": {
+        "startLine": 302,
+        "startChar": 25,
+        "endLine": 302,
+        "endChar": 28
+      },
+      "revId": "9d3437ab086fb66fd04df9b9c156ff175a63d413",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
