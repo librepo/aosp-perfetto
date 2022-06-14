@@ -39,6 +39,30 @@
       },
       "revId": "d7fe4f6f3b542b6db0cbd2b22edfb631218146ce",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e87d77e_4b4ce40a",
+        "filename": "gn/standalone/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-14T22:29:42Z",
+      "side": 1,
+      "message": "Ah but hang on this breaks things because I now have instructions gated on this. Should we just not just disable enable_perfetto_x64_cpu_opt on Mac?",
+      "parentUuid": "95fd542f_0bd5cf77",
+      "range": {
+        "startLine": 249,
+        "startChar": 17,
+        "endLine": 251,
+        "endChar": 17
+      },
+      "revId": "d7fe4f6f3b542b6db0cbd2b22edfb631218146ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
