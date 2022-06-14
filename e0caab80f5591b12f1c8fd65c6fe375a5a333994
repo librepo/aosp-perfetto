@@ -16,6 +16,46 @@
       "message": "Ptal.",
       "revId": "e0caab80f5591b12f1c8fd65c6fe375a5a333994",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "add45188_da0846f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-14T11:15:35Z",
+      "side": 1,
+      "message": "lgtm % nits",
+      "revId": "e0caab80f5591b12f1c8fd65c6fe375a5a333994",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c2031a4_4772ca0b",
+        "filename": "ui/src/common/recordingV2/recording_interfaces_v2.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-14T11:15:35Z",
+      "side": 1,
+      "message": "nit: small naming thing. Could this be `isOpen` and the internal boolean be `isStreamOpen` (or we sometimes also use a leading underscore `_` like here: https://source.corp.google.com/android/external/perfetto/ui/src/frontend/globals.ts;l\u003d189?q\u003df:%5C.ts$%20_%5Ba-zA-Z%5D%2B:\u0026sq\u003dpackage:android$%20f:external%2Fperfetto so:\n\n  private _isOpen: boolean\n  isOpen(): boolean {\n    return _isOpen;\n  }\n  \nOtherwise everywhere one has to write:\n\n  const myStream: ByteStream \u003d bar();\n  myStream.isStreamOpen();\n  \nand it\u0027s like \u0027yeah, we know it\u0027s a stream already\u0027",
+      "range": {
+        "startLine": 106,
+        "startChar": 2,
+        "endLine": 106,
+        "endChar": 14
+      },
+      "revId": "e0caab80f5591b12f1c8fd65c6fe375a5a333994",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

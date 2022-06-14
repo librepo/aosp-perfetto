@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39ddf81e_5951c1f3",
+        "filename": "ui/src/common/recordingV2/recording_interfaces_v2.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-14T11:15:35Z",
+      "side": 1,
+      "message": "I think readonly would work with a getter. e.g.:\n\n  get closed() {\n    return this.closed_;\n  }\n  \nbut this is fine also.",
+      "parentUuid": "01680afa_ca11d3a8",
+      "range": {
+        "startLine": 104,
+        "startChar": 2,
+        "endLine": 104,
+        "endChar": 8
+      },
+      "revId": "d395e2cf21336d9cdbb118ef58867afbd00743a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c57cc60d_6bdf4442",
@@ -96,6 +120,24 @@
       "side": 1,
       "message": "Yes, was planning a follow up but I\u0027ll put it here since it\u0027s a 2 line change anyway.",
       "parentUuid": "c57cc60d_6bdf4442",
+      "revId": "d395e2cf21336d9cdbb118ef58867afbd00743a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae05d76e_80657d28",
+        "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-14T11:15:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2dc1bcd6_450b628c",
       "revId": "d395e2cf21336d9cdbb118ef58867afbd00743a2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

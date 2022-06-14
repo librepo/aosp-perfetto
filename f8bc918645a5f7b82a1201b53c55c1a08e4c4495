@@ -16,6 +16,24 @@
       "message": "This is a bug from a previous CL. I forgot to set this boolean when returning from the method.",
       "revId": "f8bc918645a5f7b82a1201b53c55c1a08e4c4495",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "777765e2_7fa71625",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-14T11:15:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1dd76a94_91b7639a",
+      "revId": "f8bc918645a5f7b82a1201b53c55c1a08e4c4495",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
