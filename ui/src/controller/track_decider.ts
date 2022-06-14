@@ -948,7 +948,7 @@ class TrackDecider {
           thread_track.utid as utid,
           thread_track.id as trackId,
           thread_track.name as trackName,
-          EXTRACT_ARG(thread_track.source_arg_set_id,
+          EXTRACT_ARG(thread_track.source_arg_set_id, 
                       'is_root_in_scope') as isDefaultTrackForScope,
           tid,
           thread.name as threadName,

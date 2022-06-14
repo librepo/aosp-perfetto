@@ -71,8 +71,13 @@ class TrackShell implements m.ClassComponent<TrackShellAttrs> {
 
     const dragClass = this.dragging ? `drag` : '';
     const dropClass = this.dropping ? `drop-${this.dropping}` : '';
+    const backgroundColourClass = this.attrs === undefined ?
+        '' :
+        (this.attrs.trackState.alternatingBackgroundColor ?
+             '.alternating-thread-track' :
+             '');
     return m(
-        `.track-shell[draggable=true]`,
+        `.track-shell[draggable=true] ${backgroundColourClass}`,
         {
           class: `${highlightClass} ${dragClass} ${dropClass}`,
           onmousedown: this.onmousedown.bind(this),

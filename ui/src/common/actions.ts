@@ -121,7 +121,9 @@ function clearTraceState(state: StateDraft) {
   state.newEngineMode = newEngineMode;
 }
 
-function rank(ts: TrackState): number[] {
+// Rank returns two keys - both are used for sorting, but only the primary one
+// is used to generate alternating background colours for tracks.
+function rank(ts: TrackState): {primaryKey: number[], secondaryKey: number[]} {
   const hpRank = rankIndex(ts.kind, highPriorityTrackOrder);
   const lpRank = rankIndex(ts.kind, lowPriorityTrackOrder);
   // TODO(hjd): Create sortBy object on TrackState to avoid this cast.
@@ -132,13 +134,15 @@ function rank(ts: TrackState): number[] {
   // Within the same |tid|, the default track should be the last one, as the
   // rest typically contain the properties associated with the thread and so
   // should be displayed above.
-  return [
-    hpRank,
-    ts.trackKindPriority.valueOf(),
-    lpRank,
-    tid,
-    isDefaultTrackForScope,
-  ];
+  return {
+    primaryKey: [
+      hpRank,
+      ts.trackKindPriority.valueOf(),
+      lpRank,
+      tid,
+    ],
+    secondaryKey: [isDefaultTrackForScope],
+  };
 }
 
 function rankIndex<T>(element: T, array: T[]): number {
@@ -352,17 +356,42 @@ export const StateActions = {
     // rather than T1, T10, T11, ..., T2, T20, T21 .
     const coll = new Intl.Collator([], {sensitivity: 'base', numeric: true});
     for (const group of Object.values(state.trackGroups)) {
+      const compareArrays = (a: number[], b: number[]) => {
+        for (let i = 0; i < a.length; i++) {
+          if (a[i] !== b[i]) {
+            return a[i] - b[i];
+          }
+        }
+        return 0;
+      };
+
       group.tracks.sort((a: string, b: string) => {
         const aRank = rank(state.tracks[a]);
         const bRank = rank(state.tracks[b]);
-        for (let i = 0; i < aRank.length; i++) {
-          if (aRank[i] !== bRank[i]) return aRank[i] - bRank[i];
-        }
+
+        const primaryKeysComparison =
+            compareArrays(aRank.primaryKey, bRank.primaryKey);
+        if (primaryKeysComparison !== 0) return primaryKeysComparison;
+        const secondaryKeysComparison =
+            compareArrays(aRank.secondaryKey, bRank.secondaryKey);
+        if (secondaryKeysComparison !== 0) return secondaryKeysComparison;
 
         const aName = state.tracks[a].name.toLocaleLowerCase();
         const bName = state.tracks[b].name.toLocaleLowerCase();
         return coll.compare(aName, bName);
       });
+
+      let backgroundColor = true;
+      let lastRank = undefined;
+      for (const track of group.tracks) {
+        const newRank = rank(state.tracks[track]);
+        if (lastRank !== undefined &&
+            compareArrays(lastRank.primaryKey, newRank.primaryKey) !== 0) {
+          backgroundColor = !backgroundColor;
+        }
+        state.tracks[track].alternatingBackgroundColor = backgroundColor;
+        lastRank = newRank;
+      }
     }
   },
 
