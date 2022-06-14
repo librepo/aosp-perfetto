@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d85b6faa_0b3d98f8",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-06-14T15:17:34Z",
+      "side": 1,
+      "message": "Not sure I understand the point of that second array? If you\u0027re going to compare lexicographically by a first one and then second, wouldn\u0027t it just be the same thing as to add additional value to the first one?",
+      "range": {
+        "startLine": 142,
+        "startChar": 5,
+        "endLine": 144,
+        "endChar": 3
+      },
+      "revId": "c50fb3f1b1bfb7a826f0c675230aafaf6ddf8cc3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2c01f10_816cd95f",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-06-14T15:17:34Z",
+      "side": 1,
+      "message": "Good opportunity to extract a function doing lexicographic comparison of two number arrays",
+      "range": {
+        "startLine": 323,
+        "startChar": 8,
+        "endLine": 325,
+        "endChar": 9
+      },
+      "revId": "c50fb3f1b1bfb7a826f0c675230aafaf6ddf8cc3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
