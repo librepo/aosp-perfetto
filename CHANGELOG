@@ -2,7 +2,7 @@ Unreleased:
   Tracing service and probes:
     *
   Trace Processor:
-    *
+    * Removed -mavx2 for x64 MacOS since it caused issues for CIs.
   UI:
     *
   SDK:
