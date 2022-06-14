@@ -24,7 +24,7 @@ export interface TargetFactory {
   readonly kind: string;
 
   // Executed when devices connect or disconnect.
-  onDevicesChanged?: OnTargetChangedCallback;
+  onDevicesChanged?: OnTargetUpdatesCallback;
 
   getName(): string;
 
@@ -45,7 +45,10 @@ export interface AndroidTargetInfo {
   // This is the Android API level. For instance, it can be 32, 31, 30 etc.
   // It is the "API level" column here:
   // https://source.android.com/setup/start/build-numbers
-  androidApiLevel: number;
+  // The default value is 'UNKNOWN' because it will return false on all
+  // arithmetic comparisons: '===' '<=', '>'  etc.
+  androidApiLevel: number|'UNKNOWN';
+  hasFetchedDeviceInfo: boolean;
 }
 
 export interface OtherTargetInfo {
@@ -61,6 +64,10 @@ export type TargetInfo = AndroidTargetInfo|OtherTargetInfo;
 // It creates tracing sessions which are used by the UI. For Android, it manages
 // the connection with the device.
 export interface RecordingTargetV2 {
+  // Executed when the target info is updated. This is used by Android targets
+  // connected through WebUSB, where we fetch the API version from the device.
+  onTargetChanged?: OnTargetUpdatesCallback;
+
   // Allows targets to surface target specific information such as
   // well known key/value pairs: OS, targetType('ANDROID', 'CHROME', etc.)
   getInfo(): TargetInfo;
@@ -90,6 +97,9 @@ export interface TracingSession {
   // Returns the percentage of the trace buffer that is currently being
   // occupied.
   getTraceBufferUsage(): Promise<number>;
+
+  // Returns true if the tracing session has started tracing.
+  hasStartedTracing(): boolean;
 }
 
 // Connection with an Adb device. Implementations will have logic specific to
@@ -106,6 +116,12 @@ export interface ByteStream {
   isOpen(): boolean;
   write(data: string|Uint8Array): void;
   close(): void;
+}
+
+
+// Called when the tracing started on a tracing session.
+export interface OnTraceStarted {
+  (): void;
 }
 
 // Handles binary messages received over the ByteStream.
@@ -139,8 +155,8 @@ export interface OnDisconnectCallback {
 
 // Called when there is a change of targets.
 // For instance, it's used when an Adb device becomes connected/disconnected.
-export interface OnTargetChangedCallback {
-  (): void;
+export interface OnTargetUpdatesCallback {
+  (): Promise<void>|void;
 }
 
 // A collection of callbacks that is passed to RecordingTargetV2 and
@@ -148,6 +164,7 @@ export interface OnTargetChangedCallback {
 // recording code is not coupled with the rendering logic.
 export interface TracingSessionListener {
   onTraceData: OnTraceDataCallback;
+  onTraceStarted: OnTraceStarted;
   onStatus: OnMessageCallback;
   onDisconnect: OnDisconnectCallback;
   onError: OnMessageCallback;
