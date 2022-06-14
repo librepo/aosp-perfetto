@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee0a8338_26762e06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-14T17:14:53Z",
+      "side": 1,
+      "message": "Seems like `tools/gen_all` has not been run: please run this and re-upload.",
+      "revId": "9dbbe9f7596f78464098aedbaaaebbb14e269f73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
