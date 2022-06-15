@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a0937a4_7d33631d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1336478
+      },
+      "writtenOn": "2022-06-15T22:51:17Z",
+      "side": 1,
+      "message": "Hi Primiano, \n\nplease take a look, thank you.",
+      "revId": "ee2591487ac163d067b52db6dace224a46349664",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
