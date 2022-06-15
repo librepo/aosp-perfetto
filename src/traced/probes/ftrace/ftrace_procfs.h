@@ -58,9 +58,23 @@ class FtraceProcfs {
 
   virtual std::string ReadPageHeaderFormat() const;
 
-  // Read the triggers for event with the given |group| and |name|.
-  std::string ReadEventTrigger(const std::string& group,
-                               const std::string& name) const;
+  // Get all triggers for event with the given |group| and |name|.
+  std::vector<std::string> ReadEventTriggers(const std::string& group,
+                                             const std::string& name) const;
+
+  // Create an event trigger for the given |group| and |name|.
+  bool CreateEventTrigger(const std::string& group,
+                          const std::string& name,
+                          const std::string& trigger);
+
+  // Remove an event trigger for the given |group| and |name|.
+  bool RemoveEventTrigger(const std::string& group,
+                          const std::string& name,
+                          const std::string& trigger);
+
+  // Remove all event trigger for the given |group| and |name|.
+  bool RemoveAllEventTriggers(const std::string& group,
+                              const std::string& name);
 
   // Read the printk formats file.
   std::string ReadPrintkFormats() const;
@@ -140,6 +154,14 @@ class FtraceProcfs {
  private:
   // Checks the trace file is present at the given root path.
   static bool CheckRootPath(const std::string& root);
+
+  // Sets up any associated event trigger before enabling the event
+  void MaybeSetUpEventTriggers(const std::string& group,
+                               const std::string& name);
+
+  // Tears down any associated event trigger after disabling the event
+  void MaybeTearDownEventTriggers(const std::string& group,
+                                  const std::string& name);
 
   bool WriteNumberToFile(const std::string& path, size_t value);
 
