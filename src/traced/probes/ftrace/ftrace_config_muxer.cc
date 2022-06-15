@@ -95,10 +95,39 @@ void IntersectInPlace(const std::vector<std::string>& unsorted_a,
   *out = std::move(v);
 }
 
-bool SupportsRssStatThrottled(const FtraceProcfs& ftrace_procfs) {
-  const auto trigger_info = ftrace_procfs.ReadEventTrigger("kmem", "rss_stat");
+bool SupportsRssStatThrottled(FtraceProcfs& ftrace_procfs) {
+  std::string group = "synthetic";
+  std::string name = "rss_stat_throttled";
+  std::string trigger = "hist:keys=common_pid:div_res=8006/2";
+  std::string trigger_match =
+      "hist:keys=common_pid:vals=hitcount:div_res=4003:sort=hitcount:size=2048";
 
-  return trigger_info.find("rss_stat_throttled") != std::string::npos;
+  // Attempt to create a hist trigger on rss_stat_throttled
+  // synthetic event using division operator.
+  // If the trigger is created, we know:
+  //   1. synthetic/rss_stat_throttled event is present.
+  //   2. Division arithmetic operation (/) is supported
+  //      in event histogram trigger expressions.
+  if (!ftrace_procfs.CreateEventTrigger(group, name, trigger)) {
+    PERFETTO_PLOG("Failed to create test trigger '%s' on '%s:%s'",
+                  trigger.c_str(), group.c_str(), name.c_str());
+  }
+
+  auto triggers = ftrace_procfs.ReadEventTriggers(group, name);
+  bool supported = false;
+  for (const auto& t : triggers) {
+    if (t == trigger_match) {
+      supported = true;
+      break;
+    }
+  }
+
+  if (!ftrace_procfs.RemoveAllEventTriggers(group, name)) {
+    PERFETTO_PLOG("Failed to tear down triggers on '%s:%s'", group.c_str(),
+                  name.c_str());
+  }
+
+  return supported;
 }
 
 // This is just to reduce binary size and stack frame size of the insertions.
