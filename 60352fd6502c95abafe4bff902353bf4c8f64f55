@@ -16,6 +16,29 @@
       "message": "PTAL?",
       "revId": "60352fd6502c95abafe4bff902353bf4c8f64f55",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11c9dd98_d13f1c08",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1204,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-15T18:57:06Z",
+      "side": 1,
+      "message": "I don\u0027t think this is going to work. Pretty sure you\u0027ll need to store the string as a variable otherwise you\u0027ll get a use-after-free.",
+      "range": {
+        "startLine": 1204,
+        "startChar": 8,
+        "endLine": 1204,
+        "endChar": 71
+      },
+      "revId": "60352fd6502c95abafe4bff902353bf4c8f64f55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
