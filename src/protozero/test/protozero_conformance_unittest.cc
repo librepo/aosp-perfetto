@@ -18,6 +18,13 @@
 #include <memory>
 #include <vector>
 
+// This defines TRUE/FALSE on Mac which can cause issues if generated
+// protozero code uses TRUE/FALSE so include it here to test that:
+#include "perfetto/base/build_config.h"
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_MAC)
+#include <mach/boolean.h>
+#endif  // PERFETTO_BUILDFLAG(PERFETTO_OS_MAC)
+
 #include "perfetto/protozero/message_handle.h"
 #include "perfetto/protozero/packed_repeated_fields.h"
 #include "perfetto/protozero/scattered_heap_buffer.h"
