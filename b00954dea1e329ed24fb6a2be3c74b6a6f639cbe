@@ -340,6 +340,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44d3ad56_5fd849b2",
+        "filename": "ui/src/common/recordingV2/recording_interfaces_v2.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-15T15:15:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75a00bf0_b02d78e3",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 41
+      },
+      "revId": "b00954dea1e329ed24fb6a2be3c74b6a6f639cbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26d93b71_30dc8ce1",
