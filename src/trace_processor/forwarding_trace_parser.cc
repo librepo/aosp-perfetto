@@ -103,6 +103,17 @@ util::Status ForwardingTraceParser::Parse(TraceBlobView blob) {
         reader_.reset(new NinjaLogParser(context_));
         break;
       }
+      case kFuchsiaExtendedTraceType: {
+        PERFETTO_DLOG("Fuchsia extended trace detected");
+        if (context_->fuchsia_extended_trace_parser &&
+            context_->fuchsia_trace_tokenizer &&
+            context_->fuchsia_trace_parser) {
+          reader_ = std::move(context_->fuchsia_extended_trace_parser);
+        } else {
+          return util::ErrStatus("Fuchsia support is disabled");
+        }
+        break;
+      }
       case kFuchsiaTraceType: {
         PERFETTO_DLOG("Fuchsia trace detected");
         if (context_->fuchsia_trace_parser &&
@@ -159,6 +170,20 @@ TraceType GuessTraceType(const uint8_t* data, size_t size) {
     return kUnknownTraceType;
   std::string start(reinterpret_cast<const char*>(data),
                     std::min<size_t>(size, kGuessTraceMaxLookahead));
+
+  if (size >= 1024) {
+    struct Header {
+      char name[100];
+      char unused[8 + 8 + 8 + 12 + 12 + 8 + 1 + 100];
+      char magic[6];
+    } header;
+    memcpy(&header, data, sizeof(header));
+    if (strcmp(header.name, "fuchsia_trace.fxt") == 0 &&
+        strcmp(header.magic, "ustar") == 0) {
+      return kFuchsiaExtendedTraceType;
+    }
+  }
+
   if (size >= 8) {
     uint64_t first_word;
     memcpy(&first_word, data, sizeof(first_word));
