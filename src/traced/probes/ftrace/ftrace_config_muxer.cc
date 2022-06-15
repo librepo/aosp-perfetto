@@ -95,10 +95,14 @@ void IntersectInPlace(const std::vector<std::string>& unsorted_a,
   *out = std::move(v);
 }
 
-bool SupportsRssStatThrottled(const FtraceProcfs& ftrace_procfs) {
-  const auto trigger_info = ftrace_procfs.ReadEventTrigger("kmem", "rss_stat");
+bool SupportsRssStatThrottled(FtraceProcfs& ftrace_procfs) {
+  std::string group = "synthetic";
+  std::string name = "rss_stat_throttled";
 
-  return trigger_info.find("rss_stat_throttled") != std::string::npos;
+  // Attempt to create rss_stat_throttled hist trigger */
+  bool ret = ftrace_procfs.MaybeSetUpEventTriggers(group, name);
+
+  return ret && ftrace_procfs.MaybeTearDownEventTriggers(group, name);
 }
 
 // This is just to reduce binary size and stack frame size of the insertions.
