@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a37db419_c42d3fe9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-06-15T12:55:02Z",
+      "side": 1,
+      "message": "Done. It wasn\u0027t done in previous code changes because I forgot to do it :)\nScreenshots are checked on CI, which shows up as CR-1 from the bot, but does not prevent submission - I usually check the results before pressing submit but forgot about it this time",
+      "parentUuid": "385de23f_21214644",
+      "revId": "c4ec48a90803adbc248ce73b50709de0c8bd7613",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "080e82f5_cc9cf5ae",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
