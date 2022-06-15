@@ -102,13 +102,18 @@ int StatsTable::Cursor::Column(sqlite3_context* ctx, int N) {
       break;
     case Column::kValue:
       if (stats::kTypes[key_] == stats::kIndexed) {
-        sqlite3_result_int64(ctx, index_->second);
+        sqlite3_result_int64(ctx, index_->second.value);
       } else {
         sqlite3_result_int64(ctx, storage_->stats()[key_].value);
       }
       break;
     case Column::kDescription:
-      sqlite3_result_text(ctx, stats::kDescriptions[key_], -1, kSqliteStatic);
+      if (stats::kTypes[key_] == stats::kIndexed) {
+        sqlite3_result_text(ctx, index_->second.error_details.c_str(), -1,
+                            sqlite_utils::kSqliteTransient);
+      } else {
+        sqlite3_result_text(ctx, stats::kDescriptions[key_], -1, kSqliteStatic);
+      }
       break;
     default:
       PERFETTO_FATAL("Unknown column %d", N);
