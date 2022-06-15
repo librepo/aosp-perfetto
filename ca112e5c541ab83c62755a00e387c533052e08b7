@@ -33,6 +33,24 @@
       "message": "You can ignore this change and the one on 429-440. They will be significantly changed after rebasing over aosp/2116058, where I\u0027ve changed how the tracing session is handled.",
       "revId": "ca112e5c541ab83c62755a00e387c533052e08b7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8b76662_ba803485",
+        "filename": "ui/src/frontend/record_page_v2.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-15T13:43:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e6e4767_7a37298b",
+      "revId": "ca112e5c541ab83c62755a00e387c533052e08b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
