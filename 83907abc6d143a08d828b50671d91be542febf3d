@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a91fd9a7_18509000",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-15T15:05:08Z",
+      "side": 1,
+      "message": "Ptal",
+      "revId": "83907abc6d143a08d828b50671d91be542febf3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c68a9800_f378bec8",
@@ -14,6 +31,30 @@
       "writtenOn": "2022-06-15T14:45:48Z",
       "side": 1,
       "message": "why this is not called OnTargetChangedCallback? (i.e. matching the name of the member var)",
+      "range": {
+        "startLine": 71,
+        "startChar": 20,
+        "endLine": 71,
+        "endChar": 43
+      },
+      "revId": "83907abc6d143a08d828b50671d91be542febf3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3e95c55_eb99fedb",
+        "filename": "ui/src/common/recordingV2/recording_interfaces_v2.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-15T15:05:08Z",
+      "side": 1,
+      "message": "I\u0027m reusing the same callback for:\n1. In the targetFactory, when new targets are added/removed.\n2. In the target, when I get the Android API information:\n```\n  async fetchInfo(): Promise\u003cvoid\u003e {\n    const version \u003d await this.adbConnection.shellAndGetOutput(\n        \u0027getprop ro.build.version.sdk\u0027);\n    this.androidApiLevel \u003d Number(version);\n    this.hasFetchedDeviceInfo \u003d true;\n    if (this.onTargetChanged) {\n      this.onTargetChanged();\n    }\n  }\n```\n\nI need a common name that handles both usecases.\n\nIn aosp/2116058 I\u0027ve introduced separate callbacks, but you suggested using the same one:\n\u003e Can we at least reuse the OnTargetChangedCallback for this rather than introducing a new callback?\n\nhttps://screenshot.googleplex.com/6yRQZxZW7J2BnmB",
+      "parentUuid": "c68a9800_f378bec8",
       "range": {
         "startLine": 71,
         "startChar": 20,
@@ -49,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "519b2d2d_dc7ebc36",
+        "filename": "ui/src/common/recordingV2/recording_interfaces_v2.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-15T15:05:08Z",
+      "side": 1,
+      "message": "Because it can be async:\n\n```\nconst onDevicesChanged: OnTargetUpdatesCallback \u003d async () \u003d\u003e {\n  await assignRecordingTarget(targetFactoryRegistry.listTargets()[0]);\n};\n```",
+      "parentUuid": "2898b67c_5830db7e",
+      "range": {
+        "startLine": 153,
+        "startChar": 6,
+        "endLine": 153,
+        "endChar": 19
+      },
+      "revId": "83907abc6d143a08d828b50671d91be542febf3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5938969d_ee5d095b",
         "filename": "ui/src/common/recordingV2/target_factories/android_webusb_target_factory.ts",
         "patchSetId": 3
@@ -72,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4b59a0f3_60f40259",
+        "filename": "ui/src/common/recordingV2/target_factories/android_webusb_target_factory.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-15T15:05:08Z",
+      "side": 1,
+      "message": "I\u0027m reusing the same callback for:\n1. In the targetFactory, when new targets are added/removed.\n2. In the target, when I get the Android API information:\n```\n  async fetchInfo(): Promise\u003cvoid\u003e {\n    const version \u003d await this.adbConnection.shellAndGetOutput(\n        \u0027getprop ro.build.version.sdk\u0027);\n    this.androidApiLevel \u003d Number(version);\n    this.hasFetchedDeviceInfo \u003d true;\n    if (this.onTargetChanged) {\n      this.onTargetChanged();\n    }\n  }\n```\n\nI need a common name that handles both usecases.\n\nIn aosp/2116058 I\u0027ve introduced separate callbacks, but you suggested using the same one:\n\u003e Can we at least reuse the OnTargetChangedCallback for this rather than introducing a new callback?\n\nhttps://screenshot.googleplex.com/6yRQZxZW7J2BnmB",
+      "parentUuid": "5938969d_ee5d095b",
+      "range": {
+        "startLine": 46,
+        "startChar": 21,
+        "endLine": 46,
+        "endChar": 44
+      },
+      "revId": "83907abc6d143a08d828b50671d91be542febf3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f0c2831a_dedd137d",
         "filename": "ui/src/common/recordingV2/targets/android_webusb_target.ts",
         "patchSetId": 3
@@ -83,6 +172,30 @@
       "writtenOn": "2022-06-15T14:45:48Z",
       "side": 1,
       "message": "what is the semantic of this, can you clarify? WHat is the user supposed to do with this?",
+      "range": {
+        "startLine": 40,
+        "startChar": 6,
+        "endLine": 40,
+        "endChar": 26
+      },
+      "revId": "83907abc6d143a08d828b50671d91be542febf3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e201acf7_70734b7c",
+        "filename": "ui/src/common/recordingV2/targets/android_webusb_target.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-15T15:05:08Z",
+      "side": 1,
+      "message": "When this is false for the selected target we don\u0027t show the probes, but a message:\n\nhttps://screenshot.googleplex.com/4wub6M6fw6HHqT4",
+      "parentUuid": "f0c2831a_dedd137d",
       "range": {
         "startLine": 40,
         "startChar": 6,
