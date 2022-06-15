@@ -16,6 +16,23 @@
       "message": "Thanks!",
       "revId": "4d288d55d0cc59cbea41e76c0a3cd5b5dee319ed",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7926129d_9b00caa9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-06-15T12:56:08Z",
+      "side": 1,
+      "message": "BTW, make sure that you re-generate the screenshots before submitting - there is one that checks for the contents of shortcuts popup",
+      "revId": "4d288d55d0cc59cbea41e76c0a3cd5b5dee319ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
