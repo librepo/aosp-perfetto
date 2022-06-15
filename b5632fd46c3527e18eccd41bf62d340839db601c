@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41611af2_2c5b095a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-15T14:22:11Z",
+      "side": 1,
+      "message": "If you want a pinned version you should use github releases, or cloud storage bucket or https://chrome-infra-packages.appspot.com/ (they all contain the same prebuilts)",
+      "revId": "b5632fd46c3527e18eccd41bf62d340839db601c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e22d17e1_d516d936",
