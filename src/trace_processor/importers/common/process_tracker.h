@@ -50,6 +50,8 @@ class ProcessTracker {
   explicit ProcessTracker(TraceProcessorContext*);
   ProcessTracker(const ProcessTracker&) = delete;
   ProcessTracker& operator=(const ProcessTracker&) = delete;
+  ProcessTracker(ProcessTracker&&) = default;
+  ProcessTracker& operator=(ProcessTracker&&) = default;
   virtual ~ProcessTracker();
 
   using UniqueThreadIterator = std::vector<UniqueTid>::const_iterator;
@@ -205,7 +207,7 @@ class ProcessTracker {
   // process.
   void AssociateThreadToProcess(UniqueTid, UniquePid);
 
-  TraceProcessorContext* const context_;
+  TraceProcessorContext* context_;
 
   ArgsTracker args_tracker_;
 

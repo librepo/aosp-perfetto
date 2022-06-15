@@ -131,6 +131,7 @@ void TraceProcessorStorageImpl::NotifyEndOfFile() {
     module->NotifyEndOfFile();
   }
   context_.process_tracker->NotifyEndOfFile();
+  context_.process_tracker = nullptr;
   context_.args_tracker->Flush();
 }
 
