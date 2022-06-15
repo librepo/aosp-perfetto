@@ -27,7 +27,7 @@ import {
   wrapRecordingError,
 } from '../common/recordingV2/recording_error_handling';
 import {
-  OnTargetChangedCallback,
+  OnTargetUpdatesCallback,
   RecordingTargetV2,
   TargetInfo,
   TracingSession,
@@ -527,7 +527,7 @@ function recordMenu(routePage: string) {
       m('ul', probes));
 }
 
-const onDevicesChanged: OnTargetChangedCallback = () => {
+const onDevicesChanged: OnTargetUpdatesCallback = () => {
   recordingTargetV2 = targetFactoryRegistry.listTargets()[0];
   // redraw, to add/remove connected/disconnected target
   globals.rafScheduler.scheduleFullRedraw();
