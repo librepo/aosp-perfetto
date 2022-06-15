@@ -46,6 +46,7 @@
 #include "src/traced/probes/power/linux_power_sysfs_data_source.h"
 #include "src/traced/probes/probes_data_source.h"
 #include "src/traced/probes/ps/process_stats_data_source.h"
+#include "src/traced/probes/statsd/statsd_data_source.h"
 #include "src/traced/probes/sys_stats/sys_stats_data_source.h"
 #include "src/traced/probes/system_info/system_info_data_source.h"
 
@@ -178,6 +179,17 @@ ProbesProducer::CreateDSInstance<ProcessStatsDataSource>(
 
 template <>
 std::unique_ptr<ProbesDataSource>
+ProbesProducer::CreateDSInstance<StatsdDataSource>(
+    TracingSessionID session_id,
+    const DataSourceConfig& config) {
+  auto buffer_id = static_cast<BufferID>(config.target_buffer());
+  return std::unique_ptr<StatsdDataSource>(
+      new StatsdDataSource(task_runner_, session_id,
+                           endpoint_->CreateTraceWriter(buffer_id), config));
+}
+
+template <>
+std::unique_ptr<ProbesDataSource>
 ProbesProducer::CreateDSInstance<AndroidPowerDataSource>(
     TracingSessionID session_id,
     const DataSourceConfig& config) {
@@ -286,7 +298,7 @@ const DataSourceTraits kAllDataSources[] = {
     Ds<InodeFileDataSource>(),    Ds<LinuxPowerSysfsDataSource>(),
     Ds<MetatraceDataSource>(),    Ds<PackagesListDataSource>(),
     Ds<ProcessStatsDataSource>(), Ds<SysStatsDataSource>(),
-    Ds<SystemInfoDataSource>(),
+    Ds<SystemInfoDataSource>(),   Ds<StatsdDataSource>(),
 };
 
 }  // namespace
