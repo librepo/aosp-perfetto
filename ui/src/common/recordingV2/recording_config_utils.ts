@@ -43,19 +43,21 @@ export interface ConfigProtoEncoded {
 
 export class RecordingConfigUtils {
   private lastConfig?: RecordConfig;
+  private lastTarget?: RecordingTargetV2;
   private configProtoText?: string;
   private configProtoBase64?: string;
 
   fetchLatestRecordCommand(
       recordConfig: RecordConfig,
       target: RecordingTargetV2): ConfigProtoEncoded {
-    if (recordConfig === this.lastConfig) {
+    if (recordConfig === this.lastConfig && this.lastTarget === target) {
       return {
         configProtoText: this.configProtoText,
         configProtoBase64: this.configProtoBase64,
       };
     }
     this.lastConfig = recordConfig;
+    this.lastTarget = target;
     const configProto =
         TraceConfig.encode(genTraceConfig(this.lastConfig, target.getInfo()))
             .finish();
