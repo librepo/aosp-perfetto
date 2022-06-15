@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71b3795f_a0bd6fcf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-15T19:32:58Z",
+      "side": 1,
+      "message": "LGTM with a comment.",
+      "revId": "6bf7293f2a6b82683ea4b9316b77bf1ed471bb4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bde9c17_72225418",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-15T19:32:58Z",
+      "side": 1,
+      "message": "Much more efficient if you 1) resize result to path.size 2) `result[i] \u003d path.data[i] \u003d\u003d \u0027\\\\\u0027 ? \u0027/\u0027 : path.data[i];`",
+      "range": {
+        "startLine": 164,
+        "startChar": 72,
+        "endLine": 165,
+        "endChar": 21
+      },
+      "revId": "6bf7293f2a6b82683ea4b9316b77bf1ed471bb4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
