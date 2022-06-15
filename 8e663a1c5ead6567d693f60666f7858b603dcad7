@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4034377a_f06fe57b",
+        "filename": "protos/third_party/CHROMIUM_OWNERS",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-15T12:48:50Z",
+      "side": 1,
+      "message": "I could not upload with them uncommented, I\u0027m not sure why do you know if the email is a recent alias?",
+      "parentUuid": "4f9daad7_51149024",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 2
+      },
+      "revId": "8e663a1c5ead6567d693f60666f7858b603dcad7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f85c6156_b95e9950",
         "filename": "protos/third_party/CHROMIUM_OWNERS",
         "patchSetId": 3
@@ -37,6 +61,24 @@
       "writtenOn": "2022-06-15T12:38:28Z",
       "side": 1,
       "message": "Should we add a comment that says this should contain all woa-perf sheriffs?\n\nYour choice if you link to the rotation https://oncall.corp.google.com/chrometto-sheriff",
+      "revId": "8e663a1c5ead6567d693f60666f7858b603dcad7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7606ee9_7f9ff7ee",
+        "filename": "protos/third_party/CHROMIUM_OWNERS",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-15T12:48:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f85c6156_b95e9950",
       "revId": "8e663a1c5ead6567d693f60666f7858b603dcad7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
