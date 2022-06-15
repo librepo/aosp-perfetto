@@ -2,7 +2,7 @@ Unreleased:
   Tracing service and probes:
     *
   Trace Processor:
-    *
+    * Changed compiler flags, downgraded -mavx2 to -mavx for x64 macOS.
   UI:
     *
   SDK:

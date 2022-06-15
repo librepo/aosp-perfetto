@@ -108,11 +108,23 @@ CheckCpuOptimizations() {
   const bool have_bmi = (ebx >> 3) & 0x1;
   const bool have_bmi2 = (ebx >> 8) & 0x1;
 
-  if (!have_sse4_2 || !have_popcnt || !have_avx2 || !have_bmi || !have_bmi2) {
+  if (!have_sse4_2 || !have_popcnt ||
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_APPLE)
+      !have_avx
+#else
+      !have_avx2
+#endif
+      !have_bmi ||
+      !have_bmi2) {
     fprintf(
         stderr,
-        "This executable requires a x86_64 cpu that supports SSE4.2, BMI2 and "
-        "AVX2.\n"
+        "This executable requires a X86_64 cpu that supports SSE4.2, BMI2 and "
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_APPLE)
+        "AVX"
+#else
+        "AVX2"
+#endif
+        ".\n"
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_APPLE)
         "On MacOS, this might be caused by running x86_64 binaries on arm64.\n"
         "See https://github.com/google/perfetto/issues/294 for more.\n"
