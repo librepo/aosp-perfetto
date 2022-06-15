@@ -247,10 +247,14 @@ config("default") {
       # When updating these flags, the CheckCpuOptimizations() in utils.cc must
       # be updated accordingly.
       cflags += [
-        "-mavx2",
         "-mpopcnt",
         "-msse4.2",
       ]
+      if (is_mac) {
+        cflags += [ "-mavx" ]
+      } else {
+        cflags += [ "-mavx2" ]
+      }
     }
   }
 
