@@ -171,8 +171,8 @@ export class AdbConnectionOverWebusb implements AdbConnection {
   // browser holding onto the USB interface after having finished a trace
   // recording, which would make it impossible to use "adb shell" from the same
   // machine until the browser is closed.
-  // 2. When we get a USB disconnect event.
-  // This happens for instance when the device is unplugged.
+  // 2. When we get a USB disconnect event. This happens for instance when the
+  // device is unplugged.
   async disconnect(disconnectMessage?: string): Promise<void> {
     if (this.state === AdbState.DISCONNECTED) {
       return;
@@ -420,6 +420,7 @@ export class AdbOverWebusbStream implements ByteStream {
 
   close(): void {
     this.adbConnection.streamClose(this);
+    this.onStreamClose();
     this._isOpen = false;
   }
 
@@ -522,4 +523,3 @@ class AdbMsg {
     return data;
   }
 }
-
