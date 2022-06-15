@@ -75,6 +75,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5160f28_9ddc6922",
+        "filename": "src/trace_processor/sqlite/stats_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-15T19:14:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "149ddb79_e04698d6",
+      "range": {
+        "startLine": 113,
+        "startChar": 45,
+        "endLine": 113,
+        "endChar": 57
+      },
+      "revId": "8228eefc18aa9386eefc59e5caf869460c40e76a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3b6dc08_9ada00ef",

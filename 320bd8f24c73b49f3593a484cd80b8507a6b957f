@@ -148,6 +148,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53a75a36_c234a0ac",
+        "filename": "src/trace_processor/importers/common/flow_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-15T19:14:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "607a09d1_f2d15f0a",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 70
+      },
+      "revId": "320bd8f24c73b49f3593a484cd80b8507a6b957f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64f0a25e_3f404272",
@@ -329,6 +353,30 @@
       "side": 1,
       "message": "\u003e I think your original idea was: add a table like \"warnings\", which take arbitrary strings, retain only the last N elements, in the UI query that and report them if there are any.\n\nYep — I\u0027ve played with the original prototype a bit after that. There I had ~100 flow id errors, so the original patch was useful for answering the question about which places I\u0027ll need to fix. The question of showing all error types, however, started to require some aggregation. \n\n\u003e How would the custom error message deal with \"Failed to open flow from slice %d using raw id %d as the slice %d is already open\" ? You have 3 ints there (%d %d %d) but only one \"index\". \n\u003e I am not sure I understand what you mean. Is the custom error message a static string or a dynamic one? Can you show me some pseudocode on how this would be used on the caller side so maybe I can understand it?\n\nYep, the custom error message would be dynamic. PTAL at the newly-uploaded patchset :).",
       "parentUuid": "a568f0e9_330653e3",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 73
+      },
+      "revId": "320bd8f24c73b49f3593a484cd80b8507a6b957f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6b26a22_1af76fc7",
+        "filename": "src/trace_processor/importers/common/flow_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-15T19:14:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81f19a78_afe1c1f0",
       "range": {
         "startLine": 55,
         "startChar": 0,
