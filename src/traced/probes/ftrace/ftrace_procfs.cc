@@ -45,6 +45,12 @@ namespace perfetto {
 
 namespace {
 
+namespace {
+static constexpr char kRssStatThrottledTrigger[] =
+    "hist:keys=mm_id,member:bucket=size/0x80000"
+    ":onchange($bucket).rss_stat_throttled(mm_id,curr,member,size)";
+}
+
 void KernelLogWrite(const char* s) {
   PERFETTO_DCHECK(*s && s[strlen(s) - 1] == '\n');
   if (FtraceProcfs::g_kmesg_fd != -1)
@@ -104,6 +110,14 @@ FtraceProcfs::~FtraceProcfs() = default;
 bool FtraceProcfs::EnableEvent(const std::string& group,
                                const std::string& name) {
   std::string path = root_ + "events/" + group + "/" + name + "/enable";
+
+  // Create any required triggers for the ftrace event being enabled.
+  // Some ftrace events (synthetic events) need to set up an event trigger
+  if (!SetUpEventTriggers(group, name)) {
+    PERFETTO_PLOG("Failed to setup event triggers for %s:%s", group.c_str(),
+                  name.c_str());
+  }
+
   if (WriteToFile(path, "1"))
     return true;
   path = root_ + "set_event";
@@ -113,10 +127,20 @@ bool FtraceProcfs::EnableEvent(const std::string& group,
 bool FtraceProcfs::DisableEvent(const std::string& group,
                                 const std::string& name) {
   std::string path = root_ + "events/" + group + "/" + name + "/enable";
-  if (WriteToFile(path, "0"))
-    return true;
-  path = root_ + "set_event";
-  return AppendToFile(path, "!" + group + ":" + name);
+
+  bool ret = WriteToFile(path, "0");
+  if (!ret) {
+    path = root_ + "set_event";
+    ret = AppendToFile(path, "!" + group + ":" + name);
+  }
+
+  // Remove any associated event triggers after disabling the event
+  if (!TearDownEventTriggers(group, name)) {
+    PERFETTO_PLOG("Failed to tear down event triggers for: %s:%s",
+                  group.c_str(), name.c_str());
+  }
+
+  return ret;
 }
 
 bool FtraceProcfs::DisableAllEvents() {
@@ -134,6 +158,70 @@ std::string FtraceProcfs::ReadEventTrigger(const std::string& group,
                                            const std::string& name) const {
   std::string path = root_ + "events/" + group + "/" + name + "/trigger";
   return ReadFileIntoString(path);
+}
+
+std::vector<std::string> FtraceProcfs::ReadEventTriggers(
+    const std::string& group,
+    const std::string& name) const {
+  std::string path = root_ + "events/" + group + "/" + name + "/trigger";
+  std::string s = ReadFileIntoString(path);
+  std::vector<std::string> triggers;
+  base::StringSplitter ss(s, '\n');
+
+  while (ss.Next()) {
+    std::string trigger = ss.cur_token();
+    if (trigger.empty())
+      continue;
+    if (trigger.find("# Available triggers:") != std::string::npos)
+      break;  // No triggers
+    triggers.push_back(trigger);
+  }
+
+  return triggers;
+}
+
+bool FtraceProcfs::CreateEventTrigger(const std::string& group,
+                                      const std::string& name,
+                                      const std::string& trigger) {
+  std::string path = root_ + "events/" + group + "/" + name + "/trigger";
+  return WriteToFile(path, trigger);
+}
+
+bool FtraceProcfs::RemoveEventTrigger(const std::string& group,
+                                      const std::string& name,
+                                      const std::string& trigger) {
+  std::string path = root_ + "events/" + group + "/" + name + "/trigger";
+  return WriteToFile(path, "!" + trigger);
+}
+
+bool FtraceProcfs::RemoveAllEventTriggers(const std::string& group,
+                                          const std::string& name) {
+  std::vector<std::string> triggers = ReadEventTriggers(group, name);
+
+  // Remove the triggers in reverse order since a trigger can depend
+  // on another trigger created earlier.
+  for (auto it = triggers.rbegin(); it != triggers.rend(); ++it)
+    if (!RemoveEventTrigger(group, name, *it))
+      return false;
+  return true;
+}
+
+bool FtraceProcfs::SetUpEventTriggers(const std::string& group,
+                                      const std::string& name) {
+  if (group == "synthetic" && name == "rss_stat_throttled") {
+    return RemoveAllEventTriggers("kmem", "rss_stat") &&
+           CreateEventTrigger("kmem", "rss_stat", kRssStatThrottledTrigger);
+  }
+
+  return true;
+}
+
+bool FtraceProcfs::TearDownEventTriggers(const std::string& group,
+                                         const std::string& name) {
+  if (group == "synthetic" && name == "rss_stat_throttled")
+    return RemoveAllEventTriggers("kmem", "rss_stat");
+
+  return true;
 }
 
 std::string FtraceProcfs::ReadPrintkFormats() const {
