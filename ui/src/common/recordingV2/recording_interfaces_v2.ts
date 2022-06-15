@@ -101,6 +101,13 @@ export interface TracingSession {
   getTraceBufferUsage(): Promise<number>;
 }
 
+// Manages the upload of binaries via bytestreams.
+export interface BinaryUploader {
+  // Pushes a binary to a given stream and path.
+  pushBinary(byteStream: ByteStream, binary: ArrayBuffer, path: string):
+      Promise<void>;
+}
+
 // Connection with an Adb device. Implementations will have logic specific to
 // the connection protocol used(Ex: WebSocket, WebUsb).
 export interface AdbConnection {
