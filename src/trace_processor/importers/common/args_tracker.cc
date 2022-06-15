@@ -124,11 +124,7 @@ ArgsTracker::BoundInserter::~BoundInserter() = default;
 ArgsTracker::BoundInserter& ArgsTracker::BoundInserter::TranslateAndAddArgs(
     const ArgsTranslationTable& table,
     const CompactArgSet& set) {
-  for (const auto& arg : set) {
-    if (table.TranslateArg(arg.key, arg.value, *this))
-      continue;
-    AddArg(arg.key, arg.value, arg.update_policy);
-  }
+  table.TranslateArgs(set, *this);
   return *this;
 }
 
