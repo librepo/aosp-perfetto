@@ -249,10 +249,14 @@ config("default") {
       cflags += [
         "-mbmi",
         "-mbmi2",
-        "-mavx2",
         "-mpopcnt",
         "-msse4.2",
       ]
+      if (is_mac) {
+        cflags += [ "-mavx" ]
+      } else {
+        cflags += [ "-mavx2" ]
+      }
     }
   }
 
