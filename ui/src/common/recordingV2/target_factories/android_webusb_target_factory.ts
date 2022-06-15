@@ -20,7 +20,7 @@ import {
 } from '../adb_over_webusb_utils';
 import {AdbKeyManager} from '../auth/adb_key_manager';
 import {
-  OnTargetUpdatesCallback,
+  OnTargetChangedCallback,
   RecordingTargetV2,
   TargetFactory,
 } from '../recording_interfaces_v2';
@@ -43,7 +43,7 @@ function createDeviceErrorMessage(device: USBDevice, issue: string): string {
 
 export class AndroidWebusbTargetFactory implements TargetFactory {
   readonly kind = ANDROID_WEBUSB_TARGET_FACTORY;
-  onDevicesChanged?: OnTargetUpdatesCallback;
+  onDevicesChanged?: OnTargetChangedCallback;
   private recordingProblems: string[] = [];
   private targets: Map<string, AndroidWebusbTarget> =
       new Map<string, AndroidWebusbTarget>();

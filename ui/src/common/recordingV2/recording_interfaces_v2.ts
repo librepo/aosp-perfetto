@@ -24,7 +24,7 @@ export interface TargetFactory {
   readonly kind: string;
 
   // Executed when devices connect or disconnect.
-  onDevicesChanged?: OnTargetUpdatesCallback;
+  onDevicesChanged?: OnTargetChangedCallback;
 
   getName(): string;
 
@@ -45,12 +45,7 @@ export interface AndroidTargetInfo {
   // This is the Android API level. For instance, it can be 32, 31, 30 etc.
   // It is the "API level" column here:
   // https://source.android.com/setup/start/build-numbers
-  // The default value is 'UNKNOWN' because it will return false on all
-  // arithmetic comparisons: '===' '<=', '>'  etc.
-  androidApiLevel: number|'UNKNOWN';
-  // Some of the target info is fetched asynchronously from the device. This
-  // boolean indicates if the fetching has concluded.
-  hasFetchedDeviceInfo: boolean;
+  androidApiLevel: number;
 }
 
 export interface OtherTargetInfo {
@@ -66,10 +61,6 @@ export type TargetInfo = AndroidTargetInfo|OtherTargetInfo;
 // It creates tracing sessions which are used by the UI. For Android, it manages
 // the connection with the device.
 export interface RecordingTargetV2 {
-  // Executed when the target info is updated. This is used by Android targets
-  // connected through WebUSB, where we fetch the API version from the device.
-  onTargetChanged?: OnTargetUpdatesCallback;
-
   // Allows targets to surface target specific information such as
   // well known key/value pairs: OS, targetType('ANDROID', 'CHROME', etc.)
   getInfo(): TargetInfo;
@@ -146,11 +137,10 @@ export interface OnDisconnectCallback {
   (errorMessage?: string): void;
 }
 
-// Called when there is a change of targets or within a target.
+// Called when there is a change of targets.
 // For instance, it's used when an Adb device becomes connected/disconnected.
-// It's also executed by a target when the information it stores gets updated.
-export interface OnTargetUpdatesCallback {
-  (): Promise<void>|void;
+export interface OnTargetChangedCallback {
+  (): void;
 }
 
 // A collection of callbacks that is passed to RecordingTargetV2 and
