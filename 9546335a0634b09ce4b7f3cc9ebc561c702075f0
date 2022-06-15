@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a4c9f48_3b96365c",
+        "filename": "ui/src/controller/flow_events_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-06-15T14:32:56Z",
+      "side": 1,
+      "message": "Maybe mention which events these are populated for? E.g. \"mojo messages and RunTask\"",
+      "range": {
+        "startLine": 53,
+        "startChar": 5,
+        "endLine": 53,
+        "endChar": 10
+      },
+      "revId": "9546335a0634b09ce4b7f3cc9ebc561c702075f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e99cde11_c7bdd42c",
+        "filename": "ui/src/controller/flow_events_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-06-15T14:32:56Z",
+      "side": 1,
+      "message": "Nit: trailing spaces here and elsewhere in the same query (highlighted with red in Gerrit)",
+      "range": {
+        "startLine": 57,
+        "startChar": 11,
+        "endLine": 57,
+        "endChar": 12
+      },
+      "revId": "9546335a0634b09ce4b7f3cc9ebc561c702075f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0949070b_b4bf393f",
+        "filename": "ui/src/controller/flow_events_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-06-15T14:32:56Z",
+      "side": 1,
+      "message": "Nit: all the other joins in the query have a space around \u0027\u003d\u0027",
+      "range": {
+        "startLine": 238,
+        "startChar": 46,
+        "endLine": 238,
+        "endChar": 47
+      },
+      "revId": "9546335a0634b09ce4b7f3cc9ebc561c702075f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9018281b_e96648b0",
+        "filename": "ui/src/frontend/chrome_slice_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-06-15T14:32:56Z",
+      "side": 1,
+      "message": "Can you clarify in the comment what\u0027s the logic behind it? It\u0027s not clear why you specifically check for this particular name in order to decide whether the process name is going to be included?",
+      "range": {
+        "startLine": 257,
+        "startChar": 11,
+        "endLine": 257,
+        "endChar": 20
+      },
+      "revId": "9546335a0634b09ce4b7f3cc9ebc561c702075f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
