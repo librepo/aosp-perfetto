@@ -19,7 +19,7 @@ import webapp2
 import base64
 
 BASE = 'https://android.googlesource.com/platform/external/perfetto.git/' \
-       '+/master/%s?format=TEXT'
+       '+/%s/%s?format=TEXT'
 
 RESOURCES = {
     'tracebox': 'tools/tracebox',
@@ -45,7 +45,10 @@ class GitilesMirrorHandler(webapp2.RequestHandler):
       self.response.out.write('Resource "%s" not found' % resource)
       return
 
-    url = BASE % RESOURCES[resource]
+    tag = self.request.get('tag')
+    source = 'master' if tag == '' else '/refs/tags/%s' % tag
+
+    url = BASE % (tag, RESOURCES[resource])
     contents = memcache.get(url)
     if not contents or self.request.get('reload'):
       result = urlfetch.fetch(url)
