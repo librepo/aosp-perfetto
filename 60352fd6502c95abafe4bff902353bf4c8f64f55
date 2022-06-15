@@ -39,6 +39,30 @@
       },
       "revId": "60352fd6502c95abafe4bff902353bf4c8f64f55",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d39652d_72c8924d",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1204,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-15T19:24:13Z",
+      "side": 1,
+      "message": "Yeah, I\u0027ve been thinking that the const ref lifetime extension would help us there, but you\u0027re right, it won\u0027t.",
+      "parentUuid": "11c9dd98_d13f1c08",
+      "range": {
+        "startLine": 1204,
+        "startChar": 8,
+        "endLine": 1204,
+        "endChar": 71
+      },
+      "revId": "60352fd6502c95abafe4bff902353bf4c8f64f55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
