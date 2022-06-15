@@ -122,6 +122,24 @@
       "parentUuid": "ae1e6c89_0cd13645",
       "revId": "fe487166c6e2ca2668426a023ed9e65e2eca4e23",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "caff3134_6f4bc3ad",
+        "filename": "ui/src/frontend/help_modal.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-06-15T11:01:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ee048fd6_5294c17e",
+      "revId": "fe487166c6e2ca2668426a023ed9e65e2eca4e23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
