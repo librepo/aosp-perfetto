@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "080e82f5_cc9cf5ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-06-15T11:15:20Z",
+      "side": 1,
+      "message": "Submitted https://r.android.com/2119288 too fast, forgot to check CI: updated screenshots to make the CI pass",
+      "revId": "c4ec48a90803adbc248ce73b50709de0c8bd7613",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
