@@ -144,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "449ced9e_3ec3dc66",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 983,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-06-15T15:00:19Z",
+      "side": 1,
+      "message": "Yeah so my point is that the current expression can evaluate to value of different types: `0 || false` evaluates to `false`, `1 || false` evaluates to `1`.",
+      "parentUuid": "42949916_1a30c9d1",
+      "range": {
+        "startLine": 983,
+        "startChar": 12,
+        "endLine": 983,
+        "endChar": 34
+      },
+      "revId": "9d3437ab086fb66fd04df9b9c156ff175a63d413",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a1a6e9b0_36ef5c04",
         "filename": "ui/src/controller/visualised_args_controller.ts",
         "patchSetId": 3
@@ -179,6 +203,30 @@
       "side": 1,
       "message": "It tells me that replaceAll doesn\u0027t exist.",
       "parentUuid": "a1a6e9b0_36ef5c04",
+      "range": {
+        "startLine": 43,
+        "startChar": 39,
+        "endLine": 43,
+        "endChar": 60
+      },
+      "revId": "9d3437ab086fb66fd04df9b9c156ff175a63d413",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c934a45a_b7e9f896",
+        "filename": "ui/src/controller/visualised_args_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-06-15T15:00:19Z",
+      "side": 1,
+      "message": "Oh right, that\u0027s a recent innovation in the JavaScript land. You can use `s.replace(/\\./g, \u0027_\u0027)` though",
+      "parentUuid": "92a8e28a_d4a3d863",
       "range": {
         "startLine": 43,
         "startChar": 39,
@@ -273,6 +321,30 @@
       "side": 1,
       "message": "run() is an override from the parent Controller class, so I don\u0027t think that this is actually possible?",
       "parentUuid": "1b506031_3e3d7c86",
+      "range": {
+        "startLine": 85,
+        "startChar": 11,
+        "endLine": 85,
+        "endChar": 15
+      },
+      "revId": "9d3437ab086fb66fd04df9b9c156ff175a63d413",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c874b75_ce2ac1b9",
+        "filename": "ui/src/controller/visualised_args_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-06-15T15:00:19Z",
+      "side": 1,
+      "message": "Oh right, ignore that then",
+      "parentUuid": "e351bfa8_2a530dd0",
       "range": {
         "startLine": 85,
         "startChar": 11,

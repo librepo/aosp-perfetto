@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bf63207_b0224479",
+        "filename": "ui/src/tracks/chrome_slices/frontend.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-06-15T15:00:19Z",
+      "side": 1,
+      "message": "Add a small comment here, something like \u0027Font used to render the slice name on the current track\u0027",
+      "range": {
+        "startLine": 48,
+        "startChar": 12,
+        "endLine": 48,
+        "endChar": 19
+      },
+      "revId": "52bce22155068ba8238cfcfd70d2f46de3e8f675",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
