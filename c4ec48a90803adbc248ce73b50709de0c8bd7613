@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "385de23f_21214644",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-06-15T12:47:28Z",
+      "side": 1,
+      "message": "Can we expand why we\u0027re updating screenshots? And why it wasn\u0027t done in previous code changes that caused the screenshots to change?\n\n(Should we be doing something different to ensure they are correct)?",
+      "revId": "c4ec48a90803adbc248ce73b50709de0c8bd7613",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "080e82f5_cc9cf5ae",
