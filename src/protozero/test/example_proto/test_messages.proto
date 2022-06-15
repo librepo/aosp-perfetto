@@ -175,3 +175,14 @@ message TestVersioning_V2 {
   repeated Sub2_V2 sub2_rep = 12;
   optional Sub2_V2 sub2_lazy = 13 [lazy = true];
 }
+
+message UnfortunateEnumNames {
+  enum MyEnum {
+    FOO = 1;
+    MIN = 2;
+    MAX = 3;
+    FALSE = 4;
+    TRUE = 5;
+  }
+  optional MyEnum my_enum = 1;
+}
