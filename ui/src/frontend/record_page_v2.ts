@@ -129,7 +129,7 @@ async function addAndroidDevice(): Promise<void> {
           .connectNewTarget(),
       (message) => showRecordingModal(message));
   if (target) {
-    recordingTargetV2 = target;
+    assignRecordingTarget(target);
     globals.rafScheduler.scheduleFullRedraw();
   }
 }
@@ -537,8 +537,36 @@ function recordMenu(routePage: string) {
       m('ul', probes));
 }
 
+function assignRecordingTarget(selectedTarget: RecordingTargetV2) {
+  if (selectedTarget === recordingTargetV2) {
+    return;
+  }
+
+  recordingTargetV2 = selectedTarget;
+
+  const showRecordingMessage = (message?: string) => {
+    if (message) {
+      showRecordingModal(message);
+    }
+  };
+  const tracingSessionListener = {
+    onTraceData: (data: Uint8Array) => {
+      globals.dispatch(
+          Actions.setQssResponse({qssResponse: JSON.stringify(data)}));
+      console.log('onTraceData received: ' + JSON.stringify(data));
+    },
+    onStatus: showRecordingMessage,
+    onDisconnect: showRecordingMessage,
+    onError: showRecordingMessage,
+  };
+
+  wrapRecordingError(
+      recordingTargetV2.queryServiceState(tracingSessionListener),
+      showRecordingMessage);
+}
+
 const onDevicesChanged: OnTargetChangedCallback = () => {
-  recordingTargetV2 = targetFactoryRegistry.listTargets()[0];
+  assignRecordingTarget(targetFactoryRegistry.listTargets()[0]);
   // redraw, to add/remove connected/disconnected target
   globals.rafScheduler.scheduleFullRedraw();
 };
@@ -547,9 +575,8 @@ export const RecordPageV2 = createPage({
   view({attrs}: m.Vnode<PageAttrs>): void |
       m.Children {
         if (!recordingTargetV2) {
-          recordingTargetV2 = targetFactoryRegistry.listTargets()[0];
+          assignRecordingTarget(targetFactoryRegistry.listTargets()[0]);
         }
-
         const androidWebusbTarget =
             targetFactoryRegistry.get(ANDROID_WEBUSB_TARGET_FACTORY);
         if (!androidWebusbTarget.onDevicesChanged) {

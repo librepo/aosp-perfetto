@@ -29,9 +29,12 @@ import {
   IPCFrame,
   ISlice,
   ITraceStats,
+  QueryServiceStateRequest,
+  QueryServiceStateResponse,
   ReadBuffersRequest,
   ReadBuffersResponse,
   TraceConfig,
+  TracingServiceState,
 } from '../protos';
 
 import {
@@ -81,6 +84,12 @@ export class TracedTracingSession implements TracingSession {
   // Accumulates trace packets into a proto trace file..
   private traceProtoWriter = protobuf.Writer.create();
 
+  // Accumulates TracingServiceState objects for the QueryServiceStateResponse,
+  // which can have >1 replies for each query
+  // go/codesearch/android/external/perfetto/protos/
+  // perfetto/ipc/consumer_port.proto;l=243-246
+  private tracingServiceStates: TracingServiceState[];
+
   // Wire protocol request ID. After each request it is increased. It is needed
   // to keep track of the type of request, and parse the response correctly.
   private requestId = 1;
@@ -95,6 +104,13 @@ export class TracedTracingSession implements TracingSession {
       private tracingSessionListener: TracingSessionListener) {
     this.byteStream.onStreamData = (data) => this.handleReceivedData(data);
     this.byteStream.onStreamClose = () => this.clearState();
+  }
+
+  queryServiceState(): void {
+    const requestProto =
+        QueryServiceStateRequest.encode(new QueryServiceStateRequest())
+            .finish();
+    this.rpcInvoke('QueryServiceState', requestProto);
   }
 
   start(config: TraceConfig): void {
@@ -143,6 +159,7 @@ export class TracedTracingSession implements TracingSession {
   }
 
   async initConnection(): Promise<void> {
+    console.log('will initialise the connection');
     // bind IPC methods
     const requestId = this.requestId++;
     const frame = new IPCFrame({
@@ -324,8 +341,7 @@ export class TracedTracingSession implements TracingSession {
           }
         }
         if (msgInvokeMethodReply.hasMore === false) {
-          this.tracingSessionListener.onTraceData(
-              this.traceProtoWriter.finish());
+          this.tracingSessionListener.onData(this.traceProtoWriter.finish());
           this.terminateConnection();
         }
       } else if (method === 'EnableTracing') {
@@ -341,6 +357,12 @@ export class TracedTracingSession implements TracingSession {
         this.byteStream.close();
       } else if (method === 'DisableTracing') {
         // No action required.
+      } else if (method === 'QueryServiceState') {
+        if (msgInvokeMethodReply.hasMore === false) {
+          this.tracingSessionListener.onData(this.tracingServiceStates);
+          this.tracingServiceStates = [];
+          this.terminateConnection();
+        }
       } else {
         this.raiseError(`${PARSING_UNRECOGNIZED_PORT}: ${method}`);
       }
@@ -355,9 +377,11 @@ export class TracedTracingSession implements TracingSession {
   }
 }
 
-const decoders = new Map<string, Function>()
-                     .set('EnableTracing', EnableTracingResponse.decode)
-                     .set('FreeBuffers', FreeBuffersResponse.decode)
-                     .set('ReadBuffers', ReadBuffersResponse.decode)
-                     .set('DisableTracing', DisableTracingResponse.decode)
-                     .set('GetTraceStats', GetTraceStatsResponse.decode);
+const decoders =
+    new Map<string, Function>()
+        .set('EnableTracing', EnableTracingResponse.decode)
+        .set('FreeBuffers', FreeBuffersResponse.decode)
+        .set('ReadBuffers', ReadBuffersResponse.decode)
+        .set('DisableTracing', DisableTracingResponse.decode)
+        .set('GetTraceStats', GetTraceStatsResponse.decode)
+        .set('QueryServiceState', QueryServiceStateResponse.decode);

@@ -122,4 +122,13 @@ export class AndroidWebusbTarget implements RecordingTargetV2 {
     // nothing else is found.
     return 'android-arm64';
   }
+
+  async queryServiceState(tracingSessionListener: TracingSessionListener) {
+    const qssStream =
+        await this.adbConnection.connectSocket('/dev/socket/traced_consumer');
+    const tracingSession =
+        new TracedTracingSession(qssStream, tracingSessionListener);
+    await tracingSession.initConnection();
+    tracingSession.queryServiceState();
+  }
 }

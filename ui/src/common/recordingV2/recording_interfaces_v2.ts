@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {TraceConfig} from '../protos';
+import {TraceConfig, TracingServiceState} from '../protos';
 
 // TargetFactory connects, disconnects and keeps track of targets.
 // There is one factory for AndroidWebusb, AndroidWebsocket, Chrome etc.
@@ -75,6 +75,10 @@ export interface RecordingTargetV2 {
 
   createTracingSession(tracingSessionListener: TracingSessionListener):
       Promise<TracingSession>;
+
+  // Calls
+  queryServiceState(tracingSessionListener: TracingSessionListener):
+      Promise<void>;
 }
 
 // TracingSession is used by the UI to record a trace. Depending on user
@@ -117,7 +121,7 @@ export interface ByteStream {
   onStreamData: OnStreamDataCallback;
   onStreamClose: OnStreamCloseCallback;
   write(data: string|Uint8Array): void;
-  close(): void;
+  close(): Promise<void>;
 }
 
 // Handles binary messages received over the ByteStream.
@@ -134,6 +138,12 @@ export interface OnStreamCloseCallback {
 // assembled. This will be changed in the following CL aosp/2057640.
 export interface OnTraceDataCallback {
   (trace: Uint8Array): void;
+}
+
+// OnServiceStateCallback will return the entire trace when it has been fully
+// assembled. This will be changed in the following CL aosp/2057640.
+export interface OnServiceStateCallback {
+  (data: TracingServiceState[]): void;
 }
 
 // Handles messages that are useful in the UI and that occur at any layer of the
@@ -166,7 +176,7 @@ export interface OnTargetInfoUpdate {
 // subsequently to TracingSession. The callbacks are decided by the UI, so the
 // recording code is not coupled with the rendering logic.
 export interface TracingSessionListener {
-  onTraceData: OnTraceDataCallback;
+  onData: OnTraceDataCallback;
   onStatus: OnMessageCallback;
   onDisconnect: OnDisconnectCallback;
   onError: OnMessageCallback;

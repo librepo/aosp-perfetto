@@ -861,6 +861,10 @@ export const StateActions = {
     state.chromeCategories = args.categories;
   },
 
+  setQssResponse(state: StateDraft, args: {qssResponse?: string}): void {
+    state.qssResponse = args.qssResponse;
+  },
+
   setLastRecordingError(state: StateDraft, args: {error?: string}): void {
     state.lastRecordingError = args.error;
     state.recordingStatus = undefined;

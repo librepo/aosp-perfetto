@@ -213,6 +213,7 @@ export class AdbConnectionOverWebusb implements AdbConnection {
   // 2. When we get a USB disconnect event.
   // This happens for instance when the device is unplugged.
   async disconnect(disconnectMessage?: string): Promise<void> {
+    console.log('will disconnect');
     if (this.state === AdbState.DISCONNECTED) {
       return;
     }
@@ -279,6 +280,8 @@ export class AdbConnectionOverWebusb implements AdbConnection {
       assertTrue(res.status === 'ok');
 
       const msg = AdbMsg.decodeHeader(res.data!);
+      console.log('receiving message: ' + JSON.stringify(msg));
+
       if (msg.dataLen > 0) {
         const resp = await this.wrapUsb(
             this.device.transferIn(this.usbReadEndpoint, msg.dataLen));
@@ -318,7 +321,7 @@ export class AdbConnectionOverWebusb implements AdbConnection {
 
       // handle the ADB message from the device
       if (msg.cmd === 'CLSE') {
-        assertExists(this.getStreamForLocalStreamId(msg.arg1)).close();
+        await assertExists(this.getStreamForLocalStreamId(msg.arg1)).close();
       } else if (msg.cmd === 'AUTH' && msg.arg0 === AuthCmd.TOKEN) {
         const key = await this.keyManager.getKey();
         if (this.state === AdbState.AUTH_STARTED) {
@@ -415,6 +418,7 @@ export class AdbConnectionOverWebusb implements AdbConnection {
     const msg =
         AdbMsg.create({cmd, arg0, arg1, data, useChecksum: this.useChecksum});
 
+    console.log('sending message: ' + JSON.stringify(msg));
     const msgHeader = msg.encodeHeader();
     const msgData = msg.data;
     assertTrue(
@@ -455,8 +459,8 @@ export class AdbOverWebusbStream implements ByteStream {
     this.remoteStreamId = remoteStreamId;
   }
 
-  close(): void {
-    this.adbConnection.streamClose(this);
+  async close(): Promise<void> {
+    await this.adbConnection.streamClose(this);
   }
 
   write(msg: string|Uint8Array): void {
