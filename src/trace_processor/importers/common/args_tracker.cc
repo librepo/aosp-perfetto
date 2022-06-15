@@ -124,11 +124,47 @@ ArgsTracker::BoundInserter::~BoundInserter() = default;
 ArgsTracker::BoundInserter& ArgsTracker::BoundInserter::TranslateAndAddArgs(
     const ArgsTranslationTable& table,
     const CompactArgSet& set) {
+  // TODO: implement it properly, this obviously is not how it should actually
+  // work.
+  base::Optional<uint64_t> mapping_id;
+  base::Optional<uint64_t> rel_pc;
   for (const auto& arg : set) {
+    auto key_str = args_tracker_->context_->storage->GetString(arg.key);
+    if (key_str ==
+        "chrome_mojo_event_info.mojo_interface_method.native_symbol.mapping_"
+        "id") {
+      mapping_id = arg.value.uint_value;
+      continue;
+    }
+    if (key_str ==
+        "chrome_mojo_event_info.mojo_interface_method.native_symbol.rel_pc") {
+      rel_pc = arg.value.uint_value;
+      continue;
+    }
+
     if (table.TranslateArg(arg.key, arg.value, *this))
       continue;
     AddArg(arg.key, arg.value, arg.update_policy);
   }
+  if (mapping_id && rel_pc) {
+    MappingId row_id(static_cast<uint32_t>(*mapping_id));
+    auto loc = table.TranslateNativeSymbolForTesting(row_id, *rel_pc);
+    if (loc) {
+      AddArg(args_tracker_->context_->storage->InternString("test.file_name"),
+             Variadic::String(args_tracker_->context_->storage->InternString(
+                 base::StringView(loc->file_name))));
+      AddArg(
+          args_tracker_->context_->storage->InternString("test.function_name"),
+          Variadic::String(args_tracker_->context_->storage->InternString(
+              base::StringView(loc->function_name))));
+      AddArg(args_tracker_->context_->storage->InternString("test.line_number"),
+             Variadic::UnsignedInteger(loc->line_number));
+    } else {
+      PERFETTO_ELOG("MISSING LOCATION mapping_id: %lu rel_pc %lu", *mapping_id,
+                    *rel_pc);
+    }
+  }
+
   return *this;
 }
 
