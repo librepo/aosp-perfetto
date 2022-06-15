@@ -82,7 +82,7 @@ namespace stats {
   F(rss_stat_unknown_thread_for_mm_id,  kSingle,  kInfo,     kAnalysis, ""),   \
   F(sched_switch_out_of_order,          kSingle,  kError,    kAnalysis, ""),   \
   F(slice_out_of_order,                 kSingle,  kError,    kAnalysis, ""),   \
-  F(flow_duplicate_id,                  kSingle,  kError,    kTrace,    ""),   \
+  F(flow_duplicate_id,                  kIndexed,  kError,    kTrace,    ""),  \
   F(flow_no_enclosing_slice,            kSingle,  kError,    kTrace,    ""),   \
   F(flow_step_without_start,            kSingle,  kInfo,     kTrace,    ""),   \
   F(flow_end_without_start,             kSingle,  kInfo,     kTrace,    ""),   \

@@ -380,7 +380,7 @@ class JsonExporter {
         for (const auto& value : indexed_values) {
           metadata_["trace_processor_stats"]["traced_buf"][value.first]
                    [key + strlen(kBufferStatsPrefix)] =
-                       Json::Int64(value.second);
+                       Json::Int64(value.second.value);
         }
         return;
       }
@@ -388,7 +388,7 @@ class JsonExporter {
       // Other indexed value stats are exported as array under their key.
       for (const auto& value : indexed_values) {
         metadata_["trace_processor_stats"][key][value.first] =
-            Json::Int64(value.second);
+            Json::Int64(value.second.value);
       }
     }
 

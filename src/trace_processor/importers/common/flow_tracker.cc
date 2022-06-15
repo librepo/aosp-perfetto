@@ -18,6 +18,7 @@
 
 #include <stdint.h>
 
+#include "perfetto/ext/base/string_utils.h"
 #include "src/trace_processor/importers/common/flow_tracker.h"
 #include "src/trace_processor/importers/common/slice_tracker.h"
 #include "src/trace_processor/storage/trace_storage.h"
@@ -52,7 +53,15 @@ void FlowTracker::Begin(TrackId track_id, FlowId flow_id) {
 void FlowTracker::Begin(SliceId slice_id, FlowId flow_id) {
   auto it_and_ins = flow_to_slice_map_.Insert(flow_id, slice_id);
   if (!it_and_ins.second) {
-    context_->storage->IncrementStats(stats::flow_duplicate_id);
+    std::string error =
+        base::StackString<128>("Failed to open slice with raw id %" PRIi64
+                               " from "
+                               "slice %u - slice %u already open",
+                               flow_id, slice_id.value,
+                               flow_to_slice_map_[flow_id].value)
+            .ToStdString();
+    context_->storage->SetIndexedStats(
+        stats::flow_duplicate_id, static_cast<int>(slice_id.value), 1, &error);
     return;
   }
 }

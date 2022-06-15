@@ -208,7 +208,12 @@ class TraceStorage {
   };
 
   struct Stats {
-    using IndexMap = std::map<int, int64_t>;
+    struct Details {
+      int64_t value;
+      std::string error_details;
+    };
+
+    using IndexMap = std::map<int, Details>;
     int64_t value = 0;
     IndexMap indexed_values;
   };
@@ -239,14 +244,27 @@ class TraceStorage {
   void IncrementIndexedStats(size_t key, int index, int64_t increment = 1) {
     PERFETTO_DCHECK(key < stats::kNumKeys);
     PERFETTO_DCHECK(stats::kTypes[key] == stats::kIndexed);
-    stats_[key].indexed_values[index] += increment;
+    stats_[key].indexed_values[index].value += increment;
   }
 
   // Example usage: SetIndexedStats(stats::cpu_failure, 1, 42);
-  void SetIndexedStats(size_t key, int index, int64_t value) {
+  void SetIndexedStats(size_t key,
+                       int index,
+                       int64_t value,
+                       std::string* custom_error = nullptr) {
     PERFETTO_DCHECK(key < stats::kNumKeys);
     PERFETTO_DCHECK(stats::kTypes[key] == stats::kIndexed);
-    stats_[key].indexed_values[index] = value;
+
+    constexpr int kMaxIndexedValuesPerKey = 100;
+    if (stats_[key].indexed_values.size() > kMaxIndexedValuesPerKey) {
+      // Only first |kMaxIndexedValuesPerKey| are recorded to limit
+      // the size overhead, the rest are discarded.
+      return;
+    }
+
+    auto& it = stats_[key].indexed_values[index];
+    it.value = value;
+    it.error_details = custom_error ? *custom_error : "";
   }
 
   // Example usage: opt_cpu_failure = GetIndexedStats(stats::cpu_failure, 1);
@@ -255,7 +273,7 @@ class TraceStorage {
     PERFETTO_DCHECK(stats::kTypes[key] == stats::kIndexed);
     auto kv = stats_[key].indexed_values.find(index);
     if (kv != stats_[key].indexed_values.end()) {
-      return kv->second;
+      return kv->second.value;
     }
     return base::nullopt;
   }
