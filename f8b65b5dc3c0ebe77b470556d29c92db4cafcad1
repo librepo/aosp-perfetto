@@ -34,6 +34,24 @@
       "parentUuid": "bc07c780_3751ce52",
       "revId": "f8b65b5dc3c0ebe77b470556d29c92db4cafcad1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1299115_9ea20263",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-06-15T14:17:03Z",
+      "side": 1,
+      "message": "I think the original crbug that added empty packets to chrome mentions that larger fix. Let me try and find it.\n\nThis comment mentions it:\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:base/trace_event/typed_macros_internal.h;l\u003d73;drc\u003dc0314f1db2d71c504f2fc3fc536314b34bb21d01\n\nwhich mentions: crbug.com/1021571 and b/162206162\n\nThe b/162206162 is the one from primano describing this.\n\nI\u0027ll add it to the bug .",
+      "parentUuid": "643e84ee_6b03e364",
+      "revId": "f8b65b5dc3c0ebe77b470556d29c92db4cafcad1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
