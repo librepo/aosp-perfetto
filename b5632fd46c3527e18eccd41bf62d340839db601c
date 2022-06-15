@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e22d17e1_d516d936",
+        "filename": "infra/perfetto-get.appspot.com/main.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-15T12:47:30Z",
+      "side": 1,
+      "message": "I think we need to make sure there\u0027s no injection attack here by sanitizing the tag.",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 61
+      },
+      "revId": "b5632fd46c3527e18eccd41bf62d340839db601c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
