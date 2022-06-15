@@ -118,6 +118,9 @@ util::Status TraceProcessorStorageImpl::Parse(TraceBlobView blob) {
 }
 
 void TraceProcessorStorageImpl::NotifyEndOfFile() {
+  PERFETTO_CHECK(count_ < 1);
+  count_++;
+  PERFETTO_ELOG("ANNAOZ: NotifyEndOfFile called.");
   if (unrecoverable_parse_error_ || !context_.chunk_reader)
     return;
 

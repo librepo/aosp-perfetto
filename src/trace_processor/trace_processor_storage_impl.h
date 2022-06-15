@@ -43,6 +43,7 @@ class TraceProcessorStorageImpl : public TraceProcessorStorage {
   TraceProcessorContext context_;
   bool unrecoverable_parse_error_ = false;
   size_t hash_input_size_remaining_ = 4096;
+  int32_t count_ = 0;
 };
 
 }  // namespace trace_processor
