@@ -31,6 +31,12 @@ constexpr char ArgsTranslationTable::kChromePerformanceMarkSiteKey[];
 constexpr char ArgsTranslationTable::kChromePerformanceMarkMarkHashKey[];
 constexpr char ArgsTranslationTable::kChromePerformanceMarkMarkKey[];
 
+constexpr char ArgsTranslationTable::kMojoMethodMappingIdKey[];
+constexpr char ArgsTranslationTable::kMojoMethodRelPcKey[];
+constexpr char ArgsTranslationTable::kMojoMethodFileNameKey[];
+constexpr char ArgsTranslationTable::kMojoMethodFunctionNameKey[];
+constexpr char ArgsTranslationTable::kMojoMethodLineNumberKey[];
+
 ArgsTranslationTable::ArgsTranslationTable(TraceStorage* storage)
     : storage_(storage),
       interned_chrome_histogram_hash_key_(
@@ -48,68 +54,121 @@ ArgsTranslationTable::ArgsTranslationTable(TraceStorage* storage)
       interned_chrome_performance_mark_mark_hash_key_(
           storage->InternString(kChromePerformanceMarkMarkHashKey)),
       interned_chrome_performance_mark_mark_key_(
-          storage->InternString(kChromePerformanceMarkMarkKey)) {}
+          storage->InternString(kChromePerformanceMarkMarkKey)),
+      interned_mojo_method_mapping_id_(
+          storage->InternString(kMojoMethodMappingIdKey)),
+      interned_mojo_method_rel_pc_(storage->InternString(kMojoMethodRelPcKey)),
+      interned_mojo_method_file_name_(
+          storage->InternString(kMojoMethodFileNameKey)),
+      interned_mojo_method_function_name_(
+          storage->InternString(kMojoMethodFunctionNameKey)),
+      interned_mojo_method_line_number_(
+          storage->InternString(kMojoMethodLineNumberKey)) {}
 
 bool ArgsTranslationTable::NeedsTranslation(StringId key_id,
                                             Variadic::Type type) const {
   return KeyIdAndTypeToEnum(key_id, type).has_value();
 }
 
-bool ArgsTranslationTable::TranslateArg(
-    StringId key_id,
-    Variadic value,
+void ArgsTranslationTable::TranslateArgs(
+    const ArgsTracker::CompactArgSet& arg_set,
     ArgsTracker::BoundInserter& inserter) const {
-  const auto key_type = KeyIdAndTypeToEnum(key_id, value.type);
-  if (!key_type.has_value()) {
-    return false;
+  base::Optional<uint64_t> mapping_id;
+  base::Optional<uint64_t> rel_pc;
+
+  for (const auto& arg : arg_set) {
+    const auto key_id = arg.key;
+    const auto value = arg.value;
+    const auto key_type = KeyIdAndTypeToEnum(key_id, value.type);
+    if (!key_type.has_value()) {
+      inserter.AddArg(key_id, value, arg.update_policy);
+      continue;
+    }
+
+    switch (*key_type) {
+      case KeyType::kChromeHistogramHash: {
+        inserter.AddArg(interned_chrome_histogram_hash_key_, value);
+        const base::Optional<base::StringView> translated_value =
+            TranslateChromeHistogramHash(value.uint_value);
+        if (translated_value) {
+          inserter.AddArg(
+              interned_chrome_histogram_name_key_,
+              Variadic::String(storage_->InternString(*translated_value)));
+        }
+        break;
+      }
+      case KeyType::kChromeUserEventHash: {
+        inserter.AddArg(interned_chrome_user_event_hash_key_, value);
+        const base::Optional<base::StringView> translated_value =
+            TranslateChromeUserEventHash(value.uint_value);
+        if (translated_value) {
+          inserter.AddArg(
+              interned_chrome_user_event_action_key_,
+              Variadic::String(storage_->InternString(*translated_value)));
+        }
+        break;
+      }
+      case KeyType::kChromePerformanceMarkMarkHash: {
+        inserter.AddArg(interned_chrome_performance_mark_mark_hash_key_, value);
+        const base::Optional<base::StringView> translated_value =
+            TranslateChromePerformanceMarkMarkHash(value.uint_value);
+        if (translated_value) {
+          inserter.AddArg(
+              interned_chrome_performance_mark_mark_key_,
+              Variadic::String(storage_->InternString(*translated_value)));
+        }
+        break;
+      }
+      case KeyType::kChromePerformanceMarkSiteHash: {
+        inserter.AddArg(interned_chrome_performance_mark_site_hash_key_, value);
+        const base::Optional<base::StringView> translated_value =
+            TranslateChromePerformanceMarkSiteHash(value.uint_value);
+        if (translated_value) {
+          inserter.AddArg(
+              interned_chrome_performance_mark_site_key_,
+              Variadic::String(storage_->InternString(*translated_value)));
+        }
+        break;
+      }
+      case KeyType::kMojoMethodMappingId: {
+        mapping_id = value.uint_value;
+        break;
+      }
+      case KeyType::kMojoMethodRelPc: {
+        rel_pc = value.uint_value;
+        break;
+      }
+    }
   }
-  switch (*key_type) {
-    case KeyType::kChromeHistogramHash: {
-      inserter.AddArg(interned_chrome_histogram_hash_key_, value);
-      const base::Optional<base::StringView> translated_value =
-          TranslateChromeHistogramHash(value.uint_value);
-      if (translated_value) {
-        inserter.AddArg(
-            interned_chrome_histogram_name_key_,
-            Variadic::String(storage_->InternString(*translated_value)));
-      }
-      return true;
-    }
-    case KeyType::kChromeUserEventHash: {
-      inserter.AddArg(interned_chrome_user_event_hash_key_, value);
-      const base::Optional<base::StringView> translated_value =
-          TranslateChromeUserEventHash(value.uint_value);
-      if (translated_value) {
-        inserter.AddArg(
-            interned_chrome_user_event_action_key_,
-            Variadic::String(storage_->InternString(*translated_value)));
-      }
-      return true;
-    }
-    case KeyType::kChromePerformanceMarkMarkHash: {
-      inserter.AddArg(interned_chrome_performance_mark_mark_hash_key_, value);
-      const base::Optional<base::StringView> translated_value =
-          TranslateChromePerformanceMarkMarkHash(value.uint_value);
-      if (translated_value) {
-        inserter.AddArg(
-            interned_chrome_performance_mark_mark_key_,
-            Variadic::String(storage_->InternString(*translated_value)));
-      }
-      return true;
-    }
-    case KeyType::kChromePerformanceMarkSiteHash: {
-      inserter.AddArg(interned_chrome_performance_mark_site_hash_key_, value);
-      const base::Optional<base::StringView> translated_value =
-          TranslateChromePerformanceMarkSiteHash(value.uint_value);
-      if (translated_value) {
-        inserter.AddArg(
-            interned_chrome_performance_mark_site_key_,
-            Variadic::String(storage_->InternString(*translated_value)));
-      }
-      return true;
+
+  bool has_source_location = false;
+  if (mapping_id && rel_pc) {
+    const MappingId row_id(static_cast<uint32_t>(*mapping_id));
+    const auto loc = TranslateNativeSymbol(row_id, *rel_pc);
+    if (loc) {
+      has_source_location = true;
+      inserter.AddArg(interned_mojo_method_file_name_,
+                      Variadic::String(storage_->InternString(
+                          base::StringView(loc->file_name))));
+      inserter.AddArg(interned_mojo_method_function_name_,
+                      Variadic::String(storage_->InternString(
+                          base::StringView(loc->function_name))));
+      inserter.AddArg(interned_mojo_method_line_number_,
+                      Variadic::UnsignedInteger(loc->line_number));
     }
   }
-  return false;
+  if (!has_source_location) {
+    // Could not find the corresponding source location. Let's emit raw arg
+    // values so that the data doesn't silently go missing.
+    if (mapping_id) {
+      inserter.AddArg(interned_mojo_method_mapping_id_,
+                      Variadic::UnsignedInteger(*mapping_id));
+    }
+    if (rel_pc) {
+      inserter.AddArg(interned_mojo_method_rel_pc_,
+                      Variadic::UnsignedInteger(*rel_pc));
+    }
+  }
 }
 
 base::Optional<ArgsTranslationTable::KeyType>
@@ -129,6 +188,12 @@ ArgsTranslationTable::KeyIdAndTypeToEnum(StringId key_id,
   }
   if (key_id == interned_chrome_performance_mark_site_hash_key_) {
     return KeyType::kChromePerformanceMarkSiteHash;
+  }
+  if (key_id == interned_mojo_method_mapping_id_) {
+    return KeyType::kMojoMethodMappingId;
+  }
+  if (key_id == interned_mojo_method_rel_pc_) {
+    return KeyType::kMojoMethodRelPc;
   }
   return base::nullopt;
 }

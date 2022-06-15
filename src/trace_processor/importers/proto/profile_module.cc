@@ -18,6 +18,7 @@
 
 #include "perfetto/base/logging.h"
 #include "perfetto/ext/base/string_utils.h"
+#include "src/trace_processor/importers/common/args_translation_table.h"
 #include "src/trace_processor/importers/common/clock_tracker.h"
 #include "src/trace_processor/importers/common/event_tracker.h"
 #include "src/trace_processor/importers/common/process_tracker.h"
@@ -452,6 +453,10 @@ void ProfileModule::ParseModuleSymbols(ConstBytes blob) {
         module_symbols.build_id().data, module_symbols.build_id().size)));
   }
 
+  PERFETTO_ELOG("Looking for module %s %s",
+                module_symbols.path().ToStdString().c_str(),
+                module_symbols.build_id().ToStdString().c_str());
+
   auto mapping_ids = context_->global_stack_profile_tracker->FindMappingRow(
       context_->storage->InternString(module_symbols.path()), build_id);
   if (mapping_ids.empty()) {
@@ -464,12 +469,17 @@ void ProfileModule::ParseModuleSymbols(ConstBytes blob) {
     uint32_t symbol_set_id = context_->storage->symbol_table().row_count();
 
     bool has_lines = false;
+    // Taking the last (i.e. the least interned) location if there're several.
+    ArgsTranslationTable::SourceLocation last_location;
     for (auto line_it = address_symbols.lines(); line_it; ++line_it) {
       protos::pbzero::Line::Decoder line(*line_it);
       context_->storage->mutable_symbol_table()->Insert(
           {symbol_set_id, context_->storage->InternString(line.function_name()),
            context_->storage->InternString(line.source_file_name()),
            line.line_number()});
+      last_location = ArgsTranslationTable::SourceLocation{
+          line.source_file_name().ToStdString(),
+          line.function_name().ToStdString(), line.line_number()};
       has_lines = true;
     }
     if (!has_lines) {
@@ -477,6 +487,8 @@ void ProfileModule::ParseModuleSymbols(ConstBytes blob) {
     }
     bool frame_found = false;
     for (MappingId mapping_id : mapping_ids) {
+      context_->args_translation_table->AddNativeSymbolTranslationRule(
+          mapping_id, address_symbols.address(), last_location);
       std::vector<FrameId> frame_ids =
           context_->global_stack_profile_tracker->FindFrameIds(
               mapping_id, address_symbols.address());
