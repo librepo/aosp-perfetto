@@ -103,6 +103,24 @@
       "message": "There are two reasons why this would not go away:\n\n1.The user didn\u0027t click \"Allow USB debugging\" on the device.\n2.The user must run \u0027adb kill-server\".\n\nBoth of these issues will be reported through the modal so they are consistent with all other recording issues.\n\nThe message is a duplication of the error reporting.\n\n------------------------------------------------\n\nFor 1, this message will disappear when the user clicks \u0027Allow\u0027.\n\nFor 2, running \u0027adb kill-server\u0027 won\u0027t make the message disappear, so I recommended refreshing the page. \nAn alternative is to have a \u0027Refresh\u0027 button that calls `fetchOsVersion()` but then I would have to expose another method on the RecordingTargetV2 interface specific only to this target. So this option didn\u0027t seem great either.",
       "revId": "b54eaa9ec37d4c4be9e32d81b8b623c6d1672763",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2270c24_e809e419",
+        "filename": "ui/src/frontend/record_page_v2.ts",
+        "patchSetId": 19
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-15T11:14:20Z",
+      "side": 1,
+      "message": "Removed this UX in a later patch.",
+      "parentUuid": "71ba437f_95aed1b1",
+      "revId": "b54eaa9ec37d4c4be9e32d81b8b623c6d1672763",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
