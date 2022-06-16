@@ -16,6 +16,7 @@ import {assertExists} from '../../../base/logging';
 import {VERSION} from '../../../gen/perfetto_version';
 import {AdbConnectionOverWebusb} from '../adb_connection_over_webusb';
 import {AndroidBinaryUploader} from '../android_binary_uploader';
+import {extractAtraceCategories} from '../android_recording_utils';
 import {AdbKeyManager} from '../auth/adb_key_manager';
 import {
   OnTargetUpdatesCallback,
@@ -32,6 +33,7 @@ export class AndroidWebusbTarget implements RecordingTargetV2 {
   private androidApiLevel?: number;
   private hasFetchedDeviceInfo = false;
   private androidBinaryUploader = new AndroidBinaryUploader();
+  private atraceCategories: Map<string, string>|undefined;
 
   constructor(private device: USBDevice, keyManager: AdbKeyManager) {
     this.adbConnection = new AdbConnectionOverWebusb(device, keyManager);
@@ -40,12 +42,11 @@ export class AndroidWebusbTarget implements RecordingTargetV2 {
   getInfo(): TargetInfo {
     const name = assertExists(this.device.productName) + ' ' +
         assertExists(this.device.serialNumber) + ' WebUsb';
-    // We show a default OS version until we fetch the build version from the
-    // device.
     return {
       targetType: 'ANDROID',
       androidApiLevel: this.androidApiLevel || 'UNKNOWN',
       hasFetchedDeviceInfo: this.hasFetchedDeviceInfo,
+      atraceCategories: this.atraceCategories,
       name,
     };
   }
@@ -64,13 +65,25 @@ export class AndroidWebusbTarget implements RecordingTargetV2 {
     const adbStream =
         await this.adbConnection.connectSocket('/dev/socket/traced_consumer');
 
+    let tracingSession;
     if (!this.hasFetchedDeviceInfo) {
       await this.fetchInfo();
+      tracingSession =
+          new TracedTracingSession(adbStream, tracingSessionListener);
+      await tracingSession.initConnection();
+      console.log('QSS calling QSS');
+      // We await for the QSS response.
+      this.atraceCategories =
+          extractAtraceCategories(await tracingSession.queryServiceState());
+      this.hasFetchedDeviceInfo = true;
+      if (this.onTargetChanged) {
+        this.onTargetChanged();
+      }
+    } else {
+      tracingSession =
+          new TracedTracingSession(adbStream, tracingSessionListener);
+      await tracingSession.initConnection();
     }
-
-    const tracingSession =
-        new TracedTracingSession(adbStream, tracingSessionListener);
-    await tracingSession.initConnection();
     return tracingSession;
   }
 
@@ -78,10 +91,6 @@ export class AndroidWebusbTarget implements RecordingTargetV2 {
     const version = await this.adbConnection.shellAndGetOutput(
         'getprop ro.build.version.sdk');
     this.androidApiLevel = Number(version);
-    this.hasFetchedDeviceInfo = true;
-    if (this.onTargetChanged) {
-      this.onTargetChanged();
-    }
 
     // For older OS versions we push the Tracebox binary
     if (this.androidApiLevel < 29) {

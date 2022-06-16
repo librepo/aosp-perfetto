@@ -206,6 +206,7 @@ export class AdbConnectionOverWebusb implements AdbConnection {
       return;
     }
     this.writeInProgress = true;
+    console.log('WIP true before WRTE');
     this.sendMessage('WRTE', stream.localStreamId, stream.remoteStreamId, raw);
   }
 
@@ -217,6 +218,7 @@ export class AdbConnectionOverWebusb implements AdbConnection {
   // 2. When we get a USB disconnect event.
   // This happens for instance when the device is unplugged.
   async disconnect(disconnectMessage?: string): Promise<void> {
+    console.log('will disconnect');
     if (this.state === AdbState.DISCONNECTED) {
       return;
     }
@@ -255,6 +257,7 @@ export class AdbConnectionOverWebusb implements AdbConnection {
 
     this.state = AdbState.DISCONNECTED;
     this.writeInProgress = false;
+    console.log('WIP false before disconnect');
 
     this.writeQueue = [];
 
@@ -292,6 +295,8 @@ export class AdbConnectionOverWebusb implements AdbConnection {
       assertTrue(res.status === 'ok');
 
       const msg = AdbMsg.decodeHeader(res.data!);
+      console.log('receiving message: ' + JSON.stringify(msg));
+
       if (msg.dataLen > 0) {
         const resp = await this.wrapUsb(
             this.device.transferIn(this.usbReadEndpoint, msg.dataLen));
@@ -383,6 +388,7 @@ export class AdbConnectionOverWebusb implements AdbConnection {
         } else {
           assertTrue(this.writeInProgress);
           this.writeInProgress = false;
+          console.log('WIP false after OKAY');
           for (; this.writeQueue.length;) {
             // We go through the queued writes and choose the first one
             // corresponding to a stream that's still active.
@@ -428,6 +434,7 @@ export class AdbConnectionOverWebusb implements AdbConnection {
     const msg =
         AdbMsg.create({cmd, arg0, arg1, data, useChecksum: this.useChecksum});
 
+    console.log('sending message: ' + JSON.stringify(msg));
     const msgHeader = msg.encodeHeader();
     const msgData = msg.data;
     assertTrue(
@@ -472,8 +479,8 @@ export class AdbOverWebusbStream implements ByteStream {
   }
 
   close(): void {
-    this.adbConnection.streamClose(this);
     this._isOpen = false;
+    this.adbConnection.streamClose(this);
   }
 
   write(msg: string|Uint8Array): void {

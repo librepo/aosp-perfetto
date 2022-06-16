@@ -47,7 +47,6 @@ import {publishBufferUsage} from './publish';
 import {autosaveConfigStore, recordConfigStore} from './record_config';
 import {
   AdvancedSettings,
-  AndroidSettings,
   Configurations,
   CpuSettings,
   ErrorLabel,
@@ -59,6 +58,7 @@ import {
   RecSettings,
 } from './record_page';
 import {CodeSnippet} from './record_widgets';
+import {AndroidSettings} from './recording_probes';
 
 // The state of the tracing session currently shown in the recording page.
 export enum TracingState {
@@ -597,6 +597,7 @@ async function assignRecordingTarget(selectedTarget: RecordingTargetV2|
   const session = await wrapRecordingError(
       recordingTargetV2.createTracingSession(tracingSessionListener), onError);
   if (session) {
+    console.log('cancelling the session');
     session.cancel();
   }
 }
@@ -615,7 +616,10 @@ function getRecordContainer(subpage: string|undefined): m.Vnode<any, any> {
     return m('.record-container-message', components);
   }
 
-  const SECTIONS: {[property: string]: (cssClass: string) => m.Child} = {
+  const SECTIONS: {
+    [property: string]: (cssClass: string, target?: RecordingTargetV2) =>
+        m.Child
+  } = {
     buffers: RecSettings,
     instructions: Instructions,
     config: Configurations,
@@ -635,8 +639,13 @@ function getRecordContainer(subpage: string|undefined): m.Vnode<any, any> {
   }
   for (const key of Object.keys(SECTIONS)) {
     const cssClass = routePage === key ? '.active' : '';
-    pages.push(SECTIONS[key](cssClass));
+    if (key === 'android') {
+      pages.push(SECTIONS[key](cssClass, recordingTargetV2));
+    } else {
+      pages.push(SECTIONS[key](cssClass));
+    }
   }
+
   components.push(recordMenu(routePage));
   components.push(...pages);
   return m('.record-container', components);
