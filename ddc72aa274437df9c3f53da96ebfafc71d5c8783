@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "253ff85c_f1affb34",
+        "filename": "ui/src/frontend/record_page_v2.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-16T16:29:23Z",
+      "side": 1,
+      "message": "Let\u0027s just do this for everyone.",
+      "range": {
+        "startLine": 544,
+        "startChar": 0,
+        "endLine": 551,
+        "endChar": 5
+      },
+      "revId": "ddc72aa274437df9c3f53da96ebfafc71d5c8783",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

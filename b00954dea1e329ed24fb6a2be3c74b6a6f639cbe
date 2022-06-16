@@ -82,6 +82,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b130e97a_ef261eb0",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_websocket.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-16T16:29:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f2b002ab_47eaa0b7",
+      "range": {
+        "startLine": 65,
+        "startChar": 47,
+        "endLine": 65,
+        "endChar": 66
+      },
+      "revId": "b00954dea1e329ed24fb6a2be3c74b6a6f639cbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2df09576_aa849284",
@@ -636,6 +660,30 @@
       "side": 1,
       "message": "I haven\u0027t seen that happening in practice and from the API description, I believe that is not the case: https://source.corp.google.com/aosp-android11/system/core/adb/SERVICES.TXT;l\u003d23-29\n\n\u003e a new device list description is sent\n\u003e each time a device is added/removed or the state of a given\n\u003e device changes (hex4 + content)",
       "parentUuid": "f9c711c5_791d07bb",
+      "range": {
+        "startLine": 128,
+        "startChar": 12,
+        "endLine": 128,
+        "endChar": 28
+      },
+      "revId": "b00954dea1e329ed24fb6a2be3c74b6a6f639cbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9dea754_4cc1d7a0",
+        "filename": "ui/src/common/recordingV2/target_factories/android_websocket_target_factory.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-16T16:29:23Z",
+      "side": 1,
+      "message": "Right but I was more worried about the transport e.g. the bridge has a fixed size buffer: \nhttps://source.corp.google.com/android/external/perfetto/src/websocket_bridge/websocket_bridge.cc;l\u003d137\n\nSo if the message goes over that size I think it will end up being split across multiple messages (admittedly in this case the buffer is very large in comparison to the message size). Let me think a bit about whether there is a nice way to avoid this.",
+      "parentUuid": "cba92311_dc07be64",
       "range": {
         "startLine": 128,
         "startChar": 12,
