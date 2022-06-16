@@ -130,10 +130,13 @@ std::string FtraceProcfs::ReadEventFormat(const std::string& group,
   return ReadFileIntoString(path);
 }
 
-std::string FtraceProcfs::ReadEventTrigger(const std::string& group,
-                                           const std::string& name) const {
-  std::string path = root_ + "events/" + group + "/" + name + "/trigger";
-  return ReadFileIntoString(path);
+bool FtraceProcfs::SupportsHistTriggerArithExprs() const {
+  // tracefs features can be detected by checking spefiic compatibility string
+  // from the readme, as is done for kernel kselftests.
+  std::string path = root_ + "README";
+  std::string readme_text = ReadFileIntoString(path);
+  return readme_text.find("<var1>=<field|var_ref|numeric_literal>") !=
+         std::string::npos;
 }
 
 std::string FtraceProcfs::ReadPrintkFormats() const {

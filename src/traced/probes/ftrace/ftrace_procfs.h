@@ -58,9 +58,10 @@ class FtraceProcfs {
 
   virtual std::string ReadPageHeaderFormat() const;
 
-  // Read the triggers for event with the given |group| and |name|.
-  std::string ReadEventTrigger(const std::string& group,
-                               const std::string& name) const;
+  // Returns ture if the kernel tracefs supports the use of arithmetic
+  // expressions in defining histogram triggers. (Needed for rss_stat
+  // event throttling).
+  bool SupportsHistTriggerArithExprs() const;
 
   // Read the printk formats file.
   std::string ReadPrintkFormats() const;
