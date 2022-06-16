@@ -26,6 +26,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b4ad8af0_279a22e7",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks_delaying_input_processing.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-06-16T13:26:52Z",
+      "side": 1,
+      "message": "nit: extra whitespace",
+      "range": {
+        "startLine": 47,
+        "startChar": 42,
+        "endLine": 47,
+        "endChar": 43
+      },
+      "revId": "a94507601ba7c4d7f8b9163ab40ffe353cc34943",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1a433fe7_6d39e2d6",
         "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks_delaying_input_processing.sql",
         "patchSetId": 8

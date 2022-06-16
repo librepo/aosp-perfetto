@@ -102,6 +102,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3ba064f4_e35f4eb1",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks_delaying_input_processing.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-06-16T13:26:52Z",
+      "side": 1,
+      "message": "I mean to add the two as an output, not the division of the two values.\n\nKnowing the min and max gives you a feel for the distribution that AVG does not.\n\n(percentiles would be neat to but lets not worry to much about that).",
+      "parentUuid": "e1fc8317_ac6a7b72",
+      "range": {
+        "startLine": 24,
+        "startChar": 42,
+        "endLine": 25,
+        "endChar": 44
+      },
+      "revId": "c31ea0c05ca3a26510c479b1613e28b734967765",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3a5c10d4_3530f62d",
         "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks_delaying_input_processing.sql",
         "patchSetId": 1
@@ -260,6 +284,29 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "50b55ac5_2ed430a4",
+      "revId": "c31ea0c05ca3a26510c479b1613e28b734967765",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ecb7325_6db375fd",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks_delaying_input_processing.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-06-16T13:26:52Z",
+      "side": 1,
+      "message": "Since this is joining on the window and the window is once per LatencyInfo for a GestureScrollUpdate and GestureScrollUpdates overlap, we\u0027ll add the same tasks repeatedly (when some blockage makes). Now this isn\u0027t inherently a problem. This is the same as we\u0027ve done in the past but we added it only for janky events, as a way to weight on how much jank it causes (the longer the jank the more LatencyInfo events are blocked on it).\n\nWas this a conscious decision here as well to count everything with a weight tied to how many GestureScrollUpdates it blocked?",
+      "range": {
+        "startLine": 42,
+        "startChar": 9,
+        "endLine": 42,
+        "endChar": 37
+      },
       "revId": "c31ea0c05ca3a26510c479b1613e28b734967765",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
