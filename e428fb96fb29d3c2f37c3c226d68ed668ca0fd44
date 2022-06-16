@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7a95a6b_3ef97e39",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-16T09:43:08Z",
+      "side": 1,
+      "message": "I\u0027m very very nervous about making the README loadbearing. Is there really no other way to check for existence?",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 38
+      },
+      "revId": "e428fb96fb29d3c2f37c3c226d68ed668ca0fd44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
