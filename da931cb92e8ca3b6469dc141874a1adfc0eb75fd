@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "34ecd754_ffd66427",
+        "filename": "src/trace_processor/metrics/sql/chrome/input_arrived_to_processing_intervals.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-16T19:06:51Z",
+      "side": 1,
+      "message": "Well, I (want to) do!\n(and I want to make more folks to do this).\n\nI think that it\u0027s a very important step to allow us to scale further — as more folks are starting to look into this, we need to have a way to tell folks what they can trust and reuse. Currently it\u0027s hard to orient yourself in all .sql files in the metrics/sql/chrome and it will lead to folks redoing the same thing multiple times in inconsistent ways.\n\nNot entirely sure what\u0027s the best solution here (adding experimental to a single table doesn\u0027t solve the entire problem and I agree that \"experimental\" is unpleasant to type), however I\u0027m sure that it\u0027s a problem worth thinking and solving.",
+      "parentUuid": "15c6f36b_43ce21c0",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 0
+      },
+      "revId": "da931cb92e8ca3b6469dc141874a1adfc0eb75fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d32297fa_b6212bdc",
         "filename": "src/trace_processor/metrics/sql/chrome/input_arrived_to_processing_intervals.sql",
         "patchSetId": 4
