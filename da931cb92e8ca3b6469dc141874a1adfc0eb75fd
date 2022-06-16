@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "15c6f36b_43ce21c0",
+        "filename": "src/trace_processor/metrics/sql/chrome/input_arrived_to_processing_intervals.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-06-16T13:22:20Z",
+      "side": 1,
+      "message": "I would vote against experimental in the table name (just more typing) and honestly who goings to just RUN_METRIC and expect things to be perfect.",
+      "parentUuid": "00132d69_5474f162",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 0
+      },
+      "revId": "da931cb92e8ca3b6469dc141874a1adfc0eb75fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d32297fa_b6212bdc",
         "filename": "src/trace_processor/metrics/sql/chrome/input_arrived_to_processing_intervals.sql",
         "patchSetId": 4
