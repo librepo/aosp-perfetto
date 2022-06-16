@@ -51,6 +51,7 @@ export interface AndroidTargetInfo {
   // Some of the target info is fetched asynchronously from the device. This
   // boolean indicates if the fetching has concluded.
   hasFetchedDeviceInfo: boolean;
+  atraceCategories: Map<string, string>|undefined;
 }
 
 export interface OtherTargetInfo {
@@ -121,7 +122,7 @@ export interface ByteStream {
   onStreamClose: OnStreamCloseCallback;
   isOpen(): boolean;
   write(data: string|Uint8Array): void;
-  close(): void;
+  close(): Promise<void>;
 }
 
 // Handles binary messages received over the ByteStream.
