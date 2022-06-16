@@ -188,6 +188,8 @@ namespace stats {
   F(metatrace_overruns,                 kSingle,  kError,    kTrace,    ""),   \
   F(packages_list_has_parse_errors,     kSingle,  kError,    kTrace,    ""),   \
   F(packages_list_has_read_errors,      kSingle,  kError,    kTrace,    ""),   \
+  F(game_intervention_has_parse_errors, kSingle,  kError,    kTrace,    ""),   \
+  F(game_intervention_has_read_errors,  kSingle,  kError,    kTrace,    ""),   \
   F(compact_sched_has_parse_errors,     kSingle,  kError,    kTrace,    ""),   \
   F(misplaced_end_event,                kSingle,  kDataLoss, kAnalysis, ""),   \
   F(sched_waking_out_of_order,          kSingle,  kError,    kAnalysis, ""),   \

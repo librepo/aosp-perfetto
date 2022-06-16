@@ -17,6 +17,7 @@
 #include "src/trace_processor/importers/proto/proto_trace_reader.h"
 
 #include "perfetto/base/logging.h"
+#include "perfetto/ext/base/optional.h"
 #include "perfetto/ext/base/string_view.h"
 #include "perfetto/protozero/scattered_heap_buffer.h"
 #include "perfetto/trace_processor/trace_blob.h"
@@ -43,6 +44,7 @@
 #include "protos/perfetto/common/builtin_clock.pbzero.h"
 #include "protos/perfetto/common/sys_stats_counters.pbzero.h"
 #include "protos/perfetto/config/trace_config.pbzero.h"
+#include "protos/perfetto/trace/android/android_game_intervention_list.pbzero.h"
 #include "protos/perfetto/trace/android/packages_list.pbzero.h"
 #include "protos/perfetto/trace/chrome/chrome_benchmark_metadata.pbzero.h"
 #include "protos/perfetto/trace/chrome/chrome_metadata.pbzero.h"
@@ -2658,6 +2660,92 @@ TEST_F(ProtoTraceParserTest, LoadChromeMetadata) {
 
   EXPECT_STREQ(metadata.name().GetString(3).c_str(), "cr-json_name");
   EXPECT_STREQ(metadata.str_value().GetString(3).c_str(), "{key: value}");
+}
+
+TEST_F(ProtoTraceParserTest, AndroidGameInterventionList) {
+  auto* packet = trace_->add_packet();
+  auto* intervention_list = packet->set_android_game_intervention_list();
+
+  intervention_list->set_read_error(false);
+  intervention_list->set_parse_error(true);
+  {
+    auto* game_pkg = intervention_list->add_game_packages();
+    game_pkg->set_name("com.test.game1");
+    game_pkg->set_uid(1000);
+    game_pkg->set_current_mode(1u);
+    auto* game_mode = game_pkg->add_game_mode_info();
+    game_mode->set_mode(2u);
+    game_mode->set_use_angle(false);
+    game_mode->set_resolution_downscale(1.0f);
+    game_mode->set_fps(60.0f);
+
+    game_mode = game_pkg->add_game_mode_info();
+    game_mode->set_mode(3u);
+    game_mode->set_use_angle(true);
+    game_mode->set_resolution_downscale(0.75f);
+    game_mode->set_fps(120.0f);
+  }
+  {
+    auto* game_pkg = intervention_list->add_game_packages();
+    game_pkg->set_name("com.test.game2");
+    game_pkg->set_uid(1001);
+    game_pkg->set_current_mode(3u);
+    auto* game_mode = game_pkg->add_game_mode_info();
+    game_mode->set_mode(3u);
+    game_mode->set_use_angle(false);
+    game_mode->set_resolution_downscale(0.95f);
+    game_mode->set_fps(45.0f);
+  }
+
+  ASSERT_TRUE(Tokenize().ok());
+  context_.sorter->ExtractEventsForced();
+
+  // Packet-level errors
+  const auto& stats = context_.storage->stats();
+  EXPECT_FALSE(stats[stats::game_intervention_has_read_errors].value);
+  EXPECT_TRUE(stats[stats::game_intervention_has_parse_errors].value);
+
+  const auto& game_intervention_list =
+      context_.storage->android_game_intervention_list_table();
+  ASSERT_EQ(game_intervention_list.row_count(), 2u);
+
+  // a slightly larger epslion to test downscaling factor and FPS
+  // since these two values are more coarse
+  const double eps = 1e-7;
+
+  EXPECT_STREQ(
+      storage_->GetString(game_intervention_list.package_name()[0]).c_str(),
+      "com.test.game1");
+  EXPECT_EQ(game_intervention_list.uid()[0], 1000u);
+  EXPECT_EQ(game_intervention_list.current_mode()[0], 1);
+  EXPECT_EQ(game_intervention_list.perf_mode_supported()[0], 1);
+  EXPECT_TRUE(fabs(game_intervention_list.perf_mode_downscale()[0].value() -
+                   1.0) < eps);
+  EXPECT_EQ(game_intervention_list.perf_mode_use_angle()[0], 0);
+  EXPECT_TRUE(fabs(game_intervention_list.perf_mode_fps()[0].value() - 60.0) <
+              eps);
+  EXPECT_EQ(game_intervention_list.battery_mode_supported()[0], 1);
+  EXPECT_TRUE(fabs(game_intervention_list.battery_mode_downscale()[0].value() -
+                   0.75) < eps);
+  EXPECT_EQ(game_intervention_list.battery_mode_use_angle()[0], 1);
+  EXPECT_TRUE(
+      fabs(game_intervention_list.battery_mode_fps()[0].value() - 120.0) < eps);
+
+  EXPECT_STREQ(
+      storage_->GetString(game_intervention_list.package_name()[1]).c_str(),
+      "com.test.game2");
+  EXPECT_EQ(game_intervention_list.uid()[1], 1001u);
+  EXPECT_EQ(game_intervention_list.current_mode()[1], 3);
+  EXPECT_EQ(game_intervention_list.perf_mode_supported()[1], 0);
+  EXPECT_EQ(game_intervention_list.perf_mode_downscale()[1], base::nullopt);
+  EXPECT_EQ(game_intervention_list.perf_mode_use_angle()[1], base::nullopt);
+  EXPECT_EQ(game_intervention_list.perf_mode_fps()[1], base::nullopt);
+  EXPECT_EQ(game_intervention_list.battery_mode_supported()[1], 1);
+  EXPECT_TRUE(fabs(game_intervention_list.battery_mode_downscale()[1].value() -
+                   0.95) < eps);
+  EXPECT_EQ(game_intervention_list.battery_mode_use_angle()[1], 0);
+  EXPECT_TRUE(
+      fabs(game_intervention_list.battery_mode_fps()[1].value() - 45.0) < eps);
 }
 
 TEST_F(ProtoTraceParserTest, AndroidPackagesList) {
