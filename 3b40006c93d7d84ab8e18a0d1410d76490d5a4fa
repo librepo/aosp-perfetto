@@ -269,6 +269,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "68c389c9_278ea275",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_input_to_browser_intervals.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-16T18:41:28Z",
+      "side": 1,
+      "message": "It should, I think.\n\nMy understanding is that it\u0027s not a window function as the temp tables are fully independent.",
+      "parentUuid": "59481b40_add7f5de",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 5
+      },
+      "revId": "3b40006c93d7d84ab8e18a0d1410d76490d5a4fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4c07cf62_c6775fc6",
         "filename": "src/trace_processor/metrics/sql/chrome/chrome_input_to_browser_intervals.sql",
         "patchSetId": 9
@@ -525,6 +549,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "07c0edbf_ed689820",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_input_to_browser_intervals.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-16T18:41:28Z",
+      "side": 1,
+      "message": "That\u0027s probably one of the reasons why our current metrics are very slow :). \n\nThis table has a following set of properties:\n- It\u0027s small compared to the size of the trace.\n- Its computation is expensive (requires iterating over all slices multiple time and doing multiple joins)\n- It\u0027s going to be heavily used downstream.\n\nThese set of properties make it a good candidate for materialising it.",
+      "parentUuid": "60e6bdcc_17efc057",
+      "range": {
+        "startLine": 213,
+        "startChar": 7,
+        "endLine": 213,
+        "endChar": 11
+      },
+      "revId": "3b40006c93d7d84ab8e18a0d1410d76490d5a4fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fa8ffffa_55d80993",
         "filename": "src/trace_processor/metrics/sql/chrome/chrome_input_to_browser_intervals.sql",
         "patchSetId": 9
@@ -560,6 +608,30 @@
       "side": 1,
       "message": "Since this table is used further down this is just adding a potential gotcha. So I\u0027m sort of opposed, instead perhaps leave a comment?",
       "parentUuid": "fa8ffffa_55d80993",
+      "range": {
+        "startLine": 217,
+        "startChar": 2,
+        "endLine": 217,
+        "endChar": 3
+      },
+      "revId": "3b40006c93d7d84ab8e18a0d1410d76490d5a4fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55697d5e_8173087b",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_input_to_browser_intervals.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-16T18:41:28Z",
+      "side": 1,
+      "message": "Hm, what do you mean by \"further down\" – this seems to be the last table in this file?",
+      "parentUuid": "72bb0ccc_b3313fc7",
       "range": {
         "startLine": 217,
         "startChar": 2,
