@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15d4d3ee_47fb144a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-16T15:59:05Z",
+      "side": 1,
+      "message": "LGTM % a few nits. Complexity wise, as discussed, I think the code is fine for now if it\u0027s doing its job. However, if we want to add a lot more of this many \u003c-\u003e many parsing overrides, they won\u0027t be \"overrides\" anymore but instead the norm.\n\nAt that point, we should move to just parsing the protos directly and storing the parsed data until it can be acted upon rather than keeping the current system.",
+      "revId": "380c9511f274e4d498d9a377d90535c3c67fcd64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "125fe0aa_0c7e0f25",
+        "filename": "src/trace_processor/importers/common/args_tracker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-16T15:59:05Z",
+      "side": 1,
+      "message": "We should just remove this method and inline the code if this is all we\u0027re doing now.",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 15
+      },
+      "revId": "380c9511f274e4d498d9a377d90535c3c67fcd64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41581cad_3d57c75c",
+        "filename": "src/trace_processor/importers/common/args_translation_table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-16T15:59:05Z",
+      "side": 1,
+      "message": "nit: pair",
+      "range": {
+        "startLine": 37,
+        "startChar": 31,
+        "endLine": 37,
+        "endChar": 36
+      },
+      "revId": "380c9511f274e4d498d9a377d90535c3c67fcd64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5134571d_ebbc5814",
+        "filename": "src/trace_processor/importers/common/args_translation_table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-16T15:59:05Z",
+      "side": 1,
+      "message": "nit: readd a comment about what\u0027s happening here.",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 65
+      },
+      "revId": "380c9511f274e4d498d9a377d90535c3c67fcd64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7f66a68_f0120c1c",
+        "filename": "src/trace_processor/importers/common/args_translation_table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-16T15:59:05Z",
+      "side": 1,
+      "message": "nit: base::FlatHashMap",
+      "range": {
+        "startLine": 154,
+        "startChar": 49,
+        "endLine": 155,
+        "endChar": 71
+      },
+      "revId": "380c9511f274e4d498d9a377d90535c3c67fcd64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59fe2b51_9e44e437",
+        "filename": "src/trace_processor/util/proto_to_args_parser.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-16T15:59:05Z",
+      "side": 1,
+      "message": "Why do we need to add this method here? Isn\u0027t this just a method for TrackEventArgsParser",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 0
+      },
+      "revId": "380c9511f274e4d498d9a377d90535c3c67fcd64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
