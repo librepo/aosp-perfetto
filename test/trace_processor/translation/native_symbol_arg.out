@@ -1,0 +1,7 @@
+"flat_key","key","int_value","string_value"
+"is_root_in_scope","is_root_in_scope",1,"[NULL]"
+"source","source","[NULL]","descriptor"
+"source_id","source_id",12345,"[NULL]"
+"chrome_mojo_event_info.mojo_interface_method.source_location.file_name","chrome_mojo_event_info.mojo_interface_method.source_location.file_name","[NULL]","file.cc"
+"chrome_mojo_event_info.mojo_interface_method.source_location.function_name","chrome_mojo_event_info.mojo_interface_method.source_location.function_name","[NULL]","symbolized_func"
+"chrome_mojo_event_info.mojo_interface_method.source_location.line_number","chrome_mojo_event_info.mojo_interface_method.source_location.line_number",33,"[NULL]"
