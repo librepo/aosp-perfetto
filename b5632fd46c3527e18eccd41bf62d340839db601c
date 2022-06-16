@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ec9ded3_3ed2e68d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952166
+      },
+      "writtenOn": "2022-06-16T08:33:54Z",
+      "side": 1,
+      "message": "Right, but wouldn\u0027t it be more convenient if we have the option to specify the tag in the get.perfetto.dev download link, which is the recommended way to download the binaries according to the docs - https://perfetto.dev/docs/quickstart/traceconv#setup?\n\nIIUC, get.perfetto.dev is a convenience utility because as you said it is already possible to download prebuilt binaries from other sources both with / without specifying the tag (example GitHub link for the latest traceconv wrapper script - https://raw.githubusercontent.com/google/perfetto/master/tools/traceconv).\n\nNote that, this is not a blocker for me, I was already using:\n\n```shell\ncurl -L https://android.googlesource.com/platform/external/perfetto.git/+/refs/tags/v25.0/tools/traceconv?format\u003dTEXT | base64 --decode \u003e traceconv\n```\n\nin place of\n\n```shell\ncurl -LO https://get.perfetto.dev/traceconv\n```\n\nto download the binaries specific to a tag.",
+      "parentUuid": "41611af2_2c5b095a",
+      "revId": "b5632fd46c3527e18eccd41bf62d340839db601c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e22d17e1_d516d936",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-06-15T12:47:30Z",
       "side": 1,
       "message": "I think we need to make sure there\u0027s no injection attack here by sanitizing the tag.",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 61
+      },
+      "revId": "b5632fd46c3527e18eccd41bf62d340839db601c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "235a8191_05ec1f03",
+        "filename": "infra/perfetto-get.appspot.com/main.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1952166
+      },
+      "writtenOn": "2022-06-16T08:33:54Z",
+      "side": 1,
+      "message": "How do you suggest we do that? If you\u0027re thinking about maintaining something like the resources map that is already present in this file, it would become huge (lots of tags - https://android.googlesource.com/platform/external/perfetto/+refs) and we would have to keep updating that table every time there is a new tag.",
+      "parentUuid": "e22d17e1_d516d936",
       "range": {
         "startLine": 47,
         "startChar": 0,
