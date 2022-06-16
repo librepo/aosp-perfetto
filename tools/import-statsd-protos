@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+
+import sys
+import os
+import re
+
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+INPUT_DIR = os.path.join(ROOT_DIR, 'buildtools', 'statsd_protos', 'stats')
+OUTPUT_DIR = os.path.join(ROOT_DIR, 'protos', 'third_party', 'statsd')
+ATOMS_PATH = os.path.join(INPUT_DIR, 'atoms.proto')
+ATOMS_IDS_PATH = os.path.join(ROOT_DIR, 'protos', 'perfetto', 'config', 'statsd', 'atom_ids.proto')
+
+COPYRIGHT_HEADER = """/*
+ * Copyright (C) 2017 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+"""
+
+def remove_prefix(s, prefix):
+    return s[len(prefix):] if s.startswith(prefix) else s
+
+def protos(path):
+  for root, dirs, files in os.walk(path):
+    for name in files:
+      if name.endswith(".proto"):
+        yield remove_prefix(os.path.join(root, name)[len(path):], "/")
+
+ONEOF_REGEX = r"message Atom {.*oneof pushed {([^}]*)}.*oneof pulled {([^}]*)}"
+FIELD_REGEX = r"^ +[A-Z][a-zA-Z]+\W(\w+)[^=]*=\W([0-9]+)"
+def gen_atom_ids():
+  with open(ATOMS_PATH) as f:
+    s = f.read()
+  m = re.search(ONEOF_REGEX, s, re.MULTILINE | re.DOTALL)
+  assert m, "Failed to match"
+  push_fields, pull_fields = m.groups()
+  fields = re.finditer(FIELD_REGEX, push_fields+pull_fields, re.MULTILINE | re.DOTALL)
+
+  output = COPYRIGHT_HEADER
+  output += 'syntax = "proto2";\n\n';
+  output += 'package perfetto.protos;\n\n';
+  output += 'enum AtomId {\n'
+  for m in fields:
+    name, number = m.groups()
+    name = name.upper()
+    output += f"  {name} = {number};\n"
+  output += '}\n'
+
+  with open(ATOMS_IDS_PATH, 'w') as f:
+    f.write(output)
+
+def main():
+  for p in protos(INPUT_DIR):
+    input_path = os.path.join(INPUT_DIR, p)
+    output_path = os.path.join(OUTPUT_DIR, p)
+
+    os.makedirs(os.path.dirname(output_path), exist_ok=True)
+
+    with open(input_path) as f:
+      s = f.read()
+
+    s = s.replace("frameworks/proto_logging/stats", "protos/third_party/statsd")
+
+    with open(output_path, "w") as f:
+      f.write(s)
+
+  gen_atom_ids()
+  return 0
+
+
+if __name__ == '__main__':
+  sys.exit(main())
