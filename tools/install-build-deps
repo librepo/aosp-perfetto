@@ -262,6 +262,10 @@ BUILD_DEPS_HOST = [
                'https://fuchsia.googlesource.com/third_party/linenoise.git',
                'c894b9e59f02203dbe4e2be657572cf88c4230c3', 'all', 'all'),
 
+    Dependency('buildtools/statsd_protos',
+               'https://android.googlesource.com/platform/frameworks/proto_logging.git',
+               '3eeee15fd765acc334ea016f33b53c93e615e175', 'all', 'all'),
+
     # Bloaty, used to investigate binary size
     Dependency(
         'buildtools/bloaty.zip',
