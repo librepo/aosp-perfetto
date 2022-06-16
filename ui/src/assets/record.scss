@@ -24,8 +24,7 @@
   padding: 40px 20px;
 }
 
-// The always-visible centered box that has menu and sections on the right.
-.record-container {
+@mixin default-record-container() {
   position: relative;
   max-width: 900px;
   min-height: 500px;
@@ -33,13 +32,36 @@
   border-radius: 5px;
   box-shadow: 0 1px 2px 0#aaa, 0 1px 3px 1px #eee;
   background-color: #fff;
+  overflow: hidden;
+  z-index: 6;
   display: grid;
+}
+
+// The always-visible centered box that has menu and sections on the right.
+.record-container {
+  @include default-record-container();
   grid-template-columns: 2fr 5fr;
   grid-template-rows: auto 1fr;
   grid-template-areas: "header header"
                        "sidebar section";
-  overflow: hidden;
-  z-index: 6;
+}
+
+// The always-visible centered box, when we can not record because of a
+// message, which is displayed.
+.record-container-message {
+  @include default-record-container();
+  grid-template-columns: 1fr;
+  grid-template-rows: auto 1fr;
+  grid-template-areas: "header"
+                       "content";
+  .full-centered {
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    padding: 180px 0;
+    font-family: 'Raleway', sans-serif;
+    font-size: 25px;
+  }
 }
 
 .hider {
