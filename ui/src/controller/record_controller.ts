@@ -102,6 +102,7 @@ function convertToRecordingV2Input(
       targetType,
       androidApiLevel: assertExists(androidApiLevel),
       name: '',
+      atraceCategories: undefined,
       hasFetchedDeviceInfo: true,  // the value is not relevant in
                                    // generating the trace config
     };
