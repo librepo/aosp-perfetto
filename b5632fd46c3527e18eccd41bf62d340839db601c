@@ -54,6 +54,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ceb5b53a_0bcb5beb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952166
+      },
+      "writtenOn": "2022-06-16T15:08:58Z",
+      "side": 1,
+      "message": "Do you suggest that we should document whatever the recommended source is for versioned downloads in here - https://perfetto.dev/docs/quickstart/traceconv#setup? I had no clue about a reliable source where I could download a particular version of the binaries from, so that might be helpful for anyone else who comes along.",
+      "parentUuid": "80fbe8b1_215f0d81",
+      "revId": "b5632fd46c3527e18eccd41bf62d340839db601c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e22d17e1_d516d936",
