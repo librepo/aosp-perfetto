@@ -95,6 +95,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "21a559e2_3492a876",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_scroll_jank_caused_by_scheduling.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-06-16T13:34:15Z",
+      "side": 1,
+      "message": "nit: extra whitespace",
+      "range": {
+        "startLine": 51,
+        "startChar": 42,
+        "endLine": 51,
+        "endChar": 43
+      },
+      "revId": "2955200a4ed619fc3b4ad437640cdc1d4b167446",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e228123d_008f8362",
         "filename": "src/trace_processor/metrics/sql/chrome/chrome_scroll_jank_caused_by_scheduling.sql",
         "patchSetId": 11
@@ -106,6 +129,30 @@
       "writtenOn": "2022-06-13T20:19:21Z",
       "side": 1,
       "message": "Should we check whether `tasks.ts + tasks.dur` or `tasks.ts` belongs to the interval (or both)?\n\nRight now we are checking for the end, which leads me to believe that overlapping tasks would be included in this interval, which is probably not something that we want (it would include the long tasks as well).\n\n\n(An explicit test would be great here)",
+      "range": {
+        "startLine": 52,
+        "startChar": 9,
+        "endLine": 52,
+        "endChar": 31
+      },
+      "revId": "2955200a4ed619fc3b4ad437640cdc1d4b167446",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "520d734d_63749da9",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_scroll_jank_caused_by_scheduling.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-06-16T13:34:15Z",
+      "side": 1,
+      "message": "I don\u0027t think If fully follow your concern.\n\nif tasks.ts belongs to the interview its either inside the interval or it IS the event that started handling the event on the browser main thread.\n\nWhich overlapping tasks would be included?",
+      "parentUuid": "e228123d_008f8362",
       "range": {
         "startLine": 52,
         "startChar": 9,
