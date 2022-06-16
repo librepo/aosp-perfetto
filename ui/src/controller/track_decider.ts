@@ -471,7 +471,7 @@ class TrackDecider {
         kind: 'NullTrack',
         trackKindPriority: TrackKindPriority.ORDINARY,
         name: groupName,
-        trackGroup: undefined,
+        trackGroup: value,
         config: {},
       });
 
