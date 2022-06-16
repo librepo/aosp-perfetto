@@ -123,6 +123,10 @@ export class AdbConnectionOverWebusb implements AdbConnection {
     return onStreamingEnded;
   }
 
+  pushBinary(): Promise<AdbOverWebusbStream> {
+    return this.openStream('sync:');
+  }
+
   shell(cmd: string): Promise<AdbOverWebusbStream> {
     return this.openStream('shell:' + cmd);
   }
