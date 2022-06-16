@@ -95,10 +95,27 @@ void IntersectInPlace(const std::vector<std::string>& unsorted_a,
   *out = std::move(v);
 }
 
-bool SupportsRssStatThrottled(const FtraceProcfs& ftrace_procfs) {
-  const auto trigger_info = ftrace_procfs.ReadEventTrigger("kmem", "rss_stat");
+bool SupportsRssStatThrottled(FtraceProcfs& ftrace_procfs) {
+  std::string group = "synthetic";
+  std::string name = "rss_stat_throttled";
+  std::string trigger = "hist:keys=common_pid:x=3/0";
 
-  return trigger_info.find("rss_stat_throttled") != std::string::npos;
+  // Attempt to create a trigger with obvious arithmetic
+  // error (division by zero). Never expected to be successful.
+  ftrace_procfs.CreateEventTrigger(group, name, trigger);
+
+  // If the divison error is detected we know:
+  //   1. synthetic/rss_stat_throttled event is present.
+  //   2. Division arithmetic operation (/) is supported in
+  //      event histogram trigger expressions.
+  //
+  // No trigger is created, so there is nothing to cleanup.
+  if (errno == EDOM)
+    return true;
+
+  PERFETTO_PLOG("Failed to create trigger on '%s:%s'", group.c_str(),
+                name.c_str());
+  return false;
 }
 
 // This is just to reduce binary size and stack frame size of the insertions.

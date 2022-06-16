@@ -154,12 +154,6 @@ std::string FtraceProcfs::ReadEventFormat(const std::string& group,
   return ReadFileIntoString(path);
 }
 
-std::string FtraceProcfs::ReadEventTrigger(const std::string& group,
-                                           const std::string& name) const {
-  std::string path = root_ + "events/" + group + "/" + name + "/trigger";
-  return ReadFileIntoString(path);
-}
-
 std::vector<std::string> FtraceProcfs::ReadEventTriggers(
     const std::string& group,
     const std::string& name) const {
