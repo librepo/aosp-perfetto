@@ -472,8 +472,8 @@ export class AdbOverWebusbStream implements ByteStream {
   }
 
   close(): void {
-    this.adbConnection.streamClose(this);
     this._isOpen = false;
+    this.adbConnection.streamClose(this);
   }
 
   write(msg: string|Uint8Array): void {
