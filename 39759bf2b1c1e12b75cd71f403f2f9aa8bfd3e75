@@ -99,6 +99,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28e2506c_4b89bd97",
+        "filename": "src/trace_processor/importers/common/args_translation_table.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-06-17T18:03:43Z",
+      "side": 1,
+      "message": "Yes, it can give collisions if you have for example a lot of pairs with equal elements.\n\nI\u0027d say it\u0027s very unlikely here - the first element is a basically a row id in stack_profile_mapping table, the second element is a symbol address. \n\nThis was based on what we\u0027re already doing in src/trace_processor/importers/proto/stack_profile_tracker.h for hashing pairs and similar structures.\n\nSo I\u0027ll keep it as is for now.",
+      "parentUuid": "151aef70_65c30ac3",
+      "range": {
+        "startLine": 33,
+        "startChar": 11,
+        "endLine": 34,
+        "endChar": 43
+      },
+      "revId": "39759bf2b1c1e12b75cd71f403f2f9aa8bfd3e75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4fe16cdf_2b3c6bfd",
