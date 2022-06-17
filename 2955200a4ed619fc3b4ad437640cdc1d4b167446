@@ -261,6 +261,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1b127b1c_0dc2dc48",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_scroll_jank_caused_by_scheduling.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-17T12:53:39Z",
+      "side": 1,
+      "message": "But yielding before the input has arrived wouldn\u0027t really help us, right? (So my assumption is that for the tasks which have started before the input was generated, the only solution is make them shorter).\n\nSo what I want to say is that the problem we are solving are the input intervals which take longer than 8 ms. Each such interval in turn can be split into two distinct groups:\n- Tasks which have been running by the time the input was generated (they are really only a problem when they don\u0027t yield quickly, the problem lies with the task).\n- Tasks which have started running after the input was generated (the problem lies with our yielding policy).",
+      "parentUuid": "27dbc178_29bdbfc7",
+      "range": {
+        "startLine": 52,
+        "startChar": 9,
+        "endLine": 52,
+        "endChar": 31
+      },
+      "revId": "2955200a4ed619fc3b4ad437640cdc1d4b167446",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "69d07139_8a8502b4",
         "filename": "src/trace_processor/metrics/sql/chrome/chrome_scroll_jank_caused_by_scheduling.sql",
         "patchSetId": 11
