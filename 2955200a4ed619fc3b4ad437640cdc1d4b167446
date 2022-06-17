@@ -189,6 +189,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d6aa4123_5b79e620",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_scroll_jank_caused_by_scheduling.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-06-17T10:54:14Z",
+      "side": 1,
+      "message": "I can sort of see what you are saying \"there was no input waiting yet so this \u003c8ms task shouldn\u0027t be included\"\n\nBut this doesn\u0027t substantially change the analysis. If the previous task overlaps it does matter for the computation of if this was a barrage or not.\n\nImagine a 7ms task (so its shorter then 8ms) which starts before input was waiting and extends 6 ms after input arrived. Then the scheduler runs a 4 ms task then yields and gets input. If you don\u0027t include the overlap you will say the scheduler policy was correct.\n\n```\n      01     78    13          \nTasks |---A--||-B-||YIELD|\ninput  |-----------| \u003c- waiting time\n```\n\nHowever that is wrong it should have yielded after the 7ms task. Input had been waiting for 6 ms.\n\nYou can either fix this by counting the 7ms task as only 6 ms (the part that makes input wait) OR since we\u0027re talking about sub 8ms tasks here we can just take the easy path and include it all.",
+      "parentUuid": "a018b4a6_e6c66e43",
+      "range": {
+        "startLine": 52,
+        "startChar": 9,
+        "endLine": 52,
+        "endChar": 31
+      },
+      "revId": "2955200a4ed619fc3b4ad437640cdc1d4b167446",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "69d07139_8a8502b4",
         "filename": "src/trace_processor/metrics/sql/chrome/chrome_scroll_jank_caused_by_scheduling.sql",
         "patchSetId": 11
