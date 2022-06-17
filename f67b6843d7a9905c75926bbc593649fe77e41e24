@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f969793_b871e0d5",
+        "filename": "ui/src/frontend/error_dialog.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-17T13:50:27Z",
+      "side": 1,
+      "message": "do you mean to \"return\" here (and below)? or is it deliberately missing?\n\nIsn\u0027t the missing return going to trigger the generic crash dialog below?",
+      "range": {
+        "startLine": 49,
+        "startChar": 26,
+        "endLine": 49,
+        "endChar": 27
+      },
+      "revId": "f67b6843d7a9905c75926bbc593649fe77e41e24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
