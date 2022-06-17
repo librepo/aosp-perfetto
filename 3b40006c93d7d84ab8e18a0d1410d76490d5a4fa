@@ -293,6 +293,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3de1b1cb_de5553a3",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_input_to_browser_intervals.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-06-17T10:41:16Z",
+      "side": 1,
+      "message": "ROW_NUMBER(over) is definitely a window function, its possible that you are right since we have no filtering things will be fine but I\u0027m less sure, if SQLlite optimizes and pushes a WHERE clause down the window function becomes incorrect.",
+      "parentUuid": "68c389c9_278ea275",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 5
+      },
+      "revId": "3b40006c93d7d84ab8e18a0d1410d76490d5a4fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4c07cf62_c6775fc6",
         "filename": "src/trace_processor/metrics/sql/chrome/chrome_input_to_browser_intervals.sql",
         "patchSetId": 9
@@ -632,6 +656,30 @@
       "side": 1,
       "message": "Hm, what do you mean by \"further down\" – this seems to be the last table in this file?",
       "parentUuid": "72bb0ccc_b3313fc7",
+      "range": {
+        "startLine": 217,
+        "startChar": 2,
+        "endLine": 217,
+        "endChar": 3
+      },
+      "revId": "3b40006c93d7d84ab8e18a0d1410d76490d5a4fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06a01364_153179ea",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_input_to_browser_intervals.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-06-17T10:41:16Z",
+      "side": 1,
+      "message": "By other metrics files (see dependent CLs)",
+      "parentUuid": "55697d5e_8173087b",
       "range": {
         "startLine": 217,
         "startChar": 2,
