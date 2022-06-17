@@ -20,6 +20,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ddb004a5_7760698e",
+        "filename": "ui/src/common/recordingV2/recording_interfaces_v2.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-17T13:39:26Z",
+      "side": 1,
+      "message": "discussed offline: can we just have one callback (this) for everything? Feels like we are complicating things for the frontend by having two callbacks (one on the factory and one on the target) but then at the end of the day the frontend will do the same thing (just schedule a redraw) in both cases. So why not just having this one here and ditch the other?",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 45
+      },
+      "revId": "83907abc6d143a08d828b50671d91be542febf3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa886c52_934cff9d",
+        "filename": "ui/src/common/recordingV2/recording_interfaces_v2.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-17T13:39:26Z",
+      "side": 1,
+      "message": "discussed offline. Can we break it down  and encapsulate this into some DynamicInfo, which could be undefined (i.e. DynamicInfo|undefined)?\nI\u0027ts nicer than making each property |\u0027UNKNOWN\u0027 and having to implicitly know that hasFetchedDeviceInfo means that the other properties are now NOT unknown.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 32
+      },
+      "revId": "83907abc6d143a08d828b50671d91be542febf3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c68a9800_f378bec8",
         "filename": "ui/src/common/recordingV2/recording_interfaces_v2.ts",
         "patchSetId": 3
@@ -102,6 +148,30 @@
       "side": 1,
       "message": "Because it can be async:\n\n```\nconst onDevicesChanged: OnTargetUpdatesCallback \u003d async () \u003d\u003e {\n  await assignRecordingTarget(targetFactoryRegistry.listTargets()[0]);\n};\n```",
       "parentUuid": "2898b67c_5830db7e",
+      "range": {
+        "startLine": 153,
+        "startChar": 6,
+        "endLine": 153,
+        "endChar": 19
+      },
+      "revId": "83907abc6d143a08d828b50671d91be542febf3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb8e702c_c0d6903a",
+        "filename": "ui/src/common/recordingV2/recording_interfaces_v2.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-17T13:39:26Z",
+      "side": 1,
+      "message": "Discuss offline. It\u0027s a weird pattern. Having a callback means you don\u0027t know/care about what the observer does. But now with an await you are saying \"I dnon\u0027t care what the ovserver does, but I want to await for it before doing something else.\"",
+      "parentUuid": "519b2d2d_dc7ebc36",
       "range": {
         "startLine": 153,
         "startChar": 6,
