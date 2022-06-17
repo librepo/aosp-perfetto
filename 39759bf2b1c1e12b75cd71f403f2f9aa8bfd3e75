@@ -97,6 +97,30 @@
       },
       "revId": "39759bf2b1c1e12b75cd71f403f2f9aa8bfd3e75",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1069b6ef_1bd5397a",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1489,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-06-17T16:37:00Z",
+      "side": 1,
+      "message": "Making this *actually* work would take more than just parsing a specific proto message type.\n\nWith this type-based override, Trace Processor would emit the symbol\u0027s mapping id (i.e. a module) and relative address as two integers - this is still not useful.\n\nReal symbolization requires one more step in the end - translating the \u003cmodule, relative address\u003e pair to a symbolized location. This happens later in the args translation table (we can\u0027t do it here because we don\u0027t have a `ModuleSymbols` packet yet, so we don\u0027t know how to map native symbols to source locations), and it works only for hardcoded arg names at the moment.\n\nSo the question \"How do we make sure that this scales so that we can emit native symbols in different places in the trace?\" is important, but solving this would require bigger changes to Trace Processor.",
+      "parentUuid": "4fe16cdf_2b3c6bfd",
+      "range": {
+        "startLine": 1479,
+        "startChar": 0,
+        "endLine": 1489,
+        "endChar": 9
+      },
+      "revId": "39759bf2b1c1e12b75cd71f403f2f9aa8bfd3e75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
