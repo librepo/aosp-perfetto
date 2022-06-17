@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d04adfaf_bdf10d23",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-17T15:11:59Z",
+      "side": 1,
+      "message": "discussed offline, rather than creating two types that have a different grid layout, I\u0027d:\n\n1) change the record-container to have always 2 rows: the  header (With device selector) and \"the rest\"\n\n2) Specialize the rest to be either:\n  - A sidebar + other stuff for the recording case\n  - The USB message for this case here",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 27
+      },
+      "revId": "62a4ef96816a4db8562ffc5820dfa86ce1875f51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b03fd39_a3595bb0",
+        "filename": "ui/src/common/recordingV2/targets/android_webusb_target.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-17T15:11:59Z",
+      "side": 1,
+      "message": "this stuff might need some little rebase after the comments/discusison in the other CL.",
+      "range": {
+        "startLine": 77,
+        "startChar": 9,
+        "endLine": 77,
+        "endChar": 24
+      },
+      "revId": "62a4ef96816a4db8562ffc5820dfa86ce1875f51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "663c4bdf_f69c8209",
+        "filename": "ui/src/frontend/record_page_v2.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-17T15:11:59Z",
+      "side": 1,
+      "message": "IMHO it would be more robust if this state lived in TracingSession (the iface defined in recording_interfaces_vs.ts)? In that case the state is held by the business logic.\n\nHere you are inferring some sort of \"shadow copy\" of the state by observing the callbacks, which has more opportunities to fall out of sync and makes the code harder to follow (because you need to follow the sequence of callbacks.\n\n\nAs discussed offline, what if we wrapped this in a class (Still within this source) so we don\u0027t sptead the logic around? Something like\n\n\n\nclass TracingSessionWrapper {\n  private tracingSession: TracingSession|undefined \u003d undefined;\n  private cancelled \u003d false;  // This or an enum\n\n  constructor(target) {\n    const sessionPromise \u003d target.createTracingSession();\n    sessionPromise.then \u003d (s) \u003d\u003e this.onSessionPromiseResolved(s);\n  }\n\n\n  onSessionPromiseResolved(session) {\n    if (this.cancelled) {\n       session.cancel();\n       return;\n    }\n\n    this.tracingSession \u003d session;\n    global.rafscheduler.shceduleRedraw();\n  }\n\n  cancel() {\n    if (tracingSession)  {\n      tracingSession.cancel();\n      return;\n    } else if (sessionPromise !\u003d undefined) {\n      this.cancelled \u003d true;\n    }\n  }\n\n  start() {\n    \n  }\n\n}",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 0
+      },
+      "revId": "62a4ef96816a4db8562ffc5820dfa86ce1875f51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e058faf_195c78f3",
+        "filename": "ui/src/frontend/record_page_v2.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-17T15:11:59Z",
+      "side": 1,
+      "message": "minor thing: can we name this after date/time? something like 2022-06-04-10_55.pftrace ?",
+      "range": {
+        "startLine": 84,
+        "startChar": 15,
+        "endLine": 84,
+        "endChar": 29
+      },
+      "revId": "62a4ef96816a4db8562ffc5820dfa86ce1875f51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
