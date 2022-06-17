@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f292edc_500cf62e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-17T13:44:41Z",
+      "side": 1,
+      "message": "LGTM with some minor comments. A unittest would have been nice here though.",
+      "revId": "3b804f138c9e7eff355542adca898752e6d29055",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca4324ca_686210e0",
+        "filename": "ui/src/common/array_buffer_builder.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-17T13:44:41Z",
+      "side": 1,
+      "message": "assertTrue(token \u003e\u003d 0 \u0026\u0026 token \u003c\u003d 0xffffffff)",
+      "revId": "3b804f138c9e7eff355542adca898752e6d29055",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e7a6a6f_9e392374",
+        "filename": "ui/src/common/array_buffer_builder.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-17T13:44:41Z",
+      "side": 1,
+      "message": "also \u003e\u003d 0, becaue you assume it\u0027s unsigned here.",
+      "range": {
+        "startLine": 53,
+        "startChar": 15,
+        "endLine": 53,
+        "endChar": 20
+      },
+      "revId": "3b804f138c9e7eff355542adca898752e6d29055",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c05a5e9_52a3fbad",
+        "filename": "ui/src/common/array_buffer_builder.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-17T13:44:41Z",
+      "side": 1,
+      "message": "minor nit: for consistency would be nice if you had the consistent if/else branches.\n\nAbbove, in token length you do:\nif (string), elif (Uint8array), else /*implicily int*/\n\nHere you do\nif (string) elif (number) else /*implicitly uint8array*/\n\nwhy not doing the same branches? makes the code easier to follow",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 10
+      },
+      "revId": "3b804f138c9e7eff355542adca898752e6d29055",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
