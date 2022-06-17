@@ -16,6 +16,23 @@
       "message": "PTAL thanks!",
       "revId": "ffacc5920866283eb1f82d1f11e1a4b507390d25",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "134eae39_345ab3d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-06-17T15:36:51Z",
+      "side": 1,
+      "message": "Question: why do we even bother maintaining NullableVector::valid_ if NullableVector::mode_ \u003d\u003d kDense?",
+      "revId": "ffacc5920866283eb1f82d1f11e1a4b507390d25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
