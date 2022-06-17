@@ -78,6 +78,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "151aef70_65c30ac3",
+        "filename": "src/trace_processor/importers/common/args_translation_table.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-06-17T17:48:15Z",
+      "side": 1,
+      "message": "nit: This XOR-hash may not be optimal. We might want to use prime-number and bit-shift based `hashCombine`.",
+      "range": {
+        "startLine": 33,
+        "startChar": 11,
+        "endLine": 34,
+        "endChar": 43
+      },
+      "revId": "39759bf2b1c1e12b75cd71f403f2f9aa8bfd3e75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4fe16cdf_2b3c6bfd",
         "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
         "patchSetId": 11
