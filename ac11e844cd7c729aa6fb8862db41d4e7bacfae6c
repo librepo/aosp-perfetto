@@ -16,6 +16,46 @@
       "message": "Much more reasonable to me rather than checking the README file",
       "revId": "ac11e844cd7c729aa6fb8862db41d4e7bacfae6c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c91c1184_c40f842c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-17T20:17:26Z",
+      "side": 1,
+      "message": "Two overall comments:\n\n1. Rather than doing the clever /0 trick, could we just try to create the synthetic rss_stat even and, if we fail, conclude it\u0027s not supported?\n\n2. Can we squash this into the previous CL so it\u0027s one cl total? It makes it easier dealing with cherrypicks in case of revert/relands.\n\nThanks a lot for the work here.",
+      "revId": "ac11e844cd7c729aa6fb8862db41d4e7bacfae6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf3d9a92_e5b5f2d5",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-17T20:17:26Z",
+      "side": 1,
+      "message": "this is horrifying and brilliant at the same time!",
+      "range": {
+        "startLine": 104,
+        "startChar": 12,
+        "endLine": 104,
+        "endChar": 29
+      },
+      "revId": "ac11e844cd7c729aa6fb8862db41d4e7bacfae6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
