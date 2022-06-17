@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e8c33d6_adcae907",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-17T13:39:35Z",
+      "side": 1,
+      "message": "Much more reasonable to me rather than checking the README file",
+      "revId": "ac11e844cd7c729aa6fb8862db41d4e7bacfae6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
