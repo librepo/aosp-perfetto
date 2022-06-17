@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa96131d_8eee66c5",
+        "filename": "src/trace_processor/importers/common/args_tracker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-06-17T09:35:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "125fe0aa_0c7e0f25",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 15
+      },
+      "revId": "380c9511f274e4d498d9a377d90535c3c67fcd64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41581cad_3d57c75c",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-06-16T15:59:05Z",
       "side": 1,
       "message": "nit: pair",
+      "range": {
+        "startLine": 37,
+        "startChar": 31,
+        "endLine": 37,
+        "endChar": 36
+      },
+      "revId": "380c9511f274e4d498d9a377d90535c3c67fcd64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0008d653_531c8c6a",
+        "filename": "src/trace_processor/importers/common/args_translation_table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-06-17T09:35:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41581cad_3d57c75c",
       "range": {
         "startLine": 37,
         "startChar": 31,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85360892_1f71fd3f",
+        "filename": "src/trace_processor/importers/common/args_translation_table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-06-17T09:35:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5134571d_ebbc5814",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 65
+      },
+      "revId": "380c9511f274e4d498d9a377d90535c3c67fcd64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7f66a68_f0120c1c",
@@ -110,6 +182,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1734ca90_187aa9d1",
+        "filename": "src/trace_processor/importers/common/args_translation_table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-06-17T09:35:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7f66a68_f0120c1c",
+      "range": {
+        "startLine": 154,
+        "startChar": 49,
+        "endLine": 155,
+        "endChar": 71
+      },
+      "revId": "380c9511f274e4d498d9a377d90535c3c67fcd64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59fe2b51_9e44e437",
@@ -123,6 +219,30 @@
       "writtenOn": "2022-06-16T15:59:05Z",
       "side": 1,
       "message": "Why do we need to add this method here? Isn\u0027t this just a method for TrackEventArgsParser",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 0
+      },
+      "revId": "380c9511f274e4d498d9a377d90535c3c67fcd64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21fa33a0_6886ce1f",
+        "filename": "src/trace_processor/util/proto_to_args_parser.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-06-17T09:35:28Z",
+      "side": 1,
+      "message": "Conceptually it is indeed only for TrackEventArgsParser.\n\nBut AddParsingOverrideForField takes a callback with the following signature:\n```\nusing ParsingOverrideForField \u003d\n      std::function\u003cbase::Optional\u003cbase::Status\u003e(const protozero::Field\u0026,\n                                                 Delegate\u0026 delegate)\u003e;\n```\nAs a result, MaybeParseUnsymbolizedSourceLocation gets a Delegate - so it needs the `seq_state` method there.",
+      "parentUuid": "59fe2b51_9e44e437",
       "range": {
         "startLine": 94,
         "startChar": 0,
