@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "852c867a_37dc2468",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-17T20:03:11Z",
+      "side": 1,
+      "message": "Thanks so much. A bunch of small comments but overall looks great.",
+      "revId": "0a1e365bd5f07fcc9859bbe22a928a6bfc48c798",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5264dfc3_0e2ebf3f",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-17T20:03:11Z",
+      "side": 1,
+      "message": "minor thing: the static here is redundant as has the same semantic of \"namespace {\"\n\n(but also ignore this if it\u0027s the only comment in the CL, not a big deal)",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 6
+      },
+      "revId": "0a1e365bd5f07fcc9859bbe22a928a6bfc48c798",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fee7098_5a6c49ea",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-17T20:03:11Z",
+      "side": 1,
+      "message": "can we move the PLOG in the Setup/Teardown function (and make it a void, unles syo need it for testing)? it keeps these functions a bit more readable",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 32
+      },
+      "revId": "0a1e365bd5f07fcc9859bbe22a928a6bfc48c798",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59cc0fca_4f25e6c0",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-17T20:03:11Z",
+      "side": 1,
+      "message": "`for (base::StringSplitter ss(s, \u0027\\n\u0027); ss.Next(); ) {`\n\nsaves one line 😊",
+      "range": {
+        "startLine": 169,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 21
+      },
+      "revId": "0a1e365bd5f07fcc9859bbe22a928a6bfc48c798",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f58b8c20_654b33ac",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-17T20:03:11Z",
+      "side": 1,
+      "message": "rather than depending on this can we do:\n\n```\nif (trigger.empty() || trigger[0] \u003d\u003d \u0027#\u0027)\n  continue\n```\n\nseems a bit more future-proof rather than depending on the behaviour \"if there are no triggers the kernel will write a \u0027#Available triggers\u0027 as first line.",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 175,
+        "endChar": 67
+      },
+      "revId": "0a1e365bd5f07fcc9859bbe22a928a6bfc48c798",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "558f3786_c6587fcd",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-17T20:03:11Z",
+      "side": 1,
+      "message": "given that this does it only for one specific event, can we prefix the name with \"Maybe\", i.e. MaybeSetupEventTrigger and MaybeTearDownEventTriggers ?",
+      "range": {
+        "startLine": 209,
+        "startChar": 19,
+        "endLine": 209,
+        "endChar": 37
+      },
+      "revId": "0a1e365bd5f07fcc9859bbe22a928a6bfc48c798",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
