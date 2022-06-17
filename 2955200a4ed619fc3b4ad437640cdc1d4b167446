@@ -213,6 +213,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "670c7813_3f1ad472",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_scroll_jank_caused_by_scheduling.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-17T11:03:47Z",
+      "side": 1,
+      "message": "(Thanks for illustration!)\n\nMy main point here is that we shouldn\u0027t include the task A in our scheduling analysis at all, as the scheduler changes won\u0027t affect it at all, so we should just report 4ms as the period which can be affected by scheduling.",
+      "parentUuid": "d6aa4123_5b79e620",
+      "range": {
+        "startLine": 52,
+        "startChar": 9,
+        "endLine": 52,
+        "endChar": 31
+      },
+      "revId": "2955200a4ed619fc3b4ad437640cdc1d4b167446",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "69d07139_8a8502b4",
         "filename": "src/trace_processor/metrics/sql/chrome/chrome_scroll_jank_caused_by_scheduling.sql",
         "patchSetId": 11
