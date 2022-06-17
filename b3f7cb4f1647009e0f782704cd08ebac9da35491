@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "032b976a_3dfcc505",
+        "filename": "src/trace_processor/importers/common/args_translation_table.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-06-17T13:53:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab080315_0ad661cd",
+      "range": {
+        "startLine": 226,
+        "startChar": 35,
+        "endLine": 227,
+        "endChar": 29
+      },
+      "revId": "b3f7cb4f1647009e0f782704cd08ebac9da35491",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2cc66c21_bba86e97",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-06-17T13:43:46Z",
       "side": 1,
       "message": "Can this be in the else branch of loc instead of using `has_source_location`",
+      "range": {
+        "startLine": 241,
+        "startChar": 3,
+        "endLine": 253,
+        "endChar": 3
+      },
+      "revId": "b3f7cb4f1647009e0f782704cd08ebac9da35491",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99265d56_c7a525d5",
+        "filename": "src/trace_processor/importers/common/args_translation_table.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-06-17T13:53:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cc66c21_bba86e97",
       "range": {
         "startLine": 241,
         "startChar": 3,
