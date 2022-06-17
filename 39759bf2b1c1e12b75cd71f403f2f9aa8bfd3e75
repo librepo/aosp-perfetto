@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98da64af_ccec68f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-17T15:47:14Z",
+      "side": 1,
+      "message": "(a couple of fly-by comments as I\u0027ve been thinking about how to make this more useful)",
+      "revId": "39759bf2b1c1e12b75cd71f403f2f9aa8bfd3e75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96cea24a_cd0efede",
+        "filename": "src/trace_processor/importers/common/args_translation_table.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-17T15:47:14Z",
+      "side": 1,
+      "message": "An interesting thing that I have discovered recently is that on Windows the paths use a different separator (i.e. the filename in the old-style source location would be content\\browser\\foo.h rather than content/browser/foo.h), which threw off my analysis scripts.\n\nI\u0027m fixing it for the old source locations in aosp/2127463, it but would good to ensure that we get this right for symbolised as well.",
+      "range": {
+        "startLine": 211,
+        "startChar": 15,
+        "endLine": 211,
+        "endChar": 51
+      },
+      "revId": "39759bf2b1c1e12b75cd71f403f2f9aa8bfd3e75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12c5a4ba_88912ac0",
+        "filename": "src/trace_processor/importers/common/args_translation_table.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-17T15:47:14Z",
+      "side": 1,
+      "message": "Specifically for mojo, the file name and the function name aren\u0027t the most useful (or readable) things to emit.\n\nWould be nice to use the fact that the function names here have a special format (mojo::foo_bar::IPCSymbol) and emit \"foo::bar\" as the mojo_method_name argument.",
+      "revId": "39759bf2b1c1e12b75cd71f403f2f9aa8bfd3e75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fe16cdf_2b3c6bfd",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1489,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-17T15:47:14Z",
+      "side": 1,
+      "message": "Could we add a parsing override for \".perfetto.protos.UnsymbolisedSourceLocation\" as well?\n\nI would really like to be able to emit this in an arbitrary location and have it be symbolised:\n\n\n```\nTRACE_EVENT(\"cat\", \"Event\", \"location\", [](perfetto::TracedProto\u003cpbzero::UnsymbolisedSourceLocation\u003e ctx) {\n  WriteUnsymbolisedSourceLocation(ctx, ptr);\n});\n```",
+      "range": {
+        "startLine": 1479,
+        "startChar": 0,
+        "endLine": 1489,
+        "endChar": 9
+      },
+      "revId": "39759bf2b1c1e12b75cd71f403f2f9aa8bfd3e75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
