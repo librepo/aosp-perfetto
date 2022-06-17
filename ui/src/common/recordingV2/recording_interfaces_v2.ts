@@ -51,6 +51,8 @@ export interface AndroidTargetInfo {
   // Some of the target info is fetched asynchronously from the device. This
   // boolean indicates if the fetching has concluded.
   hasFetchedDeviceInfo: boolean;
+  // (name -> description) pairs for atrace categories.
+  atraceCategories: Map<string, string>|undefined;
 }
 
 export interface OtherTargetInfo {
