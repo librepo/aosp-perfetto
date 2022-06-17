@@ -108,4 +108,11 @@ message SysStats {
   // /sys/devices/system/cpu/cpu*/cpufreq/cpuinfo_cur_freq in kHz.
   // One entry per cpu. Report 0 for offline cpu
   repeated uint32 cpufreq_khz = 11;
+
+  message BuddyInfo {
+    optional string zone = 1;
+    repeated uint32 order_pages = 2;
+  }
+  // One entry per zone.
+  repeated BuddyInfo buddy_info = 12;
 }
