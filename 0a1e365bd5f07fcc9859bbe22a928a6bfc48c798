@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "070df70a_0b0c5dbd",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1499410
+      },
+      "writtenOn": "2022-06-19T23:10:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5264dfc3_0e2ebf3f",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 6
+      },
+      "revId": "0a1e365bd5f07fcc9859bbe22a928a6bfc48c798",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0fee7098_5a6c49ea",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-06-17T20:03:11Z",
       "side": 1,
       "message": "can we move the PLOG in the Setup/Teardown function (and make it a void, unles syo need it for testing)? it keeps these functions a bit more readable",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 32
+      },
+      "revId": "0a1e365bd5f07fcc9859bbe22a928a6bfc48c798",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2273f01_f5b7ee59",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1499410
+      },
+      "writtenOn": "2022-06-19T23:10:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fee7098_5a6c49ea",
       "range": {
         "startLine": 117,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "139a7945_744535fa",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1499410
+      },
+      "writtenOn": "2022-06-19T23:10:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59cc0fca_4f25e6c0",
+      "range": {
+        "startLine": 169,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 21
+      },
+      "revId": "0a1e365bd5f07fcc9859bbe22a928a6bfc48c798",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f58b8c20_654b33ac",
@@ -110,6 +182,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b93aeb59_17cc3234",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1499410
+      },
+      "writtenOn": "2022-06-19T23:10:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f58b8c20_654b33ac",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 175,
+        "endChar": 67
+      },
+      "revId": "0a1e365bd5f07fcc9859bbe22a928a6bfc48c798",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "558f3786_c6587fcd",
@@ -123,6 +219,30 @@
       "writtenOn": "2022-06-17T20:03:11Z",
       "side": 1,
       "message": "given that this does it only for one specific event, can we prefix the name with \"Maybe\", i.e. MaybeSetupEventTrigger and MaybeTearDownEventTriggers ?",
+      "range": {
+        "startLine": 209,
+        "startChar": 19,
+        "endLine": 209,
+        "endChar": 37
+      },
+      "revId": "0a1e365bd5f07fcc9859bbe22a928a6bfc48c798",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f808ccf_d0134173",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1499410
+      },
+      "writtenOn": "2022-06-19T23:10:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "558f3786_c6587fcd",
       "range": {
         "startLine": 209,
         "startChar": 19,

@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a22d6533_97e04fce",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1499410
+      },
+      "writtenOn": "2022-06-19T23:10:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a3c5045_29d670b6",
+      "range": {
+        "startLine": 116,
+        "startChar": 38,
+        "endLine": 116,
+        "endChar": 39
+      },
+      "revId": "565da3cac8056463834bbbe887d8eeb6bd300487",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a043fab6_18e750c2",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b375f20_52fd3eee",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1499410
+      },
+      "writtenOn": "2022-06-19T23:10:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a043fab6_18e750c2",
+      "range": {
+        "startLine": 137,
+        "startChar": 41,
+        "endLine": 137,
+        "endChar": 42
+      },
+      "revId": "565da3cac8056463834bbbe887d8eeb6bd300487",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3cb02f7_2142dc7a",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-06-16T17:10:28Z",
       "side": 1,
       "message": "nit: {}",
+      "range": {
+        "startLine": 203,
+        "startChar": 58,
+        "endLine": 203,
+        "endChar": 59
+      },
+      "revId": "565da3cac8056463834bbbe887d8eeb6bd300487",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01a257fc_a8dda1ea",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1499410
+      },
+      "writtenOn": "2022-06-19T23:10:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3cb02f7_2142dc7a",
       "range": {
         "startLine": 203,
         "startChar": 58,
