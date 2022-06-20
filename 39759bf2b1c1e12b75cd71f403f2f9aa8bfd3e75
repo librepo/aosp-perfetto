@@ -61,6 +61,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9a60eade_a8c301a8",
+        "filename": "src/trace_processor/importers/common/args_translation_table.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-06-20T09:19:02Z",
+      "side": 1,
+      "message": "Yes, if we do it for other source locations, we should do it for native symbol args, too (although file name is probably less important for mojo methods in particular - as you\u0027ve mentioned in another comment, we are really looking at foo_bar part of mojo::foo_bar::IPCSymbol, which is function name).\n\nBut I think we need aosp/2127463 to land first - then we move `NormalizePathSeparators` into some \"common\" location, and reuse it `ArgsTranslationTable::TranslateNativeSymbol`?",
+      "parentUuid": "96cea24a_cd0efede",
+      "range": {
+        "startLine": 211,
+        "startChar": 15,
+        "endLine": 211,
+        "endChar": 51
+      },
+      "revId": "39759bf2b1c1e12b75cd71f403f2f9aa8bfd3e75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "12c5a4ba_88912ac0",
         "filename": "src/trace_processor/importers/common/args_translation_table.cc",
         "patchSetId": 11
@@ -72,6 +96,24 @@
       "writtenOn": "2022-06-17T15:47:14Z",
       "side": 1,
       "message": "Specifically for mojo, the file name and the function name aren\u0027t the most useful (or readable) things to emit.\n\nWould be nice to use the fact that the function names here have a special format (mojo::foo_bar::IPCSymbol) and emit \"foo::bar\" as the mojo_method_name argument.",
+      "revId": "39759bf2b1c1e12b75cd71f403f2f9aa8bfd3e75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29c9d5fb_2e9d1f66",
+        "filename": "src/trace_processor/importers/common/args_translation_table.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-06-20T09:19:02Z",
+      "side": 1,
+      "message": "I agree that we want to see foo::bar in the end.\n\nThe open question is if trace processor is the right place to do this replacement - it looks kind of oddly specific (as opposed to a more generic native symbol arg symbolization). Other options include:\n-  The trace processor API user (data processing piplelines etc.) is responsible for passing the right value in the `ModuleSymbols` packet - then each user can do any \"oddly specific\" substitutions they need\n- An SQL metric - but this is probably less convenient, because the arg table (and perfetto UI views) would show the original values",
+      "parentUuid": "12c5a4ba_88912ac0",
       "revId": "39759bf2b1c1e12b75cd71f403f2f9aa8bfd3e75",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
