@@ -124,6 +124,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9f8ce0f_7db8291b",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks_delaying_input_processing.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-06-20T15:13:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ba064f4_e35f4eb1",
+      "range": {
+        "startLine": 24,
+        "startChar": 42,
+        "endLine": 25,
+        "endChar": 44
+      },
+      "revId": "c31ea0c05ca3a26510c479b1613e28b734967765",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a5c10d4_3530f62d",
@@ -301,6 +325,30 @@
       "writtenOn": "2022-06-16T13:26:52Z",
       "side": 1,
       "message": "Since this is joining on the window and the window is once per LatencyInfo for a GestureScrollUpdate and GestureScrollUpdates overlap, we\u0027ll add the same tasks repeatedly (when some blockage makes). Now this isn\u0027t inherently a problem. This is the same as we\u0027ve done in the past but we added it only for janky events, as a way to weight on how much jank it causes (the longer the jank the more LatencyInfo events are blocked on it).\n\nWas this a conscious decision here as well to count everything with a weight tied to how many GestureScrollUpdates it blocked?",
+      "range": {
+        "startLine": 42,
+        "startChar": 9,
+        "endLine": 42,
+        "endChar": 37
+      },
+      "revId": "c31ea0c05ca3a26510c479b1613e28b734967765",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "723bb944_15b312a9",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks_delaying_input_processing.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-06-20T15:13:06Z",
+      "side": 1,
+      "message": "I deduped the tasks, thanks for pointing it out.",
+      "parentUuid": "9ecb7325_6db375fd",
       "range": {
         "startLine": 42,
         "startChar": 9,
