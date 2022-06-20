@@ -244,7 +244,6 @@ class TrackEventInternedDataIndex
     PERFETTO_CHECK(false);
   }
 
- private:
   // The actual interning dictionary for this type of interned data. The actual
   // container type is defined by |Traits|, hence the extra layer of template
   // indirection here.
