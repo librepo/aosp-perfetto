@@ -318,6 +318,30 @@
       },
       "revId": "39759bf2b1c1e12b75cd71f403f2f9aa8bfd3e75",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42c4b313_399ba0b7",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1489,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-20T21:49:32Z",
+      "side": 1,
+      "message": "Yup it\u0027s field overrides I have a problem with. With symbolization we\u0027re doing increasingly more intricate things with overrides where we should really move to methods which handle fields properly.",
+      "parentUuid": "7bbecfae_5e237993",
+      "range": {
+        "startLine": 1479,
+        "startChar": 0,
+        "endLine": 1489,
+        "endChar": 9
+      },
+      "revId": "39759bf2b1c1e12b75cd71f403f2f9aa8bfd3e75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
