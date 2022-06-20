@@ -129,7 +129,7 @@ PERFETTO_SDK_EXPORT void PerfettoDsTypeImplUpdateDescriptor(
 // released with PerfettoDsTypeImplReleaseInstanceLocked.
 //
 // If unsuccessful (because the instance was destroyed in the meantime) or if
-// PerfettoDsTypeOnSetupCb() return a null value, returns nullptr and does not
+// PerfettoDsTypeOnSetupCb() returned a null value, returns null and does not
 // acquire any lock.
 PERFETTO_SDK_EXPORT void* PerfettoDsTypeImplGetInstanceLocked(
     struct PerfettoDsTypeImpl* ds_type_impl,
