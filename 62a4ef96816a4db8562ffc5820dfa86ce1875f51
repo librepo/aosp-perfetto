@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "61a4352e_369f7a65",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-20T17:54:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d04adfaf_bdf10d23",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 27
+      },
+      "revId": "62a4ef96816a4db8562ffc5820dfa86ce1875f51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8b03fd39_a3595bb0",
         "filename": "ui/src/common/recordingV2/targets/android_webusb_target.ts",
         "patchSetId": 3
@@ -70,6 +94,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e94aa9c_9630f171",
+        "filename": "ui/src/frontend/record_page_v2.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-20T17:54:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "663c4bdf_f69c8209",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 0
+      },
+      "revId": "62a4ef96816a4db8562ffc5820dfa86ce1875f51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e058faf_195c78f3",
@@ -83,6 +131,30 @@
       "writtenOn": "2022-06-17T15:11:59Z",
       "side": 1,
       "message": "minor thing: can we name this after date/time? something like 2022-06-04-10_55.pftrace ?",
+      "range": {
+        "startLine": 84,
+        "startChar": 15,
+        "endLine": 84,
+        "endChar": 29
+      },
+      "revId": "62a4ef96816a4db8562ffc5820dfa86ce1875f51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7836d42_bae5a218",
+        "filename": "ui/src/frontend/record_page_v2.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-20T17:54:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e058faf_195c78f3",
       "range": {
         "startLine": 84,
         "startChar": 15,
