@@ -22,6 +22,30 @@
       },
       "revId": "3c3cebb224161da0d160ecb79256d0e6733755fa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "551ef40a_c403b9c1",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1499410
+      },
+      "writtenOn": "2022-06-20T22:08:42Z",
+      "side": 1,
+      "message": "Hi Primiano. What we really want to check is that the histogram triggers support division. I didn\u0027t want to make it test the real trigger because I was concerned that the removal could race with another perfetto session already using that trigger. So there could be a small window when the trigger is not active but existing sessions are using rss_stat_throttled. I think it\u0027s probably acceptable though since what we are trying to avoid is too frequent events.",
+      "parentUuid": "ad683ead_62da28b8",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 103,
+        "endChar": 80
+      },
+      "revId": "3c3cebb224161da0d160ecb79256d0e6733755fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
