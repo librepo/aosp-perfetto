@@ -104,8 +104,9 @@ action("gen_buildflags") {
   outputs = [ gen_header_path ]
 }
 
-# All targets should depend on this target to inherit the right flags and
-# include directories.
+# Almost all targets (except those linking with the perfetto shared library)
+# should depend on this target to inherit the right flags and include
+# directories.
 group("default_deps") {
   visibility = [ "../*" ]  # Prevent chromium targets from depending on this
                            # (breaks component).
@@ -123,15 +124,38 @@ group("default_deps") {
   }
 }
 
-# The config that all targets in the perfetto codebase inherit by virtue of
-# having explicit deps on //gn:default_deps. This config is NOT propagated up to
-# embedders that depend on perfetto (e.g. chrome). :public_config (see below) is
-# used for that.
+# Targets that link with the perfetto shared library should depend on this
+# target to inherit the right flags and include directories.
+group("default_deps_no_impl") {
+  visibility = [ "../*" ]  # Prevent chromium targets from depending on this
+                           # (breaks component).
+  public_configs = [ ":default_config_base" ]
+  deps = [ ":gen_buildflags" ]
+  if (perfetto_build_standalone) {
+    public_deps = [
+      "//gn/standalone:check_build_deps",
+      "//gn/standalone/libc++:deps",
+      "//gn/standalone/sanitizers:deps",
+    ]
+    if (is_android) {
+      public_deps += [ "//gn/standalone:check_build_deps_android" ]
+    }
+  }
+}
+
 config("default_config") {
+  configs = [ ":default_config_base" ]
+  defines = [ "PERFETTO_IMPLEMENTATION" ]
+}
+
+# The config that all targets in the perfetto codebase inherit by virtue of
+# having explicit deps on //gn:default_deps or //gn:default_deps_no_impl. This
+# config is NOT propagated up to embedders that depend on perfetto (e.g.
+# chrome). :public_config (see below) is used for that.
+config("default_config_base") {
   visibility = [ "../*" ]  # Prevent chromium targets from depending on this
                            # (breaks component).
   configs = [ ":public_config" ]
-  defines = [ "PERFETTO_IMPLEMENTATION" ]
   include_dirs = [
     "..",
     "../src/profiling/memory/include",

@@ -14,6 +14,17 @@
 
 import("../../gn/perfetto_component.gni")
 
+perfetto_component("producer") {
+  deps = [
+    "../../gn:default_deps",
+    "../tracing:client_api",
+    "../tracing:platform_impl",
+    ]
+  sources = [
+    "producer.cc",
+  ]
+}
+
 perfetto_component("protozero") {
   deps = [
     "../../gn:default_deps",
@@ -24,5 +35,12 @@ perfetto_component("protozero") {
   sources = [
     "stream_writer.cc",
     "stream_writer.h",
+  ]
+}
+
+shared_library("libperfetto_c") {
+  deps = [
+    ":producer",
+    "../../gn:default_deps",
   ]
 }
