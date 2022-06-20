@@ -716,6 +716,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1ea97af1_c29d5a47",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_input_to_browser_intervals.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-20T21:18:24Z",
+      "side": 1,
+      "message": "Ah, I was not suggesting to stop using ancestor_slice, but rather join it with chrome_tasks:\n\nFROM ancestor_slice(chrome_first_flow_per_gesture.id) ancestor_slices\nJOIN chrome_tasks ON ancestor_slices.id\u003dchrome_tasks.id\nWHERE chrome_tasks.full_name\u003d\"sendTouchEvent\"",
+      "parentUuid": "9762f883_4836646c",
+      "range": {
+        "startLine": 161,
+        "startChar": 6,
+        "endLine": 165,
+        "endChar": 74
+      },
+      "revId": "3b40006c93d7d84ab8e18a0d1410d76490d5a4fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "39eebcfb_8bab36ee",
         "filename": "src/trace_processor/metrics/sql/chrome/chrome_input_to_browser_intervals.sql",
         "patchSetId": 9
@@ -1106,6 +1130,30 @@
       "side": 1,
       "message": "If it makes the readability easier I have no problem, just more code though, Done.",
       "parentUuid": "06a01364_153179ea",
+      "range": {
+        "startLine": 217,
+        "startChar": 2,
+        "endLine": 217,
+        "endChar": 3
+      },
+      "revId": "3b40006c93d7d84ab8e18a0d1410d76490d5a4fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48ce6f17_68d88a2b",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_input_to_browser_intervals.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-20T21:18:24Z",
+      "side": 1,
+      "message": "Stephen — I think that explicitly listing the fields here is a good thing precisely because that there are other scripts which use it — explicitly listing the columns:\na) establishes a clear contract for the downstream metrics to use and makes it easier to isolate the downstream from the future internal changes.\nb) makes it easier to write a new downstream metric (as it\u0027s clear what you can use without having to run the script).",
+      "parentUuid": "05880586_5523de4f",
       "range": {
         "startLine": 217,
         "startChar": 2,
