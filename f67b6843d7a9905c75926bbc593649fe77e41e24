@@ -22,6 +22,30 @@
       },
       "revId": "f67b6843d7a9905c75926bbc593649fe77e41e24",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5139630_23151bbb",
+        "filename": "ui/src/frontend/error_dialog.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-20T10:10:47Z",
+      "side": 1,
+      "message": "This is some code I previously deleted and now added back. The `return` wasn\u0027t there previously http://shortn/_DOrZctoAx6 and the UI shows the same thing with or without.\n\nAnyway, it makes more sense to add it.",
+      "parentUuid": "4f969793_b871e0d5",
+      "range": {
+        "startLine": 49,
+        "startChar": 26,
+        "endLine": 49,
+        "endChar": 27
+      },
+      "revId": "f67b6843d7a9905c75926bbc593649fe77e41e24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
