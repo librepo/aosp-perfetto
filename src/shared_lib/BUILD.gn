@@ -12,9 +12,16 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-import("../../gn/perfetto_component.gni")
+source_set("producer") {
+  deps = [
+    "../../gn:default_deps",
+    "../tracing:client_api",
+    "../tracing:platform_impl",
+  ]
+  sources = [ "producer.cc" ]
+}
 
-perfetto_component("protozero") {
+source_set("protozero") {
   deps = [
     "../../gn:default_deps",
     "../../include/perfetto/base",
@@ -24,5 +31,12 @@ perfetto_component("protozero") {
   sources = [
     "stream_writer.cc",
     "stream_writer.h",
+  ]
+}
+
+shared_library("libperfetto_c") {
+  deps = [
+    ":producer",
+    "../../gn:default_deps",
   ]
 }
