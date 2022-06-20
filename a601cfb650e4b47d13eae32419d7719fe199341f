@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b2333dd_0854b63c",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2067,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-20T13:38:35Z",
+      "side": 1,
+      "message": "Given these are CPU specific, should these not be CPU counter tracks (i.e. use InternCpuCounterTrack instead of InternGlobalCounterTrack)?",
+      "range": {
+        "startLine": 2063,
+        "startChar": 69,
+        "endLine": 2067,
+        "endChar": 69
+      },
+      "revId": "a601cfb650e4b47d13eae32419d7719fe199341f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
