@@ -16,6 +16,24 @@
       "message": "Unfortunately this change seems to break the CI. It prevents the modal dialogue from being dismissed.",
       "revId": "9dd9156afaea315ea4142221129426a68b69eec6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e990209b_9d6e0c9f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-20T11:15:36Z",
+      "side": 1,
+      "message": "Done in aosp/2131932",
+      "parentUuid": "6603f810_424f847c",
+      "revId": "9dd9156afaea315ea4142221129426a68b69eec6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
