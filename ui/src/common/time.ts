@@ -77,6 +77,14 @@ export function timeToCode(sec: number): string {
   return result.slice(0, -1);
 }
 
+export function currentDateHourAndMinute() {
+  const date: Date = new Date();
+  const dateBits = date.toLocaleDateString().split('/');
+  const time = [date.getHours(), date.getMinutes()].join('_');
+  // The format is: YYYY-MM-DD-HH_MM
+  return [dateBits[2], dateBits[0], dateBits[1], time].join('-');
+}
+
 export class TimeSpan {
   readonly start: number;
   readonly end: number;
