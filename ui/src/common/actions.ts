@@ -67,6 +67,7 @@ import {toNs} from './time';
 type StateDraft = Draft<State>;
 
 const highPriorityTrackOrder = [
+  'NullTrack',
   PROCESS_SCHEDULING_TRACK_KIND,
   PROCESS_SUMMARY_TRACK,
   EXPECTED_FRAMES_SLICE_TRACK_KIND,
