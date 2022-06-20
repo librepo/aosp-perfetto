@@ -18,6 +18,7 @@ import * as m from 'mithril';
 import {assertExists} from '../base/logging';
 import {Actions} from '../common/actions';
 import {TRACE_SUFFIX} from '../common/constants';
+import {TraceConfig} from '../common/protos';
 import {
   genTraceConfig,
   RecordingConfigUtils,
@@ -31,6 +32,7 @@ import {
   RecordingTargetV2,
   TargetInfo,
   TracingSession,
+  TracingSessionListener,
 } from '../common/recordingV2/recording_interfaces_v2';
 import {
   ANDROID_WEBUSB_TARGET_FACTORY,
@@ -39,6 +41,7 @@ import {
   targetFactoryRegistry,
 } from '../common/recordingV2/target_factory_registry';
 import {hasActiveProbes} from '../common/state';
+import {currentDateHourAndMinute} from '../common/time';
 
 import {globals} from './globals';
 import {createPage, PageAttrs} from './pages';
@@ -59,10 +62,98 @@ import {
 } from './record_page';
 import {CodeSnippet} from './record_widgets';
 
+// Wraps a tracing session promise and handles the case when the tracing
+// session is cancelled prior to being created.
+class TracingSessionWrapper {
+  private tracingSession?: TracingSession = undefined;
+  private isCancelled = false;
+
+  constructor(private traceConfig: TraceConfig, target: RecordingTargetV2) {
+    const sessionPromise = wrapRecordingError(
+        target.createTracingSession(tracingSessionListener), onError);
+    sessionPromise.then(
+        (session?: TracingSession) => this.onSessionPromiseResolved(session));
+  }
+
+  onSessionPromiseResolved(session?: TracingSession) {
+    // If the session we received is invalid, we ignore it.
+    if (!session) {
+      return;
+    }
+    // We cancel the received trace if it is marked as cancelled. For instance:
+    // - The user clicked 'Start', then 'Stop' without authorizing, then 'Start'
+    // and then authorized.
+    if (this.isCancelled) {
+      session.cancel();
+      return;
+    }
+
+    this.tracingSession = session;
+    this.tracingSession.start(this.traceConfig);
+    globals.rafScheduler.scheduleFullRedraw();
+  }
+
+  cancel() {
+    if (!this.tracingSession) {
+      this.isCancelled = true;
+      return;
+    }
+    this.tracingSession.cancel();
+  }
+
+  stop() {
+    if (!this.tracingSession) {
+      this.isCancelled = true;
+      return;
+    }
+    this.tracingSession.stop();
+  }
+
+  getTraceBufferUsage(): Promise<number>|undefined {
+    if (!this.tracingSession) {
+      return undefined;
+    }
+    return this.tracingSession.getTraceBufferUsage();
+  }
+}
+
 const recordConfigUtils = new RecordingConfigUtils();
 let recordingTargetV2: RecordingTargetV2|undefined = undefined;
-let tracingSession: Promise<TracingSession>|undefined = undefined;
+let tracingSessionWrapper: TracingSessionWrapper|undefined = undefined;
 
+const onTraceData = (trace: Uint8Array) => {
+  globals.dispatch(Actions.openTraceFromBuffer({
+    title: 'Recorded trace',
+    buffer: trace.buffer,
+    fileName: `${currentDateHourAndMinute()}${TRACE_SUFFIX}`,
+  }));
+  clearRecordingState();
+};
+
+const onStatus = (message: string) => {
+  globals.dispatch(Actions.setRecordingStatus({status: message}));
+};
+
+const onDisconnect = (errorMessage?: string) => {
+  if (errorMessage) {
+    assertExists(tracingSessionWrapper).cancel();
+    showRecordingModal(errorMessage);
+  }
+  clearRecordingState();
+};
+
+const onError = (message: string) => {
+  assertExists(tracingSessionWrapper).cancel();
+  showRecordingModal(message);
+  clearRecordingState();
+};
+
+const tracingSessionListener: TracingSessionListener = {
+  onTraceData,
+  onStatus,
+  onDisconnect,
+  onError,
+};
 
 function RecordHeader() {
   return m(
@@ -77,7 +168,7 @@ function RecordHeader() {
 }
 
 function RecordingPlatformSelection() {
-  if (tracingSession) return [];
+  if (tracingSessionWrapper) return [];
 
   const components = [];
   components.push(
@@ -130,23 +221,21 @@ async function addAndroidDevice(): Promise<void> {
           .connectNewTarget(),
       (message) => showRecordingModal(message));
   if (target) {
-    recordingTargetV2 = target;
-    globals.rafScheduler.scheduleFullRedraw();
+    await assignRecordingTarget(target);
   }
 }
 
-function onTargetChange(targetName: string): void {
+async function onTargetChange(targetName: string): Promise<void> {
   const allTargets = targetFactoryRegistry.listTargets();
-  recordingTargetV2 =
-      allTargets.find((t) => t.getInfo().name === targetName) || allTargets[0];
-  globals.rafScheduler.scheduleFullRedraw();
+  await assignRecordingTarget(
+      allTargets.find((t) => t.getInfo().name === targetName) || allTargets[0]);
 }
 
 function Instructions(cssClass: string) {
   return m(
       `.record-section.instructions${cssClass}`,
       m('header', 'Recording command'),
-      (PERSIST_CONFIG_FLAG.get() && !tracingSession) ?
+      (PERSIST_CONFIG_FLAG.get() && !tracingSessionWrapper) ?
           m('button.permalinkconfig',
             {
               onclick: () => {
@@ -163,12 +252,14 @@ function Instructions(cssClass: string) {
 }
 
 function BufferUsageProgressBar() {
-  if (!tracingSession) return [];
+  const bufferUsagePromise = tracingSessionWrapper?.getTraceBufferUsage();
+  if (!tracingSessionWrapper || !bufferUsagePromise) {
+    return;
+  }
 
-  tracingSession.then((session) => session.getTraceBufferUsage())
-      .then((percentage) => {
-        publishBufferUsage({percentage});
-      });
+  bufferUsagePromise.then((percentage) => {
+    publishBufferUsage({percentage});
+  });
 
   const bufferUsage = globals.bufferUsage ? globals.bufferUsage : 0.0;
   // Buffer usage is not available yet on Android.
@@ -310,22 +401,38 @@ function getRecordCommand(targetInfo: TargetInfo): string {
 }
 
 function recordingButtons() {
+  // We don't show the 'Start Recording' button if:
+  // A. There is no connected target.
+  // B. There is a connected Android target but we don't have user authorisation
+  // to record a trace.
+  // C. We have already started tracing.
   if (!recordingTargetV2) {
+    return [];
+  }
+
+  const targetInfo = recordingTargetV2.getInfo();
+  if (targetInfo.targetType === 'ANDROID' && !targetInfo.dynamicTargetInfo) {
+    return [];
+  }
+
+  // We don't allow the user to press 'Start Recording' multiple times
+  // because this will create multiple connecting tracing sessions, which
+  // will block one another.
+  if (tracingSessionWrapper) {
     return [];
   }
 
   const start =
       m(`button`,
         {
-          class: tracingSession ? '' : 'selected',
+          class: tracingSessionWrapper ? '' : 'selected',
           onclick: onStartRecordingPressed,
         },
         'Start Recording');
 
   const buttons: m.Children = [];
-
-  const targetType = recordingTargetV2.getInfo().targetType;
-  if (targetType === 'ANDROID' && !tracingSession &&
+  const targetType = targetInfo.targetType;
+  if (targetType === 'ANDROID' &&
       globals.state.recordConfig.mode !== 'LONG_TRACE') {
     buttons.push(start);
   } else if (targetType === 'CHROME' && globals.state.extensionInstalled) {
@@ -335,23 +442,13 @@ function recordingButtons() {
 }
 
 function StopCancelButtons() {
-  if (!tracingSession) return [];
+  if (!tracingSessionWrapper) return [];
 
   const stop =
       m(`button.selected`,
         {
-          onclick: async () => {
-            assertExists(tracingSession).then(async (session) => {
-              // If this tracing session is not the one currently in focus,
-              // then we interpret 'Stop' as 'Cancel'. Otherwise, this
-              // trace will be processed and rendered even though the user
-              // wants to see another trace.
-              const ongoingTracingSession = await tracingSession;
-              if (ongoingTracingSession && ongoingTracingSession !== session) {
-                session.cancel();
-              }
-              session.stop();
-            });
+          onclick: () => {
+            assertExists(tracingSessionWrapper).stop();
             clearRecordingState();
           },
         },
@@ -360,8 +457,8 @@ function StopCancelButtons() {
   const cancel =
       m(`button`,
         {
-          onclick: async () => {
-            assertExists(tracingSession).then((session) => session.cancel());
+          onclick: () => {
+            assertExists(tracingSessionWrapper).cancel();
             clearRecordingState();
           },
         },
@@ -370,64 +467,22 @@ function StopCancelButtons() {
   return [stop, cancel];
 }
 
-async function onStartRecordingPressed(): Promise<void> {
+function onStartRecordingPressed(): void {
   location.href = '#!/record/instructions';
-  globals.rafScheduler.scheduleFullRedraw();
   autosaveConfigStore.save(globals.state.recordConfig);
 
-  if (!recordingTargetV2) {
-    return;
-  }
-
-  const targetInfo = recordingTargetV2.getInfo();
+  const target = assertExists(recordingTargetV2);
+  const targetInfo = target.getInfo();
   if (targetInfo.targetType === 'ANDROID' ||
       targetInfo.targetType === 'CHROME') {
     globals.logging.logEvent(
         'Record Trace',
         `Record trace (${targetInfo.targetType}${targetInfo.targetType})`);
 
-    const traceConfig =
-        genTraceConfig(globals.state.recordConfig, recordingTargetV2.getInfo());
-
-    const onTraceData = (trace: Uint8Array) => {
-      clearRecordingState();
-      globals.dispatch(Actions.openTraceFromBuffer({
-        title: 'Recorded trace',
-        buffer: trace.buffer,
-        fileName: `recorded_trace${TRACE_SUFFIX}`,
-      }));
-    };
-
-    const onStatus = (message: string) => {
-      globals.dispatch(Actions.setRecordingStatus({status: message}));
-    };
-
-    const onDisconnect = (errorMessage?: string) => {
-      clearRecordingState();
-      if (errorMessage) {
-        showRecordingModal(errorMessage);
-      }
-    };
-
-    const onError = (message: string) => {
-      clearRecordingState();
-      showRecordingModal(message);
-    };
-
-    const tracingSessionListener =
-        {onTraceData, onStatus, onDisconnect, onError};
-    tracingSession =
-        recordingTargetV2.createTracingSession(tracingSessionListener);
-    tracingSession.then((tracingSession) => {
-      if (tracingSession === undefined) {
-        // if the tracing session was stopped/cancelled, then we don't
-        // start the tracing session
-        return;
-      }
-      tracingSession.start(traceConfig);
-    });
-    wrapRecordingError(tracingSession, onError);
+    const traceConfig = genTraceConfig(globals.state.recordConfig, targetInfo);
+    tracingSessionWrapper = new TracingSessionWrapper(traceConfig, target);
   }
+  globals.rafScheduler.scheduleFullRedraw();
 }
 
 function recordingLog() {
@@ -439,7 +494,7 @@ function recordingLog() {
 function clearRecordingState() {
   publishBufferUsage({percentage: 0});
   globals.dispatch(Actions.setRecordingStatus({status: undefined}));
-  tracingSession = undefined;
+  tracingSessionWrapper = undefined;
 }
 
 function recordMenu(routePage: string) {
@@ -497,7 +552,7 @@ function recordMenu(routePage: string) {
   return m(
       '.record-menu',
       {
-        class: tracingSession ? 'disabled' : '',
+        class: tracingSessionWrapper ? 'disabled' : '',
         onclick: () => globals.rafScheduler.scheduleFullRedraw(),
       },
       m('header', 'Trace config'),
@@ -529,56 +584,92 @@ function recordMenu(routePage: string) {
 }
 
 const onDevicesChanged: OnTargetChangeCallback = () => {
-  recordingTargetV2 = targetFactoryRegistry.listTargets()[0];
-  // redraw, to add/remove connected/disconnected target
-  globals.rafScheduler.scheduleFullRedraw();
+  assignRecordingTarget(targetFactoryRegistry.listTargets()[0]);
 };
+
+async function assignRecordingTarget(selectedTarget: RecordingTargetV2|
+                                     undefined) {
+  // If the selected target is the same as the previous one, we don't need to
+  // do anything.
+  if (selectedTarget === recordingTargetV2) {
+    return;
+  }
+
+  // We assign the new target and redraw the page.
+  recordingTargetV2 = selectedTarget;
+  globals.rafScheduler.scheduleFullRedraw();
+
+  if (!recordingTargetV2) {
+    return;
+  }
+
+  // We create a tracing session when first connecting to the device,
+  // in order to get the device information. Then, we cancel the tracing session
+  // so we don't hog the adb connection from `adb server`.
+  const session = await wrapRecordingError(
+      recordingTargetV2.createTracingSession(tracingSessionListener), onError);
+  if (session) {
+    session.cancel();
+  }
+}
+
+function getRecordContainer(subpage: string|undefined): m.Vnode<any, any> {
+  const components: m.Children[] = [RecordHeader()];
+  if (!recordingTargetV2) {
+    components.push(m('.full-centered', 'Please connect a valid target.'));
+    return m('.record-container', components);
+  }
+
+  const targetInfo = recordingTargetV2.getInfo();
+  if (targetInfo.targetType === 'ANDROID' && !targetInfo.dynamicTargetInfo) {
+    components.push(
+        m('.full-centered', 'Please allow USB debugging on the device.'));
+    return m('.record-container', components);
+  }
+
+  const SECTIONS: {[property: string]: (cssClass: string) => m.Child} = {
+    buffers: RecSettings,
+    instructions: Instructions,
+    config: Configurations,
+    cpu: CpuSettings,
+    gpu: GpuSettings,
+    power: PowerSettings,
+    memory: MemorySettings,
+    android: AndroidSettings,
+    advanced: AdvancedSettings,
+  };
+
+  const pages: m.Children = [];
+  // we need to remove the `/` character from the route
+  let routePage = subpage ? subpage.substr(1) : '';
+  if (!Object.keys(SECTIONS).includes(routePage)) {
+    routePage = 'buffers';
+  }
+  pages.push(recordMenu(routePage));
+  for (const key of Object.keys(SECTIONS)) {
+    const cssClass = routePage === key ? '.active' : '';
+    pages.push(SECTIONS[key](cssClass));
+  }
+  components.push(m('.record-container-content', pages));
+  return m('.record-container', components);
+}
 
 export const RecordPageV2 = createPage({
   view({attrs}: m.Vnode<PageAttrs>): void |
       m.Children {
-        if (!recordingTargetV2) {
-          recordingTargetV2 = targetFactoryRegistry.listTargets()[0];
-        }
-
-        const androidWebusbTarget =
+        const androidWebusbTargetFactory =
             targetFactoryRegistry.get(ANDROID_WEBUSB_TARGET_FACTORY);
-        if (!androidWebusbTarget.onTargetChange) {
-          androidWebusbTarget.onTargetChange = onDevicesChanged;
+        if (!androidWebusbTargetFactory.onTargetChange) {
+          androidWebusbTargetFactory.onTargetChange = onDevicesChanged;
         }
 
-        const components: m.Children[] = [RecordHeader()];
-        if (recordingTargetV2) {
-          const SECTIONS:
-              {[property: string]: (cssClass: string) => m.Child} = {
-                buffers: RecSettings,
-                instructions: Instructions,
-                config: Configurations,
-                cpu: CpuSettings,
-                gpu: GpuSettings,
-                power: PowerSettings,
-                memory: MemorySettings,
-                android: AndroidSettings,
-                advanced: AdvancedSettings,
-              };
-
-          const pages: m.Children = [];
-          // we need to remove the `/` character from the route
-          let routePage = attrs.subpage ? attrs.subpage.substr(1) : '';
-          if (!Object.keys(SECTIONS).includes(routePage)) {
-            routePage = 'buffers';
-          }
-          for (const key of Object.keys(SECTIONS)) {
-            const cssClass = routePage === key ? '.active' : '';
-            pages.push(SECTIONS[key](cssClass));
-          }
-          components.push(recordMenu(routePage));
-          components.push(...pages);
+        if (!recordingTargetV2) {
+          assignRecordingTarget(targetFactoryRegistry.listTargets()[0]);
         }
 
         return m(
             '.record-page',
-            tracingSession ? m('.hider') : [],
-            m('.record-container', components));
+            tracingSessionWrapper ? m('.hider') : [],
+            getRecordContainer(attrs.subpage));
       },
 });
