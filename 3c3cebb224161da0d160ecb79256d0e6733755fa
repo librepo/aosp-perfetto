@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad683ead_62da28b8",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-20T10:54:26Z",
+      "side": 1,
+      "message": "Hmm, I am not a huge fan of the fact that here we are creating a trigger that is slightly different (and over time might diverge more) form the real one.\n\nInstead of doing this, why don\u0027t we implement this function simply as:\n\n```\nret \u003d FtraceProcfs::MaybeSetUpEventTriggers(\"synthetic\", \"rss_stat_throttled\");\nret \u003d ret \u0026\u0026 FtraceProcfs::MaybeTearDownEventTriggers(\"synthetic\", \"rss_stat_throttled\");\nreturn ret;\n```\n\nAnd make the MaybeSetup/Teardown return bools? This reduces the code we have to think about and maintain.",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 103,
+        "endChar": 80
+      },
+      "revId": "3c3cebb224161da0d160ecb79256d0e6733755fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
