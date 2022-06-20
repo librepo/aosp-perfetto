@@ -162,6 +162,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ebc51b11_0cb628e3",
+        "filename": "src/trace_processor/importers/common/args_translation_table.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-20T21:47:46Z",
+      "side": 1,
+      "message": "Yep, SQL metric won\u0027t work well enough for us here.\n\nRe: ModuleSymbols: could we control which fields we will populate there?\n\nThe issue here is that for this place we don\u0027t want to emit a pair of file_name / function_name arguments, but rather a single mojo_method_name argument. Would ModuleSymbols support that?",
+      "parentUuid": "faaffc01_16bf0b35",
+      "revId": "39759bf2b1c1e12b75cd71f403f2f9aa8bfd3e75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "151aef70_65c30ac3",
         "filename": "src/trace_processor/importers/common/args_translation_table.h",
         "patchSetId": 11
@@ -268,6 +286,30 @@
       "side": 1,
       "message": "Agreed. The more I see stuff like this, the more I think we need to rework how parsing overrides work in general but that\u0027s going to be a big change.",
       "parentUuid": "1069b6ef_1bd5397a",
+      "range": {
+        "startLine": 1479,
+        "startChar": 0,
+        "endLine": 1489,
+        "endChar": 9
+      },
+      "revId": "39759bf2b1c1e12b75cd71f403f2f9aa8bfd3e75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bbecfae_5e237993",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1489,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-20T21:47:46Z",
+      "side": 1,
+      "message": "I see, thanks — with the final symbolisation based on the absolute field names it\u0027s indeed going to be a larger change.\n\nRe: parsing overrides rework — Lalit, what do you have in mind here (I\u0027m curious)?\nI do want to move away from field-based overrides as they are not scalable and reusable, but not sure that we avoid type-specific overrides?",
+      "parentUuid": "8e78b51d_3b5ed651",
       "range": {
         "startLine": 1479,
         "startChar": 0,
