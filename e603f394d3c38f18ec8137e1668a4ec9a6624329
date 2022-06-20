@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d1db29d_ecef3942",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-20T09:20:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1a2a9af_529dfdeb",
+      "range": {
+        "startLine": 116,
+        "startChar": 30,
+        "endLine": 116,
+        "endChar": 34
+      },
+      "revId": "e603f394d3c38f18ec8137e1668a4ec9a6624329",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62f0dc7c_c499a3f6",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-06-17T13:47:38Z",
       "side": 1,
       "message": "you mean \"delete\" here?",
+      "range": {
+        "startLine": 234,
+        "startChar": 10,
+        "endLine": 234,
+        "endChar": 16
+      },
+      "revId": "e603f394d3c38f18ec8137e1668a4ec9a6624329",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8366ad62_9534969f",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-20T09:20:38Z",
+      "side": 1,
+      "message": "I mean \u0027create\u0027. I was trying to say \u0027on creation we do X therefore on deletion we do Y\u0027.\n\nFor clarity, I\u0027ll reverse the order of the sentences like \u0027on deletion we do Y because on creation we do X\u0027.",
+      "parentUuid": "62f0dc7c_c499a3f6",
       "range": {
         "startLine": 234,
         "startChar": 10,
