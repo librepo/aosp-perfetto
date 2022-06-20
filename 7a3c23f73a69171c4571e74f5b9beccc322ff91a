@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc2ade5c_3e5f0946",
+        "filename": "include/perfetto/tracing/track_event_interned_data_index.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-06-20T13:56:38Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "8c3f058b_1ebb9e02",
+      "range": {
+        "startLine": 198,
+        "startChar": 0,
+        "endLine": 198,
+        "endChar": 52
+      },
+      "revId": "7a3c23f73a69171c4571e74f5b9beccc322ff91a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5ce5fd7_a8efa047",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-06-20T13:49:26Z",
       "side": 1,
       "message": "We can also create a protected method to expose the index instead of making this field protected. Not sure if it\u0027s worth it.",
+      "range": {
+        "startLine": 250,
+        "startChar": 2,
+        "endLine": 250,
+        "endChar": 52
+      },
+      "revId": "7a3c23f73a69171c4571e74f5b9beccc322ff91a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c49724b_51bcc0ef",
+        "filename": "include/perfetto/tracing/track_event_interned_data_index.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-06-20T13:56:38Z",
+      "side": 1,
+      "message": "No objections to making the field itself protected, so marking this as resolved.",
+      "parentUuid": "e5ce5fd7_a8efa047",
       "range": {
         "startLine": 250,
         "startChar": 2,
