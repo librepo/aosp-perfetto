@@ -49,11 +49,22 @@ perfetto_component("protozero") {
   ]
 }
 
+perfetto_component("tracing_session") {
+  deps = [
+    "../../gn:default_deps",
+    "../tracing:client_api",
+    ]
+  sources = [
+    "tracing_session.cc",
+  ]
+}
+
 shared_library("libperfetto_c") {
   deps = [
     ":data_source",
     ":producer",
     ":protozero",
+    ":tracing_session",
     "../../gn:default_deps",
   ]
 }
