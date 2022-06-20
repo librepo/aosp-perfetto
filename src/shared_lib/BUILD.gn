@@ -43,11 +43,20 @@ source_set("protozero") {
   ]
 }
 
+source_set("tracing_session") {
+  deps = [
+    "../../gn:default_deps",
+    "../tracing:client_api",
+  ]
+  sources = [ "tracing_session.cc" ]
+}
+
 shared_library("libperfetto_c") {
   deps = [
     ":data_source",
     ":producer",
     ":protozero",
+    ":tracing_session",
     "../../gn:default_deps",
   ]
 }
