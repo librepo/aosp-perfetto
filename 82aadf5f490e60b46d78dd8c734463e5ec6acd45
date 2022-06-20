@@ -168,6 +168,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0f4d1bfa_6f423edf",
+        "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_caused_by_scheduling.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-06-20T18:05:32Z",
+      "side": 1,
+      "message": "I excluded tasks that start before the window to focus only on scheduling issues for this script, are there any other categories other than scheduling delay and longer running tasks?\n\nThe idea here is this script still includes tasks related to previous inputs in the delay and overall it will be an iterative process to exclude the tasks we don\u0027t care about here and will get more complex over time, for that to happen, I strongly recommend keeping those scripts separate to have the freedom of including/excluding tasks here and there.\n\nHappy to merge both scripts if you have a strong opinion here!",
+      "parentUuid": "bad1f709_5756662a",
+      "range": {
+        "startLine": 26,
+        "startChar": 20,
+        "endLine": 26,
+        "endChar": 46
+      },
+      "revId": "82aadf5f490e60b46d78dd8c734463e5ec6acd45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e4c5ae64_e3b68161",
         "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_caused_by_scheduling.sql",
         "patchSetId": 2
@@ -300,6 +324,30 @@
       "range": {
         "startLine": 46,
         "startChar": 9,
+        "endLine": 46,
+        "endChar": 107
+      },
+      "revId": "82aadf5f490e60b46d78dd8c734463e5ec6acd45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11415bce_84cc49db",
+        "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_caused_by_scheduling.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-06-20T18:05:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29f34b25_0b8e365c",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
         "endLine": 46,
         "endChar": 107
       },

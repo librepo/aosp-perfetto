@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a65fcbac_150aa4a2",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_scroll_jank_caused_by_scheduling.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-06-20T18:05:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "070b73e2_b5ea4b51",
+      "range": {
+        "startLine": 26,
+        "startChar": 20,
+        "endLine": 26,
+        "endChar": 46
+      },
+      "revId": "2955200a4ed619fc3b4ad437640cdc1d4b167446",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9edc0f94_24d01ab7",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-06-13T20:19:21Z",
       "side": 1,
       "message": "Thread duration would be interesting here as well.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 38
+      },
+      "revId": "2955200a4ed619fc3b4ad437640cdc1d4b167446",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64c32af1_c216917a",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_scroll_jank_caused_by_scheduling.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-06-20T18:05:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9edc0f94_24d01ab7",
       "range": {
         "startLine": 30,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "429cffdf_f8247de5",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_scroll_jank_caused_by_scheduling.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-06-20T18:05:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcea24a5_4b1398ca",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 19
+      },
+      "revId": "2955200a4ed619fc3b4ad437640cdc1d4b167446",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a1a06ae_52935687",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f26c38d4_ca381227",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_scroll_jank_caused_by_scheduling.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-06-20T18:05:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a1a06ae_52935687",
+      "range": {
+        "startLine": 47,
+        "startChar": 34,
+        "endLine": 47,
+        "endChar": 49
+      },
+      "revId": "2955200a4ed619fc3b4ad437640cdc1d4b167446",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21a559e2_3492a876",
@@ -106,6 +202,30 @@
       "writtenOn": "2022-06-16T13:34:15Z",
       "side": 1,
       "message": "nit: extra whitespace",
+      "range": {
+        "startLine": 51,
+        "startChar": 42,
+        "endLine": 51,
+        "endChar": 43
+      },
+      "revId": "2955200a4ed619fc3b4ad437640cdc1d4b167446",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e0869f5_5a174b75",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_scroll_jank_caused_by_scheduling.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-06-20T18:05:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21a559e2_3492a876",
       "range": {
         "startLine": 51,
         "startChar": 42,
@@ -283,6 +403,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6aecc25b_d5ae9504",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_scroll_jank_caused_by_scheduling.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-06-20T18:05:32Z",
+      "side": 1,
+      "message": "As we will look at the first task when we are looking at longer running tasks from the other script anyway, I excluded the overlapping tasks from this script.",
+      "parentUuid": "1b127b1c_0dc2dc48",
+      "range": {
+        "startLine": 52,
+        "startChar": 9,
+        "endLine": 52,
+        "endChar": 31
+      },
+      "revId": "2955200a4ed619fc3b4ad437640cdc1d4b167446",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69d07139_8a8502b4",
@@ -319,6 +463,24 @@
       "writtenOn": "2022-06-13T20:19:21Z",
       "side": 1,
       "message": "Should we compare by utid here? (this would also allow us to drop \"CrBrowserMain\" comparisons here).",
+      "revId": "2955200a4ed619fc3b4ad437640cdc1d4b167446",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a20208e9_ed5a3123",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_scroll_jank_caused_by_scheduling.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-06-20T18:05:32Z",
+      "side": 1,
+      "message": "intervals are per process not per thread, for instance, the interval may start on the \"ChromeIO_Thread\" and end on \"CrBrowserMain\", so. i guess joining on upid makes more sense here? wdyt?",
+      "parentUuid": "f80e4b57_ed86a504",
       "revId": "2955200a4ed619fc3b4ad437640cdc1d4b167446",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
