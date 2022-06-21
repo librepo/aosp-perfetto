@@ -16,6 +16,23 @@
       "message": "Ptal",
       "revId": "b364aee68c6d48508cb31541ae53b51c7ebf082f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "300ac290_667257cb",
+        "filename": "ui/src/common/recordingV2/targets/android_webusb_target.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-21T10:21:19Z",
+      "side": 1,
+      "message": "Missed removing `hasFetchedDeviceInfo` on the rebase. I\"ll do in the next revision.",
+      "revId": "b364aee68c6d48508cb31541ae53b51c7ebf082f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
