@@ -16,6 +16,52 @@
       "message": "Ptal.",
       "revId": "69085f3d4b406d9be9f7ed098d8ad97f0b272e81",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c2bd5fc_154c73b1",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-21T15:59:27Z",
+      "side": 1,
+      "message": "this seems a very weird interface for pushBinary, it seems to delegat all the complexity to the caller.\n\nMy expectations is that this should have the following API:\n\n\npush(file: ArrayBuffer, pathOnDevice: string) : Promise\u003cvoid\u003e",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 46
+      },
+      "revId": "69085f3d4b406d9be9f7ed098d8ad97f0b272e81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c54cfe66_9b295b91",
+        "filename": "ui/src/common/recordingV2/recording_interfaces_v2.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-21T15:59:27Z",
+      "side": 1,
+      "message": "why do we need this interface? This should be an ADB method",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 0
+      },
+      "revId": "69085f3d4b406d9be9f7ed098d8ad97f0b272e81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
