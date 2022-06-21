@@ -508,6 +508,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b1687329_9932fe91",
+        "filename": "ui/src/frontend/record_page_v2.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-21T17:37:31Z",
+      "side": 1,
+      "message": "No I mean when you get a notification for *another* device plugged in/out and you update the list. Do you guarantee that the same device only ever gets the same Traget object? (unless it\u0027s disconnected and reconnected, I get that)",
+      "parentUuid": "56c8cb0a_b35dbc75",
+      "range": {
+        "startLine": 610,
+        "startChar": 25,
+        "endLine": 610,
+        "endChar": 42
+      },
+      "revId": "f1db9d816bc54cd244dffbe29a609809f813fb22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2ecf1611_a35565c8",
         "filename": "ui/src/frontend/record_page_v2.ts",
         "patchSetId": 11
@@ -543,6 +567,30 @@
       "side": 1,
       "message": "`all these places need to remember to wrapRecordingError.`\n\nThey don\u0027t need to remember to wrap for the code to be functional.\nHowever, for a consistent UI which handles all errors the same way and shows the same UX, they should wrap.\n\nCan you please expand on the definition of `weird` in this case?\nWhat is a better approach in your opinion? What can be optimised?",
       "parentUuid": "2ecf1611_a35565c8",
+      "range": {
+        "startLine": 625,
+        "startChar": 24,
+        "endLine": 625,
+        "endChar": 42
+      },
+      "revId": "f1db9d816bc54cd244dffbe29a609809f813fb22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2eff7669_8938c031",
+        "filename": "ui/src/frontend/record_page_v2.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-21T17:37:31Z",
+      "side": 1,
+      "message": "discussed offline. My main problem is that this is bubbling up to parts that are in your full control.\nI can understand the use of wrapRecordingError when we invoke things outside our control like the WebUSB code. But here is NOT the case.\nThe problem I have is that when I touch this code, how can I know if I am supposed to use wrapRecordingError or not? The risk is that wrapRecordingError becomes the new \"catch\" just in doubt.\n\nWhy isn\u0027t createTracingSession invoking the massaging code (getErrorMessage) when propagating the exception? To me the part where the \"oddness\" starts is when this bubbles up and spreads around, beyond webusb and other web platform apis.",
+      "parentUuid": "0fb2374c_5c3e360e",
       "range": {
         "startLine": 625,
         "startChar": 24,

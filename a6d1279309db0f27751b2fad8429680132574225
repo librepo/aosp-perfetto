@@ -16,6 +16,46 @@
       "message": "Ptal.",
       "revId": "a6d1279309db0f27751b2fad8429680132574225",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e52f416_8450d7ad",
+        "filename": "ui/src/frontend/record_page_v2.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-21T17:37:31Z",
+      "side": 1,
+      "message": "i\u0027d just use \"s\" here:\n- it\u0027s unambiguous as you only use on the same line.\n- it keeps the code more compact and easy to follow, keeping int on the same line.",
+      "range": {
+        "startLine": 77,
+        "startChar": 13,
+        "endLine": 77,
+        "endChar": 20
+      },
+      "revId": "a6d1279309db0f27751b2fad8429680132574225",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8756003d_49486d5f",
+        "filename": "ui/src/frontend/record_page_v2.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-21T17:37:31Z",
+      "side": 1,
+      "message": "+private",
+      "revId": "a6d1279309db0f27751b2fad8429680132574225",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
