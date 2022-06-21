@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4606aab_0278e938",
+        "filename": "src/traced/probes/android_game_intervention_list/android_game_intervention_list_data_source.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1336478
+      },
+      "writtenOn": "2022-06-21T21:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "474b4731_f75ff362",
+      "revId": "09f95425bed5a1d56c6ae568c38d7707f86ec2f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20449c22_ae884f08",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-06-17T19:49:22Z",
       "side": 1,
       "message": "for consistency we used \u003cstddef.h\u003e anywhere else.",
+      "range": {
+        "startLine": 18,
+        "startChar": 10,
+        "endLine": 18,
+        "endChar": 17
+      },
+      "revId": "09f95425bed5a1d56c6ae568c38d7707f86ec2f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf10c1a4_bd8d330f",
+        "filename": "src/traced/probes/android_game_intervention_list/android_game_intervention_list_data_source.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1336478
+      },
+      "writtenOn": "2022-06-21T21:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20449c22_ae884f08",
       "range": {
         "startLine": 18,
         "startChar": 10,
@@ -75,6 +117,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfc8083a_b00ce9b2",
+        "filename": "src/traced/probes/android_game_intervention_list/android_game_intervention_list_data_source.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1336478
+      },
+      "writtenOn": "2022-06-21T21:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fa31b27_92d1c0d6",
+      "revId": "09f95425bed5a1d56c6ae568c38d7707f86ec2f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97661e0e_63ead8b6",
@@ -92,6 +152,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7011278_096b12e6",
+        "filename": "src/traced/probes/android_game_intervention_list/android_game_intervention_list_data_source.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1336478
+      },
+      "writtenOn": "2022-06-21T21:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97661e0e_63ead8b6",
+      "revId": "09f95425bed5a1d56c6ae568c38d7707f86ec2f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7392959_2e2954ab",
@@ -105,6 +183,30 @@
       "writtenOn": "2022-06-17T19:49:22Z",
       "side": 1,
       "message": "shouldn\u0027t this be a break? Can\u0027t tell if you want to skip only a line or the whole parsing. In any case the continue here does nothing and looks more like a bug. If you want to continue just remove it and say \"// Skip this line\" so it\u0027s explicit rather than looking like a bug.",
+      "range": {
+        "startLine": 106,
+        "startChar": 6,
+        "endLine": 106,
+        "endChar": 14
+      },
+      "revId": "09f95425bed5a1d56c6ae568c38d7707f86ec2f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dfccfd1_134871e8",
+        "filename": "src/traced/probes/android_game_intervention_list/android_game_intervention_list_data_source.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1336478
+      },
+      "writtenOn": "2022-06-21T21:37:24Z",
+      "side": 1,
+      "message": "Done. Removing \"continue;\" and adding comment",
+      "parentUuid": "c7392959_2e2954ab",
       "range": {
         "startLine": 106,
         "startChar": 6,
@@ -138,6 +240,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a9dfbc8_176adfd6",
+        "filename": "src/traced/probes/android_game_intervention_list/android_game_intervention_list_data_source.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1336478
+      },
+      "writtenOn": "2022-06-21T21:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00963d00_a69adff2",
+      "range": {
+        "startLine": 127,
+        "startChar": 18,
+        "endLine": 127,
+        "endChar": 22
+      },
+      "revId": "09f95425bed5a1d56c6ae568c38d7707f86ec2f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a9e4e1e_fcf6eb32",
@@ -151,6 +277,30 @@
       "writtenOn": "2022-06-17T19:49:22Z",
       "side": 1,
       "message": "nit: the indentation seems off here. Did you use clang-format / git cl format (they do the same thing)",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 55
+      },
+      "revId": "09f95425bed5a1d56c6ae568c38d7707f86ec2f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3134aa0f_91dec376",
+        "filename": "src/traced/probes/android_game_intervention_list/android_game_intervention_list_data_source.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1336478
+      },
+      "writtenOn": "2022-06-21T21:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a9e4e1e_fcf6eb32",
       "range": {
         "startLine": 65,
         "startChar": 0,
