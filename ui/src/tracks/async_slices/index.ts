@@ -14,3 +14,8 @@
 
 import './controller';
 import './frontend';
+
+export const plugin = {
+  pluginId: 'dev.android.AsyncSlices',
+  activate: () => {},
+};
