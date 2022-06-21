@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a4caff7_50239bab",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1499410
+      },
+      "writtenOn": "2022-06-21T18:46:38Z",
+      "side": 1,
+      "message": "MaybeSetUp/TearDwonEventTriggers logs any errors, per previous review comments. We don\u0027t want to hard fail here since enabling the event might still be useful (for rss_stat_throttled no, but for future events with triggers).",
+      "parentUuid": "4742ad8a_7e1d3625",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 39
+      },
+      "revId": "3fee39e15f3ca2545d2cca2a293b748983eebbe0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c02a14bb_5e761528",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-06-21T18:13:13Z",
       "side": 1,
       "message": "Shouldn\u0027t we be using the return value here?",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 0
+      },
+      "revId": "3fee39e15f3ca2545d2cca2a293b748983eebbe0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4be29f23_95b40e11",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1499410
+      },
+      "writtenOn": "2022-06-21T18:46:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c02a14bb_5e761528",
       "range": {
         "startLine": 134,
         "startChar": 0,
