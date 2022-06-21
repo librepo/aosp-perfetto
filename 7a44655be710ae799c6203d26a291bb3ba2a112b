@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c6224911_d4760e40",
+        "filename": "ui/src/common/recordingV2/recording_config_utils.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-21T08:00:11Z",
+      "side": 1,
+      "message": "It\u0027s to keep Typescript happy: \u0027TS2532: Object is possibly \u0027undefined\u0027.\u0027",
+      "parentUuid": "6e551b9b_b3b5a3d5",
+      "range": {
+        "startLine": 129,
+        "startChar": 8,
+        "endLine": 129,
+        "endChar": 23
+      },
+      "revId": "7a44655be710ae799c6203d26a291bb3ba2a112b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c4c4da09_c78815bc",
         "filename": "ui/src/common/recordingV2/recording_interfaces_v2.ts",
         "patchSetId": 11
@@ -54,6 +78,30 @@
       "writtenOn": "2022-06-20T18:29:19Z",
       "side": 1,
       "message": "I\u0027d expand this a bit and say something like:\n\nadd a comment saying this information is only available after we have been able to  connect to a device. On android tat happens only after the user has authorized ADB, which can take several seconds.\nAlso eplains it\u0027s undefined until that point in time",
+      "range": {
+        "startLine": 52,
+        "startChar": 45,
+        "endLine": 52,
+        "endChar": 59
+      },
+      "revId": "7a44655be710ae799c6203d26a291bb3ba2a112b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d2738e2_5cb6550a",
+        "filename": "ui/src/common/recordingV2/recording_interfaces_v2.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-21T08:00:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4c4da09_c78815bc",
       "range": {
         "startLine": 52,
         "startChar": 45,
@@ -81,6 +129,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae54a744_185e8650",
+        "filename": "ui/src/common/recordingV2/targets/android_webusb_target.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-21T08:00:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5df0fd59_94de798d",
+      "revId": "7a44655be710ae799c6203d26a291bb3ba2a112b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d02eb683_89981c20",
@@ -94,6 +160,30 @@
       "writtenOn": "2022-06-20T18:29:19Z",
       "side": 1,
       "message": "btw what happens here if the device is unplugged and the list is empty? Is it fine if recordingTargetV2 becomes undefined?",
+      "range": {
+        "startLine": 532,
+        "startChar": 0,
+        "endLine": 532,
+        "endChar": 61
+      },
+      "revId": "7a44655be710ae799c6203d26a291bb3ba2a112b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4307d3b4_448b5cb7",
+        "filename": "ui/src/frontend/record_page_v2.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-21T08:00:11Z",
+      "side": 1,
+      "message": "Yes, then the target will be undefined and the page contents won\u0027t be shown. More about this in aosp/2127460:\n\n```\n  if (!recordingTargetV2) {\n    components.push(m(\u0027.full-centered\u0027, \u0027Please connect a valid target.\u0027));\n    return m(\u0027.record-container\u0027, components);\n  }\n```",
+      "parentUuid": "d02eb683_89981c20",
       "range": {
         "startLine": 532,
         "startChar": 0,
