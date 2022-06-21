@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c11bf03_16fcdb63",
+        "filename": "ui/src/tracks/chrome_slices/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-21T21:02:59Z",
+      "side": 1,
+      "message": "very small comment (But feel free to ignore for pragmatism): it might be a bit more compact and self-contained if you inlined the activate, i.e.:\n\n```\n\nexport const plugin \u003d {\n  pluginId: \u0027dev.perfetto.ChromeSlices\u0027,\n  activate: (ctx: PluginContext) \u003d\u003e {\n    ctx.registerTrackController(ChromeSliceTrackController);\n    ctx.registerTrack(ChromeSliceTrack);\n  } \n```\n\n(here and elsewhere).\n\nBut I am not too strong on this so feel free to ignore",
+      "range": {
+        "startLine": 467,
+        "startChar": 2,
+        "endLine": 467,
+        "endChar": 11
+      },
+      "revId": "ac29de02c38d6e35b4fa68d0bc0ed81744226a01",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
