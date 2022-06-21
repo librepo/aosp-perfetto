@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45e0b769_8053bca0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-21T21:00:48Z",
+      "side": 1,
+      "message": "So I started reviewing this and, in the middle of it, I came up with one question:\n\nwhy the interface between C\u003c\u003eC++ is expressed in terms of StreamWriter rather than TraceWriter? My theory by looking more (but i could be wrong, let\u0027s discuss in person) is that the abstraction that the C api should deal with, on the API, boundary, should be a TraceWriter, not a StreamWriter.\n\nIn practical terms, not much changes in your design, because a TraceWriterImpl IS a StreamWriter (or better, owns it [1]). So, modulo naming, you can keep all the C side as you did in the previous CL I think with no changes.\n\nIf you ask me \"why does it matter\", here\u0027s my rationale:\n\n1. What triggered all my objection was when I saw the NewVarIntNonZeroPatch in SSW::Delegate. To be clear I am NOT objecting the existence or the semantic of NewVarIntNonZeroPatch (maybe I object the name, but let\u0027s postpone bikeshedding a bit). My objection is: why are we \"bothering\" SSW::Delegate? Eventually I understood why you did it: the abstraction you exposed across the API is SSW, so now you have to plumb via that. It just that feels a little bit off that every SSW should know about patches (although I could live with that), while feels more natural if you tell me \"TraceWriter should know about patches\".\nEssentially I am theorizing that all those perfetto_stream_writer_xxx that you have should really be perfetto_trace_writer_xxx\n\n2. In general, I feel a bit more intuitive if the abstraction that leaks across the API boundary is a TW rather than a SSW. If you think about that a TW is the basic building block to write stuff into the trace, so it feels okay that the C side has access (indirectly, via the API layer) to it.\n\n3. Pragmatically, it feels that it gives you access to more things that might be helpful in future, while SSW seems too restricted to strictly a being/end pointer.\n\nHaving said this, you thought on this more than me. So I won\u0027t be surprised if you come back saying \"well actually we can\u0027t just expose the TraceWriter because... reasons\" . BUt at least let met give it a shot :)\n\n\nOn the good news the rest pretty much all make sense to me. I want to reason with a fresh mind on the changes to trace_writer_impl.cc but directionally make sense to me (just I made the mistake by look at this after a Martini :D)\n\n[1] https://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/tracing/core/trace_writer_impl.h;l\u003d102?q\u003d%22protozero::ScatteredStreamWriter%20protobuf_stream_writer_%22",
+      "revId": "5902c28ea7cef6d3ade20de9712d6cd9bc840eb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db6434bc_72218b35",
+        "filename": "include/perfetto/protozero/message_handle.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-21T21:00:48Z",
+      "side": 1,
+      "message": "\" and clears the internal one. the Message becomes unusable after this point.\"\n\nCan we also clarify ownership? IIRC this does NOT give memory ownership (i.e. the caller of Steal should NOT free the object). The SSW is still owned by the TracingWriterImpl, right?",
+      "range": {
+        "startLine": 56,
+        "startChar": 9,
+        "endLine": 56,
+        "endChar": 10
+      },
+      "revId": "5902c28ea7cef6d3ade20de9712d6cd9bc840eb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "407e4941_3a4c55d4",
+        "filename": "include/perfetto/protozero/message_handle.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-21T21:00:48Z",
+      "side": 1,
+      "message": "minor naming thing, in similar cases we called this Take (TakeStreamWriter). e.g. TakeReceivedFd, TakeResultingFlows",
+      "range": {
+        "startLine": 59,
+        "startChar": 25,
+        "endLine": 59,
+        "endChar": 30
+      },
+      "revId": "5902c28ea7cef6d3ade20de9712d6cd9bc840eb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d698424_784f1669",
+        "filename": "include/perfetto/protozero/scattered_stream_writer.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-21T21:00:48Z",
+      "side": 1,
+      "message": "1) Why this is a constexpr in the Delegate rather than in SSW? Is this an oversight?\n\n2) can we have a static assert in some .cc file that checks that kPatchSize \u003d\u003d proto_utils::kMessageLengthFieldSize? IIRC there are baked assumptions somwhere that the patch matches kMessageLengthFieldSize (e.g. in BeginNestedMessageInternal)\n\nMaybe this should just do:\n\nstatic constexpr size_t kPatchSize \u003d proto_utils::kMessageLengthFieldSize ?",
+      "range": {
+        "startLine": 48,
+        "startChar": 28,
+        "endLine": 48,
+        "endChar": 38
+      },
+      "revId": "5902c28ea7cef6d3ade20de9712d6cd9bc840eb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55dad801_20111b54",
+        "filename": "include/perfetto/public/abi/stream_writer_abi.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-21T21:00:48Z",
+      "side": 1,
+      "message": "add a comment saying that this is must match the kPatchSize in the c++ side?",
+      "revId": "5902c28ea7cef6d3ade20de9712d6cd9bc840eb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34ff6181_d0c82392",
+        "filename": "src/protozero/scattered_stream_writer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-21T21:00:48Z",
+      "side": 1,
+      "message": "add a comment saying that by default we don\u0027t want to do anything special when we get notified about patches. Also point out which concrete class (TraceWriterImpl) actually does something different.\n\nThese little comments like \"you are not supposed to know at this virtual layer, but I am telling you where to look for the interesting override\" help a lot readability",
+      "revId": "5902c28ea7cef6d3ade20de9712d6cd9bc840eb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98504cff_3cbfa502",
+        "filename": "src/tracing/core/null_trace_writer_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-21T21:00:48Z",
+      "side": 1,
+      "message": "I think you now have the record for the longest test case name 😊",
+      "range": {
+        "startLine": 54,
+        "startChar": 26,
+        "endLine": 54,
+        "endChar": 76
+      },
+      "revId": "5902c28ea7cef6d3ade20de9712d6cd9bc840eb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
