@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "503b65a8_323cef1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-21T14:49:55Z",
+      "side": 1,
+      "message": "LGTM but I\u0027ll give Primiano the final say.",
+      "revId": "11349da41a8943e216c278a2b6d3d70b63f2680b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
