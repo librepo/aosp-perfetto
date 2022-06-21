@@ -44,6 +44,8 @@ export interface DynamicTargetInfo {
   // It is the "API level" column here:
   // https://source.android.com/setup/start/build-numbers
   androidApiLevel: number;
+  // (name -> description) pairs for atrace categories.
+  atraceCategories?: Map<string, string>;
 }
 
 export interface AndroidTargetInfo {

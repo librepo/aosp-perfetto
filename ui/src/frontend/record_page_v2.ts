@@ -52,7 +52,6 @@ import {publishBufferUsage} from './publish';
 import {autosaveConfigStore, recordConfigStore} from './record_config';
 import {
   AdvancedSettings,
-  AndroidSettings,
   Configurations,
   CpuSettings,
   GpuSettings,
@@ -62,6 +61,7 @@ import {
   RecSettings,
 } from './record_page';
 import {CodeSnippet} from './record_widgets';
+import {AndroidSettings} from './recording_probes';
 
 // Wraps a tracing session promise and handles the case when the tracing
 // session is cancelled prior to being created.
@@ -643,7 +643,10 @@ function getRecordContainer(subpage: string|undefined): m.Vnode<any, any> {
     return m('.record-container', components);
   }
 
-  const SECTIONS: {[property: string]: (cssClass: string) => m.Child} = {
+  const SECTIONS: {
+    [property: string]: (cssClass: string, target?: RecordingTargetV2) =>
+        m.Child
+  } = {
     buffers: RecSettings,
     instructions: Instructions,
     config: Configurations,
@@ -664,7 +667,11 @@ function getRecordContainer(subpage: string|undefined): m.Vnode<any, any> {
   pages.push(recordMenu(routePage));
   for (const key of Object.keys(SECTIONS)) {
     const cssClass = routePage === key ? '.active' : '';
-    pages.push(SECTIONS[key](cssClass));
+    if (key === 'android') {
+      pages.push(SECTIONS[key](cssClass, recordingTargetV2));
+    } else {
+      pages.push(SECTIONS[key](cssClass));
+    }
   }
   components.push(m('.record-container-content', pages));
   return m('.record-container', components);
