@@ -72,6 +72,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c35eb72_1dbdeaee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-21T18:05:20Z",
+      "side": 1,
+      "message": "Let\u0027s not add more complexity to service we have to maintain. \n\nBut again, in my experience, if I want a specific version of something I check first on github releases. I don\u0027t understand why we need special docs here.\n\nIf you want add a page to /docs/ (which becomes docs.perfetto.dev) that explains where all the binaries are and where they come from. Docs patches welcome.",
+      "parentUuid": "ceb5b53a_0bcb5beb",
+      "revId": "b5632fd46c3527e18eccd41bf62d340839db601c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e22d17e1_d516d936",
