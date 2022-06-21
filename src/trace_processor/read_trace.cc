@@ -80,6 +80,7 @@ class SerializingProtoTraceReader : public ChunkedTraceReader {
       : output_(output) {}
 
   util::Status Parse(TraceBlobView blob) override {
+    PERFETTO_ELOG("ANNAOZ: Parse in SerializingProtoTraceReader");
     return tokenizer_.Tokenize(std::move(blob), [this](TraceBlobView packet) {
       uint8_t buffer[protozero::proto_utils::kMaxSimpleFieldEncodedSize];
 

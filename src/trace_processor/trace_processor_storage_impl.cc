@@ -89,6 +89,7 @@ TraceProcessorStorageImpl::TraceProcessorStorageImpl(const Config& cfg) {
 TraceProcessorStorageImpl::~TraceProcessorStorageImpl() {}
 
 util::Status TraceProcessorStorageImpl::Parse(TraceBlobView blob) {
+  PERFETTO_ELOG("ANNAOZ: Started parsing");
   if (blob.size() == 0)
     return util::OkStatus();
   if (unrecoverable_parse_error_)
@@ -114,6 +115,7 @@ util::Status TraceProcessorStorageImpl::Parse(TraceBlobView blob) {
 
   util::Status status = context_.chunk_reader->Parse(std::move(blob));
   unrecoverable_parse_error_ |= !status.ok();
+  PERFETTO_ELOG("ANNAOZ: Finished parsing");
   return status;
 }
 
@@ -130,6 +132,7 @@ void TraceProcessorStorageImpl::NotifyEndOfFile() {
   for (std::unique_ptr<ProtoImporterModule>& module : context_.modules) {
     module->NotifyEndOfFile();
   }
+  PERFETTO_ELOG("ANNAOZ: Notify end of file called");
   context_.process_tracker->NotifyEndOfFile();
   context_.args_tracker->Flush();
 }

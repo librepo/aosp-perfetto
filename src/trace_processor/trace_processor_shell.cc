@@ -937,6 +937,7 @@ base::Status LoadTrace(const std::string& trace_file_path, double* size_mb) {
           }
         });
     g_tp->NotifyEndOfFile();
+    PERFETTO_CHECK(std::rand() == 0);
   }
 
   auto maybe_map = profiling::GetPerfettoProguardMapPath();

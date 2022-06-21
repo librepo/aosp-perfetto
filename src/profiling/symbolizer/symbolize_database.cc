@@ -112,6 +112,7 @@ void SymbolizeDatabase(trace_processor::TraceProcessor* tp,
                        Symbolizer* symbolizer,
                        std::function<void(const std::string&)> callback) {
   PERFETTO_CHECK(symbolizer);
+  PERFETTO_ELOG("ANNAOZ: Started symbolising");
   auto unsymbolized =
       GetUnsymbolizedFrames(tp, symbolizer->BuildIdNeedsHexConversion());
   for (auto it = unsymbolized.cbegin(); it != unsymbolized.cend(); ++it) {
@@ -141,6 +142,7 @@ void SymbolizeDatabase(trace_processor::TraceProcessor* tp,
     }
     callback(trace.SerializeAsString());
   }
+  PERFETTO_ELOG("ANNAOZ: Finished symbolizing");
 }
 
 std::vector<std::string> GetPerfettoBinaryPath() {

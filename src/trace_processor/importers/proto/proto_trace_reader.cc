@@ -56,6 +56,7 @@ ProtoTraceReader::ProtoTraceReader(TraceProcessorContext* ctx)
 ProtoTraceReader::~ProtoTraceReader() = default;
 
 util::Status ProtoTraceReader::Parse(TraceBlobView blob) {
+  PERFETTO_ELOG("ANNAOZ: Parse in ProtoTraceReader");
   return tokenizer_.Tokenize(std::move(blob), [this](TraceBlobView packet) {
     return ParsePacket(std::move(packet));
   });
@@ -78,6 +79,8 @@ util::Status ProtoTraceReader::ParsePacket(TraceBlobView packet) {
     return util::ErrStatus(
         "Failed to parse proto packet fully; the trace is probably corrupt.");
   }
+  PERFETTO_ELOG("ANNAOZ: Parsing packet:\n%s",
+                decoder.for_testing().ToStdString().c_str());
 
   // Any compressed packets should have been handled by the tokenizer.
   PERFETTO_CHECK(!decoder.has_compressed_packets());

@@ -445,6 +445,7 @@ void ProfileModule::ParseModuleSymbols(ConstBytes blob) {
   StringId build_id;
   // TODO(b/148109467): Remove workaround once all active Chrome versions
   // write raw bytes instead of a string as build_id.
+  PERFETTO_ELOG("ANNAOZ: Parsing module symbols");
   if (module_symbols.build_id().size == 33) {
     build_id = context_->storage->InternString(module_symbols.build_id());
   } else {
