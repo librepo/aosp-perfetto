@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8a06f4b_9029704d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-21T16:47:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "104ed548_4ad8a0db",
+      "revId": "f1db9d816bc54cd244dffbe29a609809f813fb22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c676dfac_4e462a50",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-06-21T15:53:16Z",
       "side": 1,
       "message": "can\u0027t quite decode this. Isn\u0027t dynamicTargetInfo undefined until we actually know it? Where does the \"defualt os version\" come from?",
+      "range": {
+        "startLine": 43,
+        "startChar": 6,
+        "endLine": 44,
+        "endChar": 14
+      },
+      "revId": "f1db9d816bc54cd244dffbe29a609809f813fb22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50e84d98_377df9b1",
+        "filename": "ui/src/common/recordingV2/targets/android_webusb_target.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-21T16:47:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c676dfac_4e462a50",
       "range": {
         "startLine": 43,
         "startChar": 6,
@@ -66,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "97e620c6_8cc6e5cf",
+        "filename": "ui/src/frontend/record_page_v2.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-21T16:47:56Z",
+      "side": 1,
+      "message": "The idea behind `wrapRecordingError` is to handle all errors the same way and remove as much boilerplate code as possible.\n\n- it has logic for parsing errors consistently: https://source.corp.google.com/android/external/perfetto/ui/src/common/recordingV2/recording_error_handling.ts;l\u003d98-116 (partly taken from flashstation)\n- the callback can do what it wants with the received error message, but normally it shows the modal https://source.corp.google.com/android/external/perfetto/ui/src/common/recordingV2/recording_error_handling.ts;l\u003d64-87\n\nThis is really useful especially when wrapping calls to USBDevice methods.\n\nWhat issue do you see with it and what do you think is a more optimal approach for solving these problems?",
+      "parentUuid": "167bac21_2119ba9b",
+      "range": {
+        "startLine": 73,
+        "startChar": 27,
+        "endLine": 73,
+        "endChar": 45
+      },
+      "revId": "f1db9d816bc54cd244dffbe29a609809f813fb22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8a3bd405_93d67e1d",
         "filename": "ui/src/frontend/record_page_v2.ts",
         "patchSetId": 11
@@ -77,6 +143,30 @@
       "writtenOn": "2022-06-21T15:53:16Z",
       "side": 1,
       "message": "can we make the start explicit? at some point we\u0027ll use this to query service state etc even before starting. THis makes it impossible to do so.",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 48
+      },
+      "revId": "f1db9d816bc54cd244dffbe29a609809f813fb22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59718782_da7411a5",
+        "filename": "ui/src/frontend/record_page_v2.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-21T16:47:56Z",
+      "side": 1,
+      "message": "I\u0027m making the QSS call in a separate throwaway session when selecting a new target so this is not necessary.\n\nI think QSS on target assignment is more efficient instead of doing it before every tracing session.",
+      "parentUuid": "8a3bd405_93d67e1d",
       "range": {
         "startLine": 92,
         "startChar": 0,
@@ -110,6 +200,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d5d67c5_ae47d7e7",
+        "filename": "ui/src/frontend/record_page_v2.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-21T16:47:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08b02179_c55c70ad",
+      "range": {
+        "startLine": 124,
+        "startChar": 6,
+        "endLine": 124,
+        "endChar": 17
+      },
+      "revId": "f1db9d816bc54cd244dffbe29a609809f813fb22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a4ad85e_d1ed6123",
@@ -123,6 +237,30 @@
       "writtenOn": "2022-06-21T15:53:16Z",
       "side": 1,
       "message": "add a comment like:\n\n// don\u0027t show the platform selector while we are recording a trace",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 182,
+        "endChar": 46
+      },
+      "revId": "f1db9d816bc54cd244dffbe29a609809f813fb22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad336686_74daa258",
+        "filename": "ui/src/frontend/record_page_v2.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-21T16:47:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a4ad85e_d1ed6123",
       "range": {
         "startLine": 182,
         "startChar": 0,
@@ -156,6 +294,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ffe7d1f_03a4f143",
+        "filename": "ui/src/frontend/record_page_v2.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-21T16:47:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47517266_ed6b1f0b",
+      "range": {
+        "startLine": 248,
+        "startChar": 51,
+        "endLine": 248,
+        "endChar": 65
+      },
+      "revId": "f1db9d816bc54cd244dffbe29a609809f813fb22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b76ff6b_a22c9674",
@@ -169,6 +331,30 @@
       "writtenOn": "2022-06-21T15:53:16Z",
       "side": 1,
       "message": "why do you need to check tracingSessionWrapper here? \nIf it\u0027s undefined, the ? operator will return undefined already.\nIt seems this should be just\n\nif (tracingSessionWrapper \u003d\u003d\u003d undefined) {\n  return undefined;\n}",
+      "range": {
+        "startLine": 275,
+        "startChar": 7,
+        "endLine": 275,
+        "endChar": 28
+      },
+      "revId": "f1db9d816bc54cd244dffbe29a609809f813fb22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb0e7c28_9c4ad7e1",
+        "filename": "ui/src/frontend/record_page_v2.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-21T16:47:56Z",
+      "side": 1,
+      "message": "Done, with conditional on `bufferUsagePromise`(which is what I think you mean).",
+      "parentUuid": "1b76ff6b_a22c9674",
       "range": {
         "startLine": 275,
         "startChar": 7,
@@ -202,6 +388,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f6e6076_e581af31",
+        "filename": "ui/src/frontend/record_page_v2.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-21T16:47:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46ec1140_4b0507c8",
+      "range": {
+        "startLine": 435,
+        "startChar": 0,
+        "endLine": 441,
+        "endChar": 3
+      },
+      "revId": "f1db9d816bc54cd244dffbe29a609809f813fb22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1dded58b_91ae59b8",
@@ -215,6 +425,30 @@
       "writtenOn": "2022-06-21T15:53:16Z",
       "side": 1,
       "message": "just `selectedTarget ?: RecordingTargetV2` ?",
+      "range": {
+        "startLine": 606,
+        "startChar": 51,
+        "endLine": 607,
+        "endChar": 46
+      },
+      "revId": "f1db9d816bc54cd244dffbe29a609809f813fb22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89b227b0_4302d20c",
+        "filename": "ui/src/frontend/record_page_v2.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-21T16:47:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1dded58b_91ae59b8",
       "range": {
         "startLine": 606,
         "startChar": 51,
@@ -250,6 +484,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "56c8cb0a_b35dbc75",
+        "filename": "ui/src/frontend/record_page_v2.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-21T16:47:56Z",
+      "side": 1,
+      "message": "What do you mean by \u0027refresh\u0027? Plug and unplug(webusb)? Close the websocket?\n\nFor all these cases there will be two different targets for a device. Once a device is disconnected, its corresponding target is destroyed. When it\u0027s connected again, a new one is created.",
+      "parentUuid": "80ed390e_3033b912",
+      "range": {
+        "startLine": 610,
+        "startChar": 25,
+        "endLine": 610,
+        "endChar": 42
+      },
+      "revId": "f1db9d816bc54cd244dffbe29a609809f813fb22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2ecf1611_a35565c8",
         "filename": "ui/src/frontend/record_page_v2.ts",
         "patchSetId": 11
@@ -261,6 +519,30 @@
       "writtenOn": "2022-06-21T15:53:16Z",
       "side": 1,
       "message": "it really feels weird that all these places need to remember to wrapRecordingError.\nCan you figure out some more robust design for this? This pattern is very weird.",
+      "range": {
+        "startLine": 625,
+        "startChar": 24,
+        "endLine": 625,
+        "endChar": 42
+      },
+      "revId": "f1db9d816bc54cd244dffbe29a609809f813fb22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fb2374c_5c3e360e",
+        "filename": "ui/src/frontend/record_page_v2.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-21T16:47:56Z",
+      "side": 1,
+      "message": "`all these places need to remember to wrapRecordingError.`\n\nThey don\u0027t need to remember to wrap for the code to be functional.\nHowever, for a consistent UI which handles all errors the same way and shows the same UX, they should wrap.\n\nCan you please expand on the definition of `weird` in this case?\nWhat is a better approach in your opinion? What can be optimised?",
+      "parentUuid": "2ecf1611_a35565c8",
       "range": {
         "startLine": 625,
         "startChar": 24,
