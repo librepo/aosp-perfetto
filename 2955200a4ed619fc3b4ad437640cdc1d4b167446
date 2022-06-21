@@ -450,6 +450,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8135d059_db963161",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_scroll_jank_caused_by_scheduling.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-06-21T14:03:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69d07139_8a8502b4",
+      "range": {
+        "startLine": 53,
+        "startChar": 10,
+        "endLine": 53,
+        "endChar": 32
+      },
+      "revId": "2955200a4ed619fc3b4ad437640cdc1d4b167446",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f80e4b57_ed86a504",
