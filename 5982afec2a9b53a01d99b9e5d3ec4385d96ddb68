@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4e84e9d4_00f3db4e",
+        "filename": "ui/src/common/time.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-21T11:04:17Z",
+      "side": 1,
+      "message": "Ok, but there is a tradeoff here:\n\n`toLocaleDateString` returns zero UTC offset so if someone is in California making a recording, they will get a trace timestamped for the UK.\n\nhttps://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString",
+      "parentUuid": "6ee6d51e_0b285b13",
+      "range": {
+        "startLine": 82,
+        "startChar": 24,
+        "endLine": 82,
+        "endChar": 42
+      },
+      "revId": "5982afec2a9b53a01d99b9e5d3ec4385d96ddb68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2c1adfe9_db967fef",
         "filename": "ui/src/common/time.ts",
         "patchSetId": 5
@@ -54,6 +78,30 @@
       "writtenOn": "2022-06-21T10:17:36Z",
       "side": 1,
       "message": "tbh not sure how much these joins help readability.\nWhy this is not just\n\n```\nreturn `${date.toISOString().substr(0, 10)}-${date.getHours()}-${date.getMinutes()}`  ?\n```\n\nSeems way more readable",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 65
+      },
+      "revId": "5982afec2a9b53a01d99b9e5d3ec4385d96ddb68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3284eca9_6ca5ad2f",
+        "filename": "ui/src/common/time.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-21T11:04:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c1adfe9_db967fef",
       "range": {
         "startLine": 83,
         "startChar": 0,
@@ -89,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "41f0dfd4_2d82330d",
+        "filename": "ui/src/frontend/record_page_v2.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-21T11:04:17Z",
+      "side": 1,
+      "message": "Now \u0027Please allow USB debugging\u0027 is a modal, so:\n\nScenario:\n1.The user clicks \u0027Start Recording\u0027 but doesn\u0027t authorize on the device.\n-\u003e the \u0027Please allow USB debugging\u0027 modal appears.\n2.The user dismisses the modal\n\nAt this point there will be no header content. However, because of CSS, a strange empty small box will appear as the header.",
+      "parentUuid": "7dff3742_ff20a09b",
+      "range": {
+        "startLine": 75,
+        "startChar": 3,
+        "endLine": 75,
+        "endChar": 65
+      },
+      "revId": "5982afec2a9b53a01d99b9e5d3ec4385d96ddb68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a3acabd4_cf4020b2",
         "filename": "ui/src/frontend/record_page_v2.ts",
         "patchSetId": 5
@@ -100,6 +172,30 @@
       "writtenOn": "2022-06-21T10:17:36Z",
       "side": 1,
       "message": "can you add a comment explaining what this is so one can map visually to the recoridng page bit?",
+      "range": {
+        "startLine": 135,
+        "startChar": 9,
+        "endLine": 135,
+        "endChar": 29
+      },
+      "revId": "5982afec2a9b53a01d99b9e5d3ec4385d96ddb68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc2c910c_f52fd42b",
+        "filename": "ui/src/frontend/record_page_v2.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-21T11:04:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3acabd4_cf4020b2",
       "range": {
         "startLine": 135,
         "startChar": 9,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44aa8118_080ca0ad",
+        "filename": "ui/src/frontend/record_page_v2.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-21T11:04:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cf2c912_8c386928",
+      "range": {
+        "startLine": 295,
+        "startChar": 0,
+        "endLine": 295,
+        "endChar": 18
+      },
+      "revId": "5982afec2a9b53a01d99b9e5d3ec4385d96ddb68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b54580d7_75570bc7",
@@ -146,6 +266,30 @@
       "writtenOn": "2022-06-21T10:17:36Z",
       "side": 1,
       "message": "trace_${current...}${...} (i.e. add a \"trace_\" prefix)",
+      "range": {
+        "startLine": 410,
+        "startChar": 18,
+        "endLine": 410,
+        "endChar": 19
+      },
+      "revId": "5982afec2a9b53a01d99b9e5d3ec4385d96ddb68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f409b77f_f852fa59",
+        "filename": "ui/src/frontend/record_page_v2.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-21T11:04:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b54580d7_75570bc7",
       "range": {
         "startLine": 410,
         "startChar": 18,
