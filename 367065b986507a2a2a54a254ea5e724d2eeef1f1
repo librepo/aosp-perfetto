@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c043617_aa6314ac",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 1756,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-21T12:20:49Z",
+      "side": 1,
+      "message": "StatsdTracingConfig?",
+      "range": {
+        "startLine": 1756,
+        "startChar": 11,
+        "endLine": 1756,
+        "endChar": 23
+      },
+      "revId": "367065b986507a2a2a54a254ea5e724d2eeef1f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd280f20_49205952",
+        "filename": "protos/third_party/statsd/shell_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-21T12:20:49Z",
+      "side": 1,
+      "message": "Remove comments for consistency with the rest?",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 45
+      },
+      "revId": "367065b986507a2a2a54a254ea5e724d2eeef1f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
