@@ -22,6 +22,30 @@
       },
       "revId": "a601cfb650e4b47d13eae32419d7719fe199341f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0904b2a2_d0d2f393",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2067,
+      "author": {
+        "id": 1872738
+      },
+      "writtenOn": "2022-06-21T05:21:23Z",
+      "side": 1,
+      "message": "I tried to use InternCpuCounterTrack to show something on UI before but those tracks doesn\u0027t show up on UI but can be queried. I didn\u0027t continue to investigate what happen on Perfetto UI \u0026 turn to use InternGlobalCounterTrack. I will create a bug for internCpuCounterTrack UI issue later, can I continue to use InternGlobalCounterTrack for this CL?",
+      "parentUuid": "9b2333dd_0854b63c",
+      "range": {
+        "startLine": 2063,
+        "startChar": 69,
+        "endLine": 2067,
+        "endChar": 69
+      },
+      "revId": "a601cfb650e4b47d13eae32419d7719fe199341f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
