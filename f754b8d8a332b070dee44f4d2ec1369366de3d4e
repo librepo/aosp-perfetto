@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c87a1e7_cbb73a3b",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-21T17:14:08Z",
+      "side": 1,
+      "message": "wrap in a PERFETTO_CHECK(ts.Next()). If this fails the next line will be an invalid token.",
+      "range": {
+        "startLine": 165,
+        "startChar": 4,
+        "endLine": 165,
+        "endChar": 14
+      },
+      "revId": "f754b8d8a332b070dee44f4d2ec1369366de3d4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
