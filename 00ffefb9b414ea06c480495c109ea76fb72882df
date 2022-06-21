@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1677d161_865ed9e3",
+        "filename": "ui/src/common/plugins.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-21T12:51:24Z",
+      "side": 1,
+      "message": "As discussed offline `kind` is really `pluginId` (which I have now renamed this to). `kind` was just left over from the original use of `Registry`",
+      "parentUuid": "2c428048_489a5349",
+      "range": {
+        "startLine": 18,
+        "startChar": 8,
+        "endLine": 18,
+        "endChar": 14
+      },
+      "revId": "00ffefb9b414ea06c480495c109ea76fb72882df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "743dd610_e79f1ab6",
@@ -71,6 +95,24 @@
       "writtenOn": "2022-06-07T13:02:59Z",
       "side": 1,
       "message": "mind adding a comment? I guess this is to support for(const x in ...) ?",
+      "revId": "00ffefb9b414ea06c480495c109ea76fb72882df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ada1de02_ec104d53",
+        "filename": "ui/src/common/registry.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-21T12:51:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "743dd610_e79f1ab6",
       "revId": "00ffefb9b414ea06c480495c109ea76fb72882df",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
