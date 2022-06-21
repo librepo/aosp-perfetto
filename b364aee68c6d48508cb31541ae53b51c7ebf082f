@@ -51,6 +51,29 @@
       "parentUuid": "300ac290_667257cb",
       "revId": "b364aee68c6d48508cb31541ae53b51c7ebf082f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b1287a8_fd97c071",
+        "filename": "ui/src/frontend/record_page_v2.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-21T15:53:16Z",
+      "side": 1,
+      "message": "IMHO this is more \"while the promise is being resolved (e.g. while we are awaiting for ADB auth)\"",
+      "range": {
+        "startLine": 67,
+        "startChar": 24,
+        "endLine": 67,
+        "endChar": 47
+      },
+      "revId": "b364aee68c6d48508cb31541ae53b51c7ebf082f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

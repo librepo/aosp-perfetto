@@ -1,0 +1,274 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "104ed548_4ad8a0db",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-21T15:53:16Z",
+      "side": 1,
+      "message": "can you reference the recording bug so we can keep track of all the sequence of CLs for the feature in the bug?",
+      "revId": "f1db9d816bc54cd244dffbe29a609809f813fb22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c676dfac_4e462a50",
+        "filename": "ui/src/common/recordingV2/targets/android_webusb_target.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-21T15:53:16Z",
+      "side": 1,
+      "message": "can\u0027t quite decode this. Isn\u0027t dynamicTargetInfo undefined until we actually know it? Where does the \"defualt os version\" come from?",
+      "range": {
+        "startLine": 43,
+        "startChar": 6,
+        "endLine": 44,
+        "endChar": 14
+      },
+      "revId": "f1db9d816bc54cd244dffbe29a609809f813fb22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "167bac21_2119ba9b",
+        "filename": "ui/src/frontend/record_page_v2.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-21T15:53:16Z",
+      "side": 1,
+      "message": "I think I am not fully understanding what wrapRecordingError does.\n\nHow is this different from:\n\n```\ntarget.createTracingSession(tracingSessionListener)\n  .then(s?: TracingSession) \u003d\u003e this.onSessionPromiseResolved(s));\n  .catch(err) \u003d\u003e OnError(err)\n```\n\nand then move the call to getErrorMessage to OnError. \n\nFeels like you are reinventing a different syntax to do then/catch ?",
+      "range": {
+        "startLine": 73,
+        "startChar": 27,
+        "endLine": 73,
+        "endChar": 45
+      },
+      "revId": "f1db9d816bc54cd244dffbe29a609809f813fb22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a3bd405_93d67e1d",
+        "filename": "ui/src/frontend/record_page_v2.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-21T15:53:16Z",
+      "side": 1,
+      "message": "can we make the start explicit? at some point we\u0027ll use this to query service state etc even before starting. THis makes it impossible to do so.",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 48
+      },
+      "revId": "f1db9d816bc54cd244dffbe29a609809f813fb22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08b02179_c55c70ad",
+        "filename": "ui/src/frontend/record_page_v2.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-21T15:53:16Z",
+      "side": 1,
+      "message": "why these are not just defined as functions? This syntax is very weird.\nI mean why not just\n\n```\nfunction OnTraceData(trace: Uint8Array) {\n...\n}\n```\nand so on\n\nDiscussed offline, alternatively this could have less layers if you did:\n\n```\nconst tracingSessionListener: TracingSessionListener \u003d {\n  onTraceData :   (trace: Uint8Array) \u003d\u003e void {\n     code here\n  }\n  \n  onTraceError : (...) \u003d\u003e {...}\n}\n\n\nand then above you do\ntracingSessionListener.onError(...) to reuse these functions in this file as well\n\n```",
+      "range": {
+        "startLine": 124,
+        "startChar": 6,
+        "endLine": 124,
+        "endChar": 17
+      },
+      "revId": "f1db9d816bc54cd244dffbe29a609809f813fb22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a4ad85e_d1ed6123",
+        "filename": "ui/src/frontend/record_page_v2.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-21T15:53:16Z",
+      "side": 1,
+      "message": "add a comment like:\n\n// don\u0027t show the platform selector while we are recording a trace",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 182,
+        "endChar": 46
+      },
+      "revId": "f1db9d816bc54cd244dffbe29a609809f813fb22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47517266_ed6b1f0b",
+        "filename": "ui/src/frontend/record_page_v2.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-21T15:53:16Z",
+      "side": 1,
+      "message": "why is this async / returns Promise? Nobody seems to await this.\n\nJust make it non-async and call onTargetChange without await? Will have the same effect",
+      "range": {
+        "startLine": 248,
+        "startChar": 51,
+        "endLine": 248,
+        "endChar": 65
+      },
+      "revId": "f1db9d816bc54cd244dffbe29a609809f813fb22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b76ff6b_a22c9674",
+        "filename": "ui/src/frontend/record_page_v2.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-21T15:53:16Z",
+      "side": 1,
+      "message": "why do you need to check tracingSessionWrapper here? \nIf it\u0027s undefined, the ? operator will return undefined already.\nIt seems this should be just\n\nif (tracingSessionWrapper \u003d\u003d\u003d undefined) {\n  return undefined;\n}",
+      "range": {
+        "startLine": 275,
+        "startChar": 7,
+        "endLine": 275,
+        "endChar": 28
+      },
+      "revId": "f1db9d816bc54cd244dffbe29a609809f813fb22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46ec1140_4b0507c8",
+        "filename": "ui/src/frontend/record_page_v2.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-21T15:53:16Z",
+      "side": 1,
+      "message": "move it above, before the GetInfo? So you don\u0027t trigger spurious getINfo if it\u0027s not necessary",
+      "range": {
+        "startLine": 435,
+        "startChar": 0,
+        "endLine": 441,
+        "endChar": 3
+      },
+      "revId": "f1db9d816bc54cd244dffbe29a609809f813fb22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dded58b_91ae59b8",
+        "filename": "ui/src/frontend/record_page_v2.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-21T15:53:16Z",
+      "side": 1,
+      "message": "just `selectedTarget ?: RecordingTargetV2` ?",
+      "range": {
+        "startLine": 606,
+        "startChar": 51,
+        "endLine": 607,
+        "endChar": 46
+      },
+      "revId": "f1db9d816bc54cd244dffbe29a609809f813fb22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80ed390e_3033b912",
+        "filename": "ui/src/frontend/record_page_v2.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-21T15:53:16Z",
+      "side": 1,
+      "message": "just to double check, what happens when you refresh devices? Do you guarnatee that the same device returns the same object? Or can you have two different Target instances for the same physical device?",
+      "range": {
+        "startLine": 610,
+        "startChar": 25,
+        "endLine": 610,
+        "endChar": 42
+      },
+      "revId": "f1db9d816bc54cd244dffbe29a609809f813fb22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ecf1611_a35565c8",
+        "filename": "ui/src/frontend/record_page_v2.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-21T15:53:16Z",
+      "side": 1,
+      "message": "it really feels weird that all these places need to remember to wrapRecordingError.\nCan you figure out some more robust design for this? This pattern is very weird.",
+      "range": {
+        "startLine": 625,
+        "startChar": 24,
+        "endLine": 625,
+        "endChar": 42
+      },
+      "revId": "f1db9d816bc54cd244dffbe29a609809f813fb22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
