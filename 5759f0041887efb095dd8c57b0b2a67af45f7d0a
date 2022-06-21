@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b01258b0_859c3dac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2022-06-21T09:43:15Z",
+      "side": 1,
+      "message": "Thanks a lot!",
+      "revId": "5759f0041887efb095dd8c57b0b2a67af45f7d0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71b05774_d1bfd5f0",
+        "filename": "src/trace_processor/metrics/sql/android/startup/gc_slices.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2022-06-21T09:43:15Z",
+      "side": 1,
+      "message": "nit",
+      "range": {
+        "startLine": 2,
+        "startChar": 13,
+        "endLine": 2,
+        "endChar": 17
+      },
+      "revId": "5759f0041887efb095dd8c57b0b2a67af45f7d0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
