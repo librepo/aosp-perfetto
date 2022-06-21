@@ -46,6 +46,30 @@
       },
       "revId": "3c3cebb224161da0d160ecb79256d0e6733755fa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6fea850_0d07e7e4",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1499410
+      },
+      "writtenOn": "2022-06-21T04:56:14Z",
+      "side": 1,
+      "message": "We also need to ensure that the trigger doesn\u0027t get disabled in this check if it already exists (which means some perfetto session is using rss_stat_throttled). Reason is the ftrace_config_muxer won\u0027t call EnableEvent() again for already enabled event; so for concurrent perfetto sessions after the first, the trigger will never get re-enabled.",
+      "parentUuid": "551ef40a_c403b9c1",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 103,
+        "endChar": 80
+      },
+      "revId": "3c3cebb224161da0d160ecb79256d0e6733755fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
