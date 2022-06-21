@@ -71,6 +71,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7fc9661_3466f1d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1336478
+      },
+      "writtenOn": "2022-06-21T22:52:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34147dee_e2e31df0",
+      "revId": "4702c0a127afb72e86c297ddb5f9c99f13d1a84a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1213918_290c94fc",
@@ -283,6 +301,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be50fa01_2bd489e3",
+        "filename": "src/traced/probes/game_mode_intervention_list/game_mode_intervention_list_data_source.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1336478
+      },
+      "writtenOn": "2022-06-21T22:52:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d935568c_a13af135",
+      "range": {
+        "startLine": 47,
+        "startChar": 25,
+        "endLine": 47,
+        "endChar": 54
+      },
+      "revId": "4702c0a127afb72e86c297ddb5f9c99f13d1a84a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07df6119_b01fd573",
@@ -438,6 +480,30 @@
       "side": 1,
       "message": "Doesn\u0027t seem so",
       "parentUuid": "7062c407_1dc0af8b",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 77
+      },
+      "revId": "4702c0a127afb72e86c297ddb5f9c99f13d1a84a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3973a9d6_0c1e8bdb",
+        "filename": "src/traced/probes/game_mode_intervention_list/game_mode_intervention_list_data_source.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1336478
+      },
+      "writtenOn": "2022-06-21T22:52:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4529eacc_4f6155ad",
       "range": {
         "startLine": 28,
         "startChar": 0,
@@ -642,6 +708,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e83cb79_152427ef",
+        "filename": "src/traced/probes/game_mode_intervention_list/game_mode_intervention_list_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1336478
+      },
+      "writtenOn": "2022-06-21T22:52:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ada589cc_2ef75db3",
+      "revId": "4702c0a127afb72e86c297ddb5f9c99f13d1a84a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1427d9dc_6d95843d",
@@ -703,6 +787,30 @@
       "side": 1,
       "message": "Yeah but then is nicer to get rid of the trailing \\n when you first parse the line.\nThis code is conceptually very simple but in practice unreadable. Every single entry keeps dealing with \\0 and \\n.",
       "parentUuid": "6d4da699_1fbf574b",
+      "range": {
+        "startLine": 37,
+        "startChar": 8,
+        "endLine": 37,
+        "endChar": 17
+      },
+      "revId": "4702c0a127afb72e86c297ddb5f9c99f13d1a84a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bac60d13_312c9e75",
+        "filename": "src/traced/probes/game_mode_intervention_list/game_mode_intervention_list_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1336478
+      },
+      "writtenOn": "2022-06-21T22:52:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be52f187_69770a71",
       "range": {
         "startLine": 37,
         "startChar": 8,
