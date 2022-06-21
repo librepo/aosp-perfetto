@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c7ae07f_68e79f06",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2022-06-21T11:27:19Z",
+      "side": 1,
+      "message": "nit typo",
+      "range": {
+        "startLine": 113,
+        "startChar": 29,
+        "endLine": 113,
+        "endChar": 33
+      },
+      "revId": "f5553c8b84a5faa296d0e42d790652b2666f0d23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e33058e5_3042442d",
+        "filename": "test/trace_processor/startup/android_startup_lock_contention.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2022-06-21T11:27:19Z",
+      "side": 1,
+      "message": "nit date",
+      "range": {
+        "startLine": 2,
+        "startChar": 16,
+        "endLine": 2,
+        "endChar": 20
+      },
+      "revId": "f5553c8b84a5faa296d0e42d790652b2666f0d23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
