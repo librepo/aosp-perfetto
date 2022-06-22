@@ -16,6 +16,24 @@
       "message": "I am confused, can you expand? \nYou say presubmit failes, but aosp/2056445 was trehugged.\nThere is no bug attached and the description doesn\u0027t help anybody understand whta\u0027s going on, what went wrong and how to improve it",
       "revId": "31e3d6c4239bfed614b48adaa7684f60df601cf3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1537a3c_04e4858b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-06-22T21:15:39Z",
+      "side": 1,
+      "message": "I am debugging locally, not really merge this CL.\nThere are too many bugs and CLs broken today. It\u0027s very hard to find the root cause. I just revert this CL locally to test.",
+      "parentUuid": "424d9707_4b2cf681",
+      "revId": "31e3d6c4239bfed614b48adaa7684f60df601cf3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
