@@ -47,9 +47,8 @@ namespace {
 
 namespace {
 constexpr char kRssStatThrottledTrigger[] =
-    "hist:keys=mm_id,member:vals=hitcount:bucket=size/524288"
-    ":sort=hitcount:size=2048:onchange($bucket)"
-    ".rss_stat_throttled(mm_id,curr,member,size)";
+    "hist:keys=mm_id,member:bucket=size/0x80000"
+    ":onchange($bucket).rss_stat_throttled(mm_id,curr,member,size)";
 }
 
 void KernelLogWrite(const char* s) {
@@ -228,16 +227,21 @@ bool FtraceProcfs::MaybeTearDownEventTriggers(const std::string& group,
 }
 
 bool FtraceProcfs::SupportsRssStatThrottled() {
+  std::string group = "synthetic";
+  std::string name = "rss_stat_throttled";
+
   // Check if the trigger already exists. Don't try recreating
   // or removing the trigger if it is already in use.
   auto triggers = ReadEventTriggers("kmem", "rss_stat");
   for (const auto& trigger : triggers) {
-    if (trigger == kRssStatThrottledTrigger)
+    // Check for a partial trigger match on 'rss_stat_throttled'.
+    // The kernel includes all the default fields of a trigger when
+    // read from the 'trigger' file. So matching the exact trigger
+    // would fail if the kernel added new default fields for event
+    // triggers.
+    if (trigger.find(name) != std::string::npos)
       return true;
   }
-
-  std::string group = "synthetic";
-  std::string name = "rss_stat_throttled";
 
   // Attempt to create rss_stat_throttled hist trigger */
   bool ret = MaybeSetUpEventTriggers(group, name);
