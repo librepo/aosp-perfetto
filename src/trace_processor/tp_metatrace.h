@@ -94,7 +94,7 @@ struct Record {
 //     is enabled and read one-shot at the end of execution.
 class RingBuffer {
  public:
-  static constexpr uint32_t kCapacity = 256 * 1024;
+  static constexpr uint32_t kCapacity = 256 * 1024 * 1024;
 
   RingBuffer();
   ~RingBuffer() = default;

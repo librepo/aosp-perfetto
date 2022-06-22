@@ -115,9 +115,6 @@ RowMap SelectBvWithIv(const BitVector& bv,
   // considering the ratio between bv.size() and bv.CountSetBits()) but this
   // causes an explosion in the state space for the benchmark so we're not
   // considering this today.
-  //
-  // The current value of the constant was picked by running these benchmarks on
-  // a E5-2690 v4 and finding the crossover point using a spreadsheet.
   constexpr uint32_t kIndexOfSetBitToSelectorRatio = 4;
 
   // If the selector is larger than a threshold, it's more efficient to convert
