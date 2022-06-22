@@ -26,6 +26,7 @@
 #include "perfetto/ext/base/utils.h"
 #include "perfetto/ext/ipc/service_descriptor.h"
 #include "perfetto/ext/ipc/service_proxy.h"
+#include "perfetto/ext/ipc/shared_memory_transport.h"
 
 #include "protos/perfetto/ipc/wire_protocol.gen.h"
 
@@ -40,6 +41,16 @@ namespace {
 constexpr base::SockFamily kClientSockFamily =
     kUseTCPSocket ? base::SockFamily::kInet : base::SockFamily::kUnix;
 }  // namespace
+
+Client::ConnArgs::ConnArgs(const char* sock_name, bool sock_retry)
+    : socket_name(sock_name), retry(sock_retry) {}
+
+Client::ConnArgs::ConnArgs(base::ScopedSocketHandle sock_fd)
+    : socket_fd(std::move(sock_fd)) {}
+
+Client::ConnArgs::ConnArgs(ConnArgs&& other) = default;
+
+Client::ConnArgs::~ConnArgs() = default;
 
 // static
 std::unique_ptr<Client> Client::CreateInstance(ConnArgs conn_args,
@@ -201,7 +212,8 @@ void ClientImpl::OnDataAvailable(base::UnixSocket*) {
     auto buf = frame_deserializer_.BeginReceive();
     base::ScopedFile fd;
     rsize = sock_->Receive(buf.data, buf.size, &fd);
-#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN) || \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_FUCHSIA)
     PERFETTO_DCHECK(!fd);
 #else
     if (fd) {

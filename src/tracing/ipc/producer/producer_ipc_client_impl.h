@@ -113,6 +113,7 @@ class ProducerIPCClientImpl : public TracingService::ProducerEndpoint,
 
   std::unique_ptr<SharedMemory> shared_memory_;
   std::unique_ptr<SharedMemoryArbiter> shared_memory_arbiter_;
+  std::unique_ptr<SharedMemoryTransport> fuchsia_shared_memory_transport_;
   size_t shared_buffer_page_size_kb_ = 0;
   std::set<DataSourceInstanceID> data_sources_setup_;
   bool connected_ = false;

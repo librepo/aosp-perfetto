@@ -490,6 +490,8 @@ void ProducerIPCService::RemoteProducer::SendSetupTracing() {
         static_cast<SharedMemoryWindows*>(service_endpoint->shared_memory())
             ->key();
     setup_tracing->set_shm_key_windows(shm_key);
+#elif PERFETTO_BUILDFLAG(PERFETTO_OS_FUCHSIA)
+    // TODO: Provide buffer to SharedMemoryTransport.
 #else
     const int shm_fd =
         static_cast<PosixSharedMemory*>(service_endpoint->shared_memory())

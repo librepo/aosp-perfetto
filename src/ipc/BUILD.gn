@@ -1,6 +1,6 @@
-# Copyright (C) 2017 The Android Open Source Project
+# Copyright(C) 2017 The Android Open Source Project
 #
-# Licensed under the Apache License, Version 2.0 (the "License");
+# Licensed under the Apache License, Version 2.0(the "License");
 # you may not use this file except in compliance with the License.
 # You may obtain a copy of the License at
 #
@@ -12,23 +12,23 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-import("../../gn/fuzzer.gni")
+  import("../../gn/fuzzer.gni")
 import("../../gn/perfetto.gni")
 import("../../gn/perfetto_component.gni")
 import("../../gn/proto_library.gni")
 import("../../gn/test.gni")
 
-# This build file should not be leaked into all embedders. Only select
+# This build file should not be leaked into all embedders.Only select
 # projects should be depending on our IPC layer.
-assert(enable_perfetto_ipc)
+  assert(enable_perfetto_ipc)
 
 if (perfetto_component_type == "static_library") {
   # In build generators everything else outside should just depend on the
-  # :perfetto_ipc static library (at the end of this file) rather than
-  # individual sub-targets.
-  _ipc_visibility = [ ":*" ]  # Only targets defined in this file.
+  # :perfetto_ipc static library(at the end of this file) rather than
+  # individual sub - targets.
+    _ipc_visibility =[":*"]  # Only targets defined in this file.
 } else {
-  _ipc_visibility = [ "*" ]  # Default visibility.
+  _ipc_visibility = ["*"]  # Default visibility.
 }
 
 source_set("client") {
@@ -81,13 +81,14 @@ source_set("common") {
     "buffered_frame_deserializer.cc",
     "buffered_frame_deserializer.h",
     "deferred.cc",
+    "shared_memory_transport_impl.cc",
     "virtual_destructors.cc",
   ]
   visibility = _ipc_visibility
 }
 
 perfetto_fuzzer_test("buffered_frame_deserializer_fuzzer") {
-  sources = [ "buffered_frame_deserializer_fuzzer.cc" ]
+  sources = ["buffered_frame_deserializer_fuzzer.cc"]
   deps = [
     ":common",
     "../../gn:default_deps",
@@ -132,13 +133,13 @@ perfetto_proto_library("test_messages_@TYPE@") {
   ]
 }
 
-# This is used by Bazel BUILD rules. The problem it solves is the following:
-# In GN builds we want to keep client and host separate. This allows reducing
+# This is used by Bazel BUILD rules.The problem it solves is the following:
+# In GN builds we want to keep client and host separate.This allows reducing
 # the binary size by splitting targets all the way up to the client library
-# (libperfetto_client_experimental). In bazel/blaze we fuse everything together
+#(libperfetto_client_experimental).In bazel / blaze we fuse everything together
 # because handling this split is too complex due to the lack of a
-# source_set-equivalent.
-perfetto_component("perfetto_ipc") {
+# source_set - equivalent.
+  perfetto_component("perfetto_ipc") {
   public_deps = [
     ":client",
     ":host",

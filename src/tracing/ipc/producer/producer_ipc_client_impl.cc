@@ -101,6 +101,7 @@ ProducerIPCClientImpl::ProducerIPCClientImpl(
           ipc::Client::CreateInstance(std::move(conn_args), task_runner)),
       producer_port_(this /* event_listener */),
       shared_memory_(std::move(shm)),
+
       shared_memory_arbiter_(std::move(shm_arbiter)),
       name_(producer_name),
       shared_memory_page_size_hint_bytes_(shared_memory_page_size_hint_bytes),
@@ -264,6 +265,16 @@ void ProducerIPCClientImpl::OnServiceRequest(
     const std::string& shm_key = cmd.setup_tracing().shm_key_windows();
     if (!shm_key.empty())
       ipc_shared_memory = SharedMemoryWindows::Attach(shm_key);
+#elif PERFETTO_BUILDFLAG(PERFETTO_OS_FUCHSIA)
+    ipc_shared_memory = fuchsia_shared_memory_transport_->TakeSharedMemory();
+    if (!ipc_shared_memory) {
+      // Asynchronously pause processing of |cmd| until the shared memory
+      // region is received.
+      fuchsia_shared_memory_transport_->AwaitSharedMemoryAvailable([this, cmd]() {
+        OnServiceRequest(cmd);
+      }
+      return;
+    }
 #else
     base::ScopedFile shmem_fd = ipc_channel_->TakeReceivedFD();
     if (shmem_fd) {
