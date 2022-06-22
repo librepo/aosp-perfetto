@@ -132,3 +132,7 @@ function isParsingError(message: string) {
   }
   return false;
 }
+
+// Exception thrown by the Recording logic. This should be caught by the
+// caller and should be used to have a consistent UX.
+export class RecordingError extends Error {}
