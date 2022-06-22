@@ -532,6 +532,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ea29e9ab_d02c6d3e",
+        "filename": "ui/src/frontend/record_page_v2.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-22T13:30:59Z",
+      "side": 1,
+      "message": "\u003e Do you guarantee that the same device only ever gets the same Traget object? (unless it\u0027s disconnected and reconnected, I get that)\n\nYes.",
+      "parentUuid": "b1687329_9932fe91",
+      "range": {
+        "startLine": 610,
+        "startChar": 25,
+        "endLine": 610,
+        "endChar": 42
+      },
+      "revId": "f1db9d816bc54cd244dffbe29a609809f813fb22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2ecf1611_a35565c8",
         "filename": "ui/src/frontend/record_page_v2.ts",
         "patchSetId": 11
