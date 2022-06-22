@@ -46,7 +46,8 @@ AsyncTrackSetTracker::TrackSetId AsyncTrackSetTracker::InternGlobalTrackSet(
 
 AsyncTrackSetTracker::TrackSetId AsyncTrackSetTracker::InternProcessTrackSet(
     UniquePid upid,
-    StringId name) {
+    StringId name,
+    NestableState state) {
   ProcessTuple tuple{upid, name};
 
   auto it = process_track_set_ids_.find(tuple);
@@ -58,7 +59,14 @@ AsyncTrackSetTracker::TrackSetId AsyncTrackSetTracker::InternProcessTrackSet(
   TrackSet set;
   set.process_tuple = tuple;
   set.type = TrackSetType::kProcess;
-  set.nesting_behaviour = NestingBehaviour::kUnnestable;
+  switch (state) {
+    case NestableState::kNestable:
+      set.nesting_behaviour = NestingBehaviour::kNestable;
+      break;
+    case NestableState::kUnnestable:
+      set.nesting_behaviour = NestingBehaviour::kUnnestable;
+      break;
+  }
   track_sets_.emplace_back(set);
 
   process_track_set_ids_[tuple] = id;

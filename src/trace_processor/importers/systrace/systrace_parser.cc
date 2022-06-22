@@ -227,7 +227,8 @@ void SystraceParser::ParseSystracePoint(
           context_->process_tracker->GetOrCreateProcess(point.tgid);
       auto track_set_id =
           context_->async_track_set_tracker->InternProcessTrackSet(
-              upid, track_name_id);
+              upid, track_name_id,
+              AsyncTrackSetTracker::NestableState::kNestable);
 
       if (point.phase == 'N') {
         TrackId track_id =
