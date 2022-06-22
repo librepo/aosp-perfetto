@@ -1104,6 +1104,8 @@ void TraceProcessorImpl::NotifyEndOfFile() {
     PERFETTO_CHECK(value.type == SqlValue::Type::kString);
     initial_tables_.push_back(value.string_value);
   }
+
+  context_.storage->ShrinkToFitTables();
 }
 
 size_t TraceProcessorImpl::RestoreInitialTables() {
