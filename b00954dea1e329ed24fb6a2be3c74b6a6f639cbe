@@ -696,6 +696,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1554fff9_ed0f1514",
+        "filename": "ui/src/common/recordingV2/target_factories/android_websocket_target_factory.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-22T11:12:31Z",
+      "side": 1,
+      "message": "I can store a field that keeps track of message remainders, like:\n\n```\nprivate pendingData: string \u003d \u0027\u0027;\n```\n\nand always append new messages to it. It ensures we handle partial message(although realistically it will have no effect).",
+      "parentUuid": "b9dea754_4cc1d7a0",
+      "range": {
+        "startLine": 128,
+        "startChar": 12,
+        "endLine": 128,
+        "endChar": 28
+      },
+      "revId": "b00954dea1e329ed24fb6a2be3c74b6a6f639cbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "abbe87f6_5e7d97e9",
         "filename": "ui/src/common/recordingV2/target_factories/android_websocket_target_factory.ts",
         "patchSetId": 4

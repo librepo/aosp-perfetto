@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ece141e2_34f4647c",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_websocket.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-22T11:12:31Z",
+      "side": 1,
+      "message": "You mean replace in the interface `onStreamClose` with `addOnStreamCloseListener`? The disadvantage is that it will be inconsistent with `onStreamData`.\n\nCan we consider this for a different review, in case `close` needs more functionality in the future? That\u0027s also to keep this change smaller.",
+      "parentUuid": "1e341800_236501e7",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 25
+      },
+      "revId": "cf4abedfd715200a652ce09e73cbe66534a614ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9886dc11_4edfc73b",
         "filename": "ui/src/common/recordingV2/target_factories/android_websocket_target_factory.ts",
         "patchSetId": 12
@@ -37,6 +61,30 @@
       "writtenOn": "2022-06-16T16:29:23Z",
       "side": 1,
       "message": "Ideally we should fold this into the parsing code below.",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 15
+      },
+      "revId": "cf4abedfd715200a652ce09e73cbe66534a614ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11ef6cf9_fab58425",
+        "filename": "ui/src/common/recordingV2/target_factories/android_websocket_target_factory.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-22T11:12:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9886dc11_4edfc73b",
       "range": {
         "startLine": 59,
         "startChar": 0,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "239e734a_0a3dd274",
+        "filename": "ui/src/common/recordingV2/target_factories/android_websocket_target_factory.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-22T11:12:31Z",
+      "side": 1,
+      "message": "Ok, I realised the structure is:\n```\nresponse:\n - message 1:\n  - length\n  - line a\n  - line b\n  ...\n - message 2:\n  - length\n  - line a\n  - line b\n  ...\n ...\n ```",
+      "parentUuid": "26a433b1_99487dda",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 51
+      },
+      "revId": "cf4abedfd715200a652ce09e73cbe66534a614ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0233ef23_c7569dbf",
         "filename": "ui/src/common/recordingV2/target_factories/android_websocket_target_factory.ts",
         "patchSetId": 12
@@ -89,6 +161,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "04853ea9_ea5673a1",
+        "filename": "ui/src/common/recordingV2/target_factories/android_websocket_target_factory.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-22T11:12:31Z",
+      "side": 1,
+      "message": "I kept extracting the status separate from parsing, so I can concatenate the message with the previously stored data.\n\nAs a result, `parseWebsocketResponse` is a separate function that is easy to test.",
+      "parentUuid": "0233ef23_c7569dbf",
+      "revId": "cf4abedfd715200a652ce09e73cbe66534a614ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "59562139_63d1b6d4",
         "filename": "ui/src/common/recordingV2/target_factories/android_websocket_target_factory.ts",
         "patchSetId": 12
@@ -100,6 +190,30 @@
       "writtenOn": "2022-06-16T16:29:23Z",
       "side": 1,
       "message": "This is called \u0027device status\u0027 or something in the adb docs, probably better to keep their terminology and make this variable `status` or something unless it conflicts.",
+      "range": {
+        "startLine": 87,
+        "startChar": 51,
+        "endLine": 87,
+        "endChar": 57
+      },
+      "revId": "cf4abedfd715200a652ce09e73cbe66534a614ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e740cbf8_aaa8f16a",
+        "filename": "ui/src/common/recordingV2/target_factories/android_websocket_target_factory.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-22T11:12:31Z",
+      "side": 1,
+      "message": "Renamed to `connectionState`.",
+      "parentUuid": "59562139_63d1b6d4",
       "range": {
         "startLine": 87,
         "startChar": 51,
@@ -135,6 +249,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ca8724ed_c5837fa8",
+        "filename": "ui/src/common/recordingV2/target_factories/android_websocket_target_factory.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-22T11:12:31Z",
+      "side": 1,
+      "message": "Done, only I also return the unparsed part of the message:\n\n```\ninterface ParsingResult {\n  listedDevices: ListedDevice[];\n  messageRemainder: string;\n}\n```",
+      "parentUuid": "09d9e870_16499cd1",
+      "range": {
+        "startLine": 89,
+        "startChar": 3,
+        "endLine": 89,
+        "endChar": 5
+      },
+      "revId": "cf4abedfd715200a652ce09e73cbe66534a614ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bd021dbd_746fb43b",
         "filename": "ui/src/common/recordingV2/target_factories/android_websocket_target_factory.ts",
         "patchSetId": 12
@@ -146,6 +284,30 @@
       "writtenOn": "2022-06-16T16:29:23Z",
       "side": 1,
       "message": "nit: remove",
+      "range": {
+        "startLine": 146,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 44
+      },
+      "revId": "cf4abedfd715200a652ce09e73cbe66534a614ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3412d82_8b2cc39d",
+        "filename": "ui/src/common/recordingV2/target_factories/android_websocket_target_factory.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-22T11:12:31Z",
+      "side": 1,
+      "message": "Do you think this is not useful?\n\nI thought it clarifies why this function does nothing(otherwise the function would look strange).",
+      "parentUuid": "bd021dbd_746fb43b",
       "range": {
         "startLine": 146,
         "startChar": 0,
