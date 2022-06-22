@@ -53,6 +53,10 @@ class AsyncTrackSetTrackerUnittest;
 // by the track type.
 class AsyncTrackSetTracker {
  public:
+  enum class NestableState {
+    kUnnestable,
+    kNestable,
+  };
   using TrackSetId = uint32_t;
 
   explicit AsyncTrackSetTracker(TraceProcessorContext* context);
@@ -63,7 +67,9 @@ class AsyncTrackSetTracker {
 
   // Interns a set of process async slice tracks associated with the given name
   // and upid.
-  TrackSetId InternProcessTrackSet(UniquePid, StringId name);
+  TrackSetId InternProcessTrackSet(UniquePid,
+                                   StringId name,
+                                   NestableState = NestableState::kUnnestable);
 
   // Interns a set of Android legacy unnesteable async slice tracks
   // associated with the given upid and name.
@@ -98,6 +104,8 @@ class AsyncTrackSetTracker {
   // Indicates the nesting behaviour of slices associated to a single slice
   // stack.
   enum class NestingBehaviour {
+    kNestable,
+
     // Indicates that slices are unnestable; that is, it is an error
     // to call Begin -> Begin with a single cookie without End inbetween.
     // This pattern should be the default behaviour that most async slices
