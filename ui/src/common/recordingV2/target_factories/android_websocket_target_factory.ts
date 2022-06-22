@@ -1,0 +1,237 @@
+// Copyright (C) 2022 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+import {assertExists} from '../../../base/logging';
+import {RECORDING_V2_FLAG} from '../../feature_flags';
+import {buildAbdWebsocketCommand} from '../adb_over_websocket_utils';
+import {
+  OnTargetChangeCallback,
+  RecordingTargetV2,
+  TargetFactory,
+} from '../recording_interfaces_v2';
+import {targetFactoryRegistry} from '../target_factory_registry';
+import {AndroidWebsocketTarget} from '../targets/android_websocket_target';
+
+export const ANDROID_WEBSOCKET_TARGET_FACTORY = 'AndroidWebsocketTargetFactory';
+
+// Regex for matching the components of a line in a websocket message.
+const LISTED_DEVICE_LINE_REGEX = /^(\w+)\s+(\w+)\s*(.*)$/;
+// https://cs.android.com/android/platform/superproject/+/master:packages/
+// modules/adb/SERVICES.TXT;l=135
+const PREFIX_LENGTH = 4;
+// https://www.rfc-editor.org/rfc/rfc6455#section-7.4.1
+const WEBSOCKET_CLOSED_ABNORMALLY_CODE = 1006;
+
+// information received over the websocket regarding a device
+// Ex: "${serialNumber} authorized"
+interface ListedDevice {
+  serialNumber: string;
+  // Full list of connection states can be seen at:
+  // go/codesearch/android/packages/modules/adb/adb.cpp;l=115-139
+  connectionState: string;
+}
+
+interface ParsingResult {
+  listedDevices: ListedDevice[];
+  messageRemainder: string;
+}
+
+function parseListedDevice(line: string): ListedDevice|undefined {
+  const match = LISTED_DEVICE_LINE_REGEX.exec(line);
+  if (match) {
+    return {
+      serialNumber: match[1],
+      connectionState: match[2],
+    };
+  }
+  return undefined;
+}
+
+export function parseWebsocketResponse(message: string): ParsingResult {
+  // A response we receive on the websocket contains multiple messages:
+  // "{m1.length}{m1.payload}{m2.length}{m2.payload}"
+  // where m1, m2 are messages
+  // Each message has the form:
+  //  "{message.length}SN1\t${connectionState1}\nSN2\t${connectionState2}\n..."
+  // where SN1, SN2 are device serial numbers
+  // and connectionState1, are adb connection states, created here:
+  // go/codesearch/android/packages/modules/adb/adb.cpp;l=115-139
+  const latestStatusByDevice: Map<string, string> = new Map();
+  while (message.length >= PREFIX_LENGTH) {
+    const payloadLength = parseInt(message.substring(0, PREFIX_LENGTH), 16);
+    const prefixAndPayloadLength = PREFIX_LENGTH + payloadLength;
+    if (message.length < prefixAndPayloadLength) {
+      break;
+    }
+
+    const payload = message.substring(PREFIX_LENGTH, prefixAndPayloadLength);
+    for (const line of payload.split('\n')) {
+      const listedDevice = parseListedDevice(line);
+      if (listedDevice) {
+        // We overwrite previous states for the same serial number.
+        latestStatusByDevice.set(
+            listedDevice.serialNumber, listedDevice.connectionState);
+      }
+    }
+    message = message.substring(prefixAndPayloadLength);
+  }
+  const listedDevices: ListedDevice[] = [];
+  for (const [serialNumber, connectionState] of latestStatusByDevice
+           .entries()) {
+    listedDevices.push({serialNumber, connectionState});
+  }
+  return {listedDevices, messageRemainder: message};
+}
+
+export class WebsocketConnection {
+  private targets: Map<string, AndroidWebsocketTarget> =
+      new Map<string, AndroidWebsocketTarget>();
+  private pendingData: string = '';
+
+  constructor(
+      private websocket: WebSocket, public websocketUrl: string,
+      private factory: AndroidWebsocketTargetFactory) {
+    this.initWebsocket();
+  }
+
+  listTargets(): RecordingTargetV2[] {
+    return Array.from(this.targets.values());
+  }
+
+  // Setup websocket callbacks.
+  initWebsocket(): void {
+    this.websocket.onclose = (ev) => {
+      if (ev.code === WEBSOCKET_CLOSED_ABNORMALLY_CODE) {
+        console.info(
+            `It's safe to ignore the 'WebSocket connection to ${
+                this.websocketUrl} error above, if present. It occurs when ` +
+            'checking the connection to the local Websocket server.');
+        if (this.factory.websocketConnection === this) {
+          this.factory.websocketConnection = undefined;
+        }
+      }
+    };
+
+    // once the websocket is open, we start tracking the devices
+    this.websocket.onopen = () => {
+      assertExists(this.websocket)
+          .send(buildAbdWebsocketCommand('host:track-devices'));
+    };
+
+    // TODO(octaviant): after aosp/2127460 lands, pass an onError listener
+    // here and catch possible parsing errors, as well as the 'FAIL' case.
+    this.websocket.onmessage = async (evt: MessageEvent) => {
+      let resp = await evt.data.text();
+      if (resp.substr(0, 4) === 'OKAY') {
+        resp = resp.substr(4);
+      }
+      const parsingResult = parseWebsocketResponse(this.pendingData + resp);
+      this.pendingData = parsingResult.messageRemainder;
+      this.trackDevices(parsingResult.listedDevices);
+    };
+  }
+
+  // Handle messages received over the websocket regarding devices connecting
+  // or disconnecting.
+  private trackDevices(listedDevices: ListedDevice[]) {
+    // When a SN becomes offline, we should remove it from the list
+    // of targets. Otherwise, we should check if it maps to a target. If the
+    // SN does not map to a target, we should create one for it.
+    let targetsUpdated = false;
+    for (const trackDevice of listedDevices) {
+      if (['offline', 'unknown'].includes(trackDevice.connectionState)) {
+        const target = this.targets.get(trackDevice.serialNumber);
+        if (target === undefined) {
+          continue;
+        }
+        target.disconnect();
+        this.targets.delete(trackDevice.serialNumber);
+        targetsUpdated = true;
+      } else if (!this.targets.has(trackDevice.serialNumber)) {
+        this.targets.set(
+            trackDevice.serialNumber,
+            new AndroidWebsocketTarget(
+                trackDevice.serialNumber, this.websocketUrl));
+        targetsUpdated = true;
+      }
+    }
+
+    // Notify the calling code that the list of targets has been updated.
+    if (targetsUpdated && this.factory.onTargetChange) {
+      this.factory.onTargetChange();
+    }
+  }
+
+  close() {
+    // we close all the existing targets because we allow connecting to only
+    // one websocket server endpoint
+    for (const target of this.targets.values()) {
+      target.disconnect();
+    }
+    this.targets.clear();
+    this.websocket.close();
+  }
+}
+
+export class AndroidWebsocketTargetFactory implements TargetFactory {
+  readonly kind = ANDROID_WEBSOCKET_TARGET_FACTORY;
+  onTargetChange?: OnTargetChangeCallback;
+  websocketConnection?: WebsocketConnection;
+
+  constructor() {}
+
+  getName() {
+    return 'Android Websocket';
+  }
+
+  listTargets(): RecordingTargetV2[] {
+    return this.websocketConnection ? this.websocketConnection.listTargets() :
+                                      [];
+  }
+
+  // At present we don't have a usecase for this interface method. During
+  // websocket setup, our only current source for errors is websocket.onerror,
+  // which does not return an error message.
+  listRecordingProblems(): string[] {
+    return [];
+  }
+
+  // This interface method can not return anything because a websocket target
+  // can not be created on user input. It can only be created when the websocket
+  // server detects a new target.
+  connectNewTarget(): Promise<RecordingTargetV2> {
+    return Promise.reject(new Error(
+        'The websocket can only automatically connect targets ' +
+        'when they become available.'));
+  }
+
+  tryEstablishWebsocket(websocketUrl: string) {
+    if (this.websocketConnection) {
+      if (this.websocketConnection.websocketUrl === websocketUrl) {
+        return;
+      } else {
+        this.websocketConnection.close();
+      }
+    }
+
+    const websocket = new WebSocket(websocketUrl);
+    this.websocketConnection =
+        new WebsocketConnection(websocket, websocketUrl, this);
+  }
+}
+
+// We only want to instantiate this class if Recording V2 is enabled.
+if (RECORDING_V2_FLAG.get()) {
+  targetFactoryRegistry.register(new AndroidWebsocketTargetFactory());
+}

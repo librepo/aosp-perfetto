@@ -33,6 +33,11 @@ import {
   TracingSession,
 } from '../common/recordingV2/recording_interfaces_v2';
 import {
+  ANDROID_WEBSOCKET_TARGET_FACTORY,
+  AndroidWebsocketTargetFactory,
+} from
+    '../common/recordingV2/target_factories/android_websocket_target_factory';
+import {
   ANDROID_WEBUSB_TARGET_FACTORY,
 } from '../common/recordingV2/target_factories/android_webusb_target_factory';
 import {
@@ -62,7 +67,7 @@ import {CodeSnippet} from './record_widgets';
 const recordConfigUtils = new RecordingConfigUtils();
 let recordingTargetV2: RecordingTargetV2|undefined = undefined;
 let tracingSession: Promise<TracingSession>|undefined = undefined;
-
+const adbWebsocketUrl = 'ws://127.0.0.1:8037/adb';
 
 function RecordHeader() {
   return m(
@@ -535,16 +540,26 @@ const onDevicesChanged: OnTargetChangeCallback = () => {
 };
 
 export const RecordPageV2 = createPage({
+
+  oninit(): void {
+    for (const targetFactory of targetFactoryRegistry.listTargetFactories()) {
+      if (targetFactory && !targetFactory.onTargetChange) {
+        targetFactory.onTargetChange = onDevicesChanged;
+      }
+    }
+
+    if (targetFactoryRegistry.has(ANDROID_WEBSOCKET_TARGET_FACTORY)) {
+      const websocketTargetFactory =
+          targetFactoryRegistry.get(ANDROID_WEBSOCKET_TARGET_FACTORY) as
+          AndroidWebsocketTargetFactory;
+      websocketTargetFactory.tryEstablishWebsocket(adbWebsocketUrl);
+    }
+  },
+
   view({attrs}: m.Vnode<PageAttrs>): void |
       m.Children {
         if (!recordingTargetV2) {
           recordingTargetV2 = targetFactoryRegistry.listTargets()[0];
-        }
-
-        const androidWebusbTarget =
-            targetFactoryRegistry.get(ANDROID_WEBUSB_TARGET_FACTORY);
-        if (!androidWebusbTarget.onTargetChange) {
-          androidWebusbTarget.onTargetChange = onDevicesChanged;
         }
 
         const components: m.Children[] = [RecordHeader()];
