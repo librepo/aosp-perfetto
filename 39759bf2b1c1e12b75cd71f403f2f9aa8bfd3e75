@@ -131,6 +131,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db6723a3_21793077",
+        "filename": "src/trace_processor/importers/common/args_translation_table.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-06-23T13:33:07Z",
+      "side": 1,
+      "message": "Given that we\u0027re not emitting file name for mojo method anymore, we don\u0027t need path normalization here at all.",
+      "parentUuid": "88288f91_a37918ae",
+      "range": {
+        "startLine": 211,
+        "startChar": 15,
+        "endLine": 211,
+        "endChar": 51
+      },
+      "revId": "39759bf2b1c1e12b75cd71f403f2f9aa8bfd3e75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12c5a4ba_88912ac0",
@@ -216,6 +240,24 @@
       "side": 1,
       "message": "Oh, I see. I didn\u0027t notice that we wanted a custom argument name, too.\n\nNo, for ModuleSymbols that would always be a tuple \u003cfile name, function name, line number\u003e. Obviously, the user is always free to ignore the parts they don\u0027t care about.\n\nI was thinking about doing the mojo::foo_bar::IPCSymbol -\u003e foo::bar substitution for the function name, and letting the file name and the line number be whatever they are (or an empty string + 0) - this is something the caller can do using ModuleSymbols.\n\nIf we want custom behavior specifically for mojo, i.e. just one mojo_method_name argument, which is basically a function name with some string replacements, we have two options:\n1. Do it in Trace Processor - in that case, mojo method would be handled differently than other native symbol arguments. The generic arg symbolization mechanism would obviously emit \u003cfile name, function name, line number\u003e based on ModuleSymbols content. I don\u0027t think this is hard in principle - but that means having some extra code/complexity in Trace Processor (when the generic mechanism is there - at the moment this is the only argument being symbolized, so it makes less of a difference right now).\n2. Have an SQL metric/function that computes mojo_method_name based on the generic \u003cfile name, function name, line number\u003e tuple - but the UI and the args table would show the original generic tuple.",
       "parentUuid": "ebc51b11_0cb628e3",
+      "revId": "39759bf2b1c1e12b75cd71f403f2f9aa8bfd3e75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89ae7799_9fcf3a95",
+        "filename": "src/trace_processor/importers/common/args_translation_table.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-06-23T13:33:07Z",
+      "side": 1,
+      "message": "Discussed on chat. Conclusion:\n- No mojo::foo_bar::IPCSymbol -\u003e foo::bar substitutions in trace processor - emitting function name from ModuleSymbols \"as is\"\n- Emitting a custom argument name mojo_method_name for mojo, and not emitting file name and line number at all - as those are useless for trace analysis.",
+      "parentUuid": "e99fb5bc_7b6a70ff",
       "revId": "39759bf2b1c1e12b75cd71f403f2f9aa8bfd3e75",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
