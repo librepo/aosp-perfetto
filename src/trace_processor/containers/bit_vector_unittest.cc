@@ -385,6 +385,25 @@ TEST(BitVectorUnittest, IterateAllBitsClear) {
   }
 }
 
+TEST(BitVectorUnittest, IterateNewSetBitsConst) {
+  BitVector bv;
+  std::vector<uint32_t> set_indices;
+  for (uint32_t i = 0; i < 12345; ++i) {
+    if (i % 7 == 0 || i % 13 == 0) {
+      bv.AppendTrue();
+      set_indices.emplace_back(i);
+    } else {
+      bv.AppendFalse();
+    }
+  }
+
+  uint32_t i = 0;
+  for (auto it = bv.IterateNewSetBits(); it; ++it, ++i) {
+    ASSERT_EQ(it.index(), set_indices[i]);
+  }
+  ASSERT_EQ(i, set_indices.size());
+}
+
 TEST(BitVectorUnittest, IterateSetBitsConst) {
   BitVector bv;
   std::vector<uint32_t> set_indices;
@@ -505,6 +524,52 @@ TEST(BitVectorUnittest, QueryStressTest) {
     set_it.Next();
   }
   ASSERT_FALSE(set_it);
+}
+
+TEST(BitVectorUnittest, ParallelExtractAndCompress) {
+  BitVector evens =
+      BitVector::Range(0, 1023 * 193, [](uint32_t i) { return i % 2 == 0; });
+  BitVector thirds =
+      BitVector::Range(0, 1023 * 193, [](uint32_t i) { return i % 3 == 0; });
+  BitVector sixth_thirds =
+      BitVector::Range(0, 1023 * 193, [](uint32_t i) { return i % 63 == 0; });
+
+  BitVector thirds_only_evens = thirds.Copy();
+  thirds_only_evens.ParallelExtractAndCompress(evens);
+
+  ASSERT_EQ(thirds_only_evens.size(), evens.CountSetBits());
+  for (uint32_t i = 0; i < thirds_only_evens.size(); ++i) {
+    ASSERT_EQ(thirds_only_evens.IsSet(i), i % 3 == 0);
+    ASSERT_EQ(thirds_only_evens.CountSetBits(i + 1), (i / 3) + 1);
+  }
+
+  BitVector evens_only_thirds = evens.Copy();
+  evens_only_thirds.ParallelExtractAndCompress(thirds);
+
+  ASSERT_EQ(evens_only_thirds.size(), thirds.CountSetBits());
+  for (uint32_t i = 0; i < evens_only_thirds.size(); ++i) {
+    ASSERT_EQ(evens_only_thirds.IsSet(i), i % 2 == 0);
+    ASSERT_EQ(evens_only_thirds.CountSetBits(i + 1), (i / 2) + 1);
+  }
+
+  BitVector sixth_thirds_only_thirds = sixth_thirds.Copy();
+  sixth_thirds_only_thirds.ParallelExtractAndCompress(thirds);
+
+  ASSERT_EQ(sixth_thirds_only_thirds.size(), thirds.CountSetBits());
+  for (uint32_t i = 0; i < sixth_thirds_only_thirds.size(); ++i) {
+    ASSERT_EQ(sixth_thirds_only_thirds.IsSet(i), (i * 3) % 63 == 0);
+    ASSERT_EQ(sixth_thirds_only_thirds.CountSetBits(i + 1), ((i * 3) / 63) + 1);
+  }
+
+  BitVector thirds_only_thirds = thirds.Copy();
+  thirds_only_thirds.ParallelExtractAndCompress(thirds);
+
+  ASSERT_EQ(thirds_only_thirds.size(), thirds.CountSetBits());
+  for (uint32_t i = 0; i < thirds_only_thirds.size(); ++i) {
+    ASSERT_EQ(thirds_only_thirds.IsSet(i), true);
+    ASSERT_EQ(thirds_only_thirds.CountSetBits(i), i);
+  }
+  ASSERT_EQ(thirds_only_thirds.CountSetBits(), thirds.CountSetBits());
 }
 
 }  // namespace

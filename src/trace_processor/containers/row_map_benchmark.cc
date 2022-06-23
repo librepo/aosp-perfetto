@@ -114,8 +114,6 @@ void BenchRowMapFilterInto(benchmark::State& state,
   }
 }
 
-}  // namespace
-
 static void BM_RowMapRangeGet(benchmark::State& state) {
   BenchRowMapGet(state, RowMap(CreateRange(kSize)));
 }
@@ -263,3 +261,120 @@ static void BM_RowMapFilterIntoIvWithBv(benchmark::State& state) {
   });
 }
 BENCHMARK(BM_RowMapFilterIntoIvWithBv);
+
+static void BM_CurrentRowMapIteratorRange(benchmark::State& state) {
+  RowMap rm(CreateRange(kSize));
+
+  auto it = rm.IterateRows();
+  for (auto _ : state) {
+    if (PERFETTO_UNLIKELY(!it)) {
+      it = rm.IterateRows();
+    }
+    it.Next();
+    benchmark::DoNotOptimize(it.row());
+    benchmark::DoNotOptimize(it.index());
+  }
+}
+BENCHMARK(BM_CurrentRowMapIteratorRange);
+
+static void BM_CurrentRowMapIteratorBv(benchmark::State& state) {
+  RowMap rm(CreateBitVector(kSize));
+
+  auto it = rm.IterateRows();
+  for (auto _ : state) {
+    if (!it) {
+      it = rm.IterateRows();
+    }
+    benchmark::DoNotOptimize(it.row());
+    benchmark::DoNotOptimize(it.index());
+    it.Next();
+  }
+}
+BENCHMARK(BM_CurrentRowMapIteratorBv);
+
+static void BM_CurrentRowMapIteratorIv(benchmark::State& state) {
+  RowMap rm(CreateIndexVector(kSize, kSize));
+
+  auto it = rm.IterateRows();
+  for (auto _ : state) {
+    if (PERFETTO_UNLIKELY(!it)) {
+      it = rm.IterateRows();
+    }
+    benchmark::DoNotOptimize(it.row());
+    benchmark::DoNotOptimize(it.index());
+    it.Next();
+  }
+}
+BENCHMARK(BM_CurrentRowMapIteratorIv);
+
+static void BM_NewRowMapIteratorRange(benchmark::State& state) {
+  constexpr uint32_t kBatchSize = 4096;
+  std::vector<uint32_t> x(kBatchSize);
+  uint32_t row = 0;
+
+  for (auto _ : state) {
+    benchmark::DoNotOptimize(row);
+    benchmark::DoNotOptimize(x[row]);
+    if (PERFETTO_UNLIKELY(++row == kSize)) {
+      row = 0;
+    }
+    if (PERFETTO_UNLIKELY(row % kBatchSize == 0)) {
+      uint32_t count = std::min(kBatchSize, kSize - row);
+      std::iota(x.begin(), x.begin() + count, row);
+    }
+  }
+}
+BENCHMARK(BM_NewRowMapIteratorRange);
+
+static void BM_NewRowMapIteratorBv(benchmark::State& state) {
+  BitVector bv = CreateBitVector(kSize);
+  BitVector::SetBitsIterator it = bv.IterateSetBits();
+
+  constexpr uint32_t kBatchSize = 4096;
+  std::vector<uint32_t> x(kBatchSize);
+  uint32_t row = 0;
+
+  for (auto _ : state) {
+    benchmark::DoNotOptimize(row);
+    benchmark::DoNotOptimize(x[row]);
+    if (PERFETTO_UNLIKELY(++row == kSize)) {
+      row = 0;
+      it = bv.IterateSetBits();
+    }
+    if (PERFETTO_UNLIKELY(row % kBatchSize == 0)) {
+      uint32_t count = std::min(kBatchSize, kSize - row);
+      for (uint32_t i = 0; i < count; ++i) {
+        x[i] = it.index();
+        it.Next();
+      }
+    }
+  }
+}
+BENCHMARK(BM_NewRowMapIteratorBv);
+
+static void BM_NewRowMapIteratorBvCurrent(benchmark::State& state) {
+  BitVector bv = CreateBitVector(kSize);
+  for (auto _ : state) {
+    for (auto it = bv.IterateSetBits(); it; it.Next()) {
+      benchmark::DoNotOptimize(it.index());
+    }
+  }
+}
+BENCHMARK(BM_NewRowMapIteratorBvCurrent);
+
+static void BM_NewRowMapIteratorIv(benchmark::State& state) {
+  std::vector<uint32_t> iv = CreateIndexVector(kSize, kSize);
+
+  uint32_t row = 0;
+
+  for (auto _ : state) {
+    benchmark::DoNotOptimize(row);
+    benchmark::DoNotOptimize(iv[row]);
+    if (PERFETTO_UNLIKELY(++row == kSize)) {
+      row = 0;
+    }
+  }
+}
+BENCHMARK(BM_NewRowMapIteratorIv);
+
+}  // namespace

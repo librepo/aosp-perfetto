@@ -26,8 +26,8 @@
 // This file contains fundamental algorithms used by RowMap.
 //
 // This file is structured in a way to make benchmarking easy. The intention is
-// to use this to decide which heurustics to use and the value of magic
-// constants in RowMap algorithms.
+// to use this to decide which algorithms and heurustics to use and choose the
+// value of magic constants in RowMap algorithms.
 
 namespace perfetto {
 namespace trace_processor {

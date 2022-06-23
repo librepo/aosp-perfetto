@@ -54,3 +54,19 @@ perfetto_unittest_source_set("unittests") {
     "../views",
   ]
 }
+
+if (enable_perfetto_benchmarks) {
+  source_set("benchmarks") {
+    testonly = true
+    deps = [
+      ":db",
+      "../../../gn:benchmark",
+      "../../../gn:default_deps",
+      "../containers",
+    ]
+    sources = [
+      "filter_algorithm_benchmark.cc",
+      "filter_benchmark.cc",
+    ]
+  }
+}

@@ -22,6 +22,46 @@
 namespace perfetto {
 namespace trace_processor {
 
+void FilterInt(const RowMap& in,
+               RowMap* out,
+               const ColumnStorage<uint32_t>& data,
+               uint32_t);
+
+void FilterIntFaster(const RowMap& in,
+                     RowMap* out,
+                     const ColumnStorage<uint32_t>& data,
+                     uint32_t);
+
+inline uint32_t RoundUpToMultipleOfPowerOfTwo(uint32_t v, uint32_t multiple) {
+  PERFETTO_DCHECK((multiple & (multiple - 1)) == 0);
+  return (v + (multiple - 1)) & (-multiple);
+}
+
+template <typename T>
+inline BitVector FilterAutoVec(const std::vector<T>& data, T res) {
+  static constexpr uint8_t kTotalBitsNeeded = 64;
+
+  uint32_t rounded = RoundUpToMultipleOfPowerOfTwo(
+      static_cast<uint32_t>(data.size()), kTotalBitsNeeded);
+  uint32_t div_mul = ((rounded / kTotalBitsNeeded) - 1) * kTotalBitsNeeded;
+
+  BitVector::Builder builder(div_mul);
+  for (uint32_t i = 0; i < div_mul; i += kTotalBitsNeeded) {
+    uint64_t m = 0;
+    for (uint32_t k = 0; k < 64; ++k) {
+      m |= static_cast<uint64_t>(data[i + k] == res) << k;
+    }
+    builder.AppendWord(m);
+  }
+
+  uint64_t m = 0;
+  for (uint32_t i = 0; i < data.size() - div_mul; ++i) {
+    m |= static_cast<uint64_t>(data[i + div_mul] == res) << i;
+  }
+  builder.AppendWord(m);
+  return std::move(builder).Build();
+}
+
 Column::Column(const Column& column,
                Table* table,
                uint32_t col_idx,
@@ -205,6 +245,14 @@ void Column::FilterIntoNumericSlow(FilterOp op,
       };
       FilterIntoNumericWithComparatorSlow<T, is_nullable>(op, rm, fn);
     } else {
+      if (op == FilterOp::kEq && type_ == ColumnType::kUint32 &&
+          row_map().IsRange() && row_map().AsRange().start_index == 0 &&
+          row_map().AsRange().end_index == storage<uint32_t>().size()) {
+        FilterAutoVec(storage<uint32_t>().deque(),
+                      static_cast<uint32_t>(long_value));
+        return;
+      }
+
       auto fn = [long_value](T v) {
         // We static cast here as this code will be compiled even when T ==
         // double as we don't have if constexpr in C++11. In reality the cast is

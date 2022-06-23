@@ -168,6 +168,8 @@ class SetBitsIterator : public BaseIterator {
     SetIndex(batch_[set_bit_index_ % kBatchSize]);
   }
 
+  void operator++() { Next(); }
+
   // Returns whether the iterator is valid.
   operator bool() const { return set_bit_index_ < set_bit_count_; }
 
@@ -191,6 +193,60 @@ class SetBitsIterator : public BaseIterator {
   // Contains an array of indexes; each index points to a set bit in the
   // bitvector.
   std::array<uint32_t, kBatchSize> batch_;
+};
+
+class NewSetBitsIterator {
+ public:
+  PERFETTO_ALWAYS_INLINE explicit NewSetBitsIterator(const BitVector* bv)
+      : bv_(bv) {
+    IndexOfSetBitsForBlock();
+  }
+
+  NewSetBitsIterator(const NewSetBitsIterator&) = delete;
+  NewSetBitsIterator& operator=(const NewSetBitsIterator&) = delete;
+
+  NewSetBitsIterator(NewSetBitsIterator&&) noexcept = default;
+  NewSetBitsIterator& operator=(NewSetBitsIterator&&) = default;
+
+  PERFETTO_ALWAYS_INLINE NewSetBitsIterator& operator++() {
+    ++batch_index_;
+    IndexOfSetBitsForBlock();
+    return *this;
+  }
+
+  PERFETTO_ALWAYS_INLINE explicit operator bool() const { return has_more_; }
+
+  PERFETTO_ALWAYS_INLINE uint32_t index() const { return batch_[batch_index_]; }
+
+  PERFETTO_ALWAYS_INLINE uint32_t ordinal() const {
+    return ordinal_ + batch_index_;
+  }
+
+ private:
+  PERFETTO_ALWAYS_INLINE void IndexOfSetBitsForBlock() {
+    while (batch_index_ == batch_size_ && block_idx_ < bv_->blocks_.size()) {
+      batch_index_ = 0;
+
+      const auto& block = bv_->blocks_[block_idx_];
+      uint32_t* ptr = &batch_[0];
+      block.IndexOfSetBits(block_idx_ * BitVector::Block::kBits, &ptr);
+      batch_size_ = static_cast<uint32_t>(ptr - &batch_[0]);
+
+      block_idx_++;
+    }
+    has_more_ = batch_index_ != batch_size_ || block_idx_ < bv_->blocks_.size();
+  }
+
+  const BitVector* bv_ = nullptr;
+
+  std::array<uint32_t, 512> batch_;
+
+  uint32_t batch_index_ = 0;
+  uint32_t batch_size_ = 0;
+
+  uint32_t block_idx_ = 0;
+  uint32_t ordinal_ = 0;
+  bool has_more_ = false;
 };
 
 }  // namespace internal

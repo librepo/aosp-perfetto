@@ -40,6 +40,8 @@ class ColumnStorageBase {
 template <typename T>
 class ColumnStorage : public ColumnStorageBase {
  public:
+  using stored_type = T;
+
   ColumnStorage() = default;
 
   explicit ColumnStorage(const ColumnStorage&) = delete;
@@ -60,6 +62,10 @@ class ColumnStorage : public ColumnStorageBase {
     return ColumnStorage<T>();
   }
 
+  const std::vector<T>& vector() const { return vector_; }
+
+  const std::vector<T>& deque() const { return vector_; }
+
  private:
   std::vector<T> vector_;
 };
@@ -68,6 +74,8 @@ class ColumnStorage : public ColumnStorageBase {
 template <typename T>
 class ColumnStorage<base::Optional<T>> : public ColumnStorageBase {
  public:
+  using stored_type = T;
+
   ColumnStorage() = default;
 
   explicit ColumnStorage(const ColumnStorage&) = delete;
@@ -89,6 +97,14 @@ class ColumnStorage<base::Optional<T>> : public ColumnStorageBase {
     return IsDense
                ? ColumnStorage<base::Optional<T>>(NullableVector<T>::Dense())
                : ColumnStorage<base::Optional<T>>(NullableVector<T>::Sparse());
+  }
+
+  const std::vector<T>& non_null_for_testing() const {
+    return nv_.non_null_for_testing();
+  }
+
+  const BitVector& non_null_bit_vector_for_testing() const {
+    return nv_.non_null_bit_vector_for_testing();
   }
 
  private:

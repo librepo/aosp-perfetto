@@ -59,6 +59,25 @@ uint64_t Pdep(uint64_t word, uint64_t mask) {
 #endif
 }
 
+uint64_t PextSlow(uint64_t word, uint64_t mask) {
+  uint64_t result = 0;
+  for (uint64_t bb = 1; mask; bb += bb) {
+    if (word & mask & -mask)
+      result |= bb;
+    mask &= mask - 1;
+  }
+  return result;
+}
+
+uint64_t Pext(uint64_t word, uint64_t mask) {
+#if PERFETTO_BUILDFLAG(PERFETTO_X64_CPU_OPT)
+  base::ignore_result(PextSlow);
+  return _pext_u64(word, mask);
+#else
+  return PextSlow(word, mask);
+#endif
+}
+
 }  // namespace
 
 BitVector::BitVector() = default;
@@ -92,6 +111,10 @@ BitVector::AllBitsIterator BitVector::IterateAllBits() const {
 
 BitVector::SetBitsIterator BitVector::IterateSetBits() const {
   return SetBitsIterator(this);
+}
+
+BitVector::NewSetBitsIterator BitVector::IterateNewSetBits() const {
+  return NewSetBitsIterator(this);
 }
 
 void BitVector::UpdateSetBits(const BitVector& update) {
@@ -184,6 +207,138 @@ void BitVector::UpdateSetBits(const BitVector& update) {
   // After the loop, we should have precisely the same number of bits
   // set as |update|.
   PERFETTO_DCHECK(update.CountSetBits() == CountSetBits());
+}
+
+void BitVector::ParallelExtractAndCompress(const BitVector& mask_bv) {
+  PERFETTO_CHECK(size() <= mask_bv.size());
+
+  auto* ptr = reinterpret_cast<uint64_t*>(blocks_.data());
+  auto* mask_ptr = reinterpret_cast<const uint64_t*>(mask_bv.blocks_.data());
+
+  auto* out = ptr;
+
+  uint64_t current = 0;
+  uint8_t carry = 0;
+  for (uint32_t i = 0; i < blocks_.size() * Block::kWords; ++i) {
+    uint64_t mask = mask_ptr[i];
+    if (PERFETTO_UNLIKELY(mask == 0))
+      continue;
+
+    uint64_t ext = Pext(ptr[i], mask);
+    current |= ext << carry;
+
+    uint8_t popcount = static_cast<uint8_t>(PERFETTO_POPCOUNT(mask));
+    PERFETTO_CHECK(popcount >= 1);
+    carry += popcount;
+
+    if (carry < 64)
+      continue;
+
+    *out++ = current;
+    carry %= 64;
+    current = carry == 0 ? 0 : ext >> (popcount - carry);
+  }
+  *out = current;
+  Resize(mask_bv.CountSetBits());
+
+  for (uint32_t i = 0; i < counts_.size() - 1; ++i) {
+    counts_[i + 1] = counts_[i] + blocks_[i].CountSetBits();
+  }
+}
+
+void BitVector::DropFirst(uint32_t n) {
+  if (n == 0) {
+    return;
+  }
+
+  uint32_t word_start = WordFloor(n);
+  uint32_t word_count = WordCeil(size() - n);
+
+  auto* read_ptr =
+      reinterpret_cast<const uint64_t*>(blocks_.data()) + word_start;
+  auto* write_ptr = reinterpret_cast<uint64_t*>(blocks_.data());
+
+  uint32_t right_shift = n % 512;
+  uint32_t left_shift = 512 - right_shift;
+
+  if (right_shift == 0) {
+    memmove(write_ptr, read_ptr, word_count * sizeof(uint64_t));
+  } else {
+    std::vector<uint64_t> scratch(word_count + 1);
+    auto* scratch_ptr = scratch.data();
+    for (uint32_t i = 0; i < word_count; ++i) {
+      scratch_ptr[i] = read_ptr[i] << left_shift;
+      write_ptr[i] = read_ptr[i] >> right_shift;
+    }
+
+    for (uint32_t i = 0; i < word_count; ++i) {
+      write_ptr[i] |= scratch_ptr[i + 1];
+    }
+  }
+  Resize(size() - n);
+
+  for (uint32_t i = 0; i < counts_.size() - 1; ++i) {
+    counts_[i + 1] = counts_[i] + blocks_[i].CountSetBits();
+  }
+}
+
+inline uint32_t RoundUpToMultipleOfPowerOfTwo(uint32_t v, uint32_t multiple) {
+  PERFETTO_DCHECK((multiple & (multiple - 1)) == 0);
+  return (v + (multiple - 1)) & (-multiple);
+}
+
+void BitVector::PackLeft(std::vector<uint32_t>& r) {
+  PERFETTO_CHECK(size() == r.size());
+#ifndef X
+  static constexpr uint32_t kElemsPerLoop = 512 / sizeof(uint32_t);
+
+  uint32_t rounded = RoundUpToMultipleOfPowerOfTwo(
+      static_cast<uint32_t>(r.size()), kElemsPerLoop);
+  uint32_t avx_until = ((rounded / kElemsPerLoop) - 1) * kElemsPerLoop;
+
+  auto* write_ptr = r.data();
+  auto* mask_ptr = reinterpret_cast<const uint64_t*>(blocks_.data());
+
+  auto* read_ptr = r.data();
+  while (read_ptr != r.data() + avx_until) {
+    static constexpr uint32_t kMask = ~0u;
+    uint32_t lower_mask = *mask_ptr & kMask;
+    __m256 lower_data = _mm256_load_si256(reinterpret_cast<__m256i*>(read_ptr));
+    read_ptr += kElemsPerLoop / 2;
+    _mm256_storeu_si256(reinterpret_cast<__m256i_u*>(write_ptr),
+                        compress256(lower_data, lower_mask));
+    write_ptr += static_cast<uint32_t>(PERFETTO_POPCOUNT(lower_mask));
+
+    uint32_t upper_mask = *mask_ptr >> 32;
+    __m256 upper_data = _mm256_load_si256(reinterpret_cast<__m256i*>(read_ptr));
+    read_ptr += kElemsPerLoop / 2;
+    _mm256_storeu_si256(reinterpret_cast<__m256i_u*>(write_ptr),
+                        compress256(upper_data, upper_mask));
+    write_ptr += static_cast<uint32_t>(PERFETTO_POPCOUNT(upper_mask));
+
+    mask_ptr++;
+  }
+
+  uint64_t last_mask = 0;
+  for (; read_ptr != r.data() + r.size(); ++read_ptr) {
+    if ((read_ptr - r.data()) % 64 == 0) {
+      last_mask = *mask_ptr++;
+    }
+    *write_ptr = *read_ptr;
+    write_ptr += last_mask & 1;
+    last_mask >>= 1;
+  }
+
+  r.resize(static_cast<uint32_t>(write_ptr - r.data()));
+#else
+  auto* read_ptr = r.data();
+  auto* write_ptr = r.data();
+  for (auto it = IterateAllBitsSimply(); it; ++it, ++read_ptr) {
+    *write_ptr = *read_ptr;
+    write_ptr += *it;
+  }
+#endif
+  r.resize(static_cast<uint32_t>(write_ptr - r.data()));
 }
 
 }  // namespace trace_processor

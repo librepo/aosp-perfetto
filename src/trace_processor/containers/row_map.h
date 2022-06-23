@@ -20,6 +20,7 @@
 #include <stdint.h>
 
 #include <memory>
+#include <numeric>
 #include <vector>
 
 #include "perfetto/base/logging.h"
@@ -136,8 +137,8 @@ class RowMap {
           range_it_.reset(new RangeIterator(rm));
           break;
         case Mode::kBitVector:
-          set_bits_it_.reset(
-              new BitVector::SetBitsIterator(rm->bit_vector_.IterateSetBits()));
+          set_bits_it_.reset(new BitVector::NewSetBitsIterator(
+              rm->bit_vector_.IterateNewSetBits()));
           break;
         case Mode::kIndexVector:
           iv_it_.reset(new IndexVectorIterator(rm));
@@ -155,7 +156,7 @@ class RowMap {
           range_it_->Next();
           break;
         case Mode::kBitVector:
-          set_bits_it_->Next();
+          ++(*set_bits_it_);
           break;
         case Mode::kIndexVector:
           iv_it_->Next();
@@ -169,7 +170,7 @@ class RowMap {
         case Mode::kRange:
           return *range_it_;
         case Mode::kBitVector:
-          return *set_bits_it_;
+          return !!*set_bits_it_;
         case Mode::kIndexVector:
           return *iv_it_;
       }
@@ -209,7 +210,7 @@ class RowMap {
     // Only one of the below will be non-null depending on the mode of the
     // RowMap.
     std::unique_ptr<RangeIterator> range_it_;
-    std::unique_ptr<BitVector::SetBitsIterator> set_bits_it_;
+    std::unique_ptr<BitVector::NewSetBitsIterator> set_bits_it_;
     std::unique_ptr<IndexVectorIterator> iv_it_;
 
     const RowMap* rm_ = nullptr;
@@ -220,6 +221,12 @@ class RowMap {
   enum class OptimizeFor {
     kMemory,
     kLookupSpeed,
+  };
+
+  enum class Mode {
+    kRange,
+    kBitVector,
+    kIndexVector,
   };
 
   // Creates an empty RowMap.
@@ -538,13 +545,47 @@ class RowMap {
   // Returns if the RowMap is internally represented using a range.
   bool IsRange() const { return mode_ == Mode::kRange; }
 
- private:
-  enum class Mode {
-    kRange,
-    kBitVector,
-    kIndexVector,
-  };
+  void ToArray(uint32_t* begin, uint32_t* end, uint32_t i) const {
+    PERFETTO_DCHECK(IsRange());
+    PERFETTO_DCHECK(i + start_index_ < end_index_);
 
+    uint32_t start = start_index_ + i;
+    std::iota(begin, end, start);
+  }
+
+  // Returns the mode of this RowMap.
+  Mode mode() const { return mode_; }
+
+  struct Range {
+    uint32_t start_index;
+    uint32_t end_index;
+  };
+  Range AsRange() const {
+    PERFETTO_CHECK(mode_ == Mode::kRange);
+    return Range{start_index_, end_index_};
+  }
+
+  BitVector& AsBitVector() {
+    PERFETTO_CHECK(mode_ == Mode::kBitVector);
+    return bit_vector_;
+  }
+
+  const BitVector& AsBitVector() const {
+    PERFETTO_CHECK(mode_ == Mode::kBitVector);
+    return bit_vector_;
+  }
+
+  std::vector<uint32_t>& AsIndexVector() {
+    PERFETTO_CHECK(mode_ == Mode::kIndexVector);
+    return index_vector_;
+  }
+
+  const std::vector<uint32_t>& AsIndexVector() const {
+    PERFETTO_CHECK(mode_ == Mode::kIndexVector);
+    return index_vector_;
+  }
+
+ private:
   // Filters the indices in |out| by keeping those which meet |p|.
   template <typename Predicate = bool(OutputIndex)>
   void Filter(Predicate p) {
@@ -573,6 +614,8 @@ class RowMap {
   // See |FilterInto| for a full breakdown of the semantics of this function.
   template <typename Predicate>
   void FilterIntoScanSelfBv(RowMap* out, Predicate p) const {
+    PERFETTO_DCHECK(mode_ == Mode::kBitVector);
+
     auto it = bit_vector_.IterateSetBits();
     switch (out->mode_) {
       case Mode::kRange: {

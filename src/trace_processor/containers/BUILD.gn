@@ -67,6 +67,7 @@ if (enable_perfetto_benchmarks) {
       "../../../gn:default_deps",
     ]
     sources = [
+      "bit_vector_algorithm_benchmark.cc",
       "bit_vector_benchmark.cc",
       "nullable_vector_benchmark.cc",
       "row_map_algorithms_benchmark.cc",
