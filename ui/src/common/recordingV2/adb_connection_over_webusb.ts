@@ -20,6 +20,7 @@ import {CmdType} from '../../controller/adb_interfaces';
 import {ArrayBufferBuilder} from '../array_buffer_builder';
 
 import {findInterfaceAndEndpoint} from './adb_over_webusb_utils';
+import {AndroidBinaryUploader} from './android_binary_uploader';
 import {AdbKeyManager, maybeStoreKey} from './auth/adb_key_manager';
 import {
   RecordingError,
@@ -91,6 +92,10 @@ export class AdbConnectionOverWebusb implements AdbConnection {
   private isUsbReceiveLoopRunning = false;
 
   private pendingConnPromises: Array<Deferred<void>> = [];
+
+  // Class which pushes a binary to a given path for a stream.
+  private androidBinaryUploader = new AndroidBinaryUploader();
+
   // onStatus and onDisconnect are set to callbacks passed from the caller.
   // This happens for instance in the AndroidWebusbTarget, which instantiates
   // them with callbacks passed from the UI.
@@ -122,6 +127,11 @@ export class AdbConnectionOverWebusb implements AdbConnection {
           textDecoder.decode(commandOutput.toArrayBuffer()));
     };
     return onStreamingEnded;
+  }
+
+  async pushBinary(binary: Uint8Array, path: string): Promise<void> {
+    const byteStream = await this.openStream('sync:');
+    await this.androidBinaryUploader.pushBinary(byteStream, binary, path);
   }
 
   shell(cmd: string): Promise<AdbOverWebusbStream> {
