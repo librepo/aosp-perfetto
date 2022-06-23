@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69319a4f_14188da9",
+        "filename": "protos/perfetto/config/statsd/statsd_tracing_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-23T14:30:07Z",
+      "side": 1,
+      "message": "Sadly it doesn\u0027t work :/\n\nhttps://fusion2.corp.google.com/invocations/36a99fc4-dca8-4697-933e-78ea11694e7e/targets/%2F%2Fjavatests%2Fcom%2Fgoogle%2Fwireless%2Fandroid%2Fstats%2Fwestworld:ProductionDefinitionsTest/tests",
+      "parentUuid": "2d996f80_86d1185b",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 38
+      },
+      "revId": "11349da41a8943e216c278a2b6d3d70b63f2680b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39bf76c7_735d5988",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-06-21T21:12:55Z",
       "side": 1,
       "message": "2022",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "11349da41a8943e216c278a2b6d3d70b63f2680b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d83802d7_7c8d3a61",
+        "filename": "protos/third_party/statsd/shell_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-23T14:30:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39bf76c7_735d5988",
       "range": {
         "startLine": 2,
         "startChar": 17,
@@ -104,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd0bfe0c_21139544",
+        "filename": "protos/third_party/statsd/shell_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-23T14:30:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "284f3bfc_d5453e60",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 0
+      },
+      "revId": "11349da41a8943e216c278a2b6d3d70b63f2680b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "321f5f13_b32a4396",
@@ -117,6 +189,30 @@
       "writtenOn": "2022-06-21T21:12:55Z",
       "side": 1,
       "message": "can we prefix these things with \"Statsd\"? I fear that these names will collide at some point (e.g. StringListMatcher)",
+      "range": {
+        "startLine": 68,
+        "startChar": 8,
+        "endLine": 68,
+        "endChar": 25
+      },
+      "revId": "11349da41a8943e216c278a2b6d3d70b63f2680b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e13744a_3ff03fae",
+        "filename": "protos/third_party/statsd/shell_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-23T14:30:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "321f5f13_b32a4396",
       "range": {
         "startLine": 68,
         "startChar": 8,
