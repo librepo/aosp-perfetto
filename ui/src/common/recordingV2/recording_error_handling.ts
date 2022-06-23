@@ -15,10 +15,16 @@
 import {
   showAllowUSBDebugging,
   showConnectionLostError,
+  showIssueParsingTheTracedResponse,
   showNoDeviceSelected,
+  showWebsocketConnectionIssue,
   showWebUSBErrorV2,
 } from '../../frontend/error_dialog';
 
+import {
+  WEBSOCKET_UNABLE_TO_CONNECT,
+  WEBSOCKET_UNAUTHORIZED_ERROR,
+} from './adb_connection_over_websocket';
 import {ALLOW_USB_DEBUGGING} from './adb_connection_over_webusb';
 import {OnMessageCallback} from './recording_interfaces_v2';
 import {
@@ -80,7 +86,11 @@ export function showRecordingModal(message: string): void {
     showAllowUSBDebugging();
   } else if (message === 'No device selected.') {
     showNoDeviceSelected();
+  } else if ([WEBSOCKET_UNAUTHORIZED_ERROR, WEBSOCKET_UNABLE_TO_CONNECT]
+                 .includes(message)) {
+    showWebsocketConnectionIssue(message);
   } else if (isParsingError(message)) {
+    showIssueParsingTheTracedResponse(message);
   } else {
     throw new Error(`${message}`);
   }
