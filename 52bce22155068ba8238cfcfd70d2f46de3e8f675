@@ -1,6 +1,143 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfe7bfce_341d2b6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-23T21:19:26Z",
+      "side": 1,
+      "message": "Awesome, thanks! A couple minor comments but generally looks great :)",
+      "revId": "52bce22155068ba8238cfcfd70d2f46de3e8f675",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "247a133a_fc5a1089",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-23T21:19:26Z",
+      "side": 1,
+      "message": "can this be boolean? (after coercing `isDefaultTrackForScope` using !! in the SQL result parsing code in the other file)",
+      "range": {
+        "startLine": 130,
+        "startChar": 46,
+        "endLine": 130,
+        "endChar": 52
+      },
+      "revId": "52bce22155068ba8238cfcfd70d2f46de3e8f675",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "740e3549_4dc41313",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-23T21:19:26Z",
+      "side": 1,
+      "message": "I think we need to remove from `state.pinnedTracks` as well as above in `removeDebugTrack`. It\u0027s probably worth having combining them into a `removeTrack` action so we don\u0027t duplicate this. You can leave me a TODO for this if you like.",
+      "revId": "52bce22155068ba8238cfcfd70d2f46de3e8f675",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00dc9618_9f364cf4",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-23T21:19:26Z",
+      "side": 1,
+      "message": "nit: extra newline",
+      "revId": "52bce22155068ba8238cfcfd70d2f46de3e8f675",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17f232cc_e863bf6c",
+        "filename": "ui/src/controller/visualised_args_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-23T21:19:26Z",
+      "side": 1,
+      "message": "nit: it may help to move this out into an async function just to avoid the indents, up to you though",
+      "revId": "52bce22155068ba8238cfcfd70d2f46de3e8f675",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "287733aa_b6a7ffb7",
+        "filename": "ui/src/controller/visualised_args_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-23T21:19:26Z",
+      "side": 1,
+      "message": "nit: as trackId\nnit: as maxDepth\n\nthen you don\u0027t end up with mixed snake_case and camelCase in the js below.",
+      "range": {
+        "startLine": 83,
+        "startChar": 19,
+        "endLine": 83,
+        "endChar": 27
+      },
+      "revId": "52bce22155068ba8238cfcfd70d2f46de3e8f675",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5234b2cc_902c4f78",
+        "filename": "ui/src/controller/visualised_args_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-23T21:19:26Z",
+      "side": 1,
+      "message": "You could generally copy over track config and then customise the few things you care about:\n\n  const config \u003d Object.assign({}, {\n    maxDepth,\n    namespace,\n    trackId,\n    // ...\n  }, track.config);",
+      "range": {
+        "startLine": 108,
+        "startChar": 20,
+        "endLine": 108,
+        "endChar": 62
+      },
+      "revId": "52bce22155068ba8238cfcfd70d2f46de3e8f675",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3bf63207_b0224479",
@@ -20,6 +157,23 @@
         "endLine": 48,
         "endChar": 19
       },
+      "revId": "52bce22155068ba8238cfcfd70d2f46de3e8f675",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93ed6af2_f581799f",
+        "filename": "ui/src/tracks/visualised_args/index.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-23T21:19:26Z",
+      "side": 1,
+      "message": "fyi you can put all the content of the four files into index.ts if you like. I\u0027m planning to combine them shorty aosp/2117448 Leaving it like this is also fine, I will do it when I rebase my change.",
       "revId": "52bce22155068ba8238cfcfd70d2f46de3e8f675",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
