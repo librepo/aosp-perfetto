@@ -14,6 +14,8 @@
  * limitations under the License.
  */
 
+#include <stdio.h>
+#include <stdlib.h>
 #include <unistd.h>
 
 #include "perfetto/public/abi/producer.h"
@@ -30,17 +32,54 @@
 /*::perfetto::protos::pbzero::TestEvent::TestPayload::kStrFieldNumber*/
 #define TEST_EVENT_TEST_PAYLOAD_STR 1
 
+static void* custom_create_tls(PerfettoInstanceIndex inst_id,
+                               struct PerfettoDsTracerImpl* tracer,
+                               void* type_ctx) {
+  void* state = malloc(1);
+  printf("Create TLS inst_id:%u, tracer:%p, type_ctx:%p state:%p\n", inst_id,
+         (void*)tracer, type_ctx, state);
+  return state;
+}
+
+static void* custom_create_incr(PerfettoInstanceIndex inst_id,
+                                struct PerfettoDsTracerImpl* tracer,
+                                void* type_ctx) {
+  void* state = malloc(1);
+  printf("Create INCR inst_id:%u, tracer:%p, type_ctx:%p state:%p\n", inst_id,
+         (void*)tracer, type_ctx, state);
+  return state;
+}
+
+static void custom_free(void* c) {
+  printf("FREE: %p\n", c);
+  free(c);
+}
+
+// Deletes the previously created custom state `obj`.
+typedef void (*PerfettoDsTypeOnDeleteCustomState)(void* obj);
+
+static struct PerfettoDsTypeImplCallbacks custom_callbacks = {
+    .on_create_tls_cb = custom_create_tls,
+    .on_delete_tls_cb = custom_free,
+    .on_create_incr_cb = custom_create_incr,
+    .on_delete_incr_cb = custom_free,
+    .type_ctx = (void*)555,
+};
+
 PERFETTO_DS_TYPE(custom);
 
 int main(void) {
   PerfettoProducerInit(PERFETTO_BACKEND_SYSTEM);
   PerfettoDsTypeRegister(&custom, "com.example.custom_data_source",
-                         PerfettoDsTypeNoCallbacks());
+                         custom_callbacks);
 
   for (;;) {
     PERFETTO_DS_TYPE_TRACE(custom, ctx) {
+      void* tls_state = PerfettoDsTypeGetCustomTls(&custom, &ctx);
+      void* incr_state = PerfettoDsTypeGetIncrementalState(&custom, &ctx);
       struct PerfettoPbMsgWriter writer = PerfettoDsTypeTracerNewPacket(&ctx);
       struct PerfettoPbMsg buf;
+      printf("TRACING: tls_state: %p, incr_state: %p\n", tls_state, incr_state);
       PerfettoPbMsgInit(&buf, &writer);
 
       PerfettoPbMsgAppendType0Field(&buf, TRACE_PACKET_TIMESTAMP, 42);
