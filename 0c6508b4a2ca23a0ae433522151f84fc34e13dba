@@ -39,6 +39,30 @@
       },
       "revId": "0c6508b4a2ca23a0ae433522151f84fc34e13dba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fd8f09b_4d3fdf05",
+        "filename": "src/trace_processor/storage/trace_storage.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-23T12:37:16Z",
+      "side": 1,
+      "message": "Added a comment where new tables are added.\n\nAs I mention here, doing something more generic than \"let\u0027s hardcode the list here\" is really not worth the trouble given that it\u0027s extremely rare that tables which have so many rows are added. The tables you see here are super core tables: most new tables are added are more likely to be periphery ones which are not so important to do this on.",
+      "parentUuid": "9b080cda_f5382a2f",
+      "range": {
+        "startLine": 311,
+        "startChar": 62,
+        "endLine": 312,
+        "endChar": 16
+      },
+      "revId": "0c6508b4a2ca23a0ae433522151f84fc34e13dba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
