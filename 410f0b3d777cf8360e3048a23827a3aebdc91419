@@ -16,6 +16,29 @@
       "message": "Friendly ping",
       "revId": "410f0b3d777cf8360e3048a23827a3aebdc91419",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ffade8d_8a7cf0be",
+        "filename": "src/trace_processor/metrics/sql/android/startup/system_state.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2022-06-23T09:42:55Z",
+      "side": 1,
+      "message": "I am wondering whether we should have some sort of dur threshold here - at its current form, if you get *any* running time we\u0027ll return true. Or is this what we want?\n\nThis would also be useful for other system state breakdowns (kswapd running a lot etc)",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 80
+      },
+      "revId": "410f0b3d777cf8360e3048a23827a3aebdc91419",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
