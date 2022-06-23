@@ -16,6 +16,29 @@
       "message": "PTAL thanks!",
       "revId": "0c6508b4a2ca23a0ae433522151f84fc34e13dba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b080cda_f5382a2f",
+        "filename": "src/trace_processor/storage/trace_storage.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-06-23T10:45:50Z",
+      "side": 1,
+      "message": "How is somebody new in the team supposed to know that something like this not only exists but can be used in such way?\n\nThey would add a new table and have no idea that they can decrease table size. Maybe you can add a comment somewhere where new tables are added? Or maybe mark them as \"shrink_to_size\" or not? I feel like this code might fast be forgotten. WDYT?",
+      "range": {
+        "startLine": 311,
+        "startChar": 62,
+        "endLine": 312,
+        "endChar": 16
+      },
+      "revId": "0c6508b4a2ca23a0ae433522151f84fc34e13dba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
