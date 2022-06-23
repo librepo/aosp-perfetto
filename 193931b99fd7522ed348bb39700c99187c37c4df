@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00f62e6a_de6ec405",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_websocket.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-23T14:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77614463_61345555",
+      "range": {
+        "startLine": 69,
+        "startChar": 46,
+        "endLine": 69,
+        "endChar": 52
+      },
+      "revId": "193931b99fd7522ed348bb39700c99187c37c4df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0e43c35_beb0c40c",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-06-23T12:17:45Z",
       "side": 1,
       "message": "How come there is a third capture group?",
+      "range": {
+        "startLine": 30,
+        "startChar": 48,
+        "endLine": 30,
+        "endChar": 52
+      },
+      "revId": "193931b99fd7522ed348bb39700c99187c37c4df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16f3184b_3f2870bb",
+        "filename": "ui/src/common/recordingV2/target_factories/android_websocket_target_factory.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-23T14:41:12Z",
+      "side": 1,
+      "message": "Removed altogether.",
+      "parentUuid": "f0e43c35_beb0c40c",
       "range": {
         "startLine": 30,
         "startChar": 48,
@@ -83,6 +131,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "acf1860b_71797ae0",
+        "filename": "ui/src/common/recordingV2/target_factories/android_websocket_target_factory.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-23T14:41:12Z",
+      "side": 1,
+      "message": "Done.\n\nMy intention was to also cover this long listing way of printing: https://source.corp.google.com/android/packages/modules/adb/transport.cpp;l\u003d1422-1434. \n\nSimilar to what flashstation is doing: https://source.corp.google.com/piper///depot/google3/wireless/android/busytown/huckle/web_flashstation/common/adb/client/list_devices.ts;l\u003d16-38 , ignoring the properties which may appear at the end.\n\n\nHowever, now I realise this doesn\u0027t make sense. As long as I issue \u0027host:track-devices\u0027, I will always get the short version.\n\ngo/codesearch/android/packages/modules/adb/services.cpp;l\u003d244-245\ngo/codesearch/android/packages/modules/adb/transport.cpp;l\u003d1417-1420",
+      "parentUuid": "04f9814a_1ae6ee6e",
+      "revId": "193931b99fd7522ed348bb39700c99187c37c4df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "283d86ea_4e4d5234",
         "filename": "ui/src/common/recordingV2/target_factories/android_websocket_target_factory.ts",
         "patchSetId": 15
@@ -94,6 +160,30 @@
       "writtenOn": "2022-06-23T12:17:45Z",
       "side": 1,
       "message": "I think the URL is on the WebSocket object so we don\u0027t need to pass it in separately: https://developer.mozilla.org/en-US/docs/Web/API/WebSocket/url\n\nwe can have a getter method instead.",
+      "range": {
+        "startLine": 105,
+        "startChar": 36,
+        "endLine": 105,
+        "endChar": 63
+      },
+      "revId": "193931b99fd7522ed348bb39700c99187c37c4df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e97e4210_b64c147f",
+        "filename": "ui/src/common/recordingV2/target_factories/android_websocket_target_factory.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-23T14:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "283d86ea_4e4d5234",
       "range": {
         "startLine": 105,
         "startChar": 36,
@@ -127,6 +217,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b57e1a7_b35d89a3",
+        "filename": "ui/src/common/recordingV2/target_factories/android_websocket_target_factory.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-23T14:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7deebda_3c26b600",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 9
+      },
+      "revId": "193931b99fd7522ed348bb39700c99187c37c4df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2288718_c18607d4",
@@ -140,6 +254,30 @@
       "writtenOn": "2022-06-23T12:17:45Z",
       "side": 1,
       "message": "nit: you shouldn\u0027t need this since the websocket is not optional",
+      "range": {
+        "startLine": 130,
+        "startChar": 6,
+        "endLine": 130,
+        "endChar": 18
+      },
+      "revId": "193931b99fd7522ed348bb39700c99187c37c4df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7956bdde_58b1a34d",
+        "filename": "ui/src/common/recordingV2/target_factories/android_websocket_target_factory.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-23T14:41:12Z",
+      "side": 1,
+      "message": "Yes. Thanks.",
+      "parentUuid": "e2288718_c18607d4",
       "range": {
         "startLine": 130,
         "startChar": 6,
@@ -167,6 +305,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8939b71_e3e84e4e",
+        "filename": "ui/src/common/recordingV2/target_factories/android_websocket_target_factory.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-23T14:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bfc0f7f_990c4ee5",
+      "revId": "193931b99fd7522ed348bb39700c99187c37c4df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a4d05c7_74979cea",
@@ -180,6 +336,24 @@
       "writtenOn": "2022-06-23T12:17:45Z",
       "side": 1,
       "message": "The expectations should be done using Jest\u0027s `expect()` as in:\n\n  expect(foo).toEqual(bar);\n \nLike the other unittests: https://cs.android.com/android/platform/superproject/+/master:external/perfetto/ui/src/common/state_unittest.ts;l\u003d1?q\u003df:perfetto%20f:ui%2Fsrc.*unittest",
+      "revId": "193931b99fd7522ed348bb39700c99187c37c4df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7ad3094_a22770ff",
+        "filename": "ui/src/common/recordingV2/target_factories/android_websocket_target_factory_unittest.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-23T14:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a4d05c7_74979cea",
       "revId": "193931b99fd7522ed348bb39700c99187c37c4df",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
