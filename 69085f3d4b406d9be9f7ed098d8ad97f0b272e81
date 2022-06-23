@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "036b3803_4ee1e6df",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-23T11:53:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c2bd5fc_154c73b1",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 46
+      },
+      "revId": "69085f3d4b406d9be9f7ed098d8ad97f0b272e81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c54cfe66_9b295b91",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-06-21T15:59:27Z",
       "side": 1,
       "message": "why do we need this interface? This should be an ADB method",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 0
+      },
+      "revId": "69085f3d4b406d9be9f7ed098d8ad97f0b272e81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00da2be1_19e5d4ed",
+        "filename": "ui/src/common/recordingV2/recording_interfaces_v2.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-06-23T11:53:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c54cfe66_9b295b91",
       "range": {
         "startLine": 102,
         "startChar": 0,
