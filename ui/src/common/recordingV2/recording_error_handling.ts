@@ -15,11 +15,13 @@
 import {
   showAllowUSBDebugging,
   showConnectionLostError,
+  showFailedToPushBinary,
   showNoDeviceSelected,
   showWebUSBErrorV2,
 } from '../../frontend/error_dialog';
 
 import {ALLOW_USB_DEBUGGING} from './adb_connection_over_webusb';
+import {BINARY_PUSH_FAILURE} from './android_binary_uploader';
 import {OnMessageCallback} from './recording_interfaces_v2';
 import {
   PARSING_UNABLE_TO_DECODE_METHOD,
@@ -78,6 +80,8 @@ export function showRecordingModal(message: string): void {
     showConnectionLostError();
   } else if (message === ALLOW_USB_DEBUGGING) {
     showAllowUSBDebugging();
+  } else if (message.includes(BINARY_PUSH_FAILURE)) {
+    showFailedToPushBinary(message.substring(message.indexOf(':') + 1));
   } else if (message === 'No device selected.') {
     showNoDeviceSelected();
   } else if (isParsingError(message)) {
