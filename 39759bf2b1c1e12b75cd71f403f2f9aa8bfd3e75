@@ -107,6 +107,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88288f91_a37918ae",
+        "filename": "src/trace_processor/importers/common/args_translation_table.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-06-23T12:02:58Z",
+      "side": 1,
+      "message": "aosp/2127463 has landed - I\u0027ve rebased and reused `NormalizePathSeparators`. Also added this scenario to the diff test.",
+      "parentUuid": "f04bde69_38c0503f",
+      "range": {
+        "startLine": 211,
+        "startChar": 15,
+        "endLine": 211,
+        "endChar": 51
+      },
+      "revId": "39759bf2b1c1e12b75cd71f403f2f9aa8bfd3e75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12c5a4ba_88912ac0",
@@ -352,6 +376,30 @@
       "side": 1,
       "message": "Yup it\u0027s field overrides I have a problem with. With symbolization we\u0027re doing increasingly more intricate things with overrides where we should really move to methods which handle fields properly.",
       "parentUuid": "7bbecfae_5e237993",
+      "range": {
+        "startLine": 1479,
+        "startChar": 0,
+        "endLine": 1489,
+        "endChar": 9
+      },
+      "revId": "39759bf2b1c1e12b75cd71f403f2f9aa8bfd3e75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7694d34_7ca4c012",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1489,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-06-23T12:02:58Z",
+      "side": 1,
+      "message": "Marking it as resolved - looks like we\u0027ve agreed that a more general mechanism is out of scope for this CL.",
+      "parentUuid": "42c4b313_399ba0b7",
       "range": {
         "startLine": 1479,
         "startChar": 0,
