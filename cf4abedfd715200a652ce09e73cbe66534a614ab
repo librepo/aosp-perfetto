@@ -142,6 +142,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcbe754f_0f94cca1",
+        "filename": "ui/src/common/recordingV2/target_factories/android_websocket_target_factory.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-23T12:17:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "239e734a_0a3dd274",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 51
+      },
+      "revId": "cf4abedfd715200a652ce09e73cbe66534a614ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0233ef23_c7569dbf",
@@ -173,6 +197,24 @@
       "side": 1,
       "message": "I kept extracting the status separate from parsing, so I can concatenate the message with the previously stored data.\n\nAs a result, `parseWebsocketResponse` is a separate function that is easy to test.",
       "parentUuid": "0233ef23_c7569dbf",
+      "revId": "cf4abedfd715200a652ce09e73cbe66534a614ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7188d993_0887529d",
+        "filename": "ui/src/common/recordingV2/target_factories/android_websocket_target_factory.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-23T12:17:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04853ea9_ea5673a1",
       "revId": "cf4abedfd715200a652ce09e73cbe66534a614ab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -271,6 +313,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fb3700c_61a0f497",
+        "filename": "ui/src/common/recordingV2/target_factories/android_websocket_target_factory.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-23T12:17:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca8724ed_c5837fa8",
+      "range": {
+        "startLine": 89,
+        "startChar": 3,
+        "endLine": 89,
+        "endChar": 5
+      },
+      "revId": "cf4abedfd715200a652ce09e73cbe66534a614ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd021dbd_746fb43b",
@@ -308,6 +374,30 @@
       "side": 1,
       "message": "Do you think this is not useful?\n\nI thought it clarifies why this function does nothing(otherwise the function would look strange).",
       "parentUuid": "bd021dbd_746fb43b",
+      "range": {
+        "startLine": 146,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 44
+      },
+      "revId": "cf4abedfd715200a652ce09e73cbe66534a614ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fb79ec2_4965916b",
+        "filename": "ui/src/common/recordingV2/target_factories/android_websocket_target_factory.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-23T12:17:45Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s useful, if a method called `listErrors` returns an empty list then I think it\u0027s clear the class can\u0027t error.",
+      "parentUuid": "c3412d82_8b2cc39d",
       "range": {
         "startLine": 146,
         "startChar": 0,

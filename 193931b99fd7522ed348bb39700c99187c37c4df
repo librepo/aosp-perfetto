@@ -16,6 +16,172 @@
       "message": "Ptal.",
       "revId": "193931b99fd7522ed348bb39700c99187c37c4df",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77614463_61345555",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_websocket.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-23T12:17:45Z",
+      "side": 1,
+      "message": "nit: traced",
+      "range": {
+        "startLine": 69,
+        "startChar": 46,
+        "endLine": 69,
+        "endChar": 52
+      },
+      "revId": "193931b99fd7522ed348bb39700c99187c37c4df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0e43c35_beb0c40c",
+        "filename": "ui/src/common/recordingV2/target_factories/android_websocket_target_factory.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-23T12:17:45Z",
+      "side": 1,
+      "message": "How come there is a third capture group?",
+      "range": {
+        "startLine": 30,
+        "startChar": 48,
+        "endLine": 30,
+        "endChar": 52
+      },
+      "revId": "193931b99fd7522ed348bb39700c99187c37c4df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04f9814a_1ae6ee6e",
+        "filename": "ui/src/common/recordingV2/target_factories/android_websocket_target_factory.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-23T12:17:45Z",
+      "side": 1,
+      "message": "I\u0027m not sure the regex is necessary if we are certain the format of line is:\n\n  \u0027{serial}\\t{status}\u0027\n  \nit seems like we could do:\n\n   const parts \u003d line.split(\"\\t\")\n   if (parts.length \u003d\u003d\u003d 2) {\n     return {\n       serialNumber: parts[0],\n       connectionState: parts[1],\n     };\n   }\n   return undefined;\n   \n(of course its a different story if you say \"sometimes I see a \u0027\\t\u0027 to split and sometimes a \u0027 \u0027\" - but in that case there should be a test for this)",
+      "revId": "193931b99fd7522ed348bb39700c99187c37c4df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "283d86ea_4e4d5234",
+        "filename": "ui/src/common/recordingV2/target_factories/android_websocket_target_factory.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-23T12:17:45Z",
+      "side": 1,
+      "message": "I think the URL is on the WebSocket object so we don\u0027t need to pass it in separately: https://developer.mozilla.org/en-US/docs/Web/API/WebSocket/url\n\nwe can have a getter method instead.",
+      "range": {
+        "startLine": 105,
+        "startChar": 36,
+        "endLine": 105,
+        "endChar": 63
+      },
+      "revId": "193931b99fd7522ed348bb39700c99187c37c4df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7deebda_3c26b600",
+        "filename": "ui/src/common/recordingV2/target_factories/android_websocket_target_factory.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-23T12:17:45Z",
+      "side": 1,
+      "message": "I don\u0027t think `WebsocketConnection` should directly modify `AndroidWebsocketTargetFactory` like this[1]. I think there is a good argument to be made that WebsocketConnection shouldn\u0027t know about WebsocketConnection at all.\n\nImagine if we change `AndroidWebsocketTargetFactory` to support multiple connections at once. Ideally we wouldn\u0027t have to modify WebsocketConnection at all.\n\nRather than this maybe WebsocketConnection should take an onClose callback?\n\n\n[1]: https://wiki.c2.com/?InappropriateIntimacy",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 9
+      },
+      "revId": "193931b99fd7522ed348bb39700c99187c37c4df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2288718_c18607d4",
+        "filename": "ui/src/common/recordingV2/target_factories/android_websocket_target_factory.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-23T12:17:45Z",
+      "side": 1,
+      "message": "nit: you shouldn\u0027t need this since the websocket is not optional",
+      "range": {
+        "startLine": 130,
+        "startChar": 6,
+        "endLine": 130,
+        "endChar": 18
+      },
+      "revId": "193931b99fd7522ed348bb39700c99187c37c4df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bfc0f7f_990c4ee5",
+        "filename": "ui/src/common/recordingV2/target_factories/android_websocket_target_factory.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-23T12:17:45Z",
+      "side": 1,
+      "message": "nit: This comment doesn\u0027t quite make sense for this class.\n\nThe fact we only allow connecting to one websocket at a time is not the reason we have to close all the connections here and in fact this class doesn\u0027t make the decision about how many servers we can connect to at once (that\u0027s the factory below).\n\nInstead the issue is that *someone* must call `disconnect` for every target before letting the last reference be gc\u0027ed  otherwise we will leak the connection. At the moment the targets are \u0027owned\u0027 by this class so when this class is destroyed the targets must also be destroyed.",
+      "revId": "193931b99fd7522ed348bb39700c99187c37c4df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a4d05c7_74979cea",
+        "filename": "ui/src/common/recordingV2/target_factories/android_websocket_target_factory_unittest.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-23T12:17:45Z",
+      "side": 1,
+      "message": "The expectations should be done using Jest\u0027s `expect()` as in:\n\n  expect(foo).toEqual(bar);\n \nLike the other unittests: https://cs.android.com/android/platform/superproject/+/master:external/perfetto/ui/src/common/state_unittest.ts;l\u003d1?q\u003df:perfetto%20f:ui%2Fsrc.*unittest",
+      "revId": "193931b99fd7522ed348bb39700c99187c37c4df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
