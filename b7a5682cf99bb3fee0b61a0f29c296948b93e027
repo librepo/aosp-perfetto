@@ -33,6 +33,29 @@
       "message": "Friendly ping",
       "revId": "b7a5682cf99bb3fee0b61a0f29c296948b93e027",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9127c095_3e08f31a",
+        "filename": "src/trace_processor/metrics/sql/android/startup/mcycles_per_launch.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2022-06-23T10:05:12Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 101,
+        "startChar": 3,
+        "endLine": 101,
+        "endChar": 42
+      },
+      "revId": "b7a5682cf99bb3fee0b61a0f29c296948b93e027",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
