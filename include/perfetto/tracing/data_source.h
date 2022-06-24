@@ -121,6 +121,8 @@ class PERFETTO_EXPORT_COMPONENT DataSourceBase {
     uint32_t internal_instance_index = 0;
   };
   virtual void OnStop(const StopArgs&);
+
+  virtual void OnClearIncrementalState();
 };
 
 struct DefaultDataSourceTraits {

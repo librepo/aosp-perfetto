@@ -1120,6 +1120,8 @@ void TracingMuxerImpl::ClearDataSourceIncrementalState(
   // the incremental state should be cleared.
   ds.static_state->incremental_state_generation.fetch_add(
       1, std::memory_order_relaxed);
+
+  ds.internal_state->data_source->OnClearIncrementalState();
 }
 
 void TracingMuxerImpl::SyncProducersForTesting() {
