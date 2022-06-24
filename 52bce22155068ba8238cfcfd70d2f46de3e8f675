@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76335f3e_bc08e149",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-24T17:06:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "247a133a_fc5a1089",
+      "range": {
+        "startLine": 130,
+        "startChar": 46,
+        "endLine": 130,
+        "endChar": 52
+      },
+      "revId": "52bce22155068ba8238cfcfd70d2f46de3e8f675",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "740e3549_4dc41313",
@@ -54,6 +78,24 @@
       "writtenOn": "2022-06-23T21:19:26Z",
       "side": 1,
       "message": "I think we need to remove from `state.pinnedTracks` as well as above in `removeDebugTrack`. It\u0027s probably worth having combining them into a `removeTrack` action so we don\u0027t duplicate this. You can leave me a TODO for this if you like.",
+      "revId": "52bce22155068ba8238cfcfd70d2f46de3e8f675",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7978b6d_80b91be3",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-24T17:06:13Z",
+      "side": 1,
+      "message": "I don\u0027t want to add a removeTrack action (as someone might want to remove an arbitrary track, which probably won\u0027t work), but I\u0027ve extracted the logic to a helper.",
+      "parentUuid": "740e3549_4dc41313",
       "revId": "52bce22155068ba8238cfcfd70d2f46de3e8f675",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -75,6 +117,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7da9cb8_2bf118a6",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-24T17:06:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00dc9618_9f364cf4",
+      "revId": "52bce22155068ba8238cfcfd70d2f46de3e8f675",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17f232cc_e863bf6c",
@@ -92,6 +152,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b587fe2_0cb82365",
+        "filename": "ui/src/controller/visualised_args_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-24T17:06:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17f232cc_e863bf6c",
+      "revId": "52bce22155068ba8238cfcfd70d2f46de3e8f675",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "287733aa_b6a7ffb7",
@@ -105,6 +183,30 @@
       "writtenOn": "2022-06-23T21:19:26Z",
       "side": 1,
       "message": "nit: as trackId\nnit: as maxDepth\n\nthen you don\u0027t end up with mixed snake_case and camelCase in the js below.",
+      "range": {
+        "startLine": 83,
+        "startChar": 19,
+        "endLine": 83,
+        "endChar": 27
+      },
+      "revId": "52bce22155068ba8238cfcfd70d2f46de3e8f675",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "954dc76b_c3845022",
+        "filename": "ui/src/controller/visualised_args_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-24T17:06:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "287733aa_b6a7ffb7",
       "range": {
         "startLine": 83,
         "startChar": 19,
@@ -138,6 +240,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbdb20a7_4603356e",
+        "filename": "ui/src/controller/visualised_args_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-24T17:06:13Z",
+      "side": 1,
+      "message": "Tried that, but it turns out that it copies too much stuff (i.e. isThreadSlice, isDefaultTrackForScope), which is a pain to override here and explicitly copying what we need seems like a better option.",
+      "parentUuid": "5234b2cc_902c4f78",
+      "range": {
+        "startLine": 108,
+        "startChar": 20,
+        "endLine": 108,
+        "endChar": 62
+      },
+      "revId": "52bce22155068ba8238cfcfd70d2f46de3e8f675",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3bf63207_b0224479",
@@ -161,6 +287,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfc5838a_03cb558e",
+        "filename": "ui/src/tracks/chrome_slices/frontend.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-24T17:06:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bf63207_b0224479",
+      "range": {
+        "startLine": 48,
+        "startChar": 12,
+        "endLine": 48,
+        "endChar": 19
+      },
+      "revId": "52bce22155068ba8238cfcfd70d2f46de3e8f675",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93ed6af2_f581799f",
@@ -174,6 +324,24 @@
       "writtenOn": "2022-06-23T21:19:26Z",
       "side": 1,
       "message": "fyi you can put all the content of the four files into index.ts if you like. I\u0027m planning to combine them shorty aosp/2117448 Leaving it like this is also fine, I will do it when I rebase my change.",
+      "revId": "52bce22155068ba8238cfcfd70d2f46de3e8f675",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3d51264_89eda91f",
+        "filename": "ui/src/tracks/visualised_args/index.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-24T17:06:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93ed6af2_f581799f",
       "revId": "52bce22155068ba8238cfcfd70d2f46de3e8f675",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

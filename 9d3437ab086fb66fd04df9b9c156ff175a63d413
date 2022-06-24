@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "818a22cd_dad2ae43",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-24T17:06:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b63b12ad_525dfec6",
+      "range": {
+        "startLine": 249,
+        "startChar": 2,
+        "endLine": 249,
+        "endChar": 14
+      },
+      "revId": "9d3437ab086fb66fd04df9b9c156ff175a63d413",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8fc607c0_138aae18",
@@ -190,6 +214,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78f00ad8_8a3f26bd",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 983,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-24T17:06:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d59512b_7f5a3505",
+      "range": {
+        "startLine": 983,
+        "startChar": 12,
+        "endLine": 983,
+        "endChar": 34
+      },
+      "revId": "9d3437ab086fb66fd04df9b9c156ff175a63d413",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1a6e9b0_36ef5c04",
@@ -251,6 +299,30 @@
       "side": 1,
       "message": "Oh right, that\u0027s a recent innovation in the JavaScript land. You can use `s.replace(/\\./g, \u0027_\u0027)` though",
       "parentUuid": "92a8e28a_d4a3d863",
+      "range": {
+        "startLine": 43,
+        "startChar": 39,
+        "endLine": 43,
+        "endChar": 60
+      },
+      "revId": "9d3437ab086fb66fd04df9b9c156ff175a63d413",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59750023_ba3be1de",
+        "filename": "ui/src/controller/visualised_args_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-24T17:06:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c934a45a_b7e9f896",
       "range": {
         "startLine": 43,
         "startChar": 39,
