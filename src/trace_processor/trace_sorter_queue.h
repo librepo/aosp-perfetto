@@ -127,7 +127,7 @@ class VariadicQueue {
       num_elements_++;
       ptr += sizeof(T);
       offset_ =
-          RoundUpToPowerOf8(static_cast<uint32_t>(ptr - storage_begin_ptr));
+          RoundUpToMultipleOf8(static_cast<uint32_t>(ptr - storage_begin_ptr));
       return cur_offset;
     }
 
@@ -153,8 +153,8 @@ class VariadicQueue {
     bool empty() const { return num_elements_ == num_elements_evicted_; }
 
    private:
-    static inline uint32_t RoundUpToPowerOf8(uint32_t offset) {
-      return (offset + 7) & (~0u << 3);
+    static inline uint32_t RoundUpToMultipleOf8(uint32_t offset) {
+      return (offset + 7) & -8u;
     }
 
     uint32_t size_;
