@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6ad2ba4_c7ed8aba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-06-24T10:15:25Z",
+      "side": 1,
+      "message": "That\u0027s a good question, I honestly haven\u0027t given it much thought in the early design, I just replicated the existing C++ abstractions.\n\nI\u0027m _slightly_ in favor of keeping exposing the StreamWriter. Let me explain:\n\n1,2: The StreamWriter interface can be reused to serialize protobufs not only to TraceWriter, but also to HeapBuffers. This is useful, for example, to serialize DataSourceConfigs and TracingSessionConfigs. Ideally, if we build a codegen or a set of macros that are useful to serialize protobufs to TraceWriters, I think we want to be able to reuse those for HeapBuffers, hence the StreamWriter abstraction.\n\n3: I feel we can implement more TraceWriter methods, if required, a layer above. I have built (a couple of CLs down the chain) an interface that returns `PerfettoDsTracerImpl`, which the opaque ABI name for a `DataSourceInstanceThreadLocalState`. `DataSourceInstanceThreadLocalState` owns (a unique_ptr to) the TraceWriter. I\u0027m implementing NewPacket and FinishPacket, which in C++ are TraceWriter methods, directly on PerfettoDsTracerImpl. It seems to work fine.\n\n\u003e I want to reason with a fresh mind on the changes to trace_writer_impl.cc\n\nPlease do! I appreciate the extra attention here, it\u0027s a very core piece of code and kind of complicated.\n\nThanks for the review!",
+      "parentUuid": "45e0b769_8053bca0",
+      "revId": "5902c28ea7cef6d3ade20de9712d6cd9bc840eb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db6434bc_72218b35",
@@ -41,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4856282_54958354",
+        "filename": "include/perfetto/protozero/message_handle.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-06-24T10:15:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db6434bc_72218b35",
+      "range": {
+        "startLine": 56,
+        "startChar": 9,
+        "endLine": 56,
+        "endChar": 10
+      },
+      "revId": "5902c28ea7cef6d3ade20de9712d6cd9bc840eb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "407e4941_3a4c55d4",
@@ -54,6 +96,30 @@
       "writtenOn": "2022-06-21T21:00:48Z",
       "side": 1,
       "message": "minor naming thing, in similar cases we called this Take (TakeStreamWriter). e.g. TakeReceivedFd, TakeResultingFlows",
+      "range": {
+        "startLine": 59,
+        "startChar": 25,
+        "endLine": 59,
+        "endChar": 30
+      },
+      "revId": "5902c28ea7cef6d3ade20de9712d6cd9bc840eb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79bdfff3_fa49f4a1",
+        "filename": "include/perfetto/protozero/message_handle.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-06-24T10:15:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "407e4941_3a4c55d4",
       "range": {
         "startLine": 59,
         "startChar": 25,
@@ -89,6 +155,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f297a315_f4f83616",
+        "filename": "include/perfetto/protozero/scattered_stream_writer.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-06-24T10:15:25Z",
+      "side": 1,
+      "message": "1) NewVarIntNonZeroPatch is in the Delegate. kPatchSize is used by the NewVarIntNonZeroPatch, so I thought it made sense to put it here.\n\n2) proto_utils::kMessageLengthFieldSize is not visible in this header. I have a static_assert that kPatchSize \u003d\u003d sizeof(Patch::PatchContent) in trace_writer_impl.cc",
+      "parentUuid": "2d698424_784f1669",
+      "range": {
+        "startLine": 48,
+        "startChar": 28,
+        "endLine": 48,
+        "endChar": 38
+      },
+      "revId": "5902c28ea7cef6d3ade20de9712d6cd9bc840eb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "55dad801_20111b54",
         "filename": "include/perfetto/public/abi/stream_writer_abi.h",
         "patchSetId": 14
@@ -106,6 +196,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a76e3706_03100196",
+        "filename": "include/perfetto/public/abi/stream_writer_abi.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-06-24T10:15:25Z",
+      "side": 1,
+      "message": "I added a static_assert",
+      "parentUuid": "55dad801_20111b54",
+      "revId": "5902c28ea7cef6d3ade20de9712d6cd9bc840eb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "34ff6181_d0c82392",
         "filename": "src/protozero/scattered_stream_writer.cc",
         "patchSetId": 14
@@ -117,6 +225,24 @@
       "writtenOn": "2022-06-21T21:00:48Z",
       "side": 1,
       "message": "add a comment saying that by default we don\u0027t want to do anything special when we get notified about patches. Also point out which concrete class (TraceWriterImpl) actually does something different.\n\nThese little comments like \"you are not supposed to know at this virtual layer, but I am telling you where to look for the interesting override\" help a lot readability",
+      "revId": "5902c28ea7cef6d3ade20de9712d6cd9bc840eb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bc4f61c_b8f20989",
+        "filename": "src/protozero/scattered_stream_writer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-06-24T10:15:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34ff6181_d0c82392",
       "revId": "5902c28ea7cef6d3ade20de9712d6cd9bc840eb5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
