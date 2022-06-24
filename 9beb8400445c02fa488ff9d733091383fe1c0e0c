@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b3010135_0c715dd7",
+        "filename": "src/trace_processor/storage/stats.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-24T17:56:04Z",
+      "side": 1,
+      "message": "Re: kIndexedString type — do you think it would be a good idea to add a new |string_value| column to the \"stats\" table?",
+      "parentUuid": "085e2616_ad4b9670",
+      "range": {
+        "startLine": 84,
+        "startChar": 80,
+        "endLine": 85,
+        "endChar": 80
+      },
+      "revId": "9beb8400445c02fa488ff9d733091383fe1c0e0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bb171236_3dc69baf",
         "filename": "src/trace_processor/storage/trace_storage.h",
         "patchSetId": 5
