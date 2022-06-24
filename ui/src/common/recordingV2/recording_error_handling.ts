@@ -69,6 +69,7 @@ export async function wrapRecordingError<T>(
 // In this way, errors occuring at different levels of the recording process
 // can be handled in a central location.
 export function showRecordingModal(message: string): void {
+  console.log('in showRecordingModal, message: ' + JSON.stringify(message));
   if ([
         'Unable to claim interface.',
         'The specified endpoint is not part of a claimed and selected ' +

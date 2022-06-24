@@ -630,6 +630,7 @@ async function assignRecordingTarget(selectedTarget?: RecordingTargetV2) {
     // session so we don't hog the adb connection from `adb server`.
     const session =
         await recordingTargetV2.createTracingSession(tracingSessionListener);
+    console.log('cancelling the session');
     session.cancel();
   } catch (e) {
     if (e instanceof RecordingError) {

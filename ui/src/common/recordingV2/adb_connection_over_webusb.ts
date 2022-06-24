@@ -117,6 +117,7 @@ export class AdbConnectionOverWebusb implements AdbConnection {
       commandOutput.append(data);
     };
     adbStream.onStreamClose = () => {
+      console.log('webusb shell is closed');
       onStreamingEnded.resolve(
           textDecoder.decode(commandOutput.toArrayBuffer()));
     };

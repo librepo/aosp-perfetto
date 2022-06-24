@@ -178,7 +178,9 @@ export class WebsocketConnection {
         this.targets.set(
             listedDevice.serialNumber,
             new AndroidWebsocketTarget(
-                listedDevice.serialNumber, this.websocket.url));
+                listedDevice.serialNumber,
+                this.websocket.url,
+                this.onTargetChange));
         targetsUpdated = true;
       }
     }
