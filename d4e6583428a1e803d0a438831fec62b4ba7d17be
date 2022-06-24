@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7864a2a2_26863c0c",
+        "filename": "test/trace_processor/chrome/chrome_tasks_delaying_input_processing_test.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-06-24T10:15:09Z",
+      "side": 1,
+      "message": "/* duration_causing_jank_ms \u003d */ \u00278\u0027",
+      "range": {
+        "startLine": 17,
+        "startChar": 28,
+        "endLine": 17,
+        "endChar": 31
+      },
+      "revId": "d4e6583428a1e803d0a438831fec62b4ba7d17be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
