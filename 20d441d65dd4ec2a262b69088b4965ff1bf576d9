@@ -16,6 +16,24 @@
       "message": "I was curious, why do we use std::map here instead of std::unordered_map ?\nSimilarly for std::set instead of std::unordered_set ?\n\nDo we make use of \"sorting\" property in some way ?\nOr it\u0027s just that this map lookup is very infrequent, it doesn\u0027t matter ?",
       "revId": "20d441d65dd4ec2a262b69088b4965ff1bf576d9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14f23f00_830538eb",
+        "filename": "src/tracing/core/service_impl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-24T17:00:51Z",
+      "side": 1,
+      "message": "Probably the latter. This is not a perf sensitive map.",
+      "parentUuid": "9821bb8a_be711823",
+      "revId": "20d441d65dd4ec2a262b69088b4965ff1bf576d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
