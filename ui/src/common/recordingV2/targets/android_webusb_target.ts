@@ -42,7 +42,7 @@ export class AndroidWebusbTarget implements RecordingTargetV2 {
         assertExists(this.device.serialNumber) + ' WebUsb';
     return {
       targetType: 'ANDROID',
-      // The method 'fetchInfo' will populate this after ADB authorization.
+      // dynamicTargetInfo will be populated after ADB authorization.
       dynamicTargetInfo: this.dynamicTargetInfo,
       name,
     };
