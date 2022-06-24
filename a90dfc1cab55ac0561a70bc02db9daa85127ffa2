@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7be05d96_6fcc7672",
+        "filename": "test/trace_processor/chrome/chrome_scroll_jank_caused_by_scheduling_test.sql",
+        "patchSetId": 15
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-06-24T10:18:34Z",
+      "side": 1,
+      "message": "/* dur_causes_jank_ms \u003d */ \u00275\u0027",
+      "range": {
+        "startLine": 17,
+        "startChar": 23,
+        "endLine": 17,
+        "endChar": 24
+      },
+      "revId": "a90dfc1cab55ac0561a70bc02db9daa85127ffa2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
