@@ -206,6 +206,10 @@ class TrackEventDataSource
     TrackEventInternal::DisableTracing(*Registry, args);
   }
 
+  void OnClearIncrementalState() override {
+    TrackEventInternal::OnClearIncrementalState();
+  }
+
   static void Flush() {
     Base::template Trace([](typename Base::TraceContext ctx) { ctx.Flush(); });
   }
