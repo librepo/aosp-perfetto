@@ -18,6 +18,7 @@
 
 #include "perfetto/base/build_config.h"
 #include "perfetto/tracing/core/forward_decls.h"
+#include <iostream>
 
 #include <errno.h>
 #include <limits.h>
@@ -313,9 +314,6 @@ void AppendOwnedSlicesToPacket(std::unique_ptr<uint8_t[]> data,
 }  // namespace
 
 // These constants instead are defined in the header because are used by tests.
-constexpr size_t TracingServiceImpl::kDefaultShmSize;
-constexpr size_t TracingServiceImpl::kDefaultShmPageSize;
-
 constexpr size_t TracingServiceImpl::kMaxShmSize;
 constexpr uint32_t TracingServiceImpl::kDataSourceStopTimeoutMs;
 constexpr uint8_t TracingServiceImpl::kSyncMarker[];
@@ -366,6 +364,7 @@ TracingServiceImpl::ConnectProducer(Producer* producer,
                                     size_t shared_memory_page_size_hint_bytes,
                                     std::unique_ptr<SharedMemory> shm,
                                     const std::string& sdk_version) {
+  std::cout << "TracingServiceImpl::ConnectProducer called; tid = " << pthread_self() << std::endl;
   PERFETTO_DCHECK_THREAD(thread_checker_);
 
   if (lockdown_mode_ && uid != base::GetCurrentUserId()) {
@@ -907,6 +906,7 @@ base::Status TracingServiceImpl::EnableTracing(ConsumerEndpointImpl* consumer,
           break;
         }
       }
+      std::cout<< "TracingServiceImpl::SetupDataSource getting called. cfg_data_source.config().target_buffer() = " << cfg_data_source.config().target_buffer() << std::endl;
       SetupDataSource(cfg_data_source, producer_config, it->second,
                       tracing_session);
     }
@@ -2441,6 +2441,7 @@ void TracingServiceImpl::FreeBuffers(TracingSessionID tsid) {
 
 void TracingServiceImpl::RegisterDataSource(ProducerID producer_id,
                                             const DataSourceDescriptor& desc) {
+  std::cout << "TracingServiceImpl::RegisterDataSource ; pid = " << pthread_self() << std::endl;
   PERFETTO_DCHECK_THREAD(thread_checker_);
   if (desc.name().empty()) {
     PERFETTO_DLOG("Received RegisterDataSource() with empty name");
@@ -2607,6 +2608,7 @@ TracingServiceImpl::DataSourceInstance* TracingServiceImpl::SetupDataSource(
     const TraceConfig::ProducerConfig& producer_config,
     const RegisteredDataSource& data_source,
     TracingSession* tracing_session) {
+  std::cout << "TracingServiceImpl::SetupDataSource, tid = " << pthread_self() << std::endl;
   PERFETTO_DCHECK_THREAD(thread_checker_);
   ProducerEndpointImpl* producer = GetProducer(data_source.producer_id);
   PERFETTO_DCHECK(producer);
@@ -3815,6 +3817,12 @@ TracingServiceImpl::ProducerEndpointImpl::ProducerEndpointImpl(
 TracingServiceImpl::ProducerEndpointImpl::~ProducerEndpointImpl() {
   service_->DisconnectProducer(id_);
   producer_->OnDisconnect();
+}
+
+void TracingServiceImpl::ProducerEndpointImpl::Disconnect() {
+  PERFETTO_DCHECK_THREAD(thread_checker_);
+  // Disconnection is only supported via destroying the ProducerEndpoint.
+  PERFETTO_FATAL("Not supported");
 }
 
 void TracingServiceImpl::ProducerEndpointImpl::RegisterDataSource(

@@ -32,6 +32,7 @@
 
 #include <fstream>
 #include <thread>
+#include <iostream>
 
 namespace {
 
@@ -55,13 +56,16 @@ void InitializePerfetto() {
   // are going to use the in-process tracing service, which only includes in-app
   // events.
   args.backends = perfetto::kInProcessBackend;
+  std::cout << "Calling perfetto::Tracing::Initialize" << std::endl;
   perfetto::Tracing::Initialize(args);
+  std::cout << "Called perfetto::Tracing::Initialize" << std::endl;
 
   // Register our custom data source. Only the name is required, but other
   // properties can be advertised too.
   perfetto::DataSourceDescriptor dsd;
   dsd.set_name("com.example.custom_data_source");
   CustomDataSource::Register(dsd);
+  std::cout << "Called CustomDataSource::Register" << std::endl;
 }
 
 std::unique_ptr<perfetto::TracingSession> StartTracing() {
@@ -73,20 +77,28 @@ std::unique_ptr<perfetto::TracingSession> StartTracing() {
   auto* ds_cfg = cfg.add_data_sources()->mutable_config();
   ds_cfg->set_name("com.example.custom_data_source");
 
+  std::cout << "Calling perfetto::Tracing::NewTrace" << std::endl;
   auto tracing_session = perfetto::Tracing::NewTrace();
+  std::cout << "Called perfetto::Tracing::NewTrace" << std::endl;
   tracing_session->Setup(cfg);
+  std::cout << "Called tracing_session->Setup" << std::endl;
   tracing_session->StartBlocking();
+  std::cout << "Called tracing_session->StartBlocking" << std::endl;
   return tracing_session;
 }
 
 void StopTracing(std::unique_ptr<perfetto::TracingSession> tracing_session) {
   // Flush to make sure the last written event ends up in the trace.
+  std::cout << "Calling CustomDataSource::Flush" << std::endl;
   CustomDataSource::Trace(
       [](CustomDataSource::TraceContext ctx) { ctx.Flush(); });
+  std::cout << "Called CustomDataSource::Flush" << std::endl;
 
   // Stop tracing and read the trace data.
   tracing_session->StopBlocking();
+  std::cout << "Called StopBlocking" << std::endl;
   std::vector<char> trace_data(tracing_session->ReadTraceBlocking());
+  std::cout << "Called ReadTraceBlocking" << std::endl;
 
   // Write the result into a file.
   // Note: To save memory with longer traces, you can tell Perfetto to write
@@ -108,6 +120,7 @@ PERFETTO_DECLARE_DATA_SOURCE_STATIC_MEMBERS(CustomDataSource);
 PERFETTO_DEFINE_DATA_SOURCE_STATIC_MEMBERS(CustomDataSource);
 
 int main(int, const char**) {
+  std::cout << "main: tid = " << pthread_self() << std::endl;
   InitializePerfetto();
   auto tracing_session = StartTracing();
 
@@ -118,6 +131,10 @@ int main(int, const char**) {
     packet->set_for_testing()->set_str("Hello world!");
   });
 
+  std::cout << "Called CustomDataSource::Trace" << std::endl;
+
   StopTracing(std::move(tracing_session));
+  std::cout << "Called StopTracing" << std::endl;
+
   return 0;
 }

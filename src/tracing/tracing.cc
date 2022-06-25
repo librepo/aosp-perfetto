@@ -19,6 +19,7 @@
 #include <atomic>
 #include <condition_variable>
 #include <mutex>
+#include <iostream>
 
 #include "perfetto/ext/base/no_destructor.h"
 #include "perfetto/ext/base/waitable_event.h"
@@ -38,6 +39,7 @@ std::mutex& InitializedMutex() {
 
 // static
 void Tracing::InitializeInternal(const TracingInitArgs& args) {
+  std::cout << "Tracing::InitializeInternal: tid = " << pthread_self() << std::endl;
   std::unique_lock<std::mutex> lock(InitializedMutex());
   static TracingInitArgs init_args;
   if (g_was_initialized) {
@@ -83,6 +85,15 @@ std::unique_ptr<TracingSession> Tracing::NewTrace(BackendType backend) {
   return static_cast<internal::TracingMuxerImpl*>(internal::TracingMuxer::Get())
       ->CreateTracingSession(backend);
 }
+
+//  static
+std::unique_ptr<StartupTracingSession> Tracing::SetupStartupTracing(
+    const Tracing::SetupStartupTracingArgs& args) {
+  return static_cast<internal::TracingMuxerImpl*>(internal::TracingMuxer::Get())
+      ->CreateStartupTracingSession(args);
+}
+
+TracingSession::~TracingSession() = default;
 
 // Can be called from any thread.
 bool TracingSession::FlushBlocking(uint32_t timeout_ms) {
@@ -166,5 +177,7 @@ TracingSession::QueryServiceStateBlocking() {
   }
   return result;
 }
+
+StartupTracingSession::~StartupTracingSession() = default;
 
 }  // namespace perfetto
