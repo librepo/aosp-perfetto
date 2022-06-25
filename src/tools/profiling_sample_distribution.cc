@@ -111,7 +111,6 @@ int ProfilingSampleDistributionMain(int argc, char** argv) {
     total_ground_truth[pair.first] += pair.second;
 
   for (const auto& pair : total_ground_truth)
-    std::cout << "g " << pair.first << " " << pair.second << std::endl;
 
   while (times-- > 0) {
     Sampler sampler(sampling_interval);
@@ -125,7 +124,6 @@ int ProfilingSampleDistributionMain(int argc, char** argv) {
     }
 
     for (const auto& pair : totals)
-      std::cout << times << " " << pair.first << " " << pair.second
                 << std::endl;
   }
 
