@@ -32,6 +32,7 @@
 
 #include <fstream>
 #include <thread>
+#include <iostream>
 
 namespace {
 
@@ -118,6 +119,8 @@ int main(int, const char**) {
     packet->set_for_testing()->set_str("Hello world!");
   });
 
+
   StopTracing(std::move(tracing_session));
+
   return 0;
 }
