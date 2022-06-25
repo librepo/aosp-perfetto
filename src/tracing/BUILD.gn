@@ -184,7 +184,10 @@ if (enable_perfetto_ipc) {
       "ipc/producer",
       "ipc/service",
     ]
-    sources = [ "internal/system_tracing_backend.cc" ]
+    sources = [
+      "internal/system_tracing_backend.cc",
+      "ipc/posix_shared_memory.h",
+    ]
   }
 } else {
   source_set("system_backend_fake") {
