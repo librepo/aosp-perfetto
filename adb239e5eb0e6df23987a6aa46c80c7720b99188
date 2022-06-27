@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4dfbfad_9ab4861c",
+        "filename": "src/trace_processor/importers/proto/android_probes_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-27T11:26:52Z",
+      "side": 1,
+      "message": "Aren\u0027t you going to overwrite this stat if this already exists?",
+      "range": {
+        "startLine": 239,
+        "startChar": 28,
+        "endLine": 244,
+        "endChar": 0
+      },
+      "revId": "adb239e5eb0e6df23987a6aa46c80c7720b99188",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24010e96_cd87c006",
+        "filename": "src/trace_processor/importers/proto/android_probes_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-27T11:26:52Z",
+      "side": 1,
+      "message": "Here and below: please make these local static constexpr constants.",
+      "range": {
+        "startLine": 267,
+        "startChar": 22,
+        "endLine": 267,
+        "endChar": 23
+      },
+      "revId": "adb239e5eb0e6df23987a6aa46c80c7720b99188",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "282febef_bb871233",
+        "filename": "src/trace_processor/storage/stats.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-27T11:26:52Z",
+      "side": 1,
+      "message": "Here and below: please add a comment string here in the final argument describing the meaning of the stat.",
+      "range": {
+        "startLine": 191,
+        "startChar": 72,
+        "endLine": 191,
+        "endChar": 74
+      },
+      "revId": "adb239e5eb0e6df23987a6aa46c80c7720b99188",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
