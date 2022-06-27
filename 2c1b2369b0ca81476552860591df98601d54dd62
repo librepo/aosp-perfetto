@@ -16,6 +16,23 @@
       "message": "ptal, thanks!",
       "revId": "2c1b2369b0ca81476552860591df98601d54dd62",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa732337_b93fb3cf",
+        "filename": "test/trace_processor/scheduler/sched_cpu_util_cfs_test.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-27T10:16:36Z",
+      "side": 1,
+      "message": "fyi: As far as I can see nobody actually uses this in a test.",
+      "revId": "2c1b2369b0ca81476552860591df98601d54dd62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
