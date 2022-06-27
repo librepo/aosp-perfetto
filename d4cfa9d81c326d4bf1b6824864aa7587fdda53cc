@@ -16,6 +16,29 @@
       "message": "PTAL thanks!",
       "revId": "d4cfa9d81c326d4bf1b6824864aa7587fdda53cc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a587fc56_2754c87a",
+        "filename": "src/trace_processor/trace_sorter_queue.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-27T09:30:52Z",
+      "side": 1,
+      "message": "why this is not using base::AlignUp\u003c8\u003e(offset) ?",
+      "range": {
+        "startLine": 130,
+        "startChar": 9,
+        "endLine": 130,
+        "endChar": 79
+      },
+      "revId": "d4cfa9d81c326d4bf1b6824864aa7587fdda53cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
