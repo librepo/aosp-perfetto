@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdfc2dab_efe62491",
+        "filename": "src/trace_processor/trace_sorter.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-27T13:16:26Z",
+      "side": 1,
+      "message": "So the queues_ vector\u0027s memory is not the problem: what we really need is just for the destructor of each queue to be called. I just changed this to clear to better reflect the intention here.",
+      "parentUuid": "291cab6c_7d3f2c8e",
+      "range": {
+        "startLine": 177,
+        "startChar": 12,
+        "endLine": 177,
+        "endChar": 17
+      },
+      "revId": "d4cfa9d81c326d4bf1b6824864aa7587fdda53cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a587fc56_2754c87a",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-06-27T09:30:52Z",
       "side": 1,
       "message": "why this is not using base::AlignUp\u003c8\u003e(offset) ?",
+      "range": {
+        "startLine": 130,
+        "startChar": 9,
+        "endLine": 130,
+        "endChar": 79
+      },
+      "revId": "d4cfa9d81c326d4bf1b6824864aa7587fdda53cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04d83cee_86f435d7",
+        "filename": "src/trace_processor/trace_sorter_queue.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-27T13:16:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a587fc56_2754c87a",
       "range": {
         "startLine": 130,
         "startChar": 9,
