@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "80f8af92_0e5814d1",
+        "filename": "src/trace_processor/importers/proto/android_probes_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1336478
+      },
+      "writtenOn": "2022-06-27T18:12:49Z",
+      "side": 1,
+      "message": "Yes the scenario I am having is that these stats only get parsed every time a trace starts so overwriting/updating for every trace is intended.",
+      "parentUuid": "e4dfbfad_9ab4861c",
+      "range": {
+        "startLine": 239,
+        "startChar": 28,
+        "endLine": 244,
+        "endChar": 0
+      },
+      "revId": "adb239e5eb0e6df23987a6aa46c80c7720b99188",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "24010e96_cd87c006",
         "filename": "src/trace_processor/importers/proto/android_probes_parser.cc",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2022-06-27T11:26:52Z",
       "side": 1,
       "message": "Here and below: please make these local static constexpr constants.",
+      "range": {
+        "startLine": 267,
+        "startChar": 22,
+        "endLine": 267,
+        "endChar": 23
+      },
+      "revId": "adb239e5eb0e6df23987a6aa46c80c7720b99188",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09fa50d2_ca27bf43",
+        "filename": "src/trace_processor/importers/proto/android_probes_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1336478
+      },
+      "writtenOn": "2022-06-27T18:12:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24010e96_cd87c006",
       "range": {
         "startLine": 267,
         "startChar": 22,
@@ -60,6 +108,30 @@
       "writtenOn": "2022-06-27T11:26:52Z",
       "side": 1,
       "message": "Here and below: please add a comment string here in the final argument describing the meaning of the stat.",
+      "range": {
+        "startLine": 191,
+        "startChar": 72,
+        "endLine": 191,
+        "endChar": 74
+      },
+      "revId": "adb239e5eb0e6df23987a6aa46c80c7720b99188",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53625c0a_cae71ce2",
+        "filename": "src/trace_processor/storage/stats.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1336478
+      },
+      "writtenOn": "2022-06-27T18:12:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "282febef_bb871233",
       "range": {
         "startLine": 191,
         "startChar": 72,
