@@ -12,8 +12,11 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {fetchWithTimeout} from '../../../base/http_utils';
 import {assertExists} from '../../../base/logging';
+import {VERSION} from '../../../gen/perfetto_version';
 import {AdbConnectionOverWebusb} from '../adb_connection_over_webusb';
+import {TRACEBOX_UPLOAD_PATH} from '../adb_targets_utils';
 import {AdbKeyManager} from '../auth/adb_key_manager';
 import {
   DynamicTargetInfo,
@@ -69,11 +72,54 @@ export class AndroidWebusbTarget implements RecordingTargetV2 {
       if (this.factory.onTargetChange) {
         this.factory.onTargetChange();
       }
+
+      // For older OS versions we push the Tracebox binary.
+      if (this.dynamicTargetInfo.androidApiLevel < 29) {
+        await this.pushTracebox();
+      }
     }
 
     const tracingSession =
         new TracedTracingSession(adbStream, tracingSessionListener);
     await tracingSession.initConnection();
     return tracingSession;
+  }
+
+  async pushTracebox() {
+    const arch = await this.fetchArchitecture();
+    const shortVersion = VERSION.split('-')[0];
+    console.log(
+        `https://commondatastorage.googleapis.com/perfetto-luci-artifacts/${
+            shortVersion}/${arch}/tracebox`);
+    const traceboxBin =
+        await (
+            await fetchWithTimeout(
+                `https://commondatastorage.googleapis.com/perfetto-luci-artifacts/${
+                    shortVersion}/${arch}/tracebox`,
+                {method: 'get'},
+                5000))
+            .arrayBuffer();
+    await this.adbConnection.push(
+        new Uint8Array(traceboxBin), TRACEBOX_UPLOAD_PATH);
+    await this.adbConnection.shellAndGetOutput(
+        `chmod 755 ${TRACEBOX_UPLOAD_PATH}`);
+  }
+
+  async fetchArchitecture() {
+    const abiList = await this.adbConnection.shellAndGetOutput(
+        'getprop ro.vendor.product.cpu.abilist');
+    // If multiple ABIs are allowed, the 64bit ones should have higher priority.
+    if (abiList.includes('arm64-v8a')) {
+      return 'android-arm64';
+    } else if (abiList.includes('x86')) {
+      return 'android-x86';
+    } else if (abiList.includes('armeabi-v7a') || abiList.includes('armeabi')) {
+      return 'android-arm';
+    } else if (abiList.includes('x86_64')) {
+      return 'android-x64';
+    }
+    // Most devices have arm64 architectures, so we should return this if
+    // nothing else is found.
+    return 'android-arm64';
   }
 }
