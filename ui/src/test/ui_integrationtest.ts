@@ -28,6 +28,9 @@ import {
 declare let global: {__BROWSER__: puppeteer.Browser;};
 const browser = assertExists(global.__BROWSER__);
 const expectedScreenshotPath = path.join('test', 'data', 'ui-screenshots');
+const diffViewerPath = path.join('ui', 'src', 'diff_viewer');
+const tmpDir = path.resolve('./ui-test-artifacts');
+const reportPath = path.join(tmpDir, 'report.txt');
 
 async function getPage(): Promise<puppeteer.Page> {
   const pages = (await browser.pages());
@@ -41,6 +44,15 @@ beforeAll(async () => {
   jest.setTimeout(60000);
   const page = await getPage();
   await page.setViewport({width: 1920, height: 1080});
+
+  // Empty the file with collected screenshot diffs
+  fs.writeFileSync(reportPath, '');
+
+  // Copy static files for screenshot diff preview
+  fs.copyFileSync(
+      path.join(diffViewerPath, 'index.html'), path.join(tmpDir, 'index.html'));
+  fs.copyFileSync(
+      path.join(diffViewerPath, 'script.js'), path.join(tmpDir, 'script.js'));
 });
 
 // After each test (regardless of nesting) capture a screenshot named after the
@@ -53,7 +65,6 @@ afterEach(async () => {
 
   // cwd() is set to //out/ui when running tests, just create a subdir in there.
   // The CI picks up this directory and uploads to GCS after every failed run.
-  const tmpDir = path.resolve('./ui-test-artifacts');
   if (!fs.existsSync(tmpDir)) fs.mkdirSync(tmpDir);
   const screenshotName = `ui-${testName}.png`;
   const actualFilename = path.join(tmpDir, screenshotName);
@@ -64,7 +75,7 @@ afterEach(async () => {
     console.log('Saving reference screenshot into', expectedFilename);
     fs.copyFileSync(actualFilename, expectedFilename);
   } else {
-    await compareScreenshots(actualFilename, expectedFilename);
+    await compareScreenshots(reportPath, actualFilename, expectedFilename);
   }
 });
 
