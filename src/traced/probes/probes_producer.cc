@@ -30,6 +30,7 @@
 #include "perfetto/ext/traced/traced.h"
 #include "perfetto/ext/tracing/core/trace_packet.h"
 #include "perfetto/ext/tracing/ipc/producer_ipc_client.h"
+#include "perfetto/tracing/core/basic_types.h"
 #include "perfetto/tracing/core/data_source_config.h"
 #include "perfetto/tracing/core/data_source_descriptor.h"
 #include "perfetto/tracing/core/forward_decls.h"
@@ -400,7 +401,12 @@ void ProbesProducer::StartDataSource(DataSourceInstanceID instance_id,
   if (data_source->started)
     return;
   if (config.trace_duration_ms() != 0) {
-    uint32_t timeout = 5000 + 2 * config.trace_duration_ms();
+    // We need to ensure this timeout is worse than the worst case
+    // time from us starting to traced managing to disable us.
+    // See 236814186#comment8 for context
+    uint32_t timeout =
+        2 * (kDefaultFlushTimeoutMs + config.trace_duration_ms() +
+             config.stop_timeout_ms());
     watchdogs_.emplace(
         instance_id, base::Watchdog::GetInstance()->CreateFatalTimer(
                          timeout, base::WatchdogCrashReason::kTraceDidntStop));
