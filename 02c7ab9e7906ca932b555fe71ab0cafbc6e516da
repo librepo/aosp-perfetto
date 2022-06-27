@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f508419f_061d0de6",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2750,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-27T18:19:51Z",
+      "side": 1,
+      "message": "Please don\u0027t add a test in ProtoTraceParser. Innstead add a diff test: rationale and guidance given at https://perfetto.dev/docs/analysis/trace-processor#testing",
+      "range": {
+        "startLine": 2664,
+        "startChar": 0,
+        "endLine": 2750,
+        "endChar": 0
+      },
+      "revId": "02c7ab9e7906ca932b555fe71ab0cafbc6e516da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
