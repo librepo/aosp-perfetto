@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fafa8f52_8bc6ea27",
+        "filename": "ui/src/frontend/keyboard_event_handler.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-06-27T13:50:41Z",
+      "side": 1,
+      "message": "IIRC such declaration will make the type of `tracksToSelect` to be `any[]`, which is something that loosens type checking for no good reason, please add a type declaration here",
+      "range": {
+        "startLine": 52,
+        "startChar": 8,
+        "endLine": 52,
+        "endChar": 22
+      },
+      "revId": "58168162206e3e00a803fff2b85466c8ee27e1cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f59831dc_94c5e35a",
+        "filename": "ui/src/frontend/keyboard_event_handler.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-06-27T13:50:41Z",
+      "side": 1,
+      "message": "Do you really need to have a separate declaration here? Typechecker should be smart enough to figure out that `selection` has `AreaSelection` type after your checks",
+      "range": {
+        "startLine": 56,
+        "startChar": 6,
+        "endLine": 56,
+        "endChar": 54
+      },
+      "revId": "58168162206e3e00a803fff2b85466c8ee27e1cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
