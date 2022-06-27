@@ -16,6 +16,121 @@
       "message": "Please take a look.",
       "revId": "1c4fbefb689ada2b0cb5a9677027c7c221513109",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4330fae6_6308a7a6",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-27T13:03:00Z",
+      "side": 1,
+      "message": "so, I like a lot of encapsulating this functionality into its own class, because this deals with a particular sub-protocol (the SYNC stuff).\nI also like the idea that this takes a binary stream in input, feels the right layering.\n\nThe one thing, instead, I cannot fully understand is why this is \"one\" instance, which causes the \"keeping track of streams\" to be spread across this class and the ohter one.\n\nIn my mind is cleaner if the new class you are introducing is just \"One per stream\", and here you keep track of the N instances (because you already keep track of streams)",
+      "range": {
+        "startLine": 97,
+        "startChar": 38,
+        "endLine": 97,
+        "endChar": 59
+      },
+      "revId": "1c4fbefb689ada2b0cb5a9677027c7c221513109",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f74ce7df_c8853735",
+        "filename": "ui/src/common/recordingV2/android_binary_uploader.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-27T13:03:00Z",
+      "side": 1,
+      "message": "just FYI I think adb largely ignores (or at least used to) the file mode. NOt sure if this was ever fixed, but don\u0027t assume this will work on all devices.\nIf you need a special mode (you will need it eventually to execute tracebox) do a separate shell(\u0027chmod 755 /path\u0027) invocation, don\u0027t rely on this.\n\nCode  is good as it is, leave it a constant, maybe add a comment explaining all this.",
+      "range": {
+        "startLine": 25,
+        "startChar": 6,
+        "endLine": 25,
+        "endChar": 22
+      },
+      "revId": "1c4fbefb689ada2b0cb5a9677027c7c221513109",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7bf1e4b_3ff9d58f",
+        "filename": "ui/src/common/recordingV2/android_binary_uploader.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-27T13:03:00Z",
+      "side": 1,
+      "message": "naming: \nI\u0027d call this something like AdbFileHandler o AdbSyncProtocol or AdbFS (as FileSystem). as this really deals with the sync protocol.\n\nUploader reminds me too much about networking stuff (e.g. upload to GGS, to an FTP server etc)",
+      "range": {
+        "startLine": 33,
+        "startChar": 13,
+        "endLine": 33,
+        "endChar": 34
+      },
+      "revId": "1c4fbefb689ada2b0cb5a9677027c7c221513109",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47def73f_850386a9",
+        "filename": "ui/src/common/recordingV2/recording_interfaces_v2.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-27T13:03:00Z",
+      "side": 1,
+      "message": "small naming note: to me this shoudl be just push()\n\n1. It reflects the name of  the correposnding adb \n2. It really works also with text files, there is not reason whh this should be limited to binaries.",
+      "range": {
+        "startLine": 107,
+        "startChar": 2,
+        "endLine": 107,
+        "endChar": 12
+      },
+      "revId": "1c4fbefb689ada2b0cb5a9677027c7c221513109",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d45113f8_69493cf9",
+        "filename": "ui/src/common/recordingV2/targets/android_webusb_target.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-27T13:03:00Z",
+      "side": 1,
+      "message": "can we use fetchWithTimeout (from http_utils.ts), so this doesn\u0027t hang forever if you have networking problems?",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 27
+      },
+      "revId": "1c4fbefb689ada2b0cb5a9677027c7c221513109",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
