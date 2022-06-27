@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "291cab6c_7d3f2c8e",
+        "filename": "src/trace_processor/trace_sorter.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-27T09:31:49Z",
+      "side": 1,
+      "message": "also at this point you should call shrink_to_fit() if you want to be more likely to free memory. clear() is not necessarily going to free memory.",
+      "range": {
+        "startLine": 177,
+        "startChar": 12,
+        "endLine": 177,
+        "endChar": 17
+      },
+      "revId": "d4cfa9d81c326d4bf1b6824864aa7587fdda53cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a587fc56_2754c87a",
         "filename": "src/trace_processor/trace_sorter_queue.h",
         "patchSetId": 1
