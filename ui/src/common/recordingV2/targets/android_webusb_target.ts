@@ -20,6 +20,7 @@ import {
   TRACEBOX_FETCH_TIMEOUT,
   TRACEBOX_UPLOAD_PATH,
 } from '../adb_targets_utils';
+import {extractAtraceCategories} from '../android_recording_utils';
 import {AdbKeyManager} from '../auth/adb_key_manager';
 import {
   DynamicTargetInfo,
@@ -68,7 +69,9 @@ export class AndroidWebusbTarget implements RecordingTargetV2 {
     const adbStream =
         await this.adbConnection.connectSocket('/dev/socket/traced_consumer');
 
+    let tracingSession;
     if (!this.dynamicTargetInfo) {
+      // 1. Fetch the API version from the device.
       const version = await this.adbConnection.shellAndGetOutput(
           'getprop ro.build.version.sdk');
       this.dynamicTargetInfo = {androidApiLevel: Number(version)};
@@ -76,15 +79,27 @@ export class AndroidWebusbTarget implements RecordingTargetV2 {
         this.factory.onTargetChange();
       }
 
-      // For older OS versions we push the tracebox binary.
+      // 2. For older OS versions we push the tracebox binary.
       if (this.dynamicTargetInfo.androidApiLevel < 29) {
         await this.pushTracebox();
       }
-    }
 
-    const tracingSession =
-        new TracedTracingSession(adbStream, tracingSessionListener);
-    await tracingSession.initConnection();
+      // 3. Start a tracing session.
+      tracingSession =
+          new TracedTracingSession(adbStream, tracingSessionListener);
+      await tracingSession.initConnection();
+
+      // 4. Await the QSS response.
+      this.dynamicTargetInfo.atraceCategories =
+          extractAtraceCategories(await tracingSession.queryServiceState());
+      if (this.factory.onTargetChange) {
+        this.factory.onTargetChange();
+      }
+    } else {
+      tracingSession =
+          new TracedTracingSession(adbStream, tracingSessionListener);
+      await tracingSession.initConnection();
+    }
     return tracingSession;
   }
 
