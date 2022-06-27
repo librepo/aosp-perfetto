@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67bf2491_c81b9a2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-06-27T02:43:05Z",
+      "side": 1,
+      "message": "lgtm but a few nits.",
+      "revId": "45b9d00fecda8946491800aa490c7d491cbc59be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f549576_aa380449",
+        "filename": "examples/sdk/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-06-27T02:43:05Z",
+      "side": 1,
+      "message": "nit: Let\u0027s call this `example_custom_data_source` too so the connection to the source file is clear.",
+      "range": {
+        "startLine": 31,
+        "startChar": 12,
+        "endLine": 31,
+        "endChar": 33
+      },
+      "revId": "45b9d00fecda8946491800aa490c7d491cbc59be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "537c02ca_2c60ca3f",
+        "filename": "examples/sdk/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-06-27T02:43:05Z",
+      "side": 1,
+      "message": "Why do we need these? Is it possible to fix the errors instead?",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 11
+      },
+      "revId": "45b9d00fecda8946491800aa490c7d491cbc59be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0912084_846c7d82",
+        "filename": "examples/sdk/example_custom_data_source.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-06-27T02:43:05Z",
+      "side": 1,
+      "message": "Build flags unfortunately don\u0027t work great with the SDK build, since they get hardcoded to the configuration that was used to generate the SDK.\n\nDo we really need a different output path per platform? Couldn\u0027t we rely on the user running this in a writable directory instead? If we do, let\u0027s use something like `mktemp` instead of hardcoding this per-platform.",
+      "range": {
+        "startLine": 95,
+        "startChar": 25,
+        "endLine": 95,
+        "endChar": 43
+      },
+      "revId": "45b9d00fecda8946491800aa490c7d491cbc59be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a64669ff_30b29f36",
+        "filename": "examples/sdk/example_custom_data_source.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-06-27T02:43:05Z",
+      "side": 1,
+      "message": "Shouldn\u0027t these be in the same namespace as the data source?",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 43
+      },
+      "revId": "45b9d00fecda8946491800aa490c7d491cbc59be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
