@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1af42dc7_29042f11",
+        "filename": "test/trace_processor/chrome/chrome_tasks_test.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-27T10:20:28Z",
+      "side": 1,
+      "message": "oops, thanks!",
+      "parentUuid": "5590779a_e88776fd",
+      "range": {
+        "startLine": 14,
+        "startChar": 34,
+        "endLine": 14,
+        "endChar": 37
+      },
+      "revId": "2c1b2369b0ca81476552860591df98601d54dd62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa732337_b93fb3cf",
