@@ -34,6 +34,24 @@
       "parentUuid": "9821bb8a_be711823",
       "revId": "20d441d65dd4ec2a262b69088b4965ff1bf576d9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f19cd4b_5bad3c5d",
+        "filename": "src/tracing/core/service_impl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-27T09:36:11Z",
+      "side": 1,
+      "message": "Yeah that\u0027s right. Typically we have ~3 buffers, anything would do.\nIf we had a SmallMap, I would have used that, but we don\u0027t.\nOn the why not unordered, it\u0027s beacuse they are more expensive memory-wise and not worth it when they are not perf sensitive.\n\nThe general rule is \"if in doubt, use map/set, you need a strong reason to use unordered_\". ANd also at that point we should discuss whether that should be a FlatHashMap then.\n\nSee\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:base/containers/README.md;l\u003d1?q\u003df:containers%20f:readme\u0026sq\u003d\u0026ss\u003dchromium",
+      "parentUuid": "14f23f00_830538eb",
+      "revId": "20d441d65dd4ec2a262b69088b4965ff1bf576d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
