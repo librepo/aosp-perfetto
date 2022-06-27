@@ -117,5 +117,7 @@ PERFETTO_CONFIG = struct(
         py_binary = None,
         py_library = None,
         py_proto_library = None,
+
+        go_proto_library = None,
     ),
 )
