@@ -22,6 +22,30 @@
       },
       "revId": "02c7ab9e7906ca932b555fe71ab0cafbc6e516da",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aae086d6_7fd6d7b0",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2750,
+      "author": {
+        "id": 1336478
+      },
+      "writtenOn": "2022-06-27T19:05:34Z",
+      "side": 1,
+      "message": "Got it. I sent you an email about how to add a diff test.",
+      "parentUuid": "f508419f_061d0de6",
+      "range": {
+        "startLine": 2664,
+        "startChar": 0,
+        "endLine": 2750,
+        "endChar": 0
+      },
+      "revId": "02c7ab9e7906ca932b555fe71ab0cafbc6e516da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

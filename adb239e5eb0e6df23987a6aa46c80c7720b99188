@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "42f53261_2bbf0d0d",
+        "filename": "src/trace_processor/importers/proto/android_probes_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1336478
+      },
+      "writtenOn": "2022-06-27T19:05:34Z",
+      "side": 1,
+      "message": "We will only set this stat once given the trace processor is unique to a single trace just like ParseAndroidPackagesList() above. I don\u0027t think there would be the case if the stat already exists if every trace processor is unique to a trace.",
+      "parentUuid": "cfe9f321_b7cc4b61",
+      "range": {
+        "startLine": 239,
+        "startChar": 28,
+        "endLine": 244,
+        "endChar": 0
+      },
+      "revId": "adb239e5eb0e6df23987a6aa46c80c7720b99188",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "24010e96_cd87c006",
         "filename": "src/trace_processor/importers/proto/android_probes_parser.cc",
         "patchSetId": 3
