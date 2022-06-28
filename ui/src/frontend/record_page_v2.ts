@@ -29,6 +29,7 @@ import {
 } from '../common/recordingV2/recording_error_handling';
 import {
   OnTargetChangeCallback,
+  ProbeConfiguration,
   RecordingTargetV2,
   TargetInfo,
   TracingSession,
@@ -57,7 +58,6 @@ import {publishBufferUsage} from './publish';
 import {autosaveConfigStore, recordConfigStore} from './record_config';
 import {
   AdvancedSettings,
-  AndroidSettings,
   Configurations,
   CpuSettings,
   GpuSettings,
@@ -67,6 +67,7 @@ import {
   RecSettings,
 } from './record_page';
 import {CodeSnippet} from './record_widgets';
+import {AndroidSettings} from './recording_probes';
 
 // Wraps a tracing session promise while the promise is being resolved (e.g.
 // while we are awaiting for ADB auth).
@@ -654,28 +655,57 @@ function getRecordContainer(subpage?: string): m.Vnode<any, any> {
     return m('.record-container', components);
   }
 
-  const SECTIONS: {[property: string]: (cssClass: string) => m.Child} = {
-    buffers: RecSettings,
-    instructions: Instructions,
-    config: Configurations,
-    cpu: CpuSettings,
-    gpu: GpuSettings,
-    power: PowerSettings,
-    memory: MemorySettings,
-    android: AndroidSettings,
-    advanced: AdvancedSettings,
+  const SECTIONS: {
+    [property: string]: (
+        cssClass: string, probeConfiguration?: ProbeConfiguration) => m.Child
+  } = {
+    'BUFFERS': RecSettings,
+    'INSTRUCTIONS': Instructions,
+    'CONFIG': Configurations,
   };
+
+  const targetProbes = targetInfo.probes;
+  for (const probe of targetProbes.keys()) {
+    switch (probe) {
+      case 'ANDROID':
+        SECTIONS[probe] = AndroidSettings;
+        continue;
+      case 'CPU':
+        SECTIONS[probe] = CpuSettings;
+        continue;
+      case 'GPU':
+        SECTIONS[probe] = GpuSettings;
+        continue;
+      case 'POWER':
+        SECTIONS[probe] = PowerSettings;
+        continue;
+      case 'MEMORY':
+        SECTIONS[probe] = MemorySettings;
+        continue;
+      case 'ADVANCED':
+        SECTIONS[probe] = AdvancedSettings;
+        continue;
+      default:
+        throw new RecordingError(
+            'Trying to display settings for an unknown probe.');
+    }
+  }
 
   const pages: m.Children = [];
   // we need to remove the `/` character from the route
-  let routePage = subpage ? subpage.substr(1) : '';
+  let routePage = subpage ? subpage.substr(1).toUpperCase() : '';
   if (!Object.keys(SECTIONS).includes(routePage)) {
     routePage = 'buffers';
   }
   pages.push(recordMenu(routePage));
   for (const key of Object.keys(SECTIONS)) {
     const cssClass = routePage === key ? '.active' : '';
-    pages.push(SECTIONS[key](cssClass));
+    if (key === 'ANDROID') {
+      // We only have custom probes for 'ANDROID' (atrace).
+      pages.push(SECTIONS[key](cssClass, targetProbes.get(key)));
+    } else {
+      pages.push(SECTIONS[key](cssClass));
+    }
   }
   components.push(m('.record-container-content', pages));
   return m('.record-container', components);

@@ -14,6 +14,8 @@
 
 import {AdbConnectionOverWebsocket} from '../adb_connection_over_websocket';
 import {
+  ProbeConfiguration,
+  RecordingProbe,
   RecordingTargetV2,
   TargetInfo,
   TracingSession,
@@ -23,6 +25,17 @@ import {TracedTracingSession} from '../traced_tracing_session';
 
 export class AndroidWebsocketTarget implements RecordingTargetV2 {
   private adbConnection: AdbConnectionOverWebsocket;
+  // TODO(octaviant): maybe create an abstract class to move common logic
+  // between AndroidWebusbTarget and AndroidWebsocketTarget.
+  private probes = new Map<RecordingProbe, ProbeConfiguration>([
+    ['ANDROID', {}],
+    ['CPU', {}],
+    ['GPU', {}],
+    ['POWER', {}],
+    ['MEMORY', {}],
+    ['ADVANCED', {}],
+  ]);
+  // TODO(octaviant): add 'CHROME' probes for Android
 
   constructor(private serialNumber: string, websocketUrl: string) {
     this.adbConnection =
@@ -36,6 +49,7 @@ export class AndroidWebsocketTarget implements RecordingTargetV2 {
       // once aosp/2127460 is in
       dynamicTargetInfo: undefined,
       name: this.serialNumber + ' WebSocket',
+      probes: this.probes,
     };
   }
 
