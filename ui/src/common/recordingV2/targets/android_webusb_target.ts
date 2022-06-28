@@ -17,11 +17,13 @@ import {assertExists} from '../../../base/logging';
 import {VERSION} from '../../../gen/perfetto_version';
 import {AdbConnectionOverWebusb} from '../adb_connection_over_webusb';
 import {
+  extractAtraceCategories,
   TRACEBOX_FETCH_TIMEOUT,
   TRACEBOX_UPLOAD_PATH,
 } from '../adb_targets_utils';
 import {AdbKeyManager} from '../auth/adb_key_manager';
 import {
+  CustomAtrace,
   DynamicTargetInfo,
   ProbeConfiguration,
   RecordingProbe,
@@ -84,22 +86,42 @@ export class AndroidWebusbTarget implements RecordingTargetV2 {
         await this.adbConnection.connectSocket('/dev/socket/traced_consumer');
 
     if (!this.dynamicTargetInfo) {
+      // 1. Fetch the API version from the device.
       const version = await this.adbConnection.shellAndGetOutput(
           'getprop ro.build.version.sdk');
       this.dynamicTargetInfo = {androidApiLevel: Number(version)};
+
       if (this.factory.onTargetChange) {
         this.factory.onTargetChange();
       }
 
-      // For older OS versions we push the tracebox binary.
+      // 2. For older OS versions we push the tracebox binary.
       if (this.dynamicTargetInfo.androidApiLevel < 29) {
         await this.pushTracebox();
       }
     }
 
+    // 3. Start a tracing session.
     const tracingSession =
         new TracedTracingSession(adbStream, tracingSessionListener);
     await tracingSession.initConnection();
+
+    if (!assertExists(this.probes.get('ANDROID')).customCategories) {
+      // 4. Await the QSS response.
+      const atraceCategories =
+          extractAtraceCategories(await tracingSession.queryServiceState());
+      if (atraceCategories) {
+        const customAtrace: CustomAtrace = {
+          type: 'ATRACE',
+          categories: atraceCategories,
+        };
+        this.probes.set('ANDROID', {customCategories: [customAtrace]});
+      }
+
+      if (this.factory.onTargetChange) {
+        this.factory.onTargetChange();
+      }
+    }
     return tracingSession;
   }
 
