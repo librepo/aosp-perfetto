@@ -89,6 +89,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98737e94_69a3212e",
+        "filename": "src/trace_processor/trace_sorter.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-28T13:23:01Z",
+      "side": 1,
+      "message": "It is enough. As I said, I just think `clear` is clearer than `resize(0)` when reading this code.",
+      "parentUuid": "de2134f3_ab19eb97",
+      "range": {
+        "startLine": 177,
+        "startChar": 12,
+        "endLine": 177,
+        "endChar": 17
+      },
+      "revId": "d4cfa9d81c326d4bf1b6824864aa7587fdda53cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a587fc56_2754c87a",
