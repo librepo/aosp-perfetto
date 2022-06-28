@@ -55,12 +55,20 @@ export interface AndroidTargetInfo {
   dynamicTargetInfo?: DynamicTargetInfo;
 }
 
-export interface OtherTargetInfo {
+export interface ChromeTargetInfo {
   name: string;
-  targetType: 'CHROME'|'CHROME_OS'|'LINUX';
+  isExtensionInstalled: boolean;
+  targetType: 'CHROME'|'CHROME_OS';
 }
 
-export type TargetInfo = AndroidTargetInfo|OtherTargetInfo;
+export interface LinuxTargetInfo {
+  name: string;
+  targetType: 'LINUX';
+}
+
+// Holds information about a target. It's used by the logic which generates a
+// config.
+export type TargetInfo = AndroidTargetInfo|ChromeTargetInfo|LinuxTargetInfo;
 
 // RecordingTargetV2 is subclassed by Android devices and the Chrome browser/OS.
 // It creates tracing sessions which are used by the UI. For Android, it manages

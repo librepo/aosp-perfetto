@@ -1,0 +1,60 @@
+// Copyright (C) 2022 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+import {ChromeTracedTracingSession} from '../chrome_traced_tracing_session';
+import {RecordingError} from '../recording_error_handling';
+import {
+  ChromeTargetInfo,
+  RecordingTargetV2,
+  TracingSession,
+  TracingSessionListener,
+} from '../recording_interfaces_v2';
+
+export const EXTENSION_ID = 'lfmkphfpdbjijhpomgecfikhfohaoine';
+export const EXTENSION_URL =
+    `https://chrome.google.com/webstore/detail/perfetto-ui/${EXTENSION_ID}`;
+export const EXTENSION_NOT_INSTALLED =
+    `To trace Chrome from the Perfetto UI, you need to install our Chrome extension from ${
+        EXTENSION_URL} and then reload this page.`;
+
+export class ChromeTarget implements RecordingTargetV2 {
+  constructor(private name: string, private targetType: 'CHROME'|'CHROME_OS') {}
+
+  getInfo(): ChromeTargetInfo {
+    // TODO(octaviant): fetch the OS from the adb connection
+    return {
+      targetType: this.targetType,
+      name: this.name,
+      isExtensionInstalled: !!chrome.runtime,
+    };
+  }
+
+  async createTracingSession(tracingSessionListener: TracingSessionListener):
+      Promise<TracingSession> {
+    if (!chrome.runtime) {
+      throw new RecordingError(EXTENSION_NOT_INSTALLED);
+    }
+    const tracingSession =
+        new ChromeTracedTracingSession(tracingSessionListener);
+    await tracingSession.initConnection();
+
+    // TODO: get chrome categories
+
+    return tracingSession;
+  }
+
+  disconnect(_disconnectMessage?: string): Promise<void> {
+    return Promise.resolve(undefined);
+  }
+}

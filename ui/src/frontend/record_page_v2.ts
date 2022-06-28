@@ -28,6 +28,7 @@ import {
   showRecordingModal,
 } from '../common/recordingV2/recording_error_handling';
 import {
+  ChromeTargetInfo,
   OnTargetChangeCallback,
   RecordingTargetV2,
   TargetInfo,
@@ -159,6 +160,11 @@ const tracingSessionListener: TracingSessionListener = {
     clearRecordingState();
   },
 };
+
+function isChromeTargetInfo(targetInfo: TargetInfo):
+    targetInfo is ChromeTargetInfo {
+  return ['CHROME', 'CHROME_OS'].includes(targetInfo.targetType);
+}
 
 function RecordHeader() {
   const platformSelection = RecordingPlatformSelection();
@@ -322,6 +328,7 @@ function RecordingNotes() {
           `sideload the latest version of
          Perfetto.`));
 
+  // TODO: maybe remove this
   const msgChrome =
       m('.note',
         `To trace Chrome from the Perfetto UI, you need to install our `,
@@ -351,6 +358,9 @@ function RecordingNotes() {
     notes.push(msgZeroProbes);
   }
 
+  // TODO(octaviant): This way of listing recording problems doesn't show links,
+  // only strings so it regresses the UX. Either change listRecordingProblems to
+  // return string|Link[] or return mithril components.
   targetFactoryRegistry.listRecordingProblems().map((recordingProblem) => {
     notes.push(m('.note', recordingProblem));
   });
@@ -361,7 +371,7 @@ function RecordingNotes() {
     switch (targetInfo.targetType) {
       case 'CHROME':
       case 'CHROME_OS':
-        if (!globals.state.extensionInstalled) notes.push(msgChrome);
+        if (!targetInfo.isExtensionInstalled) notes.push(msgChrome);
         break;
       case 'LINUX':
         notes.push(msgLinux);
@@ -389,8 +399,7 @@ function RecordingNotes() {
 function RecordingSnippet() {
   const targetInfo = assertExists(recordingTargetV2).getInfo();
   // We don't need commands to start tracing on chrome
-  if (targetInfo.targetType === 'CHROME') {
-    if (!globals.state.extensionInstalled) return undefined;
+  if (isChromeTargetInfo(targetInfo)) {
     return m(
         'div',
         m('label', `To trace Chrome from the Perfetto UI you just have to press
@@ -459,7 +468,8 @@ function RecordingButtons() {
   if (targetType === 'ANDROID' &&
       globals.state.recordConfig.mode !== 'LONG_TRACE') {
     buttons.push(start);
-  } else if (targetType === 'CHROME' && globals.state.extensionInstalled) {
+  } else if (
+      isChromeTargetInfo(targetInfo) && targetInfo.isExtensionInstalled) {
     buttons.push(start);
   }
   return m('.button', buttons);
@@ -498,14 +508,10 @@ function onStartRecordingPressed(): void {
 
   const target = assertExists(recordingTargetV2);
   const targetInfo = target.getInfo();
-  if (targetInfo.targetType === 'ANDROID' ||
-      targetInfo.targetType === 'CHROME') {
-    globals.logging.logEvent(
-        'Record Trace',
-        `Record trace (${targetInfo.targetType}${targetInfo.targetType})`);
-    const traceConfig = genTraceConfig(globals.state.recordConfig, targetInfo);
-    tracingSessionWrapper = new TracingSessionWrapper(traceConfig, target);
-  }
+  globals.logging.logEvent(
+      'Record Trace', `Record trace (${targetInfo.targetType})`);
+  const traceConfig = genTraceConfig(globals.state.recordConfig, targetInfo);
+  tracingSessionWrapper = new TracingSessionWrapper(traceConfig, target);
   globals.rafScheduler.scheduleFullRedraw();
 }
 

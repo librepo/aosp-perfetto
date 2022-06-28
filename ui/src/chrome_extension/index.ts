@@ -29,6 +29,7 @@ if (window.chrome) {
 
 function onUIMessage(
     message: {method: string, requestData: string}, port: chrome.runtime.Port) {
+  console.log('in extension, received message: ' + JSON.stringify(message));
   if (message.method === 'ExtensionVersion') {
     port.postMessage({version: chrome.runtime.getManifest().version});
     return;

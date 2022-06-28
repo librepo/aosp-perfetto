@@ -20,8 +20,11 @@ import {perfetto} from '../gen/protos';
 export function extractTraceConfig(enableTracingRequest: Uint8Array):
     Uint8Array|undefined {
   try {
+    console.log(
+        'enableTracingRequest: ' + JSON.stringify(enableTracingRequest));
     const enableTracingObject =
         perfetto.protos.EnableTracingRequest.decode(enableTracingRequest);
+    console.log('enableTracingObject: ' + JSON.stringify(enableTracingObject));
     if (!enableTracingObject.traceConfig) return undefined;
     return perfetto.protos.TraceConfig.encode(enableTracingObject.traceConfig)
         .finish();

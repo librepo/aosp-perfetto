@@ -15,6 +15,7 @@
 import {
   showAllowUSBDebugging,
   showConnectionLostError,
+  showExtensionNotInstalled,
   showIssueParsingTheTracedResponse,
   showNoDeviceSelected,
   showWebsocketConnectionIssue,
@@ -25,6 +26,7 @@ import {
   WEBSOCKET_UNABLE_TO_CONNECT,
 } from './adb_connection_over_websocket';
 import {OnMessageCallback} from './recording_interfaces_v2';
+import {EXTENSION_NOT_INSTALLED} from './targets/chrome_target';
 import {
   PARSING_UNABLE_TO_DECODE_METHOD,
   PARSING_UNKNWON_REQUEST_ID,
@@ -89,6 +91,8 @@ export function showRecordingModal(message: string): void {
     showNoDeviceSelected();
   } else if (WEBSOCKET_UNABLE_TO_CONNECT === message) {
     showWebsocketConnectionIssue(message);
+  } else if (message === EXTENSION_NOT_INSTALLED) {
+    showExtensionNotInstalled();
   } else if (isParsingError(message)) {
     showIssueParsingTheTracedResponse(message);
   } else {
