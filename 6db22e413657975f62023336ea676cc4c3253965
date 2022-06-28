@@ -16,6 +16,23 @@
       "message": "please take a look, thanks!",
       "revId": "6db22e413657975f62023336ea676cc4c3253965",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "046b3ee0_faac17fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-28T18:30:41Z",
+      "side": 1,
+      "message": "I don\u0027t have the knowledge to decide UI related things to deferring to Hector/Octavian here.",
+      "revId": "6db22e413657975f62023336ea676cc4c3253965",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
