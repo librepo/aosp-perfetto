@@ -16,6 +16,24 @@
       "message": "LGTM, but it looks like you\u0027ll have to rebaseline screenshot tests again",
       "revId": "b07341435948e437ca6a8b1b79732b27f8b92aa4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a9bbe23_759f1172",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-28T16:20:53Z",
+      "side": 1,
+      "message": "aosp/2137672 has fixed the failing test.",
+      "parentUuid": "f8d2cbe7_f8b48c30",
+      "revId": "b07341435948e437ca6a8b1b79732b27f8b92aa4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
