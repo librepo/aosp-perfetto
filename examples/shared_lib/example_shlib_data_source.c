@@ -33,6 +33,35 @@
 /*::perfetto::protos::pbzero::TestEvent::TestPayload::kStrFieldNumber*/
 #define TEST_EVENT_TEST_PAYLOAD_STR 1
 
+static void* custom_on_setup(PerfettoInstanceIndex inst_id,
+                             void* ds_config,
+                             size_t ds_config_size,
+                             void* user_arg) {
+  void* state = malloc(1);
+  (void)ds_config;
+  (void)ds_config_size;
+  printf("On SETUP inst_id: %u, user_arg:%p state:%p\n", inst_id, user_arg,
+         state);
+  return state;
+}
+
+static void custom_on_start(PerfettoInstanceIndex inst_id,
+                            void* user_arg,
+                            void* inst_ctx) {
+  printf("On START inst_id: %u, user_arg:%p, inst_ctx:%p\n", inst_id, user_arg,
+         inst_ctx);
+}
+
+static void custom_on_stop(PerfettoInstanceIndex inst_id,
+                           void* user_arg,
+                           void* inst_ctx,
+                           struct PerfettoDsTypeOnStopArgs* args) {
+  (void)args;
+  printf("On STOP inst_id: %u, user_arg:%p, inst_ctx:%p\n", inst_id, user_arg,
+         inst_ctx);
+  free(inst_ctx);
+}
+
 static void* custom_create_tls(PerfettoInstanceIndex inst_id,
                                struct PerfettoDsTracerImpl* tracer,
                                void* user_arg) {
@@ -57,6 +86,9 @@ static void custom_free(void* c) {
 }
 
 static struct PerfettoDsTypeCallbacks custom_callbacks = {
+    .on_setup_cb = custom_on_setup,
+    .on_start_cb = custom_on_start,
+    .on_stop_cb = custom_on_stop,
     .on_create_tls_cb = custom_create_tls,
     .on_delete_tls_cb = custom_free,
     .on_create_incr_cb = custom_create_incr,
