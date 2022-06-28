@@ -77,7 +77,8 @@ int main(void) {
       void* incr_state = PerfettoDsTypeGetIncrementalState(&custom, &ctx);
       struct PerfettoPbMsgWriter writer = PerfettoDsTypeTracerNewPacket(&ctx);
       struct PerfettoPbMsg buf;
-      printf("TRACING: tls_state: %p, incr_state: %p\n", tls_state, incr_state);
+      printf("TRACING: inst: %d tls_state: %p, incr_state: %p\n",
+             ctx.impl.inst_id, tls_state, incr_state);
       PerfettoPbMsgInit(&buf, &writer);
 
       PerfettoPbMsgAppendType0Field(&buf, TRACE_PACKET_TIMESTAMP, 42);
@@ -100,6 +101,7 @@ int main(void) {
         PerfettoPbMsgEndNested(&buf);
       }
       PerfettoDsTypeTracerFinishPacket(&ctx, &buf);
+      PERFETTO_DS_TYPE_TRACE_BREAK(custom, ctx);
     }
     thrd_sleep(&(struct timespec){.tv_sec = 1}, NULL);
   }
