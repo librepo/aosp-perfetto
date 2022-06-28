@@ -14,8 +14,30 @@
 
 // In case the device doesn't have the tracebox, we upload the latest version
 // to this path.
+import {assertExists} from '../../base/logging';
+import {DataSource} from '../protos';
+
 export const TRACEBOX_UPLOAD_PATH = '/data/local/tmp/tracebox';
 
 // Experimentally, this takes 900ms on the first fetch and 20-30ms after
 // because of caching.
 export const TRACEBOX_FETCH_TIMEOUT = 4000;
+
+// Extract atrace categories from the datasources. Used to show custom atrace
+// categories for a target.
+export function extractAtraceCategories(dataSources: Map<string, DataSource>):
+    Map<string, string>|undefined {
+  const atraces = dataSources.get('linux.ftrace')
+                      ?.dsDescriptor?.ftraceDescriptor?.atraceCategories;
+  if (!atraces) {
+    return undefined;
+  }
+
+  const atraceCategories = new Map<string, string>();
+  for (const atrace of atraces) {
+    if (atrace.name) {
+      atraceCategories.set(atrace.name, assertExists(atrace.description));
+    }
+  }
+  return atraceCategories;
+}
