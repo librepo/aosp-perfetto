@@ -230,6 +230,11 @@ function main() {
 
   initController(msg);
 
+  // Initialize all plugins:
+  for (const plugin of pluginRegistry.values()) {
+    plugin.activate();
+  }
+
   const dispatch = (action: DeferredAction) => {
     frontendApi.dispatchMultiple([action]);
   };
