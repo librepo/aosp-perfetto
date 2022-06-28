@@ -21,7 +21,6 @@ import {featureFlags} from '../common/feature_flags';
 import {MeminfoCounters, VmstatCounters} from '../common/protos';
 import {
   AdbRecordingTarget,
-  getBuiltinChromeCategoryList,
   getDefaultRecordingTargets,
   hasActiveProbes,
   isAdbTarget,
@@ -49,9 +48,7 @@ import {
   recordTargetStore,
 } from './record_config';
 import {
-  CategoriesCheckboxList,
   CodeSnippet,
-  CompactProbe,
   Dropdown,
   DropdownAttrs,
   Probe,
@@ -63,6 +60,7 @@ import {
   Toggle,
   ToggleAttrs,
 } from './record_widgets';
+import {ChromeSettings} from './recording_probes';
 
 export const PERSIST_CONFIG_FLAG = featureFlags.register({
   id: 'persistConfigsUI',
@@ -672,89 +670,6 @@ export function AndroidSettings(cssClass: string) {
         setEnabled: (cfg, val) => cfg.androidFrameTimeline = val,
         isEnabled: (cfg) => cfg.androidFrameTimeline,
       } as ProbeAttrs));
-}
-
-
-export function ChromeSettings(cssClass: string) {
-  return m(
-      `.record-section${cssClass}`,
-      CompactProbe({
-        title: 'Task scheduling',
-        setEnabled: (cfg, val) => cfg.taskScheduling = val,
-        isEnabled: (cfg) => cfg.taskScheduling,
-      }),
-      CompactProbe({
-        title: 'IPC flows',
-        setEnabled: (cfg, val) => cfg.ipcFlows = val,
-        isEnabled: (cfg) => cfg.ipcFlows,
-      }),
-      CompactProbe({
-        title: 'Javascript execution',
-        setEnabled: (cfg, val) => cfg.jsExecution = val,
-        isEnabled: (cfg) => cfg.jsExecution,
-      }),
-      CompactProbe({
-        title: 'Web content rendering, layout and compositing',
-        setEnabled: (cfg, val) => cfg.webContentRendering = val,
-        isEnabled: (cfg) => cfg.webContentRendering,
-      }),
-      CompactProbe({
-        title: 'UI rendering & surface compositing',
-        setEnabled: (cfg, val) => cfg.uiRendering = val,
-        isEnabled: (cfg) => cfg.uiRendering,
-      }),
-      CompactProbe({
-        title: 'Input events',
-        setEnabled: (cfg, val) => cfg.inputEvents = val,
-        isEnabled: (cfg) => cfg.inputEvents,
-      }),
-      CompactProbe({
-        title: 'Navigation & Loading',
-        setEnabled: (cfg, val) => cfg.navigationAndLoading = val,
-        isEnabled: (cfg) => cfg.navigationAndLoading,
-      }),
-      CompactProbe({
-        title: 'Chrome Logs',
-        setEnabled: (cfg, val) => cfg.chromeLogs = val,
-        isEnabled: (cfg) => cfg.chromeLogs,
-      }),
-      ChromeCategoriesSelection());
-}
-
-function ChromeCategoriesSelection() {
-  // If we are attempting to record via the Chrome extension, we receive the
-  // list of actually supported categories via DevTools. Otherwise, we fall back
-  // to an integrated list of categories from a recent version of Chrome.
-  let categories = globals.state.chromeCategories;
-  if (!categories || !isChromeTarget(globals.state.recordingTarget)) {
-    categories = getBuiltinChromeCategoryList();
-  }
-
-  const defaultCategories = new Map<string, string>();
-  const disabledByDefaultCategories = new Map<string, string>();
-  const disabledPrefix = 'disabled-by-default-';
-  categories.forEach((cat) => {
-    if (cat.startsWith(disabledPrefix)) {
-      disabledByDefaultCategories.set(cat, cat.replace(disabledPrefix, ''));
-    } else {
-      defaultCategories.set(cat, cat);
-    }
-  });
-
-  return m(
-      '.chrome-categories',
-      m(CategoriesCheckboxList, {
-        categories: defaultCategories,
-        title: 'Additional categories',
-        get: (cfg) => cfg.chromeCategoriesSelected,
-        set: (cfg, val) => cfg.chromeCategoriesSelected = val,
-      }),
-      m(CategoriesCheckboxList, {
-        categories: disabledByDefaultCategories,
-        title: 'High overhead categories',
-        get: (cfg) => cfg.chromeHighOverheadCategoriesSelected,
-        set: (cfg, val) => cfg.chromeHighOverheadCategoriesSelected = val,
-      }));
 }
 
 export function AdvancedSettings(cssClass: string) {
@@ -1467,7 +1382,10 @@ function recordMenu(routePage: string) {
 
 export const RecordPage = createPage({
   view({attrs}: m.Vnode<PageAttrs>) {
-    const SECTIONS: {[property: string]: (cssClass: string) => m.Child} = {
+    const SECTIONS: {
+      [property: string]: (cssClass: string, targetCategories?: string[]) =>
+          m.Child
+    } = {
       buffers: RecSettings,
       instructions: Instructions,
       config: Configurations,
@@ -1488,7 +1406,11 @@ export const RecordPage = createPage({
     }
     for (const key of Object.keys(SECTIONS)) {
       const cssClass = routePage === key ? '.active' : '';
-      pages.push(SECTIONS[key](cssClass));
+      if (key === 'chrome') {
+        pages.push(SECTIONS[key](cssClass, globals.state.chromeCategories));
+      } else {
+        pages.push(SECTIONS[key](cssClass));
+      }
     }
 
     return m(
