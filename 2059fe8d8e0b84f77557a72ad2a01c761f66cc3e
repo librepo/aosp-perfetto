@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13f6a548_997ba1bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-28T16:27:55Z",
+      "side": 1,
+      "message": "AH well spotted, very subtle indeed.\nWe should get those lock annotations :)",
+      "revId": "2059fe8d8e0b84f77557a72ad2a01c761f66cc3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "170af0d7_9690599e",
+        "filename": "include/perfetto/tracing/locked_handle.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-06-28T16:27:55Z",
+      "side": 1,
+      "message": "is there anything else left using this ctor? if not maybe we should just delete it.\nIf yes, ignore this comment",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 77
+      },
+      "revId": "2059fe8d8e0b84f77557a72ad2a01c761f66cc3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
