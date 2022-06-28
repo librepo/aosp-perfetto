@@ -16,6 +16,23 @@
       "message": "PTAL?",
       "revId": "818bee2e9d4dd141b91ed8c812dca87a015a6e64",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7378fad8_6c2b4482",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-06-28T13:49:05Z",
+      "side": 1,
+      "message": "Does this solve your original problem though? I\u0027ve opened a trace in the CI built version and see things like this: https://screenshot.googleplex.com/3HkKcE4eyT7frN7",
+      "revId": "818bee2e9d4dd141b91ed8c812dca87a015a6e64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
