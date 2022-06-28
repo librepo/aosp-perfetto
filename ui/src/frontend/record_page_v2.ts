@@ -67,6 +67,7 @@ import {
   RecSettings,
 } from './record_page';
 import {CodeSnippet} from './record_widgets';
+import {ChromeSettings} from './recording_probes';
 
 // Wraps a tracing session promise while the promise is being resolved (e.g.
 // while we are awaiting for ADB auth).
@@ -515,6 +516,12 @@ function clearRecordingState() {
 }
 
 function recordMenu(routePage: string) {
+  const chromeProbe =
+      m('a[href="#!/record/chrome"]',
+        m(`li${routePage === 'chrome' ? '.active' : ''}`,
+          m('i.material-icons', 'laptop_chromebook'),
+          m('.title', 'Chrome'),
+          m('.sub', 'Chrome traces')));
   const cpuProbe =
       m('a[href="#!/record/cpu"]',
         m(`li${routePage === 'cpu' ? '.active' : ''}`,
@@ -555,7 +562,9 @@ function recordMenu(routePage: string) {
   const targetType = assertExists(recordingTargetV2).getInfo().targetType;
   const probes = [];
   if (targetType === 'CHROME_OS' || targetType === 'LINUX') {
-    probes.push(cpuProbe, powerProbe, memoryProbe, advancedProbe);
+    probes.push(cpuProbe, powerProbe, memoryProbe, chromeProbe, advancedProbe);
+  } else if (targetType === 'CHROME') {
+    probes.push(chromeProbe);
   } else {
     probes.push(
         cpuProbe,
@@ -563,6 +572,7 @@ function recordMenu(routePage: string) {
         powerProbe,
         memoryProbe,
         androidProbe,
+        chromeProbe,
         advancedProbe);
   }
 
@@ -654,7 +664,10 @@ function getRecordContainer(subpage?: string): m.Vnode<any, any> {
     return m('.record-container', components);
   }
 
-  const SECTIONS: {[property: string]: (cssClass: string) => m.Child} = {
+  const SECTIONS: {
+    [property: string]: (cssClass: string, targetCategories?: string[]) =>
+        m.Child
+  } = {
     buffers: RecSettings,
     instructions: Instructions,
     config: Configurations,
@@ -663,6 +676,7 @@ function getRecordContainer(subpage?: string): m.Vnode<any, any> {
     power: PowerSettings,
     memory: MemorySettings,
     android: AndroidSettings,
+    chrome: ChromeSettings,
     advanced: AdvancedSettings,
   };
 
@@ -675,6 +689,13 @@ function getRecordContainer(subpage?: string): m.Vnode<any, any> {
   pages.push(recordMenu(routePage));
   for (const key of Object.keys(SECTIONS)) {
     const cssClass = routePage === key ? '.active' : '';
+    // TODO(octaviant): refactor this logic as part of aosp/2138613 and its
+    // chain
+    if (key === 'chrome') {
+      pages.push(SECTIONS[key](cssClass, globals.state.chromeCategories));
+    } else {
+      pages.push(SECTIONS[key](cssClass));
+    }
     pages.push(SECTIONS[key](cssClass));
   }
   components.push(m('.record-container-content', pages));
