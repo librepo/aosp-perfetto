@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a459c334_eb7ab847",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-28T13:24:00Z",
+      "side": 1,
+      "message": "Hector is more familiar with the UI so delegating to him. LGTM from my side though.",
+      "revId": "60061c4339641bad2a399fc77add97f6948e5d91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
