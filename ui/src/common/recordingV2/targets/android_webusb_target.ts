@@ -23,6 +23,8 @@ import {
 import {AdbKeyManager} from '../auth/adb_key_manager';
 import {
   DynamicTargetInfo,
+  ProbeConfiguration,
+  RecordingProbe,
   RecordingTargetV2,
   TargetInfo,
   TracingSession,
@@ -36,6 +38,18 @@ import {TracedTracingSession} from '../traced_tracing_session';
 export class AndroidWebusbTarget implements RecordingTargetV2 {
   private adbConnection: AdbConnectionOverWebusb;
   private dynamicTargetInfo?: DynamicTargetInfo;
+  // TODO(octaviant): maybe create an abstract class to move common logic
+  // between AndroidWebusbTarget and AndroidWebsocketTarget.
+  private probes = new Map<RecordingProbe, ProbeConfiguration>([
+    ['CPU', {}],
+    ['GPU', {}],
+    ['POWER', {}],
+    ['MEMORY', {}],
+    ['ANDROID', {}],
+    ['ADVANCED', {}],
+  ]);
+  // TODO(octaviant): add 'CHROME' probes for Android after merging the Chrome
+  // UI changes.
 
   constructor(
       private factory: AndroidWebusbTargetFactory, private device: USBDevice,
@@ -51,6 +65,7 @@ export class AndroidWebusbTarget implements RecordingTargetV2 {
       // The method 'fetchInfo' will populate this after ADB authorization.
       dynamicTargetInfo: this.dynamicTargetInfo,
       name,
+      probes: this.probes,
     };
   }
 
