@@ -245,6 +245,7 @@ perfetto_cc_library(
         ":src_traced_probes_probes",
         ":src_traced_probes_probes_src",
         ":src_traced_probes_ps_ps",
+        ":src_traced_probes_statsd_statsd",
         ":src_traced_probes_sys_stats_sys_stats",
         ":src_traced_probes_system_info_system_info",
         ":src_traced_service_service",
@@ -313,12 +314,14 @@ perfetto_cc_library(
         ":protos_perfetto_trace_power_zero",
         ":protos_perfetto_trace_profiling_zero",
         ":protos_perfetto_trace_ps_zero",
+        ":protos_perfetto_trace_statsd_cpp",
         ":protos_perfetto_trace_statsd_zero",
         ":protos_perfetto_trace_sys_stats_zero",
         ":protos_perfetto_trace_system_info_zero",
         ":protos_perfetto_trace_track_event_cpp",
         ":protos_perfetto_trace_track_event_zero",
         ":protos_perfetto_trace_translation_zero",
+        ":protos_third_party_statsd_config_zero",
         ":protozero",
         ":src_base_base",
     ],
@@ -1885,6 +1888,15 @@ perfetto_filegroup(
     srcs = [
         "src/traced/probes/ps/process_stats_data_source.cc",
         "src/traced/probes/ps/process_stats_data_source.h",
+    ],
+)
+
+# GN target: //src/traced/probes/statsd:statsd
+perfetto_filegroup(
+    name = "src_traced_probes_statsd_statsd",
+    srcs = [
+        "src/traced/probes/statsd/statsd_data_source.cc",
+        "src/traced/probes/statsd/statsd_data_source.h",
     ],
 )
 
@@ -3516,6 +3528,15 @@ perfetto_cc_protozero_library(
     ],
 )
 
+# GN target: //protos/perfetto/trace/statsd:cpp
+perfetto_cc_protocpp_library(
+    name = "protos_perfetto_trace_statsd_cpp",
+    deps = [
+        ":protos_perfetto_common_cpp",
+        ":protos_perfetto_trace_statsd_protos",
+    ],
+)
+
 # GN target: //protos/perfetto/trace/statsd:source_set
 perfetto_proto_library(
     name = "protos_perfetto_trace_statsd_protos",
@@ -3705,6 +3726,25 @@ perfetto_cc_protozero_library(
     name = "protos_third_party_pprof_zero",
     deps = [
         ":protos_third_party_pprof_protos",
+    ],
+)
+
+# GN target: //protos/third_party/statsd:config_source_set
+perfetto_proto_library(
+    name = "protos_third_party_statsd_config_protos",
+    srcs = [
+        "protos/third_party/statsd/shell_config.proto",
+    ],
+    visibility = [
+        PERFETTO_CONFIG.proto_library_visibility,
+    ],
+)
+
+# GN target: //protos/third_party/statsd:config_zero
+perfetto_cc_protozero_library(
+    name = "protos_third_party_statsd_config_zero",
+    deps = [
+        ":protos_third_party_statsd_config_protos",
     ],
 )
 
