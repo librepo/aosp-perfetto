@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f8e950a_76fcca37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-28T16:51:08Z",
+      "side": 1,
+      "message": "This seems to teach the individual targets about the vagaries of the recording page UI. (i.e. now every target knows the names of each of the tabs in the side of the recording page). I think it would be better if in instead the recording UI understood which tabs were based on which data source names.\n\nConsider an Android target. It may or may have Chrome installed in the traceable state. If Chrome is installed and traceable traced will return the datasource as available when you query the API method. We want to show the Chrome recording tab iff the datasource is available. We shouldn\u0027t have to replicate this logic in each target.\n\nIn general what UI to show in the recoding page is not a function of a *target* (although so far we have made assumptions based on that). Instead it is a function of what *datasources* that target exposes.\n",
+      "revId": "8023df4abc62ca53833e30ef84e3361ac35505c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
