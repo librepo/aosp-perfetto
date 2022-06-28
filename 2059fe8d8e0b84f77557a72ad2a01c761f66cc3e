@@ -39,6 +39,30 @@
       },
       "revId": "2059fe8d8e0b84f77557a72ad2a01c761f66cc3e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54750eb5_fb6e63ed",
+        "filename": "include/perfetto/tracing/locked_handle.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-06-28T16:49:32Z",
+      "side": 1,
+      "message": "There was nothing else using the constructor.\n\nI left it in place, because this is \"public\" code part of the SDK, but I\u0027d be very surprised if someone else used this. Also, the usage would likely be affected by the same problem.\n\nRemoved, thanks!",
+      "parentUuid": "170af0d7_9690599e",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 77
+      },
+      "revId": "2059fe8d8e0b84f77557a72ad2a01c761f66cc3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
