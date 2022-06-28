@@ -16,6 +16,178 @@
       "message": "ptal, thanks!",
       "revId": "970243a08955669a082ff83baf5a364d54f87b2c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19ff7b92_59555005",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-28T16:12:30Z",
+      "side": 1,
+      "message": "Overall looks good: just a few comments.",
+      "revId": "970243a08955669a082ff83baf5a364d54f87b2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b946d85_4c89dce7",
+        "filename": "src/trace_processor/importers/proto/statsd_module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-28T16:12:30Z",
+      "side": 1,
+      "message": "This feels like an exact copy of what track event does. should we try and merge both?",
+      "revId": "970243a08955669a082ff83baf5a364d54f87b2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "278c6c2d_684d5bc0",
+        "filename": "src/trace_processor/importers/proto/statsd_module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-28T16:12:30Z",
+      "side": 1,
+      "message": "We need to be careful here that we never modify the pool again. Otherwise this pointer can be invalidated (we were burned by this once in the past). Feels like we should package all of this up in a struct so that we don\u0027t accidentally break this without realising.",
+      "range": {
+        "startLine": 156,
+        "startChar": 58,
+        "endLine": 160,
+        "endChar": 3
+      },
+      "revId": "970243a08955669a082ff83baf5a364d54f87b2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d17fadc7_6802befc",
+        "filename": "src/trace_processor/importers/proto/statsd_module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-28T16:12:30Z",
+      "side": 1,
+      "message": "You don\u0027t need to do this. Just don\u0027t implement Tokenize and exactly this happens.",
+      "range": {
+        "startLine": 164,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 0
+      },
+      "revId": "970243a08955669a082ff83baf5a364d54f87b2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cf0204c_7e267ef0",
+        "filename": "src/trace_processor/importers/proto/statsd_module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-28T16:12:30Z",
+      "side": 1,
+      "message": "Can be simplfied to:\n```\n  protos::pbzero::StatsdAtom::Decoder atoms_wrapper(decoder.statsd_atom());\n```",
+      "range": {
+        "startLine": 184,
+        "startChar": 29,
+        "endLine": 186,
+        "endChar": 73
+      },
+      "revId": "970243a08955669a082ff83baf5a364d54f87b2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77cd22e3_04eb56b8",
+        "filename": "src/trace_processor/importers/proto/statsd_module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-28T16:12:30Z",
+      "side": 1,
+      "message": "InternAsyncTrackSetId?",
+      "range": {
+        "startLine": 244,
+        "startChar": 47,
+        "endLine": 244,
+        "endChar": 65
+      },
+      "revId": "970243a08955669a082ff83baf5a364d54f87b2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e28b4a45_e1f4d968",
+        "filename": "src/trace_processor/importers/proto/statsd_module.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-28T16:12:30Z",
+      "side": 1,
+      "message": "base::FlatHashMap?",
+      "range": {
+        "startLine": 54,
+        "startChar": 34,
+        "endLine": 55,
+        "endChar": 43
+      },
+      "revId": "970243a08955669a082ff83baf5a364d54f87b2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74abeba2_0f619498",
+        "filename": "src/trace_processor/importers/proto/statsd_module.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-28T16:12:30Z",
+      "side": 1,
+      "message": "nit: fields should be below private methods.",
+      "range": {
+        "startLine": 53,
+        "startChar": 9,
+        "endLine": 59,
+        "endChar": 65
+      },
+      "revId": "970243a08955669a082ff83baf5a364d54f87b2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
