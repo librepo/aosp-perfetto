@@ -22,7 +22,11 @@ import {
   TraceConfig,
 } from '../common/protos';
 import {genTraceConfig} from '../common/recordingV2/recording_config_utils';
-import {TargetInfo} from '../common/recordingV2/recording_interfaces_v2';
+import {
+  ProbeConfiguration,
+  RecordingProbe,
+  TargetInfo,
+} from '../common/recordingV2/recording_interfaces_v2';
 import {
   AdbRecordingTarget,
   isAdbTarget,
@@ -95,15 +99,17 @@ function convertToRecordingV2Input(
       targetType = 'ANDROID';
   }
 
+  const probes = new Map<RecordingProbe, ProbeConfiguration>();
   let targetInfo: TargetInfo;
   if (targetType == 'ANDROID') {
     targetInfo = {
       targetType,
       dynamicTargetInfo: {androidApiLevel},
       name: '',
+      probes,
     };
   } else {
-    targetInfo = {targetType, name: ''};
+    targetInfo = {targetType, name: '', probes};
   }
 
   return genTraceConfig(uiCfg, targetInfo);

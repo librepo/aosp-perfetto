@@ -39,6 +39,24 @@ export interface TargetFactory {
   connectNewTarget(): Promise<RecordingTargetV2>;
 }
 
+export type RecordingProbe =
+    'CPU'|'GPU'|'POWER'|'MEMORY'|'CHROME'|'ANDROID'|'ADVANCED';
+
+// Custom configuration to be shown for Atrace.
+export interface CustomAtrace {
+  type: 'ATRACE';
+  categories: Map<string, string>;
+}
+
+// Custom information to be shown for a category.
+export type CustomCategory = CustomAtrace;
+
+export interface ProbeConfiguration {
+  // The customCategory information can be added dynamically. This is done for
+  // example by querying QueryServiceState.
+  customCategories?: CustomCategory[];
+}
+
 export interface DynamicTargetInfo {
   // This is the Android API level. For instance, it can be 32, 31, 30 etc.
   // It is the "API level" column here:
@@ -46,8 +64,14 @@ export interface DynamicTargetInfo {
   androidApiLevel: number;
 }
 
-export interface AndroidTargetInfo {
+// Common fields for all types of targetInfo: Chrome, Android, Linux etc.
+export interface BaseTargetInfo {
   name: string;
+  // List of probes to be shown for a target, mapped to custom configurations.
+  probes: Map<RecordingProbe, ProbeConfiguration>;
+}
+
+export interface AndroidTargetInfo extends BaseTargetInfo {
   targetType: 'ANDROID';
   // dynamicTargetInfo is only available after we have been able to connect to
   // a target. On Android connected via WebUSB, that happens only after the user
@@ -55,8 +79,7 @@ export interface AndroidTargetInfo {
   dynamicTargetInfo?: DynamicTargetInfo;
 }
 
-export interface OtherTargetInfo {
-  name: string;
+export interface OtherTargetInfo extends BaseTargetInfo {
   targetType: 'CHROME'|'CHROME_OS'|'LINUX';
 }
 
