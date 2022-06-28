@@ -63,6 +63,7 @@ import {
   Toggle,
   ToggleAttrs,
 } from './record_widgets';
+import {AndroidSettings} from './recording_probes';
 
 export const PERSIST_CONFIG_FLAG = featureFlags.register({
   id: 'persistConfigsUI',
@@ -605,75 +606,6 @@ export function MemorySettings(cssClass: string) {
           get: (cfg) => cfg.vmstatCounters,
         } as DropdownAttrs)));
 }
-
-function AtraceAppsList() {
-  if (globals.state.recordConfig.allAtraceApps) {
-    return m('div');
-  }
-
-  return m(Textarea, {
-    placeholder: 'Apps to profile, one per line, e.g.:\n' +
-        'com.android.phone\n' +
-        'lmkd\n' +
-        'com.android.nfc',
-    cssClass: '.atrace-apps-list',
-    set: (cfg, val) => cfg.atraceApps = val,
-    get: (cfg) => cfg.atraceApps,
-  } as TextareaAttrs);
-}
-
-export function AndroidSettings(cssClass: string) {
-  return m(
-      `.record-section${cssClass}`,
-      m(Probe,
-        {
-          title: 'Atrace userspace annotations',
-          img: 'rec_atrace.png',
-          descr: `Enables C++ / Java codebase annotations (ATRACE_BEGIN() /
-                    os.Trace())`,
-          setEnabled: (cfg, val) => cfg.atrace = val,
-          isEnabled: (cfg) => cfg.atrace,
-        } as ProbeAttrs,
-        m(Dropdown, {
-          title: 'Categories',
-          cssClass: '.multicolumn.atrace-categories',
-          options: ATRACE_CATEGORIES,
-          set: (cfg, val) => cfg.atraceCats = val,
-          get: (cfg) => cfg.atraceCats,
-        } as DropdownAttrs),
-        m(Toggle, {
-          title: 'Record events from all Android apps and services',
-          descr: '',
-          setEnabled: (cfg, val) => cfg.allAtraceApps = val,
-          isEnabled: (cfg) => cfg.allAtraceApps,
-        } as ToggleAttrs),
-        AtraceAppsList()),
-      m(Probe,
-        {
-          title: 'Event log (logcat)',
-          img: 'rec_logcat.png',
-          descr: `Streams the event log into the trace. If no buffer filter is
-                    specified, all buffers are selected.`,
-          setEnabled: (cfg, val) => cfg.androidLogs = val,
-          isEnabled: (cfg) => cfg.androidLogs,
-        } as ProbeAttrs,
-        m(Dropdown, {
-          title: 'Buffers',
-          cssClass: '.multicolumn',
-          options: LOG_BUFFERS,
-          set: (cfg, val) => cfg.androidLogBuffers = val,
-          get: (cfg) => cfg.androidLogBuffers,
-        } as DropdownAttrs)),
-      m(Probe, {
-        title: 'Frame timeline',
-        img: 'rec_frame_timeline.png',
-        descr: `Records expected/actual frame timings from surface_flinger.
-                    Requires Android 12 (S) or above.`,
-        setEnabled: (cfg, val) => cfg.androidFrameTimeline = val,
-        isEnabled: (cfg) => cfg.androidFrameTimeline,
-      } as ProbeAttrs));
-}
-
 
 export function ChromeSettings(cssClass: string) {
   return m(

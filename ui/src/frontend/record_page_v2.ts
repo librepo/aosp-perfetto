@@ -29,6 +29,8 @@ import {
 } from '../common/recordingV2/recording_error_handling';
 import {
   OnTargetChangeCallback,
+  ProbeConfiguration,
+  RecordingProbe,
   RecordingTargetV2,
   TargetInfo,
   TracingSession,
@@ -57,7 +59,6 @@ import {publishBufferUsage} from './publish';
 import {autosaveConfigStore, recordConfigStore} from './record_config';
 import {
   AdvancedSettings,
-  AndroidSettings,
   Configurations,
   CpuSettings,
   GpuSettings,
@@ -67,6 +68,7 @@ import {
   RecSettings,
 } from './record_page';
 import {CodeSnippet} from './record_widgets';
+import {AndroidSettings} from './recording_probes';
 
 // Wraps a tracing session promise while the promise is being resolved (e.g.
 // while we are awaiting for ADB auth).
@@ -654,29 +656,56 @@ function getRecordContainer(subpage?: string): m.Vnode<any, any> {
     return m('.record-container', components);
   }
 
-  const SECTIONS: {[property: string]: (cssClass: string) => m.Child} = {
-    buffers: RecSettings,
-    instructions: Instructions,
-    config: Configurations,
-    cpu: CpuSettings,
-    gpu: GpuSettings,
-    power: PowerSettings,
-    memory: MemorySettings,
-    android: AndroidSettings,
-    advanced: AdvancedSettings,
+  const COMMON_SECTIONS: {
+    [property: string]: (
+        cssClass: string, probeConfiguration?: ProbeConfiguration) => m.Child
+  } = {
+    'BUFFERS': RecSettings,
+    'INSTRUCTIONS': Instructions,
+    'CONFIG': Configurations,
   };
 
+  const PROBE_SECTIONS: {
+    [property in RecordingProbe]: (
+        cssClass: string, probeConfiguration?: ProbeConfiguration) => m.Child
+  } = {
+    'ANDROID': AndroidSettings,
+    'CPU': CpuSettings,
+    'GPU': GpuSettings,
+    'POWER': PowerSettings,
+    'MEMORY': MemorySettings,
+    'ADVANCED': AdvancedSettings,
+  };
+
+  // 1. Generate recording menu.
   const pages: m.Children = [];
   // we need to remove the `/` character from the route
   let routePage = subpage ? subpage.substr(1) : '';
-  if (!Object.keys(SECTIONS).includes(routePage)) {
+  if (!Object.keys({...COMMON_SECTIONS, ...PROBE_SECTIONS})
+           .includes(routePage.toUpperCase())) {
     routePage = 'buffers';
   }
   pages.push(recordMenu(routePage));
-  for (const key of Object.keys(SECTIONS)) {
-    const cssClass = routePage === key ? '.active' : '';
-    pages.push(SECTIONS[key](cssClass));
+
+  // 2. Generate sections independent of probes.
+  for (const section of Object.keys(COMMON_SECTIONS)) {
+    const cssClass = routePage.toUpperCase() === section ? '.active' : '';
+    pages.push(COMMON_SECTIONS[section](cssClass));
   }
+
+  // 2. Generate sections depending on the probes of a target.
+  const targetProbes = targetInfo.probes;
+  for (const section of Object.keys(PROBE_SECTIONS)) {
+    const probe = section as RecordingProbe;
+    const cssClass = routePage.toUpperCase() === probe ? '.active' : '';
+    const probeConfig = targetProbes.get(probe);
+    if (probeConfig && probeConfig.customCategories) {
+      pages.push(PROBE_SECTIONS[probe](cssClass, probeConfig));
+    } else {
+      pages.push(PROBE_SECTIONS[probe](cssClass));
+    }
+  }
+
   components.push(m('.record-container-content', pages));
   return m('.record-container', components);
 }
