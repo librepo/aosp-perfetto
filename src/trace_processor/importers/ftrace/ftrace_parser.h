@@ -168,6 +168,7 @@ class FtraceParser {
                                protozero::ConstBytes);
   void ParseCpuFrequencyLimits(int64_t timestamp, protozero::ConstBytes);
   void ParseKfreeSkb(int64_t timestamp, protozero::ConstBytes);
+  std::string UfsGetOpcodeString(uint32_t ufsopcode);
   void ParseUfshcdCommand(int64_t timestamp, protozero::ConstBytes);
   void ParseUfshcdClkGating(int64_t timestamp, protozero::ConstBytes);
 
@@ -281,6 +282,9 @@ class FtraceParser {
   // Stores information about the timestamp from the metadata table which is
   // used to filter ftrace packets which happen before this point.
   int64_t drop_ftrace_data_before_ts_ = 0;
+
+  // Stores the map between ufs tag id and async track
+  std::unordered_map<uint32_t, uint32_t> ufs_tag_map;
 };
 
 }  // namespace trace_processor
