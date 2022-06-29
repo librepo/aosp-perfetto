@@ -90,6 +90,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef830ff1_5f7c8e04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952166
+      },
+      "writtenOn": "2022-06-29T11:08:31Z",
+      "side": 1,
+      "message": "Primiano, I\u0027ve updated the docs with the required info, PTAL.",
+      "parentUuid": "1c35eb72_1dbdeaee",
+      "revId": "b5632fd46c3527e18eccd41bf62d340839db601c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e22d17e1_d516d936",
@@ -127,6 +145,30 @@
       "side": 1,
       "message": "How do you suggest we do that? If you\u0027re thinking about maintaining something like the resources map that is already present in this file, it would become huge (lots of tags - https://android.googlesource.com/platform/external/perfetto/+refs) and we would have to keep updating that table every time there is a new tag.",
       "parentUuid": "e22d17e1_d516d936",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 61
+      },
+      "revId": "b5632fd46c3527e18eccd41bf62d340839db601c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d87842b8_6ad18b6e",
+        "filename": "infra/perfetto-get.appspot.com/main.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1952166
+      },
+      "writtenOn": "2022-06-29T11:08:31Z",
+      "side": 1,
+      "message": "changes to this file has been removed, so we can consider this resolved",
+      "parentUuid": "235a8191_05ec1f03",
       "range": {
         "startLine": 47,
         "startChar": 0,
