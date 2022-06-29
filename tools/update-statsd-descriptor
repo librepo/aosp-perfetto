@@ -41,24 +41,32 @@ def call(*cmd):
     exit(1)
 
 
+def find_protos(path):
+  for root, _, names in os.walk(path):
+    for name in names:
+      if name.endswith(".proto"):
+        yield os.path.join(root, name)
+
+
 def main():
   call(GN, "gen", OUT_DIR, "--args=is_debug=false")
   call(NINJA, "-C", OUT_DIR, "protoc")
 
   with tempfile.TemporaryDirectory() as tmpdir:
+    tmpdir = "/tmp/foo"
     statsd_checkout_path = os.path.join(
         tmpdir, "frameworks", "proto_logging")
     pathlib.Path(statsd_checkout_path).mkdir(
         parents=True, exist_ok=True)
-    call("git", "clone", PROTO_LOGGING_URL, statsd_checkout_path)
-    atoms_path = os.path.join(
-        statsd_checkout_path, "stats", "atoms.proto")
+    #call("git", "clone", PROTO_LOGGING_URL, statsd_checkout_path)
+    stats_proto_dir = os.path.join(statsd_checkout_path, "stats")
+    proto_paths = list(find_protos(stats_proto_dir))
     call(
         PROTOC_PATH,
         f"--proto_path={PROTOBUF_BUILTINS_DIR}",
         f"--proto_path={tmpdir}",
         f"--descriptor_set_out={DESCRIPTOR_PATH}",
-        atoms_path)
+        *proto_paths)
 
 
 if __name__ == "__main__":
