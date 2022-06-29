@@ -52,13 +52,26 @@ static void custom_on_start(PerfettoInstanceIndex inst_id,
          inst_ctx);
 }
 
+static int custom_future_stop(void* arg) {
+  struct PerfettoDsTypeAsyncStopper* stopper =
+      (struct PerfettoDsTypeAsyncStopper*)arg;
+  thrd_sleep(&(struct timespec){.tv_sec = 1}, NULL);
+  PerfettoDsTypeStopDone(stopper);
+  return 0;
+}
+
 static void custom_on_stop(PerfettoInstanceIndex inst_id,
                            void* user_arg,
                            void* inst_ctx,
                            struct PerfettoDsTypeOnStopArgs* args) {
-  (void)args;
+  struct PerfettoDsTypeAsyncStopper* stopper =
+      PerfettoDsTypeOnStopArgsPostpone(args);
+  thrd_t thread_id;
   printf("On STOP inst_id: %u, user_arg:%p, inst_ctx:%p\n", inst_id, user_arg,
          inst_ctx);
+
+  thrd_create(&thread_id, custom_future_stop, stopper);
+  thrd_detach(thread_id);
   free(inst_ctx);
 }
 
