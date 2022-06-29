@@ -99,7 +99,7 @@ function convertToRecordingV2Input(
   if (targetType == 'ANDROID') {
     targetInfo = {
       targetType,
-      dynamicTargetInfo: {androidApiLevel},
+      dynamicAndroidInfo: {androidApiLevel},
       name: '',
     };
   } else {

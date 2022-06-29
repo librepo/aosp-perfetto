@@ -366,7 +366,7 @@ function RecordingNotes() {
         notes.push(msgLinux);
         break;
       case 'ANDROID': {
-        const androidApiLevel = targetInfo.dynamicTargetInfo?.androidApiLevel;
+        const androidApiLevel = targetInfo.dynamicAndroidInfo?.androidApiLevel;
         if (androidApiLevel && androidApiLevel == 28) {
           notes.push(m('.note', msgFeatNotSupported, msgSideload));
         } else if (androidApiLevel && androidApiLevel <= 27) {
@@ -406,8 +406,8 @@ function getRecordCommand(targetInfo: TargetInfo): string {
   const pbtx = data ? data.configProtoText : '';
   let cmd = '';
   if (targetInfo.targetType === 'ANDROID' &&
-      targetInfo.dynamicTargetInfo?.androidApiLevel &&
-      targetInfo.dynamicTargetInfo.androidApiLevel === 28) {
+      targetInfo.dynamicAndroidInfo?.androidApiLevel &&
+      targetInfo.dynamicAndroidInfo.androidApiLevel === 28) {
     cmd += `echo '${pbBase64}' | \n`;
     cmd += 'base64 --decode | \n';
     cmd += 'adb shell "perfetto -c - -o /data/misc/perfetto-traces/trace"\n';
@@ -441,7 +441,7 @@ function RecordingButtons() {
   }
 
   const targetInfo = recordingTargetV2.getInfo();
-  if (targetInfo.targetType === 'ANDROID' && !targetInfo.dynamicTargetInfo) {
+  if (targetInfo.targetType === 'ANDROID' && !targetInfo.dynamicAndroidInfo) {
     return undefined;
   }
 
@@ -648,7 +648,7 @@ function getRecordContainer(subpage?: string): m.Vnode<any, any> {
   }
 
   const targetInfo = recordingTargetV2.getInfo();
-  if (targetInfo.targetType === 'ANDROID' && !targetInfo.dynamicTargetInfo) {
+  if (targetInfo.targetType === 'ANDROID' && !targetInfo.dynamicAndroidInfo) {
     components.push(
         m('.full-centered', 'Please allow USB debugging on the device.'));
     return m('.record-container', components);
