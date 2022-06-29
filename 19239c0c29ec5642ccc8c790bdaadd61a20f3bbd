@@ -94,6 +94,30 @@
       },
       "revId": "19239c0c29ec5642ccc8c790bdaadd61a20f3bbd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f1a2d4f_96bb4b6a",
+        "filename": "src/profiling/symbolizer/symbolize_database.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-06-29T13:36:05Z",
+      "side": 1,
+      "message": "C++ isn\u0027t a pure Object oriented language, non member functions are allowed in the style guide: go/cstyle#Nonmember,_Static_Member,_and_Global_Functions\n\nI would definitely put this sort of thing into a common utilities file in a namespace if there is a common location for this, and then just directly call it in each of the locations.",
+      "parentUuid": "a329c40b_8645d3a1",
+      "range": {
+        "startLine": 95,
+        "startChar": 37,
+        "endLine": 95,
+        "endChar": 62
+      },
+      "revId": "19239c0c29ec5642ccc8c790bdaadd61a20f3bbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
