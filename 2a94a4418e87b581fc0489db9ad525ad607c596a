@@ -16,6 +16,29 @@
       "message": "ptal, thanks!",
       "revId": "2a94a4418e87b581fc0489db9ad525ad607c596a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fe5078f_c0ab7320",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-06-29T07:59:03Z",
+      "side": 1,
+      "message": "Nit: the rest of the codegen fully qualifies the protozero namespace.\n\n::protozero\n\nshould we do that here (and below?)",
+      "range": {
+        "startLine": 584,
+        "startChar": 32,
+        "endLine": 584,
+        "endChar": 41
+      },
+      "revId": "2a94a4418e87b581fc0489db9ad525ad607c596a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
