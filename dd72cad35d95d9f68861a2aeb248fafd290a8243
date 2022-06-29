@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "822637e3_e9b5eaf8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-06-29T07:09:06Z",
+      "side": 1,
+      "message": "Thanks! A few suggestions below",
+      "revId": "dd72cad35d95d9f68861a2aeb248fafd290a8243",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47224861_62ef7e9c",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1124,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-06-29T07:09:06Z",
+      "side": 1,
+      "message": "I think triggering this event from here is a little unreliable, since the incremental state hasn\u0027t actually been cleared yet; this function just sets a flag to do it at some point in the future. It\u0027s still probably close enough for the usage in Chrome, since we also just set a flag there and re-emit the trace event in the future. However we might want to call this something like `WillClearIncrementalState()` instead to make it more obvious that the state most likely is still valid by the time this event happens.\n\nThe other thing we should do here is hold the lock to `ds.internal_state-\u003elock` while we\u0027re accessing `data_source`.\n\nFinally, we should also pass along the info on which session is being cleared. See `internal_instance_index` in the `OnSetup` event.",
+      "range": {
+        "startLine": 1124,
+        "startChar": 34,
+        "endLine": 1124,
+        "endChar": 57
+      },
+      "revId": "dd72cad35d95d9f68861a2aeb248fafd290a8243",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34c0f902_9a98a8c6",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-06-29T07:09:06Z",
+      "side": 1,
+      "message": "Let\u0027s add DataSourceBase::ClearIncrementalStateArgs and pass it along here too.",
+      "range": {
+        "startLine": 43,
+        "startChar": 56,
+        "endLine": 43,
+        "endChar": 57
+      },
+      "revId": "dd72cad35d95d9f68861a2aeb248fafd290a8243",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f356ce2_8d99731f",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4903,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-06-29T07:09:06Z",
+      "side": 1,
+      "message": "Can this be flaky? Should we wait for the clear to happen before ending the session instead?",
+      "range": {
+        "startLine": 4903,
+        "startChar": 44,
+        "endLine": 4903,
+        "endChar": 63
+      },
+      "revId": "dd72cad35d95d9f68861a2aeb248fafd290a8243",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
