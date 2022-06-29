@@ -22,6 +22,30 @@
       },
       "revId": "19239c0c29ec5642ccc8c790bdaadd61a20f3bbd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03ac4870_2b0484c7",
+        "filename": "src/profiling/symbolizer/symbolize_database.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-06-29T11:48:01Z",
+      "side": 1,
+      "message": "It\u0027s really difficult to plumb this across 3 classes without injecting a new class or using static functions which is ugly, I would vote to leave it this way until the root cause is fixed.",
+      "parentUuid": "205a0a23_3634937e",
+      "range": {
+        "startLine": 95,
+        "startChar": 37,
+        "endLine": 95,
+        "endChar": 62
+      },
+      "revId": "19239c0c29ec5642ccc8c790bdaadd61a20f3bbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
