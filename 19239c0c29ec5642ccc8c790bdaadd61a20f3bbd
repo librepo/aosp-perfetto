@@ -46,6 +46,30 @@
       },
       "revId": "19239c0c29ec5642ccc8c790bdaadd61a20f3bbd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d51386f_e32b691e",
+        "filename": "src/profiling/symbolizer/symbolize_database.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-06-29T12:36:31Z",
+      "side": 1,
+      "message": "Why would a standalone function be ugly? I don\u0027t think there\u0027s any reason to put it into a class - there\u0027s no underlying entity/state/etc., it\u0027s pure function which conceptually works like \"given a string, do some text transformations, and return another string\".\n\nI don\u0027t think it\u0027s blocking for this CL - but I\u0027d rather not copy the same logic across the codebase.",
+      "parentUuid": "03ac4870_2b0484c7",
+      "range": {
+        "startLine": 95,
+        "startChar": 37,
+        "endLine": 95,
+        "endChar": 62
+      },
+      "revId": "19239c0c29ec5642ccc8c790bdaadd61a20f3bbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
