@@ -85,6 +85,10 @@ static void custom_free(void* c) {
   free(c);
 }
 
+static void custom_flush(void* c) {
+  printf("FLUSH: %p\n", c);
+}
+
 static struct PerfettoDsTypeCallbacks custom_callbacks = {
     .on_setup_cb = custom_on_setup,
     .on_start_cb = custom_on_start,
@@ -133,6 +137,8 @@ int main(void) {
         PerfettoPbMsgEndNested(&buf);
       }
       PerfettoDsTypeTracerFinishPacket(&ctx, &buf);
+
+      PerfettoDsTypeTracerFlush(&ctx, custom_flush, (void*)0x777);
       PERFETTO_DS_TYPE_TRACE_BREAK(custom, ctx);
     }
     thrd_sleep(&(struct timespec){.tv_sec = 1}, NULL);
