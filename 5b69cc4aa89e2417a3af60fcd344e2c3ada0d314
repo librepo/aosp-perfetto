@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdabbdda_58bbfa20",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1979,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-30T20:55:05Z",
+      "side": 1,
+      "message": "This still needs to be moved to the anonymous namespace.",
+      "range": {
+        "startLine": 1978,
+        "startChar": 0,
+        "endLine": 1979,
+        "endChar": 70
+      },
+      "revId": "5b69cc4aa89e2417a3af60fcd344e2c3ada0d314",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a28c6c89_a9176b7c",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1984,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-30T20:55:05Z",
+      "side": 1,
+      "message": "Please use base::StackString instead of using random char buffers.",
+      "range": {
+        "startLine": 1983,
+        "startChar": 11,
+        "endLine": 1984,
+        "endChar": 29
+      },
+      "revId": "5b69cc4aa89e2417a3af60fcd344e2c3ada0d314",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efe7da47_925c0863",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1984,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-30T20:55:05Z",
+      "side": 1,
+      "message": "1) Here and below: for a reader without context for your trace points, these names are just very confusing. There is no context here about it being a UFS event. Can we have some better names maybe of the form: io.ufs.\u003cyour name here\u003e\n\n2) From the screenshots you linked it seems like each trace is going to create a *ton* of tracks. Should we instead put all of your events on the same track and use cookie to distnguish the event type?\n\nplease feel free to ping me if something here is unclear.",
+      "range": {
+        "startLine": 1983,
+        "startChar": 11,
+        "endLine": 1984,
+        "endChar": 29
+      },
+      "revId": "5b69cc4aa89e2417a3af60fcd344e2c3ada0d314",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
