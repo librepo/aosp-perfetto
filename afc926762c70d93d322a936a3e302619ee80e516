@@ -46,6 +46,30 @@
       },
       "revId": "afc926762c70d93d322a936a3e302619ee80e516",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96f29f27_fbb6026b",
+        "filename": "src/trace_processor/metrics/sql/android/android_sysui_cuj.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-30T20:51:44Z",
+      "side": 1,
+      "message": "Ack let\u0027s discuss when you rewrite.",
+      "parentUuid": "47697f07_44490f81",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 2
+      },
+      "revId": "afc926762c70d93d322a936a3e302619ee80e516",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
