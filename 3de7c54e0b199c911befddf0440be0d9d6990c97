@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccf3cbac_6d79acb9",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_stack_samples_for_task.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-30T22:48:17Z",
+      "side": 1,
+      "message": "Should this be |frame_name| or am I missing something?",
+      "revId": "3de7c54e0b199c911befddf0440be0d9d6990c97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50831741_5f8b75b0",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_stack_samples_for_task.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-30T22:48:17Z",
+      "side": 1,
+      "message": "nit: we are not looking at perf_sample here, right?",
+      "revId": "3de7c54e0b199c911befddf0440be0d9d6990c97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4867109_a4b30ff6",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_stack_samples_for_task.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-30T22:48:17Z",
+      "side": 1,
+      "message": "nit: \nJOIN thread using (utid)\nJOIN process using (upid)",
+      "range": {
+        "startLine": 74,
+        "startChar": 7,
+        "endLine": 74,
+        "endChar": 13
+      },
+      "revId": "3de7c54e0b199c911befddf0440be0d9d6990c97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89b63051_7268ee55",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_stack_samples_for_task.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-30T22:48:17Z",
+      "side": 1,
+      "message": "nit: we are working here with stack samples, not slices, right?",
+      "range": {
+        "startLine": 84,
+        "startChar": 43,
+        "endLine": 84,
+        "endChar": 49
+      },
+      "revId": "3de7c54e0b199c911befddf0440be0d9d6990c97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0239f16e_9b3682bf",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_stack_samples_for_task.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-30T22:48:17Z",
+      "side": 1,
+      "message": "One high-level question: could select the interesting callsites first and then join them with experimental_ancestor_stack_profile_callsite?\n\nSomething to the tune of:\n\n```\nselect \n  * \nfrom perf_sample\njoin experimental_ancestor_stack_profile_callsite(callsite_id)\nwhere ts in $INTERESTING_RANGE \n```?\n\nI\u0027ve tried to play a bit with a local trace I have and I got the following query. I wonder if it\u0027s doing a similar thing or am I missing something?\n\n```\nselect \n  p3.name, count()\nfrom perf_sample p1 \njoin experimental_ancestor_stack_profile_callsite(callsite_id) p2 \njoin stack_profile_frame p3 on p2.frame_id\u003dp3.id\njoin thread using (utid)\nwhere thread.name\u003d\"CrBrowserMain\"\ngroup by 1\norder by 2 desc\n```",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 0
+      },
+      "revId": "3de7c54e0b199c911befddf0440be0d9d6990c97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "377ebe54_b8e80508",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_stack_samples_for_task.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-30T22:48:17Z",
+      "side": 1,
+      "message": "I wonder if it should be a view or a function?\n\nIt seems that having a create_function_view, which would take the necessary parameters (i.e. task name or duration), which would it make it easier to look at the data sliced by the milliseconds?",
+      "range": {
+        "startLine": 163,
+        "startChar": 12,
+        "endLine": 163,
+        "endChar": 41
+      },
+      "revId": "3de7c54e0b199c911befddf0440be0d9d6990c97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e558c8de_a507dc7c",
+        "filename": "test/trace_processor/chrome/chrome_stack_samples_for_task_test.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-30T22:48:17Z",
+      "side": 1,
+      "message": "|slice.id| are not guaranteed to be stable across versions — could we filter by name / timestamp here?",
+      "range": {
+        "startLine": 28,
+        "startChar": 10,
+        "endLine": 28,
+        "endChar": 20
+      },
+      "revId": "3de7c54e0b199c911befddf0440be0d9d6990c97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
