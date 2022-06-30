@@ -22,6 +22,30 @@
       },
       "revId": "afc926762c70d93d322a936a3e302619ee80e516",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47697f07_44490f81",
+        "filename": "src/trace_processor/metrics/sql/android/android_sysui_cuj.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2022-06-30T13:54:58Z",
+      "side": 1,
+      "message": "I will be rewriting the whole metric soon (~July) to add support for processing \u003e1 CUJ so I think it will be a good chance to do that.\n\nI\u0027m also not 100% convinced if this particular table readability will benefit much from splitting it into functions. Startup metric had a lot of duplication, here most processing is done just once + it\u0027s already kind of split it into intermediate views. There\u0027s a lot more duplication further down where I think we have the most opportunity for improvement",
+      "parentUuid": "3c9ae8a0_6d908395",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 2
+      },
+      "revId": "afc926762c70d93d322a936a3e302619ee80e516",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
