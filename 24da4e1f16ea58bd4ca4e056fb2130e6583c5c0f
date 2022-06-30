@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d44cd1ee_e911e3af",
+        "filename": "ui/src/frontend/chrome_slice_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-06-30T10:00:01Z",
+      "side": 1,
+      "message": "Nit: additionalClasses will be more descriptive",
+      "range": {
+        "startLine": 382,
+        "startChar": 37,
+        "endLine": 382,
+        "endChar": 53
+      },
+      "revId": "24da4e1f16ea58bd4ca4e056fb2130e6583c5c0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
