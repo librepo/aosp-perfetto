@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4a98683_b6de3023",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-30T18:16:43Z",
+      "side": 1,
+      "message": "lgtm w/ a comment",
+      "revId": "8177664f7161572987bf3f8ef4290ded5c74efc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35b2595e_a32d7906",
+        "filename": "ui/src/frontend/record_page_v2.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-30T18:16:43Z",
+      "side": 1,
+      "message": "I think we need to revist this somehow. We shouldn\u0027t have to have a some code special to the target to decide when we can record. Maybe for a later CL.",
+      "range": {
+        "startLine": 443,
+        "startChar": 0,
+        "endLine": 447,
+        "endChar": 3
+      },
+      "revId": "8177664f7161572987bf3f8ef4290ded5c74efc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
