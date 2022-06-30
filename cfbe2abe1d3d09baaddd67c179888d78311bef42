@@ -56,6 +56,29 @@
       },
       "revId": "cfbe2abe1d3d09baaddd67c179888d78311bef42",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf5d1c79_c0ff4af3",
+        "filename": "ui/src/controller/flow_events_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-30T13:02:20Z",
+      "side": 1,
+      "message": "This just needs to be done once in the constructor. There\u0027s no reason to do this on every query.",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 4
+      },
+      "revId": "cfbe2abe1d3d09baaddd67c179888d78311bef42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
