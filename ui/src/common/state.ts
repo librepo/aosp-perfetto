@@ -17,7 +17,7 @@ import {RecordConfig} from '../controller/record_config_types';
 import {
   Aggregation,
   TableColumn,
-} from '../frontend/pivot_table_redux_query_generator';
+} from '../frontend/pivot_table_redux_types';
 
 /**
  * A plain js object, holding objects of type |Class| keyed by string id.
