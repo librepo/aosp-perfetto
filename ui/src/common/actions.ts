@@ -22,22 +22,7 @@ import {
   Aggregation,
   TableColumn,
 } from '../frontend/pivot_table_redux_query_generator';
-import {ACTUAL_FRAMES_SLICE_TRACK_KIND} from '../tracks/actual_frames/common';
-import {ASYNC_SLICE_TRACK_KIND} from '../tracks/async_slices/common';
-import {COUNTER_TRACK_KIND} from '../tracks/counter/common';
 import {DEBUG_SLICE_TRACK_KIND} from '../tracks/debug_slices/common';
-import {
-  EXPECTED_FRAMES_SLICE_TRACK_KIND,
-} from '../tracks/expected_frames/common';
-import {HEAP_PROFILE_TRACK_KIND} from '../tracks/heap_profile/common';
-import {NULL_TRACK_KIND} from '../tracks/null_track';
-import {
-  PERF_SAMPLES_PROFILE_TRACK_KIND,
-} from '../tracks/perf_samples_profile/common';
-import {
-  PROCESS_SCHEDULING_TRACK_KIND,
-} from '../tracks/process_scheduling/common';
-import {PROCESS_SUMMARY_TRACK} from '../tracks/process_summary/common';
 
 import {randomColor} from './colorizer';
 import {createEmptyState} from './empty_state';
@@ -53,13 +38,16 @@ import {
   NewEngineMode,
   OmniboxState,
   PivotTableReduxResult,
+  PrimaryTrackSortKey,
   RecordingTarget,
   SCROLLING_TRACK_GROUP,
   SortDirection,
   State,
   Status,
+  ThreadOrderingMetadata,
+  ThreadTrackSortKey,
   TraceTime,
-  TrackKindPriority,
+  TrackSortKey,
   TrackState,
   VisibleState,
 } from './state';
@@ -67,28 +55,13 @@ import {toNs} from './time';
 
 type StateDraft = Draft<State>;
 
-const highPriorityTrackOrder = [
-  NULL_TRACK_KIND,
-  PROCESS_SCHEDULING_TRACK_KIND,
-  PROCESS_SUMMARY_TRACK,
-  EXPECTED_FRAMES_SLICE_TRACK_KIND,
-  ACTUAL_FRAMES_SLICE_TRACK_KIND,
-];
-
-const lowPriorityTrackOrder = [
-  PERF_SAMPLES_PROFILE_TRACK_KIND,
-  HEAP_PROFILE_TRACK_KIND,
-  COUNTER_TRACK_KIND,
-  ASYNC_SLICE_TRACK_KIND,
-];
-
 export interface AddTrackArgs {
   id?: string;
   engineId: string;
   kind: string;
   name: string;
   labels?: string[];
-  trackKindPriority: TrackKindPriority;
+  trackSortKey: TrackSortKey;
   trackGroup?: string;
   config: {};
 }
@@ -122,33 +95,6 @@ function clearTraceState(state: StateDraft) {
   state.availableAdbDevices = availableAdbDevices;
   state.chromeCategories = chromeCategories;
   state.newEngineMode = newEngineMode;
-}
-
-function rank(ts: TrackState): number[] {
-  const hpRank = rankIndex(ts.kind, highPriorityTrackOrder);
-  const lpRank = rankIndex(ts.kind, lowPriorityTrackOrder);
-  // TODO(hjd): Create sortBy object on TrackState to avoid this cast.
-  const tid = (ts.config as {tid?: number}).tid || 0;
-  const isDefaultTrackForScope = (ts.config as {
-                                   isDefaultTrackForScope?: boolean
-                                 }).isDefaultTrackForScope ||
-      false;
-  // Within the same |tid|, the default track should be the last one, as the
-  // rest typically contain the properties associated with the thread and so
-  // should be displayed above.
-  return [
-    hpRank,
-    ts.trackKindPriority.valueOf(),
-    lpRank,
-    tid,
-    +isDefaultTrackForScope,
-  ];
-}
-
-function rankIndex<T>(element: T, array: T[]): number {
-  const index = array.indexOf(element);
-  if (index === -1) return array.length;
-  return index;
 }
 
 function generateNextId(draft: StateDraft): string {
@@ -270,9 +216,15 @@ export const StateActions = {
     });
   },
 
+  addThreadOrderingMetadata(
+      state: StateDraft,
+      args: {threadOrderingMetadata: ThreadOrderingMetadata}) {
+    state.utidToThreadSortKey = args.threadOrderingMetadata;
+  },
+
   addTrack(state: StateDraft, args: {
     id?: string; engineId: string; kind: string; name: string;
-    trackGroup?: string; config: {}; trackKindPriority: TrackKindPriority;
+    trackGroup?: string; config: {}; trackSortKey: TrackSortKey;
   }): void {
     const id = args.id !== undefined ? args.id : generateNextId(state);
     state.tracks[id] = {
@@ -280,7 +232,7 @@ export const StateActions = {
       engineId: args.engineId,
       kind: args.kind,
       name: args.name,
-      trackKindPriority: args.trackKindPriority,
+      trackSortKey: args.trackSortKey,
       trackGroup: args.trackGroup,
       config: args.config,
     };
@@ -319,7 +271,7 @@ export const StateActions = {
           engineId: args.engineId,
           kind: DEBUG_SLICE_TRACK_KIND,
           name: args.name,
-          trackKindPriority: TrackKindPriority.ORDINARY,
+          trackSortKey: PrimaryTrackSortKey.DEBUG_SLICE_TRACK,
           trackGroup: SCROLLING_TRACK_GROUP,
           config: {
             maxDepth: 1,
@@ -356,14 +308,35 @@ export const StateActions = {
     }
   },
 
-  sortThreadTracks(state: StateDraft, _: {}): void {
+  sortThreadTracks(state: StateDraft, _: {}) {
+    const getFullKey = (a: string) => {
+      const track = state.tracks[a];
+      const threadTrackSortKey = track.trackSortKey as ThreadTrackSortKey;
+      if (threadTrackSortKey.utid === undefined) {
+        const sortKey = track.trackSortKey as PrimaryTrackSortKey;
+        return [
+          sortKey,
+          0,
+          0,
+          0,
+        ];
+      }
+      const threadSortKey = state.utidToThreadSortKey[threadTrackSortKey.utid];
+      return [
+        threadSortKey.sortKey || PrimaryTrackSortKey.ORDINARY_THREAD,
+        threadSortKey.tid || Number.MAX_VALUE,
+        threadTrackSortKey.utid,
+        threadTrackSortKey.priority,
+      ];
+    };
+
     // Use a numeric collator so threads are sorted as T1, T2, ..., T10, T11,
     // rather than T1, T10, T11, ..., T2, T20, T21 .
     const coll = new Intl.Collator([], {sensitivity: 'base', numeric: true});
     for (const group of Object.values(state.trackGroups)) {
       group.tracks.sort((a: string, b: string) => {
-        const aRank = rank(state.tracks[a]);
-        const bRank = rank(state.tracks[b]);
+        const aRank = getFullKey(a);
+        const bRank = getFullKey(b);
         for (let i = 0; i < aRank.length; i++) {
           if (aRank[i] !== bRank[i]) return aRank[i] - bRank[i];
         }
@@ -372,6 +345,26 @@ export const StateActions = {
         const bName = state.tracks[b].name.toLocaleLowerCase();
         return coll.compare(aName, bName);
       });
+
+      let previousUtid = undefined;
+      let backgroundColor = true;
+      for (const trackId of group.tracks) {
+        const track = state.tracks[trackId];
+        const utid = (track.trackSortKey as ThreadTrackSortKey).utid;
+        if (utid !== previousUtid) {
+          if (previousUtid === undefined) {
+            backgroundColor = true;
+          } else {
+            backgroundColor = !backgroundColor;
+          }
+        }
+        if (utid !== undefined) {
+          track.alternatingBackgroundColorForThreadTracks = backgroundColor;
+        } else {
+          track.alternatingBackgroundColorForThreadTracks = undefined;
+        }
+        previousUtid = utid;
+      }
     }
   },
 

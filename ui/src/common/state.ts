@@ -90,13 +90,55 @@ export type EngineMode = 'WASM'|'HTTP_RPC';
 
 export type NewEngineMode = 'USE_HTTP_RPC_IF_AVAILABLE'|'FORCE_BUILTIN_WASM';
 
-export enum TrackKindPriority {
-  MAIN_THREAD = 0,
-  RENDER_THREAD = 1,
-  GPU_COMPLETION = 2,
-  CHROME_IO_THREAD = 3,
-  CHROME_COMPOSITOR = 4,
-  ORDINARY = 5
+// Tracks within track groups (usually corresponding to processes) are sorted.
+// As we want to group all tracks related to a given thread together, we use
+// two keys:
+// - Primary key corresponds to a priority of a track block (all tracks related
+//   to a given thread or a single track if it's not thread-associated).
+// - Secondary key corresponds to a priority of a given thread-associated track
+//   within its thread track block.
+// Each track will have a sort key, which either a primary sort key
+// (for non-thread tracks) or a tid and secondary sort key (mapping of tid to
+// primary sort key is done independently).
+export enum PrimaryTrackSortKey {
+  DEBUG_SLICE_TRACK,
+  NULL_TRACK,
+  PROCESS_SCHEDULING_TRACK,
+  PROCESS_SUMMARY_TRACK,
+  EXPECTED_FRAMES_SLICE_TRACK,
+  ACTUAL_FRAMES_SLICE_TRACK,
+  PERF_SAMPLES_PROFILE_TRACK,
+  HEAP_PROFILE_TRACK,
+  MAIN_THREAD,
+  RENDER_THREAD,
+  GPU_COMPLETION_THREAD,
+  CHROME_IO_THREAD,
+  CHROME_COMPOSITOR_THREAD,
+  ORDINARY_THREAD,
+  COUNTER_TRACK,
+  ASYNC_SLICE_TRACK,
+  ORDINARY_TRACK,
+}
+
+export enum InThreadTrackSortKey {
+  THREAD_COUNTER_TRACK,
+  THREAD_SCHEDULING_STATE_TRACK,
+  CPU_STACK_SAMPLES_TRACK,
+  ORDINARY,
+  DEFAULT_TRACK,
+}
+
+export type ThreadTrackSortKey = {
+  utid: number,
+  priority: InThreadTrackSortKey,
+}
+
+export type TrackSortKey = PrimaryTrackSortKey|ThreadTrackSortKey;
+
+export type ThreadOrderingMetadata = {
+  [utid: number]: {
+    tid?: number, sortKey: PrimaryTrackSortKey,
+  }
 }
 
 export type FlamegraphStateViewingOption =
@@ -156,12 +198,14 @@ export interface TrackState {
   kind: string;
   name: string;
   labels?: string[];
-  trackKindPriority: TrackKindPriority;
-  trackGroup?: string;
+  trackSortKey: TrackSortKey, trackGroup?: string;
   config: {
     trackId?: number;
     trackIds?: number[];
   };
+  // Visually group tracks belonging to the same thread by setting the same
+  // background color.
+  alternatingBackgroundColorForThreadTracks?: boolean;
 }
 
 export interface TrackGroupState {
@@ -427,6 +471,7 @@ export interface State {
   trackGroups: ObjectById<TrackGroupState>;
   tracks: ObjectById<TrackState>;
   uiTrackIdByTraceTrackId: {[key: number]: string;};
+  utidToThreadSortKey: ThreadOrderingMetadata;
   areas: ObjectById<AreaById>;
   aggregatePreferences: ObjectById<AggregationState>;
   visibleTracks: string[];
