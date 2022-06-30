@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c9ae8a0_6d908395",
+        "filename": "src/trace_processor/metrics/sql/android/android_sysui_cuj.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-30T13:10:37Z",
+      "side": 1,
+      "message": "So I asked Nick this but we never got round to it, so shifting it over to you: unless this CL is time critical, can we spend some time and rework this code to use functions [1] and view functions [2]?\n\nHonestly at this point it\u0027s getting very hard to reason about it and would appreciate taking some time to make this right given this is one of our \"flagship\" metrics.\n\nYou can see an example of how I reworked the startup metric which might be helpful for doing this [3] \n\n[1] https://perfetto.dev/docs/analysis/metrics#create_function-\n[2] https://perfetto.dev/docs/analysis/metrics#create_view_function-\n[3] aosp/2122733",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 2
+      },
+      "revId": "afc926762c70d93d322a936a3e302619ee80e516",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
