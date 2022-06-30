@@ -1210,6 +1210,39 @@ class TrackDecider {
   }
 
   async addProcessTrackGroups(): Promise<void> {
+    await this.engine.query(`
+      select create_function(
+        'sum_sched_for_process(upid INT)',
+        'LONG',
+        '
+          select sum(dur) as total_dur
+          from sched
+          join thread using(utid)
+          where dur != -1 and utid != 0 and upid = $upid
+        '
+      );
+      select create_function(
+        'has_heap_profile(upid INT)',
+        'BOOL',
+        '
+          select true from heap_profile_allocation where upid = $upid
+          union
+          select true from heap_graph_object where upid = $upid
+          limit 1
+        '
+      );
+      select create_function(
+        'perf_sample_count(upid INT)',
+        'INT',
+        '
+          select count(1)
+          from perf_sample
+          join thread using (utid)
+          where upid = $upid
+        '
+      );
+    `);
+
     // We want to create groups of tracks in a specific order.
     // The tracks should be grouped:
     //    by upid
@@ -1217,99 +1250,66 @@ class TrackDecider {
     // the groups should be sorted by:
     //  Chrome-based process rank based on process names (e.g. Browser)
     //  has a heap profile or not
-    //  total cpu time *for the whole parent process*
+    //  has a perf profile or not
+    //  total cpu time *for the whole process*
+    //  total cpu time *for the whole process*
     //  process name
     //  upid
     //  thread name
     //  utid
     const result = await this.engine.query(`
-    select
-      the_tracks.upid,
-      the_tracks.utid,
-      total_dur as hasSched,
-      hasHeapProfiles,
-      process.pid as pid,
-      thread.tid as tid,
-      process.name as processName,
-      thread.name as threadName,
-      process.arg_set_id as argSetId,
-      (case process.name
-         when 'Browser' then 3
-         when 'Gpu' then 2
-         when 'Renderer' then 1
-         else 0
-      end) as chromeProcessRank
-    from (
-      select upid, 0 as utid from process_track
-      union
-      select upid, 0 as utid from process_counter_track
-      union
-      select upid, utid from thread_counter_track join thread using(utid)
-      union
-      select upid, utid from thread_track join thread using(utid)
-      union
-      select upid, utid from sched join thread using(utid) group by utid
-      union
-      select distinct(process.upid), 0 as utid from process
-        join thread on process.upid = thread.upid
-        join perf_sample on thread.utid = perf_sample.utid
-      union
-      select upid, utid from (
-        select distinct(utid) from cpu_profile_stack_sample
-      ) join thread using(utid)
-      union
-      select distinct(upid) as upid, 0 as utid from heap_profile_allocation
-      union
-      select distinct(upid) as upid, 0 as utid from heap_graph_object
-    ) the_tracks
-    left join (select upid, sum(dur) as total_dur
-      from sched join thread using(utid)
-      where dur != -1 and utid != 0
-      group by upid
-    ) using(upid)
-    left join (
       select
-        distinct(upid) as upid,
-        true as hasHeapProfiles
-      from heap_profile_allocation
-      union
-      select
-        distinct(upid) as upid,
-        true as hasHeapProfiles
-      from heap_graph_object
-    ) using (upid)
-    left join (
-      select
-        distinct(process.upid) as upid,
-        count(*) as perfSampleCount
-      from process
-        join thread on process.upid = thread.upid
-        join perf_sample on thread.utid = perf_sample.utid
-    ) using (upid)
-    left join (
-      select
-        process.upid as upid,
-        count(*) as sliceCount
-      from process
-        join thread on process.upid = thread.upid
-        join thread_track on thread_track.utid = thread.utid
-        join process_track on process_track.upid = process.upid
-        join slices on slices.track_id = thread_track.id
-          or slices.track_id = process_track.id
-      group by process.upid
-    ) using (upid)
-    left join thread using(utid)
-    left join process using(upid)
-    order by
-      chromeProcessRank desc,
-      hasHeapProfiles desc,
-      perfSampleCount desc,
-      total_dur desc,
-      sliceCount desc,
-      processName,
-      the_tracks.upid,
-      threadName,
-      the_tracks.utid;
+        the_tracks.upid,
+        the_tracks.utid,
+        process.pid as pid,
+        thread.tid as tid,
+        process.name as processName,
+        thread.name as threadName,
+        process.arg_set_id as argSetId,
+        case process.name
+          when 'Browser' then 3
+          when 'Gpu' then 2
+          when 'Renderer' then 1
+          else 0
+        end as chromeProcessRank,
+        has_heap_profile(the_tracks.upid) hasHeapProfiles,
+        perf_sample_count(the_tracks.upid) as perfSampleCount,
+        sum_sched_for_process(the_tracks.upid) as schedDur
+      from (
+        select upid, 0 as utid from process_track
+        union
+        select upid, 0 as utid from process_counter_track
+        union
+        select upid, utid from thread_counter_track join thread using(utid)
+        union
+        select upid, utid from thread_track join thread using(utid)
+        union
+        select upid, utid from sched join thread using(utid) group by utid
+        union
+        select distinct process.upid, 0 as utid
+        from perf_sample
+        join thread using (utid)
+        join process using (upid)
+        union
+        select distinct upid, utid
+        from cpu_profile_stack_sample
+        join thread using(utid)
+        union
+        select distinct upid, 0 as utid from heap_profile_allocation
+        union
+        select distinct upid, 0 as utid from heap_graph_object
+      ) the_tracks
+      left join thread using (utid)
+      left join process using (upid)
+      order by
+        chromeProcessRank desc,
+        hasHeapProfiles desc,
+        perfSampleCount desc,
+        schedDur desc,
+        processName,
+        the_tracks.upid,
+        threadName,
+        the_tracks.utid;
   `);
 
     const it = result.iter({
@@ -1319,7 +1319,7 @@ class TrackDecider {
       pid: NUM_NULL,
       threadName: STR_NULL,
       processName: STR_NULL,
-      hasSched: NUM_NULL,
+      schedDur: NUM_NULL,
       hasHeapProfiles: NUM_NULL,
       argSetId: NUM_NULL,
     });
@@ -1330,7 +1330,7 @@ class TrackDecider {
       const pid = it.pid;
       const threadName = it.threadName;
       const processName = it.processName;
-      const hasSched = !!it.hasSched;
+      const hasSched = !!it.schedDur;
       const hasHeapProfiles = !!it.hasHeapProfiles;
 
       const labels = [];
