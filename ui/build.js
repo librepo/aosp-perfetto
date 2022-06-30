@@ -376,6 +376,11 @@ function updateSymlinks() {
       pjoin(ROOT_DIR, 'test/data'),
       pjoin(ensureDir(pjoin(cfg.outDir, 'test')), 'data'));
 
+  // /out/ui/ui/src/diff_viewer -> /ui/src/diff_viewer.
+  mklink(
+      pjoin(ROOT_DIR, 'ui/src/diff_viewer'),
+      pjoin(ensureDir(pjoin(cfg.outDir, 'ui', 'src')), 'diff_viewer'));
+
   // Creates a out/dist_version -> out/dist/v1.2.3 symlink, so rollup config
   // can point to that without having to know the current version number.
   mklink(
