@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90870e03_3bbd7c48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-30T19:32:56Z",
+      "side": 1,
+      "message": "PTAL?\n\n(Lalit for TP, Hector \u0026 Andrew for UI).",
+      "revId": "e71c0537fed7493eaef9ae760081370062486d9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
