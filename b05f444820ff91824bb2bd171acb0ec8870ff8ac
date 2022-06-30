@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea1a4c57_4fd66685",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-30T11:07:50Z",
+      "side": 1,
+      "message": "lgtm % nits assuming all the files are pure moves (except converting from function -\u003e class)",
+      "revId": "b05f444820ff91824bb2bd171acb0ec8870ff8ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe4fabfe_0bfdd5dc",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-30T11:07:50Z",
+      "side": 1,
+      "message": "We need to set dataSource here and below.",
+      "revId": "b05f444820ff91824bb2bd171acb0ec8870ff8ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13366723_cf7f691d",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-06-30T11:07:50Z",
+      "side": 1,
+      "message": "Is it possible to keep these as a for loop? I think that would avoid some of the duplication.",
+      "range": {
+        "startLine": 769,
+        "startChar": 0,
+        "endLine": 771,
+        "endChar": 33
+      },
+      "revId": "b05f444820ff91824bb2bd171acb0ec8870ff8ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
