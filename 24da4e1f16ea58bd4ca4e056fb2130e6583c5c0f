@@ -22,6 +22,30 @@
       },
       "revId": "24da4e1f16ea58bd4ca4e056fb2130e6583c5c0f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b37bfae_a29dc63c",
+        "filename": "ui/src/frontend/chrome_slice_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-06-30T13:59:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d44cd1ee_e911e3af",
+      "range": {
+        "startLine": 382,
+        "startChar": 37,
+        "endLine": 382,
+        "endChar": 53
+      },
+      "revId": "24da4e1f16ea58bd4ca4e056fb2130e6583c5c0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
