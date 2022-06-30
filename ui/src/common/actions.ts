@@ -59,7 +59,7 @@ import {
   State,
   Status,
   TraceTime,
-  TrackKindPriority,
+  TrackSortKey,
   TrackState,
   VisibleState,
 } from './state';
@@ -88,7 +88,7 @@ export interface AddTrackArgs {
   kind: string;
   name: string;
   labels?: string[];
-  trackKindPriority: TrackKindPriority;
+  trackSortKey: TrackSortKey,
   trackGroup?: string;
   config: {};
 }
