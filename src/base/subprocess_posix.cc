@@ -106,6 +106,11 @@ void __attribute__((noreturn)) ChildProcess(ChildProcessArgs* args) {
         die("Failed to dup2(STDIN)");
       close(args->stdin_pipe_rd);
       break;
+    case Subprocess::InputMode::kFd:
+      if (dup2(*args->create_args->in_fd, STDIN_FILENO) == -1)
+        die("Failed to dup2(STDIN)");
+      close(args->stdin_pipe_rd);
+      break;
     case Subprocess::InputMode::kDevNull:
       if (dup2(open("/dev/null", O_RDONLY), STDIN_FILENO) == -1)
         die("Failed to dup2(STDOUT)");

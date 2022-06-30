@@ -213,6 +213,33 @@ TEST(SubprocessTest, CatLargeFile) {
   EXPECT_EQ(GetOutput(p), contents);
 }
 
+TEST(SubprocessTest, PipeInPipeOut) {
+  std::string contents = "Hello, world!";
+  Pipe input = Pipe::Create();
+  Pipe output = Pipe::Create();
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+  Subprocess p({"cmd", "/c", "type"});
+#else
+  Subprocess p({"cat"});
+#endif
+  p.args.stdin_mode = Subprocess::InputMode::kFd;
+  p.args.stdout_mode = Subprocess::OutputMode::kFd;
+  p.args.in_fd = std::move(input.rd);
+  p.args.out_fd = std::move(output.wr);
+
+  p.Start();
+
+  WriteAll(*input.wr, contents.data(), contents.size());
+  input.wr.reset();
+
+  while (p.Poll() != Subprocess::kTerminated) {
+  }
+
+  std::string actual_contents;
+  ReadPlatformHandle(*output.rd, &actual_contents);
+  EXPECT_EQ(contents, actual_contents);
+}
+
 TEST(SubprocessTest, Timeout) {
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
   Subprocess p({"ping", "127.0.0.1", "-n", "60"});

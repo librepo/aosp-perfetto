@@ -58,9 +58,13 @@ namespace base {
 // This class allows to control stdin/out/err pipe redirection and takes care
 // of keeping all the pipes pumped (stdin) / drained (stdout/err), in a similar
 // fashion of python's subprocess.Communicate()
-// stdin: is always piped and closed once the |args.input| buffer is written.
+// stdin can be either:
+//   - dup()ed /dev/null.
+//   - dup()ed onto a provided fd
+//   - piped and closed once the |args.input| buffer is written.
 // stdout/err can be either:
 //   - dup()ed onto the parent process stdout/err.
+//   - dup()ed onto a provided fd
 //   - redirected onto /dev/null.
 //   - piped onto a buffer (see output() method). There is only one output
 //     buffer in total. If both stdout and stderr are set to kBuffer mode, they
@@ -110,12 +114,13 @@ class Subprocess {
     kInherit = 0,  // Inherit's the caller process stdout/stderr.
     kDevNull,      // dup() onto /dev/null.
     kBuffer,       // dup() onto a pipe and move it into the output() buffer.
-    kFd,           // dup() onto the passed args.fd.
+    kFd,           // dup() onto the passed args.out_fd.
   };
 
   enum class InputMode {
     kBuffer = 0,  // dup() onto a pipe and write args.input on it.
     kDevNull,     // dup() onto /dev/null.
+    kFd,          // dup() onto the passed args.in_fd.
   };
 
   // Input arguments for configuring the subprocess behavior.
@@ -162,6 +167,7 @@ class Subprocess {
     OutputMode stdout_mode = OutputMode::kInherit;
     OutputMode stderr_mode = OutputMode::kInherit;
 
+    base::ScopedPlatformHandle in_fd;
     base::ScopedPlatformHandle out_fd;
 
     // Returns " ".join(exec_cmd), quoting arguments.

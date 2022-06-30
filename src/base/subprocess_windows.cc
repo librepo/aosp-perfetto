@@ -120,6 +120,11 @@ void Subprocess::Start() {
     start_info.hStdInput = *s_->stdin_pipe.rd;
   } else if (args.stdin_mode == InputMode::kDevNull) {
     start_info.hStdInput = *nul_handle;
+  } else if (args.stdin_mode == InputMode::kFd) {
+    PERFETTO_CHECK(::SetHandleInformation(*args.in_fd, HANDLE_FLAG_INHERIT, 1));
+    start_info.hStdInput = *args.in_fd;
+  } else {
+    PERFETTO_CHECK(false);
   }
 
   start_info.dwFlags |= STARTF_USESTDHANDLES;
