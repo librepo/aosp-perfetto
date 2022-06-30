@@ -76,6 +76,14 @@ ExperimentalFlamegraphGenerator::InputValues GetFlamegraphInputValues(
     return c.col_idx == static_cast<uint32_t>(T::ColumnIndex::upid_group) &&
            c.op == FilterOp::kEq;
   };
+  auto utid_fn = [](const Constraint& c) {
+    return c.col_idx == static_cast<uint32_t>(T::ColumnIndex::utid) &&
+           c.op == FilterOp::kEq;
+  };
+  auto utid_group_fn = [](const Constraint& c) {
+    return c.col_idx == static_cast<uint32_t>(T::ColumnIndex::utid_group) &&
+           c.op == FilterOp::kEq;
+  };
   auto profile_type_fn = [](const Constraint& c) {
     return c.col_idx == static_cast<uint32_t>(T::ColumnIndex::profile_type) &&
            c.op == FilterOp::kEq;
@@ -88,6 +96,8 @@ ExperimentalFlamegraphGenerator::InputValues GetFlamegraphInputValues(
   auto ts_it = std::find_if(cs.begin(), cs.end(), ts_fn);
   auto upid_it = std::find_if(cs.begin(), cs.end(), upid_fn);
   auto upid_group_it = std::find_if(cs.begin(), cs.end(), upid_group_fn);
+  auto utid_it = std::find_if(cs.begin(), cs.end(), utid_fn);
+  auto utid_group_it = std::find_if(cs.begin(), cs.end(), utid_group_fn);
   auto profile_type_it = std::find_if(cs.begin(), cs.end(), profile_type_fn);
   auto focus_str_it = std::find_if(cs.begin(), cs.end(), focus_str_fn);
 
@@ -95,7 +105,8 @@ ExperimentalFlamegraphGenerator::InputValues GetFlamegraphInputValues(
   // allow the constraint set to be chosen when we have an equality constraint
   // on upid and a constraint on ts.
   PERFETTO_CHECK(ts_it != cs.end());
-  PERFETTO_CHECK(upid_it != cs.end() || upid_group_it != cs.end());
+  PERFETTO_CHECK(upid_it != cs.end() || upid_group_it != cs.end() ||
+                 utid_it != cs.end() || utid_group_it != cs.end());
   PERFETTO_CHECK(profile_type_it != cs.end());
 
   std::string profile_name(profile_type_it->value.AsString());
@@ -123,15 +134,24 @@ ExperimentalFlamegraphGenerator::InputValues GetFlamegraphInputValues(
   base::Optional<std::string> upid_group;
   if (upid_it != cs.end()) {
     upid = static_cast<UniquePid>(upid_it->value.AsLong());
-  } else {
+  } else if (upid_group_it != cs.end()) {
     upid_group = upid_group_it->value.AsString();
+  }
+
+  base::Optional<UniquePid> utid;
+  base::Optional<std::string> utid_group;
+  if (utid_it != cs.end()) {
+    utid = static_cast<UniqueTid>(utid_it->value.AsLong());
+  } else if (utid_group_it != cs.end()) {
+    utid_group = utid_group_it->value.AsString();
   }
 
   std::string focus_str =
       focus_str_it != cs.end() ? focus_str_it->value.AsString() : "";
   return ExperimentalFlamegraphGenerator::InputValues{
       profile_type, ts,         std::move(time_constraints),
-      upid,         upid_group, focus_str};
+      upid,         upid_group, utid,
+      utid_group,   focus_str};
 }
 
 class Matcher {
@@ -311,6 +331,19 @@ base::Status ExperimentalFlamegraphGenerator::ValidateConstraints(
   bool has_upid_group_cs =
       std::find_if(cs.begin(), cs.end(), upid_group_fn) != cs.end();
 
+  auto utid_fn = [](const QueryConstraints::Constraint& c) {
+    return c.column == static_cast<int>(T::ColumnIndex::utid) &&
+           c.op == SQLITE_INDEX_CONSTRAINT_EQ;
+  };
+  bool has_utid_cs = std::find_if(cs.begin(), cs.end(), utid_fn) != cs.end();
+
+  auto utid_group_fn = [](const QueryConstraints::Constraint& c) {
+    return c.column == static_cast<int>(T::ColumnIndex::utid_group) &&
+           c.op == SQLITE_INDEX_CONSTRAINT_EQ;
+  };
+  bool has_utid_group_cs =
+      std::find_if(cs.begin(), cs.end(), utid_group_fn) != cs.end();
+
   auto profile_type_fn = [](const QueryConstraints::Constraint& c) {
     return c.column == static_cast<int>(T::ColumnIndex::profile_type) &&
            c.op == SQLITE_INDEX_CONSTRAINT_EQ;
@@ -318,7 +351,10 @@ base::Status ExperimentalFlamegraphGenerator::ValidateConstraints(
   bool has_profile_type_cs =
       std::find_if(cs.begin(), cs.end(), profile_type_fn) != cs.end();
 
-  return has_ts_cs && (has_upid_cs || has_upid_group_cs) && has_profile_type_cs
+  return has_ts_cs &&
+                 (has_upid_cs || has_upid_group_cs || has_utid_cs ||
+                  has_utid_group_cs) &&
+                 has_profile_type_cs
              ? base::OkStatus()
              : base::ErrStatus("Failed to find required constraints");
 }
@@ -340,8 +376,8 @@ base::Status ExperimentalFlamegraphGenerator::ComputeTable(
                                              *values.upid, values.ts);
   } else if (values.profile_type == ProfileType::kPerf) {
     table = BuildNativeCallStackSamplingFlamegraph(
-        context_->storage.get(), values.upid, values.upid_group,
-        values.time_constraints);
+        context_->storage.get(), values.upid, values.upid_group, values.utid,
+        values.utid_group, values.time_constraints);
   }
   if (!values.focus_str.empty()) {
     table =

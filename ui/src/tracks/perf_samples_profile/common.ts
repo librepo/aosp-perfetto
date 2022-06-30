@@ -19,6 +19,54 @@ export interface Data extends TrackData {
   tsStartsNs: Float64Array;
 }
 
+export interface Upid {
+  kind: 'UPID', upid: number,
+}
+
+export interface Utid {
+  kind: 'UTID', utid: number,
+}
+
+export type UpidOrUtid = Upid|Utid;
+
+export function CollectUpidsOrUtids(values: UpidOrUtid[]):
+    {upids: number[], utids: number[]} {
+  const result: {
+    upids: number[],
+    utids: number[],
+  } = {
+    upids: [],
+    utids: [],
+  };
+  for (const value of values) {
+    switch (value.kind) {
+      case 'UPID':
+        result.upids.push(value.upid);
+        break;
+      case 'UTID':
+        result.utids.push(value.utid);
+        break;
+    }
+  }
+  return result;
+}
+
+export function toUtid(utid: number): Utid {
+  return {
+    utid,
+    kind: 'UTID',
+  };
+}
+
+export function toUpid(upid: number): Upid {
+  return {
+    upid,
+    kind: 'UPID',
+  };
+}
+
 export interface Config {
-  upid: number;
+  upid: number,
+      // Perf samples track can either correspond to a process or a thread.
+      utid?: number,
 }

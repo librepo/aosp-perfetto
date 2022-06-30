@@ -22,7 +22,14 @@ import {SELECTION_FILL_COLOR, TRACK_SHELL_WIDTH} from './css_constants';
 import {PerfettoMouseEvent} from './events';
 import {globals} from './globals';
 import {drawGridLines} from './gridline_helper';
-import {BLANK_CHECKBOX, CHECKBOX, STAR, STAR_BORDER} from './icons';
+import {
+  BLANK_CHECKBOX,
+  CHECKBOX,
+  EXPAND_DOWN,
+  EXPAND_UP,
+  STAR,
+  STAR_BORDER,
+} from './icons';
 import {Panel, PanelSize} from './panel';
 import {verticalScrollToTrack} from './scroll_helper';
 import {SliceRect, Track} from './track';
@@ -69,6 +76,9 @@ class TrackShell implements m.ClassComponent<TrackShellAttrs> {
       }
     }
 
+    const collapseState = attrs.track.getCollapseState();
+    const isCollapsable = collapseState !== 'NOT_COLLAPSABLE';
+
     const dragClass = this.dragging ? `drag` : '';
     const dropClass = this.dropping ? `drop-${this.dropping}` : '';
     const backgroundColorClass = this.attrs === undefined ?
@@ -76,8 +86,10 @@ class TrackShell implements m.ClassComponent<TrackShellAttrs> {
         (this.attrs.trackState.alternatingBackgroundColorForThreadTracks ?
              '.alternating-thread-track' :
              '');
+    const collapseStateClass = isCollapsable ? `.collapsable` : '';
     return m(
-        `.track-shell[draggable=true]${backgroundColorClass}`,
+        `.track-shell[draggable=true]${collapseStateClass}${
+            backgroundColorClass}`,
         {
           class: `${highlightClass} ${dragClass} ${dropClass}`,
           onmousedown: this.onmousedown.bind(this),
@@ -86,7 +98,17 @@ class TrackShell implements m.ClassComponent<TrackShellAttrs> {
           ondragover: this.ondragover.bind(this),
           ondragleave: this.ondragleave.bind(this),
           ondrop: this.ondrop.bind(this),
+          onclick: (e: MouseEvent) => {
+            if (!isCollapsable) return;
+            attrs.track.onTrackCollapseTriggered();
+            e.stopPropagation();
+          },
         },
+        isCollapsable ?
+            m('.fold-button',
+              m('i.material-icons',
+                collapseState === 'COLLAPSED' ? EXPAND_DOWN : EXPAND_UP)) :
+            null,
         m(
             'h1',
             {
@@ -315,6 +337,9 @@ export class TrackPanel extends Panel<TrackPanelAttrs> {
   view() {
     if (this.track === undefined || this.trackState === undefined) {
       return m('div', 'No such track');
+    }
+    if (this.track.isHidden()) {
+      return null;
     }
     return m(TrackComponent, {trackState: this.trackState, track: this.track});
   }
