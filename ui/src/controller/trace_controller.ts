@@ -103,7 +103,6 @@ const METRICS = [
   'android_surfaceflinger',
   'android_batt',
   'android_sysui_cuj',
-  'android_jank',
   'android_camera',
   'android_other_traces',
   'chrome_dropped_frames',
@@ -142,17 +141,17 @@ export class TraceController extends Controller<States> {
     switch (this.state) {
       case 'init':
         this.loadTrace()
-            .then((mode) => {
-              globals.dispatch(Actions.setEngineReady({
-                engineId: this.engineId,
-                ready: true,
-                mode,
-              }));
-            })
-            .catch((err) => {
-              this.updateStatus(`${err}`);
-              throw err;
-            });
+          .then((mode) => {
+            globals.dispatch(Actions.setEngineReady({
+              engineId: this.engineId,
+              ready: true,
+              mode,
+            }));
+          })
+          .catch((err) => {
+            this.updateStatus(`${err}`);
+            throw err;
+          });
         this.updateStatus('Opening trace');
         this.setState('loading_trace');
         break;
@@ -186,7 +185,7 @@ export class TraceController extends Controller<States> {
           // for instances with queries created prior to the creation of the
           // first engine.
           const expectedEngineId = globals.state.queries[queryId].engineId ||
-              frontendGlobals.state.currentEngineId;
+            frontendGlobals.state.currentEngineId;
           // Check that we are executing the query on the correct engine.
           if (expectedEngineId !== engine.id) {
             continue;
@@ -211,42 +210,42 @@ export class TraceController extends Controller<States> {
         childControllers.push(
           Child('flamegraph', FlamegraphController, flamegraphArgs));
         childControllers.push(Child(
-            'cpu_aggregation',
-            CpuAggregationController,
-            {engine, kind: 'cpu_aggregation'}));
+          'cpu_aggregation',
+          CpuAggregationController,
+          {engine, kind: 'cpu_aggregation'}));
         childControllers.push(Child(
-            'thread_aggregation',
-            ThreadAggregationController,
-            {engine, kind: 'thread_state_aggregation'}));
+          'thread_aggregation',
+          ThreadAggregationController,
+          {engine, kind: 'thread_state_aggregation'}));
         childControllers.push(Child(
-            'cpu_process_aggregation',
-            CpuByProcessAggregationController,
-            {engine, kind: 'cpu_by_process_aggregation'}));
+          'cpu_process_aggregation',
+          CpuByProcessAggregationController,
+          {engine, kind: 'cpu_by_process_aggregation'}));
         childControllers.push(Child(
-            'slice_aggregation',
-            SliceAggregationController,
-            {engine, kind: 'slice_aggregation'}));
+          'slice_aggregation',
+          SliceAggregationController,
+          {engine, kind: 'slice_aggregation'}));
         childControllers.push(Child(
-            'counter_aggregation',
-            CounterAggregationController,
-            {engine, kind: 'counter_aggregation'}));
+          'counter_aggregation',
+          CounterAggregationController,
+          {engine, kind: 'counter_aggregation'}));
         childControllers.push(Child(
-            'frame_aggregation',
-            FrameAggregationController,
-            {engine, kind: 'frame_aggregation'}));
+          'frame_aggregation',
+          FrameAggregationController,
+          {engine, kind: 'frame_aggregation'}));
         childControllers.push(Child('search', SearchController, {
           engine,
           app: globals,
         }));
         childControllers.push(
-            Child('pivot_table_redux', PivotTableReduxController, {engine}));
+          Child('pivot_table_redux', PivotTableReduxController, {engine}));
 
         childControllers.push(Child('logs', LogsController, {
           engine,
           app: globals,
         }));
         childControllers.push(
-            Child('traceError', TraceErrorController, {engine}));
+          Child('traceError', TraceErrorController, {engine}));
         childControllers.push(Child('metrics', MetricsController, {engine}));
 
         return childControllers;
@@ -277,7 +276,7 @@ export class TraceController extends Controller<States> {
       engine = new HttpRpcEngine(this.engineId, LoadingManager.getInstance);
       engine.errorHandler = (err) => {
         globals.dispatch(
-            Actions.setEngineFailed({mode: 'HTTP_RPC', failure: `${err}`}));
+          Actions.setEngineFailed({mode: 'HTTP_RPC', failure: `${err}`}));
         throw err;
       };
     } else {
@@ -353,7 +352,7 @@ export class TraceController extends Controller<States> {
     const emptyOmniboxState = {
       omnibox: '',
       mode: frontendGlobals.state.frontendLocalState.omniboxState.mode ||
-          'SEARCH',
+        'SEARCH',
       lastUpdate: Date.now() / 1000,
     };
 
@@ -364,7 +363,7 @@ export class TraceController extends Controller<States> {
     ];
 
     const [startVisibleTime, endVisibleTime] =
-        await computeVisibleTime(startSec, endSec, this.engine);
+      await computeVisibleTime(startSec, endSec, this.engine);
     // We don't know the resolution at this point. However this will be
     // replaced in 50ms so a guess is fine.
     const resolution = (endVisibleTime - startVisibleTime) / 1000;
@@ -432,7 +431,7 @@ export class TraceController extends Controller<States> {
     const ts = row.ts;
     const upid = row.upid;
     globals.dispatch(
-        Actions.selectPerfSamples({id: 0, upid, ts, type: 'perf'}));
+      Actions.selectPerfSamples({id: 0, upid, ts, type: 'perf'}));
   }
 
   private async selectFirstHeapProfile() {
@@ -513,7 +512,7 @@ export class TraceController extends Controller<States> {
         `select sum(dur)/${stepSec}/1e9 as load, cpu from sched ` +
         `where ts >= ${startNs} and ts < ${endNs} and utid != 0 ` +
         'group by cpu order by cpu');
-      const schedData: { [key: string]: QuantizedLoad } = {};
+      const schedData: {[key: string]: QuantizedLoad} = {};
       const it = schedResult.iter({load: NUM, cpu: NUM});
       for (; it.valid(); it.next()) {
         const load = it.load;
@@ -548,7 +547,7 @@ export class TraceController extends Controller<States> {
          where upid is not null
          group by bucket, upid`);
 
-    const slicesData: { [key: string]: QuantizedLoad[] } = {};
+    const slicesData: {[key: string]: QuantizedLoad[]} = {};
     const it = sliceResult.iter({bucket: NUM, upid: NUM, load: NUM});
     for (; it.valid(); it.next()) {
       const bucket = it.bucket;
@@ -770,12 +769,12 @@ export class TraceController extends Controller<States> {
 }
 
 async function computeVisibleTime(
-    traceStartSec: number, traceEndSec: number, engine: Engine):
-    Promise<[number, number]> {
+  traceStartSec: number, traceEndSec: number, engine: Engine):
+  Promise<[number, number]> {
   // if we have non-default visible state, update the visible time to it
   const previousVisibleState = globals.state.frontendLocalState.visibleState;
   if (!(previousVisibleState.startSec === defaultTraceTime.startSec &&
-        previousVisibleState.endSec === defaultTraceTime.endSec)) {
+    previousVisibleState.endSec === defaultTraceTime.endSec)) {
     return [previousVisibleState.startSec, previousVisibleState.endSec];
   }
 
@@ -787,9 +786,9 @@ async function computeVisibleTime(
   const mdTime = await engine.getTracingMetadataTimeBounds();
   // make sure the bounds hold
   if (Math.max(visibleStartSec, mdTime.start - TRACE_MARGIN_TIME_S) <
-      Math.min(visibleEndSec, mdTime.end + TRACE_MARGIN_TIME_S)) {
+    Math.min(visibleEndSec, mdTime.end + TRACE_MARGIN_TIME_S)) {
     visibleStartSec =
-        Math.max(visibleStartSec, mdTime.start - TRACE_MARGIN_TIME_S);
+      Math.max(visibleStartSec, mdTime.start - TRACE_MARGIN_TIME_S);
     visibleEndSec = Math.min(visibleEndSec, mdTime.end + TRACE_MARGIN_TIME_S);
   }
   return [visibleStartSec, visibleEndSec];
