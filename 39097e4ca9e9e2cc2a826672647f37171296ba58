@@ -116,6 +116,30 @@
       },
       "revId": "39097e4ca9e9e2cc2a826672647f37171296ba58",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3622bdb_89b660e4",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2092,
+      "author": {
+        "id": 1310511
+      },
+      "writtenOn": "2022-06-30T14:59:08Z",
+      "side": 1,
+      "message": "Hi Lalit,\n\nThank you for your patience clarifying my questions. But I am sorry that I still feel confused.\nQ1. Should I keep InternGlobalTrackSet() function? As you know, I have to pass a specific track name to create a new track, can I pass the track name by async_track_set_tracker-\u003eBegin() or slice_tracker-\u003eBegin()? To me, I think that I can\u0027t pass track name to async_track_set_tracker-\u003eBegin() or slice_tracker-\u003eBegin() to create a new track. Am I right?\nThere is no InternGlobalTrackSet() function in the code I wrote for #3. The tagid I passed to async_track_set_tracker-\u003eBegin() is an unsigned number.\n\nQ2. Both async_track_set_tracker-\u003eBegin() or slice_tracker-\u003eBegin() has begin function. May I know the difference between these two functions?\n\nQ3. In ftrace_parser.c, I see many functions using async_track_set_tracker-\u003eInternGlobalTrackSet(), async_track_set_tracker-\u003eBegin() and slice_tracker-\u003eBegin() together. E.g. ParseInetSockSetState()\n\nQ4. What if I kept my original code, does it cause any problem?\n\nThank you for reading my questions again. Let me upload my #3 code and file a bug\nlater.\n\nThanks.",
+      "parentUuid": "d61bd634_f3a862b0",
+      "range": {
+        "startLine": 2089,
+        "startChar": 40,
+        "endLine": 2092,
+        "endChar": 39
+      },
+      "revId": "39097e4ca9e9e2cc2a826672647f37171296ba58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
