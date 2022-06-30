@@ -92,6 +92,30 @@
       },
       "revId": "39097e4ca9e9e2cc2a826672647f37171296ba58",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d61bd634_f3a862b0",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2092,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-30T12:59:23Z",
+      "side": 1,
+      "message": "\u003e 1.What\u0027s the difference between async_track_set_tracker-\u003eInternGlobalTrackSet() and async_track_set_tracker-\u003eBegin()? Could you please help explain more about their functionality?\nInternGlobalTrackSet is basically about finding a unique track for a given name. For your usecase you just want a unique track per name so you don\u0027t need anything fancy - just pass the track name to InternGlobalTrackSet. Begin is just about starting/ending slices and you should just mirror what you do on slice_tracker\n\n\u003e 2.As the graph I shared, I need to create a new track for a new tag I received. E.g. UfsCmdTag 3. That\u0027s why I use InternGlobalTrackSet() to create a new track with specified string. Could I use async_track_set_tracker-\u003eBegin() to create a new track with specified string?\nI understand your usecase. The code you wrote for 3. is correct.\n\n\u003e 3.I modified my code to the following.\nCan you please upload this CL and file a bug attaching a trace so I can take a look. This code looks correct to me so there is some bug if it\u0027s not working.\n\n\u003e 4.What\u0027s the meaning of cookie for perfetto? Could you please help share some examples about its meaning or functionality?\nCookie is just a way to distinguish between slices which overlap but have the same track name. For your usecase, I believe this is not possible so you should just pass 0 as the cookie.",
+      "parentUuid": "4666409d_d26435c6",
+      "range": {
+        "startLine": 2089,
+        "startChar": 40,
+        "endLine": 2092,
+        "endChar": 39
+      },
+      "revId": "39097e4ca9e9e2cc2a826672647f37171296ba58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
