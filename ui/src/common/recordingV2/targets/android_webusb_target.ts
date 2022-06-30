@@ -16,7 +16,7 @@ import {assertExists} from '../../../base/logging';
 import {AdbConnectionOverWebusb} from '../adb_connection_over_webusb';
 import {AdbKeyManager} from '../auth/adb_key_manager';
 import {
-  DynamicTargetInfo,
+  DynamicAndroidInfo,
   RecordingTargetV2,
   TargetInfo,
   TracingSession,
@@ -29,7 +29,7 @@ import {TracedTracingSession} from '../traced_tracing_session';
 
 export class AndroidWebusbTarget implements RecordingTargetV2 {
   private adbConnection: AdbConnectionOverWebusb;
-  private dynamicTargetInfo?: DynamicTargetInfo;
+  private dynamicAndroidInfo?: DynamicAndroidInfo;
 
   constructor(
       private factory: AndroidWebusbTargetFactory, private device: USBDevice,
@@ -43,7 +43,7 @@ export class AndroidWebusbTarget implements RecordingTargetV2 {
     return {
       targetType: 'ANDROID',
       // The method 'fetchInfo' will populate this after ADB authorization.
-      dynamicTargetInfo: this.dynamicTargetInfo,
+      dynamicAndroidInfo: this.dynamicAndroidInfo,
       name,
     };
   }
@@ -62,10 +62,10 @@ export class AndroidWebusbTarget implements RecordingTargetV2 {
     const adbStream =
         await this.adbConnection.connectSocket('/dev/socket/traced_consumer');
 
-    if (!this.dynamicTargetInfo) {
+    if (!this.dynamicAndroidInfo) {
       const version = await this.adbConnection.shellAndGetOutput(
           'getprop ro.build.version.sdk');
-      this.dynamicTargetInfo = {androidApiLevel: Number(version)};
+      this.dynamicAndroidInfo = {androidApiLevel: Number(version)};
       if (this.factory.onTargetChange) {
         this.factory.onTargetChange();
       }
