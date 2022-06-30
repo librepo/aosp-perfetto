@@ -16,6 +16,46 @@
       "message": "PTAL?",
       "revId": "cfbe2abe1d3d09baaddd67c179888d78311bef42",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "790e21f4_4a615aab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-06-30T09:58:37Z",
+      "side": 1,
+      "message": "I lack the context to understand why the initial query has quadratic complexity and how the fix works - I assume Lalit will have better insights about it",
+      "revId": "cfbe2abe1d3d09baaddd67c179888d78311bef42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6887c375_61aa0139",
+        "filename": "ui/src/controller/flow_events_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-06-30T09:58:37Z",
+      "side": 1,
+      "message": "Can you write a line or two about why this is needed in the code? E.g. \"the function is used instead of a join because X and Y leads to bad performance\"",
+      "range": {
+        "startLine": 52,
+        "startChar": 5,
+        "endLine": 53,
+        "endChar": 11
+      },
+      "revId": "cfbe2abe1d3d09baaddd67c179888d78311bef42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
