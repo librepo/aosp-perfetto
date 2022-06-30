@@ -1976,17 +1976,134 @@ void FtraceParser::ParseUfshcdClkGating(int64_t timestamp,
                                        static_cast<double>(clk_state), track);
 }
 
+static std::string GetUfsCmdString(uint32_t ufsopcode, uint32_t gid) {
+  std::string buffer;
+  char gid_str[16];
+  switch (ufsopcode) {
+    case 4:
+      buffer = "FORMAT UNIT";
+      break;
+    case 18:
+      buffer = "INQUIRY";
+      break;
+    case 85:
+      buffer = "MODE SELECT (10)";
+      break;
+    case 90:
+      buffer = "MODE SENSE (10)";
+      break;
+    case 52:
+      buffer = "PRE-FETCH (10)";
+      break;
+    case 144:
+      buffer = "PRE-FETCH (16)";
+      break;
+    case 8:
+      buffer = "READ (6)";
+      break;
+    case 40:
+      buffer = "READ (10)";
+      break;
+    case 136:
+      buffer = "READ (16)";
+      break;
+    case 60:
+      buffer = "READ BUFFER";
+      break;
+    case 37:
+      buffer = "READ CAPACITY (10)";
+      break;
+    case 158:
+      buffer = "READ CAPACITY (16)";
+      break;
+    case 160:
+      buffer = "REPORT LUNS";
+      break;
+    case 3:
+      buffer = "REQUEST SENSE";
+      break;
+    case 162:
+      buffer = "SECURITY PROTOCOL IN";
+      break;
+    case 181:
+      buffer = "SECURITY PROTOCOL OUT";
+      break;
+    case 29:
+      buffer = "SEND DIAGNOSTIC";
+      break;
+    case 27:
+      buffer = "START STOP UNIT";
+      break;
+    case 53:
+      buffer = "SYNCHRONIZE CACHE (10)";
+      break;
+    case 145:
+      buffer = "SYNCHRONIZE CACHE (16)";
+      break;
+    case 0:
+      buffer = "TEST UNIT READY";
+      break;
+    case 66:
+      buffer = "UNMAP";
+      break;
+    case 47:
+      buffer = "VERIFY";
+      break;
+    case 10:
+      buffer = "WRITE (6)";
+      break;
+    case 42:
+      buffer = "WRITE (10)";
+      break;
+    case 138:
+      buffer = "WRITE (16)";
+      break;
+    case 59:
+      buffer = "WRITE BUFFER";
+      break;
+    default:
+      buffer = "UNDEFINED";
+      break;
+  }
+  if (gid > 0) {
+    std::sprintf(gid_str, " (GID=0x%x)", gid);
+    buffer = buffer + gid_str;
+  }
+  return buffer;
+}
+
 void FtraceParser::ParseUfshcdCommand(int64_t timestamp,
                                       protozero::ConstBytes blob) {
   protos::pbzero::UfshcdCommandFtraceEvent::Decoder evt(blob.data, blob.size);
   uint32_t num = evt.doorbell() > 0
                      ? static_cast<uint32_t>(PERFETTO_POPCOUNT(evt.doorbell()))
                      : (evt.str_t() == 1 ? 0 : 1);
+  uint32_t tagid = evt.tag();
+  base::StackString<32> tag_str("UfsCmdTag: %u", tagid);
+  StringId ufs_tag_str = context_->storage->InternString(tag_str.string_view());
+  std::string opcode_str = GetUfsCmdString(evt.opcode(), evt.group_id());
+  base::StackString<64> op_str("%s", opcode_str.c_str());
+  StringId ufs_op_str = context_->storage->InternString(
+      op_str.string_view());
 
+  // Parse occupied ufs command queue
   TrackId track =
       context_->track_tracker->InternGlobalCounterTrack(ufs_command_count_id_);
   context_->event_tracker->PushCounter(timestamp, static_cast<double>(num),
                                        track);
+  // Parse ufs command tag
+  auto async_track =
+    context_->async_track_set_tracker->InternGlobalTrackSet(ufs_tag_str);
+  if (evt.str_t() == 0) {
+    TrackId start_id =
+      context_->async_track_set_tracker->Begin(async_track, 0);
+    context_->slice_tracker->Begin(timestamp, start_id, kNullStringId,
+                                   ufs_op_str);
+  } else {
+    TrackId end_id =
+      context_->async_track_set_tracker->End(async_track, 0);
+    context_->slice_tracker->End(timestamp, end_id);
+  }
 }
 
 void FtraceParser::ParseWakeSourceActivate(int64_t timestamp,
