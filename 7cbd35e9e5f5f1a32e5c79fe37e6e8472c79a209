@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "789460c9_63d0d460",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-30T15:09:33Z",
+      "side": 1,
+      "message": "Ioannis: PTAL at the rebased tests.",
+      "revId": "7cbd35e9e5f5f1a32e5c79fe37e6e8472c79a209",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
