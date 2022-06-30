@@ -39,6 +39,30 @@
       },
       "revId": "31423633977cf734967f4da8014ce2dce7fdc5ac",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3da7c7d4_dca1c0b5",
+        "filename": "tools/traceconv",
+        "patchSetId": 1
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-30T16:44:06Z",
+      "side": 1,
+      "message": "IMO the continue is cleaner given the comment. Do you feel strongly about this?",
+      "parentUuid": "bed564de_1afb6861",
+      "range": {
+        "startLine": 236,
+        "startChar": 6,
+        "endLine": 238,
+        "endChar": 6
+      },
+      "revId": "31423633977cf734967f4da8014ce2dce7fdc5ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
