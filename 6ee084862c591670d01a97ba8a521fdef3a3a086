@@ -33,6 +33,23 @@
       "message": "lgtm, thanks!",
       "revId": "6ee084862c591670d01a97ba8a521fdef3a3a086",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd2e50f2_c6deab9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-06-30T09:55:49Z",
+      "side": 1,
+      "message": "Wish we didn\u0027t need to take a lock to notify observers, but I guess there is no way around that.",
+      "revId": "6ee084862c591670d01a97ba8a521fdef3a3a086",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
