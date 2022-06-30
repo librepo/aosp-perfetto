@@ -140,6 +140,30 @@
       },
       "revId": "39097e4ca9e9e2cc2a826672647f37171296ba58",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a01dc4b9_9ff5bca3",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2092,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-30T15:07:49Z",
+      "side": 1,
+      "message": "Before I answer your questions, in my opinion the code should look like this:\n```\n\n  auto async_track \u003d\n    context_-\u003easync_track_set_tracker-\u003eInternGlobalTrackSet(ufs_tag_str);\n  if (evt.str_t() \u003d\u003d 0) {\n    TrackId start_id \u003d\n      context_-\u003easync_track_set_tracker-\u003eBegin(async_track, 0);\n    context_-\u003eslice_tracker-\u003eBegin(timestamp, start_id, kNullStringId,\n                                   ufs_op_str);\n  } else {\n    TrackId end_id \u003d\n      context_-\u003easync_track_set_tracker-\u003eEnd(async_track, 0);\n    context_-\u003eslice_tracker-\u003eEnd(timestamp, end_id);\n  }\n```\n\nCan you try this out and see if it works?\n\nNow to your questions:\n\u003e Should I keep InternGlobalTrackSet() function? As you know, I have to pass a specific track name to create a new track, can I pass the track name by async_track_set_tracker-\u003eBegin() or slice_tracker-\u003eBegin()? To me, I think that I can\u0027t pass track name to async_track_set_tracker-\u003eBegin() or slice_tracker-\u003eBegin() to create a new track. Am I right?\n\nYes you need to keep this function. The semantic of InternGlobalTrackSet is: \"return the track with the provided name if it exists, otherwise, create it, store it for future and return it\".\n\n\u003e Q2. Both async_track_set_tracker-\u003eBegin() or slice_tracker-\u003eBegin() has begin function. May I know the difference between these two functions?\n\nasync_track_set_tracker is badly named: it should really be called TrackCompressor: the purpose of it is to minimise the number of unique tracks created to store events with the same name. As the UI needs to collapse all tracks with the same name together into a single UI track, we do some of the work with TrackCompressor.\n\nTo be honest, you don\u0027t need to worry about the exact semantics: from your perspective, you should always call one then the other.\n\n\u003e Q3. In ftrace_parser.c, I see many functions using async_track_set_tracker-\u003eInternGlobalTrackSet(), async_track_set_tracker-\u003eBegin() and slice_tracker-\u003eBegin() together. E.g. ParseInetSockSetState()\nThis is expected: see above.\n\n\u003e Q4. What if I kept my original code, does it cause any problem?\nIt\u0027s unnecessary cruft to have the extra `ufs_tag_map` which is not necessary.",
+      "parentUuid": "d3622bdb_89b660e4",
+      "range": {
+        "startLine": 2089,
+        "startChar": 40,
+        "endLine": 2092,
+        "endChar": 39
+      },
+      "revId": "39097e4ca9e9e2cc2a826672647f37171296ba58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
