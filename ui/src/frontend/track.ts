@@ -42,6 +42,8 @@ export interface TrackCreator {
   create(args: NewTrackArgs): Track;
 }
 
+export type TrackCollapseState = 'EXPANDED'|'COLLAPSED'|'NOT_COLLAPSABLE';
+
 export interface SliceRect {
   left: number;
   width: number;
@@ -111,6 +113,17 @@ export abstract class Track<Config = {}, Data extends TrackData = TrackData> {
     return [];
   }
 
+  // Whether this track can be collapsed by the user, and if yes, whether this
+  // track is currently collapsed or expanded.
+  getCollapseState(): TrackCollapseState {
+    return 'NOT_COLLAPSABLE';
+  }
+
+  // Whether this track is hidden by the user.
+  isHidden(): boolean {
+    return false;
+  }
+
   onMouseMove(_position: {x: number, y: number}) {}
 
   // Returns whether the mouse click has selected something.
@@ -122,6 +135,10 @@ export abstract class Track<Config = {}, Data extends TrackData = TrackData> {
   onMouseOut(): void {}
 
   onFullRedraw(): void {}
+
+  // Dispatched when the user triggers the change in the collapse state of the
+  // track.
+  onTrackCollapseTriggered(): void {}
 
   render(ctx: CanvasRenderingContext2D) {
     globals.frontendLocalState.addVisibleTrack(this.trackState.id);

@@ -437,8 +437,8 @@ export class TraceController extends Controller<States> {
     const row = profile.firstRow({ts: NUM, upid: NUM});
     const ts = row.ts;
     const upid = row.upid;
-    globals.dispatch(
-        Actions.selectPerfSamples({id: 0, upid, ts, type: 'perf'}));
+    globals.dispatch(Actions.selectPerfSamples(
+        {id: 0, upid_or_utid: {upid: upid, kind: 'UPID'}, ts, type: 'perf'}));
   }
 
   private async selectFirstHeapProfile() {

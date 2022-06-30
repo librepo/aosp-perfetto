@@ -38,6 +38,8 @@ BuildNativeCallStackSamplingFlamegraph(
     TraceStorage* storage,
     base::Optional<UniquePid> upid,
     base::Optional<std::string> upid_group,
+    base::Optional<UniqueTid> utid,
+    base::Optional<std::string> utid_group,
     const std::vector<TimeConstraints>& time_constraints);
 }  // namespace trace_processor
 }  // namespace perfetto

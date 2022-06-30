@@ -100,6 +100,7 @@ export class FlamegraphController extends Controller<'main'> {
     const [hasAreaChanged, area] = this.areaSelectionHandler.getAreaChange();
     if (hasAreaChanged) {
       const upids = [];
+      const utids = [];
       if (!area) {
         this.checkCompletionAndPublishFlamegraph(
             {...frontendGlobals.flamegraphDetails, isInAreaSelection: false});
@@ -111,15 +112,21 @@ export class FlamegraphController extends Controller<'main'> {
             trackState.kind !== PERF_SAMPLES_PROFILE_TRACK_KIND) {
           continue;
         }
-        upids.push((trackState.config as PerfSampleConfig).upid);
+        const config = trackState.config as PerfSampleConfig;
+        if (config.utid !== undefined) {
+          utids.push(config.utid);
+        } else {
+          upids.push(config.upid);
+        }
       }
-      if (upids.length === 0) {
+      if (upids.length === 0 && utids.length === 0) {
         this.checkCompletionAndPublishFlamegraph(
             {...frontendGlobals.flamegraphDetails, isInAreaSelection: false});
         return;
       }
       frontendGlobals.dispatch(Actions.openFlamegraph({
         upids,
+        utids,
         startNs: toNs(area.startSec),
         endNs: toNs(area.endSec),
         type: 'perf',
@@ -146,7 +153,8 @@ export class FlamegraphController extends Controller<'main'> {
         selection.type,
         selectedFlamegraphState.startNs,
         selectedFlamegraphState.endNs,
-        selectedFlamegraphState.upids);
+        selectedFlamegraphState.upids,
+        selectedFlamegraphState.utids);
     if (flamegraphMetadata !== undefined) {
       Object.assign(this.flamegraphDetails, flamegraphMetadata);
     }
@@ -166,8 +174,9 @@ export class FlamegraphController extends Controller<'main'> {
         undefined :
         selectedFlamegraphState.expandedCallsite.totalSize;
 
-    const key = `${selectedFlamegraphState.upids};${
-        selectedFlamegraphState.startNs};${selectedFlamegraphState.endNs}`;
+    const key =
+        `${selectedFlamegraphState.upids};${selectedFlamegraphState.utids};${
+            selectedFlamegraphState.startNs};${selectedFlamegraphState.endNs}`;
 
     try {
       const flamegraphData = await this.getFlamegraphData(
@@ -178,6 +187,7 @@ export class FlamegraphController extends Controller<'main'> {
           selection.startNs,
           selection.endNs,
           selectedFlamegraphState.upids,
+          selectedFlamegraphState.utids,
           selectedFlamegraphState.type,
           selectedFlamegraphState.focusRegex);
       if (flamegraphData !== undefined && selection &&
@@ -210,6 +220,8 @@ export class FlamegraphController extends Controller<'main'> {
           this.lastSelectedFlamegraphState.type !== selection.type ||
           !FlamegraphController.areArraysEqual(
               this.lastSelectedFlamegraphState.upids, selection.upids) ||
+          !FlamegraphController.areArraysEqual(
+              this.lastSelectedFlamegraphState.utids, selection.utids) ||
           this.lastSelectedFlamegraphState.viewingOption !==
               selection.viewingOption ||
           this.lastSelectedFlamegraphState.focusRegex !==
@@ -243,7 +255,7 @@ export class FlamegraphController extends Controller<'main'> {
 
   async getFlamegraphData(
       baseKey: string, viewingOption: string, startNs: number, endNs: number,
-      upids: number[], type: string,
+      upids: number[], utids: number[], type: string,
       focusRegex: string): Promise<CallsiteInfo[]> {
     let currentData: CallsiteInfo[];
     const key = `${baseKey}-${viewingOption}`;
@@ -256,7 +268,7 @@ export class FlamegraphController extends Controller<'main'> {
       // Data needs to be in following format:
       // id, name, parent_id, depth, total_size
       const tableName = await this.prepareViewsAndTables(
-          startNs, endNs, upids, type, focusRegex);
+          startNs, endNs, upids, utids, type, focusRegex);
       currentData = await this.getFlamegraphDataFromTables(
           tableName, viewingOption, focusRegex);
       this.flamegraphDatasets.set(key, currentData);
@@ -387,9 +399,20 @@ export class FlamegraphController extends Controller<'main'> {
     return flamegraphData;
   }
 
+  private getConditional(name: string, ids: number[]) {
+    if (ids.length === 0) {
+      return '';
+    }
+    if (ids.length === 1) {
+      return `and ${name} = ${ids[0]}`;
+    }
+    return `and ${name}_group = '${
+        FlamegraphController.serializeIdGroup(ids)}'`;
+  }
+
   private async prepareViewsAndTables(
-      startNs: number, endNs: number, upids: number[], type: string,
-      focusRegex: string): Promise<string> {
+      startNs: number, endNs: number, upids: number[], utids: number[],
+      type: string, focusRegex: string): Promise<string> {
     // Creating unique names for views so we can reuse and not delete them
     // for each marker.
     let focusRegexConditional = '';
@@ -401,19 +424,18 @@ export class FlamegraphController extends Controller<'main'> {
      * TODO(octaviant) this branching should be eliminated for simplicity.
      */
     if (type === 'perf') {
-      let upidConditional = `upid = ${upids[0]}`;
-      if (upids.length > 1) {
-        upidConditional =
-            `upid_group = '${FlamegraphController.serializeUpidGroup(upids)}'`;
-      }
       return this.cache.getTableName(
           `select id, name, map_name, parent_id, depth, cumulative_size,
           cumulative_alloc_size, cumulative_count, cumulative_alloc_count,
           size, alloc_size, count, alloc_count, source_file, line_number
           from experimental_flamegraph
-          where profile_type = '${type}' and ${startNs} <= ts and ts <= ${
-              endNs} and ${upidConditional}
+          where profile_type = '${type}' and ${startNs} <= ts and ts <= ${endNs}
+          ${this.getConditional('upid', upids)}
+          ${this.getConditional('utid', utids)}
           ${focusRegexConditional}`);
+    }
+    if (upids.length !== 1 || utids.length !== 0) {
+      throw new Error('Heap sampling requires exactly one upid');
     }
     return this.cache.getTableName(
         `select id, name, map_name, parent_id, depth, cumulative_size,
@@ -439,19 +461,22 @@ export class FlamegraphController extends Controller<'main'> {
   }
 
   async getFlamegraphMetadata(
-      type: string, startNs: number, endNs: number, upids: number[]) {
+      type: string, startNs: number, endNs: number, upids: number[],
+      utids: number[]) {
     // Don't do anything if selection of the marker stayed the same.
     if ((this.lastSelectedFlamegraphState !== undefined &&
          ((this.lastSelectedFlamegraphState.startNs === startNs &&
            this.lastSelectedFlamegraphState.endNs === endNs &&
            FlamegraphController.areArraysEqual(
-               this.lastSelectedFlamegraphState.upids, upids))))) {
+               this.lastSelectedFlamegraphState.upids, upids) &&
+           FlamegraphController.areArraysEqual(
+               this.lastSelectedFlamegraphState.utids, utids))))) {
       return undefined;
     }
 
     // Collecting data for more information about profile, such as:
     // total memory allocated, memory that is allocated and not freed.
-    const upidGroup = FlamegraphController.serializeUpidGroup(upids);
+    const upidGroup = FlamegraphController.serializeIdGroup(upids);
 
     const result = await this.args.engine.query(
         `select pid from process where upid in (${upidGroup})`);
@@ -475,7 +500,7 @@ export class FlamegraphController extends Controller<'main'> {
     return true;
   }
 
-  private static serializeUpidGroup(upids: number[]) {
-    return new Array(upids).join();
+  private static serializeIdGroup(ids: number[]) {
+    return new Array(ids).join();
   }
 }

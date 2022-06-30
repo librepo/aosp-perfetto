@@ -361,6 +361,19 @@ button.close {
           background: hsl(214, 22%, 95%);
         }
 
+        &.collapsable {
+          grid-template-areas: "fold-button title buttons";
+          grid-template-columns: 23px 1fr auto;
+          padding-left: 6px; 
+
+          &:hover {
+            cursor: pointer;
+            .fold-button {
+              color: hsl(45, 100%, 48%);
+            }
+          }
+        }
+
         .chip {
           background-color: #bed6ff;
           border-radius: 3px;

@@ -18,10 +18,16 @@ import {fromNs, toNs} from '../../common/time';
 import {FLAMEGRAPH_HOVERED_COLOR} from '../../frontend/flamegraph';
 import {globals} from '../../frontend/globals';
 import {TimeScale} from '../../frontend/time_scale';
-import {NewTrackArgs, Track} from '../../frontend/track';
+import {NewTrackArgs, Track, TrackCollapseState} from '../../frontend/track';
 import {trackRegistry} from '../../frontend/track_registry';
 
-import {Config, Data, PERF_SAMPLES_PROFILE_TRACK_KIND} from './common';
+import {
+  Config,
+  Data,
+  PERF_SAMPLES_PROFILE_TRACK_KIND,
+  toUpid,
+  toUtid,
+} from './common';
 
 const PERP_SAMPLE_COLOR = 'hsl(224, 45%, 70%)';
 
@@ -45,6 +51,32 @@ class PerfSamplesProfileTrack extends Track<Config, Data> {
 
   getHeight() {
     return MARGIN_TOP + RECT_HEIGHT - 1;
+  }
+
+  getCollapseState(): TrackCollapseState {
+    const isProcessTrack = this.config.utid === undefined;
+    // Process track is always considered collapsed, thread track is always
+    // considered expanded.
+    return isProcessTrack ? 'COLLAPSED' : 'EXPANDED';
+  }
+
+  isHidden() {
+    const isProcessExpanded =
+        globals.frontendLocalState.upidsWithExpandedPerfSamples.has(
+            this.config.upid);
+    const isProcessTrack = this.config.utid === undefined;
+    // Process track is shown when the perf samples for this process are not
+    // expanded (and the opposite is true for thread tracks).
+    return isProcessTrack === isProcessExpanded;
+  }
+
+  onTrackCollapseTriggered() {
+    const isProcessTrack = this.config.utid === undefined;
+    if (isProcessTrack) {
+      globals.frontendLocalState.expandPerfSamplesForUpid(this.config.upid);
+    } else {
+      globals.frontendLocalState.collapsePerfSamplesForUpid(this.config.upid);
+    }
   }
 
   renderCanvas(ctx: CanvasRenderingContext2D): void {
@@ -116,8 +148,14 @@ class PerfSamplesProfileTrack extends Track<Config, Data> {
 
     if (index !== -1) {
       const ts = data.tsStartsNs[index];
-      globals.makeSelection(Actions.selectPerfSamples(
-          {id: index, upid: this.config.upid, ts, type: 'perf'}));
+      globals.makeSelection(Actions.selectPerfSamples({
+        id: index,
+        upid_or_utid: this.config.utid !== undefined ?
+            toUtid(this.config.utid) :
+            toUpid(this.config.upid),
+        ts,
+        type: 'perf',
+      }));
       return true;
     }
     return false;

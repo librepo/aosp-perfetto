@@ -26,6 +26,15 @@ import {
 
 class PerfSamplesProfileTrackController extends TrackController<Config, Data> {
   static readonly kind = PERF_SAMPLES_PROFILE_TRACK_KIND;
+
+  private getSqlFilter() {
+    if (this.config.utid !== undefined) {
+      return `where utid = ${this.config.utid}`;
+    } else {
+      return `where upid = ${this.config.upid}`;
+    }
+  }
+
   async onBoundsChange(start: number, end: number, resolution: number):
       Promise<Data> {
     if (this.config.upid === undefined) {
@@ -40,7 +49,7 @@ class PerfSamplesProfileTrackController extends TrackController<Config, Data> {
     const queryRes = await this.query(`
      select ts, upid from perf_sample
      join thread using (utid)
-     where upid = ${this.config.upid}
+     ${this.getSqlFilter()}
      order by ts`);
     const numRows = queryRes.numRows();
     const data: Data = {
