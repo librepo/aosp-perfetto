@@ -104,7 +104,6 @@ const METRICS = [
   'android_surfaceflinger',
   'android_batt',
   'android_sysui_cuj',
-  'android_jank',
   'android_camera',
   'android_other_traces',
   'chrome_dropped_frames',
@@ -519,7 +518,7 @@ export class TraceController extends Controller<States> {
         `select sum(dur)/${stepSec}/1e9 as load, cpu from sched ` +
         `where ts >= ${startNs} and ts < ${endNs} and utid != 0 ` +
         'group by cpu order by cpu');
-      const schedData: { [key: string]: QuantizedLoad } = {};
+      const schedData: {[key: string]: QuantizedLoad} = {};
       const it = schedResult.iter({load: NUM, cpu: NUM});
       for (; it.valid(); it.next()) {
         const load = it.load;
@@ -554,7 +553,7 @@ export class TraceController extends Controller<States> {
          where upid is not null
          group by bucket, upid`);
 
-    const slicesData: { [key: string]: QuantizedLoad[] } = {};
+    const slicesData: {[key: string]: QuantizedLoad[]} = {};
     const it = sliceResult.iter({bucket: NUM, upid: NUM, load: NUM});
     for (; it.valid(); it.next()) {
       const bucket = it.bucket;
