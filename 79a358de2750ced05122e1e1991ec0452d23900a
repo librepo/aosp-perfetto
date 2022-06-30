@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c4a3cc8_d3f2afc4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-30T20:55:52Z",
+      "side": 1,
+      "message": "LGTM % nit.",
+      "revId": "79a358de2750ced05122e1e1991ec0452d23900a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e6b874e_84c0379a",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 1293,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-06-30T20:55:52Z",
+      "side": 1,
+      "message": "nit: slice not slices.",
+      "range": {
+        "startLine": 1293,
+        "startChar": 50,
+        "endLine": 1293,
+        "endChar": 56
+      },
+      "revId": "79a358de2750ced05122e1e1991ec0452d23900a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
