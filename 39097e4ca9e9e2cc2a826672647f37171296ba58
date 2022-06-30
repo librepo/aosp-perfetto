@@ -68,6 +68,30 @@
       },
       "revId": "39097e4ca9e9e2cc2a826672647f37171296ba58",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4666409d_d26435c6",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2092,
+      "author": {
+        "id": 1310511
+      },
+      "writtenOn": "2022-06-30T09:22:41Z",
+      "side": 1,
+      "message": "Hi Lalit,\nThank you for reviewing this commit and providing your comments. However, I don\u0027t fully understand what you mean. There is the current showed UI and it\u0027s basically what I want. https://screenshot.googleplex.com/9FmJXdy5MB6cD2M.png\n\nCould you please help clarify my following questions? Thanks.\n1.What\u0027s the difference between async_track_set_tracker-\u003eInternGlobalTrackSet() and async_track_set_tracker-\u003eBegin()? Could you please help explain more about their functionality?\n\n2.As the graph I shared, I need to create a new track for a new tag I received. E.g. UfsCmdTag 3. That\u0027s why I use InternGlobalTrackSet() to create a new track with specified string. Could I use async_track_set_tracker-\u003eBegin() to create a new track with specified string?\n\n3.I modified my code to the following.\n  // Parse ufs command tag\n  if (evt.str_t() \u003d\u003d 0) {\n    TrackId start_id \u003d\n      context_-\u003easync_track_set_tracker-\u003eBegin(tagid, 0);\n    context_-\u003eslice_tracker-\u003eBegin(timestamp, start_id, kNullStringId,\n                                   ufs_op_str);\n  } else {\n    TrackId end_id \u003d\n      context_-\u003easync_track_set_tracker-\u003eEnd(tagid, 0);\n    context_-\u003eslice_tracker-\u003eEnd(timestamp, end_id);  \n  }\nI rebuild the server and put my trace in it, but I get the following error message.\nhttps://screenshot.googleplex.com/7oHuoounvHQqgzQ.png\n\n4.What\u0027s the meaning of cookie for perfetto? Could you please help share some examples about its meaning or functionality?\n\nThanks.",
+      "parentUuid": "c3b62272_ad82918b",
+      "range": {
+        "startLine": 2089,
+        "startChar": 40,
+        "endLine": 2092,
+        "endChar": 39
+      },
+      "revId": "39097e4ca9e9e2cc2a826672647f37171296ba58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
