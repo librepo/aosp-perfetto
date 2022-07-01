@@ -16,6 +16,23 @@
       "message": "PTAL?",
       "revId": "e6ba7e84d7ddf93184e1f5bc6f5939a1848034bc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "227ca4a2_b5b2e243",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-01T19:27:13Z",
+      "side": 1,
+      "message": "LGTM as long as binary size is not affected (which I don\u0027t think it will be as we will strip strings which are unused).",
+      "revId": "e6ba7e84d7ddf93184e1f5bc6f5939a1848034bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
