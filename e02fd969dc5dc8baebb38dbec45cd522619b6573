@@ -16,6 +16,69 @@
       "message": "Sorry I\u0027m going to delegate the flamegraph stuff to Daniele. He has the most context and I am swamped with other stuff. Please readd me if there\u0027s something which is controversial.",
       "revId": "e02fd969dc5dc8baebb38dbec45cd522619b6573",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38b67777_75f5f208",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-07-01T14:15:07Z",
+      "side": 1,
+      "message": "Thanks!\n\nThe perfetto CI is reporting two broken diff tests. Could you fix those, please?\n\nAlso, would you mind adding a new diff test that check the generated flamegraph with the new tid constraints?",
+      "revId": "e02fd969dc5dc8baebb38dbec45cd522619b6573",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6451ace_2d30b402",
+        "filename": "src/trace_processor/dynamic/flamegraph_construction_algorithms.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-07-01T14:15:07Z",
+      "side": 1,
+      "message": "This assumes that utid \u003d\u003d row number.\n\nI would find it more readable to define an extra variable above:\n\ntables::ThreadTable::Id row_utid \u003d storage-\u003ethread_table().id()[i];\n\n...\n\nbool matching_utid \u003d raw_utids.count(row_utid.value) \u003e 0;\n\nwhich can be reused below:\n\nutids.insert(row_utid);\n\nWDYT?",
+      "range": {
+        "startLine": 392,
+        "startChar": 41,
+        "endLine": 392,
+        "endChar": 42
+      },
+      "revId": "e02fd969dc5dc8baebb38dbec45cd522619b6573",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f227507_b625397a",
+        "filename": "src/trace_processor/dynamic/flamegraph_construction_algorithms.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-07-01T14:15:07Z",
+      "side": 1,
+      "message": "Extra debug log?",
+      "range": {
+        "startLine": 423,
+        "startChar": 2,
+        "endLine": 423,
+        "endChar": 68
+      },
+      "revId": "e02fd969dc5dc8baebb38dbec45cd522619b6573",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
