@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "06d3ae6e_b939ab19",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1979,
+      "author": {
+        "id": 1310511
+      },
+      "writtenOn": "2022-07-01T17:00:00Z",
+      "side": 1,
+      "message": "Ok, let me modify it.",
+      "parentUuid": "cdabbdda_58bbfa20",
+      "range": {
+        "startLine": 1978,
+        "startChar": 0,
+        "endLine": 1979,
+        "endChar": 70
+      },
+      "revId": "5b69cc4aa89e2417a3af60fcd344e2c3ada0d314",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a28c6c89_a9176b7c",
         "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
         "patchSetId": 2
@@ -60,6 +84,54 @@
       "writtenOn": "2022-06-30T20:55:05Z",
       "side": 1,
       "message": "1) Here and below: for a reader without context for your trace points, these names are just very confusing. There is no context here about it being a UFS event. Can we have some better names maybe of the form: io.ufs.\u003cyour name here\u003e\n\n2) From the screenshots you linked it seems like each trace is going to create a *ton* of tracks. Should we instead put all of your events on the same track and use cookie to distnguish the event type?\n\nplease feel free to ping me if something here is unclear.",
+      "range": {
+        "startLine": 1983,
+        "startChar": 11,
+        "endLine": 1984,
+        "endChar": 29
+      },
+      "revId": "5b69cc4aa89e2417a3af60fcd344e2c3ada0d314",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6622d5c9_ca825eee",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1984,
+      "author": {
+        "id": 1310511
+      },
+      "writtenOn": "2022-07-01T17:00:00Z",
+      "side": 1,
+      "message": "1) Do you mean that changing the string \"FORMAT UNIT\" to \"io.ufs.FORMAT UNIT\"? Is my understanding correct? If not, please help describe more details about implementing it. Honestly, these strings are UFS terminology defined in JEDEC standard. I think it\u0027s reasonable that a reader who\u0027s domain knowledge isn\u0027t storage function doesn\u0027t understand the meanings. It\u0027s not necessary. So, I think that keeping current strings would be more clear to domain experts. What do you think?\n\n2)Currently the maximum number of UFS tags are 32. So, the graph you saw already includes the whole tracks for now. I agree with you. The graph will become cleaner if we put all the events together. Could we submit this commit first and then upload the other commit to do this thing?\nBTW, do you have the example of graph that uses cookie to distinguish the event type? Honestly, I hardly imagine what would graph look like.\nDoes the graph look like b/233936593#comment3? or different one?\n\nThanks.",
+      "parentUuid": "efe7da47_925c0863",
+      "range": {
+        "startLine": 1983,
+        "startChar": 11,
+        "endLine": 1984,
+        "endChar": 29
+      },
+      "revId": "5b69cc4aa89e2417a3af60fcd344e2c3ada0d314",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3b18d99_b88b274f",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1984,
+      "author": {
+        "id": 1310511
+      },
+      "writtenOn": "2022-07-01T17:00:00Z",
+      "side": 1,
+      "message": "Hi Lalit,\n\nThank you for reviewing. As you know, I want to show a string on slice which combines \"opcode\" and \"group_id\". The source of \"group_id\" is a uint32 variable and I need to convert it to string based on Hex. I\u0027m sorry that I\u0027m not familiar with base::StackString. I tried many ways to use base::StackString to achieve above purpose,but I failed.\nE.g. https://screenshot.googleplex.com/7kYQbBmw4qhYDD5.png\nE.g. https://screenshot.googleplex.com/ANDkMfbssGFG2wa.png\nCould you please help guide me the correct ways to do it?\n\nThanks.",
+      "parentUuid": "a28c6c89_a9176b7c",
       "range": {
         "startLine": 1983,
         "startChar": 11,
