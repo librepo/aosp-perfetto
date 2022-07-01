@@ -38,9 +38,6 @@ SELECT RUN_METRIC('android/startup/gc_slices.sql');
 -- Define helper functions for system state.
 SELECT RUN_METRIC('android/startup/system_state.sql');
 
--- Define process metadata functions.
-SELECT RUN_METRIC('android/process_metadata.sql');
-
 -- Returns the slices for forked processes. Never present in hot starts.
 -- Prefer this over process start_ts, since the process might have
 -- been preforked.
