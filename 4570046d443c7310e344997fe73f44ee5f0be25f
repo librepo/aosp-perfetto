@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6814f387_12060fb4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-01T08:39:05Z",
+      "side": 1,
+      "message": "LG with some comments, thanks a lot",
+      "revId": "4570046d443c7310e344997fe73f44ee5f0be25f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1f51128_c1ce9065",
+        "filename": "ui/src/diff_viewer/index.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-01T08:39:05Z",
+      "side": 1,
+      "message": "Can we move the diff_viewer folder be under ui/src/test ?",
+      "revId": "4570046d443c7310e344997fe73f44ee5f0be25f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5eb7c60f_c0243673",
+        "filename": "ui/src/diff_viewer/script.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-01T08:39:05Z",
+      "side": 1,
+      "message": "can you add a comment on how this file looks like? Makes the code below easier to reason about.",
+      "range": {
+        "startLine": 41,
+        "startChar": 30,
+        "endLine": 41,
+        "endChar": 36
+      },
+      "revId": "4570046d443c7310e344997fe73f44ee5f0be25f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2db44db_28586877",
+        "filename": "ui/src/diff_viewer/script.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-01T08:39:05Z",
+      "side": 1,
+      "message": "can we have also the original one? sometimes I find it easier to open them in new tabs and ctrl-tab",
+      "range": {
+        "startLine": 66,
+        "startChar": 55,
+        "endLine": 66,
+        "endChar": 66
+      },
+      "revId": "4570046d443c7310e344997fe73f44ee5f0be25f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
