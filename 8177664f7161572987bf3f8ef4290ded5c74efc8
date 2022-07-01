@@ -39,6 +39,30 @@
       },
       "revId": "8177664f7161572987bf3f8ef4290ded5c74efc8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11296d2d_4ef97025",
+        "filename": "ui/src/frontend/record_page_v2.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-07-01T08:24:03Z",
+      "side": 1,
+      "message": "Maybe we can add an API method \u0027isReadyForTracing\u0027 ? I\u0027ll add as a TODO",
+      "parentUuid": "35b2595e_a32d7906",
+      "range": {
+        "startLine": 443,
+        "startChar": 0,
+        "endLine": 447,
+        "endChar": 3
+      },
+      "revId": "8177664f7161572987bf3f8ef4290ded5c74efc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
