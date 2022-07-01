@@ -177,6 +177,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d07bf37_2de9c9fc",
+        "filename": "include/perfetto/protozero/scattered_stream_writer.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-01T13:30:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f297a315_f4f83616",
+      "range": {
+        "startLine": 48,
+        "startChar": 28,
+        "endLine": 48,
+        "endChar": 38
+      },
+      "revId": "5902c28ea7cef6d3ade20de9712d6cd9bc840eb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55dad801_20111b54",
@@ -208,6 +232,24 @@
       "side": 1,
       "message": "I added a static_assert",
       "parentUuid": "55dad801_20111b54",
+      "revId": "5902c28ea7cef6d3ade20de9712d6cd9bc840eb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52ea4eb8_81632b73",
+        "filename": "include/perfetto/public/abi/stream_writer_abi.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-01T13:30:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a76e3706_03100196",
       "revId": "5902c28ea7cef6d3ade20de9712d6cd9bc840eb5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
