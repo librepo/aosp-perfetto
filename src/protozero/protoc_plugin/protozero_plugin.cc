@@ -504,30 +504,34 @@ class GeneratorJob {
     stub_h_->Print("\n");
   }
 
+  std::string GetFullEnumValueName(const EnumDescriptor* enumeration,
+                                   const EnumValueDescriptor* value) {
+    if (!enumeration->containing_type()) {
+      return value->name();
+    }
+    return GetCppClassName(enumeration) + "_" + value->name();
+  }
+
   void GenerateEnumDescriptor(const EnumDescriptor* enumeration) {
     stub_h_->Print("enum $class$ : int32_t {\n", "class",
                    GetCppClassName(enumeration));
     stub_h_->Indent();
-
-    std::string value_name_prefix;
-    if (enumeration->containing_type() != nullptr)
-      value_name_prefix = GetCppClassName(enumeration) + "_";
 
     std::string min_name, max_name;
     int min_val = std::numeric_limits<int>::max();
     int max_val = -1;
     for (int i = 0; i < enumeration->value_count(); ++i) {
       const EnumValueDescriptor* value = enumeration->value(i);
-      stub_h_->Print("$name$ = $number$,\n", "name",
-                     value_name_prefix + value->name(), "number",
+      const std::string value_name = GetFullEnumValueName(enumeration, value);
+      stub_h_->Print("$name$ = $number$,\n", "name", value_name, "number",
                      std::to_string(value->number()));
       if (value->number() < min_val) {
         min_val = value->number();
-        min_name = value_name_prefix + value->name();
+        min_name = value_name;
       }
       if (value->number() > max_val) {
         max_val = value->number();
-        max_name = value_name_prefix + value->name();
+        max_name = value_name;
       }
     }
     stub_h_->Outdent();
@@ -929,10 +933,53 @@ static constexpr $field_metadata_type$ $field_metadata_var$() { return {}; }
     stub_h_->Print("};\n");
   }
 
+  std::string GetFullNamespace() {
+    std::string result;
+    for (const std::string& ns : namespaces_)
+      result += ns + "::";
+    return result;
+  }
+
+  void GenerateEnumToStringConversions() {
+    stub_h_->Print("namespace protozero {\n");
+    for (const EnumDescriptor* enumeration : enums_) {
+      std::string fullClassName =
+          GetFullNamespace() + GetCppClassName(enumeration);
+      const char* function_header_stub = R"( 
+#if __cpp_constexpr >= 201304
+// Switch support in constexpr is a C++14 feature.
+constexpr
+#else
+inline
+#endif // __cpp_constexpr >= 201304
+const char* EnumToString($full_class$ value) {
+)";
+      stub_h_->Print(function_header_stub, "full_class", fullClassName);
+      stub_h_->Indent();
+      stub_h_->Print("switch (value) {");
+      for (int index = 0; index < enumeration->value_count(); ++index) {
+        const EnumValueDescriptor* value = enumeration->value(index);
+        const char* switch_stub = R"(
+case $full_class$::$full_value_name$:
+  return "$value_name$";
+)";
+        stub_h_->Print(switch_stub, "full_class", fullClassName, "value_name",
+                       value->name(), "full_value_name",
+                       GetFullEnumValueName(enumeration, value));
+      }
+      stub_h_->Print("}\n");
+      stub_h_->Print("return nullptr;\n");
+      stub_h_->Outdent();
+      stub_h_->Print("}\n");
+    }
+    stub_h_->Print("} // namespace protozero\n");
+  }
+
   void GenerateEpilogue() {
     for (unsigned i = 0; i < namespaces_.size(); ++i) {
       stub_h_->Print("} // Namespace.\n");
     }
+    GenerateEnumToStringConversions();
     stub_h_->Print("#endif  // Include guard.\n");
   }
 

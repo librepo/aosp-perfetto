@@ -301,5 +301,14 @@ TEST(ProtoZeroConformanceTest, PackedRepeatedResize) {
   }
 }
 
+TEST(ProtoZeroConformanceTest, EnumToString) {
+  EXPECT_EQ(protozero::EnumToString(
+                protozero::test::protos::pbzero::SmallEnum::TO_BE),
+            "TO_BE");
+  EXPECT_EQ(protozero::EnumToString(
+                protozero::test::protos::pbzero::EveryField::PING),
+            "PING");
+}
+
 }  // namespace
 }  // namespace protozero
