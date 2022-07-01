@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a58e606b_a7d9d46d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2022-07-01T11:57:02Z",
+      "side": 1,
+      "message": "+1 on Bypass-Presubmit since this is very unlikely to affect anything (the metric is never used in aosp)",
+      "revId": "3a4f21146fc825313f1dfe81638477f9d3d433cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
