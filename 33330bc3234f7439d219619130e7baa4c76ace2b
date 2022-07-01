@@ -64,6 +64,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4f6fa4b_b2c8bcba",
+        "filename": "include/perfetto/protozero/scattered_stream_writer.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-07-01T16:36:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09f9237b_24ced6eb",
+      "range": {
+        "startLine": 61,
+        "startChar": 21,
+        "endLine": 61,
+        "endChar": 42
+      },
+      "revId": "33330bc3234f7439d219619130e7baa4c76ace2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4af3c7b1_75c15d67",
+        "filename": "include/perfetto/protozero/scattered_stream_writer.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-07-01T16:36:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d33c59d4_1d21229e",
+      "range": {
+        "startLine": 61,
+        "startChar": 52,
+        "endLine": 61,
+        "endChar": 60
+      },
+      "revId": "33330bc3234f7439d219619130e7baa4c76ace2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93b88494_85b0fd86",
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47328874_45834cac",
+        "filename": "include/perfetto/public/abi/stream_writer_abi.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-07-01T16:36:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93b88494_85b0fd86",
+      "range": {
+        "startLine": 93,
+        "startChar": 44,
+        "endLine": 93,
+        "endChar": 70
+      },
+      "revId": "33330bc3234f7439d219619130e7baa4c76ace2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1a068c6_16cbf6a9",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-07-01T13:30:12Z",
       "side": 1,
       "message": "had a chat offline, I don\u0027t think this is necessary if you assume the API client is well behaved and calls FinishPacket properly.\n\nThe cur_packet_-\u003eFinalize() is here because finalization is only done on NewTracePacket, so by design, the last c++ packet is always unfinalized.",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 5
+      },
+      "revId": "33330bc3234f7439d219619130e7baa4c76ace2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "476a039c_4b4033c5",
+        "filename": "src/tracing/core/trace_writer_impl.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-07-01T16:36:43Z",
+      "side": 1,
+      "message": "I added a cur_packet_-\u003eFinalize() call in FinishTracePacket().\n\nWith this we can remove this code, keep all the assertions. Now the C code has to call FinishTracePacket(), otherwise the TraceWriter will crash.",
+      "parentUuid": "f1a068c6_16cbf6a9",
       "range": {
         "startLine": 66,
         "startChar": 0,
