@@ -22,6 +22,7 @@ import {
 } from '../adb_targets_utils';
 import {AdbKeyManager} from '../auth/adb_key_manager';
 import {
+  DataSource,
   RecordingTargetV2,
   TargetInfo,
   TracingSession,
@@ -35,6 +36,7 @@ import {TracedTracingSession} from '../traced_tracing_session';
 export class AndroidWebusbTarget implements RecordingTargetV2 {
   private adbConnection: AdbConnectionOverWebusb;
   private androidApiLevel?: number;
+  private dataSources?: DataSource[];
 
   constructor(
       private factory: AndroidWebusbTargetFactory, private device: USBDevice,
@@ -49,7 +51,7 @@ export class AndroidWebusbTarget implements RecordingTargetV2 {
       targetType: 'ANDROID',
       // The method 'fetchInfo' will populate this after ADB authorization.
       androidApiLevel: this.androidApiLevel,
-      dataSources: [],
+      dataSources: this.dataSources || [],
       name,
     };
   }
@@ -69,22 +71,34 @@ export class AndroidWebusbTarget implements RecordingTargetV2 {
         await this.adbConnection.connectSocket('/dev/socket/traced_consumer');
 
     if (!this.androidApiLevel) {
+      // 1. Fetch the API version from the device.
       const version = await this.adbConnection.shellAndGetOutput(
           'getprop ro.build.version.sdk');
       this.androidApiLevel = Number(version);
+
       if (this.factory.onTargetChange) {
         this.factory.onTargetChange();
       }
 
-      // For older OS versions we push the tracebox binary.
+      // 2.For older OS versions we push the tracebox binary.
       if (this.androidApiLevel < 29) {
         await this.pushTracebox();
       }
     }
 
+    // 3. Start a tracing session.
     const tracingSession =
         new TracedTracingSession(adbStream, tracingSessionListener);
     await tracingSession.initConnection();
+
+    if (!this.dataSources) {
+      // 4. Await the QSS response.
+      this.dataSources = await tracingSession.queryServiceState();
+
+      if (this.factory.onTargetChange) {
+        this.factory.onTargetChange();
+      }
+    }
     return tracingSession;
   }
 
