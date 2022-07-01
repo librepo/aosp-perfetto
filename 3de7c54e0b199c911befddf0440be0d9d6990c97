@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e6aeccd_284346cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-07-01T10:21:32Z",
+      "side": 1,
+      "message": "Thanks exciting to have this sort of metric.",
+      "revId": "3de7c54e0b199c911befddf0440be0d9d6990c97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ccf3cbac_6d79acb9",
@@ -83,6 +100,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "57d0c59d_25e6e5d7",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_stack_samples_for_task.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-07-01T10:21:32Z",
+      "side": 1,
+      "message": "We do this multiple times should we do a\n\n```\nCREATE FUNCTION(\n  \u0027DescribeSymbol(symbol STRING, file_name STRING)\u0027,\n  \u0027SELECT COALESCE($symbol, CASE WHEN demangle($file_name) IS NULL ...)\u0027\n  \u0027STRING\u0027 \n);\n```",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 23
+      },
+      "revId": "3de7c54e0b199c911befddf0440be0d9d6990c97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0239f16e_9b3682bf",
         "filename": "src/trace_processor/metrics/sql/chrome/chrome_stack_samples_for_task.sql",
         "patchSetId": 2
@@ -99,6 +139,29 @@
         "startChar": 0,
         "endLine": 109,
         "endChar": 0
+      },
+      "revId": "3de7c54e0b199c911befddf0440be0d9d6990c97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec052f96_78ea01ab",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_stack_samples_for_task.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-07-01T10:21:32Z",
+      "side": 1,
+      "message": "nit typo: specified (here and next one).",
+      "range": {
+        "startLine": 160,
+        "startChar": 54,
+        "endLine": 160,
+        "endChar": 64
       },
       "revId": "3de7c54e0b199c911befddf0440be0d9d6990c97",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
