@@ -16,6 +16,23 @@
       "message": "ptal, thanks!",
       "revId": "2876fcc2847ac4e731dea0f864878c84fa19876c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "600a02a3_052d952b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-01T09:14:38Z",
+      "side": 1,
+      "message": "So the code itself LG, there is only one caveat: this is going to be extremely tricky to handle it right from a usage viewpoint, and realistically might work only for small inputs (but then why not using the existing string thing)?\n\nEssentially this is the thing: the only way I can see you can properly use this feature is by having another thread pushing stdin, while the other thread is Wait()-ing the process.\n\nThis is the issue:\nif you just write the stdin, you can deadlock because the input pipe might be full, and the process is not progressing because nobody is reading stdout.\n\nThis is why I added only the kBuffer in the first place, because I can handle with concurrently pushing stdin and consuming stdout/err in the same polling loop.\n\nAlso the caller needs to remember to reset the FD to close stdin (But that\u0027s a minor thing)\n\nProbably we need to add comments to all this. It\u0027s very easy to mis-use.\n\nI guess let\u0027s chat offline, I guess this is for the statsd thingy? Can we not use the buffer mode there?",
+      "revId": "2876fcc2847ac4e731dea0f864878c84fa19876c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
