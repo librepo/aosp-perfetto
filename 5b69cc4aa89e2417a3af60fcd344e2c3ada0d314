@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3a788bb7_bb73285c",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-01T17:48:01Z",
+      "side": 1,
+      "message": "Please change this to `io.ufs.command.count` to be consistent with the new pattern we\u0027re using below.",
+      "range": {
+        "startLine": 171,
+        "startChar": 42,
+        "endLine": 171,
+        "endChar": 59
+      },
+      "revId": "5b69cc4aa89e2417a3af60fcd344e2c3ada0d314",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cdabbdda_58bbfa20",
         "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
         "patchSetId": 2
@@ -38,6 +61,30 @@
       "side": 1,
       "message": "Ok, let me modify it.",
       "parentUuid": "cdabbdda_58bbfa20",
+      "range": {
+        "startLine": 1978,
+        "startChar": 0,
+        "endLine": 1979,
+        "endChar": 70
+      },
+      "revId": "5b69cc4aa89e2417a3af60fcd344e2c3ada0d314",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5af41962_5d5a7281",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1979,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-01T17:48:01Z",
+      "side": 1,
+      "message": "Just move it below kKernelFunctionFields above.",
+      "parentUuid": "06d3ae6e_b939ab19",
       "range": {
         "startLine": 1978,
         "startChar": 0,
@@ -137,6 +184,100 @@
         "startChar": 11,
         "endLine": 1984,
         "endChar": 29
+      },
+      "revId": "5b69cc4aa89e2417a3af60fcd344e2c3ada0d314",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2f09853_c2d7711c",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1984,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-01T17:48:01Z",
+      "side": 1,
+      "message": "See below.",
+      "parentUuid": "d3b18d99_b88b274f",
+      "range": {
+        "startLine": 1983,
+        "startChar": 11,
+        "endLine": 1984,
+        "endChar": 29
+      },
+      "revId": "5b69cc4aa89e2417a3af60fcd344e2c3ada0d314",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f79f8744_b1787653",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1984,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-01T17:48:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6622d5c9_ca825eee",
+      "range": {
+        "startLine": 1983,
+        "startChar": 11,
+        "endLine": 1984,
+        "endChar": 29
+      },
+      "revId": "5b69cc4aa89e2417a3af60fcd344e2c3ada0d314",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6bf085d_992be1ad",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2070,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-01T17:48:01Z",
+      "side": 1,
+      "message": "if (gid \u003e 0) {\n    base::StackString\u003c32\u003e gid_str(\" (GID\u003d0x%x)\", gid);\n    buffer \u003d buffer + gid_str.c_str();\n  }",
+      "range": {
+        "startLine": 2068,
+        "startChar": 16,
+        "endLine": 2070,
+        "endChar": 30
+      },
+      "revId": "5b69cc4aa89e2417a3af60fcd344e2c3ada0d314",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2e34d62_a732b0a4",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2108,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-01T17:48:01Z",
+      "side": 1,
+      "message": "This function should look something like this:\n```\nvoid FtraceParser::ParseUfshcdCommand(int64_t ts, protozero::ConstBytes blob) {\n  protos::pbzero::UfshcdCommandFtraceEvent::Decoder evt(blob);\n\n  // Parse occupied ufs command queue\n  uint32_t num \u003d evt.doorbell() \u003e 0\n                     ? static_cast\u003cuint32_t\u003e(PERFETTO_POPCOUNT(evt.doorbell()))\n                     : (evt.str_t() \u003d\u003d 1 ? 0 : 1);\n  TrackId track \u003d context_-\u003etrack_tracker-\u003eInternGlobalCounterTrack(\n      ufs_command_count_id_);\n  context_-\u003eevent_tracker-\u003ePushCounter(ts, static_cast\u003cdouble\u003e(num), track);\n\n  // Parse ufs command tag\n  base::StackString\u003c32\u003e cmd_track_name(\"io.ufs.command.tag.%02d\", evt.tag());\n  auto async_track \u003d context_-\u003easync_track_set_tracker-\u003eInternGlobalTrackSet(\n      context_-\u003estorage-\u003eInternString(cmd_track_name.string_view()));\n  if (evt.str_t() \u003d\u003d 0) {\n    std::string slice_name \u003d\n        UfsOpCodeAndGidToSliceName(evt.opcode(), evt.group_id());\n    StringId ufs_op_str \u003d\n        context_-\u003estorage-\u003eInternString(base::StringView(slice_name));\n\n    TrackId start_id \u003d context_-\u003easync_track_set_tracker-\u003eBegin(async_track, 0);\n    context_-\u003eslice_tracker-\u003eBegin(ts, start_id, kNullStringId, ufs_op_str);\n  } else {\n    TrackId end_id \u003d context_-\u003easync_track_set_tracker-\u003eEnd(async_track, 0);\n    context_-\u003eslice_tracker-\u003eEnd(ts, end_id);\n  }\n}\n```\n\nFirst you deal with the counter stuff then with the command stuff. The separation makes it easier to understand what\u0027s going on.",
+      "range": {
+        "startLine": 2073,
+        "startChar": 1,
+        "endLine": 2108,
+        "endChar": 0
       },
       "revId": "5b69cc4aa89e2417a3af60fcd344e2c3ada0d314",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
