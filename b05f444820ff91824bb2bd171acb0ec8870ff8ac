@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2178a66b_0b37f73f",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-07-01T09:33:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe4fabfe_0bfdd5dc",
+      "revId": "b05f444820ff91824bb2bd171acb0ec8870ff8ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13366723_cf7f691d",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-06-30T11:07:50Z",
       "side": 1,
       "message": "Is it possible to keep these as a for loop? I think that would avoid some of the duplication.",
+      "range": {
+        "startLine": 769,
+        "startChar": 0,
+        "endLine": 771,
+        "endChar": 33
+      },
+      "revId": "b05f444820ff91824bb2bd171acb0ec8870ff8ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5466fc36_1956bec8",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-07-01T09:33:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13366723_cf7f691d",
       "range": {
         "startLine": 769,
         "startChar": 0,
