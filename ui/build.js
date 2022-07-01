@@ -100,6 +100,7 @@ const cfg = {
   outDir: pjoin(ROOT_DIR, 'out/ui'),
   version: '',  // v1.2.3, derived from the CHANGELOG + git.
   outUiDir: '',
+  outUiTestArtifactsDir: '',
   outDistRootDir: '',
   outTscDir: '',
   outGenDir: '',
@@ -115,6 +116,10 @@ const RULES = [
   {r: /ui\/src\/assets\/.+[.]scss/, f: compileScss},
   {r: /ui\/src\/assets\/.+[.]scss/, f: compileScss},
   {r: /ui\/src\/chrome_extension\/.*/, f: copyExtensionAssets},
+  {
+    r: /ui\/src\/test\/diff_viewer\/(.+[.](?:html|js))/,
+    f: copyUiTestArtifactsAssets,
+  },
   {r: /.*\/dist\/.+\/(?!manifest\.json).*/, f: genServiceWorkerManifestJson},
   {r: /.*\/dist\/.*/, f: notifyLiveServer},
 ];
@@ -150,6 +155,7 @@ async function main() {
   const clean = !args.no_build;
   cfg.outDir = path.resolve(ensureDir(args.out || cfg.outDir));
   cfg.outUiDir = ensureDir(pjoin(cfg.outDir, 'ui'), clean);
+  cfg.outUiTestArtifactsDir = ensureDir(pjoin(cfg.outDir, 'ui-test-artifacts'));
   cfg.outExtDir = ensureDir(pjoin(cfg.outUiDir, 'chrome_extension'));
   cfg.outDistRootDir = ensureDir(pjoin(cfg.outUiDir, 'dist'));
   const proc = exec('python3', [VERSION_SCRIPT, '--stdout'], {stdout: 'pipe'});
@@ -304,6 +310,10 @@ function copyIndexHtml(src) {
 
 function copyAssets(src, dst) {
   addTask(cp, [src, pjoin(cfg.outDistDir, 'assets', dst)]);
+}
+
+function copyUiTestArtifactsAssets(src) {
+  addTask(cp, [src, pjoin(cfg.outUiTestArtifactsDir, dst)]);
 }
 
 function compileScss() {
