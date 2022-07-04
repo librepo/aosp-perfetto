@@ -55,6 +55,7 @@ TEST_F(StorageMinimalSmokeTest, GraphicEventsIgnored) {
   auto rsize = fread(reinterpret_cast<char*>(buf.get()), 1, MAX_SIZE, f);
   util::Status status = storage_->Parse(std::move(buf), rsize);
   ASSERT_TRUE(status.ok());
+  storage_->Flush();
   storage_->NotifyEndOfFile();
 
   JsonStringOutputWriter output_writer;
@@ -89,6 +90,7 @@ TEST_F(StorageMinimalSmokeTest, TrackEventsImported) {
   auto rsize = fread(reinterpret_cast<char*>(buf.get()), 1, MAX_SIZE, f);
   util::Status status = storage_->Parse(std::move(buf), rsize);
   ASSERT_TRUE(status.ok());
+  storage_->Flush();
   storage_->NotifyEndOfFile();
 
   JsonStringOutputWriter output_writer;

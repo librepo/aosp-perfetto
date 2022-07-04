@@ -551,6 +551,7 @@ void ReadAndWait(TraceProcessorTestHelper* helper) {
   helper->WaitForTracingDisabled(kTracingDisabledTimeoutMs);
   helper->ReadData();
   helper->WaitForReadData(0, kWaitForReadDataTimeoutMs);
+  helper->tp().Flush();
   helper->tp().NotifyEndOfFile();
 }
 
