@@ -169,7 +169,7 @@ interface Section {
 const SECTIONS: Section[] = [
 
   {
-    title: 'Navigation',
+    title: 'This is an experiment',
     summary: 'Open or record a new trace',
     expanded: true,
     items: [
