@@ -98,7 +98,7 @@ export class VisualisedArgController extends Controller<'init'|'running'> {
         engineId: this.engine.id,
         kind: VISUALISED_ARGS_SLICE_TRACK_KIND,
         name: this.argName,
-        trackKindPriority: track.trackKindPriority,
+        trackSortKey: track.trackSortKey,
         config: {
           maxDepth: it.maxDepth,
           namespace: `__arg_visualisation_helper_${this.escapedArgName}`,
