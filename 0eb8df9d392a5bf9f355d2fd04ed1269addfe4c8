@@ -16,6 +16,23 @@
       "message": "Thanks",
       "revId": "0eb8df9d392a5bf9f355d2fd04ed1269addfe4c8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c873d12_3681c080",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-04T14:45:28Z",
+      "side": 1,
+      "message": "LGTM but I think you need to reformat this patch.",
+      "revId": "0eb8df9d392a5bf9f355d2fd04ed1269addfe4c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

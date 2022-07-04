@@ -70,6 +70,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01f7eedd_2e69e870",
+        "filename": "src/trace_processor/importers/proto/statsd_module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-04T14:45:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "360c3415_3b86e31b",
+      "revId": "970243a08955669a082ff83baf5a364d54f87b2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "278c6c2d_684d5bc0",
