@@ -22,6 +22,30 @@
       },
       "revId": "4d921dded374ee12131cc432ccb31545f85b4ca3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b22d63a3_d3b8c8c5",
+        "filename": ".gitignore",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-04T14:22:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c455a56c_6c43bb67",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 0
+      },
+      "revId": "4d921dded374ee12131cc432ccb31545f85b4ca3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
