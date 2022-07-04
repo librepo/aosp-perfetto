@@ -16,6 +16,23 @@
       "message": "My bad 😋.. Thanks for fixing",
       "revId": "d85d05fcf4a19aea587c8b69f5f813f1e2a1cf79",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2cbf0ed_6695228d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-07-04T16:30:59Z",
+      "side": 1,
+      "message": "Just adding one owner is usually sufficient.",
+      "revId": "d85d05fcf4a19aea587c8b69f5f813f1e2a1cf79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
