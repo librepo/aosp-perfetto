@@ -46,6 +46,30 @@
       },
       "revId": "9687be9f75e59622b43fa338c19a0d1108433883",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfd3000e_5c1ef38b",
+        "filename": "test/ci/ui_tests.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-04T16:07:19Z",
+      "side": 0,
+      "message": "Not all CI bots run build.js. only the UI one does",
+      "parentUuid": "778d2bd8_a8f9e6e1",
+      "range": {
+        "startLine": 30,
+        "startChar": 19,
+        "endLine": 30,
+        "endChar": 51
+      },
+      "revId": "9687be9f75e59622b43fa338c19a0d1108433883",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
