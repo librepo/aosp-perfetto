@@ -60,6 +60,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7f8dd567_d3061086",
+        "filename": "tools/update-statsd-descriptor",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-04T19:57:08Z",
+      "side": 1,
+      "message": "Yeah :) I remember when I discovered `ExitStack` I was like \"how did I never know about this before!?\"",
+      "parentUuid": "b74b8a51_41225e99",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 39
+      },
+      "revId": "a4a4ee059b193259e6f56a5d1066fb8f58765e76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2a46089e_ac003fa4",
         "filename": "tools/update-statsd-descriptor",
         "patchSetId": 2
@@ -122,6 +146,54 @@
         "startChar": 0,
         "endLine": 109,
         "endChar": 200
+      },
+      "revId": "a4a4ee059b193259e6f56a5d1066fb8f58765e76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b200aaee_1bf79ef8",
+        "filename": "tools/update-statsd-descriptor",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-04T19:57:08Z",
+      "side": 1,
+      "message": "Oh neat! Yeah we probably should, I always forget how to format python scripts.",
+      "parentUuid": "ba7452fb_07bed170",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 200
+      },
+      "revId": "a4a4ee059b193259e6f56a5d1066fb8f58765e76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c8b0823_ce5aebe3",
+        "filename": "tools/update-statsd-descriptor",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-04T19:57:08Z",
+      "side": 1,
+      "message": "thanks! done",
+      "parentUuid": "37668722_22057636",
+      "range": {
+        "startLine": 109,
+        "startChar": 133,
+        "endLine": 109,
+        "endChar": 134
       },
       "revId": "a4a4ee059b193259e6f56a5d1066fb8f58765e76",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
