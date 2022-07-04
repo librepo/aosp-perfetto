@@ -29,3 +29,7 @@
 /venv/*
 perf.data*
 TAGS
+
+# These files are generated from example_custom_data_source.cc
+/example_custom_data_source.pftrace
+/example.pftrace
