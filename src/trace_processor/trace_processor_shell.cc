@@ -936,7 +936,7 @@ base::Status LoadTrace(const std::string& trace_file_path, double* size_mb) {
             return;
           }
         });
-    g_tp->NotifyEndOfFile();
+    g_tp->Flush();
   }
 
   auto maybe_map = profiling::GetPerfettoProguardMapPath();
@@ -1333,6 +1333,7 @@ base::Status TraceProcessorMain(int argc, char** argv) {
     double t_load_s = static_cast<double>(t_load.count()) / 1E9;
     PERFETTO_ILOG("Trace loaded: %.2f MB in %.2fs (%.1f MB/s)", size_mb,
                   t_load_s, size_mb / t_load_s);
+    g_tp->NotifyEndOfFile();
 
     RETURN_IF_ERROR(PrintStats());
   }

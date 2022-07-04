@@ -93,7 +93,7 @@ int TraceToJson(std::istream* input,
 
   if (!ReadTrace(tp.get(), input))
     return 1;
-  tp->NotifyEndOfFile();
+  tp->Flush();
 
   // TODO(eseckler): Support truncation of userspace event data.
   if (ExportUserspaceEvents(tp.get(), trace_writer.get())) {
@@ -108,6 +108,7 @@ int TraceToJson(std::istream* input,
     return ret;
 
   trace_writer->Write(kTraceFooter);
+  tp->NotifyEndOfFile();
   return 0;
 }
 

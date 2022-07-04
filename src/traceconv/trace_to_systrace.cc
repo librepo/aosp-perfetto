@@ -288,13 +288,15 @@ int TraceToSystrace(std::istream* input,
 
   if (!ReadTrace(tp.get(), input))
     return 1;
-  tp->NotifyEndOfFile();
+  tp->Flush();
 
   if (ctrace)
     *output << "TRACE:\n";
 
-  return ExtractSystrace(tp.get(), trace_writer.get(),
-                         /*wrapped_in_json=*/false, truncate_keep);
+  int result = ExtractSystrace(tp.get(), trace_writer.get(),
+                               /*wrapped_in_json=*/false, truncate_keep);
+  tp->NotifyEndOfFile();
+  return result;
 }
 
 int ExtractSystrace(trace_processor::TraceProcessor* tp,
