@@ -122,8 +122,8 @@ export enum PrimaryTrackSortKey {
 
 export enum InThreadTrackSortKey {
   THREAD_COUNTER_TRACK,
-  THREAD_SCHEDULING_STATE_TRACK,
   CPU_STACK_SAMPLES_TRACK,
+  THREAD_SCHEDULING_STATE_TRACK,
   ORDINARY,
   DEFAULT_TRACK,
 }
@@ -296,7 +296,6 @@ export interface HeapProfileSelection {
 export interface PerfSamplesSelection {
   kind: 'PERF_SAMPLES';
   id: number;
-  upid: number;
   ts: number;
   type: string;
 }
@@ -304,6 +303,7 @@ export interface PerfSamplesSelection {
 export interface FlamegraphState {
   kind: 'FLAMEGRAPH_STATE';
   upids: number[];
+  utids: number[];
   startNs: number;
   endNs: number;
   type: string;

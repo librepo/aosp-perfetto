@@ -76,6 +76,10 @@ export class FrontendLocalState {
   httpRpcState: HttpRpcState = {connected: false};
   newVersionAvailable = false;
   showPivotTable = false;
+  // Perf samples can be shown either in a compact (one track for process)
+  // or expanded (one track per thread) way. This list contains all processes
+  // which have their perf samples tracks expanded.
+  upidsWithExpandedPerfSamples = new Set<number>();
 
   // This is used to calculate the tracks within a Y range for area selection.
   areaY: Range = {};
@@ -231,5 +235,15 @@ export class FrontendLocalState {
     if (pxStart === pxEnd) pxEnd = pxStart + 1;
     this.timeScale.setLimitsPx(pxStart, pxEnd);
     this.updateResolution();
+  }
+
+  expandPerfSamplesForUpid(upid: number) {
+    this.upidsWithExpandedPerfSamples.add(upid);
+    globals.rafScheduler.scheduleFullRedraw();
+  }
+
+  collapsePerfSamplesForUpid(upid: number) {
+    this.upidsWithExpandedPerfSamples.delete(upid);
+    globals.rafScheduler.scheduleFullRedraw();
   }
 }

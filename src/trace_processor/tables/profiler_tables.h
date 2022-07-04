@@ -275,6 +275,7 @@ PERFETTO_TP_TABLE(PERFETTO_TP_HEAP_PROFILE_ALLOCATION_DEF);
   PERFETTO_TP_ROOT_TABLE(PARENT, C)                                       \
   C(int64_t, ts, Column::Flag::kSorted | Column::Flag::kHidden)           \
   C(uint32_t, upid, Column::Flag::kHidden)                                \
+  C(uint32_t, utid, Column::Flag::kHidden)                                \
   C(StringPool::Id, profile_type, Column::Flag::kHidden)                  \
   C(StringPool::Id, focus_str, Column::Flag::kHidden)                     \
   C(uint32_t, depth)                                                      \
@@ -291,7 +292,8 @@ PERFETTO_TP_TABLE(PERFETTO_TP_HEAP_PROFILE_ALLOCATION_DEF);
   C(base::Optional<ExperimentalFlamegraphNodesTable::Id>, parent_id)      \
   C(base::Optional<StringPool::Id>, source_file)                          \
   C(base::Optional<uint32_t>, line_number)                                \
-  C(base::Optional<StringPool::Id>, upid_group)
+  C(base::Optional<StringPool::Id>, upid_group)                           \
+  C(base::Optional<StringPool::Id>, utid_group)
 
 PERFETTO_TP_TABLE(PERFETTO_TP_EXPERIMENTAL_FLAMEGRAPH_NODES);
 

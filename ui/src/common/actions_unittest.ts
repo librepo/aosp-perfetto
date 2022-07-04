@@ -426,7 +426,8 @@ test('perf samples open flamegraph', () => {
 
   const afterSelectingPerf = produce(state, (draft) => {
     StateActions.selectPerfSamples(
-        draft, {id: 0, upid: 0, ts: 0, type: perfType});
+        draft,
+        {id: 0, upid_or_utid: {upid: 0, kind: 'UPID'}, ts: 0, type: perfType});
   });
 
   expect(assertExists(afterSelectingPerf.currentFlamegraphState).type)

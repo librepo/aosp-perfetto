@@ -1117,20 +1117,54 @@ class TrackDecider {
 
   async addProcessPerfSamplesTracks(): Promise<void> {
     const result = await this.engine.query(`
-      select distinct(process.upid) from process
+      select
+        process.upid,
+        thread.utid,
+        thread.tid,
+        process.pid,
+        thread.name as threadName
+      from process
       join thread on process.upid = thread.upid
       join perf_sample on thread.utid = perf_sample.utid
+      group by 1, 2
   `);
-    for (const it = result.iter({upid: NUM}); it.valid(); it.next()) {
+    const upids = new Set<number>();
+    for (const it = result.iter(
+             {upid: NUM, utid: NUM, pid: NUM, tid: NUM, threadName: STR_NULL});
+         it.valid();
+         it.next()) {
       const upid = it.upid;
+      const utid = it.utid;
+      const tid = it.tid;
+      const uuid = this.getUuid(utid, upid);
+      upids.add(upid);
+      this.tracksToAdd.push({
+        engineId: this.engineId,
+        kind: PERF_SAMPLES_PROFILE_TRACK_KIND,
+        trackSortKey: {
+          utid,
+          priority: InThreadTrackSortKey.CPU_STACK_SAMPLES_TRACK,
+        },
+        name: `Perf Samples (Thread ${it.tid})`,
+        trackGroup: uuid,
+        config: {
+          upid,
+          utid,
+          tid,
+        },
+      });
+    }
+    for (const upid of upids) {
       const uuid = this.getUuid(0, upid);
       this.tracksToAdd.push({
         engineId: this.engineId,
         kind: PERF_SAMPLES_PROFILE_TRACK_KIND,
         trackSortKey: PrimaryTrackSortKey.PERF_SAMPLES_PROFILE_TRACK,
-        name: `Perf Samples`,
+        name: `Perf Samples (Process)`,
         trackGroup: uuid,
-        config: {upid},
+        config: {
+          upid,
+        },
       });
     }
   }
@@ -1373,7 +1407,7 @@ class TrackDecider {
               PrimaryTrackSortKey.PROCESS_SCHEDULING_TRACK :
               PrimaryTrackSortKey.PROCESS_SUMMARY_TRACK,
           name: `${upid === null ? tid : pid} summary`,
-          config: {pidForColor, upid, utid, tid},
+          config: {pidForColor, upid, utid},
           labels,
         });
 

@@ -36,6 +36,8 @@ class ExperimentalFlamegraphGenerator : public DynamicTableGenerator {
     std::vector<TimeConstraints> time_constraints;
     base::Optional<UniquePid> upid;
     base::Optional<std::string> upid_group;
+    base::Optional<UniqueTid> utid;
+    base::Optional<std::string> utid_group;
     std::string focus_str;
   };
 

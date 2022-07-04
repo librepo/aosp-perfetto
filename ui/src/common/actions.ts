@@ -23,6 +23,10 @@ import {
   TableColumn,
 } from '../frontend/pivot_table_redux_query_generator';
 import {DEBUG_SLICE_TRACK_KIND} from '../tracks/debug_slices/common';
+import {
+  CollectUpidsOrUtids,
+  UpidOrUtid,
+} from '../tracks/perf_samples_profile/common';
 
 import {randomColor} from './colorizer';
 import {createEmptyState} from './empty_state';
@@ -697,31 +701,33 @@ export const StateActions = {
       startNs: toNs(state.traceTime.startSec),
       endNs: args.ts,
       upids: [args.upid],
+      utids: [],
       viewingOption: DEFAULT_VIEWING_OPTION,
     });
   },
 
   selectPerfSamples(
       state: StateDraft,
-      args: {id: number, upid: number, ts: number, type: string}): void {
-    state.currentSelection = {
-      kind: 'PERF_SAMPLES',
-      id: args.id,
-      upid: args.upid,
-      ts: args.ts,
-      type: args.type,
-    };
-    this.openFlamegraph(state, {
-      type: args.type,
-      startNs: toNs(state.traceTime.startSec),
-      endNs: args.ts,
-      upids: [args.upid],
-      viewingOption: PERF_SAMPLES_KEY,
-    });
-  },
+      args: {id: number, upid_or_utid: UpidOrUtid, ts: number, type: string}):
+      void {
+        state.currentSelection = {
+          kind: 'PERF_SAMPLES',
+          id: args.id,
+          ts: args.ts,
+          type: args.type,
+        };
+        this.openFlamegraph(state, {
+          type: args.type,
+          startNs: toNs(state.traceTime.startSec),
+          endNs: args.ts,
+          ...CollectUpidsOrUtids([args.upid_or_utid]),
+          viewingOption: PERF_SAMPLES_KEY,
+        });
+      },
 
   openFlamegraph(state: StateDraft, args: {
     upids: number[],
+    utids: number[],
     startNs: number,
     endNs: number,
     type: string,
@@ -730,6 +736,7 @@ export const StateActions = {
     state.currentFlamegraphState = {
       kind: 'FLAMEGRAPH_STATE',
       upids: args.upids,
+      utids: args.utids,
       startNs: args.startNs,
       endNs: args.endNs,
       type: args.type,

@@ -93,6 +93,8 @@ static FlamegraphTableAndMergedCallsites BuildFlamegraphTableTreeStructure(
     TraceStorage* storage,
     base::Optional<UniquePid> upid,
     base::Optional<std::string> upid_group,
+    base::Optional<UniqueTid> utid,
+    base::Optional<std::string> utid_group,
     int64_t default_timestamp,
     StringId profile_type) {
   const tables::StackProfileCallsiteTable& callsites_tbl =
@@ -154,6 +156,12 @@ static FlamegraphTableAndMergedCallsites BuildFlamegraphTableTreeStructure(
         }
         if (upid_group) {
           row.upid_group = storage->InternString(base::StringView(*upid_group));
+        }
+        if (utid) {
+          row.utid = *utid;
+        }
+        if (utid_group) {
+          row.utid_group = storage->InternString(base::StringView(*utid_group));
         }
         row.profile_type = profile_type;
         row.name = merged_callsite.frame_name;
@@ -270,7 +278,6 @@ BuildFlamegraphTableHeapSizeAndCount(
                           tbl->cumulative_alloc_count()[idx]);
     }
   }
-
   return tbl;
 }
 
@@ -335,7 +342,8 @@ BuildNativeHeapProfileFlamegraph(TraceStorage* storage,
   }
   StringId profile_type = storage->InternString("native");
   FlamegraphTableAndMergedCallsites table_and_callsites =
-      BuildFlamegraphTableTreeStructure(storage, upid, base::nullopt, timestamp,
+      BuildFlamegraphTableTreeStructure(storage, upid, base::nullopt,
+                                        base::nullopt, base::nullopt, timestamp,
                                         profile_type);
   return BuildFlamegraphTableHeapSizeAndCount(
       std::move(table_and_callsites.tbl),
@@ -347,12 +355,14 @@ BuildNativeCallStackSamplingFlamegraph(
     TraceStorage* storage,
     base::Optional<UniquePid> upid,
     base::Optional<std::string> upid_group,
+    base::Optional<UniqueTid> utid,
+    base::Optional<std::string> utid_group,
     const std::vector<TimeConstraints>& time_constraints) {
   // 1.Extract required upids from input.
   std::unordered_set<UniquePid> upids;
   if (upid) {
     upids.insert(*upid);
-  } else {
+  } else if (upid_group) {
     for (base::StringSplitter sp(*upid_group, ','); sp.Next();) {
       base::Optional<uint32_t> maybe = base::CStringToUInt32(sp.cur_token());
       if (maybe) {
@@ -361,21 +371,31 @@ BuildNativeCallStackSamplingFlamegraph(
     }
   }
 
-  // 2.Create set of all utids mapped to the given vector of upids
-  std::set<tables::ThreadTable::Id> utids;
-  RowMap threads_in_pid_rm;
-  for (uint32_t i = 0; i < storage->thread_table().row_count(); ++i) {
-    base::Optional<uint32_t> row_upid = storage->thread_table().upid()[i];
-    if (row_upid && upids.count(*row_upid) > 0) {
-      threads_in_pid_rm.Insert(i);
+  // 2.Extract required utids from input.
+  std::set<UniqueTid> raw_utids;
+  if (utid) {
+    raw_utids.insert(*utid);
+  } else if (utid_group) {
+    for (base::StringSplitter sp(*utid_group, ','); sp.Next();) {
+      base::Optional<uint32_t> maybe = base::CStringToUInt32(sp.cur_token());
+      if (maybe) {
+        raw_utids.insert(*maybe);
+      }
     }
   }
 
-  for (auto it = threads_in_pid_rm.IterateRows(); it; it.Next()) {
-    utids.insert(storage->thread_table().id()[it.index()]);
+  // 3.Create set of all utids mapped to the given vector of upids
+  std::set<tables::ThreadTable::Id> utids;
+  for (uint32_t i = 0; i < storage->thread_table().row_count(); ++i) {
+    base::Optional<uint32_t> row_upid = storage->thread_table().upid()[i];
+    bool matching_upid = row_upid && upids.count(*row_upid) > 0;
+    bool matching_utid = raw_utids.count(i) > 0;
+    if (matching_upid || matching_utid) {
+      utids.insert(storage->thread_table().id()[i]);
+    }
   }
 
-  // 3.Get all row indices in perf_sample that correspond to the requested utids
+  // 4.Get all row indices in perf_sample that correspond to the requested utids
   std::vector<uint32_t> cs_rows;
   for (uint32_t i = 0; i < storage->perf_sample_table().row_count(); ++i) {
     if (utids.find(static_cast<tables::ThreadTable::Id>(
@@ -384,11 +404,11 @@ BuildNativeCallStackSamplingFlamegraph(
     }
   }
 
-  // 4.Filter rows that correspond to the selected utids
+  // 5.Filter rows that correspond to the selected utids
   RowMap filtered_rm = RowMap(std::move(cs_rows));
   Table filtered = storage->perf_sample_table().Apply(std::move(filtered_rm));
 
-  // 5.Filter rows by time constraints
+  // 6.Filter rows by time constraints
   for (const auto& tc : time_constraints) {
     if (!(tc.op == FilterOp::kGt || tc.op == FilterOp::kLt ||
           tc.op == FilterOp::kGe || tc.op == FilterOp::kLe)) {
@@ -400,6 +420,7 @@ BuildNativeCallStackSamplingFlamegraph(
         SqlValue::Long(tc.value)};
     filtered = filtered.Filter({cs});
   }
+  fprintf(stderr, "### filtered rows = %u\n", filtered.row_count());
   if (filtered.row_count() == 0) {
     std::unique_ptr<tables::ExperimentalFlamegraphNodesTable> empty_tbl(
         new tables::ExperimentalFlamegraphNodesTable(
@@ -425,8 +446,9 @@ BuildNativeCallStackSamplingFlamegraph(
   }
   StringId profile_type = storage->InternString("perf");
   FlamegraphTableAndMergedCallsites table_and_callsites =
-      BuildFlamegraphTableTreeStructure(storage, upid, upid_group,
-                                        default_timestamp, profile_type);
+      BuildFlamegraphTableTreeStructure(storage, upid, upid_group, utid,
+                                        utid_group, default_timestamp,
+                                        profile_type);
   return BuildFlamegraphTableCallstackSizeAndCount(
       std::move(table_and_callsites.tbl),
       table_and_callsites.callsite_to_merged_callsite, filtered);
