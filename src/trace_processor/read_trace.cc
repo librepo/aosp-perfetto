@@ -149,7 +149,7 @@ util::Status ReadTrace(
     RETURN_IF_ERROR(
         ReadTraceUsingRead(tp, *fd, &bytes_read, progress_callback));
   }
-  tp->NotifyEndOfFile();
+  tp->Flush();
   tp->SetCurrentTraceName(filename);
 
   if (progress_callback)

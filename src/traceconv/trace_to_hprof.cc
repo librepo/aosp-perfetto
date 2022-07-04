@@ -330,8 +330,10 @@ int TraceToHprof(std::istream* input,
       trace_processor::TraceProcessor::CreateInstance(config);
   if (!ReadTrace(tp.get(), input))
     return false;
+  tp->Flush();
+  int result = TraceToHprof(tp.get(), output, pid, timestamps[0]);
   tp->NotifyEndOfFile();
-  return TraceToHprof(tp.get(), output, pid, timestamps[0]);
+  return result;
 }
 
 }  // namespace trace_to_text
