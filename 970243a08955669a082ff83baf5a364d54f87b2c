@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "360c3415_3b86e31b",
+        "filename": "src/trace_processor/importers/proto/statsd_module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-04T14:37:24Z",
+      "side": 1,
+      "message": "So they were quite similar my only issue was I don\u0027t understand a lot of the stuff that happens in track event so I was a bit worried about reusing it. I\u0027m happy to try to merge them.",
+      "parentUuid": "6b946d85_4c89dce7",
+      "revId": "970243a08955669a082ff83baf5a364d54f87b2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "278c6c2d_684d5bc0",
         "filename": "src/trace_processor/importers/proto/statsd_module.cc",
         "patchSetId": 1
@@ -65,6 +83,30 @@
       "writtenOn": "2022-06-28T16:12:30Z",
       "side": 1,
       "message": "We need to be careful here that we never modify the pool again. Otherwise this pointer can be invalidated (we were burned by this once in the past). Feels like we should package all of this up in a struct so that we don\u0027t accidentally break this without realising.",
+      "range": {
+        "startLine": 156,
+        "startChar": 58,
+        "endLine": 160,
+        "endChar": 3
+      },
+      "revId": "970243a08955669a082ff83baf5a364d54f87b2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48998bfe_a16da27a",
+        "filename": "src/trace_processor/importers/proto/statsd_module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-04T14:37:24Z",
+      "side": 1,
+      "message": "good point! done.",
+      "parentUuid": "278c6c2d_684d5bc0",
       "range": {
         "startLine": 156,
         "startChar": 58,
@@ -98,6 +140,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39cdba61_2530a3bd",
+        "filename": "src/trace_processor/importers/proto/statsd_module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-04T14:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d17fadc7_6802befc",
+      "range": {
+        "startLine": 164,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 0
+      },
+      "revId": "970243a08955669a082ff83baf5a364d54f87b2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6cf0204c_7e267ef0",
@@ -111,6 +177,30 @@
       "writtenOn": "2022-06-28T16:12:30Z",
       "side": 1,
       "message": "Can be simplfied to:\n```\n  protos::pbzero::StatsdAtom::Decoder atoms_wrapper(decoder.statsd_atom());\n```",
+      "range": {
+        "startLine": 184,
+        "startChar": 29,
+        "endLine": 186,
+        "endChar": 73
+      },
+      "revId": "970243a08955669a082ff83baf5a364d54f87b2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93210fd7_dde54cc8",
+        "filename": "src/trace_processor/importers/proto/statsd_module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-04T14:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cf0204c_7e267ef0",
       "range": {
         "startLine": 184,
         "startChar": 29,
@@ -144,6 +234,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3783da9_6994548e",
+        "filename": "src/trace_processor/importers/proto/statsd_module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-04T14:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77cd22e3_04eb56b8",
+      "range": {
+        "startLine": 244,
+        "startChar": 47,
+        "endLine": 244,
+        "endChar": 65
+      },
+      "revId": "970243a08955669a082ff83baf5a364d54f87b2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e28b4a45_e1f4d968",
@@ -167,6 +281,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfbaf071_4d885634",
+        "filename": "src/trace_processor/importers/proto/statsd_module.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-04T14:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e28b4a45_e1f4d968",
+      "range": {
+        "startLine": 54,
+        "startChar": 34,
+        "endLine": 55,
+        "endChar": 43
+      },
+      "revId": "970243a08955669a082ff83baf5a364d54f87b2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74abeba2_0f619498",
@@ -180,6 +318,30 @@
       "writtenOn": "2022-06-28T16:12:30Z",
       "side": 1,
       "message": "nit: fields should be below private methods.",
+      "range": {
+        "startLine": 53,
+        "startChar": 9,
+        "endLine": 59,
+        "endChar": 65
+      },
+      "revId": "970243a08955669a082ff83baf5a364d54f87b2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "167cebc8_73e09078",
+        "filename": "src/trace_processor/importers/proto/statsd_module.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-04T14:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74abeba2_0f619498",
       "range": {
         "startLine": 53,
         "startChar": 9,
