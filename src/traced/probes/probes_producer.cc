@@ -292,7 +292,7 @@ constexpr DataSourceTraits Ds() {
   return DataSourceTraits{&T::descriptor, &ProbesProducer::CreateDSInstance<T>};
 }
 
-const DataSourceTraits kAllDataSources[] = {
+constexpr const DataSourceTraits kAllDataSources[] = {
     Ds<AndroidLogDataSource>(),
     Ds<AndroidPowerDataSource>(),
     Ds<FtraceDataSource>(),
@@ -306,6 +306,26 @@ const DataSourceTraits kAllDataSources[] = {
     Ds<SysStatsDataSource>(),
     Ds<SystemInfoDataSource>(),
 };
+
+constexpr bool Done(size_t n) {
+  return n >= base::ArraySize(kAllDataSources);
+}
+
+constexpr bool IsEqual(size_t I, size_t J) {
+  return kAllDataSources[I].descriptor == kAllDataSources[J].descriptor;
+}
+
+constexpr bool HasDuplicatesLoop(size_t I, size_t J) {
+  return Done(I) ? false
+                 : (Done(J) ? HasDuplicatesLoop(I + 1, I + 2)
+                            : (IsEqual(I, J) || HasDuplicatesLoop(I, J + 1)));
+}
+
+constexpr bool HasDuplicates() {
+  return HasDuplicatesLoop(0, 1);
+}
+
+static_assert(!HasDuplicates(), "Duplicate datasources in kAllDataSources");
 
 }  // namespace
 
