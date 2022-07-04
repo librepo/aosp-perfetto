@@ -604,3 +604,4 @@ class Globals {
 }
 
 export const globals = new Globals();
+(window as any).frontendGlobals = globals;

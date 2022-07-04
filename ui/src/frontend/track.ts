@@ -109,6 +109,10 @@ export abstract class Track<Config = {}, Data extends TrackData = TrackData> {
     return 40;
   }
 
+  getTrackOffset(): number|undefined {
+    return undefined;
+  }
+
   getTrackShellButtons(): Array<m.Vnode<TrackButtonAttrs>> {
     return [];
   }

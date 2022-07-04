@@ -39,6 +39,9 @@ import {
 import {ACTUAL_FRAMES_SLICE_TRACK_KIND} from '../tracks/actual_frames/common';
 import {ANDROID_LOGS_TRACK_KIND} from '../tracks/android_log/common';
 import {ASYNC_SLICE_TRACK_KIND} from '../tracks/async_slices/common';
+import {
+  decideChromeFrameTreeTracks
+} from '../tracks/chrome_frame_tree/track_decider';
 import {SLICE_TRACK_KIND} from '../tracks/chrome_slices/common';
 import {COUNTER_TRACK_KIND} from '../tracks/counter/common';
 import {CPU_FREQ_TRACK_KIND} from '../tracks/cpu_freq/common';
@@ -1457,6 +1460,13 @@ class TrackDecider {
     return threadOrderingMetadata;
   }
 
+  async addChromeFrameTreeTracks(): Promise<void> {
+    const {tracksToAdd, trackGroupToAdd} =
+        await decideChromeFrameTreeTracks(this.engine);
+    this.tracksToAdd.push(...tracksToAdd);
+    this.addTrackGroupActions.push(...trackGroupToAdd);
+  }
+
   async decideTracks(): Promise<DeferredAction[]> {
     // Add first the global tracks that don't require per-process track groups.
     if (NULL_TRACKS_FLAG.get()) {
@@ -1474,6 +1484,8 @@ class TrackDecider {
         F2FS_IOSTAT_TAG, F2FS_IOSTAT_GROUP_NAME);
     await this.groupGlobalF2fsIostatTracks(
         F2FS_IOSTAT_LAT_TAG, F2FS_IOSTAT_LAT_GROUP_NAME);
+
+    await this.addChromeFrameTreeTracks();
 
     // Pre-group all kernel "threads" (actually processes) if this is a linux
     // system trace. Below, addProcessTrackGroups will skip them due to an

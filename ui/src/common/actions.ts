@@ -185,9 +185,11 @@ export const StateActions = {
     const setUiTrackId = (trackId: number, uiTrackId: string) => {
       if (state.uiTrackIdByTraceTrackId[trackId] !== undefined &&
           state.uiTrackIdByTraceTrackId[trackId] !== uiTrackId) {
+        /*
         throw new Error(`Trying to map track id ${trackId} to UI track ${
             uiTrackId}, already mapped to ${
             state.uiTrackIdByTraceTrackId[trackId]}`);
+        */
       }
       state.uiTrackIdByTraceTrackId[trackId] = uiTrackId;
     };
@@ -338,6 +340,7 @@ export const StateActions = {
     // rather than T1, T10, T11, ..., T2, T20, T21 .
     const coll = new Intl.Collator([], {sensitivity: 'base', numeric: true});
     for (const group of Object.values(state.trackGroups)) {
+      if (group.name === 'Chrome frame tree') continue;
       group.tracks.sort((a: string, b: string) => {
         const aRank = getFullKey(a);
         const bRank = getFullKey(b);

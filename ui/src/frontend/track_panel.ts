@@ -76,6 +76,9 @@ class TrackShell implements m.ClassComponent<TrackShellAttrs> {
       }
     }
 
+    const track = this.attrs?.track;
+
+    const trackOffset = track ? track.getTrackOffset() : undefined;
     const collapseState = attrs.track.getCollapseState();
     const isCollapsable = collapseState !== 'NOT_COLLAPSABLE';
 
@@ -103,6 +106,11 @@ class TrackShell implements m.ClassComponent<TrackShellAttrs> {
             attrs.track.onTrackCollapseTriggered();
             e.stopPropagation();
           },
+          style: {
+            'padding-left': trackOffset ?
+                `${20 * trackOffset - (+isCollapsable || 0) * 5}px` :
+                null,
+          }
         },
         isCollapsable ?
             m('.fold-button',

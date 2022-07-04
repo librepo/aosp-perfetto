@@ -23,6 +23,7 @@ import {
   VisibleState,
 } from '../common/state';
 import {TimeSpan} from '../common/time';
+import {ChromeFrameTreeState} from '../tracks/chrome_frame_tree/common';
 
 import {globals} from './globals';
 import {debounce, ratelimit} from './rate_limiters';
@@ -44,7 +45,7 @@ function chooseLatest<T extends Timestamped<{}>>(current: T, next: T): T {
 }
 
 function capBetween(t: number, start: number, end: number) {
-  return Math.min(Math.max(t, start), end);
+  return Math.min(Math.max(t, start), end)
 }
 
 // Calculate the space a scrollbar takes up so that we can subtract it from
@@ -80,6 +81,12 @@ export class FrontendLocalState {
   // or expanded (one track per thread) way. This list contains all processes
   // which have their perf samples tracks expanded.
   upidsWithExpandedPerfSamples = new Set<number>();
+
+  chromeFrameTreeState: ChromeFrameTreeState = {
+    frameTreeNodes: {},
+    renderFrameHosts: {},
+    navigations: {}
+  };
 
   // This is used to calculate the tracks within a Y range for area selection.
   areaY: Range = {};
