@@ -55,6 +55,10 @@ class PERFETTO_EXPORT_COMPONENT TraceProcessorStorage {
   // function should be called when the last chunk of the file has been passed
   // into Parse(). This allows to flush the events queued in the ordering stage,
   // without having to wait for their time window to expire.
+  virtual void Flush() = 0;
+
+  // Finishes all of the actions required for parsing the trace. Can only be
+  // called once.
   virtual void NotifyEndOfFile() = 0;
 };
 
