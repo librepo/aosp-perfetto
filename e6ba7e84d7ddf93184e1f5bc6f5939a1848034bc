@@ -33,6 +33,75 @@
       "message": "LGTM as long as binary size is not affected (which I don\u0027t think it will be as we will strip strings which are unused).",
       "revId": "e6ba7e84d7ddf93184e1f5bc6f5939a1848034bc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68fd7de6_bed6d103",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 943,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-07-04T15:29:22Z",
+      "side": 1,
+      "message": "Initial thoughts from having looked at a generated diff. Not very actionable, but I wanted to remark on the naming/typing.\n\nSo all headers generate a `::protozero::EnumToString(X x)` function, e.g.\n```\nconst char* EnumToString(perfetto::protos::pbzero::PerfEvents_PerfClock value) ...\nconst char* EnumToString(perfetto::protos::pbzero::PerfEvents_Counter value) ...\n```\nWhich is a bit contradictory to the rest of the generated code being under `::perfetto::protos::pbzero`. But I can see how this would be more convenient to use.\n\nIt\u0027s worth noting that this diverges from the official proto compiler, which generates functions like \"Foo_Name(int)\": https://developers.google.com/protocol-buffers/docs/reference/cpp-generated#enum.\n\nFor this patch set, afaict the enum types are strict enough (i.e. no implicit conversions from integral or other enum types) that it\u0027s fine to rely on function overloading. However the pbzero enum getters return the raw int32_t value as it was encoded, so it\u0027ll require a static_cast to the right type to pass to the stringifier. I suppose this is fine, but wanted to note on the apparent vs actual ergonomics as things stand.\n```\nint32_t timestamp_clock() const { return at\u003c11\u003e().as_int32(); }\n```\n\nOther than that:\n* I\u0027m not opposed to the change in general as long as it doesn\u0027t cause a binary size impact in clients that don\u0027t call the functions.\n* Implementation looks reasonable, mostly because it gets the expected result :--)",
+      "range": {
+        "startLine": 943,
+        "startChar": 7,
+        "endLine": 943,
+        "endChar": 38
+      },
+      "revId": "e6ba7e84d7ddf93184e1f5bc6f5939a1848034bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec1285b3_703e4ae3",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 971,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-07-04T15:29:22Z",
+      "side": 1,
+      "message": "This code can be legitimately reached, e.g. when given enum values not known at compile time by the binary including this generated header. And returning nullptr feels way too dangerous in terms of causing surprising crashes from a codepath that\u0027s unlikely to be tested.\n\nImo we should still return a valid cstring. Maybe some sentinel value like \"PBZERO_UNKNOWN_ENUM_VALUE\". It might be harder to catch than a crash, but I\u0027d rather go the safer route for this case.",
+      "range": {
+        "startLine": 971,
+        "startChar": 22,
+        "endLine": 971,
+        "endChar": 36
+      },
+      "revId": "e6ba7e84d7ddf93184e1f5bc6f5939a1848034bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2b88031_5860579e",
+        "filename": "src/protozero/test/protozero_conformance_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-07-04T15:29:22Z",
+      "side": 1,
+      "message": "This is comparing pointers, EXPECT_STREQ would be more correct.",
+      "range": {
+        "startLine": 305,
+        "startChar": 2,
+        "endLine": 305,
+        "endChar": 11
+      },
+      "revId": "e6ba7e84d7ddf93184e1f5bc6f5939a1848034bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
