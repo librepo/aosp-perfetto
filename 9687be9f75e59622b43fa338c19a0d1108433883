@@ -70,6 +70,30 @@
       },
       "revId": "9687be9f75e59622b43fa338c19a0d1108433883",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa30dfdd_ba28103e",
+        "filename": "test/ci/ui_tests.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-07-04T16:15:48Z",
+      "side": 0,
+      "message": "Would the other CI bots run script called `ui_tests.sh`? Restored the condition nonetheless",
+      "parentUuid": "bfd3000e_5c1ef38b",
+      "range": {
+        "startLine": 30,
+        "startChar": 19,
+        "endLine": 30,
+        "endChar": 51
+      },
+      "revId": "9687be9f75e59622b43fa338c19a0d1108433883",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
