@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19f7dde7_821c6f77",
+        "filename": "test/ci/ui_tests.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-04T16:01:35Z",
+      "side": 0,
+      "message": "shouldn\u0027t we keep the -d ${OUT_PATH}/ui-test-artifacts ?\nif the thing doesn\u0027t create the test artifact dir (all the other bots) this will fail\n\nI think this should stay `if [ -d ${OUT_PATH}/ui-test-artifacts ]; then`",
+      "range": {
+        "startLine": 30,
+        "startChar": 19,
+        "endLine": 30,
+        "endChar": 51
+      },
+      "revId": "9687be9f75e59622b43fa338c19a0d1108433883",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
