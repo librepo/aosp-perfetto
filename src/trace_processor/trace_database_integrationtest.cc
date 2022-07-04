@@ -39,6 +39,7 @@ TEST(TraceProcessorCustomConfigTest, SkipInternalMetricsMatchingMountPath) {
   auto config = Config();
   config.skip_builtin_metric_paths = {"android/"};
   auto processor = TraceProcessor::CreateInstance(config);
+  processor->Flush();
   processor->NotifyEndOfFile();
 
   // Check that andorid metrics have not been loaded.
@@ -62,6 +63,7 @@ TEST(TraceProcessorCustomConfigTest, EmptyStringSkipsAllMetrics) {
   auto config = Config();
   config.skip_builtin_metric_paths = {""};
   auto processor = TraceProcessor::CreateInstance(config);
+  processor->Flush();
   processor->NotifyEndOfFile();
 
   // Check that other metrics have been loaded.
@@ -77,6 +79,7 @@ TEST(TraceProcessorCustomConfigTest, HandlesMalformedMountPath) {
   auto config = Config();
   config.skip_builtin_metric_paths = {"androi"};
   auto processor = TraceProcessor::CreateInstance(config);
+  processor->Flush();
   processor->NotifyEndOfFile();
 
   // Check that andorid metrics have been loaded.
@@ -110,6 +113,7 @@ class TraceProcessorIntegrationTest : public ::testing::Test {
       if (!status.ok())
         return status;
     }
+    processor_->Flush();
     processor_->NotifyEndOfFile();
     return util::OkStatus();
   }
