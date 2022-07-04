@@ -21,4 +21,6 @@ enum AtomId {
   // TODO(hjd): This will be autogenrerated by the same script that
   // imports atoms.proto as a descriptor in a follow up CL.
   BLE_SCAN_STATE_CHANGED = 2;
+  FLASHLIGHT_STATE_CHANGED = 26;
+  SYSTEM_UPTIME = 10015;
 }
