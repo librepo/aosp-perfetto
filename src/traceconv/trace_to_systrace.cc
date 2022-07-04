@@ -288,6 +288,7 @@ int TraceToSystrace(std::istream* input,
 
   if (!ReadTrace(tp.get(), input))
     return 1;
+  tp->Flush();
   tp->NotifyEndOfFile();
 
   if (ctrace)

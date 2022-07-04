@@ -936,6 +936,7 @@ base::Status LoadTrace(const std::string& trace_file_path, double* size_mb) {
             return;
           }
         });
+    g_tp->Flush();
     g_tp->NotifyEndOfFile();
   }
 

@@ -272,6 +272,7 @@ util::Status Rpc::Parse(const uint8_t* data, size_t len) {
 }
 
 void Rpc::NotifyEndOfFile() {
+  trace_processor_->Flush();
   trace_processor_->NotifyEndOfFile();
   eof_ = true;
   MaybePrintProgress();
