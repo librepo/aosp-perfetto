@@ -16,6 +16,115 @@
       "message": "ptal, thanks!",
       "revId": "a4a4ee059b193259e6f56a5d1066fb8f58765e76",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70610d5a_71778268",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-04T19:44:00Z",
+      "side": 1,
+      "message": "LGTM % small nit",
+      "revId": "a4a4ee059b193259e6f56a5d1066fb8f58765e76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b74b8a51_41225e99",
+        "filename": "tools/update-statsd-descriptor",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-04T19:44:00Z",
+      "side": 1,
+      "message": "Oh wow I did not know about this utility: very cool!",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 39
+      },
+      "revId": "a4a4ee059b193259e6f56a5d1066fb8f58765e76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a46089e_ac003fa4",
+        "filename": "tools/update-statsd-descriptor",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-04T19:44:00Z",
+      "side": 1,
+      "message": "Good choice 😊",
+      "range": {
+        "startLine": 101,
+        "startChar": 19,
+        "endLine": 108,
+        "endChar": 61
+      },
+      "revId": "a4a4ee059b193259e6f56a5d1066fb8f58765e76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37668722_22057636",
+        "filename": "tools/update-statsd-descriptor",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-04T19:44:00Z",
+      "side": 1,
+      "message": "nit: no need to be a format string.",
+      "range": {
+        "startLine": 109,
+        "startChar": 133,
+        "endLine": 109,
+        "endChar": 134
+      },
+      "revId": "a4a4ee059b193259e6f56a5d1066fb8f58765e76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba7452fb_07bed170",
+        "filename": "tools/update-statsd-descriptor",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-04T19:44:00Z",
+      "side": 1,
+      "message": "Can you run\n```\nyapf -i chromium tools/update-statsd-descriptor\n```\n\nto try and format this file (will do line wrapping). I wonder if we should opt in the tools we know are python based into this as part of `git cl format`",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 200
+      },
+      "revId": "a4a4ee059b193259e6f56a5d1066fb8f58765e76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
