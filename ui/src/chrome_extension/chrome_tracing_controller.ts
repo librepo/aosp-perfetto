@@ -63,6 +63,7 @@ export class ChromeTracingController extends RpcConsumerPort {
     this.api.Tracing.on('tracingComplete', this.onTracingComplete.bind(this));
     this.api.Tracing.on('bufferUsage', this.onBufferUsage.bind(this));
     this.uiPort.onDisconnect.addListener(() => {
+      console.log('disconnecting under this.uiPort.onDisconnect');
       this.devtoolsSocket.detach();
     });
   }
@@ -157,6 +158,7 @@ export class ChromeTracingController extends RpcConsumerPort {
   }
 
   freeBuffers() {
+    console.log('disconnecting under freeBuffers');
     this.devtoolsSocket.detach();
     this.sendMessage({type: 'FreeBuffersResponse'});
   }
@@ -175,6 +177,8 @@ export class ChromeTracingController extends RpcConsumerPort {
     // The 'as {} as UInt8Array' is done because we can't send ArrayBuffers
     // trough a chrome.runtime.Port. The conversion from string to ArrayBuffer
     // takes place on the other side of the port.
+    console.log(
+        'writing size: ' + chunk.length + ', lastSliceForPacket: ' + res.eof);
     const response: ReadBuffersResponse = {
       type: 'ReadBuffersResponse',
       slices: [{data: chunk as {} as Uint8Array, lastSliceForPacket: res.eof}],
@@ -190,6 +194,7 @@ export class ChromeTracingController extends RpcConsumerPort {
   }
 
   async endTracing(tracingSessionId: number) {
+    console.log('in endTracing');
     if (tracingSessionId !== this.tracingSessionId) {
       return;
     }
@@ -234,16 +239,19 @@ export class ChromeTracingController extends RpcConsumerPort {
         return;
       }
       fetchCategories();
+      console.log('disconnecting under getCategories');
       this.devtoolsSocket.detach();
     });
   }
 
   resetState() {
+    console.log('disconnecting under resetState');
     this.devtoolsSocket.detach();
     this.streamHandle = undefined;
   }
 
   onTracingComplete(params: Protocol.Tracing.TracingCompleteEvent) {
+    console.log('in onTracingComplete');
     this.streamHandle = params.stream;
     this.sendMessage({type: 'EnableTracingResponse'});
   }
@@ -271,12 +279,15 @@ export class ChromeTracingController extends RpcConsumerPort {
       const traceConfig = TraceConfig.decode(traceConfigProto);
       if (browserSupportsPerfettoConfig()) {
         const configEncoded = base64Encode(traceConfigProto);
+        console.log('XXX started tracing');
         await this.api.Tracing.start(
             {perfettoConfig: configEncoded, ...requestParams});
         this.tracingSessionOngoing = true;
         const tracingSessionId = ++this.tracingSessionId;
-        setTimeout(
-            () => this.endTracing(tracingSessionId), traceConfig.durationMs);
+        setTimeout(() => {
+          this.endTracing(tracingSessionId);
+          console.log('XXX ended tracing');
+        }, traceConfig.durationMs);
       } else {
         console.log(
             'Used Chrome version is too old to support ' +

@@ -44,7 +44,7 @@ function createDeviceErrorMessage(device: USBDevice, issue: string): string {
 
 export class AndroidWebusbTargetFactory implements TargetFactory {
   readonly kind = ANDROID_WEBUSB_TARGET_FACTORY;
-  onTargetChange?: OnTargetChangeCallback;
+  private onTargetChange?: OnTargetChangeCallback;
   private recordingProblems: string[] = [];
   private targets: Map<string, AndroidWebusbTarget> =
       new Map<string, AndroidWebusbTarget>();
@@ -80,6 +80,14 @@ export class AndroidWebusbTargetFactory implements TargetFactory {
         new AndroidWebusbTarget(this, device, this.keyManager);
     this.targets.set(assertExists(device.serialNumber), androidTarget);
     return androidTarget;
+  }
+
+  setOnTargetChange(onTargetChange: OnTargetChangeCallback) {
+    this.onTargetChange = onTargetChange;
+  }
+
+  getOnTargetChange() {
+    return this.onTargetChange;
   }
 
   private async init() {
