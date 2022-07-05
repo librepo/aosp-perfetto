@@ -183,8 +183,8 @@ RingBufferMessageReader::Message RingBufferMessageReader::ReadMessage() {
   return msg;
 }
 
-ProtoRingBuffer::ProtoRingBuffer() : RingBufferMessageReader(){};
-ProtoRingBuffer::~ProtoRingBuffer(){};
+ProtoRingBuffer::ProtoRingBuffer() : RingBufferMessageReader() {}
+ProtoRingBuffer::~ProtoRingBuffer() {}
 
 ProtoRingBuffer::Message ProtoRingBuffer::TryReadMessage(const uint8_t* start,
                                                          const uint8_t* end) {
