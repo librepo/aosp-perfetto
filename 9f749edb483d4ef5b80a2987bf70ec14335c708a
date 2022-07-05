@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4354f2e6_39bfadf4",
+        "filename": "include/perfetto/trace_processor/trace_processor_storage.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-05T13:33:31Z",
+      "side": 1,
+      "message": "I\u0027d reword this to be something more like:\nForces all data in the trace to be pushed to tables without buffering data in sorting queues. This is useful if queries need to be performed to compute post-processing data (e.g. deobfuscation, symbolization etc) which will be appended to the trace in a future call to Parse.",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 60
+      },
+      "revId": "9f749edb483d4ef5b80a2987bf70ec14335c708a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6481ba2b_0ccb1226",
+        "filename": "include/perfetto/trace_processor/trace_processor_storage.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-05T13:33:31Z",
+      "side": 1,
+      "message": "Should only be called once: in v28, calling this function multiple times will simply log an error but in subsequent versions, this will become undefined behaviour.\n// TODO(bug number): reword this once v29 is being released.",
+      "range": {
+        "startLine": 60,
+        "startChar": 65,
+        "endLine": 61,
+        "endChar": 17
+      },
+      "revId": "9f749edb483d4ef5b80a2987bf70ec14335c708a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e6a7924_ef5f1fcb",
+        "filename": "include/perfetto/trace_processor/trace_processor_storage.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-05T13:33:31Z",
+      "side": 1,
+      "message": "I think NotifyEndOfFile should also implicltly call Flush - both semantically and for backwards compatibility reasons, it makes sense. I would document that here and simplify the code below to account for this too.",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 37
+      },
+      "revId": "9f749edb483d4ef5b80a2987bf70ec14335c708a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b73ca4e_9c43f783",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1105,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-05T13:33:31Z",
+      "side": 1,
+      "message": "I\u0027d reword slightly:\nNotifyEndOfFile should only be called once. Try calling Flush instead if trying to commit the contents of the trace to tables.",
+      "range": {
+        "startLine": 1104,
+        "startChar": 9,
+        "endLine": 1105,
+        "endChar": 17
+      },
+      "revId": "9f749edb483d4ef5b80a2987bf70ec14335c708a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cea332c_6e96783b",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1105,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-05T13:33:31Z",
+      "side": 1,
+      "message": "nit: braces around multi-line if statements",
+      "range": {
+        "startLine": 1101,
+        "startChar": 0,
+        "endLine": 1105,
+        "endChar": 20
+      },
+      "revId": "9f749edb483d4ef5b80a2987bf70ec14335c708a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2522ca0d_6a88251f",
+        "filename": "src/trace_processor/trace_processor_impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-05T13:33:31Z",
+      "side": 1,
+      "message": "notify_eof_called_",
+      "range": {
+        "startLine": 147,
+        "startChar": 7,
+        "endLine": 147,
+        "endChar": 18
+      },
+      "revId": "9f749edb483d4ef5b80a2987bf70ec14335c708a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2951519_91ff82b8",
+        "filename": "src/trace_processor/trace_processor_storage_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-05T13:33:31Z",
+      "side": 1,
+      "message": "I don\u0027t think this should be called.",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 43
+      },
+      "revId": "9f749edb483d4ef5b80a2987bf70ec14335c708a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82e24200_93de1c9a",
+        "filename": "src/trace_processor/trace_processor_storage_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-05T13:33:31Z",
+      "side": 1,
+      "message": "No need to do this again once you call flush in NotifyEndOfFile.",
+      "range": {
+        "startLine": 128,
+        "startChar": 51,
+        "endLine": 129,
+        "endChar": 33
+      },
+      "revId": "9f749edb483d4ef5b80a2987bf70ec14335c708a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56e0c0fe_ffebbc20",
+        "filename": "src/trace_processor/trace_processor_storage_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-05T13:33:31Z",
+      "side": 1,
+      "message": "I think all of these should just be called in NotifyEndOfFile not here.",
+      "range": {
+        "startLine": 125,
+        "startChar": 43,
+        "endLine": 130,
+        "endChar": 0
+      },
+      "revId": "9f749edb483d4ef5b80a2987bf70ec14335c708a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
