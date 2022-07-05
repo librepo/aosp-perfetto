@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8cbc71e_f4cba237",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2022-07-05T23:28:04Z",
+      "side": 1,
+      "message": "@lalit, Do you know why this CL didn\u0027t get submitted? Is there anything I need to do on my end?",
+      "revId": "3ece5e397d2067cb4b6db84c228aa25069591ac3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
