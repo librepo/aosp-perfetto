@@ -31,6 +31,7 @@ namespace perfetto {
 namespace trace_processor {
 
 static constexpr size_t kMaxSyscalls = 550;
+static constexpr size_t kMaxI2CAdapters = 256;
 
 enum Architecture {
   kUnknown = 0,
@@ -94,6 +95,40 @@ class SyscallTracker : public Destructible {
   // the relevant StringId (this avoids having to always do two conversions).
   std::array<StringId, kMaxSyscalls> arch_syscall_to_string_id_{};
   StringId sys_write_string_id_ = std::numeric_limits<StringId>::max();
+};
+
+class I2CTracker : public Destructible {
+ public:
+  I2CTracker(const I2CTracker&) = delete;
+  I2CTracker& operator=(const I2CTracker&) = delete;
+  ~I2CTracker() override;
+  static I2CTracker* GetOrCreate(TraceProcessorContext* context) {
+    if (!context->i2c_tracker) {
+      context->i2c_tracker.reset(new I2CTracker(context));
+    }
+    return static_cast<I2CTracker*>(context->i2c_tracker.get());
+  }
+
+  void Enter(int64_t ts, UniqueTid utid, uint32_t adapter_nr) {
+    StringId name = i2c_adapter_to_string_id_[adapter_nr];
+    if (!name.is_null()) {
+      TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
+      context_->slice_tracker->Begin(ts, track_id, kNullStringId, name);
+    }
+  }
+
+  void Exit(int64_t ts, UniqueTid utid, uint32_t adapter_nr) {
+    StringId name = i2c_adapter_to_string_id_[adapter_nr];
+    if (!name.is_null()) {
+      TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
+      context_->slice_tracker->End(ts, track_id, kNullStringId, name);
+    }
+  }
+
+ private:
+  explicit I2CTracker(TraceProcessorContext*);
+  TraceProcessorContext* const context_;
+  std::array<StringId, kMaxI2CAdapters> i2c_adapter_to_string_id_{};
 };
 
 }  // namespace trace_processor

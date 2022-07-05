@@ -102,5 +102,17 @@ void SyscallTracker::SetArchitecture(Architecture arch) {
   }
 }
 
+I2CTracker::I2CTracker(TraceProcessorContext* context) : context_(context) {
+  for (size_t i = 0; i < kMaxI2CAdapters; i++) {
+    StringId id = kNullStringId;
+    char str[64];
+    sprintf(str, "i2c-%zu", i);
+    id = context_->storage->InternString(str);
+    i2c_adapter_to_string_id_[i] = id;
+  }
+}
+
+I2CTracker::~I2CTracker() = default;
+
 }  // namespace trace_processor
 }  // namespace perfetto

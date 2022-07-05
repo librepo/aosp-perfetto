@@ -44,6 +44,7 @@
 #include "protos/perfetto/trace/ftrace/g2d.pbzero.h"
 #include "protos/perfetto/trace/ftrace/generic.pbzero.h"
 #include "protos/perfetto/trace/ftrace/gpu_mem.pbzero.h"
+#include "protos/perfetto/trace/ftrace/i2c.pbzero.h"
 #include "protos/perfetto/trace/ftrace/ion.pbzero.h"
 #include "protos/perfetto/trace/ftrace/irq.pbzero.h"
 #include "protos/perfetto/trace/ftrace/kmem.pbzero.h"
@@ -761,6 +762,22 @@ util::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
         ParseSchedCpuUtilCfs(ts, data);
         break;
       }
+      case FtraceEvent::kI2cReadFieldNumber: {
+        ParseI2CReadEvent(ts, pid, true, data);
+        break;
+      }
+      case FtraceEvent::kI2cWriteFieldNumber: {
+        ParseI2CWriteEvent(ts, pid, true, data);
+        break;
+      }
+      case FtraceEvent::kI2cReplyFieldNumber: {
+        ParseI2CReadEvent(ts, pid, false, data);
+        break;
+      }
+      case FtraceEvent::kI2cResultFieldNumber: {
+        ParseI2CWriteEvent(ts, pid, false, data);
+        break;
+      }
       default:
         break;
     }
@@ -1268,6 +1285,42 @@ void FtraceParser::ParseSysEvent(int64_t timestamp,
       static_cast<int>(protos::pbzero::SysEnterFtraceEvent::kIdFieldNumber) ==
           static_cast<int>(protos::pbzero::SysExitFtraceEvent::kIdFieldNumber),
       "field mismatch");
+}
+
+void FtraceParser::ParseI2CReadEvent(int64_t timestamp,
+                                     uint32_t pid,
+                                     bool is_enter,
+                                     protozero::ConstBytes blob) {
+  I2CTracker* i2c_tracker = I2CTracker::GetOrCreate(context_);
+  if (is_enter) {
+    protos::pbzero::I2cReadFtraceEvent::Decoder evt(blob.data, blob.size);
+    uint32_t adapter_nr = static_cast<uint32_t>(evt.adapter_nr());
+    UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
+    i2c_tracker->Enter(timestamp, utid, adapter_nr);
+  } else {
+    protos::pbzero::I2cReplyFtraceEvent::Decoder evt(blob.data, blob.size);
+    uint32_t adapter_nr = static_cast<uint32_t>(evt.adapter_nr());
+    UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
+    i2c_tracker->Exit(timestamp, utid, adapter_nr);
+  }
+}
+
+void FtraceParser::ParseI2CWriteEvent(int64_t timestamp,
+                                      uint32_t pid,
+                                      bool is_enter,
+                                      protozero::ConstBytes blob) {
+  I2CTracker* i2c_tracker = I2CTracker::GetOrCreate(context_);
+  if (is_enter) {
+    protos::pbzero::I2cWriteFtraceEvent::Decoder evt(blob.data, blob.size);
+    uint32_t adapter_nr = static_cast<uint32_t>(evt.adapter_nr());
+    UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
+    i2c_tracker->Enter(timestamp, utid, adapter_nr);
+  } else {
+    protos::pbzero::I2cResultFtraceEvent::Decoder evt(blob.data, blob.size);
+    uint32_t adapter_nr = static_cast<uint32_t>(evt.adapter_nr());
+    UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
+    i2c_tracker->Exit(timestamp, utid, adapter_nr);
+  }
 }
 
 void FtraceParser::ParseTaskNewTask(int64_t timestamp,
