@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cbd2ef1_87bc63be",
+        "filename": "include/perfetto/trace_processor/trace_processor_storage.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-07-05T16:23:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4354f2e6_39bfadf4",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 60
+      },
+      "revId": "9f749edb483d4ef5b80a2987bf70ec14335c708a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6481ba2b_0ccb1226",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df8f7325_f06e9250",
+        "filename": "include/perfetto/trace_processor/trace_processor_storage.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-07-05T16:23:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6481ba2b_0ccb1226",
+      "range": {
+        "startLine": 60,
+        "startChar": 65,
+        "endLine": 61,
+        "endChar": 17
+      },
+      "revId": "9f749edb483d4ef5b80a2987bf70ec14335c708a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e6a7924_ef5f1fcb",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-07-05T13:33:31Z",
       "side": 1,
       "message": "I think NotifyEndOfFile should also implicltly call Flush - both semantically and for backwards compatibility reasons, it makes sense. I would document that here and simplify the code below to account for this too.",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 37
+      },
+      "revId": "9f749edb483d4ef5b80a2987bf70ec14335c708a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b740aca4_b3c81259",
+        "filename": "include/perfetto/trace_processor/trace_processor_storage.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-07-05T16:23:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e6a7924_ef5f1fcb",
       "range": {
         "startLine": 59,
         "startChar": 0,
@@ -116,6 +188,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6816095e_a1e74197",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1105,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-07-05T16:23:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1cea332c_6e96783b",
+      "range": {
+        "startLine": 1101,
+        "startChar": 0,
+        "endLine": 1105,
+        "endChar": 20
+      },
+      "revId": "9f749edb483d4ef5b80a2987bf70ec14335c708a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fda78b17_27a0c2b6",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1105,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-07-05T16:23:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b73ca4e_9c43f783",
+      "range": {
+        "startLine": 1104,
+        "startChar": 9,
+        "endLine": 1105,
+        "endChar": 17
+      },
+      "revId": "9f749edb483d4ef5b80a2987bf70ec14335c708a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2522ca0d_6a88251f",
@@ -129,6 +249,30 @@
       "writtenOn": "2022-07-05T13:33:31Z",
       "side": 1,
       "message": "notify_eof_called_",
+      "range": {
+        "startLine": 147,
+        "startChar": 7,
+        "endLine": 147,
+        "endChar": 18
+      },
+      "revId": "9f749edb483d4ef5b80a2987bf70ec14335c708a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d54216f2_2e53834e",
+        "filename": "src/trace_processor/trace_processor_impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-07-05T16:23:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2522ca0d_6a88251f",
       "range": {
         "startLine": 147,
         "startChar": 7,
@@ -162,6 +306,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "724a00f0_adfb3283",
+        "filename": "src/trace_processor/trace_processor_storage_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-07-05T16:23:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2951519_91ff82b8",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 43
+      },
+      "revId": "9f749edb483d4ef5b80a2987bf70ec14335c708a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82e24200_93de1c9a",
@@ -185,6 +353,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98665c03_60970e97",
+        "filename": "src/trace_processor/trace_processor_storage_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-07-05T16:23:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82e24200_93de1c9a",
+      "range": {
+        "startLine": 128,
+        "startChar": 51,
+        "endLine": 129,
+        "endChar": 33
+      },
+      "revId": "9f749edb483d4ef5b80a2987bf70ec14335c708a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56e0c0fe_ffebbc20",
@@ -198,6 +390,30 @@
       "writtenOn": "2022-07-05T13:33:31Z",
       "side": 1,
       "message": "I think all of these should just be called in NotifyEndOfFile not here.",
+      "range": {
+        "startLine": 125,
+        "startChar": 43,
+        "endLine": 130,
+        "endChar": 0
+      },
+      "revId": "9f749edb483d4ef5b80a2987bf70ec14335c708a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4207efe2_0d4045bf",
+        "filename": "src/trace_processor/trace_processor_storage_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-07-05T16:23:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56e0c0fe_ffebbc20",
       "range": {
         "startLine": 125,
         "startChar": 43,
