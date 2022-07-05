@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d7751fd_b345ef9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-05T11:59:57Z",
+      "side": 1,
+      "message": "Ah sad times :/ Yes, I think I will just do it at run time in that case. It was getting uglier and uglier as I tried to make it work in C++11 and this was already right on the limit where I was about to give up. Thanks for wading though that, ptal look at the (hopefully) much cleaner runtime version.",
+      "parentUuid": "1c5b0ae4_9a2e2dc8",
+      "revId": "619207c2cae530f58005dc52c351d50a85492c0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a1b53c1_96b6054c",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-07-04T18:41:54Z",
       "side": 1,
       "message": "Optional: as long as you\u0027re here: these were sorted alphabetically originally, which helped with uniqueness.",
+      "range": {
+        "startLine": 299,
+        "startChar": 0,
+        "endLine": 299,
+        "endChar": 48
+      },
+      "revId": "619207c2cae530f58005dc52c351d50a85492c0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39b6c6d9_e043ee22",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-05T11:59:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a1b53c1_96b6054c",
       "range": {
         "startLine": 299,
         "startChar": 0,
@@ -81,6 +123,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e616df97_efdb0612",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-05T11:59:57Z",
+      "side": 1,
+      "message": "ah thanks, that was left over from when I was trying with templates. Removed.",
+      "parentUuid": "f977b3f6_c553c478",
+      "range": {
+        "startLine": 314,
+        "startChar": 30,
+        "endLine": 314,
+        "endChar": 31
+      },
+      "revId": "619207c2cae530f58005dc52c351d50a85492c0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d89fb3d0_7f909c4f",
@@ -94,6 +160,30 @@
       "writtenOn": "2022-07-04T18:41:54Z",
       "side": 1,
       "message": "To make this more understandable, I\u0027d move this into a separate function (InnerLoop?).\n\nThe InnerLoop function could have a comment like:\n\n// Returns true if kAllDataSources[I] is equal to any of kAllDataSources[X] where X \u003e\u003d J",
+      "range": {
+        "startLine": 321,
+        "startChar": 31,
+        "endLine": 321,
+        "endChar": 75
+      },
+      "revId": "619207c2cae530f58005dc52c351d50a85492c0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a394de3a_13b0ab70",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-05T11:59:57Z",
+      "side": 1,
+      "message": "Thanks! Removed.",
+      "parentUuid": "d89fb3d0_7f909c4f",
       "range": {
         "startLine": 321,
         "startChar": 31,
