@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a23ecf01_6e9a4bcc",
+        "filename": "src/profiling/memory/heapprofd_end_to_end_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-05T16:44:02Z",
+      "side": 1,
+      "message": "Should no longer be necessary",
+      "range": {
+        "startLine": 553,
+        "startChar": 56,
+        "endLine": 554,
+        "endChar": 23
+      },
+      "revId": "98c5634b8314243b0f6796a4c4d14a1018c0e602",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c702b168_d2fd976e",
+        "filename": "src/trace_processor/read_trace.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-05T16:44:02Z",
+      "side": 1,
+      "message": "I\u0027m not sure we can change this behaviour. This is relied upon by external callers who assume this will NotifyEndOfFile. If you need this, we need to discuss how to maintain backwards compatibility.",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 14
+      },
+      "revId": "98c5634b8314243b0f6796a4c4d14a1018c0e602",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0955a92e_318d39e9",
+        "filename": "src/trace_processor/rpc/rpc.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-05T16:44:02Z",
+      "side": 1,
+      "message": "Should not be needed.",
+      "range": {
+        "startLine": 274,
+        "startChar": 29,
+        "endLine": 275,
+        "endChar": 28
+      },
+      "revId": "98c5634b8314243b0f6796a4c4d14a1018c0e602",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed49f91b_7cb8ba4f",
+        "filename": "src/trace_processor/storage_minimal_smoke_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-05T16:44:02Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 57,
+        "startChar": 27,
+        "endLine": 58,
+        "endChar": 20
+      },
+      "revId": "98c5634b8314243b0f6796a4c4d14a1018c0e602",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4170ab7b_d19f62ec",
+        "filename": "src/trace_processor/storage_minimal_smoke_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-05T16:44:02Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 92,
+        "startChar": 27,
+        "endLine": 93,
+        "endChar": 20
+      },
+      "revId": "98c5634b8314243b0f6796a4c4d14a1018c0e602",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d694877c_04d699c7",
+        "filename": "src/trace_processor/trace_database_integrationtest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-05T16:44:02Z",
+      "side": 1,
+      "message": "Here and below: As above",
+      "range": {
+        "startLine": 41,
+        "startChar": 58,
+        "endLine": 42,
+        "endChar": 21
+      },
+      "revId": "98c5634b8314243b0f6796a4c4d14a1018c0e602",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9482b618_97d436d1",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1111,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-05T16:44:02Z",
+      "side": 1,
+      "message": "Add a comment here about why we flush.",
+      "range": {
+        "startLine": 1109,
+        "startChar": 0,
+        "endLine": 1111,
+        "endChar": 0
+      },
+      "revId": "98c5634b8314243b0f6796a4c4d14a1018c0e602",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35b983f1_b321bfe4",
+        "filename": "src/trace_processor/trace_processor_storage_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-05T16:44:02Z",
+      "side": 1,
+      "message": "Sadly you need to call Flush here too. Which is a bit painful as a Flush will be called twice but as it should be idempotent, is not a big deal.",
+      "range": {
+        "startLine": 130,
+        "startChar": 11,
+        "endLine": 131,
+        "endChar": 43
+      },
+      "revId": "98c5634b8314243b0f6796a4c4d14a1018c0e602",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f2e9ab4_a0b3c89d",
+        "filename": "src/traceconv/trace_to_systrace.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-05T16:44:02Z",
+      "side": 1,
+      "message": "You should just NotifyEndOfFile here. Not sure why you need two stages here.",
+      "range": {
+        "startLine": 290,
+        "startChar": 13,
+        "endLine": 291,
+        "endChar": 14
+      },
+      "revId": "98c5634b8314243b0f6796a4c4d14a1018c0e602",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
