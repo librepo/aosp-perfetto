@@ -1269,6 +1269,7 @@ message PerfEventConfig {
 
 enum AtomId {
   BLE_SCAN_STATE_CHANGED = 2;
+<<<<<<< HEAD
   PROCESS_STATE_CHANGED = 3;
   BLE_SCAN_RESULT_RECEIVED = 4;
   SENSOR_STATE_CHANGED = 5;
@@ -1809,6 +1810,10 @@ enum AtomId {
   PRESENCE_NOTIFY_EVENT = 10144;
   GBA_EVENT = 10145;
   REMOTE_KEY_PROVISIONING_ERROR_COUNTS = 10155;
+=======
+  FLASHLIGHT_STATE_CHANGED = 26;
+  SYSTEM_UPTIME = 10015;
+>>>>>>> 3fd780055 (traced_probes: Add statsd atoms support)
 }
 
 // End of protos/perfetto/config/statsd/atom_ids.proto
