@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff66508d_f007eaba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-05T15:31:07Z",
+      "side": 1,
+      "message": "ptal, thanks! I originally went for the approach we discussed with the Tokeniser being passed in the constructor but I couldn\u0027t see a way around having an extra pointer indirection. I think you have to have the pointer since Tokeniser is abstract:\n\n  std::unique_ptr\u003cTokeniser\u003e tokeniser_(new MyTokeniser);\n  \nAnd then you\u0027re doing:\n\n  tokeniser_-\u003eTryReadMessage()\n  \nso instead I went for the virtual method.",
+      "revId": "e16cd1d2960490468b18f46eed059f4fc5aac24d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
