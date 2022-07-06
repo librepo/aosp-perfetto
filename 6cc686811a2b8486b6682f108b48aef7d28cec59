@@ -3,6 +3,29 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9a7dc9b3_dc11999d",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 1
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1903245
+      },
+      "writtenOn": "2022-07-06T17:50:19Z",
+      "side": 1,
+      "message": "This CL uses flexbox to ensure that track buttons are still positioned and aligned the same way as in the previous UI now that the button\u0027s height could be 100%, but please let me know in case there are other better ways to achieve this. Thanks.",
+      "range": {
+        "startLine": 373,
+        "startChar": 19,
+        "endLine": 373,
+        "endChar": 23
+      },
+      "revId": "6cc686811a2b8486b6682f108b48aef7d28cec59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "763afd69_c8871e66",
         "filename": "ui/src/assets/common.scss",
         "patchSetId": 1
