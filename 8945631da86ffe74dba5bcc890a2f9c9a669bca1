@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e49ea839_73aadace",
+        "filename": "src/trace_processor/read_trace_internal.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-06T13:54:57Z",
+      "side": 1,
+      "message": "This is not a good name. \"Prepare\" makes me think it\u0027s making the trace ready for reading but it\u0027s doing much more than this. I still think ReadPartialTrace or similar is reasonable but I\u0027m open to other suggestions too. Also please add a comment.",
+      "range": {
+        "startLine": 31,
+        "startChar": 39,
+        "endLine": 31,
+        "endChar": 51
+      },
+      "revId": "8945631da86ffe74dba5bcc890a2f9c9a669bca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00676a35_2dd80a42",
+        "filename": "src/trace_processor/trace_parsing_fuzzer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-06T13:54:57Z",
+      "side": 1,
+      "message": "Shouldn\u0027t be needed.",
+      "range": {
+        "startLine": 32,
+        "startChar": 11,
+        "endLine": 33,
+        "endChar": 21
+      },
+      "revId": "8945631da86ffe74dba5bcc890a2f9c9a669bca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "074de58b_595076db",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1100,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-06T13:54:57Z",
+      "side": 1,
+      "message": "I\u0027d do this after the notify_eof_called check.",
+      "range": {
+        "startLine": 1098,
+        "startChar": 44,
+        "endLine": 1100,
+        "endChar": 42
+      },
+      "revId": "8945631da86ffe74dba5bcc890a2f9c9a669bca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85d9b367_02285dda",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1106,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-06T13:54:57Z",
+      "side": 1,
+      "message": "You should just return here.",
+      "range": {
+        "startLine": 1102,
+        "startChar": 27,
+        "endLine": 1106,
+        "endChar": 41
+      },
+      "revId": "8945631da86ffe74dba5bcc890a2f9c9a669bca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f70a175_12b79353",
+        "filename": "src/traceconv/trace_to_hprof.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-06T13:54:57Z",
+      "side": 1,
+      "message": "Why are we doing this? Shouldn\u0027t be necessary afaik?",
+      "range": {
+        "startLine": 332,
+        "startChar": 17,
+        "endLine": 335,
+        "endChar": 24
+      },
+      "revId": "8945631da86ffe74dba5bcc890a2f9c9a669bca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4df5542c_0bfc4238",
+        "filename": "src/traceconv/trace_to_json.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-06T13:54:57Z",
+      "side": 1,
+      "message": "I think you can keep this as is.",
+      "range": {
+        "startLine": 95,
+        "startChar": 13,
+        "endLine": 96,
+        "endChar": 14
+      },
+      "revId": "8945631da86ffe74dba5bcc890a2f9c9a669bca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9125f161_4dc79bb7",
+        "filename": "src/traceconv/trace_to_systrace.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-06T13:54:57Z",
+      "side": 1,
+      "message": "Why are we doing this? I don\u0027t think you need to change this here.",
+      "range": {
+        "startLine": 291,
+        "startChar": 0,
+        "endLine": 298,
+        "endChar": 16
+      },
+      "revId": "8945631da86ffe74dba5bcc890a2f9c9a669bca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
