@@ -16,6 +16,23 @@
       "message": "It seems both android_release_arm and android_release_arm64 integration tests pass locally on my machine",
       "revId": "37e4f7a85cc3e0f9e938901dd504d97a0dcf6e26",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76feb97c_0876fe69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-06T19:15:13Z",
+      "side": 1,
+      "message": "Anna: can you do a first pass on this CL and we can discuss this? I\u0027ll do a final pass afterwards.",
+      "revId": "37e4f7a85cc3e0f9e938901dd504d97a0dcf6e26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
