@@ -16,6 +16,23 @@
       "message": "This change is ready for review.",
       "revId": "d2bf2f5254368fa77d5b3de09586301d14b59c71",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d41502ac_923a0da0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-06T12:45:39Z",
+      "side": 1,
+      "message": "Thanks for sending this fix! I\u0027m pretty sure I\u0027ve observed this behaviour in the past but didn\u0027t have time to figure out where this was coming from :)\n",
+      "revId": "d2bf2f5254368fa77d5b3de09586301d14b59c71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
