@@ -16,6 +16,23 @@
       "message": "Leaving this to Ryan.",
       "revId": "31a9125f254250470ed1fce7eaf0a96fb28c699c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e656e93_3d9d01ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-07-06T14:59:04Z",
+      "side": 1,
+      "message": "Looks good to me.",
+      "revId": "31a9125f254250470ed1fce7eaf0a96fb28c699c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
