@@ -175,6 +175,11 @@ class SliceTracker {
   void StackPush(TrackId track_id, tables::SliceTable::RowReference);
   void FlowTrackerUpdate(TrackId track_id);
 
+  // We need to force translate args for incomplete slices.
+  // Args translation is normally handled in slice end events, but there's no
+  // slice end events for incomplete slices.
+  void MaybeTranslateArgsBeforePop(SliceInfo& slice_info);
+
   OnSliceBeginCallback on_slice_begin_callback_;
 
   // Timestamp of the previous event. Used to discard events arriving out

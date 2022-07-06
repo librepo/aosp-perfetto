@@ -18,6 +18,7 @@
 
 #include <stdint.h>
 
+#include "src/trace_processor/importers/common/args_translation_table.h"
 #include "src/trace_processor/importers/common/process_tracker.h"
 #include "src/trace_processor/importers/common/slice_tracker.h"
 #include "src/trace_processor/importers/common/slice_translation_table.h"
@@ -305,6 +306,21 @@ base::Optional<uint32_t> SliceTracker::MatchingIncompleteSliceIndex(
   return base::nullopt;
 }
 
+void SliceTracker::MaybeTranslateArgsBeforePop(SliceInfo& slice_info) {
+  if (!slice_info.args_tracker.NeedsTranslation(
+          *context_->args_translation_table)) {
+    return;
+  }
+  const auto& table = context_->storage->slice_table();
+  tables::SliceTable::ConstRowReference ref =
+      slice_info.row.ToRowReference(table);
+  auto bound_inserter = context_->args_tracker->AddArgsTo(ref.id());
+  context_->args_translation_table->TranslateArgs(
+      std::move(slice_info.args_tracker)
+          .ToCompactArgSet(table.arg_set_id(), slice_info.row.row_number()),
+      bound_inserter);
+}
+
 void SliceTracker::FlushPendingSlices() {
   // Clear the remaining stack entries. This ensures that any pending args are
   // written to the storage. We don't close any slices with kPendingDuration so
@@ -313,6 +329,15 @@ void SliceTracker::FlushPendingSlices() {
   // TODO(eseckler): Reconsider whether we want to close pending slices by
   // setting their duration to |trace_end - event_start|. Might still want some
   // additional way of flagging these events as "incomplete" to the UI.
+
+  // Make sure that args for all incomplete slice are translated.
+  for (auto it = stacks_.GetIterator(); it; ++it) {
+    auto& track_info = it.value();
+    for (auto& slice_info : track_info.slice_stack) {
+      MaybeTranslateArgsBeforePop(slice_info);
+    }
+  }
+
   stacks_.Clear();
 }
 
@@ -414,7 +439,9 @@ int64_t SliceTracker::GetStackHash(const SlicesStack& stack) {
 }
 
 void SliceTracker::StackPop(TrackId track_id) {
-  stacks_[track_id].slice_stack.pop_back();
+  auto& stack = stacks_[track_id].slice_stack;
+  MaybeTranslateArgsBeforePop(stack.back());
+  stack.pop_back();
 }
 
 void SliceTracker::StackPush(TrackId track_id,
