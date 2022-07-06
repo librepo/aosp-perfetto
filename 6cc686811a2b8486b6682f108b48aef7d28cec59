@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "58ccd247_3022506c",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 1
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1903245
+      },
+      "writtenOn": "2022-07-06T20:57:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9b76a4b_e332445c",
+      "revId": "6cc686811a2b8486b6682f108b48aef7d28cec59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9a7dc9b3_dc11999d",
         "filename": "ui/src/assets/common.scss",
         "patchSetId": 1
@@ -94,6 +112,30 @@
       "writtenOn": "2022-07-06T18:59:07Z",
       "side": 1,
       "message": "does `classList` work here?",
+      "range": {
+        "startLine": 276,
+        "startChar": 10,
+        "endLine": 276,
+        "endChar": 15
+      },
+      "revId": "6cc686811a2b8486b6682f108b48aef7d28cec59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95730844_553995f1",
+        "filename": "ui/src/frontend/track_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1903245
+      },
+      "writtenOn": "2022-07-06T20:57:28Z",
+      "side": 1,
+      "message": "Unfortunately I didn\u0027t find an elegant way to use `classList` inside `view()`. The main obstacle is: we may need to invoke `classList.add()` to insert a class, but I am not sure how I can use `m()` to get that function called. Do you have further thoughts on this? Thanks.",
+      "parentUuid": "3ced2e10_3fe0bdf2",
       "range": {
         "startLine": 276,
         "startChar": 10,
