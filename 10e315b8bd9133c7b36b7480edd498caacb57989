@@ -1,0 +1,337 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44aa9b71_d27d6867",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-07-06T13:28:51Z",
+      "side": 1,
+      "message": "Thanks!\n\nJust a couple of high level comments (incremental state and __system_property_find), the rest are nits.\n\nOther than that basically LGTM, but I\u0027d like to take another look after we solve the comments.",
+      "revId": "10e315b8bd9133c7b36b7480edd498caacb57989",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58945edf_b398701c",
+        "filename": "protos/perfetto/config/android/android_system_property_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-07-06T13:28:51Z",
+      "side": 1,
+      "message": "Given how generic this is, I have a feature suggestion.\n\nWe could implement an option to avoid emitting properties that have not changed.\n\nTo avoid ring buffer problems, all the properties could be re-emitted when the tracing service clears incremental state (ProbesDataSource already supports the required interfaces for this)\n\nDetecting if a property has changed if very cheap. It can by done just by checking the prop_info serial number directly.\n\nI don\u0027t know if this is immediately useful or maybe can be done later (it can be done without changing the config proto in an incompatible way, I think).",
+      "revId": "10e315b8bd9133c7b36b7480edd498caacb57989",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac3f32eb_04884732",
+        "filename": "src/traced/probes/android_system_property/android_system_property_data_source.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-07-06T13:28:51Z",
+      "side": 1,
+      "message": "Flushing is expensive...\n\nI think I know why it\u0027s there: if tracing is not stopped correctly, there\u0027s the possibility of losing the last packet (we should fix it in perfetto someday, but it\u0027s an ABI breaking change).\n\nIf poll_period_ms_ \u003d\u003d 0, we only emit one packet, we might as well Flush, we do it only once.\n\nIf poll_period_ms_ !\u003d 0, this might be too expensive.\n\nI would do:\n\nif (poll_period_ms_ \u003d\u003d 0) {\n  // If this data source only emits one packet, flush immediately to make sure it\u0027s not lost. If this data source emits packets periodically, flushes are too expensive.\n}",
+      "range": {
+        "startLine": 102,
+        "startChar": 2,
+        "endLine": 102,
+        "endChar": 19
+      },
+      "revId": "10e315b8bd9133c7b36b7480edd498caacb57989",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5dab0d1_ba344fbc",
+        "filename": "src/traced/probes/android_system_property/android_system_property_data_source.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-07-06T13:28:51Z",
+      "side": 1,
+      "message": "There is a supposedly more efficient way of doing this:\n\nWe could use __system_property_find (https://cs.android.com/android/platform/superproject/+/master:bionic/libc/include/sys/system_properties.h;l\u003d54;drc\u003df106a391d3912a542e7f99a27d8860af5a69fdc4) when the data source is created and __system_property_get (or __system_property_read_callback if API level \u003e\u003d26) to read the value on every tick.\n\n__system_property_find returns a struct prop_info*, which is only defined on android. I\u0027d make the whole data source build only on android then.",
+      "range": {
+        "startLine": 108,
+        "startChar": 22,
+        "endLine": 108,
+        "endChar": 42
+      },
+      "revId": "10e315b8bd9133c7b36b7480edd498caacb57989",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a8a6c8c_3c071c42",
+        "filename": "src/traced/probes/android_system_property/android_system_property_data_source.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-07-06T13:28:51Z",
+      "side": 1,
+      "message": "Nit: we can just omit the param name. __attribute__ is less portable",
+      "range": {
+        "startLine": 117,
+        "startChar": 22,
+        "endLine": 117,
+        "endChar": 50
+      },
+      "revId": "10e315b8bd9133c7b36b7480edd498caacb57989",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bca3657d_94d75bd9",
+        "filename": "src/traced/probes/android_system_property/android_system_property_data_source.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-07-06T13:28:51Z",
+      "side": 1,
+      "message": "const std::string\u0026",
+      "range": {
+        "startLine": 49,
+        "startChar": 6,
+        "endLine": 49,
+        "endChar": 24
+      },
+      "revId": "10e315b8bd9133c7b36b7480edd498caacb57989",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85fc3f01_515c84a9",
+        "filename": "src/traced/probes/android_system_property/android_system_property_data_source_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-07-06T13:28:51Z",
+      "side": 1,
+      "message": "Nit: Create",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 5
+      },
+      "revId": "10e315b8bd9133c7b36b7480edd498caacb57989",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44fa5205_79a645f7",
+        "filename": "src/traced/probes/android_system_property/android_system_property_data_source_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-07-06T13:28:51Z",
+      "side": 1,
+      "message": "Nit: capital B",
+      "range": {
+        "startLine": 68,
+        "startChar": 17,
+        "endLine": 68,
+        "endChar": 18
+      },
+      "revId": "10e315b8bd9133c7b36b7480edd498caacb57989",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f1dc2e2_d11bbc5a",
+        "filename": "src/traced/probes/android_system_property/android_system_property_data_source_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-07-06T13:28:51Z",
+      "side": 1,
+      "message": "I would pass the property names as an argument to this function.\n\ngo/unit-testing-practices#factory-methods-examples",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 59
+      },
+      "revId": "10e315b8bd9133c7b36b7480edd498caacb57989",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67d84504_43ffb845",
+        "filename": "src/traced/probes/android_system_property/android_system_property_data_source_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-07-06T13:28:51Z",
+      "side": 1,
+      "message": "Nit: not necessary",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 78,
+        "endChar": 20
+      },
+      "revId": "10e315b8bd9133c7b36b7480edd498caacb57989",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8006c965_a891aa1e",
+        "filename": "src/traced/probes/android_system_property/android_system_property_data_source_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-07-06T13:28:51Z",
+      "side": 1,
+      "message": "Nit: EXPECT_ here and below",
+      "range": {
+        "startLine": 91,
+        "startChar": 2,
+        "endLine": 91,
+        "endChar": 9
+      },
+      "revId": "10e315b8bd9133c7b36b7480edd498caacb57989",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3f4eb01_c1aa5db9",
+        "filename": "src/traced/probes/android_system_property/android_system_property_data_source_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-07-06T13:28:51Z",
+      "side": 1,
+      "message": "Nit: not necessary",
+      "range": {
+        "startLine": 98,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 20
+      },
+      "revId": "10e315b8bd9133c7b36b7480edd498caacb57989",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2c7e2c4_14c1c288",
+        "filename": "src/traced/probes/android_system_property/android_system_property_data_source_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-07-06T13:28:51Z",
+      "side": 1,
+      "message": "Nit: EXPECT_",
+      "range": {
+        "startLine": 108,
+        "startChar": 2,
+        "endLine": 108,
+        "endChar": 8
+      },
+      "revId": "10e315b8bd9133c7b36b7480edd498caacb57989",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36d592c7_a68732fc",
+        "filename": "src/traced/probes/android_system_property/android_system_property_data_source_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-07-06T13:28:51Z",
+      "side": 1,
+      "message": "I suppose we should have another test for poll_ms.\n\nFor now, maybe, let\u0027s just add a TODO",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 15
+      },
+      "revId": "10e315b8bd9133c7b36b7480edd498caacb57989",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9bd0181_640dc59a",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-07-06T13:28:51Z",
+      "side": 1,
+      "message": "Nit: can we keep this sorted alphabetically? (if you rebase you\u0027ll find the rest are sorted).",
+      "range": {
+        "startLine": 313,
+        "startChar": 4,
+        "endLine": 313,
+        "endChar": 42
+      },
+      "revId": "10e315b8bd9133c7b36b7480edd498caacb57989",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
