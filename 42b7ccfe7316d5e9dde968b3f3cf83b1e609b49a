@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0798adc4_3d05b92f",
+        "filename": "src/protozero/proto_ring_buffer.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-06T19:29:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ca23de1_930dd065",
+      "range": {
+        "startLine": 184,
+        "startChar": 63,
+        "endLine": 184,
+        "endChar": 65
+      },
+      "revId": "42b7ccfe7316d5e9dde968b3f3cf83b1e609b49a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa941dc4_98879e54",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-07-06T10:57:05Z",
       "side": 1,
       "message": "remove \u0026\u0026? just pass by copy (which then is really move)?",
+      "range": {
+        "startLine": 49,
+        "startChar": 51,
+        "endLine": 49,
+        "endChar": 53
+      },
+      "revId": "42b7ccfe7316d5e9dde968b3f3cf83b1e609b49a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3c7eec8_9581bd38",
+        "filename": "src/traced/probes/statsd_client/statsd_data_source.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-06T19:29:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa941dc4_98879e54",
       "range": {
         "startLine": 49,
         "startChar": 51,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad16dcd0_50c486ba",
+        "filename": "src/traced/probes/statsd_client/statsd_data_source.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-06T19:29:26Z",
+      "side": 1,
+      "message": "The one in the outer class is a pipe this is the write end of that pipe. I renamed this to output_wr to make that clearer.",
+      "parentUuid": "69b9fbfe_914c12fc",
+      "range": {
+        "startLine": 56,
+        "startChar": 19,
+        "endLine": 56,
+        "endChar": 26
+      },
+      "revId": "42b7ccfe7316d5e9dde968b3f3cf83b1e609b49a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5009c3c1_583ca773",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-07-06T10:57:05Z",
       "side": 1,
       "message": "ditto (here and below)",
+      "range": {
+        "startLine": 117,
+        "startChar": 55,
+        "endLine": 117,
+        "endChar": 57
+      },
+      "revId": "42b7ccfe7316d5e9dde968b3f3cf83b1e609b49a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3fc5dda_25092424",
+        "filename": "src/traced/probes/statsd_client/statsd_data_source.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-06T19:29:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5009c3c1_583ca773",
       "range": {
         "startLine": 117,
         "startChar": 55,
@@ -135,6 +231,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9b3ffb1c_4b14171a",
+        "filename": "src/traced/probes/statsd_client/statsd_data_source.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-06T19:29:26Z",
+      "side": 1,
+      "message": "have to Poll to push the input into stdin. Unclear we can can end up in a situation where we do a partial write here.",
+      "parentUuid": "37bfbda4_dbf88b0d",
+      "range": {
+        "startLine": 134,
+        "startChar": 14,
+        "endLine": 134,
+        "endChar": 18
+      },
+      "revId": "42b7ccfe7316d5e9dde968b3f3cf83b1e609b49a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f9b14dc7_d33e961f",
         "filename": "src/traced/probes/statsd_client/statsd_data_source.cc",
         "patchSetId": 15
@@ -146,6 +266,30 @@
       "writtenOn": "2022-07-06T10:57:05Z",
       "side": 1,
       "message": "the code below gets a bit more readable if you extract this into\n\nsize_t avail \u003d static_cast\u003csize_t\u003e(end - start);\n\nand use it in the two ifs below",
+      "range": {
+        "startLine": 154,
+        "startChar": 21,
+        "endLine": 154,
+        "endChar": 53
+      },
+      "revId": "42b7ccfe7316d5e9dde968b3f3cf83b1e609b49a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a4ec240_d8335f3e",
+        "filename": "src/traced/probes/statsd_client/statsd_data_source.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-06T19:29:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9b14dc7_d33e961f",
       "range": {
         "startLine": 154,
         "startChar": 21,
@@ -179,6 +323,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7f71a58_5db259d0",
+        "filename": "src/traced/probes/statsd_client/statsd_data_source.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-06T19:29:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32215b96_6c37d26e",
+      "range": {
+        "startLine": 155,
+        "startChar": 4,
+        "endLine": 155,
+        "endChar": 10
+      },
+      "revId": "42b7ccfe7316d5e9dde968b3f3cf83b1e609b49a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f93869d2_c4cbcc8d",
@@ -196,6 +364,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b82dde8a_2883ccec",
+        "filename": "src/traced/probes/statsd_client/statsd_data_source.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-06T19:29:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f93869d2_c4cbcc8d",
+      "revId": "42b7ccfe7316d5e9dde968b3f3cf83b1e609b49a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5de5e633_b948ed9b",
@@ -209,6 +395,30 @@
       "writtenOn": "2022-07-06T10:57:05Z",
       "side": 1,
       "message": "maybe SizetPrefixedMessageReader gives some more context?\n\nAlso this class could be in the anonymous namespace in the .cc file, unless you need it for tests",
+      "range": {
+        "startLine": 51,
+        "startChar": 6,
+        "endLine": 51,
+        "endChar": 22
+      },
+      "revId": "42b7ccfe7316d5e9dde968b3f3cf83b1e609b49a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "822b51f3_1cba5be6",
+        "filename": "src/traced/probes/statsd_client/statsd_data_source.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-06T19:29:26Z",
+      "side": 1,
+      "message": "Done for the better name, I\u0027m not sure I can move it into the anonymous namespace thought since I need to know the size below in StatsdDataSource (or use a unique_ptr but that would be a bit sad).",
+      "parentUuid": "5de5e633_b948ed9b",
       "range": {
         "startLine": 51,
         "startChar": 6,
