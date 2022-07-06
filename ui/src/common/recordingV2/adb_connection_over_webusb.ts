@@ -131,6 +131,16 @@ export class AdbConnectionOverWebusb implements AdbConnection {
     return this.openStream('localfilesystem:' + path);
   }
 
+  async resetConnection(): Promise<void> {
+    console.log('YYY resetting the device');
+    // TODO: should these be wrapped with the error message?
+    // await this.device.reset();
+
+    // TODO: do I need these methods calling the device?
+    // await this.device.open();
+    // await this.device.claimInterface(0);
+  }
+
   private async openStream(destination: string): Promise<AdbOverWebusbStream> {
     const streamId = ++this.lastStreamId;
     const connectingStream = defer<AdbOverWebusbStream>();
@@ -149,6 +159,11 @@ export class AdbConnectionOverWebusb implements AdbConnection {
 
     if (this.state === AdbState.DISCONNECTED) {
       await this.wrapUsb(this.device.open());
+
+      // TODO: mayve I don't need this
+      console.log('will reset the device');
+      await this.device.reset();
+
       // Setup USB endpoint.
       const interfaceAndEndpoint = findInterfaceAndEndpoint(this.device);
       const {configurationValue, usbInterfaceNumber, endpoints} =
@@ -162,9 +177,12 @@ export class AdbConnectionOverWebusb implements AdbConnection {
       await this.wrapUsb(this.device.claimInterface(usbInterfaceNumber));
     }
 
+    console.log('will start the adb auth');
     await this.startAdbAuth();
     if (!this.isUsbReceiveLoopRunning) {
-      this.usbReceiveLoop();
+      console.log('before waiting for usbReceiveLoop');
+      await this.usbReceiveLoop();
+      console.log('after waiting for usbReceiveLoop');
     }
     const connPromise = defer<void>();
     this.pendingConnPromises.push(connPromise);
@@ -222,9 +240,12 @@ export class AdbConnectionOverWebusb implements AdbConnection {
 
     // We have already disconnected so there is no need to pass a callback
     // which clears resources or notifies the user into 'wrapRecordingError'.
+    // TODO: I should not throw an error here
     await wrapRecordingError(
         this.device.releaseInterface(assertExists(this.usbInterfaceNumber)),
-        () => {});
+        () => {
+          console.log('error when calling releaseInterface');
+        });
     this.usbInterfaceNumber = undefined;
   }
 
@@ -250,6 +271,7 @@ export class AdbConnectionOverWebusb implements AdbConnection {
     }
 
     this.state = AdbState.DISCONNECTED;
+    this.isUsbReceiveLoopRunning = false;
     this.writeInProgress = false;
 
     this.writeQueue = [];
@@ -279,25 +301,19 @@ export class AdbConnectionOverWebusb implements AdbConnection {
     assertFalse(this.isUsbReceiveLoopRunning);
     this.isUsbReceiveLoopRunning = true;
     for (; this.state !== AdbState.DISCONNECTED;) {
+      console.log('YYY will wait for transferIn');
       const res = await this.wrapUsb(
           this.device.transferIn(this.usbReadEndpoint, ADB_MSG_SIZE));
-      if (!res) {
-        this.isUsbReceiveLoopRunning = false;
-        return;
-      }
       assertTrue(res.status === 'ok');
 
       const msg = AdbMsg.decodeHeader(res.data!);
       if (msg.dataLen > 0) {
         const resp = await this.wrapUsb(
             this.device.transferIn(this.usbReadEndpoint, msg.dataLen));
-        if (!resp) {
-          this.isUsbReceiveLoopRunning = false;
-          return;
-        }
         msg.data = new Uint8Array(
             resp.data!.buffer, resp.data!.byteOffset, resp.data!.byteLength);
       }
+      console.log('read command: ' + msg.cmd);
 
       if (this.useChecksum && generateChecksum(msg.data) !== msg.dataChecksum) {
         // We ignore messages with an invalid checksum. These sometimes appear
@@ -440,7 +456,7 @@ export class AdbConnectionOverWebusb implements AdbConnection {
     await Promise.all(sendPromises);
   }
 
-  private wrapUsb<T>(promise: Promise<T>): Promise<T|undefined> {
+  private wrapUsb<T>(promise: Promise<T>): Promise<T> {
     return wrapRecordingError(promise, this.reachDisconnectState.bind(this));
   }
 }

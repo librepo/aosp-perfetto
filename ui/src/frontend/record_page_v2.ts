@@ -154,6 +154,9 @@ const tracingSessionListener: TracingSessionListener = {
     clearRecordingState();
   },
   onError: (message: string) => {
+    console.log(
+        'in tracingSessionListener.onError, message: ' +
+        JSON.stringify(message));
     showRecordingModal(message);
     clearRecordingState();
   },
@@ -632,11 +635,40 @@ async function assignRecordingTarget(selectedTarget?: RecordingTargetV2) {
         await recordingTargetV2.createTracingSession(tracingSessionListener);
     session.cancel();
   } catch (e) {
-    if (e instanceof RecordingError) {
-      tracingSessionListener.onError(e.message);
-    } else {
-      throw e;
-    }
+    console.log('at the top level, caught: ' + JSON.stringify(e));
+    // if (e instanceof RecordingError) {
+    //   // maybe instead of this, I should do a check on whether I can claim
+    //   the interface
+    //   // with 'claimInterface', 'releaseInterface'.
+    //
+    //
+    //   if (WEBUSB_TARGET_NOT_AVAILABLE.some(webusbIssue =>
+    //   e.message.includes(webusbIssue))) {
+    //     const onReset = async () => {
+    //       try {
+    //         //TODO: bind recordingTargetV2
+    //         await assertExists(recordingTargetV2).resetTarget();
+    //         const session = await
+    //         assertExists(recordingTargetV2)
+    //         .createTracingSession(tracingSessionListener);
+    //         session.cancel();
+    //       } catch (e) {
+    //         console.log('in onReset, caught: ' + JSON.stringify(e));
+    //         if (e instanceof RecordingError) {
+    //           tracingSessionListener.onError(e.message);
+    //         } else {
+    //           console.log('rethrowing caught error: ' + JSON.stringify(e));
+    //           throw e;
+    //         }
+    //       }
+    //     };
+    //     couldNotClaimInterface(onReset);
+    //   } else {
+    //     tracingSessionListener.onError(e.message);
+    //   }
+    // } else {
+    //   throw e;
+    // }
   }
 }
 

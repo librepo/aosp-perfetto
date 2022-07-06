@@ -35,6 +35,12 @@ import {
 export const ALLOW_USB_DEBUGGING =
     'Please allow USB debugging on device and try again.';
 
+const UNABLE_TO_CLAIM = 'Unable to claim interface.';
+const ENDPOINT_NOT_PART_OF_INTERFACE = 'The specified endpoint is not part ' +
+    'of a claimed and selected alternate interface.';
+export const WEBUSB_TARGET_NOT_AVAILABLE =
+    [UNABLE_TO_CLAIM, ENDPOINT_NOT_PART_OF_INTERFACE];
+
 // The pattern for handling recording error can have the following nesting in
 // case of errors:
 // A. wrapRecordingError -> wraps a promise
@@ -53,7 +59,7 @@ export const ALLOW_USB_DEBUGGING =
 // b) When the user starts a tracing session, but cancels it before they
 //    authorize the session on the device.
 export async function wrapRecordingError<T>(
-    promise: Promise<T>, onFailure: OnMessageCallback): Promise<T|undefined> {
+    promise: Promise<T>, onFailure: OnMessageCallback): Promise<T> {
   try {
     return await promise;
   } catch (e) {
@@ -61,7 +67,7 @@ export async function wrapRecordingError<T>(
     // we make sure we transform it into a string.
     const errorMessage = getErrorMessage(e);
     onFailure(errorMessage);
-    return undefined;
+    throw new RecordingError(errorMessage);
   }
 }
 
@@ -69,18 +75,17 @@ export async function wrapRecordingError<T>(
 // In this way, errors occuring at different levels of the recording process
 // can be handled in a central location.
 export function showRecordingModal(message: string): void {
-  if ([
-        'Unable to claim interface.',
-        'The specified endpoint is not part of a claimed and selected ' +
-            'alternate interface.',
-      ].includes(message)) {
+  console.log('showRecordingModal invoked with: ' + message);
+  // TODO: make these conditionals nicer
+  if (WEBUSB_TARGET_NOT_AVAILABLE.some((m) => message.includes(m))) {
+    console.log('error message: ' + JSON.stringify(message));
     showWebUSBErrorV2();
   } else if (
       [
         'A transfer error has occurred.',
         'The device was disconnected.',
         'The transfer was cancelled.',
-      ].includes(message) ||
+      ].some((m) => message.includes(m)) ||
       isDeviceDisconnectedError(message)) {
     showConnectionLostError();
   } else if (message === ALLOW_USB_DEBUGGING) {

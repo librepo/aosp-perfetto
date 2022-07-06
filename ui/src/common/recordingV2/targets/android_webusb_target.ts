@@ -76,4 +76,8 @@ export class AndroidWebusbTarget implements RecordingTargetV2 {
     await tracingSession.initConnection();
     return tracingSession;
   }
+
+  async resetTarget(): Promise<void> {
+    await this.adbConnection.resetConnection();
+  }
 }

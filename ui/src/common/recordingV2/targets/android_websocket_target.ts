@@ -56,4 +56,9 @@ export class AndroidWebsocketTarget implements RecordingTargetV2 {
     await tracingSession.initConnection();
     return tracingSession;
   }
+
+  // TODO: explain why this is not implemented
+  resetTarget(): Promise<void> {
+    return Promise.resolve(undefined);
+  }
 }

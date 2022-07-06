@@ -76,6 +76,9 @@ export interface RecordingTargetV2 {
 
   createTracingSession(tracingSessionListener: TracingSessionListener):
       Promise<TracingSession>;
+
+  // TODO: describe what the method does
+  resetTarget(): Promise<void>;
 }
 
 // TracingSession is used by the UI to record a trace. Depending on user
