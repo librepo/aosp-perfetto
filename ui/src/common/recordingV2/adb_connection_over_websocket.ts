@@ -14,10 +14,11 @@
 
 import {_TextDecoder} from 'custom_utils';
 
-import {defer} from '../../base/deferred';
+import {defer, Deferred} from '../../base/deferred';
+import {ArrayBufferBuilder} from '../array_buffer_builder';
 
 import {buildAbdWebsocketCommand} from './adb_over_websocket_utils';
-import {ALLOW_USB_DEBUGGING} from './recording_error_handling';
+import {ALLOW_USB_DEBUGGING, RecordingError} from './recording_error_handling';
 import {
   AdbConnection,
   ByteStream,
@@ -39,40 +40,39 @@ export class AdbConnectionOverWebsocket implements AdbConnection {
   constructor(
       private deviceSerialNumber: string, private websocketUrl: string) {}
 
-  async connectSocket(path: string): Promise<ByteStream> {
-    const webSocket = new WebSocket(this.websocketUrl);
-    const byteStream =
-        new AdbOverWebsocketStream(webSocket, this.closeStream.bind(this));
-    const byteStreamConnected = defer<AdbOverWebsocketStream>();
+  // Starts a shell command, then gathers all its output and returns it as
+  // a string.
+  async shellAndGetOutput(cmd: string): Promise<string> {
+    const adbStream = await this.shell(cmd);
+    const commandOutput = new ArrayBufferBuilder();
+    const onStreamingEnded = defer<string>();
 
-    webSocket.onopen = () => webSocket.send(
-        buildAbdWebsocketCommand(`host:transport:${this.deviceSerialNumber}`));
-
-    webSocket.onmessage = async (evt) => {
-      if (!byteStream.isOpen()) {
-        const txt = await evt.data.text();
-        const prefix = txt.substr(0, 4);
-        if (prefix === 'OKAY') {
-          byteStream.setStreamOpen();
-          webSocket.send(buildAbdWebsocketCommand(`localfilesystem:${path}`));
-          byteStreamConnected.resolve(byteStream);
-        } else if (prefix === 'FAIL' && txt.includes('device unauthorized')) {
-          byteStreamConnected.reject(ALLOW_USB_DEBUGGING);
-        } else {
-          byteStreamConnected.reject(WEBSOCKET_UNABLE_TO_CONNECT);
-        }
-        return;
-      }
-
-      // Upon a successful connection we first receive an 'OKAY' message.
-      // After that, we receive messages with traced binary payloads.
-      const arrayBufferResponse = await evt.data.arrayBuffer();
-      if (textDecoder.decode(arrayBufferResponse) !== 'OKAY') {
-        byteStream.onStreamData(new Uint8Array(arrayBufferResponse));
-      }
+    adbStream.onStreamData = (data: Uint8Array) => {
+      commandOutput.append(data);
     };
+    adbStream.onStreamClose = () => {
+      onStreamingEnded.resolve(
+          textDecoder.decode(commandOutput.toArrayBuffer()));
+    };
+    return onStreamingEnded;
+  }
 
-    return byteStreamConnected;
+  shell(cmd: string): Promise<AdbOverWebsocketStream> {
+    return this.openStream('shell:' + cmd);
+  }
+
+  connectSocket(path: string): Promise<AdbOverWebsocketStream> {
+    return this.openStream('localfilesystem:' + path);
+  }
+
+  private async openStream(destination: string):
+      Promise<AdbOverWebsocketStream> {
+    const byteStream = new AdbOverWebsocketStream(
+        this.websocketUrl,
+        destination,
+        this.deviceSerialNumber,
+        this.closeStream.bind(this));
+    return byteStream.getCommandSentSignal();
   }
 
   disconnect(): void {
@@ -95,16 +95,76 @@ export class AdbConnectionOverWebsocket implements AdbConnection {
 // of this class based on a stream id match.
 export class AdbOverWebsocketStream implements ByteStream {
   private _isOpen = false;
+  private websocket: WebSocket;
+  // commandSentSignal gets resolved if we successfully connect to the device
+  // and send the command this socket wraps. commandSentSignal gets rejected if
+  // we fail to connect to the device.
+  private commandSentSignal = defer<AdbOverWebsocketStream>();
+  // We store a promise for each messge while the message is processed.
+  // This way, if the websocket server closes the connection, we first process
+  // all previously received messages and only afterwards disconnect.
+  // An application is when the stream wraps a shell command. The websocket
+  // server will reply and then immediatelly disconnect.
+  private messageProcessedSignals: Deferred<void>[] = [];
+
   onStreamData: OnStreamDataCallback = (_) => {};
   onStreamClose: OnStreamCloseCallback = () => {};
 
   constructor(
-      private websocket: WebSocket,
-      private removeFromConnection: (stream: AdbOverWebsocketStream) => void) {}
+      websocketUrl: string, destination: string, deviceSerialNumber: string,
+      private removeFromConnection: (stream: AdbOverWebsocketStream) => void) {
+    this.websocket = new WebSocket(websocketUrl);
+    this.init(destination, deviceSerialNumber);
+  }
+
+  init(destination: string, deviceSerialNumber: string) {
+    this.websocket.onopen = () => this.websocket.send(
+        buildAbdWebsocketCommand(`host:transport:${deviceSerialNumber}`));
+
+    this.websocket.onmessage = async (evt) => {
+      const messageProcessed = defer<void>();
+      this.messageProcessedSignals.push(messageProcessed);
+      if (!this._isOpen) {
+        const txt = await evt.data.text();
+        const prefix = txt.substr(0, 4);
+        if (prefix === 'OKAY') {
+          this._isOpen = true;
+          this.websocket.send(buildAbdWebsocketCommand(destination));
+          this.commandSentSignal.resolve(this);
+        } else if (prefix === 'FAIL' && txt.includes('device unauthorized')) {
+          this.commandSentSignal.reject(
+              new RecordingError(ALLOW_USB_DEBUGGING));
+        } else {
+          this.commandSentSignal.reject(
+              new RecordingError(WEBSOCKET_UNABLE_TO_CONNECT));
+        }
+      } else {
+        // Upon a successful connection we first receive an 'OKAY' message.
+        // After that, we receive messages with traced binary payloads.
+        const arrayBufferResponse = await evt.data.arrayBuffer();
+        if (textDecoder.decode(arrayBufferResponse) !== 'OKAY') {
+          this.onStreamData(new Uint8Array(arrayBufferResponse));
+        }
+      }
+      messageProcessed.resolve();
+    };
+
+    // The websocket may be closed by the websocket server. This happens
+    // for instance when we get the full result of a shell command.
+    this.websocket.onclose = async () => {
+      // Wait for all messages to be processed before closing the connection.
+      await Promise.all(this.messageProcessedSignals);
+      this.close();
+    };
+  }
 
   // We close the websocket and notify the AdbConnection to remove this stream.
   close(): void {
-    this.websocket.close();
+    // The websocket connection may have already been closed by the websocket
+    // server.
+    if (this.websocket.readyState === this.websocket.OPEN) {
+      this.websocket.close();
+    }
     this._isOpen = false;
     this.removeFromConnection(this);
     this.onStreamClose();
@@ -118,7 +178,7 @@ export class AdbOverWebsocketStream implements ByteStream {
     return this._isOpen;
   }
 
-  setStreamOpen(): void {
-    this._isOpen = true;
+  getCommandSentSignal() {
+    return this.commandSentSignal;
   }
 }
