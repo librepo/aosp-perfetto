@@ -358,4 +358,5 @@ class TraceProcessor:
   def close(self):
     if hasattr(self, 'subprocess'):
       self.subprocess.kill()
+      self.wait()
     self.http.conn.close()
