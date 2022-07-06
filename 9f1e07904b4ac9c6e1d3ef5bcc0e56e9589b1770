@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b79dfd8_cb59eb06",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-07-06T21:59:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0596ce9_7020ad05",
+      "range": {
+        "startLine": 222,
+        "startChar": 4,
+        "endLine": 222,
+        "endChar": 60
+      },
+      "revId": "9f1e07904b4ac9c6e1d3ef5bcc0e56e9589b1770",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ed793e0_db64126f",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-07-04T09:58:00Z",
       "side": 1,
       "message": "Please specify the type when you\u0027re using undefined as initializer - looks like it\u0027s initialized to `any` by default, and we want to avoid that",
+      "range": {
+        "startLine": 349,
+        "startChar": 10,
+        "endLine": 349,
+        "endChar": 22
+      },
+      "revId": "9f1e07904b4ac9c6e1d3ef5bcc0e56e9589b1770",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "502f11af_e7c5dd81",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-07-06T21:59:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ed793e0_db64126f",
       "range": {
         "startLine": 349,
         "startChar": 10,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1fb9a1b_f07205fc",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-07-06T21:59:42Z",
+      "side": 1,
+      "message": "There is a different case as well — when a track isn\u0027t associated with a thread, its utid will be undefined. After encountering that, we would want to flip the colour to being on.\n\nAdded a comment here.",
+      "parentUuid": "ab1d3842_03ffe594",
+      "range": {
+        "startLine": 354,
+        "startChar": 8,
+        "endLine": 357,
+        "endChar": 11
+      },
+      "revId": "9f1e07904b4ac9c6e1d3ef5bcc0e56e9589b1770",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31f81460_5711d47b",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-07-04T09:58:00Z",
       "side": 1,
       "message": "I\u0027m quite confused by this comment: is there a datatype that corresponds to this entity described here? If yes, which one is it?",
+      "range": {
+        "startLine": 100,
+        "startChar": 3,
+        "endLine": 101,
+        "endChar": 58
+      },
+      "revId": "9f1e07904b4ac9c6e1d3ef5bcc0e56e9589b1770",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8723d6d_92eb5c9f",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-07-06T21:59:42Z",
+      "side": 1,
+      "message": "Yes, TrackSortKey. Improved comments here.",
+      "parentUuid": "31f81460_5711d47b",
       "range": {
         "startLine": 100,
         "startChar": 3,
