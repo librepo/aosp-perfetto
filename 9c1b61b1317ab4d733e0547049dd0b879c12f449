@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e2896c0_d03b1933",
+        "filename": "ui/src/frontend/pivot_table_redux.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-07-06T08:09:06Z",
+      "side": 1,
+      "message": "I see you only moved it, but I think the redraw is not necessary because a redraw is issued after `globals.dispatch`:\n\nhttps://source.corp.google.com/android/external/perfetto/ui/src/frontend/index.ts;l\u003d91",
+      "revId": "9c1b61b1317ab4d733e0547049dd0b879c12f449",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
