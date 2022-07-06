@@ -70,6 +70,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "478aaeff_be7c5573",
+        "filename": "protos/perfetto/config/android/android_system_property_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2022-07-06T14:32:00Z",
+      "side": 1,
+      "message": "This is not going to be polled super frequently.\n\nWe still want to emit properties that have not changed, since the only reason we are recording multiple times at all is in case the initial event gets overwritten.",
+      "parentUuid": "c5749a9d_890880db",
+      "revId": "10e315b8bd9133c7b36b7480edd498caacb57989",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f65be5c_acc04216",
@@ -83,6 +101,30 @@
       "writtenOn": "2022-07-06T14:02:48Z",
       "side": 1,
       "message": "do we need the \"string\" value or can we just have an int here? Might make the other reviews easier.",
+      "range": {
+        "startLine": 23,
+        "startChar": 13,
+        "endLine": 23,
+        "endChar": 19
+      },
+      "revId": "10e315b8bd9133c7b36b7480edd498caacb57989",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a86ed6a_783d6d3f",
+        "filename": "protos/perfetto/trace/android/android_system_property.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2022-07-06T14:32:00Z",
+      "side": 1,
+      "message": "We currently have three properties to read, one is an int, one a float and one a string. So nice idea, but it won\u0027t work :-(",
+      "parentUuid": "9f65be5c_acc04216",
       "range": {
         "startLine": 23,
         "startChar": 13,
@@ -140,6 +182,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f6213d1_d59aa8c7",
+        "filename": "src/traced/probes/android_system_property/android_system_property_data_source.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2022-07-06T14:32:00Z",
+      "side": 1,
+      "message": "OK removed (just copied from the other probe though :-)).",
+      "parentUuid": "98841c95_ac3e80d4",
+      "range": {
+        "startLine": 102,
+        "startChar": 2,
+        "endLine": 102,
+        "endChar": 19
+      },
+      "revId": "10e315b8bd9133c7b36b7480edd498caacb57989",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5dab0d1_ba344fbc",
@@ -187,6 +253,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c46dc2c9_0db7bec1",
+        "filename": "src/traced/probes/android_system_property/android_system_property_data_source.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2022-07-06T14:32:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6c23db17_92df35cd",
+      "range": {
+        "startLine": 108,
+        "startChar": 22,
+        "endLine": 108,
+        "endChar": 42
+      },
+      "revId": "10e315b8bd9133c7b36b7480edd498caacb57989",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6213563_8c6742dd",
@@ -200,6 +290,30 @@
       "writtenOn": "2022-07-06T14:02:48Z",
       "side": 1,
       "message": "this should not be an error. Can happen if the prop is just unset no? Just make it a log.",
+      "range": {
+        "startLine": 110,
+        "startChar": 4,
+        "endLine": 110,
+        "endChar": 17
+      },
+      "revId": "10e315b8bd9133c7b36b7480edd498caacb57989",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ceac7484_42958d58",
+        "filename": "src/traced/probes/android_system_property/android_system_property_data_source.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2022-07-06T14:32:00Z",
+      "side": 1,
+      "message": "Changed, but this is untouched from the other probe.",
+      "parentUuid": "e6213563_8c6742dd",
       "range": {
         "startLine": 110,
         "startChar": 4,
@@ -233,6 +347,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e8490b7_187c70a8",
+        "filename": "src/traced/probes/android_system_property/android_system_property_data_source.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2022-07-06T14:32:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a8a6c8c_3c071c42",
+      "range": {
+        "startLine": 117,
+        "startChar": 22,
+        "endLine": 117,
+        "endChar": 50
+      },
+      "revId": "10e315b8bd9133c7b36b7480edd498caacb57989",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bca3657d_94d75bd9",
@@ -246,6 +384,30 @@
       "writtenOn": "2022-07-06T13:28:51Z",
       "side": 1,
       "message": "const std::string\u0026",
+      "range": {
+        "startLine": 49,
+        "startChar": 6,
+        "endLine": 49,
+        "endChar": 24
+      },
+      "revId": "10e315b8bd9133c7b36b7480edd498caacb57989",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26ef528f_df44f675",
+        "filename": "src/traced/probes/android_system_property/android_system_property_data_source.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2022-07-06T14:32:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bca3657d_94d75bd9",
       "range": {
         "startLine": 49,
         "startChar": 6,
@@ -279,6 +441,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb7cec8c_0419bc03",
+        "filename": "src/traced/probes/android_system_property/android_system_property_data_source_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2022-07-06T14:32:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85fc3f01_515c84a9",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 5
+      },
+      "revId": "10e315b8bd9133c7b36b7480edd498caacb57989",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44fa5205_79a645f7",
@@ -292,6 +478,30 @@
       "writtenOn": "2022-07-06T13:28:51Z",
       "side": 1,
       "message": "Nit: capital B",
+      "range": {
+        "startLine": 68,
+        "startChar": 17,
+        "endLine": 68,
+        "endChar": 18
+      },
+      "revId": "10e315b8bd9133c7b36b7480edd498caacb57989",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25b13c66_d5a6864d",
+        "filename": "src/traced/probes/android_system_property/android_system_property_data_source_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2022-07-06T14:32:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44fa5205_79a645f7",
       "range": {
         "startLine": 68,
         "startChar": 17,
@@ -325,6 +535,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35756544_da8f97d9",
+        "filename": "src/traced/probes/android_system_property/android_system_property_data_source_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2022-07-06T14:32:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f1dc2e2_d11bbc5a",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 59
+      },
+      "revId": "10e315b8bd9133c7b36b7480edd498caacb57989",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67d84504_43ffb845",
@@ -338,6 +572,30 @@
       "writtenOn": "2022-07-06T13:28:51Z",
       "side": 1,
       "message": "Nit: not necessary",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 78,
+        "endChar": 20
+      },
+      "revId": "10e315b8bd9133c7b36b7480edd498caacb57989",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2f8026d_23bf769a",
+        "filename": "src/traced/probes/android_system_property/android_system_property_data_source_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2022-07-06T14:32:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67d84504_43ffb845",
       "range": {
         "startLine": 78,
         "startChar": 2,
@@ -371,6 +629,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6501b0b8_6a91dd7c",
+        "filename": "src/traced/probes/android_system_property/android_system_property_data_source_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2022-07-06T14:32:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8006c965_a891aa1e",
+      "range": {
+        "startLine": 91,
+        "startChar": 2,
+        "endLine": 91,
+        "endChar": 9
+      },
+      "revId": "10e315b8bd9133c7b36b7480edd498caacb57989",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3f4eb01_c1aa5db9",
@@ -384,6 +666,30 @@
       "writtenOn": "2022-07-06T13:28:51Z",
       "side": 1,
       "message": "Nit: not necessary",
+      "range": {
+        "startLine": 98,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 20
+      },
+      "revId": "10e315b8bd9133c7b36b7480edd498caacb57989",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e04cf5e4_da6c1649",
+        "filename": "src/traced/probes/android_system_property/android_system_property_data_source_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2022-07-06T14:32:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3f4eb01_c1aa5db9",
       "range": {
         "startLine": 98,
         "startChar": 2,
@@ -417,6 +723,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "008dcd04_5dd9e1c1",
+        "filename": "src/traced/probes/android_system_property/android_system_property_data_source_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2022-07-06T14:32:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2c7e2c4_14c1c288",
+      "range": {
+        "startLine": 108,
+        "startChar": 2,
+        "endLine": 108,
+        "endChar": 8
+      },
+      "revId": "10e315b8bd9133c7b36b7480edd498caacb57989",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36d592c7_a68732fc",
@@ -440,6 +770,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88ee6978_1dc8c635",
+        "filename": "src/traced/probes/android_system_property/android_system_property_data_source_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2022-07-06T14:32:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36d592c7_a68732fc",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 15
+      },
+      "revId": "10e315b8bd9133c7b36b7480edd498caacb57989",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9bd0181_640dc59a",
@@ -453,6 +807,30 @@
       "writtenOn": "2022-07-06T13:28:51Z",
       "side": 1,
       "message": "Nit: can we keep this sorted alphabetically? (if you rebase you\u0027ll find the rest are sorted).",
+      "range": {
+        "startLine": 313,
+        "startChar": 4,
+        "endLine": 313,
+        "endChar": 42
+      },
+      "revId": "10e315b8bd9133c7b36b7480edd498caacb57989",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acfe57d5_fb15699d",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2022-07-06T14:32:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9bd0181_640dc59a",
       "range": {
         "startLine": 313,
         "startChar": 4,
