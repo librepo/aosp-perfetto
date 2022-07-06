@@ -29,6 +29,8 @@ import {
   IPCFrame,
   ISlice,
   ITraceStats,
+  QueryServiceStateRequest,
+  QueryServiceStateResponse,
   ReadBuffersRequest,
   ReadBuffersResponse,
   TraceConfig,
@@ -37,6 +39,7 @@ import {
 import {RecordingError} from './recording_error_handling';
 import {
   ByteStream,
+  DataSource,
   TracingSession,
   TracingSessionListener,
 } from './recording_interfaces_v2';
@@ -83,6 +86,15 @@ export class TracedTracingSession implements TracingSession {
   // Accumulates trace packets into a proto trace file..
   private traceProtoWriter = protobuf.Writer.create();
 
+  // Accumulates DataSource objects from QueryServiceStateResponse,
+  // which can have >1 replies for each query
+  // go/codesearch/android/external/perfetto/protos/
+  // perfetto/ipc/consumer_port.proto;l=243-246
+  private dataSources: DataSource[] = [];
+
+  // For concurrent calls to 'QueryServiceState', we return the same value.
+  private pendingQssMessage?: Deferred<DataSource[]>;
+
   // Wire protocol request ID. After each request it is increased. It is needed
   // to keep track of the type of request, and parse the response correctly.
   private requestId = 1;
@@ -97,6 +109,19 @@ export class TracedTracingSession implements TracingSession {
       private tracingSessionListener: TracingSessionListener) {
     this.byteStream.onStreamData = (data) => this.handleReceivedData(data);
     this.byteStream.onStreamClose = () => this.clearState();
+  }
+
+  queryServiceState(): Deferred<DataSource[]> {
+    if (this.pendingQssMessage) {
+      return this.pendingQssMessage;
+    }
+
+    const requestProto =
+        QueryServiceStateRequest.encode(new QueryServiceStateRequest())
+            .finish();
+    this.rpcInvoke('QueryServiceState', requestProto);
+
+    return this.pendingQssMessage = defer<DataSource[]>();
   }
 
   start(config: TraceConfig): void {
@@ -196,10 +221,11 @@ export class TracedTracingSession implements TracingSession {
       statsMessage.resolve({});
     }
     this.pendingStatsMessages = [];
+    this.dataSources = [];
+    this.pendingQssMessage = undefined;
   }
 
-  private async rpcInvoke(methodName: string, argsProto: Uint8Array):
-      Promise<void> {
+  private rpcInvoke(methodName: string, argsProto: Uint8Array): void {
     if (!this.byteStream.isOpen()) {
       return;
     }
@@ -354,6 +380,20 @@ export class TracedTracingSession implements TracingSession {
         // connection.
       } else if (method === 'DisableTracing') {
         // No action required. Same reasoning as for FreeBuffers.
+      } else if (method === 'QueryServiceState') {
+        const dataSources =
+            (data as QueryServiceStateResponse)?.serviceState?.dataSources ||
+            [];
+        for (const dataSource of dataSources) {
+          const name = dataSource?.dsDescriptor?.name;
+          if (name) {
+            this.dataSources.push({name, descriptor: dataSource.dsDescriptor});
+          }
+        }
+        if (msgInvokeMethodReply.hasMore === false) {
+          assertExists(this.pendingQssMessage).resolve(this.dataSources);
+          this.pendingQssMessage = undefined;
+        }
       } else {
         this.raiseError(`${PARSING_UNRECOGNIZED_PORT}: ${method}`);
       }
@@ -368,9 +408,11 @@ export class TracedTracingSession implements TracingSession {
   }
 }
 
-const decoders = new Map<string, Function>()
-                     .set('EnableTracing', EnableTracingResponse.decode)
-                     .set('FreeBuffers', FreeBuffersResponse.decode)
-                     .set('ReadBuffers', ReadBuffersResponse.decode)
-                     .set('DisableTracing', DisableTracingResponse.decode)
-                     .set('GetTraceStats', GetTraceStatsResponse.decode);
+const decoders =
+    new Map<string, Function>()
+        .set('EnableTracing', EnableTracingResponse.decode)
+        .set('FreeBuffers', FreeBuffersResponse.decode)
+        .set('ReadBuffers', ReadBuffersResponse.decode)
+        .set('DisableTracing', DisableTracingResponse.decode)
+        .set('GetTraceStats', GetTraceStatsResponse.decode)
+        .set('QueryServiceState', QueryServiceStateResponse.decode);
