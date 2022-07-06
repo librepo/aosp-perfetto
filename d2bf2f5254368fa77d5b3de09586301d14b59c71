@@ -50,6 +50,41 @@
       "message": "Can you tell me how to get Presubmit-Verified + 2 ?",
       "revId": "d2bf2f5254368fa77d5b3de09586301d14b59c71",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fe1b450_7d41959e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-06T13:35:00Z",
+      "side": 1,
+      "message": "This should automatic",
+      "revId": "d2bf2f5254368fa77d5b3de09586301d14b59c71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5a75a2f_aae64c28",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-06T13:35:00Z",
+      "side": 1,
+      "message": "This should automatically happen once Treehugger (the android CI) finishes running.",
+      "parentUuid": "fb349d7b_155a8d7a",
+      "revId": "d2bf2f5254368fa77d5b3de09586301d14b59c71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
