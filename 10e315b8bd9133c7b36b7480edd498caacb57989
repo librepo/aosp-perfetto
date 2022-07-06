@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11d0b328_fc247526",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-06T14:02:48Z",
+      "side": 1,
+      "message": "overall makes sense, will leve the rest to daniele. Some comments form my side, mostly echoing some discussion on the chat.",
+      "revId": "10e315b8bd9133c7b36b7480edd498caacb57989",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58945edf_b398701c",
@@ -31,6 +48,47 @@
       "writtenOn": "2022-07-06T13:28:51Z",
       "side": 1,
       "message": "Given how generic this is, I have a feature suggestion.\n\nWe could implement an option to avoid emitting properties that have not changed.\n\nTo avoid ring buffer problems, all the properties could be re-emitted when the tracing service clears incremental state (ProbesDataSource already supports the required interfaces for this)\n\nDetecting if a property has changed if very cheap. It can by done just by checking the prop_info serial number directly.\n\nI don\u0027t know if this is immediately useful or maybe can be done later (it can be done without changing the config proto in an incompatible way, I think).",
+      "revId": "10e315b8bd9133c7b36b7480edd498caacb57989",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5749a9d_890880db",
+        "filename": "protos/perfetto/config/android/android_system_property_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-06T14:02:48Z",
+      "side": 1,
+      "message": "tbh given the ring buffer surprises, it\u0027s quite a nice thing to actually re-emit them. interning is not a big saving but this makes traces easier to reason about.\n\nIf we really want to optimize something, one day we should only put the hash of the name (because from the config you can tell precisely which one we asked for)",
+      "parentUuid": "58945edf_b398701c",
+      "revId": "10e315b8bd9133c7b36b7480edd498caacb57989",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f65be5c_acc04216",
+        "filename": "protos/perfetto/trace/android/android_system_property.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-06T14:02:48Z",
+      "side": 1,
+      "message": "do we need the \"string\" value or can we just have an int here? Might make the other reviews easier.",
+      "range": {
+        "startLine": 23,
+        "startChar": 13,
+        "endLine": 23,
+        "endChar": 19
+      },
       "revId": "10e315b8bd9133c7b36b7480edd498caacb57989",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -60,6 +118,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "98841c95_ac3e80d4",
+        "filename": "src/traced/probes/android_system_property/android_system_property_data_source.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-06T14:02:48Z",
+      "side": 1,
+      "message": "+1 to this. Technically flush()-ing on every write will waste a whole chunk (4KB in the default config) for every write.\nStopping always issues a flush so we not need it.",
+      "parentUuid": "ac3f32eb_04884732",
+      "range": {
+        "startLine": 102,
+        "startChar": 2,
+        "endLine": 102,
+        "endChar": 19
+      },
+      "revId": "10e315b8bd9133c7b36b7480edd498caacb57989",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f5dab0d1_ba344fbc",
         "filename": "src/traced/probes/android_system_property/android_system_property_data_source.cc",
         "patchSetId": 4
@@ -76,6 +158,53 @@
         "startChar": 22,
         "endLine": 108,
         "endChar": 42
+      },
+      "revId": "10e315b8bd9133c7b36b7480edd498caacb57989",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c23db17_92df35cd",
+        "filename": "src/traced/probes/android_system_property/android_system_property_data_source.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-06T14:02:48Z",
+      "side": 1,
+      "message": "\u003e __system_property_find returns a struct prop_info*, which is only defined on android. I\u0027d make the whole data source build only on android then.\n\n\nWait want to minimize code that we can test only in android\n\nIf we wanted to go via the FindRoute, we would have to change GetAndroidProp to take a prop_info. The problem is that we don\u0027t want to require API level 26, so we dynamically detect it at built time and use the right onw.\n\nBut this is a bigger change, so for now I\u0027d stick with this. If we want to go there we need to:\n1. Refactor base::GetAndroidProp to take a prop_info as well\n2. Change this code to have a vector\u003cPropertyNameAnd_prop_info\u003e or similar\n\nbut I\u0027d not scope-creep this",
+      "parentUuid": "f5dab0d1_ba344fbc",
+      "range": {
+        "startLine": 108,
+        "startChar": 22,
+        "endLine": 108,
+        "endChar": 42
+      },
+      "revId": "10e315b8bd9133c7b36b7480edd498caacb57989",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6213563_8c6742dd",
+        "filename": "src/traced/probes/android_system_property/android_system_property_data_source.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-06T14:02:48Z",
+      "side": 1,
+      "message": "this should not be an error. Can happen if the prop is just unset no? Just make it a log.",
+      "range": {
+        "startLine": 110,
+        "startChar": 4,
+        "endLine": 110,
+        "endChar": 17
       },
       "revId": "10e315b8bd9133c7b36b7480edd498caacb57989",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
