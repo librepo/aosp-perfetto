@@ -16,6 +16,23 @@
       "message": "Leaving this to Ryan.",
       "revId": "89ab97957e8980ece8d3ae0401dcafd58bb62a12",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45493757_d6aa756a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-07-06T14:58:48Z",
+      "side": 1,
+      "message": "Thanks. Looks good to me.\n\nAside: note that this script is using config options that older releases (R+) understand, but you can have more options on Android S+ or T+. Though unfortunately the best way to check what\u0027s available since when is looking up the config proto at a particular dessert\u0027s release branch in codesearch.\n\nIf you\u0027re trying to solve some specific problem with the cpu_profile script, feel free to reach out on Discord. The documentation surrounding the profiler is close to nonexistent but we can maybe help avoid some gotchas.",
+      "revId": "89ab97957e8980ece8d3ae0401dcafd58bb62a12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
