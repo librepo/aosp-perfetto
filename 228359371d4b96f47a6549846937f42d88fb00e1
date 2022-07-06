@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae69f6ba_c8754e7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-06T10:42:51Z",
+      "side": 1,
+      "message": "Oh nice classy. LGTM with a nit",
+      "revId": "228359371d4b96f47a6549846937f42d88fb00e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d7f205d_a1d31645",
+        "filename": "src/protozero/proto_ring_buffer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-06T10:42:51Z",
+      "side": 1,
+      "message": "you don\u0027t need virtual if you override (here and below)",
+      "range": {
+        "startLine": 144,
+        "startChar": 2,
+        "endLine": 144,
+        "endChar": 9
+      },
+      "revId": "228359371d4b96f47a6549846937f42d88fb00e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
