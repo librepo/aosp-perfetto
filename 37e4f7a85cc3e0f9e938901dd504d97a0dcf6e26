@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e98df2fe_350d2a43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1957876
+      },
+      "writtenOn": "2022-07-06T03:54:58Z",
+      "side": 1,
+      "message": "It seems both android_release_arm and android_release_arm64 integration tests pass locally on my machine",
+      "revId": "37e4f7a85cc3e0f9e938901dd504d97a0dcf6e26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
