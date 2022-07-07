@@ -284,6 +284,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2191f98_e5716b57",
+        "filename": "src/traceconv/trace_to_hprof.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-07-07T14:26:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a24fd2c4_27f100cf",
+      "range": {
+        "startLine": 332,
+        "startChar": 17,
+        "endLine": 335,
+        "endChar": 24
+      },
+      "revId": "8945631da86ffe74dba5bcc890a2f9c9a669bca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4df5542c_0bfc4238",
