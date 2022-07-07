@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "860e701e_8b2d3dee",
+        "filename": "src/trace_processor/importers/common/slice_tracker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-07T14:56:19Z",
+      "side": 1,
+      "message": "Should we just inline this method?",
+      "range": {
+        "startLine": 309,
+        "startChar": 19,
+        "endLine": 309,
+        "endChar": 40
+      },
+      "revId": "f35bf4e01c084f5443f9e88b4d847de367a4a44b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
