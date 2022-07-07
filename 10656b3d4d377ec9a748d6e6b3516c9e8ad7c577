@@ -76,6 +76,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55ec4424_1e984f6e",
+        "filename": "include/perfetto/tracing/internal/data_source_internal.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-07T15:37:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02fc1856_44695eca",
+      "range": {
+        "startLine": 96,
+        "startChar": 3,
+        "endLine": 96,
+        "endChar": 4
+      },
+      "revId": "10656b3d4d377ec9a748d6e6b3516c9e8ad7c577",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "919092d2_09097216",
@@ -112,6 +136,30 @@
       "writtenOn": "2021-09-27T18:00:54Z",
       "side": 1,
       "message": "Should we wrap this in a struct? Even if we don\u0027t add more parameters any time soon, it seems more readable that way.",
+      "range": {
+        "startLine": 217,
+        "startChar": 23,
+        "endLine": 217,
+        "endChar": 55
+      },
+      "revId": "10656b3d4d377ec9a748d6e6b3516c9e8ad7c577",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b1a8ab4_c2f42e3f",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-07T15:37:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b98b00cc_26f77288",
       "range": {
         "startLine": 217,
         "startChar": 23,
@@ -191,6 +239,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6210aaef_57ed9ad2",
+        "filename": "src/tracing/internal/tracing_backend_fake.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-07T15:37:18Z",
+      "side": 1,
+      "message": "Done.\nDo we avoid this pattern because which default should be used (base class or derived class) ?",
+      "parentUuid": "310fb558_ddf43ebc",
+      "range": {
+        "startLine": 59,
+        "startChar": 46,
+        "endLine": 59,
+        "endChar": 50
+      },
+      "revId": "10656b3d4d377ec9a748d6e6b3516c9e8ad7c577",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14749f9b_a7d85c86",
@@ -237,6 +309,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a92736b_543bf55a",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1088,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-07T15:37:18Z",
+      "side": 1,
+      "message": "It cannot be. Added DCHECK.\n\nWhy it cannot be: `startup_target_buffer_reservation` is made non zero even before startup-session is added in `startup_sessions`.\n\nand `startup_target_buffer_reservation` is made zero before startup-session is removed from the `startup_sessions` vector.\n\nPS: We are inside `if (startup_target_buffer_reservation)` condition at this point.",
+      "parentUuid": "35daab80_f9baad0a",
+      "range": {
+        "startLine": 1088,
+        "startChar": 8,
+        "endLine": 1088,
+        "endChar": 18
+      },
+      "revId": "10656b3d4d377ec9a748d6e6b3516c9e8ad7c577",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc20cb47_8dce5ef7",
@@ -250,6 +346,30 @@
       "writtenOn": "2021-09-27T18:00:54Z",
       "side": 1,
       "message": "Is it safe to hang on to `ds` between posted tasks?",
+      "range": {
+        "startLine": 1175,
+        "startChar": 47,
+        "endLine": 1175,
+        "endChar": 49
+      },
+      "revId": "10656b3d4d377ec9a748d6e6b3516c9e8ad7c577",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65d0a949_42139db0",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1175,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-07T15:37:18Z",
+      "side": 1,
+      "message": "Here `ds` (FindDataSourceRes) contains only 3 fields - {DataSourceStaticState* static_state ; DataSourceState* internal_state; uint32_t instance_idx; }\n\nand we are capturing it by value for posting tasks. So it should be safe.",
+      "parentUuid": "dc20cb47_8dce5ef7",
       "range": {
         "startLine": 1175,
         "startChar": 47,
@@ -283,6 +403,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6bad136_cf553ff7",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1244,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-07T15:37:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d77631bd_dda0622c",
+      "range": {
+        "startLine": 1244,
+        "startChar": 71,
+        "endLine": 1244,
+        "endChar": 72
+      },
+      "revId": "10656b3d4d377ec9a748d6e6b3516c9e8ad7c577",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2717793_6ea9fab0",
@@ -296,6 +440,30 @@
       "writtenOn": "2021-09-27T18:00:54Z",
       "side": 1,
       "message": "std::move()",
+      "range": {
+        "startLine": 1941,
+        "startChar": 27,
+        "endLine": 1941,
+        "endChar": 31
+      },
+      "revId": "10656b3d4d377ec9a748d6e6b3516c9e8ad7c577",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21a5f277_377beaa3",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1941,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-07T15:37:18Z",
+      "side": 1,
+      "message": "That won\u0027t help here since args is a const-reference.\n\nunless we take `args` by rvalue (SetupStartupTracingArgs\u0026\u0026 args) in this function or simple value (SetupStartupTracingArgs args), std::move won\u0027t help here.",
+      "parentUuid": "f2717793_6ea9fab0",
       "range": {
         "startLine": 1941,
         "startChar": 27,
@@ -342,6 +510,30 @@
       "writtenOn": "2021-09-27T18:00:54Z",
       "side": 1,
       "message": "nit: is_producer_provided_smb_ or something to make this more flag-like (or combine into a tri-state enum with the other flag)",
+      "range": {
+        "startLine": 203,
+        "startChar": 9,
+        "endLine": 203,
+        "endChar": 31
+      },
+      "revId": "10656b3d4d377ec9a748d6e6b3516c9e8ad7c577",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0bf112b_e254479d",
+        "filename": "src/tracing/internal/tracing_muxer_impl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-07T15:37:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6df42c53_ff1abc32",
       "range": {
         "startLine": 203,
         "startChar": 9,
