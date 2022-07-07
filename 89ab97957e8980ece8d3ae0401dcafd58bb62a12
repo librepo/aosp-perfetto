@@ -86,6 +86,24 @@
       "parentUuid": "0f622b4c_5528ae71",
       "revId": "89ab97957e8980ece8d3ae0401dcafd58bb62a12",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b92d32a9_29ee4a1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-07-07T20:05:43Z",
+      "side": 1,
+      "message": "Hmm, odd, I thought the CL had the necessary approvals. Oh well, merged. Thanks again.",
+      "parentUuid": "0e62e044_da103039",
+      "revId": "89ab97957e8980ece8d3ae0401dcafd58bb62a12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
