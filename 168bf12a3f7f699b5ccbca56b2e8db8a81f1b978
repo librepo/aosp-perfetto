@@ -16,6 +16,29 @@
       "message": "Not sure if I like this conceptually, so open to other suggestions.\n\nThe downsides are:\n- This adds another code/data path for args translation\n- This is not limited to TrackEventParser, and lives in a more general SliceTracker\n\nThe upside is that it fixes a real issue - there\u0027re incomplete slices in field traces, and their args are not translated.",
       "revId": "168bf12a3f7f699b5ccbca56b2e8db8a81f1b978",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8183794b_0ccca7bb",
+        "filename": "src/trace_processor/importers/common/slice_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-07T11:56:02Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be necessary if you\u0027re doing the translation in ThreadEndEvent as well. You only need in one of the two places.",
+      "range": {
+        "startLine": 442,
+        "startChar": 46,
+        "endLine": 443,
+        "endChar": 44
+      },
+      "revId": "168bf12a3f7f699b5ccbca56b2e8db8a81f1b978",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
