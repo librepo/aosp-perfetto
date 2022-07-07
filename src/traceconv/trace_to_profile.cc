@@ -76,7 +76,7 @@ void MaybeSymbolize(trace_processor::TraceProcessor* tp) {
                                [tp](const std::string& trace_proto) {
                                  IngestTraceOrDie(tp, trace_proto);
                                });
-  tp->NotifyEndOfFile();
+  tp->Flush();
 }
 
 void MaybeDeobfuscate(trace_processor::TraceProcessor* tp) {
@@ -88,7 +88,7 @@ void MaybeDeobfuscate(trace_processor::TraceProcessor* tp) {
       maybe_map, [tp](const std::string& trace_proto) {
         IngestTraceOrDie(tp, trace_proto);
       });
-  tp->NotifyEndOfFile();
+  tp->Flush();
 }
 
 int TraceToProfile(
@@ -107,13 +107,12 @@ int TraceToProfile(
 
   if (!ReadTrace(tp.get(), input))
     return -1;
-
-  tp->NotifyEndOfFile();
   MaybeSymbolize(tp.get());
   MaybeDeobfuscate(tp.get());
 
   TraceToPprof(tp.get(), &profiles, conversion_mode, conversion_flags, pid,
                timestamps);
+  tp->NotifyEndOfFile();
   if (profiles.empty()) {
     return 0;
   }
