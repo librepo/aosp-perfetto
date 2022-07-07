@@ -152,6 +152,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3d138ea7_36f552a0",
+        "filename": "src/trace_processor/importers/i2c/i2c_tracker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-07T14:18:14Z",
+      "side": 1,
+      "message": "This whole code can be changed to:\n```\nif (ops.empty())\n  return;\n\nif (ops.back().first !\u003d adapter_nr || ops.back().second !\u003d nr_msgs)\n  return;\n\nops.pop_back();\ncontext_-\u003eslice_tracker-\u003eEnd(ts, track_id, kNullStringId, name);\n```",
+      "range": {
+        "startLine": 47,
+        "startChar": 25,
+        "endLine": 56,
+        "endChar": 5
+      },
+      "revId": "37e4f7a85cc3e0f9e938901dd504d97a0dcf6e26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8ae8f03e_56243ac8",
         "filename": "src/trace_processor/importers/i2c/i2c_tracker.cc",
         "patchSetId": 6
@@ -214,6 +237,29 @@
         "startChar": 6,
         "endLine": 35,
         "endChar": 16
+      },
+      "revId": "37e4f7a85cc3e0f9e938901dd504d97a0dcf6e26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc26b8f6_b2dd7ea4",
+        "filename": "src/trace_processor/importers/i2c/i2c_tracker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-07T14:18:14Z",
+      "side": 1,
+      "message": "a) please use base::FlatHashMap\nb) this entire map is complicated enough to be worth having some structs/typedefs to break all of this up. I\u0027d:\n * add a `using I2cAdapterId \u003d uint32_t`\n * add a struct instead std::pair\u003cuint32_t, uint32_t\u003e to make it easier to understand what\u0027s going on here.",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 74
       },
       "revId": "37e4f7a85cc3e0f9e938901dd504d97a0dcf6e26",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
