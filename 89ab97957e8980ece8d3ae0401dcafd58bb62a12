@@ -104,6 +104,24 @@
       "parentUuid": "0e62e044_da103039",
       "revId": "89ab97957e8980ece8d3ae0401dcafd58bb62a12",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "581fd3b1_28a6568a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2022-07-07T20:17:18Z",
+      "side": 1,
+      "message": "I\u0027m an external contributor, and I don\u0027t think Non-Google accounts have submit privileges, but maybe i\u0027m mistaken.",
+      "parentUuid": "b92d32a9_29ee4a1a",
+      "revId": "89ab97957e8980ece8d3ae0401dcafd58bb62a12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
