@@ -16,6 +16,253 @@
       "message": "Ptal.",
       "revId": "57721b82dbf4a51106ec1a1c67124abbe532d707",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef1c631e_d5e3272c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-07T13:28:25Z",
+      "side": 1,
+      "message": "Thanks, looks better. some final comments",
+      "revId": "57721b82dbf4a51106ec1a1c67124abbe532d707",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6834e42_5d0460f0",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 21
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-07T13:28:25Z",
+      "side": 1,
+      "message": "See my other commend in AFH, imho the stream should be a member of the AFH state.\nIn my mind the AFH is something that you can give it a byte stream in SYNC protocol mode, and will do the things that the SYNC protocol supports (well the ones that we care about).\n\nIn other words, unless you tell me that AFH is fully static, it feels this should be:\n\n`await (new AdbFileHandler(byteStream)).pushBinary(binary, path);`\n\n\nOtherwise you create the expectations that you can call, on the same AFH, pushBinary with two different streams (which even if that works, sounds very weird, why would you share the same AFH for 2 streams?)",
+      "range": {
+        "startLine": 130,
+        "startChar": 11,
+        "endLine": 130,
+        "endChar": 43
+      },
+      "revId": "57721b82dbf4a51106ec1a1c67124abbe532d707",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3c4da73_1757901b",
+        "filename": "ui/src/common/recordingV2/adb_file_handler.ts",
+        "patchSetId": 21
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-07T13:28:25Z",
+      "side": 1,
+      "message": "why byteStream is not part of the AFH state rather than keep passing it through sendNextDataChunk?",
+      "range": {
+        "startLine": 40,
+        "startChar": 19,
+        "endLine": 40,
+        "endChar": 29
+      },
+      "revId": "57721b82dbf4a51106ec1a1c67124abbe532d707",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fa27a2c_a7618d73",
+        "filename": "ui/src/common/recordingV2/adb_file_handler.ts",
+        "patchSetId": 21
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-07T13:28:25Z",
+      "side": 1,
+      "message": "what happens if you get a 2nd call to pushBinary before the first one is done?\nIt can\u0027t work right, the protocol doesn\u0027t support that.\nCan we add a state member (e.g. busy \u003d true|false) and an assertFalse(this.busy)?",
+      "range": {
+        "startLine": 40,
+        "startChar": 8,
+        "endLine": 40,
+        "endChar": 18
+      },
+      "revId": "57721b82dbf4a51106ec1a1c67124abbe532d707",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b1efee1_b93112d1",
+        "filename": "ui/src/common/recordingV2/adb_file_handler.ts",
+        "patchSetId": 21
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-07T13:28:25Z",
+      "side": 1,
+      "message": "it\u0027s imho a bit more readable if you make this a class function and unnest it, so this becomes:\n\n\n`byteStream.onStreamData \u003d (data) \u003d\u003e this.onStreamData(data);`\n\nand then add a private method below",
+      "range": {
+        "startLine": 44,
+        "startChar": 15,
+        "endLine": 44,
+        "endChar": 27
+      },
+      "revId": "57721b82dbf4a51106ec1a1c67124abbe532d707",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55e7ab47_0687f29d",
+        "filename": "ui/src/common/recordingV2/adb_file_handler.ts",
+        "patchSetId": 21
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-07T13:28:25Z",
+      "side": 1,
+      "message": "how does the response look like in the good case? does it echo back the file name?\nI wonder if you can ever have something like\n\n`OKAY\\n/path/to/FAILURES`\n\ncan this happen? should you only look for FAIL before \\n?",
+      "range": {
+        "startLine": 51,
+        "startChar": 12,
+        "endLine": 51,
+        "endChar": 35
+      },
+      "revId": "57721b82dbf4a51106ec1a1c67124abbe532d707",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49d5c611_1266d0f1",
+        "filename": "ui/src/common/recordingV2/adb_file_handler.ts",
+        "patchSetId": 21
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-07T13:28:25Z",
+      "side": 1,
+      "message": "output is IMHO a bad name because it\u0027s not obvious at all \"the output of what\" it is.",
+      "range": {
+        "startLine": 61,
+        "startChar": 8,
+        "endLine": 61,
+        "endChar": 14
+      },
+      "revId": "57721b82dbf4a51106ec1a1c67124abbe532d707",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b85189c2_3b183757",
+        "filename": "ui/src/common/recordingV2/adb_file_handler.ts",
+        "patchSetId": 21
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-07T13:28:25Z",
+      "side": 1,
+      "message": "ironically, if I read the code right, output here is really an input (because the first sendNextDataChunk keeps appending to it)",
+      "range": {
+        "startLine": 73,
+        "startChar": 62,
+        "endLine": 73,
+        "endChar": 68
+      },
+      "revId": "57721b82dbf4a51106ec1a1c67124abbe532d707",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7cf4b13_50309da7",
+        "filename": "ui/src/common/recordingV2/adb_file_handler.ts",
+        "patchSetId": 21
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-07T13:28:25Z",
+      "side": 1,
+      "message": "why do you keep clearing the output on each iteration?\nSeems a very weird pattern. You pass something (called \"output\") in input once, and then keep resetting it, even though seems unused elsewher ein this loop\n \nWhy doesn\u0027t that happen in sendNextDataChunk?\n\nBUt in general, why doesn\u0027t this function send the current \u0027SEND...\u0027 string on its own, and then sendNextDataChunk sends the payload? Why are you trying to coalesce the SEND and the first chunk?",
+      "range": {
+        "startLine": 74,
+        "startChar": 5,
+        "endLine": 74,
+        "endChar": 40
+      },
+      "revId": "57721b82dbf4a51106ec1a1c67124abbe532d707",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebfb853a_3aa4d35b",
+        "filename": "ui/src/common/recordingV2/adb_targets_utils.ts",
+        "patchSetId": 21
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-07T13:28:25Z",
+      "side": 1,
+      "message": "_DEVICE_.  Upload makes it look like you are uploading on the internet.",
+      "range": {
+        "startLine": 17,
+        "startChar": 21,
+        "endLine": 17,
+        "endChar": 28
+      },
+      "revId": "57721b82dbf4a51106ec1a1c67124abbe532d707",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ed36fbe_75f8c2d0",
+        "filename": "ui/src/common/recordingV2/adb_targets_utils.ts",
+        "patchSetId": 21
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-07T13:28:25Z",
+      "side": 1,
+      "message": "this might be a bit too aggressice. How big is tracebox? What happens if somebody has a 4 mbit DSL? maybe make it 15-30s?",
+      "range": {
+        "startLine": 21,
+        "startChar": 13,
+        "endLine": 21,
+        "endChar": 35
+      },
+      "revId": "57721b82dbf4a51106ec1a1c67124abbe532d707",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
