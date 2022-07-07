@@ -16,6 +16,98 @@
       "message": "PTAL thanks!",
       "revId": "e873527f190dabb54fd14d63425dc5a00e2c6034",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2edc81e_81fc5a50",
+        "filename": "src/trace_processor/db/column_storage_overlay.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-07-07T09:09:23Z",
+      "side": 1,
+      "message": "Are you sure this .cc file is needed? This is not a multiline function.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 1
+      },
+      "revId": "e873527f190dabb54fd14d63425dc5a00e2c6034",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d82f623d_95b9dc37",
+        "filename": "src/trace_processor/db/column_storage_overlay.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-07-07T09:09:23Z",
+      "side": 1,
+      "message": "Why not \"valid()\"? it.bool() will look weird",
+      "range": {
+        "startLine": 57,
+        "startChar": 13,
+        "endLine": 57,
+        "endChar": 19
+      },
+      "revId": "e873527f190dabb54fd14d63425dc5a00e2c6034",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08505530_790f2db2",
+        "filename": "src/trace_processor/db/column_storage_overlay.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-07-07T09:09:23Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 73,
+        "startChar": 40,
+        "endLine": 73,
+        "endChar": 41
+      },
+      "revId": "e873527f190dabb54fd14d63425dc5a00e2c6034",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31615947_d4f19752",
+        "filename": "src/trace_processor/db/column_storage_overlay.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-07-07T09:09:23Z",
+      "side": 1,
+      "message": "something is off",
+      "range": {
+        "startLine": 141,
+        "startChar": 73,
+        "endLine": 142,
+        "endChar": 38
+      },
+      "revId": "e873527f190dabb54fd14d63425dc5a00e2c6034",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
