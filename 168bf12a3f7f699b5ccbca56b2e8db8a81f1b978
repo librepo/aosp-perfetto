@@ -39,6 +39,30 @@
       },
       "revId": "168bf12a3f7f699b5ccbca56b2e8db8a81f1b978",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6f47479_b899be8a",
+        "filename": "src/trace_processor/importers/common/slice_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-07-07T12:07:23Z",
+      "side": 1,
+      "message": "Isn\u0027t this a different pop path?\n\nThis is a \"normal\" end event path - http://cs/android/external/perfetto/src/trace_processor/importers/common/slice_tracker.cc;l\u003d274;rcl\u003dd97b3d219f9e1294aba0236991d69248da1fe72f. It doesn\u0027t call StackPop, it does .pop_back() directly instead, and then we let TrackEventParser handle the translation.\n\nStackPop is called from SliceTracker::MaybeCloseStack only, and we don\u0027t return the ArgTracker to TrackEventParser from there.",
+      "parentUuid": "8183794b_0ccca7bb",
+      "range": {
+        "startLine": 442,
+        "startChar": 46,
+        "endLine": 443,
+        "endChar": 44
+      },
+      "revId": "168bf12a3f7f699b5ccbca56b2e8db8a81f1b978",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
