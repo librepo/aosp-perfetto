@@ -255,6 +255,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "50585723_bdb56c35",
+        "filename": "src/traced/probes/statsd_client/statsd_data_source.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-07T09:41:33Z",
+      "side": 1,
+      "message": "Ah right. Looking at the code Poll() will push as much stdin the process will accept, not necessarily all of it. I thought subprocess has its own thread that pushes stdin, but I was wrong. \n\nSubprocesses are a nightmare.\nMaybe for now let\u0027s put a TODO and rely on the pipe input buffer?\nAlternatively you should have some recurring task that calls poll until we can tell that all stdin has been pushed (which we could expose from subprocess)",
+      "parentUuid": "9b3ffb1c_4b14171a",
+      "range": {
+        "startLine": 134,
+        "startChar": 14,
+        "endLine": 134,
+        "endChar": 18
+      },
+      "revId": "42b7ccfe7316d5e9dde968b3f3cf83b1e609b49a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f9b14dc7_d33e961f",
         "filename": "src/traced/probes/statsd_client/statsd_data_source.cc",
         "patchSetId": 15
@@ -419,6 +443,30 @@
       "side": 1,
       "message": "Done for the better name, I\u0027m not sure I can move it into the anonymous namespace thought since I need to know the size below in StatsdDataSource (or use a unique_ptr but that would be a bit sad).",
       "parentUuid": "5de5e633_b948ed9b",
+      "range": {
+        "startLine": 51,
+        "startChar": 6,
+        "endLine": 51,
+        "endChar": 22
+      },
+      "revId": "42b7ccfe7316d5e9dde968b3f3cf83b1e609b49a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce153926_43af1423",
+        "filename": "src/traced/probes/statsd_client/statsd_data_source.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-07T09:41:33Z",
+      "side": 1,
+      "message": "Ahh right. no worries.",
+      "parentUuid": "822b51f3_1cba5be6",
       "range": {
         "startLine": 51,
         "startChar": 6,
