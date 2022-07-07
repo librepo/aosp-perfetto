@@ -218,6 +218,7 @@ class Subprocess {
   Status status() const { return s_->status; }
   int returncode() const { return s_->returncode; }
   bool timed_out() const { return s_->timed_out; }
+  bool is_stdin_open() const { return bool(s_->stdin_pipe.wr); }
 
   // This contains both stdout and stderr (if the corresponding _mode ==
   // OutputMode::kBuffer). It's non-const so the caller can std::move() it.

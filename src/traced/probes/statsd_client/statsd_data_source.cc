@@ -88,44 +88,77 @@ void AddPushAtoms(protozero::RepeatedFieldIterator<int32_t> it,
 // permissive=1
 class ExecStatsdBackend : public StatsdBackend {
  public:
-  ExecStatsdBackend(std::string input, base::ScopedFile output_wr);
+  ExecStatsdBackend(base::TaskRunner* task_runner,
+                    std::string input,
+                    base::ScopedFile output_wr);
   virtual ~ExecStatsdBackend() override;
 
  private:
+  void Poll();
+
   base::Subprocess subprocess_;
+  base::WeakPtrFactory<ExecStatsdBackend> weak_factory_;  // Keep last.
 };
 
-ExecStatsdBackend::ExecStatsdBackend(std::string input,
+ExecStatsdBackend::ExecStatsdBackend(base::TaskRunner* task_runner,
+                                     std::string input,
                                      base::ScopedFile output_wr)
-    : StatsdBackend(std::move(input), std::move(output_wr)),
-      subprocess_({"/system/bin/cmd", "stats", "data-subscribe"}) {
+    : StatsdBackend(task_runner, std::move(input), std::move(output_wr)),
+      subprocess_({"/system/bin/cmd", "stats", "data-subscribe"}),
+      weak_factory_(this) {
   subprocess_.args.stdin_mode = base::Subprocess::InputMode::kBuffer;
   subprocess_.args.stdout_mode = base::Subprocess::OutputMode::kFd;
   subprocess_.args.stderr_mode = base::Subprocess::OutputMode::kInherit;
   subprocess_.args.input = std::move(input_);
   subprocess_.args.out_fd = std::move(output_wr_);
   subprocess_.Start();
-  // Have to Poll at least once so the subprocess has a chance to
-  // consume the input.
-  // TODO(hjd): Might not manage to push the whole stdin here in which
-  // case we can be stuck here forever. We should re-posttask the Poll
-  // until the whole stdin is consumed.
+  Poll();
+}
+
+void ExecStatsdBackend::Poll() {
+  // If the process is gone, or if we managed to push all the input we
+  // can stop polling. Once the config is sent statsd will continue
+  // to push output which we read in the datasource below.
+  if (subprocess_.status() == base::Subprocess::kTerminated ||
+      !subprocess_.is_stdin_open()) {
+    return;
+  }
+
+  // Push some input
   subprocess_.Poll();
+
+  // Schedule another Poll in case there is more input to push.
+  // PostDelayedTask with some nominal delay rather than PostTask since
+  // if the process isn't managing to read some small amount of data
+  // the situation will not be helped bu us spinning a core.
+  auto weak_this = weak_factory_.GetWeakPtr();
+  task_runner_->PostDelayedTask(
+      [weak_this] {
+        if (weak_this) {
+          weak_this->Poll();
+        }
+      },
+      100);
 }
 
 // virtual
 ExecStatsdBackend::~ExecStatsdBackend() = default;
 
-std::unique_ptr<StatsdBackend> GetStatsdBackend(std::string in,
+std::unique_ptr<StatsdBackend> GetStatsdBackend(base::TaskRunner* task_runner,
+                                                std::string in,
                                                 base::ScopedFile&& out) {
   return std::unique_ptr<StatsdBackend>(
-      new ExecStatsdBackend(std::move(in), std::move(out)));
+      new ExecStatsdBackend(task_runner, std::move(in), std::move(out)));
 }
 
 }  // namespace
 
-StatsdBackend::StatsdBackend(std::string input, base::ScopedFile output_wr)
-    : input_(std::move(input)), output_wr_(std::move(output_wr)) {}
+StatsdBackend::StatsdBackend(base::TaskRunner* task_runner,
+                             std::string input,
+                             base::ScopedFile output_wr)
+    : task_runner_(task_runner),
+      input_(std::move(input)),
+      output_wr_(std::move(output_wr)) {}
 
 StatsdBackend::~StatsdBackend() = default;
 
@@ -196,7 +229,8 @@ void StatsdDataSource::Start() {
   memcpy(&input[0], &size, sizeof(size));
   memcpy(&input[0] + sizeof(size), body.data(), size);
 
-  backend_ = GetStatsdBackend(std::move(input), std::move(output_.wr));
+  backend_ =
+      GetStatsdBackend(task_runner_, std::move(input), std::move(output_.wr));
 
   // Watch is removed on destruction.
   auto weak_this = weak_factory_.GetWeakPtr();
