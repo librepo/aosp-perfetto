@@ -18,6 +18,7 @@ import * as m from 'mithril';
 import {Actions} from '../common/actions';
 
 import {globals} from './globals';
+import {ctrlOrCmd} from './help_modal';
 import {createPage} from './pages';
 import {QueryTable} from './query_table';
 
@@ -165,7 +166,9 @@ export const AnalyzePage = createPage({
     return m(
         '.analyze-page',
         m(QueryInput),
-        m(QueryTable, {queryId: QUERY_ID}),
-    );
+        globals.queryResults.has(QUERY_ID) ?
+            m(QueryTable, {queryId: QUERY_ID}) :
+            m('header.overview',
+              `Press ${ctrlOrCmd()}+Enter to execute query`));
   },
 });

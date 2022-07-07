@@ -23,13 +23,16 @@ export function toggleHelp() {
   showHelp();
 }
 
+// Returns the appropriate modifier key (Ctrl or Cmd) depending on the platform.
+export function ctrlOrCmd(): 'Cmd'|'Ctrl' {
+  return window.navigator.platform.indexOf('Mac') !== -1 ? 'Cmd' : 'Ctrl';
+}
+
 function keycap(key: string) {
   return m('.keycap', key);
 }
 
 function showHelp() {
-  const ctrlOrCmd =
-      window.navigator.platform.indexOf('Mac') !== -1 ? 'Cmd' : 'Ctrl';
   showModal({
     title: 'Perfetto Help',
     content: m(
@@ -92,7 +95,7 @@ function showHelp() {
                     'the one that is in focus (bold) is selected')),
             m('tr',
               m('td',
-                keycap(ctrlOrCmd),
+                keycap(ctrlOrCmd()),
                 ' + ',
                 keycap('['),
                 '/',
@@ -110,10 +113,10 @@ function showHelp() {
                 ' (with event or area selected)'),
               m('td', 'Mark the area (persistently)')),
             m('tr',
-              m('td', keycap(ctrlOrCmd), ' + ', keycap('a')),
+              m('td', keycap(ctrlOrCmd()), ' + ', keycap('a')),
               m('td', 'Select all')),
             m('tr',
-              m('td', keycap(ctrlOrCmd), ' + ', keycap('b')),
+              m('td', keycap(ctrlOrCmd()), ' + ', keycap('b')),
               m('td', 'Toggle display of sidebar')),
             m('tr', m('td', keycap('?')), m('td', 'Show help')),
             )),
