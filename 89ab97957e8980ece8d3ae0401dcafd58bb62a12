@@ -50,6 +50,24 @@
       "message": "@rsavitski I see a Perfetto CI failure that looks unrelated to my change and may be possibly flaky. Is there a way for me to trigger the test to be re-run, or should we bypass and submit anyways?",
       "revId": "89ab97957e8980ece8d3ae0401dcafd58bb62a12",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f622b4c_5528ae71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-07-07T13:52:06Z",
+      "side": 1,
+      "message": "Looks like a flake. Let\u0027s submit as is, the vote isn\u0027t blocking.\n\nIf you wanted to rerun the perfetto CI, you\u0027d need to push a new patchset, for example by editing the description.",
+      "parentUuid": "4ddae494_c14b03ae",
+      "revId": "89ab97957e8980ece8d3ae0401dcafd58bb62a12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
