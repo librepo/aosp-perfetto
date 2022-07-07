@@ -33,6 +33,190 @@
       "message": "Anna: can you do a first pass on this CL and we can discuss this? I\u0027ll do a final pass afterwards.",
       "revId": "37e4f7a85cc3e0f9e938901dd504d97a0dcf6e26",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b923c08_0e6fd4e9",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-07T14:07:35Z",
+      "side": 1,
+      "message": "I would just remove this if you\u0027re not parsing it.",
+      "range": {
+        "startLine": 773,
+        "startChar": 7,
+        "endLine": 778,
+        "endChar": 7
+      },
+      "revId": "37e4f7a85cc3e0f9e938901dd504d97a0dcf6e26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fc4ac7f_023ced87",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1295,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-07T14:07:35Z",
+      "side": 1,
+      "message": "I\u0027d move this below beside where you call enter to aid readability.",
+      "range": {
+        "startLine": 1294,
+        "startChar": 66,
+        "endLine": 1295,
+        "endChar": 62
+      },
+      "revId": "37e4f7a85cc3e0f9e938901dd504d97a0dcf6e26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb9f804e_99cad59d",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1299,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-07T14:07:35Z",
+      "side": 1,
+      "message": "Why are we passing true to an integer parameter?",
+      "range": {
+        "startLine": 1299,
+        "startChar": 50,
+        "endLine": 1299,
+        "endChar": 54
+      },
+      "revId": "37e4f7a85cc3e0f9e938901dd504d97a0dcf6e26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "823d41b6_7d837bfc",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-07T14:07:35Z",
+      "side": 1,
+      "message": "nit: here and below: we only capitalize the first leter of each word so ParseI2cReadEvent (and yes I see now that OOM above does not follow that convention - that\u0027s a mistake).",
+      "range": {
+        "startLine": 91,
+        "startChar": 7,
+        "endLine": 91,
+        "endChar": 24
+      },
+      "revId": "37e4f7a85cc3e0f9e938901dd504d97a0dcf6e26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b150b182_54be930c",
+        "filename": "src/trace_processor/importers/i2c/i2c_tracker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-07T14:07:35Z",
+      "side": 1,
+      "message": "Would restructure this as:\n```\nif (name.is_null())\n  return;\n\u003crest of your code\u003e\n```\n\nSame below.",
+      "range": {
+        "startLine": 26,
+        "startChar": 56,
+        "endLine": 27,
+        "endChar": 24
+      },
+      "revId": "37e4f7a85cc3e0f9e938901dd504d97a0dcf6e26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ae8f03e_56243ac8",
+        "filename": "src/trace_processor/importers/i2c/i2c_tracker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-07T14:07:35Z",
+      "side": 1,
+      "message": "Constructors and destructors should be at the top of cc files: please move it above.",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 76
+      },
+      "revId": "37e4f7a85cc3e0f9e938901dd504d97a0dcf6e26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24b4352d_3b3d0199",
+        "filename": "src/trace_processor/importers/i2c/i2c_tracker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-07T14:07:35Z",
+      "side": 1,
+      "message": "Please use base::StackString. i.e.\n```\nbase::StackString\u003c64\u003e i2c_str(\"i2c-%zu\", i);\ni2c_adapter_to_string_id_[i] \u003d context-\u003estorage-\u003eInternString(i2c_str.c_str());\n```",
+      "range": {
+        "startLine": 61,
+        "startChar": 48,
+        "endLine": 65,
+        "endChar": 46
+      },
+      "revId": "37e4f7a85cc3e0f9e938901dd504d97a0dcf6e26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bada146_54b46dbd",
+        "filename": "src/trace_processor/importers/i2c/i2c_tracker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-07T14:07:35Z",
+      "side": 1,
+      "message": "I2cTracker",
+      "range": {
+        "startLine": 35,
+        "startChar": 6,
+        "endLine": 35,
+        "endChar": 16
+      },
+      "revId": "37e4f7a85cc3e0f9e938901dd504d97a0dcf6e26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
