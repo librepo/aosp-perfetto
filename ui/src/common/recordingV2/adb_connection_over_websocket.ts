@@ -87,6 +87,10 @@ export class AdbConnectionOverWebsocket implements AdbConnection {
       this.streams.delete(stream);
     }
   }
+
+  canConnect(): Promise<boolean> {
+    return Promise.resolve(true);
+  }
 }
 
 // An AdbOverWebsocketStream is instantiated after the creation of a socket to

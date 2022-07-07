@@ -91,6 +91,13 @@ export interface RecordingTargetV2 {
   // asynchronous (Example: WebUSB) or synchronous (Example: Websocket).
   disconnect(disconnectMessage?: string): Promise<void>|void;
 
+  canConnect(): Promise<boolean>;
+
+  fetchTargetInfo(tracingSessionListener: TracingSessionListener):
+      Promise<void>;
+
+  // TODO: add method for populating the dynamic data, which calls
+  // 'createTracingSession'
   createTracingSession(tracingSessionListener: TracingSessionListener):
       Promise<TracingSession>;
 }
@@ -120,7 +127,8 @@ export interface TracingSession {
 // the connection protocol used(Ex: WebSocket, WebUsb).
 export interface AdbConnection {
   // Will establish a connection(a ByteStream) with the device.
-  connectSocket(path: string): Promise<ByteStream>;
+  connectSocket(path: string, shouldForce: boolean): Promise<ByteStream>;
+  canConnect(): Promise<boolean>;
 }
 
 // A stream for a connection between a target and a tracing session.

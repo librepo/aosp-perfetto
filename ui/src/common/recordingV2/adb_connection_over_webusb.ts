@@ -131,6 +131,28 @@ export class AdbConnectionOverWebusb implements AdbConnection {
     return this.openStream('localfilesystem:' + path);
   }
 
+  async canConnect(): Promise<boolean> {
+    // TODO: combine with code in the other method.
+    const interfaceAndEndpoint = findInterfaceAndEndpoint(this.device);
+    const {configurationValue, usbInterfaceNumber, endpoints} =
+        assertExists(interfaceAndEndpoint);
+    this.usbInterfaceNumber = usbInterfaceNumber;
+    this.usbReadEndpoint = this.findEndpointNumber(endpoints, 'in');
+    this.usbWriteEpEndpoint = this.findEndpointNumber(endpoints, 'out');
+    assertTrue(this.usbReadEndpoint >= 0 && this.usbWriteEpEndpoint >= 0);
+
+    try {
+      await this.device.open();
+      await this.device.selectConfiguration(configurationValue);
+      await this.device.claimInterface(usbInterfaceNumber);
+      // TODO: maybe put releaseInterface in 'finally' and wrap.
+      await this.device.releaseInterface(usbInterfaceNumber);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
   private async openStream(destination: string): Promise<AdbOverWebusbStream> {
     const streamId = ++this.lastStreamId;
     const connectingStream = defer<AdbOverWebusbStream>();
@@ -149,6 +171,9 @@ export class AdbConnectionOverWebusb implements AdbConnection {
 
     if (this.state === AdbState.DISCONNECTED) {
       await this.wrapUsb(this.device.open());
+      await this.wrapUsb(this.device.reset());
+
+
       // Setup USB endpoint.
       const interfaceAndEndpoint = findInterfaceAndEndpoint(this.device);
       const {configurationValue, usbInterfaceNumber, endpoints} =

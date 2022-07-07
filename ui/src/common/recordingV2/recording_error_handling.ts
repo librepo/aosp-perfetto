@@ -69,18 +69,20 @@ export async function wrapRecordingError<T>(
 // In this way, errors occuring at different levels of the recording process
 // can be handled in a central location.
 export function showRecordingModal(message: string): void {
+  console.log('in the recording modal: ' + message);
+  // TODO: make modal conditionals nicer
   if ([
         'Unable to claim interface.',
         'The specified endpoint is not part of a claimed and selected ' +
             'alternate interface.',
-      ].includes(message)) {
+      ].some((m) => message.includes(m))) {
     showWebUSBErrorV2();
   } else if (
       [
         'A transfer error has occurred.',
         'The device was disconnected.',
         'The transfer was cancelled.',
-      ].includes(message) ||
+      ].some((m) => message.includes(m)) ||
       isDeviceDisconnectedError(message)) {
     showConnectionLostError();
   } else if (message === ALLOW_USB_DEBUGGING) {
