@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e4a5737_954bfd84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-07T12:49:21Z",
+      "side": 1,
+      "message": "Super thanks and sorry fo rthe back and forth here. LG with some small final comments.\n\nLet\u0027s chat more when I am back to figure out if there is a way to avoid the implicit \"you should know that FinishTracePacket really implies the trace writer being stolen ... \" without too much downstream impact.",
+      "revId": "33a2b571e35456d389a5f47b2aa898b16e5f6749",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2c920c0_4ba22445",
+        "filename": "src/tracing/core/trace_writer_for_testing.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-07T12:49:21Z",
+      "side": 1,
+      "message": "as per offline chat, can you add a comment explaining that:\n1. nothing on the c++ side calls this, this is only for the case when this is ued from the C-API  side.\n2. The proto writes happen outside of the  Message, so we can\u0027t just rely on cur_packet_-\u003eFinalize() because the returned Message has no idea how many bytes have been written on the c side.",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 49
+      },
+      "revId": "33a2b571e35456d389a5f47b2aa898b16e5f6749",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3c88b9b_6dbd8143",
+        "filename": "src/tracing/core/trace_writer_impl.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-07T12:49:21Z",
+      "side": 1,
+      "message": "same here, can you add a comment explainin that all this code is only used when using the C api that steals the TraceWriter and the message cannotknow the size?",
+      "revId": "33a2b571e35456d389a5f47b2aa898b16e5f6749",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a5b66c7_fe944573",
+        "filename": "src/tracing/core/trace_writer_impl.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-07T12:49:21Z",
+      "side": 1,
+      "message": "out of curiosity why this if? can we just unconditionally call SetFlag? It does an or-operation anyways so seems idempotent. (% races, but the if won\u0027t help in that case if there is a race)",
+      "range": {
+        "startLine": 396,
+        "startChar": 2,
+        "endLine": 397,
+        "endChar": 44
+      },
+      "revId": "33a2b571e35456d389a5f47b2aa898b16e5f6749",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
