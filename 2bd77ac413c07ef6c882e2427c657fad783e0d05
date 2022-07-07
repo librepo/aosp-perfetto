@@ -204,6 +204,30 @@
       },
       "revId": "2bd77ac413c07ef6c882e2427c657fad783e0d05",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "716c495e_bf0f418e",
+        "filename": "src/traceconv/trace_to_profile.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-07T15:32:59Z",
+      "side": 1,
+      "message": "In that case, I think we should change the name of the method to match (i.e. call it ReadTraceUnfinalized).",
+      "parentUuid": "ad66d408_efc064b4",
+      "range": {
+        "startLine": 108,
+        "startChar": 7,
+        "endLine": 108,
+        "endChar": 16
+      },
+      "revId": "2bd77ac413c07ef6c882e2427c657fad783e0d05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
