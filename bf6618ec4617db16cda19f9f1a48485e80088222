@@ -16,6 +16,29 @@
       "message": "This change is ready for review.",
       "revId": "bf6618ec4617db16cda19f9f1a48485e80088222",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63d344e6_8a8a49d4",
+        "filename": "python/perfetto/trace_processor/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-07T11:57:56Z",
+      "side": 1,
+      "message": "This should be TraceProcessorException not BaseException",
+      "range": {
+        "startLine": 262,
+        "startChar": 13,
+        "endLine": 262,
+        "endChar": 26
+      },
+      "revId": "bf6618ec4617db16cda19f9f1a48485e80088222",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
