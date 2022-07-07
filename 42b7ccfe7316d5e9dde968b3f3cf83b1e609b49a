@@ -277,6 +277,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c17d9d1_9bc21ac3",
+        "filename": "src/traced/probes/statsd_client/statsd_data_source.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-07T09:47:45Z",
+      "side": 1,
+      "message": "Yeah I looked as well after and thought the same :(\nI\u0027ll put a TODO now so as not to block this but send a follow up now to fix that, I\u0027ll send that to Daniele probably.",
+      "parentUuid": "50585723_bdb56c35",
+      "range": {
+        "startLine": 134,
+        "startChar": 14,
+        "endLine": 134,
+        "endChar": 18
+      },
+      "revId": "42b7ccfe7316d5e9dde968b3f3cf83b1e609b49a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9b14dc7_d33e961f",
