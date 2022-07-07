@@ -111,6 +111,30 @@
       },
       "revId": "168bf12a3f7f699b5ccbca56b2e8db8a81f1b978",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ca25275_1b6d55d8",
+        "filename": "src/trace_processor/importers/common/slice_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-07-07T12:17:18Z",
+      "side": 1,
+      "message": "Yes, this makes sense.\n\nI\u0027ll remove all translation stuff from TrackEventParser, and also start calling StackPop in CompleteSlice - a mix of StackPop and direct pop_back is quite confusing.",
+      "parentUuid": "2f628a38_81b0e075",
+      "range": {
+        "startLine": 442,
+        "startChar": 46,
+        "endLine": 443,
+        "endChar": 44
+      },
+      "revId": "168bf12a3f7f699b5ccbca56b2e8db8a81f1b978",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
