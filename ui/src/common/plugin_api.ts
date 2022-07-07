@@ -12,7 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {Engine} from './engine';
+
+export interface PerfettoPlugin {}
+
+export const plugins: {[pluginId: string]: PerfettoPlugin} = {};
+
 export interface PluginInfo {
   pluginId: string;
-  activate: () => void;
+  activate: (engine: Engine) => PerfettoPlugin | void;
 }
