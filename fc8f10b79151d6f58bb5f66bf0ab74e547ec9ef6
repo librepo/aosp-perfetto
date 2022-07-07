@@ -16,6 +16,98 @@
       "message": "Ptal.",
       "revId": "fc8f10b79151d6f58bb5f66bf0ab74e547ec9ef6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d15a042e_03acc500",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-07T15:10:54Z",
+      "side": 1,
+      "message": "I see this was like this before but can\u0027t this before but please do not `assertExists` without an explanation in a comment about why this could never occur.",
+      "range": {
+        "startLine": 181,
+        "startChar": 8,
+        "endLine": 181,
+        "endChar": 42
+      },
+      "revId": "fc8f10b79151d6f58bb5f66bf0ab74e547ec9ef6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e7cc4f7_6d0cb269",
+        "filename": "ui/src/frontend/record_page_v2.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-07T15:10:54Z",
+      "side": 1,
+      "message": "nit:",
+      "range": {
+        "startLine": 75,
+        "startChar": 13,
+        "endLine": 75,
+        "endChar": 17
+      },
+      "revId": "fc8f10b79151d6f58bb5f66bf0ab74e547ec9ef6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17e04af6_ab4a40de",
+        "filename": "ui/src/frontend/record_page_v2.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-07T15:10:54Z",
+      "side": 1,
+      "message": "All the various options and cases are becoming quite complicated.\nIt may be worth introducing a controller with an explicit state machine in this file to handle the various possibilities.",
+      "range": {
+        "startLine": 77,
+        "startChar": 15,
+        "endLine": 77,
+        "endChar": 39
+      },
+      "revId": "fc8f10b79151d6f58bb5f66bf0ab74e547ec9ef6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0c29aac_3c7c273d",
+        "filename": "ui/src/frontend/record_page_v2.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-07T15:10:54Z",
+      "side": 1,
+      "message": "you can\u0027t `assertExists` here. Some one could have unset `recordingTargetV2` while you are calling `connectToRecordingTarget`",
+      "range": {
+        "startLine": 653,
+        "startChar": 14,
+        "endLine": 653,
+        "endChar": 45
+      },
+      "revId": "fc8f10b79151d6f58bb5f66bf0ab74e547ec9ef6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
