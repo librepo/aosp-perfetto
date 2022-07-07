@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9373d5c1_2d5b06a2",
+        "filename": "src/trace_processor/read_trace_internal.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-07-07T13:55:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e49ea839_73aadace",
+      "range": {
+        "startLine": 31,
+        "startChar": 39,
+        "endLine": 31,
+        "endChar": 51
+      },
+      "revId": "8945631da86ffe74dba5bcc890a2f9c9a669bca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00676a35_2dd80a42",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64d56900_240c2a81",
+        "filename": "src/trace_processor/trace_parsing_fuzzer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-07-07T13:55:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00676a35_2dd80a42",
+      "range": {
+        "startLine": 32,
+        "startChar": 11,
+        "endLine": 33,
+        "endChar": 21
+      },
+      "revId": "8945631da86ffe74dba5bcc890a2f9c9a669bca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "074de58b_595076db",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-07-06T13:54:57Z",
       "side": 1,
       "message": "I\u0027d do this after the notify_eof_called check.",
+      "range": {
+        "startLine": 1098,
+        "startChar": 44,
+        "endLine": 1100,
+        "endChar": 42
+      },
+      "revId": "8945631da86ffe74dba5bcc890a2f9c9a669bca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1782d163_4279f26e",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1100,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-07-07T13:55:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "074de58b_595076db",
       "range": {
         "startLine": 1098,
         "startChar": 44,
@@ -95,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b642f069_c9776779",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1106,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-07-07T13:55:38Z",
+      "side": 1,
+      "message": "Are you sure? This would make this a faster deprecation than we initially wanted.",
+      "parentUuid": "85d9b367_02285dda",
+      "range": {
+        "startLine": 1102,
+        "startChar": 27,
+        "endLine": 1106,
+        "endChar": 41
+      },
+      "revId": "8945631da86ffe74dba5bcc890a2f9c9a669bca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4f70a175_12b79353",
         "filename": "src/traceconv/trace_to_hprof.cc",
         "patchSetId": 8
@@ -106,6 +202,30 @@
       "writtenOn": "2022-07-06T13:54:57Z",
       "side": 1,
       "message": "Why are we doing this? Shouldn\u0027t be necessary afaik?",
+      "range": {
+        "startLine": 332,
+        "startChar": 17,
+        "endLine": 335,
+        "endChar": 24
+      },
+      "revId": "8945631da86ffe74dba5bcc890a2f9c9a669bca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "597dc21f_ab6cdab1",
+        "filename": "src/traceconv/trace_to_hprof.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-07-07T13:55:38Z",
+      "side": 1,
+      "message": "What part? We shouldn\u0027t flush or notify end of file?",
+      "parentUuid": "4f70a175_12b79353",
       "range": {
         "startLine": 332,
         "startChar": 17,
@@ -139,6 +259,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7e7abe6_939630a1",
+        "filename": "src/traceconv/trace_to_json.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-07-07T13:55:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4df5542c_0bfc4238",
+      "range": {
+        "startLine": 95,
+        "startChar": 13,
+        "endLine": 96,
+        "endChar": 14
+      },
+      "revId": "8945631da86ffe74dba5bcc890a2f9c9a669bca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9125f161_4dc79bb7",
@@ -152,6 +296,30 @@
       "writtenOn": "2022-07-06T13:54:57Z",
       "side": 1,
       "message": "Why are we doing this? I don\u0027t think you need to change this here.",
+      "range": {
+        "startLine": 291,
+        "startChar": 0,
+        "endLine": 298,
+        "endChar": 16
+      },
+      "revId": "8945631da86ffe74dba5bcc890a2f9c9a669bca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b87791d_3c01c59d",
+        "filename": "src/traceconv/trace_to_systrace.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-07-07T13:55:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9125f161_4dc79bb7",
       "range": {
         "startLine": 291,
         "startChar": 0,
