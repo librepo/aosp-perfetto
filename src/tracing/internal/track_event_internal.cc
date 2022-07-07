@@ -109,7 +109,7 @@ std::atomic<int> TrackEventInternal::session_count_{};
 
 // static
 bool TrackEventInternal::Initialize(
-    const TrackEventCategoryRegistry& registry,
+    const std::vector<const TrackEventCategoryRegistry*> registries,
     bool (*register_data_source)(const DataSourceDescriptor&)) {
   if (!g_main_thread)
     g_main_thread = perfetto::base::GetThreadId();
@@ -118,22 +118,25 @@ bool TrackEventInternal::Initialize(
   dsd.set_name("track_event");
 
   protozero::HeapBuffered<protos::pbzero::TrackEventDescriptor> ted;
-  for (size_t i = 0; i < registry.category_count(); i++) {
-    auto category = registry.GetCategory(i);
-    // Don't register group categories.
-    if (category->IsGroup())
-      continue;
-    auto cat = ted->add_available_categories();
-    cat->set_name(category->name);
-    if (category->description)
-      cat->set_description(category->description);
-    for (const auto& tag : category->tags) {
-      if (tag)
-        cat->add_tags(tag);
+  for (const auto* registry : registries) {
+    for (size_t i = 0; i < registry->category_count(); i++) {
+      auto category = registry->GetCategory(i);
+      // Don't register group categories.
+      if (category->IsGroup())
+        continue;
+      auto cat = ted->add_available_categories();
+      cat->set_name(category->name);
+      if (category->description)
+        cat->set_description(category->description);
+      for (const auto& tag : category->tags) {
+        if (tag)
+          cat->add_tags(tag);
+      }
+      // Disabled-by-default categories get a "slow" tag.
+      if (!strncmp(category->name, kLegacySlowPrefix,
+                   strlen(kLegacySlowPrefix)))
+        cat->add_tags(kSlowTag);
     }
-    // Disabled-by-default categories get a "slow" tag.
-    if (!strncmp(category->name, kLegacySlowPrefix, strlen(kLegacySlowPrefix)))
-      cat->add_tags(kSlowTag);
   }
   dsd.set_track_event_descriptor_raw(ted.SerializeAsString());
 
@@ -169,12 +172,14 @@ void TrackEventInternal::RemoveSessionObserver(
 
 // static
 void TrackEventInternal::EnableTracing(
-    const TrackEventCategoryRegistry& registry,
+    const std::vector<const TrackEventCategoryRegistry*> registries,
     const protos::gen::TrackEventConfig& config,
     const DataSourceBase::SetupArgs& args) {
-  for (size_t i = 0; i < registry.category_count(); i++) {
-    if (IsCategoryEnabled(registry, config, *registry.GetCategory(i)))
-      registry.EnableCategoryForInstance(i, args.internal_instance_index);
+  for (const auto& registry : registries) {
+    for (size_t i = 0; i < registry->category_count(); i++) {
+      if (IsCategoryEnabled(*registry, config, *registry->GetCategory(i)))
+        registry->EnableCategoryForInstance(i, args.internal_instance_index);
+    }
   }
   ForEachObserver([&](TrackEventSessionObserver*& o) {
     if (o)
@@ -195,15 +200,18 @@ void TrackEventInternal::OnStart(const DataSourceBase::StartArgs& args) {
 
 // static
 void TrackEventInternal::DisableTracing(
-    const TrackEventCategoryRegistry& registry,
+    const std::vector<const TrackEventCategoryRegistry*> registries,
     const DataSourceBase::StopArgs& args) {
   ForEachObserver([&](TrackEventSessionObserver*& o) {
     if (o)
       o->OnStop(args);
     return true;
   });
-  for (size_t i = 0; i < registry.category_count(); i++)
-    registry.DisableCategoryForInstance(i, args.internal_instance_index);
+  for (const auto& registry : registries) {
+    for (size_t i = 0; i < registry->category_count(); i++) {
+      registry->DisableCategoryForInstance(i, args.internal_instance_index);
+    }
+  }
 }
 
 // static
@@ -521,5 +529,17 @@ protos::pbzero::DebugAnnotation* TrackEventInternal::AddDebugAnnotation(
   return annotation;
 }
 
+void TrackEventDataSource::OnStart(const DataSourceBase::StartArgs& args) {
+  TrackEventInternal::OnStart(args);
+}
+
+std::mutex TrackEventDataSource::mu_;
+std::vector<const TrackEventCategoryRegistry*>* TrackEventDataSource::registries_;
+
 }  // namespace internal
+
+PERFETTO_DEFINE_DATA_SOURCE_STATIC_MEMBERS(
+    perfetto::internal::TrackEventDataSource,
+    perfetto::internal::TrackEventDataSourceTraits);
+
 }  // namespace perfetto

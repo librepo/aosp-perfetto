@@ -53,7 +53,8 @@ template <>
 struct TraceTimestampTraits<uint64_t> {
   static inline TraceTimestamp ConvertTimestampToTraceTimeNs(
       const uint64_t& timestamp) {
-    return {static_cast<uint32_t>(internal::TrackEventInternal::GetClockId()), timestamp};
+    return {static_cast<uint32_t>(internal::TrackEventInternal::GetClockId()),
+            timestamp};
   }
 };
 
@@ -85,14 +86,15 @@ static constexpr bool IsValidNormalTrack() {
 // Because the user can use arbitrary timestamp types, we can't compare against
 // any known base type here. Instead, we check that a track or a trace lambda
 // isn't being interpreted as a timestamp.
-template <typename T,
-          typename CanBeConvertedToNsCheck = decltype(
-              ::perfetto::TraceTimestampTraits<typename base::remove_cvref_t<
-                  T>>::ConvertTimestampToTraceTimeNs(std::declval<T>())),
-          typename NotTrackCheck =
-              typename std::enable_if<!IsValidNormalTrack<T>()>::type,
-          typename NotLambdaCheck =
-              typename std::enable_if<!IsValidTraceLambda<T>()>::type>
+template <
+    typename T,
+    typename CanBeConvertedToNsCheck =
+        decltype(::perfetto::TraceTimestampTraits<typename base::remove_cvref_t<
+                     T>>::ConvertTimestampToTraceTimeNs(std::declval<T>())),
+    typename NotTrackCheck =
+        typename std::enable_if<!IsValidNormalTrack<T>()>::type,
+    typename NotLambdaCheck =
+        typename std::enable_if<!IsValidTraceLambda<T>()>::type>
 static constexpr bool IsValidTimestamp() {
   return true;
 }
@@ -172,12 +174,81 @@ struct TrackEventDataSourceTraits : public perfetto::DefaultDataSourceTraits {
 
 // A generic track event data source which is instantiated once per track event
 // category namespace.
-template <typename DataSourceType, const TrackEventCategoryRegistry* Registry>
 class TrackEventDataSource
-    : public DataSource<DataSourceType, TrackEventDataSourceTraits> {
-  using Base = DataSource<DataSourceType, TrackEventDataSourceTraits>;
+    : public DataSource<TrackEventDataSource, TrackEventDataSourceTraits> {
+  using Base = DataSource<TrackEventDataSource, TrackEventDataSourceTraits>;
 
  public:
+  // DataSource implementation.
+  void OnSetup(const DataSourceBase::SetupArgs& args) override {
+    auto config_raw = args.config->track_event_config_raw();
+    bool ok = config_.ParseFromArray(config_raw.data(), config_raw.size());
+    PERFETTO_DCHECK(ok);
+
+    std::unique_lock<std::mutex> lock(mu_);
+    if (!registries_) {
+      registries_ = new std::vector<const TrackEventCategoryRegistry*>;
+    }
+    TrackEventInternal::EnableTracing(*registries_, config_, args);
+  }
+
+  void OnStart(const DataSourceBase::StartArgs& args) override;
+  void OnStop(const DataSourceBase::StopArgs& args) override {
+    std::unique_lock<std::mutex> lock(mu_);
+    if (!registries_) {
+      registries_ = new std::vector<const TrackEventCategoryRegistry*>;
+    }
+    TrackEventInternal::DisableTracing(*registries_, args);
+  }
+
+  void WillClearIncrementalState(
+      const DataSourceBase::ClearIncrementalStateArgs& args) override {
+    TrackEventInternal::WillClearIncrementalState(args);
+  }
+
+  static bool AddRegistry(const TrackEventCategoryRegistry* registry) {
+    // Registration is performed out-of-line so users don't need to depend on
+    // DataSourceDescriptor C++ bindings.
+    std::unique_lock<std::mutex> lock(mu_);
+    if (!registries_) {
+      registries_ = new std::vector<const TrackEventCategoryRegistry*>;
+    }
+    registries_->push_back(registry);
+    if (registries_->size() == 1) {
+      return TrackEventInternal::Initialize(
+          *registries_,
+          [](const DataSourceDescriptor& dsd) { return Register(dsd); });
+    }
+    return TrackEventInternal::Initialize(*registries_,
+                                          [](const DataSourceDescriptor& dsd) {
+                                            UpdateDescriptor(dsd);
+                                            return true;
+                                          });
+  }
+
+  const protos::gen::TrackEventConfig& GetConfig() const { return config_; }
+
+  static void ResetForTesting() {
+    if (registries_) {
+      delete registries_;
+      registries_ = nullptr;
+    }
+  }
+
+ private:
+  // Config for the current tracing session.
+  protos::gen::TrackEventConfig config_;
+
+  static std::mutex mu_;
+  static std::vector<const TrackEventCategoryRegistry*>* registries_;
+};
+
+template <const TrackEventCategoryRegistry* Registry>
+class TrackEvent {
+ public:
+  using TraceContext = TrackEventDataSource::TraceContext;
+  static bool Register() { return TrackEventDataSource::AddRegistry(Registry); }
+
   // Add or remove a session observer for this track event data source. The
   // observer will be notified about started and stopped tracing sessions.
   // Returns |true| if the observer was successfully added (i.e., the maximum
@@ -190,36 +261,26 @@ class TrackEventDataSource
     TrackEventInternal::RemoveSessionObserver(observer);
   }
 
-  // DataSource implementation.
-  void OnSetup(const DataSourceBase::SetupArgs& args) override {
-    auto config_raw = args.config->track_event_config_raw();
-    bool ok = config_.ParseFromArray(config_raw.data(), config_raw.size());
-    PERFETTO_DCHECK(ok);
-    TrackEventInternal::EnableTracing(*Registry, config_, args);
-  }
-
-  void OnStart(const DataSourceBase::StartArgs& args) override {
-    TrackEventInternal::OnStart(args);
-  }
-
-  void OnStop(const DataSourceBase::StopArgs& args) override {
-    TrackEventInternal::DisableTracing(*Registry, args);
-  }
-
-  void WillClearIncrementalState(
-      const DataSourceBase::ClearIncrementalStateArgs& args) override {
-    TrackEventInternal::WillClearIncrementalState(args);
-  }
 
   static void Flush() {
-    Base::template Trace([](typename Base::TraceContext ctx) { ctx.Flush(); });
+    TrackEventDataSource::Trace(
+        [](TrackEventDataSource::TraceContext ctx) { ctx.Flush(); });
+  }
+
+  template <typename Callback>
+  static void Trace(Callback cb) {
+    TrackEventDataSource::Trace(cb);
+  }
+
+  template <typename Callback>
+  static void CallIfEnabled(Callback callback) PERFETTO_ALWAYS_INLINE {
+    TrackEventDataSource::CallIfEnabled(callback);
   }
 
   // Determine if *any* tracing category is enabled.
   static bool IsEnabled() {
     bool enabled = false;
-    Base::template CallIfEnabled(
-        [&](uint32_t /*instances*/) { enabled = true; });
+    CallIfEnabled([&](uint32_t /*instances*/) { enabled = true; });
     return enabled;
   }
 
@@ -233,7 +294,7 @@ class TrackEventDataSource
   static bool IsDynamicCategoryEnabled(
       const DynamicCategory& dynamic_category) {
     bool enabled = false;
-    Base::template Trace([&](typename Base::TraceContext ctx) {
+    TrackEventDataSource::Trace([&](TrackEventDataSource::TraceContext ctx) {
       enabled = IsDynamicCategoryEnabled(&ctx, dynamic_category);
     });
     return enabled;
@@ -246,7 +307,7 @@ class TrackEventDataSource
   template <typename Callback>
   static void CallIfCategoryEnabled(size_t category_index,
                                     Callback callback) PERFETTO_ALWAYS_INLINE {
-    Base::template CallIfEnabled<CategoryTracePointTraits>(
+    TrackEventDataSource::CallIfEnabled<CategoryTracePointTraits>(
         [&callback](uint32_t instances) { callback(instances); },
         {category_index});
   }
@@ -392,22 +453,12 @@ class TrackEventDataSource
         });
   }
 
-  // Initialize the track event library. Should be called before tracing is
-  // enabled.
-  static bool Register() {
-    // Registration is performed out-of-line so users don't need to depend on
-    // DataSourceDescriptor C++ bindings.
-    return TrackEventInternal::Initialize(
-        *Registry,
-        [](const DataSourceDescriptor& dsd) { return Base::Register(dsd); });
-  }
-
   // Record metadata about different types of timeline tracks. See Track.
   static void SetTrackDescriptor(const Track& track,
                                  const protos::gen::TrackDescriptor& desc) {
     PERFETTO_DCHECK(track.uuid == desc.uuid());
     TrackRegistry::Get()->UpdateTrack(track, desc.SerializeAsString());
-    Base::template Trace([&](typename Base::TraceContext ctx) {
+    TrackEventDataSource::Trace([&](TrackEventDataSource::TraceContext ctx) {
       TrackEventInternal::WriteTrackDescriptor(
           track, ctx.tls_inst_->trace_writer.get(), ctx.GetIncrementalState(),
           *ctx.GetCustomTlsState(), TrackEventInternal::GetTraceTime());
@@ -449,8 +500,6 @@ class TrackEventDataSource
     return TrackEventInternal::GetClockId();
   }
 
-  const protos::gen::TrackEventConfig& GetConfig() const { return config_; }
-
  private:
   // Each category has its own enabled/disabled state, stored in the category
   // registry.
@@ -489,7 +538,7 @@ class TrackEventDataSource
     const Category* static_category =
         CatTraits::GetStaticCategory(Registry, category);
     TraceWithInstances(
-        instances, category, [&](typename Base::TraceContext ctx) {
+        instances, category, [&](TrackEventDataSource::TraceContext ctx) {
           // If this category is dynamic, first check whether it's enabled.
           if (CatTraits::kIsDynamic &&
               !IsDynamicCategoryEnabled(
@@ -556,9 +605,9 @@ class TrackEventDataSource
                                  Lambda lambda) PERFETTO_ALWAYS_INLINE {
     using CatTraits = CategoryTraits<CategoryType>;
     if (CatTraits::kIsDynamic) {
-      Base::template TraceWithInstances(instances, std::move(lambda));
+      TrackEventDataSource::TraceWithInstances(instances, std::move(lambda));
     } else {
-      Base::template TraceWithInstances<CategoryTracePointTraits>(
+      TrackEventDataSource::TraceWithInstances<CategoryTracePointTraits>(
           instances, std::move(lambda), {CatTraits::GetStaticIndex(category)});
     }
   }
@@ -570,7 +619,7 @@ class TrackEventDataSource
       const TrackType& track,
       std::function<void(protos::pbzero::TrackDescriptor*)> callback) {
     TrackRegistry::Get()->UpdateTrack(track, std::move(callback));
-    Base::template Trace([&](typename Base::TraceContext ctx) {
+    TrackEventDataSource::Trace([&](TrackEventDataSource::TraceContext ctx) {
       TrackEventInternal::WriteTrackDescriptor(
           track, ctx.tls_inst_->trace_writer.get(), ctx.GetIncrementalState(),
           *ctx.GetCustomTlsState(), TrackEventInternal::GetTraceTime());
@@ -581,7 +630,7 @@ class TrackEventDataSource
   // per-trace writer cache or by falling back to computing it based on the
   // trace config for the given session.
   static bool IsDynamicCategoryEnabled(
-      typename Base::TraceContext* ctx,
+      TrackEventDataSource::TraceContext* ctx,
       const DynamicCategory& dynamic_category) {
     auto incr_state = ctx->GetIncrementalState();
     auto it = incr_state->dynamic_categories.find(dynamic_category.name);
@@ -591,19 +640,21 @@ class TrackEventDataSource
       auto ds = ctx->GetDataSourceLocked();
       Category category{Category::FromDynamicCategory(dynamic_category)};
       bool enabled = TrackEventInternal::IsCategoryEnabled(
-          *Registry, ds->config_, category);
+          *Registry, ds->GetConfig(), category);
       // TODO(skyostil): Cap the size of |dynamic_categories|.
       incr_state->dynamic_categories[dynamic_category.name] = enabled;
       return enabled;
     }
     return it->second;
   }
-
-  // Config for the current tracing session.
-  protos::gen::TrackEventConfig config_;
 };
 
 }  // namespace internal
+
+PERFETTO_DECLARE_DATA_SOURCE_STATIC_MEMBERS(
+    perfetto::internal::TrackEventDataSource,
+    perfetto::internal::TrackEventDataSourceTraits);
+
 }  // namespace perfetto
 
 #endif  // INCLUDE_PERFETTO_TRACING_INTERNAL_TRACK_EVENT_DATA_SOURCE_H_
