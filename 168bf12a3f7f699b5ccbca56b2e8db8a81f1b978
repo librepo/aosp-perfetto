@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "370eca14_96ae41dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-07-07T10:18:39Z",
+      "side": 1,
+      "message": "Not sure if I like this conceptually, so open to other suggestions.\n\nThe downsides are:\n- This adds another code/data path for args translation\n- This is not limited to TrackEventParser, and lives in a more general SliceTracker\n\nThe upside is that it fixes a real issue - there\u0027re incomplete slices in field traces, and their args are not translated.",
+      "revId": "168bf12a3f7f699b5ccbca56b2e8db8a81f1b978",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
