@@ -68,8 +68,31 @@ import {CpuSettings} from './recording/cpu_settings';
 import {GpuSettings} from './recording/gpu_settings';
 import {MemorySettings} from './recording/memory_settings';
 import {PowerSettings} from './recording/power_settings';
+import {couldNotClaimInterface} from './recording/recording_modal';
 import {RecordingSectionAttrs} from './recording/recording_sections';
 import {RecordingSettings} from './recording/recording_settings';
+
+// Wraps all cals to a recording target and handles the error that
+// can be thrown during these calls.
+async function connectToTarget(
+    target: RecordingTargetV2,
+    tracingSessionListener: TracingSessionListener,
+    executeConnection: () => void) {
+  const createSession = async () => {
+    try {
+      executeConnection();
+    } catch (e) {
+      tracingSessionListener.onError(e.message);
+    }
+  };
+
+  const canConnectResult = await target.canConnectWithoutContention();
+  if (canConnectResult) {
+    await createSession();
+  } else {
+    couldNotClaimInterface(createSession);
+  }
+}
 
 // Wraps a tracing session promise while the promise is being resolved (e.g.
 // while we are awaiting for ADB auth).
@@ -78,14 +101,10 @@ class TracingSessionWrapper {
   private isCancelled = false;
 
   constructor(private traceConfig: TraceConfig, target: RecordingTargetV2) {
-    target.createTracingSession(tracingSessionListener)
-        .then((s: TracingSession) => this.onSessionPromiseResolved(s), (e) => {
-          if (e instanceof RecordingError) {
-            tracingSessionListener.onError(e.message);
-          } else {
-            throw e;
-          }
-        });
+    connectToTarget(target, tracingSessionListener, async () => {
+      const session = await target.createTracingSession(tracingSessionListener);
+      this.onSessionPromiseResolved(session);
+    });
   }
 
   cancel() {
@@ -630,20 +649,11 @@ async function assignRecordingTarget(selectedTarget?: RecordingTargetV2) {
     return;
   }
 
-  try {
-    // We create a tracing session when first connecting to the device,
-    // in order to get the device information. Then, we cancel the tracing
-    // session so we don't hog the adb connection from `adb server`.
-    const session =
-        await recordingTargetV2.createTracingSession(tracingSessionListener);
-    session.cancel();
-  } catch (e) {
-    if (e instanceof RecordingError) {
-      tracingSessionListener.onError(e.message);
-    } else {
-      throw e;
-    }
-  }
+  // TODO: see if I can get rid of this assertExists
+  await connectToTarget(recordingTargetV2, tracingSessionListener, async () => {
+    await assertExists(recordingTargetV2)
+        .fetchTargetInfo(tracingSessionListener);
+  });
 }
 
 function getRecordContainer(subpage?: string): m.Vnode<any, any> {
