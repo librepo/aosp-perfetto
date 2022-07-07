@@ -54,11 +54,13 @@ int SymbolizeProfile(std::istream* input, std::ostream* output) {
   if (!ReadTrace(tp.get(), input))
     PERFETTO_FATAL("Failed to read trace.");
 
-  tp->NotifyEndOfFile();
+  tp->Flush();
 
   SymbolizeDatabase(
       tp.get(), symbolizer.get(),
       [output](const std::string& trace_proto) { *output << trace_proto; });
+
+  tp->NotifyEndOfFile();
   return 0;
 }
 
