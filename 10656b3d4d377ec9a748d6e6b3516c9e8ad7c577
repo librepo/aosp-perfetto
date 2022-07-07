@@ -193,6 +193,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e1b21b6_6c991a5b",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 835,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-07T16:12:33Z",
+      "side": 1,
+      "message": "Obsolete. It was taken care in another CL.",
+      "parentUuid": "1c162e2d_73a5d680",
+      "range": {
+        "startLine": 835,
+        "startChar": 4,
+        "endLine": 835,
+        "endChar": 18
+      },
+      "revId": "10656b3d4d377ec9a748d6e6b3516c9e8ad7c577",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df47010a_c62c9e41",
@@ -206,6 +230,30 @@
       "writtenOn": "2021-09-27T18:00:54Z",
       "side": 1,
       "message": "nit: was_ever_unbound_? I kept reading this as the initially-version :) Alternatively was_always_fully_bound_ if you want to avoid the negation.",
+      "range": {
+        "startLine": 252,
+        "startChar": 7,
+        "endLine": 252,
+        "endChar": 19
+      },
+      "revId": "10656b3d4d377ec9a748d6e6b3516c9e8ad7c577",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92c4a752_d6748098",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-07T16:12:33Z",
+      "side": 1,
+      "message": "Obsolete. It was taken care in another CL.",
+      "parentUuid": "df47010a_c62c9e41",
       "range": {
         "startLine": 252,
         "startChar": 7,
