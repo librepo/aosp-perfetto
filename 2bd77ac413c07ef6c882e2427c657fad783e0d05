@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b4c7d8f_05e9b9bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-07T14:00:53Z",
+      "side": 1,
+      "message": "Almost there - just a few more comments.",
+      "revId": "2bd77ac413c07ef6c882e2427c657fad783e0d05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75cf3d09_d5caaf14",
+        "filename": "src/trace_processor/read_trace.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-07T14:00:53Z",
+      "side": 1,
+      "message": "ReadTraceUnfinalized (general convention is to use American spelling for software).",
+      "range": {
+        "startLine": 85,
+        "startChar": 2,
+        "endLine": 85,
+        "endChar": 22
+      },
+      "revId": "2bd77ac413c07ef6c882e2427c657fad783e0d05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9638ce1_d0755378",
+        "filename": "src/trace_processor/read_trace_internal.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-07T14:00:53Z",
+      "side": 1,
+      "message": "ReadTraceUnfinalized\n\nAlso please add a comment here about what this function is doing.",
+      "range": {
+        "startLine": 31,
+        "startChar": 39,
+        "endLine": 31,
+        "endChar": 59
+      },
+      "revId": "2bd77ac413c07ef6c882e2427c657fad783e0d05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8e34593_6e4377a8",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1338,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-07T14:00:53Z",
+      "side": 1,
+      "message": "I would move this to the end of LoadTrace",
+      "range": {
+        "startLine": 1337,
+        "startChar": 48,
+        "endLine": 1338,
+        "endChar": 28
+      },
+      "revId": "2bd77ac413c07ef6c882e2427c657fad783e0d05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b866934c_3aee539c",
+        "filename": "src/traceconv/trace_to_profile.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-07T14:00:53Z",
+      "side": 1,
+      "message": "Should this not be ReadTraceUnfinalized?",
+      "range": {
+        "startLine": 108,
+        "startChar": 7,
+        "endLine": 108,
+        "endChar": 16
+      },
+      "revId": "2bd77ac413c07ef6c882e2427c657fad783e0d05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

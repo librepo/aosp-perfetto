@@ -189,6 +189,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43d9fa19_fc69e16b",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1106,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-07T14:00:53Z",
+      "side": 1,
+      "message": "Hmmmm fair point. Yeah let\u0027s leave it like this for now (but then we cannot destroy the trackers for a month or so - I guess that\u0027s fine).",
+      "parentUuid": "b642f069_c9776779",
+      "range": {
+        "startLine": 1102,
+        "startChar": 27,
+        "endLine": 1106,
+        "endChar": 41
+      },
+      "revId": "8945631da86ffe74dba5bcc890a2f9c9a669bca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f70a175_12b79353",
@@ -226,6 +250,30 @@
       "side": 1,
       "message": "What part? We shouldn\u0027t flush or notify end of file?",
       "parentUuid": "4f70a175_12b79353",
+      "range": {
+        "startLine": 332,
+        "startChar": 17,
+        "endLine": 335,
+        "endChar": 24
+      },
+      "revId": "8945631da86ffe74dba5bcc890a2f9c9a669bca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a24fd2c4_27f100cf",
+        "filename": "src/traceconv/trace_to_hprof.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-07T14:00:53Z",
+      "side": 1,
+      "message": "If you\u0027re calling ReadTrace, you shouldn\u0027t need to do either. ReadTrace will handle that for you surely?",
+      "parentUuid": "597dc21f_ab6cdab1",
       "range": {
         "startLine": 332,
         "startChar": 17,
