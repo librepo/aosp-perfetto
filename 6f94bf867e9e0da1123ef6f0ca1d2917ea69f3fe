@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b304f5a_deed0391",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-07T20:57:58Z",
+      "side": 1,
+      "message": "I\u0027ll need to set aside some more time for a full pass, mainly replying to other open comment threads. Thanks for progressing this, Mohit!",
+      "revId": "6f94bf867e9e0da1123ef6f0ca1d2917ea69f3fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a5c05b4_9eaef709",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-07T20:57:58Z",
+      "side": 1,
+      "message": "nit: OnStartupTracingSetupCallbackArgs might read a little better",
+      "range": {
+        "startLine": 224,
+        "startChar": 23,
+        "endLine": 224,
+        "endChar": 56
+      },
+      "revId": "6f94bf867e9e0da1123ef6f0ca1d2917ea69f3fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aab1aa62_b1ea8db8",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 805,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-07T20:57:58Z",
+      "side": 1,
+      "message": "nit: unnecessary blank line?",
+      "revId": "6f94bf867e9e0da1123ef6f0ca1d2917ea69f3fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1520b93_c9356bdd",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 951,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-07T20:57:58Z",
+      "side": 1,
+      "message": "e.g.: Checks if there is any matching startup tracing data source instance for a new SetupDataSource call. If so, moves the data source to this tracing session (and its target buffer) and returns true, otherwise returns false.",
+      "range": {
+        "startLine": 950,
+        "startChar": 0,
+        "endLine": 951,
+        "endChar": 61
+      },
+      "revId": "6f94bf867e9e0da1123ef6f0ca1d2917ea69f3fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5888383a_a315a0d6",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 952,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-07T20:57:58Z",
+      "side": 1,
+      "message": "MaybeAdoptStartupTracingDataSource?",
+      "range": {
+        "startLine": 952,
+        "startChar": 12,
+        "endLine": 952,
+        "endChar": 43
+      },
+      "revId": "6f94bf867e9e0da1123ef6f0ca1d2917ea69f3fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79022a87_51a6a78b",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 987,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-07T20:57:58Z",
+      "side": 1,
+      "message": "this should return from SetupDataSource() too, so we\u0027d probably want to return a bool and return from SetupDataSource() conditionally depending on the return value of AdoptStartupTracingInDataSource().",
+      "range": {
+        "startLine": 987,
+        "startChar": 8,
+        "endLine": 987,
+        "endChar": 14
+      },
+      "revId": "6f94bf867e9e0da1123ef6f0ca1d2917ea69f3fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

@@ -125,6 +125,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f0f59e06_8c5951e4",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-07T20:57:58Z",
+      "side": 1,
+      "message": "Yeah we use 10s in Chrome at the moment, but I could be convinced that something longer would be safer for Chrome. It is configurable afterall though, so 10s as default may be fine?",
+      "parentUuid": "919092d2_09097216",
+      "range": {
+        "startLine": 213,
+        "startChar": 26,
+        "endLine": 213,
+        "endChar": 31
+      },
+      "revId": "10656b3d4d377ec9a748d6e6b3516c9e8ad7c577",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b98b00cc_26f77288",
         "filename": "include/perfetto/tracing/tracing.h",
         "patchSetId": 8
@@ -311,6 +335,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d042567_fc266ae3",
+        "filename": "src/tracing/internal/tracing_backend_fake.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-07T20:57:58Z",
+      "side": 1,
+      "message": "In theory, we shouldn\u0027t be using default arguments on virtual functions at all (https://google.github.io/styleguide/cppguide.html#Default_Arguments), exactly because of this reason, yes. At least removing them from the overrides means we don\u0027t create subtle differences if we ever change the default in the base (and forget to change the defaults in the derived class).",
+      "parentUuid": "6210aaef_57ed9ad2",
+      "range": {
+        "startLine": 59,
+        "startChar": 46,
+        "endLine": 59,
+        "endChar": 50
+      },
+      "revId": "10656b3d4d377ec9a748d6e6b3516c9e8ad7c577",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14749f9b_a7d85c86",
@@ -324,6 +372,30 @@
       "writtenOn": "2021-09-27T18:00:54Z",
       "side": 1,
       "message": "This could use a comment -- why do we need to skip shutting these services down? (Should TryShutdown() handle this instead?)",
+      "range": {
+        "startLine": 265,
+        "startChar": 19,
+        "endLine": 265,
+        "endChar": 32
+      },
+      "revId": "10656b3d4d377ec9a748d6e6b3516c9e8ad7c577",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac97ae42_2429e253",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-07T20:57:58Z",
+      "side": 1,
+      "message": "Hm, we\u0027re not skipping shutdown for these, but instead we\u0027re also allowing shutdown if no shared_memory() exists -- returning true here means the service is unused and thus good to shutdown, by erasure from dead_services_, below.\n\n(I don\u0027t really recall why I needed to add this additional check though :/)",
+      "parentUuid": "14749f9b_a7d85c86",
       "range": {
         "startLine": 265,
         "startChar": 19,
@@ -418,6 +490,30 @@
       "side": 1,
       "message": "Here `ds` (FindDataSourceRes) contains only 3 fields - {DataSourceStaticState* static_state ; DataSourceState* internal_state; uint32_t instance_idx; }\n\nand we are capturing it by value for posting tasks. So it should be safe.",
       "parentUuid": "dc20cb47_8dce5ef7",
+      "range": {
+        "startLine": 1175,
+        "startChar": 47,
+        "endLine": 1175,
+        "endChar": 49
+      },
+      "revId": "10656b3d4d377ec9a748d6e6b3516c9e8ad7c577",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edd4f64b_c7a6530e",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1175,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-07T20:57:58Z",
+      "side": 1,
+      "message": "Yeah those pointers should be safe (the objects they point to are never destroyed or relocated). Moreover I think the point was to capture the internal state pointer (or the index, it doesn\u0027t really matter), so that we can compare this same instance slot in the AsyncEnd to check that it wasn\u0027t changed asynchronously.\n\nWe could also just pass DataSourceStaticState* and instance_idx directly instead if we\u0027re worried about the FindDataSourceRes struct changing in the future.",
+      "parentUuid": "65d0a949_42139db0",
       "range": {
         "startLine": 1175,
         "startChar": 47,
@@ -547,6 +643,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8e89a1fa_a10adafd",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2011,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-07T20:57:58Z",
+      "side": 1,
+      "message": "Does this still need to be addressed?",
+      "parentUuid": "4a3389e7_1fb9e92a",
+      "range": {
+        "startLine": 2011,
+        "startChar": 6,
+        "endLine": 2011,
+        "endChar": 12
+      },
+      "revId": "10656b3d4d377ec9a748d6e6b3516c9e8ad7c577",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6df42c53_ff1abc32",
         "filename": "src/tracing/internal/tracing_muxer_impl.h",
         "patchSetId": 8
@@ -605,6 +725,30 @@
       "writtenOn": "2021-09-27T18:00:54Z",
       "side": 1,
       "message": "Should we add a blocking version of SetupStartupTracing (or a blocking flag) for this? Alternatively, maybe it should always be blocking?",
+      "range": {
+        "startLine": 4125,
+        "startChar": 23,
+        "endLine": 4126,
+        "endChar": 26
+      },
+      "revId": "10656b3d4d377ec9a748d6e6b3516c9e8ad7c577",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dff77cf6_8a54b28a",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4126,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-07T20:57:58Z",
+      "side": 1,
+      "message": "That (always blocking) would be a possibility, if we can do so in such a way that works safely (avoiding lock order inversions and such) 😊",
+      "parentUuid": "13cfbeae_a0d05350",
       "range": {
         "startLine": 4125,
         "startChar": 23,

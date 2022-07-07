@@ -431,6 +431,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9467049f_a65ff053",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-07T20:57:58Z",
+      "side": 1,
+      "message": "I see there\u0027s a helper now (thanks!), but let\u0027s move the comment here back to the callsite of AdoptStartupTracingInDataSource().",
+      "parentUuid": "70bb3ad2_11848ab5",
+      "range": {
+        "startLine": 863,
+        "startChar": 5,
+        "endLine": 863,
+        "endChar": 10
+      },
+      "revId": "ed24a2ab24cc36bc946752d8234803b09138f109",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8db6e88d_e302f281",
         "filename": "src/tracing/internal/tracing_muxer_impl.cc",
         "patchSetId": 3
