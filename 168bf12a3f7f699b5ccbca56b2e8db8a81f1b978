@@ -63,6 +63,30 @@
       },
       "revId": "168bf12a3f7f699b5ccbca56b2e8db8a81f1b978",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e27ad294_798e9b4b",
+        "filename": "src/trace_processor/importers/common/slice_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-07T12:10:28Z",
+      "side": 1,
+      "message": "Good point: in that case can you rename this method to better reflect this. At first glance, it was not clear to me that this was only called from MaybeCloseStack.",
+      "parentUuid": "b6f47479_b899be8a",
+      "range": {
+        "startLine": 442,
+        "startChar": 46,
+        "endLine": 443,
+        "endChar": 44
+      },
+      "revId": "168bf12a3f7f699b5ccbca56b2e8db8a81f1b978",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
