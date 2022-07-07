@@ -87,6 +87,30 @@
       },
       "revId": "168bf12a3f7f699b5ccbca56b2e8db8a81f1b978",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f628a38_81b0e075",
+        "filename": "src/trace_processor/importers/common/slice_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-07T12:12:17Z",
+      "side": 1,
+      "message": "But even so, should we centralise all the translation here (i.e. move the translation to CompleteSlice) instead of spreading it out between TrackEventParser and here?",
+      "parentUuid": "e27ad294_798e9b4b",
+      "range": {
+        "startLine": 442,
+        "startChar": 46,
+        "endLine": 443,
+        "endChar": 44
+      },
+      "revId": "168bf12a3f7f699b5ccbca56b2e8db8a81f1b978",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
