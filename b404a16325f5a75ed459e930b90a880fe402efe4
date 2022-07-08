@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04133407_196bac5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-07-08T18:24:47Z",
+      "side": 1,
+      "message": "Thanks!\n\nI also noticed that we are going straight to the pivot table view mode rather than editing now, which is nice. A few thoughts around this (not for this patch):\n\n- Pivoting by category isn\u0027t really particularly useful as a default option — we probably should just pivot by name.\n\n- Let\u0027s aggregating by dur as well?\n\n- It would be nice to have a default sort order (either by count or duration, descending).",
+      "revId": "b404a16325f5a75ed459e930b90a880fe402efe4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
