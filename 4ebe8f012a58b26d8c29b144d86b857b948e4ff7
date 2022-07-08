@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "4ebe8f012a58b26d8c29b144d86b857b948e4ff7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4772467_c0d2dbf8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-07-08T08:37:13Z",
+      "side": 1,
+      "message": "Flipping Presubmit-Ready for CI bot to send a link to the UI build",
+      "revId": "4ebe8f012a58b26d8c29b144d86b857b948e4ff7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
