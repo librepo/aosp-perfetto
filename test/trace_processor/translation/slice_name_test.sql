@@ -1,1 +1,1 @@
-SELECT name FROM slice ORDER BY name;
+SELECT ts FROM slice ORDER BY name;
