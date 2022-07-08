@@ -68,6 +68,24 @@
       "parentUuid": "04509120_4d226df5",
       "revId": "4ebe8f012a58b26d8c29b144d86b857b948e4ff7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cc7e9e2_5d60db0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-07-08T11:09:44Z",
+      "side": 1,
+      "message": "Fair point, but I think having those two at the same time is quite ugly, especially with the fact that the hotkey in textarea\u0027s hint and in message in the box differ: \"Cmd/Ctrl + Enter\" and \"Ctrl+Enter\". If you think the bar on the bottom is an improvement (personally I don\u0027t have a strong preference), remove the hint in the text area to avoid duplication",
+      "parentUuid": "ca4efdba_5de30314",
+      "revId": "4ebe8f012a58b26d8c29b144d86b857b948e4ff7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
