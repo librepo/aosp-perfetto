@@ -50,6 +50,24 @@
       "message": "I think those two are redundant, don\u0027t you think? https://screenshot.googleplex.com/8tdC793WuWtk8eS",
       "revId": "4ebe8f012a58b26d8c29b144d86b857b948e4ff7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca4efdba_5de30314",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-07-08T09:49:59Z",
+      "side": 1,
+      "message": "The problem is that the former disappears as soon as you type anything, which leads to confusion for some first-time users (see example in b/238362090).",
+      "parentUuid": "04509120_4d226df5",
+      "revId": "4ebe8f012a58b26d8c29b144d86b857b948e4ff7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
