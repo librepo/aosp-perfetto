@@ -33,6 +33,23 @@
       "message": "Flipping Presubmit-Ready for CI bot to send a link to the UI build",
       "revId": "4ebe8f012a58b26d8c29b144d86b857b948e4ff7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04509120_4d226df5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-07-08T08:38:53Z",
+      "side": 1,
+      "message": "I think those two are redundant, don\u0027t you think? https://screenshot.googleplex.com/8tdC793WuWtk8eS",
+      "revId": "4ebe8f012a58b26d8c29b144d86b857b948e4ff7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
