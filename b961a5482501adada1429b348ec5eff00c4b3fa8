@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c83a52f_0f950a8b",
+        "filename": "test/trace_processor/translation/slice_name_test.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-08T17:08:58Z",
+      "side": 1,
+      "message": "Seems a mistake?",
+      "revId": "b961a5482501adada1429b348ec5eff00c4b3fa8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9486475_bcdfc037",
+        "filename": "tools/diff_test_trace_processor.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-08T17:08:58Z",
+      "side": 1,
+      "message": "Here and below. You can simplify this to:\n```\nreturn \"\\u001b[31m\" if USE_COLOR_CODES and not no_colors else \"\"\n```",
+      "range": {
+        "startLine": 52,
+        "startChar": 19,
+        "endLine": 55,
+        "endChar": 11
+      },
+      "revId": "b961a5482501adada1429b348ec5eff00c4b3fa8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34fc845b_7823b598",
+        "filename": "tools/diff_test_trace_processor.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-08T17:08:58Z",
+      "side": 1,
+      "message": "nit: no brackets",
+      "range": {
+        "startLine": 462,
+        "startChar": 6,
+        "endLine": 462,
+        "endChar": 19
+      },
+      "revId": "b961a5482501adada1429b348ec5eff00c4b3fa8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
