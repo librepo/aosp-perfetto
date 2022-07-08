@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35c12d88_863f1023",
+        "filename": "src/trace_processor/db/column_storage_overlay.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-08T14:37:28Z",
+      "side": 1,
+      "message": "Inlined.",
+      "parentUuid": "a2edc81e_81fc5a50",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 1
+      },
+      "revId": "e873527f190dabb54fd14d63425dc5a00e2c6034",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d82f623d_95b9dc37",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-07-07T09:09:23Z",
       "side": 1,
       "message": "Why not \"valid()\"? it.bool() will look weird",
+      "range": {
+        "startLine": 57,
+        "startChar": 13,
+        "endLine": 57,
+        "endChar": 19
+      },
+      "revId": "e873527f190dabb54fd14d63425dc5a00e2c6034",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf70c257_e8fb86bd",
+        "filename": "src/trace_processor/db/column_storage_overlay.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-08T14:37:28Z",
+      "side": 1,
+      "message": "This is an operator not a function. The intended usage is to be able to use in for loops like this:\n```\nfor (auto it \u003d overlay.IterateRows(); it; it.Next())\n```\n\nDoing this for iterators is pretty standard in C++.",
+      "parentUuid": "d82f623d_95b9dc37",
       "range": {
         "startLine": 57,
         "startChar": 13,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c740d89f_0f40325b",
+        "filename": "src/trace_processor/db/column_storage_overlay.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-08T14:37:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08505530_790f2db2",
+      "range": {
+        "startLine": 73,
+        "startChar": 40,
+        "endLine": 73,
+        "endChar": 41
+      },
+      "revId": "e873527f190dabb54fd14d63425dc5a00e2c6034",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31615947_d4f19752",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-07-07T09:09:23Z",
       "side": 1,
       "message": "something is off",
+      "range": {
+        "startLine": 141,
+        "startChar": 73,
+        "endLine": 142,
+        "endChar": 38
+      },
+      "revId": "e873527f190dabb54fd14d63425dc5a00e2c6034",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06d18394_34e08e6d",
+        "filename": "src/trace_processor/db/column_storage_overlay.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-08T14:37:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31615947_d4f19752",
       "range": {
         "startLine": 141,
         "startChar": 73,
