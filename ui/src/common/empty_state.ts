@@ -74,10 +74,15 @@ export function createEmptyNonSerializableState(): NonSerializableState {
             column:
                 {kind: 'regular', table: 'thread_slice', column: 'thread_dur'},
           },
+          {
+            aggregationFunction: 'SUM',
+            column: {kind: 'regular', table: 'slice', column: 'dur'},
+          },
           COUNT_AGGREGATION),
       constrainToArea: true,
       queryRequested: false,
       argumentNames: [],
+      sortCriteria: {column: COUNT_AGGREGATION.column, order: 'DESC'},
     },
   };
 }
