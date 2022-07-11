@@ -662,6 +662,33 @@ message AndroidProcessMetadata {
 
 // End of protos/perfetto/metrics/android/process_metadata.proto
 
+// Begin of protos/perfetto/metrics/android/jank_cuj_metric.proto
+
+message AndroidJankCujMetric {
+  repeated Cuj cuj = 1;
+
+  message Cuj {
+    optional int32 id = 1;
+    optional string name = 2;
+    optional AndroidProcessMetadata process = 3;
+    optional int64 ts = 4;
+    optional int64 dur = 5;
+    repeated Frame frame = 6;
+  }
+
+  message Frame {
+    // Index of the frame within the single user journey.
+    optional int64 frame_number = 1;
+    optional int64 vsync = 2;
+    optional int64 ts = 3;
+    optional int64 dur = 4;
+    optional int64 dur_unadjusted = 5;
+    optional bool app_missed = 6;
+  }
+}
+
+// End of protos/perfetto/metrics/android/jank_cuj_metric.proto
+
 // Begin of protos/perfetto/metrics/android/java_heap_histogram.proto
 
 message JavaHeapHistogram {
@@ -1627,7 +1654,7 @@ message TraceAnalysisStats {
 
 // Root message for all Perfetto-based metrics.
 //
-// Next id: 48
+// Next id: 49
 message TraceMetrics {
   reserved 4, 10, 13, 14, 16, 19;
 
@@ -1699,6 +1726,9 @@ message TraceMetrics {
 
   // Frame timing and jank root causes for system UI interactions.
   optional AndroidSysUiCujMetrics android_sysui_cuj = 27;
+
+  // TODO
+  optional AndroidJankCujMetric android_jank_cuj = 48;
 
   // Metric associated with hwcomposer.
   optional AndroidHwcomposerMetrics android_hwcomposer = 28;
