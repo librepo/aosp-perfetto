@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "269e5b69_4000018e",
+        "filename": "tools/download_changed_screenshots",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-07-11T13:15:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5daef761_ee7d1445",
+      "revId": "ff61bf25b8de35c28c0b7a83d41f9f3799c3a393",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30ce5012_caa4813b",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-07-11T13:03:49Z",
       "side": 1,
       "message": "nit: get_artifact_url(run, name) might avoid having the URL twice but up to you.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 111
+      },
+      "revId": "ff61bf25b8de35c28c0b7a83d41f9f3799c3a393",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f01b6d2_b386de66",
+        "filename": "tools/download_changed_screenshots",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-07-11T13:15:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30ce5012_caa4813b",
       "range": {
         "startLine": 25,
         "startChar": 0,
@@ -81,6 +123,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d71c06bc_9558bee5",
+        "filename": "tools/download_changed_screenshots",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-07-11T13:15:04Z",
+      "side": 1,
+      "message": "No opinion tbh, added `sys.exit(1)` in case it might be useful",
+      "parentUuid": "972c25ce_93bea5cc",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 37
+      },
+      "revId": "ff61bf25b8de35c28c0b7a83d41f9f3799c3a393",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d48beada_e5e286f7",
@@ -94,6 +160,24 @@
       "writtenOn": "2022-07-11T13:03:49Z",
       "side": 1,
       "message": "nit: Would be helpful to have an example of the URL in a comment for readers",
+      "revId": "ff61bf25b8de35c28c0b7a83d41f9f3799c3a393",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aa37d6f_df159668",
+        "filename": "ui/src/test/diff_viewer/script.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-07-11T13:15:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d48beada_e5e286f7",
       "revId": "ff61bf25b8de35c28c0b7a83d41f9f3799c3a393",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
