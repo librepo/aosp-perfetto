@@ -16,6 +16,23 @@
       "message": "ptal, thanks! I won\u0027t land until the protos/third_party stuff is resolved. I also split out the proto changes so there should be less to revert if it goes wrong again. ",
       "revId": "09db5b0ae8daae5934f0515ad3452d45805a522a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68356dfc_c148ac40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-07-11T12:41:19Z",
+      "side": 1,
+      "message": "Thanks! I think you can land this immediately, copybara will be blocked but we don\u0027t care at this point.\n\nAlso, is it possible to revert the parent of this CL without breaking this CL?\n\nThanks!",
+      "revId": "09db5b0ae8daae5934f0515ad3452d45805a522a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
