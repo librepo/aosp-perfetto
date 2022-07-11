@@ -57,10 +57,13 @@ class StatsdBackend {
   // output is a file descriptor that StatsdBackend will continously
   // write to until the backend is destoied. Normally ths would be the
   // 'write' side of a pipe.
-  StatsdBackend(std::string input, base::ScopedFile output_wr);
+  StatsdBackend(base::TaskRunner* task_runner,
+                std::string input,
+                base::ScopedFile output_wr);
   virtual ~StatsdBackend();
 
  protected:
+  base::TaskRunner* task_runner_;
   // Encoded ShellConfig which will be written to statsd stdin.
   std::string input_;
   // stdout file descriptor. Normally one end of a pipe.
