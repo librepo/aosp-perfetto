@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ad7a7ba0_9978a766",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2022-07-11T15:37:47Z",
+      "side": 1,
+      "message": "\"persisting stuff on disk!\" \u003c-- In and of itself, I wonder if this really is problematic? For instance, we persist binaries on the disk too, and reuse them later on (we don\u0027t also check the SHA of the binary, and assume the SHA persisted in a separate file is accurate).\n\n\"test infra even be allowed to fetch something from the network during a benchmark invocation\" \u003c-- I believe so. It currently fetches trace_processor from a cloud bucket, for instance.\n\nI do agree with some added complexity, though. However, my motivation behind this change was my assessment -- which can certainly be incorrect :-) -- that the relatively minor addition to complexity here is better than adding relatively major complexity and monitoring requirements/responsibilities for the alternative solution (i.e. setting up a separate autoroller).",
+      "parentUuid": "7df3d3cc_3b0bbe86",
+      "revId": "294287d15dbc3695c86477c99de95ce82edd2277",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ed28788a_ec60c763",
         "filename": "tools/get_perfetto_prebuilt.py",
         "patchSetId": 3
