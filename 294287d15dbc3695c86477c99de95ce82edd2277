@@ -56,6 +56,24 @@
       "message": "Rather than this can we download to tmp and atomically rename the files?",
       "revId": "294287d15dbc3695c86477c99de95ce82edd2277",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aef930ff_ba14363c",
+        "filename": "tools/get_perfetto_prebuilt.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-11T15:10:58Z",
+      "side": 1,
+      "message": "(In order to avoid the potential for a stale lock which I see as the main risk of this change while keeping some of the benefits (e.g. avoiding races/overwrites on the file) although not all of them (you\u0027ll end up downloading twice))",
+      "parentUuid": "7ae4e25e_3e62aa41",
+      "revId": "294287d15dbc3695c86477c99de95ce82edd2277",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
