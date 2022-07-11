@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d9946f7_912866c9",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 21
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-07-11T09:39:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6834e42_5d0460f0",
+      "range": {
+        "startLine": 130,
+        "startChar": 11,
+        "endLine": 130,
+        "endChar": 43
+      },
+      "revId": "57721b82dbf4a51106ec1a1c67124abbe532d707",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3c4da73_1757901b",
@@ -106,6 +130,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e51d781c_b31390df",
+        "filename": "ui/src/common/recordingV2/adb_file_handler.ts",
+        "patchSetId": 21
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-07-11T09:39:41Z",
+      "side": 1,
+      "message": "It\u0027s unclear to me whether the protocol does not support that. I hacked 2 AFHs and they worked in parallel.\n\nAnyway, since I don\u0027t see this explicitly stated in the documentation, I\u0027ll choose the more conservative option of assuming it\u0027s not possible.",
+      "parentUuid": "9fa27a2c_a7618d73",
+      "range": {
+        "startLine": 40,
+        "startChar": 8,
+        "endLine": 40,
+        "endChar": 18
+      },
+      "revId": "57721b82dbf4a51106ec1a1c67124abbe532d707",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b90c8e40_ee166122",
+        "filename": "ui/src/common/recordingV2/adb_file_handler.ts",
+        "patchSetId": 21
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-07-11T09:39:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3c4da73_1757901b",
+      "range": {
+        "startLine": 40,
+        "startChar": 19,
+        "endLine": 40,
+        "endChar": 29
+      },
+      "revId": "57721b82dbf4a51106ec1a1c67124abbe532d707",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9b1efee1_b93112d1",
         "filename": "ui/src/common/recordingV2/adb_file_handler.ts",
         "patchSetId": 21
@@ -117,6 +189,30 @@
       "writtenOn": "2022-07-07T13:28:25Z",
       "side": 1,
       "message": "it\u0027s imho a bit more readable if you make this a class function and unnest it, so this becomes:\n\n\n`byteStream.onStreamData \u003d (data) \u003d\u003e this.onStreamData(data);`\n\nand then add a private method below",
+      "range": {
+        "startLine": 44,
+        "startChar": 15,
+        "endLine": 44,
+        "endChar": 27
+      },
+      "revId": "57721b82dbf4a51106ec1a1c67124abbe532d707",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ff41368_b624d27a",
+        "filename": "ui/src/common/recordingV2/adb_file_handler.ts",
+        "patchSetId": 21
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-07-11T09:39:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b1efee1_b93112d1",
       "range": {
         "startLine": 44,
         "startChar": 15,
@@ -152,6 +248,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5bad6b9b_a48cbe9f",
+        "filename": "ui/src/common/recordingV2/adb_file_handler.ts",
+        "patchSetId": 21
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-07-11T09:39:41Z",
+      "side": 1,
+      "message": "The main problem I see with looking before `\\n` is that we receive multiple concatenated messages:\n\nIf you look at where \u0027OKAY\u0027 is sent: https://source.corp.google.com/search?q\u003d%22ID_OKAY%22%20f:file_sync_service.cpp%20%20%20\u0026sq\u003d\u0026ss\u003dpiper%2FGoogle%2Fandroid:packages%2Fmodules%2Fadb%2F and trace back to https://source.corp.google.com/android/packages/modules/adb/daemon/file_sync_service.cpp;l\u003d825-855, you\u0027ll see that it should be the last thing written in a message.\n\nHowever, we still receive messages like `\u0027OKAYFAIL\\npath too long\u0027` which shows that there are two messages concatenated.\n\nMy worry is that we will have another message prior to `FAIL`, which has a `\\n` in its contents.\n-----------------------------------------------------------------------------------\n\nOn the other hand the server can only reply with \u0027OKAY\u0027 or \u0027FAIL\u0027\n\nhttps://cs.android.com/android/platform/superproject/+/master:packages/modules/adb/SYNC.TXT;l\u003d14-15\n\nand \u0027OKAY\u0027 is never followed by something else, so the first \u0027FAIL\u0027 will be before the \u0027\\n\u0027.\n----------------------------------------------------------------------------------\n\nIn conclusion, I\u0027ll go with what you suggested.",
+      "parentUuid": "55e7ab47_0687f29d",
+      "range": {
+        "startLine": 51,
+        "startChar": 12,
+        "endLine": 51,
+        "endChar": 35
+      },
+      "revId": "57721b82dbf4a51106ec1a1c67124abbe532d707",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "49d5c611_1266d0f1",
         "filename": "ui/src/common/recordingV2/adb_file_handler.ts",
         "patchSetId": 21
@@ -163,6 +283,30 @@
       "writtenOn": "2022-07-07T13:28:25Z",
       "side": 1,
       "message": "output is IMHO a bad name because it\u0027s not obvious at all \"the output of what\" it is.",
+      "range": {
+        "startLine": 61,
+        "startChar": 8,
+        "endLine": 61,
+        "endChar": 14
+      },
+      "revId": "57721b82dbf4a51106ec1a1c67124abbe532d707",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a0e8c32_cc313fc8",
+        "filename": "ui/src/common/recordingV2/adb_file_handler.ts",
+        "patchSetId": 21
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-07-11T09:39:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49d5c611_1266d0f1",
       "range": {
         "startLine": 61,
         "startChar": 8,
@@ -196,6 +340,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d55c2524_c814224e",
+        "filename": "ui/src/common/recordingV2/adb_file_handler.ts",
+        "patchSetId": 21
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-07-11T09:39:41Z",
+      "side": 1,
+      "message": "It\u0027s the output of the AFH class as a whole to the stream.",
+      "parentUuid": "b85189c2_3b183757",
+      "range": {
+        "startLine": 73,
+        "startChar": 62,
+        "endLine": 73,
+        "endChar": 68
+      },
+      "revId": "57721b82dbf4a51106ec1a1c67124abbe532d707",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7cf4b13_50309da7",
@@ -209,6 +377,30 @@
       "writtenOn": "2022-07-07T13:28:25Z",
       "side": 1,
       "message": "why do you keep clearing the output on each iteration?\nSeems a very weird pattern. You pass something (called \"output\") in input once, and then keep resetting it, even though seems unused elsewher ein this loop\n \nWhy doesn\u0027t that happen in sendNextDataChunk?\n\nBUt in general, why doesn\u0027t this function send the current \u0027SEND...\u0027 string on its own, and then sendNextDataChunk sends the payload? Why are you trying to coalesce the SEND and the first chunk?",
+      "range": {
+        "startLine": 74,
+        "startChar": 5,
+        "endLine": 74,
+        "endChar": 40
+      },
+      "revId": "57721b82dbf4a51106ec1a1c67124abbe532d707",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6431ccc8_66854589",
+        "filename": "ui/src/common/recordingV2/adb_file_handler.ts",
+        "patchSetId": 21
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-07-11T09:39:41Z",
+      "side": 1,
+      "message": "I was trying to send one message less.",
+      "parentUuid": "c7cf4b13_50309da7",
       "range": {
         "startLine": 74,
         "startChar": 5,
@@ -242,6 +434,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f8df536_8ac522c7",
+        "filename": "ui/src/common/recordingV2/adb_targets_utils.ts",
+        "patchSetId": 21
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-07-11T09:39:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebfb853a_3aa4d35b",
+      "range": {
+        "startLine": 17,
+        "startChar": 21,
+        "endLine": 17,
+        "endChar": 28
+      },
+      "revId": "57721b82dbf4a51106ec1a1c67124abbe532d707",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ed36fbe_75f8c2d0",
@@ -255,6 +471,30 @@
       "writtenOn": "2022-07-07T13:28:25Z",
       "side": 1,
       "message": "this might be a bit too aggressice. How big is tracebox? What happens if somebody has a 4 mbit DSL? maybe make it 15-30s?",
+      "range": {
+        "startLine": 21,
+        "startChar": 13,
+        "endLine": 21,
+        "endChar": 35
+      },
+      "revId": "57721b82dbf4a51106ec1a1c67124abbe532d707",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd021077_18c08abe",
+        "filename": "ui/src/common/recordingV2/adb_targets_utils.ts",
+        "patchSetId": 21
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-07-11T09:39:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ed36fbe_75f8c2d0",
       "range": {
         "startLine": 21,
         "startChar": 13,
