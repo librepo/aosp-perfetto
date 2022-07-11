@@ -138,6 +138,16 @@ void TraceProcessorStorageImpl::NotifyEndOfFile() {
   context_.heap_profile_tracker->NotifyEndOfFile();
   context_.args_tracker->Flush();
   context_.process_tracker->NotifyEndOfFile();
+
+  auto keep_storage = std::move(context_.storage);
+  auto keep_heap_tracker = std::move(context_.heap_graph_tracker);
+  auto keep_clock_tracker = std::move(context_.clock_tracker);
+
+  context_.~TraceProcessorContext();
+  new (&context_) TraceProcessorContext();
+  context_.storage = std::move(keep_storage);
+  context_.heap_graph_tracker = std::move(keep_heap_tracker);
+  context_.clock_tracker = std::move(keep_clock_tracker);
 }
 
 }  // namespace trace_processor
