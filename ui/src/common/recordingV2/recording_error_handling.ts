@@ -15,6 +15,7 @@
 import {
   showAllowUSBDebugging,
   showConnectionLostError,
+  showFailedToPushBinary,
   showIssueParsingTheTracedResponse,
   showNoDeviceSelected,
   showWebsocketConnectionIssue,
@@ -24,6 +25,7 @@ import {
 import {
   WEBSOCKET_UNABLE_TO_CONNECT,
 } from './adb_connection_over_websocket';
+import {BINARY_PUSH_FAILURE} from './adb_file_handler';
 import {OnMessageCallback} from './recording_interfaces_v2';
 import {
   PARSING_UNABLE_TO_DECODE_METHOD,
@@ -85,6 +87,8 @@ export function showRecordingModal(message: string): void {
     showConnectionLostError();
   } else if (message === ALLOW_USB_DEBUGGING) {
     showAllowUSBDebugging();
+  } else if (message.includes(BINARY_PUSH_FAILURE)) {
+    showFailedToPushBinary(message.substring(message.indexOf(':') + 1));
   } else if (message === 'No device selected.') {
     showNoDeviceSelected();
   } else if (WEBSOCKET_UNABLE_TO_CONNECT === message) {
