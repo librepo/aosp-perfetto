@@ -16,6 +16,24 @@
       "message": "I wonder if this is something that would benefit from a test?",
       "revId": "3ce13285cdcc8e8dc1ce96bcf53433cd1c5cd2e1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9de63793_bce84c0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-07-11T08:32:20Z",
+      "side": 1,
+      "message": "Good point, I\u0027ll write a test in a follow-up",
+      "parentUuid": "6b4f94b0_26845935",
+      "revId": "3ce13285cdcc8e8dc1ce96bcf53433cd1c5cd2e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
