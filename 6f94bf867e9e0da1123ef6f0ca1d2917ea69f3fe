@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1412ae83_5dcf765e",
+        "filename": "examples/sdk/example_startup_trace.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-11T10:34:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1a95e84_24e8a0f8",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "6f94bf867e9e0da1123ef6f0ca1d2917ea69f3fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a751e2a7_3a446a6f",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-07-08T04:49:47Z",
       "side": 1,
       "message": "This doesn\u0027t match the comment above.",
+      "range": {
+        "startLine": 43,
+        "startChar": 28,
+        "endLine": 43,
+        "endChar": 42
+      },
+      "revId": "6f94bf867e9e0da1123ef6f0ca1d2917ea69f3fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de02731c_36f84616",
+        "filename": "examples/sdk/example_startup_trace.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-11T10:34:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a751e2a7_3a446a6f",
       "range": {
         "startLine": 43,
         "startChar": 28,
@@ -104,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a5a7988_0a355e02",
+        "filename": "examples/sdk/example_startup_trace.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-11T10:34:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db9e5271_83586d14",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 8
+      },
+      "revId": "6f94bf867e9e0da1123ef6f0ca1d2917ea69f3fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93896848_6a40321b",
@@ -117,6 +189,30 @@
       "writtenOn": "2022-07-08T04:49:47Z",
       "side": 1,
       "message": "This seems like a good use case for SetupStartupTracingBlocking.",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 8
+      },
+      "revId": "6f94bf867e9e0da1123ef6f0ca1d2917ea69f3fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "048be9fb_233f83a9",
+        "filename": "examples/sdk/example_startup_trace.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-11T10:34:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "93896848_6a40321b",
       "range": {
         "startLine": 68,
         "startChar": 2,
@@ -150,6 +246,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b15a166_4e8daff4",
+        "filename": "examples/sdk/example_startup_trace.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-11T10:34:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff0d2326_0522da71",
+      "range": {
+        "startLine": 116,
+        "startChar": 2,
+        "endLine": 116,
+        "endChar": 21
+      },
+      "revId": "6f94bf867e9e0da1123ef6f0ca1d2917ea69f3fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4515170_5d76768c",
@@ -163,6 +283,30 @@
       "writtenOn": "2022-07-08T04:49:47Z",
       "side": 1,
       "message": "Mention use_producer_provided_smb?",
+      "range": {
+        "startLine": 195,
+        "startChar": 49,
+        "endLine": 195,
+        "endChar": 55
+      },
+      "revId": "6f94bf867e9e0da1123ef6f0ca1d2917ea69f3fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f7af4da_3e016158",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-11T10:34:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4515170_5d76768c",
       "range": {
         "startLine": 195,
         "startChar": 49,
@@ -196,6 +340,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6385594a_a94b12a7",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-11T10:34:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a5c05b4_9eaef709",
+      "range": {
+        "startLine": 224,
+        "startChar": 23,
+        "endLine": 224,
+        "endChar": 56
+      },
+      "revId": "6f94bf867e9e0da1123ef6f0ca1d2917ea69f3fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eca60bd4_c044b8b1",
@@ -209,6 +377,24 @@
       "writtenOn": "2022-07-08T04:49:47Z",
       "side": 1,
       "message": "We could mention startup tracing here as a use case too.",
+      "revId": "6f94bf867e9e0da1123ef6f0ca1d2917ea69f3fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5790741b_08ac832a",
+        "filename": "include/perfetto/tracing/tracing_backend.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-11T10:34:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eca60bd4_c044b8b1",
       "revId": "6f94bf867e9e0da1123ef6f0ca1d2917ea69f3fe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -236,6 +422,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee60f4b8_5743a931",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-11T10:34:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b6e826d_336e6788",
+      "range": {
+        "startLine": 202,
+        "startChar": 4,
+        "endLine": 202,
+        "endChar": 33
+      },
+      "revId": "6f94bf867e9e0da1123ef6f0ca1d2917ea69f3fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aab1aa62_b1ea8db8",
@@ -253,6 +463,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f1f3177_223824d8",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 805,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-11T10:34:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aab1aa62_b1ea8db8",
+      "revId": "6f94bf867e9e0da1123ef6f0ca1d2917ea69f3fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1520b93_c9356bdd",
@@ -266,6 +494,30 @@
       "writtenOn": "2022-07-07T20:57:58Z",
       "side": 1,
       "message": "e.g.: Checks if there is any matching startup tracing data source instance for a new SetupDataSource call. If so, moves the data source to this tracing session (and its target buffer) and returns true, otherwise returns false.",
+      "range": {
+        "startLine": 950,
+        "startChar": 0,
+        "endLine": 951,
+        "endChar": 61
+      },
+      "revId": "6f94bf867e9e0da1123ef6f0ca1d2917ea69f3fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ad8630a_ad101265",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 951,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-11T10:34:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1520b93_c9356bdd",
       "range": {
         "startLine": 950,
         "startChar": 0,
@@ -299,6 +551,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c0ae1a1_ebfbb1b5",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 952,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-11T10:34:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5888383a_a315a0d6",
+      "range": {
+        "startLine": 952,
+        "startChar": 12,
+        "endLine": 952,
+        "endChar": 43
+      },
+      "revId": "6f94bf867e9e0da1123ef6f0ca1d2917ea69f3fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79022a87_51a6a78b",
@@ -312,6 +588,30 @@
       "writtenOn": "2022-07-07T20:57:58Z",
       "side": 1,
       "message": "this should return from SetupDataSource() too, so we\u0027d probably want to return a bool and return from SetupDataSource() conditionally depending on the return value of AdoptStartupTracingInDataSource().",
+      "range": {
+        "startLine": 987,
+        "startChar": 8,
+        "endLine": 987,
+        "endChar": 14
+      },
+      "revId": "6f94bf867e9e0da1123ef6f0ca1d2917ea69f3fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bef13fe_93b0e95f",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 987,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-11T10:34:25Z",
+      "side": 1,
+      "message": "Yeah.. My bad.",
+      "parentUuid": "79022a87_51a6a78b",
       "range": {
         "startLine": 987,
         "startChar": 8,
@@ -345,6 +645,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb1174ab_da6a8e1d",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1004,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-11T10:34:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58e62b35_f1ed2b7e",
+      "range": {
+        "startLine": 1004,
+        "startChar": 2,
+        "endLine": 1004,
+        "endChar": 15
+      },
+      "revId": "6f94bf867e9e0da1123ef6f0ca1d2917ea69f3fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "def39f46_66142da6",
@@ -358,6 +682,30 @@
       "writtenOn": "2022-07-08T04:49:47Z",
       "side": 1,
       "message": "Missing {}",
+      "range": {
+        "startLine": 2083,
+        "startChar": 6,
+        "endLine": 2083,
+        "endChar": 19
+      },
+      "revId": "6f94bf867e9e0da1123ef6f0ca1d2917ea69f3fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9749b1c6_eddc17e7",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2083,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-11T10:34:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "def39f46_66142da6",
       "range": {
         "startLine": 2083,
         "startChar": 6,
@@ -391,6 +739,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2a0efd3_a2d148ba",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2101,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-11T10:34:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6dbcbd19_d31bad6e",
+      "range": {
+        "startLine": 2101,
+        "startChar": 21,
+        "endLine": 2101,
+        "endChar": 32
+      },
+      "revId": "6f94bf867e9e0da1123ef6f0ca1d2917ea69f3fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20179050_3e792a09",
@@ -404,6 +776,30 @@
       "writtenOn": "2022-07-08T04:49:47Z",
       "side": 1,
       "message": "Ditto.",
+      "range": {
+        "startLine": 2169,
+        "startChar": 19,
+        "endLine": 2169,
+        "endChar": 33
+      },
+      "revId": "6f94bf867e9e0da1123ef6f0ca1d2917ea69f3fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaeb8a82_1f9d4361",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2169,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-11T10:34:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20179050_3e792a09",
       "range": {
         "startLine": 2169,
         "startChar": 19,

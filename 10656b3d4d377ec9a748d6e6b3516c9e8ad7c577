@@ -430,6 +430,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b7ca40f_7c6e3607",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-11T10:34:25Z",
+      "side": 1,
+      "message": "Also, we can\u0027t move this `if(!shared_memory())` check inside `SharedMemoryArbiter::TryShutDown()` because SharedMemoryArbiter members `shmem_abi_` object, which is not pointer, hence cannot do null-check.",
+      "parentUuid": "14749f9b_a7d85c86",
+      "range": {
+        "startLine": 265,
+        "startChar": 19,
+        "endLine": 265,
+        "endChar": 32
+      },
+      "revId": "10656b3d4d377ec9a748d6e6b3516c9e8ad7c577",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35daab80_f9baad0a",
@@ -715,6 +739,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fc66b37c_bcfd4daf",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2011,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-11T10:34:25Z",
+      "side": 1,
+      "message": "Probably Sami is referring to `if (session_it-\u003eis_aborting) return;`...\n\nSo that if startup tracing is aborted multiple times, it should be no-op in second abort call...\n\nbut i doubt there will be other problems in aborting multiple times.",
+      "parentUuid": "8e89a1fa_a10adafd",
+      "range": {
+        "startLine": 2011,
+        "startChar": 6,
+        "endLine": 2011,
+        "endChar": 12
+      },
+      "revId": "10656b3d4d377ec9a748d6e6b3516c9e8ad7c577",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6df42c53_ff1abc32",
         "filename": "src/tracing/internal/tracing_muxer_impl.h",
         "patchSetId": 8
@@ -797,6 +845,30 @@
       "side": 1,
       "message": "That (always blocking) would be a possibility, if we can do so in such a way that works safely (avoiding lock order inversions and such) 😊",
       "parentUuid": "13cfbeae_a0d05350",
+      "range": {
+        "startLine": 4125,
+        "startChar": 23,
+        "endLine": 4126,
+        "endChar": 26
+      },
+      "revId": "10656b3d4d377ec9a748d6e6b3516c9e8ad7c577",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ce33d51_e7b6dca6",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4126,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-11T10:34:25Z",
+      "side": 1,
+      "message": "yes. This is the only remaining TODO in this CL apart from covering tests.",
+      "parentUuid": "dff77cf6_8a54b28a",
       "range": {
         "startLine": 4125,
         "startChar": 23,
