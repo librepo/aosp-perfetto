@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7df3d3cc_3b0bbe86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-07-11T15:30:31Z",
+      "side": 1,
+      "message": "Driveby based on a surface level skim:\n* I agree with Hector that this is adding complexity (persisting stuff on disk!) and edge cases for user-oriented scripts.\n* Taking a step back, would test infra even be allowed to fetch something from the network during a benchmark invocation? This really sounds like something that should be explicitly prefetched or bundled.\n\nFeel free to start an internal chat to clarify requirements and logistics, but as-is, I am opposed to this change.",
+      "parentUuid": "d9d1700f_6ec00fbf",
+      "revId": "294287d15dbc3695c86477c99de95ce82edd2277",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ed28788a_ec60c763",
         "filename": "tools/get_perfetto_prebuilt.py",
         "patchSetId": 3
