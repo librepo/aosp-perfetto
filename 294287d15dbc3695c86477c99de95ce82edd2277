@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e32aa17b_52329177",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-11T15:03:48Z",
+      "side": 1,
+      "message": "I\u0027m concerned this introduces a bunch of extra complexity and error conditions here which are likely to cause issues in future. I skimmed crbug.com/1338581 but it was not immediately clear to me why this was necessary. It sounds like this might be being programmatically executed by a test harness?\n\nAfter a certain point of complexity chromium infra must handle fetching deps like trace_processor etc (and in fact I thought it already did) rather than reusing the scripts intended to make stuff simple for humans. Happy to have a meeting and find the right people from our side to find a solution :)",
+      "revId": "294287d15dbc3695c86477c99de95ce82edd2277",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed28788a_ec60c763",
+        "filename": "tools/get_perfetto_prebuilt.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-11T15:03:48Z",
+      "side": 1,
+      "message": "nit: please rerun this.",
+      "range": {
+        "startLine": 55,
+        "startChar": 43,
+        "endLine": 55,
+        "endChar": 64
+      },
+      "revId": "294287d15dbc3695c86477c99de95ce82edd2277",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ae4e25e_3e62aa41",
+        "filename": "tools/get_perfetto_prebuilt.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-11T15:03:48Z",
+      "side": 1,
+      "message": "Rather than this can we download to tmp and atomically rename the files?",
+      "revId": "294287d15dbc3695c86477c99de95ce82edd2277",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
