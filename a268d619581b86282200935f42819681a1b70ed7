@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "327f158c_534d6e76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-11T09:21:43Z",
+      "side": 1,
+      "message": "Thanks! Re the sorting side: As mentioned offline I would like to move to sortKey being a bag of attributes that we can sort and/or group by bit since this seems a strict improvement on the current situation I would be great to land this even so.\n\nRe the alternating track highlights: I\u0027m concerned that sorting isn\u0027t the best place to implement this UX as it may cause issues with other features. Perhaps in panel_container.ts we could add something? Happy to review that separately if you want to land the sorting bits now. ",
+      "revId": "a268d619581b86282200935f42819681a1b70ed7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbf5dd01_7798b5bb",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-11T09:21:43Z",
+      "side": 1,
+      "message": "I don\u0027t think this implementation of this UX will play well with e.g. moving tracks around, pinning tracks, adding tracks, removing tracks etc.\n\nIf we did this UX I think probably panel_container.ts (which gets a global view of the tracks in the order they are about to be rendered in) might be a better place to implement this.\n\nMaybe we could split this CL and land the sorting parts and handle this separately?",
+      "range": {
+        "startLine": 349,
+        "startChar": 0,
+        "endLine": 371,
+        "endChar": 7
+      },
+      "revId": "a268d619581b86282200935f42819681a1b70ed7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc333704_d58dcb0c",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-11T09:21:43Z",
+      "side": 1,
+      "message": "Please bump this.",
+      "revId": "a268d619581b86282200935f42819681a1b70ed7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c2cf24d_409a98e3",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 1437,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-11T09:21:43Z",
+      "side": 1,
+      "message": "nit: `it.tid \u003d\u003d\u003d null ? undefined : it.tid`\n\nis one less conditional to flip as a reader.",
+      "range": {
+        "startLine": 1437,
+        "startChar": 13,
+        "endLine": 1437,
+        "endChar": 49
+      },
+      "revId": "a268d619581b86282200935f42819681a1b70ed7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8787f96_59c80c46",
+        "filename": "ui/src/frontend/track_panel.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-11T09:21:43Z",
+      "side": 1,
+      "message": "nit: can we just use attrs (over this.attrs) here?\nStoring `this.attrs` like this class does is an anti-patter which I should clean up at somepoint.",
+      "range": {
+        "startLine": 74,
+        "startChar": 33,
+        "endLine": 74,
+        "endChar": 57
+      },
+      "revId": "a268d619581b86282200935f42819681a1b70ed7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "376730ca_6970f15e",
+        "filename": "ui/src/frontend/track_panel.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-11T09:21:43Z",
+      "side": 1,
+      "message": "nit: can ${backgroundColorClass} go here?",
+      "range": {
+        "startLine": 82,
+        "startChar": 61,
+        "endLine": 82,
+        "endChar": 62
+      },
+      "revId": "a268d619581b86282200935f42819681a1b70ed7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
