@@ -169,14 +169,50 @@ PERFETTO_PREBUILT_MANIFEST = [{
 def get_perfetto_prebuilt(tool_name, soft_fail=False, arch=None):
   """ Downloads the prebuilt, if necessary, and returns its path on disk. """
 
+  # --- get_perfetto_prebuilt() function starts here. ---
+  import contextlib, os, platform, sys
+  dir = os.path.join(
+      os.path.expanduser('~'), '.local', 'share', 'perfetto', 'prebuilts')
+  os.makedirs(dir, exist_ok=True)
+
+  # Helper function to enforce mutual exclusion over downloading the binary.
+  @contextlib.contextmanager
+  def binary_lock():
+    import errno, time
+    _LOCK_FILENAME = 'perfetto.lock'
+    lock_path = os.path.join(dir, _LOCK_FILENAME)
+    # Roughly how long to wait for a lock, before timing out?
+    _MAX_WAIT_FOR_LOCK_SECONDS = 300
+    total_backoff_so_far = 0
+    while True:
+      try:
+        lock_file = os.open(lock_path, os.O_CREAT | os.O_WRONLY | os.O_EXCL)
+        os.close(lock_file)
+        break
+      except OSError as error:
+        # Lock file already exists.
+        if error.errno == errno.EEXIST:
+          # Wait for a bit, before trying to acquire lock again.
+          _BACKOFF_SECONDS = 1
+          time.sleep(_BACKOFF_SECONDS)
+          total_backoff_so_far += _BACKOFF_SECONDS
+          if total_backoff_so_far >= _MAX_WAIT_FOR_LOCK_SECONDS:
+            raise TimeoutError(
+                'Unable to acquire lock ({} already exists) after {} seconds.'
+                .format(lock_path, total_backoff_so_far))
+        else:
+          raise error
+    try:
+      yield None
+    finally:
+      os.remove(lock_path)
+    # --- end of binary_lock() ---
+
   # The first time this is invoked, it downloads the |url| and caches it into
   # ~/.perfetto/prebuilts/$tool_name. On subsequent invocations it just runs the
   # cached version.
   def download_or_get_cached(file_name, url, sha256):
-    import os, hashlib, subprocess
-    dir = os.path.join(
-        os.path.expanduser('~'), '.local', 'share', 'perfetto', 'prebuilts')
-    os.makedirs(dir, exist_ok=True)
+    import hashlib, subprocess
     bin_path = os.path.join(dir, file_name)
     sha256_path = os.path.join(dir, file_name + '.sha256')
     needs_download = True
@@ -206,8 +242,6 @@ def get_perfetto_prebuilt(tool_name, soft_fail=False, arch=None):
     return bin_path
     # --- end of download_or_get_cached() ---
 
-  # --- get_perfetto_prebuilt() function starts here. ---
-  import os, platform, sys
   plat = sys.platform.lower()
   machine = platform.machine().lower()
   manifest_entry = None
@@ -229,11 +263,11 @@ def get_perfetto_prebuilt(tool_name, soft_fail=False, arch=None):
     raise Exception(
         ('No prebuilts available for %s-%s\n' % (plat, machine)) +
         'See https://perfetto.dev/docs/contributing/build-instructions')
-
-  return download_or_get_cached(
-      file_name=manifest_entry['file_name'],
-      url=manifest_entry['url'],
-      sha256=manifest_entry['sha256'])
+  with binary_lock():
+    return download_or_get_cached(
+        file_name=manifest_entry['file_name'],
+        url=manifest_entry['url'],
+        sha256=manifest_entry['sha256'])
 
 
 # END_SECTION_GENERATED_BY(roll-prebuilts)
