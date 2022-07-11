@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "879e566a_f347c01e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2022-07-11T12:40:11Z",
+      "side": 1,
+      "message": "Changing the packet-writing logic appears to be rather complicated and breakage-prone. We don\u0027t want to block the client library migration on it. So let me restore this CL as a reasonable workaround.\n\nEric, can you PTAL?",
+      "revId": "f8b65b5dc3c0ebe77b470556d29c92db4cafcad1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc07c780_3751ce52",
