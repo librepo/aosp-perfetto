@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc78a0ba_087493eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-07-11T23:25:12Z",
+      "side": 1,
+      "message": "Thanks, overall looks good! Just a few suggestions for the example app.",
+      "revId": "7522b3025091c0a81b92a5d9a025a3f8a1addfa8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b10ddbf_fc292885",
+        "filename": "examples/sdk/BUILD.gn",
+        "patchSetId": 25
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-07-11T23:25:12Z",
+      "side": 1,
+      "message": "Let\u0027s add this to CMakeLists.txt too",
+      "range": {
+        "startLine": 42,
+        "startChar": 12,
+        "endLine": 42,
+        "endChar": 33
+      },
+      "revId": "7522b3025091c0a81b92a5d9a025a3f8a1addfa8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fa062c6_4acd6945",
+        "filename": "examples/sdk/example_startup_trace.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-07-11T23:25:12Z",
+      "side": 1,
+      "message": "I guess we now need a system tracing service to be running? Let\u0027s add some instructions here on how to run this example.",
+      "range": {
+        "startLine": 17,
+        "startChar": 64,
+        "endLine": 17,
+        "endChar": 70
+      },
+      "revId": "7522b3025091c0a81b92a5d9a025a3f8a1addfa8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb91f1e5_2c16e735",
+        "filename": "examples/sdk/example_startup_trace.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-07-11T23:25:12Z",
+      "side": 1,
+      "message": "Can we make this also build against the amalgamated SDK headers like the other examples?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 29
+      },
+      "revId": "7522b3025091c0a81b92a5d9a025a3f8a1addfa8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57c2463d_4d2f8ac0",
+        "filename": "examples/sdk/example_startup_trace.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-07-11T23:25:12Z",
+      "side": 1,
+      "message": "Instead of this, can we use a session observer like in this other example: https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/examples/sdk/example_system_wide.cc;drc\u003d2778ac8ce8f0183a2651b2361601bbb3dc3c7413;l\u003d36",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 8
+      },
+      "revId": "7522b3025091c0a81b92a5d9a025a3f8a1addfa8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

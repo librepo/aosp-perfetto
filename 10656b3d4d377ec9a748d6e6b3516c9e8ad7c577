@@ -763,6 +763,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "661632d4_1c7f6f40",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2011,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-07-11T23:25:12Z",
+      "side": 1,
+      "message": "I *think* that\u0027s what I was referring to, but it was a while back :) We could `DCHECK(!session_it-\u003eis_aborting)` to guard against redundant aborts.",
+      "parentUuid": "fc66b37c_bcfd4daf",
+      "range": {
+        "startLine": 2011,
+        "startChar": 6,
+        "endLine": 2011,
+        "endChar": 12
+      },
+      "revId": "10656b3d4d377ec9a748d6e6b3516c9e8ad7c577",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6df42c53_ff1abc32",
         "filename": "src/tracing/internal/tracing_muxer_impl.h",
         "patchSetId": 8
