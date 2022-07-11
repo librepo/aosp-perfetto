@@ -18,6 +18,41 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea3afe58_bf1cb813",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2022-07-11T15:19:02Z",
+      "side": 1,
+      "message": "Thank you for your review :)!",
+      "revId": "294287d15dbc3695c86477c99de95ce82edd2277",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9d1700f_6ec00fbf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2022-07-11T15:19:02Z",
+      "side": 1,
+      "message": "Indeed, this does add some extra complexity, but I think it should be transparent for the majority of use cases of this script. In fact, where it\u0027s not so transparent, this change should be fixing incorrect behaviour (e.g. when get_perfetto_prebuilt is called in parallel).\n\nThe change where this is needed is primarily intended to allow generating Perfetto system traces from Telemetry benchmarks running locally. There does exist a separate autoroller for trace_processor (but not traceconv, which is what my changes need). However, given that Perfetto is already a part of Chromium, I thought that setting up a traceconv autoroller would be much greater complexity and resources needed (e.g. separate autoroller setup and monitoring, binaries on some cloud bucket, etc.) than this relatively basic change to make get_perfetto_prebuilt safer.\n\nWdyt?",
+      "parentUuid": "e32aa17b_52329177",
+      "revId": "294287d15dbc3695c86477c99de95ce82edd2277",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed28788a_ec60c763",
@@ -71,6 +106,24 @@
       "writtenOn": "2022-07-11T15:10:58Z",
       "side": 1,
       "message": "(In order to avoid the potential for a stale lock which I see as the main risk of this change while keeping some of the benefits (e.g. avoiding races/overwrites on the file) although not all of them (you\u0027ll end up downloading twice))",
+      "parentUuid": "7ae4e25e_3e62aa41",
+      "revId": "294287d15dbc3695c86477c99de95ce82edd2277",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71fa5673_6a000010",
+        "filename": "tools/get_perfetto_prebuilt.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2022-07-11T15:19:02Z",
+      "side": 1,
+      "message": "* Hmm, wouldn\u0027t rename just overwrite any preexisting files?\n* By \"stale lock\", do you mean the lock file remaining if something unexpected happens? If yes, that should be guarded against any exceptions (assuming os.close and os.remove themselves do not throw an exception -- which I thought was unlikely). For the unlikely cases, or \"adversarial\" cases, I added a timeout which allows for user intervention to delete to lock file.",
       "parentUuid": "7ae4e25e_3e62aa41",
       "revId": "294287d15dbc3695c86477c99de95ce82edd2277",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
