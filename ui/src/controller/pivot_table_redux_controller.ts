@@ -44,7 +44,7 @@ export const PIVOT_TABLE_REDUX_FLAG = featureFlags.register({
 });
 
 // Auxiliary class to build the tree from query response.
-class TreeBuilder {
+export class TreeBuilder {
   private readonly root: PivotTree;
   lastRow: ColumnType[];
   pivotColumns: number;
