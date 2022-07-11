@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5fb51fcb_f5900e49",
+        "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
+        "patchSetId": 20
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-07-11T10:49:56Z",
+      "side": 1,
+      "message": "What do you mean?\n\nI think all of the listeners will get the resolved value. This is what I\u0027m trying to do: have at most one QSS promise at any given time to avoid making concurrent QSS calls. That would complicate the logic and I don\u0027t see an advantage.\n\nI you run the below script, it will print the result twice:\n```\ninterface Deferred\u003cT\u003e extends Promise\u003cT\u003e {\n  readonly resolve: (value?: T|PromiseLike\u003cT\u003e) \u003d\u003e void;\n  readonly reject: (reason?: any) \u003d\u003e void;\n}\n\n// Create a promise with exposed resolve and reject callbacks.\nfunction defer\u003cT\u003e(): Deferred\u003cT\u003e {\n  let resolve \u003d null as any;\n  let reject \u003d null as any;\n  const p \u003d new Promise((res, rej) \u003d\u003e [resolve, reject] \u003d [res, rej]);\n  return Object.assign(p, {resolve, reject}) as any;\n}\n\ninterface DataSource {\n  name: string;\n  descriptor: unknown;\n}\n\nlet pendingMessage: Promise\u003cDataSource[]\u003e | undefined \u003d undefined;\n\nasync function bla(): Promise\u003cDataSource[]\u003e {\n    const bla \u003d defer\u003cDataSource[]\u003e();\n    setTimeout(() \u003d\u003e bla.resolve([{name: \u0027a\u0027, descriptor: 5}, {name: \u0027b\u0027, descriptor: [5, 7]}]), 2000);\n    return bla;\n}\n\nfunction foo(): Promise\u003cDataSource[]\u003e {\n    if (pendingMessage) {\n        return pendingMessage;\n    }\n    return pendingMessage \u003d bla();\n}\n\n\nasync function testFoo() {\n    console.log(await foo());\n    console.log(await foo());\n}\n\ntestFoo();\n```",
+      "parentUuid": "f4f57e1b_5dd0594e",
+      "range": {
+        "startLine": 95,
+        "startChar": 50,
+        "endLine": 95,
+        "endChar": 75
+      },
+      "revId": "5c50eba2a7d564383b10adf1bbe05a692e45e33d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1d3a9acd_e135349c",
         "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
         "patchSetId": 20
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d67d24e7_9140deff",
+        "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
+        "patchSetId": 20
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-07-11T10:49:56Z",
+      "side": 1,
+      "message": "Yes, I don\u0027t want to make multiple concurrent calls to QSS.",
+      "parentUuid": "1d3a9acd_e135349c",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 5
+      },
+      "revId": "5c50eba2a7d564383b10adf1bbe05a692e45e33d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f8dcbdd2_933525f7",
         "filename": "ui/src/frontend/recording/android_settings.ts",
         "patchSetId": 20
@@ -77,6 +125,30 @@
       "writtenOn": "2022-07-07T14:45:33Z",
       "side": 1,
       "message": "nit: you can unnest some of these nested conditions if you do instead:\n\n`if (dataSource.name !\u003d\u003d \u0027linux.ftrace\u0027) continue`",
+      "range": {
+        "startLine": 95,
+        "startChar": 6,
+        "endLine": 95,
+        "endChar": 47
+      },
+      "revId": "5c50eba2a7d564383b10adf1bbe05a692e45e33d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c91daf4_013f7cc5",
+        "filename": "ui/src/frontend/recording/android_settings.ts",
+        "patchSetId": 20
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-07-11T10:49:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8dcbdd2_933525f7",
       "range": {
         "startLine": 95,
         "startChar": 6,
@@ -112,6 +184,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1acb1395_c1f3789b",
+        "filename": "ui/src/frontend/recording/android_settings.ts",
+        "patchSetId": 20
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-07-11T10:49:56Z",
+      "side": 1,
+      "message": "I was thinking here: What does it mean if it\u0027s an empty list?\n\nIs there a case where there are no atrace categories and the list should be empty?",
+      "parentUuid": "0c557a65_ebce0152",
+      "range": {
+        "startLine": 98,
+        "startChar": 13,
+        "endLine": 98,
+        "endChar": 20
+      },
+      "revId": "5c50eba2a7d564383b10adf1bbe05a692e45e33d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3d00452e_6ff7d1cc",
         "filename": "ui/src/frontend/recording/android_settings.ts",
         "patchSetId": 20
@@ -123,6 +219,30 @@
       "writtenOn": "2022-07-07T14:45:33Z",
       "side": 1,
       "message": "why not `atrace.description || \u0027\u0027` ? What if it\u0027s not set in the proto?",
+      "range": {
+        "startLine": 105,
+        "startChar": 46,
+        "endLine": 105,
+        "endChar": 78
+      },
+      "revId": "5c50eba2a7d564383b10adf1bbe05a692e45e33d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11c70a0a_24582694",
+        "filename": "ui/src/frontend/recording/android_settings.ts",
+        "patchSetId": 20
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-07-11T10:49:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d00452e_6ff7d1cc",
       "range": {
         "startLine": 105,
         "startChar": 46,
