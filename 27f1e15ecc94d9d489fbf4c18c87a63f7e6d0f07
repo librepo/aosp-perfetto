@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3baa880_9a076a23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-11T13:52:38Z",
+      "side": 1,
+      "message": "Impressive stuff - very clean and easy to follow. I spent a bunch of time trying to figure out if there was something that could be improved but really couldn\u0027t find anything!\n\nOnly a comment about tests + can I ask you to separate the \"internal\" implementation details from something you would be comfortable people would rely on? I\u0027d put the internal stuff in a new jank/internal folder and leave the rest in jank/ - Anna will move everything in jank/ into the new \"standard library\" folder once we create it.",
+      "revId": "27f1e15ecc94d9d489fbf4c18c87a63f7e6d0f07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a5fffda_47c5403c",
+        "filename": "test/trace_processor/graphics/index",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-11T13:52:38Z",
+      "side": 1,
+      "message": "Given how much code is being added in this CL, I think a few more tests (especially looking at some of the edge cases) would be good.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 58
+      },
+      "revId": "27f1e15ecc94d9d489fbf4c18c87a63f7e6d0f07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
