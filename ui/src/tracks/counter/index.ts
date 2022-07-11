@@ -30,19 +30,23 @@ import {TrackButton, TrackButtonAttrs} from '../../frontend/track_panel';
 
 export const COUNTER_TRACK_KIND = 'CounterTrack';
 
-export type CounterScaleOptions = 'ZERO_BASED'|'MIN_MAX'|'DELTA_FROM_PREVIOUS';
+export type CounterScaleOptions =
+    'ZERO_BASED'|'MIN_MAX'|'DELTA_FROM_PREVIOUS'|'RATE';
 
 export interface Data extends TrackData {
   maximumValue: number;
   minimumValue: number;
   maximumDelta: number;
   minimumDelta: number;
+  maximumRate: number;
+  minimumRate: number;
   timestamps: Float64Array;
   lastIds: Float64Array;
   minValues: Float64Array;
   maxValues: Float64Array;
   lastValues: Float64Array;
   totalDeltas: Float64Array;
+  rate: Float64Array;
 }
 
 export interface Config {
@@ -153,6 +157,8 @@ class CounterTrackController extends TrackController<Config, Data> {
       minimumValue: this.minimumValue(),
       maximumDelta: this.maximumDeltaSeen,
       minimumDelta: this.minimumDeltaSeen,
+      maximumRate: 0,
+      minimumRate: 0,
       resolution,
       timestamps: new Float64Array(numRows),
       lastIds: new Float64Array(numRows),
@@ -160,6 +166,7 @@ class CounterTrackController extends TrackController<Config, Data> {
       maxValues: new Float64Array(numRows),
       lastValues: new Float64Array(numRows),
       totalDeltas: new Float64Array(numRows),
+      rate: new Float64Array(numRows),
     };
 
     const it = queryRes.iter({
@@ -170,13 +177,29 @@ class CounterTrackController extends TrackController<Config, Data> {
       'lastValue': NUM,
       'totalDelta': NUM,
     });
+    let lastValue = 0;
+    let lastTs = 0;
     for (let row = 0; it.valid(); it.next(), row++) {
-      data.timestamps[row] = fromNs(it.tsq);
+      const ts = fromNs(it.tsq);
+      const value = it.lastValue;
+      const rate = (value - lastValue) / (ts - lastTs);
+      lastTs = ts;
+      lastValue = value;
+
+      data.timestamps[row] = ts;
       data.lastIds[row] = it.lastId;
       data.minValues[row] = it.minValue;
       data.maxValues[row] = it.maxValue;
-      data.lastValues[row] = it.lastValue;
+      data.lastValues[row] = value;
       data.totalDeltas[row] = it.totalDelta;
+      data.rate[row] = rate;
+    }
+    // Ignores first entry on purpose.
+    for (let i = 1; i < numRows; ++i) {
+      const rate = data.rate[i];
+      data.rate[i - 1] = rate;
+      data.maximumRate = Math.max(data.maximumRate, rate);
+      data.minimumRate = Math.min(data.minimumRate, rate);
     }
     return data;
   }
@@ -235,7 +258,13 @@ function getCounterScaleAttribute(scale?: CounterScaleOptions):
         icon: 'show_chart',
       };
     case 'DELTA_FROM_PREVIOUS':
-      return {follower: 'ZERO_BASED', tooltip: 'delta', icon: 'bar_chart'};
+      return {follower: 'RATE', tooltip: 'delta', icon: 'bar_chart'};
+    case 'RATE':
+      return {
+        follower: 'ZERO_BASED',
+        tooltip: 'rate',
+        icon: 'signal_cellular_alt',
+      };
     case 'ZERO_BASED':
     default:
       return {
@@ -295,6 +324,7 @@ class CounterTrack extends Track<Config, Data> {
     assertTrue(data.timestamps.length === data.maxValues.length);
     assertTrue(data.timestamps.length === data.lastValues.length);
     assertTrue(data.timestamps.length === data.totalDeltas.length);
+    assertTrue(data.timestamps.length === data.rate.length);
 
     const scale: CounterScaleOptions = this.config.scale || 'ZERO_BASED';
 
@@ -309,6 +339,13 @@ class CounterTrack extends Track<Config, Data> {
       maxValues = data.totalDeltas;
       maximumValue = data.maximumDelta;
       minimumValue = data.minimumDelta;
+    }
+    if (scale === 'RATE') {
+      lastValues = data.rate;
+      minValues = data.rate;
+      maxValues = data.rate;
+      maximumValue = data.maximumRate;
+      minimumValue = data.minimumRate;
     }
 
     const endPx = Math.floor(timeScale.timeToPx(visibleWindowTime.end));
@@ -336,6 +373,8 @@ class CounterTrack extends Track<Config, Data> {
       yLabel = `${yMax / Math.pow(10, unitGroup * 3)} ${kUnits[unitGroup]}`;
       if (scale === 'DELTA_FROM_PREVIOUS') {
         yLabel += '\u0394';
+      } else if (scale === 'RATE') {
+        yLabel += '\u0394/t';
       }
     }
 
@@ -401,7 +440,15 @@ class CounterTrack extends Track<Config, Data> {
 
     if (this.hoveredValue !== undefined && this.hoveredTs !== undefined) {
       // TODO(hjd): Add units.
-      let text = scale === 'DELTA_FROM_PREVIOUS' ? 'delta: ' : 'value: ';
+      let text: string;
+      if (scale === 'DELTA_FROM_PREVIOUS') {
+        text = 'delta: ';
+      } else if (scale === 'RATE') {
+        text = 'delta/t: ';
+      } else {
+        text = 'value: ';
+      }
+
       text += `${this.hoveredValue.toLocaleString()}`;
 
       ctx.fillStyle = `hsl(${hue}, 45%, 75%)`;
