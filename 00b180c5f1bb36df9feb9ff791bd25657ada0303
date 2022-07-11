@@ -16,6 +16,23 @@
       "message": "PTAL, here\u0027s something to make Mesa\u0027s use of dlclose() work with Perfetto. I\u0027ll also put together a corresponding patch to Mesa, but I confirmed it works with a local test.",
       "revId": "00b180c5f1bb36df9feb9ff791bd25657ada0303",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2baf9996_f49b9940",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-07-11T07:36:20Z",
+      "side": 1,
+      "message": "Ah, looks like Primiano is out. Eric, wanna have a look?",
+      "revId": "00b180c5f1bb36df9feb9ff791bd25657ada0303",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
