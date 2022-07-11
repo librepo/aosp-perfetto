@@ -688,7 +688,7 @@ function getRecordContainer(subpage?: string): m.Vnode<any, any> {
   ]);
   for (const [section, component] of settingsSections.entries()) {
     pages.push(m(component, {
-      dataSources: [],
+      dataSources: targetInfo.dataSources,
       cssClass: maybeGetActiveCss(routePage, section),
     } as RecordingSectionAttrs));
   }
