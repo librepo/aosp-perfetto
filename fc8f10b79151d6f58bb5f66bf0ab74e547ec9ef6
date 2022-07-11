@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9e39df73_80e9ec49",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-07-11T16:26:21Z",
+      "side": 1,
+      "message": "Added a comment.\n```\n\u0027findInterfaceAndEndpoint\u0027 only returns a value if we can find an ADB\ninterface to the the WebUSB device. The following logic will only work\nif we can connect to the device using adb.\n```\n\nI could throw a `RecordingError` and show a modal. However, it\u0027s unclear to me when this case can occur. For instance, if we connect a device in fastboot, that won\u0027t even appear in device picker.",
+      "parentUuid": "d15a042e_03acc500",
+      "range": {
+        "startLine": 181,
+        "startChar": 8,
+        "endLine": 181,
+        "endChar": 42
+      },
+      "revId": "fc8f10b79151d6f58bb5f66bf0ab74e547ec9ef6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4e7cc4f7_6d0cb269",
         "filename": "ui/src/frontend/record_page_v2.ts",
         "patchSetId": 7
@@ -54,6 +78,30 @@
       "writtenOn": "2022-07-07T15:10:54Z",
       "side": 1,
       "message": "nit:",
+      "range": {
+        "startLine": 75,
+        "startChar": 13,
+        "endLine": 75,
+        "endChar": 17
+      },
+      "revId": "fc8f10b79151d6f58bb5f66bf0ab74e547ec9ef6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ef6516c_eef5e7ba",
+        "filename": "ui/src/frontend/record_page_v2.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-07-11T16:26:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e7cc4f7_6d0cb269",
       "range": {
         "startLine": 75,
         "startChar": 13,
@@ -89,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8a705f53_a683ac5f",
+        "filename": "ui/src/frontend/record_page_v2.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-07-11T16:26:21Z",
+      "side": 1,
+      "message": "Can we move this to a different change? I\u0027m not sure how that will look like yet, but it will involve moving many things around.",
+      "parentUuid": "17e04af6_ab4a40de",
+      "range": {
+        "startLine": 77,
+        "startChar": 15,
+        "endLine": 77,
+        "endChar": 39
+      },
+      "revId": "fc8f10b79151d6f58bb5f66bf0ab74e547ec9ef6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b0c29aac_3c7c273d",
         "filename": "ui/src/frontend/record_page_v2.ts",
         "patchSetId": 7
@@ -100,6 +172,30 @@
       "writtenOn": "2022-07-07T15:10:54Z",
       "side": 1,
       "message": "you can\u0027t `assertExists` here. Some one could have unset `recordingTargetV2` while you are calling `connectToRecordingTarget`",
+      "range": {
+        "startLine": 653,
+        "startChar": 14,
+        "endLine": 653,
+        "endChar": 45
+      },
+      "revId": "fc8f10b79151d6f58bb5f66bf0ab74e547ec9ef6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2190f726_5a2fe844",
+        "filename": "ui/src/frontend/record_page_v2.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-07-11T16:26:21Z",
+      "side": 1,
+      "message": "I was thinking recordingTargetV2 can not be reassigned but now that I think again, there is an edge case where it can be reassigned.",
+      "parentUuid": "b0c29aac_3c7c273d",
       "range": {
         "startLine": 653,
         "startChar": 14,
