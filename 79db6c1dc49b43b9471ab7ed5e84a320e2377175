@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4914bd7_e278ee2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-07-12T21:28:23Z",
+      "side": 1,
+      "message": "Lalit, mind +2ing as well? Think I ruined the approvals by asking gerrit to rebase and becoming an uploader.",
+      "revId": "79db6c1dc49b43b9471ab7ed5e84a320e2377175",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
