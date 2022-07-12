@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61103241_40c80285",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-12T09:03:09Z",
+      "side": 1,
+      "message": "Nice!",
+      "revId": "7522b3025091c0a81b92a5d9a025a3f8a1addfa8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b10ddbf_fc292885",
@@ -89,6 +106,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2d6144c6_0517ed32",
+        "filename": "examples/sdk/example_startup_trace.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-12T09:03:09Z",
+      "side": 1,
+      "message": "Consider making this a helper method (GetTraceConfig() or similar) so we\u0027re sure they are equivalent configs in StartStartupTracing() and StartTracing().",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 48
+      },
+      "revId": "7522b3025091c0a81b92a5d9a025a3f8a1addfa8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "57c2463d_4d2f8ac0",
         "filename": "examples/sdk/example_startup_trace.cc",
         "patchSetId": 25
@@ -105,6 +145,202 @@
         "startChar": 2,
         "endLine": 66,
         "endChar": 8
+      },
+      "revId": "7522b3025091c0a81b92a5d9a025a3f8a1addfa8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbb797c7_8923e6ad",
+        "filename": "examples/sdk/example_startup_trace.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-12T09:03:09Z",
+      "side": 1,
+      "message": "(And maybe add a TODO to replace/augment this with an example of SetupStartupTracingBlocking once it\u0027s supported)",
+      "parentUuid": "57c2463d_4d2f8ac0",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 8
+      },
+      "revId": "7522b3025091c0a81b92a5d9a025a3f8a1addfa8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dc17827_ba4ef51f",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-12T09:03:09Z",
+      "side": 1,
+      "message": "Probably also can remove these comments, I think we have TODOs for them in the muxer code.",
+      "range": {
+        "startLine": 132,
+        "startChar": 1,
+        "endLine": 138,
+        "endChar": 23
+      },
+      "revId": "7522b3025091c0a81b92a5d9a025a3f8a1addfa8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "972758e9_250d3822",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-12T09:03:09Z",
+      "side": 1,
+      "message": "We can probably get rid of this comment now (I used this mainly to convince myself how to implement this all 😊).",
+      "revId": "7522b3025091c0a81b92a5d9a025a3f8a1addfa8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08ee0a52_c014b00b",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-12T09:03:09Z",
+      "side": 1,
+      "message": "Let\u0027s move this to the sentence in the first paragraph (\"The data source configs in the supplied TraceConfig have to (mostly) match those in the config that will later be provided by the backend.\", e.g. just add it in braces afterwards)",
+      "range": {
+        "startLine": 214,
+        "startChar": 5,
+        "endLine": 214,
+        "endChar": 66
+      },
+      "revId": "7522b3025091c0a81b92a5d9a025a3f8a1addfa8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cb70604_3fb94339",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-12T09:03:09Z",
+      "side": 1,
+      "message": "// TODO(mohitms): Add a blocking version of this method, so callers can ensure that tracing is active before proceeding with app startup.",
+      "revId": "7522b3025091c0a81b92a5d9a025a3f8a1addfa8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "447f168f_7d5629a5",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 5134,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-12T09:03:09Z",
+      "side": 1,
+      "message": "Let\u0027s add: \"Maybe a blocking version of SetupStartupTracing() would be suitable for this.\"",
+      "range": {
+        "startLine": 5133,
+        "startChar": 23,
+        "endLine": 5134,
+        "endChar": 26
+      },
+      "revId": "7522b3025091c0a81b92a5d9a025a3f8a1addfa8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9c49869_9ac9c8aa",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 5172,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-12T09:03:09Z",
+      "side": 1,
+      "message": "I wonder if we could EXPECT this state somehow, i.e. verify that there\u0027s no active SMB for the backend connection (to guard against this changing in the future and the test suddenly no longer testing what we expected). We may need to expose some state from the muxer/ProducerImpl to the test for this though, and if that\u0027s very complicated, it may not be worth it.",
+      "range": {
+        "startLine": 5172,
+        "startChar": 5,
+        "endLine": 5172,
+        "endChar": 39
+      },
+      "revId": "7522b3025091c0a81b92a5d9a025a3f8a1addfa8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4b5c3fd_7a315519",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 5210,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-12T09:03:09Z",
+      "side": 1,
+      "message": "Let\u0027s add a comment what this test verifies. (e.g. \"Startup tracing requires BufferExhaustedPolicy::kDrop, i.e. once the SMB is filled with startup events, any further events should be dropped.\")",
+      "range": {
+        "startLine": 5210,
+        "startChar": 38,
+        "endLine": 5210,
+        "endChar": 48
+      },
+      "revId": "7522b3025091c0a81b92a5d9a025a3f8a1addfa8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a80ac4c2_234f8855",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 5251,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-12T09:03:09Z",
+      "side": 1,
+      "message": "This seems like something we should debug/understand and/or discuss 😊\n\nYour other test below (\"Callbacks\") seems to successfully start startup tracing, abort it, start a real session, stop it, start another startup tracing sessions, and eventually adopt it. So seems eventually starting another startup session works, but maybe we can\u0027t AbortStartupTracing and SetupStartupTracing right again thereafter? Maybe we match the data sources from the service to the aborted session? Not sure. Seems worth debugging 😊",
+      "range": {
+        "startLine": 5251,
+        "startChar": 0,
+        "endLine": 5251,
+        "endChar": 49
       },
       "revId": "7522b3025091c0a81b92a5d9a025a3f8a1addfa8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"

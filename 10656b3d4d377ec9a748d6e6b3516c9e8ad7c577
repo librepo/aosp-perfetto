@@ -787,6 +787,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1f2d6c0e_127a44ae",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2011,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-12T09:03:09Z",
+      "side": 1,
+      "message": "Well, I think an `if (session_it-\u003eis_aborting) return;` would be safe. I guess it\u0027s unlikely that you call Abort() twice for the same session, but if we don\u0027t prevent it some other way (e.g. discarding subsequent calls in StartupTracingSessionImpl::Abort()), it\u0027d make sense to add an early-out to handle it - there\u0027s no guarantee it won\u0027t happen (so DCHECK seems wrong). Otherwise we could theoretically miscount `num_aborting_data_sources` etc.",
+      "parentUuid": "661632d4_1c7f6f40",
+      "range": {
+        "startLine": 2011,
+        "startChar": 6,
+        "endLine": 2011,
+        "endChar": 12
+      },
+      "revId": "10656b3d4d377ec9a748d6e6b3516c9e8ad7c577",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6df42c53_ff1abc32",
         "filename": "src/tracing/internal/tracing_muxer_impl.h",
         "patchSetId": 8
