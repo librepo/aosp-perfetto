@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6a23a12_f173aae6",
+        "filename": "protos/perfetto/metrics/android/android_frame_timeline_metric.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1325098
+      },
+      "writtenOn": "2022-07-12T04:41:33Z",
+      "side": 1,
+      "message": "Do we need a missed_sf_frames field for total sf missed frame count?",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 39
+      },
+      "revId": "ae82f466f527eb3a1f2756814eeff55f88c3e661",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
