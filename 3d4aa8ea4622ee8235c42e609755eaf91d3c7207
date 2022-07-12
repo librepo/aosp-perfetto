@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f26583f5_299ad63e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-12T13:16:00Z",
+      "side": 1,
+      "message": "LGTM % nits.",
+      "revId": "3d4aa8ea4622ee8235c42e609755eaf91d3c7207",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf1e4a3b_296e991c",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-12T13:16:00Z",
+      "side": 1,
+      "message": "nit: shouldn\u0027t this be removed?",
+      "range": {
+        "startLine": 773,
+        "startChar": 7,
+        "endLine": 778,
+        "endChar": 7
+      },
+      "revId": "3d4aa8ea4622ee8235c42e609755eaf91d3c7207",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b185c2b1_6452a45d",
+        "filename": "src/trace_processor/importers/i2c/i2c_tracker.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-12T13:16:00Z",
+      "side": 1,
+      "message": "This can be done in the member initalizer section (i.e. where you initialize context_)",
+      "range": {
+        "startLine": 29,
+        "startChar": 3,
+        "endLine": 30,
+        "endChar": 55
+      },
+      "revId": "3d4aa8ea4622ee8235c42e609755eaf91d3c7207",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
