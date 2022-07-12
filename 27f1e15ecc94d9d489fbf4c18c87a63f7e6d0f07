@@ -20,6 +20,161 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c640c3f1_07bb4566",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2022-07-12T16:44:08Z",
+      "side": 1,
+      "message": "Nice! What are the most important pieces to test in isolation?",
+      "revId": "27f1e15ecc94d9d489fbf4c18c87a63f7e6d0f07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9982b6ff_42fcc126",
+        "filename": "src/trace_processor/metrics/sql/android/jank/cujs.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2022-07-12T16:44:08Z",
+      "side": 1,
+      "message": "Not needed?",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 26
+      },
+      "revId": "27f1e15ecc94d9d489fbf4c18c87a63f7e6d0f07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6641c61d_e82668e6",
+        "filename": "src/trace_processor/metrics/sql/android/jank/cujs_boundaries.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2022-07-12T16:44:08Z",
+      "side": 1,
+      "message": "missing utid here?",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 47
+      },
+      "revId": "27f1e15ecc94d9d489fbf4c18c87a63f7e6d0f07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44f07586_d99ad669",
+        "filename": "src/trace_processor/metrics/sql/android/jank/frames.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2022-07-12T16:44:08Z",
+      "side": 1,
+      "message": "I am not sure I understand the intent of the MAX here. Is this effectively an exists sort of query?",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 60
+      },
+      "revId": "27f1e15ecc94d9d489fbf4c18c87a63f7e6d0f07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "287c9fed_e6a628f9",
+        "filename": "src/trace_processor/metrics/sql/android/jank/relevant_slices.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2022-07-12T16:44:08Z",
+      "side": 1,
+      "message": "main_thread? thread is already a named table in trace processor so this is a bit confusing at a glance\n\nditto for the others",
+      "range": {
+        "startLine": 62,
+        "startChar": 34,
+        "endLine": 62,
+        "endChar": 40
+      },
+      "revId": "27f1e15ecc94d9d489fbf4c18c87a63f7e6d0f07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "278254c6_30c17ca1",
+        "filename": "src/trace_processor/metrics/sql/android/jank/relevant_slices.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2022-07-12T16:44:08Z",
+      "side": 1,
+      "message": "we can already use the other fence_idx since we assert equality in the join clause. ditto for the next query",
+      "range": {
+        "startLine": 110,
+        "startChar": 2,
+        "endLine": 110,
+        "endChar": 60
+      },
+      "revId": "27f1e15ecc94d9d489fbf4c18c87a63f7e6d0f07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58698438_c8b9aacd",
+        "filename": "src/trace_processor/metrics/sql/android/jank/relevant_slices.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2022-07-12T16:44:08Z",
+      "side": 1,
+      "message": "which fence_idx is this referring to? Is that fence.fence_idx (I think that\u0027s the one)? Can we make it clear?",
+      "range": {
+        "startLine": 115,
+        "startChar": 6,
+        "endLine": 115,
+        "endChar": 15
+      },
+      "revId": "27f1e15ecc94d9d489fbf4c18c87a63f7e6d0f07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3a5fffda_47c5403c",
         "filename": "test/trace_processor/graphics/index",
         "patchSetId": 4
