@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95f05257_9461bd92",
+        "filename": "examples/sdk/BUILD.gn",
+        "patchSetId": 25
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-12T14:38:45Z",
+      "side": 1,
+      "message": "Moved it out in separate CL (aosp/2151258) to unblock this CL, because I need to spend some time on understanding how CMake works... and how to play with system tracing. I am sure there must be some wrapper tool to run the system tracing on linux machine, and i can control the tracing via it\u0027s command line... but I need to spend some time to understand how it works.. It\u0027s better to handle it in subsequent CL.",
+      "parentUuid": "5b10ddbf_fc292885",
+      "range": {
+        "startLine": 42,
+        "startChar": 12,
+        "endLine": 42,
+        "endChar": 33
+      },
+      "revId": "7522b3025091c0a81b92a5d9a025a3f8a1addfa8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3fa062c6_4acd6945",
@@ -81,6 +105,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "662f3c8d_8b443b5f",
+        "filename": "examples/sdk/example_startup_trace.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-12T14:38:45Z",
+      "side": 1,
+      "message": "Moved it out in separate CL (aosp/2151258) to unblock this CL.",
+      "parentUuid": "3fa062c6_4acd6945",
+      "range": {
+        "startLine": 17,
+        "startChar": 64,
+        "endLine": 17,
+        "endChar": 70
+      },
+      "revId": "7522b3025091c0a81b92a5d9a025a3f8a1addfa8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb91f1e5_2c16e735",
@@ -94,6 +142,30 @@
       "writtenOn": "2022-07-11T23:25:12Z",
       "side": 1,
       "message": "Can we make this also build against the amalgamated SDK headers like the other examples?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 29
+      },
+      "revId": "7522b3025091c0a81b92a5d9a025a3f8a1addfa8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc347b46_0f27ffac",
+        "filename": "examples/sdk/example_startup_trace.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-12T14:38:45Z",
+      "side": 1,
+      "message": "Moved it out in separate CL (aosp/2151258) to unblock this CL.",
+      "parentUuid": "cb91f1e5_2c16e735",
       "range": {
         "startLine": 19,
         "startChar": 0,
@@ -469,6 +541,30 @@
       "writtenOn": "2022-07-12T09:03:09Z",
       "side": 1,
       "message": "Let\u0027s add a comment what this test verifies. (e.g. \"Startup tracing requires BufferExhaustedPolicy::kDrop, i.e. once the SMB is filled with startup events, any further events should be dropped.\")",
+      "range": {
+        "startLine": 5210,
+        "startChar": 38,
+        "endLine": 5210,
+        "endChar": 48
+      },
+      "revId": "7522b3025091c0a81b92a5d9a025a3f8a1addfa8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7123dcc_6ffe9ea0",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 5210,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-12T14:38:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4b5c3fd_7a315519",
       "range": {
         "startLine": 5210,
         "startChar": 38,
