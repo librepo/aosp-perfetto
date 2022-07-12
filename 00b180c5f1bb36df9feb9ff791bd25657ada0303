@@ -69,6 +69,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "051b5294_d962f4c1",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1815,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-07-12T07:11:02Z",
+      "side": 1,
+      "message": "Deleting the muxer will also end up disconnecting the producers, since the connections are owned by the muxer. ResetForTesting is more complex since it needs to ensure enough of the old muxer stays around for any live objects (e.g., TraceWriters). Here we just need to stop threads and close fds and don\u0027t need to worry about any more tasks that are posted (since we stop the task runner too.)\n\nAdded a comment about producers.",
+      "parentUuid": "ef72c75d_2f92cac6",
+      "revId": "00b180c5f1bb36df9feb9ff791bd25657ada0303",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea0ae7d6_a8bddcaa",
@@ -86,6 +104,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82a66647_543c9204",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1826,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-07-12T07:11:02Z",
+      "side": 1,
+      "message": "Ah, it\u0027s deleted by the std::unique_ptr above on line 1812. Sorry, a bit subtle :) Added a comment.",
+      "parentUuid": "ea0ae7d6_a8bddcaa",
+      "revId": "00b180c5f1bb36df9feb9ff791bd25657ada0303",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7dfca1d_0369b6b0",
@@ -99,6 +135,24 @@
       "writtenOn": "2022-07-12T06:39:24Z",
       "side": 1,
       "message": "FWIW, can you even get here with IsInitialized(), given that TearDown() seems to ResetForTesting()?",
+      "revId": "00b180c5f1bb36df9feb9ff791bd25657ada0303",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "308c760e_615c5191",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-07-12T07:11:02Z",
+      "side": 1,
+      "message": "Good point, let\u0027s just turn this into a hard check.",
+      "parentUuid": "a7dfca1d_0369b6b0",
       "revId": "00b180c5f1bb36df9feb9ff791bd25657ada0303",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
