@@ -620,6 +620,30 @@
       },
       "revId": "7522b3025091c0a81b92a5d9a025a3f8a1addfa8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "525e5db6_da69a58b",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 5251,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-12T17:43:02Z",
+      "side": 1,
+      "message": "yeah.\n\nI discovered that currently we cannot restart StartupTracing after aborting it once, unless we start the normal session first. We get the `PERFETTO_CHECK(!fully_bound_)` failure while restarting. I did the debugging and found that `fully_bound_` is getting set to `true` because all reservations are set to resolved in \"SharedMemoryArbiterImpl::UpdateFullyBoundLocked\", called by \"BindStartupTargetBufferImpl()\", which called by \"AbortStartupTracingForReservation\" with `target_buffer_id\u003dkInvalidBufferId`.\n\nSo we should actually not set `.resolved \u003d true` in `BindStartupTargetBufferImpl`. Instead it should be :  `reservation.resolved \u003d (target_buffer_id !\u003d kInvalidBufferId);`\n\nThough that introduces some other problems when restarting an aborted startup-trace. This is yet to debug. I was thinking I can continue to debug it further but merge this CL in the meanwhile. Because startup tracing is working fine in majority  of the usable situations... (and also this CL is pretty big.. so it makes sense to merge the first version of startup tracing..).. I will continue to work on fix and create subsequent CL.",
+      "parentUuid": "a80ac4c2_234f8855",
+      "range": {
+        "startLine": 5251,
+        "startChar": 0,
+        "endLine": 5251,
+        "endChar": 49
+      },
+      "revId": "7522b3025091c0a81b92a5d9a025a3f8a1addfa8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
