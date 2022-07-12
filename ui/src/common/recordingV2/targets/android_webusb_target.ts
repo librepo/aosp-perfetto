@@ -66,8 +66,9 @@ export class AndroidWebusbTarget implements RecordingTargetV2 {
       const version = await this.adbConnection.shellAndGetOutput(
           'getprop ro.build.version.sdk');
       this.androidApiLevel = Number(version);
-      if (this.factory.onTargetChange) {
-        this.factory.onTargetChange();
+      const onTargetChange = this.factory.getOnTargetChange();
+      if (onTargetChange) {
+        onTargetChange();
       }
     }
 
