@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12afe28a_d9eec236",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903245
+      },
+      "writtenOn": "2022-07-12T20:39:50Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "3b282cacd7e1296f023d9c8b8e90206a0f16880f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b41f86c9_51f77d77",
