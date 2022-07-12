@@ -16,6 +16,24 @@
       "message": "Dug into this problem a bit more and I think the correct fix is actually https://android-review.googlesource.com/c/platform/external/perfetto/+/2151253 - PTAL and see if it works for you.",
       "revId": "2802cc6e9d5d6d3d6aa16ac5ae0623ee6a0198d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbadc6bf_b3b04640",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2022-07-12T20:20:13Z",
+      "side": 1,
+      "message": "Yep looks like that approach works too, and seems like less of a workaround. I\u0027ll abandon this in favor of your fix instead.",
+      "parentUuid": "1803f1b0_bd917403",
+      "revId": "2802cc6e9d5d6d3d6aa16ac5ae0623ee6a0198d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
