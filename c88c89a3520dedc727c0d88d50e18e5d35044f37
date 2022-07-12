@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "392548a6_299092c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-07-12T07:29:14Z",
+      "side": 1,
+      "message": "PTAL, a cherry-pick of https://android-review.googlesource.com/c/platform/external/perfetto/+/2146891/ for v27.1.",
+      "revId": "c88c89a3520dedc727c0d88d50e18e5d35044f37",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
