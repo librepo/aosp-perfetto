@@ -281,7 +281,6 @@ export class ChromeTracingController extends RpcConsumerPort {
         console.log(
             'Used Chrome version is too old to support ' +
             'perfettoConfig parameter. Using chrome config only instead.');
-
         if (hasSystemDataSourceConfig(traceConfig)) {
           this.sendErrorMessage(
               'System tracing is not supported by this Chrome version. Choose' +
