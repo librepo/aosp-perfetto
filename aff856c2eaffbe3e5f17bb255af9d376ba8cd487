@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40e1906f_a2960041",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-07-12T12:56:36Z",
+      "side": 1,
+      "message": "LGTM, with a note/reminder that this should be primarily for development purposes.\n\n1) The profiler builds aren\u0027t completely NDK-clean (due to the unwinding library - libunwindstack), so there are parts of the android tree checked out into buildtools to make everything just about compile standalone, but it\u0027s best-effort at this point in time.\n\n2) Keep in mind that standalone builds exclude dexfile support (NO_LIBDEXFILE_SUPPORT), so app unwinding won\u0027t work completely.",
+      "revId": "aff856c2eaffbe3e5f17bb255af9d376ba8cd487",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
