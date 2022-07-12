@@ -530,6 +530,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7cc1b302_5207ea60",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 5172,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-12T15:47:21Z",
+      "side": 1,
+      "message": "We can actually expose: \"DoesSystemBackendHaveSMBTestOnly\" from `tracing_muxer.h` and define it as :\n\n```\nbackend \u003d find(backends_, type\u003d\u003dkSystemBackend);\nservice \u003d backend.producer-\u003eservice_\nreturn service \u0026\u0026 service-\u003eshared_memory();\n```\n\nbut it has following problems:\n\n1. `tracing_muxer.h` is a public API. We don\u0027t want to expose such a method in it. We cannot do the same in `tracing_muxer_impl.h` because `tracing_muxer_impl.h` is not exposed in integration-tests (and we don\u0027t intend to expose it).\n\n2. This method `DoesSystemBackendHaveSMBTestOnly` is highly specialized. Doesn\u0027t appear to be a good candidate to expose.\n\n3. These limitations indicates we need some sort of refactoring at higher levels in perfetto so that we can test things without introducing more and more hacks like this..  We already have disturbing test-only methods like `ResetForTest`, `SweepDeadBackends`. I won\u0027t say I am big fan of these test-only methods... One of the thing that rest of the world (outside Google) does : they have a separate executable for each different \"type\" of test. Which also means, for each `x.h` and `x.cc` files, have a standalone executable `x_test.cc`. Here `x` could be internal targets, (non-public), which is exposable in `x_test.cc`. This way, we can have black-box tests (that we currently have), as well as white-box tests without having to introduce \"ResetForTest\" kind of methods.\nThis is super simple and super clean model. I guess we follow this model in google3 as well. It\u0027s only the perfetto and chrome that are not following this model.",
+      "parentUuid": "f9c49869_9ac9c8aa",
+      "range": {
+        "startLine": 5172,
+        "startChar": 5,
+        "endLine": 5172,
+        "endChar": 39
+      },
+      "revId": "7522b3025091c0a81b92a5d9a025a3f8a1addfa8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f4b5c3fd_7a315519",
         "filename": "src/tracing/test/api_integrationtest.cc",
         "patchSetId": 25
