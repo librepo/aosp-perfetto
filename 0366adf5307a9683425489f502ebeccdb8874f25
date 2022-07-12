@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6a37ba7_635986d1",
+        "filename": "src/trace_processor/util/stack_traces_util.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-07-12T17:32:28Z",
+      "side": 1,
+      "message": "Nit: Looking at this bug, it seems like there\u0027re actually no plans to emit raw bytes at all at the moment. So does it make sense to keep this TODO?\n\nBut given that this CL is not really introducing this logic, we can keep it for now.",
+      "range": {
+        "startLine": 27,
+        "startChar": 3,
+        "endLine": 28,
+        "endChar": 51
+      },
+      "revId": "0366adf5307a9683425489f502ebeccdb8874f25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "381fd389_df9dee13",
+        "filename": "src/trace_processor/util/stack_traces_util.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-07-12T17:32:28Z",
+      "side": 1,
+      "message": "I believe this is true not only for fake modules.\n\nThis Chromium function: https://source.chromium.org/chromium/chromium/src/+/main:base/profiler/module_cache.cc;l\u003d35;drc\u003d843911a994428b40537550f48b52d0d58cf08dd3 returns a string of length 33. The function is then called for example in stack profiler.\n\nSo let\u0027s call it IsHexModuleId, IsBreakpadModuleId, or something similar?",
+      "range": {
+        "startLine": 29,
+        "startChar": 5,
+        "endLine": 29,
+        "endChar": 17
+      },
+      "revId": "9b9b24e9bb57c8a439d9463e4adf674c5a4520b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
