@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1803f1b0_bd917403",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-12T13:11:53Z",
+      "side": 1,
+      "message": "Dug into this problem a bit more and I think the correct fix is actually https://android-review.googlesource.com/c/platform/external/perfetto/+/2151253 - PTAL and see if it works for you.",
+      "revId": "2802cc6e9d5d6d3d6aa16ac5ae0623ee6a0198d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
