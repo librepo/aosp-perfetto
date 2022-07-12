@@ -33,6 +33,74 @@
       "message": "Ah, looks like Primiano is out. Eric, wanna have a look?",
       "revId": "00b180c5f1bb36df9feb9ff791bd25657ada0303",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e69eae8_74eba8bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-12T06:39:24Z",
+      "side": 1,
+      "message": "lgtm % comments!",
+      "revId": "00b180c5f1bb36df9feb9ff791bd25657ada0303",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef72c75d_2f92cac6",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1815,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-12T06:39:24Z",
+      "side": 1,
+      "message": "What about producers, do we need to make sure they aren\u0027t connected anymore, or does deleting the muxer take care of that? (maybe add a comment, also since ResetForTesting() talks about some reasons why ProducerImpl references back to the muxer etc.)",
+      "revId": "00b180c5f1bb36df9feb9ff791bd25657ada0303",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea0ae7d6_a8bddcaa",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1826,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-12T06:39:24Z",
+      "side": 1,
+      "message": "Who is responsible for destroying this / should we comment about that in the Shutdown() API comment?",
+      "revId": "00b180c5f1bb36df9feb9ff791bd25657ada0303",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7dfca1d_0369b6b0",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-12T06:39:24Z",
+      "side": 1,
+      "message": "FWIW, can you even get here with IsInitialized(), given that TearDown() seems to ResetForTesting()?",
+      "revId": "00b180c5f1bb36df9feb9ff791bd25657ada0303",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
