@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14e01356_9ea8c78a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1876265
+      },
+      "writtenOn": "2022-07-12T20:10:54Z",
+      "side": 1,
+      "message": "LGTM thanks!",
+      "revId": "3b282cacd7e1296f023d9c8b8e90206a0f16880f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b41f86c9_51f77d77",
@@ -38,6 +55,30 @@
       "side": 1,
       "message": "According to protocol buffer (https://developers.google.com/protocol-buffers/docs/proto), fields of a Message could be optional, required, or repeated, where we can \"think of repeated fields as dynamically sized arrays\". Functions for adding or clearing this \"array\" are automatically generated and provided for use.",
       "parentUuid": "b41f86c9_51f77d77",
+      "range": {
+        "startLine": 8443,
+        "startChar": 2,
+        "endLine": 8443,
+        "endChar": 10
+      },
+      "revId": "3b282cacd7e1296f023d9c8b8e90206a0f16880f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b259637_c10a3942",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 8443,
+      "author": {
+        "id": 1876265
+      },
+      "writtenOn": "2022-07-12T20:10:54Z",
+      "side": 1,
+      "message": "SGTM thanks for confirming",
+      "parentUuid": "95478cc1_26d7a71e",
       "range": {
         "startLine": 8443,
         "startChar": 2,
