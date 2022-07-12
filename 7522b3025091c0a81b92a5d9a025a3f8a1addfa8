@@ -127,6 +127,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a4f906a_66108d44",
+        "filename": "examples/sdk/example_startup_trace.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-12T13:47:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d6144c6_0517ed32",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 48
+      },
+      "revId": "7522b3025091c0a81b92a5d9a025a3f8a1addfa8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57c2463d_4d2f8ac0",
@@ -174,6 +198,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "560928af_d0bb8a7d",
+        "filename": "examples/sdk/example_startup_trace.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-12T13:47:21Z",
+      "side": 1,
+      "message": "Added a TODO.\nAvoided session observer for now. We cannot use the `TrackEventSessionObserver` because that is only for TrackEventDataSource. We are using CustomDataSource in this example for the sake of having a very minimal DS.\n\nWe could indeed maintain a static instance of DS, maintain a condition variable and start the tracing when DS is started... but that would be complicated for this simple example, specially when, we are anyway going to remove all that code once we support `SetupStartupTracingBlocking`.",
+      "parentUuid": "dbb797c7_8923e6ad",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 8
+      },
+      "revId": "7522b3025091c0a81b92a5d9a025a3f8a1addfa8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3dc17827_ba4ef51f",
@@ -187,6 +235,30 @@
       "writtenOn": "2022-07-12T09:03:09Z",
       "side": 1,
       "message": "Probably also can remove these comments, I think we have TODOs for them in the muxer code.",
+      "range": {
+        "startLine": 132,
+        "startChar": 1,
+        "endLine": 138,
+        "endChar": 23
+      },
+      "revId": "7522b3025091c0a81b92a5d9a025a3f8a1addfa8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fc7f8a3_729ff27c",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-12T13:47:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3dc17827_ba4ef51f",
       "range": {
         "startLine": 132,
         "startChar": 1,
@@ -214,6 +286,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "432a14f7_22064aa7",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-12T13:47:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "972758e9_250d3822",
+      "revId": "7522b3025091c0a81b92a5d9a025a3f8a1addfa8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08ee0a52_c014b00b",
@@ -227,6 +317,30 @@
       "writtenOn": "2022-07-12T09:03:09Z",
       "side": 1,
       "message": "Let\u0027s move this to the sentence in the first paragraph (\"The data source configs in the supplied TraceConfig have to (mostly) match those in the config that will later be provided by the backend.\", e.g. just add it in braces afterwards)",
+      "range": {
+        "startLine": 214,
+        "startChar": 5,
+        "endLine": 214,
+        "endChar": 66
+      },
+      "revId": "7522b3025091c0a81b92a5d9a025a3f8a1addfa8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "746d4a3e_b7ac333f",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-12T13:47:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08ee0a52_c014b00b",
       "range": {
         "startLine": 214,
         "startChar": 5,
@@ -254,6 +368,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0d15a7f_0b23b0e8",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-12T13:47:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cb70604_3fb94339",
+      "revId": "7522b3025091c0a81b92a5d9a025a3f8a1addfa8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "447f168f_7d5629a5",
@@ -267,6 +399,30 @@
       "writtenOn": "2022-07-12T09:03:09Z",
       "side": 1,
       "message": "Let\u0027s add: \"Maybe a blocking version of SetupStartupTracing() would be suitable for this.\"",
+      "range": {
+        "startLine": 5133,
+        "startChar": 23,
+        "endLine": 5134,
+        "endChar": 26
+      },
+      "revId": "7522b3025091c0a81b92a5d9a025a3f8a1addfa8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5858757e_7896a0e2",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 5134,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-12T13:47:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "447f168f_7d5629a5",
       "range": {
         "startLine": 5133,
         "startChar": 23,
