@@ -22,6 +22,30 @@
       },
       "revId": "ae82f466f527eb3a1f2756814eeff55f88c3e661",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06302157_b02569ad",
+        "filename": "protos/perfetto/metrics/android/android_frame_timeline_metric.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2022-07-12T15:47:21Z",
+      "side": 1,
+      "message": "To get that we can just check the per-process data for SF directly so I\u0027d say we don\u0027t need it.\nPreviously in tests I think we were only tracking missed app frames on the global level. I think we should probably explicitly check per process stats for that too but I\u0027m keeping the field for compatibility",
+      "parentUuid": "e6a23a12_f173aae6",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 39
+      },
+      "revId": "ae82f466f527eb3a1f2756814eeff55f88c3e661",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
