@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb513efc_9d9c263c",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1957876
+      },
+      "writtenOn": "2022-07-12T01:00:07Z",
+      "side": 1,
+      "message": "Done, this branch is now removed.",
+      "parentUuid": "9b923c08_0e6fd4e9",
+      "range": {
+        "startLine": 773,
+        "startChar": 7,
+        "endLine": 778,
+        "endChar": 7
+      },
+      "revId": "37e4f7a85cc3e0f9e938901dd504d97a0dcf6e26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4fc4ac7f_023ced87",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-07-07T14:07:35Z",
       "side": 1,
       "message": "I\u0027d move this below beside where you call enter to aid readability.",
+      "range": {
+        "startLine": 1294,
+        "startChar": 66,
+        "endLine": 1295,
+        "endChar": 62
+      },
+      "revId": "37e4f7a85cc3e0f9e938901dd504d97a0dcf6e26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cac72fe_8d15105a",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1295,
+      "author": {
+        "id": 1957876
+      },
+      "writtenOn": "2022-07-12T01:00:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fc4ac7f_023ced87",
       "range": {
         "startLine": 1294,
         "startChar": 66,
@@ -104,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1910681_29edab16",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1299,
+      "author": {
+        "id": 1957876
+      },
+      "writtenOn": "2022-07-12T01:00:07Z",
+      "side": 1,
+      "message": "Thanks for the catch ... ! This should be an msg_nr, and has been fixed accordingly.\n\n(the effect of passing a \"true\" is to make I2cTracker always consider the \"read\" message to be the second request in a transaction, and think the transaction has 2 or more requests. This happens to be true most of the time, because most transactions involve 1 write and 1 read on the system I\u0027m testing, but it is still not correct, and should be msg_nr)",
+      "parentUuid": "eb9f804e_99cad59d",
+      "range": {
+        "startLine": 1299,
+        "startChar": 50,
+        "endLine": 1299,
+        "endChar": 54
+      },
+      "revId": "37e4f7a85cc3e0f9e938901dd504d97a0dcf6e26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "823d41b6_7d837bfc",
@@ -117,6 +189,30 @@
       "writtenOn": "2022-07-07T14:07:35Z",
       "side": 1,
       "message": "nit: here and below: we only capitalize the first leter of each word so ParseI2cReadEvent (and yes I see now that OOM above does not follow that convention - that\u0027s a mistake).",
+      "range": {
+        "startLine": 91,
+        "startChar": 7,
+        "endLine": 91,
+        "endChar": 24
+      },
+      "revId": "37e4f7a85cc3e0f9e938901dd504d97a0dcf6e26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f69d5654_4215efc3",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1957876
+      },
+      "writtenOn": "2022-07-12T01:00:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "823d41b6_7d837bfc",
       "range": {
         "startLine": 91,
         "startChar": 7,
@@ -150,6 +246,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e01b3f7_72cc1886",
+        "filename": "src/trace_processor/importers/i2c/i2c_tracker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1957876
+      },
+      "writtenOn": "2022-07-12T01:00:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b150b182_54be930c",
+      "range": {
+        "startLine": 26,
+        "startChar": 56,
+        "endLine": 27,
+        "endChar": 24
+      },
+      "revId": "37e4f7a85cc3e0f9e938901dd504d97a0dcf6e26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d138ea7_36f552a0",
@@ -163,6 +283,30 @@
       "writtenOn": "2022-07-07T14:18:14Z",
       "side": 1,
       "message": "This whole code can be changed to:\n```\nif (ops.empty())\n  return;\n\nif (ops.back().first !\u003d adapter_nr || ops.back().second !\u003d nr_msgs)\n  return;\n\nops.pop_back();\ncontext_-\u003eslice_tracker-\u003eEnd(ts, track_id, kNullStringId, name);\n```",
+      "range": {
+        "startLine": 47,
+        "startChar": 25,
+        "endLine": 56,
+        "endChar": 5
+      },
+      "revId": "37e4f7a85cc3e0f9e938901dd504d97a0dcf6e26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecb292a1_801693aa",
+        "filename": "src/trace_processor/importers/i2c/i2c_tracker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1957876
+      },
+      "writtenOn": "2022-07-12T01:00:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d138ea7_36f552a0",
       "range": {
         "startLine": 47,
         "startChar": 25,
@@ -196,6 +340,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "494660e3_5d4fc554",
+        "filename": "src/trace_processor/importers/i2c/i2c_tracker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1957876
+      },
+      "writtenOn": "2022-07-12T01:00:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ae8f03e_56243ac8",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 76
+      },
+      "revId": "37e4f7a85cc3e0f9e938901dd504d97a0dcf6e26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24b4352d_3b3d0199",
@@ -209,6 +377,30 @@
       "writtenOn": "2022-07-07T14:07:35Z",
       "side": 1,
       "message": "Please use base::StackString. i.e.\n```\nbase::StackString\u003c64\u003e i2c_str(\"i2c-%zu\", i);\ni2c_adapter_to_string_id_[i] \u003d context-\u003estorage-\u003eInternString(i2c_str.c_str());\n```",
+      "range": {
+        "startLine": 61,
+        "startChar": 48,
+        "endLine": 65,
+        "endChar": 46
+      },
+      "revId": "37e4f7a85cc3e0f9e938901dd504d97a0dcf6e26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1df1885f_065a65f3",
+        "filename": "src/trace_processor/importers/i2c/i2c_tracker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1957876
+      },
+      "writtenOn": "2022-07-12T01:00:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24b4352d_3b3d0199",
       "range": {
         "startLine": 61,
         "startChar": 48,
@@ -242,6 +434,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b07942c_76f353ff",
+        "filename": "src/trace_processor/importers/i2c/i2c_tracker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1957876
+      },
+      "writtenOn": "2022-07-12T01:00:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2bada146_54b46dbd",
+      "range": {
+        "startLine": 35,
+        "startChar": 6,
+        "endLine": 35,
+        "endChar": 16
+      },
+      "revId": "37e4f7a85cc3e0f9e938901dd504d97a0dcf6e26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc26b8f6_b2dd7ea4",
@@ -255,6 +471,30 @@
       "writtenOn": "2022-07-07T14:18:14Z",
       "side": 1,
       "message": "a) please use base::FlatHashMap\nb) this entire map is complicated enough to be worth having some structs/typedefs to break all of this up. I\u0027d:\n * add a `using I2cAdapterId \u003d uint32_t`\n * add a struct instead std::pair\u003cuint32_t, uint32_t\u003e to make it easier to understand what\u0027s going on here.",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 74
+      },
+      "revId": "37e4f7a85cc3e0f9e938901dd504d97a0dcf6e26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04fd545d_202826c8",
+        "filename": "src/trace_processor/importers/i2c/i2c_tracker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1957876
+      },
+      "writtenOn": "2022-07-12T01:00:07Z",
+      "side": 1,
+      "message": "Done, created an \"I2cAdapterMessageCount\" structure to replace the std::pair.",
+      "parentUuid": "bc26b8f6_b2dd7ea4",
       "range": {
         "startLine": 66,
         "startChar": 2,
