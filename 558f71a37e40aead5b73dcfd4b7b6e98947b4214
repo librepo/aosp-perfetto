@@ -88,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7403687e_5065b74e",
+        "filename": "src/tracing/BUILD.gn",
+        "patchSetId": 30
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-13T15:11:19Z",
+      "side": 1,
+      "message": "Added \"ipc/common\" deps. It might be available transitively but that was not allowed in one of the checker. It expects all deps should be declared directly..",
+      "parentUuid": "1372e17c_d0e0d979",
+      "range": {
+        "startLine": 189,
+        "startChar": 7,
+        "endLine": 189,
+        "endChar": 32
+      },
+      "revId": "558f71a37e40aead5b73dcfd4b7b6e98947b4214",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14a28347_56f3163e",
@@ -101,6 +125,30 @@
       "writtenOn": "2022-07-13T02:13:17Z",
       "side": 1,
       "message": "There\u0027s no way to have a SharedMemoryArbiter without shared_memory(), so do we really need this check?",
+      "range": {
+        "startLine": 301,
+        "startChar": 19,
+        "endLine": 301,
+        "endChar": 32
+      },
+      "revId": "558f71a37e40aead5b73dcfd4b7b6e98947b4214",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a080bb31_83621607",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-13T15:11:19Z",
+      "side": 1,
+      "message": "Yeah. That is true.\nRemoved it.",
+      "parentUuid": "14a28347_56f3163e",
       "range": {
         "startLine": 301,
         "startChar": 19,
