@@ -636,13 +636,20 @@ bool PerfProducer::ReadAndParsePerCpuBuffer(EventReader* reader,
       return false;  // caught up to the writer
     }
 
-    // Counter-only mode: skip the unwinding stage, serialise the sample
-    // immediately.
+    // Logic below decides whether the sample should be pushed into the
+    // unwinding queue or "skipped", which actually means serialised
+    // immediately as we still want to record the timestamped perf counter
+    // values.
+    auto emit_counter_sample = [this, ds_id](const ParsedSample& in) {
+      CompletedSample output;
+      output.common = in.common;
+      EmitSample(ds_id, std::move(output));
+    };
+
+    // Counter-only mode: never requires unwinding.
     const EventConfig& event_config = ds->event_config;
     if (!event_config.sample_callstacks()) {
-      CompletedSample output;
-      output.common = sample->common;
-      EmitSample(ds_id, std::move(output));
+      emit_counter_sample(sample.value());
       continue;
     }
 
@@ -650,7 +657,8 @@ bool PerfProducer::ReadAndParsePerCpuBuffer(EventReader* reader,
     pid_t pid = sample->common.pid;
     auto& process_state = ds->process_states[pid];  // insert if new
 
-    // Asynchronous proc-fd lookup timed out.
+    // Asynchronous proc-fd lookup timed out for a sample that we would've
+    // otherwise tried to unwind.
     if (process_state == ProcessTrackingStatus::kFdsTimedOut) {
       PERFETTO_DLOG("Skipping sample for pid [%d]: kFdsTimedOut",
                     static_cast<int>(pid));
@@ -659,10 +667,11 @@ bool PerfProducer::ReadAndParsePerCpuBuffer(EventReader* reader,
       continue;
     }
 
-    // Previously excluded, e.g. due to failing the target filter check.
+    // Previously excluded from unwinding, e.g. failed the target filter check.
     if (process_state == ProcessTrackingStatus::kRejected) {
       PERFETTO_DLOG("Skipping sample for pid [%d]: kRejected",
                     static_cast<int>(pid));
+      emit_counter_sample(sample.value());
       continue;
     }
 
@@ -686,6 +695,7 @@ bool PerfProducer::ReadAndParsePerCpuBuffer(EventReader* reader,
       bool is_kthread = !sample->regs;  // no userspace regs
       if (is_kthread && !event_config.kernel_frames()) {
         process_state = ProcessTrackingStatus::kRejected;
+        emit_counter_sample(sample.value());
         continue;
       }
 
@@ -698,6 +708,7 @@ bool PerfProducer::ReadAndParsePerCpuBuffer(EventReader* reader,
                 return glob_aware::ReadProcCmdlineForPID(pid, cmdline);
               })) {
         process_state = ProcessTrackingStatus::kRejected;
+        emit_counter_sample(sample.value());
         continue;
       }
 
@@ -726,6 +737,7 @@ bool PerfProducer::ReadAndParsePerCpuBuffer(EventReader* reader,
     if (!event_config.user_frames() &&
         sample->common.cpu_mode == PERF_RECORD_MISC_USER) {
       PERFETTO_DLOG("Skipping usermode sample for kernel-only config");
+      emit_counter_sample(sample.value());
       continue;
     }
 
