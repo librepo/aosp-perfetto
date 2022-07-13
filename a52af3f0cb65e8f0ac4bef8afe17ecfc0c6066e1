@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6af2d0a7_d2512a7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-13T18:31:24Z",
+      "side": 1,
+      "message": "LGTM % a couple of comments (but please don\u0027t land until after next release).\n\nAlso can you add something to the changelog about this so we don\u0027t lose track (basically saying that the behaviour changed and now notifyeof should not be called multiple times).",
+      "revId": "a52af3f0cb65e8f0ac4bef8afe17ecfc0c6066e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afdcb4b1_a8cf56d7",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1103,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-13T18:31:24Z",
+      "side": 1,
+      "message": "We should just return now.",
+      "range": {
+        "startLine": 1099,
+        "startChar": 27,
+        "endLine": 1103,
+        "endChar": 41
+      },
+      "revId": "a52af3f0cb65e8f0ac4bef8afe17ecfc0c6066e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa084658_7b15039f",
+        "filename": "src/trace_processor/trace_processor_storage_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-13T18:31:24Z",
+      "side": 1,
+      "message": "As we discussed can you change heap graph tracker and clock tracker to take TraceStorage rather than context?",
+      "range": {
+        "startLine": 145,
+        "startChar": 48,
+        "endLine": 147,
+        "endChar": 60
+      },
+      "revId": "a52af3f0cb65e8f0ac4bef8afe17ecfc0c6066e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
