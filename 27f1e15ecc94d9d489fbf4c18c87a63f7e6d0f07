@@ -35,6 +35,42 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad8ad54c_c8003b4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2022-07-13T18:27:06Z",
+      "side": 1,
+      "message": "thanks!\n\nI added the internal folder and moved two scripts there. I\u0027m moving to rewriting the google3 part now so I\u0027ll see how much more we can move to internal after I\u0027m done with that",
+      "parentUuid": "f3baa880_9a076a23",
+      "revId": "27f1e15ecc94d9d489fbf4c18c87a63f7e6d0f07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76a7a38d_a019186c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2022-07-13T18:27:06Z",
+      "side": 1,
+      "message": "I think it\u0027s easier to rely on the android_sysui_cuj (to be renamed) integration test for now, it covers quite a few different shapes of frames data that we see in the field. Added a couple of edge cases that were missing",
+      "parentUuid": "c640c3f1_07bb4566",
+      "revId": "27f1e15ecc94d9d489fbf4c18c87a63f7e6d0f07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9982b6ff_42fcc126",
@@ -48,6 +84,30 @@
       "writtenOn": "2022-07-12T16:44:08Z",
       "side": 1,
       "message": "Not needed?",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 26
+      },
+      "revId": "27f1e15ecc94d9d489fbf4c18c87a63f7e6d0f07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c7b5a94_76351ccf",
+        "filename": "src/trace_processor/metrics/sql/android/jank/cujs.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2022-07-13T18:27:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9982b6ff_42fcc126",
       "range": {
         "startLine": 52,
         "startChar": 0,
@@ -81,6 +141,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2e4f196_48511574",
+        "filename": "src/trace_processor/metrics/sql/android/jank/cujs_boundaries.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2022-07-13T18:27:06Z",
+      "side": 1,
+      "message": "ah good catch, thanks",
+      "parentUuid": "6641c61d_e82668e6",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 47
+      },
+      "revId": "27f1e15ecc94d9d489fbf4c18c87a63f7e6d0f07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44f07586_d99ad669",
@@ -94,6 +178,30 @@
       "writtenOn": "2022-07-12T16:44:08Z",
       "side": 1,
       "message": "I am not sure I understand the intent of the MAX here. Is this effectively an exists sort of query?",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 60
+      },
+      "revId": "27f1e15ecc94d9d489fbf4c18c87a63f7e6d0f07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36f72133_0fa2eaf4",
+        "filename": "src/trace_processor/metrics/sql/android/jank/frames.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2022-07-13T18:27:06Z",
+      "side": 1,
+      "message": "yes, but good point that this is not super clear. Added a comment here and for on_time_finish",
+      "parentUuid": "44f07586_d99ad669",
       "range": {
         "startLine": 29,
         "startChar": 0,
@@ -127,6 +235,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8ae85a3_55dfb3d2",
+        "filename": "src/trace_processor/metrics/sql/android/jank/relevant_slices.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2022-07-13T18:27:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "287c9fed_e6a628f9",
+      "range": {
+        "startLine": 62,
+        "startChar": 34,
+        "endLine": 62,
+        "endChar": 40
+      },
+      "revId": "27f1e15ecc94d9d489fbf4c18c87a63f7e6d0f07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "278254c6_30c17ca1",
@@ -140,6 +272,30 @@
       "writtenOn": "2022-07-12T16:44:08Z",
       "side": 1,
       "message": "we can already use the other fence_idx since we assert equality in the join clause. ditto for the next query",
+      "range": {
+        "startLine": 110,
+        "startChar": 2,
+        "endLine": 110,
+        "endChar": 60
+      },
+      "revId": "27f1e15ecc94d9d489fbf4c18c87a63f7e6d0f07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5ac733c_947d5396",
+        "filename": "src/trace_processor/metrics/sql/android/jank/relevant_slices.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2022-07-13T18:27:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "278254c6_30c17ca1",
       "range": {
         "startLine": 110,
         "startChar": 2,
@@ -173,6 +329,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09326334_fd05c705",
+        "filename": "src/trace_processor/metrics/sql/android/jank/relevant_slices.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2022-07-13T18:27:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58698438_c8b9aacd",
+      "range": {
+        "startLine": 115,
+        "startChar": 6,
+        "endLine": 115,
+        "endChar": 15
+      },
+      "revId": "27f1e15ecc94d9d489fbf4c18c87a63f7e6d0f07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a5fffda_47c5403c",
@@ -186,6 +366,30 @@
       "writtenOn": "2022-07-11T13:52:38Z",
       "side": 1,
       "message": "Given how much code is being added in this CL, I think a few more tests (especially looking at some of the edge cases) would be good.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 58
+      },
+      "revId": "27f1e15ecc94d9d489fbf4c18c87a63f7e6d0f07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b334bd74_b79df159",
+        "filename": "test/trace_processor/graphics/index",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2022-07-13T18:27:06Z",
+      "side": 1,
+      "message": "Good point, quite a few edge cases were already covered but I added a couple of tests that for cases I think should also be covered. I also plan to add more coverage once the SF part of the scripts is also rewritten",
+      "parentUuid": "3a5fffda_47c5403c",
       "range": {
         "startLine": 33,
         "startChar": 0,
