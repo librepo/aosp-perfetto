@@ -33,6 +33,69 @@
       "message": "Hector is the right person to look at this not me.",
       "revId": "628d9b2f656c64ce4f04d29fafb63599f9acfc81",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1947d6d1_ca92029a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-13T15:27:40Z",
+      "side": 1,
+      "message": "thanks! one small comment",
+      "revId": "628d9b2f656c64ce4f04d29fafb63599f9acfc81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3626736e_90e17326",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-13T15:27:40Z",
+      "side": 1,
+      "message": "Is this correct? It seems like every track would end up with the same |id| which seems wrong. Also at most one track can be the summary track. Here I would expect something like:\n\n  ufsCmdTagTracks[0].id \u003d summaryTrackId;\n  for (const track of ufsCmdTagTracks) {\n    track.trackGroup \u003d id;\n  }\n  const addGroup \u003d Actions.addTrackGroup({\n    engineId: this.engineId,\n    summaryTrackId,\n    name: group,\n    id,\n    collapsed: true,\n  });\n  this.addTrackGroupActions.push(addGroup);\n\nor if you want the summary track to be blank something like:\n```\n  for (const track of ufsCmdTagTracks) {\n    track.trackGroup \u003d id;\n  }\n \n  // Add an empty track as the summary track:\n  this.tracksToAdd.push({\n    id: summaryTrackId,\n    engineId: this.engineId,\n    kind: NULL_TRACK_KIND,\n    trackKindPriority: TrackKindPriority.ORDINARY,\n    name: groupName,\n    trackGroup: id,\n    config: {},\n  });\n  \n  const addGroup \u003d Actions.addTrackGroup({\n    engineId: this.engineId,\n    summaryTrackId,\n    name: group,\n    id,\n    collapsed: true,\n  });\n  this.addTrackGroupActions.push(addGroup); ```",
+      "range": {
+        "startLine": 510,
+        "startChar": 8,
+        "endLine": 510,
+        "endChar": 33
+      },
+      "revId": "628d9b2f656c64ce4f04d29fafb63599f9acfc81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cedbc5a3_afafd930",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-13T15:27:40Z",
+      "side": 1,
+      "message": "nit: extra indent",
+      "range": {
+        "startLine": 510,
+        "startChar": 6,
+        "endLine": 510,
+        "endChar": 8
+      },
+      "revId": "628d9b2f656c64ce4f04d29fafb63599f9acfc81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
