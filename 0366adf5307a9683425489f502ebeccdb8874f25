@@ -22,6 +22,30 @@
       },
       "revId": "0366adf5307a9683425489f502ebeccdb8874f25",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82b55dad_153c8b7b",
+        "filename": "src/trace_processor/util/stack_traces_util.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-07-13T09:57:13Z",
+      "side": 1,
+      "message": "I don\u0027t really have the background knowledge to know the action item here, happy to remove it if you\u0027re resolving or won\u0027t fix this bug.",
+      "parentUuid": "c6a37ba7_635986d1",
+      "range": {
+        "startLine": 27,
+        "startChar": 3,
+        "endLine": 28,
+        "endChar": 51
+      },
+      "revId": "0366adf5307a9683425489f502ebeccdb8874f25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
