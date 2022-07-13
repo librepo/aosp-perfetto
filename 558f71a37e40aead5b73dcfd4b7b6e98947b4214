@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8caf57a5_77a85cb0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 30
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-07-13T02:13:17Z",
+      "side": 1,
+      "message": "lgtm with a few more comments -- thanks for polishing this! Let\u0027s let Eric have one more look too.",
+      "revId": "558f71a37e40aead5b73dcfd4b7b6e98947b4214",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f9796f3_58947a1c",
+        "filename": "src/profiling/memory/heapprofd_producer_unittest.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-07-13T02:13:17Z",
+      "side": 1,
+      "message": "Is this an accidental change?",
+      "range": {
+        "startLine": 36,
+        "startChar": 6,
+        "endLine": 36,
+        "endChar": 26
+      },
+      "revId": "558f71a37e40aead5b73dcfd4b7b6e98947b4214",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1372e17c_d0e0d979",
+        "filename": "src/tracing/BUILD.gn",
+        "patchSetId": 30
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-07-13T02:13:17Z",
+      "side": 1,
+      "message": "This is already in ipc/common which we depend on. Why do we need it again here?",
+      "range": {
+        "startLine": 189,
+        "startChar": 7,
+        "endLine": 189,
+        "endChar": 32
+      },
+      "revId": "558f71a37e40aead5b73dcfd4b7b6e98947b4214",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14a28347_56f3163e",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-07-13T02:13:17Z",
+      "side": 1,
+      "message": "There\u0027s no way to have a SharedMemoryArbiter without shared_memory(), so do we really need this check?",
+      "range": {
+        "startLine": 301,
+        "startChar": 19,
+        "endLine": 301,
+        "endChar": 32
+      },
+      "revId": "558f71a37e40aead5b73dcfd4b7b6e98947b4214",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "988d58fb_7f8ef907",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 956,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-07-13T02:13:17Z",
+      "side": 1,
+      "message": "nit: Prefer an anonymous namespace over `static`.",
+      "range": {
+        "startLine": 956,
+        "startChar": 0,
+        "endLine": 956,
+        "endChar": 6
+      },
+      "revId": "558f71a37e40aead5b73dcfd4b7b6e98947b4214",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

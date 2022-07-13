@@ -554,6 +554,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "27e5d087_754926b7",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 5172,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-07-13T02:13:17Z",
+      "side": 1,
+      "message": "It\u0027s not totally uncommon in google3 either: go/ufndd 😊\n\nBut I do agree that better separation of test and non-test code is good. One pattern that I\u0027ve seen is keeping test-only members protected and having something like a `TracingMuxerImplForTest` subclass in the `test.cc` that gives access to them. Alternatively there\u0027s the `FRIEND_TEST` macro in gtest, although that requires including gtest headers in production code which can be even more of a pain.\n\nIn this particular case, I\u0027d probably put something in `api_test_support.cc` that can pull out the shared memory info from the system producer.",
+      "parentUuid": "7cc1b302_5207ea60",
+      "range": {
+        "startLine": 5172,
+        "startChar": 5,
+        "endLine": 5172,
+        "endChar": 39
+      },
+      "revId": "7522b3025091c0a81b92a5d9a025a3f8a1addfa8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f4b5c3fd_7a315519",
         "filename": "src/tracing/test/api_integrationtest.cc",
         "patchSetId": 25
