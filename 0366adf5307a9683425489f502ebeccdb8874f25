@@ -46,6 +46,30 @@
       },
       "revId": "0366adf5307a9683425489f502ebeccdb8874f25",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "046d6906_4a164fb9",
+        "filename": "src/trace_processor/util/stack_traces_util.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-07-13T10:11:54Z",
+      "side": 1,
+      "message": "I think the action item is that it may stay this way *forever*, in which case this code will never get removed.\n\nI\u0027m OK with addressing this separately.",
+      "parentUuid": "82b55dad_153c8b7b",
+      "range": {
+        "startLine": 27,
+        "startChar": 3,
+        "endLine": 28,
+        "endChar": 51
+      },
+      "revId": "0366adf5307a9683425489f502ebeccdb8874f25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
