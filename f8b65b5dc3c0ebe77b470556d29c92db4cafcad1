@@ -69,6 +69,70 @@
       "parentUuid": "643e84ee_6b03e364",
       "revId": "f8b65b5dc3c0ebe77b470556d29c92db4cafcad1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88b9a810_a37634f0",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-13T17:44:17Z",
+      "side": 1,
+      "message": "Yeah, we do want to eventually address this by removing the need for empty packets entirely, but I don\u0027t want to block the SDK migration on this (it can happen afterwards). The SDK already supports empty events (the macro is there already), but lacks this optimization -- and optimizing them to bring them in line with Chrome sgtm.",
+      "parentUuid": "b1299115_9ea20263",
+      "revId": "f8b65b5dc3c0ebe77b470556d29c92db4cafcad1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac0491b3_d82210c7",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-13T17:44:17Z",
+      "side": 1,
+      "message": "nit: AddEmptyTracePacket(), since we don\u0027t return it\n\nMaybe also add a comment referring to PERFETTO_INTERNAL_ADD_EMPTY_EVENT for context.",
+      "range": {
+        "startLine": 187,
+        "startChar": 9,
+        "endLine": 187,
+        "endChar": 28
+      },
+      "revId": "f8b65b5dc3c0ebe77b470556d29c92db4cafcad1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95f9529b_af7e871c",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5005,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-13T17:44:17Z",
+      "side": 1,
+      "message": "nit: constexpr int kNumEvents\n\n(No ALL_CAPS in constants 😊)",
+      "range": {
+        "startLine": 5005,
+        "startChar": 2,
+        "endLine": 5005,
+        "endChar": 7
+      },
+      "revId": "f8b65b5dc3c0ebe77b470556d29c92db4cafcad1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
