@@ -64,6 +64,8 @@ void AndroidGameInterventionListDataSource::Start() {
   auto* android_game_intervention_list_packet =
       trace_packet->set_android_game_intervention_list();
 
+  PERFETTO_LOG("AndroidGameInterventionListDataSource::Start()");
+
   base::ScopedFstream fs(fopen(kAndroidGameInterventionListFileName, "r"));
   if (!fs) {
     PERFETTO_ELOG("Failed to open %s", kAndroidGameInterventionListFileName);
@@ -96,6 +98,9 @@ bool AndroidGameInterventionListDataSource::
         const std::vector<std::string>& package_name_filter) {
   bool is_parsed_fully = true;
   char line_buf[2048];
+  PERFETTO_LOG(
+      "AndroidGameInterventionListDataSource::"
+      "ParseAndroidGameInterventionListStream()");
   while (fgets(line_buf, sizeof(line_buf), *fs) != nullptr) {
     // removing trailing '\n'
     // for processing fields with CStringTo* functions
@@ -120,7 +125,7 @@ bool AndroidGameInterventionListDataSource::
       package = nullptr;
   perfetto::protos::pbzero::AndroidGameInterventionList_GameModeInfo*
       game_mode_info = nullptr;
-  for (base::StringSplitter string_splitter(line, ' '); string_splitter.Next();
+  for (base::StringSplitter string_splitter(line, '\t'); string_splitter.Next();
        ++idx) {
     // check if package name is in the name filter
     // if not we skip parsing this line.
