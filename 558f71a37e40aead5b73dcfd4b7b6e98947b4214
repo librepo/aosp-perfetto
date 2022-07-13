@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57673f9e_fce38965",
+        "filename": "src/profiling/memory/heapprofd_producer_unittest.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-13T10:56:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f9796f3_58947a1c",
+      "range": {
+        "startLine": 36,
+        "startChar": 6,
+        "endLine": 36,
+        "endChar": 26
+      },
+      "revId": "558f71a37e40aead5b73dcfd4b7b6e98947b4214",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1372e17c_d0e0d979",
@@ -100,6 +124,30 @@
       "writtenOn": "2022-07-13T02:13:17Z",
       "side": 1,
       "message": "nit: Prefer an anonymous namespace over `static`.",
+      "range": {
+        "startLine": 956,
+        "startChar": 0,
+        "endLine": 956,
+        "endChar": 6
+      },
+      "revId": "558f71a37e40aead5b73dcfd4b7b6e98947b4214",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44b23c71_848ff3b1",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 956,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-13T10:56:50Z",
+      "side": 1,
+      "message": "It would be helpful to keep this helper method just above it\u0027s caller because it has only one caller.\nSo we can either start and end an anonymous namespace just for this helper or use  static. Using static would be relatively cleaner in this case. If a helper is reused by multiple functions, it makes sense to move it to the top in an anonymous namespace.",
+      "parentUuid": "988d58fb_7f8ef907",
       "range": {
         "startLine": 956,
         "startChar": 0,
