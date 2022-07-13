@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c816e5a1_90eb608b",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 943,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-07-13T21:46:23Z",
+      "side": 1,
+      "message": "TBH, the main reason why I\u0027ve added `EnumToString` is because I didn\u0027t know that \"enum to string\" was already a part of the official proto bindings.\n\nUpdated the patch to conform, thanks!",
+      "parentUuid": "68fd7de6_bed6d103",
+      "range": {
+        "startLine": 943,
+        "startChar": 7,
+        "endLine": 943,
+        "endChar": 38
+      },
+      "revId": "e6ba7e84d7ddf93184e1f5bc6f5939a1848034bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec1285b3_703e4ae3",
@@ -81,6 +105,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db754de7_d393e4fc",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 971,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-07-13T21:46:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec1285b3_703e4ae3",
+      "range": {
+        "startLine": 971,
+        "startChar": 22,
+        "endLine": 971,
+        "endChar": 36
+      },
+      "revId": "e6ba7e84d7ddf93184e1f5bc6f5939a1848034bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2b88031_5860579e",
@@ -94,6 +142,30 @@
       "writtenOn": "2022-07-04T15:29:22Z",
       "side": 1,
       "message": "This is comparing pointers, EXPECT_STREQ would be more correct.",
+      "range": {
+        "startLine": 305,
+        "startChar": 2,
+        "endLine": 305,
+        "endChar": 11
+      },
+      "revId": "e6ba7e84d7ddf93184e1f5bc6f5939a1848034bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49cbc35e_7193d42e",
+        "filename": "src/protozero/test/protozero_conformance_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-07-13T21:46:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2b88031_5860579e",
       "range": {
         "startLine": 305,
         "startChar": 2,
