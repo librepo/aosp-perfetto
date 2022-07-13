@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f8aef24e_91d1bf33",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-13T14:57:26Z",
+      "side": 1,
+      "message": "Please update comment to say why it\u0027s okay to assert here as discussed offline.",
+      "parentUuid": "9e39df73_80e9ec49",
+      "range": {
+        "startLine": 181,
+        "startChar": 8,
+        "endLine": 181,
+        "endChar": 42
+      },
+      "revId": "fc8f10b79151d6f58bb5f66bf0ab74e547ec9ef6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4e7cc4f7_6d0cb269",
         "filename": "ui/src/frontend/record_page_v2.ts",
         "patchSetId": 7
@@ -149,6 +173,30 @@
       "side": 1,
       "message": "Can we move this to a different change? I\u0027m not sure how that will look like yet, but it will involve moving many things around.",
       "parentUuid": "17e04af6_ab4a40de",
+      "range": {
+        "startLine": 77,
+        "startChar": 15,
+        "endLine": 77,
+        "endChar": 39
+      },
+      "revId": "fc8f10b79151d6f58bb5f66bf0ab74e547ec9ef6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f04a93e6_e14388d4",
+        "filename": "ui/src/frontend/record_page_v2.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-13T14:57:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a705f53_a683ac5f",
       "range": {
         "startLine": 77,
         "startChar": 15,
