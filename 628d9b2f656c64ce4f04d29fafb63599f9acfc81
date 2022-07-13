@@ -52,6 +52,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6022950a_238dce73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1310511
+      },
+      "writtenOn": "2022-07-13T18:12:08Z",
+      "side": 1,
+      "message": "Lalit, thank you!",
+      "parentUuid": "f1c7647c_5ed519db",
+      "revId": "628d9b2f656c64ce4f04d29fafb63599f9acfc81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3626736e_90e17326",
@@ -88,6 +106,54 @@
       "writtenOn": "2022-07-13T15:27:40Z",
       "side": 1,
       "message": "nit: extra indent",
+      "range": {
+        "startLine": 510,
+        "startChar": 6,
+        "endLine": 510,
+        "endChar": 8
+      },
+      "revId": "628d9b2f656c64ce4f04d29fafb63599f9acfc81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0887c37e_d10a3139",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1310511
+      },
+      "writtenOn": "2022-07-13T18:12:08Z",
+      "side": 1,
+      "message": "Hi Hector,\n\nThank you for your guidance. I tested both of two methods you provided and the first one is what I want.\nIs there any place introducing or describing the meaning/functionality of these parameters? like track.id, track.collapsed and track.config?\n\nThanks.",
+      "parentUuid": "3626736e_90e17326",
+      "range": {
+        "startLine": 510,
+        "startChar": 8,
+        "endLine": 510,
+        "endChar": 33
+      },
+      "revId": "628d9b2f656c64ce4f04d29fafb63599f9acfc81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bdfcc41_3eafabcf",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1310511
+      },
+      "writtenOn": "2022-07-13T18:12:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cedbc5a3_afafd930",
       "range": {
         "startLine": 510,
         "startChar": 6,
