@@ -22,6 +22,30 @@
       },
       "revId": "9a43cd0a705a078b1f39530aa7bcf03149ae9cb2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e8875b2_1485aeb2",
+        "filename": "include/perfetto/tracing/BUILD.gn",
+        "patchSetId": 37
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-14T09:27:55Z",
+      "side": 1,
+      "message": "`TraceConfig` is a member of `SetupStartupTracingArgs` (include/perfetto/tracing/tracing.h) hence it cannot be just forward decl in that file.\n\nNote that it was being used in `TracingSession::Setup(const TraceConfig\u0026)` as well but since it was use directly in parameters of Setup function, it was ok to take  const-ref in function params, but it might not be a good idea to make `const TraceConfig\u0026` a member of SetupStartupTracingArgs (because it would be too hard to contract the ownership).\n\nOne option is to separate `TraceConfig` out of `SetupStartupTracingArgs` and make  `SetupStartupTracing` function take two params - `const TraceConfig\u0026`, and `SetupStartupTracingOpts`.\nAfter renaming `SetupStartupTracingArgs` to `SetupStartupTracingOpts`, since most of the time these opts are going to be optional only, and TraceConfig is a mandatory parameter.",
+      "parentUuid": "5243c458_8f164b48",
+      "range": {
+        "startLine": 19,
+        "startChar": 30,
+        "endLine": 19,
+        "endChar": 40
+      },
+      "revId": "9a43cd0a705a078b1f39530aa7bcf03149ae9cb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
