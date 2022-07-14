@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82c80fe9_e5d115a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-14T16:47:37Z",
+      "side": 1,
+      "message": "Awesome! Thanks for cleaning that up :) lgtm % bumping the state version.",
+      "revId": "a445d5b58b28fc7fbbd1d38fd2a1da7b4b4245be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f68750f4_d8adfa2e",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-14T16:47:37Z",
+      "side": 1,
+      "message": "Please bump this (to invalidate any permalinks with the \u0027native\u0027 string in.",
+      "range": {
+        "startLine": 86,
+        "startChar": 13,
+        "endLine": 86,
+        "endChar": 26
+      },
+      "revId": "a445d5b58b28fc7fbbd1d38fd2a1da7b4b4245be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
