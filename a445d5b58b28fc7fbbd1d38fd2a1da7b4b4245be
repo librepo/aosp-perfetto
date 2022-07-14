@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "15c29f34_3e713f48",
+        "filename": "src/trace_processor/dynamic/experimental_flamegraph_generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-07-14T17:30:35Z",
+      "side": 1,
+      "message": "Unfortunately this will break users that use the UI with their own trace_processor.\n\nI suggest accepting both \"heap_profile\" and \"native\" for now and keep the UI using \"native\" (until we increment TRACE_PROCESSOR_CURRENT_API_VERSION).",
+      "range": {
+        "startLine": 39,
+        "startChar": 23,
+        "endLine": 39,
+        "endChar": 35
+      },
+      "revId": "a445d5b58b28fc7fbbd1d38fd2a1da7b4b4245be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f68750f4_d8adfa2e",
         "filename": "ui/src/common/state.ts",
         "patchSetId": 1
@@ -36,6 +59,52 @@
         "startChar": 13,
         "endLine": 86,
         "endChar": 26
+      },
+      "revId": "a445d5b58b28fc7fbbd1d38fd2a1da7b4b4245be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0ac72ef_4de33c8e",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-07-14T17:30:35Z",
+      "side": 1,
+      "message": "I\u0027m not sure we should split between java and native heap profiles.\n\n* Currently, it\u0027s possible (and used in practice) to capture a profile for all heaps combined. The experimental_flamegraph builds only a single combined flamegraph, so we can\u0027t really tell if the profile is for malloc or java. I believe the current code gets confused in that case.\n* It will be possible to have custom heaps in the future. I\u0027d be great not to have to touch the UI.\n\nIf you really want to have the distiction (and keep the current experimental_flamegraph interface), I think we need another type (GENERIC_HEAP_PROFILE). We can select NATIVE only if _all_ samples are libc.malloc and JAVA only if _all_ samples are com.android.art.",
+      "range": {
+        "startLine": 153,
+        "startChar": 2,
+        "endLine": 153,
+        "endChar": 19
+      },
+      "revId": "a445d5b58b28fc7fbbd1d38fd2a1da7b4b4245be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a71d7e17_07592855",
+        "filename": "ui/src/frontend/flamegraph_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-07-14T17:30:35Z",
+      "side": 1,
+      "message": "Thank you!\n\nI think we also need to update the docs here:\n\nhttps://cs.android.com/android/platform/superproject/+/master:external/perfetto/docs/data-sources/native-heap-profiler.md;l\u003d83;drc\u003d03942595e3edc17f659346cab1c0593ef746ca9c\n\nand here:\n\nhttps://cs.android.com/android/platform/superproject/+/master:external/perfetto/docs/case-studies/memory.md;l\u003d356;drc\u003d9fe47884fdbfa9ab81c8140e6569af929b7749cc",
+      "range": {
+        "startLine": 297,
+        "startChar": 53,
+        "endLine": 297,
+        "endChar": 75
       },
       "revId": "a445d5b58b28fc7fbbd1d38fd2a1da7b4b4245be",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
