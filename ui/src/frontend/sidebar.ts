@@ -19,6 +19,7 @@ import {Actions} from '../common/actions';
 import {getCurrentChannel} from '../common/channels';
 import {TRACE_SUFFIX} from '../common/constants';
 import {ConversionJobStatus} from '../common/conversion_jobs';
+import {Engine} from '../common/engine';
 import {EngineMode, TraceArrayBufferSource} from '../common/state';
 import * as version from '../gen/perfetto_version';
 
@@ -155,6 +156,8 @@ interface SectionItem {
   isVisible?: () => boolean;
   internalUserOnly?: boolean;
   checkDownloadDisabled?: boolean;
+  checkMetatracingEnabled?: boolean;
+  checkMetatracingDisabled?: boolean;
 }
 
 interface Section {
@@ -285,6 +288,18 @@ const SECTIONS: Section[] = [
     summary: 'Compute summary statistics',
     items: [
       {t: 'Show Debug Track', a: showDebugTrack(), i: 'view_day'},
+      {
+        t: 'Record metatrace',
+        a: recordMetatrace,
+        i: 'fiber_smart_record',
+        checkMetatracingDisabled: true,
+      },
+      {
+        t: 'Finalise metatrace',
+        a: finaliseMetatrace,
+        i: 'file_download',
+        checkMetatracingEnabled: true,
+      },
       {
         t: 'All Processes',
         a: createCannedQuery(ALL_PROCESSES_QUERY),
@@ -608,6 +623,49 @@ function downloadTrace(e: Event) {
   URL.revokeObjectURL(url);
 }
 
+function getCurrentEngine(): Engine|undefined {
+  const engineId = globals.getCurrentEngine()?.id;
+  if (engineId === undefined) return undefined;
+  return globals.engines.get(engineId);
+}
+
+function recordMetatrace(e: Event) {
+  e.preventDefault();
+  globals.logging.logEvent('Trace Actions', 'Record metatrace');
+
+  const engine = getCurrentEngine();
+  if (!engine) return;
+
+  engine.enableMetatrace();
+}
+
+function finaliseMetatrace(e: Event) {
+  e.preventDefault();
+  globals.logging.logEvent('Trace Actions', 'Finalise metatrace');
+
+  const engine =
+      globals.engines.get(globals.getCurrentEngine()?.id || 'invalid');
+  if (!engine) return;
+
+  engine.stopAndGetMetatrace().then((result) => {
+    if (result.error.length !== 0) {
+      throw new Error(`Failed to read metatrace: ${result.error}`);
+    }
+
+    const blob =
+        new Blob([result.metatrace], {type: 'application/octet-stream'});
+    const url = URL.createObjectURL(blob);
+
+    const a = document.createElement('a');
+    a.href = url;
+    a.target = '_blank';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  });
+}
+
 
 const EngineRPCWidget: m.Component = {
   view() {
@@ -793,6 +851,18 @@ export class Sidebar implements m.ClassComponent {
         }
         if (item.internalUserOnly && !globals.isInternalUser) {
           continue;
+        }
+        if (item.checkMetatracingEnabled || item.checkMetatracingDisabled) {
+          const engine = getCurrentEngine();
+          if (!engine) continue;
+          if (item.checkMetatracingEnabled === true &&
+              !engine.isMetatracingEnabled()) {
+            continue;
+          }
+          if (item.checkMetatracingDisabled === true &&
+              engine.isMetatracingEnabled()) {
+            continue;
+          }
         }
         if (item.checkDownloadDisabled && !isDownloadable()) {
           attrs = {
