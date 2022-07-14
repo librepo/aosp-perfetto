@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e629d1f_27673e20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-07-14T15:33:33Z",
+      "side": 1,
+      "message": "Makes sense, thanks for working on this!\n\nI tried capturing a trace with this and I think, by default, we just have too many counters in the UI, that becomes too cluttered (https://screenshot.googleplex.com/4LppGt6h8PiBFnq.png)\n\nWe should teach the UI to group these, like we did in the past of F2FS counter (r.android.com/2108681).\n\nPlease let me know if you want to work on the UI part, otherwise I (or someone else in my team) can do it.\n\nThanks again!",
+      "revId": "1dabd26236c063b4ed264040d393e530af0edcbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8f2913a_8a21f457",
+        "filename": "protos/perfetto/config/sys_stats/sys_stats_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-07-14T15:33:33Z",
+      "side": 1,
+      "message": "Could you please add a comment here like the comments above that mentions `/proc/buddyinfo`?",
+      "revId": "1dabd26236c063b4ed264040d393e530af0edcbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2514af8_a4fd8282",
+        "filename": "protos/perfetto/trace/sys_stats/sys_stats.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-07-14T15:33:33Z",
+      "side": 1,
+      "message": "I would add the node as well. Many linux (non-android) machines have multiple nodes.",
+      "revId": "1dabd26236c063b4ed264040d393e530af0edcbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "748bc3d0_f3857336",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-07-14T15:33:33Z",
+      "side": 1,
+      "message": "zone",
+      "range": {
+        "startLine": 293,
+        "startChar": 18,
+        "endLine": 293,
+        "endChar": 21
+      },
+      "revId": "1dabd26236c063b4ed264040d393e530af0edcbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34c49052_bc83ccb4",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-07-14T15:33:33Z",
+      "side": 1,
+      "message": "(1 \u003c\u003c order)",
+      "range": {
+        "startLine": 295,
+        "startChar": 33,
+        "endLine": 295,
+        "endChar": 46
+      },
+      "revId": "1dabd26236c063b4ed264040d393e530af0edcbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8fd9747_4512cecb",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-07-14T15:33:33Z",
+      "side": 1,
+      "message": "1024",
+      "range": {
+        "startLine": 295,
+        "startChar": 63,
+        "endLine": 295,
+        "endChar": 67
+      },
+      "revId": "1dabd26236c063b4ed264040d393e530af0edcbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4eb7f28_0339c90d",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-07-14T15:33:33Z",
+      "side": 1,
+      "message": "Could you please parse the node number as well?",
+      "range": {
+        "startLine": 248,
+        "startChar": 0,
+        "endLine": 248,
+        "endChar": 14
+      },
+      "revId": "1dabd26236c063b4ed264040d393e530af0edcbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
