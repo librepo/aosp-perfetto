@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5243c458_8f164b48",
+        "filename": "include/perfetto/tracing/BUILD.gn",
+        "patchSetId": 37
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-07-14T07:08:58Z",
+      "side": 1,
+      "message": "Can we avoid pulling in this dependency? The C++ bindings for the config message are pretty enormous :\\",
+      "range": {
+        "startLine": 19,
+        "startChar": 30,
+        "endLine": 19,
+        "endChar": 40
+      },
+      "revId": "9a43cd0a705a078b1f39530aa7bcf03149ae9cb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
