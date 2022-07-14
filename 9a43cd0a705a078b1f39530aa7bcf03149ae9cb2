@@ -46,6 +46,30 @@
       },
       "revId": "9a43cd0a705a078b1f39530aa7bcf03149ae9cb2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c0792ce_e5de7204",
+        "filename": "include/perfetto/tracing/BUILD.gn",
+        "patchSetId": 37
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-07-14T23:44:39Z",
+      "side": 1,
+      "message": "I like the idea of having two args (`const TraceConfig\u0026` and `SetupStartupTracingOpts` -- although `SetupStartupTracingArgs` would be fine too). It\u0027s a little cumbersome, but does let us keep the generated `perfetto.h` a lot smaller.\n\n(Side note: looks like the TraceConfig gen bindings are already being pulled into `perfetto.h` by something, but at least we wouldn\u0027t be adding another dependency here.)",
+      "parentUuid": "4e8875b2_1485aeb2",
+      "range": {
+        "startLine": 19,
+        "startChar": 30,
+        "endLine": 19,
+        "endChar": 40
+      },
+      "revId": "9a43cd0a705a078b1f39530aa7bcf03149ae9cb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
