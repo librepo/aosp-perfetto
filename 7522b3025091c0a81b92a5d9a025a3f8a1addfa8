@@ -692,6 +692,30 @@
       },
       "revId": "7522b3025091c0a81b92a5d9a025a3f8a1addfa8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "801f8492_6caa3e68",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 5251,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-14T20:36:18Z",
+      "side": 1,
+      "message": "Resolving reservations for aborted sessions seems like the right thing to do to me, because we no longer want to block sending the commit request, even if it contains commits for this reservation (or receives more commits for this reservation in the future). In fact, you really want to transition to `fully_bound_` in this case, provided that a service connection exists.\n\nIt sounds to me more like we may not be transitioning back to `!fully_bound_` correctly when the next startup session is created. Which callstack / line is hitting the `PERFETTO_CHECK(!fully_bound_)`? There are multiple places in SMA that this is checked 😊\n\nAgree that we can resolve this in a subsequent patch.",
+      "parentUuid": "525e5db6_da69a58b",
+      "range": {
+        "startLine": 5251,
+        "startChar": 0,
+        "endLine": 5251,
+        "endChar": 49
+      },
+      "revId": "7522b3025091c0a81b92a5d9a025a3f8a1addfa8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

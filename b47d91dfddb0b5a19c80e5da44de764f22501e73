@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1c052e8_271531c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 38
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-14T20:36:18Z",
+      "side": 1,
+      "message": "Thanks Mohit! lgtm, as long as we don\u0027t forget to address the remaining TODOs in follow-ups 😊",
+      "revId": "b47d91dfddb0b5a19c80e5da44de764f22501e73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbd4d6ca_b379f7a8",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 2177,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-14T20:36:18Z",
+      "side": 1,
+      "message": "nit: in tests",
+      "range": {
+        "startLine": 2177,
+        "startChar": 24,
+        "endLine": 2177,
+        "endChar": 25
+      },
+      "revId": "b47d91dfddb0b5a19c80e5da44de764f22501e73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40a58b4a_abcafaf7",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 2185,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-14T20:36:18Z",
+      "side": 1,
+      "message": "Can we make this a DLOG?",
+      "range": {
+        "startLine": 2185,
+        "startChar": 11,
+        "endLine": 2185,
+        "endChar": 14
+      },
+      "revId": "b47d91dfddb0b5a19c80e5da44de764f22501e73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc0525f0_95179709",
+        "filename": "src/tracing/internal/tracing_muxer_impl.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-14T20:36:18Z",
+      "side": 1,
+      "message": "nit: usually we put friend declarations into the private: or protected: sections.",
+      "revId": "b47d91dfddb0b5a19c80e5da44de764f22501e73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c21bad8b_6ab300fa",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 5186,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-14T20:36:18Z",
+      "side": 1,
+      "message": "Why do we need to avoid that? (maybe mention the reason in this comment)",
+      "revId": "b47d91dfddb0b5a19c80e5da44de764f22501e73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
