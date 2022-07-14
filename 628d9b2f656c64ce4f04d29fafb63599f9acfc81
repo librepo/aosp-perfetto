@@ -162,6 +162,30 @@
       },
       "revId": "628d9b2f656c64ce4f04d29fafb63599f9acfc81",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62f2d1ea_0e7147c3",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-14T16:51:18Z",
+      "side": 1,
+      "message": "Great! :)\n\nRe documentation: Not really I\u0027m afraid, beyond reading track_decider.ts \u0026 actions.ts. However currently we are refactoring the UI (including tracks) to be plugin based - and that is a good opportunity to both to reduce the number concepts folks need to understand for things like this and to ensure the concepts that remain are better commented and documented.",
+      "parentUuid": "0887c37e_d10a3139",
+      "range": {
+        "startLine": 510,
+        "startChar": 8,
+        "endLine": 510,
+        "endChar": 33
+      },
+      "revId": "628d9b2f656c64ce4f04d29fafb63599f9acfc81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
