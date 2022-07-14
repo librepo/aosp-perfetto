@@ -45,7 +45,7 @@ class ClockTrackerTest : public ::testing::Test {
   ClockTrackerTest() { context_.storage.reset(new TraceStorage()); }
 
   TraceProcessorContext context_;
-  ClockTracker ct_{&context_};
+  ClockTracker ct_{context_.storage.get()};
 };
 
 TEST_F(ClockTrackerTest, ClockDomainConversions) {
