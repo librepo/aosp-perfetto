@@ -321,9 +321,9 @@ BuildFlamegraphTableCallstackSizeAndCount(
 }
 
 std::unique_ptr<tables::ExperimentalFlamegraphNodesTable>
-BuildNativeHeapProfileFlamegraph(TraceStorage* storage,
-                                 UniquePid upid,
-                                 int64_t timestamp) {
+BuildHeapProfileFlamegraph(TraceStorage* storage,
+                           UniquePid upid,
+                           int64_t timestamp) {
   const tables::HeapProfileAllocationTable& allocation_tbl =
       storage->heap_profile_allocation_table();
   // PASS OVER ALLOCATIONS:
@@ -333,7 +333,7 @@ BuildNativeHeapProfileFlamegraph(TraceStorage* storage,
   if (filtered.row_count() == 0) {
     return nullptr;
   }
-  StringId profile_type = storage->InternString("native");
+  StringId profile_type = storage->InternString("heap_profile");
   FlamegraphTableAndMergedCallsites table_and_callsites =
       BuildFlamegraphTableTreeStructure(storage, upid, base::nullopt, timestamp,
                                         profile_type);
