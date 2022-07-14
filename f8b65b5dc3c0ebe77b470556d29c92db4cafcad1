@@ -112,6 +112,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9cc248c_c0a31f64",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2022-07-14T08:48:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac0491b3_d82210c7",
+      "range": {
+        "startLine": 187,
+        "startChar": 9,
+        "endLine": 187,
+        "endChar": 28
+      },
+      "revId": "f8b65b5dc3c0ebe77b470556d29c92db4cafcad1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95f9529b_af7e871c",
@@ -125,6 +149,30 @@
       "writtenOn": "2022-07-13T17:44:17Z",
       "side": 1,
       "message": "nit: constexpr int kNumEvents\n\n(No ALL_CAPS in constants 😊)",
+      "range": {
+        "startLine": 5005,
+        "startChar": 2,
+        "endLine": 5005,
+        "endChar": 7
+      },
+      "revId": "f8b65b5dc3c0ebe77b470556d29c92db4cafcad1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e09d51fe_541d147c",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5005,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2022-07-14T08:48:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95f9529b_af7e871c",
       "range": {
         "startLine": 5005,
         "startChar": 2,
