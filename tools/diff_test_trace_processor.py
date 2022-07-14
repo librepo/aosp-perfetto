@@ -110,6 +110,7 @@ def write_diff(expected, actual, print_result):
   diff = difflib.unified_diff(
       expected_lines, actual_lines, fromfile='expected', tofile='actual')
   for line in diff:
+    sys.stderr.write(line)
     print_result += line
 
 
