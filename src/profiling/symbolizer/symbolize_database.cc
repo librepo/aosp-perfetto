@@ -29,8 +29,6 @@
 #include "protos/perfetto/trace/trace.pbzero.h"
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
 
-#include "src/trace_processor/util/stack_traces_util.h"
-
 namespace perfetto {
 namespace profiling {
 
@@ -94,8 +92,7 @@ std::map<UnsymbolizedMapping, std::vector<uint64_t>> GetUnsymbolizedFrames(
     // TODO(b/148109467): Remove workaround once all active Chrome versions
     // write raw bytes instead of a string as build_id.
     std::string raw_build_id = it.Get(1).AsString();
-    if (convert_build_id_to_bytes &&
-        !trace_processor::util::IsHexModuleId(raw_build_id.size())) {
+    if (convert_build_id_to_bytes && raw_build_id.size() != 33) {
       build_id = FromHex(raw_build_id);
     } else {
       build_id = raw_build_id;
