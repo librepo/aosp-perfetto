@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d289aac_23bb7b1d",
+        "filename": "ui/src/common/recordingV2/chrome_traced_tracing_session.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-07-15T09:47:16Z",
+      "side": 1,
+      "message": "Would be nice to have some comments on the methods here. One question I have specifically is whether we should keep the connection after the tracing has stopped? If we do, why?",
+      "range": {
+        "startLine": 89,
+        "startChar": 2,
+        "endLine": 89,
+        "endChar": 6
+      },
+      "revId": "713819a24db2a9b33afab50fce424dd2562829d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "918ca740_746751f5",
+        "filename": "ui/src/common/recordingV2/chrome_traced_tracing_session.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-07-15T09:47:16Z",
+      "side": 1,
+      "message": "Nit: extra `//`",
+      "range": {
+        "startLine": 112,
+        "startChar": 9,
+        "endLine": 112,
+        "endChar": 11
+      },
+      "revId": "713819a24db2a9b33afab50fce424dd2562829d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6282a737_1017f5f6",
+        "filename": "ui/src/common/recordingV2/chrome_traced_tracing_session.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-07-15T09:47:16Z",
+      "side": 1,
+      "message": "Is it possible to handle those rejections in places that request stats instead?",
+      "range": {
+        "startLine": 152,
+        "startChar": 9,
+        "endLine": 153,
+        "endChar": 42
+      },
+      "revId": "713819a24db2a9b33afab50fce424dd2562829d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b6c6059_2ea18ded",
+        "filename": "ui/src/common/recordingV2/chrome_traced_tracing_session.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-07-15T09:47:16Z",
+      "side": 1,
+      "message": "Should the ReadBuffersResponse be changed to correspond to actual type returned by extension instead doing these casts?",
+      "range": {
+        "startLine": 176,
+        "startChar": 29,
+        "endLine": 176,
+        "endChar": 67
+      },
+      "revId": "713819a24db2a9b33afab50fce424dd2562829d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96b8b023_74a1ac95",
+        "filename": "ui/src/common/recordingV2/chrome_traced_tracing_session.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-07-15T09:47:16Z",
+      "side": 1,
+      "message": "A comment will be helpful here - why do you send ReadBuffers message immediately after getting EnableTracing response?",
+      "range": {
+        "startLine": 202,
+        "startChar": 6,
+        "endLine": 202,
+        "endChar": 59
+      },
+      "revId": "713819a24db2a9b33afab50fce424dd2562829d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "beb18c19_6ce1394a",
+        "filename": "ui/src/common/recordingV2/targets/chrome_target.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-07-15T09:47:16Z",
+      "side": 1,
+      "message": "From the documentation `connect` method is going to return Port which is used to communicate to extension - is it OK to ignore it here?",
+      "range": {
+        "startLine": 34,
+        "startChar": 8,
+        "endLine": 34,
+        "endChar": 45
+      },
+      "revId": "713819a24db2a9b33afab50fce424dd2562829d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
