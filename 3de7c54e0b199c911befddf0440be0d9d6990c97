@@ -302,6 +302,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c310e3dc_9d9d5fcf",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_stack_samples_for_task.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-07-15T12:26:09Z",
+      "side": 1,
+      "message": "It definitely works — `join experimental_ancestor_stack_profile_callsite(callsite_id)` ends being a convenient shortcut for `join experimental_ancestor_stack_profile_callsite using (callsite_id)`.\n\n(Lalit is the right person to ask if you are interested in the details of this machinery).",
+      "parentUuid": "dcf0d47b_9dd96008",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 0
+      },
+      "revId": "3de7c54e0b199c911befddf0440be0d9d6990c97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ec052f96_78ea01ab",
         "filename": "src/trace_processor/metrics/sql/chrome/chrome_stack_samples_for_task.sql",
         "patchSetId": 2
