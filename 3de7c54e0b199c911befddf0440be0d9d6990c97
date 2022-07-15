@@ -278,6 +278,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dcf0d47b_9dd96008",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_stack_samples_for_task.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-07-15T11:37:48Z",
+      "side": 1,
+      "message": "Guess if your join works magically it will make the script much easier, will give it a try.",
+      "parentUuid": "892ccc6a_581ca868",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 0
+      },
+      "revId": "3de7c54e0b199c911befddf0440be0d9d6990c97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ec052f96_78ea01ab",
         "filename": "src/trace_processor/metrics/sql/chrome/chrome_stack_samples_for_task.sql",
         "patchSetId": 2
