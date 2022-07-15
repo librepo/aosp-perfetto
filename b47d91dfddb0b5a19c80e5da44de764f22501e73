@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "638d6f99_dbebe946",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 2177,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-15T12:14:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbd4d6ca_b379f7a8",
+      "range": {
+        "startLine": 2177,
+        "startChar": 24,
+        "endLine": 2177,
+        "endChar": 25
+      },
+      "revId": "b47d91dfddb0b5a19c80e5da44de764f22501e73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40a58b4a_abcafaf7",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-07-14T20:36:18Z",
       "side": 1,
       "message": "Can we make this a DLOG?",
+      "range": {
+        "startLine": 2185,
+        "startChar": 11,
+        "endLine": 2185,
+        "endChar": 14
+      },
+      "revId": "b47d91dfddb0b5a19c80e5da44de764f22501e73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7133eaee_92c474b5",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 2185,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-15T12:14:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40a58b4a_abcafaf7",
       "range": {
         "startLine": 2185,
         "startChar": 11,
@@ -81,6 +129,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc583af5_fb167ae9",
+        "filename": "src/tracing/internal/tracing_muxer_impl.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-15T12:14:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc0525f0_95179709",
+      "revId": "b47d91dfddb0b5a19c80e5da44de764f22501e73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c21bad8b_6ab300fa",
@@ -94,6 +160,24 @@
       "writtenOn": "2022-07-14T20:36:18Z",
       "side": 1,
       "message": "Why do we need to avoid that? (maybe mention the reason in this comment)",
+      "revId": "b47d91dfddb0b5a19c80e5da44de764f22501e73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a95d1eb_3a07ca6b",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 5186,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-15T12:14:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c21bad8b_6ab300fa",
       "revId": "b47d91dfddb0b5a19c80e5da44de764f22501e73",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
