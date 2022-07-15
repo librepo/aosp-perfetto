@@ -13,6 +13,7 @@
 // limitations under the License.
 
 
+import { current } from 'immer';
 import * as m from 'mithril';
 
 import {Actions} from '../common/actions';
@@ -28,10 +29,38 @@ const INPUT_LINE_HEIGHT_EM = 1.2;
 const TAB_SPACES = 2;
 const TAB_SPACES_STRING = ' '.repeat(TAB_SPACES);
 const QUERY_ID = 'analyze-page-query';
+const QUERY_HISTORY_LOCAL_STORAGE_KEY = 'query-history';
+
+function ReadQueryHistory() {
+  const serializedHistory = localStorage.getItem(QUERY_HISTORY_LOCAL_STORAGE_KEY);
+  if (serializedHistory)
+    return JSON.parse(serializedHistory);
+  return [];
+}
 
 class QueryInput implements m.ClassComponent {
   // How many lines to display if the user hasn't resized the input box.
   displayLines = INPUT_MIN_LINES;
+
+  static addQueryToHistory(query : string) {
+    let currentHistory = ReadQueryHistory();
+   
+    // If the query is already in the history, move it to the front.
+    let duplicateQueryIndex = currentHistory.findIndex((queryFromHistory : string) => queryFromHistory == query);
+    if (duplicateQueryIndex == -1) {
+      currentHistory.push(query);
+    } else {
+      let duplicateQuery = currentHistory[duplicateQueryIndex];
+      currentHistory.splice(duplicateQueryIndex, 1);
+      currentHistory.push(duplicateQuery);
+    }
+
+    // Keep only 100 history items.
+    currentHistory = currentHistory.slice(-100);
+
+    // Write the updated history to local storage.
+    localStorage.setItem(QUERY_HISTORY_LOCAL_STORAGE_KEY, JSON.stringify(currentHistory));
+  }
 
   static onKeyDown(e: Event) {
     const event = e as KeyboardEvent;
@@ -46,7 +75,10 @@ class QueryInput implements m.ClassComponent {
       }
       if (!query) return;
       globals.dispatch(Actions.executeQuery({queryId: QUERY_ID, query}));
+      QueryInput.addQueryToHistory(query);
     }
+
+
 
     if (event.code === 'Tab') {
       // Handle tabs to insert spaces.
@@ -159,12 +191,26 @@ class QueryInput implements m.ClassComponent {
   }
 }
 
+class QueryHistory implements m.ClassComponent {
+  view() {
+    let listItems = [];
+    const serializedHistory = localStorage.getItem(QUERY_HISTORY_LOCAL_STORAGE_KEY);
+    const currentHistory = serializedHistory ? JSON.parse(serializedHistory) : [];
+    for (const historyItem of currentHistory) {
+      listItems.unshift(m('li', historyItem));
+    }
+
+    return m('ul', listItems)
+  } 
+}
+
 
 export const AnalyzePage = createPage({
   view() {
     return m(
         '.analyze-page',
         m(QueryInput),
+        m(QueryHistory),
         m(QueryTable, {queryId: QUERY_ID}),
     );
   },
