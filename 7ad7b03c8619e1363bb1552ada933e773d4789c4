@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ec02a07_c00231d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-07-15T13:25:33Z",
+      "side": 1,
+      "message": "LGTM for the implementation as-is, however I don\u0027t feel comfortable answering the \"does this belong in pbzero.h\" question, and would ask that you get a +2 from Primiano.\n\nRambling warning: we won\u0027t be able to remove this once added. Given that pbzero is supposed to be the barebones encoding/decoding API, I can\u0027t say the stringifiers completely belong here. Further, I don\u0027t trust compilers/linkers to properly strip this data if unused on all build platforms. Which makes me think whether this should instead be part of the \"gen.h\" headers, or a completely separate helper header/target. But now I\u0027m asking you to jump through extra hoops and I\u0027m not convinced that\u0027s necessary either. Hence I\u0027d ask for a 2nd opinion from Primiano who\u0027s the most opinionated about pbzero API.",
+      "revId": "7ad7b03c8619e1363bb1552ada933e773d4789c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
