@@ -17,6 +17,24 @@
       "tag": "mailMessageId\u003d\u003cCALS-y58niKZc0kYtp0BBvT2APYWSzrj-5YpnUVqNUYe6rmP99g@mail.gmail.com\u003e",
       "revId": "d676521d25456c6f0d51c31d62c565b371993c7c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "733e686d_3cc596fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-07-15T08:26:39Z",
+      "side": 1,
+      "message": "Oh, I forgot gerrit doesn\u0027t show whether reviewer is OOO. I will add lalitm as a reviewer in that case. And I fixed the typo :)",
+      "parentUuid": "d0840c58_90dd6620",
+      "revId": "d676521d25456c6f0d51c31d62c565b371993c7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
