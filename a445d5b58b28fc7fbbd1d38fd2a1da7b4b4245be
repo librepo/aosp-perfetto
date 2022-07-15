@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78b3fc81_50fbb691",
+        "filename": "src/trace_processor/dynamic/experimental_flamegraph_generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2022-07-15T14:37:15Z",
+      "side": 1,
+      "message": "I actually switched the name back to avoid more refactoring in the same CL.",
+      "parentUuid": "15c29f34_3e713f48",
+      "range": {
+        "startLine": 39,
+        "startChar": 23,
+        "endLine": 39,
+        "endChar": 35
+      },
+      "revId": "a445d5b58b28fc7fbbd1d38fd2a1da7b4b4245be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f68750f4_d8adfa2e",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-07-14T16:47:37Z",
       "side": 1,
       "message": "Please bump this (to invalidate any permalinks with the \u0027native\u0027 string in.",
+      "range": {
+        "startLine": 86,
+        "startChar": 13,
+        "endLine": 86,
+        "endChar": 26
+      },
+      "revId": "a445d5b58b28fc7fbbd1d38fd2a1da7b4b4245be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21674131_fd9a5bed",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2022-07-15T14:37:15Z",
+      "side": 1,
+      "message": "Switched this back to reduce the scope of the CL, so I think this is no longer necessary.",
+      "parentUuid": "f68750f4_d8adfa2e",
       "range": {
         "startLine": 86,
         "startChar": 13,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37bec749_7b609be3",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2022-07-15T14:37:15Z",
+      "side": 1,
+      "message": "As per offline discussion: ts will be different so that\u0027s actually OK from a data model point of view. However rendering incrementally (in the heapgraph generator) will still be a problem as it will combine bundles from different producers, so implementing the minimum set of changes.",
+      "parentUuid": "c0ac72ef_4de33c8e",
+      "range": {
+        "startLine": 153,
+        "startChar": 2,
+        "endLine": 153,
+        "endChar": 19
+      },
+      "revId": "a445d5b58b28fc7fbbd1d38fd2a1da7b4b4245be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a71d7e17_07592855",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-07-14T17:30:35Z",
       "side": 1,
       "message": "Thank you!\n\nI think we also need to update the docs here:\n\nhttps://cs.android.com/android/platform/superproject/+/master:external/perfetto/docs/data-sources/native-heap-profiler.md;l\u003d83;drc\u003d03942595e3edc17f659346cab1c0593ef746ca9c\n\nand here:\n\nhttps://cs.android.com/android/platform/superproject/+/master:external/perfetto/docs/case-studies/memory.md;l\u003d356;drc\u003d9fe47884fdbfa9ab81c8140e6569af929b7749cc",
+      "range": {
+        "startLine": 297,
+        "startChar": 53,
+        "endLine": 297,
+        "endChar": 75
+      },
+      "revId": "a445d5b58b28fc7fbbd1d38fd2a1da7b4b4245be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f136f66_d17f6368",
+        "filename": "ui/src/frontend/flamegraph_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2022-07-15T14:37:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a71d7e17_07592855",
       "range": {
         "startLine": 297,
         "startChar": 53,
