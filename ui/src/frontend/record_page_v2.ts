@@ -17,44 +17,29 @@ import * as m from 'mithril';
 
 import {assertExists} from '../base/logging';
 import {Actions} from '../common/actions';
-import {TRACE_SUFFIX} from '../common/constants';
-import {TraceConfig} from '../common/protos';
 import {
-  genTraceConfig,
   RecordingConfigUtils,
 } from '../common/recordingV2/recording_config_utils';
 import {
-  RecordingError,
-  showRecordingModal,
-} from '../common/recordingV2/recording_error_handling';
-import {
-  OnTargetChangeCallback,
-  RecordingTargetV2,
   TargetInfo,
-  TracingSession,
-  TracingSessionListener,
 } from '../common/recordingV2/recording_interfaces_v2';
+import {
+  RecordingPageController,
+  RecordingState,
+} from '../common/recordingV2/recording_page_controller';
 import {
   ANDROID_WEBSOCKET_TARGET_FACTORY,
   AndroidWebsocketTargetFactory,
 } from
     '../common/recordingV2/target_factories/android_websocket_target_factory';
 import {
-  ANDROID_WEBUSB_TARGET_FACTORY,
-} from '../common/recordingV2/target_factories/android_webusb_target_factory';
-import {
   targetFactoryRegistry,
 } from '../common/recordingV2/target_factory_registry';
-import {
-  RECORDING_IN_PROGRESS,
-} from '../common/recordingV2/traced_tracing_session';
 import {hasActiveProbes} from '../common/state';
-import {currentDateHourAndMinute} from '../common/time';
 
 import {globals} from './globals';
 import {createPage, PageAttrs} from './pages';
-import {publishBufferUsage} from './publish';
-import {autosaveConfigStore, recordConfigStore} from './record_config';
+import {recordConfigStore} from './record_config';
 import {
   Configurations,
   maybeGetActiveCss,
@@ -68,117 +53,15 @@ import {CpuSettings} from './recording/cpu_settings';
 import {GpuSettings} from './recording/gpu_settings';
 import {MemorySettings} from './recording/memory_settings';
 import {PowerSettings} from './recording/power_settings';
-import {couldNotClaimInterface} from './recording/recording_modal';
+import {FORCE_RESET_MESSAGE} from './recording/recording_modal';
 import {RecordingSectionAttrs} from './recording/recording_sections';
 import {RecordingSettings} from './recording/recording_settings';
 
-// Wraps all calls to a recording target and handles the errors that can be
-// thrown during these calls.
-async function connectToRecordingTarget(
-    target: RecordingTargetV2,
-    tracingSessionListener: TracingSessionListener,
-    executeConnection: () => Promise<void>) {
-  const createSession = async () => {
-    try {
-      await executeConnection();
-    } catch (e) {
-      tracingSessionListener.onError(e.message);
-    }
-  };
-
-  if (await target.canConnectWithoutContention()) {
-    await createSession();
-  } else {
-    couldNotClaimInterface(createSession, clearRecordingState);
-  }
-}
-
-// Wraps a tracing session promise while the promise is being resolved (e.g.
-// while we are awaiting for ADB auth).
-class TracingSessionWrapper {
-  private tracingSession?: TracingSession = undefined;
-  private isCancelled = false;
-
-  constructor(private traceConfig: TraceConfig, target: RecordingTargetV2) {
-    connectToRecordingTarget(target, tracingSessionListener, async () => {
-      const session = await target.createTracingSession(tracingSessionListener);
-      this.onSessionPromiseResolved(session);
-    });
-  }
-
-  cancel() {
-    if (!this.tracingSession) {
-      this.isCancelled = true;
-      return;
-    }
-    this.tracingSession.cancel();
-  }
-
-  stop() {
-    if (!this.tracingSession) {
-      this.isCancelled = true;
-      return;
-    }
-    this.tracingSession.stop();
-  }
-
-  getTraceBufferUsage(): Promise<number>|undefined {
-    if (!this.tracingSession) {
-      return undefined;
-    }
-    return this.tracingSession.getTraceBufferUsage();
-  }
-
-  private onSessionPromiseResolved(session: TracingSession) {
-    // We cancel the received trace if it is marked as cancelled. For instance:
-    // - The user clicked 'Start', then 'Stop' without authorizing, then 'Start'
-    // and then authorized.
-    if (this.isCancelled) {
-      session.cancel();
-      return;
-    }
-
-    this.tracingSession = session;
-    this.tracingSession.start(this.traceConfig);
-    globals.rafScheduler.scheduleFullRedraw();
-  }
-}
-
+const START_RECORDING_MESSAGE = 'Start Recording';
 const adbWebsocketUrl = 'ws://127.0.0.1:8037/adb';
-const recordConfigUtils = new RecordingConfigUtils();
-let recordingTargetV2: RecordingTargetV2|undefined = undefined;
-let tracingSessionWrapper: TracingSessionWrapper|undefined = undefined;
 
-const tracingSessionListener: TracingSessionListener = {
-  onTraceData: (trace: Uint8Array) => {
-    globals.dispatch(Actions.openTraceFromBuffer({
-      title: 'Recorded trace',
-      buffer: trace.buffer,
-      fileName: `trace_${currentDateHourAndMinute()}${TRACE_SUFFIX}`,
-    }));
-    clearRecordingState();
-  },
-  onStatus: (message: string) => {
-    // For the 'Recording in progress for 7000ms we don't show a modal.'
-    if (message.startsWith(RECORDING_IN_PROGRESS)) {
-      globals.dispatch(Actions.setRecordingStatus({status: message}));
-    } else {
-      // For messages such as 'Please allow USB debugging on your device, which
-      // require a user action, we show a modal.
-      showRecordingModal(message);
-    }
-  },
-  onDisconnect: (errorMessage?: string) => {
-    if (errorMessage) {
-      showRecordingModal(errorMessage);
-    }
-    clearRecordingState();
-  },
-  onError: (message: string) => {
-    showRecordingModal(message);
-    clearRecordingState();
-  },
-};
+const controller = new RecordingPageController();
+const recordConfigUtils = new RecordingConfigUtils();
 
 function RecordHeader() {
   const platformSelection = RecordingPlatformSelection();
@@ -197,25 +80,25 @@ function RecordHeader() {
       notes);
 }
 
-
 function RecordingPlatformSelection() {
   // Don't show the platform selector while we are recording a trace.
-  if (tracingSessionWrapper) return undefined;
+  if (controller.getState() >= RecordingState.RECORDING) return undefined;
 
   const components = [];
   components.push(
       m('.chip',
-        {onclick: addAndroidDevice},
+        {onclick: () => controller.addAndroidDevice()},
         m('button', 'Add ADB Device'),
         m('i.material-icons', 'add')));
 
-  if (recordingTargetV2) {
+  if (controller.getState() > RecordingState.NO_TARGET) {
     const targets = [];
     let selectedIndex = 0;
     for (const [i, target] of targetFactoryRegistry.listTargets().entries()) {
       targets.push(m('option', target.getInfo().name));
-      if (recordingTargetV2 &&
-          target.getInfo().name === recordingTargetV2.getInfo().name) {
+      // We know that we have targetInfo because we checked the state.
+      if (target.getInfo().name ===
+          assertExists(controller.getTargetInfo()).name) {
         selectedIndex = i;
       }
     }
@@ -226,7 +109,8 @@ function RecordingPlatformSelection() {
           {
             selectedIndex,
             onchange: (e: Event) => {
-              onTargetSelection((e.target as HTMLSelectElement).value);
+              controller.onTargetSelection(
+                  (e.target as HTMLSelectElement).value);
             },
             onupdate: (select) => {
               // Work around mithril bug
@@ -256,32 +140,17 @@ function RecordingStatusLabel() {
   return m('label', recordingStatus);
 }
 
-async function addAndroidDevice(): Promise<void> {
-  try {
-    const target =
-        await targetFactoryRegistry.get(ANDROID_WEBUSB_TARGET_FACTORY)
-            .connectNewTarget();
-    await assignRecordingTarget(target);
-  } catch (e) {
-    if (e instanceof RecordingError) {
-      showRecordingModal(e.message);
-    } else {
-      throw e;
-    }
-  }
-}
-
-function onTargetSelection(targetName: string): void {
-  const allTargets = targetFactoryRegistry.listTargets();
-  assignRecordingTarget(
-      allTargets.find((t) => t.getInfo().name === targetName) || allTargets[0]);
-}
-
 function Instructions(cssClass: string) {
+  if (controller.getState() < RecordingState.TARGET_SELECTED) {
+    return undefined;
+  }
+  // We will have a valid target at this step because we checked the state.
+  const targetInfo = assertExists(controller.getTargetInfo());
+
   return m(
       `.record-section.instructions${cssClass}`,
       m('header', 'Recording command'),
-      (PERSIST_CONFIG_FLAG.get() && !tracingSessionWrapper) ?
+      (PERSIST_CONFIG_FLAG.get()) ?
           m('button.permalinkconfig',
             {
               onclick: () => {
@@ -291,23 +160,14 @@ function Instructions(cssClass: string) {
             },
             'Share recording settings') :
           null,
-      RecordingSnippet(),
+      RecordingSnippet(targetInfo),
       BufferUsageProgressBar(),
       m('.buttons', StopCancelButtons()));
 }
 
 function BufferUsageProgressBar() {
-  const bufferUsagePromise = tracingSessionWrapper?.getTraceBufferUsage();
-  if (!bufferUsagePromise) {
-    return undefined;
-  }
-
-  bufferUsagePromise.then((percentage) => {
-    publishBufferUsage({percentage});
-  });
-
-  const bufferUsage = globals.bufferUsage ? globals.bufferUsage : 0.0;
-  // Buffer usage is not available yet on Android.
+  controller.fetchBufferUsage();
+  const bufferUsage = controller.bufferUsagePercentage;
   if (bufferUsage === 0) return undefined;
 
   return m(
@@ -375,8 +235,9 @@ function RecordingNotes() {
     notes.push(m('.note', recordingProblem));
   });
 
-  if (recordingTargetV2) {
-    const targetInfo = recordingTargetV2.getInfo();
+  if (controller.getState() >= RecordingState.TARGET_SELECTED) {
+    // We will have a valid target at this step because we checked the state.
+    const targetInfo = assertExists(controller.getTargetInfo());
 
     switch (targetInfo.targetType) {
       case 'CHROME':
@@ -406,22 +267,21 @@ function RecordingNotes() {
   return notes.length > 0 ? m('div', notes) : undefined;
 }
 
-function RecordingSnippet() {
-  const targetInfo = assertExists(recordingTargetV2).getInfo();
+function RecordingSnippet(targetInfo: TargetInfo) {
   // We don't need commands to start tracing on chrome
   if (targetInfo.targetType === 'CHROME') {
     if (!globals.state.extensionInstalled) return undefined;
     return m(
         'div',
         m('label', `To trace Chrome from the Perfetto UI you just have to press
-         'Start Recording'.`));
+         '${START_RECORDING_MESSAGE}'.`));
   }
   return m(CodeSnippet, {text: getRecordCommand(targetInfo)});
 }
 
 function getRecordCommand(targetInfo: TargetInfo): string {
   const data = recordConfigUtils.fetchLatestRecordCommand(
-      globals.state.recordConfig, assertExists(recordingTargetV2));
+      globals.state.recordConfig, targetInfo);
 
   const pbBase64 = data ? data.configProtoBase64 : '';
   const pbtx = data ? data.configProtoText : '';
@@ -444,41 +304,23 @@ function getRecordCommand(targetInfo: TargetInfo): string {
 }
 
 function RecordingButtons() {
-  // We don't show the 'Start Recording' button if:
-  // A. There is no connected target.
-  // B. We have already started tracing.
-  // C. There is a connected Android target but we don't have user authorisation
-  // to record a trace.
-  if (!recordingTargetV2) {
-    return undefined;
-  }
-
-  // We don't allow the user to press 'Start Recording' multiple times
-  // because this will create multiple connecting tracing sessions, which
-  // will block one another.
-  if (tracingSessionWrapper) {
-    return undefined;
-  }
-
-  const targetInfo = recordingTargetV2.getInfo();
-  // The absence of androidApiLevel shows that we have not connected to the
-  // device, therefore we can not start recording.
-  // TODO(octaviant): encapsulation should be stricter here, look into making
-  // this a method
-  if (targetInfo.targetType === 'ANDROID' && !targetInfo.androidApiLevel) {
+  if (controller.getState() !== RecordingState.TARGET_INFO_DISPLAYED) {
     return undefined;
   }
 
   const start =
       m(`button`,
         {
-          class: tracingSessionWrapper ? '' : 'selected',
-          onclick: onStartRecordingPressed,
+          class: controller.getState() > RecordingState.TARGET_INFO_DISPLAYED ?
+              '' :
+              'selected',
+          onclick: () => controller.onStartRecordingPressed(),
         },
-        'Start Recording');
+        START_RECORDING_MESSAGE);
 
   const buttons: m.Children = [];
-  const targetType = targetInfo.targetType;
+  // We only reach this logic after verifying that we have a valid target
+  const targetType = assertExists(controller.getTargetInfo()).targetType;
   if (targetType === 'ANDROID' &&
       globals.state.recordConfig.mode !== 'LONG_TRACE') {
     buttons.push(start);
@@ -490,52 +332,17 @@ function RecordingButtons() {
 
 function StopCancelButtons() {
   // Show the Stop/Cancel buttons only while we are recording a trace.
-  if (!tracingSessionWrapper) return undefined;
+  if (!(RecordingState.AUTH_P2 <= controller.getState() &&
+        controller.getState() <= RecordingState.RECORDING)) {
+    return undefined;
+  }
 
   const stop =
-      m(`button.selected`,
-        {
-          onclick: () => {
-            assertExists(tracingSessionWrapper).stop();
-            clearRecordingState();
-          },
-        },
-        'Stop');
+      m(`button.selected`, {onclick: () => controller.onStop()}, 'Stop');
 
-  const cancel =
-      m(`button`,
-        {
-          onclick: () => {
-            assertExists(tracingSessionWrapper).cancel();
-            clearRecordingState();
-          },
-        },
-        'Cancel');
+  const cancel = m(`button`, {onclick: () => controller.onCancel()}, 'Cancel');
 
   return [stop, cancel];
-}
-
-function onStartRecordingPressed(): void {
-  location.href = '#!/record/instructions';
-  autosaveConfigStore.save(globals.state.recordConfig);
-
-  const target = assertExists(recordingTargetV2);
-  const targetInfo = target.getInfo();
-  if (targetInfo.targetType === 'ANDROID' ||
-      targetInfo.targetType === 'CHROME') {
-    globals.logging.logEvent(
-        'Record Trace',
-        `Record trace (${targetInfo.targetType}${targetInfo.targetType})`);
-    const traceConfig = genTraceConfig(globals.state.recordConfig, targetInfo);
-    tracingSessionWrapper = new TracingSessionWrapper(traceConfig, target);
-  }
-  globals.rafScheduler.scheduleFullRedraw();
-}
-
-function clearRecordingState() {
-  publishBufferUsage({percentage: 0});
-  globals.dispatch(Actions.setRecordingStatus({status: undefined}));
-  tracingSessionWrapper = undefined;
 }
 
 function recordMenu(routePage: string) {
@@ -576,7 +383,9 @@ function recordMenu(routePage: string) {
           m('.title', 'Advanced settings'),
           m('.sub', 'Complicated stuff for wizards')));
 
-  const targetType = assertExists(recordingTargetV2).getInfo().targetType;
+  // We only display the probes when we have a valid target, so it's not
+  // possible for the target to be undefined here.
+  const targetType = assertExists(controller.getTargetInfo()).targetType;
   const probes = [];
   if (targetType === 'CHROME_OS' || targetType === 'LINUX') {
     probes.push(cpuProbe, powerProbe, memoryProbe, advancedProbe);
@@ -593,7 +402,9 @@ function recordMenu(routePage: string) {
   return m(
       '.record-menu',
       {
-        class: tracingSessionWrapper ? 'disabled' : '',
+        class: controller.getState() > RecordingState.TARGET_INFO_DISPLAYED ?
+            'disabled' :
+            '',
         onclick: () => globals.rafScheduler.scheduleFullRedraw(),
       },
       m('header', 'Trace config'),
@@ -624,52 +435,27 @@ function recordMenu(routePage: string) {
       m('ul', probes));
 }
 
-const onTargetChange: OnTargetChangeCallback = () => {
-  const allTargets = targetFactoryRegistry.listTargets();
-  if (recordingTargetV2 && allTargets.includes(recordingTargetV2)) {
-    globals.rafScheduler.scheduleFullRedraw();
-    return;
-  }
-  assignRecordingTarget(allTargets[0]);
-};
-
-async function assignRecordingTarget(selectedTarget?: RecordingTargetV2) {
-  // If the selected target is the same as the previous one, we don't need to
-  // do anything.
-  if (selectedTarget === recordingTargetV2) {
-    return;
-  }
-
-  // We assign the new target and redraw the page.
-  recordingTargetV2 = selectedTarget;
-  globals.rafScheduler.scheduleFullRedraw();
-
-  if (!recordingTargetV2) {
-    return;
-  }
-
-  await connectToRecordingTarget(
-      recordingTargetV2, tracingSessionListener, async () => {
-        if (!recordingTargetV2) {
-          return;
-        }
-        await recordingTargetV2.fetchTargetInfo(tracingSessionListener);
-      });
-}
-
 function getRecordContainer(subpage?: string): m.Vnode<any, any> {
   const components: m.Children[] = [RecordHeader()];
-  if (!recordingTargetV2) {
+  if (controller.getState() === RecordingState.NO_TARGET) {
     components.push(m('.full-centered', 'Please connect a valid target.'));
     return m('.record-container', components);
-  }
-
-  const targetInfo = recordingTargetV2.getInfo();
-  // The absence of androidApiLevel shows that we have not connected to the
-  // device because we do not have user authorization.
-  if (targetInfo.targetType === 'ANDROID' && !targetInfo.androidApiLevel) {
+  } else if (controller.getState() <= RecordingState.ASK_TO_FORCE_P1) {
+    // TODO: maybe add a 'Force connection' button
+    components.push(
+        m('.full-centered',
+          'Can not access the device without resetting the ' +
+              `connection. Please refresh the page, then click ` +
+              `'${FORCE_RESET_MESSAGE}.'`));
+    return m('.record-container', components);
+  } else if (controller.getState() === RecordingState.AUTH_P1) {
     components.push(
         m('.full-centered', 'Please allow USB debugging on the device.'));
+    return m('.record-container', components);
+  } else if (
+      controller.getState() === RecordingState.WAITING_FOR_TRACE_DISPLAY) {
+    components.push(
+        m('.full-centered', 'Waiting for the trace to be collected.'));
     return m('.record-container', components);
   }
 
@@ -711,9 +497,10 @@ function getRecordContainer(subpage?: string): m.Vnode<any, any> {
 export const RecordPageV2 = createPage({
 
   oninit(): void {
+    // TODO: maybe move this in the controller
     for (const targetFactory of targetFactoryRegistry.listTargetFactories()) {
       if (targetFactory && !targetFactory.onTargetChange) {
-        targetFactory.onTargetChange = onTargetChange;
+        targetFactory.onTargetChange = () => controller.onTargetChange();
       }
     }
 
@@ -727,13 +514,15 @@ export const RecordPageV2 = createPage({
 
   view({attrs}: m.Vnode<PageAttrs>): void |
       m.Children {
-        if (!recordingTargetV2) {
-          assignRecordingTarget(targetFactoryRegistry.listTargets()[0]);
+        if (controller.getState() === RecordingState.NO_TARGET) {
+          controller.selectTarget(targetFactoryRegistry.listTargets()[0]);
         }
 
         return m(
             '.record-page',
-            tracingSessionWrapper ? m('.hider') : [],
+            controller.getState() > RecordingState.TARGET_INFO_DISPLAYED ?
+                m('.hider') :
+                [],
             getRecordContainer(attrs.subpage));
       },
 });
