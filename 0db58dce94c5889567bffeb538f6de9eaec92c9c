@@ -16,6 +16,23 @@
       "message": "lgtm, thanks!",
       "revId": "0db58dce94c5889567bffeb538f6de9eaec92c9c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2ffd76d_f4c586e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1310511
+      },
+      "writtenOn": "2022-07-15T02:24:53Z",
+      "side": 1,
+      "message": "Hi Hector,\n\nThank you for reviewing this commit and sharing valuable knowledge about perfetto UI. Could you please help +2 for merging this commit? or please help introduce the correct owner to provide +2. Thanks.",
+      "revId": "0db58dce94c5889567bffeb538f6de9eaec92c9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
