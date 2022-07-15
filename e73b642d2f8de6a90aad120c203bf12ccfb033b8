@@ -16,6 +16,23 @@
       "message": "WDYT?",
       "revId": "e73b642d2f8de6a90aad120c203bf12ccfb033b8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "620e0ed7_8cac56b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-15T13:11:21Z",
+      "side": 1,
+      "message": "LGTM from me but I\u0027d prefer Hector to take a look before landing.",
+      "revId": "e73b642d2f8de6a90aad120c203bf12ccfb033b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
