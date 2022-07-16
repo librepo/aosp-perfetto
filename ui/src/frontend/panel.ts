@@ -19,7 +19,11 @@ export interface PanelSize {
   height: number;
 }
 
-export abstract class Panel<Attrs = {}> implements m.ClassComponent<Attrs> {
+export interface PanelAttrs {}
+;
+
+export abstract class Panel<Attrs extends PanelAttrs = PanelAttrs> implements
+    m.ClassComponent<Attrs> {
   abstract renderCanvas(
       ctx: CanvasRenderingContext2D, size: PanelSize,
       vnode: PanelVNode<Attrs>): void;

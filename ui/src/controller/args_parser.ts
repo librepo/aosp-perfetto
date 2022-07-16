@@ -12,6 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import { Engine } from '../common/engine';
+import { STR, STR_NULL } from '../common/query_result';
 import {
   Args,
   ArgsTree,
@@ -45,7 +47,7 @@ import {
 //     ]
 //   }
 // }
-export function parseArgs(args: Args): ArgsTree|undefined {
+export function parseArgs(args: Args): ArgsTree {
   const result: ArgsTreeMap = {};
   for (const [key, value] of args) {
     if (typeof value === 'string') {
@@ -133,4 +135,26 @@ function parsePathSegment(segment: string): [string, number?] {
   const indexStart = segment.indexOf('[');
   const indexString = segment.substring(indexStart + 1, segment.length - 1);
   return [segment.substring(0, indexStart), Math.floor(Number(indexString))];
+}
+
+export async function getArgsFromSQL(engine: Engine, arg_set_id: number): Promise<ArgsTreeMap> {
+  const query = await engine.query(`
+  select
+    key,
+    display_value as value
+  from args
+  where arg_set_id=${arg_set_id}
+  `);
+
+  const it = query.iter({
+    key: STR,
+    value: STR_NULL,
+  });
+
+  const result: ArgsTreeMap = {};
+  for (;it.valid(); it.next()) {
+    const value = it.value || 'NULL';
+    fillObject(result, it.key.split('.'), value);
+  }
+  return result;
 }

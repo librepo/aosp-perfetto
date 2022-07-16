@@ -18,6 +18,7 @@ import {sqliteString} from '../base/string_utils';
 import {Actions} from '../common/actions';
 import {Arg, ArgsTree, isArgTreeArray, isArgTreeMap} from '../common/arg_types';
 import {timeToCode} from '../common/time';
+import {visualiseArg} from '../tracks/visualised_args';
 
 import {FlowPoint, globals, SliceDetails} from './globals';
 import {PanelSize} from './panel';
@@ -362,7 +363,7 @@ export class ChromeSliceDetailsPanel extends SlicePanel {
       {
         text: 'Visualise argument values',
         callback: () => {
-          globals.dispatch(Actions.addVisualisedArg({argName: fullKey}));
+          visualiseArg(fullKey);
         },
       },
     ];

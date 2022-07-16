@@ -13,11 +13,12 @@
 // limitations under the License.
 
 import * as m from 'mithril';
-import {QueryResponse} from 'src/common/queries';
 
 import {Actions} from '../common/actions';
 import {isEmptyData} from '../common/aggregation_data';
 import {LogExists, LogExistsKey} from '../common/logs';
+import {plugins} from '../common/plugin_api';
+import {QueryResponse} from '../common/queries';
 
 import {AggregationPanel} from './aggregation_panel';
 import {ChromeSliceDetailsPanel} from './chrome_slice_panel';
@@ -287,6 +288,18 @@ export class DetailsPanel implements m.ClassComponent {
             name: 'Current Selection',
             vnode: m(ThreadStatePanel, {key: 'thread_state'}),
           });
+          break;
+        case 'PLUGIN_OBJECT':
+          const plugin = plugins[curSelection.pluginId];
+          const renderedPanel =
+              plugin.renderSelectionDetailsPanel(curSelection.selectionId);
+          if (renderedPanel) {
+            detailsPanels.push({
+              key: 'current_selection',
+              name: 'Current Selection',
+              vnode: renderedPanel,
+            });
+          }
           break;
         default:
           break;

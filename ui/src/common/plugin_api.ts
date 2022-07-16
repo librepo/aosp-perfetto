@@ -13,16 +13,43 @@
 // limitations under the License.
 
 import {TrackControllerFactory} from '../controller/track_controller';
+import {PanelVNode} from '../frontend/panel';
 import {TrackCreator} from '../frontend/track';
+import { AddTrackArgs, DeferredAction } from './actions';
+
+import {Engine} from './engine';
+
+export interface PluginTypes {
+  selectionId: {};
+}
+
+export type pluginType<P> =
+    P extends PerfettoPlugin<infer Types>? Types : never;
+
+export type DecideTracksResult = {
+  tracksToAdd: AddTrackArgs[],
+  trackGroupToAdd: DeferredAction[],
+};
+
+export interface PerfettoPlugin<T extends PluginTypes = PluginTypes> {
+  readonly pluginId: string;
+
+  renderSelectionDetailsPanel(selection: T['selectionId']): PanelVNode|null;
+
+  decideTracks(): Promise<DecideTracksResult> | null;
+}
+
+export const plugins: {[pluginId: string]: PerfettoPlugin} = {};
 
 // The public API plugins use to extend the UI. This is passed to each
 // plugin via the exposed 'activate' function.
 export interface PluginContext {
   registerTrackController(track: TrackControllerFactory): void;
   registerTrack(track: TrackCreator): void;
+  engine: Engine;
 }
 
 export interface PluginInfo {
   pluginId: string;
-  activate: (ctx: PluginContext) => void;
+  activate: (ctx: PluginContext) => PerfettoPlugin | void;
 }

@@ -64,7 +64,9 @@ export class SelectionController extends Controller<'main'> {
 
   run() {
     const selection = globals.state.currentSelection;
-    if (!selection || selection.kind === 'AREA') return;
+    if (!selection || selection.kind === 'AREA' ||
+        selection.kind === 'PLUGIN_OBJECT')
+      return;
 
     const selectWithId =
         ['SLICE', 'COUNTER', 'CHROME_SLICE', 'HEAP_PROFILE', 'THREAD_STATE'];

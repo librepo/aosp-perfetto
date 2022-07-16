@@ -28,7 +28,7 @@ export interface GenericSliceTrackTypes extends NamedSliceTrackTypes {
 }
 
 export class GenericSliceTrack extends NamedSliceTrack<GenericSliceTrackTypes> {
-  static readonly kind = 'GenericSliceTrack';
+  static kind = 'GenericSliceTrack';
   static create(args: NewTrackArgs) {
     return new GenericSliceTrack(args);
   }
