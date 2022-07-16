@@ -86,7 +86,7 @@ export class SliceAggregationController extends AggregationController {
       {
         title: 'Name',
         kind: 'STRING',
-        columnConstructor: Uint32Array,
+        columnConstructor: Uint16Array,
         columnId: 'name',
       },
       {
@@ -105,7 +105,7 @@ export class SliceAggregationController extends AggregationController {
       {
         title: 'Occurrences',
         kind: 'NUMBER',
-        columnConstructor: Uint32Array,
+        columnConstructor: Uint16Array,
         columnId: 'occurrences',
         sum: true,
       },
