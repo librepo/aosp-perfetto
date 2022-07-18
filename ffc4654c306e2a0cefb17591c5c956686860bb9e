@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9d7a1b6_5443288a",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_scroll_jank_caused_by_scheduling.sql",
+        "patchSetId": 18
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-07-18T16:57:10Z",
+      "side": 1,
+      "message": "Could we speed this up (does this script need speeding up? If not you can resolve this comment.) by removing windows that are \u003c {{dur_causes_jank_ms}}.\n\nI.E.\n\n```\nSELECT\n  *\nFROM chrome_input_to_browser_intervals\nWHERE\n  (window_end_ts - window_start_ts)/1e6 \u003e\u003d {{dur_causes_jank_ms}}\n```\n\nThis will prevent us from having to get any slices from windows that can never exceed 8 ms.",
+      "range": {
+        "startLine": 60,
+        "startChar": 9,
+        "endLine": 60,
+        "endChar": 42
+      },
+      "revId": "ffc4654c306e2a0cefb17591c5c956686860bb9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32da042c_7ca74c40",
+        "filename": "test/trace_processor/chrome/chrome_scroll_jank_caused_by_scheduling_test.out",
+        "patchSetId": 18
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-07-18T16:57:10Z",
+      "side": 1,
+      "message": "slice_id is non-stable we shouldn\u0027t add it to a diff tests.\n\nSo first_id_per_task_barrage, last_id_per_task_barrage, window_start_id, window_end_id should all be removed since they are promised to be the same.",
+      "range": {
+        "startLine": 2,
+        "startChar": 60,
+        "endLine": 2,
+        "endChar": 85
+      },
+      "revId": "ffc4654c306e2a0cefb17591c5c956686860bb9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d66640ff_e9dbe4f2",
+        "filename": "test/trace_processor/chrome/chrome_scroll_jank_caused_by_scheduling_test.out",
+        "patchSetId": 18
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-07-18T16:57:10Z",
+      "side": 1,
+      "message": "This file seems strangely formatted. Most diff tests have results per row where the column lines up with the column above.",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 582
+      },
+      "revId": "ffc4654c306e2a0cefb17591c5c956686860bb9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
