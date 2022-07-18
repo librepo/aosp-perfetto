@@ -22,6 +22,104 @@
       },
       "revId": "03356fec132143f67dc6dc5e448ca6c2ed8bc93d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbcb17ff_0b40f029",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 819,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-07-18T17:56:58Z",
+      "side": 1,
+      "message": "I suppose if you have two versions of chrome installed one could be old and use flow_ids_old, and one could be new and thus use flow_ids.\n\nHowever on a given slice wouldn\u0027t only ONE of them be true? What scenario would a single slice (written by the same version) cause both to be filled?\n\nI feel like we could ignore that no? Or am I missing a scenario?",
+      "parentUuid": "510138eb_8bd26795",
+      "range": {
+        "startLine": 819,
+        "startChar": 8,
+        "endLine": 819,
+        "endChar": 56
+      },
+      "revId": "03356fec132143f67dc6dc5e448ca6c2ed8bc93d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67c86b7b_57dea5da",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2588,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-07-18T17:56:58Z",
+      "side": 1,
+      "message": "This seems to be repeated from the line above? Accidental copy paste?",
+      "range": {
+        "startLine": 2588,
+        "startChar": 23,
+        "endLine": 2588,
+        "endChar": 66
+      },
+      "revId": "03356fec132143f67dc6dc5e448ca6c2ed8bc93d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20e60d48_926fecbe",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2594,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-07-18T17:56:58Z",
+      "side": 1,
+      "message": "This seems to be repeated from the line above? Accidental copy paste?",
+      "revId": "03356fec132143f67dc6dc5e448ca6c2ed8bc93d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01fdd082_601f55b2",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2616,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-07-18T17:56:58Z",
+      "side": 1,
+      "message": "This seems to be repeated from the line above? Accidental copy paste?",
+      "revId": "03356fec132143f67dc6dc5e448ca6c2ed8bc93d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ec08288_80d57620",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2622,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-07-18T17:56:58Z",
+      "side": 1,
+      "message": "This seems to be repeated from the line above? Accidental copy paste?",
+      "revId": "03356fec132143f67dc6dc5e448ca6c2ed8bc93d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
