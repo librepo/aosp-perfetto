@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f1300a5_4653f9ae",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_stack_samples_for_task.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-07-18T17:20:53Z",
+      "side": 1,
+      "message": "Is thread_name sufficient here? Does chrome_task rename CrProcessMain to \"browser\" and the like?\n\nWhat about IO_thread which has the sane name?\n\nPerhaps for the threads we care about thread_name is sufficient in chrome_tasks? Resolve if that is the case.",
+      "range": {
+        "startLine": 21,
+        "startChar": 4,
+        "endLine": 21,
+        "endChar": 15
+      },
+      "revId": "3882a5e646f6c6bbb9d6a3aa6d2f3b4e1f2512ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7fedd54_2bf1b16f",
+        "filename": "test/trace_processor/chrome/chrome_stack_samples_for_task_test.out",
+        "patchSetId": 6
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-07-18T17:20:53Z",
+      "side": 1,
+      "message": "callsite_id and sample_utid are not stable we probably shouldn\u0027t include them in the diff test.",
+      "range": {
+        "startLine": 2,
+        "startChar": 28,
+        "endLine": 2,
+        "endChar": 53
+      },
+      "revId": "3882a5e646f6c6bbb9d6a3aa6d2f3b4e1f2512ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d239b45_ea1de669",
+        "filename": "test/trace_processor/chrome/chrome_stack_samples_for_task_test.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-07-18T17:20:53Z",
+      "side": 1,
+      "message": "nit what is \u003e\u003e here? Perhaps a tab?",
+      "range": {
+        "startLine": 28,
+        "startChar": 15,
+        "endLine": 28,
+        "endChar": 16
+      },
+      "revId": "3882a5e646f6c6bbb9d6a3aa6d2f3b4e1f2512ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
