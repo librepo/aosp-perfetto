@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "510138eb_8bd26795",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 819,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-07-18T17:53:27Z",
+      "side": 1,
+      "message": "We probably want to iterate both |flow_ids| and |flow_ids_old| here (as both of them can contain data).",
+      "range": {
+        "startLine": 819,
+        "startChar": 8,
+        "endLine": 819,
+        "endChar": 56
+      },
+      "revId": "03356fec132143f67dc6dc5e448ca6c2ed8bc93d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
