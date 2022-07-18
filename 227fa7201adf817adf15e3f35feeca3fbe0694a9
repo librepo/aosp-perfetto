@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11c23383_435190cc",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-18T12:51:51Z",
+      "side": 1,
+      "message": "In a follow up, I\u0027ve added a TODO.",
+      "parentUuid": "bbefb099_b51cf357",
+      "range": {
+        "startLine": 64,
+        "startChar": 5,
+        "endLine": 64,
+        "endChar": 7
+      },
+      "revId": "227fa7201adf817adf15e3f35feeca3fbe0694a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3bd376e7_8955612b",
