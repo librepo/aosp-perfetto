@@ -22,6 +22,30 @@
       },
       "revId": "1d03e711aa4882de42215981afc54b630bd1123a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec09e75b_247bbfc0",
+        "filename": "src/trace_processor/trace_processor_storage_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-18T09:50:09Z",
+      "side": 1,
+      "message": "I still don\u0027t think this is a leak but I agree that `context_ \u003d std::move(context)` is clearer so worth doing.",
+      "parentUuid": "6e79c485_2293b73b",
+      "range": {
+        "startLine": 149,
+        "startChar": 2,
+        "endLine": 149,
+        "endChar": 60
+      },
+      "revId": "1d03e711aa4882de42215981afc54b630bd1123a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
