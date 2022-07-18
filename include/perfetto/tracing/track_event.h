@@ -116,6 +116,9 @@
 //  '----------------------------------'
 //
 
+// DEPRECATED: Please use PERFETTO_DEFINE_CATEGORIES_IN_NAMESPACE to implement
+// multiple track event category sets in one program.
+//
 // Each compilation unit can be in exactly one track event namespace,
 // allowing the overall program to use multiple track event data sources and
 // category lists if necessary. Use this macro to select the namespace for the
@@ -136,7 +139,6 @@
 // runtime.
 namespace PERFETTO_TRACK_EVENT_NAMESPACE {
 namespace internal {
-
 // By default no statically defined categories are dynamic, but this can be
 // overridden with PERFETTO_DEFINE_TEST_CATEGORY_PREFIXES.
 template <typename... T>
@@ -166,32 +168,71 @@ constexpr bool IsDynamicCategory(const ::perfetto::DynamicCategory&) {
     return ::perfetto::internal::IsStringInPrefixList(name, __VA_ARGS__); \
   }                                                                       \
   } /* namespace internal */                                              \
-  } /* namespace PERFETTO_TRACK_EVENT_NAMESPACE */                        \
+  } /* namespace ns */                                                    \
   PERFETTO_INTERNAL_SWALLOW_SEMICOLON()
 
+// Namespaces (FIXME)
+// ==================
+//
+// 1. No override: perfetto::TrackEvent (outer: none, inner: perfetto)
+// 2. With override: v8::TrackEvent (outer: none, inner: v8)
+// 3. New override: v8::TrackEvent (outer: v8, inner: perfetto)
+//
+//    Can't have a v8::perfetto namespace, so PERFETTO_TRACK_EVENT_NAMESPACE
+//    needs to be ignored somehow. Actually no, we need the perfetto namespace
+//    there because otherwise we the default "no namespace" case doesn't work.
+//
+// This means there are two concepts: the track event namespace (hardcoded to
+// perfetto in the future) and the outer namespace which can now be customized.
+
 // Register the set of available categories by passing a list of categories to
-// this macro: PERFETTO_CATEGORY(cat1), PERFETTO_CATEGORY(cat2), ...
-#define PERFETTO_DEFINE_CATEGORIES(...)                        \
+// this macro: perfetto::Category("cat1"), perfetto::Category("cat2"), ...
+// `ns` is the name of the namespace in which the categories should be declared.
+#define PERFETTO_DEFINE_CATEGORIES_IN_NAMESPACE(ns, ...)       \
+  namespace ns {                                               \
   namespace PERFETTO_TRACK_EVENT_NAMESPACE {                   \
+  using namespace ::perfetto;                                  \
   /* The list of category names */                             \
   PERFETTO_INTERNAL_DECLARE_CATEGORIES(__VA_ARGS__)            \
   /* The track event data source for this set of categories */ \
   PERFETTO_INTERNAL_DECLARE_TRACK_EVENT_DATA_SOURCE();         \
-  } /* namespace PERFETTO_TRACK_EVENT_NAMESPACE */             \
+  namespace internal {                                         \
+  using namespace ::perfetto::internal;                        \
+  } /* namespace internal */                                   \
+  } /* namespace PERFETTO_TRACK_EVENT_NAMESPACE  */            \
+  using PERFETTO_TRACK_EVENT_NAMESPACE::TrackEvent;            \
+  } /* namespace ns */                                         \
   PERFETTO_DECLARE_DATA_SOURCE_STATIC_MEMBERS(                 \
-      PERFETTO_TRACK_EVENT_NAMESPACE::TrackEvent,              \
-      perfetto::internal::TrackEventDataSourceTraits)
+      ns::PERFETTO_TRACK_EVENT_NAMESPACE::TrackEvent,          \
+      ::perfetto::internal::TrackEventDataSourceTraits)
+
+// FIXME: Rename `none` to something better.
+#define PERFETTO_DEFINE_CATEGORIES(...)                             \
+  PERFETTO_DEFINE_CATEGORIES_IN_NAMESPACE(none, __VA_ARGS__);       \
+  namespace PERFETTO_TRACK_EVENT_NAMESPACE {                        \
+  using namespace ::none::PERFETTO_TRACK_EVENT_NAMESPACE;           \
+  namespace internal {                                              \
+  using namespace ::none::PERFETTO_TRACK_EVENT_NAMESPACE::internal; \
+  } /* namespace internal */                                        \
+  } /* namespace PERFETTO_TRACK_EVENT_NAMESPACE */
 
 // Allocate storage for each category by using this macro once per track event
 // namespace.
-#define PERFETTO_TRACK_EVENT_STATIC_STORAGE()        \
-  namespace PERFETTO_TRACK_EVENT_NAMESPACE {         \
-  PERFETTO_INTERNAL_CATEGORY_STORAGE()               \
-  PERFETTO_INTERNAL_DEFINE_TRACK_EVENT_DATA_SOURCE() \
-  } /* namespace PERFETTO_TRACK_EVENT_NAMESPACE */   \
-  PERFETTO_DEFINE_DATA_SOURCE_STATIC_MEMBERS(        \
-      PERFETTO_TRACK_EVENT_NAMESPACE::TrackEvent,    \
-      perfetto::internal::TrackEventDataSourceTraits)
+#define PERFETTO_TRACK_EVENT_STATIC_STORAGE_IN_NAMESPACE(ns) \
+  namespace ns {                                             \
+  namespace PERFETTO_TRACK_EVENT_NAMESPACE {                 \
+  PERFETTO_INTERNAL_CATEGORY_STORAGE()                       \
+  PERFETTO_INTERNAL_DEFINE_TRACK_EVENT_DATA_SOURCE()         \
+  } /* namespace PERFETTO_TRACK_EVENT_NAMESPACE */           \
+  } /* namespace ns */                                       \
+  PERFETTO_DEFINE_DATA_SOURCE_STATIC_MEMBERS(                \
+      ns::PERFETTO_TRACK_EVENT_NAMESPACE::TrackEvent,        \
+      ::perfetto::internal::TrackEventDataSourceTraits)
+
+// Allocate storage for each category by using this macro once per track event
+// namespace.
+#define PERFETTO_TRACK_EVENT_STATIC_STORAGE() \
+  PERFETTO_TRACK_EVENT_STATIC_STORAGE_IN_NAMESPACE(none)
 
 // Ignore GCC warning about a missing argument for a variadic macro parameter.
 #if defined(__GNUC__) || defined(__clang__)
