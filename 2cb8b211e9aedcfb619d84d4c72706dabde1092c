@@ -16,6 +16,29 @@
       "message": "Thanks!\n\nI thought I could avoid the second pipe in https://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/perfetto_cmd/perfetto_cmd.cc;l\u003d791;drc\u003d86459840b2a5a3ba921efe9f578b8e7da489f9ae\n\nBut I guess it\u0027s no big deal to have two pipes in that case.",
       "revId": "2cb8b211e9aedcfb619d84d4c72706dabde1092c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e788d6c_057e39df",
+        "filename": "src/base/utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-07-18T17:51:23Z",
+      "side": 1,
+      "message": "If this works, no objection. But I\u0027d still consider double-forking instead. I think it\u0027ll work since the intermediate process calling setsid() removes the controlling terminal, hence removing all SIGHUPs from the equation for itself and future children.\n\nSo original process:\n```\n* fork()\n* waitpid() on the immediate child (A)\n* exit()\n```\n\nIntermediate process (A):\n```\n* setsid()\n* fork()\n* exit()\n```\n\nAnd then the final process is the actual daemon.",
+      "range": {
+        "startLine": 190,
+        "startChar": 5,
+        "endLine": 190,
+        "endChar": 14
+      },
+      "revId": "2cb8b211e9aedcfb619d84d4c72706dabde1092c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
