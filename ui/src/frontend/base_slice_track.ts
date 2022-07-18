@@ -12,11 +12,15 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {assertExists} from '../base/logging';
+import {assertExists, assertTrue} from '../base/logging';
 import {Actions} from '../common/actions';
 import {cropText, drawIncompleteSlice} from '../common/canvas_utils';
-import {colorCompare, colorToStr, GRAY_COLOR} from '../common/colorizer';
-import {NUM, QueryResult} from '../common/query_result';
+import {
+  colorCompare,
+  colorToStr,
+  UNEXPECTED_PINK_COLOR,
+} from '../common/colorizer';
+import {NUM} from '../common/query_result';
 import {SelectionKind} from '../common/state';
 import {fromNs, toNs} from '../common/time';
 
@@ -33,12 +37,142 @@ export const SLICE_FLAGS_INSTANT = 2;
 
 // Slices smaller than this don't get any text:
 const SLICE_MIN_WIDTH_FOR_TEXT_PX = 5;
-// Slices smaller than this aren't rendered at all.
-const SLICE_MIN_WIDTH_PX = 0.1;
+const BUCKETS_PER_PIXEL = 2;
+const SLICE_MIN_WIDTH_PX = 1 / BUCKETS_PER_PIXEL;
 const CHEVRON_WIDTH_PX = 10;
-const DEFAULT_SLICE_COLOR = GRAY_COLOR;
+const DEFAULT_SLICE_COLOR = UNEXPECTED_PINK_COLOR;
 
-// TODO(hjd): Implement caching.
+// WindowKey is a specific region of the timeline defined by the
+// following four properties:
+// - startNs
+// - endNs
+// - bucketNs
+// - windowSizePx
+// startNs is the beginning of the region in ns
+// endNs is the end of the region in ns
+// bucketNs is the size of a single bucket within the region which is
+//          used for quantizing the timeline.
+// windowSizePx is the size of the whole window in pixels.
+//
+// In the nominal case bucketNs is
+// set so that 1px of the screen corresponds to N bucketNs worth of
+// time where 1 < N < 10. This ensures that we show the maximum
+// amount of data given the available screen real estate.
+// We shouldn't rely on this property when rendering however since in
+// some situations (i.e. after zooming before new data has loaded) it
+// may not be the case.
+//
+// WindowKey's can be 'normalized'. For a given WindowKey key ('foo')
+// the normalized version ('normal') has the properties:
+//   normal.startNs <= foo.startNs
+//   normal.endNs => foo.endNs
+//   normal.bucketNs <= foo.bucketNs
+//   normal.windowSizePx ~= windowSizePx (we round to the nearest 100px)
+//   foo.isInside(normal) == true
+//   normal.isInside(normal) == true
+//   normalize(normal) == normal
+//
+// In other words the normal window is a superset of the data of the
+// non-normal window at a higher resolution. Normalization is used to
+// avoid re-fetching data on tiny zooms/moves/resizes.
+export class WindowKey {
+  readonly startNs: number;
+  readonly endNs: number;
+  readonly bucketNs: number;
+  readonly windowSizePx: number;
+
+  constructor(
+      startNs: number, endNs: number, bucketNs: number, windowSizePx: number) {
+    this.startNs = startNs;
+    this.endNs = endNs;
+    this.bucketNs = bucketNs;
+    this.windowSizePx = windowSizePx;
+  }
+
+  static zero(): WindowKey {
+    return new WindowKey(0, 0, 0, 0);
+  }
+
+  get normalizedBucketNs(): number {
+    // Round bucketNs down to the nearest smaller power of 2 (minimum 1):
+    return Math.max(1, Math.pow(2, Math.floor(Math.log2(this.bucketNs))));
+  }
+
+  normalize(): WindowKey {
+    const windowSizePx = Math.round(this.windowSizePx / 100) * 100;
+    const bucketNs = this.normalizedBucketNs;
+    const windowNs = windowSizePx * BUCKETS_PER_PIXEL * bucketNs;
+    const startNs = Math.floor(this.startNs / windowNs) * windowNs;
+    const endNs = Math.ceil(this.endNs / windowNs) * windowNs;
+    return new WindowKey(startNs, endNs, bucketNs, windowSizePx);
+  }
+
+  isNormalized(): boolean {
+    return this.toString() === this.normalize().toString();
+  }
+
+  isInside(other: WindowKey): boolean {
+    let inside = true;
+    inside = inside && other.startNs <= this.startNs;
+    inside = inside && other.endNs >= this.endNs;
+    inside = inside && other.normalizedBucketNs === this.normalizedBucketNs;
+    inside = inside && other.windowSizePx === this.windowSizePx;
+    return inside;
+  }
+
+  // toString is 'load baring' in that it's used to key e.g. caches
+  // with WindowKey's.
+  toString() {
+    const start = this.startNs;
+    const end = this.endNs;
+    const bucket = this.bucketNs;
+    const size = this.windowSizePx;
+    return `WindowKey<${start}, ${end}, ${bucket}, ${size}>`;
+  }
+}
+
+// LRU cache for the tracks.
+class TrackCache<T> {
+  private cache: Map<string, T> = new Map();
+  private lru: string[] = [];
+
+  constructor(cacheSize: number) {
+    assertTrue(cacheSize >= 2);
+    this.lru = new Array(cacheSize);
+    this.lru.fill('');
+  }
+
+  insert(windowKey: WindowKey, t: T): void {
+    assertTrue(windowKey.isNormalized());
+    const key = windowKey.toString();
+    this.cache.set(key, t);
+    this.updateLru(key);
+  }
+
+  lookup(windowKey: WindowKey): undefined|T {
+    assertTrue(windowKey.isNormalized());
+    const key = windowKey.toString();
+    const result = this.cache.get(key);
+    if (result) {
+      this.updateLru(key);
+    }
+    return result;
+  }
+
+  private updateLru(key: string): void {
+    if (this.lru[0] === key) {
+      return;
+    }
+    for (let i = 1; i < this.lru.length; ++i) {
+      if (this.lru[i] === key) {
+        this.lru[i] = '';
+      }
+    }
+    const expiredKey = this.lru.pop()!;
+    this.cache.delete(expiredKey);
+    this.lru.unshift(key);
+  }
+}
 
 // Exposed and standalone to allow for testing without making this
 // visible to subclasses.
@@ -131,11 +265,12 @@ export const selectVisibleSlicesForTesting = selectVisibleSlices;
 // If you need temporally overlapping slices, look at AsyncSliceTrack, which
 // merges several tracks into one visual track.
 export const BASE_SLICE_ROW = {
-  id: NUM,     // The slice ID, for selection / lookups.
-  tsq: NUM,    // Quantized |ts|. This class owns the quantization logic.
-  ts: NUM,     // Start time in nanoseconds.
-  dur: NUM,    // Duration in nanoseconds. -1 = incomplete, 0 = instant.
-  depth: NUM,  // Vertical depth.
+  id: NUM,      // The slice ID, for selection / lookups.
+  tsq: NUM,     // Quantized |ts|. This class owns the quantization logic.
+  tsqEnd: NUM,  // TODO(hjd):
+  ts: NUM,      // Start time in nanoseconds.
+  dur: NUM,     // Duration in nanoseconds. -1 = incomplete, 0 = instant.
+  depth: NUM,   // Vertical depth.
 };
 
 export type BaseSliceRow = typeof BASE_SLICE_ROW;
@@ -166,14 +301,17 @@ export interface BaseSliceTrackTypes {
 export abstract class BaseSliceTrack<T extends BaseSliceTrackTypes =
                                                    BaseSliceTrackTypes> extends
     Track<T['config']> {
-  // This is the slice cache.
-  private slices = new Array<CastInternal<T['slice']>>();
   protected sliceLayout: SliceLayout = {...DEFAULT_SLICE_LAYOUT};
 
-  // These are the over-skirted cached bounds.
-  private slicesStartNs = -1;
-  private slicesEndNs = -1;
-  private slicesBucketNs = -1;
+  // This is the over-skirted cached bounds:
+  private slicesKey: WindowKey = WindowKey.zero();
+
+  // This is the currently 'cached' slices:
+  private slices = new Array<CastInternal<T['slice']>>();
+
+  // This is the slices cache:
+  private cache: TrackCache<Array<CastInternal<T['slice']>>> =
+      new TrackCache(5);
 
   private readonly tableName: string;
   private maxDurNs = 0;
@@ -216,6 +354,13 @@ export abstract class BaseSliceTrack<T extends BaseSliceTrackTypes =
   onSliceOver(_args: OnSliceOverArgs<T['slice']>): void {}
   onSliceOut(_args: OnSliceOutArgs<T['slice']>): void {}
   onSliceClick(_args: OnSliceClickArgs<T['slice']>): void {}
+
+  // The API contract of this prepareSlices() call is:
+  //  - I am going to draw these slices in the near future.
+  //  - I am not going to draw any slice that I haven't passed here first.
+  //  - This is guaranteed to be called at least on every state change.
+  //  - This is NOT guaranteed to be called on every frame. For instance you
+  //    cannot use this to do some colour-based animation.
   prepareSlices(slices: Array<T['slice']>): void {
     this.highlightHovererdAndSameTitle(slices);
   }
@@ -227,6 +372,8 @@ export abstract class BaseSliceTrack<T extends BaseSliceTrackTypes =
   constructor(args: NewTrackArgs) {
     super(args);
     this.frontendOnly = true;  // Disable auto checkerboarding.
+    // TODO(hjd): Handle pinned tracks, which current cause a crash
+    // since the tableName we generate is the same for both.
     this.tableName = `track_${this.trackId}`.replace(/[^a-zA-Z0-9_]+/g, '_');
 
     // Work out the extra columns.
@@ -246,27 +393,6 @@ export abstract class BaseSliceTrack<T extends BaseSliceTrackTypes =
   }
 
   onFullRedraw(): void {
-    // TODO(hjd): Call this only when cache changes. See discussion:
-    // What we want to do here is give the Impl a chance to colour the slice,
-    // e.g. depending on the currently selected thread or process.
-    // Here's an interesting thought. We have two options here:
-    //   A) We could pass only the vizSlices, but then we'd have to call this
-    //      @ 60FPS (because vizSlices changes as we pan).
-    //   B) We could call this only on full redraws (when the state changes),
-    //      but then the track needs to process *all* cached slices, not just
-    //      the visible ones. It's okay now (it's a 2x factor) but might get
-    //      worse if we cache several layers of slices at various resolutions.
-    // But there's an escape, I think. I think the right thing to do is:
-    // - For now call it on the full slices, but only on full redraws.
-    // - When we get caching, call it every time we switch "cached quantization
-    //  level", which is a way in the middle between 60FPS and full redraws..
-    // Overall the API contract of this prepareSlices() call is:
-    //  - I am going to draw these slices in the near future.
-    //  - I am not going to draw any slice that I haven't passed here first.
-    //  - This is guaranteed to be called at least on every state change.
-    //  - This is NOT guaranteed to be called on every frame. For instance you
-    //    cannot use this to do some colour-based animation.
-
     // Give a chance to the embedder to change colors and other stuff.
     this.prepareSlices(this.slices);
   }
@@ -274,24 +400,24 @@ export abstract class BaseSliceTrack<T extends BaseSliceTrackTypes =
   renderCanvas(ctx: CanvasRenderingContext2D): void {
     // TODO(hjd): fonts and colors should come from the CSS and not hardcoded
     // here.
-    const {timeScale} = globals.frontendLocalState;
+    const timeScale = globals.frontendLocalState.timeScale;
     const vizTime = globals.frontendLocalState.visibleWindowTime;
 
-    // If the visible time range is outside the cached area, requests
-    // asynchronously new data from the SQL engine.
-    this.maybeRequestData();
+    {
+      const windowSizePx = timeScale.endPx - timeScale.startPx;
+      const rawStartNs = toNs(vizTime.start);
+      const rawEndNs = toNs(vizTime.end);
+      const bucketNs =
+          (rawEndNs - rawStartNs) / (windowSizePx * BUCKETS_PER_PIXEL);
+      const rawSlicesKey =
+          new WindowKey(rawStartNs, rawEndNs, bucketNs, windowSizePx);
+
+      // If the visible time range is outside the cached area, requests
+      // asynchronously new data from the SQL engine.
+      this.maybeRequestData(rawSlicesKey);
+    }
 
     // In any case, draw whatever we have (which might be stale/incomplete).
-
-    // If the cached trace slices don't fully cover the visible time range,
-    // show a gray rectangle with a "Loading..." label.
-    checkerboardExcept(
-        ctx,
-        this.getHeight(),
-        timeScale.timeToPx(vizTime.start),
-        timeScale.timeToPx(vizTime.end),
-        timeScale.timeToPx(fromNs(this.slicesStartNs)),
-        timeScale.timeToPx(fromNs(this.slicesEndNs)));
 
     let charWidth = this.charWidth;
     if (charWidth < 0) {
@@ -376,8 +502,9 @@ export abstract class BaseSliceTrack<T extends BaseSliceTrackTypes =
       } else if (slice.flags & SLICE_FLAGS_INCOMPLETE) {
         const w = Math.max(slice.w - 2, 2);
         drawIncompleteSlice(ctx, slice.x, y, w, sliceHeight);
-      } else if (slice.w > SLICE_MIN_WIDTH_PX) {
-        ctx.fillRect(slice.x, y, slice.w, sliceHeight);
+      } else {
+        const w = Math.max(slice.w, SLICE_MIN_WIDTH_PX);
+        ctx.fillRect(slice.x, y, w, sliceHeight);
       }
     }
 
@@ -428,6 +555,16 @@ export abstract class BaseSliceTrack<T extends BaseSliceTrackTypes =
       ctx.closePath();
     }
 
+    // If the cached trace slices don't fully cover the visible time range,
+    // show a gray rectangle with a "Loading..." label.
+    checkerboardExcept(
+        ctx,
+        this.getHeight(),
+        timeScale.timeToPx(vizTime.start),
+        timeScale.timeToPx(vizTime.end),
+        timeScale.timeToPx(fromNs(this.slicesKey.startNs)),
+        timeScale.timeToPx(fromNs(this.slicesKey.endNs)));
+
     // TODO(hjd): Remove this.
     // The only thing this does is drawing the sched latency arrow. We should
     // have some abstraction for that arrow (ideally the same we'd use for
@@ -443,7 +580,7 @@ export abstract class BaseSliceTrack<T extends BaseSliceTrackTypes =
       } else {
         this.drawTrackHoverTooltip(ctx, this.hoverPos, tooltip[0], tooltip[1]);
       }
-    }  // if (howSlice)
+    }  // if (hoveredSlice)
   }
 
   onDestroy() {
@@ -455,7 +592,7 @@ export abstract class BaseSliceTrack<T extends BaseSliceTrackTypes =
   // This method figures out if the visible window is outside the bounds of
   // the cached data and if so issues new queries (i.e. sorta subsumes the
   // onBoundsChange).
-  async maybeRequestData() {
+  private async maybeRequestData(rawSlicesKey: WindowKey) {
     // Important: this method is async and is invoked on every frame. Care
     // must be taken to avoid piling up queries on every frame, hence the FSM.
     if (this.sqlState === 'UNINITIALIZED') {
@@ -480,23 +617,33 @@ export abstract class BaseSliceTrack<T extends BaseSliceTrackTypes =
       return;
     }
 
-    const resolutionNs = toNs(globals.getCurResolution());
-    const vizTime = globals.frontendLocalState.visibleWindowTime;
-
-    const startNs = toNs(vizTime.start);
-    const endNs = toNs(vizTime.end);
-
-    // TODO(hjd): figure out / centralize the resolution steps.
-    // Will handle this at the same time as cacheing.
-    const bucketNs = resolutionNs;
-
-    if (startNs >= this.slicesStartNs && endNs <= this.slicesEndNs &&
-        bucketNs === this.slicesBucketNs) {
+    if (rawSlicesKey.isInside(this.slicesKey)) {
       return;  // We have the data already, no need to re-query
     }
 
+    // Determine the cache key:
+    const slicesKey = rawSlicesKey.normalize();
+    assertTrue(rawSlicesKey.isInside(slicesKey));
+
+    const maybeCachedSlices = this.cache.lookup(slicesKey);
+    if (maybeCachedSlices) {
+      this.slicesKey = slicesKey;
+      this.prepareSlices(maybeCachedSlices);
+      this.slices = maybeCachedSlices;
+      return;
+    }
+
     this.sqlState = 'QUERY_PENDING';
-    const queryTsq = `(ts + ${bucketNs / 2}) / ${bucketNs} * ${bucketNs}`;
+    const bucketNs = slicesKey.bucketNs;
+    let queryTsq;
+    let queryTsqEnd;
+    if (bucketNs === 1) {
+      queryTsq = 'ts';
+      queryTsqEnd = 'ts + dur';
+    } else {
+      queryTsq = `(ts + ${bucketNs / 2}) / ${bucketNs} * ${bucketNs}`;
+      queryTsqEnd = `(ts + dur + ${bucketNs / 2}) / ${bucketNs} * ${bucketNs}`;
+    }
 
     const extraCols = this.extraSqlColumns.join(',');
     let depthCol = 'depth';
@@ -518,12 +665,14 @@ export abstract class BaseSliceTrack<T extends BaseSliceTrackTypes =
     // - Avoid the union if we know we don't have any -1 slices.
     // - Maybe we don't need the union at all and can deal in TS?
     if (this.isDestroyed) {
+      this.sqlState = 'QUERY_DONE';
       return;
     }
     const queryRes = await this.engine.query(`
     with q1 as (
       select
         ${queryTsq} as tsq,
+        ${queryTsqEnd} as tsqEnd,
         ts,
         max(dur) as dur,
         id,
@@ -531,13 +680,14 @@ export abstract class BaseSliceTrack<T extends BaseSliceTrackTypes =
         ${extraCols ? ',' + extraCols : ''}
       from ${this.tableName}
       where
-        ts >= ${startNs - this.maxDurNs /* - durNs */} and
-        ts <= ${endNs /* + durNs */}
+        ts >= ${slicesKey.startNs - this.maxDurNs /* - durNs */} and
+        ts <= ${slicesKey.endNs /* + durNs */}
       group by ${maybeGroupByDepth} tsq
       order by tsq),
     q2 as (
       select
         ${queryTsq} as tsq,
+        ${queryTsqEnd} as tsqEnd,
         ts,
         -1 as dur,
         id,
@@ -552,32 +702,29 @@ export abstract class BaseSliceTrack<T extends BaseSliceTrackTypes =
       group by ${maybeGroupByDepth} tsq
       order by tsq
     `);
-    this.convertQueryResultToSlices(queryRes, startNs, endNs, bucketNs);
-    this.sqlState = 'QUERY_DONE';
-    globals.rafScheduler.scheduleRedraw();
-  }
 
-  // Here convert each row to a Slice. We do what we can do generically
-  // in the base class, and delegate the rest to the impl via that rowToSlice()
-  // abstract call.
-  convertQueryResultToSlices(
-      queryRes: QueryResult, startNs: number, endNs: number, bucketNs: number) {
+    // Here convert each row to a Slice. We do what we can do
+    // generically in the base class, and delegate the rest to the impl
+    // via that rowToSlice() abstract call.
     const slices = new Array<CastInternal<T['slice']>>(queryRes.numRows());
     const it = queryRes.iter(this.getRowSpec());
 
     let maxDataDepth = this.maxDataDepth;
-    this.slicesStartNs = startNs;
-    this.slicesEndNs = endNs;
-    this.slicesBucketNs = bucketNs;
+    this.slicesKey = slicesKey;
     for (let i = 0; it.valid(); it.next(), ++i) {
       maxDataDepth = Math.max(maxDataDepth, it.depth);
-
-      // Construct the base slice. The Impl will construct and return the full
-      // derived T["slice"] (e.g. CpuSlice) in the rowToSlice() method.
+      // Construct the base slice. The Impl will construct and return
+      // the full derived T["slice"] (e.g. CpuSlice) in the
+      // rowToSlice() method.
       slices[i] = this.rowToSliceInternal(it);
     }
     this.maxDataDepth = maxDataDepth;
+    this.prepareSlices(slices);
+    this.cache.insert(slicesKey, slices);
     this.slices = slices;
+
+    this.sqlState = 'QUERY_DONE';
+    globals.rafScheduler.scheduleRedraw();
   }
 
   private rowToSliceInternal(row: T['row']): CastInternal<T['slice']> {
@@ -589,20 +736,13 @@ export abstract class BaseSliceTrack<T extends BaseSliceTrackTypes =
 
   rowToSlice(row: T['row']): T['slice'] {
     const startNsQ = row.tsq;
-    const startNs = row.ts;
+    const endNsQ = row.tsqEnd;
     let flags = 0;
-    let durNs: number;
     if (row.dur === -1) {
-      durNs = toNs(globals.state.traceTime.endSec) - startNs;
       flags |= SLICE_FLAGS_INCOMPLETE;
-    } else {
-      flags |= (row.dur === 0) ? SLICE_FLAGS_INSTANT : 0;
-      durNs = row.dur;
+    } else if (row.dur === 0) {
+      flags |= SLICE_FLAGS_INSTANT;
     }
-    const endNs = startNs + durNs;
-    const bucketNs = this.slicesBucketNs;
-    let endNsQ = Math.floor((endNs + bucketNs / 2 - 1) / bucketNs) * bucketNs;
-    endNsQ = Math.max(endNsQ, startNsQ + bucketNs);
 
     return {
       id: row.id,
@@ -746,9 +886,9 @@ export abstract class BaseSliceTrack<T extends BaseSliceTrackTypes =
     ctx.fill();
   }
 
-  // This is a good default implemenation for highlighting slices. By default
+  // This is a good default implementation for highlighting slices. By default
   // prepareSlices() calls this. However, if the XxxSliceTrack impl overrides
-  // prepareSlices() this gives them a chance to call the highlighting witout
+  // prepareSlices() this gives them a chance to call the highlighting without
   // having to reimplement it.
   protected highlightHovererdAndSameTitle(slices: Slice[]) {
     for (const slice of slices) {
