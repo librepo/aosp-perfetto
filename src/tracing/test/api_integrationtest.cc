@@ -778,11 +778,39 @@ class PerfettoApiTest : public ::testing::TestWithParam<perfetto::BackendType> {
         slice += value.str() + ")";
       }
 
+      if (track_event.flow_ids_new_size()) {
+        slice += "(flow_ids_new=";
+        std::stringstream value;
+        bool first_annotation = true;
+        for (uint64_t id : track_event.flow_ids_new()) {
+          if (!first_annotation) {
+            value << ",";
+          }
+          first_annotation = false;
+          value << id;
+        }
+        slice += value.str() + ")";
+      }
+
       if (track_event.terminating_flow_ids_size()) {
         slice += "(terminating_flow_ids=";
         std::stringstream value;
         bool first_annotation = true;
         for (uint64_t id : track_event.terminating_flow_ids()) {
+          if (!first_annotation) {
+            value << ",";
+          }
+          value << id;
+          first_annotation = false;
+        }
+        slice += value.str() + ")";
+      }
+
+      if (track_event.terminating_flow_ids_new_size()) {
+        slice += "(terminating_flow_ids_new=";
+        std::stringstream value;
+        bool first_annotation = true;
+        for (uint64_t id : track_event.terminating_flow_ids_new()) {
           if (!first_annotation) {
             value << ",";
           }
@@ -2138,8 +2166,11 @@ TEST_P(PerfettoApiTest, InlineTrackEventTypedArgs_SimpleRepeated) {
   tracing_session->get()->StartBlocking();
 
   std::vector<uint64_t> flow_ids{1, 2, 3};
+  std::vector<uint64_t> flow_ids_new{4, 5, 6};
   TRACE_EVENT_BEGIN("foo", "EventWithTypedArg",
-                    perfetto::protos::pbzero::TrackEvent::kFlowIds, flow_ids);
+                    perfetto::protos::pbzero::TrackEvent::kFlowIds, flow_ids,
+                    perfetto::protos::pbzero::TrackEvent::kFlowIdsNew,
+                    flow_ids_new);
   TRACE_EVENT_END("foo");
 
   auto trace = StopSessionAndReturnParsedTrace(tracing_session);
@@ -2155,6 +2186,7 @@ TEST_P(PerfettoApiTest, InlineTrackEventTypedArgs_SimpleRepeated) {
     }
 
     EXPECT_THAT(track_event.flow_ids(), testing::ElementsAre(1u, 2u, 3u));
+    EXPECT_THAT(track_event.flow_ids_new(), testing::ElementsAre(4u, 5u, 6u));
     found_args = true;
   }
   EXPECT_TRUE(found_args);
@@ -2511,6 +2543,7 @@ TEST_P(PerfettoApiTest, TrackEventArgs_Flow_Global) {
       raw_trace, "E1", perfetto::protos::gen::TrackEvent::TYPE_INSTANT,
       [](const perfetto::protos::gen::TrackEvent& track_event) {
         EXPECT_THAT(track_event.flow_ids(), testing::ElementsAre(42u));
+        EXPECT_THAT(track_event.flow_ids_new(), testing::ElementsAre(42u));
       });
 }
 
@@ -2530,10 +2563,14 @@ TEST_P(PerfettoApiTest, TrackEventArgs_MultipleFlows) {
   { TRACE_EVENT("foo", "E3", perfetto::TerminatingFlow::Global(3)); }
 
   std::vector<char> raw_trace = StopSessionAndReturnBytes(tracing_session);
-  EXPECT_THAT(ReadSlicesFromTrace(raw_trace),
-              ElementsAre("B:foo.E1(flow_ids=1,2,3)", "E",
-                          "B:foo.E2(flow_ids=1)(terminating_flow_ids=2)", "E",
-                          "B:foo.E3(terminating_flow_ids=3)", "E"));
+  EXPECT_THAT(
+      ReadSlicesFromTrace(raw_trace),
+      ElementsAre(
+          "B:foo.E1(flow_ids=1,2,3)(flow_ids_new=1,2,3)", "E",
+          "B:foo.E2(flow_ids=1)(flow_ids_new=1)(terminating_flow_ids=2)("
+          "terminating_flow_ids_new=2)",
+          "E", "B:foo.E3(terminating_flow_ids=3)(terminating_flow_ids_new=3)",
+          "E"));
 }
 
 TEST_P(PerfettoApiTest, TrackEventArgs_Flow_ProcessScoped) {
@@ -2552,12 +2589,14 @@ TEST_P(PerfettoApiTest, TrackEventArgs_Flow_ProcessScoped) {
                       perfetto::protos::gen::TrackEvent::TYPE_INSTANT,
                       [](const perfetto::protos::gen::TrackEvent& track_event) {
                         EXPECT_EQ(track_event.flow_ids_size(), 1);
+                        EXPECT_EQ(track_event.flow_ids_new_size(), 1);
                       });
-  CheckTypedArguments(raw_trace, "E2",
-                      perfetto::protos::gen::TrackEvent::TYPE_INSTANT,
-                      [](const perfetto::protos::gen::TrackEvent& track_event) {
-                        EXPECT_EQ(track_event.terminating_flow_ids_size(), 1);
-                      });
+  CheckTypedArguments(
+      raw_trace, "E2", perfetto::protos::gen::TrackEvent::TYPE_INSTANT,
+      [](const perfetto::protos::gen::TrackEvent& track_event) {
+        EXPECT_EQ(track_event.terminating_flow_ids_size(), 1);
+        EXPECT_EQ(track_event.terminating_flow_ids_new_size(), 1);
+      });
 }
 
 TEST_P(PerfettoApiTest, TrackEventArgs_Flow_FromPointer) {
@@ -2578,12 +2617,14 @@ TEST_P(PerfettoApiTest, TrackEventArgs_Flow_FromPointer) {
                       perfetto::protos::gen::TrackEvent::TYPE_INSTANT,
                       [](const perfetto::protos::gen::TrackEvent& track_event) {
                         EXPECT_EQ(track_event.flow_ids_size(), 1);
+                        EXPECT_EQ(track_event.flow_ids_new_size(), 1);
                       });
-  CheckTypedArguments(raw_trace, "E2",
-                      perfetto::protos::gen::TrackEvent::TYPE_INSTANT,
-                      [](const perfetto::protos::gen::TrackEvent& track_event) {
-                        EXPECT_EQ(track_event.terminating_flow_ids_size(), 1);
-                      });
+  CheckTypedArguments(
+      raw_trace, "E2", perfetto::protos::gen::TrackEvent::TYPE_INSTANT,
+      [](const perfetto::protos::gen::TrackEvent& track_event) {
+        EXPECT_EQ(track_event.terminating_flow_ids_size(), 1);
+        EXPECT_EQ(track_event.terminating_flow_ids_new_size(), 1);
+      });
 }
 
 struct InternedLogMessageBody
