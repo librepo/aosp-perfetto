@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e6ea82d_f75f5746",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 819,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-07-18T18:18:53Z",
+      "side": 1,
+      "message": "I was thinking that different lambdas in TraceEvent could do different things, which might include populating the data using the proto field id directly. However, you\u0027re right, this seems rather unlikely and should be fine to ignore.",
+      "parentUuid": "dbcb17ff_0b40f029",
+      "range": {
+        "startLine": 819,
+        "startChar": 8,
+        "endLine": 819,
+        "endChar": 56
+      },
+      "revId": "03356fec132143f67dc6dc5e448ca6c2ed8bc93d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67c86b7b_57dea5da",
