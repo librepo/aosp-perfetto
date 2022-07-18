@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d6e2fe54_64bec90c",
+        "filename": "ui/src/common/recordingV2/chrome_traced_tracing_session.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-07-18T08:53:01Z",
+      "side": 1,
+      "message": "Added a comment:\n\n```\nThe \u0027stop\u0027 method will end the tracing session and cause the trace to be\nreturned via a callback. We maintain the connection to the target so we can extract the trace.\nSee \u0027DisableTracing\u0027 in:\nhttps://perfetto.dev/docs/design-docs/life-of-a-tracing-session\n```\n\n\nIn the TracingSession interface, \u0027stop\u0027 will stop tracing and return the trace via a callback, while \u0027cancel\u0027 will not return the trace, so there is no need to keep the connection open.\n\nFor how this will communicate in practice with the extension, you can see:\n\nhttps://source.corp.google.com/android/external/perfetto/ui/src/chrome_extension/chrome_tracing_controller.ts;l\u003d189,197\n\nand\n\nhttps://source.corp.google.com/android/external/perfetto/ui/src/chrome_extension/chrome_tracing_controller.ts;l\u003d170-171",
+      "parentUuid": "9d289aac_23bb7b1d",
+      "range": {
+        "startLine": 89,
+        "startChar": 2,
+        "endLine": 89,
+        "endChar": 6
+      },
+      "revId": "713819a24db2a9b33afab50fce424dd2562829d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "918ca740_746751f5",
         "filename": "ui/src/common/recordingV2/chrome_traced_tracing_session.ts",
         "patchSetId": 5
@@ -37,6 +61,30 @@
       "writtenOn": "2022-07-15T09:47:16Z",
       "side": 1,
       "message": "Nit: extra `//`",
+      "range": {
+        "startLine": 112,
+        "startChar": 9,
+        "endLine": 112,
+        "endChar": 11
+      },
+      "revId": "713819a24db2a9b33afab50fce424dd2562829d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac43601d_9054ba4e",
+        "filename": "ui/src/common/recordingV2/chrome_traced_tracing_session.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-07-18T08:53:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "918ca740_746751f5",
       "range": {
         "startLine": 112,
         "startChar": 9,
@@ -60,6 +108,30 @@
       "writtenOn": "2022-07-15T09:47:16Z",
       "side": 1,
       "message": "Is it possible to handle those rejections in places that request stats instead?",
+      "range": {
+        "startLine": 152,
+        "startChar": 9,
+        "endLine": 153,
+        "endChar": 42
+      },
+      "revId": "713819a24db2a9b33afab50fce424dd2562829d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61fc18c9_a66741e6",
+        "filename": "ui/src/common/recordingV2/chrome_traced_tracing_session.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-07-18T08:53:01Z",
+      "side": 1,
+      "message": "Yes, that\u0027s a good point.\n\nThis is copied from `traced_tracing_session`. I\u0027ve changed the API in the meantime and handling the rejections in the UI will be easier to do.",
+      "parentUuid": "6282a737_1017f5f6",
       "range": {
         "startLine": 152,
         "startChar": 9,
@@ -95,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d070b5ea_ff1f4acd",
+        "filename": "ui/src/common/recordingV2/chrome_traced_tracing_session.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-07-18T08:53:01Z",
+      "side": 1,
+      "message": "We need to keep `ReadBuffersResponse` for the existing Android targets(and all targets we\u0027ll create in the future which communicate directly with the extension, unlike Chrome).\n\n`ReadBuffersResponse` is the proto returned by the service https://source.corp.google.com/android/external/perfetto/protos/perfetto/ipc/consumer_port.proto;l\u003d168 and it\u0027s used for instance when tracing a device: https://source.corp.google.com/android/external/perfetto/ui/src/common/recordingV2/traced_tracing_session.ts;l\u003d374.\n\nWhen communicating with the Chrome extension we don\u0027t use the binary protocol because the messages need to be binary serializable: https://source.corp.google.com/android/external/perfetto/ui/src/controller/chrome_proxy_record_controller.ts;l\u003d68-71.",
+      "parentUuid": "4b6c6059_2ea18ded",
+      "range": {
+        "startLine": 176,
+        "startChar": 29,
+        "endLine": 176,
+        "endChar": 67
+      },
+      "revId": "713819a24db2a9b33afab50fce424dd2562829d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "96b8b023_74a1ac95",
         "filename": "ui/src/common/recordingV2/chrome_traced_tracing_session.ts",
         "patchSetId": 5
@@ -106,6 +202,30 @@
       "writtenOn": "2022-07-15T09:47:16Z",
       "side": 1,
       "message": "A comment will be helpful here - why do you send ReadBuffers message immediately after getting EnableTracing response?",
+      "range": {
+        "startLine": 202,
+        "startChar": 6,
+        "endLine": 202,
+        "endChar": 59
+      },
+      "revId": "713819a24db2a9b33afab50fce424dd2562829d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "011387e5_394a1a87",
+        "filename": "ui/src/common/recordingV2/chrome_traced_tracing_session.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-07-18T08:53:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96b8b023_74a1ac95",
       "range": {
         "startLine": 202,
         "startChar": 6,
@@ -129,6 +249,30 @@
       "writtenOn": "2022-07-15T09:47:16Z",
       "side": 1,
       "message": "From the documentation `connect` method is going to return Port which is used to communicate to extension - is it OK to ignore it here?",
+      "range": {
+        "startLine": 34,
+        "startChar": 8,
+        "endLine": 34,
+        "endChar": 45
+      },
+      "revId": "713819a24db2a9b33afab50fce424dd2562829d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "beb05544_d8771d3b",
+        "filename": "ui/src/common/recordingV2/targets/chrome_target.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-07-18T08:53:01Z",
+      "side": 1,
+      "message": "If you are referring to:\n\n1. Will this break any tracing session?\n\nNo, because the target is created prior to any tracing session. For every tracing session we will create a new `Port` and use that.\n\n\n2. Is there a way of checking if the extension is installed without creating a `Port` object? (just have it return a boolean)\n\nUnfortunately after looking through the API and asking around, I couldn\u0027t find one.\nThis is how the old logic works as well: https://source.corp.google.com/android/external/perfetto/ui/src/frontend/index.ts;l\u003d258",
+      "parentUuid": "beb18c19_6ce1394a",
       "range": {
         "startLine": 34,
         "startChar": 8,
