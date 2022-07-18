@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfd0140a_688ef12a",
+        "filename": "ui/src/common/recordingV2/chrome_traced_tracing_session.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-07-18T11:21:16Z",
+      "side": 1,
+      "message": "Great, thanks for clarification!",
+      "parentUuid": "d6e2fe54_64bec90c",
+      "range": {
+        "startLine": 89,
+        "startChar": 2,
+        "endLine": 89,
+        "endChar": 6
+      },
+      "revId": "713819a24db2a9b33afab50fce424dd2562829d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "918ca740_746751f5",
@@ -191,6 +215,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "81f2dff8_71bcc67d",
+        "filename": "ui/src/common/recordingV2/chrome_traced_tracing_session.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-07-18T11:21:16Z",
+      "side": 1,
+      "message": "Can you add a check for `typeof messageSlice.data \u003d\u003d\u003d \u0027string\u0027` and throw exception if the condition does not hold then? I prefer to be extra cautious when doing those kind of casts: since there is no runtime checking, a value with a wrong type can be propagated far away from original point and make it really hard to debug",
+      "parentUuid": "d070b5ea_ff1f4acd",
+      "range": {
+        "startLine": 176,
+        "startChar": 29,
+        "endLine": 176,
+        "endChar": 67
+      },
+      "revId": "713819a24db2a9b33afab50fce424dd2562829d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "96b8b023_74a1ac95",
         "filename": "ui/src/common/recordingV2/chrome_traced_tracing_session.ts",
         "patchSetId": 5
@@ -273,6 +321,30 @@
       "side": 1,
       "message": "If you are referring to:\n\n1. Will this break any tracing session?\n\nNo, because the target is created prior to any tracing session. For every tracing session we will create a new `Port` and use that.\n\n\n2. Is there a way of checking if the extension is installed without creating a `Port` object? (just have it return a boolean)\n\nUnfortunately after looking through the API and asking around, I couldn\u0027t find one.\nThis is how the old logic works as well: https://source.corp.google.com/android/external/perfetto/ui/src/frontend/index.ts;l\u003d258",
       "parentUuid": "beb18c19_6ce1394a",
+      "range": {
+        "startLine": 34,
+        "startChar": 8,
+        "endLine": 34,
+        "endChar": 45
+      },
+      "revId": "713819a24db2a9b33afab50fce424dd2562829d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7c4585c_9037886e",
+        "filename": "ui/src/common/recordingV2/targets/chrome_target.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-07-18T11:21:16Z",
+      "side": 1,
+      "message": "What I\u0027m concerned is leaking an open connection to the extension. An alternative I have in mind is as follows:\n\n```\nprivate isExtensionInstalled \u003d false;\n\nconstructor() {\n  const testPort \u003d chrome.runtime.connect(EXTENSION_ID);\n  this.isExtensionInstalled \u003d !!testPort;\n  testPort.disconnect();\n}\n```",
+      "parentUuid": "beb05544_d8771d3b",
       "range": {
         "startLine": 34,
         "startChar": 8,
