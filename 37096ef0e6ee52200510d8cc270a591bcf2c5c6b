@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc5f9a9e_6af5661b",
+        "filename": "include/perfetto/tracing/track_event_args.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-07-18T17:36:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1a69604_c3da4305",
+      "revId": "37096ef0e6ee52200510d8cc270a591bcf2c5c6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d8d7aa9_ac2af38b",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-07-18T15:16:11Z",
       "side": 1,
       "message": "I believe we can make this flow_ids_old, and leave the new fixed64 as flow_ids.\n\nNew code will read the new field and old code will read the old field when they call flow_ids().\n\nProto determines fields by the type and the field tag, so we do need the new fields with new tags to get the new type without breaking backwards compatibility but we can make the ugly name be the old legacy versions.",
+      "range": {
+        "startLine": 217,
+        "startChar": 18,
+        "endLine": 217,
+        "endChar": 26
+      },
+      "revId": "37096ef0e6ee52200510d8cc270a591bcf2c5c6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4315d48_df59e037",
+        "filename": "protos/perfetto/trace/track_event/track_event.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-07-18T17:36:51Z",
+      "side": 1,
+      "message": "Thanks :) Done",
+      "parentUuid": "6d8d7aa9_ac2af38b",
       "range": {
         "startLine": 217,
         "startChar": 18,
