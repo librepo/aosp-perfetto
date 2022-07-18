@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a455c1a_95966d1b",
+        "filename": "src/trace_processor/util/stack_traces_util.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-07-18T16:45:41Z",
+      "side": 1,
+      "message": "Wouldn\u0027t this make more sense to pass the ID itself as a StringView\n\nhttps://cs.android.com/android/platform/superproject/+/master:external/perfetto/include/perfetto/ext/base/string_view.h\n\n?\n\nThen we get a couple benefits\n\n1) we don\u0027t need to call .size() at each call site just in this function.\n2) the function name makes sense (because right now its not checking the string that has the ID)\n3) Later we could do further verification like looking for \"warning\" in the id to find skipped frames.",
+      "range": {
+        "startLine": 24,
+        "startChar": 19,
+        "endLine": 24,
+        "endChar": 42
+      },
+      "revId": "a8dc6c70f7310f029a3cca44b15c09ea47dfbe76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
