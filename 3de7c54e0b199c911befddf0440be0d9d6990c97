@@ -324,6 +324,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2ae470d_178c90e6",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_stack_samples_for_task.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-07-18T10:31:43Z",
+      "side": 1,
+      "message": "Thanks for pointing that out, definitely easier implementation, Done.",
+      "parentUuid": "c310e3dc_9d9d5fcf",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 0
+      },
+      "revId": "3de7c54e0b199c911befddf0440be0d9d6990c97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec052f96_78ea01ab",
@@ -408,6 +432,30 @@
       "side": 1,
       "message": "How can this be a function? we can only return sql types which doesn\u0027t include arrays, and how are we meant to get the result to pandas to aggregate across multiple traces?\n\nIf I misunderstood your comment please elaborate further.",
       "parentUuid": "377ebe54_b8e80508",
+      "range": {
+        "startLine": 163,
+        "startChar": 12,
+        "endLine": 163,
+        "endChar": 41
+      },
+      "revId": "3de7c54e0b199c911befddf0440be0d9d6990c97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b34d4bf2_0cab5301",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_stack_samples_for_task.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-07-18T10:31:43Z",
+      "side": 1,
+      "message": "The whole script takes task name and duration, I\u0027m not sure what you mean by adding a view function here, since the parameters it should take are parameters to the script and the script is already behaving this way.",
+      "parentUuid": "45efbb01_efef7580",
       "range": {
         "startLine": 163,
         "startChar": 12,
