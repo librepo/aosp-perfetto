@@ -16,6 +16,115 @@
       "message": "Ptal.",
       "revId": "83c317c065fce9aeefdd74163730695b92e43866",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7728e3cc_4a3f0a5d",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_websocket.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-18T12:44:13Z",
+      "side": 1,
+      "message": "I think this CL is a large improvement on the current state. It\u0027s much better that `AdbOverWebsocketStream` manages the construction/ownership of the websocket. I do think the design of `getCommandSentSignal()` etc is a bit unexpected however.\n\nIf I understand correctly the way to use `AdbOverWebsocketStream` is\n\n```\n// Start connection:\nconst stream \u003d new AdbOverWebsocketStream(...);\n\n// Have to wait for successful handshake:\nconst stream2 \u003d await stream.getCommandSentSignal();\n\n// (stream and stream2 are actually the same)\n\n// Now we can use stream:\nstream.write(...);\nstream.close();\n```\n\nThe pattern where in order to use an object you construct the object and then await a method that returns `this` is unusual. I would in general expect something more like:\n\n```\n// This does the handshake and either returns a stream ready to use\n// or rejects with the failure:\nconst stream \u003d await AdbOverWebsocketStream.create(...);\n\n// Now we can use stream:\nstream.write(...);\nstream.close();\n```\n\nSo a static async factory method which handles the handshake and, if it\u0027s successfully, invokes new to actually return the object. \n\nIs there a reason for it to be like it currently is? If not maybe it could be made this instead.",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 45
+      },
+      "revId": "83c317c065fce9aeefdd74163730695b92e43866",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a50d7422_c4309f69",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_websocket.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-18T12:44:13Z",
+      "side": 1,
+      "message": "Is this still accurate now `AdbOverWebsocketStream` creates the actual websocket?",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 44
+      },
+      "revId": "83c317c065fce9aeefdd74163730695b92e43866",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d15511a_3f8f493e",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_websocket.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-18T12:44:13Z",
+      "side": 1,
+      "message": "immediately",
+      "range": {
+        "startLine": 107,
+        "startChar": 32,
+        "endLine": 107,
+        "endChar": 44
+      },
+      "revId": "83c317c065fce9aeefdd74163730695b92e43866",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02bb8906_e29ca021",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_websocket.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-18T12:44:13Z",
+      "side": 1,
+      "message": "nit: private (or inline into constructor)",
+      "revId": "83c317c065fce9aeefdd74163730695b92e43866",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "638fb542_85fb90b3",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_websocket.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-18T12:44:13Z",
+      "side": 1,
+      "message": "nit: the naming of this is a bit confusing for external users it sounds like it has something to do with `write` when really it\u0027s more like `onConnect` or `getHandshake` or something. Having the return type would help also.\n\nHowever ideally I think we could remove this from the class, see comment above.",
+      "range": {
+        "startLine": 181,
+        "startChar": 2,
+        "endLine": 181,
+        "endChar": 22
+      },
+      "revId": "83c317c065fce9aeefdd74163730695b92e43866",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
