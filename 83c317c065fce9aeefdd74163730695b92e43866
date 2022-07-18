@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f33660b1_20cf9bbe",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_websocket.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-07-18T13:33:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7728e3cc_4a3f0a5d",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 45
+      },
+      "revId": "83c317c065fce9aeefdd74163730695b92e43866",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a50d7422_c4309f69",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-07-18T12:44:13Z",
       "side": 1,
       "message": "Is this still accurate now `AdbOverWebsocketStream` creates the actual websocket?",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 44
+      },
+      "revId": "83c317c065fce9aeefdd74163730695b92e43866",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9c2ebc9_3a3272e4",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_websocket.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-07-18T13:33:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a50d7422_c4309f69",
       "range": {
         "startLine": 94,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6148dbd5_0e9f74a7",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_websocket.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-07-18T13:33:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d15511a_3f8f493e",
+      "range": {
+        "startLine": 107,
+        "startChar": 32,
+        "endLine": 107,
+        "endChar": 44
+      },
+      "revId": "83c317c065fce9aeefdd74163730695b92e43866",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02bb8906_e29ca021",
@@ -104,6 +176,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1f43cce_3621d8df",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_websocket.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-07-18T13:33:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02bb8906_e29ca021",
+      "revId": "83c317c065fce9aeefdd74163730695b92e43866",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "638fb542_85fb90b3",
@@ -117,6 +207,30 @@
       "writtenOn": "2022-07-18T12:44:13Z",
       "side": 1,
       "message": "nit: the naming of this is a bit confusing for external users it sounds like it has something to do with `write` when really it\u0027s more like `onConnect` or `getHandshake` or something. Having the return type would help also.\n\nHowever ideally I think we could remove this from the class, see comment above.",
+      "range": {
+        "startLine": 181,
+        "startChar": 2,
+        "endLine": 181,
+        "endChar": 22
+      },
+      "revId": "83c317c065fce9aeefdd74163730695b92e43866",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81fa5f6a_2a80ff2a",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_websocket.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-07-18T13:33:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "638fb542_85fb90b3",
       "range": {
         "startLine": 181,
         "startChar": 2,
