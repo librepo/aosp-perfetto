@@ -46,6 +46,30 @@
       },
       "revId": "1d03e711aa4882de42215981afc54b630bd1123a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c378750_a333569c",
+        "filename": "src/trace_processor/trace_processor_storage_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-07-18T09:54:45Z",
+      "side": 1,
+      "message": "FYI, this is a leak.\n\n`new (\u0026context_)` assumes that `context_` is uninitialized memory.\n\nJust build `trace_processor_shell` with is_asan\u003dtrue and you\u0027ll see the memory leaks.",
+      "parentUuid": "ec09e75b_247bbfc0",
+      "range": {
+        "startLine": 149,
+        "startChar": 2,
+        "endLine": 149,
+        "endChar": 60
+      },
+      "revId": "1d03e711aa4882de42215981afc54b630bd1123a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
