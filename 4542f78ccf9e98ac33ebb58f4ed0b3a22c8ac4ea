@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e82a4e4b_274a9b94",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-07-18T15:53:35Z",
+      "side": 1,
+      "message": "I see the same menu appears for the down arrow button https://screenshot.googleplex.com/9KcsHPeuZQbNt3z and for the three dots button https://screenshot.googleplex.com/5P9GL3gvujghBy4. Is this intended?",
+      "revId": "4542f78ccf9e98ac33ebb58f4ed0b3a22c8ac4ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7637885_fa537be8",
+        "filename": "ui/src/frontend/popup_menu.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-07-18T15:53:35Z",
+      "side": 1,
+      "message": "Nit: Can you add a comment explaining what these characters are?",
+      "revId": "4542f78ccf9e98ac33ebb58f4ed0b3a22c8ac4ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
