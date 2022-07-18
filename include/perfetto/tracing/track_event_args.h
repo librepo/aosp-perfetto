@@ -53,14 +53,16 @@ class Flow {
   static PERFETTO_ALWAYS_INLINE inline std::function<void(EventContext&)>
   Global(uint64_t flow_id) {
     return [flow_id](perfetto::EventContext& ctx) {
-      ctx.event()->add_flow_ids(flow_id);
+      ctx.event()->add_flow_ids_new(flow_id);
     };
   }
 
   // TODO(altimin): Remove once converting a single usage in Chromium.
   explicit constexpr Flow(uint64_t flow_id) : flow_id_(flow_id) {}
 
-  void operator()(EventContext& ctx) { ctx.event()->add_flow_ids(flow_id_); }
+  void operator()(EventContext& ctx) {
+    ctx.event()->add_flow_ids_new(flow_id_);
+  }
 
  private:
   uint64_t flow_id_;
@@ -86,7 +88,7 @@ class TerminatingFlow {
   static PERFETTO_ALWAYS_INLINE inline std::function<void(EventContext&)>
   Global(uint64_t flow_id) {
     return [flow_id](perfetto::EventContext& ctx) {
-      ctx.event()->add_terminating_flow_ids(flow_id);
+      ctx.event()->add_terminating_flow_ids_new(flow_id);
     };
   }
 };
