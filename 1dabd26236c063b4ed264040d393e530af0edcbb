@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ae7588d0_ab5d598d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1946571
+      },
+      "writtenOn": "2022-07-18T05:27:52Z",
+      "side": 1,
+      "message": "Hey, thanks for reviewing this! I agree, the UI is way too cluttered with buddyinfo, but I didn\u0027t know how to fix it. Thanks for linking that CL. I will work on making the buddyinfo UI more presentable, it will be a good learning experience for me.",
+      "parentUuid": "8e629d1f_27673e20",
+      "revId": "1dabd26236c063b4ed264040d393e530af0edcbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a8f2913a_8a21f457",
         "filename": "protos/perfetto/config/sys_stats/sys_stats_config.proto",
         "patchSetId": 2
