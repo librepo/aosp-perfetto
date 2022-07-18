@@ -16,6 +16,46 @@
       "message": "ptal, thanks! 😊",
       "revId": "d6fdd661fef2dd7052c1f7ac0416bfe17b8b5bee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "087bf8f6_39efd2cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-07-18T10:20:16Z",
+      "side": 1,
+      "message": "I\u0027m not sure whether the current UI works well, especially if another way to render the counter is added: with this cycling of rendering modes you have to click three times to get to the previous one, also it\u0027s not quite clear what a click will do (the tooltip is there, but it doesn\u0027t show up if you click on the icon once and wait - you have to take mouse cursor of it and bring back in order to make it show again).\n\nI wonder if popup menu with all the possible ways would be a better fit: it should require only two clicks to change to any state (admittedly, making the best case of going to next state with one click worse compared to the current one), and will make it easier to see what the next state is actually going to be. WDYT?",
+      "revId": "d6fdd661fef2dd7052c1f7ac0416bfe17b8b5bee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afe83a8c_c7602926",
+        "filename": "ui/src/tracks/counter/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-07-18T10:20:16Z",
+      "side": 1,
+      "message": "Something like\n\n    if (row \u003e 0) {\n      data.rate[row - 1] \u003d rate;\n    }\n\nshould allow you to get rid of the second loop",
+      "range": {
+        "startLine": 195,
+        "startChar": 6,
+        "endLine": 195,
+        "endChar": 28
+      },
+      "revId": "d6fdd661fef2dd7052c1f7ac0416bfe17b8b5bee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
