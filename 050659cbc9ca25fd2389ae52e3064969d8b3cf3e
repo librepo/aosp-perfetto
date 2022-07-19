@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "239b1e48_396cbe19",
+        "filename": "src/trace_processor/metrics/sql/android/jank/internal/query_frame_slice.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2022-07-19T15:24:27Z",
+      "side": 1,
+      "message": "I am not sure this does what you want (I believe that PARTITIONED vsync is basically ignored by the parser altogether)",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 69
+      },
+      "revId": "050659cbc9ca25fd2389ae52e3064969d8b3cf3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
