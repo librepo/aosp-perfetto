@@ -16,6 +16,69 @@
       "message": "LGTM for the implementation as-is, however I don\u0027t feel comfortable answering the \"does this belong in pbzero.h\" question, and would ask that you get a +2 from Primiano.\n\nRambling warning: we won\u0027t be able to remove this once added. Given that pbzero is supposed to be the barebones encoding/decoding API, I can\u0027t say the stringifiers completely belong here. Further, I don\u0027t trust compilers/linkers to properly strip this data if unused on all build platforms. Which makes me think whether this should instead be part of the \"gen.h\" headers, or a completely separate helper header/target. But now I\u0027m asking you to jump through extra hoops and I\u0027m not convinced that\u0027s necessary either. Hence I\u0027d ask for a 2nd opinion from Primiano who\u0027s the most opinionated about pbzero API.",
       "revId": "7ad7b03c8619e1363bb1552ada933e773d4789c4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28242a83_6adfa62d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-19T12:02:12Z",
+      "side": 1,
+      "message": "Nice! LGTM % some small comments addressed",
+      "revId": "7ad7b03c8619e1363bb1552ada933e773d4789c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3e44946_2f22c97d",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-19T12:02:12Z",
+      "side": 1,
+      "message": "rather than repeating this for every enum, can we define a macro (dunno PERFETTO_CONSTEXPR14_FUNC ) in a header we use here already (e.g. proto_utils.h) and use that instead?\n\nIt should reduce header size and hence parsing time on a large scale (and also makes this code and the generated one a bit more readable)",
+      "range": {
+        "startLine": 552,
+        "startChar": 0,
+        "endLine": 557,
+        "endChar": 35
+      },
+      "revId": "7ad7b03c8619e1363bb1552ada933e773d4789c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3c770b3_762c632f",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 976,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-19T12:02:12Z",
+      "side": 1,
+      "message": "Isn\u0027t this already stored once in full_namespace_prefix_ ? I think this is reinventing the 3 lines within `Preprocess()`",
+      "range": {
+        "startLine": 976,
+        "startChar": 14,
+        "endLine": 976,
+        "endChar": 30
+      },
+      "revId": "7ad7b03c8619e1363bb1552ada933e773d4789c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
