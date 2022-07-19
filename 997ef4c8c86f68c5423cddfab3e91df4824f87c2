@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c52f0c7_42006f5c",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_websocket.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-07-19T16:29:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "633768ca_f1495516",
+      "range": {
+        "startLine": 101,
+        "startChar": 10,
+        "endLine": 101,
+        "endChar": 17
+      },
+      "revId": "997ef4c8c86f68c5423cddfab3e91df4824f87c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b72b2266_9df61900",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-07-19T11:01:14Z",
       "side": 1,
       "message": "My bad, I know I said \"make this private or inline\" but if it\u0027s only used once in the constructor please inline. With the comment below it shouldn\u0027t be that many lines.",
+      "range": {
+        "startLine": 124,
+        "startChar": 2,
+        "endLine": 124,
+        "endChar": 9
+      },
+      "revId": "997ef4c8c86f68c5423cddfab3e91df4824f87c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cf87dc4_05b55624",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_websocket.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-07-19T16:29:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b72b2266_9df61900",
       "range": {
         "startLine": 124,
         "startChar": 2,
@@ -104,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90dc2426_9b1a0bb3",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_websocket.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-07-19T16:29:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd41bb7a_5314404f",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 47
+      },
+      "revId": "997ef4c8c86f68c5423cddfab3e91df4824f87c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20f87344_4a4582a7",
@@ -117,6 +189,24 @@
       "writtenOn": "2022-07-19T11:01:14Z",
       "side": 1,
       "message": "Should we close the websocket here?",
+      "revId": "997ef4c8c86f68c5423cddfab3e91df4824f87c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36ff63db_a1ed45af",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_websocket.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-07-19T16:29:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20f87344_4a4582a7",
       "revId": "997ef4c8c86f68c5423cddfab3e91df4824f87c2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -144,6 +234,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29df07b3_ead0a56d",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_websocket.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-07-19T16:29:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cde9cf7d_e0c01758",
+      "range": {
+        "startLine": 142,
+        "startChar": 15,
+        "endLine": 142,
+        "endChar": 32
+      },
+      "revId": "997ef4c8c86f68c5423cddfab3e91df4824f87c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3ea22f0_54fa08fb",
@@ -161,6 +275,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e38acdfa_352ed338",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_websocket.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-07-19T16:29:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3ea22f0_54fa08fb",
+      "revId": "997ef4c8c86f68c5423cddfab3e91df4824f87c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa165745_fa878646",
@@ -174,6 +306,30 @@
       "writtenOn": "2022-07-19T11:01:14Z",
       "side": 1,
       "message": "Here I think you want `allSettled` not `all`. `all` \"short-circuits\" as soon as one of the promises rejects where as here I think you want to wait for them all to resolve one way or another.",
+      "range": {
+        "startLine": 160,
+        "startChar": 12,
+        "endLine": 160,
+        "endChar": 23
+      },
+      "revId": "997ef4c8c86f68c5423cddfab3e91df4824f87c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec825b77_b39424e1",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_websocket.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-07-19T16:29:31Z",
+      "side": 1,
+      "message": "Makes sense but this is available only from 2020: https://github.com/microsoft/TypeScript/blob/main/lib/lib.es2020.promise.d.ts\n\nI think I need to update: https://source.corp.google.com/search?q\u003df:tsconfig.json%20%22es2018%22\u0026sq\u003dpackage:android$%20f:perfetto\n\nIs that fine?",
+      "parentUuid": "aa165745_fa878646",
       "range": {
         "startLine": 160,
         "startChar": 12,
@@ -207,6 +363,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e07368dd_a043b1ce",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_websocket.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-07-19T16:29:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6a9c783_1d9541f4",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 29
+      },
+      "revId": "997ef4c8c86f68c5423cddfab3e91df4824f87c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19dc412f_fe3d702a",
@@ -220,6 +400,30 @@
       "writtenOn": "2022-07-19T11:01:14Z",
       "side": 1,
       "message": "nit: can this be non-optional if we always pass it? Or else maybe we could make it default to an empty function.",
+      "range": {
+        "startLine": 31,
+        "startChar": 28,
+        "endLine": 31,
+        "endChar": 29
+      },
+      "revId": "997ef4c8c86f68c5423cddfab3e91df4824f87c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87ac2d38_d1cd7307",
+        "filename": "ui/src/common/recordingV2/targets/android_websocket_target.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-07-19T16:29:31Z",
+      "side": 1,
+      "message": "I can give it a default value at the factory level, to avoid all the conditionals.",
+      "parentUuid": "19dc412f_fe3d702a",
       "range": {
         "startLine": 31,
         "startChar": 28,
