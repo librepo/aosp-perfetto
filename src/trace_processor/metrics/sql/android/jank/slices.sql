@@ -64,3 +64,5 @@ JOIN slice
   -- This is to be able to query slices that delayed start of a frame
   AND slice.ts + slice.dur >= boundary.ts
   AND slice.ts <= boundary.ts_end;
+
+
