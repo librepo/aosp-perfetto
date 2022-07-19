@@ -69,13 +69,14 @@ perfetto::TraceConfig GetTraceConfig() {
   return cfg;
 }
 
-void StartStartupTracing() {
+std::unique_ptr<perfetto::StartupTracingSession> StartStartupTracing() {
   perfetto::Tracing::SetupStartupTracingOpts args;
   args.backend = perfetto::kSystemBackend;
-  perfetto::Tracing::SetupStartupTracing(GetTraceConfig(), args);
+  auto session = perfetto::Tracing::SetupStartupTracing(GetTraceConfig(), args);
   // TODO(mohitms): Once we support `SetupStartupTracingBlocking`,
   // it won't be required.
   usleep(100000);
+  return session;
 }
 
 std::unique_ptr<perfetto::TracingSession> StartTracing() {
@@ -116,7 +117,13 @@ PERFETTO_DEFINE_DATA_SOURCE_STATIC_MEMBERS(CustomDataSource);
 int main(int, const char**) {
   InitializePerfetto();
 
-  StartStartupTracing();
+  PERFETTO_LOG("P");
+  auto session = StartStartupTracing();
+  PERFETTO_LOG("P");
+  session->Abort();
+  PERFETTO_LOG("P");
+  session = StartStartupTracing();
+  PERFETTO_LOG("P");
 
   // Write an event using our custom data source before starting tracing
   // session.
