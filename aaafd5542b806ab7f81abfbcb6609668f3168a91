@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4807e17_1563da3b",
+        "filename": "CHANGELOG",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-19T16:49:18Z",
+      "side": 1,
+      "message": "Deprecate calling NotifyEndOfFile more than once: Flush should instead be used for all but the final call.",
+      "range": {
+        "startLine": 4,
+        "startChar": 18,
+        "endLine": 6,
+        "endChar": 36
+      },
+      "revId": "aaafd5542b806ab7f81abfbcb6609668f3168a91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
