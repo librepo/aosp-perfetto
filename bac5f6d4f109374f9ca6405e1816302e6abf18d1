@@ -39,6 +39,30 @@
       },
       "revId": "bac5f6d4f109374f9ca6405e1816302e6abf18d1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2aaa5713_4411da4f",
+        "filename": "ui/src/frontend/record_page_v2.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-07-19T12:42:35Z",
+      "side": 1,
+      "message": "Yes, because all the targets present in the current V2 logic can be traced.\n\nBesides \u0027CHROME\u0027 and \u0027ANDROID\u0027, there is also \u0027CHROME_OS\u0027(and soon \u0027LINUX\u0027). \n\nAt the moment, there are no dummy targets, like we have in V1(\u0027Android P\u0027, \u0027Android O\u0027 etc.). When I\u0027ll introduce those, I\u0027ll add an allow or block list.",
+      "parentUuid": "426c8e5d_15dd6505",
+      "range": {
+        "startLine": 552,
+        "startChar": 0,
+        "endLine": 555,
+        "endChar": 72
+      },
+      "revId": "bac5f6d4f109374f9ca6405e1816302e6abf18d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
