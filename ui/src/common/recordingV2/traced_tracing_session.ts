@@ -126,7 +126,7 @@ export class TracedTracingSession implements TracingSession {
   }
 
   async getTraceBufferUsage(): Promise<number> {
-    if (!this.byteStream.isOpen()) {
+    if (!this.byteStream.isConnected()) {
       return 0;
     }
     const bufferStats = await this.getBufferStats();
@@ -197,7 +197,7 @@ export class TracedTracingSession implements TracingSession {
 
   private async rpcInvoke(methodName: string, argsProto: Uint8Array):
       Promise<void> {
-    if (!this.byteStream.isOpen()) {
+    if (!this.byteStream.isConnected()) {
       return;
     }
     const method = this.availableMethods.find((m) => m.name === methodName);
