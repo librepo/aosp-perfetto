@@ -1549,6 +1549,8 @@ message AndroidStartupMetric {
     // be slow beyond just what the app is doing.
     optional SystemState system_state = 15;
 
+    optional string slow_start_reason = 16;
+
     reserved 10;
   }
 
