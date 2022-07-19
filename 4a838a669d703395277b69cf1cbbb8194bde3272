@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "767c92a1_4299a42f",
+        "filename": "examples/sdk/example_startup_trace.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-19T23:43:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fe4d035_636784b3",
+      "range": {
+        "startLine": 50,
+        "startChar": 55,
+        "endLine": 51,
+        "endChar": 62
+      },
+      "revId": "4a838a669d703395277b69cf1cbbb8194bde3272",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf91fdc4_97c0c6e5",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-07-19T21:57:43Z",
       "side": 1,
       "message": "Along the lines of what Sami suggested in the earlier patch, I wonder if we could e.g. override OnStart() in the CustomDataSource, and then wait for OnStart() instead?\n\nI agree that we\u0027d ultimately want to replace this with a call to SetupStartupTracingBlocking() but I\u0027m wary to point folks to usleep as a workaround. That\u0027s inherently unreliable 😊",
+      "revId": "4a838a669d703395277b69cf1cbbb8194bde3272",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ae6cdd9_dbaf52dc",
+        "filename": "examples/sdk/example_startup_trace.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-19T23:43:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf91fdc4_97c0c6e5",
       "revId": "4a838a669d703395277b69cf1cbbb8194bde3272",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
