@@ -353,6 +353,30 @@
       },
       "revId": "713819a24db2a9b33afab50fce424dd2562829d9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c041091_297cec6b",
+        "filename": "ui/src/common/recordingV2/targets/chrome_target.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-07-19T08:54:46Z",
+      "side": 1,
+      "message": "Done. I think that\u0027s not a problem for how the extension is implemented at the moment: https://source.corp.google.com/android/external/perfetto/ui/src/chrome_extension/index.ts;l\u003d25\n\nHowever, that\u0027s great to have in case the extension gets refactored. Thanks.",
+      "parentUuid": "b7c4585c_9037886e",
+      "range": {
+        "startLine": 34,
+        "startChar": 8,
+        "endLine": 34,
+        "endChar": 45
+      },
+      "revId": "713819a24db2a9b33afab50fce424dd2562829d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
