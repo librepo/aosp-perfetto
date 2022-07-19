@@ -16,6 +16,218 @@
       "message": "Please take a look.",
       "revId": "997ef4c8c86f68c5423cddfab3e91df4824f87c2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24c0dfea_1bb2e52c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-19T11:01:14Z",
+      "side": 1,
+      "message": "Thanks much better :)",
+      "revId": "997ef4c8c86f68c5423cddfab3e91df4824f87c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "633768ca_f1495516",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_websocket.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-19T11:01:14Z",
+      "side": 1,
+      "message": "_isOpen seems missnamed now since it\u0027s really isConnected/handshakeDone or something. Otherwise it seems a lot like a bug that _isOpen is not called in the `onopen` callback.",
+      "range": {
+        "startLine": 101,
+        "startChar": 10,
+        "endLine": 101,
+        "endChar": 17
+      },
+      "revId": "997ef4c8c86f68c5423cddfab3e91df4824f87c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b72b2266_9df61900",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_websocket.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-19T11:01:14Z",
+      "side": 1,
+      "message": "My bad, I know I said \"make this private or inline\" but if it\u0027s only used once in the constructor please inline. With the comment below it shouldn\u0027t be that many lines.",
+      "range": {
+        "startLine": 124,
+        "startChar": 2,
+        "endLine": 124,
+        "endChar": 9
+      },
+      "revId": "997ef4c8c86f68c5423cddfab3e91df4824f87c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd41bb7a_5314404f",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_websocket.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-19T11:01:14Z",
+      "side": 1,
+      "message": "nit: could these be extracted into private methods? Then you could do:\n\n\n```\nprivate init() {\n  this.websocket.onmessage \u003d this.onMessage.bind(this);\n  this.websocket.onopen \u003d this.onOpen.bind(this);\n  this.websocket.onclose \u003d this.onClose.bind(this);\n}\n\nprivate async onMessage(evt) {\n  // ...\n}\n\n```\n\nand save a level of nesting here.",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 47
+      },
+      "revId": "997ef4c8c86f68c5423cddfab3e91df4824f87c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20f87344_4a4582a7",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_websocket.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-19T11:01:14Z",
+      "side": 1,
+      "message": "Should we close the websocket here?",
+      "revId": "997ef4c8c86f68c5423cddfab3e91df4824f87c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cde9cf7d_e0c01758",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_websocket.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-19T11:01:14Z",
+      "side": 1,
+      "message": "dito",
+      "range": {
+        "startLine": 142,
+        "startChar": 15,
+        "endLine": 142,
+        "endChar": 32
+      },
+      "revId": "997ef4c8c86f68c5423cddfab3e91df4824f87c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3ea22f0_54fa08fb",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_websocket.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-19T11:01:14Z",
+      "side": 1,
+      "message": "I think here we need to remove the message from this.messageProcessedSignals otherwise this will grow unboundedly. (In a finally block otherwise if the awaits throw an exception it will end up in messageProcessedSignals forever).",
+      "revId": "997ef4c8c86f68c5423cddfab3e91df4824f87c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa165745_fa878646",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_websocket.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-19T11:01:14Z",
+      "side": 1,
+      "message": "Here I think you want `allSettled` not `all`. `all` \"short-circuits\" as soon as one of the promises rejects where as here I think you want to wait for them all to resolve one way or another.",
+      "range": {
+        "startLine": 160,
+        "startChar": 12,
+        "endLine": 160,
+        "endChar": 23
+      },
+      "revId": "997ef4c8c86f68c5423cddfab3e91df4824f87c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6a9c783_1d9541f4",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_websocket.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-19T11:01:14Z",
+      "side": 1,
+      "message": "In this case it will all happen again right? `this.close() -\u003e onclose() -\u003e this.close()` Maybe we either unset onclose and/or do something else to ensure that the code below only happens once. (We can\u0027t use isOpen since we could go directly from onopen to onclose without doing the handshake)",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 29
+      },
+      "revId": "997ef4c8c86f68c5423cddfab3e91df4824f87c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19dc412f_fe3d702a",
+        "filename": "ui/src/common/recordingV2/targets/android_websocket_target.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-19T11:01:14Z",
+      "side": 1,
+      "message": "nit: can this be non-optional if we always pass it? Or else maybe we could make it default to an empty function.",
+      "range": {
+        "startLine": 31,
+        "startChar": 28,
+        "endLine": 31,
+        "endChar": 29
+      },
+      "revId": "997ef4c8c86f68c5423cddfab3e91df4824f87c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
