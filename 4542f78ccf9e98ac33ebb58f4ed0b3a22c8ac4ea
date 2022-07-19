@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6e4d71a_69ee294a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-07-19T11:11:53Z",
+      "side": 1,
+      "message": "Yeah, more or less. Up/down arrows seems to be standard way to indicate expandable/collapsible menu; and in the table headers we want to show the sort direction somehow so the same icons can be reused.\n\nI understand that this can be potentially confusing but don\u0027t really have a better idea how to represent all that",
+      "parentUuid": "e82a4e4b_274a9b94",
+      "revId": "4542f78ccf9e98ac33ebb58f4ed0b3a22c8ac4ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7637885_fa537be8",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-07-18T15:53:35Z",
       "side": 1,
       "message": "Nit: Can you add a comment explaining what these characters are?",
+      "revId": "4542f78ccf9e98ac33ebb58f4ed0b3a22c8ac4ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6184aefd_8f8e8365",
+        "filename": "ui/src/frontend/popup_menu.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-07-19T11:11:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7637885_fa537be8",
       "revId": "4542f78ccf9e98ac33ebb58f4ed0b3a22c8ac4ea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
