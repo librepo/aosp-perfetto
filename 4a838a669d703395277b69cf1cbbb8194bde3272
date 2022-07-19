@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5f8cd0b_6c200c86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-07-19T23:49:56Z",
+      "side": 1,
+      "message": "Thanks for adding this!",
+      "revId": "4a838a669d703395277b69cf1cbbb8194bde3272",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3fe4d035_636784b3",
@@ -78,6 +95,24 @@
       "writtenOn": "2022-07-19T23:43:59Z",
       "side": 1,
       "message": "Done",
+      "parentUuid": "cf91fdc4_97c0c6e5",
+      "revId": "4a838a669d703395277b69cf1cbbb8194bde3272",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "147f8903_7a6afeca",
+        "filename": "examples/sdk/example_startup_trace.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-07-19T23:49:56Z",
+      "side": 1,
+      "message": "Yeah, OnStart() would be good, or maybe even something like this:\n\n    bool started \u003d false;\n    while (!started) {\n      CustomDataSource::CallIfEnabled([\u0026] { started \u003d true; });\n      sleep(1);   // btw, usleep() isn\u0027t available on Windows. \n    }\n\nAlternatively, we could change this to use track events and then just copy the TrackEventSessionObserver from example_system_wide.cc 😊",
       "parentUuid": "cf91fdc4_97c0c6e5",
       "revId": "4a838a669d703395277b69cf1cbbb8194bde3272",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
