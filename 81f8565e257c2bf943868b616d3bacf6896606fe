@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bea95b99_f3e804be",
+        "filename": "src/profiling/symbolizer/symbolize_database.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-07-19T17:00:42Z",
+      "side": 1,
+      "message": "Do you need this? There is an implicit conversion for anything with a .data() and .size() function which an std::string should have.\n\nIn fact the next file uses that implicit conversion.",
+      "range": {
+        "startLine": 98,
+        "startChar": 46,
+        "endLine": 98,
+        "endChar": 62
+      },
+      "revId": "81f8565e257c2bf943868b616d3bacf6896606fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fa20bdc_6b276380",
+        "filename": "src/trace_processor/importers/proto/stack_profile_tracker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-07-19T17:00:42Z",
+      "side": 1,
+      "message": "Don\u0027t believe you need this. NullTermStringView extends StringView so its already a parent class. But maybe the compiler says otherwise.",
+      "range": {
+        "startLine": 78,
+        "startChar": 28,
+        "endLine": 78,
+        "endChar": 44
+      },
+      "revId": "81f8565e257c2bf943868b616d3bacf6896606fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
