@@ -2,7 +2,8 @@ Unreleased:
   Tracing service and probes:
     * Add android.statsd datasource.
   Trace Processor:
-    *
+    * Removed possibility of calling NotifyEndOfFile more than once. For
+      flushing call Flush function. 
   UI:
     *
   SDK:
