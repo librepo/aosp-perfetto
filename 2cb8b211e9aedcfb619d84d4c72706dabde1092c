@@ -39,6 +39,30 @@
       },
       "revId": "2cb8b211e9aedcfb619d84d4c72706dabde1092c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dba3f05b_81df2b67",
+        "filename": "src/base/utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-19T13:15:59Z",
+      "side": 1,
+      "message": "I am not convinced that double-forking is necessary because there are already 2 forks here, one being the process that forks+exec(perfetto -D). double forking should be needed only in cases like heapprofd client, where we are in a running process and want to fork+detach something out of it.\n\nThe problem with double forking is that we would have to figure out a mechanism to get the 2nd child to pring on stdout, which means still having a pipe to write the PID, so won\u0027t make it easier.\n\nIn my mind here the \"fork level\" and sequence is right. The only odd thing is the fact that the original process (The one that invokes perfetto -d, which is adbd) can leave too early.",
+      "parentUuid": "0e788d6c_057e39df",
+      "range": {
+        "startLine": 190,
+        "startChar": 5,
+        "endLine": 190,
+        "endChar": 14
+      },
+      "revId": "2cb8b211e9aedcfb619d84d4c72706dabde1092c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
