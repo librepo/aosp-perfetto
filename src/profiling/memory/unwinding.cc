@@ -207,7 +207,26 @@ void UnwindingWorker::OnDisconnect(base::UnixSocket* self) {
   }
 
   ClientData& client_data = it->second;
-  ReadAndUnwindBatch(&client_data);
+  SharedRingBuffer& shmem = client_data.shmem;
+  client_data.draining = true;
+  client_data.drain_bytes = shmem.read_avail();
+
+  if (client_data.drain_bytes != 0) {
+    DrainAndFinishDisconnectJob(peer_pid);
+  } else {
+    FinishDisconnect(peer_pid);
+  }
+}
+
+void UnwindingWorker::FinishDisconnect(pid_t peer_pid) {
+  auto it = client_data_.find(peer_pid);
+  if (it == client_data_.end()) {
+    return;
+  }
+  ClientData& client_data = it->second;
+  if (!client_data.draining) {
+    return;
+  }
   SharedRingBuffer& shmem = client_data.shmem;
 
   if (!client_data.free_records.empty()) {
@@ -226,8 +245,6 @@ void UnwindingWorker::OnDisconnect(base::UnixSocket* self) {
   DataSourceInstanceID ds_id = client_data.data_source_instance_id;
 
   client_data_.erase(it);
-  // The erase invalidates the self pointer.
-  self = nullptr;
   if (client_data_.empty()) {
     // We got rid of the last client. Flush and destruct AllocRecords in
     // arena. Disable the arena (will not accept returning borrowed records)
@@ -248,6 +265,7 @@ UnwindingWorker::ReadAndUnwindBatchResult UnwindingWorker::ReadAndUnwindBatch(
     ClientData* client_data) {
   SharedRingBuffer& shmem = client_data->shmem;
   SharedRingBuffer::Buffer buf;
+  ReadAndUnwindBatchResult res;
 
   size_t i;
   for (i = 0; i < kUnwindBatchSize; ++i) {
@@ -257,21 +275,23 @@ UnwindingWorker::ReadAndUnwindBatchResult UnwindingWorker::ReadAndUnwindBatch(
       break;
     HandleBuffer(this, &alloc_record_arena_, buf, client_data,
                  client_data->sock->peer_pid_linux(), delegate_);
-    shmem.EndRead(std::move(buf));
+    res.bytes_read += shmem.EndRead(std::move(buf));
     // Reparsing takes time, so process the rest in a new batch to avoid timing
     // out.
     if (reparses_before < client_data->metadata.reparses) {
-      return ReadAndUnwindBatchResult::kHasMore;
+      res.status = ReadAndUnwindBatchResult::Status::kHasMore;
+      return res;
     }
   }
 
   if (i == kUnwindBatchSize) {
-    return ReadAndUnwindBatchResult::kHasMore;
+    res.status = ReadAndUnwindBatchResult::Status::kHasMore;
   } else if (i > 0) {
-    return ReadAndUnwindBatchResult::kReadSome;
+    res.status = ReadAndUnwindBatchResult::Status::kReadSome;
   } else {
-    return ReadAndUnwindBatchResult::kReadNone;
+    res.status = ReadAndUnwindBatchResult::Status::kReadNone;
   }
+  return res;
 }
 
 void UnwindingWorker::BatchUnwindJob(pid_t peer_pid) {
@@ -282,22 +302,26 @@ void UnwindingWorker::BatchUnwindJob(pid_t peer_pid) {
     PERFETTO_DLOG("Unexpected data.");
     return;
   }
+  ClientData& client_data = it->second;
+  if (client_data.draining) {
+    // Draining is handled by a different task.
+    return;
+  }
 
   bool job_reposted = false;
   bool reader_paused = false;
-  ClientData& client_data = it->second;
-  switch (ReadAndUnwindBatch(&client_data)) {
-    case ReadAndUnwindBatchResult::kHasMore:
+  switch (ReadAndUnwindBatch(&client_data).status) {
+    case ReadAndUnwindBatchResult::Status::kHasMore:
       thread_task_runner_.get()->PostTask(
           [this, peer_pid] { BatchUnwindJob(peer_pid); });
       job_reposted = true;
       break;
-    case ReadAndUnwindBatchResult::kReadSome:
+    case ReadAndUnwindBatchResult::Status::kReadSome:
       thread_task_runner_.get()->PostDelayedTask(
           [this, peer_pid] { BatchUnwindJob(peer_pid); }, kRetryDelayMs);
       job_reposted = true;
       break;
-    case ReadAndUnwindBatchResult::kReadNone:
+    case ReadAndUnwindBatchResult::Status::kReadNone:
       client_data.shmem.SetReaderPaused();
       reader_paused = true;
       break;
@@ -309,6 +333,28 @@ void UnwindingWorker::BatchUnwindJob(pid_t peer_pid) {
   // If we do neither of these things, we will not read from the shared memory
   // buffer again.
   PERFETTO_CHECK(job_reposted || reader_paused);
+}
+
+void UnwindingWorker::DrainAndFinishDisconnectJob(pid_t peer_pid) {
+  auto it = client_data_.find(peer_pid);
+  if (it == client_data_.end()) {
+    return;
+  }
+  ClientData& client_data = it->second;
+  if (!client_data.draining || client_data.drain_bytes == 0) {
+    return;
+  }
+
+  auto res = ReadAndUnwindBatch(&client_data);
+  if (res.status == ReadAndUnwindBatchResult::Status::kHasMore &&
+      res.bytes_read < client_data.drain_bytes) {
+    client_data.drain_bytes -= res.bytes_read;
+    thread_task_runner_.get()->PostTask(
+        [this, peer_pid] { DrainAndFinishDisconnectJob(peer_pid); });
+    return;
+  }
+
+  FinishDisconnect(peer_pid);
 }
 
 // static
@@ -393,6 +439,8 @@ void UnwindingWorker::HandleHandoffSocket(HandoffData handoff_data) {
       std::move(handoff_data.shmem),
       std::move(handoff_data.client_config),
       handoff_data.stream_allocations,
+      false,
+      0,
       {},
   };
   client_data.free_records.reserve(kRecordBatchSize);
@@ -406,6 +454,23 @@ void UnwindingWorker::PostDisconnectSocket(pid_t pid) {
   // outlive its UnwindingWorker.
   thread_task_runner_.get()->PostTask(
       [this, pid] { HandleDisconnectSocket(pid); });
+}
+
+void UnwindingWorker::PostStopDrain(pid_t pid) {
+  // We do not need to use a WeakPtr here because the task runner will not
+  // outlive its UnwindingWorker.
+  thread_task_runner_.get()->PostTask(
+      [this, pid] {
+        auto it = client_data_.find(pid);
+        if (it == client_data_.end()) {
+          return;
+        }
+        ClientData& client_data = it->second;
+        if (client_data.draining) {
+          client_data.drain_bytes = 0;
+        }
+        FinishDisconnect(pid);
+      });
 }
 
 void UnwindingWorker::HandleDisconnectSocket(pid_t pid) {
