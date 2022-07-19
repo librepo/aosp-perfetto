@@ -22,6 +22,30 @@
       },
       "revId": "a8dc6c70f7310f029a3cca44b15c09ea47dfbe76",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6c1346d_daf3d50e",
+        "filename": "src/trace_processor/util/stack_traces_util.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-07-19T16:39:11Z",
+      "side": 1,
+      "message": "That makes sense, done.",
+      "parentUuid": "0a455c1a_95966d1b",
+      "range": {
+        "startLine": 24,
+        "startChar": 19,
+        "endLine": 24,
+        "endChar": 42
+      },
+      "revId": "a8dc6c70f7310f029a3cca44b15c09ea47dfbe76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
