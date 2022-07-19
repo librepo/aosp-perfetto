@@ -295,7 +295,8 @@ SELECT
         COUNT_SLICES_CONCURRENT_TO_LAUNCH(launches.id, 'broadcastReceiveReg*'),
       'most_active_non_launch_processes',
         N_MOST_ACTIVE_PROCESS_NAMES_FOR_LAUNCH(launches.id)
-    )
+    ),
+    'slow_start_reason', 'Dummy reason'
   ) as startup
 FROM launches;
 
