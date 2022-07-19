@@ -87,6 +87,7 @@ class UnwindingWorker : public base::UnixSocket::EventListener {
 
   // Public API safe to call from other threads.
   void PostDisconnectSocket(pid_t pid);
+  void PostStopDrain(pid_t pid);
   void PostHandoffSocket(HandoffData);
   void ReturnAllocRecord(std::unique_ptr<AllocRecord> record) {
     alloc_record_arena_.ReturnAllocRecord(std::move(record));
@@ -110,6 +111,7 @@ class UnwindingWorker : public base::UnixSocket::EventListener {
     SharedRingBuffer shmem;
     ClientConfiguration client_config;
     bool stream_allocations;
+    bool draining;
     std::vector<FreeRecord> free_records;
   };
 
@@ -124,6 +126,7 @@ class UnwindingWorker : public base::UnixSocket::EventListener {
  private:
   void HandleHandoffSocket(HandoffData data);
   void HandleDisconnectSocket(pid_t pid);
+  void FinishDisconnect(pid_t pid);
   std::unique_ptr<AllocRecord> BorrowAllocRecord();
 
   enum class ReadAndUnwindBatchResult {
@@ -133,6 +136,7 @@ class UnwindingWorker : public base::UnixSocket::EventListener {
   };
   ReadAndUnwindBatchResult ReadAndUnwindBatch(ClientData* client_data);
   void BatchUnwindJob(pid_t);
+  void DrainAndFinishDisconnectJob(pid_t);
 
   AllocRecordArena alloc_record_arena_;
   std::map<pid_t, ClientData> client_data_;

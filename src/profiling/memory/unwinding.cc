@@ -60,6 +60,7 @@ namespace {
 
 constexpr base::TimeMillis kMapsReparseInterval{500};
 constexpr uint32_t kRetryDelayMs = 100;
+constexpr uint32_t kDrainTimeoutMs = 10000;
 
 constexpr size_t kMaxFrames = 500;
 
@@ -207,7 +208,38 @@ void UnwindingWorker::OnDisconnect(base::UnixSocket* self) {
   }
 
   ClientData& client_data = it->second;
-  ReadAndUnwindBatch(&client_data);
+  client_data.draining = true;
+
+  // Eventually stop the drain job if the client keeps filling the buffer. The
+  // data source stop timeout might stop the drain job earlier than this.
+  auto ds_id = client_data.data_source_instance_id;
+  thread_task_runner_.get()->PostDelayedTask(
+      [this, peer_pid, ds_id] {
+        auto it2 = client_data_.find(peer_pid);
+        if (it2 == client_data_.end()) {
+          return;
+        }
+        ClientData& data = it2->second;
+        if (data.data_source_instance_id != ds_id) {
+          // The from a previous data source expired. Ignore.
+          return;
+        }
+        FinishDisconnect(peer_pid);
+      },
+      kDrainTimeoutMs);
+
+  DrainAndFinishDisconnectJob(peer_pid);
+}
+
+void UnwindingWorker::FinishDisconnect(pid_t peer_pid) {
+  auto it = client_data_.find(peer_pid);
+  if (it == client_data_.end()) {
+    return;
+  }
+  ClientData& client_data = it->second;
+  if (!client_data.draining) {
+    return;
+  }
   SharedRingBuffer& shmem = client_data.shmem;
 
   if (!client_data.free_records.empty()) {
@@ -226,8 +258,6 @@ void UnwindingWorker::OnDisconnect(base::UnixSocket* self) {
   DataSourceInstanceID ds_id = client_data.data_source_instance_id;
 
   client_data_.erase(it);
-  // The erase invalidates the self pointer.
-  self = nullptr;
   if (client_data_.empty()) {
     // We got rid of the last client. Flush and destruct AllocRecords in
     // arena. Disable the arena (will not accept returning borrowed records)
@@ -282,10 +312,14 @@ void UnwindingWorker::BatchUnwindJob(pid_t peer_pid) {
     PERFETTO_DLOG("Unexpected data.");
     return;
   }
+  ClientData& client_data = it->second;
+  if (client_data.draining) {
+    // Draining is handled by a different task.
+    return;
+  }
 
   bool job_reposted = false;
   bool reader_paused = false;
-  ClientData& client_data = it->second;
   switch (ReadAndUnwindBatch(&client_data)) {
     case ReadAndUnwindBatchResult::kHasMore:
       thread_task_runner_.get()->PostTask(
@@ -309,6 +343,26 @@ void UnwindingWorker::BatchUnwindJob(pid_t peer_pid) {
   // If we do neither of these things, we will not read from the shared memory
   // buffer again.
   PERFETTO_CHECK(job_reposted || reader_paused);
+}
+
+void UnwindingWorker::DrainAndFinishDisconnectJob(pid_t peer_pid) {
+  auto it = client_data_.find(peer_pid);
+  if (it == client_data_.end()) {
+    return;
+  }
+  ClientData& client_data = it->second;
+  if (!client_data.draining) {
+    return;
+  }
+
+  auto res = ReadAndUnwindBatch(&client_data);
+  if (res == ReadAndUnwindBatchResult::kHasMore) {
+    thread_task_runner_.get()->PostTask(
+        [this, peer_pid] { DrainAndFinishDisconnectJob(peer_pid); });
+    return;
+  }
+
+  FinishDisconnect(peer_pid);
 }
 
 // static
@@ -393,6 +447,7 @@ void UnwindingWorker::HandleHandoffSocket(HandoffData handoff_data) {
       std::move(handoff_data.shmem),
       std::move(handoff_data.client_config),
       handoff_data.stream_allocations,
+      false,
       {},
   };
   client_data.free_records.reserve(kRecordBatchSize);
@@ -406,6 +461,17 @@ void UnwindingWorker::PostDisconnectSocket(pid_t pid) {
   // outlive its UnwindingWorker.
   thread_task_runner_.get()->PostTask(
       [this, pid] { HandleDisconnectSocket(pid); });
+}
+
+void UnwindingWorker::PostStopDrain(pid_t pid) {
+  // We do not need to use a WeakPtr here because the task runner will not
+  // outlive its UnwindingWorker.
+  thread_task_runner_.get()->PostTask([this, pid] {
+    if (!client_data_.count(pid)) {
+      return;
+    }
+    FinishDisconnect(pid);
+  });
 }
 
 void UnwindingWorker::HandleDisconnectSocket(pid_t pid) {
