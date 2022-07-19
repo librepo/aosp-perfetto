@@ -16,6 +16,29 @@
       "message": "Please take a look.",
       "revId": "bac5f6d4f109374f9ca6405e1816302e6abf18d1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "426c8e5d_15dd6505",
+        "filename": "ui/src/frontend/record_page_v2.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-07-19T12:22:09Z",
+      "side": 1,
+      "message": "Is it intended that this now happens for all targets?",
+      "range": {
+        "startLine": 552,
+        "startChar": 0,
+        "endLine": 555,
+        "endChar": 72
+      },
+      "revId": "bac5f6d4f109374f9ca6405e1816302e6abf18d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
