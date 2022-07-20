@@ -45,6 +45,30 @@
       },
       "revId": "34700f4997ea5081a65ddb5365b4e1a60bcd511a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b975bea_7e833949",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-07-20T16:20:42Z",
+      "side": 1,
+      "message": "After re-reading the code, afaict the normal shutdown sequence is:\n* HeapprofdProducer::StopDataSource\n* HeapprofdProducer::ShutdownDataSource - posts a task onto the Unwinder, also primes a stop_timeout_ms callback that will forcefully clean up if we\u0027re not yet done with the below chain of cleanups\n* UnwindingWorker::HandleDisconnectSocket - stops shmem and Shutdown()\u0027s the socket\n* UnwindingWorker::OnDisconnect - fires, currently does the single batch read, then posts a task back to the producer\n* HeapprofdProducer::HandleSocketDisconnected - does the final heap dump\n* HeapprofdProducer::MaybeFinishDataSource - final TraceWriter flush, NotifyDSStopped, and erasure of remaining DS-scoped state in the profiler.\n\nAnd presumably `UnwindingWorker::OnDisconnect` can also fire due to client terminating, misbehaving, or other stray errors. But even if that happens, I believe we\u0027ll still get the StopDataSource from the service eventually (which should imply that we always have a worst-case timeout task pending).\n\nI now understand what this patch does better, but the fact that we\u0027ve had to introduce \"ClientData.{draining, drain_bytes}\" and resort to byte counting still feels a bit messy. Can we instead ensure that there\u0027s always a worst-case cleanup task posted, so the worst case client (closed socket, keeps writing to shmem while ignoring its stop) is eventually cleaned up? Then we can change this logic to be \"keep reposting drains until buffer is empty, then continue with the shutdown sequence\".",
+      "parentUuid": "6e08cd95_e3ab2d13",
+      "range": {
+        "startLine": 305,
+        "startChar": 0,
+        "endLine": 309,
+        "endChar": 3
+      },
+      "revId": "34700f4997ea5081a65ddb5365b4e1a60bcd511a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
