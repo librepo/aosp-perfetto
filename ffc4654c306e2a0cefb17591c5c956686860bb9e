@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7539739_2f829d80",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_scroll_jank_caused_by_scheduling.sql",
+        "patchSetId": 18
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-07-20T13:27:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9d7a1b6_5443288a",
+      "range": {
+        "startLine": 60,
+        "startChar": 9,
+        "endLine": 60,
+        "endChar": 42
+      },
+      "revId": "ffc4654c306e2a0cefb17591c5c956686860bb9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32da042c_7ca74c40",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0216c840_154a8c3b",
+        "filename": "test/trace_processor/chrome/chrome_scroll_jank_caused_by_scheduling_test.out",
+        "patchSetId": 18
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-07-20T13:27:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32da042c_7ca74c40",
+      "range": {
+        "startLine": 2,
+        "startChar": 60,
+        "endLine": 2,
+        "endChar": 85
+      },
+      "revId": "ffc4654c306e2a0cefb17591c5c956686860bb9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d66640ff_e9dbe4f2",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-07-18T16:57:10Z",
       "side": 1,
       "message": "This file seems strangely formatted. Most diff tests have results per row where the column lines up with the column above.",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 582
+      },
+      "revId": "ffc4654c306e2a0cefb17591c5c956686860bb9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52324938_a85bb041",
+        "filename": "test/trace_processor/chrome/chrome_scroll_jank_caused_by_scheduling_test.out",
+        "patchSetId": 18
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-07-20T13:27:17Z",
+      "side": 1,
+      "message": "This is 1 column, all chrome_tasks where concatenated in a single string for the barrage, but this is a single row.",
+      "parentUuid": "d66640ff_e9dbe4f2",
       "range": {
         "startLine": 2,
         "startChar": 0,
