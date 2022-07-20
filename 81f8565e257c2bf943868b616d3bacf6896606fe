@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "704b09f0_1cd9dd6f",
+        "filename": "src/profiling/symbolizer/symbolize_database.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-07-20T09:52:11Z",
+      "side": 1,
+      "message": "Ahh I see they have an explicit constructor for StringView from std:string: https://cs.android.com/android/platform/superproject/+/master:external/perfetto/include/perfetto/ext/base/string_view.h;l\u003d60;drc\u003d44a15bef5a62022118c8b9adb468003ddc49db85\n\nWhich is the exact opposite for the standard libraries std::string_view implementation. My bad.",
+      "parentUuid": "9c448e5d_e9d20e46",
+      "range": {
+        "startLine": 98,
+        "startChar": 46,
+        "endLine": 98,
+        "endChar": 62
+      },
+      "revId": "81f8565e257c2bf943868b616d3bacf6896606fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8fa20bdc_6b276380",
