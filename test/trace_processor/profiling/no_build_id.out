@@ -1,0 +1,3 @@
+"value"
+1
+"The binary in /data/local/tmp/mallocer cannot be read for symbolization due to SELinux. Move it to /data/local/tests."

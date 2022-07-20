@@ -185,6 +185,9 @@ namespace stats {
        "Time (us) the heapprofd client was blocked on the spinlock."),         \
   F(heapprofd_last_profile_timestamp,   kIndexed, kInfo,     kTrace,           \
        "The timestamp (in trace time) for the last dump for a process"),       \
+  F(symbolization_build_id_not_found,   kSingle,  kError,    kAnalysis,        \
+       "Number of file mappings unexpectedly without a build id. See "         \
+       "symbolization_errors in the metadata table for details."),             \
   F(metatrace_overruns,                 kSingle,  kError,    kTrace,    ""),   \
   F(packages_list_has_parse_errors,     kSingle,  kError,    kTrace,    ""),   \
   F(packages_list_has_read_errors,      kSingle,  kError,    kTrace,    ""),   \
