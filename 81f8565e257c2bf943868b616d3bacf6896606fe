@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9c448e5d_e9d20e46",
+        "filename": "src/profiling/symbolizer/symbolize_database.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-07-20T08:49:45Z",
+      "side": 1,
+      "message": "The next file uses StringId if I understand what you mean.\n\n```\n../../include/perfetto/ext/base/string_view.h:48:3: note: candidate template ignored: substitution failure [with T \u003d std::basic_string\u003cchar\u003e]: no member named \u0027kConvertibleToStringView\u0027 in \u0027std::basic_string\u003cchar\u003e\u0027\n  StringView(const T\u0026 x) : StringView(x.data, x.size) {\n  ```\n  \n Also check https://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/trace_processor/importers/proto/stack_profile_tracker.cc;l\u003d94?q\u003dstack_profile_tracker.cc\n \n And\n\nhttps://cs.android.com/android/platform/superproject/+/master:external/perfetto/include/perfetto/ext/base/string_view.h;l\u003d58\n\nAnd\nhttps://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/trace_processor/importers/proto/stack_profile_tracker.cc;l\u003d83?q\u003dstack_profile_tracker.cc",
+      "parentUuid": "bea95b99_f3e804be",
+      "range": {
+        "startLine": 98,
+        "startChar": 46,
+        "endLine": 98,
+        "endChar": 62
+      },
+      "revId": "81f8565e257c2bf943868b616d3bacf6896606fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8fa20bdc_6b276380",
         "filename": "src/trace_processor/importers/proto/stack_profile_tracker.cc",
         "patchSetId": 8
@@ -37,6 +61,30 @@
       "writtenOn": "2022-07-19T17:00:42Z",
       "side": 1,
       "message": "Don\u0027t believe you need this. NullTermStringView extends StringView so its already a parent class. But maybe the compiler says otherwise.",
+      "range": {
+        "startLine": 78,
+        "startChar": 28,
+        "endLine": 78,
+        "endChar": 44
+      },
+      "revId": "81f8565e257c2bf943868b616d3bacf6896606fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63282899_9bd85e1e",
+        "filename": "src/trace_processor/importers/proto/stack_profile_tracker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-07-20T08:49:45Z",
+      "side": 1,
+      "message": "You are right, an explicit conversion here isn\u0027t needed, done.",
+      "parentUuid": "8fa20bdc_6b276380",
       "range": {
         "startLine": 78,
         "startChar": 28,
