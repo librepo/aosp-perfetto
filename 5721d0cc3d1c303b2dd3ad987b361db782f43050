@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b31b4d52_60b422cd",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_input_to_browser_intervals.sql",
+        "patchSetId": 24
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-07-20T14:28:26Z",
+      "side": 1,
+      "message": "Why do we need chrome_tasks here? (this seems to have been removed in a previous patchset and then added back in).",
+      "range": {
+        "startLine": 193,
+        "startChar": 10,
+        "endLine": 193,
+        "endChar": 65
+      },
+      "revId": "5721d0cc3d1c303b2dd3ad987b361db782f43050",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c896a7a2_a8bcc3ec",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_input_to_browser_intervals.sql",
+        "patchSetId": 24
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-07-20T14:28:26Z",
+      "side": 1,
+      "message": "Was this intentional? to go back to the original (from previously approved patchset).",
+      "range": {
+        "startLine": 199,
+        "startChar": 8,
+        "endLine": 199,
+        "endChar": 9
+      },
+      "revId": "5721d0cc3d1c303b2dd3ad987b361db782f43050",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
