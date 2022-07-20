@@ -1100,7 +1100,7 @@ void TraceProcessorImpl::NotifyEndOfFile() {
     PERFETTO_ELOG(
         "NotifyEndOfFile should only be called once. Try calling Flush instead "
         "if trying to commit the contents of the trace to tables.");
-    PERFETTO_DCHECK(!notify_eof_called_);
+    return;
   }
   notify_eof_called_ = true;
 
@@ -1124,6 +1124,8 @@ void TraceProcessorImpl::NotifyEndOfFile() {
   }
 
   context_.storage->ShrinkToFitTables();
+
+  TraceProcessorStorageImpl::DestroyContext();
 }
 
 size_t TraceProcessorImpl::RestoreInitialTables() {
