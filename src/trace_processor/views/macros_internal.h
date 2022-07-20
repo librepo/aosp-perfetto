@@ -223,7 +223,7 @@ class ViewColumnBlueprint {
 #define PERFETTO_TP_VIEW_COLUMN_IT_GETTER(col_name, ...)    \
   ColumnDataType::col_name col_name() const {               \
     const auto& col = table_->col_name();                   \
-    return col.GetAtIdx(its_[col.row_map_index()].index()); \
+    return col.GetAtIdx(its_[col.overlay_index()].index()); \
   }
 // Defines a getter for a FROM column in the RowReference.
 #define PERFETTO_TP_VIEW_FROM_COLUMN_IT_GETTER(_, col_name, ...) \
@@ -231,18 +231,18 @@ class ViewColumnBlueprint {
       PERFETTO_TP_VIEW_COLUMN_IT_GETTER, col_name)
 
 // Defines a static assert for ensuring a given join clause is valid.
-#define PERFETTO_TP_VIEW_JOIN_STATIC_ASSERT(_, join_table, join_col,           \
-                                            prev_table, prev_col, flags)       \
-  static_assert(                                                               \
-      std::is_same<                                                            \
-          TableType::join_table::ColumnType::join_col::type,                   \
-          TableType::prev_table::ColumnType::prev_col::type>::value ||         \
-          (((flags)&View::JoinFlag::kTypeCheckSerialized) != 0 &&              \
-           std::is_same<                                                       \
-               TableType::join_table::ColumnType::join_col::serialized_type,   \
-               TableType::prev_table::ColumnType::prev_col::serialized_type>:: \
-               value),                                                         \
-      "Both sides of join do not have the same type; check that you are "      \
+#define PERFETTO_TP_VIEW_JOIN_STATIC_ASSERT(_, join_table, join_col,       \
+                                            prev_table, prev_col, flags)   \
+  static_assert(                                                           \
+      std::is_same<                                                        \
+          TableType::join_table::ColumnType::join_col::type,               \
+          TableType::prev_table::ColumnType::prev_col::type>::value ||     \
+          (((flags)&View::JoinFlag::kTypeCheckSerialized) != 0 &&          \
+           std::is_same<                                                   \
+               TableType::join_table::ColumnType::join_col::stored_type,   \
+               TableType::prev_table::ColumnType::prev_col::stored_type>:: \
+               value),                                                     \
+      "Both sides of join do not have the same type; check that you are "  \
       "joining the correct tables and columns.");
 
 #define PERFETTO_TP_VIEW_INTERNAL(view_name, class_name, DEF)                  \
@@ -332,8 +332,9 @@ class ViewColumnBlueprint {
        * Must not be public to avoid buggy code because of inheritance         \
        * without virtual destructor.                                           \
        */                                                                      \
-      explicit Iterator(const QueryResult* table, std::vector<RowMap> rm)      \
-          : AbstractConstIterator(table, std::move(rm)) {}                     \
+      explicit Iterator(const QueryResult* table,                              \
+                        std::vector<ColumnStorageOverlay> overlays)            \
+          : AbstractConstIterator(table, std::move(overlays)) {}               \
                                                                                \
      private:                                                                  \
       friend class QueryResult;                                                \
@@ -357,7 +358,7 @@ class ViewColumnBlueprint {
           PERFETTO_TP_VIEW_COLUMN_QUERY_RESULT_GETTER)                         \
                                                                                \
       class_name::Iterator IterateRows() {                                     \
-        return class_name::Iterator(this, CopyRowMaps());                      \
+        return class_name::Iterator(this, CopyOverlays());                     \
       }                                                                        \
                                                                                \
      private:                                                                  \
