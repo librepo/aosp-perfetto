@@ -359,6 +359,7 @@ TEST_F(ProtoTraceParserTest, LoadEventsIntoRaw) {
   EXPECT_CALL(*process_, GetOrCreateProcess(123));
 
   Tokenize();
+  context_.config.ingest_ftrace_in_raw_table = true;
   context_.sorter->ExtractEventsForced();
 
   const auto& raw = context_.storage->raw_table();
