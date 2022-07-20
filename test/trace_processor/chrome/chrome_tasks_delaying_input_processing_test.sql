@@ -13,10 +13,12 @@
 -- See the License for the specific language governing permissions and
 -- limitations under the License.
 
-SELECT RUN_METRIC('chrome/chrome_scroll_jank_caused_by_scheduling.sql',
-'dur_causes_jank_ms',
-/* dur_causes_jank_ms = */ '5') AS suppress_query_output;
+SELECT RUN_METRIC('chrome/chrome_tasks_delaying_input_processing.sql',
+'duration_causing_jank_ms',
+ /* duration_causing_jank_ms = */ '8') AS suppress_query_output;
 
 SELECT
-  *
-FROM chrome_scroll_jank_caused_by_scheduling;
+  full_name,
+  duration_ms,
+  thread_dur_ms
+FROM chrome_tasks_delaying_input_processing;
