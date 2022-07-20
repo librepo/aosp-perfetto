@@ -103,10 +103,10 @@ perfetto::TraceConfig GetTraceConfig() {
   return cfg;
 }
 
-void StartStartupTracing() {
+std::unique_ptr<perfetto::StartupTracingSession> StartStartupTracing() {
   perfetto::Tracing::SetupStartupTracingOpts args;
   args.backend = perfetto::kSystemBackend;
-  perfetto::Tracing::SetupStartupTracing(GetTraceConfig(), args);
+  return perfetto::Tracing::SetupStartupTracing(GetTraceConfig(), args);
 }
 
 std::unique_ptr<perfetto::TracingSession> StartTracing() {
@@ -148,7 +148,14 @@ int main(int, const char**) {
   EventObserver event_observer;
   InitializePerfetto(&event_observer);
 
-  StartStartupTracing();
+  PERFETTO_LOG("P");
+  auto session = StartStartupTracing();
+  PERFETTO_LOG("P");
+  session->Abort();
+  PERFETTO_LOG("P");
+  session = StartStartupTracing();
+  PERFETTO_LOG("P");
+
   // TODO(mohitms): Once we support `SetupStartupTracingBlocking`,
   // it won't be required.
   event_observer.Wait();
