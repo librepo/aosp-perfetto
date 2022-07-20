@@ -418,9 +418,6 @@ export interface PivotTableReduxState {
   // Query response
   queryResult: PivotTableReduxResult|null;
 
-  // Whether the panel is in edit mode
-  editMode: boolean;
-
   // Selected pivots. Map instead of Set because ES6 Set can't have
   // non-primitive keys; here keys are concatenated values.
   selectedPivotsMap: Map<string, TableColumn>;

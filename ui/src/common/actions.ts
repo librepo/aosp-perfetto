@@ -1002,14 +1002,6 @@ export const StateActions = {
     state.flamegraphModalDismissed = true;
   },
 
-  setPivotTableEditMode(state: StateDraft, args: {editMode: boolean}) {
-    state.nonSerializableState.pivotTableRedux.editMode = args.editMode;
-    if (!args.editMode) {
-      // Switching from edit mode to view mode, need to request query
-      state.nonSerializableState.pivotTableRedux.queryRequested = true;
-    }
-  },
-
   setPivotTableQueryRequested(
       state: StateDraft, args: {queryRequested: boolean}) {
     state.nonSerializableState.pivotTableRedux.queryRequested =

@@ -62,7 +62,6 @@ export function createEmptyNonSerializableState(): NonSerializableState {
     pivotTableRedux: {
       selectionArea: null,
       queryResult: null,
-      editMode: false,
       selectedPivotsMap: keyedMap(
           columnKey, {kind: 'regular', table: 'slice', column: 'name'}),
       selectedAggregations: keyedMap(

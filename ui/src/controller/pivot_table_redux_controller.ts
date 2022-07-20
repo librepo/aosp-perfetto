@@ -157,7 +157,7 @@ export class PivotTableReduxController extends Controller<{}> {
   }
 
   shouldRerun(state: PivotTableReduxState, selection: AreaSelection) {
-    if (state.selectionArea === null || state.editMode) {
+    if (state.selectionArea === null) {
       return false;
     }
 
