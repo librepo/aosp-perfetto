@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65f0caa3_4046b142",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1103,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-07-20T08:49:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afdcb4b1_a8cf56d7",
+      "range": {
+        "startLine": 1099,
+        "startChar": 27,
+        "endLine": 1103,
+        "endChar": 41
+      },
+      "revId": "a52af3f0cb65e8f0ac4bef8afe17ecfc0c6066e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa084658_7b15039f",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-07-13T18:31:24Z",
       "side": 1,
       "message": "As we discussed can you change heap graph tracker and clock tracker to take TraceStorage rather than context?",
+      "range": {
+        "startLine": 145,
+        "startChar": 48,
+        "endLine": 147,
+        "endChar": 60
+      },
+      "revId": "a52af3f0cb65e8f0ac4bef8afe17ecfc0c6066e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e38565e9_24b6bcfb",
+        "filename": "src/trace_processor/trace_processor_storage_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-07-20T08:49:04Z",
+      "side": 1,
+      "message": "Done in aosp/2153553.",
+      "parentUuid": "aa084658_7b15039f",
       "range": {
         "startLine": 145,
         "startChar": 48,
