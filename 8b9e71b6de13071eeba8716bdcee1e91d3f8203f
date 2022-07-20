@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab8afda9_9a655a92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-20T08:48:41Z",
+      "side": 1,
+      "message": "Great! However I think we need to figure out overriding this setting in the UI first so folks have an option for viewing the raw tables.",
+      "revId": "8b9e71b6de13071eeba8716bdcee1e91d3f8203f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
