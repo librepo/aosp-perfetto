@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e696969f_da247059",
+        "filename": "src/profiling/memory/shared_ring_buffer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-07-20T14:37:26Z",
+      "side": 1,
+      "message": "This should also state why/how this is different to Buffer.size, which as far as I can tell is that this includes the shmem header size.",
+      "range": {
+        "startLine": 129,
+        "startChar": 2,
+        "endLine": 129,
+        "endChar": 65
+      },
+      "revId": "34700f4997ea5081a65ddb5365b4e1a60bcd511a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e08cd95_e3ab2d13",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-07-20T14:37:26Z",
+      "side": 1,
+      "message": "(commenting here because this code is indicative of an architectural issue)\nI\u0027m a bit lost on the shutdown sequence at this point. It\u0027d really help me with the review if you could clarify a couple of points (as you\u0027ve been looking at the code):\n* What\u0027s the shutdown sequence on the heapprofd side for a normal session stop? `StopDataSource() -\u003e ShutdownDataSource() -\u003e ?`.\n* In addition to the above: what causes the `OnDisconnected()` to be called for the socket?\n* Is this very different for a client-initiated stop? (I think there\u0027s something about overruns? Or is everything heapprofd-initiated?)\n\nAs for the shmem draining approach: is there a reason we can\u0027t have the heapprofd stop the shmem buffer, and then drain until there\u0027s no more data? The current byte counting looks rather scattered.\n\nStopping the shmem already happens in `UnwindingWorker::HandleDisconnectSocket` [1], as it\u0027s how the client gets told that we\u0027re done [2]. So we can either rely on that, or move it earlier in the shutdown sequence. Although we also have notes saying that we should never trust the profiled client (and therefore the state of the shmem buffer), so maybe we can\u0027t assume that writers stop once we stop the buffer... Either way, let\u0027s double-check the pausing approach.\n\n[1] https://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/profiling/memory/unwinding.cc;l\u003d421;drc\u003de94a3b5168bf54b72e287313f0304c947bbe079d\n[2] https://cs.android.com/search?q\u003dshutting_down%5C(%20file:%5Eexternal%2Fperfetto",
+      "range": {
+        "startLine": 305,
+        "startChar": 0,
+        "endLine": 309,
+        "endChar": 3
+      },
+      "revId": "34700f4997ea5081a65ddb5365b4e1a60bcd511a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
