@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02119433_05c7b6c7",
+        "filename": "ui/src/controller/pivot_table_redux_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-07-20T16:34:18Z",
+      "side": 1,
+      "message": "Can you make the default value of this \u0027undefined\u0027 instead of \u0027null`. We are trying to converge to \u0027undefined\u0027 to have simpler conditionals.",
+      "revId": "efb1b9fbe6ab52deba608019bfeae4ede430c4dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6658d058_a5a470af",
+        "filename": "ui/src/frontend/pivot_table_redux.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-07-20T16:34:18Z",
+      "side": 1,
+      "message": "For the future, we prefer to use booleans starting with `is`, like `isConstrainedToArea`.",
+      "revId": "efb1b9fbe6ab52deba608019bfeae4ede430c4dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9517bd3d_12b4cff8",
+        "filename": "ui/src/frontend/pivot_table_redux.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-07-20T16:34:18Z",
+      "side": 1,
+      "message": "Nit: I think you can inline this method now for clarity.",
+      "revId": "efb1b9fbe6ab52deba608019bfeae4ede430c4dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

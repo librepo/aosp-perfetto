@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e139922_975a8da3",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-07-20T16:34:18Z",
+      "side": 0,
+      "message": "This looks not backwards compatible, in which case you should update STATE_VERSION:\nhttps://source.corp.google.com/android/external/perfetto/ui/src/common/state.ts;l\u003d86",
+      "revId": "3101cf59da5f63e16cdccfc481064c229c2a4ceb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
