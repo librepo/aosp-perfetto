@@ -108,7 +108,7 @@ struct PERFETTO_EXPORT_COMPONENT Config {
   // Note: "generic" ftrace events will be parsed into the raw table even if
   // this flag is false and all other events which parse into the raw table are
   // unaffected by this flag.
-  bool ingest_ftrace_in_raw_table = true;
+  bool ingest_ftrace_in_raw_table = false;
 
   // Indicates the event which should be used as a marker to drop ftrace data in
   // the trace before that event. See the ennu documenetation for more details.
