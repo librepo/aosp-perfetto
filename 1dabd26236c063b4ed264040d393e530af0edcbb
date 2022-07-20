@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "95695504_7f83b6b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1946571
+      },
+      "writtenOn": "2022-07-20T05:43:27Z",
+      "side": 1,
+      "message": "Hi Daniele, \n\nI am just working on the UI component. How would you like it to look? I am thinking something like this is more readable: https://screenshot.googleplex.com/5nSYNADPTR7pPEj.png\n\nCloser to the above changes would like something like this: https://screenshot.googleplex.com/7uThWbq9dx8Hb9A.png\n\nIn the trace processor the names of the counters are the entries in the second screenshot. I am not sure how you prefer to name elements in the UI and trace processor. \n\nThanks!",
+      "parentUuid": "ae7588d0_ab5d598d",
+      "revId": "1dabd26236c063b4ed264040d393e530af0edcbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a8f2913a_8a21f457",
         "filename": "protos/perfetto/config/sys_stats/sys_stats_config.proto",
         "patchSetId": 2
