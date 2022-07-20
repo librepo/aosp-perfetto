@@ -116,6 +116,24 @@
       "parentUuid": "cf91fdc4_97c0c6e5",
       "revId": "4a838a669d703395277b69cf1cbbb8194bde3272",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0f89114_813f6d94",
+        "filename": "examples/sdk/example_startup_trace.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-20T07:43:02Z",
+      "side": 1,
+      "message": "Anyway, its replaced by EventObserver for now.",
+      "parentUuid": "147f8903_7a6afeca",
+      "revId": "4a838a669d703395277b69cf1cbbb8194bde3272",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
