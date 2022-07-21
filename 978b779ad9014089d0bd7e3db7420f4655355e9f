@@ -16,6 +16,24 @@
       "message": "Thanks for this!\n\nCan we just have one stat in stats.h (which will show up in cmdline and UI) and just make the comment of that being: \"this likely is because you are trying to symbolize a binary under /data/local/tmp/. Use /data/local/test instead\", rather than filling 2 different tables?\nI feel the extra one in metadata is overkill",
       "revId": "978b779ad9014089d0bd7e3db7420f4655355e9f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe3f18bc_9c8454c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-07-21T13:57:24Z",
+      "side": 1,
+      "message": "Good point, done, thanks.",
+      "parentUuid": "86026781_ae0cf9cd",
+      "revId": "978b779ad9014089d0bd7e3db7420f4655355e9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
