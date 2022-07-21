@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28907f5f_f4c73eb4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-07-21T11:27:18Z",
+      "side": 1,
+      "message": "Neat, thanks. Tried it with a sideloaded tracebox on an android device and got the expected callstacks (including broken jit frames due to lack of libdexfile).",
+      "revId": "b757ec4671449df8d4790487d20bb4f903fe24b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
