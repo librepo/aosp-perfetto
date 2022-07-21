@@ -144,9 +144,9 @@ TEST_F(TraceProcessorIntegrationTest, TraceBounds) {
   auto it = Query("select start_ts, end_ts from trace_bounds");
   ASSERT_TRUE(it.Next());
   ASSERT_EQ(it.Get(0).type, SqlValue::kLong);
-  ASSERT_EQ(it.Get(0).long_value, 81473009948313);
+  ASSERT_EQ(it.Get(0).long_value, 81473010031230);
   ASSERT_EQ(it.Get(1).type, SqlValue::kLong);
-  ASSERT_EQ(it.Get(1).long_value, 81492700784311);
+  ASSERT_EQ(it.Get(1).long_value, 81492694724571);
   ASSERT_FALSE(it.Next());
 }
 
