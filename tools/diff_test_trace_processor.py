@@ -177,8 +177,21 @@ def run_query_test(trace_processor_path, gen_trace_path, query_path,
 
 
 def run_test(trace_processor, trace_descriptor_path, extension_descriptor_paths,
-             metrics_message_factory, test, keep_input, rebase, perf_data,
-             test_failure, rebased, no_colors):
+             args, test, keep_input, rebase, perf_data, test_failure, rebased,
+             no_colors):
+  out_path = os.path.dirname(args.trace_processor)
+  if args.metrics_descriptor:
+    metrics_descriptor_paths = [args.metrics_descriptor]
+  else:
+    metrics_protos_path = os.path.join(out_path, 'gen', 'protos', 'perfetto',
+                                       'metrics')
+    metrics_descriptor_paths = [
+        os.path.join(metrics_protos_path, 'metrics.descriptor'),
+        os.path.join(metrics_protos_path, 'chrome',
+                     'all_chrome_metrics.descriptor')
+    ]
+  metrics_message_factory = create_message_factory(
+      metrics_descriptor_paths, 'perfetto.protos.TraceMetrics')
   result_str = ""
   red_str = red(no_colors)
   green_str = green(no_colors)
@@ -307,17 +320,16 @@ def run_test(trace_processor, trace_descriptor_path, extension_descriptor_paths,
 
 
 def run_all_tests(trace_processor, trace_descriptor_path,
-                  extension_descriptor_paths, metrics_message_factory, tests,
-                  keep_input, rebase, no_colors):
+                  extension_descriptor_paths, args, tests, keep_input, rebase,
+                  no_colors):
   perf_data = []
   test_failure = []
   rebased = 0
-  with concurrent.futures.ThreadPoolExecutor() as e:
+  with concurrent.futures.ProcessPoolExecutor() as e:
     fut = [
         e.submit(run_test, trace_processor, trace_descriptor_path,
-                 extension_descriptor_paths, metrics_message_factory, test,
-                 keep_input, rebase, perf_data, test_failure, rebased,
-                 no_colors) for test in tests
+                 extension_descriptor_paths, args, test, keep_input, rebase,
+                 perf_data, test_failure, rebased, no_colors) for test in tests
     ]
     for res in concurrent.futures.as_completed(fut):
       sys.stderr.write(res.result())
@@ -425,30 +437,16 @@ def main():
       trace_descriptor_path = find_trace_descriptor(
           os.path.join(out_path, 'gcc_like_host'))
 
-  if args.metrics_descriptor:
-    metrics_descriptor_paths = [args.metrics_descriptor]
-  else:
-    metrics_protos_path = os.path.join(out_path, 'gen', 'protos', 'perfetto',
-                                       'metrics')
-    metrics_descriptor_paths = [
-        os.path.join(metrics_protos_path, 'metrics.descriptor'),
-        os.path.join(metrics_protos_path, 'chrome',
-                     'all_chrome_metrics.descriptor')
-    ]
-
   chrome_extensions = os.path.join(out_path, 'gen', 'protos', 'third_party',
                                    'chromium', 'chrome_track_event.descriptor')
   test_extensions = os.path.join(out_path, 'gen', 'protos', 'perfetto', 'trace',
                                  'test_extensions.descriptor')
 
-  metrics_message_factory = create_metrics_message_factory(
-      metrics_descriptor_paths)
-
   test_run_start = datetime.datetime.now()
   test_failures, perf_data, rebased = run_all_tests(
       args.trace_processor, trace_descriptor_path,
-      [chrome_extensions, test_extensions], metrics_message_factory, tests,
-      args.keep_input, args.rebase, args.no_colors)
+      [chrome_extensions, test_extensions], args, tests, args.keep_input,
+      args.rebase, args.no_colors)
   test_run_end = datetime.datetime.now()
   test_time_ms = int((test_run_end - test_run_start).total_seconds() * 1000)
 
