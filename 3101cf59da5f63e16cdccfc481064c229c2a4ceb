@@ -16,6 +16,24 @@
       "message": "This looks not backwards compatible, in which case you should update STATE_VERSION:\nhttps://source.corp.google.com/android/external/perfetto/ui/src/common/state.ts;l\u003d86",
       "revId": "3101cf59da5f63e16cdccfc481064c229c2a4ceb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a034eb1c_8c9c0d45",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-07-21T09:30:09Z",
+      "side": 0,
+      "message": "It\u0027s actually not a problem here - PivotTableReduxState is a part of NonSerializableState that is thrown away on serialization: https://cs.android.com/android/platform/superproject/+/master:external/perfetto/ui/src/common/upload_utils.ts;l\u003d40?q\u003dsaveState%20f:upload_utils.ts\n\nThat\u0027s why it\u0027s possible to use Map containers here (which do not load correctly on `JSON.stringify` -\u003e `JSON.parse`)",
+      "parentUuid": "0e139922_975a8da3",
+      "revId": "3101cf59da5f63e16cdccfc481064c229c2a4ceb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
