@@ -16,6 +16,29 @@
       "message": "Ptal.",
       "revId": "c61028b2567fe83b0e270cf6ee352167d1ba6e3a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "286c254c_035f664d",
+        "filename": "ui/src/common/recordingV2/adb_file_handler.ts",
+        "patchSetId": 23
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-21T14:02:55Z",
+      "side": 1,
+      "message": "this should be reset only when the transfer is finished right? Otherwise you might still interleave pushes reducing the effetiveness of the assertFalse.",
+      "range": {
+        "startLine": 76,
+        "startChar": 9,
+        "endLine": 76,
+        "endChar": 22
+      },
+      "revId": "c61028b2567fe83b0e270cf6ee352167d1ba6e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

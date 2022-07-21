@@ -178,6 +178,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "90725380_10c87402",
+        "filename": "ui/src/common/recordingV2/adb_file_handler.ts",
+        "patchSetId": 21
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-21T14:02:55Z",
+      "side": 1,
+      "message": "I think that might have worked purely by virtue of buffering so it just saw the two requests in order.\nif you do two pushes on the same stream, and interleave the bytes, how does adbd know whic bytes are for which stream?",
+      "parentUuid": "e51d781c_b31390df",
+      "range": {
+        "startLine": 40,
+        "startChar": 8,
+        "endLine": 40,
+        "endChar": 18
+      },
+      "revId": "57721b82dbf4a51106ec1a1c67124abbe532d707",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9b1efee1_b93112d1",
         "filename": "ui/src/common/recordingV2/adb_file_handler.ts",
         "patchSetId": 21
@@ -260,6 +284,30 @@
       "side": 1,
       "message": "The main problem I see with looking before `\\n` is that we receive multiple concatenated messages:\n\nIf you look at where \u0027OKAY\u0027 is sent: https://source.corp.google.com/search?q\u003d%22ID_OKAY%22%20f:file_sync_service.cpp%20%20%20\u0026sq\u003d\u0026ss\u003dpiper%2FGoogle%2Fandroid:packages%2Fmodules%2Fadb%2F and trace back to https://source.corp.google.com/android/packages/modules/adb/daemon/file_sync_service.cpp;l\u003d825-855, you\u0027ll see that it should be the last thing written in a message.\n\nHowever, we still receive messages like `\u0027OKAYFAIL\\npath too long\u0027` which shows that there are two messages concatenated.\n\nMy worry is that we will have another message prior to `FAIL`, which has a `\\n` in its contents.\n-----------------------------------------------------------------------------------\n\nOn the other hand the server can only reply with \u0027OKAY\u0027 or \u0027FAIL\u0027\n\nhttps://cs.android.com/android/platform/superproject/+/master:packages/modules/adb/SYNC.TXT;l\u003d14-15\n\nand \u0027OKAY\u0027 is never followed by something else, so the first \u0027FAIL\u0027 will be before the \u0027\\n\u0027.\n----------------------------------------------------------------------------------\n\nIn conclusion, I\u0027ll go with what you suggested.",
       "parentUuid": "55e7ab47_0687f29d",
+      "range": {
+        "startLine": 51,
+        "startChar": 12,
+        "endLine": 51,
+        "endChar": 35
+      },
+      "revId": "57721b82dbf4a51106ec1a1c67124abbe532d707",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "602f7018_a317d669",
+        "filename": "ui/src/common/recordingV2/adb_file_handler.ts",
+        "patchSetId": 21
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-21T14:02:55Z",
+      "side": 1,
+      "message": "In general if this is a stream, you should not rely on messages to be tokenized. They could be merged in arbitrary ways.\nI thin you should always consume the number of bytes you expect (4) and leave the rest for the next parsing cycle.",
+      "parentUuid": "5bad6b9b_a48cbe9f",
       "range": {
         "startLine": 51,
         "startChar": 12,
