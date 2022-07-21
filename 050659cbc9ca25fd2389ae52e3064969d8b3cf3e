@@ -63,6 +63,30 @@
       },
       "revId": "050659cbc9ca25fd2389ae52e3064969d8b3cf3e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e68a0ee_5060755a",
+        "filename": "src/trace_processor/metrics/sql/android/jank/internal/query_frame_slice.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2022-07-21T11:38:12Z",
+      "side": 1,
+      "message": "Oh good catch, definitely did not expect this to be silently ignored. Partitioning by vsync shouldn\u0027t be needed for most of the cases since frame boundaries are non-overlapping within a single thread. But to support more flexible/less accurate querying I want to allow this so I\u0027ll rewrite this part to fix it.\n\nUnfortunately I can\u0027t merge the columns since I need to partition one side by cuj_id + vsync but the other side by cuj_id only. I think we can instead explicitly trim the slice ts/dur to be within frame boundaries. Updated the code to do that - WDYT?",
+      "parentUuid": "c464dfdc_cc8ec843",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 69
+      },
+      "revId": "050659cbc9ca25fd2389ae52e3064969d8b3cf3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
