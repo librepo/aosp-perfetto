@@ -16,6 +16,92 @@
       "message": "ptal, thanks!",
       "revId": "9a0a5e54f4feffbe352cde25096eec239596f165",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be7f8c5d_c9dab867",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-21T09:46:50Z",
+      "side": 1,
+      "message": "AH yeah the bin search wasn\u0027t that easy after all.",
+      "revId": "9a0a5e54f4feffbe352cde25096eec239596f165",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b25214a_44ef6a7d",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-21T09:46:50Z",
+      "side": 1,
+      "message": "small naming bikeshedding: maybe select -\u003e filter (filterVisibleSlices)\n\n\"select\" makes me think this does some sort SQL\u0027s SELECT",
+      "range": {
+        "startLine": 45,
+        "startChar": 9,
+        "endLine": 45,
+        "endChar": 15
+      },
+      "revId": "9a0a5e54f4feffbe352cde25096eec239596f165",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b04055c_103f5621",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-21T09:46:50Z",
+      "side": 1,
+      "message": "Why this is left arond? It doesn\u0027t seem anything anymore is calling this?\n\nAlso if this needs to stay is imho easier to read if you make this function call directly selectVisibleSlices, otherwise the various functions are very hard to follow and starts feeling like a 3 card monte 😊",
+      "range": {
+        "startLine": 693,
+        "startChar": 2,
+        "endLine": 693,
+        "endChar": 18
+      },
+      "revId": "9a0a5e54f4feffbe352cde25096eec239596f165",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f10c2632_67cee89a",
+        "filename": "ui/src/frontend/base_slice_track_unittest.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-21T09:46:50Z",
+      "side": 1,
+      "message": "minor not, maybe this test  becomes a bit more readable if you do\n\nconst s \u003d slice;\nand use s(...,...) everywhere",
+      "range": {
+        "startLine": 38,
+        "startChar": 30,
+        "endLine": 38,
+        "endChar": 35
+      },
+      "revId": "9a0a5e54f4feffbe352cde25096eec239596f165",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
