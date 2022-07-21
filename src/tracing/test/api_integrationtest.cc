@@ -5197,17 +5197,12 @@ class PerfettoStartupTracingApiTest : public PerfettoApiTest {
     ds_cfg->set_track_event_config_raw(te_cfg.SerializeAsString());
 
     opts.backend = GetParam();
-    session_ = perfetto::Tracing::SetupStartupTracing(cfg, opts);
-    // TODO(mohitms): Once we add support for SetupStartupTracingBlocking
-    // we won't need perfetto::test::SyncProducers(). Currently we need
-    // to Round-trip to ensure that the muxer has enabled startup tracing.
-    perfetto::test::SyncProducers();
-    // Emit an event before the session is really started by the consumer.
+    session_ = perfetto::Tracing::SetupStartupTracingBlocking(cfg, opts);
     EXPECT_EQ(TRACE_EVENT_CATEGORY_ENABLED("test"), true);
   }
 
   void AbortStartupTracing() {
-    session_->Abort();
+    session_->AbortBlocking();
     session_.reset();
   }
 
@@ -5343,10 +5338,43 @@ TEST_P(PerfettoStartupTracingApiTest, Abort) {
 // `PERFETTO_CHECK(!fully_bound_)` failure while restarting.
 // We plan to investigate it in the next CL.
 TEST_P(PerfettoStartupTracingApiTest, DISABLED_AbortAndRestart) {
+
+  class Observer : public perfetto::TrackEventSessionObserver {
+   public:
+    Observer() { perfetto::TrackEvent::AddSessionObserver(this); }
+    ~Observer() override { perfetto::TrackEvent::RemoveSessionObserver(this); }
+
+    void OnStart(const perfetto::DataSourceBase::StartArgs&) override {
+      {
+        std::unique_lock<std::mutex> lock(mutex);
+        num_on_start_events_ += 1;
+      }
+      cv.notify_one();
+    }
+
+    void Wait(int expected_on_start_events) {
+      std::unique_lock<std::mutex> lock(mutex);
+      cv.wait(lock, [&, expected_on_start_events] {
+        return num_on_start_events_ >= expected_on_start_events;
+      });
+    }
+
+    std::mutex mutex;
+    std::condition_variable cv;
+    int num_on_start_events_ = 0;
+  };
+
+  Observer observer;
+
   SetupStartupTracing();
+  observer.Wait(1 /* expected_on_start_events */);  
   TRACE_EVENT_BEGIN("test", "StartupEvent1");
   AbortStartupTracing();
+  usleep(1000000);
   SetupStartupTracing();
+
+  observer.Wait(2 /* expected_on_start_events */);
+
   TRACE_EVENT_BEGIN("test", "StartupEvent2");
 
   auto* tracing_session = NewTraceWithCategories({"test"});
