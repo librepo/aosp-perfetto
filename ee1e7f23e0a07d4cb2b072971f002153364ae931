@@ -18,6 +18,46 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3678bb9e_3322e5af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-21T18:14:47Z",
+      "side": 1,
+      "message": "(didn\u0027t realized i was cced, realized only after I saw Daniele\u0027s comment on the last file. Anyhow, at this point I wrote something)",
+      "revId": "ee1e7f23e0a07d4cb2b072971f002153364ae931",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fbe3e03_b1f4e4ad",
+        "filename": "include/perfetto/ext/base/subprocess.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-21T18:14:47Z",
+      "side": 1,
+      "message": "nit: either\n\n1) static_cast\u003cbool\u003e(s_-\u003estdin_pipe.wr)\n2) !!s_-\u003estdin_pipe.wr\n\nI am a bit surprised this is compiling. I thought this would fall into \"No C-style cast\" from -Wold-style-cast",
+      "range": {
+        "startLine": 221,
+        "startChar": 38,
+        "endLine": 221,
+        "endChar": 42
+      },
+      "revId": "ee1e7f23e0a07d4cb2b072971f002153364ae931",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23ec7c84_dd592102",
@@ -36,6 +76,53 @@
         "startChar": 2,
         "endLine": 115,
         "endChar": 9
+      },
+      "revId": "ee1e7f23e0a07d4cb2b072971f002153364ae931",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f989b26_44ddd6ed",
+        "filename": "src/traced/probes/statsd_client/statsd_data_source.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-21T18:14:47Z",
+      "side": 1,
+      "message": "How long does statsd take to consume stdin in general?\nAs brutal as it might sound, I\u0027d prob just poll blocking (i.e. with a usleep) up some timeout and CHECK or giveup with an elog if beyond deadline",
+      "parentUuid": "23ec7c84_dd592102",
+      "range": {
+        "startLine": 115,
+        "startChar": 2,
+        "endLine": 115,
+        "endChar": 9
+      },
+      "revId": "ee1e7f23e0a07d4cb2b072971f002153364ae931",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "814ba894_c99b0f09",
+        "filename": "src/traced/probes/statsd_client/statsd_data_source.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-21T18:14:47Z",
+      "side": 1,
+      "message": "nit + const (as in TR* const task_runner_).\nEither that or null-initialize tr_, otherwise might seem it\u0027s non-initialized\n\n(It\u0027s not just \"it seems\", it has subtle effects if one day this class has other move/assignment/ctors, the const would prevent it)",
+      "range": {
+        "startLine": 66,
+        "startChar": 19,
+        "endLine": 66,
+        "endChar": 20
       },
       "revId": "ee1e7f23e0a07d4cb2b072971f002153364ae931",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
