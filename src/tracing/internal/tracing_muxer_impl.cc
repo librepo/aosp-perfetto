@@ -775,6 +775,18 @@ void TracingMuxerImpl::StartupTracingSessionImpl::Abort() {
   });
 }
 
+void TracingMuxerImpl::StartupTracingSessionImpl::AbortBlocking() {
+  auto* muxer = muxer_;
+  auto session_id = session_id_;
+  auto backend_type = backend_type_;
+  base::WaitableEvent event;
+  muxer->task_runner_->PostTask([muxer, session_id, backend_type, &event] {
+    muxer->AbortStartupTracingSession(session_id, backend_type);
+    event.Notify();
+  });
+  event.Wait();
+}
+
 // ----- End of TracingMuxerImpl::StartupTracingSessionImpl
 
 // static
@@ -1994,13 +2006,33 @@ std::unique_ptr<TracingSession> TracingMuxerImpl::CreateTracingSession(
       new TracingSessionImpl(this, session_id, requested_backend_type));
 }
 
+std::unique_ptr<StartupTracingSession>
+TracingMuxerImpl::CreateStartupTracingSessionBlocking(
+    const TraceConfig& config,
+    Tracing::SetupStartupTracingOpts opts) {
+  auto previous_on_setup = std::move(opts.on_setup);
+  base::WaitableEvent event;
+  // It is safe to capture by reference because once on_setup is called inside
+  // `CreateStartupTracingSession`, it will never be called/referenced again,
+  // and this method can never return before on_setup is ever called.
+  opts.on_setup = [&](Tracing::OnStartupTracingSetupCallbackArgs args) {
+    if (previous_on_setup) {
+      previous_on_setup(std::move(args));
+    }
+    event.Notify();
+  };
+  auto session = CreateStartupTracingSession(config, std::move(opts));
+  event.Wait();
+  return session;
+}
+
 // static
 // This is called via the public API Tracing::SetupStartupTracing().
 // Can be called from any thread.
 std::unique_ptr<StartupTracingSession>
 TracingMuxerImpl::CreateStartupTracingSession(
     const TraceConfig& config,
-    const Tracing::SetupStartupTracingOpts& opts) {
+    Tracing::SetupStartupTracingOpts opts) {
   BackendType backend_type = opts.backend;
   // |backend_type| can only specify one backend, not an OR-ed mask.
   PERFETTO_CHECK((backend_type & (backend_type - 1)) == 0);
