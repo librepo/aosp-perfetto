@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a235e83f_d840ada2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-21T16:24:19Z",
+      "side": 1,
+      "message": "Yeah agreed! Ptal that the latest state which uses the popup (v. nice btw)\n\nThere a bunch of small improvements/tweaks to make but even in this rough state I think this is better than the current state and would like to land it.\n\nAlso I think I will kill TrackButtons entirely in a follow up and use the popup buttons for all the tracks instead.",
+      "parentUuid": "087bf8f6_39efd2cc",
+      "revId": "d6fdd661fef2dd7052c1f7ac0416bfe17b8b5bee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "afe83a8c_c7602926",
         "filename": "ui/src/tracks/counter/index.ts",
         "patchSetId": 1
@@ -48,6 +66,30 @@
       "writtenOn": "2022-07-18T10:20:16Z",
       "side": 1,
       "message": "Something like\n\n    if (row \u003e 0) {\n      data.rate[row - 1] \u003d rate;\n    }\n\nshould allow you to get rid of the second loop",
+      "range": {
+        "startLine": 195,
+        "startChar": 6,
+        "endLine": 195,
+        "endChar": 28
+      },
+      "revId": "d6fdd661fef2dd7052c1f7ac0416bfe17b8b5bee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "615f4c3d_5210e47d",
+        "filename": "ui/src/tracks/counter/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-21T16:24:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afe83a8c_c7602926",
       "range": {
         "startLine": 195,
         "startChar": 6,
