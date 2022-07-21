@@ -1430,6 +1430,8 @@ TrackEventParser::TrackEventParser(TraceProcessorContext* context,
           context->storage->InternString("legacy_ipc.class")),
       chrome_legacy_ipc_line_args_key_id_(
           context->storage->InternString("legacy_ipc.line")),
+      chrome_process_type_id_(
+          context_->storage->InternString("chrome.process_type")),
       chrome_host_app_package_name_id_(
           context->storage->InternString("chrome.host_app_package_name")),
       chrome_crash_trace_id_name_id_(
@@ -1572,6 +1574,10 @@ void TrackEventParser::ParseChromeProcessDescriptor(
 
   ArgsTracker::BoundInserter process_args =
       context_->process_tracker->AddArgsTo(upid);
+  // For indetifying Chrome processes in system traces.
+  // TODO(kraskevich): Or make add a "decoded" string instead?
+  process_args.AddArg(chrome_process_type_id_,
+                      Variadic::Integer(decoder.process_type()));
   if (decoder.has_host_app_package_name()) {
     process_args.AddArg(chrome_host_app_package_name_id_,
                         Variadic::String(context_->storage->InternString(
@@ -1612,6 +1618,8 @@ void TrackEventParser::ParseChromeThreadDescriptor(
   StringId name_id = chrome_string_lookup_.GetThreadName(decoder.thread_type());
   context_->process_tracker->UpdateThreadNameByUtid(
       utid, name_id, ThreadNamePriority::kTrackDescriptorThreadType);
+  // TODO(kraskevich): Add some arg somewhere, like for ChromeProcessDescriptor
+  // above.
 }
 
 void TrackEventParser::ParseCounterDescriptor(
