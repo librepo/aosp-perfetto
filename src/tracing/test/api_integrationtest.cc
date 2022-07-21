@@ -5197,17 +5197,12 @@ class PerfettoStartupTracingApiTest : public PerfettoApiTest {
     ds_cfg->set_track_event_config_raw(te_cfg.SerializeAsString());
 
     opts.backend = GetParam();
-    session_ = perfetto::Tracing::SetupStartupTracing(cfg, opts);
-    // TODO(mohitms): Once we add support for SetupStartupTracingBlocking
-    // we won't need perfetto::test::SyncProducers(). Currently we need
-    // to Round-trip to ensure that the muxer has enabled startup tracing.
-    perfetto::test::SyncProducers();
-    // Emit an event before the session is really started by the consumer.
+    session_ = perfetto::Tracing::SetupStartupTracingBlocking(cfg, std::move(opts));
     EXPECT_EQ(TRACE_EVENT_CATEGORY_ENABLED("test"), true);
   }
 
   void AbortStartupTracing() {
-    session_->Abort();
+    session_->AbortBlocking();
     session_.reset();
   }
 
