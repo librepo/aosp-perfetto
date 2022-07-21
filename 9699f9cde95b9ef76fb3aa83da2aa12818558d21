@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7469e64d_0372bdd3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-07-21T12:42:24Z",
+      "side": 1,
+      "message": "Thanks!\n\nI\u0027m not sure this handles failing tests correctly.\n\nI\u0027ve changed one of the expected tests output to make it fail: during the run, I can see the tests failing, but the summary at the end still shows all tests to be passing.\n\nCould you take a look, please?\n\n",
+      "revId": "9699f9cde95b9ef76fb3aa83da2aa12818558d21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfe83ca1_e3db1636",
+        "filename": "tools/diff_test_trace_processor.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-07-21T12:42:24Z",
+      "side": 1,
+      "message": "I\u0027m not super familiar with this code, but, in order to minimize changes, I would still compute metrics_descriptor_paths here and pass them instead of args.\n\nIf run_all_tests has access to the whole args, it can be slightly harder to understand what\u0027s going on.\n\nMaybe you have a reason for passing the whole args that I\u0027m missing?",
+      "range": {
+        "startLine": 448,
+        "startChar": 44,
+        "endLine": 448,
+        "endChar": 48
+      },
+      "revId": "9699f9cde95b9ef76fb3aa83da2aa12818558d21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
