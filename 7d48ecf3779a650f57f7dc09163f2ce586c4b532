@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c63aade_a9e9441c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-07-21T23:31:51Z",
+      "side": 1,
+      "message": "lgtm with Eric\u0027s comments, thanks!",
+      "revId": "7d48ecf3779a650f57f7dc09163f2ce586c4b532",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ff3223a_e5a086ac",
@@ -48,6 +65,30 @@
       "writtenOn": "2022-07-21T18:04:08Z",
       "side": 1,
       "message": "I\u0027m not 100% up to date on the style guide -- it seems to suggest we\u0027re preferring passing by value or const ref rather than rvalue 😊\n\nhttps://google.github.io/styleguide/cppguide.html#Rvalue_references",
+      "range": {
+        "startLine": 252,
+        "startChar": 29,
+        "endLine": 252,
+        "endChar": 31
+      },
+      "revId": "7d48ecf3779a650f57f7dc09163f2ce586c4b532",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5e5853f_b63a258e",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-07-21T23:31:51Z",
+      "side": 1,
+      "message": "Also, let\u0027s not change the signature of an API we\u0027ve already added 😊\n\n(In this case it\u0027s probably fine since no-one should be depending on this yet.)",
+      "parentUuid": "92aa11cd_94892163",
       "range": {
         "startLine": 252,
         "startChar": 29,
@@ -145,6 +186,29 @@
       "writtenOn": "2022-07-21T18:04:08Z",
       "side": 1,
       "message": "nit: keep these in the same order as in the base class",
+      "revId": "7d48ecf3779a650f57f7dc09163f2ce586c4b532",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9cd460b_24d5b94e",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5200,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-07-21T23:31:51Z",
+      "side": 1,
+      "message": "I think we still want to test the async API too?",
+      "range": {
+        "startLine": 5200,
+        "startChar": 34,
+        "endLine": 5200,
+        "endChar": 61
+      },
       "revId": "7d48ecf3779a650f57f7dc09163f2ce586c4b532",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
