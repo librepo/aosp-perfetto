@@ -1994,13 +1994,31 @@ std::unique_ptr<TracingSession> TracingMuxerImpl::CreateTracingSession(
       new TracingSessionImpl(this, session_id, requested_backend_type));
 }
 
+std::unique_ptr<StartupTracingSession>
+TracingMuxerImpl::CreateStartupTracingSessionBlocking(
+    const TraceConfig& config,
+    Tracing::SetupStartupTracingOpts opts) {
+  auto previous_on_setup = std::move(opts.on_setup);
+  base::WaitableEvent event;
+  // It's safe to capture by reference.
+  opts.on_setup = [&](Tracing::OnStartupTracingSetupCallbackArgs args) {
+    if (previous_on_setup) {
+      previous_on_setup(std::move(args));
+    }
+    event.Notify();
+  };
+  auto session = CreateStartupTracingSession(config, std::move(opts));
+  event.Wait();
+  return session;
+}
+
 // static
 // This is called via the public API Tracing::SetupStartupTracing().
 // Can be called from any thread.
 std::unique_ptr<StartupTracingSession>
 TracingMuxerImpl::CreateStartupTracingSession(
     const TraceConfig& config,
-    const Tracing::SetupStartupTracingOpts& opts) {
+    Tracing::SetupStartupTracingOpts opts) {
   BackendType backend_type = opts.backend;
   // |backend_type| can only specify one backend, not an OR-ed mask.
   PERFETTO_CHECK((backend_type & (backend_type - 1)) == 0);

@@ -244,11 +244,16 @@ class PERFETTO_EXPORT_COMPONENT Tracing {
     // backend.
     std::function<void()> on_adopted;
   };
+
   // TODO(mohitms): Add a blocking version of this method, so callers can
   // ensure that tracing is active before proceeding with app startup.
   static std::unique_ptr<StartupTracingSession> SetupStartupTracing(
       const TraceConfig& config,
-      const SetupStartupTracingOpts&);
+      SetupStartupTracingOpts);
+
+  static std::unique_ptr<StartupTracingSession> SetupStartupTracingBlocking(
+      const TraceConfig& config,
+      SetupStartupTracingOpts);
 
  private:
   static void InitializeInternal(const TracingInitArgs&);
@@ -430,6 +435,8 @@ class PERFETTO_EXPORT_COMPONENT StartupTracingSession {
   // Abort any active but still unbound data source instances that belong to
   // this startup tracing session. Does not affect data source instances that
   // were already bound to a service-controlled session.
+  // TODO(): Currently it aborts startup tracing asynchronously. Make it a
+  // blocking call.
   virtual void Abort() = 0;
 };
 

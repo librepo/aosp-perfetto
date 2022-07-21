@@ -178,6 +178,12 @@ class TrackEventDataSource
   using Base = DataSource<DataSourceType, TrackEventDataSourceTraits>;
 
  public:
+  TrackEventDataSource() {
+    PERFETTO_LOG("TrackEventDataSource::TrackEventDataSource");
+  }
+  ~TrackEventDataSource() override {
+    PERFETTO_LOG("TrackEventDataSource::~TrackEventDataSource");
+  }
   // Add or remove a session observer for this track event data source. The
   // observer will be notified about started and stopped tracing sessions.
   // Returns |true| if the observer was successfully added (i.e., the maximum
