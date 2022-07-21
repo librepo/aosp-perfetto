@@ -16,6 +16,29 @@
       "message": "ptal, thanks!",
       "revId": "ee1e7f23e0a07d4cb2b072971f002153364ae931",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23ec7c84_dd592102",
+        "filename": "src/traced/probes/statsd_client/statsd_data_source.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-07-21T16:36:49Z",
+      "side": 1,
+      "message": "I thought about this a little bit, and I think it would be better to block until standard input has been fully processed.\n\nOtherwise we\u0027re telling traced that the data source is ready (we\u0027re using this in tests with --background-wait), while it\u0027s not.\n\nWhile we\u0027re on the topic, the fact that we pushed all the input doesn\u0027t necessarily means that cmd has received all the input (and statsd has started the collection). Since you looked at this already, is there any way to get an acknowledgement from cmd that it has received all the input? (That would also be much easier to handle from our side, I guess).\n\nAlso, should we do this on the constructor (which is called at OnSetup), so that by the time OnStart is called, the data source has a better chance to be effectively ready?\n\nI guess an extreme approach here would be to make Subprocess fully asynchronous and integrated with TaskRunner (which would probably help us in fixing some blocking atrace invocations).\n\nSorry, I realize I don\u0027t have a solution, I just wanted to discuss all the options. What do you think?",
+      "range": {
+        "startLine": 115,
+        "startChar": 2,
+        "endLine": 115,
+        "endChar": 9
+      },
+      "revId": "ee1e7f23e0a07d4cb2b072971f002153364ae931",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
