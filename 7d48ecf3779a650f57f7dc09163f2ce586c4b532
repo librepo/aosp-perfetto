@@ -487,6 +487,30 @@
       },
       "revId": "7d48ecf3779a650f57f7dc09163f2ce586c4b532",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "682db3f1_ed10e861",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5200,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-22T13:53:59Z",
+      "side": 1,
+      "message": "We could still consider a test that calls the method \u0026 makes sure it remains exposed publicly, so it isn\u0027t accidentally made private (and to guard against regressions if the impl of the blocking API ever becomes further separated from the non-blocking one).",
+      "parentUuid": "ae7d0c8a_63dffbd0",
+      "range": {
+        "startLine": 5200,
+        "startChar": 34,
+        "endLine": 5200,
+        "endChar": 61
+      },
+      "revId": "7d48ecf3779a650f57f7dc09163f2ce586c4b532",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
