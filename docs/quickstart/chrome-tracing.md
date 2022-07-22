@@ -1,0 +1,33 @@
+# Quickstart: Record traces on Chrome desktop
+
+Perfetto can capture traces right from the Chrome browser on desktop. It captures traces across all open tabs.
+
+> To record traces from Chrome on Android, follow the [instructions for recording Android system traces](/docs/quickstart/android-tracing.md) and enable the Chrome probe.
+
+## Recording a trace
+
+1. Navigate to [ui.perfetto.dev](https://ui.perfetto.dev/) and select **"Record new trace"** from the left menu.
+    > If you are using the Perfetto UI for the first time, you have to install the [Perfetto UI Chrome extension](https://chrome.google.com/webstore/detail/perfetto-ui/lfmkphfpdbjijhpomgecfikhfohaoine).
+2. Select **"Chrome"** as **"Target platform"** in the drop-down.
+
+   On Chrome OS, you can also record system traces by selecting the "Chrome OS (system trace)" target platform.
+3. Сonfigure settings in **"Recording settings"**.
+
+   ![Record page of the Perfetto UI](/docs/images/record-trace-chrome.png)
+
+    **Note:** "Long trace" mode is not yet available for Chrome desktop.
+
+    > Tips:
+    >
+    > - To save the current config settings and apply them later go to the "Saved configs" menu.
+    > - To share your config settings go to the "Recording command" menu.
+
+4. Select what categories, in the **"Chrome"** tab is a probe you want to capture.
+5. Now you can start the trace recording. Press the **"Start recording"** button when ready.
+6. Proceed to use the browser to capture the action you want to trace, and wait for the trace to finish. You can also stop the trace manually by pressing the "Stop" button.
+
+   **Do not close the perfetto UI tab!** Otherwise, tracing will stop and the trace data will be lost.
+
+7. Once the trace is ready, you can find and analyze it in the left menu **"Current Trace"**.
+
+    > **IMPORTANT**: If you want to share a trace, keep in mind that it will contain the URL and Title of all open tabs, URLs of subresources used by each tab, extension IDs, hardware identifying details, and other similar information that you may not want to make public.
