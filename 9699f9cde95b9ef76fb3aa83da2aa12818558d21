@@ -81,6 +81,30 @@
       },
       "revId": "9699f9cde95b9ef76fb3aa83da2aa12818558d21",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65a28542_76cea296",
+        "filename": "tools/diff_test_trace_processor.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-07-22T14:21:32Z",
+      "side": 1,
+      "message": "If I were to write and maintain this, I\u0027d avoid passing the whole `args`, because the interface would be too broad. If we want to write a unit test for run_test, I\u0027d like run_test to accept each parameter separately, I wouldn\u0027t want to think about command line arguments.\n\nBut this is your code, so, ultimately, up to you :-).",
+      "parentUuid": "387ac435_5757ff74",
+      "range": {
+        "startLine": 448,
+        "startChar": 44,
+        "endLine": 448,
+        "endChar": 48
+      },
+      "revId": "9699f9cde95b9ef76fb3aa83da2aa12818558d21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

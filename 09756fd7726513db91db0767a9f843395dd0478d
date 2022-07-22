@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8dda455_5622c8dd",
+        "filename": "tools/diff_test_trace_processor.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-07-22T14:21:32Z",
+      "side": 1,
+      "message": "Optional: Do you think a namedtuple will be easier to use?",
+      "range": {
+        "startLine": 180,
+        "startChar": 0,
+        "endLine": 187,
+        "endChar": 0
+      },
+      "revId": "09756fd7726513db91db0767a9f843395dd0478d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
