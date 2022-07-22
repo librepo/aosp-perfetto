@@ -104,6 +104,78 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f127feac_b05f4118",
+        "filename": "docs/quickstart/chrome-tracing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-07-22T15:01:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf26fafe_c41dfabb",
+      "range": {
+        "startLine": 8,
+        "startChar": 22,
+        "endLine": 8,
+        "endChar": 23
+      },
+      "revId": "f86738114666bec4c8fab2dd0c8aa1ff2a544848",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6c8755a_d118a6dd",
+        "filename": "docs/quickstart/chrome-tracing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-07-22T15:01:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5249b71_3eaad6a3",
+      "range": {
+        "startLine": 8,
+        "startChar": 74,
+        "endLine": 8,
+        "endChar": 75
+      },
+      "revId": "f86738114666bec4c8fab2dd0c8aa1ff2a544848",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5877150_65bfcf5e",
+        "filename": "docs/quickstart/chrome-tracing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-07-22T15:01:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3dbe623_3766060c",
+      "range": {
+        "startLine": 8,
+        "startChar": 177,
+        "endLine": 8,
+        "endChar": 193
+      },
+      "revId": "f86738114666bec4c8fab2dd0c8aa1ff2a544848",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a868c50a_c31bf3b3",
@@ -197,6 +269,78 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebf2d55f_caf91a7a",
+        "filename": "docs/quickstart/chrome-tracing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-07-22T15:01:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11c4f877_812903d8",
+      "range": {
+        "startLine": 9,
+        "startChar": 35,
+        "endLine": 9,
+        "endChar": 37
+      },
+      "revId": "f86738114666bec4c8fab2dd0c8aa1ff2a544848",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86762541_489ee188",
+        "filename": "docs/quickstart/chrome-tracing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-07-22T15:01:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfd4c134_e6fada7c",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 51
+      },
+      "revId": "f86738114666bec4c8fab2dd0c8aa1ff2a544848",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78cd5e99_613f33df",
+        "filename": "docs/quickstart/chrome-tracing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-07-22T15:01:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69c39db4_459c1417",
+      "range": {
+        "startLine": 9,
+        "startChar": 6,
+        "endLine": 9,
+        "endChar": 7
+      },
+      "revId": "f86738114666bec4c8fab2dd0c8aa1ff2a544848",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c6c9b94_a4aeb5e6",
@@ -210,6 +354,30 @@
       "writtenOn": "2022-07-22T09:54:33Z",
       "side": 1,
       "message": "nit: so far -\u003e **Note:** \"Long trace\" mode is not yet available for Chrome desktop.",
+      "range": {
+        "startLine": 12,
+        "startChar": 3,
+        "endLine": 12,
+        "endChar": 9
+      },
+      "revId": "f86738114666bec4c8fab2dd0c8aa1ff2a544848",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddc20647_15d21e49",
+        "filename": "docs/quickstart/chrome-tracing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-07-22T15:01:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c6c9b94_a4aeb5e6",
       "range": {
         "startLine": 12,
         "startChar": 3,
@@ -261,6 +429,54 @@
         "startChar": 59,
         "endLine": 16,
         "endChar": 60
+      },
+      "revId": "f86738114666bec4c8fab2dd0c8aa1ff2a544848",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d038a4d_19f6b85e",
+        "filename": "docs/quickstart/chrome-tracing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-07-22T15:01:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22624c6b_4a49fadd",
+      "range": {
+        "startLine": 16,
+        "startChar": 59,
+        "endLine": 16,
+        "endChar": 60
+      },
+      "revId": "f86738114666bec4c8fab2dd0c8aa1ff2a544848",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2318a81f_5e56aa74",
+        "filename": "docs/quickstart/chrome-tracing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-07-22T15:01:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef5c8f79_20e3fa7b",
+      "range": {
+        "startLine": 16,
+        "startChar": 16,
+        "endLine": 16,
+        "endChar": 23
       },
       "revId": "f86738114666bec4c8fab2dd0c8aa1ff2a544848",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
@@ -335,6 +551,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f17cd83_75b48af5",
+        "filename": "docs/quickstart/chrome-tracing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-07-22T15:01:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e32bfa2_4e85d50f",
+      "range": {
+        "startLine": 17,
+        "startChar": 22,
+        "endLine": 17,
+        "endChar": 30
+      },
+      "revId": "f86738114666bec4c8fab2dd0c8aa1ff2a544848",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37578963_66980bff",
+        "filename": "docs/quickstart/chrome-tracing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-07-22T15:01:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6085c7ef_747ecf0d",
+      "range": {
+        "startLine": 17,
+        "startChar": 36,
+        "endLine": 17,
+        "endChar": 37
+      },
+      "revId": "f86738114666bec4c8fab2dd0c8aa1ff2a544848",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb5c742e_fab81365",
@@ -376,6 +640,54 @@
         "startChar": 44,
         "endLine": 19,
         "endChar": 45
+      },
+      "revId": "f86738114666bec4c8fab2dd0c8aa1ff2a544848",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7602bb72_19630713",
+        "filename": "docs/quickstart/chrome-tracing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-07-22T15:01:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e4a8626_c6fd10e6",
+      "range": {
+        "startLine": 19,
+        "startChar": 44,
+        "endLine": 19,
+        "endChar": 45
+      },
+      "revId": "f86738114666bec4c8fab2dd0c8aa1ff2a544848",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ead20172_65c753eb",
+        "filename": "docs/quickstart/chrome-tracing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-07-22T15:01:04Z",
+      "side": 1,
+      "message": "I don\u0027t quite understand how I have to change it. Like this?",
+      "parentUuid": "cb5c742e_fab81365",
+      "range": {
+        "startLine": 19,
+        "startChar": 15,
+        "endLine": 19,
+        "endChar": 21
       },
       "revId": "f86738114666bec4c8fab2dd0c8aa1ff2a544848",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
@@ -473,6 +785,102 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da0cba36_8d3629aa",
+        "filename": "docs/quickstart/chrome-tracing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-07-22T15:01:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad6f838f_cc190e8e",
+      "range": {
+        "startLine": 20,
+        "startChar": 15,
+        "endLine": 20,
+        "endChar": 19
+      },
+      "revId": "f86738114666bec4c8fab2dd0c8aa1ff2a544848",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01cc0ad2_991f7422",
+        "filename": "docs/quickstart/chrome-tracing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-07-22T15:01:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90cf6674_35b26b4f",
+      "range": {
+        "startLine": 20,
+        "startChar": 20,
+        "endLine": 20,
+        "endChar": 33
+      },
+      "revId": "f86738114666bec4c8fab2dd0c8aa1ff2a544848",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1886a7a_fa8599bb",
+        "filename": "docs/quickstart/chrome-tracing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-07-22T15:01:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f1343c2_7779a451",
+      "range": {
+        "startLine": 20,
+        "startChar": 40,
+        "endLine": 20,
+        "endChar": 41
+      },
+      "revId": "f86738114666bec4c8fab2dd0c8aa1ff2a544848",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16fd1dc9_ee833dc1",
+        "filename": "docs/quickstart/chrome-tracing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-07-22T15:01:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba28f75b_50a2d1aa",
+      "range": {
+        "startLine": 20,
+        "startChar": 63,
+        "endLine": 20,
+        "endChar": 69
+      },
+      "revId": "f86738114666bec4c8fab2dd0c8aa1ff2a544848",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "611e2fb3_90949464",
@@ -510,6 +918,30 @@
       "side": 1,
       "message": "Plus: You can also stop the trace manually by pressing the \"Stop\" button.",
       "parentUuid": "611e2fb3_90949464",
+      "range": {
+        "startLine": 21,
+        "startChar": 3,
+        "endLine": 21,
+        "endChar": 7
+      },
+      "revId": "f86738114666bec4c8fab2dd0c8aa1ff2a544848",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25bddfbe_6f3405e2",
+        "filename": "docs/quickstart/chrome-tracing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-07-22T15:01:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1316deeb_21fbf183",
       "range": {
         "startLine": 21,
         "startChar": 3,
@@ -566,6 +998,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "526ef5d4_b10a2cda",
+        "filename": "docs/quickstart/chrome-tracing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-07-22T15:01:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "864ac5ce_21bf2f4b",
+      "range": {
+        "startLine": 23,
+        "startChar": 18,
+        "endLine": 23,
+        "endChar": 22
+      },
+      "revId": "f86738114666bec4c8fab2dd0c8aa1ff2a544848",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53bf723e_3f41cc7d",
+        "filename": "docs/quickstart/chrome-tracing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-07-22T15:01:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d153230a_da8d4b66",
+      "range": {
+        "startLine": 23,
+        "startChar": 63,
+        "endLine": 23,
+        "endChar": 70
+      },
+      "revId": "f86738114666bec4c8fab2dd0c8aa1ff2a544848",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3bfa66e9_eec6ffe4",
@@ -589,6 +1069,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9627d019_151d0bf5",
+        "filename": "docs/quickstart/chrome-tracing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-07-22T15:01:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bfa66e9_eec6ffe4",
+      "range": {
+        "startLine": 25,
+        "startChar": 3,
+        "endLine": 25,
+        "endChar": 17
+      },
+      "revId": "f86738114666bec4c8fab2dd0c8aa1ff2a544848",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aafdf637_1753e0a0",
@@ -602,6 +1106,30 @@
       "writtenOn": "2022-07-22T10:31:50Z",
       "side": 1,
       "message": "I\u0027d remove the \"on desktop\" part (\u003d\u003e \"Record Chrome traces\") and link from the chrome-tracing.md to android-tracing.md instead -- e.g. by adding a note like this:\n\n    Note: To record traces from Chrome on Android, follow the [instructions for recording Android system traces](/docs/quickstart/android-tracing.md) and enable the Chrome probe.",
+      "range": {
+        "startLine": 6,
+        "startChar": 30,
+        "endLine": 6,
+        "endChar": 40
+      },
+      "revId": "f86738114666bec4c8fab2dd0c8aa1ff2a544848",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09d8609a_4b2431af",
+        "filename": "docs/toc.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-07-22T15:01:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aafdf637_1753e0a0",
       "range": {
         "startLine": 6,
         "startChar": 30,
