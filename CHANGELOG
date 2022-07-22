@@ -2,6 +2,9 @@ Unreleased:
   Tracing service and probes:
     * Add android.statsd datasource.
     * Removed log spam about sys.trace.traced_started in standalone builds.
+    * Changed kallsyms parsing to be always synchronous and retained forever.
+      This avoid re-parsing kallsyms on each trace. The old behavior can be
+      restored via ksyms_mem_policy = KSYMS_CLEANUP_ON_STOP.
   Trace Processor:
     * Deprecate calling NotifyEndOfFile more than once: Flush should instead be
       used for all but the final call.
