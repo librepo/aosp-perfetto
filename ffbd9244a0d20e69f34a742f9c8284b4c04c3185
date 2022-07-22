@@ -34,6 +34,24 @@
       "parentUuid": "2cdacee7_6fa7a988",
       "revId": "ffbd9244a0d20e69f34a742f9c8284b4c04c3185",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "daecfa19_ada50208",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-22T18:48:02Z",
+      "side": 1,
+      "message": "Okay spoke offline with Ryan, he is also for \"keep the default as-is, opt-in into retain\". Deal. Let me update this CL.",
+      "parentUuid": "0c071339_5b443d6b",
+      "revId": "ffbd9244a0d20e69f34a742f9c8284b4c04c3185",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
