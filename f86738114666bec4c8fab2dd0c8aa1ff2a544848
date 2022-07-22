@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "848d14b0_9ee1cf10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-22T10:31:50Z",
+      "side": 1,
+      "message": "Cool, thanks! 😊",
+      "revId": "f86738114666bec4c8fab2dd0c8aa1ff2a544848",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3dbe623_3766060c",
@@ -43,6 +60,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a5249b71_3eaad6a3",
+        "filename": "docs/quickstart/chrome-tracing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-22T10:31:50Z",
+      "side": 1,
+      "message": "nit: the",
+      "range": {
+        "startLine": 8,
+        "startChar": 74,
+        "endLine": 8,
+        "endChar": 75
+      },
+      "revId": "f86738114666bec4c8fab2dd0c8aa1ff2a544848",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf26fafe_c41dfabb",
+        "filename": "docs/quickstart/chrome-tracing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-22T10:31:50Z",
+      "side": 1,
+      "message": "nit: the",
+      "range": {
+        "startLine": 8,
+        "startChar": 22,
+        "endLine": 8,
+        "endChar": 23
+      },
+      "revId": "f86738114666bec4c8fab2dd0c8aa1ff2a544848",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a868c50a_c31bf3b3",
         "filename": "docs/quickstart/chrome-tracing.md",
         "patchSetId": 3
@@ -54,6 +117,76 @@
       "writtenOn": "2022-07-22T09:54:33Z",
       "side": 1,
       "message": "We could add a screenshot like the Android page has: https://perfetto.dev/docs/quickstart/android-tracing\n\nIdeally this will also show the \"settings\" partially that are in step 3.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 51
+      },
+      "revId": "f86738114666bec4c8fab2dd0c8aa1ff2a544848",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69c39db4_459c1417",
+        "filename": "docs/quickstart/chrome-tracing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-22T10:31:50Z",
+      "side": 1,
+      "message": "nit: the",
+      "range": {
+        "startLine": 9,
+        "startChar": 6,
+        "endLine": 9,
+        "endChar": 7
+      },
+      "revId": "f86738114666bec4c8fab2dd0c8aa1ff2a544848",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11c4f877_812903d8",
+        "filename": "docs/quickstart/chrome-tracing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-22T10:31:50Z",
+      "side": 1,
+      "message": "nit: to\n\n(or: Select **\"Chrome\"** as **\"Target platform\"** in the drop-down)",
+      "range": {
+        "startLine": 9,
+        "startChar": 35,
+        "endLine": 9,
+        "endChar": 37
+      },
+      "revId": "f86738114666bec4c8fab2dd0c8aa1ff2a544848",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfd4c134_e6fada7c",
+        "filename": "docs/quickstart/chrome-tracing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-22T10:31:50Z",
+      "side": 1,
+      "message": "+1 to a screenshot.\n\nIt\u0027d be worth mentioning the \"Chrome OS (system trace)\" option too, e.g.:\n\n    On Chrome OS, you can also record system traces by selecting the \"Chrome OS (system trace)\" target platform.",
+      "parentUuid": "a868c50a_c31bf3b3",
       "range": {
         "startLine": 9,
         "startChar": 0,
@@ -110,6 +243,29 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "22624c6b_4a49fadd",
+        "filename": "docs/quickstart/chrome-tracing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-22T10:31:50Z",
+      "side": 1,
+      "message": "nit: the",
+      "range": {
+        "startLine": 16,
+        "startChar": 59,
+        "endLine": 16,
+        "endChar": 60
+      },
+      "revId": "f86738114666bec4c8fab2dd0c8aa1ff2a544848",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "6181edcf_7d0fae56",
@@ -158,6 +314,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6085c7ef_747ecf0d",
+        "filename": "docs/quickstart/chrome-tracing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-22T10:31:50Z",
+      "side": 1,
+      "message": "nit: the",
+      "range": {
+        "startLine": 17,
+        "startChar": 36,
+        "endLine": 17,
+        "endChar": 37
+      },
+      "revId": "f86738114666bec4c8fab2dd0c8aa1ff2a544848",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cb5c742e_fab81365",
         "filename": "docs/quickstart/chrome-tracing.md",
         "patchSetId": 3
@@ -174,6 +353,29 @@
         "startChar": 15,
         "endLine": 19,
         "endChar": 21
+      },
+      "revId": "f86738114666bec4c8fab2dd0c8aa1ff2a544848",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e4a8626_c6fd10e6",
+        "filename": "docs/quickstart/chrome-tracing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-22T10:31:50Z",
+      "side": 1,
+      "message": "nit: the",
+      "range": {
+        "startLine": 19,
+        "startChar": 44,
+        "endLine": 19,
+        "endChar": 45
       },
       "revId": "f86738114666bec4c8fab2dd0c8aa1ff2a544848",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
@@ -227,6 +429,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "90cf6674_35b26b4f",
+        "filename": "docs/quickstart/chrome-tracing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-22T10:31:50Z",
+      "side": 1,
+      "message": "nit: record traces -\u003e the trace recording",
+      "range": {
+        "startLine": 20,
+        "startChar": 20,
+        "endLine": 20,
+        "endChar": 33
+      },
+      "revId": "f86738114666bec4c8fab2dd0c8aa1ff2a544848",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f1343c2_7779a451",
+        "filename": "docs/quickstart/chrome-tracing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-22T10:31:50Z",
+      "side": 1,
+      "message": "nit: the",
+      "range": {
+        "startLine": 20,
+        "startChar": 40,
+        "endLine": 20,
+        "endChar": 41
+      },
+      "revId": "f86738114666bec4c8fab2dd0c8aa1ff2a544848",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "611e2fb3_90949464",
         "filename": "docs/quickstart/chrome-tracing.md",
         "patchSetId": 3
@@ -238,6 +486,30 @@
       "writtenOn": "2022-07-22T09:54:33Z",
       "side": 1,
       "message": "nit: Proceed to use the browser to capture the action you want to trace, and wait for the trace to finish.",
+      "range": {
+        "startLine": 21,
+        "startChar": 3,
+        "endLine": 21,
+        "endChar": 7
+      },
+      "revId": "f86738114666bec4c8fab2dd0c8aa1ff2a544848",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1316deeb_21fbf183",
+        "filename": "docs/quickstart/chrome-tracing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-22T10:31:50Z",
+      "side": 1,
+      "message": "Plus: You can also stop the trace manually by pressing the \"Stop\" button.",
+      "parentUuid": "611e2fb3_90949464",
       "range": {
         "startLine": 21,
         "startChar": 3,
@@ -273,6 +545,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d153230a_da8d4b66",
+        "filename": "docs/quickstart/chrome-tracing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-22T10:31:50Z",
+      "side": 1,
+      "message": "results \u003d\u003e the trace data",
+      "range": {
+        "startLine": 23,
+        "startChar": 63,
+        "endLine": 23,
+        "endChar": 70
+      },
+      "revId": "f86738114666bec4c8fab2dd0c8aa1ff2a544848",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3bfa66e9_eec6ffe4",
         "filename": "docs/quickstart/chrome-tracing.md",
         "patchSetId": 3
@@ -289,6 +584,29 @@
         "startChar": 3,
         "endLine": 25,
         "endChar": 17
+      },
+      "revId": "f86738114666bec4c8fab2dd0c8aa1ff2a544848",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aafdf637_1753e0a0",
+        "filename": "docs/toc.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-22T10:31:50Z",
+      "side": 1,
+      "message": "I\u0027d remove the \"on desktop\" part (\u003d\u003e \"Record Chrome traces\") and link from the chrome-tracing.md to android-tracing.md instead -- e.g. by adding a note like this:\n\n    Note: To record traces from Chrome on Android, follow the [instructions for recording Android system traces](/docs/quickstart/android-tracing.md) and enable the Chrome probe.",
+      "range": {
+        "startLine": 6,
+        "startChar": 30,
+        "endLine": 6,
+        "endChar": 40
       },
       "revId": "f86738114666bec4c8fab2dd0c8aa1ff2a544848",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
