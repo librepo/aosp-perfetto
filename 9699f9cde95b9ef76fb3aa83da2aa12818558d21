@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d779f86_ffc4d4fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-07-22T12:43:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7469e64d_0372bdd3",
+      "revId": "9699f9cde95b9ef76fb3aa83da2aa12818558d21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfe83ca1_e3db1636",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-07-21T12:42:24Z",
       "side": 1,
       "message": "I\u0027m not super familiar with this code, but, in order to minimize changes, I would still compute metrics_descriptor_paths here and pass them instead of args.\n\nIf run_all_tests has access to the whole args, it can be slightly harder to understand what\u0027s going on.\n\nMaybe you have a reason for passing the whole args that I\u0027m missing?",
+      "range": {
+        "startLine": 448,
+        "startChar": 44,
+        "endLine": 448,
+        "endChar": 48
+      },
+      "revId": "9699f9cde95b9ef76fb3aa83da2aa12818558d21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "387ac435_5757ff74",
+        "filename": "tools/diff_test_trace_processor.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-07-22T12:43:07Z",
+      "side": 1,
+      "message": "I\u0027m now heavily using args in run_test so it makes sense to pass it",
+      "parentUuid": "dfe83ca1_e3db1636",
       "range": {
         "startLine": 448,
         "startChar": 44,
