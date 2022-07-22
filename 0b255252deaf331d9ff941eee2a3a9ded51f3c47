@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed5dbc35_c176fa9c",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-07-22T15:53:12Z",
+      "side": 1,
+      "message": "Is this check strictly necessary? Why would we want to exit early if not draining? I\u0027d expect that this function must always end up erasing the client_data if it exists.\n\nAlso, please see other places where this bool is checked. I think we might not even need it besides a \"if (drain_bytes \u003e 0)\" in BatchUnwindJob.",
+      "range": {
+        "startLine": 226,
+        "startChar": 0,
+        "endLine": 229,
+        "endChar": 3
+      },
+      "revId": "0b255252deaf331d9ff941eee2a3a9ded51f3c47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de01fc22_9f00c46e",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-07-22T15:53:12Z",
+      "side": 1,
+      "message": "Can we instead say something like:\n// This process disconnected and we\u0027re reading out the remainder of its buffered data in a dedicated recurring task (DrainAndFinishDisconnectJob), so this task has nothing to do.\n\nOtherwise reading this function by itself just makes me wonder \"what\u0027s draining? aren\u0027t we draining/reading the buffer here?\"",
+      "range": {
+        "startLine": 307,
+        "startChar": 7,
+        "endLine": 307,
+        "endChar": 15
+      },
+      "revId": "0b255252deaf331d9ff941eee2a3a9ded51f3c47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ec1a011_7c3178c6",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-07-22T15:53:12Z",
+      "side": 1,
+      "message": "When would this condition be true? Are you concerned about pid reuse across data source instances? I think there are no chances of confusion since task runner tasks are ordered. But if we still want to guard against that, I\u0027d rather that the ds_id be part of the job and that we check the pid+ds_id tuple.\n\nOtherwise, this function should only ever be called for a process that still requires draining (i.e. between OnDisconnect and FinishDisconnect), right?",
+      "range": {
+        "startLine": 344,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 3
+      },
+      "revId": "0b255252deaf331d9ff941eee2a3a9ded51f3c47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51886539_aa615911",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-07-22T15:53:12Z",
+      "side": 1,
+      "message": "optional: perhaps a note on why `kReadSome` is treated as if we\u0027re done would be useful.",
+      "range": {
+        "startLine": 349,
+        "startChar": 54,
+        "endLine": 349,
+        "endChar": 62
+      },
+      "revId": "0b255252deaf331d9ff941eee2a3a9ded51f3c47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "485d1e96_115e0329",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-07-22T15:53:12Z",
+      "side": 1,
+      "message": "Does this do anything? Aren\u0027t we about to synchronously delete the client_data in FinishDisconnect anyway? Should this entire function not be a \"PostFinishDisconnect\"? (maybe even with an extra arg that highlights that there\u0027s no reason to try to post info back to the producer thread)",
+      "range": {
+        "startLine": 469,
+        "startChar": 0,
+        "endLine": 471,
+        "endChar": 9
+      },
+      "revId": "0b255252deaf331d9ff941eee2a3a9ded51f3c47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3979a843_f199c1c9",
+        "filename": "src/profiling/memory/unwinding.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-07-22T15:53:12Z",
+      "side": 1,
+      "message": "nit: can we do \"\u003d false\" on the bool declarations for sanity/consistency?",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 18
+      },
+      "revId": "0b255252deaf331d9ff941eee2a3a9ded51f3c47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a0768ea_9e9085bd",
+        "filename": "src/profiling/memory/unwinding.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-07-22T15:53:12Z",
+      "side": 1,
+      "message": "nit: can we split the enum and variable declarations? This blends in and makes it harder to see what\u0027s the struct actually holds. It also slightly hides the fact that status is uninitialised by default(?).",
+      "range": {
+        "startLine": 139,
+        "startChar": 6,
+        "endLine": 139,
+        "endChar": 12
+      },
+      "revId": "0b255252deaf331d9ff941eee2a3a9ded51f3c47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
