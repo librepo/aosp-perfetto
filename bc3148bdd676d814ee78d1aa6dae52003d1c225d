@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ce4dfc9_da1dae2e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-22T13:31:02Z",
+      "side": 1,
+      "message": "nit: identifying",
+      "range": {
+        "startLine": 9,
+        "startChar": 22,
+        "endLine": 9,
+        "endChar": 33
+      },
+      "revId": "bc3148bdd676d814ee78d1aa6dae52003d1c225d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d7ca244_773a6cc9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-22T13:31:02Z",
+      "side": 1,
+      "message": "Ah I see. That\u0027s something we could add if we have a use for it here, but agree that this doesn\u0027t yet seem critical 😊",
+      "range": {
+        "startLine": 11,
+        "startChar": 127,
+        "endLine": 11,
+        "endChar": 150
+      },
+      "revId": "bc3148bdd676d814ee78d1aa6dae52003d1c225d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33220b94_ae41e76b",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1578,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-22T13:31:02Z",
+      "side": 1,
+      "message": "I\u0027d consider adding the arg even if the name is null -- that way, you would still add it to processes that didn\u0027t get a matching type on client side in chrome (i.e. the PROCESS_UNSPECIFIED here: https://source.chromium.org/chromium/chromium/src/+/main:services/tracing/public/cpp/perfetto/trace_event_data_source.cc;drc\u003d958ef50b671300a4ddcf69087f5222f202b574d9;l\u003d1318)\n\nI think your SQL would already include processes with a null-value arg, so just adding it as null arg or empty string may work?",
+      "revId": "bc3148bdd676d814ee78d1aa6dae52003d1c225d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3fb19ac_80374fd5",
+        "filename": "test/trace_processor/chrome/chrome_processes_type_test.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-22T13:31:02Z",
+      "side": 1,
+      "message": "We could consider using extract_arg() for this -- and if that\u0027s not possible, maybe add a comment why it\u0027s unsuitable, to prevent future edge-case-breaking optimizations 😊",
+      "revId": "bc3148bdd676d814ee78d1aa6dae52003d1c225d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
