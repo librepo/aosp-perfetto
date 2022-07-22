@@ -22,6 +22,30 @@
       },
       "revId": "8307d75d2fc0526c50b487caca9984432744a5ee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4f72c86_bab339eb",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-22T15:54:23Z",
+      "side": 1,
+      "message": "We would NOT like to keep it same as before because:\n\nWe need to capture it by value in the lambda passed to task runner... and as of now, since we are using C++11, we cannot have named captures... but soon after moving to C++14, we would want to capture it like this: `[opts \u003d std::move(opts)](.... ){ }`.... which wouldn\u0027t be beneficial if `const Opts\u0026` is passed in `SetupStartupTracing` on the first place... So there will be zero-copy of `Opts` in the entire process of passing it around and capturing it in task-runner\u0027s task for future.\n\nRegarding `Opts is not heavy object to require care in copying`\n\nIt could actually be very very heavy depending on how people use it, it holds `on_setup` std::function, which could be holding a custom lambda, which is capturing (by value) a very large object.. and hence copying `Opts` could actually be very expensive to the surprise of end user of startup.\n\n\nWe could change the signature when we move to C++14, but then we might not be able to change the signature of public API if it is already used at other places.",
+      "parentUuid": "ef0ff79f_abc1dcb0",
+      "range": {
+        "startLine": 250,
+        "startChar": 6,
+        "endLine": 250,
+        "endChar": 29
+      },
+      "revId": "8307d75d2fc0526c50b487caca9984432744a5ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
