@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44b4901f_14cfcc9e",
+        "filename": "docs/concepts/config.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-07-22T16:22:06Z",
+      "side": 1,
+      "message": "nit: add comma\n\nandroid, linux, or chrome",
+      "range": {
+        "startLine": 11,
+        "startChar": 42,
+        "endLine": 11,
+        "endChar": 43
+      },
+      "revId": "42b22d5d6519dc0fbd8d8e51bfb4fc51d3692172",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "983ddce1_0ae4feb9",
+        "filename": "docs/toc.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-07-22T16:22:06Z",
+      "side": 1,
+      "message": "nit: whitespace",
+      "range": {
+        "startLine": 6,
+        "startChar": 56,
+        "endLine": 6,
+        "endChar": 57
+      },
+      "revId": "42b22d5d6519dc0fbd8d8e51bfb4fc51d3692172",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
