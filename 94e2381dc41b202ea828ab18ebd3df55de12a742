@@ -117,6 +117,30 @@
       },
       "revId": "94e2381dc41b202ea828ab18ebd3df55de12a742",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8b198a2_113532a3",
+        "filename": "test/trace_processor/chrome/chrome_processes_type_test.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-07-22T16:44:32Z",
+      "side": 1,
+      "message": "Writing a test for this case was a good idea - turns out I was wrong, and it actually has NULL in the table, not an empty string.\n\nAfter giving it some thought, I decided that the initial version (explicit JOIN) was the right tool, and EXTRACT_ARG doesn\u0027t make sense here. EXTRACT_ARG conceptually says: for each output row, add another column with arg value or NULL. But that\u0027s not what I want - I want to select a subset of process rows that have an arg with this key, NULL or not.\n\nPTAL.",
+      "parentUuid": "b5acc7a5_94e45118",
+      "range": {
+        "startLine": 20,
+        "startChar": 26,
+        "endLine": 20,
+        "endChar": 37
+      },
+      "revId": "94e2381dc41b202ea828ab18ebd3df55de12a742",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
