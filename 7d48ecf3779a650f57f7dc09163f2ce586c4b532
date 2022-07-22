@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "58285405_5e75d2cb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-22T11:45:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b55e548_a61da3a0",
+      "revId": "7d48ecf3779a650f57f7dc09163f2ce586c4b532",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1c63aade_a9e9441c",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -48,6 +66,24 @@
       "writtenOn": "2022-07-21T18:04:08Z",
       "side": 1,
       "message": "nit: remove",
+      "revId": "7d48ecf3779a650f57f7dc09163f2ce586c4b532",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6af276fb_e8ffb178",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-22T11:45:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ff3223a_e5a086ac",
       "revId": "7d48ecf3779a650f57f7dc09163f2ce586c4b532",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -147,6 +183,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e42db0f_456d02fb",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-22T11:45:26Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "fa9b364f_f81dc2df",
+      "range": {
+        "startLine": 252,
+        "startChar": 29,
+        "endLine": 252,
+        "endChar": 31
+      },
+      "revId": "7d48ecf3779a650f57f7dc09163f2ce586c4b532",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3eb46a7_b0d825c8",
@@ -160,6 +220,24 @@
       "writtenOn": "2022-07-21T18:04:08Z",
       "side": 1,
       "message": "Let\u0027s add a comment similar to that in your CL description here 😊\n\n\"Like SetupStartupTracing(), but blocks the current thread until ..\"",
+      "revId": "7d48ecf3779a650f57f7dc09163f2ce586c4b532",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f92cfb2d_8dfdc801",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-22T11:45:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3eb46a7_b0d825c8",
       "revId": "7d48ecf3779a650f57f7dc09163f2ce586c4b532",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -181,6 +259,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37a74cdb_09fe2d5d",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-22T11:45:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69bcb676_4b03c4ca",
+      "revId": "7d48ecf3779a650f57f7dc09163f2ce586c4b532",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fda92b4c_192615b5",
@@ -194,6 +290,24 @@
       "writtenOn": "2022-07-21T18:04:08Z",
       "side": 1,
       "message": "Let\u0027s add a `PERFETTO_CHECK(!muxer-\u003etask_runner_-\u003eRunsTasksOnCurrentThread())` .. and add this constraint to the docs (\"Must not be called from the SDK\u0027s internal thread\") .. or handle this case.\n\nIt\u0027s possibly also worth adding this to CreateStartupTracingSessionBlocking(). (There, I think it\u0027s hard and unnecessary to make calling from the SDK thread work.)",
+      "revId": "7d48ecf3779a650f57f7dc09163f2ce586c4b532",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f29da03b_105e5342",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-22T11:45:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fda92b4c_192615b5",
       "revId": "7d48ecf3779a650f57f7dc09163f2ce586c4b532",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -221,6 +335,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfcb541e_55364c0a",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2016,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-22T11:45:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fed62a5f_ff5b7b63",
+      "range": {
+        "startLine": 2015,
+        "startChar": 62,
+        "endLine": 2016,
+        "endChar": 35
+      },
+      "revId": "7d48ecf3779a650f57f7dc09163f2ce586c4b532",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4769c96_c7004ab5",
@@ -234,6 +372,24 @@
       "writtenOn": "2022-07-21T18:04:08Z",
       "side": 1,
       "message": "nit: keep these in the same order as in the base class",
+      "revId": "7d48ecf3779a650f57f7dc09163f2ce586c4b532",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "baac52b7_52180a13",
+        "filename": "src/tracing/internal/tracing_muxer_impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-22T11:45:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4769c96_c7004ab5",
       "revId": "7d48ecf3779a650f57f7dc09163f2ce586c4b532",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -299,6 +455,30 @@
       "side": 1,
       "message": "I think both have merit: If there\u0027s a reason you can\u0027t block the calling thread (e.g. because the embedder uses the current thread as perfetto thread by passing a custom task runner), it may be simpler to use the non-blocking variant.",
       "parentUuid": "9e4c0c02_f6d16c1e",
+      "range": {
+        "startLine": 5200,
+        "startChar": 34,
+        "endLine": 5200,
+        "endChar": 61
+      },
+      "revId": "7d48ecf3779a650f57f7dc09163f2ce586c4b532",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae7d0c8a_63dffbd0",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5200,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-22T11:45:26Z",
+      "side": 1,
+      "message": "Makes sense.\n\nThough we don\u0027t need to write separate tests for non-blocking version because blocking version is strictly a wrapper on public blocking API.\n\nAnyway to test non-blocking version, we will need to rewrite the same wrapper (WaitableEvent) in test, which is already implemented in the blocking version.",
+      "parentUuid": "485b3234_6051ece8",
       "range": {
         "startLine": 5200,
         "startChar": 34,
