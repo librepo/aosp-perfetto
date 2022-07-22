@@ -719,6 +719,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4240b965_28ede0a9",
+        "filename": "docs/quickstart/chrome-tracing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-07-22T17:33:32Z",
+      "side": 1,
+      "message": "What do these categories mean https://screenshot.googleplex.com/6cL4aTSBi6kyRT3?\nI mean, what is the difference between these categories and the lower ones?",
+      "parentUuid": "5a8d21f4_c52dcc84",
+      "range": {
+        "startLine": 19,
+        "startChar": 15,
+        "endLine": 19,
+        "endChar": 21
+      },
+      "revId": "f86738114666bec4c8fab2dd0c8aa1ff2a544848",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ad6f838f_cc190e8e",
         "filename": "docs/quickstart/chrome-tracing.md",
         "patchSetId": 3
