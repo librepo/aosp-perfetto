@@ -125,6 +125,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fa9b364f_f81dc2df",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-22T09:24:04Z",
+      "side": 1,
+      "message": "Styleguide questions are discussed internally at g/c-style.\n\nGiven that this isn\u0027t performance-critical, passing by value or by const ref would be fine here, I think.",
+      "parentUuid": "4092af0b_3ef80334",
+      "range": {
+        "startLine": 252,
+        "startChar": 29,
+        "endLine": 252,
+        "endChar": 31
+      },
+      "revId": "7d48ecf3779a650f57f7dc09163f2ce586c4b532",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b3eb46a7_b0d825c8",
         "filename": "include/perfetto/tracing/tracing.h",
         "patchSetId": 3
@@ -251,6 +275,30 @@
       "side": 1,
       "message": "Or we can just remove the non-blocking version from the public APIs ? (Blocking API is a wrapper on top of non-blocking one, so it is kind of getting tested anyway).",
       "parentUuid": "a9cd460b_24d5b94e",
+      "range": {
+        "startLine": 5200,
+        "startChar": 34,
+        "endLine": 5200,
+        "endChar": 61
+      },
+      "revId": "7d48ecf3779a650f57f7dc09163f2ce586c4b532",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "485b3234_6051ece8",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5200,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-22T09:24:04Z",
+      "side": 1,
+      "message": "I think both have merit: If there\u0027s a reason you can\u0027t block the calling thread (e.g. because the embedder uses the current thread as perfetto thread by passing a custom task runner), it may be simpler to use the non-blocking variant.",
+      "parentUuid": "9e4c0c02_f6d16c1e",
       "range": {
         "startLine": 5200,
         "startChar": 34,
