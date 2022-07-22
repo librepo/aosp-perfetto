@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "465cc77b_0c067e05",
+        "filename": "test/trace_processor/chrome/chrome_processes_type_test.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-22T14:04:56Z",
+      "side": 1,
+      "message": "nit: don\u0027t really need to specify the scope",
+      "range": {
+        "startLine": 17,
+        "startChar": 16,
+        "endLine": 17,
+        "endChar": 24
+      },
+      "revId": "94e2381dc41b202ea828ab18ebd3df55de12a742",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "934a4c57_252574cb",
