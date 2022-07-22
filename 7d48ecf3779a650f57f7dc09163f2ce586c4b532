@@ -101,6 +101,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4092af0b_3ef80334",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-22T08:37:47Z",
+      "side": 1,
+      "message": "Is there a way to access the discussion that happened while we were deciding these style guidelines ? Would love to see the consensus voting as well (and participants).\n\nThis one style guideline looks bizarre to me.\n\nPassing by `const ref` forces us to copy when we need to modify or forward ownership.\n\nPass by `value` works but prone to errors which can lead to unnecessary copy.\n\nConsider this:\n\n```\nF1(S\u0026\u0026 s) {  s.x \u003d 3; pass_s_to_another_function(std::move(s); }\nF2(S s) {  s.x \u003d 3; pass_s_to_another_function(std::move(s); }\n\nS s{...};\nF1(s); // compilation  error.. as expected.\nF1(std::move(s)); // works.\nF2(s); // works... NO compilation error.\nF2(std::move(s)); // works.\n```\n\nIf a type `S` has a copy-ctr, one might accidentally pass `s` in `F2` instead of `std::move(s)`, and it will continue to work with silent performance regression.\n\n\nIn the style guide, it says (in \"cons\" section):\n\n\u003e 1. \"Rvalue references are not yet widely understood. Rules like reference collapsing and the special deduction rule for forwarding references are somewhat obscure.\"\n\nHowever the same style guide explicitly allows forwarding references as exception in the next section.\n\n\n\u003e 2. \"Rvalue references are often misused. Using rvalue references is counter-intuitive in signatures where the argument is expected to have a valid specified state after the function call, or where no move operation is performed.\"\n\nSomewhat valid point. It seems to refer to \"why std::move() is not named  std::make_movable(..)\"... and it could be misunderstood as \"moved\" but the object is not really moved if the function doesn\u0027t logically \"consume\" it. Valid point.\nHowever we could always allow logically \"consuming\" methods to take rvalue.\nThe exception-2 seems to allow it in the first sentence but then in the second sentence it says \"this exception applies only to method qualifiers\". Why only to method qualifiers not usual params ?\n\n---------------------\n\nOverall, this style guide could be re-written such as:\n\n- When a function takes rvalue reference (not forwarding/universal reference), it should actually \"consume\" the object. Don\u0027t use rvalue reference if the function might not consume the object in certain case.. because this leads to misunderstanding when we use `std::move` at caller and believe the object has been moved but it might not have moved.\n\n\n[ Or if we implement `base::make_movable` and ban the usage of `std::move` using code sanity tools, that is also another way of dealing with this misunderstanding... instead of blanket banning rvalue reference. ]",
+      "parentUuid": "f5e5853f_b63a258e",
+      "range": {
+        "startLine": 252,
+        "startChar": 29,
+        "endLine": 252,
+        "endChar": 31
+      },
+      "revId": "7d48ecf3779a650f57f7dc09163f2ce586c4b532",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b3eb46a7_b0d825c8",
         "filename": "include/perfetto/tracing/tracing.h",
         "patchSetId": 3
@@ -203,6 +227,30 @@
       "writtenOn": "2022-07-21T23:31:51Z",
       "side": 1,
       "message": "I think we still want to test the async API too?",
+      "range": {
+        "startLine": 5200,
+        "startChar": 34,
+        "endLine": 5200,
+        "endChar": 61
+      },
+      "revId": "7d48ecf3779a650f57f7dc09163f2ce586c4b532",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e4c0c02_f6d16c1e",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5200,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-22T08:37:47Z",
+      "side": 1,
+      "message": "Or we can just remove the non-blocking version from the public APIs ? (Blocking API is a wrapper on top of non-blocking one, so it is kind of getting tested anyway).",
+      "parentUuid": "a9cd460b_24d5b94e",
       "range": {
         "startLine": 5200,
         "startChar": 34,
