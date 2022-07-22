@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cdacee7_6fa7a988",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1017430
+      },
+      "writtenOn": "2022-07-22T18:32:45Z",
+      "side": 1,
+      "message": "2. maybe \"keep kallsyms around forever\" should be the opt-in instead of the default? I don\u0027t know how big the parsed objects are, but if this is primarily for testing, I\u0027d rather change the test\u0027s config instead of everyone else\u0027s config.\n\n(then again I\u0027d probably use this everywhere...)",
+      "revId": "ffbd9244a0d20e69f34a742f9c8284b4c04c3185",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
