@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "008e7eac_b23fd46e",
+        "filename": "test/trace_processor/chrome/chrome_processes_type_test.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-07-22T14:35:28Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "465cc77b_0c067e05",
+      "range": {
+        "startLine": 17,
+        "startChar": 16,
+        "endLine": 17,
+        "endChar": 24
+      },
+      "revId": "94e2381dc41b202ea828ab18ebd3df55de12a742",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "934a4c57_252574cb",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-07-22T14:03:56Z",
       "side": 1,
       "message": "Does this still work when name_id is kNullStringId? I don\u0027t recall if that becomes an empty string or a null.",
+      "range": {
+        "startLine": 20,
+        "startChar": 26,
+        "endLine": 20,
+        "endChar": 37
+      },
+      "revId": "94e2381dc41b202ea828ab18ebd3df55de12a742",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa5f5be6_3e06c38e",
+        "filename": "test/trace_processor/chrome/chrome_processes_type_test.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-07-22T14:35:28Z",
+      "side": 1,
+      "message": "Yes, I believe it should be empty, not NULL in that case - NullStringId is not nullopt (http://cs/android/external/perfetto/src/trace_processor/tables/metadata_tables.h;l\u003d46;rcl\u003da1bbd9e44d0141ec9dfb98fe6b2f703e4f8bf9ae), and then it\u0027s translated to an empty string - http://cs/android/external/perfetto/src/trace_processor/containers/string_pool.h;l\u003d150;rcl\u003d8efa637af5522d5325180b9028efca2e24b7051d.\n\nI need this - otherwise, I get a full list of processes in the trace (most with NULLs for chrome_process_type): EXTRACT_ARG is not really a join.",
+      "parentUuid": "934a4c57_252574cb",
       "range": {
         "startLine": 20,
         "startChar": 26,
