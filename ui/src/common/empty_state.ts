@@ -107,6 +107,7 @@ export function createEmptyState(): State {
     areas: {},
     queries: {},
     metrics: {},
+    dumpsys: {},
     permalink: {},
     notes: {},
     visualisedArgs: [],

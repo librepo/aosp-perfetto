@@ -62,6 +62,7 @@ import {
   CpuProfileController,
   CpuProfileControllerArgs,
 } from './cpu_profile_controller';
+import { DumpsysController } from './dumpsys_controller';
 import {
   FlamegraphController,
   FlamegraphControllerArgs,
@@ -253,7 +254,8 @@ export class TraceController extends Controller<States> {
         }));
         childControllers.push(
             Child('traceError', TraceErrorController, {engine}));
-        childControllers.push(Child('metrics', MetricsController, {engine}));
+        childControllers.push(Child('metrics', MetricsController, { engine }));
+        childControllers.push(Child('dumpsys', DumpsysController, { engine }));
 
         return childControllers;
 
@@ -658,7 +660,15 @@ export class TraceController extends Controller<States> {
     for (const it = metricsResult.iter({name: STR}); it.valid(); it.next()) {
       availableMetrics.push(it.name);
     }
-    globals.dispatch(Actions.setAvailableMetrics({availableMetrics}));
+    globals.dispatch(Actions.setAvailableMetrics({ availableMetrics }));
+
+    const availableDumps = [];
+    const dumpResult = await engine.query('select service_name from android_dumpsys');
+    for (const it = dumpResult.iter({ service_name: STR }); it.valid(); it.next()) {
+      availableDumps.push(it.service_name);
+    }
+    globals.dispatch(Actions.setAvailableDumps({ availableDumps }));
+
 
     const availableMetricsSet = new Set<string>(availableMetrics);
     for (const [flag, metric] of FLAGGED_METRICS) {

@@ -207,7 +207,8 @@ const SECTIONS: Section[] = [
         checkDownloadDisabled: true,
       },
       {t: 'Query (SQL)', a: navigateAnalyze, i: 'control_camera'},
-      {t: 'Metrics', a: navigateMetrics, i: 'speed'},
+      { t: 'Metrics', a: navigateMetrics, i: 'speed' },
+      { t: 'Dumpsys', a: navigateDumpsys, i: 'offline_share' },
       {t: 'Info and stats', a: navigateInfo, i: 'info'},
     ],
   },
@@ -524,6 +525,11 @@ function navigateFlags(e: Event) {
 function navigateMetrics(e: Event) {
   e.preventDefault();
   Router.navigate('#!/metrics');
+}
+
+function navigateDumpsys(e: Event) {
+  e.preventDefault();
+  Router.navigate('#!/dumpsys');
 }
 
 function navigateInfo(e: Event) {

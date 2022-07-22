@@ -379,6 +379,12 @@ export interface MetricsState {
   requestedMetric?: string;  // Unset after metric request is handled.
 }
 
+export interface DumpsysState {
+  availableDumps?: string[];  // Undefined until list is loaded.
+  selectedIndex?: number;
+  requestedDumpsys?: string;  // Unset after metric request is handled.
+}
+
 // Auxiliary metadata needed to parse the query result, as well as to render it
 // correctly. Generated together with the text of query and passed without the
 // change to the query response.
@@ -494,6 +500,7 @@ export interface State {
   lastTrackReloadRequest?: number;
   queries: ObjectById<QueryConfig>;
   metrics: MetricsState;
+  dumpsys: DumpsysState;
   permalink: PermalinkConfig;
   notes: ObjectById<Note|AreaNote>;
   status: Status;

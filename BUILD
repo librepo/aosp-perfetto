@@ -1591,6 +1591,8 @@ perfetto_filegroup(
     srcs = [
         "src/trace_processor/importers/additional_modules.cc",
         "src/trace_processor/importers/additional_modules.h",
+        "src/trace_processor/importers/bugreport/bugreport_parser.cc",
+        "src/trace_processor/importers/bugreport/bugreport_parser.h",
         "src/trace_processor/importers/ftrace/binder_tracker.cc",
         "src/trace_processor/importers/ftrace/binder_tracker.h",
         "src/trace_processor/importers/ftrace/drm_tracker.cc",

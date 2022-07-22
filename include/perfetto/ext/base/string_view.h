@@ -91,8 +91,11 @@ class StringView {
     return find(StringView(str), start_pos);
   }
 
-  size_t rfind(char c) const {
-    for (size_t i = size_; i > 0; --i) {
+  size_t rfind(char c, size_t start_pos = npos) const {
+    if (start_pos == npos) {
+      start_pos = size_;
+    }
+    for (size_t i = start_pos; i > 0; --i) {
       if (data_[i - 1] == c)
         return i - 1;
     }

@@ -930,6 +930,34 @@ export const StateActions = {
     state.metrics.selectedIndex = args.index;
   },
 
+  requestSelectedDump(state: StateDraft, _: {}): void {
+    if (!state.dumpsys.availableDumps) throw Error('No dumps available');
+    if (state.dumpsys.selectedIndex === undefined) {
+      throw Error('No dump selected');
+    }
+    state.dumpsys.requestedDumpsys =
+      state.dumpsys.availableDumps[state.dumpsys.selectedIndex];
+  },
+
+  resetRequestedDump(state: StateDraft, args: { service_name: string }): void {
+    if (state.dumpsys.requestedDumpsys !== args.service_name) return;
+    state.dumpsys.requestedDumpsys = undefined;
+  },
+
+  setAvailableDumps(state: StateDraft, args: { availableDumps: string[] }):
+    void {
+    state.dumpsys.availableDumps = args.availableDumps;
+    if (args.availableDumps.length > 0) state.dumpsys.selectedIndex = 0;
+  },
+
+  setDumpsysSelectedIndex(state: StateDraft, args: {index: number}): void {
+    if (!state.dumpsys.availableDumps ||
+        args.index >= state.dumpsys.availableDumps.length) {
+      throw Error('service selection out of bounds');
+    }
+    state.dumpsys.selectedIndex = args.index;
+  },
+
   togglePerfDebug(state: StateDraft, _: {}): void {
     state.perfDebug = !state.perfDebug;
   },

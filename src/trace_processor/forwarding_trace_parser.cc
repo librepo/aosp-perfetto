@@ -18,11 +18,14 @@
 
 #include "perfetto/base/logging.h"
 #include "perfetto/ext/base/string_utils.h"
+#include "src/trace_processor/importers/common/clock_tracker.h"
 #include "src/trace_processor/importers/common/process_tracker.h"
 #include "src/trace_processor/importers/ninja/ninja_log_parser.h"
 #include "src/trace_processor/importers/proto/proto_trace_parser.h"
 #include "src/trace_processor/importers/proto/proto_trace_reader.h"
 #include "src/trace_processor/trace_sorter.h"
+
+#include "protos/perfetto/common/builtin_clock.pbzero.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -140,6 +143,15 @@ util::Status ForwardingTraceParser::Parse(TraceBlobView blob) {
         } else {
           return util::ErrStatus(kNoZlibErr);
         }
+      case kBugreportTraceType:
+        if (context_->bugreport_parser) {
+          reader_ = std::move(context_->bugreport_parser);
+          context_->clock_tracker->SetTraceTimeClock(
+              protos::pbzero::BUILTIN_CLOCK_REALTIME);
+          break;
+        }
+        return util::ErrStatus("Bugreport support is disabled");
+
       case kUnknownTraceType:
         // If renaming this error message don't remove the "(ERR:fmt)" part.
         // The UI's error_dialog.ts uses it to make the dialog more graceful.
@@ -206,6 +218,10 @@ TraceType GuessTraceType(const uint8_t* data, size_t size) {
 
   if (base::StartsWith(start, "\x0a"))
     return kProtoTraceType;
+
+  // Zipped bugreport
+  if (base::StartsWith(start, "PK\x03\x04"))
+    return kBugreportTraceType;
 
   return kUnknownTraceType;
 }

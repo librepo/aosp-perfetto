@@ -21,7 +21,8 @@ import {
   LogExists,
   LogExistsKey,
 } from '../common/logs';
-import {MetricResult} from '../common/metric_data';
+import { MetricResult } from '../common/metric_data';
+import { DumpsysResult } from '../common/dumpsys_data';
 import {CurrentSearchResults, SearchSummary} from '../common/search_data';
 
 import {
@@ -64,6 +65,11 @@ export function publishTrackData(args: {id: string, data: {}}) {
 
 export function publishMetricResult(metricResult: MetricResult) {
   globals.setMetricResult(metricResult);
+  globals.publishRedraw();
+}
+
+export function publishDumpsysResult(dumpsysResult: DumpsysResult) {
+  globals.setDumpsysResult(dumpsysResult);
   globals.publishRedraw();
 }
 

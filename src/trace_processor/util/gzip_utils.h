@@ -67,7 +67,7 @@ class GzipDecompressor {
     size_t bytes_written;
   };
 
-  GzipDecompressor();
+  explicit GzipDecompressor(bool raw = false);
   ~GzipDecompressor();
   GzipDecompressor(const GzipDecompressor&) = delete;
   GzipDecompressor& operator=(const GzipDecompressor&) = delete;
@@ -108,6 +108,12 @@ class GzipDecompressor {
   // This is used for decompressing small strings or small files
   // which doesn't require streaming decompression.
   static std::vector<uint8_t> DecompressFully(const uint8_t* data, size_t len);
+
+  // Decompress the entire mem-block and return decompressed mem-block.
+  // This is used for decompressing small strings or small files
+  // which doesn't require streaming decompression.
+  static std::vector<uint8_t> DecompressFullyRaw(const uint8_t* data, size_t len);
+
 
  private:
   std::unique_ptr<z_stream_s> z_stream_;

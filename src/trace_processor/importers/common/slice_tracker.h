@@ -131,6 +131,10 @@ class SliceTracker {
     bool is_legacy_unnestable = false;
     uint32_t legacy_unnestable_begin_count = 0;
     int64_t legacy_unnestable_last_begin_ts = 0;
+
+    // Track the last time a slice was modified to make sure they're globally
+    // ordered within the track
+    int64_t prev_timestamp = 0;
   };
   using StackMap = base::FlatHashMap<TrackId, TrackInfo>;
 

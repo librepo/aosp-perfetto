@@ -33,6 +33,7 @@ MacroTable::~MacroTable() = default;
 namespace tables {
 // android_tables.h
 AndroidLogTable::~AndroidLogTable() = default;
+AndroidDumpsysTable::~AndroidDumpsysTable() = default;
 
 // counter_tables.h
 CounterTable::~CounterTable() = default;

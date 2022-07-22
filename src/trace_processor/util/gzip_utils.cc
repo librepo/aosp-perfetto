@@ -40,11 +40,13 @@ bool IsGzipSupported() {
 
 #if PERFETTO_BUILDFLAG(PERFETTO_ZLIB)  // Real Implementation
 
-GzipDecompressor::GzipDecompressor() : z_stream_(new z_stream()) {
+GzipDecompressor::GzipDecompressor(bool raw) : z_stream_(new z_stream()) {
   z_stream_->zalloc = nullptr;
   z_stream_->zfree = nullptr;
   z_stream_->opaque = nullptr;
-  inflateInit2(z_stream_.get(), 32 + MAX_WBITS);
+  // zlib uses a window size of -15..-8 to indicate it's a raw inflate stream
+  // (i.e. there's no zlib or gzip header)
+  inflateInit2(z_stream_.get(), raw ? -15 : 32 + MAX_WBITS);
 }
 
 GzipDecompressor::~GzipDecompressor() {
@@ -111,6 +113,18 @@ std::vector<uint8_t> GzipDecompressor::DecompressFully(const uint8_t* data,
   decompressor.FeedAndExtract(data, len, decom_output_consumer);
   return whole_data;
 }
+
+std::vector<uint8_t> GzipDecompressor::DecompressFullyRaw(const uint8_t* data,
+                                                       size_t len) {
+  std::vector<uint8_t> whole_data;
+  GzipDecompressor decompressor(true /*raw*/);
+  auto decom_output_consumer = [&](const uint8_t* buf, size_t buf_len) {
+    whole_data.insert(whole_data.end(), buf, buf + buf_len);
+  };
+  decompressor.FeedAndExtract(data, len, decom_output_consumer);
+  return whole_data;
+}
+
 
 }  // namespace util
 }  // namespace trace_processor

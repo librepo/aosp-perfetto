@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+#include "src/trace_processor/importers/bugreport/file_parser.h"
 #include "src/trace_processor/importers/common/chunked_trace_reader.h"
 #include "src/trace_processor/importers/common/trace_parser.h"
 
@@ -22,6 +23,7 @@ namespace trace_processor {
 
 ChunkedTraceReader::~ChunkedTraceReader() {}
 TraceParser::~TraceParser() {}
+FileParser::~FileParser() {}
 
 }  // namespace trace_processor
 }  // namespace perfetto

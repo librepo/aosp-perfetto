@@ -32,6 +32,7 @@ import {initController} from '../controller/index';
 
 import {AnalyzePage} from './analyze_page';
 import {initCssConstants} from './css_constants';
+import { DumpsysPage } from './dumpsys_page';
 import {maybeShowErrorDialog} from './error_dialog';
 import {installFileDropHandler} from './file_drop_handler';
 import {FlagsPage} from './flags_page';
@@ -241,6 +242,7 @@ function main() {
     '/query': AnalyzePage,
     '/flags': FlagsPage,
     '/metrics': MetricsPage,
+    '/dumpsys': DumpsysPage,
     '/info': TraceInfoPage,
   });
   router.onRouteChanged = (route) => {

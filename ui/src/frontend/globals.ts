@@ -22,7 +22,8 @@ import {
 } from '../common/conversion_jobs';
 import {createEmptyState} from '../common/empty_state';
 import {Engine} from '../common/engine';
-import {MetricResult} from '../common/metric_data';
+import { MetricResult } from '../common/metric_data';
+import { DumpsysResult } from '../common/dumpsys_data';
 import {CurrentSearchResults, SearchSummary} from '../common/search_data';
 import {CallsiteInfo, EngineConfig, ProfileType, State} from '../common/state';
 import {fromNs, toNs} from '../common/time';
@@ -213,6 +214,7 @@ class Globals {
   private _traceErrors?: number = undefined;
   private _metricError?: string = undefined;
   private _metricResult?: MetricResult = undefined;
+  private _dumpsysResult?: DumpsysResult = undefined;
   private _hasFtrace?: boolean = undefined;
   private _jobStatus?: Map<ConversionJobName, ConversionJobStatus> = undefined;
   private _router?: Router = undefined;
@@ -405,6 +407,14 @@ class Globals {
 
   setMetricResult(result: MetricResult) {
     this._metricResult = result;
+  }
+
+  get dumpsysResult() {
+    return this._dumpsysResult;
+  }
+
+  setDumpsysResult(result: DumpsysResult) {
+    this._dumpsysResult = result;
   }
 
   get cpuProfileDetails() {

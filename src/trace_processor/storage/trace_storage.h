@@ -461,6 +461,13 @@ class TraceStorage {
     return &android_log_table_;
   }
 
+  const tables::AndroidDumpsysTable& android_dumpsys_table() const {
+    return android_dumpsys_table_;
+  }
+  tables::AndroidDumpsysTable* mutable_android_dumpsys_table() {
+    return &android_dumpsys_table_;
+  }
+
   const StatsMap& stats() const { return stats_; }
 
   const tables::MetadataTable& metadata_table() const {
@@ -838,6 +845,8 @@ class TraceStorage {
   tables::CpuFreqTable cpu_freq_table_{&string_pool_, nullptr};
 
   tables::AndroidLogTable android_log_table_{&string_pool_, nullptr};
+
+  tables::AndroidDumpsysTable android_dumpsys_table_{&string_pool_, nullptr};
 
   tables::StackProfileMappingTable stack_profile_mapping_table_{&string_pool_,
                                                                 nullptr};

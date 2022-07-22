@@ -140,14 +140,15 @@ base::Optional<SliceId> SliceTracker::StartSlice(
     TrackId track_id,
     SetArgsCallback args_callback,
     std::function<SliceId()> inserter) {
-  // At this stage all events should be globally timestamp ordered.
-  if (timestamp < prev_timestamp_) {
+
+  auto& track_info = stacks_[track_id];
+  // At this stage all events should be timestamp ordered within the track.
+  if (timestamp < track_info.prev_timestamp) {
     context_->storage->IncrementStats(stats::slice_out_of_order);
     return base::nullopt;
   }
-  prev_timestamp_ = timestamp;
+  track_info.prev_timestamp = timestamp;
 
-  auto& track_info = stacks_[track_id];
   auto& stack = track_info.slice_stack;
 
   if (track_info.is_legacy_unnestable) {
@@ -209,18 +210,20 @@ base::Optional<SliceId> SliceTracker::CompleteSlice(
     TrackId track_id,
     SetArgsCallback args_callback,
     std::function<base::Optional<uint32_t>(const SlicesStack&)> finder) {
-  // At this stage all events should be globally timestamp ordered.
-  if (timestamp < prev_timestamp_) {
-    context_->storage->IncrementStats(stats::slice_out_of_order);
-    return base::nullopt;
-  }
-  prev_timestamp_ = timestamp;
 
   auto it = stacks_.Find(track_id);
   if (!it)
     return base::nullopt;
 
   TrackInfo& track_info = *it;
+
+  // At this stage all events should be timestamp ordered within the track.
+  if (timestamp < track_info.prev_timestamp) {
+    context_->storage->IncrementStats(stats::slice_out_of_order);
+    return base::nullopt;
+  }
+  track_info.prev_timestamp = timestamp;
+
   SlicesStack& stack = track_info.slice_stack;
   MaybeCloseStack(timestamp, stack, track_id);
   if (stack.empty())
