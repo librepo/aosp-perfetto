@@ -93,6 +93,30 @@
       },
       "revId": "94e2381dc41b202ea828ab18ebd3df55de12a742",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5acc7a5_94e45118",
+        "filename": "test/trace_processor/chrome/chrome_processes_type_test.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-22T14:54:24Z",
+      "side": 1,
+      "message": "Yup, understood 😊 I wonder if it\u0027d be worth adding a test for this.\n\nI guess a textproto with a single process/thread may suffice -- you could probably copy a track descriptor from track_event_tracks.textproto and add a chrome_process without type....",
+      "parentUuid": "fa5f5be6_3e06c38e",
+      "range": {
+        "startLine": 20,
+        "startChar": 26,
+        "endLine": 20,
+        "endChar": 37
+      },
+      "revId": "94e2381dc41b202ea828ab18ebd3df55de12a742",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
