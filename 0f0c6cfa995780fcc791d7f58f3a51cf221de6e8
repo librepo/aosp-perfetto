@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cc8fcb1_f5c1b8b0",
+        "filename": "CHANGELOG",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-07-23T14:53:29Z",
+      "side": 1,
+      "message": "optional: mention that this is for ftrace recording, as we\u0027re using kallsyms in the perf profiler as well.",
+      "range": {
+        "startLine": 5,
+        "startChar": 6,
+        "endLine": 5,
+        "endChar": 13
+      },
+      "revId": "0f0c6cfa995780fcc791d7f58f3a51cf221de6e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9965ec2a_a81374ca",
+        "filename": "protos/perfetto/config/ftrace/ftrace_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-07-23T14:53:29Z",
+      "side": 1,
+      "message": "Can we please have a comment in the config proto? That\u0027s the place I\u0027d expect at least a hint on what an option does, or why I\u0027d want to change it.",
+      "range": {
+        "startLine": 52,
+        "startChar": 11,
+        "endLine": 52,
+        "endChar": 25
+      },
+      "revId": "0f0c6cfa995780fcc791d7f58f3a51cf221de6e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07880711_1ebd7ad5",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-07-23T14:53:29Z",
+      "side": 1,
+      "message": "How about:\n```\n// Parse kernel symbols if required by the config. This can be an expensive\n// operation (cpu-bound for 500ms+), so delay the StartDataSource\n// acknowledgement until after we\u0027re done. This lets a consumer wait for the\n// expensive work to be done by waiting on the \"all data sources started\"\n// fence. This helps isolate the effects of the cpu-bound work on\n// frequency scaling of cpus when recording benchmarks (b/236143653).\n// Note that we\u0027re already recording data into the kernel ftrace\n// buffers while doing the symbol parsing.\n```\n\nCurrent phrasing is handwaving that there are some side-effects, but doesn\u0027t make it clear why moving parsing (that still needs to happen) improves things.",
+      "range": {
+        "startLine": 423,
+        "startChar": 0,
+        "endLine": 426,
+        "endChar": 45
+      },
+      "revId": "0f0c6cfa995780fcc791d7f58f3a51cf221de6e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
