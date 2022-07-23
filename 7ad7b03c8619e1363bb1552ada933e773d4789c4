@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4bfca7c_3eb8831b",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-07-23T21:29:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3e44946_2f22c97d",
+      "range": {
+        "startLine": 552,
+        "startChar": 0,
+        "endLine": 557,
+        "endChar": 35
+      },
+      "revId": "7ad7b03c8619e1363bb1552ada933e773d4789c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3c770b3_762c632f",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-07-19T12:02:12Z",
       "side": 1,
       "message": "Isn\u0027t this already stored once in full_namespace_prefix_ ? I think this is reinventing the 3 lines within `Preprocess()`",
+      "range": {
+        "startLine": 976,
+        "startChar": 14,
+        "endLine": 976,
+        "endChar": 30
+      },
+      "revId": "7ad7b03c8619e1363bb1552ada933e773d4789c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1402d67_b27f069f",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 976,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-07-23T21:29:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3c770b3_762c632f",
       "range": {
         "startLine": 976,
         "startChar": 14,
