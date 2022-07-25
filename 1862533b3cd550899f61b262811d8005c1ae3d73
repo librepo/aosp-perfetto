@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18c7e4b7_b59d81a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-25T20:17:42Z",
+      "side": 1,
+      "message": "+1 if it proves to remove the flake, but I somehow suspect that the flakiness might be more at the root (somewhere in the code), not in this particular test.\nLet\u0027s revert if it doesn\u0027t improve flakiness",
+      "revId": "1862533b3cd550899f61b262811d8005c1ae3d73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
