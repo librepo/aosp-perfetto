@@ -815,6 +815,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3bc41677_960c50d1",
+        "filename": "docs/quickstart/chrome-tracing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-07-25T15:07:39Z",
+      "side": 1,
+      "message": "Yeah just realized how hard tags to use for Chrome only, no way to tell which categories are enabled because the \"recording command\" is just a share button and not the generated trace config. Definitely a good feature to implement for this then.",
+      "parentUuid": "9bb70b1d_479f50e5",
+      "range": {
+        "startLine": 19,
+        "startChar": 15,
+        "endLine": 19,
+        "endChar": 21
+      },
+      "revId": "f86738114666bec4c8fab2dd0c8aa1ff2a544848",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ad6f838f_cc190e8e",
         "filename": "docs/quickstart/chrome-tracing.md",
         "patchSetId": 3
