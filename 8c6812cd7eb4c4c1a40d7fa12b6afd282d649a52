@@ -16,6 +16,24 @@
       "message": "# Empty Chrome process. This is similar to a process descriptor emitted by Chrome for a process with an unknown Chrome process_type. This process should still receive a \"chrome_process_type\" arg in the args table, but with a NULL value.",
       "revId": "8c6812cd7eb4c4c1a40d7fa12b6afd282d649a52",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0b3d2ae_56749791",
+        "filename": "test/trace_processor/chrome/track_with_chrome_process.textproto",
+        "patchSetId": 12
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-07-25T11:53:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df7709a0_464a7470",
+      "revId": "8c6812cd7eb4c4c1a40d7fa12b6afd282d649a52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
