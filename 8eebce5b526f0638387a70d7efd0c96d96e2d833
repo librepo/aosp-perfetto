@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5e5a78d_09ad558d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-25T21:51:10Z",
+      "side": 1,
+      "message": "Much thanks, LG with one comment",
+      "revId": "8eebce5b526f0638387a70d7efd0c96d96e2d833",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56e2b733_56b7e5e3",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-25T21:51:10Z",
+      "side": 1,
+      "message": "how come the !FUCHSIA? The current state seems to suggest fuchsia supports it?",
+      "range": {
+        "startLine": 327,
+        "startChar": 41,
+        "endLine": 329,
+        "endChar": 23
+      },
+      "revId": "8eebce5b526f0638387a70d7efd0c96d96e2d833",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
