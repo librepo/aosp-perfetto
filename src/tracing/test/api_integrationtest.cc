@@ -237,6 +237,19 @@ class WaitableTestEvent {
   bool notified_ = false;
 };
 
+class CustomDataSource : public perfetto::DataSource<CustomDataSource> {
+ public:
+  CustomDataSource() {
+    PERFETTO_LOG("CustomDataSource::CustomDataSource");
+  }
+  void OnStart(const StartArgs&) override {
+    PERFETTO_LOG("CustomDataSource::OnStart");
+  }
+  ~CustomDataSource() override {
+    PERFETTO_LOG("CustomDataSource::~CustomDataSource");
+  }
+};
+
 class MockDataSource;
 
 // We can't easily use gmock here because instances of data sources are lazily
@@ -472,6 +485,11 @@ class PerfettoApiTest : public ::testing::TestWithParam<perfetto::BackendType> {
     args.tracing_policy = g_test_tracing_policy;
     perfetto::Tracing::Initialize(args);
     RegisterDataSource<MockDataSource>("my_data_source");
+    {
+      perfetto::DataSourceDescriptor dsd;
+      dsd.set_name("CustomDataSource");
+      CustomDataSource::Register(dsd);
+    }
     perfetto::TrackEvent::Register();
 
     // Make sure our data source always has a valid handle.
@@ -5146,9 +5164,9 @@ TEST_P(PerfettoApiTest, ConsecutiveEmptyEventsSkipped) {
 class PerfettoStartupTracingApiTest : public PerfettoApiTest {
  public:
   using SetupStartupTracingOpts = perfetto::Tracing::SetupStartupTracingOpts;
-  void SetupStartupTracing(SetupStartupTracingOpts opts = {}) {
+  void SetupStartupTracing(perfetto::TraceConfig cfg={},
+                           SetupStartupTracingOpts opts = {}) {
     // Setup startup tracing in the current process.
-    perfetto::TraceConfig cfg;
     cfg.set_duration_ms(500);
     cfg.add_buffers()->set_size_kb(1024);
     auto* ds_cfg = cfg.add_data_sources()->mutable_config();
@@ -5292,6 +5310,48 @@ TEST_P(PerfettoStartupTracingApiTest, DontTraceBeforeStartupSetup) {
   EXPECT_THAT(slices, ElementsAre("B:test.Event", "E"));
 }
 
+
+TEST_P(PerfettoStartupTracingApiTest, MultipleDataSource) {
+  perfetto::TraceConfig cfg;
+  auto* ds_cfg = cfg.add_data_sources()->mutable_config();
+  ds_cfg->set_name("CustomDataSource");
+  PERFETTO_LOG("P");
+  SetupStartupTracing(cfg);
+  PERFETTO_LOG("P");
+  TRACE_EVENT_BEGIN("test", "TrackEvent.Startup");
+  PERFETTO_LOG("P");
+  CustomDataSource::Trace([](CustomDataSource::TraceContext ctx) {
+    auto packet = ctx.NewTracePacket();
+    packet->set_for_testing()->set_str("CustomDataSource.Startup");
+  });
+  PERFETTO_LOG("P");
+
+  auto* tracing_session = NewTraceWithCategories({"test"}, {}, cfg);
+  PERFETTO_LOG("P");
+  tracing_session->get()->StartBlocking();
+  PERFETTO_LOG("P");
+
+  TRACE_EVENT_BEGIN("test", "TrackEvent.Main");
+  PERFETTO_LOG("P");
+  perfetto::TrackEvent::Flush();
+  PERFETTO_LOG("P");
+  CustomDataSource::Trace([](CustomDataSource::TraceContext ctx) {
+    auto packet = ctx.NewTracePacket();
+    packet->set_for_testing()->set_str("CustomDataSource.Main");
+  });
+  PERFETTO_LOG("P");
+  CustomDataSource::Trace(
+      [](CustomDataSource::TraceContext ctx) { ctx.Flush(); });
+
+  PERFETTO_LOG("P");
+  tracing_session->get()->StopBlocking();
+  PERFETTO_LOG("P");
+
+  auto slices = ReadSlicesFromTrace(tracing_session->get());
+
+  EXPECT_THAT(slices, ElementsAre());
+}
+
 // Startup tracing requires BufferExhaustedPolicy::kDrop, i.e. once the SMB is
 // filled with startup events, any further events should be dropped.
 TEST_P(PerfettoStartupTracingApiTest, DropPolicy) {
@@ -5339,7 +5399,7 @@ TEST_P(PerfettoStartupTracingApiTest, Abort) {
 // once, unless we start the normal session first. We get the
 // `PERFETTO_CHECK(!fully_bound_)` failure while restarting.
 // We plan to investigate it in the next CL.
-TEST_P(PerfettoStartupTracingApiTest, DISABLED_AbortAndRestart) {
+TEST_P(PerfettoStartupTracingApiTest, AbortAndRestart) {
   SetupStartupTracing();
   TRACE_EVENT_BEGIN("test", "StartupEvent1");
   AbortStartupTracing();
@@ -5362,7 +5422,7 @@ TEST_P(PerfettoStartupTracingApiTest, DISABLED_AbortAndRestart) {
 TEST_P(PerfettoStartupTracingApiTest, Timeout) {
   SetupStartupTracingOpts args;
   args.timeout_ms = 2000;
-  SetupStartupTracing(args);
+  SetupStartupTracing({}, args);
   for (int i = 0; i < 25; i++) {
     TRACE_EVENT_BEGIN("test", "StartupEvent");
     std::this_thread::sleep_for(std::chrono::milliseconds(100));
@@ -5392,7 +5452,7 @@ TEST_P(PerfettoStartupTracingApiTest, Callbacks) {
     };
     args.on_adopted = [&]() { callback_events.push_back("OnAdopted()"); };
     args.on_aborted = [&]() { callback_events.push_back("OnAborted()"); };
-    SetupStartupTracing(args);
+    SetupStartupTracing({}, args);
     TRACE_EVENT_BEGIN("test", "StartupEvent");
     if (abort) {
       AbortStartupTracing();
@@ -5463,11 +5523,13 @@ INSTANTIATE_TEST_SUITE_P(PerfettoStartupTracingApiTest,
 
 }  // namespace
 
+PERFETTO_DECLARE_DATA_SOURCE_STATIC_MEMBERS(CustomDataSource);
 PERFETTO_DECLARE_DATA_SOURCE_STATIC_MEMBERS(MockDataSource);
 PERFETTO_DECLARE_DATA_SOURCE_STATIC_MEMBERS(MockDataSource2);
 PERFETTO_DECLARE_DATA_SOURCE_STATIC_MEMBERS(TestIncrementalDataSource,
                                             TestIncrementalDataSourceTraits);
 
+PERFETTO_DEFINE_DATA_SOURCE_STATIC_MEMBERS(CustomDataSource);
 PERFETTO_DEFINE_DATA_SOURCE_STATIC_MEMBERS(MockDataSource);
 PERFETTO_DEFINE_DATA_SOURCE_STATIC_MEMBERS(MockDataSource2);
 PERFETTO_DEFINE_DATA_SOURCE_STATIC_MEMBERS(TestIncrementalDataSource,
