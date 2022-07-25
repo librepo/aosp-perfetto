@@ -791,6 +791,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9bb70b1d_479f50e5",
+        "filename": "docs/quickstart/chrome-tracing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-25T12:28:11Z",
+      "side": 1,
+      "message": "Yeah, the categories the tags enable aren\u0027t visually highlighted at the bottom (yet). +ddrone FYI, since we\u0027ve talked about that as an optimization for the recording UI in the past.\n\nRight now, the categories that the tags enable are only visible in the generated trace config (e.g. if you select \"Android\" as target and click on the \"Recording command\" menu item)",
+      "parentUuid": "bf790cc3_428c3036",
+      "range": {
+        "startLine": 19,
+        "startChar": 15,
+        "endLine": 19,
+        "endChar": 21
+      },
+      "revId": "f86738114666bec4c8fab2dd0c8aa1ff2a544848",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ad6f838f_cc190e8e",
         "filename": "docs/quickstart/chrome-tracing.md",
         "patchSetId": 3
