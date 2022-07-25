@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94559500_bf976806",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-07-25T11:59:59Z",
+      "side": 1,
+      "message": "I\u0027ve looked at the screenshot diff and the goldens were wrong: something that\u0027s not a process label was shown. Please re-stamp",
+      "revId": "2b061062f2f0b6cbb0f554ba4478b8eba2a78048",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
