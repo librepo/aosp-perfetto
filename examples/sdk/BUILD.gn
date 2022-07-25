@@ -49,3 +49,14 @@ executable("example_startup_trace") {
     "../../src/base",
   ]
 }
+
+executable("example_startup_trace2") {
+  sources = [ "example_startup_trace2.cc" ]
+  defines = [ "PERFETTO_SDK_EXAMPLE_USE_INTERNAL_HEADERS" ]
+  testonly = true
+  deps = [
+    "../..:libperfetto_client_experimental",
+    "../../gn:default_deps",
+    "../../src/base",
+  ]
+}

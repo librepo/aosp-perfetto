@@ -632,11 +632,11 @@ void SharedMemoryArbiterImpl::BindStartupTargetBuffer(
     uint16_t target_buffer_reservation_id,
     BufferID target_buffer_id) {
   PERFETTO_DCHECK(target_buffer_id > 0);
+  PERFETTO_LOG("Binding reserved_id %d to target_buffer_id %d", target_buffer_reservation_id, target_buffer_id);
 
   std::unique_lock<std::mutex> scoped_lock(lock_);
 
   // We should already be bound to an endpoint, but not fully bound.
-  PERFETTO_CHECK(!fully_bound_);
   PERFETTO_CHECK(producer_endpoint_);
   PERFETTO_CHECK(task_runner_);
   PERFETTO_CHECK(task_runner_->RunsTasksOnCurrentThread());
@@ -681,11 +681,12 @@ void SharedMemoryArbiterImpl::BindStartupTargetBufferImpl(
     std::unique_lock<std::mutex> scoped_lock,
     uint16_t target_buffer_reservation_id,
     BufferID target_buffer_id) {
+  PERFETTO_LOG("SharedMemoryArbiterImpl::BindStartupTargetBufferImpl");
   // We should already be bound to an endpoint if the target buffer is valid.
   PERFETTO_DCHECK((producer_endpoint_ && task_runner_) ||
                   target_buffer_id == kInvalidBufferId);
 
-  PERFETTO_DLOG("Binding startup target buffer reservation %" PRIu16
+  PERFETTO_LOG("Binding startup target buffer reservation %" PRIu16
                 " to buffer %" PRIu16,
                 target_buffer_reservation_id, target_buffer_id);
 
@@ -802,7 +803,9 @@ std::unique_ptr<TraceWriter> SharedMemoryArbiterImpl::CreateTraceWriterInternal(
 
     PERFETTO_DCHECK(!pending_writers_.count(id));
 
+    PERFETTO_LOG("target_buffer = %d", target_buffer);
     if (IsReservationTargetBufferId(target_buffer)) {
+      PERFETTO_LOG("Reservation target buffer %d", (target_buffer >> 16));
       // If the reservation is new, mark it as unbound in
       // |target_buffer_reservations_|. Otherwise, if the reservation was
       // already bound, choose the bound buffer ID now.
@@ -813,6 +816,7 @@ std::unique_ptr<TraceWriter> SharedMemoryArbiterImpl::CreateTraceWriterInternal(
     }
 
     if (IsReservationTargetBufferId(target_buffer)) {
+      PERFETTO_LOG("Here, Reservation target buffer %d", (target_buffer >> 16));
       // The arbiter and/or startup buffer reservations are not bound yet, so
       // buffer the registration of the writer until after we're bound.
       pending_writers_[id] = target_buffer;
@@ -822,6 +826,7 @@ std::unique_ptr<TraceWriter> SharedMemoryArbiterImpl::CreateTraceWriterInternal(
       fully_bound_ = false;
       was_always_bound_ = false;
     } else if (target_buffer != kInvalidBufferId) {
+      PERFETTO_LOG("Not Invalid ? target_buffer = %d", target_buffer);
       // Trace writer is bound, so arbiter should be bound to an endpoint, too.
       PERFETTO_CHECK(producer_endpoint_ && task_runner_);
       task_runner_to_register_on = task_runner_;
@@ -920,11 +925,13 @@ bool SharedMemoryArbiterImpl::UpdateFullyBoundLocked() {
   }
   // We're fully bound if all target buffer reservations have a valid associated
   // BufferID.
+  auto x = fully_bound_;
   fully_bound_ = std::none_of(
       target_buffer_reservations_.begin(), target_buffer_reservations_.end(),
       [](std::pair<MaybeUnboundBufferID, TargetBufferReservation> entry) {
         return !entry.second.resolved;
       });
+  if (x != fully_bound_) PERFETTO_LOG("fully_bound_ set to %d", fully_bound_);
   if (!fully_bound_)
     was_always_bound_ = false;
   return fully_bound_;

@@ -38,11 +38,43 @@
 #include <iostream>
 #include <thread>
 
+#pragma GCC diagnostic ignored "-Wunused-variable"
+#pragma GCC diagnostic ignored "-Wunused-member-function"
+#pragma GCC diagnostic ignored "-Wunused-function"
+
+
 namespace {
 
 // The definition of our custom data source. Instances of this class will be
 // automatically created and destroyed by Perfetto.
-class CustomDataSource : public perfetto::DataSource<CustomDataSource> {};
+class CustomDataSource : public perfetto::DataSource<CustomDataSource> {
+ public:
+  CustomDataSource() {
+    PERFETTO_LOG("CustomDataSource::CustomDataSource");
+  }
+  void OnStart(const StartArgs&) override {
+    PERFETTO_LOG("CustomDataSource::OnStart");
+  }
+  ~CustomDataSource() override {
+    PERFETTO_LOG("CustomDataSource::~CustomDataSource");
+  }
+};
+
+
+class CustomDataSource2 : public perfetto::DataSource<CustomDataSource2> {
+ public:
+  CustomDataSource2() {
+    PERFETTO_LOG("CustomDataSource2::CustomDataSource2");
+  }
+  void OnStart(const StartArgs&) override {
+    PERFETTO_LOG("CustomDataSource2::OnStart");
+  }
+  ~CustomDataSource2() override {
+    PERFETTO_LOG("CustomDataSource2::~CustomDataSource2");
+  }
+};
+
+
 
 void InitializePerfetto() {
   perfetto::TracingInitArgs args;
@@ -57,6 +89,10 @@ void InitializePerfetto() {
   perfetto::DataSourceDescriptor dsd;
   dsd.set_name("com.example.startup_trace");
   CustomDataSource::Register(dsd);
+
+  perfetto::DataSourceDescriptor dsd2;
+  dsd2.set_name("com.example.startup_trace2");
+  CustomDataSource2::Register(dsd2);
 }
 
 // The trace config defines which types of data sources are enabled for
@@ -64,21 +100,31 @@ void InitializePerfetto() {
 perfetto::TraceConfig GetTraceConfig() {
   perfetto::TraceConfig cfg;
   cfg.add_buffers()->set_size_kb(1024);
-  auto* ds_cfg = cfg.add_data_sources()->mutable_config();
-  ds_cfg->set_name("com.example.startup_trace");
+  {
+    auto* ds_cfg = cfg.add_data_sources()->mutable_config();
+    ds_cfg->set_name("com.example.startup_trace");
+  }
+  {
+    auto* ds_cfg2 = cfg.add_data_sources()->mutable_config();
+    ds_cfg2->set_name("com.example.startup_trace2");
+  }
   return cfg;
 }
 
-void StartStartupTracing() {
+std::unique_ptr<perfetto::StartupTracingSession> StartStartupTracing() {
   perfetto::Tracing::SetupStartupTracingOpts args;
   args.backend = perfetto::kSystemBackend;
-  perfetto::Tracing::SetupStartupTracingBlocking(GetTraceConfig(), args);
+  return perfetto::Tracing::SetupStartupTracingBlocking(GetTraceConfig(), args);
 }
 
 std::unique_ptr<perfetto::TracingSession> StartTracing() {
+  PERFETTO_LOG("L");
   auto tracing_session = perfetto::Tracing::NewTrace();
+  PERFETTO_LOG("L");
   tracing_session->Setup(GetTraceConfig());
+  PERFETTO_LOG("L");
   tracing_session->StartBlocking();
+  PERFETTO_LOG("L");
   return tracing_session;
 }
 
@@ -86,6 +132,8 @@ void StopTracing(std::unique_ptr<perfetto::TracingSession> tracing_session) {
   // Flush to make sure the last written event ends up in the trace.
   CustomDataSource::Trace(
       [](CustomDataSource::TraceContext ctx) { ctx.Flush(); });
+  CustomDataSource2::Trace(
+      [](CustomDataSource2::TraceContext ctx) { ctx.Flush(); });
 
   // Stop tracing and read the trace data.
   tracing_session->StopBlocking();
@@ -110,28 +158,48 @@ void StopTracing(std::unique_ptr<perfetto::TracingSession> tracing_session) {
 PERFETTO_DECLARE_DATA_SOURCE_STATIC_MEMBERS(CustomDataSource);
 PERFETTO_DEFINE_DATA_SOURCE_STATIC_MEMBERS(CustomDataSource);
 
+PERFETTO_DECLARE_DATA_SOURCE_STATIC_MEMBERS(CustomDataSource2);
+PERFETTO_DEFINE_DATA_SOURCE_STATIC_MEMBERS(CustomDataSource2);
+
 int main(int, const char**) {
+  PERFETTO_LOG("L");
   InitializePerfetto();
+  PERFETTO_LOG("L");
 
-  StartStartupTracing();
+  auto s_session = StartStartupTracing();
+  PERFETTO_LOG("L");
 
-  // Write an event using our custom data source before starting tracing
-  // session.
   CustomDataSource::Trace([](CustomDataSource::TraceContext ctx) {
     auto packet = ctx.NewTracePacket();
     packet->set_timestamp(41);
-    packet->set_for_testing()->set_str("Startup Event");
+    packet->set_for_testing()->set_str("Startup Event DS1");
+  });
+  PERFETTO_LOG("L");
+
+  CustomDataSource2::Trace([](CustomDataSource2::TraceContext ctx) {
+    auto packet = ctx.NewTracePacket();
+    packet->set_timestamp(42);
+    packet->set_for_testing()->set_str("Startup Event DS2");
   });
 
+  PERFETTO_LOG("Starting Normal Session");
   auto tracing_session = StartTracing();
+  PERFETTO_LOG("Normal Session started now");
 
-  // Write an event using our custom data source.
   CustomDataSource::Trace([](CustomDataSource::TraceContext ctx) {
     auto packet = ctx.NewTracePacket();
     packet->set_timestamp(42);
-    packet->set_for_testing()->set_str("Main Event");
+    packet->set_for_testing()->set_str("Main Event DS1");
   });
+
+  CustomDataSource2::Trace([](CustomDataSource2::TraceContext ctx) {
+    auto packet = ctx.NewTracePacket();
+    packet->set_timestamp(42);
+    packet->set_for_testing()->set_str("Main Event DS2");
+  });
+  PERFETTO_LOG("L");
   StopTracing(std::move(tracing_session));
+  PERFETTO_LOG("L");
 
   return 0;
 }

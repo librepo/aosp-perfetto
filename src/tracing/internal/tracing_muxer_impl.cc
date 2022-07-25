@@ -1096,6 +1096,7 @@ TracingMuxerImpl::FindDataSourceRes TracingMuxerImpl::SetupDataSourceImpl(
             "Startup buffer reservations exhausted, dropping data source");
         return FindDataSourceRes();
       }
+      PERFETTO_LOG("Startup buffer reservervation with id: %d", last_reservation+1);
       internal_state->startup_target_buffer_reservation.store(
           ++last_reservation, std::memory_order_relaxed);
     } else {
@@ -1106,6 +1107,7 @@ TracingMuxerImpl::FindDataSourceRes TracingMuxerImpl::SetupDataSourceImpl(
     internal_state->backend_id = backend_id;
     internal_state->backend_connection_id = backend_connection_id;
     internal_state->data_source_instance_id = instance_id;
+    PERFETTO_LOG("cfg.target_buffer() = %d", cfg.target_buffer());
     internal_state->buffer_id =
         static_cast<internal::BufferId>(cfg.target_buffer());
     internal_state->config_hash = config_hash;
@@ -1155,7 +1157,7 @@ TracingMuxerImpl::FindDataSourceRes TracingMuxerImpl::SetupDataSourceImpl(
 // Called by the service of one of the backends.
 void TracingMuxerImpl::StartDataSource(TracingBackendId backend_id,
                                        DataSourceInstanceID instance_id) {
-  PERFETTO_DLOG("Starting data source %" PRIu64, instance_id);
+  PERFETTO_LOG("Starting data source %" PRIu64, instance_id);
   PERFETTO_DCHECK_THREAD(thread_checker_);
 
   auto ds = FindDataSource(backend_id, instance_id);
