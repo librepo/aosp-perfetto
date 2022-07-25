@@ -218,6 +218,8 @@ source_set("storage_full") {
   sources = [
     "importers/additional_modules.cc",
     "importers/additional_modules.h",
+    "importers/android_bugreport/android_bugreport_tokenizer.cc",
+    "importers/android_bugreport/android_bugreport_tokenizer.h",
     "importers/ftrace/binder_tracker.cc",
     "importers/ftrace/binder_tracker.h",
     "importers/ftrace/drm_tracker.cc",
@@ -306,6 +308,7 @@ source_set("storage_full") {
     "types",
     "util",
     "util:gzip",
+    "util:zip_reader",
     "views",
   ]
   if (enable_perfetto_trace_processor_json) {

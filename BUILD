@@ -1514,6 +1514,17 @@ perfetto_filegroup(
     ],
 )
 
+# GN target: //src/trace_processor/util:zip_reader
+perfetto_filegroup(
+    name = "src_trace_processor_util_zip_reader",
+    srcs = [
+        "src/trace_processor/util/streaming_line_reader.cc",
+        "src/trace_processor/util/streaming_line_reader.h",
+        "src/trace_processor/util/zip_reader.cc",
+        "src/trace_processor/util/zip_reader.h",
+    ],
+)
+
 # GN target: //src/trace_processor/views:views
 perfetto_filegroup(
     name = "src_trace_processor_views_views",
@@ -1591,6 +1602,8 @@ perfetto_filegroup(
     srcs = [
         "src/trace_processor/importers/additional_modules.cc",
         "src/trace_processor/importers/additional_modules.h",
+        "src/trace_processor/importers/android_bugreport/android_bugreport_tokenizer.cc",
+        "src/trace_processor/importers/android_bugreport/android_bugreport_tokenizer.h",
         "src/trace_processor/importers/ftrace/binder_tracker.cc",
         "src/trace_processor/importers/ftrace/binder_tracker.h",
         "src/trace_processor/importers/ftrace/drm_tracker.cc",
@@ -4056,6 +4069,7 @@ perfetto_cc_library(
         ":src_trace_processor_util_protozero_to_text",
         ":src_trace_processor_util_stack_traces_util",
         ":src_trace_processor_util_util",
+        ":src_trace_processor_util_zip_reader",
         ":src_trace_processor_views_views",
     ],
     hdrs = [
@@ -4172,6 +4186,7 @@ perfetto_cc_binary(
         ":src_trace_processor_util_protozero_to_text",
         ":src_trace_processor_util_stack_traces_util",
         ":src_trace_processor_util_util",
+        ":src_trace_processor_util_zip_reader",
         ":src_trace_processor_views_views",
         "src/trace_processor/trace_processor_shell.cc",
         "src/trace_processor/util/proto_to_json.cc",
@@ -4344,6 +4359,7 @@ perfetto_cc_binary(
         ":src_trace_processor_util_protozero_to_text",
         ":src_trace_processor_util_stack_traces_util",
         ":src_trace_processor_util_util",
+        ":src_trace_processor_util_zip_reader",
         ":src_trace_processor_views_views",
         ":src_traceconv_lib",
         ":src_traceconv_main",

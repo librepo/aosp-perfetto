@@ -89,7 +89,7 @@ class ZipFile {
   // Seconds since the Epoch. This is effectively time_t on 64 bit platforms.
   uint64_t GetDatetime() const;
 
-  // Returns the modified time in the format %Y-%m-%d %H:%M.
+  // Returns the modified time in the format %Y-%m-%d %H:%M:%S.
   std::string GetDatetimeStr() const;
 
   size_t uncompressed_size() const { return hdr_.uncompressed_size; }
@@ -147,6 +147,9 @@ class ZipReader {
   // Returns a list of all the files discovered so far.
   const std::vector<ZipFile>& files() const { return files_; }
   std::vector<ZipFile>& files() { return files_; }
+
+  // Find a file by its path. O(N).
+  ZipFile* Lookup(const std::string& path);
 
  private:
   // Keeps track of the incremental parsing state of the current zip stream.
