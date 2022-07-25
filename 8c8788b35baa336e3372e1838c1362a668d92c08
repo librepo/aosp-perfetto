@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bce88f4_860a8a75",
+        "filename": "docs/analysis/batch-trace-processor.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-25T16:40:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84dbbfd5_dbb01861",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 11
+      },
+      "revId": "8c8788b35baa336e3372e1838c1362a668d92c08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "137762ea_c32e2069",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0413190e_aaa3f8ad",
+        "filename": "docs/analysis/batch-trace-processor.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-25T16:40:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "137762ea_c32e2069",
+      "range": {
+        "startLine": 68,
+        "startChar": 71,
+        "endLine": 69,
+        "endChar": 15
+      },
+      "revId": "8c8788b35baa336e3372e1838c1362a668d92c08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20bad3b6_6794b8db",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-07-18T14:17:17Z",
       "side": 1,
       "message": "Something is off with whole paragraph: the beginning is hard to read and the sentence is long and noisy. Can you make it cleaner?",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 31
+      },
+      "revId": "8c8788b35baa336e3372e1838c1362a668d92c08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d2d05e0_04ffac04",
+        "filename": "docs/analysis/batch-trace-processor.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-25T16:40:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20bad3b6_6794b8db",
       "range": {
         "startLine": 94,
         "startChar": 0,
@@ -133,6 +205,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4646d4c4_943ca3ef",
+        "filename": "docs/analysis/batch-trace-processor.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-25T16:40:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60198991_4e760265",
+      "range": {
+        "startLine": 105,
+        "startChar": 41,
+        "endLine": 106,
+        "endChar": 46
+      },
+      "revId": "8c8788b35baa336e3372e1838c1362a668d92c08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07ddf121_251da023",
+        "filename": "docs/analysis/batch-trace-processor.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-25T16:40:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5750bfa7_047bb20c",
+      "range": {
+        "startLine": 106,
+        "startChar": 48,
+        "endLine": 106,
+        "endChar": 56
+      },
+      "revId": "8c8788b35baa336e3372e1838c1362a668d92c08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7df12d54_38fafa6f",
@@ -146,6 +266,30 @@
       "writtenOn": "2022-07-18T14:17:17Z",
       "side": 1,
       "message": "Missing \"a\"? I\u0027m not sure about it.",
+      "range": {
+        "startLine": 123,
+        "startChar": 13,
+        "endLine": 123,
+        "endChar": 14
+      },
+      "revId": "8c8788b35baa336e3372e1838c1362a668d92c08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b85f473_f20f1c56",
+        "filename": "docs/analysis/batch-trace-processor.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-25T16:40:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7df12d54_38fafa6f",
       "range": {
         "startLine": 123,
         "startChar": 13,
@@ -179,6 +323,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80b95de0_e4ff2972",
+        "filename": "docs/analysis/batch-trace-processor.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-25T16:40:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9813bc1_c7520db8",
+      "range": {
+        "startLine": 124,
+        "startChar": 58,
+        "endLine": 124,
+        "endChar": 59
+      },
+      "revId": "8c8788b35baa336e3372e1838c1362a668d92c08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df6d696e_d5c0a11b",
@@ -192,6 +360,30 @@
       "writtenOn": "2022-07-18T14:17:17Z",
       "side": 1,
       "message": "I would replace it with \"-\". \"... is the job of the *resolvers* - Python classes associated...\"",
+      "range": {
+        "startLine": 125,
+        "startChar": 56,
+        "endLine": 125,
+        "endChar": 67
+      },
+      "revId": "8c8788b35baa336e3372e1838c1362a668d92c08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23d1ed0f_bf2c5dfa",
+        "filename": "docs/analysis/batch-trace-processor.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-25T16:40:58Z",
+      "side": 1,
+      "message": "Reworded.",
+      "parentUuid": "df6d696e_d5c0a11b",
       "range": {
         "startLine": 125,
         "startChar": 56,
