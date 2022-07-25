@@ -16,6 +16,23 @@
       "message": "PTAL again - had to fix the integration test.",
       "revId": "bec39a8c40561e12100b7445ca36fe100943ded5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fae166b5_b4bedf75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-25T16:45:39Z",
+      "side": 1,
+      "message": "lgtm!",
+      "revId": "bec39a8c40561e12100b7445ca36fe100943ded5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
