@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14cc59c8_2f2cfbba",
+        "filename": "src/trace_processor/importers/ninja/ninja_log_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-25T09:56:48Z",
+      "side": 0,
+      "message": "Sad, it would be nice to keep this feature but I don\u0027t see how we can. The file is only ~one build but the monotonicity of the end timestamp is broken all the time. ninja must have changed at some point (or perhaps there was always situations which broke this rule).",
+      "range": {
+        "startLine": 98,
+        "startChar": 9,
+        "endLine": 98,
+        "endChar": 47
+      },
+      "revId": "e8137e2b16874eec8cb0750baa58d4b429dde319",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
