@@ -743,6 +743,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b0496e99_22454a70",
+        "filename": "docs/quickstart/chrome-tracing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-25T11:44:28Z",
+      "side": 1,
+      "message": "The top ones are a curated set of \"tags\", which enable a subset of the categories below. The list at the bottom can be used to select additional categories.",
+      "parentUuid": "4240b965_28ede0a9",
+      "range": {
+        "startLine": 19,
+        "startChar": 15,
+        "endLine": 19,
+        "endChar": 21
+      },
+      "revId": "f86738114666bec4c8fab2dd0c8aa1ff2a544848",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ad6f838f_cc190e8e",
         "filename": "docs/quickstart/chrome-tracing.md",
         "patchSetId": 3
