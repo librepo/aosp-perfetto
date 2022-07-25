@@ -839,6 +839,7 @@ void TracingMuxerImpl::Initialize(const TracingInitArgs& args) {
         args.shmem_size_hint_kb * 1024;
     rb.producer_conn_args.shmem_page_size_hint_bytes =
         args.shmem_page_size_hint_kb * 1024;
+    PERFETTO_LOG("backend->ConnectProducer");
     rb.producer->Initialize(rb.backend->ConnectProducer(rb.producer_conn_args));
   };
 
@@ -1096,6 +1097,7 @@ TracingMuxerImpl::FindDataSourceRes TracingMuxerImpl::SetupDataSourceImpl(
             "Startup buffer reservations exhausted, dropping data source");
         return FindDataSourceRes();
       }
+      PERFETTO_LOG("Startup buffer reservervation with id: %d", last_reservation+1);
       internal_state->startup_target_buffer_reservation.store(
           ++last_reservation, std::memory_order_relaxed);
     } else {
@@ -1155,7 +1157,7 @@ TracingMuxerImpl::FindDataSourceRes TracingMuxerImpl::SetupDataSourceImpl(
 // Called by the service of one of the backends.
 void TracingMuxerImpl::StartDataSource(TracingBackendId backend_id,
                                        DataSourceInstanceID instance_id) {
-  PERFETTO_DLOG("Starting data source %" PRIu64, instance_id);
+  PERFETTO_LOG("Starting data source %" PRIu64, instance_id);
   PERFETTO_DCHECK_THREAD(thread_checker_);
 
   auto ds = FindDataSource(backend_id, instance_id);
@@ -1287,6 +1289,7 @@ void TracingMuxerImpl::StopDataSource_AsyncEnd(TracingBackendId backend_id,
                                                uint32_t backend_connection_id,
                                                DataSourceInstanceID instance_id,
                                                const FindDataSourceRes& ds) {
+  PERFETTO_LOG("TracingMuxerImpl::StopDataSource_AsyncEnd");
   PERFETTO_DLOG("Ending async stop of data source %" PRIu64, instance_id);
   PERFETTO_DCHECK_THREAD(thread_checker_);
 
@@ -1325,6 +1328,7 @@ void TracingMuxerImpl::StopDataSource_AsyncEnd(TracingBackendId backend_id,
   // The other fields of internal_state are deliberately *not* cleared.
   // See races-related comments of DataSource::Trace().
 
+  PERFETTO_LOG("TracingMuxer::generation_++");
   TracingMuxer::generation_++;
 
   // |backends_| is append-only, Backend instances are always valid.
@@ -1463,26 +1467,32 @@ void TracingMuxerImpl::DestroyStoppedTraceWritersForCurrentThread() {
   auto destroy_stopped_instances = [](DataSourceThreadLocalState& tls) {
     // |tls| has a vector of per-data-source-instance thread-local state.
     DataSourceStaticState* static_state = tls.static_state;
-    if (!static_state)
+    if (!static_state) {
       return;  // Slot not used.
+    }
 
     // Iterate across all possible instances for this data source.
     for (uint32_t inst = 0; inst < kMaxDataSourceInstances; inst++) {
       DataSourceInstanceThreadLocalState& ds_tls = tls.per_instance[inst];
-      if (!ds_tls.trace_writer)
+      if (!ds_tls.trace_writer) {
         continue;
+      }
 
       DataSourceState* ds_state = static_state->TryGet(inst);
+      PERFETTO_LOG("ds_state->buffer_id = %d", ds_state->buffer_id);
+      PERFETTO_LOG("ds_tls.buffer_id = %d", ds_tls.buffer_id);
       if (ds_state &&
           ds_state->muxer_id_for_testing == ds_tls.muxer_id_for_testing &&
           ds_state->backend_id == ds_tls.backend_id &&
           ds_state->backend_connection_id == ds_tls.backend_connection_id &&
           ds_state->buffer_id == ds_tls.buffer_id &&
+          ds_state->startup_target_buffer_reservation == ds_tls.startup_target_buffer_reservation &&
           ds_state->data_source_instance_id == ds_tls.data_source_instance_id) {
+        PERFETTO_LOG("matching stuff for inst = %d", inst);
         continue;
       }
-
       // The DataSource instance has been destroyed or recycled.
+      PERFETTO_LOG(">>>ds_tls.Reset() for instance = %d", inst);
       ds_tls.Reset();  // Will also destroy the |ds_tls.trace_writer|.
     }
   };
@@ -1490,6 +1500,9 @@ void TracingMuxerImpl::DestroyStoppedTraceWritersForCurrentThread() {
   for (size_t ds_idx = 0; ds_idx < kMaxDataSources; ds_idx++) {
     // |tls| has a vector of per-data-source-instance thread-local state.
     DataSourceThreadLocalState& tls = root_tls->data_sources_tls[ds_idx];
+    if (tls.static_state) {
+      PERFETTO_LOG("For DS_index: %zu", ds_idx);
+    }
     destroy_stopped_instances(tls);
   }
   destroy_stopped_instances(root_tls->track_event_tls);
@@ -1883,6 +1896,7 @@ std::unique_ptr<TraceWriterBase> TracingMuxerImpl::CreateTraceWriter(
     uint32_t data_source_instance_index,
     DataSourceState* data_source,
     BufferExhaustedPolicy buffer_exhausted_policy) {
+  PERFETTO_LOG("TracingMuxerImpl::CreateTraceWriter");
   if (PERFETTO_UNLIKELY(data_source->interceptor_id)) {
     // If the session is being intercepted, return a heap-backed trace writer
     // instead. This is safe because all the data given to the interceptor is

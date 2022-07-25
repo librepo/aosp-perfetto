@@ -58,7 +58,7 @@ std::unique_ptr<perfetto::TracingSession> StartTracing() {
   return tracing_session;
 }
 
-void StopTracing(std::unique_ptr<perfetto::TracingSession> tracing_session) {
+void StopTracing(const char* filename, std::unique_ptr<perfetto::TracingSession> tracing_session) {
   // Make sure the last event is closed for this example.
   perfetto::TrackEvent::Flush();
 
@@ -70,12 +70,12 @@ void StopTracing(std::unique_ptr<perfetto::TracingSession> tracing_session) {
   // Note: To save memory with longer traces, you can tell Perfetto to write
   // directly into a file by passing a file descriptor into Setup() above.
   std::ofstream output;
-  output.open("example.pftrace", std::ios::out | std::ios::binary);
+  output.open(filename, std::ios::out | std::ios::binary);
   output.write(&trace_data[0], std::streamsize(trace_data.size()));
   output.close();
   PERFETTO_LOG(
-      "Trace written in example.pftrace file. To read this trace in "
-      "text form, run `./tools/traceconv text example.pftrace`");
+      "Trace written in %s file. To read this trace in "
+      "text form, run `./tools/traceconv text %s`", filename, filename);
 }
 
 void DrawPlayer(int player_number) {
@@ -111,6 +111,10 @@ int main(int, const char**) {
   // Simulate some work that emits trace events.
   DrawGame();
 
-  StopTracing(std::move(tracing_session));
+  StopTracing("example1.pftrace", std::move(tracing_session));
+  auto tracing_session2 = StartTracing();
+  DrawPlayer(2000);
+  StopTracing("example2.pftrace", std::move(tracing_session2));
+
   return 0;
 }

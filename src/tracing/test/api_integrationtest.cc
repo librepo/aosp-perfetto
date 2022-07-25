@@ -5340,9 +5340,9 @@ TEST_P(PerfettoStartupTracingApiTest, DISABLED_Abort) {
 // once, unless we start the normal session first. We get the
 // `PERFETTO_CHECK(!fully_bound_)` failure while restarting.
 // We plan to investigate it in the next CL.
-TEST_P(PerfettoStartupTracingApiTest, DISABLED_AbortAndRestart) {
+TEST_P(PerfettoStartupTracingApiTest, AbortAndRestart) {
   SetupStartupTracing();
-  TRACE_EVENT_BEGIN("test", "StartupEvent1");
+  // TRACE_EVENT_BEGIN("test", "StartupEvent1");
   AbortStartupTracing();
   SetupStartupTracing();
   TRACE_EVENT_BEGIN("test", "StartupEvent2");

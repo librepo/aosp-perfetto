@@ -111,6 +111,7 @@ ProducerIPCClientImpl::ProducerIPCClientImpl(
   if (shared_memory_) {
     // We also expect a valid (unbound) arbiter. Bind it to this endpoint now.
     PERFETTO_CHECK(shared_memory_arbiter_);
+    PERFETTO_LOG("ProducerIPCClientImpl::ProducerIPCClientImpl");
     shared_memory_arbiter_->BindToProducerEndpoint(this, task_runner_);
 
     // If the service accepts our SMB, then it must match our requested page

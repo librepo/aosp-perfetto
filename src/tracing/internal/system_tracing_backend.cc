@@ -37,6 +37,7 @@ SystemTracingBackend::SystemTracingBackend() {}
 
 std::unique_ptr<ProducerEndpoint> SystemTracingBackend::ConnectProducer(
     const ConnectProducerArgs& args) {
+  PERFETTO_LOG("SystemTracingBackend::ConnectProducer");
   PERFETTO_DCHECK(args.task_runner->RunsTasksOnCurrentThread());
 
   std::unique_ptr<SharedMemory> shm;
