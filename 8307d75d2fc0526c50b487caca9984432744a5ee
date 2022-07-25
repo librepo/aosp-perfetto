@@ -46,6 +46,30 @@
       },
       "revId": "8307d75d2fc0526c50b487caca9984432744a5ee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f80e06f_fcb3f62a",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-25T12:15:25Z",
+      "side": 1,
+      "message": "OK, sgtm. Right now, a callsite without std::move() will cause a duplicate copy, but I agree, move-capturing would avoid this in the future.",
+      "parentUuid": "b4f72c86_bab339eb",
+      "range": {
+        "startLine": 250,
+        "startChar": 6,
+        "endLine": 250,
+        "endChar": 29
+      },
+      "revId": "8307d75d2fc0526c50b487caca9984432744a5ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
