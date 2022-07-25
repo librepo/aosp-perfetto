@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c1518bbe_3c5cfdad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-07-25T09:45:23Z",
+      "side": 1,
+      "message": "OK, sounds good.\n\nCouple of things I\u0027ve noticed you can address in follow-up:\n1. The color of the icon has changed when moving to popup menu\n2. I\u0027d just not add the current option as menu item (one you surround with asterisks), but if you want to keep it I think it would be better to add a new optional attribute `bold?: boolean` on PopupMenuItem to render it in bold font (considering the absent value to be false to avoid changing the existing ones)",
+      "parentUuid": "a235e83f_d840ada2",
+      "revId": "d6fdd661fef2dd7052c1f7ac0416bfe17b8b5bee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "afe83a8c_c7602926",
         "filename": "ui/src/tracks/counter/index.ts",
         "patchSetId": 1
