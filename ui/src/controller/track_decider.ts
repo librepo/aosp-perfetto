@@ -69,6 +69,7 @@ const MEM_DMA = 'mem.dma_buffer';
 const MEM_ION = 'mem.ion';
 const F2FS_IOSTAT_TAG = 'f2fs_iostat.';
 const F2FS_IOSTAT_GROUP_NAME = 'f2fs_iostat';
+const BUDDY_INFO_TAG = 'mem.buddyinfo';
 
 export async function decideTracks(
     engineId: string, engine: Engine): Promise<DeferredAction[]> {
@@ -470,6 +471,60 @@ class TrackDecider {
         engineId: this.engineId,
         kind: 'NullTrack',
         trackKindPriority: TrackKindPriority.ORDINARY,
+        name: groupName,
+        trackGroup: undefined,
+        config: {},
+      });
+
+      const addGroup = Actions.addTrackGroup({
+        engineId: this.engineId,
+        summaryTrackId,
+        name: groupName,
+        id: value,
+        collapsed: true,
+      });
+      this.addTrackGroupActions.push(addGroup);
+    }
+  }
+
+  async groupGlobalBuddyInfoTracks(): Promise<void> {
+    const buddyInfoTracks: AddTrackArgs[] = [];
+    const devMap = new Map<string, string>();
+
+    for (const track of this.tracksToAdd) {
+      if (track.name.startsWith(BUDDY_INFO_TAG)) {
+        buddyInfoTracks.push(track);
+      }
+    }
+
+    if (buddyInfoTracks.length === 0) {
+      return;
+    }
+
+    for (const track of buddyInfoTracks) {
+      const tokens = track.name.split('[');
+      const node = tokens[1].slice(0, -1);
+      const zone = tokens[2].slice(0, -1);
+      const order = tokens[3].slice(0, -1);
+      const size = tokens[4].slice(0, -1);
+
+      const groupName = 'Node: ' + node + ' Zone: ' + zone;
+      if (!devMap.has(groupName)) {
+        devMap.set(groupName, uuidv4());
+      }
+      track.name = 'Order: ' + order + ' Size: ' + size;
+      track.trackGroup = devMap.get(groupName);
+    }
+
+    for (const [key, value] of devMap) {
+      const groupName = key;
+      const summaryTrackId = uuidv4();
+
+      this.tracksToAdd.push({
+        id: summaryTrackId,
+        engineId: this.engineId,
+        kind: 'NullTrack',
+        trackKindPriority: TrackKindPriority.MAIN_THREAD,
         name: groupName,
         trackGroup: undefined,
         config: {},
@@ -1366,6 +1421,7 @@ class TrackDecider {
     await this.addAnnotationTracks();
     await this.groupGlobalIonTracks();
     await this.groupGlobalF2fsIostatTracks();
+    await this.groupGlobalBuddyInfoTracks();
 
     // Pre-group all kernel "threads" (actually processes) if this is a linux
     // system trace. Below, addProcessTrackGroups will skip them due to an
