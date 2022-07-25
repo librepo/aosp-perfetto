@@ -70,6 +70,30 @@
       },
       "revId": "8307d75d2fc0526c50b487caca9984432744a5ee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d946dc2f_6d5e4de5",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-25T19:09:59Z",
+      "side": 1,
+      "message": "yes.. That mistaken callsite without std::move could have resulted into compilation error if we could take this param as `\u0026\u0026`... but our style-guides are super-rigid .. you know 😄\n\nIn all those discussion threads, there was a very strong bias towards mitigating human error of type `what-if function doesn\u0027t really consume the type... it might surprise some C++ developer who believe std::move will move the object\"`,\n\ncompare to more reasonable human error of type : \"What if a developer forgets to pass an object without std::move to silently cause a copy\"..\n\n\nIMHO: Type-2 human error should be given more weightage because:\n\n1). Mistakes a call-site are more likely to happen, compare to mistakes at function definition, because a function is defined once but called N number of times.\n\n2). Even if a function doesn\u0027t \"consume\" the object and some developer end up depending on the behaviour of moved-from object (even if it\u0027s only about destructor), it is really a much more dangerous  code smell, which should be fixed instead of banning the functions from taking rvalue references.\n\n3). Why make a style-guide so rigid that, even if developer of a function guarantees the object will be consumed, style-guide still doesn\u0027t allow them to take rvalue references.. If someone says those  \"guarantees\" are not provable (using automated tools), then how about other kind of \"guarantees\" (using comments) that we declare for a function, everywhere in our code and their caller depending on those guarantees.",
+      "parentUuid": "2f80e06f_fcb3f62a",
+      "range": {
+        "startLine": 250,
+        "startChar": 6,
+        "endLine": 250,
+        "endChar": 29
+      },
+      "revId": "8307d75d2fc0526c50b487caca9984432744a5ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
