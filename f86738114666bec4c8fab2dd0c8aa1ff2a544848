@@ -767,6 +767,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bf790cc3_428c3036",
+        "filename": "docs/quickstart/chrome-tracing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-07-25T12:25:38Z",
+      "side": 1,
+      "message": "I enabled all top tags, but no subset of the bottom categories were automatically enabled https://screenshot.googleplex.com/JVQzikxUoMmn9Ch.",
+      "parentUuid": "b0496e99_22454a70",
+      "range": {
+        "startLine": 19,
+        "startChar": 15,
+        "endLine": 19,
+        "endChar": 21
+      },
+      "revId": "f86738114666bec4c8fab2dd0c8aa1ff2a544848",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ad6f838f_cc190e8e",
         "filename": "docs/quickstart/chrome-tracing.md",
         "patchSetId": 3
