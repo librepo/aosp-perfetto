@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d2e2d41_5f27a217",
+        "filename": "test/data/ui-screenshots/ui-chrome_rendering_desktop_expand_browser_proc.png.sha256",
+        "patchSetId": 13
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-25T11:14:56Z",
+      "side": 1,
+      "message": "Ah interesting, I see the UI magically displays this arg in the process tracks? It\u0027s possibly a little redundant in some cases.\n\n+ddrone FYI",
+      "revId": "5773c9ab1246bce9e2baff6f2c2ae22a5fd91505",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

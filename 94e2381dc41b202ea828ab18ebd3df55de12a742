@@ -141,6 +141,30 @@
       },
       "revId": "94e2381dc41b202ea828ab18ebd3df55de12a742",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7effb8a6_57a54c79",
+        "filename": "test/trace_processor/chrome/chrome_processes_type_test.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-25T11:14:56Z",
+      "side": 1,
+      "message": "Great!",
+      "parentUuid": "f8b198a2_113532a3",
+      "range": {
+        "startLine": 20,
+        "startChar": 26,
+        "endLine": 20,
+        "endChar": 37
+      },
+      "revId": "94e2381dc41b202ea828ab18ebd3df55de12a742",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
