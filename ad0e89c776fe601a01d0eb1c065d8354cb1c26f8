@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87a24899_1796f04d",
+        "filename": "src/trace_processor/metrics/sql/android/jank/query_functions.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-25T13:26:20Z",
+      "side": 1,
+      "message": "I just realised this is not going to work - you cannot reliably drop views inside a function call. The RUN_METRIC call calls DROP VIEW and so will inevitably break with \"schema failure\" issues in SQLite.",
+      "range": {
+        "startLine": 47,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 130
+      },
+      "revId": "ad0e89c776fe601a01d0eb1c065d8354cb1c26f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
