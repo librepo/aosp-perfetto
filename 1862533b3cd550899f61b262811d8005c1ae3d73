@@ -33,6 +33,24 @@
       "message": "As I suspected, I just got a flake on\n\nPerfettoAndroidIntegrationTest.TestKmemActivity on https://ci.perfetto.dev/#!/logs/20220725202501--cls-2162461-1--android-clang-arm-asan",
       "revId": "1862533b3cd550899f61b262811d8005c1ae3d73",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd3043fd_91422293",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-25T23:01:29Z",
+      "side": 1,
+      "message": "I see.. Will dig deep into it further.\n\nIn this test failure, we are doing this:\n\n```\n  for (int i \u003d 0; i \u003c 100000; i++) {\n    TRACE_EVENT_BEGIN(\"test\", \"StartupEvent\");\n  }\n```\n\nto test the drop policy.. i.e. we are testing that packets are getting dropped when startup buffer cannot take more. I suspect it might be causing problems with other producers in service.",
+      "parentUuid": "b6984337_1318cd3d",
+      "revId": "1862533b3cd550899f61b262811d8005c1ae3d73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
