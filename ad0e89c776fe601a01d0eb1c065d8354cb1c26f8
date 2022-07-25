@@ -22,6 +22,30 @@
       },
       "revId": "ad0e89c776fe601a01d0eb1c065d8354cb1c26f8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7823054_5ae39151",
+        "filename": "src/trace_processor/metrics/sql/android/jank/query_functions.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2022-07-25T17:44:55Z",
+      "side": 1,
+      "message": "So in batch processing I expect DROP VIEW calls to be no-op - table_name_prefix should ensure all table names are unique.\n\nIn ad-hoc querying through the UI, I\u0027ve used ANDROID_JANK_CORRELATE_FRAME_SLICE (which means fixed table_name_prefix \u003d actually dropping views) and actually never run into problems with it. I think it might be ok to leave this as is - WDYT?",
+      "parentUuid": "87a24899_1796f04d",
+      "range": {
+        "startLine": 47,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 130
+      },
+      "revId": "ad0e89c776fe601a01d0eb1c065d8354cb1c26f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
