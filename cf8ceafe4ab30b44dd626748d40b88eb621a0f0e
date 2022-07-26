@@ -52,6 +52,24 @@
       "parentUuid": "3a8abf45_b99658b8",
       "revId": "cf8ceafe4ab30b44dd626748d40b88eb621a0f0e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20ea2492_720a0311",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-07-26T14:55:38Z",
+      "side": 1,
+      "message": "Yep, Ryan is spot on — the problem with the alias is that the values are still ugly and I can\u0027t just add an alias through `using` and use it as a regular enum.",
+      "parentUuid": "944fb77b_08443530",
+      "revId": "cf8ceafe4ab30b44dd626748d40b88eb621a0f0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
