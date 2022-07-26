@@ -34,6 +34,24 @@
       "parentUuid": "76127123_95472551",
       "revId": "cf8ceafe4ab30b44dd626748d40b88eb621a0f0e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "944fb77b_08443530",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-07-26T12:38:52Z",
+      "side": 1,
+      "message": "To add: relevant excerpt from protoc\u0027s output: https://godbolt.org/z/q3xncnKeG",
+      "parentUuid": "3a8abf45_b99658b8",
+      "revId": "cf8ceafe4ab30b44dd626748d40b88eb621a0f0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
