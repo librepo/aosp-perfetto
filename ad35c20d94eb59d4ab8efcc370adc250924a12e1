@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4efb7b9c_3f81727b",
+        "filename": "src/trace_processor/util/zip_reader_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2022-07-26T23:16:00Z",
+      "side": 1,
+      "message": "optional nit: this doesn\u0027t need to move, would reduce diff size to leave it where it is.",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 146,
+        "endChar": 1
+      },
+      "revId": "ad35c20d94eb59d4ab8efcc370adc250924a12e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
