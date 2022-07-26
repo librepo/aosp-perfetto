@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87d05a85_ca20fda3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-07-26T12:50:44Z",
+      "side": 1,
+      "message": "Thanks a lot, other than the comments below, LGTM!\n\nAs Primiano suggested separately, we need SELinux rules to allow traced_probes to read /proc/buddyinfo, when traced_probes is running as a system daemon in android builds (as opposed to when traced_probes is \"sideloaded\" via adb).\n\nAdding the following lines:\n\n```\n# Allow read access to /proc/buddyinfo.\nallow traced_probes proc_buddyinfo:file r_file_perms;\n```\n\nto system/sepolicy/private/traced_probes.te ([here](https://cs.android.com/android/platform/superproject/+/master:system/sepolicy/private/traced_probes.te;l\u003d91;drc\u003d37888b33ba0a66ca50335b02797ef6bf099ce2cf)) fixed the issue for me.\n\nCould you please send a CL for that as well (it should be submitted together with this)?",
+      "revId": "849b73e7e4a65cb99f03283522f28a0bc49ff4e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81b264e0_acfa2075",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-07-26T12:50:44Z",
+      "side": 1,
+      "message": "Why do we need the order, if we already have size?",
+      "range": {
+        "startLine": 298,
+        "startChar": 70,
+        "endLine": 298,
+        "endChar": 75
+      },
+      "revId": "849b73e7e4a65cb99f03283522f28a0bc49ff4e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5801b253_184699a8",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-07-26T12:50:44Z",
+      "side": 1,
+      "message": "In order to reduce log spam I would remove this. Furthermore PERFETTO_PLOG prints errno, and errno is not necessarily set here.\n\nThe error message logged at the beginning of a tracing session in OpenReadOnly() should be enough, I think.",
+      "range": {
+        "startLine": 239,
+        "startChar": 4,
+        "endLine": 239,
+        "endChar": 52
+      },
+      "revId": "849b73e7e4a65cb99f03283522f28a0bc49ff4e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8980d51_d6995ab3",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-07-26T12:50:44Z",
+      "side": 1,
+      "message": "I think the groupName should be prefixed by \u0027Memory buddyinfo\u0027 or something like that.",
+      "range": {
+        "startLine": 553,
+        "startChar": 12,
+        "endLine": 553,
+        "endChar": 21
+      },
+      "revId": "849b73e7e4a65cb99f03283522f28a0bc49ff4e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72a8139b_acfef450",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-07-26T12:50:44Z",
+      "side": 1,
+      "message": "Given that we already display the size, do we also need to display the order? Is it a useful piece of information?",
+      "range": {
+        "startLine": 557,
+        "startChar": 19,
+        "endLine": 557,
+        "endChar": 39
+      },
+      "revId": "849b73e7e4a65cb99f03283522f28a0bc49ff4e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
