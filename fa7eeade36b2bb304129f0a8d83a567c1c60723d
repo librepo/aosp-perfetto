@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb41c82e_28e47ca3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-26T16:53:44Z",
+      "side": 1,
+      "message": "Couple of small things, in general looks fine, but I want to have another think about some of the dragging logic.",
+      "revId": "fa7eeade36b2bb304129f0a8d83a567c1c60723d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea882c71_cae5c12b",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 1085,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-26T16:53:44Z",
+      "side": 1,
+      "message": "Does it actually swap the elements? or insert \u0027from\u0027 either before or after \u0027to\u0027.",
+      "range": {
+        "startLine": 1085,
+        "startChar": 17,
+        "endLine": 1085,
+        "endChar": 34
+      },
+      "revId": "fa7eeade36b2bb304129f0a8d83a567c1c60723d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cc15b9c_a5f9da26",
+        "filename": "ui/src/frontend/pivot_table_redux_types.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-26T16:53:44Z",
+      "side": 1,
+      "message": "nit: boolean",
+      "range": {
+        "startLine": 52,
+        "startChar": 66,
+        "endLine": 52,
+        "endChar": 67
+      },
+      "revId": "fa7eeade36b2bb304129f0a8d83a567c1c60723d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c79f57a7_8843e9a6",
+        "filename": "ui/src/frontend/pivot_table_redux_types.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-26T16:53:44Z",
+      "side": 1,
+      "message": "nit: void",
+      "range": {
+        "startLine": 65,
+        "startChar": 61,
+        "endLine": 65,
+        "endChar": 62
+      },
+      "revId": "fa7eeade36b2bb304129f0a8d83a567c1c60723d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3bcd3f4_2d60d52e",
+        "filename": "ui/src/frontend/reorderable_cells.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-26T16:53:44Z",
+      "side": 1,
+      "message": "nit: missing newline",
+      "revId": "fa7eeade36b2bb304129f0a8d83a567c1c60723d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e14d259a_f533f5ff",
+        "filename": "ui/src/frontend/reorderable_cells.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-26T16:53:44Z",
+      "side": 1,
+      "message": "not sure this is needed?",
+      "range": {
+        "startLine": 146,
+        "startChar": 62,
+        "endLine": 146,
+        "endChar": 67
+      },
+      "revId": "fa7eeade36b2bb304129f0a8d83a567c1c60723d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
