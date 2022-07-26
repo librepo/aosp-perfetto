@@ -839,6 +839,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b6327e65_0778f400",
+        "filename": "docs/quickstart/chrome-tracing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-07-26T10:10:42Z",
+      "side": 1,
+      "message": "Lets capture this confusion in docs at the moment. And say\n\n```\nSelect which categories (or top level tags) in the **Chrome** probe section that you want.\n\u003e Note: top level tags enable a bunch of related categories, there is currently no direct way to see them when targeting Chrome, however you can switch the target to \"android\" and then see the categories in the generated config in the \"Recording Command\" section if you are curious.\n```",
+      "parentUuid": "3bc41677_960c50d1",
+      "range": {
+        "startLine": 19,
+        "startChar": 15,
+        "endLine": 19,
+        "endChar": 21
+      },
+      "revId": "f86738114666bec4c8fab2dd0c8aa1ff2a544848",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ad6f838f_cc190e8e",
         "filename": "docs/quickstart/chrome-tracing.md",
         "patchSetId": 3
