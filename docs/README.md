@@ -161,7 +161,7 @@ For bugs affecting Android or the tracing internals:
 
 For bugs affecting Chrome Tracing:
 
-* Use http://crbug.com `Component:Speed>Tracing label:Perfetto`.
+* Use [crbug.com](https://bugs.chromium.org/p/chromium/issues/list?q=component%3ASpeed%3ETracing%20label%3APerfetto).
 
 [ftrace]: https://www.kernel.org/doc/Documentation/trace/ftrace.txt
 [chrome-tracing]: https://www.chromium.org/developers/how-tos/trace-event-profiling-tool
