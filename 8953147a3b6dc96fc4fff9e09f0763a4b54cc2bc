@@ -1,6 +1,52 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb2ea934_20e5bc2a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-26T21:55:38Z",
+      "side": 1,
+      "message": "nit: traced_probes (traced* is the service component so people reading will be confused)\n\n*I know the probes code is under src/traced/probes we want to move it to src/traced_probes at some point but there is always more important stuff to do.",
+      "range": {
+        "startLine": 12,
+        "startChar": 40,
+        "endLine": 12,
+        "endChar": 46
+      },
+      "revId": "8953147a3b6dc96fc4fff9e09f0763a4b54cc2bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "569eb027_e578e96c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-26T21:55:38Z",
+      "side": 1,
+      "message": "nit: convert",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 6
+      },
+      "revId": "8953147a3b6dc96fc4fff9e09f0763a4b54cc2bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "da01b624_0e335380",
@@ -14,6 +60,115 @@
       "writtenOn": "2022-07-26T21:29:04Z",
       "side": 1,
       "message": "I\u0027m still new to Gerrit (I come from Google3 \u0026 Critique), if I should be doing something different, please let me know!",
+      "revId": "8953147a3b6dc96fc4fff9e09f0763a4b54cc2bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc1ca79f_09e5538d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-26T21:55:38Z",
+      "side": 1,
+      "message": "Great! Thanks for moving that :) Bunch of small comments but lgtm after those.",
+      "revId": "8953147a3b6dc96fc4fff9e09f0763a4b54cc2bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5329eb00_f9977ec4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-26T21:55:38Z",
+      "side": 1,
+      "message": "No this is great :) (I know the feeling - Critique is still a mysterious place to me even after a lot CL\u0027s there over the years).\n\nOne thing: If you want to start the presubmit bots you have to manually click Presubmit-Ready: +1 (https://screenshot.googleplex.com/BVfmzyd4RkWqHeQ) unlike in cr/ where I think that happens automatically when you post(?)",
+      "parentUuid": "da01b624_0e335380",
+      "revId": "8953147a3b6dc96fc4fff9e09f0763a4b54cc2bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6228a28d_d01361ec",
+        "filename": "src/kernel_utils/syscall_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-26T21:55:38Z",
+      "side": 1,
+      "message": "nit: Please add copyright header:\n\n```\n/*\n * Copyright (C) 2022 The Android Open Source Project\n *\n * Licensed under the Apache License, Version 2.0 (the \"License\");\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n *      http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific language governing permissions and\n * limitations under the License.\n */\n ```",
+      "revId": "8953147a3b6dc96fc4fff9e09f0763a4b54cc2bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0c5e933_57fc057b",
+        "filename": "src/kernel_utils/syscall_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-26T21:55:38Z",
+      "side": 1,
+      "message": "nit: newline between namespace and template",
+      "revId": "8953147a3b6dc96fc4fff9e09f0763a4b54cc2bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2742fbc_2704e952",
+        "filename": "src/kernel_utils/syscall_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-26T21:55:38Z",
+      "side": 1,
+      "message": "nit: newline above",
+      "revId": "8953147a3b6dc96fc4fff9e09f0763a4b54cc2bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bf949b4_c6e1f98d",
+        "filename": "src/kernel_utils/syscall_table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-26T21:55:38Z",
+      "side": 1,
+      "message": "Since SyscallTable is small (2x word size) and this never returns nullptr (the failure case returns a SyscallTable with kSyscalls_Unknown) this could just return SyscallTable I think unless I\u0027m missing something. Up to you though.",
+      "range": {
+        "startLine": 47,
+        "startChar": 9,
+        "endLine": 47,
+        "endChar": 25
+      },
       "revId": "8953147a3b6dc96fc4fff9e09f0763a4b54cc2bc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
