@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8a7015d_c48b2326",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-07-26T19:50:16Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "4906d91eb7fd1873baa8f16927f8cac0aa4830fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79e76f76_081615ee",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-07-26T19:50:16Z",
+      "side": 1,
+      "message": "This is fine to keep.\n\nJust wanted to mention that I would\u0027ve probably done it in one assignment, and perhaps simplified the pathname case where sizeof(struct) is also correct. Something like:\n```\n      socklen_t size \u003d\n          (saddr.sun_path[0] !\u003d \u0027\\0\u0027)\n              ? sizeof(saddr)\n              : static_cast\u003csocklen_t\u003e(\n                    __builtin_offsetof(sockaddr_un, sun_path) + name_len);\n\n```",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 15
+      },
+      "revId": "4906d91eb7fd1873baa8f16927f8cac0aa4830fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45c1fa82_b314973a",
+        "filename": "src/base/unix_socket_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 964,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-07-26T19:50:16Z",
+      "side": 1,
+      "message": "PERFETTO_EINTR() if you want to be pedantic (also below)",
+      "range": {
+        "startLine": 964,
+        "startChar": 15,
+        "endLine": 964,
+        "endChar": 22
+      },
+      "revId": "4906d91eb7fd1873baa8f16927f8cac0aa4830fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
