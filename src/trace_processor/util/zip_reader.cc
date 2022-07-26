@@ -186,6 +186,16 @@ base::Status ZipReader::Parse(const void* data, size_t len) {
   return base::OkStatus();
 }
 
+ZipFile* ZipReader::Lookup(const std::string& path) {
+  ZipFile* res = nullptr;
+  // In case of conflicts (same file showing twice) pick the last entry.
+  for (ZipFile& zf : files_) {
+    if (zf.name() == path)
+      res = &zf;
+  }
+  return res;
+}
+
 ZipFile::ZipFile() = default;
 ZipFile::~ZipFile() = default;
 ZipFile::ZipFile(ZipFile&& other) noexcept = default;
