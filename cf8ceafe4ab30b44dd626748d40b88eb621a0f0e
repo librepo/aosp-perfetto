@@ -124,6 +124,24 @@
       "parentUuid": "ace89e98_bdc4234d",
       "revId": "cf8ceafe4ab30b44dd626748d40b88eb621a0f0e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b9dd878_4affd1ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-07-26T21:56:31Z",
+      "side": 1,
+      "message": "The best example that comes to my mind is ShouldSwapBrowsingInstance [1]. This enum exists just for the metrics purposes, but currently we have to have two separate enums (one proto and one \"real\" one) with very ugly conversion layer. It works, but I\u0027m rather worried that the same model won\u0027t scale well to adding more trace event coverage to key Chromium components.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:content/browser/renderer_host/render_frame_host_manager.cc;l\u003d202;drc\u003d36f60db163771c93f7f48b6171ca6fc7e1fd5455\n\nRe: compat layer — how much are we actually worried about the compilation speed? TBH, it seems unlikely to me that a single translation unit will include more than a handful of protozero headers.\n\nAlso, if we believe in that everyone \"pretends the enum really is nested in the message class.\", we can drop the compat layer and just use the new naming scheme.\n\n\nRe: open-ended rambling: the problem is forward declaration — any proto message can use a nested enum from another message as a field, which means that the declaration of the enum needs to be available by the time we are defining the class using it.\n\n\nOverall my take here is that patch switches the mangling scheme for the nested enum values (namespace-based rather than value-based), but as users shouldn\u0027t really use it anyway, I think that this is still overall very similar to what libprotobuf does.",
+      "parentUuid": "a9ec44bc_b1f06463",
+      "revId": "cf8ceafe4ab30b44dd626748d40b88eb621a0f0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
