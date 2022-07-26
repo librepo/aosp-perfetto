@@ -16,6 +16,24 @@
       "message": "Hmm IIRC I copied that pattern from the official libprotobuf codegen.\nIs there a reason why we need to change this, not clear to me.\n\nthe OuterClass_Enum_VALUE is not mean to be used by anybody.\nEverybody is meaning to use the alias created by the codegen \n```\nclass Profiling : public ::protozero::Message {\n  using StackUnwindError \u003d ::perfetto::protos::pbzero::Profiling_StackUnwindError;\n```\n\nwhat is the problem you are trying to solve?",
       "revId": "cf8ceafe4ab30b44dd626748d40b88eb621a0f0e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a8abf45_b99658b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-07-26T12:26:25Z",
+      "side": 1,
+      "message": "Here\u0027s a godbolt of what, I believe, is being adressed: https://godbolt.org/z/hnq7Y5os5\n\nIn that you have to skip the enum name when using the convenience aliases:\n* doesn\u0027t exist: `perfetto::protos::pbzero::TracePacket::SequenceFlags::SEQ_UNSPECIFIED`\n* exists: `perfetto::protos::pbzero::TracePacket::SEQ_UNSPECIFIED`\n\nWhich means you can\u0027t just write:\n```\nusing SequenceFlags \u003d perfetto::protos::pbzero::TracePacket::SequenceFlags;\n```\nAnd pretend it\u0027s a normal enum.\n\n(I\u0027ll take a look at the CL by EOD, need to relearn what protoc does, which I believe has the same problem, so then it becomes a question of whether we want to diverge for ergonomics)",
+      "parentUuid": "76127123_95472551",
+      "revId": "cf8ceafe4ab30b44dd626748d40b88eb621a0f0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
