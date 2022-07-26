@@ -62,6 +62,30 @@
       },
       "revId": "4906d91eb7fd1873baa8f16927f8cac0aa4830fc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "775da14c_20e0390f",
+        "filename": "src/base/unix_socket_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 964,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-26T23:32:34Z",
+      "side": 1,
+      "message": "Nahh, on AF_UNIX connect() doesn\u0027t block from what I can tell from unix_stream_connect in af_unix.c, in fact always returns immediately in both cases. There shoudl be no path where you end up in a waiting chain.",
+      "parentUuid": "45c1fa82_b314973a",
+      "range": {
+        "startLine": 964,
+        "startChar": 15,
+        "endLine": 964,
+        "endChar": 22
+      },
+      "revId": "4906d91eb7fd1873baa8f16927f8cac0aa4830fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
