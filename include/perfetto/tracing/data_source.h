@@ -372,12 +372,16 @@ class DataSource : public DataSourceBase {
     //   to a stopped session. This is not really wrong, as we don't give any
     //   guarantee on the global atomicity of the stop. In the worst case the
     //   service will reject the data commit if this arrives too late.
-
+    PERFETTO_LOG("+++Checking generation matching");
     if (PERFETTO_UNLIKELY(
             tls_state_->root_tls->generation !=
             tracing_impl->generation(std::memory_order_relaxed))) {
       // Will update root_tls->generation.
+      PERFETTO_LOG(">>>>>>>>>>>> generation did NOT match");
       tracing_impl->DestroyStoppedTraceWritersForCurrentThread();
+      PERFETTO_LOG("Done DestroyStoppedTraceWritersForCurrentThread");
+    } else {
+      PERFETTO_LOG("generation matched");
     }
 
     for (uint32_t i = 0; i < kMaxDataSourceInstances; i++) {
@@ -411,7 +415,9 @@ class DataSource : public DataSourceBase {
       // handshaking to make this extremely unrealistic.
 
       auto& tls_inst = tls_state_->per_instance[i];
+      PERFETTO_LOG("++Checking trace_writer, instance = %d", i);
       if (PERFETTO_UNLIKELY(!tls_inst.trace_writer)) {
+        PERFETTO_LOG("trace_writer not found");
         // Here we need an acquire barrier, which matches the release-store made
         // by TracingMuxerImpl::SetupDataSource(), to ensure that the backend_id
         // and buffer_id are consistent.
@@ -424,6 +430,7 @@ class DataSource : public DataSourceBase {
         tls_inst.backend_id = instance_state->backend_id;
         tls_inst.backend_connection_id = instance_state->backend_connection_id;
         tls_inst.buffer_id = instance_state->buffer_id;
+        tls_inst.startup_target_buffer_reservation = instance_state->startup_target_buffer_reservation;
         tls_inst.data_source_instance_id =
             instance_state->data_source_instance_id;
         tls_inst.is_intercepted = instance_state->interceptor_id != 0;
