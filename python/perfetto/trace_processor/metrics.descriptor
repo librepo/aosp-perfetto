@@ -619,8 +619,8 @@ maxRuntime$
 name (	RnameY
 threads (2?.perfetto.protos.AndroidSimpleperfMetric.PerfEventMetric.ThreadRthreads
 total (Rtotal
-ß(
-4protos/perfetto/metrics/android/startup_metric.protoperfetto.protos6protos/perfetto/metrics/android/process_metadata.proto"Ý'
+‚)
+4protos/perfetto/metrics/android/startup_metric.protoperfetto.protos6protos/perfetto/metrics/android/process_metadata.proto"€(
 AndroidStartupMetricG
 startup (2-.perfetto.protos.AndroidStartupMetric.StartupRstartupà
 TaskStateBreakdown$
@@ -697,10 +697,11 @@ firstFrame¡
 installd_running (RinstalldRunning<
 broadcast_dispatched_count (RbroadcastDispatchedCount8
 broadcast_received_count (RbroadcastReceivedCountF
- most_active_non_launch_processes (	RmostActiveNonLaunchProcesses‰
+ most_active_non_launch_processes (	RmostActiveNonLaunchProcesses¬
 Startup
 
 startup_id (R	startupId!
+startup_type (	RstartupType!
 package_name (	RpackageName!
 process_name (	RprocessNameN
 
