@@ -255,6 +255,30 @@
       },
       "revId": "e73b642d2f8de6a90aad120c203bf12ccfb033b8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a17e924a_f7508701",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-07-26T10:21:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb3c7f2d_3cfbd7b2",
+      "range": {
+        "startLine": 659,
+        "startChar": 0,
+        "endLine": 665,
+        "endChar": 29
+      },
+      "revId": "e73b642d2f8de6a90aad120c203bf12ccfb033b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
