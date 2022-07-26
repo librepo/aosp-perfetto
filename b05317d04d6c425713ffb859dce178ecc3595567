@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "889d3498_b70767a7",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-26T13:57:01Z",
+      "side": 1,
+      "message": "I removed the mem counter rule and added what Simon was actually interested in (power). I\u0027ve put a comment back for it.",
+      "parentUuid": "bd4931e0_d824a6d5",
+      "range": {
+        "startLine": 89,
+        "startChar": 2,
+        "endLine": 91,
+        "endChar": 25
+      },
+      "revId": "b05317d04d6c425713ffb859dce178ecc3595567",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa1729c9_1fc60063",
