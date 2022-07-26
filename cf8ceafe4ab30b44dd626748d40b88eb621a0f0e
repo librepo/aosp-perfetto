@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76127123_95472551",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-26T10:55:39Z",
+      "side": 1,
+      "message": "Hmm IIRC I copied that pattern from the official libprotobuf codegen.\nIs there a reason why we need to change this, not clear to me.\n\nthe OuterClass_Enum_VALUE is not mean to be used by anybody.\nEverybody is meaning to use the alias created by the codegen \n```\nclass Profiling : public ::protozero::Message {\n  using StackUnwindError \u003d ::perfetto::protos::pbzero::Profiling_StackUnwindError;\n```\n\nwhat is the problem you are trying to solve?",
+      "revId": "cf8ceafe4ab30b44dd626748d40b88eb621a0f0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
