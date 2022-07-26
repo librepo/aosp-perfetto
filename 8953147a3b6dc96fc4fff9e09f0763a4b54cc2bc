@@ -49,6 +49,54 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "99b14e01_febdf385",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1952030
+      },
+      "writtenOn": "2022-07-26T22:55:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "569eb027_e578e96c",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 6
+      },
+      "revId": "8953147a3b6dc96fc4fff9e09f0763a4b54cc2bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b7189da_8cde42e9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1952030
+      },
+      "writtenOn": "2022-07-26T22:55:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb2ea934_20e5bc2a",
+      "range": {
+        "startLine": 12,
+        "startChar": 40,
+        "endLine": 12,
+        "endChar": 46
+      },
+      "revId": "8953147a3b6dc96fc4fff9e09f0763a4b54cc2bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "da01b624_0e335380",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -116,6 +164,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dac631e7_8989ecfe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952030
+      },
+      "writtenOn": "2022-07-26T22:55:21Z",
+      "side": 1,
+      "message": "Hah, well if you ever need Critique help I\u0027m happy to return the favor.",
+      "parentUuid": "5329eb00_f9977ec4",
+      "revId": "8953147a3b6dc96fc4fff9e09f0763a4b54cc2bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d95d03f_bc924d12",
@@ -129,6 +195,24 @@
       "writtenOn": "2022-07-26T22:02:59Z",
       "side": 1,
       "message": "need: `\"../../base\",` here for `base::Optional`",
+      "revId": "8953147a3b6dc96fc4fff9e09f0763a4b54cc2bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87092e30_e8740d05",
+        "filename": "src/kernel_utils/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1952030
+      },
+      "writtenOn": "2022-07-26T22:55:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d95d03f_bc924d12",
       "revId": "8953147a3b6dc96fc4fff9e09f0763a4b54cc2bc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -150,6 +234,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ecdf6fb_ef34391c",
+        "filename": "src/kernel_utils/syscall_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952030
+      },
+      "writtenOn": "2022-07-26T22:55:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6228a28d_d01361ec",
+      "revId": "8953147a3b6dc96fc4fff9e09f0763a4b54cc2bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0c5e933_57fc057b",
@@ -163,6 +265,24 @@
       "writtenOn": "2022-07-26T21:55:38Z",
       "side": 1,
       "message": "nit: newline between namespace and template",
+      "revId": "8953147a3b6dc96fc4fff9e09f0763a4b54cc2bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "467d16dc_2ee9702c",
+        "filename": "src/kernel_utils/syscall_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1952030
+      },
+      "writtenOn": "2022-07-26T22:55:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0c5e933_57fc057b",
       "revId": "8953147a3b6dc96fc4fff9e09f0763a4b54cc2bc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -184,6 +304,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b32ad64_116a22a2",
+        "filename": "src/kernel_utils/syscall_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1952030
+      },
+      "writtenOn": "2022-07-26T22:55:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2742fbc_2704e952",
+      "revId": "8953147a3b6dc96fc4fff9e09f0763a4b54cc2bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7bf949b4_c6e1f98d",
@@ -197,6 +335,30 @@
       "writtenOn": "2022-07-26T21:55:38Z",
       "side": 1,
       "message": "Since SyscallTable is small (2x word size) and this never returns nullptr (the failure case returns a SyscallTable with kSyscalls_Unknown) this could just return SyscallTable I think unless I\u0027m missing something. Up to you though.",
+      "range": {
+        "startLine": 47,
+        "startChar": 9,
+        "endLine": 47,
+        "endChar": 25
+      },
+      "revId": "8953147a3b6dc96fc4fff9e09f0763a4b54cc2bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65d5de47_e48de5fa",
+        "filename": "src/kernel_utils/syscall_table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1952030
+      },
+      "writtenOn": "2022-07-26T22:55:21Z",
+      "side": 1,
+      "message": "Done. I had noticed, wasn\u0027t sure of the policy around trivially copyable types, happy to remove the heap allocation though!",
+      "parentUuid": "7bf949b4_c6e1f98d",
       "range": {
         "startLine": 47,
         "startChar": 9,
