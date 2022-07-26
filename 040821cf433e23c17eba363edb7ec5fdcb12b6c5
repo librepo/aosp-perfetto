@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa3b4f3d_7323499d",
+        "filename": "src/trace_processor/util/zip_reader.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-26T09:08:24Z",
+      "side": 1,
+      "message": "This is because we could have further Parse() calls (imagine parsing byte-by-byte).\nWe can\u0027t just return here, we need something to tell the next parse call to just swallow bytes.\nImproved comment",
+      "parentUuid": "81647114_89667200",
+      "range": {
+        "startLine": 96,
+        "startChar": 25,
+        "endLine": 97,
+        "endChar": 77
+      },
+      "revId": "040821cf433e23c17eba363edb7ec5fdcb12b6c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6cb98d3c_db513d8b",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-07-26T06:18:48Z",
       "side": 1,
       "message": "What if you make use of zip version \u003e 2.0 but the features are not used? I could easily imagine this breaking in the future.",
+      "range": {
+        "startLine": 126,
+        "startChar": 41,
+        "endLine": 127,
+        "endChar": 68
+      },
+      "revId": "040821cf433e23c17eba363edb7ec5fdcb12b6c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fab488f8_43e83f95",
+        "filename": "src/trace_processor/util/zip_reader.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-26T09:08:24Z",
+      "side": 1,
+      "message": "So the reality is that the \"Version\" here is NOT the version number of the zip client software. it\u0027s the \"minimum set of ZIP version that a reader needs to deal with the features used\".\nEssentially it\u0027s a sort of \"min api level\" that the creator of the zip sets based on the feature used.\n\nWhen you use the same linux \"zip\" command:\n- If you create a zip file with one file, it sets version 1.0\n- If you create a zip wile with \u003e1 file with some folders, sets version 2.0\n- If you create an encrypted archive sets version 5.1\n\nFrom https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT\n```\n4.4.3.2 Current minimum feature versions are as defined below:\n\n         1.0 - Default value\n         1.1 - File is a volume label\n         2.0 - File is a folder (directory)\n         2.0 - File is compressed using Deflate compression\n         2.0 - File is encrypted using traditional PKWARE encryption\n         2.1 - File is compressed using Deflate64(tm)\n         2.5 - File is compressed using PKWARE DCL Implode \n         2.7 - File is a patch data set \n         4.5 - File uses ZIP64 format extensions\n         4.6 - File is compressed using BZIP2 compression*\n         5.0 - File is encrypted using DES\n         5.0 - File is encrypted using 3DES\n         5.0 - File is encrypted using original RC2 encryption\n         5.0 - File is encrypted using RC4 encryption\n         5.1 - File is encrypted using AES encryption\n         5.1 - File is encrypted using corrected RC2 encryption**\n         5.2 - File is encrypted using corrected RC2-64 encryption**\n         6.1 - File is encrypted using non-OAEP key wrapping***\n         6.2 - Central directory encryption\n         6.3 - File is compressed using LZMA\n         6.3 - File is compressed using PPMd+\n         6.3 - File is encrypted using Blowfish\n         6.3 - File is encrypted using Twofish\n         \n ```",
+      "parentUuid": "6cb98d3c_db513d8b",
       "range": {
         "startLine": 126,
         "startChar": 41,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9784697d_4eac53cf",
+        "filename": "src/trace_processor/util/zip_reader.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-26T09:08:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2dc664a_36390504",
+      "range": {
+        "startLine": 176,
+        "startChar": 75,
+        "endLine": 177,
+        "endChar": 13
+      },
+      "revId": "040821cf433e23c17eba363edb7ec5fdcb12b6c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5595133a_29dafcd7",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27290a3f_4fe9d488",
+        "filename": "src/trace_processor/util/zip_reader.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-26T09:08:24Z",
+      "side": 1,
+      "message": "Hmm technically the default std::move leave the |other| in a bad state because it doesn\u0027t bother cleaning up the Header struct (the default move operator doesn\u0027t clear up any PODs).\nHaving said this, there is no legit use case where we reuse a moved-from ZipFile so I think it\u0027s effectively fine.",
+      "parentUuid": "5595133a_29dafcd7",
+      "range": {
+        "startLine": 186,
+        "startChar": 30,
+        "endLine": 192,
+        "endChar": 1
+      },
+      "revId": "040821cf433e23c17eba363edb7ec5fdcb12b6c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62744f46_1279d0ec",
@@ -106,6 +202,30 @@
       "writtenOn": "2022-07-26T06:18:48Z",
       "side": 1,
       "message": "As above.",
+      "range": {
+        "startLine": 193,
+        "startChar": 0,
+        "endLine": 199,
+        "endChar": 0
+      },
+      "revId": "040821cf433e23c17eba363edb7ec5fdcb12b6c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "795fedbd_95fac67c",
+        "filename": "src/trace_processor/util/zip_reader.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-26T09:08:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62744f46_1279d0ec",
       "range": {
         "startLine": 193,
         "startChar": 0,
@@ -141,6 +261,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2215228d_07452ae3",
+        "filename": "src/trace_processor/util/zip_reader.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-26T09:08:24Z",
+      "side": 1,
+      "message": "Technicall speaking ZipReader can work without zlib if you have zip archives that are STORE only (but they are super rare).\nBut this is not the reason. From a build perspective I cannot just assume ZLIB is there.\nThe alternative here would be #ifdef-ing out completely ZipReader when ZLIB is not available, but that propagates #ifdef all the way up to the callers, which is annoying. This limits the #ifdef.",
+      "parentUuid": "0461009c_2344c9ea",
+      "range": {
+        "startLine": 228,
+        "startChar": 0,
+        "endLine": 238,
+        "endChar": 0
+      },
+      "revId": "040821cf433e23c17eba363edb7ec5fdcb12b6c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "41ab070e_8e583742",
         "filename": "src/trace_processor/util/zip_reader.h",
         "patchSetId": 5
@@ -152,6 +296,30 @@
       "writtenOn": "2022-07-26T06:18:48Z",
       "side": 1,
       "message": "Does this also keep around the compressed file like above? I think yes but I\u0027d make it clear.",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 73
+      },
+      "revId": "040821cf433e23c17eba363edb7ec5fdcb12b6c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5b910e2_0b3084ac",
+        "filename": "src/trace_processor/util/zip_reader.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-26T09:08:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41ab070e_8e583742",
       "range": {
         "startLine": 79,
         "startChar": 0,
@@ -175,6 +343,30 @@
       "writtenOn": "2022-07-26T06:18:48Z",
       "side": 1,
       "message": "Why do we expose this? This smells wrong to me.",
+      "range": {
+        "startLine": 148,
+        "startChar": 62,
+        "endLine": 149,
+        "endChar": 50
+      },
+      "revId": "040821cf433e23c17eba363edb7ec5fdcb12b6c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f1a412f_01bbc06b",
+        "filename": "src/trace_processor/util/zip_reader.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-26T09:08:24Z",
+      "side": 1,
+      "message": "To save memory. So you can say:\n\"thanks for having parsed this bugreport. I am now going to erase the dumpstate.bin entry because it takes lot of memory (compressed zip) and is useless to me\".\nIt\u0027s essentially a way to get ownership of only the ZipFile(s) you need and drop the rest.\nShould probably be a TakeFiles() actually.",
+      "parentUuid": "214fb5e2_081ea378",
       "range": {
         "startLine": 148,
         "startChar": 62,
