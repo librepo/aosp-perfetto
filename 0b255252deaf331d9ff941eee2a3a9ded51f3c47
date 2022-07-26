@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d0db908_148a6178",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-07-26T17:04:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed5dbc35_c176fa9c",
+      "range": {
+        "startLine": 226,
+        "startChar": 0,
+        "endLine": 229,
+        "endChar": 3
+      },
+      "revId": "0b255252deaf331d9ff941eee2a3a9ded51f3c47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de01fc22_9f00c46e",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-07-22T15:53:12Z",
       "side": 1,
       "message": "Can we instead say something like:\n// This process disconnected and we\u0027re reading out the remainder of its buffered data in a dedicated recurring task (DrainAndFinishDisconnectJob), so this task has nothing to do.\n\nOtherwise reading this function by itself just makes me wonder \"what\u0027s draining? aren\u0027t we draining/reading the buffer here?\"",
+      "range": {
+        "startLine": 307,
+        "startChar": 7,
+        "endLine": 307,
+        "endChar": 15
+      },
+      "revId": "0b255252deaf331d9ff941eee2a3a9ded51f3c47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4792b5ff_42acfeec",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-07-26T17:04:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de01fc22_9f00c46e",
       "range": {
         "startLine": 307,
         "startChar": 7,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efb52fc9_ec67122f",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-07-26T17:04:00Z",
+      "side": 1,
+      "message": "\u003e I think there are no chances of confusion since task runner tasks are ordered.\n\nAh, yes, you\u0027re absolutely right. HeapprofdProducer will always call PostStopDrain(pid) before calling PostHandoffSocket() for the same pid.\n\nSimplified, as you suggested.",
+      "parentUuid": "5ec1a011_7c3178c6",
+      "range": {
+        "startLine": 344,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 3
+      },
+      "revId": "0b255252deaf331d9ff941eee2a3a9ded51f3c47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51886539_aa615911",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-07-22T15:53:12Z",
       "side": 1,
       "message": "optional: perhaps a note on why `kReadSome` is treated as if we\u0027re done would be useful.",
+      "range": {
+        "startLine": 349,
+        "startChar": 54,
+        "endLine": 349,
+        "endChar": 62
+      },
+      "revId": "0b255252deaf331d9ff941eee2a3a9ded51f3c47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "711e2a69_eff372c1",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-07-26T17:04:00Z",
+      "side": 1,
+      "message": "Good idea thanks. I used a switch, so I can explain every case and get a warning in case a new enum value gets added.",
+      "parentUuid": "51886539_aa615911",
       "range": {
         "startLine": 349,
         "startChar": 54,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e26e5407_8c529f18",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-07-26T17:04:00Z",
+      "side": 1,
+      "message": "Done.\n\nInstead of using an extra arg (I kind of dislike bool arguments based on https://abseil.io/tips/94), I made a separate function.",
+      "parentUuid": "485d1e96_115e0329",
+      "range": {
+        "startLine": 469,
+        "startChar": 0,
+        "endLine": 471,
+        "endChar": 9
+      },
+      "revId": "0b255252deaf331d9ff941eee2a3a9ded51f3c47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3979a843_f199c1c9",
@@ -139,6 +259,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24456c1b_e6ef58c6",
+        "filename": "src/profiling/memory/unwinding.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-07-26T17:04:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3979a843_f199c1c9",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 18
+      },
+      "revId": "0b255252deaf331d9ff941eee2a3a9ded51f3c47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a0768ea_9e9085bd",
@@ -152,6 +296,30 @@
       "writtenOn": "2022-07-22T15:53:12Z",
       "side": 1,
       "message": "nit: can we split the enum and variable declarations? This blends in and makes it harder to see what\u0027s the struct actually holds. It also slightly hides the fact that status is uninitialised by default(?).",
+      "range": {
+        "startLine": 139,
+        "startChar": 6,
+        "endLine": 139,
+        "endChar": 12
+      },
+      "revId": "0b255252deaf331d9ff941eee2a3a9ded51f3c47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edd2fd3d_2979bb77",
+        "filename": "src/profiling/memory/unwinding.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-07-26T17:04:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a0768ea_9e9085bd",
       "range": {
         "startLine": 139,
         "startChar": 6,
