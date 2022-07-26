@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2dd53ea_596f81bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-26T13:38:16Z",
+      "side": 1,
+      "message": "Yes! Great to add this on docs.perfetto.dev. Thanks!",
+      "revId": "35c98dd62d7624acfd9b2585c4ef7640f7212450",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
