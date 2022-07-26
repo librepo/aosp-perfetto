@@ -70,6 +70,24 @@
       "parentUuid": "944fb77b_08443530",
       "revId": "cf8ceafe4ab30b44dd626748d40b88eb621a0f0e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ffc7053_72cce765",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-26T19:41:21Z",
+      "side": 1,
+      "message": "Yeah I meant, what\u0027s the problem in chromium that needs this?\nIn general I feel we need a very strong case from diverging our codegen from libprotobuf\u0027s. I tried to stick as much as I could to keep it consistent and avoid surprise factors.",
+      "parentUuid": "20ea2492_720a0311",
+      "revId": "cf8ceafe4ab30b44dd626748d40b88eb621a0f0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
