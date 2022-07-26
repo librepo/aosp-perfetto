@@ -16,6 +16,92 @@
       "message": "Heya, I have some TODO DNS left but can I ask you an initial comment.\n\nI am undecided between this (i.e. handling everything in the parser, which is also a tokenizer) vs extending timestampedtracepiece and separating parser and tokenizer.\n\nIn any case, I cannot do any work before NotifyEOF, because I need to see the whole zip file upfront.\n\nIt\u0027s more a question of handling the sort in here vs using the sorting queues.\n\nTHoughts?",
       "revId": "3a23de8dde1a51c6b621df1f5e890a2126a35ba8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79cd0889_455694be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-26T14:29:19Z",
+      "side": 1,
+      "message": "Unless you expect the sorting to get a lot more complicated I think dealing with the sorting in this class makes a lot of sense given how simple this class is today.",
+      "revId": "3a23de8dde1a51c6b621df1f5e890a2126a35ba8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6733380_4069b2d0",
+        "filename": "src/trace_processor/importers/android_bugreport/android_bugreport_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-26T14:29:19Z",
+      "side": 1,
+      "message": "Doesn\u0027t this exist in base?",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 1
+      },
+      "revId": "3a23de8dde1a51c6b621df1f5e890a2126a35ba8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e050136_a4779204",
+        "filename": "src/trace_processor/importers/android_bugreport/android_bugreport_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-26T14:29:19Z",
+      "side": 1,
+      "message": "const std::vector\u003cbase::StringView\u003e\u0026",
+      "range": {
+        "startLine": 120,
+        "startChar": 37,
+        "endLine": 120,
+        "endChar": 65
+      },
+      "revId": "3a23de8dde1a51c6b621df1f5e890a2126a35ba8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58a8de37_9001640d",
+        "filename": "src/trace_processor/importers/android_bugreport/android_bugreport_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-26T14:29:19Z",
+      "side": 1,
+      "message": "I think you can use a switch?",
+      "range": {
+        "startLine": 214,
+        "startChar": 18,
+        "endLine": 229,
+        "endChar": 5
+      },
+      "revId": "3a23de8dde1a51c6b621df1f5e890a2126a35ba8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
