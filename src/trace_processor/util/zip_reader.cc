@@ -185,6 +185,16 @@ base::Status ZipReader::Parse(const void* data, size_t len) {
   return base::OkStatus();
 }
 
+ZipFile* ZipReader::Lookup(const std::string& path) {
+  ZipFile* res = nullptr;
+  // In case of conflicts (same file showing twice) pick the last entry.
+  for (ZipFile& zf : files_) {
+    if (zf.name() == path)
+      res = &zf;
+  }
+  return res;
+}
+
 ZipFile::ZipFile() = default;
 ZipFile::~ZipFile() = default;
 ZipFile::ZipFile(ZipFile&& other) noexcept = default;
@@ -306,14 +316,17 @@ uint64_t ZipFile::GetDatetime() const {
 
   mdt.tm_hour = hdr_.mtime >> (16 - 5);
   mdt.tm_min = (hdr_.mtime >> (16 - 5 - 6)) & 0x3f;
-  mdt.tm_sec = hdr_.mtime & 0x1f;
+
+  // Seconds in the DOS format have only 5 bits, so they lose the last bit of
+  // resolution, hence the * 2.
+  mdt.tm_sec = (hdr_.mtime & 0x1f) * 2;
   return static_cast<uint64_t>(mktime(&mdt));
 }
 
 std::string ZipFile::GetDatetimeStr() const {
   char buf[32]{};
   time_t secs = static_cast<time_t>(GetDatetime());
-  strftime(buf, sizeof(buf), "%Y-%m-%d %H:%M", gmtime(&secs));
+  strftime(buf, sizeof(buf), "%Y-%m-%d %H:%M:%S", gmtime(&secs));
   buf[sizeof(buf) - 1] = '\0';
   return buf;
 }
