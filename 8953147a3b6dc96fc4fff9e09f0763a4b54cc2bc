@@ -99,6 +99,40 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4988592b_fe9d0b1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-26T22:02:59Z",
+      "side": 1,
+      "message": "Ah so the Perfetto bots are unhappy: https://ci.perfetto.dev/#!/cls\nSee: https://ci.perfetto.dev/#!/logs/20220726211646--cls-2164707-2--linux-clang-x86_64-debug\n\nYou should be able to reproduce locally by doing `tools/gn check out/r`\n\nOne issue is the new source_set needs `base` in it\u0027s deps I think you also need to add kernel_utils as a dep of trace_something_something also.",
+      "revId": "8953147a3b6dc96fc4fff9e09f0763a4b54cc2bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d95d03f_bc924d12",
+        "filename": "src/kernel_utils/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-26T22:02:59Z",
+      "side": 1,
+      "message": "need: `\"../../base\",` here for `base::Optional`",
+      "revId": "8953147a3b6dc96fc4fff9e09f0763a4b54cc2bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6228a28d_d01361ec",
