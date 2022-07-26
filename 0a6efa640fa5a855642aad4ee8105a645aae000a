@@ -16,6 +16,40 @@
       "message": "PTAL thanks!",
       "revId": "0a6efa640fa5a855642aad4ee8105a645aae000a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af8de977_da17eadf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-26T14:16:31Z",
+      "side": 1,
+      "message": "nice thanks!",
+      "revId": "0a6efa640fa5a855642aad4ee8105a645aae000a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7a2670f_16ccc54e",
+        "filename": "python/perfetto/trace_processor/shell.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-26T14:16:31Z",
+      "side": 1,
+      "message": "nit: not needed now",
+      "revId": "0a6efa640fa5a855642aad4ee8105a645aae000a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
