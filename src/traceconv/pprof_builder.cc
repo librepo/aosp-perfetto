@@ -862,11 +862,13 @@ static void LogTracePerfEventIssues(trace_processor::TraceProcessor* tp) {
     PERFETTO_DFATAL_OR_ELOG(
         "Failed to look up perf_samples_skipped_dataloss stat");
   } else if (stat.value() > 0) {
-    PERFETTO_ELOG("DATA LOSS: the trace recorded %" PRIi64
-                  " lost perf samples (within traced_perf). This means that "
-                  "the trace is missing information, but it is not known "
-                  "which profile that affected.",
-                  stat.value());
+    PERFETTO_ELOG(
+        "DATA LOSS: the trace recorded %" PRIi64
+        " lost perf samples (within traced_perf). This means that "
+        "the trace is missing information. The specific process for which we "
+        "lost samples is not exposed to queries, but you can convert the trace "
+        "proto to text and search for packets with sample_skipped_reason.",
+        stat.value());
   }
 
   // Check if any per-cpu ringbuffers encountered dataloss (as recorded by the
