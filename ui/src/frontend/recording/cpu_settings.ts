@@ -14,7 +14,15 @@
 
 import * as m from 'mithril';
 
-import {Probe, ProbeAttrs, Slider, SliderAttrs} from '../record_widgets';
+import {
+  Probe,
+  ProbeAttrs,
+  Slider,
+  SliderAttrs,
+  Textarea,
+  TextareaAttrs
+} from '../record_widgets';
+
 import {POLL_INTERVAL_MS, RecordingSectionAttrs} from './recording_sections';
 
 export class CpuSettings implements m.ClassComponent<RecordingSectionAttrs> {
@@ -52,13 +60,22 @@ export class CpuSettings implements m.ClassComponent<RecordingSectionAttrs> {
           setEnabled: (cfg, val) => cfg.cpuFreq = val,
           isEnabled: (cfg) => cfg.cpuFreq,
         } as ProbeAttrs),
-        m(Probe, {
-          title: 'Syscalls',
-          img: 'rec_syscalls.png',
-          descr: `Tracks the enter and exit of all syscalls. On Android
+        m(Probe,
+          {
+            title: 'Syscalls',
+            img: 'rec_syscalls.png',
+            descr: `Tracks the enter and exit of all syscalls. On Android
                 requires a userdebug or eng build.`,
-          setEnabled: (cfg, val) => cfg.cpuSyscall = val,
-          isEnabled: (cfg) => cfg.cpuSyscall,
-        } as ProbeAttrs));
+            setEnabled: (cfg, val) => cfg.cpuSyscall = val,
+            isEnabled: (cfg) => cfg.cpuSyscall,
+          } as ProbeAttrs,
+          m(Textarea, {
+            placeholder:
+                'Specify syscall names to track, one per line, e.g.:\n' +
+                'sys_read\n' +
+                'sys_write',
+            set: (cfg, val) => cfg.cpuSyscallEvents = val,
+            get: (cfg) => cfg.cpuSyscallEvents,
+          } as TextareaAttrs)));
   }
 }
