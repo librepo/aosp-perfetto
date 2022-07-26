@@ -16,6 +16,70 @@
       "message": "Thanks a lot for the review, I took some time to understand the interaction between HeapprofdProducer and UnwindingWorker better, and I think you\u0027re right, we should not worry about reusing pids.\n\nI applied your comments, made some small renames and retested this.",
       "revId": "d10afdcf6a9b51deb13507a5c179c6270680d19f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca7c3521_05659065",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-07-26T18:12:22Z",
+      "side": 1,
+      "message": "LGTM, this is musch easier to follow (not trivial because of async stuff, but that\u0027s the nature of the change). Couple of nits but otherwise feel free to submit. Thanks for iterating.",
+      "parentUuid": "91b33617_3c75b571",
+      "revId": "d10afdcf6a9b51deb13507a5c179c6270680d19f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0ec24bf_c6ff27d1",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-07-26T18:12:22Z",
+      "side": 1,
+      "message": "Isn\u0027t this about to be destroyed by the next line anyway?",
+      "range": {
+        "startLine": 224,
+        "startChar": 2,
+        "endLine": 224,
+        "endChar": 35
+      },
+      "revId": "d10afdcf6a9b51deb13507a5c179c6270680d19f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5beec2ca_740eb857",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-07-26T18:12:22Z",
+      "side": 1,
+      "message": "optional nit: \"StopDrain\" sounds like it\u0027s part of the normal stop sequence, whereas this is more of a \"just purge this, we\u0027re done\". So maybe a different name could help. Some handwavy ideas:\n* \"PostDropProcess\"\n* \"PostPurgeProcess\"\n* \"PostRemoveClientData\"",
+      "range": {
+        "startLine": 470,
+        "startChar": 22,
+        "endLine": 470,
+        "endChar": 35
+      },
+      "revId": "d10afdcf6a9b51deb13507a5c179c6270680d19f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
