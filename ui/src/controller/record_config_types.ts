@@ -35,6 +35,7 @@ export const recordConfigValidator = record({
   cpuSched: bool(),
   cpuFreq: bool(),
   cpuSyscall: bool(),
+  cpuSyscallEvents: str(),
 
   gpuFreq: bool(),
   gpuMemTotal: bool(),
