@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11c7763d_f45ff36b",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-07-26T13:51:01Z",
+      "side": 1,
+      "message": "Nit: typo",
+      "range": {
+        "startLine": 86,
+        "startChar": 48,
+        "endLine": 86,
+        "endChar": 55
+      },
+      "revId": "a4ecec61b2a37668c80c309de79d5ab9fb72a5c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
