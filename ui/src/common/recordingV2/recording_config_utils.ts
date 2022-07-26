@@ -112,6 +112,7 @@ export function genTraceConfig(
 
   const ftraceEvents = new Set<string>(uiCfg.ftrace ? uiCfg.ftraceEvents : []);
   const atraceCats = new Set<string>(uiCfg.atrace ? uiCfg.atraceCats : []);
+  const syscallEvents = new Set<string>();
   const atraceApps = new Set<string>();
   const chromeCategories = new Set<string>();
   uiCfg.chromeCategoriesSelected.forEach((it) => chromeCategories.add(it));
@@ -161,6 +162,10 @@ export function genTraceConfig(
   if (uiCfg.cpuSyscall) {
     ftraceEvents.add('raw_syscalls/sys_enter');
     ftraceEvents.add('raw_syscalls/sys_exit');
+
+    for (const line of uiCfg.cpuSyscallEvents.split('\n')) {
+      if (line.trim().length > 0) syscallEvents.add(line.trim());
+    }
   }
 
   if (uiCfg.batteryDrain) {
@@ -565,6 +570,7 @@ export function genTraceConfig(
       ftraceEventsArray = Array.from(ftraceEvents);
     }
 
+    ds.config.ftraceConfig.syscallEvents = Array.from(syscallEvents);
     ds.config.ftraceConfig.ftraceEvents = ftraceEventsArray;
     ds.config.ftraceConfig.atraceCategories = Array.from(atraceCats);
     ds.config.ftraceConfig.atraceApps = Array.from(atraceApps);
