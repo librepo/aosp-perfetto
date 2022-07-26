@@ -39,6 +39,30 @@
       },
       "revId": "689841ffbc4ac4857de4612d0fd71bb3f4578eff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e16ae68c_fa386a84",
+        "filename": "test/trace_processor/graphics/android_jank_cuj.out",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2022-07-26T11:50:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bd46cdd_d1485fae",
+      "range": {
+        "startLine": 17,
+        "startChar": 7,
+        "endLine": 17,
+        "endChar": 13
+      },
+      "revId": "689841ffbc4ac4857de4612d0fd71bb3f4578eff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
