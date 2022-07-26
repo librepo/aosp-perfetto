@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46be3dd2_20e31da8",
+        "filename": "docs/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-26T16:54:02Z",
+      "side": 1,
+      "message": "` to [file new bugs](https://bugs.chromium.org/p/chromium/issues/entry?components\u003dSpeed%3ETracing\u0026labels\u003dPerfetto).`\n\n(non-chromium/google.com accounts don\u0027t get to see the component/label fields, so they need a link specifying them to file new bugs into the right component)",
+      "range": {
+        "startLine": 164,
+        "startChar": 116,
+        "endLine": 164,
+        "endChar": 117
+      },
+      "revId": "b270506e245237c33f6bb4444b7abba6c0251bfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
