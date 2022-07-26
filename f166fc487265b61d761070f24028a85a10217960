@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90bbd27a_da59cff0",
+        "filename": "include/perfetto/base/time.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2022-07-26T23:51:21Z",
+      "side": 1,
+      "message": "Where is this actually used? I found ZipFile::GetDatetime only which is only used by ZipFile::GetDatetimeStr, which only seems to be used by tests.\n\n(The point being that if this only gets used by !PERFETTO_BUILDFLAG(PERFETTO_OS_NACL) we could just get rid of this completely and be compile-time correct about this)",
+      "range": {
+        "startLine": 185,
+        "startChar": 15,
+        "endLine": 185,
+        "endChar": 21
+      },
+      "revId": "f166fc487265b61d761070f24028a85a10217960",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
