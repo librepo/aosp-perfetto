@@ -106,6 +106,24 @@
       "parentUuid": "3ffc7053_72cce765",
       "revId": "cf8ceafe4ab30b44dd626748d40b88eb621a0f0e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9ec44bc_b1f06463",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-07-26T21:40:55Z",
+      "side": 1,
+      "message": "My initial opinion is similar to Primiano\u0027s - we should stick to protoc\u0027s output as much as possible unless there\u0027s a good reason not to, even if it\u0027s suboptimal like with these enums.\n\nIt\u0027d be useful to see a short snippet of code of what kind of plumbing you mean. If I were to guess, it\u0027s about macros similar to UMA\u0027s `UMA_HISTOGRAM_ENUMERATION(\"My.Enumeration\", MyEnum::kSomeValue);`, but where the users might not know/care that the enum is coming from a protobuf, and hence be surprised that the convenient enumerator aliases are one scope above (i.e. Foo::kValue instead of Foo::Bar::kValue)?\n\nAssuming a convincing example, I\u0027m guessing Primiano\u0027s next comment would be about the compat layer adding quite a bit to each pbzero header, which might have a real impact on compilation speed.\n\nOpen-ended rambling: I wonder what stops us from simplifying to something like https://godbolt.org/z/5oW8x6jEY + compat layer for global scope if it makes sense to declare it after the containing class.\n\nFwiw, the protoc C++ generated code docs say that the global scope enums are only there to avoid declaration ordering issues: \n```\nIn reality, the enum type itself and its values are declared at the global scope with mangled names, and are imported into the class\u0027s scope with a typedef and a series of constant definitions. This is done only to get around problems with declaration ordering. Do not depend on the mangled top-level names; pretend the enum really is nested in the message class.\n```\n\nBut I\u0027m not sure I understand which ordering issues are being adressed, and haven\u0027t bothered with the associated code archaeology.",
+      "parentUuid": "ace89e98_bdc4234d",
+      "revId": "cf8ceafe4ab30b44dd626748d40b88eb621a0f0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
