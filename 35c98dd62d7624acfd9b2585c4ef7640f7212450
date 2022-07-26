@@ -34,6 +34,69 @@
       "parentUuid": "f2dd53ea_596f81bb",
       "revId": "35c98dd62d7624acfd9b2585c4ef7640f7212450",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "620c8d26_686c14da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-26T16:49:43Z",
+      "side": 1,
+      "message": "Thanks, Violetta! 😊",
+      "revId": "35c98dd62d7624acfd9b2585c4ef7640f7212450",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffbe788c_443ae3cc",
+        "filename": "docs/quickstart/chrome-tracing.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-26T16:49:43Z",
+      "side": 1,
+      "message": "adding some punctuation:\n\nThe tags at the top enable groups of related categories, but there is currently no direct way to see them when targeting Chrome. However, you can switch the target to \"Android\" and then see the categories in the generated config in the \"Recording Command\" section if you are curious.",
+      "range": {
+        "startLine": 27,
+        "startChar": 10,
+        "endLine": 27,
+        "endChar": 285
+      },
+      "revId": "35c98dd62d7624acfd9b2585c4ef7640f7212450",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc6c0fa9_b788b3bb",
+        "filename": "docs/quickstart/chrome-tracing.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-26T16:49:43Z",
+      "side": 1,
+      "message": "nit: title",
+      "range": {
+        "startLine": 37,
+        "startChar": 97,
+        "endLine": 37,
+        "endChar": 102
+      },
+      "revId": "35c98dd62d7624acfd9b2585c4ef7640f7212450",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
