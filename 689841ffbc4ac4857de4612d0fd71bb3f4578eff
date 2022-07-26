@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "143712c8_54f3612a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-26T11:45:11Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "689841ffbc4ac4857de4612d0fd71bb3f4578eff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bd46cdd_d1485fae",
+        "filename": "test/trace_processor/graphics/android_jank_cuj.out",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-26T11:45:11Z",
+      "side": 1,
+      "message": "nit: here and below: whitespace",
+      "range": {
+        "startLine": 17,
+        "startChar": 7,
+        "endLine": 17,
+        "endChar": 13
+      },
+      "revId": "689841ffbc4ac4857de4612d0fd71bb3f4578eff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
