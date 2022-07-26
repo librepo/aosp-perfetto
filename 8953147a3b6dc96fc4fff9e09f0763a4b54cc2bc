@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da01b624_0e335380",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952030
+      },
+      "writtenOn": "2022-07-26T21:29:04Z",
+      "side": 1,
+      "message": "I\u0027m still new to Gerrit (I come from Google3 \u0026 Critique), if I should be doing something different, please let me know!",
+      "revId": "8953147a3b6dc96fc4fff9e09f0763a4b54cc2bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
