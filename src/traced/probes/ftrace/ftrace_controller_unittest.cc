@@ -93,8 +93,9 @@ std::unique_ptr<Table> FakeTable(FtraceProcfs* ftrace) {
 
 std::unique_ptr<FtraceConfigMuxer> FakeModel(FtraceProcfs* ftrace,
                                              ProtoTranslationTable* table) {
+  auto syscalls = std::unique_ptr<SyscallTable>(new SyscallTable(kUnknown));
   return std::unique_ptr<FtraceConfigMuxer>(
-      new FtraceConfigMuxer(ftrace, table, {}));
+      new FtraceConfigMuxer(ftrace, table, std::move(syscalls), {}));
 }
 
 class MockFtraceProcfs : public FtraceProcfs {

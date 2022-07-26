@@ -449,6 +449,68 @@ std::set<GroupAndName> FtraceConfigMuxer::GetFtraceEvents(
   return events;
 }
 
+bool FtraceConfigMuxer::FilterHasGroup(const EventFilter& filter,
+                                       const std::string& group) {
+  const std::vector<const Event*>* events = table_->GetEventsByGroup(group);
+  if (!events) {
+    return false;
+  }
+
+  for (const Event* event : *events) {
+    if (filter.IsEventEnabled(event->ftrace_event_id)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+SyscallFilter FtraceConfigMuxer::BuildSyscallFilter(
+    const EventFilter& events,
+    const FtraceConfig& request) {
+  SyscallFilter output;
+
+  if (!FilterHasGroup(events, "raw_syscalls")) {
+    return output;
+  }
+
+  if (request.syscall_events().empty()) {
+    return output.set();  // Turn all bits on.
+  }
+
+  for (const std::string& syscall : request.syscall_events()) {
+    size_t id = syscalls_->GetByName(syscall);
+    if (id == syscalls_->end()) {
+      PERFETTO_DLOG("Can't enable %s, syscall not known", syscall.c_str());
+      continue;
+    }
+    output.set(id, true);
+  }
+
+  return output;
+}
+
+bool FtraceConfigMuxer::SetSyscallEventFilter(
+    const SyscallFilter& extra_syscalls) {
+  SyscallFilter syscall_filter;
+
+  syscall_filter |= extra_syscalls;
+  for (const auto& id_config : ds_configs_) {
+    const perfetto::FtraceDataSourceConfig& config = id_config.second;
+    syscall_filter |= config.syscall_filter;
+  }
+
+  if (current_state_.syscall_events != syscall_filter) {
+    if (!ftrace_->SetSyscallFilter(syscall_filter)) {
+      PERFETTO_ELOG("Failed to set syscall filters");
+      return false;
+    }
+
+    current_state_.syscall_events = syscall_filter;
+  }
+
+  return true;
+}
+
 // Post-conditions:
 // 1. result >= 1 (should have at least one page per CPU)
 // 2. result * 4 < kMaxTotalBufferSizeKb
@@ -473,9 +535,11 @@ size_t ComputeCpuBufferSizeInPages(size_t requested_buffer_size_kb) {
 FtraceConfigMuxer::FtraceConfigMuxer(
     FtraceProcfs* ftrace,
     ProtoTranslationTable* table,
+    std::unique_ptr<SyscallTable> syscalls,
     std::map<std::string, std::vector<GroupAndName>> vendor_events)
     : ftrace_(ftrace),
       table_(table),
+      syscalls_(std::move(syscalls)),
       current_state_(),
       ds_configs_(),
       vendor_events_(vendor_events) {}
@@ -568,6 +632,12 @@ FtraceConfigId FtraceConfigMuxer::SetupConfig(const FtraceConfig& request,
     }
   }
 
+  SyscallFilter syscall_filter = BuildSyscallFilter(filter, request);
+  if (!SetSyscallEventFilter(syscall_filter)) {
+    PERFETTO_ELOG("Failed to set raw_syscall ftrace filter in SetupConfig");
+    return 0;
+  }
+
   auto compact_sched =
       CreateCompactSchedConfig(request, table_->compact_sched_format());
 
@@ -576,7 +646,8 @@ FtraceConfigId FtraceConfigMuxer::SetupConfig(const FtraceConfig& request,
   FtraceConfigId id = ++last_id_;
   ds_configs_.emplace(
       std::piecewise_construct, std::forward_as_tuple(id),
-      std::forward_as_tuple(std::move(filter), compact_sched, std::move(apps),
+      std::forward_as_tuple(std::move(filter), std::move(syscall_filter),
+                            compact_sched, std::move(apps),
                             std::move(categories), request.symbolize_ksyms()));
   return id;
 }
@@ -630,6 +701,10 @@ bool FtraceConfigMuxer::RemoveConfig(FtraceConfigId config_id) {
   bool atrace_changed =
       (current_state_.atrace_apps.size() != expected_apps.size()) ||
       (current_state_.atrace_categories.size() != expected_categories.size());
+
+  if (!SetSyscallEventFilter({})) {
+    PERFETTO_ELOG("Failed to set raw_syscall ftrace filter in RemoveConfig");
+  }
 
   // Disable any events that are currently enabled, but are not in any configs
   // anymore.

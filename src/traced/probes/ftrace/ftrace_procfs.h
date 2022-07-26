@@ -17,14 +17,19 @@
 #ifndef SRC_TRACED_PROBES_FTRACE_FTRACE_PROCFS_H_
 #define SRC_TRACED_PROBES_FTRACE_FTRACE_PROCFS_H_
 
+#include <bitset>
 #include <memory>
 #include <set>
 #include <string>
 #include <vector>
 
 #include "perfetto/ext/base/scoped_file.h"
+#include "src/kernel_utils/syscall_table.h"
 
 namespace perfetto {
+
+// A bitset describing which syscalls should be enabled/filtered.
+using SyscallFilter = std::bitset<kMaxSyscalls>;
 
 class FtraceProcfs {
  public:
@@ -41,6 +46,9 @@ class FtraceProcfs {
 
   explicit FtraceProcfs(const std::string& root);
   virtual ~FtraceProcfs();
+
+  // Set the filter for syscall events. If or all(), remove the filter.
+  bool SetSyscallFilter(const SyscallFilter& filter);
 
   // Enable the event under with the given |group| and |name|.
   bool EnableEvent(const std::string& group, const std::string& name);
