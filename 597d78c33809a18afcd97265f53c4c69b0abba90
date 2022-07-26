@@ -16,6 +16,23 @@
       "message": "PTAL?",
       "revId": "597d78c33809a18afcd97265f53c4c69b0abba90",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6253776_8c29730f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-07-26T20:03:09Z",
+      "side": 1,
+      "message": "LGTM. Thanks for the quick turnaround. Confirmed that the CI-baked html opens the trace from the bug correctly.",
+      "revId": "597d78c33809a18afcd97265f53c4c69b0abba90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
