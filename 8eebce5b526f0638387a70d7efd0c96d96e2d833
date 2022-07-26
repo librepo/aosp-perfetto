@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c446d5e5_e4f9bc32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-07-26T11:10:38Z",
+      "side": 1,
+      "message": "thanks, off to autosubmit",
+      "revId": "8eebce5b526f0638387a70d7efd0c96d96e2d833",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56e2b733_56b7e5e3",
@@ -31,6 +48,30 @@
       "writtenOn": "2022-07-25T21:51:10Z",
       "side": 1,
       "message": "how come the !FUCHSIA? The current state seems to suggest fuchsia supports it?",
+      "range": {
+        "startLine": 327,
+        "startChar": 41,
+        "endLine": 329,
+        "endChar": 23
+      },
+      "revId": "8eebce5b526f0638387a70d7efd0c96d96e2d833",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "094bb62a_cc236598",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-07-26T11:10:38Z",
+      "side": 1,
+      "message": "The original change from Kevin stated that fuchsia doesn\u0027t understand cloexec on at least socketpairs. This function wasn\u0027t guarded because it only ever *unset* the flag, whereas now it can set it.",
+      "parentUuid": "56e2b733_56b7e5e3",
       "range": {
         "startLine": 327,
         "startChar": 41,
