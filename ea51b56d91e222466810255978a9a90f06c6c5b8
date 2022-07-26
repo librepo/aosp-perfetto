@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "acea718b_92d488ac",
+        "filename": "src/trace_processor/util/streaming_line_reader.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-26T08:49:08Z",
+      "side": 1,
+      "message": "Ah didn\u0027t think to this. good point. done.",
+      "parentUuid": "57506055_70ebdfe5",
+      "range": {
+        "startLine": 45,
+        "startChar": 31,
+        "endLine": 51,
+        "endChar": 37
+      },
+      "revId": "ea51b56d91e222466810255978a9a90f06c6c5b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e8a1f77_380f9ebd",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-07-26T06:06:45Z",
       "side": 1,
       "message": "Don\u0027t need the else branch if you use my suggestion above.",
+      "range": {
+        "startLine": 52,
+        "startChar": 10,
+        "endLine": 53,
+        "endChar": 17
+      },
+      "revId": "ea51b56d91e222466810255978a9a90f06c6c5b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "269e6ce3_0aadea55",
+        "filename": "src/trace_processor/util/streaming_line_reader.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-26T08:49:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e8a1f77_380f9ebd",
       "range": {
         "startLine": 52,
         "startChar": 10,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa3e911a_84902947",
+        "filename": "src/trace_processor/util/streaming_line_reader.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-26T08:49:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c31d582f_2f74744f",
+      "range": {
+        "startLine": 61,
+        "startChar": 60,
+        "endLine": 66,
+        "endChar": 5
+      },
+      "revId": "ea51b56d91e222466810255978a9a90f06c6c5b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e484b4d2_5183a971",
@@ -110,6 +182,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec538a75_d84b9141",
+        "filename": "src/trace_processor/util/streaming_line_reader.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-26T08:49:08Z",
+      "side": 1,
+      "message": "the current plan is to std::move the vector (there is no copy today).\nHowever this turned out to be a vector of stringviews, there is 0 value for the user to get a moved object because they can\u0027t do anything useful with it. Moving back to const\u0026 as you suggest.",
+      "parentUuid": "e484b4d2_5183a971",
+      "range": {
+        "startLine": 59,
+        "startChar": 77,
+        "endLine": 60,
+        "endChar": 75
+      },
+      "revId": "ea51b56d91e222466810255978a9a90f06c6c5b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aeb1e8c6_e8979e25",
@@ -123,6 +219,24 @@
       "writtenOn": "2022-07-26T06:06:45Z",
       "side": 1,
       "message": "Should we also have a NotifyEof method which asserts that the size_before_write_ was 0 at the end of the file?",
+      "revId": "ea51b56d91e222466810255978a9a90f06c6c5b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9442b1b7_74d16b8c",
+        "filename": "src/trace_processor/util/streaming_line_reader.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-26T08:49:08Z",
+      "side": 1,
+      "message": "Nah it\u0027s imho overkill. there is only one user of this and calls begin/end back-to-back",
+      "parentUuid": "aeb1e8c6_e8979e25",
       "revId": "ea51b56d91e222466810255978a9a90f06c6c5b8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
