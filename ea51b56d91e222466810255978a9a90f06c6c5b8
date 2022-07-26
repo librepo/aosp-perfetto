@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f3f9dd8_655e7794",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-26T06:06:45Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "ea51b56d91e222466810255978a9a90f06c6c5b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57506055_70ebdfe5",
+        "filename": "src/trace_processor/util/streaming_line_reader.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-26T06:06:45Z",
+      "side": 1,
+      "message": "This is just `buf_.erase(buf_.begin(), buf_.begin() + consumed);`. No need to involve memove 😊",
+      "range": {
+        "startLine": 45,
+        "startChar": 31,
+        "endLine": 51,
+        "endChar": 37
+      },
+      "revId": "ea51b56d91e222466810255978a9a90f06c6c5b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e8a1f77_380f9ebd",
+        "filename": "src/trace_processor/util/streaming_line_reader.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-26T06:06:45Z",
+      "side": 1,
+      "message": "Don\u0027t need the else branch if you use my suggestion above.",
+      "range": {
+        "startLine": 52,
+        "startChar": 10,
+        "endLine": 53,
+        "endChar": 17
+      },
+      "revId": "ea51b56d91e222466810255978a9a90f06c6c5b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c31d582f_2f74744f",
+        "filename": "src/trace_processor/util/streaming_line_reader.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-26T06:06:45Z",
+      "side": 1,
+      "message": "I\u0027d invert this if for clarity.",
+      "range": {
+        "startLine": 61,
+        "startChar": 60,
+        "endLine": 66,
+        "endChar": 5
+      },
+      "revId": "ea51b56d91e222466810255978a9a90f06c6c5b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e484b4d2_5183a971",
+        "filename": "src/trace_processor/util/streaming_line_reader.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-26T06:06:45Z",
+      "side": 1,
+      "message": "Shouldn\u0027t the argument be `const std::vector\u003cbase::StringView\u003e\u0026` so StreamingLineReader avoids copies?",
+      "range": {
+        "startLine": 59,
+        "startChar": 77,
+        "endLine": 60,
+        "endChar": 75
+      },
+      "revId": "ea51b56d91e222466810255978a9a90f06c6c5b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aeb1e8c6_e8979e25",
+        "filename": "src/trace_processor/util/streaming_line_reader.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-26T06:06:45Z",
+      "side": 1,
+      "message": "Should we also have a NotifyEof method which asserts that the size_before_write_ was 0 at the end of the file?",
+      "revId": "ea51b56d91e222466810255978a9a90f06c6c5b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
