@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be6026fa_cbfd84ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-26T14:18:10Z",
+      "side": 1,
+      "message": "Heya, I have some TODO DNS left but can I ask you an initial comment.\n\nI am undecided between this (i.e. handling everything in the parser, which is also a tokenizer) vs extending timestampedtracepiece and separating parser and tokenizer.\n\nIn any case, I cannot do any work before NotifyEOF, because I need to see the whole zip file upfront.\n\nIt\u0027s more a question of handling the sort in here vs using the sorting queues.\n\nTHoughts?",
+      "revId": "3a23de8dde1a51c6b621df1f5e890a2126a35ba8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
