@@ -494,6 +494,7 @@ class PerfettoApiTest : public ::testing::TestWithParam<perfetto::BackendType> {
   }
 
   void TearDown() override {
+    perfetto::test::SyncProducers();
     instance = nullptr;
     sessions_.clear();
     perfetto::Tracing::ResetForTesting();
@@ -5506,13 +5507,7 @@ TEST_P(PerfettoStartupTracingApiTest, Callbacks) {
 }
 
 // Test that it's ok if main tracing is never started.
-// TODO(mohitms): Currently it leaks memory if main tracing is never started.
-// The reason being is: `StopDataSource_AsyncEnd` fails with a critical
-// error - "Async stop of data source failed". As a result it returns early,
-// much before cleaning up the memory allocated for a data source and hence we
-// see the memory leak. It's not super hard to handle it and fix it correctly,
-// but we will be doing that in follow up CL.
-TEST_P(PerfettoStartupTracingApiTest, DISABLED_MainTracingNeverStarted) {
+TEST_P(PerfettoStartupTracingApiTest, MainTracingNeverStarted) {
   SetupStartupTracing();
   TRACE_EVENT_BEGIN("test", "StartupEvent");
 }
