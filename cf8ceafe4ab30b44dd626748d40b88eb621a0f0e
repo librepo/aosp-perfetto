@@ -88,6 +88,24 @@
       "parentUuid": "20ea2492_720a0311",
       "revId": "cf8ceafe4ab30b44dd626748d40b88eb621a0f0e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ace89e98_bdc4234d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-07-26T20:02:18Z",
+      "side": 1,
+      "message": "Overall problem: I want to make Chrome\u0027s tracing low overhead and easy to add (in terms of extra code and code readability). Here I want to make it practical to have a single enum which can be used both for Chrome\u0027s UMA metrics and for emitting the same value into tracing. This is very common in Chrome: see lower bound / examples her: https://source.chromium.org/search?q\u003d%22enum%20is%20used%20in%22\u0026ss\u003dchromium\u0026start\u003d1  \n\nThe key aspect that is that any place that wants to plumb an enum for the metrics purposes AND emit the same enum into traces really needs an alias to avoid a considerable hit to the code readability.\n\nAnd if we have an enum which values we shouldn\u0027t really use, this is super-surprising and would discourage folks from emitting these values in traces.",
+      "parentUuid": "3ffc7053_72cce765",
+      "revId": "cf8ceafe4ab30b44dd626748d40b88eb621a0f0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
