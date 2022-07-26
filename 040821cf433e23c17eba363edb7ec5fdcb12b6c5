@@ -283,6 +283,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14a17245_8a1edf8b",
+        "filename": "src/trace_processor/util/zip_reader.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-26T09:17:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2215228d_07452ae3",
+      "range": {
+        "startLine": 228,
+        "startChar": 0,
+        "endLine": 238,
+        "endChar": 0
+      },
+      "revId": "040821cf433e23c17eba363edb7ec5fdcb12b6c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41ab070e_8e583742",
