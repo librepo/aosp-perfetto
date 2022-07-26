@@ -73,4 +73,10 @@ message FtraceConfig {
   // expand to events that aren't of interest to the tracing user.
   // Introduced in: Android T.
   optional bool disable_generic_events = 16;
+
+  // The list of syscall events to record when the sys_{enter,exit} ftrace
+  // events are enabled. When empty, all syscall events are recorded. If neither
+  // sys_{enter,exit} are enabled, this setting has no effect. Names should
+  // be specified as "sys_<event>", for example "sys_open" or "sys_read".
+  repeated string syscall_events = 17;
 }
