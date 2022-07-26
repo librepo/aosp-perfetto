@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "446d97af_591a529e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-26T18:49:42Z",
+      "side": 1,
+      "message": "lgtm. What was the final situation? It works but timer resolution is poor with WASM mode?",
+      "revId": "18f12761dd5f723b8e14ae5eec4be84dd770a131",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
