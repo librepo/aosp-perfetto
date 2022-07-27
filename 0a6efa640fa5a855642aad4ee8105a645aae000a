@@ -50,6 +50,24 @@
       "message": "nit: not needed now",
       "revId": "0a6efa640fa5a855642aad4ee8105a645aae000a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9cdc49e_3502d690",
+        "filename": "python/perfetto/trace_processor/shell.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-27T09:03:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7a2670f_16ccc54e",
+      "revId": "0a6efa640fa5a855642aad4ee8105a645aae000a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
