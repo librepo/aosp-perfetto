@@ -15,6 +15,7 @@
 import {
   showAllowUSBDebugging,
   showConnectionLostError,
+  showFailedToPushBinary,
   showIssueParsingTheTracedResponse,
   showNoDeviceSelected,
   showWebsocketConnectionIssue,
@@ -24,6 +25,10 @@ import {
 import {
   WEBSOCKET_UNABLE_TO_CONNECT,
 } from './adb_connection_over_websocket';
+import {
+  BINARY_PUSH_FAILURE,
+  BINARY_PUSH_UNKNOWN_RESPONSE,
+} from './adb_file_handler';
 import {OnMessageCallback} from './recording_interfaces_v2';
 import {
   PARSING_UNABLE_TO_DECODE_METHOD,
@@ -85,11 +90,20 @@ export function showRecordingModal(message: string): void {
     showConnectionLostError();
   } else if (message === ALLOW_USB_DEBUGGING) {
     showAllowUSBDebugging();
+  } else if (isMessageComposedOf(
+                 message,
+                 [BINARY_PUSH_FAILURE, BINARY_PUSH_UNKNOWN_RESPONSE])) {
+    showFailedToPushBinary(message.substring(message.indexOf(':') + 1));
   } else if (message === 'No device selected.') {
     showNoDeviceSelected();
   } else if (WEBSOCKET_UNABLE_TO_CONNECT === message) {
     showWebsocketConnectionIssue(message);
-  } else if (isParsingError(message)) {
+  } else if (isMessageComposedOf(message, [
+               PARSING_UNKNWON_REQUEST_ID,
+               PARSING_UNABLE_TO_DECODE_METHOD,
+               PARSING_UNRECOGNIZED_PORT,
+               PARSING_UNRECOGNIZED_MESSAGE,
+             ])) {
     showIssueParsingTheTracedResponse(message);
   } else {
     throw new Error(`${message}`);
@@ -130,13 +144,9 @@ function isDeviceDisconnectedError(message: string) {
       message.includes('was disconnected.');
 }
 
-function isParsingError(message: string) {
-  for (const parsingIssue
-           of [PARSING_UNKNWON_REQUEST_ID,
-               PARSING_UNABLE_TO_DECODE_METHOD,
-               PARSING_UNRECOGNIZED_PORT,
-               PARSING_UNRECOGNIZED_MESSAGE]) {
-    if (message.includes(parsingIssue)) {
+function isMessageComposedOf(message: string, issues: string[]) {
+  for (const issue of issues) {
+    if (message.includes(issue)) {
       return true;
     }
   }

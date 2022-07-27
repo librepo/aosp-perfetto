@@ -310,6 +310,8 @@ export class TracedTracingSession implements TracingSession {
         return;
       }
       const data = {...decoder(msgInvokeMethodReply.replyProto)};
+      console.log(
+          'read method: ' + method + ', and data: ' + JSON.stringify(data));
 
       if (method === 'ReadBuffers') {
         if (data.slices) {

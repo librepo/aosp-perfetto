@@ -147,7 +147,7 @@ SockaddrAny MakeSockAddr(SockFamily family, const std::string& socket_name) {
       }
       saddr.sun_family = AF_UNIX;
       auto size = static_cast<socklen_t>(
-          __builtin_offsetof(sockaddr_un, sun_path) + name_len + 1);
+          __builtin_offsetof(sockaddr_un, sun_path) + name_len);
       PERFETTO_CHECK(static_cast<size_t>(size) <= sizeof(saddr));
       return SockaddrAny(&saddr, size);
     }

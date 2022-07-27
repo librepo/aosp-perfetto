@@ -19,6 +19,7 @@ import {assertExists, assertFalse, assertTrue} from '../../base/logging';
 import {CmdType} from '../../controller/adb_interfaces';
 import {ArrayBufferBuilder} from '../array_buffer_builder';
 
+import {AdbFileHandler} from './adb_file_handler';
 import {findInterfaceAndEndpoint} from './adb_over_webusb_utils';
 import {AdbKeyManager, maybeStoreKey} from './auth/adb_key_manager';
 import {
@@ -90,6 +91,7 @@ export class AdbConnectionOverWebusb implements AdbConnection {
   private isUsbReceiveLoopRunning = false;
 
   private pendingConnPromises: Array<Deferred<void>> = [];
+
   // onStatus and onDisconnect are set to callbacks passed from the caller.
   // This happens for instance in the AndroidWebusbTarget, which instantiates
   // them with callbacks passed from the UI.
@@ -123,12 +125,29 @@ export class AdbConnectionOverWebusb implements AdbConnection {
     return onStreamingEnded;
   }
 
+  async push(binary: Uint8Array, path: string): Promise<void> {
+    const onStreamingEnded = defer<void>();
+    const byteStream = await this.openStream('sync:');
+    // We need to wait until the bytestream is closed. Otherwise, we can have a
+    // race condition:
+    // If this is the last stream, it will try to disconnect the device. In the
+    // meantime, the caller might create another stream which will try to open
+    // the device.
+    byteStream.onStreamClose = () => {
+      onStreamingEnded.resolve();
+    };
+
+    await (new AdbFileHandler(byteStream)).pushBinary(binary, path);
+    byteStream.close();
+    return onStreamingEnded;
+  }
+
   shell(cmd: string): Promise<AdbOverWebusbStream> {
     return this.openStream('shell:' + cmd);
   }
 
   connectSocket(path: string): Promise<AdbOverWebusbStream> {
-    return this.openStream('localfilesystem:' + path);
+    return this.openStream('localabstract:' + path);
   }
 
   async canConnectWithoutContention(): Promise<boolean> {
@@ -490,7 +509,6 @@ export class AdbOverWebusbStream implements ByteStream {
 
   close(): void {
     this.adbConnection.streamClose(this);
-    this.onStreamClose();
     this._isOpen = false;
   }
 
