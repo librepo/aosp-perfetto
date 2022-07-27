@@ -46,6 +46,30 @@
       },
       "revId": "07b87a79a89408c9141479a6d9432ce251a5f1ee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "672c2df8_6921813a",
+        "filename": "src/trace_processor/metrics/sql/android/java_heap_histogram.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-07-27T15:24:40Z",
+      "side": 0,
+      "message": "LGTM thanks!",
+      "parentUuid": "c51a1298_45e8aa70",
+      "range": {
+        "startLine": 30,
+        "startChar": 29,
+        "endLine": 35,
+        "endChar": 34
+      },
+      "revId": "07b87a79a89408c9141479a6d9432ce251a5f1ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
