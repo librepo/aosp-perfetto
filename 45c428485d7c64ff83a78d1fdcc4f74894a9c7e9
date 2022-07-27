@@ -34,6 +34,24 @@
       "parentUuid": "349374e2_a1b18767",
       "revId": "45c428485d7c64ff83a78d1fdcc4f74894a9c7e9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f4b561c_5aade39c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2022-07-27T12:58:59Z",
+      "side": 1,
+      "message": "Thank you! I decided to pivot a bit where this change was needed, and as a result I no longer need this change.\n\nDo you think we might nevertheless want this change in Perfetto? If not, I think I\u0027ll go ahead and abandon it. :-)",
+      "parentUuid": "7c95e052_17304fc6",
+      "revId": "45c428485d7c64ff83a78d1fdcc4f74894a9c7e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
