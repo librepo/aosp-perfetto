@@ -142,6 +142,24 @@
       "parentUuid": "a9ec44bc_b1f06463",
       "revId": "cf8ceafe4ab30b44dd626748d40b88eb621a0f0e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6f260e7_6ee36f7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-07-27T10:47:36Z",
+      "side": 1,
+      "message": "ShouldSwapBrowsingInstance: this example would be exactly the same with protoc. Is familiarity with c++ proto code (and hence the enum quirk) not assumed within chromium? (I see quite a few proto files in the project.) In the quoted example, it\u0027d be typical to include a wrapper message for proto enums. Example: https://source.chromium.org/chromium/chromium/src/+/main:components/reporting/compression/compression_module.cc;l\u003d149;drc\u003dc597a4cba43ec121298a2919edf83d5c4cc2e7c9\n\nThe behaviour would then be surprising only if the user doesn\u0027t know that the enum is proto-derived, and wanted to declare variables of that type. \n\nOn the other hand, I do agree that this quirk is something people (myself included) stub their toe on at least once, so generating an alias that behaves like a cpp enum would be convenient. So I\u0027m leaning towards being for the patch, but would like to see if Primiano agrees.\n\ncompilation speed: I\u0027m not too worried since we don\u0027t track it. But I\u0027d expect Primiano to bring it up, since he cared enough to point it out in the EnumToStr review: https://android-review.googlesource.com/c/platform/external/perfetto/+/2143893/comments/a3e44946_2f22c97d.\n\ndropping compat layer: don\u0027t think we can do that. We don\u0027t know every codebase that uses Perfetto, and a convenience patch is not a reason to potentially break existing code.\n\nforward declaration: oh yeah, you\u0027re completely right.",
+      "parentUuid": "5b9dd878_4affd1ef",
+      "revId": "cf8ceafe4ab30b44dd626748d40b88eb621a0f0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
