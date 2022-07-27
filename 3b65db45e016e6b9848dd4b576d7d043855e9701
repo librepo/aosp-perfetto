@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1946fb13_fb977d8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-27T08:46:42Z",
+      "side": 1,
+      "message": "+Stephen, this shouldn\u0027t break any of your metrics, right?",
+      "revId": "3b65db45e016e6b9848dd4b576d7d043855e9701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "155931d4_1149a02a",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_processes.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-27T08:46:42Z",
+      "side": 1,
+      "message": "This sentence is a little confusing 😊\n\nThis returns all processes in Chrome traces because all Chromium producers emit the chrome_process field in their process track descriptors, provided the Chromium track event data source is enabled (e.g. this doesn\u0027t work in pure system traces).",
+      "range": {
+        "startLine": 25,
+        "startChar": 3,
+        "endLine": 27,
+        "endChar": 17
+      },
+      "revId": "3b65db45e016e6b9848dd4b576d7d043855e9701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
