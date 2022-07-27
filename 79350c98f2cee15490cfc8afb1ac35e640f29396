@@ -16,6 +16,29 @@
       "message": "Daniele, PTAL at the first three patches in the series. They are ready, but the last two will require some reworks (CTS fixes and avoiding ballooning trace size due to swapper samples).",
       "revId": "79350c98f2cee15490cfc8afb1ac35e640f29396",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ab80be1_d3ff5e43",
+        "filename": "protos/perfetto/config/profiling/perf_event_config.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-07-27T12:14:03Z",
+      "side": 1,
+      "message": "I think this is a little bit of a layering violation: data sources should be as independent as possible, even in the same config.\n\nI get that:\n* Sometimes that\u0027s not possible (e.g. we only support one heapprofd data source per process).\n* This is already classified as a niche feature (I appreciate the distinction).\n\nHow about we share the randomly extracted `chosen_process_shard` if two data sources in the same session have the same `process_shard_count` and, if not, we just pick two different random values? This is still a layering violation but it\u0027s more hidden in the implementation.\n\nIt\u0027s also fine as it is, btw, this is just an idea.",
+      "range": {
+        "startLine": 203,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 15
+      },
+      "revId": "79350c98f2cee15490cfc8afb1ac35e640f29396",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
