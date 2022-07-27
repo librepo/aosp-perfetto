@@ -22,6 +22,30 @@
       },
       "revId": "07b87a79a89408c9141479a6d9432ce251a5f1ee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c51a1298_45e8aa70",
+        "filename": "src/trace_processor/metrics/sql/android/java_heap_histogram.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1905288
+      },
+      "writtenOn": "2022-07-27T15:22:01Z",
+      "side": 0,
+      "message": "The new list in [b/235341538#comment6](b/235341538#comment6) was provided by Ioannis. If I recall the discussion with Ioannis correctly,\n - ApkAssets, Handler were removed because they turned out to be less relevant when looking at heap dumps to find memory issues; \n - Bitmap and BaseCanvas were removed because they should be reflected in NativeAllocationRegistry size which we were already capturing via native_size_kb for each type, and issues can be found in later processing by finding types with large native_size_kb numbers.",
+      "parentUuid": "168a06db_f179b074",
+      "range": {
+        "startLine": 30,
+        "startChar": 29,
+        "endLine": 35,
+        "endChar": 34
+      },
+      "revId": "07b87a79a89408c9141479a6d9432ce251a5f1ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
