@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87559f07_8e3b6b37",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-27T08:38:29Z",
+      "side": 1,
+      "message": "Could you add a rationale why we need to keep the interface tag for backwards-compat?\n\nRelated: Is there a chance we can remove the tag arg in the future?",
+      "revId": "d33a1c374bd1c1361c9d2e90a70f88a28ad1dc53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97bcfebd_27789d67",
+        "filename": "src/trace_processor/importers/common/args_translation_table.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-27T08:38:29Z",
+      "side": 1,
+      "message": "If we do this here, do we no longer need to do it in here: http://shortn/_q5UaUb3o9k? (may need to discuss this on an internal chat/bug)",
+      "range": {
+        "startLine": 267,
+        "startChar": 24,
+        "endLine": 267,
+        "endChar": 41
+      },
+      "revId": "d33a1c374bd1c1361c9d2e90a70f88a28ad1dc53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
