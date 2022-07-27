@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6bbc2c1_cc941e94",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-07-27T09:25:12Z",
+      "side": 1,
+      "message": "I\u0027ve updated the CL description.\n\nIf we change the metrics and the UI code that uses this arg, yes, we may remove it then.",
+      "parentUuid": "87559f07_8e3b6b37",
+      "revId": "d33a1c374bd1c1361c9d2e90a70f88a28ad1dc53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97bcfebd_27789d67",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-07-27T08:38:29Z",
       "side": 1,
       "message": "If we do this here, do we no longer need to do it in here: http://shortn/_q5UaUb3o9k? (may need to discuss this on an internal chat/bug)",
+      "range": {
+        "startLine": 267,
+        "startChar": 24,
+        "endLine": 267,
+        "endChar": 41
+      },
+      "revId": "d33a1c374bd1c1361c9d2e90a70f88a28ad1dc53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22d532b9_362d634f",
+        "filename": "src/trace_processor/importers/common/args_translation_table.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-07-27T09:25:12Z",
+      "side": 1,
+      "message": "Answered internally, marking as resolved.",
+      "parentUuid": "97bcfebd_27789d67",
       "range": {
         "startLine": 267,
         "startChar": 24,
