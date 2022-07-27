@@ -39,6 +39,30 @@
       },
       "revId": "3b65db45e016e6b9848dd4b576d7d043855e9701",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "927385e6_0d8a9b60",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_processes.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-07-27T09:36:45Z",
+      "side": 1,
+      "message": "I\u0027ve changed the comment. Yeah, it was somewhat confusing.",
+      "parentUuid": "155931d4_1149a02a",
+      "range": {
+        "startLine": 25,
+        "startChar": 3,
+        "endLine": 27,
+        "endChar": 17
+      },
+      "revId": "3b65db45e016e6b9848dd4b576d7d043855e9701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
