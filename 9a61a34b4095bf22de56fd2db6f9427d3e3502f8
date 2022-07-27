@@ -16,6 +16,24 @@
       "message": "Well shoot... I developed this along with the BPF feature which (to temporarily get around permissions) ran traced_probes as root. It turns out that the /filter file isn\u0027t writable by non-root users (it\u0027s 0644).\n\nDo you have any ideas on how we could make this work? I notice other code in perfetto runs into similar issues, namely the `events/\u003cfoo\u003e/enabled` files, but they can fallback to using /set_event.",
       "revId": "9a61a34b4095bf22de56fd2db6f9427d3e3502f8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb87d68d_f248d981",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952030
+      },
+      "writtenOn": "2022-07-27T22:01:41Z",
+      "side": 1,
+      "message": "I found this file:\nhttps://source.corp.google.com/android/frameworks/native/cmds/atrace/atrace.rc\n\nThis seems to be how things in tracefs go from 0644 to 0666 so that traced can actually enable events. I\u0027ve done something similar in perfetto.rc (though maybe I should put it in atrace.rc since that\u0027s how everything else works). I\u0027ve tested that it works, is this an acceptable solution?",
+      "parentUuid": "5185417d_a07a8cac",
+      "revId": "9a61a34b4095bf22de56fd2db6f9427d3e3502f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
