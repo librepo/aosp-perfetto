@@ -32,6 +32,7 @@
 #include "perfetto/tracing/core/forward_decls.h"
 #include "src/protozero/proto_ring_buffer.h"
 #include "src/traced/probes/probes_data_source.h"
+#include "src/traced/probes/statsd_client/statsd_backend.h"
 
 namespace perfetto {
 
@@ -46,26 +47,6 @@ class Statsd;
 class Statsd_Process;
 }  // namespace pbzero
 }  // namespace protos
-
-// We have two ways to talk to statsd:
-// - via execing cmd
-// - via binder:
-// https://cs.android.com/android/platform/superproject/+/master:frameworks/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h;l=239?q=android%2Fbinder_interface_utils.h
-// TODO(hjd): Implement binder backend.
-class StatsdBackend {
- public:
-  // output is a file descriptor that StatsdBackend will continously
-  // write to until the backend is destoied. Normally ths would be the
-  // 'write' side of a pipe.
-  StatsdBackend(std::string input, base::ScopedFile output_wr);
-  virtual ~StatsdBackend();
-
- protected:
-  // Encoded ShellConfig which will be written to statsd stdin.
-  std::string input_;
-  // stdout file descriptor. Normally one end of a pipe.
-  base::ScopedFile output_wr_;
-};
 
 class SizetPrefixedMessageReader final
     : public protozero::RingBufferMessageReader {

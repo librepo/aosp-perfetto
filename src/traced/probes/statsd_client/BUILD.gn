@@ -31,9 +31,21 @@ source_set("statsd_client") {
     "../common",
   ]
   sources = [
+    "statsd_backend.cc",
+    "statsd_backend.h",
     "statsd_data_source.cc",
     "statsd_data_source.h",
   ]
+  if (is_android && perfetto_build_with_android) {
+    deps += [
+      "../../../android_internal:headers",
+      "../../../android_internal:lazy_library_loader",
+    ]
+    sources += [
+      "statsd_binder_backend.cc",
+      "statsd_binder_backend.h",
+    ]
+  }
 }
 
 perfetto_unittest_source_set("unittests") {
@@ -52,5 +64,6 @@ perfetto_unittest_source_set("unittests") {
     "../../../../src/tracing/test:test_support",
     "../common:test_support",
   ]
+
   sources = [ "statsd_data_source_unittest.cc" ]
 }
