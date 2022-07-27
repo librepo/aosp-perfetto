@@ -39,6 +39,30 @@
       },
       "revId": "c61028b2567fe83b0e270cf6ee352167d1ba6e3a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "300bc695_1f420eb5",
+        "filename": "ui/src/common/recordingV2/adb_file_handler.ts",
+        "patchSetId": 23
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-07-27T11:35:41Z",
+      "side": 1,
+      "message": "When we receive the first response, it means the transfer is over:\nhttps://cs.android.com/android/platform/superproject/+/master:packages/modules/adb/SYNC.TXT;l\u003d68\n\nI can put this in `this.byteStream.onClose`, but in effect it\u0027s the same thing.",
+      "parentUuid": "286c254c_035f664d",
+      "range": {
+        "startLine": 76,
+        "startChar": 9,
+        "endLine": 76,
+        "endChar": 22
+      },
+      "revId": "c61028b2567fe83b0e270cf6ee352167d1ba6e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

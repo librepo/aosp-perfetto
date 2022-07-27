@@ -200,6 +200,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfd764f9_99157c64",
+        "filename": "ui/src/common/recordingV2/adb_file_handler.ts",
+        "patchSetId": 21
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-07-27T11:35:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "90725380_10c87402",
+      "range": {
+        "startLine": 40,
+        "startChar": 8,
+        "endLine": 40,
+        "endChar": 18
+      },
+      "revId": "57721b82dbf4a51106ec1a1c67124abbe532d707",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b1efee1_b93112d1",
@@ -308,6 +332,30 @@
       "side": 1,
       "message": "In general if this is a stream, you should not rely on messages to be tokenized. They could be merged in arbitrary ways.\nI thin you should always consume the number of bytes you expect (4) and leave the rest for the next parsing cycle.",
       "parentUuid": "5bad6b9b_a48cbe9f",
+      "range": {
+        "startLine": 51,
+        "startChar": 12,
+        "endLine": 51,
+        "endChar": 35
+      },
+      "revId": "57721b82dbf4a51106ec1a1c67124abbe532d707",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aeff6d5b_fb101793",
+        "filename": "ui/src/common/recordingV2/adb_file_handler.ts",
+        "patchSetId": 21
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-07-27T11:35:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "602f7018_a317d669",
       "range": {
         "startLine": 51,
         "startChar": 12,
