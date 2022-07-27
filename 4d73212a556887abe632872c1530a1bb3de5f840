@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de3b385f_51e507f3",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5443,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-27T15:30:45Z",
+      "side": 1,
+      "message": "nit: add a comment:\n\n// Emit an event now that the session was fully started. This should go strait to the SMB.\n\n(or something similar)",
+      "revId": "4d73212a556887abe632872c1530a1bb3de5f840",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
