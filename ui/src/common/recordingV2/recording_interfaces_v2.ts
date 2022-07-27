@@ -159,8 +159,8 @@ export interface AdbConnection {
 
 // A stream for a connection between a target and a tracing session.
 export interface ByteStream {
-  onStreamData: OnStreamDataCallback;
-  onStreamClose: OnStreamCloseCallback;
+  addOnStreamData(callback: OnStreamDataCallback): void;
+  addOnStreamClose(callback: OnStreamCloseCallback): void;
   isOpen(): boolean;
   write(data: string|Uint8Array): void;
   close(): void;
