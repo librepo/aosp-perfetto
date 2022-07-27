@@ -39,6 +39,30 @@
       },
       "revId": "79350c98f2cee15490cfc8afb1ac35e640f29396",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6405ec3_0e2c8187",
+        "filename": "protos/perfetto/config/profiling/perf_event_config.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-07-27T16:19:08Z",
+      "side": 1,
+      "message": "Summarising offline chat: multiple traced_perf data sources (one per counter) in a config are not atypical, and can be logically treated as one compound request. Sharing this sharding between those data sources is desirable because it means that they\u0027ll be looking at the same processes\u0027 callstacks. That\u0027s why I\u0027m also placing an expectation on the config writer to specify the same shard count if they\u0027re opting into the feature.\n\nSince there\u0027s no concept of session-level config in perfetto, I\u0027m instead replicating the value in each data source. The odd ergonomics are acceptable as I don\u0027t expect the feature to be useful for general users.",
+      "parentUuid": "9ab80be1_d3ff5e43",
+      "range": {
+        "startLine": 203,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 15
+      },
+      "revId": "79350c98f2cee15490cfc8afb1ac35e640f29396",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
