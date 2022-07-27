@@ -14,15 +14,19 @@
 
 import {TrackControllerFactory} from '../controller/track_controller';
 import {TrackCreator} from '../frontend/track';
+import {Engine} from './engine';
 
 // The public API plugins use to extend the UI. This is passed to each
 // plugin via the exposed 'activate' function.
 export interface PluginContext {
   registerTrackController(track: TrackControllerFactory): void;
   registerTrack(track: TrackCreator): void;
+  engine: Engine;
 }
+
+export interface PerfettoPlugin {}
 
 export interface PluginInfo {
   pluginId: string;
-  activate: (ctx: PluginContext) => void;
+  activate: (ctx: PluginContext) => PerfettoPlugin | void;
 }

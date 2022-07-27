@@ -136,6 +136,9 @@ export abstract class BaseSliceTrack<T extends BaseSliceTrackTypes =
   prepareSlices(slices: Array<T['slice']>): void {
     this.highlightHovererdAndSameTitle(slices);
   }
+  getFont(): string {
+    return '12px Roboto Condensed';
+  }
 
   // TODO(hjd): Remove.
   drawSchedLatencyArrow(
@@ -301,7 +304,7 @@ export abstract class BaseSliceTrack<T extends BaseSliceTrackTypes =
     // Third pass, draw the titles (e.g., process name for sched slices).
     ctx.fillStyle = '#fff';
     ctx.textAlign = 'center';
-    ctx.font = '12px Roboto Condensed';
+    ctx.font = this.getFont();
     ctx.textBaseline = 'middle';
     for (const slice of vizSlices) {
       if ((slice.flags & SLICE_FLAGS_INSTANT) || !slice.title ||
