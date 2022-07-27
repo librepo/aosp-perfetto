@@ -16,6 +16,23 @@
       "message": "+ddiproietto FYI",
       "revId": "0e5db9bd14ea82226153d29a3d34969ea19584e2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "891585db_386f6b90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-07-27T15:38:10Z",
+      "side": 1,
+      "message": "Great catch!",
+      "revId": "0e5db9bd14ea82226153d29a3d34969ea19584e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
