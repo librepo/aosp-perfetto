@@ -16,6 +16,69 @@
       "message": "Please take a look.",
       "revId": "5d4f0db39f818a19aee20c3a2ff296d5d6b6925e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e25fbb9_9dd08ad7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-28T15:38:19Z",
+      "side": 1,
+      "message": "cool :)\n",
+      "revId": "5d4f0db39f818a19aee20c3a2ff296d5d6b6925e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dd68875_49b20aae",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-28T15:38:19Z",
+      "side": 1,
+      "message": "Another place it might be useful to have `stream.closeAndWait()` or something (see comment below)",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 23
+      },
+      "revId": "5d4f0db39f818a19aee20c3a2ff296d5d6b6925e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a050217_882d8216",
+        "filename": "ui/src/common/recordingV2/targets/android_webusb_target.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-28T15:38:19Z",
+      "side": 1,
+      "message": "If this pattern occurs anywhere else it may be worth adding a method to `adbConnection` (either a `shellWaitForCompletion(\u0027foo\u0027)` method or a `waitForClose()` method on the stream).",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 37
+      },
+      "revId": "5d4f0db39f818a19aee20c3a2ff296d5d6b6925e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
