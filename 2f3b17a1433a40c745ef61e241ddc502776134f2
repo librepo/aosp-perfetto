@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70aeea20_97188c92",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-07-28T11:33:03Z",
+      "side": 1,
+      "message": "Nit: unbalanced parentheses",
+      "range": {
+        "startLine": 25,
+        "startChar": 52,
+        "endLine": 25,
+        "endChar": 54
+      },
+      "revId": "2f3b17a1433a40c745ef61e241ddc502776134f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0899f3f0_9315a338",
+        "filename": "ui/src/frontend/scroll_helper.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-07-28T11:33:03Z",
+      "side": 1,
+      "message": "Nit: looks like the format of the comment has been wrecked by autoformatter?\n\nAlso, is this comment still relevant? By looking at the code, I don\u0027t see `1/5` or  `0.2` or anything of the sorts",
+      "range": {
+        "startLine": 39,
+        "startChar": 3,
+        "endLine": 40,
+        "endChar": 38
+      },
+      "revId": "2f3b17a1433a40c745ef61e241ddc502776134f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b7b7fa5_cc4144fc",
+        "filename": "ui/src/frontend/scroll_helper.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-07-28T11:33:03Z",
+      "side": 1,
+      "message": "Not really related to your changes but I would assume you have more context: really confused about this conditional - does it ever evaluate to true? I would assume that endTs has to be compared with -1 to detect unfinished slice, right?",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 30
+      },
+      "revId": "2f3b17a1433a40c745ef61e241ddc502776134f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15c567fe_9d5d7fdd",
+        "filename": "ui/src/frontend/scroll_helper.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-07-28T11:33:03Z",
+      "side": 1,
+      "message": "Typo: too",
+      "range": {
+        "startLine": 53,
+        "startChar": 21,
+        "endLine": 53,
+        "endChar": 23
+      },
+      "revId": "2f3b17a1433a40c745ef61e241ddc502776134f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3db84fa2_715470d8",
+        "filename": "ui/src/frontend/scroll_helper.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-07-28T11:33:03Z",
+      "side": 1,
+      "message": "If you want to have `(endTs + startTs) / 2` as a logical unit (otherwise this code can also just be `(endTs + startTs - visibleDur) / 2`), would be beneficial for readability to have a separate binding (called, say, \u0027midpoint\u0027)",
+      "range": {
+        "startLine": 60,
+        "startChar": 19,
+        "endLine": 60,
+        "endChar": 58
+      },
+      "revId": "2f3b17a1433a40c745ef61e241ddc502776134f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
