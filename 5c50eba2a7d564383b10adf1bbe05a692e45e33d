@@ -206,6 +206,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9df0a7f_f08b0e9c",
+        "filename": "ui/src/frontend/recording/android_settings.ts",
+        "patchSetId": 20
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-07-28T14:06:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1acb1395_c1f3789b",
+      "range": {
+        "startLine": 98,
+        "startChar": 13,
+        "endLine": 98,
+        "endChar": 20
+      },
+      "revId": "5c50eba2a7d564383b10adf1bbe05a692e45e33d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d00452e_6ff7d1cc",
