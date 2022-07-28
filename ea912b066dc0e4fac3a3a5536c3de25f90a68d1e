@@ -16,6 +16,75 @@
       "message": "Please take a look.",
       "revId": "ea912b066dc0e4fac3a3a5536c3de25f90a68d1e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "380cb3aa_c1e52595",
+        "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
+        "patchSetId": 23
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-28T15:46:12Z",
+      "side": 1,
+      "message": "nit: pendingDataSources or something maybe to make it\u0027s clear the reason this exists to accumulate the results only over multiple hasMore \u003d true steps.",
+      "range": {
+        "startLine": 97,
+        "startChar": 10,
+        "endLine": 97,
+        "endChar": 21
+      },
+      "revId": "ea912b066dc0e4fac3a3a5536c3de25f90a68d1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13da3c70_4de3ad46",
+        "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
+        "patchSetId": 23
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-28T15:46:12Z",
+      "side": 1,
+      "message": "Could we instead/in addition clear this directly after calling resolve with it below?",
+      "range": {
+        "startLine": 221,
+        "startChar": 0,
+        "endLine": 221,
+        "endChar": 26
+      },
+      "revId": "ea912b066dc0e4fac3a3a5536c3de25f90a68d1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "927e51cc_0c437a09",
+        "filename": "ui/src/frontend/recording/android_settings.ts",
+        "patchSetId": 23
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-28T15:46:12Z",
+      "side": 1,
+      "message": "nit: could we have a type guard for this",
+      "range": {
+        "startLine": 97,
+        "startChar": 22,
+        "endLine": 97,
+        "endChar": 69
+      },
+      "revId": "ea912b066dc0e4fac3a3a5536c3de25f90a68d1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
