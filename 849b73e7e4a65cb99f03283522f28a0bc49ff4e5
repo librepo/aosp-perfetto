@@ -52,6 +52,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bc1f8ce_3adb572a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1946571
+      },
+      "writtenOn": "2022-07-28T17:07:02Z",
+      "side": 1,
+      "message": "Thanks! I was going to push the selinux related change after this was committed. But I can send a CL for that at the same time if that is better.",
+      "parentUuid": "87d05a85_ca20fda3",
+      "revId": "849b73e7e4a65cb99f03283522f28a0bc49ff4e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81b264e0_acfa2075",
@@ -65,6 +83,30 @@
       "writtenOn": "2022-07-26T12:50:44Z",
       "side": 1,
       "message": "Why do we need the order, if we already have size?",
+      "range": {
+        "startLine": 298,
+        "startChar": 70,
+        "endLine": 298,
+        "endChar": 75
+      },
+      "revId": "849b73e7e4a65cb99f03283522f28a0bc49ff4e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6782f1c4_62fa42ab",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1946571
+      },
+      "writtenOn": "2022-07-28T17:07:02Z",
+      "side": 1,
+      "message": "Yeah, it is more readable to only have the size.",
+      "parentUuid": "81b264e0_acfa2075",
       "range": {
         "startLine": 298,
         "startChar": 70,
@@ -98,6 +140,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b073938_bb8d8389",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1946571
+      },
+      "writtenOn": "2022-07-28T17:07:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5801b253_184699a8",
+      "range": {
+        "startLine": 239,
+        "startChar": 4,
+        "endLine": 239,
+        "endChar": 52
+      },
+      "revId": "849b73e7e4a65cb99f03283522f28a0bc49ff4e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8980d51_d6995ab3",
@@ -121,6 +187,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59e6848f_e49f7d21",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1946571
+      },
+      "writtenOn": "2022-07-28T17:07:02Z",
+      "side": 1,
+      "message": "\u0027Memory buddyinfo\u0027 was too long to fit into the UI, but Buddyinfo looks good for me.",
+      "parentUuid": "d8980d51_d6995ab3",
+      "range": {
+        "startLine": 553,
+        "startChar": 12,
+        "endLine": 553,
+        "endChar": 21
+      },
+      "revId": "849b73e7e4a65cb99f03283522f28a0bc49ff4e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72a8139b_acfef450",
@@ -134,6 +224,30 @@
       "writtenOn": "2022-07-26T12:50:44Z",
       "side": 1,
       "message": "Given that we already display the size, do we also need to display the order? Is it a useful piece of information?",
+      "range": {
+        "startLine": 557,
+        "startChar": 19,
+        "endLine": 557,
+        "endChar": 39
+      },
+      "revId": "849b73e7e4a65cb99f03283522f28a0bc49ff4e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02b490f1_640462cf",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1946571
+      },
+      "writtenOn": "2022-07-28T17:07:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72a8139b_acfef450",
       "range": {
         "startLine": 557,
         "startChar": 19,
