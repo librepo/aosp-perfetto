@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e72f2df_cb57ec03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-28T19:36:54Z",
+      "side": 1,
+      "message": "Thanks! ",
+      "revId": "7916a9e494f0b33ecbe17153a2873aa217f3d959",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e8f2469_9f2903db",
+        "filename": "src/base/unix_socket_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1016,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-28T19:36:54Z",
+      "side": 1,
+      "message": "nit: not OS_MAX anymore",
+      "range": {
+        "startLine": 1016,
+        "startChar": 34,
+        "endLine": 1016,
+        "endChar": 43
+      },
+      "revId": "7916a9e494f0b33ecbe17153a2873aa217f3d959",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
