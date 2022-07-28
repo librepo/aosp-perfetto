@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1566170d_2e467693",
+        "filename": "src/profiling/profile_builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-07-28T13:30:24Z",
+      "side": 1,
+      "message": "I\u0027ve just realized that we have another builder for perftools.profiles.Profile - src/tools/protoprofile/main.cc, with some changes coming in aosp/2166563.\n\nI wonder if we want to merge them into one? Maybe not in this CL because they have a different API at the moment.\n\nObviously, the data sources are different - samples from the trace here vs trace proto content in src/tools/protoprofile/main.cc. But the \"final\" parts - interning and tracking locations, generating the proto, etc., are the pretty much the same.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 23
+      },
+      "revId": "5bf2999b527f4fce1b4481a61bb2e88242b36919",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bc0959f2_68d5e036",
         "filename": "src/traceconv/pprof_builder.cc",
         "patchSetId": 2
