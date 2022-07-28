@@ -160,6 +160,24 @@
       "parentUuid": "5b9dd878_4affd1ef",
       "revId": "cf8ceafe4ab30b44dd626748d40b88eb621a0f0e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06d25538_5b0b4465",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-28T20:06:20Z",
+      "side": 1,
+      "message": "Alex and I had a chat together yesterday about it.\nTL;DR in the end I think what Alex is proposing is the least worse option. here\u0027s why\n\n1. The problem is real. The key issue here is that the enum values have long prefixes and makes typedefs useless (cause you have to still know the long name).\n\n2. switching to enum classes is a tragedy (alex tried, the breakages are huge). This is because today so many people assume that for class-scoped enums, they can just do Class::ENUM_VALUE rather than Class::EnumName::ENUM_VALUE. This would break and make unhappy too many people.\n\n3. We considered the option of making enum-class as an opt-in at the proto-level (e.g. enum [cpp_enum_class\u003dtrue]). But this would lead to a world where now we have a mixture of both, which is even more confusing. We\u0027ll never migrate away from non-class enums because there is too much existing code around, and in too many repos.\n\n4. The risk of this seems minimal. This would break only users that depend on the Full_Name_With_PREFIX but that seems very unlikely and i\u0027d be fine telling them \"this was a bad idea, change your enums\".\n\nSo, all in all, in lack of better solutions, I\u0027m in favour of this.\nI\u0027ll try to get to the actual code soon. I want to run before/after and see the output of `diff -r out/xxx{before,}/gen` (which is really how I review these changes to the codegens)",
+      "parentUuid": "d6f260e7_6ee36f7d",
+      "revId": "cf8ceafe4ab30b44dd626748d40b88eb621a0f0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
