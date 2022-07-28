@@ -61,15 +61,21 @@ TraceWriterImpl::TraceWriterImpl(SharedMemoryArbiterImpl* shmem_arbiter,
   cur_packet_->Finalize();  // To avoid the CHECK in NewTracePacket().
 }
 
+#pragma GCC diagnostic ignored "-Wold-style-cast"
+
+
 TraceWriterImpl::~TraceWriterImpl() {
+  PERFETTO_LOG("shmem_arbiter_ = %llx, vaid = %d", (long long)shmem_arbiter_, cur_chunk_.is_valid());
   if (cur_chunk_.is_valid()) {
     cur_packet_->Finalize();
     Flush();
   }
+  // PERFETTO_LOG("L");
   // This call may cause the shared memory arbiter (and the underlying memory)
   // to get asynchronously deleted if this was the last trace writer targeting
   // the arbiter and the arbiter was marked for shutdown.
   shmem_arbiter_->ReleaseWriterID(id_);
+  PERFETTO_LOG("L");
 }
 
 void TraceWriterImpl::Flush(std::function<void()> callback) {

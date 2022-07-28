@@ -433,12 +433,18 @@ class DataSource : public DataSourceBase {
         tls_inst.trace_writer = tracing_impl->CreateTraceWriter(
             &static_state_, i, instance_state,
             DataSourceType::kBufferExhaustedPolicy);
+#pragma GCC diagnostic ignored "-Wold-style-cast"
+        PERFETTO_LOG("tls_inst.trace_writer being constructed again = %llx", (long long)tls_inst.trace_writer.get());
+
         CreateIncrementalState(&tls_inst);
         CreateDataSourceCustomTLS(TraceContext(&tls_inst, i));
         // Even in the case of out-of-IDs, SharedMemoryArbiterImpl returns a
         // NullTraceWriter. The returned pointer should never be null.
         assert(tls_inst.trace_writer);
       }
+
+    PERFETTO_LOG("tls_inst.trace_writer = %llx", (long long)tls_inst.trace_writer.get());
+      
 
       tracing_fn(TraceContext(&tls_inst, i));
     }

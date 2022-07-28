@@ -5178,6 +5178,7 @@ class PerfettoStartupTracingApiTest : public PerfettoApiTest {
 
   void AbortStartupTracing() {
     session_->AbortBlocking();
+    // usleep(100000);
     session_.reset();
   }
 
@@ -5506,7 +5507,12 @@ TEST_P(PerfettoStartupTracingApiTest, Callbacks) {
 }
 
 // Test that it's ok if main tracing is never started.
-TEST_P(PerfettoStartupTracingApiTest, MainTracingNeverStarted) {
+TEST_P(PerfettoStartupTracingApiTest, MainTracingNeverStarted1) {
+  SetupStartupTracing();
+  TRACE_EVENT_BEGIN("test", "StartupEvent");
+}
+
+TEST_P(PerfettoStartupTracingApiTest, MainTracingNeverStarted2) {
   SetupStartupTracing();
   TRACE_EVENT_BEGIN("test", "StartupEvent");
 }

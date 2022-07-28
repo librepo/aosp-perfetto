@@ -843,10 +843,19 @@ std::unique_ptr<TraceWriter> SharedMemoryArbiterImpl::CreateTraceWriterInternal(
         weak_this->producer_endpoint_->RegisterTraceWriter(id, target_buffer);
     });
   }
+#pragma GCC diagnostic ignored "-Wold-style-cast"
 
+  PERFETTO_LOG("Creating TraceWriter with SMB = %llx", (long long)this);
   return std::unique_ptr<TraceWriter>(
       new TraceWriterImpl(this, id, target_buffer, buffer_exhausted_policy));
 }
+
+
+SharedMemoryArbiterImpl::~SharedMemoryArbiterImpl() {
+  PERFETTO_LOG("SharedMemoryArbiterImpl gone %llx", (long long)this);
+  PERFETTO_CHECK(false);
+}
+
 
 void SharedMemoryArbiterImpl::ReleaseWriterID(WriterID id) {
   base::TaskRunner* task_runner = nullptr;

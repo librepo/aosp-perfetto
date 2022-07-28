@@ -299,16 +299,21 @@ bool TracingMuxerImpl::ProducerImpl::SweepDeadServices() {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   auto is_unused = [](const std::shared_ptr<ProducerEndpoint>& endpoint) {
     auto* arbiter = endpoint->MaybeSharedMemoryArbiter();
+#pragma GCC diagnostic ignored "-Wold-style-cast"
+
+    PERFETTO_LOG("arbiter = %llx", (long long)arbiter);
     return !arbiter || arbiter->TryShutdown();
   };
   for (auto it = dead_services_.begin(); it != dead_services_.end();) {
     auto next_it = it;
     next_it++;
     if (is_unused(*it)) {
+      PERFETTO_LOG("Erasing dead producer end point");
       dead_services_.erase(it);
     }
     it = next_it;
   }
+
   return dead_services_.empty();
 }
 
@@ -1485,8 +1490,11 @@ void TracingMuxerImpl::DestroyStoppedTraceWritersForCurrentThread() {
         continue;
       }
 
+  PERFETTO_LOG("ds_tls.trace_writer = %llx", (long long)ds_tls.trace_writer.get());
+
       // The DataSource instance has been destroyed or recycled.
       ds_tls.Reset();  // Will also destroy the |ds_tls.trace_writer|.
+  PERFETTO_LOG("L");
     }
   };
 
@@ -2221,7 +2229,7 @@ void TracingMuxerImpl::AbortStartupTracingSession(
   // to wait for the completion of all the scheduled tasks (apart from
   // deleting the TaskRunner) and we want to avoid doing that because we need
   // a long running TaskRunner in muxer.
-  PERFETTO_DLOG("Invalid startup tracing session backend");
+  PERFETTO_LOG("Invalid startup tracing session backend");
 }
 
 void TracingMuxerImpl::InitializeInstance(const TracingInitArgs& args) {
@@ -2319,6 +2327,7 @@ void TracingMuxerImpl::Shutdown() {
 
   // Shutting down on the muxer thread would lead to a deadlock.
   PERFETTO_CHECK(!muxer->task_runner_->RunsTasksOnCurrentThread());
+  PERFETTO_LOG("Shut down... and hence DestroyStoppedTraceWritersForCurrentThread");
   muxer->DestroyStoppedTraceWritersForCurrentThread();
 
   std::unique_ptr<base::TaskRunner> owned_task_runner(

@@ -51,6 +51,8 @@ std::unique_ptr<ProducerEndpoint> SystemTracingBackend::ConnectProducer(
     shm = PosixSharedMemory::Create(shmem_size_hint);
     arbiter = SharedMemoryArbiter::CreateUnboundInstance(shm.get(),
                                                          shmem_page_size_hint);
+#pragma GCC diagnostic ignored "-Wold-style-cast"
+    PERFETTO_LOG("Created unbound instance %llx", (long long)arbiter.get());
   }
 
   auto endpoint = ProducerIPCClient::Connect(

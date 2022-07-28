@@ -180,6 +180,8 @@ class SharedMemoryArbiterImpl : public SharedMemoryArbiter {
     return weak_ptr_factory_.GetWeakPtr();
   }
 
+  virtual ~SharedMemoryArbiterImpl() override;
+
  private:
   friend class TraceWriterImpl;
   friend class StartupTraceWriterTest;

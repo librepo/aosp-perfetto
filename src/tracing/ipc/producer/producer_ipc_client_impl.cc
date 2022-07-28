@@ -297,6 +297,9 @@ void ProducerIPCClientImpl::OnServiceRequest(
       shared_memory_arbiter_ = SharedMemoryArbiter::CreateInstance(
           shared_memory_.get(), shared_buffer_page_size_kb_ * 1024, this,
           task_runner_);
+#pragma GCC diagnostic ignored "-Wold-style-cast"
+    PERFETTO_LOG("Created bounded instance %llx", (long long)shared_memory_arbiter_.get());
+
       if (direct_smb_patching_supported_)
         shared_memory_arbiter_->SetDirectSMBPatchingSupportedByService();
     } else {
