@@ -178,6 +178,24 @@
       "parentUuid": "d6f260e7_6ee36f7d",
       "revId": "cf8ceafe4ab30b44dd626748d40b88eb621a0f0e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bccf3edf_e01758c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-28T21:43:30Z",
+      "side": 1,
+      "message": "Okay I had a look at the codegen diff, not bad, just a couple of questions:\n\n\n1) Isn\u0027t there some \"excess of scoping\"? See the example below\n```\nnamespace perfetto_pbzero_enum_TracePacket {\nenum TracePacket_SequenceFlags : int32_t {\n  SEQ_UNSPECIFIED \u003d 0,\n  SEQ_INCREMENTAL_STATE_CLEARED \u003d 1,\n  SEQ_NEEDS_INCREMENTAL_STATE \u003d 2,\n};\n} // namespace perfetto_pbzero_enum_TracePacket\nusing TracePacket_SequenceFlags \u003d perfetto_pbzero_enum_TracePacket::TracePacket_SequenceFlags;\n```\n\nBoth the namespace and the enum contain TracePacket? Do we need both?\nI think you need the different namespaces to deal with the cases of two distinct enums clashing on the name (e.g. UNSPECIFIED\u003d0)\nBut why the enum itself is not just called SequenceFlags?\n(not bothered but wondering if there is some extra rationale)\n\n2) in very few cases some fwd declarations are disappearing, but it seems fine though as they don\u0027t seem really used: https://screenshot.googleplex.com/65zYskzewqtKRY2\n\n3) Out of curiosity why do we need the compat layer with the looooong names? Is it in case somebody is relying on the looooong names? Out of curiosity what happens if you remove it? How many things break in our own codebase (or in chrome)?\nIf few I\u0027d even consider removing that, lukewarm on this.\n\n\nMany thanks for putting lot of thought on this.",
+      "parentUuid": "06d25538_5b0b4465",
+      "revId": "cf8ceafe4ab30b44dd626748d40b88eb621a0f0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
