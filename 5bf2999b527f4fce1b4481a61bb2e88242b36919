@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b96540ff_ef87e2c4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-07-28T13:56:38Z",
+      "side": 1,
+      "message": "Can we include an example usage in the CL description? And or the comments in the classes that describe its usage, especially since you didn\u0027t convert the query to use it 😊",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 71
+      },
+      "revId": "5bf2999b527f4fce1b4481a61bb2e88242b36919",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1566170d_2e467693",
         "filename": "src/profiling/profile_builder.h",
         "patchSetId": 2
@@ -26,6 +49,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bf37e0f5_3fa2ab4d",
+        "filename": "src/trace_processor/sqlite/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-07-28T13:56:38Z",
+      "side": 1,
+      "message": "Looks like this is outside sqlite_minimal so should be fine for the binary increase for trace_processor right? \n\nThis is more a question for lalitm@",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 25
+      },
+      "revId": "5bf2999b527f4fce1b4481a61bb2e88242b36919",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fa5b527_7163aca1",
+        "filename": "src/trace_processor/sqlite/pprof_function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-07-28T13:56:38Z",
+      "side": 1,
+      "message": "😂",
+      "range": {
+        "startLine": 154,
+        "startChar": 5,
+        "endLine": 154,
+        "endChar": 9
+      },
+      "revId": "5bf2999b527f4fce1b4481a61bb2e88242b36919",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bc0959f2_68d5e036",
         "filename": "src/traceconv/pprof_builder.cc",
         "patchSetId": 2
@@ -37,6 +106,30 @@
       "writtenOn": "2022-07-28T10:21:29Z",
       "side": 1,
       "message": "I am planning to replace all this with a TP querry that uses the new function. But I am leaving that for a followup cl.",
+      "range": {
+        "startLine": 358,
+        "startChar": 0,
+        "endLine": 388,
+        "endChar": 3
+      },
+      "revId": "5bf2999b527f4fce1b4481a61bb2e88242b36919",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65348b33_fe61994d",
+        "filename": "src/traceconv/pprof_builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-07-28T13:56:38Z",
+      "side": 1,
+      "message": "ACK",
+      "parentUuid": "bc0959f2_68d5e036",
       "range": {
         "startLine": 358,
         "startChar": 0,
