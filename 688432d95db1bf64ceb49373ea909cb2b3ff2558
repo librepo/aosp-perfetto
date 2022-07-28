@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b756a80b_f6e2cc92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2022-07-28T20:10:55Z",
+      "side": 1,
+      "message": "LGTM, given the below this looks like the right function to sue\n\n// This should be used in almost all cases when the caller uses the return value\n// of snprintf().\n",
+      "revId": "688432d95db1bf64ceb49373ea909cb2b3ff2558",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
