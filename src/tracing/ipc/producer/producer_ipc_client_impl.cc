@@ -56,6 +56,7 @@ std::unique_ptr<TracingService::ProducerEndpoint> ProducerIPCClient::Connect(
     std::unique_ptr<SharedMemory> shm,
     std::unique_ptr<SharedMemoryArbiter> shm_arbiter,
     ConnectionFlags conn_flags) {
+  PERFETTO_LOG("ProducerIPCClient::Connect");
   return std::unique_ptr<TracingService::ProducerEndpoint>(
       new ProducerIPCClientImpl(
           {service_sock_name,
@@ -121,6 +122,7 @@ ProducerIPCClientImpl::ProducerIPCClientImpl(
 
   ipc_channel_->BindService(producer_port_->GetWeakPtr());
   PERFETTO_DCHECK_THREAD(thread_checker_);
+  PERFETTO_LOG("End of ProducerIPCClientImpl constructor");
 }
 
 ProducerIPCClientImpl::~ProducerIPCClientImpl() {
@@ -210,7 +212,7 @@ void ProducerIPCClientImpl::OnConnect() {
 
 void ProducerIPCClientImpl::OnDisconnect() {
   PERFETTO_DCHECK_THREAD(thread_checker_);
-  PERFETTO_DLOG("Tracing service connection failure");
+  PERFETTO_LOG("Tracing service connection failure");
   connected_ = false;
   data_sources_setup_.clear();
   producer_->OnDisconnect();  // Note: may delete |this|.
@@ -240,6 +242,7 @@ void ProducerIPCClientImpl::OnConnectionInitialized(
 
 void ProducerIPCClientImpl::OnServiceRequest(
     const protos::gen::GetAsyncCommandResponse& cmd) {
+  PERFETTO_LOG("ProducerIPCClientImpl::OnServiceRequest");
   PERFETTO_DCHECK_THREAD(thread_checker_);
 
   // This message is sent only when connecting to a service running Android Q+.
@@ -297,6 +300,9 @@ void ProducerIPCClientImpl::OnServiceRequest(
       shared_memory_arbiter_ = SharedMemoryArbiter::CreateInstance(
           shared_memory_.get(), shared_buffer_page_size_kb_ * 1024, this,
           task_runner_);
+#pragma GCC diagnostic ignored "-Wold-style-cast"
+    PERFETTO_LOG("Created bounded instance %llx", (long long)shared_memory_arbiter_.get());
+
       if (direct_smb_patching_supported_)
         shared_memory_arbiter_->SetDirectSMBPatchingSupportedByService();
     } else {

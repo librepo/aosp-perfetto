@@ -457,6 +457,7 @@ class PerfettoApiTest : public ::testing::TestWithParam<perfetto::BackendType> {
   static PerfettoApiTest* instance;
 
   void SetUp() override {
+    PERFETTO_LOG("PerfettoApiTest::SetUp");
     instance = this;
     g_test_tracing_policy->should_allow_consumer_connection = true;
 
@@ -494,9 +495,11 @@ class PerfettoApiTest : public ::testing::TestWithParam<perfetto::BackendType> {
   }
 
   void TearDown() override {
+    perfetto::test::SyncProducers();
     instance = nullptr;
     sessions_.clear();
     perfetto::Tracing::ResetForTesting();
+    PERFETTO_LOG("Finished PerfettoApiTest::TearDown");
   }
 
   static void TearDownTestSuite() {
@@ -5178,6 +5181,9 @@ class PerfettoStartupTracingApiTest : public PerfettoApiTest {
 
   void AbortStartupTracing() {
     session_->AbortBlocking();
+    PERFETTO_LOG("AbortBlocking Returned");
+    // usleep(100000);
+    // PERFETTO_LOG("usleep returned");
     session_.reset();
   }
 
@@ -5185,6 +5191,7 @@ class PerfettoStartupTracingApiTest : public PerfettoApiTest {
     if (session_) {
       AbortStartupTracing();
     }
+    PERFETTO_LOG("L");
     this->PerfettoApiTest::TearDown();
   }
 
@@ -5505,8 +5512,31 @@ TEST_P(PerfettoStartupTracingApiTest, Callbacks) {
   }
 }
 
+TEST_P(PerfettoApiTest, A) {
+  PERFETTO_LOG("P");
+  auto* tracing_session = NewTraceWithCategories({"test"});
+  PERFETTO_LOG("P");
+  tracing_session->get()->StartBlocking();
+  PERFETTO_LOG("P");
+  TRACE_EVENT_BEGIN("test", "StartupEvent");
+  PERFETTO_LOG("P");
+  tracing_session->get()->StopBlocking();
+  PERFETTO_LOG("P");
+}
+
 // Test that it's ok if main tracing is never started.
-TEST_P(PerfettoStartupTracingApiTest, MainTracingNeverStarted) {
+TEST_P(PerfettoStartupTracingApiTest, MainTracingNeverStarted1) {
+  PERFETTO_LOG("----A");
+
+  SetupStartupTracing();
+  PERFETTO_LOG("---SetupStartupTracing returned");
+  // usleep(100000);
+  // PERFETTO_LOG("---usleep after SetupStartupTracing returned");
+  TRACE_EVENT_BEGIN("test", "StartupEvent");
+  PERFETTO_LOG("----A");
+}
+
+TEST_P(PerfettoStartupTracingApiTest, MainTracingNeverStarted2) {
   SetupStartupTracing();
   TRACE_EVENT_BEGIN("test", "StartupEvent");
 }

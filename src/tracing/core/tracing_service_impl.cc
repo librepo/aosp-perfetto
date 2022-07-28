@@ -23,6 +23,12 @@
 #include <limits.h>
 #include <string.h>
 
+#include <stdio.h>
+#include <execinfo.h>
+#include <signal.h>
+#include <stdlib.h>
+#include <unistd.h>
+
 #include <cinttypes>
 #include <regex>
 #include <unordered_set>
@@ -363,6 +369,7 @@ TracingServiceImpl::ConnectProducer(Producer* producer,
                                     size_t shared_memory_page_size_hint_bytes,
                                     std::unique_ptr<SharedMemory> shm,
                                     const std::string& sdk_version) {
+  PERFETTO_LOG("TracingServiceImpl::ConnectProducer");
   PERFETTO_DCHECK_THREAD(thread_checker_);
 
   if (lockdown_mode_ && uid != base::GetCurrentUserId()) {
@@ -420,6 +427,7 @@ TracingServiceImpl::ConnectProducer(Producer* producer,
       PERFETTO_DLOG(
           "Adopting producer-provided SMB of %zu kB for producer \"%s\"",
           shm_size / 1024, endpoint->name_.c_str());
+      PERFETTO_LOG("endpoint->SetupSharedMemory");
       endpoint->SetupSharedMemory(std::move(shm), page_size,
                                   /*provided_by_producer=*/true);
     } else {
@@ -3936,7 +3944,7 @@ void TracingServiceImpl::ProducerEndpointImpl::SetupSharedMemory(
         shared_buffer_page_size_kb_ * 1024, this, task_runner_));
     inproc_shmem_arbiter_->SetDirectSMBPatchingSupportedByService();
   }
-
+  PERFETTO_LOG("OnTracingSetup()");
   OnTracingSetup();
   service_->UpdateMemoryGuardrail();
 }
@@ -4005,10 +4013,13 @@ void TracingServiceImpl::ProducerEndpointImpl::NotifyFlushComplete(
 }
 
 void TracingServiceImpl::ProducerEndpointImpl::OnTracingSetup() {
+  PERFETTO_LOG("ProducerEndpointImpl::OnTracingSetup");
   auto weak_this = weak_ptr_factory_.GetWeakPtr();
   task_runner_->PostTask([weak_this] {
-    if (weak_this)
+    if (weak_this) {
+      PERFETTO_LOG("weak_this->producer_->OnTracingSetup");
       weak_this->producer_->OnTracingSetup();
+    }
   });
 }
 

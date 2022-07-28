@@ -588,6 +588,7 @@ std::unique_ptr<TraceWriter> SharedMemoryArbiterImpl::CreateStartupTraceWriter(
 void SharedMemoryArbiterImpl::BindToProducerEndpoint(
     TracingService::ProducerEndpoint* producer_endpoint,
     base::TaskRunner* task_runner) {
+  PERFETTO_LOG("SharedMemoryArbiterImpl::BindToProducerEndpoint");
   PERFETTO_DCHECK(producer_endpoint && task_runner);
   PERFETTO_DCHECK(task_runner->RunsTasksOnCurrentThread());
 
@@ -626,6 +627,7 @@ void SharedMemoryArbiterImpl::BindToProducerEndpoint(
   // |fully_bound_| again.
   if (should_flush)
     FlushPendingCommitDataRequests(flush_callback);
+  PERFETTO_LOG("End of BindToProducerEndpoint");
 }
 
 void SharedMemoryArbiterImpl::BindStartupTargetBuffer(
@@ -843,10 +845,18 @@ std::unique_ptr<TraceWriter> SharedMemoryArbiterImpl::CreateTraceWriterInternal(
         weak_this->producer_endpoint_->RegisterTraceWriter(id, target_buffer);
     });
   }
+#pragma GCC diagnostic ignored "-Wold-style-cast"
 
+  PERFETTO_LOG("Creating TraceWriter with SMB = %llx", (long long)this);
   return std::unique_ptr<TraceWriter>(
       new TraceWriterImpl(this, id, target_buffer, buffer_exhausted_policy));
 }
+
+
+SharedMemoryArbiterImpl::~SharedMemoryArbiterImpl() {
+  PERFETTO_LOG("SharedMemoryArbiterImpl gone %llx", (long long)this);
+}
+
 
 void SharedMemoryArbiterImpl::ReleaseWriterID(WriterID id) {
   base::TaskRunner* task_runner = nullptr;

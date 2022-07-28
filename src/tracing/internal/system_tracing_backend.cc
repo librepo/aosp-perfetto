@@ -37,6 +37,7 @@ SystemTracingBackend::SystemTracingBackend() {}
 
 std::unique_ptr<ProducerEndpoint> SystemTracingBackend::ConnectProducer(
     const ConnectProducerArgs& args) {
+  PERFETTO_LOG("SystemTracingBackend::ConnectProducer");
   PERFETTO_DCHECK(args.task_runner->RunsTasksOnCurrentThread());
 
   std::unique_ptr<SharedMemory> shm;
@@ -51,8 +52,11 @@ std::unique_ptr<ProducerEndpoint> SystemTracingBackend::ConnectProducer(
     shm = PosixSharedMemory::Create(shmem_size_hint);
     arbiter = SharedMemoryArbiter::CreateUnboundInstance(shm.get(),
                                                          shmem_page_size_hint);
+#pragma GCC diagnostic ignored "-Wold-style-cast"
+    PERFETTO_LOG("Created unbound instance %llx", (long long)arbiter.get());
   }
 
+  PERFETTO_LOG("Calling ProducerIPCClient::Connect");
   auto endpoint = ProducerIPCClient::Connect(
       GetProducerSocket(), args.producer, args.producer_name, args.task_runner,
       TracingService::ProducerSMBScrapingMode::kEnabled, shmem_size_hint,

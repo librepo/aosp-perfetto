@@ -54,6 +54,8 @@
 #include <unistd.h>  // For dup()
 #endif
 
+#pragma GCC diagnostic ignored "-Wunused-variable"
+
 namespace perfetto {
 namespace internal {
 
@@ -162,6 +164,7 @@ TracingMuxerImpl::ProducerImpl::ProducerImpl(
       shmem_batch_commits_duration_ms_(shmem_batch_commits_duration_ms) {}
 
 TracingMuxerImpl::ProducerImpl::~ProducerImpl() {
+  PERFETTO_LOG("ProducerImpl::~ProducerImpl");
   muxer_ = nullptr;
 }
 
@@ -195,7 +198,7 @@ void TracingMuxerImpl::ProducerImpl::Initialize(
 }
 
 void TracingMuxerImpl::ProducerImpl::OnConnect() {
-  PERFETTO_DLOG("Producer connected");
+  PERFETTO_LOG("ProducerImpl::OnConnect");
   PERFETTO_DCHECK_THREAD(thread_checker_);
   PERFETTO_DCHECK(!connected_);
   if (is_producer_provided_smb_ && !service_->IsShmemProvidedByProducer()) {
@@ -210,6 +213,9 @@ void TracingMuxerImpl::ProducerImpl::OnConnect() {
     return;
   }
   connected_ = true;
+  auto* x = this;
+  PERFETTO_LOG("P.. this == null ? %d", (x == nullptr));
+  PERFETTO_LOG("P.. muxer_ = %llx", (long long)muxer_);
   muxer_->UpdateDataSourcesOnAllBackends();
 }
 
@@ -224,6 +230,7 @@ void TracingMuxerImpl::ProducerImpl::OnDisconnect() {
   // will have a different connection id (even before it has finished
   // connecting).
   registered_data_sources_.reset();
+  PERFETTO_LOG("ProducerImpl::OnDisconnect");
   DisposeConnection();
 
   // Try reconnecting the producer.
@@ -236,7 +243,8 @@ void TracingMuxerImpl::ProducerImpl::DisposeConnection() {
   // |service_| here because other threads may be concurrently creating new
   // trace writers. Any reconnection attempt will atomically swap the new
   // service in place of the old one.
-  if (did_setup_tracing_) {
+  PERFETTO_LOG("ProducerImpl::DisposeConnection ; did_setup_tracing_ = %d, is_startup_T_setup=%d", did_setup_tracing_, did_setup_startup_tracing_);
+  if (did_setup_tracing_ || did_setup_startup_tracing_) {
     dead_services_.push_back(service_);
   } else {
     service_.reset();
@@ -244,8 +252,10 @@ void TracingMuxerImpl::ProducerImpl::DisposeConnection() {
 }
 
 void TracingMuxerImpl::ProducerImpl::OnTracingSetup() {
+  PERFETTO_LOG("ProducerImpl::OnTracingSetup");
   PERFETTO_DCHECK_THREAD(thread_checker_);
   did_setup_tracing_ = true;
+  PERFETTO_LOG("Setting did_setup_tracing_ = true");
   service_->MaybeSharedMemoryArbiter()->SetBatchCommitsDuration(
       shmem_batch_commits_duration_ms_);
 }
@@ -295,20 +305,30 @@ void TracingMuxerImpl::ProducerImpl::ClearIncrementalState(
   }
 }
 
+#pragma GCC diagnostic ignored "-Wunused-variable"
+#pragma GCC diagnostic ignored "-Wunused-member-function"
+#pragma GCC diagnostic ignored "-Wunused-function"
+
 bool TracingMuxerImpl::ProducerImpl::SweepDeadServices() {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   auto is_unused = [](const std::shared_ptr<ProducerEndpoint>& endpoint) {
     auto* arbiter = endpoint->MaybeSharedMemoryArbiter();
+#pragma GCC diagnostic ignored "-Wold-style-cast"
+
+    PERFETTO_LOG("arbiter = %llx", (long long)arbiter);
     return !arbiter || arbiter->TryShutdown();
   };
   for (auto it = dead_services_.begin(); it != dead_services_.end();) {
     auto next_it = it;
     next_it++;
     if (is_unused(*it)) {
+      PERFETTO_LOG("Erasing dead producer end point");
       dead_services_.erase(it);
     }
     it = next_it;
   }
+  PERFETTO_LOG("Done SweepDeadServices");
+
   return dead_services_.empty();
 }
 
@@ -802,6 +822,7 @@ TracingMuxerImpl::TracingMuxerImpl(const TracingInitArgs& args)
                                  : Platform::GetDefaultPlatform()) {
   PERFETTO_DETACH_FROM_THREAD(thread_checker_);
   instance_ = this;
+  PERFETTO_LOG("perfetto instance_ created. instance_ = %llx", (long long)instance_);
 
   // Create the thread where muxer, producers and service will live.
   Platform::CreateTaskRunnerArgs tr_args{/*name_for_debugging=*/"TracingMuxer"};
@@ -904,7 +925,6 @@ bool TracingMuxerImpl::RegisterDataSource(
     rds.descriptor = descriptor;
     rds.factory = factory;
     rds.static_state = static_state;
-
     UpdateDataSourceOnAllBackends(rds, /*is_changed=*/false);
   });
   return true;
@@ -1485,8 +1505,11 @@ void TracingMuxerImpl::DestroyStoppedTraceWritersForCurrentThread() {
         continue;
       }
 
+  PERFETTO_LOG("ds_tls.trace_writer = %llx", (long long)ds_tls.trace_writer.get());
+
       // The DataSource instance has been destroyed or recycled.
       ds_tls.Reset();  // Will also destroy the |ds_tls.trace_writer|.
+  PERFETTO_LOG("L");
     }
   };
 
@@ -1499,11 +1522,20 @@ void TracingMuxerImpl::DestroyStoppedTraceWritersForCurrentThread() {
   root_tls->generation = cur_generation;
 }
 
+
+TracingMuxerImpl::~TracingMuxerImpl() {
+  PERFETTO_LOG(">>>>>>>>>>>>>TracingMuxerImpl Dying...");
+}
+
 // Called both when a new data source is registered or when a new backend
 // connects. In both cases we want to be sure we reflected the data source
 // registrations on the backends.
 void TracingMuxerImpl::UpdateDataSourcesOnAllBackends() {
+  auto* x = this;
+  PERFETTO_LOG("this == null ? %d ", x == nullptr);
+  PERFETTO_LOG("instance_ = %llx", (long long)instance_);
   PERFETTO_DCHECK_THREAD(thread_checker_);
+  PERFETTO_LOG("Start TracingMuxerImpl::UpdateDataSourcesOnAllBackends");
   for (RegisteredDataSource& rds : data_sources_) {
     UpdateDataSourceOnAllBackends(rds, /*is_changed=*/false);
   }
@@ -1833,6 +1865,7 @@ void TracingMuxerImpl::OnProducerDisconnected(ProducerImpl* producer) {
       PERFETTO_ELOG("Producer disconnected too many times; not reconnecting");
       continue;
     }
+    PERFETTO_LOG("Reconnecting.");
     backend.producer->Initialize(
         backend.backend->ConnectProducer(backend.producer_conn_args));
     // Don't use producer-provided SMBs for the next connection unless startup
@@ -2063,7 +2096,7 @@ TracingMuxerImpl::CreateStartupTracingSession(
           return;
         }
 
-        PERFETTO_DLOG("Reconnecting backend %zu for startup tracing",
+        PERFETTO_LOG("Reconnecting backend %zu for startup tracing",
                       backend_id);
         backend.producer_conn_args.use_producer_provided_smb = true;
         backend.producer->service_->Disconnect();  // Causes a reconnect.
@@ -2082,7 +2115,7 @@ TracingMuxerImpl::CreateStartupTracingSession(
           if (rds.descriptor.name() != ds_cfg.config().name())
             continue;
 
-          PERFETTO_DLOG(
+          PERFETTO_LOG(
               "Setting up data source %s for startup tracing with target "
               "buffer reservation %" PRIi32,
               rds.descriptor.name().c_str(),
@@ -2104,7 +2137,9 @@ TracingMuxerImpl::CreateStartupTracingSession(
       int num_ds = session.num_unbound_data_sources;
       auto on_setup = opts.on_setup;
       if (on_setup) {
+        backend.producer->OnStartupTracingSetup();
         task_runner_->PostTask([on_setup, num_ds] {
+          PERFETTO_LOG("on_setup getting called.");
           on_setup(Tracing::OnStartupTracingSetupCallbackArgs{num_ds});
         });
       }
@@ -2221,7 +2256,7 @@ void TracingMuxerImpl::AbortStartupTracingSession(
   // to wait for the completion of all the scheduled tasks (apart from
   // deleting the TaskRunner) and we want to avoid doing that because we need
   // a long running TaskRunner in muxer.
-  PERFETTO_DLOG("Invalid startup tracing session backend");
+  PERFETTO_LOG("Invalid startup tracing session backend");
 }
 
 void TracingMuxerImpl::InitializeInstance(const TracingInitArgs& args) {
@@ -2261,6 +2296,8 @@ void TracingMuxerImpl::ResetForTesting() {
   auto* muxer = reinterpret_cast<TracingMuxerImpl*>(instance_);
 
   base::WaitableEvent reset_done;
+  // usleep(100000);
+  // PERFETTO_LOG("usleep ended...");
   auto do_reset = [muxer, &reset_done] {
     // Unregister all data sources so they don't interfere with any future
     // tracing sessions.
@@ -2276,6 +2313,7 @@ void TracingMuxerImpl::ResetForTesting() {
       for (auto& consumer : backend.consumers)
         PERFETTO_CHECK(!consumer->service_);
       backend.producer->muxer_ = nullptr;
+      PERFETTO_LOG("Setting backend.producer->muxer_ = nullptr;");
       backend.producer->DisposeConnection();
       muxer->dead_backends_.push_back(std::move(backend));
     }
@@ -2319,6 +2357,7 @@ void TracingMuxerImpl::Shutdown() {
 
   // Shutting down on the muxer thread would lead to a deadlock.
   PERFETTO_CHECK(!muxer->task_runner_->RunsTasksOnCurrentThread());
+  PERFETTO_LOG("Shut down... and hence DestroyStoppedTraceWritersForCurrentThread");
   muxer->DestroyStoppedTraceWritersForCurrentThread();
 
   std::unique_ptr<base::TaskRunner> owned_task_runner(

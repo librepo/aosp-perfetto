@@ -35,7 +35,9 @@ PERFETTO_NO_DESTROY TracingMuxerFake::FakePlatform
 PERFETTO_NO_DESTROY TracingMuxerFake TracingMuxerFake::instance{};
 #endif  // PERFETTO_HAS_NO_DESTROY()
 
-TracingMuxerFake::~TracingMuxerFake() = default;
+TracingMuxerFake::~TracingMuxerFake() {
+  PERFETTO_LOG(">>>> ~TracingMuxerFake");
+}
 
 TracingMuxerFake::FakePlatform::~FakePlatform() = default;
 
