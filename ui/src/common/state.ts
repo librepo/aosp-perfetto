@@ -310,7 +310,8 @@ export interface PerfSamplesSelection {
   kind: 'PERF_SAMPLES';
   id: number;
   upid: number;
-  ts: number;
+  leftTs: number;
+  rightTs: number;
   type: ProfileType;
 }
 
