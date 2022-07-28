@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f50a6d45_441092f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-07-28T14:09:37Z",
+      "side": 1,
+      "message": "Thanks, I agree with the nature of the change and the diff looks reasonable, but I\u0027d like Hector to take a look as the UI expert.",
+      "revId": "1f39574f776f8e087f78c2629c7ff6d2245e3fb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
