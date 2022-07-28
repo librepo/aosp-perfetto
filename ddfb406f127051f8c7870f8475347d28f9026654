@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db53b6e4_a2fe5c74",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_websocket.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-07-28T16:21:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93f1e715_e5d4f4df",
+      "range": {
+        "startLine": 121,
+        "startChar": 14,
+        "endLine": 121,
+        "endChar": 76
+      },
+      "revId": "ddfb406f127051f8c7870f8475347d28f9026654",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6ff68de_6d2aee70",
@@ -71,6 +95,24 @@
       "writtenOn": "2022-07-28T15:28:55Z",
       "side": 1,
       "message": "Does this not want to call `signalStreamClosed`? If not I think might need a comment to explain why it doesn\u0027t.",
+      "revId": "ddfb406f127051f8c7870f8475347d28f9026654",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e709bf18_7f129fb3",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_websocket.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-07-28T16:21:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6ff68de_6d2aee70",
       "revId": "ddfb406f127051f8c7870f8475347d28f9026654",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
