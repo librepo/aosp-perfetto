@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab0cd629_7c3ff423",
+        "filename": "src/trace_processor/util/streaming_line_reader_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1960736
+      },
+      "writtenOn": "2022-07-28T02:19:44Z",
+      "side": 1,
+      "message": "sprintf() is marked as deprecated in the iOS 16 SDK (and macOS 13 SDK), and this becomes a fatal error with -Wno-deprecated-declarations. Would it be possible to use snprintf() instead?",
+      "revId": "9903a6e41c0e2f8fe1617c2c4889ecb07b03a24c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
