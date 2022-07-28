@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ad02daa1_8b0b845e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-07-28T17:23:20Z",
+      "side": 1,
+      "message": "If possible, it would be ideal to sumbit the CLs at the same time, I think.\n\n* If (very unlikely) the sepolicy change is not approved, we can change this CL before submitting it.\n* The two CLs will look \"submitted together\". This will help us link them in the future.",
+      "parentUuid": "1bc1f8ce_3adb572a",
+      "revId": "849b73e7e4a65cb99f03283522f28a0bc49ff4e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "81b264e0_acfa2075",
         "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
         "patchSetId": 4
