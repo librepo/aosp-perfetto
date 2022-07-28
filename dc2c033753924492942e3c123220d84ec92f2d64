@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b8c1bab6_9e4e2feb",
+        "filename": "src/trace_processor/util/proto_profiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-07-28T17:31:01Z",
+      "side": 1,
+      "message": "Done.\n\nI expected `git cl format` to handle it, but apparently it didn\u0027t.",
+      "parentUuid": "a3516127_e352b663",
+      "revId": "dc2c033753924492942e3c123220d84ec92f2d64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "645e92b0_bce58d15",
         "filename": "src/trace_processor/util/proto_profiler.h",
         "patchSetId": 9
@@ -48,6 +66,30 @@
       "writtenOn": "2022-07-28T13:55:41Z",
       "side": 1,
       "message": "Somewhat nervous of this, it\u0027s the kind of thing that might run into issues if e.g. someone else happens to also implement std::hash\u003cstd::vector\u003cstd::string\u003e\u003e\nAlthough I admit no one seems too in g3/Chrome/Android at present and we have similar hash implementations elsewhere in the code base (i.e. for `std::vector\u003cuint 64_t\u003e`).\n\nI will ask in the group chat about this, but let\u0027s keep it like this for now.",
+      "range": {
+        "startLine": 32,
+        "startChar": 7,
+        "endLine": 32,
+        "endChar": 16
+      },
+      "revId": "dc2c033753924492942e3c123220d84ec92f2d64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44219d73_355fd8aa",
+        "filename": "src/trace_processor/util/proto_profiler.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-07-28T17:31:01Z",
+      "side": 1,
+      "message": "Changed std::hash -\u003e custom struct as discussed on chat.",
+      "parentUuid": "645e92b0_bce58d15",
       "range": {
         "startLine": 32,
         "startChar": 7,
@@ -88,6 +130,30 @@
       "writtenOn": "2022-07-28T13:55:41Z",
       "side": 1,
       "message": "it\u0027s a bit sad to rely on the tests being run in the right directory (I imagine this is also the reason this doesn\u0027t work on Android?) \n\nSomething like https://source.corp.google.com/android/external/perfetto/src/base/test/utils.cc;l\u003d31;bpv\u003d1;bpt\u003d1?q\u003dgettest\u0026sq\u003dpackage:android$%20f:external%2Fperfetto could help a bit.\n\nHowever it would be better still to avoid relying on the file system at all. Maybe we could use a descriptor that we are already compiling in the tests? Maybe one of https://source.corp.google.com/android/external/perfetto/src/trace_processor/importers/BUILD.gn;l\u003d27?q\u003dperfetto_cc_proto_descriptor\u0026sq\u003dpackage:android$%20f:external%2Fperfetto ?",
+      "range": {
+        "startLine": 77,
+        "startChar": 23,
+        "endLine": 77,
+        "endChar": 56
+      },
+      "revId": "dc2c033753924492942e3c123220d84ec92f2d64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc9cd00a_e4342f45",
+        "filename": "src/trace_processor/util/proto_profiler_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-07-28T17:31:01Z",
+      "side": 1,
+      "message": "Yes, it was broken due to the file path.\n\nI\u0027ve changed it it to use a compiled descriptor. Now it works for all platforms. I first tried using a real trace (full Trace that is, not just TrackEvent) descriptor, but this caused some bazel breakages due to deps (see Patch 12). Then I found these test proto messages and test messages descriptor, and I decided to use them (not that different from say TrackEvent - the test doesn\u0027t really rely on the message type/structure etc.).\n\nI\u0027ve also realized that we\u0027re using two kind of descriptors (not just here) - internal from src/trace_processor/util/descriptors.h, and the standard google::protobuf:: ones. I\u0027ve added a TODO for this.",
+      "parentUuid": "7c4cb23f_786cddf5",
       "range": {
         "startLine": 77,
         "startChar": 23,
