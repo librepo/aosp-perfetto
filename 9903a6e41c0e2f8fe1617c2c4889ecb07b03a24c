@@ -16,6 +16,24 @@
       "message": "sprintf() is marked as deprecated in the iOS 16 SDK (and macOS 13 SDK), and this becomes a fatal error with -Wno-deprecated-declarations. Would it be possible to use snprintf() instead?",
       "revId": "9903a6e41c0e2f8fe1617c2c4889ecb07b03a24c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3268e710_81411b5c",
+        "filename": "src/trace_processor/util/streaming_line_reader_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-28T08:58:20Z",
+      "side": 1,
+      "message": "We seem to have other usages of sprintf [1], mostly in tests where patterns like this are convenient. Out of curiosity how come is a problem with this one and no the other?\n\nIn general I\u0027d be supportive of a patch that gets rid of sprintf as follows:\n\n1. In production code we should just use base::StackString as it does the right thing.\n\n2. In tests like this, maybe use base::Snprintf. \n\n3. Add a PRESUBMIT.py to avoid new sprintf to creep up, similarly to what we did with snprintf [2]\n\nSend a patch?\n\n[1] https://cs.android.com/search?q\u003d%5Cbsprintf%5C(%20f:%2Fperfetto%2F\u0026start\u003d1\n[2] https://r.android.com/1853531",
+      "parentUuid": "ab0cd629_7c3ff423",
+      "revId": "9903a6e41c0e2f8fe1617c2c4889ecb07b03a24c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
