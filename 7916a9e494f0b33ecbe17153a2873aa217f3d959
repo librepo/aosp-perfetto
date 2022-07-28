@@ -39,6 +39,30 @@
       },
       "revId": "7916a9e494f0b33ecbe17153a2873aa217f3d959",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c504a016_0dc351af",
+        "filename": "src/base/unix_socket_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1016,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-28T19:38:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e8f2469_9f2903db",
+      "range": {
+        "startLine": 1016,
+        "startChar": 34,
+        "endLine": 1016,
+        "endChar": 43
+      },
+      "revId": "7916a9e494f0b33ecbe17153a2873aa217f3d959",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
