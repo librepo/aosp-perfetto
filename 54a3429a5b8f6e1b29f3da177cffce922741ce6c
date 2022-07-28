@@ -56,6 +56,30 @@
       },
       "revId": "54a3429a5b8f6e1b29f3da177cffce922741ce6c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7ff9448_dcbabccb",
+        "filename": "src/trace_processor/importers/android_bugreport/android_bugreport_parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-28T18:51:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75817f1a_fcc8a132",
+      "range": {
+        "startLine": 95,
+        "startChar": 7,
+        "endLine": 95,
+        "endChar": 12
+      },
+      "revId": "54a3429a5b8f6e1b29f3da177cffce922741ce6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
