@@ -16,6 +16,270 @@
       "message": "Please take a look :).",
       "revId": "f8a478bcbc62cde6c684ba47883ee597776807ea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "958f34af_107aa0e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-28T16:08:33Z",
+      "side": 1,
+      "message": "Thanks! I think it\u0027s much clearer than before already :)",
+      "revId": "f8a478bcbc62cde6c684ba47883ee597776807ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f462cef_90ae20ef",
+        "filename": "ui/src/common/recordingV2/recording_page_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-28T16:08:33Z",
+      "side": 1,
+      "message": "Awesome thanks!\n\nCould you put the most up to date version of your state diagram somewhere public and link it here? I think that would help readers understand this class.",
+      "revId": "f8a478bcbc62cde6c684ba47883ee597776807ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af31bc56_9526afc5",
+        "filename": "ui/src/common/recordingV2/recording_page_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-28T16:08:33Z",
+      "side": 1,
+      "message": "nit: missing space",
+      "range": {
+        "startLine": 50,
+        "startChar": 54,
+        "endLine": 50,
+        "endChar": 55
+      },
+      "revId": "f8a478bcbc62cde6c684ba47883ee597776807ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba8b22dd_3aa93bdc",
+        "filename": "ui/src/common/recordingV2/recording_page_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-28T16:08:33Z",
+      "side": 1,
+      "message": "nit: Comment for what P1 means",
+      "range": {
+        "startLine": 59,
+        "startChar": 15,
+        "endLine": 59,
+        "endChar": 17
+      },
+      "revId": "f8a478bcbc62cde6c684ba47883ee597776807ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36031347_83154534",
+        "filename": "ui/src/common/recordingV2/recording_page_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-28T16:08:33Z",
+      "side": 1,
+      "message": "nit: Comment for what \u0027P2\u0027 means",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 14
+      },
+      "revId": "f8a478bcbc62cde6c684ba47883ee597776807ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0832af4a_01617e7c",
+        "filename": "ui/src/common/recordingV2/recording_page_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-28T16:08:33Z",
+      "side": 1,
+      "message": "Could these be methods on TracingController? It seems like we don\u0027t gain a lot of value by having them on this class instead.",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 46
+      },
+      "revId": "f8a478bcbc62cde6c684ba47883ee597776807ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b09756fa_beb9c305",
+        "filename": "ui/src/common/recordingV2/recording_page_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-28T16:08:33Z",
+      "side": 1,
+      "message": "I think it might be more readable to make these normal member declarations.",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 47
+      },
+      "revId": "f8a478bcbc62cde6c684ba47883ee597776807ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44f591d6_303bb463",
+        "filename": "ui/src/common/recordingV2/recording_page_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-28T16:08:33Z",
+      "side": 1,
+      "message": "So setting the state of a state machine in an async method like this is a recipe for issues (I know from bitter experience :P). The problem is if the user (say) clicks something (or another async method finishes) the state could have changed since the beginning of the method and now you will do a bad transition. (Say this races with the user clicking cancel or something)\n\nThere are various approaches for handling this. You could for example have a generation number that gets incremented whenever the state changes which you remember at the top of the async method of and then check at the bottom of the method.",
+      "range": {
+        "startLine": 192,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 63
+      },
+      "revId": "f8a478bcbc62cde6c684ba47883ee597776807ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a90b7d7b_64c2fb8a",
+        "filename": "ui/src/common/recordingV2/recording_page_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-28T16:08:33Z",
+      "side": 1,
+      "message": "nit: if you flip the if/else branches it\u0027s one less boolean for folks to flip in their heads when reading.",
+      "range": {
+        "startLine": 204,
+        "startChar": 8,
+        "endLine": 204,
+        "endChar": 28
+      },
+      "revId": "f8a478bcbc62cde6c684ba47883ee597776807ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2dd07f2_7cbfe04d",
+        "filename": "ui/src/common/recordingV2/recording_page_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-28T16:08:33Z",
+      "side": 1,
+      "message": "nit: dito",
+      "range": {
+        "startLine": 213,
+        "startChar": 8,
+        "endLine": 213,
+        "endChar": 28
+      },
+      "revId": "f8a478bcbc62cde6c684ba47883ee597776807ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7938a85c_914b9e09",
+        "filename": "ui/src/common/recordingV2/recording_page_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-28T16:08:33Z",
+      "side": 1,
+      "message": "So I think some of these methods are only valid in some states (I\u0027m not sure which ones in which states). In those methods it would be good to have an assert right at the top the method ensuring we\u0027re in the correct state to make it easier to track down bugs.",
+      "range": {
+        "startLine": 344,
+        "startChar": 8,
+        "endLine": 344,
+        "endChar": 31
+      },
+      "revId": "f8a478bcbc62cde6c684ba47883ee597776807ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d18592a_f6e16555",
+        "filename": "ui/src/common/recordingV2/recording_page_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-28T16:08:33Z",
+      "side": 1,
+      "message": "nit: For this (and also for `assertExists(this.target)`) it might be nice to have a private method like: \n\n  getTarget(): Target {\n    assertEqual(this.state in VALID_STATES_FOR_TARGET);\n    return assertExists(this.target);\n  }\n  \nthat way you narrow the amount of guessing people have to do about when this.target is valid",
+      "range": {
+        "startLine": 363,
+        "startChar": 4,
+        "endLine": 363,
+        "endChar": 44
+      },
+      "revId": "f8a478bcbc62cde6c684ba47883ee597776807ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
