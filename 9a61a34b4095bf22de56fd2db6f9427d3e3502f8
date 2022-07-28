@@ -34,6 +34,24 @@
       "parentUuid": "5185417d_a07a8cac",
       "revId": "9a61a34b4095bf22de56fd2db6f9427d3e3502f8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bb64f8b_b4f64407",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-28T18:01:19Z",
+      "side": 1,
+      "message": "Yes that is the correct thing to do and atrace.rc is the right place for those :)\n\nSometimes you also have to edit the selinux rules. I think you won\u0027t have to in this case.\n\nThose are defined there: \nhttps://source.corp.google.com/android/system/sepolicy/private/genfs_contexts;l\u003d183?q\u003df:genfs_%20debugfs_tracing%20package:%5Eandroid$\u0026sq\u003d\n\nTo test you can enable/disable selinux on the device using \n\nThere are two main labels in that file: `u:object_r:debugfs_tracing:s0` (user + userdebug) and `u:object_r:debugfs_tracing_debug:s0` (userdebug only).\n\nafair the whole directory is marked as `u:object_r:debugfs_tracing_debug:s0` (making them available on userdebug) and then some subset of the files are marked as `u:object_r:debugfs_tracing:s0` so they are useable on `user`.\n\nNote the `sys_enter`/`sys_exit` are not explicitly listed so they (and the filters) won\u0027t be available on `user` builds (generally this is fine Droidfood is `userdebug`, in market is `user`, Beta I forget what it is).\n\nThe whole sordid tale of permissions for tracefs on Android is explained at go/android-tracefs",
+      "parentUuid": "bb87d68d_f248d981",
+      "revId": "9a61a34b4095bf22de56fd2db6f9427d3e3502f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

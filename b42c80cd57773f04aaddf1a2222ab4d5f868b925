@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64785b96_616a08f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-28T18:01:19Z",
+      "side": 1,
+      "message": "Cool! In general everything looks like it\u0027s in the right place :) Left a comment about the permissions side. I will take a more detailed look at the impl when I\u0027m back next week. Thanks!",
+      "revId": "b42c80cd57773f04aaddf1a2222ab4d5f868b925",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06cc38e2_1a2c356a",
+        "filename": "perfetto.rc",
+        "patchSetId": 11
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-28T18:01:19Z",
+      "side": 1,
+      "message": "Yep as you said in the comment these should go in atrace.rc 😊",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 76
+      },
+      "revId": "b42c80cd57773f04aaddf1a2222ab4d5f868b925",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61b3e51c_d2f01e2a",
+        "filename": "protos/perfetto/config/ftrace/ftrace_config.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-28T18:01:19Z",
+      "side": 1,
+      "message": "nit: `// Introduced in: Android X.` as in `disable_generic_events` above",
+      "revId": "b42c80cd57773f04aaddf1a2222ab4d5f868b925",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
