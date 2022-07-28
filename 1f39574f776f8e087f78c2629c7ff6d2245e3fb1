@@ -16,6 +16,46 @@
       "message": "Thanks, I agree with the nature of the change and the diff looks reasonable, but I\u0027d like Hector to take a look as the UI expert.",
       "revId": "1f39574f776f8e087f78c2629c7ff6d2245e3fb1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6186c1d_5c0c6346",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-28T14:13:10Z",
+      "side": 1,
+      "message": "Awesome! Thanks for this :) One small comment on bumping the state version number but after that lgtm!",
+      "revId": "1f39574f776f8e087f78c2629c7ff6d2245e3fb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a1c28f3_e5109079",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-28T14:13:10Z",
+      "side": 1,
+      "message": "Please bump this number by one and put a short comment above, thanks!\n\n(This prevents crashes when loading permalinks generated with other versions of the UI)",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 32
+      },
+      "revId": "1f39574f776f8e087f78c2629c7ff6d2245e3fb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
