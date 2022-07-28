@@ -80,6 +80,30 @@
       },
       "revId": "1f39574f776f8e087f78c2629c7ff6d2245e3fb1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b720339_908404fa",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-07-28T17:07:18Z",
+      "side": 1,
+      "message": "Yeah, as far as I understand the comment is a hint as to why the state became incompatible. Latest patchset looks good.\n\nI\u0027m not sure if you need an @google account to submit the patch, I\u0027ll do it on your behalf once the presubmits rerun.",
+      "parentUuid": "a0a748d8_1e0c7724",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 32
+      },
+      "revId": "1f39574f776f8e087f78c2629c7ff6d2245e3fb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
