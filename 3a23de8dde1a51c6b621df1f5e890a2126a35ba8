@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bb89657_8fccb2ef",
+        "filename": "src/trace_processor/importers/android_bugreport/android_bugreport_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-28T16:09:54Z",
+      "side": 1,
+      "message": "No. There is std::isdigit, but that is super expensive because uses locale (and is not inlineable by the compiler). it\u0027s not the end of the world.\nActually I inlined it because there was only one use in the end.",
+      "parentUuid": "b6733380_4069b2d0",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 1
+      },
+      "revId": "3a23de8dde1a51c6b621df1f5e890a2126a35ba8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e050136_a4779204",
@@ -81,6 +105,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb8c371f_69a83bfd",
+        "filename": "src/trace_processor/importers/android_bugreport/android_bugreport_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-28T16:09:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e050136_a4779204",
+      "range": {
+        "startLine": 120,
+        "startChar": 37,
+        "endLine": 120,
+        "endChar": 65
+      },
+      "revId": "3a23de8dde1a51c6b621df1f5e890a2126a35ba8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58a8de37_9001640d",
@@ -94,6 +142,30 @@
       "writtenOn": "2022-07-26T14:29:19Z",
       "side": 1,
       "message": "I think you can use a switch?",
+      "range": {
+        "startLine": 214,
+        "startChar": 18,
+        "endLine": 229,
+        "endChar": 5
+      },
+      "revId": "3a23de8dde1a51c6b621df1f5e890a2126a35ba8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6dd705e_52377c52",
+        "filename": "src/trace_processor/importers/android_bugreport/android_bugreport_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-28T16:09:54Z",
+      "side": 1,
+      "message": "it\u0027s strictly more lines for no reason, because each case requires an assignment + the break.\n\nswich in my mind is only useful when switching against enum values, to get the benefit of a compiler breakage the day somebody adds a new enum value and some switch is forgotten. for anything else, if..else is more compact.",
+      "parentUuid": "58a8de37_9001640d",
       "range": {
         "startLine": 214,
         "startChar": 18,
