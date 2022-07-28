@@ -16,6 +16,7 @@
 
 #include "src/trace_processor/util/zip_reader.h"
 
+#include <fnmatch.h>
 #include <time.h>
 
 #include "perfetto/base/build_config.h"
@@ -184,6 +185,16 @@ base::Status ZipReader::Parse(const void* data, size_t len) {
   // At this point we must have consumed all input.
   PERFETTO_DCHECK(input_avail() == 0);
   return base::OkStatus();
+}
+
+ZipFile* ZipReader::Find(const std::string& pattern) {
+  for (ZipFile& zf : files_) {
+    int flags = FNM_PATHNAME | FNM_PERIOD;
+    if (fnmatch(pattern.c_str(), zf.name().c_str(), flags) == 0) {
+      return &zf;
+    }
+  }
+  return nullptr;
 }
 
 ZipFile::ZipFile() = default;
