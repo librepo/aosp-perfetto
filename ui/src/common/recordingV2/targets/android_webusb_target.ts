@@ -12,11 +12,14 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {defer} from '../../../base/deferred';
 import {fetchWithTimeout} from '../../../base/http_utils';
 import {assertExists} from '../../../base/logging';
 import {VERSION} from '../../../gen/perfetto_version';
 import {AdbConnectionOverWebusb} from '../adb_connection_over_webusb';
 import {
+  CUSTOM_TRACED_CONSUMER_SOCKET_PATH,
+  DEFAULT_TRACED_CONSUMER_SOCKET_PATH,
   TRACEBOX_DEVICE_PATH,
   TRACEBOX_FETCH_TIMEOUT,
 } from '../adb_targets_utils';
@@ -35,6 +38,7 @@ import {TracedTracingSession} from '../traced_tracing_session';
 export class AndroidWebusbTarget implements RecordingTargetV2 {
   private adbConnection: AdbConnectionOverWebusb;
   private androidApiLevel?: number;
+  private consumerSocketPath = DEFAULT_TRACED_CONSUMER_SOCKET_PATH;
 
   constructor(
       private factory: AndroidWebusbTargetFactory, private device: USBDevice,
@@ -74,8 +78,6 @@ export class AndroidWebusbTarget implements RecordingTargetV2 {
       Promise<TracingSession> {
     this.adbConnection.onStatus = tracingSessionListener.onStatus;
     this.adbConnection.onDisconnect = tracingSessionListener.onDisconnect;
-    const adbStream =
-        await this.adbConnection.connectSocket('/dev/socket/traced_consumer');
 
     if (!this.androidApiLevel) {
       const version = await this.adbConnection.shellAndGetOutput(
@@ -88,8 +90,28 @@ export class AndroidWebusbTarget implements RecordingTargetV2 {
       // For older OS versions we push the tracebox binary.
       if (this.androidApiLevel < 29) {
         await this.pushTracebox();
+        this.consumerSocketPath = CUSTOM_TRACED_CONSUMER_SOCKET_PATH;
+
+        const onTracedShellEnd = defer<void>();
+        const tracedShell = await this.adbConnection.shell(
+            this.composeTraceboxCommand('traced'));
+        tracedShell.addOnStreamClose(() => {
+          onTracedShellEnd.resolve();
+        });
+        await onTracedShellEnd;
+
+        const onTracedProbesShellEnd = defer<void>();
+        const tracedProbesShell = await this.adbConnection.shell(
+            this.composeTraceboxCommand('traced_probes'));
+        tracedProbesShell.addOnStreamClose(() => {
+          onTracedProbesShellEnd.resolve();
+        });
+        await onTracedProbesShellEnd;
       }
     }
+
+    const adbStream =
+        await this.adbConnection.connectSocket(this.consumerSocketPath);
 
     const tracingSession =
         new TracedTracingSession(adbStream, tracingSessionListener);
@@ -137,5 +159,23 @@ export class AndroidWebusbTarget implements RecordingTargetV2 {
 
   canConnectWithoutContention(): Promise<boolean> {
     return this.adbConnection.canConnectWithoutContention();
+  }
+
+  composeTraceboxCommand(applet: string) {
+    // 1. The command has the form 'sh -c \'command\'' because it can not be
+    // composed of multiple commands connected with '&&':
+    // https://cs.android.com/android/platform/superproject/+/master:packages/
+    // modules/adb/SERVICES.TXT;l=149-156
+    return 'sh -c ' +
+        // 2. Change directories because by default we are connected to '/',
+        // which is read-only and within which shell commands sometimes hang.
+        'cd /data/local/tmp && ' +
+        // 3. Set the consumer and producer sockets to abstract paths.
+        'export PERFETTO_CONSUMER_SOCK_NAME=@traced_consumer && ' +
+        'export PERFETTO_PRODUCER_SOCK_NAME=@traced_producer && ' +
+        // 4. Start the applet with nohup (because we want it to keep running
+        // after we close the shell) and redirect its output (otherwise the
+        // shell command won't be closed by the adb daemon on the device).
+        `nohup tracebox ${applet} >/dev/null 2>&1 &'`;
   }
 }

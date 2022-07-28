@@ -126,9 +126,20 @@ export class AdbConnectionOverWebusb implements AdbConnection {
   }
 
   async push(binary: Uint8Array, path: string): Promise<void> {
+    const onStreamingEnded = defer<void>();
     const byteStream = await this.openStream('sync:');
+    // We need to wait until the bytestream is closed. Otherwise, we can have a
+    // race condition:
+    // If this is the last stream, it will try to disconnect the device. In the
+    // meantime, the caller might create another stream which will try to open
+    // the device.
+    byteStream.addOnStreamClose(() => {
+      onStreamingEnded.resolve();
+    });
+
     await (new AdbFileHandler(byteStream)).pushBinary(binary, path);
     byteStream.close();
+    return onStreamingEnded;
   }
 
   shell(cmd: string): Promise<AdbOverWebusbStream> {
@@ -136,7 +147,7 @@ export class AdbConnectionOverWebusb implements AdbConnection {
   }
 
   connectSocket(path: string): Promise<AdbOverWebusbStream> {
-    return this.openStream('localfilesystem:' + path);
+    return this.openStream(path);
   }
 
   async canConnectWithoutContention(): Promise<boolean> {
