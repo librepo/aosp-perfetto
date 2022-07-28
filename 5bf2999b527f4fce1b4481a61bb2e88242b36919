@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc0959f2_68d5e036",
+        "filename": "src/traceconv/pprof_builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2022-07-28T10:21:29Z",
+      "side": 1,
+      "message": "I am planning to replace all this with a TP querry that uses the new function. But I am leaving that for a followup cl.",
+      "range": {
+        "startLine": 358,
+        "startChar": 0,
+        "endLine": 388,
+        "endChar": 3
+      },
+      "revId": "5bf2999b527f4fce1b4481a61bb2e88242b36919",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
