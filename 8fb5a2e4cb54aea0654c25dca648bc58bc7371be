@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e068477_65556485",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-28T10:40:23Z",
+      "side": 1,
+      "message": "we will need such super-trivial CustomDataSource anyway ( aosp/2146865 ).\n\nMockDataSource is doing a lot of things which are not required for this test. So its better idea to use a super-trivial CustomDataSource in this case.",
+      "parentUuid": "5a1f95a8_176e7ea2",
+      "range": {
+        "startLine": 240,
+        "startChar": 6,
+        "endLine": 240,
+        "endChar": 22
+      },
+      "revId": "8fb5a2e4cb54aea0654c25dca648bc58bc7371be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ffb562ef_ed098295",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-07-27T15:33:56Z",
       "side": 1,
       "message": "nit: sources",
+      "range": {
+        "startLine": 5306,
+        "startChar": 56,
+        "endLine": 5306,
+        "endChar": 62
+      },
+      "revId": "8fb5a2e4cb54aea0654c25dca648bc58bc7371be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3bdb08a_530099f7",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5306,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-28T10:40:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffb562ef_ed098295",
       "range": {
         "startLine": 5306,
         "startChar": 56,
@@ -104,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b07b4c4e_2caad6a9",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5307,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-28T10:40:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "040de922_aafee288",
+      "range": {
+        "startLine": 5307,
+        "startChar": 11,
+        "endLine": 5307,
+        "endChar": 17
+      },
+      "revId": "8fb5a2e4cb54aea0654c25dca648bc58bc7371be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e253078b_cce38bf0",
@@ -117,6 +189,30 @@
       "writtenOn": "2022-07-27T04:09:51Z",
       "side": 1,
       "message": "nit: I think we could also just call `ctx.Flush()` in the trace call above.",
+      "range": {
+        "startLine": 5325,
+        "startChar": 47,
+        "endLine": 5325,
+        "endChar": 50
+      },
+      "revId": "8fb5a2e4cb54aea0654c25dca648bc58bc7371be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26f80ff5_d1333440",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5325,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-28T10:40:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e253078b_cce38bf0",
       "range": {
         "startLine": 5325,
         "startChar": 47,
@@ -150,6 +246,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f291835_2bc4c6a7",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5340,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-28T10:40:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9575679d_badb5783",
+      "range": {
+        "startLine": 5340,
+        "startChar": 56,
+        "endLine": 5340,
+        "endChar": 62
+      },
+      "revId": "8fb5a2e4cb54aea0654c25dca648bc58bc7371be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7fc6210a_afd194ef",
@@ -163,6 +283,30 @@
       "writtenOn": "2022-07-27T15:33:56Z",
       "side": 1,
       "message": "nit: sources",
+      "range": {
+        "startLine": 5341,
+        "startChar": 11,
+        "endLine": 5341,
+        "endChar": 17
+      },
+      "revId": "8fb5a2e4cb54aea0654c25dca648bc58bc7371be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "288e1c33_6562ac9c",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5341,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-07-28T10:40:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7fc6210a_afd194ef",
       "range": {
         "startLine": 5341,
         "startChar": 11,
