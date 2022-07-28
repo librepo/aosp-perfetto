@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1757d4fa_3a1c9b4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-28T13:55:41Z",
+      "side": 1,
+      "message": "Awesome! Thanks so much for doing this and also for adding tests performance improvements at the same time!",
+      "revId": "dc2c033753924492942e3c123220d84ec92f2d64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3516127_e352b663",
+        "filename": "src/trace_processor/util/proto_profiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-28T13:55:41Z",
+      "side": 1,
+      "message": "nit: newline between the header for this file and imports\n\nSee https://google.github.io/styleguide/cppguide.html#Names_and_Order_of_Includes",
+      "revId": "dc2c033753924492942e3c123220d84ec92f2d64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "645e92b0_bce58d15",
+        "filename": "src/trace_processor/util/proto_profiler.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-28T13:55:41Z",
+      "side": 1,
+      "message": "Somewhat nervous of this, it\u0027s the kind of thing that might run into issues if e.g. someone else happens to also implement std::hash\u003cstd::vector\u003cstd::string\u003e\u003e\nAlthough I admit no one seems too in g3/Chrome/Android at present and we have similar hash implementations elsewhere in the code base (i.e. for `std::vector\u003cuint 64_t\u003e`).\n\nI will ask in the group chat about this, but let\u0027s keep it like this for now.",
+      "range": {
+        "startLine": 32,
+        "startChar": 7,
+        "endLine": 32,
+        "endChar": 16
+      },
+      "revId": "dc2c033753924492942e3c123220d84ec92f2d64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a0ca410_00431999",
+        "filename": "src/trace_processor/util/proto_profiler_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-28T13:55:41Z",
+      "side": 1,
+      "message": "Awesome! Thanks for adding tests :)",
+      "revId": "dc2c033753924492942e3c123220d84ec92f2d64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c4cb23f_786cddf5",
+        "filename": "src/trace_processor/util/proto_profiler_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-07-28T13:55:41Z",
+      "side": 1,
+      "message": "it\u0027s a bit sad to rely on the tests being run in the right directory (I imagine this is also the reason this doesn\u0027t work on Android?) \n\nSomething like https://source.corp.google.com/android/external/perfetto/src/base/test/utils.cc;l\u003d31;bpv\u003d1;bpt\u003d1?q\u003dgettest\u0026sq\u003dpackage:android$%20f:external%2Fperfetto could help a bit.\n\nHowever it would be better still to avoid relying on the file system at all. Maybe we could use a descriptor that we are already compiling in the tests? Maybe one of https://source.corp.google.com/android/external/perfetto/src/trace_processor/importers/BUILD.gn;l\u003d27?q\u003dperfetto_cc_proto_descriptor\u0026sq\u003dpackage:android$%20f:external%2Fperfetto ?",
+      "range": {
+        "startLine": 77,
+        "startChar": 23,
+        "endLine": 77,
+        "endChar": 56
+      },
+      "revId": "dc2c033753924492942e3c123220d84ec92f2d64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
