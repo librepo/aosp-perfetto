@@ -24,3 +24,10 @@ export const TRACEBOX_FETCH_TIMEOUT = 30000;
 // device in order to connect.
 export const ALLOW_USB_DEBUGGING =
     'Please allow USB debugging on device and try again.';
+
+// TODO: add description
+export const DEFAULT_TRACED_CONSUMER_SOCKET_PATH =
+    'localfilesystem:/dev/socket/traced_consumer';
+
+export const CUSTOM_TRACED_CONSUMER_SOCKET_PATH =
+    'localabstract:traced_consumer';
