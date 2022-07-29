@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52ff303d_1608c63b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-07-29T11:34:30Z",
+      "side": 1,
+      "message": "Lets expand this description with a similar comment as the google3 CL.\n\nSubject",
+      "revId": "a3801e603755cfb347d3266156ae5bd52cbf3ed6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a36ac52_1e11b50c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-07-29T11:34:30Z",
+      "side": 1,
+      "message": "+alex, Eric, and Tushar (sheriff)",
+      "revId": "a3801e603755cfb347d3266156ae5bd52cbf3ed6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
