@@ -95,6 +95,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94d90e49_3c3628c3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2022-07-29T13:05:53Z",
+      "side": 1,
+      "message": "As a followup I want to change traceconv to use the SQL construct instead of GProfileBuilder directly. There are a lot of other things that we could look at. I spend quite some time looking at profiles and have lots of ideas here:). I wanted to start withs somethign simple and give others a change to play around with it. I know Omar has some interest in this too.",
+      "parentUuid": "4e527aab_a7b3cb42",
+      "range": {
+        "startLine": 17,
+        "startChar": 5,
+        "endLine": 17,
+        "endChar": 17
+      },
+      "revId": "e120f3c851c8ad50ad7d6e80fdfa4f562a4906df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d55e6f32_ed607503",
