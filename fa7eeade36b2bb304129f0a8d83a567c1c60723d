@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "960ee9f9_7e5dd762",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 1085,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-07-29T14:21:56Z",
+      "side": 1,
+      "message": "Yeah good point, `swap` is not the right name for this function. Renamed and updated the comment.",
+      "parentUuid": "ea882c71_cae5c12b",
+      "range": {
+        "startLine": 1085,
+        "startChar": 17,
+        "endLine": 1085,
+        "endChar": 34
+      },
+      "revId": "fa7eeade36b2bb304129f0a8d83a567c1c60723d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1cc15b9c_a5f9da26",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-07-26T16:53:44Z",
       "side": 1,
       "message": "nit: boolean",
+      "range": {
+        "startLine": 52,
+        "startChar": 66,
+        "endLine": 52,
+        "endChar": 67
+      },
+      "revId": "fa7eeade36b2bb304129f0a8d83a567c1c60723d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "233ad2f7_9efb4c7f",
+        "filename": "ui/src/frontend/pivot_table_redux_types.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-07-29T14:21:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1cc15b9c_a5f9da26",
       "range": {
         "startLine": 52,
         "startChar": 66,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07b4a6f1_8764f528",
+        "filename": "ui/src/frontend/pivot_table_redux_types.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-07-29T14:21:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c79f57a7_8843e9a6",
+      "range": {
+        "startLine": 65,
+        "startChar": 61,
+        "endLine": 65,
+        "endChar": 62
+      },
+      "revId": "fa7eeade36b2bb304129f0a8d83a567c1c60723d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3bcd3f4_2d60d52e",
@@ -104,6 +176,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "140f2f75_eca1155f",
+        "filename": "ui/src/frontend/reorderable_cells.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-07-29T14:21:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3bcd3f4_2d60d52e",
+      "revId": "fa7eeade36b2bb304129f0a8d83a567c1c60723d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e14d259a_f533f5ff",
@@ -117,6 +207,30 @@
       "writtenOn": "2022-07-26T16:53:44Z",
       "side": 1,
       "message": "not sure this is needed?",
+      "range": {
+        "startLine": 146,
+        "startChar": 62,
+        "endLine": 146,
+        "endChar": 67
+      },
+      "revId": "fa7eeade36b2bb304129f0a8d83a567c1c60723d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "962765e5_d8b08c6c",
+        "filename": "ui/src/frontend/reorderable_cells.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-07-29T14:21:56Z",
+      "side": 1,
+      "message": "Oh no idea where this came from, probably IntelliJ autocompletion for method overload. Removed.",
+      "parentUuid": "e14d259a_f533f5ff",
       "range": {
         "startLine": 146,
         "startChar": 62,

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48f0232c_1a0445eb",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-07-29T14:21:56Z",
+      "side": 1,
+      "message": "nb: this is autoformatter\u0027s work",
+      "range": {
+        "startLine": 689,
+        "startChar": 2,
+        "endLine": 695,
+        "endChar": 11
+      },
+      "revId": "912b065cff6643d0e6dd75426593db46abd6a5ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
