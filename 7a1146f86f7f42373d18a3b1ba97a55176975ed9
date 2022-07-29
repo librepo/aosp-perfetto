@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2625202e_6daf4847",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_processes.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-07-29T09:08:34Z",
+      "side": 1,
+      "message": "What is the availability of this? Are we going to think anything pre X branch isn\u0027t a chrome thing anymore? How old is X branch?",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 79
+      },
+      "revId": "7a1146f86f7f42373d18a3b1ba97a55176975ed9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
