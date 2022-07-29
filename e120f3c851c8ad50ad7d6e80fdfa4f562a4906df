@@ -119,6 +119,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "294404a5_66eec8de",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-07-29T13:55:31Z",
+      "side": 1,
+      "message": "Ah so you can extract this in the python API trace processor as binary data?",
+      "parentUuid": "94d90e49_3c3628c3",
+      "range": {
+        "startLine": 17,
+        "startChar": 5,
+        "endLine": 17,
+        "endChar": 17
+      },
+      "revId": "e120f3c851c8ad50ad7d6e80fdfa4f562a4906df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d55e6f32_ed607503",
