@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14ffaa66_dd71e78d",
+        "filename": "src/trace_processor/importers/json/json_trace_tokenizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-29T12:28:09Z",
+      "side": 1,
+      "message": "uh hold on this is problematic. this will just leak an object.\nThis is as if you wrote:  `SystraceLine* line \u003d new SystraceLine`, nobody will free() this.\n\nIf this is movable now, it should be stack-allocated and std::moved later, i.e.:\n```\nSystraceLine line;\n\n...\nTokenize(\u0026line)\n...\n\nPushSystraceLine(std::move(line))\n```",
+      "range": {
+        "startLine": 504,
+        "startChar": 8,
+        "endLine": 504,
+        "endChar": 12
+      },
+      "revId": "ea3ac102c39c80417349b45692036fe9ab98f200",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a601b13_25a3c6ea",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 942,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-29T12:28:09Z",
+      "side": 1,
+      "message": "if this is a base::Optional you can just use thread_timestamp_.value_or(0)\nsame elsewhere in this file",
+      "range": {
+        "startLine": 942,
+        "startChar": 37,
+        "endLine": 942,
+        "endChar": 63
+      },
+      "revId": "ea3ac102c39c80417349b45692036fe9ab98f200",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a87de64_38f90336",
+        "filename": "src/trace_processor/importers/proto/track_event_tokenizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-29T12:28:09Z",
+      "side": 1,
+      "message": "at this point I think there is no need to make this a unique_ptr, you can just allocate it on the stack and move it below.",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 39
+      },
+      "revId": "ea3ac102c39c80417349b45692036fe9ab98f200",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
