@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a933df27_ba66491d",
+        "filename": "src/trace_processor/importers/json/json_trace_tokenizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-07-29T16:25:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14ffaa66_dd71e78d",
+      "range": {
+        "startLine": 504,
+        "startChar": 8,
+        "endLine": 504,
+        "endChar": 12
+      },
+      "revId": "ea3ac102c39c80417349b45692036fe9ab98f200",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a601b13_25a3c6ea",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc139f7c_65ec4dd9",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 942,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-07-29T16:25:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a601b13_25a3c6ea",
+      "range": {
+        "startLine": 942,
+        "startChar": 37,
+        "endLine": 942,
+        "endChar": 63
+      },
+      "revId": "ea3ac102c39c80417349b45692036fe9ab98f200",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a87de64_38f90336",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-07-29T12:28:09Z",
       "side": 1,
       "message": "at this point I think there is no need to make this a unique_ptr, you can just allocate it on the stack and move it below.",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 39
+      },
+      "revId": "ea3ac102c39c80417349b45692036fe9ab98f200",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a671710_93a3ee95",
+        "filename": "src/trace_processor/importers/proto/track_event_tokenizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-07-29T16:25:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a87de64_38f90336",
       "range": {
         "startLine": 217,
         "startChar": 0,
