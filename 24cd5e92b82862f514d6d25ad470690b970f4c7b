@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "212965c4_d6ff9d05",
+        "filename": "test/trace_processor/chrome/chrome_processes_android_systrace.out",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-07-29T09:31:56Z",
+      "side": 0,
+      "message": "Ah I see so the process name exists but it never actually had any events. Yeah fine to drop it then.",
+      "parentUuid": "5aea9e6e_f9c35112",
+      "revId": "24cd5e92b82862f514d6d25ad470690b970f4c7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e1b3981_b05ba104",
@@ -53,6 +71,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dbd1d3f_83545ffa",
+        "filename": "test/trace_processor/chrome/chrome_processes_android_systrace.out",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-07-29T09:31:56Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "1e1b3981_b05ba104",
+      "revId": "24cd5e92b82862f514d6d25ad470690b970f4c7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7629a65_3c23de77",
@@ -66,6 +102,30 @@
       "writtenOn": "2022-07-29T09:08:34Z",
       "side": 0,
       "message": "why did this renderer disappear?",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 103
+      },
+      "revId": "24cd5e92b82862f514d6d25ad470690b970f4c7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00a0b2ba_d7ee9d9a",
+        "filename": "test/trace_processor/chrome/chrome_processes_android_systrace.out",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-07-29T09:31:56Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "a7629a65_3c23de77",
       "range": {
         "startLine": 11,
         "startChar": 0,
