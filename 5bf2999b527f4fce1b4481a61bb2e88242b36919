@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15e29933_689bdd19",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2022-07-29T12:57:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b96540ff_ef87e2c4",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 71
+      },
+      "revId": "5bf2999b527f4fce1b4481a61bb2e88242b36919",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1566170d_2e467693",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c928a1f4_3229771c",
+        "filename": "src/profiling/profile_builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2022-07-29T12:57:30Z",
+      "side": 1,
+      "message": "There is probably potential to combine all the generate pprof like data. But as you say we should do that in a followup.",
+      "parentUuid": "1566170d_2e467693",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 23
+      },
+      "revId": "5bf2999b527f4fce1b4481a61bb2e88242b36919",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf37e0f5_3fa2ab4d",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-07-28T13:56:38Z",
       "side": 1,
       "message": "Looks like this is outside sqlite_minimal so should be fine for the binary increase for trace_processor right? \n\nThis is more a question for lalitm@",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 25
+      },
+      "revId": "5bf2999b527f4fce1b4481a61bb2e88242b36919",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ada6e116_d3d3d58b",
+        "filename": "src/trace_processor/sqlite/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2022-07-29T12:57:30Z",
+      "side": 1,
+      "message": "lalitm is OOO. Do we need to wait for his return before submitting this?",
+      "parentUuid": "bf37e0f5_3fa2ab4d",
       "range": {
         "startLine": 28,
         "startChar": 0,
@@ -130,6 +202,30 @@
       "side": 1,
       "message": "ACK",
       "parentUuid": "bc0959f2_68d5e036",
+      "range": {
+        "startLine": 358,
+        "startChar": 0,
+        "endLine": 388,
+        "endChar": 3
+      },
+      "revId": "5bf2999b527f4fce1b4481a61bb2e88242b36919",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "172852ff_849dabba",
+        "filename": "src/traceconv/pprof_builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2022-07-29T12:57:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65348b33_fe61994d",
       "range": {
         "startLine": 358,
         "startChar": 0,
