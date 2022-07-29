@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5aea9e6e_f9c35112",
+        "filename": "test/trace_processor/chrome/chrome_processes_android_systrace.out",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-07-29T09:29:01Z",
+      "side": 0,
+      "message": "For everything that disappeared: those are Chrome processes/threads, but we don\u0027t have any data from Chrome producers - i.e. there\u0027re no track events. As the CL description says, the new metric considers these to be not Chrome processes. \n \nThere\u0027re more details and some examples in b/239675998#comment7 and below.",
+      "parentUuid": "01eba7d7_c66a34b3",
+      "revId": "24cd5e92b82862f514d6d25ad470690b970f4c7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1e1b3981_b05ba104",
         "filename": "test/trace_processor/chrome/chrome_processes_android_systrace.out",
         "patchSetId": 4

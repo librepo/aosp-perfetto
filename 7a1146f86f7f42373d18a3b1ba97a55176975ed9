@@ -22,6 +22,30 @@
       },
       "revId": "7a1146f86f7f42373d18a3b1ba97a55176975ed9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c796af9_a387b5ec",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_processes.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-07-29T09:29:01Z",
+      "side": 1,
+      "message": "Chrome started setting this field in https://chromium-review.googlesource.com/c/chromium/src/+/2002518 (Jan 2020). I think it\u0027s old enough.",
+      "parentUuid": "2625202e_6daf4847",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 79
+      },
+      "revId": "7a1146f86f7f42373d18a3b1ba97a55176975ed9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
