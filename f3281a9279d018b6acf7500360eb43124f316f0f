@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10839481_1f6f84ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-07-29T11:47:10Z",
+      "side": 1,
+      "message": "Out of curiosity for how long did we have T,U? Is it something we should maintain (i.e. keep both)? Or was it only for a while in master and didn\u0027t make it into any major release?",
+      "revId": "f3281a9279d018b6acf7500360eb43124f316f0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
