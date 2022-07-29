@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edfaa716_d8437dd1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-07-29T12:34:40Z",
+      "side": 1,
+      "message": "no s",
+      "range": {
+        "startLine": 17,
+        "startChar": 16,
+        "endLine": 17,
+        "endChar": 17
+      },
+      "revId": "e120f3c851c8ad50ad7d6e80fdfa4f562a4906df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b890823_61f772e6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-07-29T12:34:40Z",
+      "side": 1,
+      "message": "I can\u0027t get this to work in the UI for traced or non traced_perf traces is this a known limitation?\n\ntraced_perf ones it complains about blob support (I assume this is binary output?) https://screenshot.googleplex.com/9AEb796zSWnVzTP\n\nExample: https://chrometto.googleplex.com/p/chrome/chrometto/open_trace?trace_id\u003d1a261a2436653363633462392d366239352d313161302d303536612d333466316530383465383639220a323032322f30372f3234\n\n\nFor non_traced_perf same blob support crash\nexample: https://chrometto.googleplex.com/chrometto/open_trace?trace_id\u003db0eced87d6f0fab4eb01220a323032322f30372f3136\n\n\nSELECT EXPERIMENTAL_PPROF(id) FROM stack_profile_callsite LIMIT 5; -\u003e crash https://screenshot.googleplex.com/6hG8afpdMe4vXF7\n\nSELECT EXPERIMENTAL_PPROF(callsite_id) FROM stack_sample LIMIT 5; -\u003e no known table \"stack_sample\"\n\nSELECT EXPERIMENTAL_PPROF(callsite_id) FROM cpu_profile_stack_sample LIMIT 5; -\u003e similar crash\n\nError appears to be coming from here:\nhttps://cs.android.com/android/platform/superproject/+/master:external/perfetto/ui/src/common/query_result.ts;l\u003d630;drc\u003dc29629f310f39d44f4848041434e13b0b8338313\n\nIs the idea that this will only be a traceconv feature? Or whats the plan here to use this SQL function? I expected either the binary data representing a pprof proto or a text format version of it.",
+      "range": {
+        "startLine": 17,
+        "startChar": 5,
+        "endLine": 17,
+        "endChar": 17
+      },
+      "revId": "e120f3c851c8ad50ad7d6e80fdfa4f562a4906df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d55e6f32_ed607503",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-07-29T12:34:40Z",
+      "side": 1,
+      "message": "no s",
+      "range": {
+        "startLine": 18,
+        "startChar": 11,
+        "endLine": 18,
+        "endChar": 12
+      },
+      "revId": "e120f3c851c8ad50ad7d6e80fdfa4f562a4906df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
