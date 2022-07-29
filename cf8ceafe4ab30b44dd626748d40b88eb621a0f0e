@@ -196,6 +196,24 @@
       "parentUuid": "06d25538_5b0b4465",
       "revId": "cf8ceafe4ab30b44dd626748d40b88eb621a0f0e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66dfe5ba_4aa1469a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-07-29T20:52:47Z",
+      "side": 1,
+      "message": "Re 1): It was a leftover, fixed now.\n\nRe 2): Yeah, we actually probably need them when the enum is going to be referenced from another file. Fixed.\n\nRe 3): Fixed the usages in Perfetto now. Fix for Chrome is in crrev.com/c/3791357.",
+      "parentUuid": "bccf3edf_e01758c5",
+      "revId": "cf8ceafe4ab30b44dd626748d40b88eb621a0f0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
