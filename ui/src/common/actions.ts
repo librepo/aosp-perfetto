@@ -24,6 +24,7 @@ import {
   TableColumn,
 } from '../frontend/pivot_table_redux_types';
 
+import {VISUALISED_ARGS_SLICE_TRACK_KIND} from '../tracks/visualised_args';
 import {randomColor} from './colorizer';
 import {createEmptyState} from './empty_state';
 import {DEFAULT_VIEWING_OPTION, PERF_SAMPLES_KEY} from './flamegraph_util';
@@ -293,8 +294,7 @@ export const StateActions = {
     for (const trackId of args.trackIds) {
       const track = state.tracks[trackId];
 
-      const namespace = (track.config as {namespace?: string}).namespace;
-      if (namespace === undefined) {
+      if (track.kind !== VISUALISED_ARGS_SLICE_TRACK_KIND) {
         throw new Error(
             'All visualised arg tracks should have non-empty namespace');
       }
@@ -1040,17 +1040,6 @@ export const StateActions = {
       column: args.column,
       order: args.order,
     };
-  },
-
-  addVisualisedArg(state: StateDraft, args: {argName: string}) {
-    if (!state.visualisedArgs.includes(args.argName)) {
-      state.visualisedArgs.push(args.argName);
-    }
-  },
-
-  removeVisualisedArg(state: StateDraft, args: {argName: string}) {
-    state.visualisedArgs =
-        state.visualisedArgs.filter((val) => val !== args.argName);
   },
 
   setPivotTableArgumentNames(

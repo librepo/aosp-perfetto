@@ -22,6 +22,7 @@ import {TRACE_MARGIN_TIME_S} from '../common/constants';
 import {Engine} from '../common/engine';
 import {featureFlags, Flag, PERF_SAMPLE_FLAG} from '../common/feature_flags';
 import {HttpRpcEngine} from '../common/http_rpc_engine';
+import {PluginContextImpl, pluginRegistry} from '../common/plugins';
 import {NUM, NUM_NULL, QueryError, STR, STR_NULL} from '../common/query_result';
 import {defaultTraceTime, EngineMode, ProfileType} from '../common/state';
 import {TimeSpan, toNs, toNsCeil, toNsFloor} from '../common/time';
@@ -93,7 +94,6 @@ import {
 } from './trace_stream';
 import {TrackControllerArgs, trackControllerRegistry} from './track_controller';
 import {decideTracks} from './track_decider';
-import {VisualisedArgController} from './visualised_args_controller';
 
 type States = 'init' | 'loading_trace' | 'ready';
 
@@ -196,11 +196,6 @@ export class TraceController extends Controller<States> {
           childControllers.push(Child(queryId, QueryController, queryArgs));
         }
 
-        for (const argName of globals.state.visualisedArgs) {
-          childControllers.push(
-              Child(argName, VisualisedArgController, {argName, engine}));
-        }
-
         const selectionArgs: SelectionControllerArgs = {engine};
         childControllers.push(
           Child('selection', SelectionController, selectionArgs));
@@ -294,6 +289,17 @@ export class TraceController extends Controller<States> {
         this.engineId, enginePort, LoadingManager.getInstance);
     }
     this.engine = engine;
+
+    frontendGlobals.plugins = {};
+
+    // Initialize all plugins:
+    for (const pluginInfo of pluginRegistry.values()) {
+      const context = new PluginContextImpl(pluginInfo.pluginId, engine);
+      const plugin = pluginInfo.activate(context);
+      if (plugin) {
+        frontendGlobals.plugins[pluginInfo.pluginId] = plugin;
+      }
+    }
 
     frontendGlobals.engines.set(this.engineId, engine);
     globals.dispatch(Actions.setEngineReady({
