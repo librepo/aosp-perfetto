@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d7c53c9_11a0de87",
+        "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
+        "patchSetId": 23
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-07-29T17:26:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "380cb3aa_c1e52595",
+      "range": {
+        "startLine": 97,
+        "startChar": 10,
+        "endLine": 97,
+        "endChar": 21
+      },
+      "revId": "ea912b066dc0e4fac3a3a5536c3de25f90a68d1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13da3c70_4de3ad46",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7aeb2ecb_83dbd6ae",
+        "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
+        "patchSetId": 23
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-07-29T17:26:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13da3c70_4de3ad46",
+      "range": {
+        "startLine": 221,
+        "startChar": 0,
+        "endLine": 221,
+        "endChar": 26
+      },
+      "revId": "ea912b066dc0e4fac3a3a5536c3de25f90a68d1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "927e51cc_0c437a09",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-07-28T15:46:12Z",
       "side": 1,
       "message": "nit: could we have a type guard for this",
+      "range": {
+        "startLine": 97,
+        "startChar": 22,
+        "endLine": 97,
+        "endChar": 69
+      },
+      "revId": "ea912b066dc0e4fac3a3a5536c3de25f90a68d1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc35ebe5_e8c0a5fe",
+        "filename": "ui/src/frontend/recording/android_settings.ts",
+        "patchSetId": 23
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-07-29T17:26:06Z",
+      "side": 1,
+      "message": "From what I see typeguards use a field to identify the object: https://www.typescriptlang.org/docs/handbook/advanced-types.html#using-type-predicates\n\nHowever this DataSourceDescriptor has only optional fields: https://source.corp.google.com/android/external/perfetto/protos/perfetto/trace/perfetto_trace.proto;l\u003d175-207\n\nHow do you think we can identify it?",
+      "parentUuid": "927e51cc_0c437a09",
       "range": {
         "startLine": 97,
         "startChar": 22,
