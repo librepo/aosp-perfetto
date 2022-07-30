@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d486cf1_970e233f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-07-30T01:33:45Z",
+      "side": 1,
+      "message": "lgtm, thanks for getting to the bottom of this.",
+      "revId": "a9a85d777836fdfdf77036bbaf0b833f3220d2f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be7dddbc_1632798b",
+        "filename": "src/tracing/internal/tracing_muxer_impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-07-30T01:33:45Z",
+      "side": 1,
+      "message": "nit: Generally we want virtual functions to be implemented in the .cc file to avoid any surprises with vtable generation.",
+      "range": {
+        "startLine": 208,
+        "startChar": 9,
+        "endLine": 208,
+        "endChar": 30
+      },
+      "revId": "a9a85d777836fdfdf77036bbaf0b833f3220d2f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
