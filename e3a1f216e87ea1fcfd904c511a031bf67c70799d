@@ -22,6 +22,30 @@
       },
       "revId": "e3a1f216e87ea1fcfd904c511a031bf67c70799d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bfa5d81_1c0686c4",
+        "filename": "src/trace_processor/metrics/sql/android/jank/relevant_slices.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2022-08-01T10:33:11Z",
+      "side": 1,
+      "message": "I do get distinct pairs through GROUP BY",
+      "parentUuid": "d386732d_d667384f",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 26
+      },
+      "revId": "e3a1f216e87ea1fcfd904c511a031bf67c70799d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
