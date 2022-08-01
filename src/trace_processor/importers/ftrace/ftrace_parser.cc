@@ -16,6 +16,7 @@
 
 #include "src/trace_processor/importers/ftrace/ftrace_parser.h"
 
+#include "perfetto/ext/base/string_writer.h"
 #include "perfetto/base/logging.h"
 #include "perfetto/protozero/proto_decoder.h"
 #include "src/trace_processor/importers/common/args_tracker.h"
@@ -66,6 +67,7 @@
 #include "protos/perfetto/trace/ftrace/task.pbzero.h"
 #include "protos/perfetto/trace/ftrace/tcp.pbzero.h"
 #include "protos/perfetto/trace/ftrace/thermal.pbzero.h"
+#include "protos/perfetto/trace/ftrace/trusty.pbzero.h"
 #include "protos/perfetto/trace/ftrace/ufs.pbzero.h"
 #include "protos/perfetto/trace/ftrace/vmscan.pbzero.h"
 #include "protos/perfetto/trace/ftrace/workqueue.pbzero.h"
@@ -264,7 +266,11 @@ FtraceParser::FtraceParser(TraceProcessorContext* context)
       ufs_clkgating_id_(context->storage->InternString(
           "io.ufs.clkgating (OFF:0/REQ_OFF/REQ_ON/ON:3)")),
       ufs_command_count_id_(
-          context->storage->InternString("io.ufs.command.count")) {
+          context->storage->InternString("io.ufs.command.count")),
+      category_(context_->storage->InternString("tipc")),
+      name_trusty_std_(context_->storage->InternString("trusty_std")),
+      name_tipc_tx_(context_->storage->InternString("tipc_tx")),
+      name_tipc_rx_(context_->storage->InternString("tipc_rx")) {
   // Build the lookup table for the strings inside ftrace events (e.g. the
   // name of ftrace event fields and the names of their args).
   for (size_t i = 0; i < GetDescriptorsSize(); i++) {
@@ -816,6 +822,7 @@ util::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
         ParseUfshcdCommand(ts, data);
         break;
       }
+
       case FtraceEvent::kWakeupSourceActivateFieldNumber: {
         ParseWakeSourceActivate(ts, data);
         break;
@@ -867,6 +874,62 @@ util::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
       }
       case FtraceEvent::kI2cResultFieldNumber: {
         ParseI2cResultEvent(ts, pid, data);
+        break;
+      }
+      case FtraceEvent::kTrustySmcFieldNumber: {
+        ParseTrustySmc(pid, ts, data);
+        break;
+      }
+      case FtraceEvent::kTrustySmcDoneFieldNumber: {
+        ParseTrustySmcDone(pid, ts, data);
+        break;
+      }
+      case FtraceEvent::kTrustyStdCall32FieldNumber: {
+        ParseTrustyStdCall32(pid, ts, data);
+        break;
+      }
+      case FtraceEvent::kTrustyStdCall32DoneFieldNumber: {
+        ParseTrustyStdCall32Done(pid, ts, data);
+        break;
+      }
+      case FtraceEvent::kTrustyIpcConnectFieldNumber: {
+        ParseTrustyIpcConnect(pid, ts, data);
+        break;
+      }
+      case FtraceEvent::kTrustyIpcConnectEndFieldNumber: {
+        ParseTrustyIpcConnectEnd(pid, ts, data);
+        break;
+      }
+      case FtraceEvent::kTrustyIpcWriteFieldNumber: {
+        ParseTrustyIpcWrite(pid, ts, data);
+        break;
+      }
+      case FtraceEvent::kTrustyIpcWriteEndFieldNumber: {
+        ParseTrustyIpcWriteEnd(pid, ts, data);
+        break;
+      }
+      case FtraceEvent::kTrustyIpcReadFieldNumber: {
+        ParseTrustyIpcRead(pid, ts, data);
+        break;
+      }
+      case FtraceEvent::kTrustyIpcReadEndFieldNumber: {
+        ParseTrustyIpcReadEnd(pid, ts, data);
+        break;
+      }
+      case FtraceEvent::kTrustyIpcPollFieldNumber: {
+        ParseTrustyIpcPoll(pid, ts, data);
+        break;
+      }
+      case FtraceEvent::kTrustyIpcPollEndFieldNumber: {
+        ParseTrustyIpcPollEnd(pid, ts, data);
+        break;
+      }
+      case FtraceEvent::kTrustyIpcTxFieldNumber: {
+        ParseTrustyIpcTx(pid, ts, data);
+        break;
+      }
+      case FtraceEvent::kTrustyIpcRxFieldNumber: {
+        ParseTrustyIpcRx(pid, ts, data);
         break;
       }
       default:
@@ -2118,6 +2181,223 @@ void FtraceParser::ParseUfshcdClkGating(int64_t timestamp,
       context_->track_tracker->InternGlobalCounterTrack(ufs_clkgating_id_);
   context_->event_tracker->PushCounter(timestamp,
                                        static_cast<double>(clk_state), track);
+}
+
+void FtraceParser::ParseTrustySmc(uint32_t pid,
+                                  int64_t timestamp,
+                                  protozero::ConstBytes blob) {
+  protos::pbzero::TrustySmcFtraceEvent::Decoder evt(blob.data, blob.size);
+
+  UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
+  TrackId track = context_->track_tracker->InternThreadTrack(utid);
+
+  base::StackString<48> name("trusty_smc: %s", evt.smcnr().ToStdString().c_str());
+  StringId name_generic =
+      context_->storage->InternString(name.string_view());
+
+  context_->slice_tracker->Begin(timestamp, track, category_, name_generic);
+}
+
+void FtraceParser::ParseTrustySmcDone(uint32_t pid,
+                                      int64_t timestamp,
+                                      protozero::ConstBytes blob) {
+  protos::pbzero::TrustySmcDoneFtraceEvent::Decoder evt(blob.data, blob.size);
+
+  UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
+  TrackId track = context_->track_tracker->InternThreadTrack(utid);
+
+  context_->slice_tracker->End(timestamp, track, category_);
+}
+
+void FtraceParser::ParseTrustyStdCall32(uint32_t pid,
+                                      int64_t timestamp,
+                                      protozero::ConstBytes blob) {
+  protos::pbzero::TrustyStdCall32FtraceEvent::Decoder evt(blob.data, blob.size);
+
+  UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
+  TrackId track = context_->track_tracker->InternThreadTrack(utid);
+
+  context_->slice_tracker->Begin(timestamp, track, category_, name_trusty_std_);
+}
+
+void FtraceParser::ParseTrustyStdCall32Done(uint32_t pid,
+                                      int64_t timestamp,
+                                      protozero::ConstBytes blob) {
+  protos::pbzero::TrustyStdCall32DoneFtraceEvent::Decoder evt(blob.data, blob.size);
+
+  UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
+  TrackId track = context_->track_tracker->InternThreadTrack(utid);
+
+  context_->slice_tracker->End(timestamp, track, category_);
+}
+
+void FtraceParser::ParseTrustyIpcConnect(uint32_t pid,
+                                      int64_t timestamp,
+                                      protozero::ConstBytes blob) {
+  protos::pbzero::TrustyIpcConnectFtraceEvent::Decoder evt(blob.data, blob.size);
+
+  UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
+  TrackId track = context_->track_tracker->InternThreadTrack(utid);
+
+  base::StackString<256> name("tipc_connect: %s", evt.port().ToStdString().c_str());
+  StringId name_generic =
+      context_->storage->InternString(name.string_view());
+
+  context_->slice_tracker->Begin(timestamp, track, category_, name_generic);
+}
+
+void FtraceParser::ParseTrustyIpcConnectEnd(uint32_t pid,
+                                      int64_t timestamp,
+                                      protozero::ConstBytes blob) {
+  protos::pbzero::TrustyIpcConnectEndFtraceEvent::Decoder evt(blob.data, blob.size);
+
+  UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
+  TrackId track = context_->track_tracker->InternThreadTrack(utid);
+
+  context_->slice_tracker->End(timestamp, track, category_);
+  if (evt.err()) {
+    // Inform of the tipc error via an "instant event"
+    base::StackString<256> name("tipc_err_connect:err= %d", evt.err());
+    StringId name_generic =
+        context_->storage->InternString(name.string_view());
+    context_->slice_tracker->Scoped(
+    timestamp, track, category_, name_generic, 0);
+  }
+}
+
+void FtraceParser::ParseTrustyIpcWrite(uint32_t pid,
+                                      int64_t timestamp,
+                                      protozero::ConstBytes blob) {
+  protos::pbzero::TrustyIpcWriteFtraceEvent::Decoder evt(blob.data, blob.size);
+
+  UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
+  TrackId track = context_->track_tracker->InternThreadTrack(utid);
+
+  base::StackString<256> name("tipc_write: %s", evt.srv_name().ToStdString().c_str());
+  StringId name_generic =
+      context_->storage->InternString(name.string_view());
+
+  context_->slice_tracker->Begin(timestamp, track, category_, name_generic);
+}
+
+void FtraceParser::ParseTrustyIpcWriteEnd(uint32_t pid,
+                                      int64_t timestamp,
+                                      protozero::ConstBytes blob) {
+  protos::pbzero::TrustyIpcWriteEndFtraceEvent::Decoder evt(blob.data, blob.size);
+
+  UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
+  TrackId track = context_->track_tracker->InternThreadTrack(utid);
+
+  context_->slice_tracker->End(timestamp, track, category_);
+  if (evt.shm_cnt()>0) {
+    // Provide visibility onto the additional fields
+    // via the name of an "instant event"
+    base::StackString<256> name1("tipc_write_shm[%lu]={%s}",
+         static_cast<unsigned long>(evt.shm_cnt()), evt.kind_shm0().ToStdString().c_str());
+    base::StackString<256> name2("tipc_write_shm[%lu]={%s, %s}",
+         static_cast<unsigned long>(evt.shm_cnt()), evt.kind_shm0().ToStdString().c_str(),
+         evt.kind_shm1().ToStdString().c_str());
+    StringId name_generic;
+    if (evt.shm_cnt()>1) {
+      name_generic =
+        context_->storage->InternString(name2.string_view());
+    } else {
+      name_generic =
+        context_->storage->InternString(name1.string_view());
+    }
+    context_->slice_tracker->Scoped(
+      timestamp, track, category_, name_generic, 0);
+  }
+  if (evt.len_or_err() <= 0) {
+    // Inform of the tipc error via an "instant event"
+    base::StackString<256> name("tipc_err_write:len_or_err= %d", evt.len_or_err());
+    StringId name_generic =
+      context_->storage->InternString(name.string_view());
+    context_->slice_tracker->Scoped(
+      timestamp, track, category_, name_generic, 0);
+  }
+
+}
+
+void FtraceParser::ParseTrustyIpcRead(uint32_t pid,
+                                      int64_t timestamp,
+                                      protozero::ConstBytes blob) {
+  protos::pbzero::TrustyIpcReadFtraceEvent::Decoder evt(blob.data, blob.size);
+
+  UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
+  TrackId track = context_->track_tracker->InternThreadTrack(utid);
+
+  base::StackString<256> name("tipc_read: %s", evt.srv_name().ToStdString().c_str());
+  StringId name_generic =
+    context_->storage->InternString(name.string_view());
+  context_->slice_tracker->Begin(timestamp, track, category_, name_generic);
+}
+
+void FtraceParser::ParseTrustyIpcReadEnd(uint32_t pid,
+                                      int64_t timestamp,
+                                      protozero::ConstBytes blob) {
+  protos::pbzero::TrustyIpcReadEndFtraceEvent::Decoder evt(blob.data, blob.size);
+
+  UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
+  TrackId track = context_->track_tracker->InternThreadTrack(utid);
+  context_->slice_tracker->End(timestamp, track, category_);
+
+  if (evt.len_or_err() <= 0) {
+    // Inform of the tipc error via an "instant event"
+    base::StackString<256> name("tipc_err_read:len_or_err= %d", evt.len_or_err());
+    StringId name_generic =
+      context_->storage->InternString(name.string_view());
+    context_->slice_tracker->Scoped(
+      timestamp, track, category_, name_generic, 0);
+  }
+}
+
+void FtraceParser::ParseTrustyIpcPoll(uint32_t pid,
+                                      int64_t timestamp,
+                                      protozero::ConstBytes blob) {
+  protos::pbzero::TrustyIpcPollFtraceEvent::Decoder evt(blob.data, blob.size);
+
+  UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
+  TrackId track = context_->track_tracker->InternThreadTrack(utid);
+
+  base::StackString<256> name("tipc_poll: %s", evt.srv_name().ToStdString().c_str());
+  StringId name_generic =
+    context_->storage->InternString(name.string_view());
+  context_->slice_tracker->Begin(timestamp, track, category_, name_generic);
+}
+
+void FtraceParser::ParseTrustyIpcPollEnd(uint32_t pid,
+                                      int64_t timestamp,
+                                      protozero::ConstBytes blob) {
+  protos::pbzero::TrustyIpcPollEndFtraceEvent::Decoder evt(blob.data, blob.size);
+
+  UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
+  TrackId track = context_->track_tracker->InternThreadTrack(utid);
+  context_->slice_tracker->End(timestamp, track, category_);
+}
+
+void FtraceParser::ParseTrustyIpcTx(uint32_t pid,
+                      int64_t ts,
+                      protozero::ConstBytes blob) {
+  protos::pbzero::TrustyIpcTxFtraceEvent::Decoder evt(blob.data, blob.size);
+
+  UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
+  TrackId track = context_->track_tracker->InternThreadTrack(utid);
+
+  // Create an "instant event" by creating a slice with 0 duration.
+  context_->slice_tracker->Scoped(ts, track, category_, name_tipc_tx_, 0);
+}
+
+void FtraceParser::ParseTrustyIpcRx(uint32_t pid,
+                      int64_t ts,
+                      protozero::ConstBytes blob) {
+  protos::pbzero::TrustyIpcRxFtraceEvent::Decoder evt(blob.data, blob.size);
+
+  UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
+  TrackId track = context_->track_tracker->InternThreadTrack(utid);
+
+  // Create an "instant event" by creating a slice with 0 duration.
+  context_->slice_tracker->Scoped(ts, track, category_, name_tipc_rx_, 0);
 }
 
 void FtraceParser::ParseUfshcdCommand(int64_t timestamp,
