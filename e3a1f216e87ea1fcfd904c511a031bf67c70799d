@@ -46,6 +46,30 @@
       },
       "revId": "e3a1f216e87ea1fcfd904c511a031bf67c70799d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5037ec4b_cb88ff88",
+        "filename": "src/trace_processor/metrics/sql/android/jank/relevant_slices.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2022-08-01T12:39:01Z",
+      "side": 1,
+      "message": "switched to DISTINCT (I didn\u0027t know this actually works for \u003e1 column)",
+      "parentUuid": "9bfa5d81_1c0686c4",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 26
+      },
+      "revId": "e3a1f216e87ea1fcfd904c511a031bf67c70799d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
