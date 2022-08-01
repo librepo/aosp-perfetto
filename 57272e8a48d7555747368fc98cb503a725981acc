@@ -71,6 +71,42 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "48c80143_475f9b3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-08-01T11:41:05Z",
+      "side": 1,
+      "message": "Sure. I don\u0027t see the updated patchset though. Will follow up with Padmanabha.",
+      "parentUuid": "ab3c2126_caf03e91",
+      "revId": "57272e8a48d7555747368fc98cb503a725981acc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba35a327_fffa8a46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-08-01T11:41:05Z",
+      "side": 1,
+      "message": "Please push the updated revision to gerrit so that we can continue with the review. Gerrit should correctly add the patch set here as long as it\u0027s uploaded with the same Change-Id in the description.",
+      "parentUuid": "5dc48b69_f880e259",
+      "revId": "57272e8a48d7555747368fc98cb503a725981acc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f42bbe4a_c20068c6",
         "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
         "patchSetId": 1
