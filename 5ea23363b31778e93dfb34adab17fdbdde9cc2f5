@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c71fea8_0dd1409d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-08-01T12:34:00Z",
+      "side": 1,
+      "message": "The code looks alright to me; one thing I\u0027m not sure is following scenario: if a slice is quite small with the current zoom level, the code is not going to adjust the zoom level. Is that really behaviour we would like to have?\n\nHector - would you like to weigh in?",
+      "revId": "5ea23363b31778e93dfb34adab17fdbdde9cc2f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

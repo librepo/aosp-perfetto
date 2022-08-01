@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f3422c1_4d8c1645",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-08-01T12:34:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "788f080b_41e13656",
+      "range": {
+        "startLine": 25,
+        "startChar": 52,
+        "endLine": 25,
+        "endChar": 54
+      },
+      "revId": "2f3b17a1433a40c745ef61e241ddc502776134f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0899f3f0_9315a338",
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "The problem is that the source of truth is SQL, which has two columns — ts and dur, with dur being equal to -1 for unfinished slices.\n\nAnd that, of course, means that here we first add start and dur to get end and then subtract to get the duration back :).",
       "parentUuid": "5b7b7fa5_cc4144fc",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 30
+      },
+      "revId": "2f3b17a1433a40c745ef61e241ddc502776134f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7881bb3b_084f4359",
+        "filename": "ui/src/frontend/scroll_helper.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-08-01T12:34:00Z",
+      "side": 1,
+      "message": "Right, thanks for explanation. That\u0027s quite confusing though, can you add a comment please?",
+      "parentUuid": "976d00e1_3a46bbd1",
       "range": {
         "startLine": 49,
         "startChar": 2,
