@@ -214,6 +214,24 @@
       "parentUuid": "bccf3edf_e01758c5",
       "revId": "cf8ceafe4ab30b44dd626748d40b88eb621a0f0e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfc01c13_6aa73e6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-08-01T11:31:59Z",
+      "side": 1,
+      "message": "LGTM with a couple of nits:\n* patch description is outdated\n* please add a short description to CHANGELOG, since this can break downstream project builds.\n\n(ping me if the approvals drop off due to a new file)",
+      "parentUuid": "66dfe5ba_4aa1469a",
+      "revId": "cf8ceafe4ab30b44dd626748d40b88eb621a0f0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
