@@ -18,6 +18,7 @@ import {
 } from '../controller/track_controller';
 import {TrackCreator} from '../frontend/track';
 import {trackRegistry} from '../frontend/track_registry';
+import {Engine} from './engine';
 
 import {PluginContext, PluginInfo} from './plugin_api';
 import {Registry} from './registry';
@@ -27,9 +28,11 @@ import {Registry} from './registry';
 // plugins.
 export class PluginContextImpl implements PluginContext {
   pluginName: string;
+  engine: Engine;
 
-  constructor(pluginName: string) {
+  constructor(pluginName: string, engine: Engine) {
     this.pluginName = pluginName;
+    this.engine = engine;
   }
 
   registerTrackController(track: TrackControllerFactory): void {
