@@ -190,6 +190,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f3b5111_5db33469",
+        "filename": "ui/src/frontend/scroll_helper.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-08-01T21:45:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7881bb3b_084f4359",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 30
+      },
+      "revId": "2f3b17a1433a40c745ef61e241ddc502776134f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15c567fe_9d5d7fdd",
