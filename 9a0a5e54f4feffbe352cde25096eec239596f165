@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7383f934_86e4b7cd",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-08-02T11:59:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b25214a_44ef6a7d",
+      "range": {
+        "startLine": 45,
+        "startChar": 9,
+        "endLine": 45,
+        "endChar": 15
+      },
+      "revId": "9a0a5e54f4feffbe352cde25096eec239596f165",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b04055c_103f5621",
@@ -81,6 +105,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2690b92e_2bbfb6e2",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-08-02T11:59:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b04055c_103f5621",
+      "range": {
+        "startLine": 693,
+        "startChar": 2,
+        "endLine": 693,
+        "endChar": 18
+      },
+      "revId": "9a0a5e54f4feffbe352cde25096eec239596f165",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f10c2632_67cee89a",
@@ -94,6 +142,30 @@
       "writtenOn": "2022-07-21T09:46:50Z",
       "side": 1,
       "message": "minor not, maybe this test  becomes a bit more readable if you do\n\nconst s \u003d slice;\nand use s(...,...) everywhere",
+      "range": {
+        "startLine": 38,
+        "startChar": 30,
+        "endLine": 38,
+        "endChar": 35
+      },
+      "revId": "9a0a5e54f4feffbe352cde25096eec239596f165",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "895f6b55_85df59d3",
+        "filename": "ui/src/frontend/base_slice_track_unittest.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-08-02T11:59:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f10c2632_67cee89a",
       "range": {
         "startLine": 38,
         "startChar": 30,
