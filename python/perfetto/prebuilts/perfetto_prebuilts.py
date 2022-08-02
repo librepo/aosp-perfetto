@@ -14,18 +14,14 @@
 """
 This source defines a self-contained function to fetch a perfetto prebuilt.
 
-This function is copy/pasted by //tools/roll-prebuilts in different places:
+This function is used in different places:
 - Into the //tools/{trace_processor, traceconv} scripts, which are just plain
   wrappers around executables.
 - Into the //tools/{heap_profiler, record_android_trace} scripts, which contain
   some other hand-written python code.
-In both cases toll-prebuilts copies this source (together with a manifest) into
-a section annotated with "BEGIN_SECTION_GENERATED_BY(roll-prebuilts)" / END... .
-The automated-copy-paste is to keep those script hermetic, so people can just
-download and run them without checking out the repo.
 
-The manifest argument looks as follows in the generated files:
-PERFETTO_PREBUILT_MANIFEST = [{
+The manifest argument looks as follows:
+TRACECONV_MANIFEST = [{
     'tool': 'traceconv',
     'arch': 'mac-amd64',
     'file_name': 'traceconv',
@@ -44,17 +40,12 @@ bin_path = get_perfetto_prebuilt('trace_processor_shell')
 subprocess.call(bin_path, ...)
 """
 
-from logging import exception
-
-PERFETTO_PREBUILT_MANIFEST = []
-
-# COPIED_SECTION_START_MARKER
+import sys
+import os
+import subprocess
 
 
-# DO NOT EDIT. If you wish to make edits to this code, you need to change only
-# //tools/get_perfetto_prebuilt.py and run /tools/roll-prebuilts to regenerate
-# all the others scripts this is embedded into.
-def get_perfetto_prebuilt(tool_name, soft_fail=False, arch=None):
+def get_perfetto_prebuilt(tool_name, manifest, soft_fail=False, arch=None):
   """ Downloads the prebuilt, if necessary, and returns its path on disk. """
 
   # The first time this is invoked, it downloads the |url| and caches it into
@@ -99,7 +90,7 @@ def get_perfetto_prebuilt(tool_name, soft_fail=False, arch=None):
   plat = sys.platform.lower()
   machine = platform.machine().lower()
   manifest_entry = None
-  for entry in PERFETTO_PREBUILT_MANIFEST:
+  for entry in manifest:
     # If the caller overrides the arch, just match that (for Android prebuilts).
     if arch:
       if entry.get('arch') == arch:
@@ -122,3 +113,10 @@ def get_perfetto_prebuilt(tool_name, soft_fail=False, arch=None):
       file_name=manifest_entry['file_name'],
       url=manifest_entry['url'],
       sha256=manifest_entry['sha256'])
+
+
+def run_perfetto_prebuilt(tool_name, manifest):
+  bin_path = get_perfetto_prebuilt(tool_name, manifest)
+  if sys.platform.lower() == 'win32':
+    sys.exit(subprocess.check_call([bin_path, *sys.argv[1:]]))
+  os.execv(bin_path, [bin_path] + sys.argv[1:])
