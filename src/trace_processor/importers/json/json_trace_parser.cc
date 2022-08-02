@@ -31,11 +31,14 @@
 #include "src/trace_processor/importers/common/slice_tracker.h"
 #include "src/trace_processor/importers/common/track_tracker.h"
 #include "src/trace_processor/importers/json/json_utils.h"
+#include "src/trace_processor/importers/proto/async_track_set_tracker.h"
 #include "src/trace_processor/tables/slice_tables.h"
 #include "src/trace_processor/types/trace_processor_context.h"
 
 namespace perfetto {
 namespace trace_processor {
+
+using TrackSetId = AsyncTrackSetTracker::TrackSetId;
 
 #if PERFETTO_BUILDFLAG(PERFETTO_TP_JSON)
 namespace {
@@ -114,6 +117,9 @@ void JsonTraceParser::ParseTracePacket(int64_t timestamp,
   base::StringView name = value.isMember("name")
                               ? base::StringView(value["name"].asCString())
                               : base::StringView();
+  base::StringView id = value.isMember("id")
+                            ? base::StringView(value["id"].asCString())
+                            : base::StringView();
 
   StringId cat_id = storage->InternString(cat);
   StringId name_id = storage->InternString(name);
@@ -171,6 +177,56 @@ void JsonTraceParser::ParseTracePacket(int64_t timestamp,
       }
       break;
     }
+    case 'b': {
+      if (!opt_pid || id.empty()) {
+        context_->storage->IncrementStats(stats::json_parser_failure);
+        break;
+      }
+      UniquePid upid = context_->process_tracker->GetOrCreateProcess(pid);
+      int64_t cookie =
+          static_cast<int64_t>(base::Hash::Combine(id.ToStdString().c_str()));
+      StringId scope = kNullStringId;
+      TrackId track_id = context_->track_tracker->InternLegacyChromeAsyncTrack(
+          name_id, upid, cookie, true /* source_id_is_process_scoped */, scope);
+      slice_tracker->BeginTyped(storage->mutable_thread_slice_table(),
+                                make_thread_slice_row(track_id), args_inserter);
+      MaybeAddFlow(track_id, value);
+      break;
+    }
+    case 'e': {
+      if (!opt_pid || id.empty()) {
+        context_->storage->IncrementStats(stats::json_parser_failure);
+        break;
+      }
+      UniquePid upid = context_->process_tracker->GetOrCreateProcess(pid);
+      // TODO(hjd): base::Hash::Combine should work on StringView's
+      int64_t cookie =
+          static_cast<int64_t>(base::Hash::Combine(id.ToStdString().c_str()));
+      StringId scope = kNullStringId;
+      TrackId track_id = context_->track_tracker->InternLegacyChromeAsyncTrack(
+          name_id, upid, cookie, true /* source_id_is_process_scoped */, scope);
+      slice_tracker->End(timestamp, track_id, cat_id, name_id, args_inserter);
+
+      // We don' try to handle tts here as we do in the 'E'
+      // case as I'm not sure it's well defined for aysnc slices.
+      break;
+    }
+    case 'n': {
+      if (!opt_pid || id.empty()) {
+        context_->storage->IncrementStats(stats::json_parser_failure);
+        break;
+      }
+      UniquePid upid = context_->process_tracker->GetOrCreateProcess(pid);
+      // TODO(hjd): base::Hash::Combine should work on StringView's
+      int64_t cookie =
+          static_cast<int64_t>(base::Hash::Combine(id.ToStdString().c_str()));
+      StringId scope = kNullStringId;
+      TrackId track_id = context_->track_tracker->InternLegacyChromeAsyncTrack(
+          name_id, upid, cookie, true /* source_id_is_process_scoped */, scope);
+      context_->slice_tracker->Scoped(timestamp, track_id, cat_id, name_id, 0);
+      MaybeAddFlow(track_id, value);
+      break;
+    }
     case 'X': {  // TRACE_EVENT (scoped event).
       base::Optional<int64_t> opt_dur = json::CoerceToTs(value["dur"]);
       if (!opt_dur.has_value())
@@ -191,8 +247,8 @@ void JsonTraceParser::ParseTracePacket(int64_t timestamp,
       }
 
       std::string counter_name_prefix = name.ToStdString();
-      if (value.isMember("id")) {
-        counter_name_prefix += " id: " + value["id"].asString();
+      if (!id.empty()) {
+        counter_name_prefix += " id: " + id.ToStdString();
       }
 
       for (auto it = args.begin(); it != args.end(); ++it) {
