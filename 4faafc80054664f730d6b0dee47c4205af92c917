@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4a3d9245_115bae95",
+        "filename": "python/tools/heap_profile.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-08-02T10:56:37Z",
+      "side": 1,
+      "message": "I was going to say we have to be careful to hoist these to the top (when bundling) but looks like this is the only place where we do this.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 37
+      },
+      "revId": "4faafc80054664f730d6b0dee47c4205af92c917",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5bc9c11e_aa57c052",
         "filename": "tools/gen_amalgamated_python_tools",
         "patchSetId": 4
