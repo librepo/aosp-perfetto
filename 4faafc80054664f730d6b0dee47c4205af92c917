@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd163d6c_61bcd579",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-08-02T10:04:09Z",
+      "side": 1,
+      "message": "neat! lgtm % some nits",
+      "revId": "4faafc80054664f730d6b0dee47c4205af92c917",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bc9c11e_aa57c052",
+        "filename": "tools/gen_amalgamated_python_tools",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-08-02T10:04:09Z",
+      "side": 1,
+      "message": "[] as a default argument has some surprising properties[1]\n\nIt\u0027s fine in this case because you never mutate `stack`, but it might be best avoided in any case.\n\n\n[1]: https://docs.python-guide.org/writing/gotchas/#mutable-default-arguments",
+      "range": {
+        "startLine": 33,
+        "startChar": 27,
+        "endLine": 33,
+        "endChar": 35
+      },
+      "revId": "4faafc80054664f730d6b0dee47c4205af92c917",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "901a4437_eaa6673d",
+        "filename": "tools/gen_amalgamated_python_tools",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-08-02T10:04:09Z",
+      "side": 1,
+      "message": "nit: With `logging.foo` you can pass the format arguments as arguments:\n\n```\nlogging.fatal(\u0027Error in %s on line \\\"%s\\\"\u0027, fname, line.rstrip())\n```\n\nrather than:\n```\nlogging.fatal(\u0027Error in %s on line \\\"%s\\\"\u0027 % (fname, line.rstrip()))\n```\n\niirc",
+      "range": {
+        "startLine": 50,
+        "startChar": 50,
+        "endLine": 50,
+        "endChar": 54
+      },
+      "revId": "4faafc80054664f730d6b0dee47c4205af92c917",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a02c04c_4dd32950",
+        "filename": "tools/gen_amalgamated_python_tools",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-08-02T10:04:09Z",
+      "side": 1,
+      "message": "nit: dito",
+      "range": {
+        "startLine": 61,
+        "startChar": 43,
+        "endLine": 61,
+        "endChar": 46
+      },
+      "revId": "4faafc80054664f730d6b0dee47c4205af92c917",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
