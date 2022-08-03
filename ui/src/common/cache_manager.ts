@@ -34,23 +34,42 @@ async function getCache(): Promise<Cache> {
 }
 
 async function cacheDelete(key: Request): Promise<boolean> {
-  const cache = await getCache();
-  return cache.delete(key);
+  try {
+    const cache = await getCache();
+    const result = cache.delete(key);
+  } catch {
+    return false;
+  }
+  return result;
 }
 
 async function cachePut(key: string, value: Response): Promise<void> {
-  const cache = await getCache();
-  return cache.put(key, value);
+  try {
+    const cache = await getCache();
+    cache.put(key, value);
+  } catch {
+    return;
+  }
 }
 
 async function cacheMatch(key: Request|string): Promise<Response|undefined> {
-  const cache = await getCache();
-  return cache.match(key);
+  try {
+    const cache = await getCache();
+    const result = cache.match(key);
+  } catch {
+    return undefined;
+  }
+  return result;
 }
 
 async function cacheKeys(): Promise<readonly Request[]> {
-  const cache = await getCache();
-  return cache.keys();
+  try {
+    const cache = await getCache();
+    const result = cache.keys();
+  } catch {
+    return false;
+  }
+  return result;
 }
 
 export async function cacheTrace(
