@@ -205,6 +205,7 @@ class CpuReader {
                          const uint8_t* start,
                          const uint8_t* end,
                          const ProtoTranslationTable* table,
+                         const FtraceDataSourceConfig* ds_config,
                          protozero::Message* message,
                          FtraceMetadata* metadata);
 
@@ -214,6 +215,30 @@ class CpuReader {
                          const ProtoTranslationTable* table,
                          protozero::Message* message,
                          FtraceMetadata* metadata);
+
+  static bool ParseIntArrayField(const Field& field,
+                                 uint32_t index,
+                                 uint32_t size,
+                                 const uint8_t* start,
+                                 const uint8_t* end,
+                                 protozero::Message* message,
+                                 int64_t* value = nullptr);
+
+  static bool ParseUintArrayField(const Field& field,
+                                  uint32_t index,
+                                  uint32_t size,
+                                  const uint8_t* start,
+                                  const uint8_t* end,
+                                  protozero::Message* message,
+                                  uint64_t* value = nullptr);
+
+  // Parse a sys_enter event according to the pre-validated expected format
+  static bool ParseSysEnter(const Event& info,
+                            const uint8_t* start,
+                            const uint8_t* end,
+                            const FtraceDataSourceConfig* ds_config,
+                            protozero::Message* message,
+                            FtraceMetadata* metadata);
 
   // Parse a sched_switch event according to pre-validated format, and buffer
   // the individual fields in the given compact encoding batch.

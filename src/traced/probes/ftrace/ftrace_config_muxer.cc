@@ -708,11 +708,11 @@ FtraceConfigId FtraceConfigMuxer::SetupConfig(const FtraceConfig& request,
   FtraceConfigId id = ++last_id_;
   ds_configs_.emplace(
       std::piecewise_construct, std::forward_as_tuple(id),
-      std::forward_as_tuple(std::move(filter), std::move(syscall_filter),
-                            compact_sched, std::move(ftrace_print_filter),
-                            std::move(apps), std::move(categories),
-                            request.symbolize_ksyms(),
-                            request.preserve_ftrace_buffer()));
+      std::forward_as_tuple(
+          std::move(filter), std::move(syscall_filter), compact_sched,
+          std::move(ftrace_print_filter), std::move(apps),
+          std::move(categories), request.symbolize_ksyms(),
+          request.preserve_ftrace_buffer(), request.include_syscall_args()));
   return id;
 }
 

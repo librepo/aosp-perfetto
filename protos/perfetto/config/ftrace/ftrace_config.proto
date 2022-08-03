@@ -159,4 +159,10 @@ message FtraceConfig {
   // traces, if ftrace has been separately configured (e.g. via kernel
   // commandline).
   optional bool preserve_ftrace_buffer = 23;
+
+  // Enables recording of arguments passed to syscalls
+  // as exposed through the raw_syscalls/sys_enter ftrace event.
+  // Arguments will be recorded unmodified as unsigned long.
+  // Adds 48 bytes of data to each sys_enter event.
+  optional bool include_syscall_args = 24;
 }
