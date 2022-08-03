@@ -18,6 +18,7 @@
 
 #include <string.h>
 #include <sys/stat.h>
+#include <sys/syscall.h>
 
 #include "perfetto/base/build_config.h"
 #include "perfetto/ext/base/utils.h"
@@ -39,6 +40,7 @@
 #include "protos/perfetto/trace/ftrace/ftrace_event_bundle.gen.h"
 #include "protos/perfetto/trace/ftrace/ftrace_event_bundle.pbzero.h"
 #include "protos/perfetto/trace/ftrace/power.gen.h"
+#include "protos/perfetto/trace/ftrace/raw_syscalls.gen.h"
 #include "protos/perfetto/trace/ftrace/sched.gen.h"
 #include "protos/perfetto/trace/ftrace/task.gen.h"
 #include "protos/perfetto/trace/trace_packet.gen.h"
@@ -1170,6 +1172,7 @@ TEST_F(CpuReaderTableTest, ParseAllFields) {
       &ftrace_, events, std::move(common_fields),
       ProtoTranslationTable::DefaultPageHeaderSpecForTesting(),
       InvalidCompactSchedEventFormatForTesting(), printk_formats);
+  FtraceDataSourceConfig ds_config = EmptyConfig();
 
   FakeEventProvider provider(base::kPageSize);
 
@@ -1206,7 +1209,7 @@ TEST_F(CpuReaderTableTest, ParseAllFields) {
   FtraceMetadata metadata{};
 
   ASSERT_TRUE(CpuReader::ParseEvent(ftrace_event_id, input.get(),
-                                    input.get() + length, &table,
+                                    input.get() + length, &table, &ds_config,
                                     provider.writer(), &metadata));
 
   auto event = provider.ParseProto();
@@ -1236,11 +1239,86 @@ TEST_F(CpuReaderTableTest, ParseAllFields) {
               Contains(Pair(99u, k64BitUserspaceBlockDeviceId)));
 }
 
+TEST(CpuReaderTest, SysEnterEvent) {
+  BinaryWriter writer;
+  ProtoTranslationTable* table = GetTable("synthetic");
+
+  const auto kSysEnterId = static_cast<uint16_t>(
+      table->EventToFtraceId(GroupAndName("raw_syscalls", "sys_enter")));
+  ASSERT_GT(kSysEnterId, 0ul);
+  constexpr uint32_t kPid = 23;
+  constexpr uint32_t kFd = 7;
+  constexpr auto kSyscall = SYS_close;
+
+  writer.Write<int32_t>(1001);      // Common field.
+  writer.Write<int32_t>(kPid);      // Common pid
+  writer.Write<int64_t>(kSyscall);  // id
+  for (uint32_t i = 0; i < 6; ++i) {
+    writer.Write<uint64_t>(kFd + i);  // args
+  }
+
+  auto input = writer.GetCopy();
+  auto length = writer.written();
+  {
+    BundleProvider bundle_provider(base::kPageSize);
+    FtraceMetadata metadata{};
+    FtraceDataSourceConfig ds_config = EmptyConfig();
+
+    ASSERT_TRUE(CpuReader::ParseEvent(
+        kSysEnterId, input.get(), input.get() + length, table, &ds_config,
+        bundle_provider.writer()->add_event(), &metadata));
+
+    std::unique_ptr<protos::gen::FtraceEventBundle> a =
+        bundle_provider.ParseProto();
+    ASSERT_NE(a, nullptr);
+    ASSERT_EQ(a->event().size(), 1u);
+    const auto& event = a->event()[0].sys_enter();
+    EXPECT_EQ(event.id(), kSyscall);
+    EXPECT_FALSE(event.has_arg0());
+    EXPECT_FALSE(event.has_arg1());
+    EXPECT_FALSE(event.has_arg2());
+    EXPECT_FALSE(event.has_arg3());
+    EXPECT_FALSE(event.has_arg4());
+    EXPECT_FALSE(event.has_arg5());
+  }
+  {
+    BundleProvider bundle_provider(base::kPageSize);
+    FtraceMetadata metadata{};
+    FtraceDataSourceConfig ds_config{EventFilter{},
+                                     EventFilter{},
+                                     EnabledCompactSchedConfigForTesting(),
+                                     base::nullopt,
+                                     {},
+                                     {},
+                                     false /*symbolize_ksyms*/,
+                                     false /*preserve_ftrace_buffer*/,
+                                     true /*include_syscall_args*/};
+
+    ASSERT_TRUE(CpuReader::ParseEvent(
+        kSysEnterId, input.get(), input.get() + length, table, &ds_config,
+        bundle_provider.writer()->add_event(), &metadata));
+
+    std::unique_ptr<protos::gen::FtraceEventBundle> a =
+        bundle_provider.ParseProto();
+    ASSERT_NE(a, nullptr);
+    ASSERT_EQ(a->event().size(), 1u);
+    const auto& event = a->event()[0].sys_enter();
+    EXPECT_EQ(event.id(), kSyscall);
+    EXPECT_EQ(event.arg0(), kFd + 0u);
+    EXPECT_EQ(event.arg1(), kFd + 1u);
+    EXPECT_EQ(event.arg2(), kFd + 2u);
+    EXPECT_EQ(event.arg3(), kFd + 3u);
+    EXPECT_EQ(event.arg4(), kFd + 4u);
+    EXPECT_EQ(event.arg5(), kFd + 5u);
+  }
+}
+
 TEST(CpuReaderTest, TaskRenameEvent) {
   BundleProvider bundle_provider(base::kPageSize);
 
   BinaryWriter writer;
   ProtoTranslationTable* table = GetTable("android_seed_N2F62_3.10.49");
+  FtraceDataSourceConfig ds_config = EmptyConfig();
 
   constexpr uint32_t kTaskRenameId = 19;
 
@@ -1257,7 +1335,7 @@ TEST(CpuReaderTest, TaskRenameEvent) {
   FtraceMetadata metadata{};
 
   ASSERT_TRUE(CpuReader::ParseEvent(kTaskRenameId, input.get(),
-                                    input.get() + length, table,
+                                    input.get() + length, table, &ds_config,
                                     bundle_provider.writer(), &metadata));
   EXPECT_THAT(metadata.rename_pids, Contains(9999));
   EXPECT_THAT(metadata.pids, Contains(9999));
@@ -1272,6 +1350,7 @@ TEST(CpuReaderTest, EventNonZeroTerminated) {
 
   BinaryWriter writer;
   ProtoTranslationTable* table = GetTable("android_seed_N2F62_3.10.49");
+  FtraceDataSourceConfig ds_config = EmptyConfig();
 
   constexpr uint32_t kTaskRenameId = 19;
 
@@ -1290,7 +1369,7 @@ TEST(CpuReaderTest, EventNonZeroTerminated) {
   FtraceMetadata metadata{};
 
   ASSERT_TRUE(CpuReader::ParseEvent(
-      kTaskRenameId, input.get(), input.get() + length, table,
+      kTaskRenameId, input.get(), input.get() + length, table, &ds_config,
       bundle_provider.writer()->add_event(), &metadata));
   std::unique_ptr<protos::gen::FtraceEventBundle> a =
       bundle_provider.ParseProto();

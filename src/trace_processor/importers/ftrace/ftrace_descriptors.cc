@@ -3560,10 +3560,16 @@ std::array<FtraceMessageDescriptor, 467> descriptors{{
     },
     {
         "sys_enter",
-        1,
+        7,
         {
             {},
             {"id", ProtoSchemaType::kInt64},
+            {"arg0", ProtoSchemaType::kUint64},
+            {"arg1", ProtoSchemaType::kUint64},
+            {"arg2", ProtoSchemaType::kUint64},
+            {"arg3", ProtoSchemaType::kUint64},
+            {"arg4", ProtoSchemaType::kUint64},
+            {"arg5", ProtoSchemaType::kUint64},
         },
     },
     {

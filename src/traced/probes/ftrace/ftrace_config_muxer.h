@@ -48,7 +48,8 @@ struct FtraceDataSourceConfig {
                          std::vector<std::string> _atrace_apps,
                          std::vector<std::string> _atrace_categories,
                          bool _symbolize_ksyms,
-                         bool _preserve_ftrace_buffer)
+                         bool _preserve_ftrace_buffer,
+                         bool _include_syscall_args = false)
       : event_filter(std::move(_event_filter)),
         syscall_filter(std::move(_syscall_filter)),
         compact_sched(_compact_sched),
@@ -56,7 +57,8 @@ struct FtraceDataSourceConfig {
         atrace_apps(std::move(_atrace_apps)),
         atrace_categories(std::move(_atrace_categories)),
         symbolize_ksyms(_symbolize_ksyms),
-        preserve_ftrace_buffer(_preserve_ftrace_buffer) {}
+        preserve_ftrace_buffer(_preserve_ftrace_buffer),
+        include_syscall_args(_include_syscall_args) {}
 
   // The event filter allows to quickly check if a certain ftrace event with id
   // x is enabled for this data source.
@@ -82,6 +84,9 @@ struct FtraceDataSourceConfig {
 
   // Does not clear previous traces.
   const bool preserve_ftrace_buffer;
+
+  // When enabled include the args[6] of sys_enter ftrace events
+  const bool include_syscall_args;
 };
 
 // Ftrace is a bunch of globally modifiable persistent state.
