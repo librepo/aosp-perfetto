@@ -16,6 +16,23 @@
       "message": "Thanks. As mentioned over chat, I\u0027ll review this from the perfetto side once Armelle or someone from their team has taken a look.",
       "revId": "4ca9377fa55e997c452d1e5ccc977e5f5d659420",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57071f5e_52e59099",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1958229
+      },
+      "writtenOn": "2022-08-03T17:15:33Z",
+      "side": 1,
+      "message": "Patch set 2 fixes review comments provided in 2027265. Please refer it for details.",
+      "revId": "4ca9377fa55e997c452d1e5ccc977e5f5d659420",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
