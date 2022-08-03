@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a369f5a_f8f67f22",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-08-03T15:54:11Z",
+      "side": 0,
+      "message": "Is it an intentional change that these calls are gone?",
+      "range": {
+        "startLine": 69,
+        "startChar": 8,
+        "endLine": 69,
+        "endChar": 26
+      },
+      "revId": "c0732e7ac4bb0a8655aab5805686183b7d08f175",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
