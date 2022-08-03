@@ -372,6 +372,13 @@ FtraceParser::FtraceParser(TraceProcessorContext* context)
            context->storage->InternString("mem.mm.kern_alloc.count"),
            context->storage->InternString("mem.mm.kern_alloc.max_lat"),
            context->storage->InternString("mem.mm.kern_alloc.avg_lat"))}};
+
+  syscall_arg_name_ids_[0] = context->storage->InternString("arg0");
+  syscall_arg_name_ids_[1] = context->storage->InternString("arg1");
+  syscall_arg_name_ids_[2] = context->storage->InternString("arg2");
+  syscall_arg_name_ids_[3] = context->storage->InternString("arg3");
+  syscall_arg_name_ids_[4] = context->storage->InternString("arg4");
+  syscall_arg_name_ids_[5] = context->storage->InternString("arg5");
 }
 
 void FtraceParser::ParseFtraceStats(ConstBytes blob,
@@ -1566,12 +1573,27 @@ void FtraceParser::ParseSysEnterEvent(int64_t timestamp,
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
 
   SyscallTracker* syscall_tracker = SyscallTracker::GetOrCreate(context_);
-  syscall_tracker->Enter(timestamp, utid, syscall_num);
+  auto args_callback = [this, &evt](ArgsTracker::BoundInserter* inserter) {
+    // process all syscall arguments
+    for (uint32_t i = 0; i < 6; ++i) {
+      auto field =
+          evt.Get(protos::pbzero::SysEnterFtraceEvent::kArg0FieldNumber + i);
+      if (field.valid()) {
+        inserter->AddArg(syscall_arg_name_ids_[i],
+                         Variadic::UnsignedInteger(field.as_uint64()));
+      }
+    }
+  };
+  syscall_tracker->Enter(timestamp, utid, syscall_num, args_callback);
 }
 
 void FtraceParser::ParseSysExitEvent(int64_t timestamp,
                                      uint32_t pid,
                                      ConstBytes blob) {
+  // Note: Although this seems duplicated to ParseSysEnterEvent, it is
+  //       not. We decode SysExitFtraceEvent here to handle the return
+  //       value of a syscall whereas SysEnterFtraceEvent is decoded
+  //       above to handle the syscall arguments.
   protos::pbzero::SysExitFtraceEvent::Decoder evt(blob.data, blob.size);
   uint32_t syscall_num = static_cast<uint32_t>(evt.id());
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);

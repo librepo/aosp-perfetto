@@ -649,16 +649,16 @@ size_t CpuReader::ParsePagePayload(const uint8_t* start_of_payload,
             if (ds_config->print_filter->IsEventInteresting(start, next)) {
               protos::pbzero::FtraceEvent* event = bundle->add_event();
               event->set_timestamp(timestamp);
-              if (!ParseEvent(ftrace_event_id, start, next, table, event,
-                              metadata))
+              if (!ParseEvent(ftrace_event_id, start, next, table, ds_config,
+                              event, metadata))
                 return 0;
             }
           } else {
             // Common case: parse all other types of enabled events.
             protos::pbzero::FtraceEvent* event = bundle->add_event();
             event->set_timestamp(timestamp);
-            if (!ParseEvent(ftrace_event_id, start, next, table, event,
-                            metadata))
+            if (!ParseEvent(ftrace_event_id, start, next, table, ds_config,
+                            event, metadata))
               return 0;
           }
         }
@@ -677,6 +677,7 @@ bool CpuReader::ParseEvent(uint16_t ftrace_event_id,
                            const uint8_t* start,
                            const uint8_t* end,
                            const ProtoTranslationTable* table,
+                           const FtraceDataSourceConfig* ds_config,
                            protozero::Message* message,
                            FtraceMetadata* metadata) {
   PERFETTO_DCHECK(start < end);
@@ -710,6 +711,10 @@ bool CpuReader::ParseEvent(uint16_t ftrace_event_id,
                                   field.ftrace_name);
       success &= ParseField(field, start, end, table, generic_field, metadata);
     }
+  } else if (PERFETTO_UNLIKELY(
+                 info.proto_field_id ==
+                 protos::pbzero::FtraceEvent::kSysEnterFieldNumber)) {
+    success &= ParseSysEnter(info, start, end, ds_config, nested, metadata);
   } else {  // Parse all other events.
     for (const Field& field : info.fields) {
       success &= ParseField(field, start, end, table, nested, metadata);
@@ -834,6 +839,101 @@ bool CpuReader::ParseField(const Field& field,
       break;
   }
   PERFETTO_FATAL("Unexpected translation strategy");
+}
+
+bool CpuReader::ParseIntArrayField(const Field& field,
+                                   uint32_t index,
+                                   uint32_t size,
+                                   const uint8_t* start,
+                                   const uint8_t* end,
+                                   protozero::Message* message,
+                                   int64_t* value) {
+  const auto field_size = field.ftrace_size / size;
+  PERFETTO_DCHECK(field_size >= 1);
+  const auto* field_start = start + field.ftrace_offset + index * field_size;
+  const auto field_id = field.proto_field_id + index;
+  PERFETTO_DCHECK(field_start + field.ftrace_size <= end);
+  int64_t field_value = 0;
+  if (kFtraceInt64 == field.ftrace_type) {
+    PERFETTO_DCHECK(field_size == sizeof(int64_t));
+    field_value = ReadIntoVarInt<int64_t>(field_start, field_id, message);
+  } else if (kFtraceInt32 == field.ftrace_type) {
+    PERFETTO_DCHECK(field_size == sizeof(int32_t));
+    field_value = ReadIntoVarInt<int32_t>(field_start, field_id, message);
+  } else if (kFtraceInt16 == field.ftrace_type) {
+    PERFETTO_DCHECK(field_size == sizeof(int16_t));
+    field_value = ReadIntoVarInt<int16_t>(field_start, field_id, message);
+  } else if (kFtraceInt8 == field.ftrace_type) {
+    PERFETTO_DCHECK(field_size == sizeof(int8_t));
+    field_value = ReadIntoVarInt<int8_t>(field_start, field_id, message);
+  } else {
+    PERFETTO_DFATAL("Field type is not an integer");
+    return false;
+  }
+  if (value) {
+    *value = field_value;
+  }
+  return true;
+}
+
+bool CpuReader::ParseUintArrayField(const Field& field,
+                                    uint32_t index,
+                                    uint32_t size,
+                                    const uint8_t* start,
+                                    const uint8_t* end,
+                                    protozero::Message* message,
+                                    uint64_t* value) {
+  const auto field_size = field.ftrace_size / size;
+  PERFETTO_DCHECK(field_size >= 1);
+  const auto* field_start = start + field.ftrace_offset + index * field_size;
+  const auto field_id = field.proto_field_id + index;
+  PERFETTO_DCHECK(field_start + field_size <= end);
+  uint64_t field_value = 0;
+  if (kFtraceUint64 == field.ftrace_type) {
+    PERFETTO_DCHECK(field_size == sizeof(uint64_t));
+    field_value = ReadIntoVarInt<uint64_t>(field_start, field_id, message);
+  } else if (kFtraceUint32 == field.ftrace_type) {
+    PERFETTO_DCHECK(field_size == sizeof(uint32_t));
+    field_value = ReadIntoVarInt<uint32_t>(field_start, field_id, message);
+  } else if (kFtraceUint16 == field.ftrace_type) {
+    PERFETTO_DCHECK(field_size == sizeof(uint16_t));
+    field_value = ReadIntoVarInt<uint16_t>(field_start, field_id, message);
+  } else if (kFtraceUint8 == field.ftrace_type) {
+    PERFETTO_DCHECK(field_size == sizeof(uint8_t));
+    field_value = ReadIntoVarInt<uint8_t>(field_start, field_id, message);
+  } else {
+    PERFETTO_DFATAL("Field type is not an unsigned integer");
+    return false;
+  }
+  if (value) {
+    *value = field_value;
+  }
+  return true;
+}
+
+bool CpuReader::ParseSysEnter(const Event& info,
+                              const uint8_t* start,
+                              const uint8_t* end,
+                              const FtraceDataSourceConfig* ds_config,
+                              protozero::Message* message,
+                              FtraceMetadata* /* metadata */) {
+  PERFETTO_DCHECK(2 == info.fields.size());
+  //    field:long id;
+  const auto& field_id = info.fields[0];
+  if (!ParseIntArrayField(field_id, 0, 1, start, end, message)) {
+    return false;
+  }
+  //    field:unsigned long args[6];
+  if (ds_config->include_syscall_args) {
+    const auto& field_args = info.fields[1];
+    constexpr uint32_t arg_count = 6;
+    for (uint32_t i = 0; i < arg_count; ++i) {
+      if (!ParseUintArrayField(field_args, i, arg_count, start, end, message)) {
+        return false;
+      }
+    }
+  }
+  return true;
 }
 
 // Parse a sched_switch event according to pre-validated format, and buffer the
