@@ -53,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37eccaf2_d405e3aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-08-04T14:29:03Z",
+      "side": 1,
+      "message": "Yes. I meant in the context of perfetto SDK only.\n\n(Chrome is using this flag in their legacy tracing infra, and hence we brought this flag in perfetto SDK and never implemented it).\n\nLet me try removing it.... to see if anything breaks in chrome.",
+      "parentUuid": "d0b5e366_1a437194",
+      "revId": "ec7580afa291ecc8c1970535298907f5dc150f2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3d7d3e2_2529a3f8",
@@ -66,6 +84,24 @@
       "writtenOn": "2022-08-04T14:05:09Z",
       "side": 1,
       "message": "Shouldn\u0027t we fix it so that we do respect this flag?",
+      "revId": "ec7580afa291ecc8c1970535298907f5dc150f2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed412ad6_32d0d11f",
+        "filename": "include/perfetto/tracing/track_event_legacy.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-08-04T14:29:03Z",
+      "side": 1,
+      "message": "We can do that on the cost of extra just-for-the-chrome complexity in SDK.\nEasier would be to remove those flags in chrome as well.. and use `_COPY` version of macro.\n\nNote that supporting this flag in perfetto is going to be tricky. I am not sure if the flag argument in the legacy macro is compile-time only... because SDK needs to check at compile time if the event-name is valid (i.e. either string-constant or `StaticString` or `DynamicString`). This decision is going to depend on the value of `flags \u0026 TRACE_EVENT_FLAG_COPY`. (i.e. make this compile time check only if value of `flags \u0026 TRACE_EVENT_FLAG_COPY` is zero). If it cannot be determined at compile time, we will be in trouble in SDK land.\n\nAlso, to fix things at chrome land, we would probably need a dummy implementation of ::perfetto::DynamicString as well.\n\nSomething on the lines of:\n\n`constexpr const char* DynamicString(const char* ptr) { return ptr; }`\n\nSo that all the places where `TRACE_EVENT_FLAG_COPY` flag is used in chrome at the moment, and if equivalent `_COPY` trace macro doesn\u0027t exists, we can ALSO wrap the event name in `::perfetto::DynamicString`... So that things can work correctly in SDK mode as well as non-SDK mode.\n\n\nAll of it makes me realise we cannot remove or deprecate this `TRACE_EVENT_FLAG_COPY` flag from perfetto as of now.",
+      "parentUuid": "a3d7d3e2_2529a3f8",
       "revId": "ec7580afa291ecc8c1970535298907f5dc150f2f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
