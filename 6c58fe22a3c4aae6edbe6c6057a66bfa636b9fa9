@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "140824de_3905b763",
+        "filename": "src/trace_processor/metrics/sql/android/android_jank_cuj.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2022-08-04T12:46:54Z",
+      "side": 1,
+      "message": "Out of curiosity, when do we fail to produce boundaries? Should the fallback logic exist in the creation of android_jank_cuj_boundary (instead of a left join here)",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 65
+      },
+      "revId": "6c58fe22a3c4aae6edbe6c6057a66bfa636b9fa9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
