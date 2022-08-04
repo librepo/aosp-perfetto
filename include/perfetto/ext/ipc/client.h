@@ -20,6 +20,7 @@
 #include <functional>
 #include <memory>
 
+#include "perfetto/ext/base/optional.h"
 #include "perfetto/ext/base/scoped_file.h"
 #include "perfetto/ext/base/unix_socket.h"
 #include "perfetto/ext/base/weak_ptr.h"
@@ -62,6 +63,7 @@ class Client {
     base::ScopedSocketHandle socket_fd;
     const char* socket_name = nullptr;
     bool retry = false;  // Only for connecting with |socket_name|.
+    base::Optional<std::function<int(void)>> receive_shmem_fd_cb_fuchsia;
   };
 
   static std::unique_ptr<Client> CreateInstance(ConnArgs, base::TaskRunner*);

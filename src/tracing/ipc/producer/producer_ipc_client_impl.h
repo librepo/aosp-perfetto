@@ -22,6 +22,7 @@
 #include <set>
 #include <vector>
 
+#include "perfetto/ext/base/optional.h"
 #include "perfetto/ext/base/thread_checker.h"
 #include "perfetto/ext/ipc/client.h"
 #include "perfetto/ext/ipc/service_proxy.h"
@@ -124,6 +125,7 @@ class ProducerIPCClientImpl : public TracingService::ProducerEndpoint,
   bool is_shmem_provided_by_producer_ = false;
   bool direct_smb_patching_supported_ = false;
   std::vector<std::function<void()>> pending_sync_reqs_;
+  base::Optional<std::function<int(void)>> receive_shmem_fd_cb_fuchsia_;
   PERFETTO_THREAD_CHECKER(thread_checker_)
 };
 
