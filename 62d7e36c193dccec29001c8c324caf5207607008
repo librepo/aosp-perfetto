@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "930952bd_721186fb",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-08-04T11:42:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "840723cc_87453901",
+      "range": {
+        "startLine": 30,
+        "startChar": 35,
+        "endLine": 30,
+        "endChar": 47
+      },
+      "revId": "62d7e36c193dccec29001c8c324caf5207607008",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db97c9ff_6ad1821e",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-08-03T15:57:46Z",
       "side": 1,
       "message": "I think this interface requires a bit of a comment explaining what it\u0027s supposed to encompass: everything browser APIs throws?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 25
+      },
+      "revId": "62d7e36c193dccec29001c8c324caf5207607008",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "106f2d97_5f7328de",
+        "filename": "ui/src/common/errors.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-08-04T11:42:37Z",
+      "side": 1,
+      "message": "Gave it my best shot XD Octavian added the code and they are out this week but I put down what I remembered.",
+      "parentUuid": "db97c9ff_6ad1821e",
       "range": {
         "startLine": 15,
         "startChar": 0,
