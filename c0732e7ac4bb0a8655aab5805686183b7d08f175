@@ -22,6 +22,30 @@
       },
       "revId": "c0732e7ac4bb0a8655aab5805686183b7d08f175",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abf71c08_6f62a60a",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-08-04T11:07:48Z",
+      "side": 0,
+      "message": "I think all of the `deleteStaleEntries` calls should still be present if I did it correctly. I did remove the `await caches.open()` calls since now all of the `cacheFoo` methods get the `cache` implicitly via `getCache()`. Is that what you meant?",
+      "parentUuid": "7a369f5a_f8f67f22",
+      "range": {
+        "startLine": 69,
+        "startChar": 8,
+        "endLine": 69,
+        "endChar": 26
+      },
+      "revId": "c0732e7ac4bb0a8655aab5805686183b7d08f175",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
