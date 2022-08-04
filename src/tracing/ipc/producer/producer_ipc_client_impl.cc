@@ -106,7 +106,9 @@ ProducerIPCClientImpl::ProducerIPCClientImpl(
       name_(producer_name),
       shared_memory_page_size_hint_bytes_(shared_memory_page_size_hint_bytes),
       shared_memory_size_hint_bytes_(shared_memory_size_hint_bytes),
-      smb_scraping_mode_(smb_scraping_mode) {
+      smb_scraping_mode_(smb_scraping_mode),
+      receive_shmem_fd_cb_fuchsia_(
+          std::move(conn_args.receive_shmem_fd_cb_fuchsia)) {
   // Check for producer-provided SMB (used by Chrome for startup tracing).
   if (shared_memory_) {
     // We also expect a valid (unbound) arbiter. Bind it to this endpoint now.
@@ -216,13 +218,30 @@ void ProducerIPCClientImpl::OnDisconnect() {
   producer_->OnDisconnect();  // Note: may delete |this|.
 }
 
+void ProducerIPCClientImpl::ScheduleDisconnect() {
+  // |ipc_channel| doesn't allow disconnection in the middle of handling
+  // an IPC call, so the connection drop must take place over two phases.
+
+  // First, synchronously drop the |producer_port_| so that no more IPC
+  // messages are handled.
+  producer_port_.reset();
+
+  // Then schedule an async task for performing the remainder of the
+  // disconnection operations outside the context of the IPC method handler.
+  task_runner_->PostTask([weak_this = weak_factory_.GetWeakPtr()]() {
+    if (weak_this) {
+      weak_this->Disconnect();
+    }
+  });
+}
+
 void ProducerIPCClientImpl::OnConnectionInitialized(
     bool connection_succeeded,
     bool using_shmem_provided_by_producer,
     bool direct_smb_patching_supported) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
-  // If connection_succeeded == false, the OnDisconnect() call will follow next
-  // and there we'll notify the |producer_|. TODO: add a test for this.
+  // If connection_succeeded == false, the OnDisconnect() call will follow
+  // next and there we'll notify the |producer_|. TODO: add a test for this.
   if (!connection_succeeded)
     return;
   is_shmem_provided_by_producer_ = using_shmem_provided_by_producer;
@@ -242,8 +261,8 @@ void ProducerIPCClientImpl::OnServiceRequest(
     const protos::gen::GetAsyncCommandResponse& cmd) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
 
-  // This message is sent only when connecting to a service running Android Q+.
-  // See comment below in kStartDataSource.
+  // This message is sent only when connecting to a service running Android
+  // Q+. See comment below in kStartDataSource.
   if (cmd.has_setup_data_source()) {
     const auto& req = cmd.setup_data_source();
     const DataSourceInstanceID dsid = req.new_instance_id();
@@ -257,8 +276,9 @@ void ProducerIPCClientImpl::OnServiceRequest(
     const DataSourceInstanceID dsid = req.new_instance_id();
     const DataSourceConfig& cfg = req.config();
     if (!data_sources_setup_.count(dsid)) {
-      // When connecting with an older (Android P) service, the service will not
-      // send a SetupDataSource message. We synthesize it here in that case.
+      // When connecting with an older (Android P) service, the service will
+      // not send a SetupDataSource message. We synthesize it here in that
+      // case.
       producer_->SetupDataSource(dsid, cfg);
     }
     producer_->StartDataSource(dsid, cfg);
@@ -278,6 +298,23 @@ void ProducerIPCClientImpl::OnServiceRequest(
     const std::string& shm_key = cmd.setup_tracing().shm_key_windows();
     if (!shm_key.empty())
       ipc_shared_memory = SharedMemoryWindows::Attach(shm_key);
+#elif PERFETTO_BUILDFLAG(PERFETTO_OS_FUCHSIA)
+    // On Fuchsia, the embedder is responsible for routing the shared memory
+    // FD, which is provided to this code via a blocking callback.
+    PERFETTO_CHECK(receive_shmem_fd_cb_fuchsia_);
+
+    base::ScopedFile shmem_fd(receive_shmem_fd_cb_fuchsia_());
+    if (!shmem_fd) {
+      // Failure to get a shared memory buffer is a protocol violation and
+      // therefore we should drop the Protocol connection.
+      PERFETTO_ELOG("Could not get shared memory FD from embedder.");
+      ScheduleDisconnect();
+      return;
+    }
+
+    ipc_shared_memory =
+        PosixSharedMemory::AttachToFd(std::move(shmem_fd),
+                                      /*require_seals_if_supported=*/false);
 #else
     base::ScopedFile shmem_fd = ipc_channel_->TakeReceivedFD();
     if (shmem_fd) {
@@ -288,8 +325,8 @@ void ProducerIPCClientImpl::OnServiceRequest(
     }
 #endif
     if (ipc_shared_memory) {
-      // This is the nominal case used in most configurations, where the service
-      // provides the SMB.
+      // This is the nominal case used in most configurations, where the
+      // service provides the SMB.
       PERFETTO_CHECK(!is_shmem_provided_by_producer_ && !shared_memory_);
       shared_memory_ = std::move(ipc_shared_memory);
       shared_buffer_page_size_kb_ =
@@ -310,8 +347,8 @@ void ProducerIPCClientImpl::OnServiceRequest(
 
   if (cmd.has_flush()) {
     // This cast boilerplate is required only because protobuf uses its own
-    // uint64 and not stdint's uint64_t. On some 64 bit archs they differ on the
-    // type (long vs long long) even though they have the same size.
+    // uint64 and not stdint's uint64_t. On some 64 bit archs they differ on
+    // the type (long vs long long) even though they have the same size.
     const auto* data_source_ids = cmd.flush().data_source_ids().data();
     static_assert(sizeof(data_source_ids[0]) == sizeof(DataSourceInstanceID),
                   "data_source_ids should be 64-bit");
@@ -499,8 +536,9 @@ void ProducerIPCClientImpl::Sync(std::function<void()> callback) {
 std::unique_ptr<TraceWriter> ProducerIPCClientImpl::CreateTraceWriter(
     BufferID target_buffer,
     BufferExhaustedPolicy buffer_exhausted_policy) {
-  // This method can be called by different threads. |shared_memory_arbiter_| is
-  // thread-safe but be aware of accessing any other state in this function.
+  // This method can be called by different threads. |shared_memory_arbiter_|
+  // is thread-safe but be aware of accessing any other state in this
+  // function.
   return shared_memory_arbiter_->CreateTraceWriter(target_buffer,
                                                    buffer_exhausted_policy);
 }
