@@ -16,6 +16,24 @@
       "message": "This is only true if we\u0027re using the SDK based implementation right?\n\nIn chrome currently we use this flag\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:services/tracing/public/cpp/perfetto/track_event_thread_local_event_sink.cc;l\u003d406;drc\u003da3f948a7ac95532f49df95f248cad3be656f1f98\n\nAnd then either copy or intern the event name:\nhttps://source.chromium.org/chromium/chromium/src/+/main:services/tracing/public/cpp/perfetto/track_event_thread_local_event_sink.cc;l\u003d449;drc\u003d736be85b0d7c4fbfaacc7fcd8571828f8ad4dee1\n\nCan we actually remove TRACE_EVENT_COPY? It sounds like perhaps the perfetto SDK is buggy and should be using this flag somehow?",
       "revId": "ec7580afa291ecc8c1970535298907f5dc150f2f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0b5e366_1a437194",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-08-04T14:00:35Z",
+      "side": 1,
+      "message": "unresolving",
+      "parentUuid": "4b880cdd_df419fea",
+      "revId": "ec7580afa291ecc8c1970535298907f5dc150f2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
