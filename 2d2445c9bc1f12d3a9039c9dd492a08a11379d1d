@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95a564e5_90f5bc8b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-08-04T16:12:49Z",
+      "side": 1,
+      "message": "Say we plan to remove any direct uses of this flag and will remove it from chromium if that is possible, and then remove it.",
+      "range": {
+        "startLine": 34,
+        "startChar": 15,
+        "endLine": 34,
+        "endChar": 59
+      },
+      "revId": "2d2445c9bc1f12d3a9039c9dd492a08a11379d1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
