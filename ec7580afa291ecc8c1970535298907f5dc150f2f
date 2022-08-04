@@ -34,6 +34,57 @@
       "parentUuid": "4b880cdd_df419fea",
       "revId": "ec7580afa291ecc8c1970535298907f5dc150f2f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e575f1fe_dfe5e197",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-08-04T14:05:09Z",
+      "side": 1,
+      "message": "The fix to the TRACE_EVENT_COPY macros in the SDK makes sense to me, I\u0027m not sure about the \"deprecation of the TRACE_EVENT_COPY flag\" as the flag is used in chromium: https://source.chromium.org/chromium/chromium/src/+/main:base/android/task_scheduler/task_runner_android.cc;l\u003d97;drc\u003d217e997bf6a7f4ba4b6bcf35d091401263d140c0\n\nThe other option is to remove all uses of it in chromium.",
+      "revId": "ec7580afa291ecc8c1970535298907f5dc150f2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3d7d3e2_2529a3f8",
+        "filename": "include/perfetto/tracing/track_event_legacy.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-08-04T14:05:09Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we fix it so that we do respect this flag?",
+      "revId": "ec7580afa291ecc8c1970535298907f5dc150f2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22f0ca1f_f97a1bf3",
+        "filename": "include/perfetto/tracing/track_event_legacy.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-08-04T14:05:09Z",
+      "side": 1,
+      "message": "I don\u0027t think we can deprecate a deprecated legacy system, we just have to support what we support.",
+      "revId": "ec7580afa291ecc8c1970535298907f5dc150f2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
