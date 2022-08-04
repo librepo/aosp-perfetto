@@ -46,6 +46,30 @@
       },
       "revId": "c0732e7ac4bb0a8655aab5805686183b7d08f175",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36a5e64f_999d6be4",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-08-04T11:40:59Z",
+      "side": 0,
+      "message": "Oh I just missed that deleteStaleEntries is still present (I thought the call was completely removed) because the diff doesn\u0027t line up, disregard that",
+      "parentUuid": "abf71c08_6f62a60a",
+      "range": {
+        "startLine": 69,
+        "startChar": 8,
+        "endLine": 69,
+        "endChar": 26
+      },
+      "revId": "c0732e7ac4bb0a8655aab5805686183b7d08f175",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
