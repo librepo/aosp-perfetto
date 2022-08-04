@@ -46,6 +46,30 @@
       },
       "revId": "6c58fe22a3c4aae6edbe6c6057a66bfa636b9fa9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33bbf1f7_2826e44f",
+        "filename": "src/trace_processor/metrics/sql/android/android_jank_cuj.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2022-08-04T13:41:15Z",
+      "side": 1,
+      "message": "Discussed offline - I misunderstood the comment and yeah I agree we should probably fix this in the boundary table. Will address this in a separate CL",
+      "parentUuid": "1967f80c_34b9008b",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 65
+      },
+      "revId": "6c58fe22a3c4aae6edbe6c6057a66bfa636b9fa9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
