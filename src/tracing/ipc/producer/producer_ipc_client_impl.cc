@@ -106,7 +106,8 @@ ProducerIPCClientImpl::ProducerIPCClientImpl(
       name_(producer_name),
       shared_memory_page_size_hint_bytes_(shared_memory_page_size_hint_bytes),
       shared_memory_size_hint_bytes_(shared_memory_size_hint_bytes),
-      smb_scraping_mode_(smb_scraping_mode) {
+      smb_scraping_mode_(smb_scraping_mode),
+      receive_shmem_fd_cb_(conn_args.receive_shmem_fd_cb) {
   // Check for producer-provided SMB (used by Chrome for startup tracing).
   if (shared_memory_) {
     // We also expect a valid (unbound) arbiter. Bind it to this endpoint now.
@@ -278,6 +279,17 @@ void ProducerIPCClientImpl::OnServiceRequest(
     const std::string& shm_key = cmd.setup_tracing().shm_key_windows();
     if (!shm_key.empty())
       ipc_shared_memory = SharedMemoryWindows::Attach(shm_key);
+#elif PERFETTO_BUILDFLAG(PERFETTO_OS_FUCHSIA)
+    // File descriptors are provided by the embedder via a blocking callback.
+    PERFETTO_DCHECK(receive_shmem_fd_cb_);
+
+    base::ScopedFile shmem_fd(receive_shmem_fd_cb_());
+    // REVIEWERS: How should I handle a kInvalid FD here?
+    PERFETTO_CHECK(shmem_fd);
+
+    ipc_shared_memory =
+        PosixSharedMemory::AttachToFd(std::move(shmem_fd),
+                                      /*require_seals_if_supported=*/false);
 #else
     base::ScopedFile shmem_fd = ipc_channel_->TakeReceivedFD();
     if (shmem_fd) {
