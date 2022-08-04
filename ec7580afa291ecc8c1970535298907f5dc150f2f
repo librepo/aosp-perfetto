@@ -121,6 +121,24 @@
       "message": "I don\u0027t think we can deprecate a deprecated legacy system, we just have to support what we support.",
       "revId": "ec7580afa291ecc8c1970535298907f5dc150f2f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "036b3d4b_e2741c33",
+        "filename": "include/perfetto/tracing/track_event_legacy.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-08-04T14:31:36Z",
+      "side": 1,
+      "message": "Yeah :-) It makes sense now. Removed the comment.",
+      "parentUuid": "22f0ca1f_f97a1bf3",
+      "revId": "ec7580afa291ecc8c1970535298907f5dc150f2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
