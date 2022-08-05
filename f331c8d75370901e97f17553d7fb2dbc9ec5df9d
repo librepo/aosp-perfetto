@@ -16,6 +16,23 @@
       "message": "ptal, thanks!",
       "revId": "f331c8d75370901e97f17553d7fb2dbc9ec5df9d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48519313_85e37b88",
+        "filename": "src/trace_processor/importers/json/json_trace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-08-05T13:26:18Z",
+      "side": 1,
+      "message": "Sorry, only got around to taking a look now.\n\nThe old format also supports global and thread-scoped IDs, plus uses the category as part of the ID for b/e/n phases.\n\nhttps://docs.google.com/document/d/1CvAClvFfyA5R-PhYUmn5OOQtYMH4h6I0nSsKchNAySU/preview#heading\u003dh.l7g30knytzzc\n\nAnd track event parser logic (for the proto version of these phases): https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/src/trace_processor/importers/proto/track_event_parser.cc;drc\u003dbe4e5c58a613ad745d9e3651f8cfe801d23eae70;l\u003d509\n\nMay be worth leaving a comment if we don\u0027t address this now :)",
+      "revId": "f331c8d75370901e97f17553d7fb2dbc9ec5df9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
