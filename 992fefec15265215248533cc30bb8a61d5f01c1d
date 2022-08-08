@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fb9baaf_37a5bf58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-08-08T15:15:37Z",
+      "side": 1,
+      "message": "Ah very interesting stuff. funcgraph has been on top of my mind for quite a while. I never got around it because it\u0027s subtle across reschedules (see my comment on the other CL https://android-review.googlesource.com/c/platform/external/perfetto/+/2177822/1#message-83160981a88adaddabe8a7e171d6fed044dd8409)\n\n\nThe funcgraph ingestion here does not seem controversial. I\u0027d probably just use a bool (enable_funcgraph) rather than allowing to set the tracer (as a matter of facts if you enable other tracers this will 90% not work as they have a different ftrace ABI).\n\nI have some more question on flitering though.\nCan I ask you to expand a bit on how filters are going to be used?\nI don\u0027t remember the semantic of filters but I suspect they can\u0027t be easily multiplexed as they affect other concurrent usages.\n\nWhat\u0027s the concrete use case here? Can you show how you\u0027d be using these filters (i.e. give me a realistic example config you\u0027d use).\n you want to get funcgraph only within a certain process ? Or only within some callstacks?\n \n \n Thanks for the contributions in general!",
+      "revId": "992fefec15265215248533cc30bb8a61d5f01c1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
