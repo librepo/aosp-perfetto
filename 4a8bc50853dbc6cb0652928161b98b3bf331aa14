@@ -34,6 +34,24 @@
       "parentUuid": "455e92b6_41c12746",
       "revId": "4a8bc50853dbc6cb0652928161b98b3bf331aa14",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1a0770e_46140f02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1768393
+      },
+      "writtenOn": "2022-08-08T07:15:38Z",
+      "side": 1,
+      "message": "Ah, I see. Although I agree with the principle, I\u0027m afraid I am not qualified to review this though, so we need to ask some of the perfetto OWNERS to approve.",
+      "parentUuid": "83079ca1_5b35a1bb",
+      "revId": "4a8bc50853dbc6cb0652928161b98b3bf331aa14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
