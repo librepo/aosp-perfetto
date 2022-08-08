@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49591e3a_774c8bbd",
+        "filename": "src/trace_processor/tables/android_tables.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-08-08T18:26:05Z",
+      "side": 1,
+      "message": "Oh you are totally right, both of them should be optional as can be null, well caught.",
+      "parentUuid": "05f50651_664c6a79",
+      "range": {
+        "startLine": 94,
+        "startChar": 47,
+        "endLine": 95,
+        "endChar": 39
+      },
+      "revId": "be5be13bfb1289a0b662ab04988cc7d9336809e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d222b645_13153ecd",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-08-08T17:26:47Z",
       "side": 1,
       "message": "nit: contents? or at least lines?\n\nSingular seems a bit odd given there\u0027s definitely multiple lines in almost every case.",
+      "range": {
+        "startLine": 96,
+        "startChar": 10,
+        "endLine": 96,
+        "endChar": 14
+      },
+      "revId": "be5be13bfb1289a0b662ab04988cc7d9336809e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee6df4dc_812293fb",
+        "filename": "src/trace_processor/tables/android_tables.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-08-08T18:26:05Z",
+      "side": 1,
+      "message": "I\u0027m storing this as one-line-per-row, so it\u0027s easier for ppl to iterate over it. \nSo, to be clear, for a given {section,service} there will be \u003e1 rows, one per line.\n\nSo in this context I think \"line\" is appropriate (updated comment to reflect).\nTBH could be convinced either way as well, i.e. storing the section as one whole string (with \\n inside), so 1 section \u003d\u003d 1 row. But then I feel most users will just want to do \"for line in lines\" at which point is easier to tokenize here.\n\nThe perf-obsessed part of me did 1-row\u003d1-line because we intern lines individually, and many lines in the dumpstates are identical:\n\n\n```\n$ cat bugreport-crosshatch-SPB5.210812.002-2021-08-24-23-35-40.txt  | sort | uniq -c | sort -n\n\n...\n\n 319   native: #03 pc 000000000014acf8  /system/lib64/libandroid_runtime.so (android::android_os_MessageQueue_nativePollOnce(_JNIEnv*, _jobject*, long, int)+44)\n 331   at android.os.Looper.loop(Looper.java:288)\n 331   at android.os.Looper.loopOnce(Looper.java:161)\n 331   at android.os.MessageQueue.nativePollOnce(Native method)\n 331   at android.os.MessageQueue.next(MessageQueue.java:335)\n 333   native: #02 pc 0000000000016524  /system/lib64/libutils.so (android::Looper::pollOnce(int, int*, int*, void**)+112)\n 334   native: #01 pc 0000000000016640  /system/lib64/libutils.so (android::Looper::pollInner(int)+180)\n 336 9,h,5,-w\n 345   native: #00 pc 000000000009e598  /apex/com.android.runtime/lib64/bionic/libc.so (__epoll_pwait+8)\n 346         \u003c- system/1000 (android):\n 356     Current Size: 0, Max Size: 4, HW Mark: 0, Overflows: 0\n 365 9,h,6,-w\n 424         /product/overlay/NavigationBarMode2Button/NavigationBarMode2ButtonOverlay.apk\n 435   at java.lang.Thread.run(Thread.java:920)\n 442           description\u003dempty #17\n 444 9,h,2,+w\u003d206\n 496 9,h,0,-w\n 513 0x0000000000000000-0x0000000000000000    8192 qdf_mem_shared_mem_alloc+0x194/0x4ac [wlan] user\n 540           reason\u003d13 (OTHER KILLS BY SYSTEM)\n 546           status\u003d0\n 574           importance\u003d400\n 574           subreason\u003d3 (TOO MANY EMPTY PROCS)\n 580           state\u003dempty\n 580           trace\u003dnull\n 580           user\u003d0\n 591   (no managed stack frames)\n 674        0        0        0        0        0        0        0        0        0         0         0         0        0        0    0 TOTAL\n 689     sourcePackage\u003dandroid\n 712     Nonce: 0x0000000000000000, Invalidates: 0, CorkedInvalidates: 0\n 722     Hits: 0, Misses: 0, Skips: 0, Clears: 0\n 751 9,h,1,-w\n 857 9,h,1,+w\u003d206\n1155     Skip-corked: 0, Skip-unset: 0, Skip-other: 0\n1216     Enabled: true\n1351   | held mutexes\u003d\n1678     size      RSS      PSS    clean    dirty    clean    dirty     swap  swapPSS HugePages PmdMapped PmdMapped  Hugetlb  Hugetlb   #  object\n1678  virtual                     shared   shared  private  private                   Anon      Shmem     File       Shared   Private\n2517 -------- -------- -------- -------- -------- -------- -------- -------- -------- --------- --------- --------- -------- -------- ---- ------------------------------\n2798 0x0000000000000000-0x0000000000000000   20480 copy_process+0x214/0x1e30 pages\u003d4 vmalloc\n6601\n```",
+      "parentUuid": "d222b645_13153ecd",
       "range": {
         "startLine": 96,
         "startChar": 10,
