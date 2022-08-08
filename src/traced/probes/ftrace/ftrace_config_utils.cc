@@ -64,6 +64,11 @@ bool RequiresAtrace(const FtraceConfig& config) {
   return !config.atrace_categories().empty() || !config.atrace_apps().empty();
 }
 
+bool RequiresFtraceFuncgraph(const FtraceConfig& config) {
+  return config.ftrace_tracer() == std::string("function_graph") &&
+         !config.ftrace_filters().empty();
+}
+
 bool ValidConfig(const FtraceConfig& config) {
   for (const std::string& event_name : config.ftrace_events()) {
     if (!IsValidFtraceEventName(event_name)) {
