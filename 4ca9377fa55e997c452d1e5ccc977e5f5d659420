@@ -33,6 +33,23 @@
       "message": "Patch set 2 fixes review comments provided in 2027265. Please refer it for details.",
       "revId": "4ca9377fa55e997c452d1e5ccc977e5f5d659420",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ef1427b_ac71fd18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1902326
+      },
+      "writtenOn": "2022-08-08T20:04:54Z",
+      "side": 1,
+      "message": "Reviewed this per Kush\u0027s request. Everything seems reasonable based on what I remember from my work on Perfetto stuff, but make sure somebody on the Perfetto team reviews as well.",
+      "revId": "4ca9377fa55e997c452d1e5ccc977e5f5d659420",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
