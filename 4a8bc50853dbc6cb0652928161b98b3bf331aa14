@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "455e92b6_41c12746",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1768393
+      },
+      "writtenOn": "2022-08-08T06:37:41Z",
+      "side": 1,
+      "message": "The CL description says \"Add\" but this is removing a lot of code?",
+      "revId": "4a8bc50853dbc6cb0652928161b98b3bf331aa14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
