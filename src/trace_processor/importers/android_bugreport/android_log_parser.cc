@@ -72,11 +72,15 @@ base::Optional<int> ReadNumAndAdvance(base::StringView* it,
     // but flag the current token as invalid.
     invalid_chars_found = true;
   }
-  if (sep_found && !invalid_chars_found) {
-    *it = it->substr(next_it);
-    return num;
-  }
-  return base::nullopt;
+  if (!sep_found)
+    return base::nullopt;
+  // If we find non-digit characters, we want to still skip the token but return
+  // nullopt. The parser below relies on token skipping to deal with cases where
+  // the uid (which we don't care about) is literal ("root" rather than 0).
+  *it = it->substr(next_it);
+  if (invalid_chars_found)
+    return base::nullopt;
+  return num;
 }
 
 enum class LogcatFormat {

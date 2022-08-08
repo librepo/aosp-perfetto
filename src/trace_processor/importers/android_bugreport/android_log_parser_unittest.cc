@@ -98,6 +98,8 @@ TEST(AndroidLogParserTest, BugreportFormat) {
       {
           "07-28 14:25:20.355  0     1     2 I init   : Loaded kernel module",
           "07-28 14:25:54.876  1000   643   644 D PackageManager: No files",
+          "08-24 23:39:12.272  root     0     1 I        : c0  11835 binder: 1",
+          "08-24 23:39:12.421 radio  2532  2533 D TelephonyProvider: Using old",
       },
       &events);
 
@@ -111,6 +113,13 @@ TEST(AndroidLogParserTest, BugreportFormat) {
           AndroidLogEvent{
               base::MkTime(2020, 7, 28, 14, 25, 54) * 1000000000 + 876000000,
               643, 644, P::PRIO_DEBUG, S("PackageManager"), S("No files")},
+          AndroidLogEvent{
+              base::MkTime(2020, 8, 24, 23, 39, 12) * 1000000000 + 272000000, 0,
+              1, P::PRIO_INFO, S(""), S("c0  11835 binder: 1")},
+          AndroidLogEvent{
+              base::MkTime(2020, 8, 24, 23, 39, 12) * 1000000000 + 421000000,
+              2532, 2533, P::PRIO_DEBUG, S("TelephonyProvider"),
+              S("Using old")},
       }));
 }
 
