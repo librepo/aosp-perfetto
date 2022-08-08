@@ -18,9 +18,11 @@ syntax = "proto2";
 
 package perfetto.protos;
 
-// Next id: 18.
+// Next id: 20.
 message FtraceConfig {
   repeated string ftrace_events = 1;
+  repeated string ftrace_filters = 18;
+  optional string ftrace_tracer = 19;
   repeated string atrace_categories = 2;
   repeated string atrace_apps = 3;
   // *Per-CPU* buffer size.

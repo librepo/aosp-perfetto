@@ -60,6 +60,7 @@ struct FtraceDataSourceConfig {
   // Used only in Android for ATRACE_EVENT/os.Trace() userspace annotations.
   std::vector<std::string> atrace_apps;
   std::vector<std::string> atrace_categories;
+  std::vector<std::string> ftrace_filters;
 
   // When enabled will turn on the kallsyms symbolizer in CpuReader.
   const bool symbolize_ksyms;
@@ -142,8 +143,10 @@ class FtraceConfigMuxer {
     // Used only in Android for ATRACE_EVENT/os.Trace() userspace
     std::vector<std::string> atrace_apps;
     std::vector<std::string> atrace_categories;
+    std::vector<std::string> ftrace_filters;
     size_t cpu_buffer_size_pages = 0;
     bool atrace_on = false;
+    bool funcgraph_on = false;
     protos::pbzero::FtraceClock ftrace_clock{};
   };
 
@@ -154,6 +157,10 @@ class FtraceConfigMuxer {
   void SetupBufferSize(const FtraceConfig& request);
   void UpdateAtrace(const FtraceConfig& request, std::string* atrace_errors);
   void DisableAtrace();
+
+  bool StartFtraceFuncgraph(const std::vector<std::string>& filters);
+  void UpdateFtraceFuncgraph(const FtraceConfig& request);
+  void DisableFtraceFuncgraph();
 
   // This processes the config to get the exact events.
   // group/* -> Will read the fs and add all events in group.
