@@ -71,6 +71,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c85f7c7f_c621c6ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1928506
+      },
+      "writtenOn": "2022-08-08T08:49:24Z",
+      "side": 1,
+      "message": "Hello! Thank you joining in and for all the comments :) I will do my best to apply to your comments and upload an updated CL.",
+      "parentUuid": "897122ed_9b074928",
+      "revId": "4a8bc50853dbc6cb0652928161b98b3bf331aa14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7b01a58_0ed1e9c3",
@@ -84,6 +102,24 @@
       "writtenOn": "2022-08-08T08:24:10Z",
       "side": 1,
       "message": "can I ask you to run `git cl format` on this cl? \nThis would run clang-format on this file and minimize line diffs.\n\nI think git cl format should be automatically run from presubmits if you use the \"depot_tools\" (aka git cl ...) workflow described in  https://perfetto.dev/docs/contributing/build-instructions",
+      "revId": "4a8bc50853dbc6cb0652928161b98b3bf331aa14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7988956c_83fe4ff6",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_descriptors.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1928506
+      },
+      "writtenOn": "2022-08-08T08:49:24Z",
+      "side": 1,
+      "message": "I must have overlooked that you are using `git cl` rather then `repo`. Thank you!",
+      "parentUuid": "e7b01a58_0ed1e9c3",
       "revId": "4a8bc50853dbc6cb0652928161b98b3bf331aa14",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
