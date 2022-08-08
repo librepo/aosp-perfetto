@@ -16,6 +16,46 @@
       "message": "PTAL?",
       "revId": "14ae2bfe87400a574ca21edfe99a046f7e5ab80b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3b70d8d_8ef7fe51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-08-08T12:42:56Z",
+      "side": 1,
+      "message": "lgtm w/ one comment, I\u0027ll leave that up to you.",
+      "revId": "14ae2bfe87400a574ca21edfe99a046f7e5ab80b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cec2f600_e06ab4d1",
+        "filename": "ui/src/tracks/chrome_scroll_jank/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-08-08T12:42:56Z",
+      "side": 1,
+      "message": "You will potentially run into some issues if you share a trace with a jank track to some one who has `ENABLE_CHROME_SCROLL_JANK_PLUGIN` turned off. I think the create view above will fail now since this won\u0027t run.\n\nYou could move this above line 76, run the metric lazily, or just accept share will be broken in that specific case for now.",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 44
+      },
+      "revId": "14ae2bfe87400a574ca21edfe99a046f7e5ab80b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
