@@ -89,6 +89,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efdc60b8_bb4619c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1928506
+      },
+      "writtenOn": "2022-08-08T12:32:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1a0770e_46140f02",
+      "revId": "4a8bc50853dbc6cb0652928161b98b3bf331aa14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7b01a58_0ed1e9c3",
@@ -120,6 +138,24 @@
       "side": 1,
       "message": "I must have overlooked that you are using `git cl` rather then `repo`. Thank you!",
       "parentUuid": "e7b01a58_0ed1e9c3",
+      "revId": "4a8bc50853dbc6cb0652928161b98b3bf331aa14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad49d80b_68a23d22",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_descriptors.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1928506
+      },
+      "writtenOn": "2022-08-08T12:32:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7988956c_83fe4ff6",
       "revId": "4a8bc50853dbc6cb0652928161b98b3bf331aa14",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
