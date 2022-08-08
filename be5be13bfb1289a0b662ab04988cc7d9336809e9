@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05f50651_664c6a79",
+        "filename": "src/trace_processor/tables/android_tables.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1006497
+      },
+      "writtenOn": "2022-08-08T17:26:47Z",
+      "side": 1,
+      "message": "Should this be `base::Optional\u003cStringPool::Id\u003e` then? If not, what\u0027s the difference between this and `tag` above in `android_logs`?",
+      "range": {
+        "startLine": 94,
+        "startChar": 47,
+        "endLine": 95,
+        "endChar": 39
+      },
+      "revId": "be5be13bfb1289a0b662ab04988cc7d9336809e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d222b645_13153ecd",
+        "filename": "src/trace_processor/tables/android_tables.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1006497
+      },
+      "writtenOn": "2022-08-08T17:26:47Z",
+      "side": 1,
+      "message": "nit: contents? or at least lines?\n\nSingular seems a bit odd given there\u0027s definitely multiple lines in almost every case.",
+      "range": {
+        "startLine": 96,
+        "startChar": 10,
+        "endLine": 96,
+        "endChar": 14
+      },
+      "revId": "be5be13bfb1289a0b662ab04988cc7d9336809e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
