@@ -52,6 +52,40 @@
       "parentUuid": "83079ca1_5b35a1bb",
       "revId": "4a8bc50853dbc6cb0652928161b98b3bf331aa14",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "897122ed_9b074928",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-08-08T08:24:10Z",
+      "side": 1,
+      "message": "Perfetto owner here. Quite excited by this. Some overall comments.\n\n1. I\u0027d suggest splitting the part that adds the recording of the new ftrace events from the importing logic in src/trace_processor so different people that own the two parts can review it more easily.\n\n2. The \"deleted lines\" is mostly an artifact of not having run \"git cl format\" (which runs clang-format under the hoods). See https://perfetto.dev/docs/contributing/build-instructions for more.\n\n3. If you clang-format, the on-device stuff (traced/probes) looks good and I will happily lgtm it. For the trace_processor part, split it and add lalitm@.\n\n4. I see a bunch of constatnts in the format files. This is mostly a question for the importer logic, but did you check if those constants (VIDEO_OVERLAY, VBI_CAPTURE) are stable in the kernel ABI? If not you\u0027ll have to deal with kernel version skews in trace_processor.",
+      "revId": "4a8bc50853dbc6cb0652928161b98b3bf331aa14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7b01a58_0ed1e9c3",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_descriptors.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-08-08T08:24:10Z",
+      "side": 1,
+      "message": "can I ask you to run `git cl format` on this cl? \nThis would run clang-format on this file and minimize line diffs.\n\nI think git cl format should be automatically run from presubmits if you use the \"depot_tools\" (aka git cl ...) workflow described in  https://perfetto.dev/docs/contributing/build-instructions",
+      "revId": "4a8bc50853dbc6cb0652928161b98b3bf331aa14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
