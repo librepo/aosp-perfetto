@@ -28,7 +28,6 @@
 #include "perfetto/trace_processor/trace_blob_view.h"
 #include "src/trace_processor/importers/common/trace_parser.h"
 #include "src/trace_processor/storage/trace_storage.h"
-#include "src/trace_processor/timestamped_trace_piece.h"
 
 namespace perfetto {
 
@@ -49,16 +48,20 @@ class ProtoTraceParser : public TraceParser {
   explicit ProtoTraceParser(TraceProcessorContext*);
   ~ProtoTraceParser() override;
 
-  // TraceParser implementation.
-  void ParseTracePacket(int64_t timestamp, TimestampedTracePiece) override;
-  void ParseFtracePacket(uint32_t cpu,
-                         int64_t timestamp,
-                         TimestampedTracePiece) override;
+  void ParseTracePacket(int64_t ts, TrackEventData data) override;
+  void ParseTracePacket(int64_t ts, TracePacketData data) override;
 
-  void ParseTracePacketImpl(int64_t ts,
-                            const TimestampedTracePiece&,
-                            PacketSequenceStateGeneration*,
-                            const protos::pbzero::TracePacket_Decoder&);
+  void ParseFtracePacket(uint32_t cpu,
+                         int64_t /*ts*/,
+                         FtraceEventData data) override;
+
+  void ParseFtracePacket(uint32_t cpu,
+                         int64_t /*ts*/,
+                         InlineSchedSwitch data) override;
+
+  void ParseFtracePacket(uint32_t cpu,
+                         int64_t /*ts*/,
+                         InlineSchedWaking data) override;
 
   void ParseTraceStats(ConstBytes);
   void ParseChromeEvents(int64_t ts, ConstBytes);
@@ -66,6 +69,13 @@ class ProtoTraceParser : public TraceParser {
   void ParseTraceConfig(ConstBytes);
 
  private:
+  template <typename T>
+  void ParseTracePacketImpl(int64_t ts,
+                            const T& data,
+                            PacketSequenceStateGeneration*,
+                            const protos::pbzero::TracePacket_Decoder&);
+  template <typename T>
+  void ParseFtracePacketImpl(uint32_t cpu, int64_t /*ts*/, T data);
   TraceProcessorContext* context_;
 
   const StringId metatrace_id_;

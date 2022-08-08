@@ -22,7 +22,6 @@
 #include "src/trace_processor/importers/common/track_tracker.h"
 #include "src/trace_processor/importers/proto/async_track_set_tracker.h"
 #include "src/trace_processor/storage/trace_storage.h"
-#include "src/trace_processor/timestamped_trace_piece.h"
 #include "src/trace_processor/trace_sorter.h"
 
 namespace perfetto {
@@ -57,7 +56,7 @@ ModuleResult AndroidCameraEventModule::TokenizePacket(
 }
 
 void AndroidCameraEventModule::ParsePacket(const TracePacket::Decoder& decoder,
-                                           const TimestampedTracePiece& /*ttp*/,
+                                           int64_t /*ts*/,
                                            uint32_t field_id) {
   if (field_id != TracePacket::kAndroidCameraFrameEventFieldNumber) {
     return;

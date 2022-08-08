@@ -31,14 +31,21 @@ MemoryTrackerSnapshotModule::~MemoryTrackerSnapshotModule() = default;
 
 void MemoryTrackerSnapshotModule::ParsePacket(
     const TracePacket::Decoder& decoder,
-    const TimestampedTracePiece& ttp,
+    int64_t ts,
     uint32_t field_id) {
   switch (field_id) {
     case TracePacket::kMemoryTrackerSnapshotFieldNumber:
-      parser_.ParseMemoryTrackerSnapshot(ttp.timestamp,
-                                         decoder.memory_tracker_snapshot());
+      parser_.ParseMemoryTrackerSnapshot(ts, decoder.memory_tracker_snapshot());
       return;
   }
+}
+
+void MemoryTrackerSnapshotModule::ParsePacket(
+    const protos::pbzero::TracePacket_Decoder& decoder,
+    int64_t ts,
+    const TracePacketData&,
+    uint32_t field_id) {
+  ParsePacket(decoder, ts, field_id);
 }
 
 void MemoryTrackerSnapshotModule::NotifyEndOfFile() {

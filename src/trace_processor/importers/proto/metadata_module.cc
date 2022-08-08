@@ -74,15 +74,23 @@ ModuleResult MetadataModule::TokenizePacket(
 
 void MetadataModule::ParsePacket(
     const protos::pbzero::TracePacket::Decoder& decoder,
-    const TimestampedTracePiece& ttp,
+    int64_t ts,
     uint32_t field_id) {
   switch (field_id) {
     case TracePacket::kTriggerFieldNumber:
       // We handle triggers at parse time rather at tokenization because
       // we add slices to tables which need to happen post-sorting.
-      ParseTrigger(ttp.timestamp, decoder.trigger());
+      ParseTrigger(ts, decoder.trigger());
       break;
   }
+}
+
+void MetadataModule::ParsePacket(
+    const protos::pbzero::TracePacket::Decoder& decoder,
+    int64_t ts,
+    const TracePacketData&,
+    uint32_t field_id) {
+  ParsePacket(decoder, ts, field_id);
 }
 
 void MetadataModule::ParseChromeBenchmarkMetadata(ConstBytes blob) {
