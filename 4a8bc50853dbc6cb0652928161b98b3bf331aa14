@@ -16,6 +16,24 @@
       "message": "The CL description says \"Add\" but this is removing a lot of code?",
       "revId": "4a8bc50853dbc6cb0652928161b98b3bf331aa14",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83079ca1_5b35a1bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1928506
+      },
+      "writtenOn": "2022-08-08T06:52:14Z",
+      "side": 1,
+      "message": "\u003e The CL description says \"Add\" but this is removing a lot of code?\n\nBoth event_info.cc and ftrace_descriptors.cc are automatically generated based on ftrace format files. I believe that the diff size is due to code formatting, maybe I have to run some code style formatting script, that I am not aware of. Although I saw all CLs with new ftrace events have similar size :).",
+      "parentUuid": "455e92b6_41c12746",
+      "revId": "4a8bc50853dbc6cb0652928161b98b3bf331aa14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
