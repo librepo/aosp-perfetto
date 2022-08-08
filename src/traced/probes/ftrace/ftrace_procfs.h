@@ -51,6 +51,16 @@ class FtraceProcfs {
   // Disable all events by writing to the global enable file.
   bool DisableAllEvents();
 
+  // Sets current tracer to specified
+  bool SetCurrentTracer(const std::string& tracer);
+
+  // Disable current tracer
+  bool DisableCurrentTracer();
+
+  bool SetFilter(const std::vector<std::string>& filters);
+
+  bool ClearFilter();
+
   // Read the format for event with the given |group| and |name|.
   // virtual for testing.
   virtual std::string ReadEventFormat(const std::string& group,

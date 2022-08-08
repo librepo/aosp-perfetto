@@ -25,6 +25,7 @@
 #include <sstream>
 #include <string>
 
+#include "ftrace_procfs.h"
 #include "perfetto/base/logging.h"
 #include "perfetto/ext/base/file_utils.h"
 #include "perfetto/ext/base/string_splitter.h"
@@ -140,6 +141,26 @@ bool FtraceProcfs::DisableEvent(const std::string& group,
 bool FtraceProcfs::DisableAllEvents() {
   std::string path = root_ + "events/enable";
   return WriteToFile(path, "0");
+}
+
+bool FtraceProcfs::SetCurrentTracer(const std::string& tracer) {
+  std::string path = root_ + "current_tracer";
+  return WriteToFile(path, tracer);
+}
+
+bool FtraceProcfs::DisableCurrentTracer() {
+  return SetCurrentTracer("nop");
+}
+
+bool FtraceProcfs::SetFilter(const std::vector<std::string>& filters) {
+  std::string path = root_ + "set_ftrace_filter";
+  std::string filter = base::Join(filters, "\n");
+  return WriteToFile(path, filter);
+}
+
+bool FtraceProcfs::ClearFilter() {
+  std::string path = root_ + "set_ftrace_filter";
+  return ClearFile(path);
 }
 
 std::string FtraceProcfs::ReadEventFormat(const std::string& group,

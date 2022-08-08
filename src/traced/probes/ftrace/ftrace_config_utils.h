@@ -35,6 +35,8 @@ FtraceConfig CreateFtraceConfig(std::set<std::string> names);
 // Returns true iff the config has any atrace categories or apps.
 bool RequiresAtrace(const FtraceConfig&);
 
+bool RequiresFtraceFunctionGraph(const FtraceConfig&);
+
 bool ValidConfig(const FtraceConfig& config);
 
 }  // namespace perfetto
