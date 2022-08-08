@@ -422,3 +422,5 @@ v4l2/vb2_v4l2_buf_queue
 v4l2/vb2_v4l2_buf_done
 v4l2/vb2_v4l2_qbuf
 v4l2/vb2_v4l2_dqbuf
+ftrace/funcgraph_entry
+ftrace/funcgraph_exit
