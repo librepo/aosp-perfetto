@@ -16,6 +16,23 @@
       "message": "Ryan is out today.",
       "revId": "21a8f2b3919d7b0dcc7f8d1723ab6db97eb4abdc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52c96a30_c764ca74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-08-08T11:35:46Z",
+      "side": 1,
+      "message": "Thanks! lgtm :)",
+      "revId": "21a8f2b3919d7b0dcc7f8d1723ab6db97eb4abdc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
