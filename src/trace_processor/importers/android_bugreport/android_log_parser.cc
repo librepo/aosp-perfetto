@@ -72,11 +72,12 @@ base::Optional<int> ReadNumAndAdvance(base::StringView* it,
     // but flag the current token as invalid.
     invalid_chars_found = true;
   }
-  if (sep_found && !invalid_chars_found) {
-    *it = it->substr(next_it);
-    return num;
-  }
-  return base::nullopt;
+  if (!sep_found)
+    return base::nullopt;
+  *it = it->substr(next_it);
+  if (invalid_chars_found)
+    return base::nullopt;
+  return num;
 }
 
 enum class LogcatFormat {
