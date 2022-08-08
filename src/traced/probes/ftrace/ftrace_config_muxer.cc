@@ -28,6 +28,7 @@
 #include "perfetto/ext/base/utils.h"
 #include "src/traced/probes/ftrace/atrace_wrapper.h"
 #include "src/traced/probes/ftrace/compact_sched.h"
+#include "src/traced/probes/ftrace/ftrace_config_utils.h"
 #include "src/traced/probes/ftrace/ftrace_stats.h"
 
 #include "protos/perfetto/trace/ftrace/ftrace_event.pbzero.h"
@@ -433,6 +434,12 @@ std::set<GroupAndName> FtraceConfigMuxer::GetFtraceEvents(
     }
   }
 
+  // If any kernel function is traced enable function_graph events
+  if (RequiresFtraceFunctionGraph(request)) {
+    InsertEvent("ftrace", "funcgraph_entry", &events);
+    InsertEvent("ftrace", "funcgraph_exit", &events);
+  }
+
   // If throttle_rss_stat: true, use the rss_stat_throttled event if supported
   if (request.throttle_rss_stat() && ftrace_->SupportsRssStatThrottled()) {
     auto it = std::find_if(
@@ -568,6 +575,10 @@ FtraceConfigId FtraceConfigMuxer::SetupConfig(const FtraceConfig& request,
     }
   }
 
+  if (RequiresFtraceFunctionGraph(request)) {
+    UpdateFtraceFunctions(request);
+  }
+
   auto compact_sched =
       CreateCompactSchedConfig(request, table_->compact_sched_format());
 
@@ -607,26 +618,31 @@ bool FtraceConfigMuxer::RemoveConfig(FtraceConfigId config_id) {
   if (!config_id || !ds_configs_.erase(config_id))
     return false;
   EventFilter expected_ftrace_events;
+  std::vector<std::string> expected_functions;
   std::vector<std::string> expected_apps;
   std::vector<std::string> expected_categories;
   for (const auto& id_config : ds_configs_) {
     const perfetto::FtraceDataSourceConfig& config = id_config.second;
     expected_ftrace_events.EnableEventsFrom(config.event_filter);
+    UnionInPlace(config.ftrace_functions, &expected_functions);
     UnionInPlace(config.atrace_apps, &expected_apps);
     UnionInPlace(config.atrace_categories, &expected_categories);
   }
-  // At this point expected_{apps,categories} contains the union of the
-  // leftover configs (if any) that should be still on. However we did not
+  // At this point expected_{apps,categories,functions} contains the union of
+  // the leftover configs (if any) that should be still on. However we did not
   // necessarily succeed in turning on atrace for each of those configs
-  // previously so we now intersect the {apps,categories} that we *did* manage
-  // to turn on with those we want on to determine the new state we should aim
-  // for:
+  // previously so we now intersect the {apps,categories,functions} that we 
+  // *did* manage to turn on with those we want on to determine the new state 
+  // we should aim for:
+  IntersectInPlace(current_state_.ftrace_functions, &expected_functions);
   IntersectInPlace(current_state_.atrace_apps, &expected_apps);
   IntersectInPlace(current_state_.atrace_categories, &expected_categories);
   // Work out if there is any difference between the current state and the
   // desired state: It's sufficient to compare sizes here (since we know from
-  // above that expected_{apps,categories} is now a subset of
-  // atrace_{apps,categories}:
+  // above that expected_{apps,categories,functions} is now a subset of
+  // atrace_{apps,categories,functions}:
+  bool functions_changed =
+      current_state_.ftrace_functions.size() != expected_functions.size();
   bool atrace_changed =
       (current_state_.atrace_apps.size() != expected_apps.size()) ||
       (current_state_.atrace_categories.size() != expected_categories.size());
@@ -678,6 +694,16 @@ bool FtraceConfigMuxer::RemoveConfig(FtraceConfigId config_id) {
         // Update current_state_ to reflect this change.
         current_state_.atrace_apps = expected_apps;
         current_state_.atrace_categories = expected_categories;
+      }
+    }
+  }
+
+  if (current_state_.function_graph_on) {
+    if (expected_functions.empty()) {
+      DisableFtraceFunctions();
+    } else if (functions_changed) {
+      if (StartFtraceFunctions(expected_functions)) {
+        current_state_.ftrace_functions = expected_functions;
       }
     }
   }
@@ -804,6 +830,41 @@ void FtraceConfigMuxer::DisableAtrace() {
   }
 
   PERFETTO_DLOG("...done");
+}
+
+bool FtraceConfigMuxer::StartFtraceFunctions(
+    const std::vector<std::string> &functions) {
+
+  PERFETTO_ELOG("Enabling ftrace function_graph");
+
+  if (!ftrace_->SetCurrentTracer("function_graph"))
+    return false;
+
+  return ftrace_->SetFilter(functions);
+}
+
+void FtraceConfigMuxer::UpdateFtraceFunctions(const FtraceConfig &request) {
+  std::vector<std::string> combined_functions = request.ftrace_functions();
+  UnionInPlace(current_state_.ftrace_functions, &combined_functions);
+
+  if (current_state_.function_graph_on && 
+      current_state_.ftrace_functions.size() == combined_functions.size()) {
+    return;
+  }
+
+  if (StartFtraceFunctions(combined_functions)) {
+      current_state_.ftrace_functions = std::move(combined_functions);
+      current_state_.function_graph_on = true;
+  }
+}
+
+void FtraceConfigMuxer::DisableFtraceFunctions() {
+  PERFETTO_DCHECK(current_state_.function_graph_on);
+
+  if (ftrace_->DisableCurrentTracer()) {
+    current_state_.ftrace_functions.clear();
+    current_state_.function_graph_on = false;
+  }
 }
 
 }  // namespace perfetto

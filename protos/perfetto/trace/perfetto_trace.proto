@@ -466,9 +466,10 @@ message ChromeConfig {
 
 // Begin of protos/perfetto/config/ftrace/ftrace_config.proto
 
-// Next id: 18.
+// Next id: 19.
 message FtraceConfig {
   repeated string ftrace_events = 1;
+  repeated string ftrace_functions = 18;
   repeated string atrace_categories = 2;
   repeated string atrace_apps = 3;
   // *Per-CPU* buffer size.
@@ -5576,6 +5577,17 @@ message PrintFtraceEvent {
   optional uint64 ip = 1;
   optional string buf = 2;
 }
+message FuncgraphEntryFtraceEvent {
+  optional int32 depth = 1;
+  optional uint64 func = 2;
+}
+message FuncgraphExitFtraceEvent {
+  optional uint64 calltime = 1;
+  optional int32 depth = 2;
+  optional uint64 func = 3;
+  optional uint64 overrun = 4;
+  optional uint64 rettime = 5;
+}
 
 // End of protos/perfetto/trace/ftrace/ftrace.proto
 
@@ -7431,6 +7443,8 @@ message FtraceEvent {
     Vb2V4l2BufDoneFtraceEvent vb2_v4l2_buf_done = 425;
     Vb2V4l2QbufFtraceEvent vb2_v4l2_qbuf = 426;
     Vb2V4l2DqbufFtraceEvent vb2_v4l2_dqbuf = 427;
+    FuncgraphEntryFtraceEvent funcgraph_entry = 428;
+    FuncgraphExitFtraceEvent funcgraph_exit = 429;
   }
 }
 

@@ -466,9 +466,10 @@ message ChromeConfig {
 
 // Begin of protos/perfetto/config/ftrace/ftrace_config.proto
 
-// Next id: 18.
+// Next id: 19.
 message FtraceConfig {
   repeated string ftrace_events = 1;
+  repeated string ftrace_functions = 18;
   repeated string atrace_categories = 2;
   repeated string atrace_apps = 3;
   // *Per-CPU* buffer size.

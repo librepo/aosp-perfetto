@@ -1,4 +1,5 @@
 /*
+ *
  * Copyright (C) 2017 The Android Open Source Project
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -443,6 +444,20 @@ std::unique_ptr<ProtoTranslationTable> ProtoTranslationTable::Create(
             FtraceEvent::Field{"char buf", 16, 0, 0});
       } else {
         continue;
+      }
+    } else if (!strcmp(event.group, "ftrace") &&
+        (!strcmp(event.name, "funcgraph_entry") ||
+         !strcmp(event.name, "funcgraph_exit"))) {
+      // For some reason both ftrace/funcgraph_entry and ftrace/funcgraph_exit
+      // report a function pointer as unsigned long rather then void pointer.
+      // We replace this function pointer in order to enforce an
+      // kFtraceSymAddr64ToUint64 translation strategy on this func field.
+      // With this we also prevents from leaking KASLR.
+      for (auto& field : ftrace_event.fields) {
+        if (field.type_and_name == "unsigned long func") {
+          field.type_and_name = "void * func";
+          break;
+        }
       }
     }
 
