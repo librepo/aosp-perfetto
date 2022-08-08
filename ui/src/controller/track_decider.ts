@@ -36,6 +36,7 @@ import {
   TrackSortKey,
   UtidToTrackSortKey,
 } from '../common/state';
+import {globals as frontendGlobals} from '../frontend/globals';
 import {ACTUAL_FRAMES_SLICE_TRACK_KIND} from '../tracks/actual_frames';
 import {ANDROID_LOGS_TRACK_KIND} from '../tracks/android_log';
 import {ASYNC_SLICE_TRACK_KIND} from '../tracks/async_slices';
@@ -1557,6 +1558,15 @@ class TrackDecider {
     await this.addThreadSliceTracks();
     await this.addThreadCpuSampleTracks();
     await this.addLogsTrack();
+
+    for (const plugin of Object.values(frontendGlobals.plugins)) {
+      const result = plugin.decideTracks((utid, upid) => {
+        return this.getUuid(utid, upid);
+      });
+      if (result === null) continue;
+      const {tracksToAdd} = await result;
+      this.tracksToAdd.push(...tracksToAdd);
+    }
 
     this.addTrackGroupActions.push(
         Actions.addTracks({tracks: this.tracksToAdd}));

@@ -14,12 +14,50 @@
 
 import {TrackControllerFactory} from '../controller/track_controller';
 import {TrackCreator} from '../frontend/track';
+import {AddTrackArgs} from './actions';
+import {Engine} from './engine';
+
+export interface NewPerfettoPluginArgs {
+  engine: Engine;
+}
+
+export interface TracePluginCreator {
+  readonly kind: string;
+
+  create(args: NewPerfettoPluginArgs): PerfettoPlugin;
+}
 
 // The public API plugins use to extend the UI. This is passed to each
 // plugin via the exposed 'activate' function.
 export interface PluginContext {
   registerTrackController(track: TrackControllerFactory): void;
   registerTrack(track: TrackCreator): void;
+  registerTracePlugin(plugin: TracePluginCreator): void;
+}
+
+export type DecideTracksResult = {
+  tracksToAdd: AddTrackArgs[],
+};
+
+export type GetTrackGroupUuidFn = (utid: number, upid: number|null) => string;
+
+// Perfetto Plugin API allows contained implementation of custom tracks and
+// associated functionality (selection, search, detail panels, etc).
+//
+// Lifetime: each plugin is associated with a trace and has the matching
+// lifetime. Plugins are created each time when a new trace is loaded.
+export abstract class PerfettoPlugin {
+  protected engine: Engine;
+
+  constructor(args: NewPerfettoPluginArgs) {
+    this.engine = args.engine;
+  }
+
+  // Entry point for the plugin to add new tracks.
+  decideTracks(_getTrackGroupUuid: GetTrackGroupUuidFn):
+      Promise<DecideTracksResult>|null {
+    return null;
+  }
 }
 
 export interface PluginInfo {
