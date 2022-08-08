@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ecc6e40_96aa9563",
+        "filename": "perfetto.rc",
+        "patchSetId": 11
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1952030
+      },
+      "writtenOn": "2022-08-08T22:41:03Z",
+      "side": 1,
+      "message": "Replied above.",
+      "parentUuid": "06cc38e2_1a2c356a",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 76
+      },
+      "revId": "b42c80cd57773f04aaddf1a2222ab4d5f868b925",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61b3e51c_d2f01e2a",
@@ -54,6 +78,24 @@
       "writtenOn": "2022-07-28T18:01:19Z",
       "side": 1,
       "message": "nit: `// Introduced in: Android X.` as in `disable_generic_events` above",
+      "revId": "b42c80cd57773f04aaddf1a2222ab4d5f868b925",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8b76a78_720a9680",
+        "filename": "protos/perfetto/config/ftrace/ftrace_config.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1952030
+      },
+      "writtenOn": "2022-08-08T22:41:03Z",
+      "side": 1,
+      "message": "Done. I put Android U, unless this should be cherry-picked into T?",
+      "parentUuid": "61b3e51c_d2f01e2a",
       "revId": "b42c80cd57773f04aaddf1a2222ab4d5f868b925",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

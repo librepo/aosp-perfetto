@@ -52,6 +52,24 @@
       "parentUuid": "bb87d68d_f248d981",
       "revId": "9a61a34b4095bf22de56fd2db6f9427d3e3502f8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee5f0182_5ae982f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952030
+      },
+      "writtenOn": "2022-08-08T22:41:03Z",
+      "side": 1,
+      "message": "Thanks for the history, permissions on Android has been fun to learn... 😄\n\nSo if I\u0027m understanding correctly, without selinux changes this will be only userdebug. If so, I should add the chmods to atrace_userdebug.rc, right?\n\nAlso, looking at atrace, it appears to be internal-first. Would I just submit to internal master and cherry-pick to aosp?",
+      "parentUuid": "5bb64f8b_b4f64407",
+      "revId": "9a61a34b4095bf22de56fd2db6f9427d3e3502f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
