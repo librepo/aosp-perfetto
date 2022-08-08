@@ -185,6 +185,13 @@ class FtraceParser {
   void ParseWakeSourceDeactivate(int64_t timestamp, protozero::ConstBytes);
   void ParseSuspendResume(int64_t timestamp, protozero::ConstBytes);
   void ParseSchedCpuUtilCfs(int64_t timestap, protozero::ConstBytes);
+  void ParseFuncgraphEntry(int64_t timestamp,
+                           uint32_t pid,
+                           protozero::ConstBytes,
+                           PacketSequenceStateGeneration* seq_state);
+  void ParseFuncgraphExit(int64_t timestamp,
+                          uint32_t pid,
+                          protozero::ConstBytes);
 
   TraceProcessorContext* context_;
   RssStatTracker rss_stat_tracker_;

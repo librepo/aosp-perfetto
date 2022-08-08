@@ -24,7 +24,7 @@ namespace perfetto {
 namespace trace_processor {
 namespace {
 
-std::array<FtraceMessageDescriptor, 428> descriptors{{
+std::array<FtraceMessageDescriptor, 430> descriptors{{
     {nullptr, 0, {}},
     {nullptr, 0, {}},
     {nullptr, 0, {}},
@@ -4728,6 +4728,27 @@ std::array<FtraceMessageDescriptor, 428> descriptors{{
             {"timecode_userbits2", ProtoSchemaType::kUint32},
             {"timecode_userbits3", ProtoSchemaType::kUint32},
             {"timestamp", ProtoSchemaType::kInt64},
+        },
+    },
+    {
+        "funcgraph_entry",
+        2,
+        {
+            {},
+            {"depth", ProtoSchemaType::kInt32},
+            {"func", ProtoSchemaType::kUint64},
+        },
+    },
+    {
+        "funcgraph_exit",
+        5,
+        {
+            {},
+            {"calltime", ProtoSchemaType::kUint64},
+            {"depth", ProtoSchemaType::kInt32},
+            {"func", ProtoSchemaType::kUint64},
+            {"overrun", ProtoSchemaType::kUint64},
+            {"rettime", ProtoSchemaType::kUint64},
         },
     },
 }};

@@ -880,6 +880,14 @@ util::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
                                                            data);
         break;
       }
+      case FtraceEvent::kFuncgraphEntryFieldNumber: {
+        ParseFuncgraphEntry(ts, pid, data, seq_state);
+        break;
+      }
+      case FtraceEvent::kFuncgraphExitFieldNumber: {
+        ParseFuncgraphExit(ts, pid, data);
+        break;
+      }
       default:
         break;
     }
@@ -2264,6 +2272,34 @@ void FtraceParser::ParseSchedCpuUtilCfs(int64_t timestamp,
       context_->track_tracker->InternGlobalCounterTrack(nrr_track_name_id);
   context_->event_tracker->PushCounter(
       timestamp, static_cast<double>(evt.nr_running()), nrr_track);
+}
+
+void FtraceParser::ParseFuncgraphEntry(
+    int64_t timestamp,
+    uint32_t pid,
+    protozero::ConstBytes blob,
+    PacketSequenceStateGeneration* seq_state) {
+  protos::pbzero::FuncgraphEntryFtraceEvent::Decoder evt(blob.data, blob.size);
+  auto* interned_string = seq_state->LookupInternedMessage<
+      protos::pbzero::InternedData::kKernelSymbolsFieldNumber,
+      protos::pbzero::InternedString>(evt.func());
+
+  protozero::ConstBytes str = interned_string->str();
+  StringId func_id = context_->storage->InternString(
+      base::StringView(reinterpret_cast<const char*>(str.data), str.size));
+
+  UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
+  TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
+  context_->slice_tracker->Begin(timestamp, track_id, kNullStringId /* cat */,
+                                 func_id);
+}
+void FtraceParser::ParseFuncgraphExit(int64_t timestamp,
+                                      uint32_t pid,
+                                      protozero::ConstBytes blob) {
+  protos::pbzero::FuncgraphExitFtraceEvent::Decoder evt(blob.data, blob.size);
+  UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
+  TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
+  context_->slice_tracker->End(timestamp, track_id);
 }
 
 }  // namespace trace_processor
