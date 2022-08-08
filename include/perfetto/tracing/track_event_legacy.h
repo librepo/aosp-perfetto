@@ -471,6 +471,8 @@ inline ::perfetto::StaticString GetEventNameTypeForLegacyEvents(
   [&]() {                                                                  \
     using ::perfetto::internal::TrackEventInternal;                        \
     /* First check the scope for instant events. */                        \
+    static_assert(!((flags)&TRACE_EVENT_FLAG_COPY),                        \
+                  "TRACE_EVENT_FLAG_COPY not supported in perfetto");      \
     if ((phase) == TRACE_EVENT_PHASE_INSTANT) {                            \
       /* Note: Avoids the need to set LegacyEvent::instant_event_scope. */ \
       auto scope = (flags)&TRACE_EVENT_FLAG_SCOPE_MASK;                    \
