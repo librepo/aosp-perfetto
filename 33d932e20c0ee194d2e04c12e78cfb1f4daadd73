@@ -34,6 +34,24 @@
       "parentUuid": "02ef9092_094aea81",
       "revId": "33d932e20c0ee194d2e04c12e78cfb1f4daadd73",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1606de4_84722225",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1928506
+      },
+      "writtenOn": "2022-08-09T10:42:35Z",
+      "side": 1,
+      "message": "I will answer concerns from https://android-review.googlesource.com/c/platform/external/perfetto/+/2175549/comments/0d84cc19_bc1b8a23 here for more context.\n\n\u003e What\u0027s the concrete use case here? Can you show how you\u0027d be using these filters (i.e. give me a realistic example config you\u0027d use).\n\u003e you want to get funcgraph only within a certain process ? Or only within some callstacks?\nI trying to figure out what could be improved performance wise in virtualized video  stack. I have tracing in userspace and wanted to add additional to kernel. I could think of two approaches either adding a new tracepoint events to the module or add funcgraph to perfetto. I decided to go with funcgraph, because adding tracepoint events would actually require more effort to do and funcgraph is more verbose. I might add tracepoint events at some time, but my time resources are unfortunately limited.\n\n\u003e Can I ask you to expand a bit on how filters are going to be used?\n\u003e I don\u0027t remember the semantic of filters but I suspect they can\u0027t be easily multiplexed as they affect other concurrent usages.\n\n`set_ftrace_filter` allows one to limit the events output to only certain certain functions. For example I\u0027ve been testing it with `virtio_video*` and `v4l2*` and it worked surprisingly flawlessly.\n\n\u003e There is one major caveat with funcgraf (which is the reason I never jumped into this): a kernel callstack can begin in thread A on CPU 1 and in the middle of it can terminate on thread B on CPU 2.\n\nYou raised an interesting concern. Thank you! I am not sure, but I think this is only a problem while tracing scheduler functions. Although I think it did not affect me because I was tracing only a certain kernel module using filters, but it might affect someone else. I could see a few ways to approach this. \n * Warn user to use a filters and about the potential issue :)\n * Some complex logic with maybe leveraging other events or sysfs. (I have no clue what kind of)\n * And I believe the best way would be to rely solely on `funcgraph_exit` and it\u0027s `calltime`, `rettime` fields. Use the exit pid and accept that the call stack might be slightly incorrect. I manually did a quick check and `rettime - calltime ~ dur` and probably is more accurate.\n \nPlease let me know what you think. Thank you!",
+      "parentUuid": "f05a0212_9f91c314",
+      "revId": "33d932e20c0ee194d2e04c12e78cfb1f4daadd73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
