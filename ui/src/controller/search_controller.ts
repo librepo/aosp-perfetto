@@ -262,7 +262,17 @@ export class SearchController extends Controller<'main'> {
       from slice
       join args using(arg_set_id)
       where string_value like ${searchLiteral}
-    order by ts`);
+    union
+    select
+      id as sliceId,
+      ts,
+      'log' as source,
+      0 as sourceId,
+      utid
+    from android_logs where msg like ${searchLiteral}
+    order by ts
+
+    `);
 
     const rows = queryRes.numRows();
     const searchResults: CurrentSearchResults = {
@@ -282,6 +292,12 @@ export class SearchController extends Controller<'main'> {
         trackId = cpuToTrackId.get(it.sourceId);
       } else if (it.source === 'track') {
         trackId = this.app.state.uiTrackIdByTraceTrackId[it.sourceId];
+      } else if (it.source === 'log') {
+        const logTracks = Object.values(this.app.state.tracks)
+                              .filter((t) => t.kind === 'AndroidLogTrack');
+        if (logTracks.length > 0) {
+          trackId = logTracks[0].id;
+        }
       }
 
       // The .get() calls above could return undefined, this isn't just an else.
