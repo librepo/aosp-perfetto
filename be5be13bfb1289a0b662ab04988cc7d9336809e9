@@ -93,6 +93,30 @@
       },
       "revId": "be5be13bfb1289a0b662ab04988cc7d9336809e9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46bda513_f9570153",
+        "filename": "src/trace_processor/tables/android_tables.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1006497
+      },
+      "writtenOn": "2022-08-09T11:24:27Z",
+      "side": 1,
+      "message": "SGTM.\n\nMakes sense that there would be a lot of duplicate lines now that you point it out. And agreed, `for line in lines` is by far going to be the most common way to parse dumpsys.",
+      "parentUuid": "ee6df4dc_812293fb",
+      "range": {
+        "startLine": 96,
+        "startChar": 10,
+        "endLine": 96,
+        "endChar": 14
+      },
+      "revId": "be5be13bfb1289a0b662ab04988cc7d9336809e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
