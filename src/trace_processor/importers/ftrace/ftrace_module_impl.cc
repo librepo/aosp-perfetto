@@ -21,6 +21,9 @@
 #include "src/trace_processor/importers/ftrace/ftrace_tokenizer.h"
 #include "src/trace_processor/timestamped_trace_piece.h"
 
+#include "protos/perfetto/config/data_source_config.pbzero.h"
+#include "protos/perfetto/config/ftrace/ftrace_config.pbzero.h"
+#include "protos/perfetto/config/trace_config.pbzero.h"
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
 
 namespace perfetto {
@@ -63,6 +66,20 @@ void FtraceModuleImpl::ParseFtracePacket(uint32_t cpu,
   util::Status res = parser_.ParseFtraceEvent(cpu, ttp);
   if (!res.ok()) {
     PERFETTO_ELOG("%s", res.message().c_str());
+  }
+}
+
+void FtraceModuleImpl::ParseTraceConfig(
+    const protos::pbzero::TraceConfig::Decoder& decoder) {
+  for (auto it = decoder.data_sources(); it; ++it) {
+    protos::pbzero::TraceConfig::DataSource::Decoder source(*it);
+    protos::pbzero::DataSourceConfig::Decoder config(source.config());
+    if (base::StringView(config.name()) == "linux.ftrace") {
+      protos::pbzero::FtraceConfig::Decoder ftrace_config(
+          config.ftrace_config());
+      parser_.set_preserve_ftrace_buffer(
+          ftrace_config.preserve_ftrace_buffer());
+    }
   }
 }
 

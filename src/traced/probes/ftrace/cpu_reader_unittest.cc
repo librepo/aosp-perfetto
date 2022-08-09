@@ -68,7 +68,8 @@ FtraceDataSourceConfig EmptyConfig() {
                                 DisabledCompactSchedConfigForTesting(),
                                 {},
                                 {},
-                                false /*symbolize_ksyms*/};
+                                false /*symbolize_ksyms*/,
+                                false /*preserve_ftrace_buffer*/};
 }
 
 constexpr uint64_t kNanoInSecond = 1000 * 1000 * 1000;
@@ -865,7 +866,8 @@ TEST(CpuReaderTest, ParseSixSchedSwitchCompactFormat) {
                                    EnabledCompactSchedConfigForTesting(),
                                    {},
                                    {},
-                                   false /* symbolize_ksyms*/};
+                                   false /* symbolize_ksyms*/,
+                                   false /*preserve_ftrace_buffer*/};
   ds_config.event_filter.AddEnabledEvent(
       table->EventToFtraceId(GroupAndName("sched", "sched_switch")));
 
