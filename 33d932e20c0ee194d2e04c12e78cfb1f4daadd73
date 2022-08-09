@@ -16,6 +16,24 @@
       "message": "I have not looked in details into this CL, but I have been thinking for quite a while to funcgraph. There is one major caveat with funcgraf (which is the reason I never jumped into this): a kernel callstack can begin in thread A on CPU 1 and in the middle of it can terminate on thread B on CPU 2.\nEssentially the problem with funcgraph is that you can hit a schedule() or a cpu-rebalance and while the callstack goes up and down you switch task context (the `current` and/or cpu).\n\nSo you can\u0027t really begin/end slices as you see enter/exit from funcgraph, because that will break horribly the very first time you hit one of this condition.\n\nHow do you plan to deal with this? It\u0027s an interesting problem and I never had enough time to think of a solution (would like to see one though)\n\nFrom quickly glancing through this CL it seems this assumes that enter/exit are balanced and happen on the same thread.",
       "revId": "33d932e20c0ee194d2e04c12e78cfb1f4daadd73",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f05a0212_9f91c314",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-08-09T07:13:59Z",
+      "side": 1,
+      "message": "\u003e From quickly glancing through this CL it seems this assumes that enter/exit are balanced and happen on the same thread.\n\nYup agreed. If this precondition does not hold, we\u0027ll need to do something special to handle events and associate begins to ends. I don\u0027t know enough about how these events are emitted in the kernel to advise but happy to discuss.",
+      "parentUuid": "02ef9092_094aea81",
+      "revId": "33d932e20c0ee194d2e04c12e78cfb1f4daadd73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
