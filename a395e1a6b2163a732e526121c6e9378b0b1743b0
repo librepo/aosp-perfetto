@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d84cc19_bc1b8a23",
+        "filename": "src/trace_processor/importers/ftrace/v4l2_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-08-09T07:22:51Z",
+      "side": 1,
+      "message": "If buffers are queued and dequeued, why not add events as a Begin/End pair on a custom track rather than incorporating them into the threads using instant events? Wouldn\u0027t that be more useful for tracking lifetimes?\n\nIn the current setup you have to manually calculate the times between queue and dequeue using flow events which can be cumbersome. If you had a custom track for this stuff, you would have slices where the duration would tell you how long the buffer was around.\n\nI guess which way you go really depends on how you want these events to be displayed and what will make analysis the easiest. I don\u0027t have enough context on how these events will be used to know which way would be better.",
+      "range": {
+        "startLine": 278,
+        "startChar": 0,
+        "endLine": 283,
+        "endChar": 9
+      },
+      "revId": "a395e1a6b2163a732e526121c6e9378b0b1743b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "979d2aff_d9eb0f39",
+        "filename": "src/trace_processor/importers/ftrace/v4l2_tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-08-09T07:22:51Z",
+      "side": 1,
+      "message": "nit: there should be a space between constructors/destructors and everything else.",
+      "range": {
+        "startLine": 43,
+        "startChar": 26,
+        "endLine": 49,
+        "endChar": 3
+      },
+      "revId": "a395e1a6b2163a732e526121c6e9378b0b1743b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "226457fb_e386849d",
+        "filename": "src/trace_processor/importers/ftrace/v4l2_tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-08-09T07:22:51Z",
+      "side": 1,
+      "message": "nit: AddSlice",
+      "range": {
+        "startLine": 83,
+        "startChar": 26,
+        "endLine": 83,
+        "endChar": 34
+      },
+      "revId": "a395e1a6b2163a732e526121c6e9378b0b1743b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a76d2fa_23c5686c",
+        "filename": "src/trace_processor/importers/ftrace/v4l2_tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-08-09T07:22:51Z",
+      "side": 1,
+      "message": "Can this not be StringId? Would save you copying around 64 byte strings which your current code does.",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 35
+      },
+      "revId": "a395e1a6b2163a732e526121c6e9378b0b1743b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2c36631_b335f79d",
+        "filename": "src/trace_processor/importers/ftrace/v4l2_tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-08-09T07:22:51Z",
+      "side": 1,
+      "message": "nit: AddArgs",
+      "range": {
+        "startLine": 88,
+        "startChar": 7,
+        "endLine": 88,
+        "endChar": 14
+      },
+      "revId": "a395e1a6b2163a732e526121c6e9378b0b1743b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af682e49_1bb5e25c",
+        "filename": "src/trace_processor/importers/ftrace/v4l2_tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-08-09T07:22:51Z",
+      "side": 1,
+      "message": "nit: InternBufFlags",
+      "range": {
+        "startLine": 90,
+        "startChar": 11,
+        "endLine": 90,
+        "endChar": 29
+      },
+      "revId": "a395e1a6b2163a732e526121c6e9378b0b1743b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1caa0ed7_184dcce1",
+        "filename": "src/trace_processor/importers/ftrace/v4l2_tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-08-09T07:22:51Z",
+      "side": 1,
+      "message": "InternTcFlags",
+      "range": {
+        "startLine": 91,
+        "startChar": 11,
+        "endLine": 91,
+        "endChar": 28
+      },
+      "revId": "a395e1a6b2163a732e526121c6e9378b0b1743b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e501d760_b2eefa05",
+        "filename": "src/trace_processor/importers/ftrace/v4l2_tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-08-09T07:22:51Z",
+      "side": 1,
+      "message": "The order inside classes we use is:\n```\nclass/struct definitions\nmember functions\nmember variables\n```\nPlease move this struct and below above all the functions and member variables.",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 29
+      },
+      "revId": "a395e1a6b2163a732e526121c6e9378b0b1743b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
