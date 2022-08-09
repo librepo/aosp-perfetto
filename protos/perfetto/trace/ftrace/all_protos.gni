@@ -69,7 +69,6 @@ ftrace_proto_names = [
   "tcp.proto",
   "thermal.proto",
   "ufs.proto",
-  "v4l2.proto",
   "vmscan.proto",
   "workqueue.proto",
 ]
