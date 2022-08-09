@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e81c536_fea7955f",
+        "filename": "src/trace_processor/importers/android_bugreport/android_bugreport_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1006497
+      },
+      "writtenOn": "2022-08-09T11:33:09Z",
+      "side": 1,
+      "message": "Typically `dumpstate` and persistent logcat have slightly different timing for the same event:\n\nPersistent:\n\n```\n08-08 19:04:37.428793 17218 17218 D dumpstate: dumpstate calling_uid \u003d -1 ; calling package \u003d  \n```\n\nDumpstate:\n\n```\n08-08 19:04:37.428  root 17218 17218 D dumpstate: dumpstate calling_uid \u003d -1 ; calling package \u003d  \n```\n\nWon\u0027t this result in duplicate entries for every line after the start of the in-memory buffer? IIRC, we store everything in nanoseconds not milliseconds, so these won\u0027t automatically get de-duped via truncation either.",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 199,
+        "endChar": 0
+      },
+      "revId": "59de46249b0e35ce1921200e8317120f26e88b3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
