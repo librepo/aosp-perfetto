@@ -16,6 +16,24 @@
       "message": "Lets check for canary as well, we want all versions to work in the released UIs.",
       "revId": "75b49f42ece55b72377d414fa2d82c12c55cb60b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "956db31f_91298aa4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-08-10T10:48:11Z",
+      "side": 1,
+      "message": "It\u0027s in Canary already https://android-review.googlesource.com/c/platform/external/perfetto/+/2172065/2/protos/perfetto/trace/perfetto_trace.proto#b8300",
+      "parentUuid": "75e679b1_61ae8564",
+      "revId": "75b49f42ece55b72377d414fa2d82c12c55cb60b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
