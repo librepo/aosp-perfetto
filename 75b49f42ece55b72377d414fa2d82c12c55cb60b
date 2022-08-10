@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75e679b1_61ae8564",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-08-10T10:08:43Z",
+      "side": 1,
+      "message": "Lets check for canary as well, we want all versions to work in the released UIs.",
+      "revId": "75b49f42ece55b72377d414fa2d82c12c55cb60b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
