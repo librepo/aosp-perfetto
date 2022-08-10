@@ -52,6 +52,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1616ff9a_fd34774b",
+        "filename": "ui/src/common/recordingV2/recording_page_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-08-10T17:50:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f462cef_90ae20ef",
+      "revId": "f8a478bcbc62cde6c684ba47883ee597776807ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af31bc56_9526afc5",
@@ -65,6 +83,30 @@
       "writtenOn": "2022-07-28T16:08:33Z",
       "side": 1,
       "message": "nit: missing space",
+      "range": {
+        "startLine": 50,
+        "startChar": 54,
+        "endLine": 50,
+        "endChar": 55
+      },
+      "revId": "f8a478bcbc62cde6c684ba47883ee597776807ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0291feec_4f208b70",
+        "filename": "ui/src/common/recordingV2/recording_page_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-08-10T17:50:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af31bc56_9526afc5",
       "range": {
         "startLine": 50,
         "startChar": 54,
@@ -98,6 +140,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ddc8513_7a93c624",
+        "filename": "ui/src/common/recordingV2/recording_page_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-08-10T17:50:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba8b22dd_3aa93bdc",
+      "range": {
+        "startLine": 59,
+        "startChar": 15,
+        "endLine": 59,
+        "endChar": 17
+      },
+      "revId": "f8a478bcbc62cde6c684ba47883ee597776807ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36031347_83154534",
@@ -111,6 +177,30 @@
       "writtenOn": "2022-07-28T16:08:33Z",
       "side": 1,
       "message": "nit: Comment for what \u0027P2\u0027 means",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 14
+      },
+      "revId": "f8a478bcbc62cde6c684ba47883ee597776807ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c1dfb28_9e11706a",
+        "filename": "ui/src/common/recordingV2/recording_page_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-08-10T17:50:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36031347_83154534",
       "range": {
         "startLine": 62,
         "startChar": 0,
@@ -146,6 +236,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "addf208d_bdccc5a0",
+        "filename": "ui/src/common/recordingV2/recording_page_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-08-10T17:50:05Z",
+      "side": 1,
+      "message": "These are useful when I am passing it to the target(and tracing session, connection) like:\n\n```\nawait this.target.createTracingSession(this.tracingSessionListener);\n```\n\nor\n\n```\nawait this.target.fetchTargetInfo(this.tracingSessionListener);\n```",
+      "parentUuid": "0832af4a_01617e7c",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 46
+      },
+      "revId": "f8a478bcbc62cde6c684ba47883ee597776807ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b09756fa_beb9c305",
         "filename": "ui/src/common/recordingV2/recording_page_controller.ts",
         "patchSetId": 7
@@ -157,6 +271,30 @@
       "writtenOn": "2022-07-28T16:08:33Z",
       "side": 1,
       "message": "I think it might be more readable to make these normal member declarations.",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 47
+      },
+      "revId": "f8a478bcbc62cde6c684ba47883ee597776807ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f3d659b_7032ddd4",
+        "filename": "ui/src/common/recordingV2/recording_page_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-08-10T17:50:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b09756fa_beb9c305",
       "range": {
         "startLine": 131,
         "startChar": 0,
@@ -190,6 +328,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17563a75_e700114d",
+        "filename": "ui/src/common/recordingV2/recording_page_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-08-10T17:50:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44f591d6_303bb463",
+      "range": {
+        "startLine": 192,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 63
+      },
+      "revId": "f8a478bcbc62cde6c684ba47883ee597776807ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a90b7d7b_64c2fb8a",
@@ -203,6 +365,30 @@
       "writtenOn": "2022-07-28T16:08:33Z",
       "side": 1,
       "message": "nit: if you flip the if/else branches it\u0027s one less boolean for folks to flip in their heads when reading.",
+      "range": {
+        "startLine": 204,
+        "startChar": 8,
+        "endLine": 204,
+        "endChar": 28
+      },
+      "revId": "f8a478bcbc62cde6c684ba47883ee597776807ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "671feaee_322d8286",
+        "filename": "ui/src/common/recordingV2/recording_page_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-08-10T17:50:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a90b7d7b_64c2fb8a",
       "range": {
         "startLine": 204,
         "startChar": 8,
@@ -236,6 +422,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46b86751_bd8093da",
+        "filename": "ui/src/common/recordingV2/recording_page_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-08-10T17:50:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2dd07f2_7cbfe04d",
+      "range": {
+        "startLine": 213,
+        "startChar": 8,
+        "endLine": 213,
+        "endChar": 28
+      },
+      "revId": "f8a478bcbc62cde6c684ba47883ee597776807ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7938a85c_914b9e09",
@@ -259,6 +469,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78aeeec3_35b540c4",
+        "filename": "ui/src/common/recordingV2/recording_page_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-08-10T17:50:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7938a85c_914b9e09",
+      "range": {
+        "startLine": 344,
+        "startChar": 8,
+        "endLine": 344,
+        "endChar": 31
+      },
+      "revId": "f8a478bcbc62cde6c684ba47883ee597776807ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d18592a_f6e16555",
@@ -272,6 +506,30 @@
       "writtenOn": "2022-07-28T16:08:33Z",
       "side": 1,
       "message": "nit: For this (and also for `assertExists(this.target)`) it might be nice to have a private method like: \n\n  getTarget(): Target {\n    assertEqual(this.state in VALID_STATES_FOR_TARGET);\n    return assertExists(this.target);\n  }\n  \nthat way you narrow the amount of guessing people have to do about when this.target is valid",
+      "range": {
+        "startLine": 363,
+        "startChar": 4,
+        "endLine": 363,
+        "endChar": 44
+      },
+      "revId": "f8a478bcbc62cde6c684ba47883ee597776807ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8522e40_1ce953f9",
+        "filename": "ui/src/common/recordingV2/recording_page_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-08-10T17:50:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d18592a_f6e16555",
       "range": {
         "startLine": 363,
         "startChar": 4,
