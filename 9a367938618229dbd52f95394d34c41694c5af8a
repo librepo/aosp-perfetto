@@ -16,6 +16,29 @@
       "message": "ptal, thanks!",
       "revId": "9a367938618229dbd52f95394d34c41694c5af8a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1c739da_0756cb66",
+        "filename": "ui/src/controller/search_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-08-10T13:01:06Z",
+      "side": 1,
+      "message": "There was Lalit\u0027s doc discouraging usage of LIKE (http://docs/document/d/1K5OTcxgpIG_TTJrOUDG9YWxVneRsaw0677EWlT3GTVg?resourcekey\u003d0-twyRJ0IJNYwSzI6NCVSlbg#heading\u003dh.jkzl3mb2kwbo), is it not applicable here? Admittedly I haven\u0027t read it in detail",
+      "range": {
+        "startLine": 272,
+        "startChar": 28,
+        "endLine": 272,
+        "endChar": 53
+      },
+      "revId": "9a367938618229dbd52f95394d34c41694c5af8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
