@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b88ed79_74b665e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-08-11T17:01:05Z",
+      "side": 1,
+      "message": "Great! lgtm, thanks for your patience.\n\nOne thing (possibly for a follow up).\n\nIf the filters aren\u0027t reset by disabling the event it might be worth adding something to:\n https://source.corp.google.com/android/external/perfetto/src/traced/probes/ftrace/ftrace_controller.cc;l\u003d120\n \nto help ensure we don\u0027t leave tracing in a weird state if we crash etc ",
+      "revId": "0c088ec6a6ca145af454f66d01338d96736ee1b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
