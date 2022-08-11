@@ -39,6 +39,30 @@
       },
       "revId": "9a367938618229dbd52f95394d34c41694c5af8a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48b8ba8f_49df2ccb",
+        "filename": "ui/src/controller/search_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-08-11T15:56:02Z",
+      "side": 1,
+      "message": "Thanks! I updated the file to use GLOB :)",
+      "parentUuid": "b1c739da_0756cb66",
+      "range": {
+        "startLine": 272,
+        "startChar": 28,
+        "endLine": 272,
+        "endChar": 53
+      },
+      "revId": "9a367938618229dbd52f95394d34c41694c5af8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
