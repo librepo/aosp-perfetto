@@ -325,6 +325,12 @@ class PERFETTO_EXPORT_COMPONENT TrackEventLegacy {
                                uint32_t flags,
                                Args&&... args) PERFETTO_NO_INLINE {
     AddDebugAnnotations(&ctx, std::forward<Args>(args)...);
+    if (PhaseToType(phase) == protos::pbzero::TrackEvent::TYPE_UNSPECIFIED) {
+      // Explicitly clear the track, so that the event is not associated with
+      // the default track, but instead uses the legacy mechanism based on the
+      // phase and pid/tid override.
+      ctx.event()->set_track_uuid(0);
+    }
     if (NeedLegacyFlags(phase, flags)) {
       auto legacy_event = ctx.event()->set_legacy_event();
       SetLegacyFlags(legacy_event, phase, flags);
@@ -353,6 +359,12 @@ class PERFETTO_EXPORT_COMPONENT TrackEventLegacy {
     //
     flags |= id.id_flags();
     AddDebugAnnotations(&ctx, std::forward<Args>(args)...);
+    if (PhaseToType(phase) == protos::pbzero::TrackEvent::TYPE_UNSPECIFIED) {
+      // Explicitly clear the track, so that the event is not associated with
+      // the default track, but instead uses the legacy mechanism based on the
+      // phase and pid/tid override.
+      ctx.event()->set_track_uuid(0);
+    }
     if (NeedLegacyFlags(phase, flags)) {
       auto legacy_event = ctx.event()->set_legacy_event();
       SetLegacyFlags(legacy_event, phase, flags);
