@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "861416b8_e560bc2a",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4294,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-08-11T17:47:58Z",
+      "side": 1,
+      "message": "Manually verified these macros on chrome\u0027s in non-SDK build.\nWe are getting same results there as well. i.e. track_uuid is being set to 0 in these cases.",
+      "range": {
+        "startLine": 4294,
+        "startChar": 19,
+        "endLine": 4294,
+        "endChar": 28
+      },
+      "revId": "9424d6e03b3a96ad8a5b996f52a30df8aaeead28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
