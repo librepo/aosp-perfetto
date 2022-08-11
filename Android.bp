@@ -11944,6 +11944,28 @@ python_library {
     host_supported: true,
 }
 
+python_library {
+    name: "perfetto-trace-uri-resolver-python",
+    srcs: [
+        ":perfetto-trace-uri-resolver-python-srcs",
+    ],
+    version: {
+        py2: {
+            enabled: false,
+        },
+        py3: {
+            enabled: true,
+        },
+    },
+    host_supported: true,
+}
+
+filegroup {
+    name: "perfetto-trace-uri-resolver-python-srcs",
+    srcs: ["python/perfetto/trace_uri_resolver/*.py"],
+    path: "python",
+}
+
 filegroup {
     name: "perfetto-trace-processor-python-srcs",
     srcs: ["python/perfetto/trace_processor/*.py"],
