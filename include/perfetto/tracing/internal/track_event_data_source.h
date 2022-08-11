@@ -542,8 +542,15 @@ class TrackEventDataSource
                     return true;
                   });
             }
-            if (!on_current_thread_track)
+            if (!on_current_thread_track) {
               event_ctx.event()->set_track_uuid(track.uuid);
+            } else if (type == protos::pbzero::TrackEvent::TYPE_UNSPECIFIED) {
+              // Explicitly clear the track, so that the event is not associated
+              // with the default track, but instead uses the legacy mechanism
+              // based on the phase and pid/tid override.
+              // ctx.event()->set_track_uuid(0);
+              event_ctx.event()->set_track_uuid(0);
+            }
             WriteTrackEventArgs(std::move(event_ctx),
                                 std::forward<Arguments>(args)...);
           }  // event_ctx
