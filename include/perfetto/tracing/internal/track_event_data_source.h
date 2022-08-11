@@ -542,8 +542,11 @@ class TrackEventDataSource
                     return true;
                   });
             }
-            if (!on_current_thread_track)
+            if (!on_current_thread_track) {
               event_ctx.event()->set_track_uuid(track.uuid);
+            } else if (type == protos::pbzero::TrackEvent::TYPE_UNSPECIFIED) {
+              event_ctx.event()->set_track_uuid(0);
+            }
             WriteTrackEventArgs(std::move(event_ctx),
                                 std::forward<Arguments>(args)...);
           }  // event_ctx
