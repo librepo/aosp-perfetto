@@ -14,10 +14,11 @@
  * limitations under the License.
  */
 
-#ifndef SRC_KERNEL_UTILS_SYSCALLS_AARCH64_H_
-#define SRC_KERNEL_UTILS_SYSCALLS_AARCH64_H_
+#ifndef SRC_TRACE_PROCESSOR_IMPORTERS_SYSCALLS_SYSCALLS_AARCH64_H_
+#define SRC_TRACE_PROCESSOR_IMPORTERS_SYSCALLS_SYSCALLS_AARCH64_H_
 
 namespace perfetto {
+namespace trace_processor {
 
 // See tools/extract_linux_syscall_tables .
 constexpr const char* kSyscalls_Aarch64[] = {
@@ -317,6 +318,7 @@ constexpr const char* kSyscalls_Aarch64[] = {
     "sys_rseq",                    // 293
 };
 
+}  // namespace trace_processor
 }  // namespace perfetto
 
-#endif  // SRC_KERNEL_UTILS_SYSCALLS_AARCH64_H_
+#endif  // SRC_TRACE_PROCESSOR_IMPORTERS_SYSCALLS_SYSCALLS_AARCH64_H_

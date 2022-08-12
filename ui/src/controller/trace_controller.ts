@@ -19,6 +19,7 @@ import {
 } from '../common/actions';
 import {cacheTrace} from '../common/cache_manager';
 import {TRACE_MARGIN_TIME_S} from '../common/constants';
+import {decidePanels} from '../common/decide_panels';
 import {Engine} from '../common/engine';
 import {featureFlags, Flag, PERF_SAMPLE_FLAG} from '../common/feature_flags';
 import {HttpRpcEngine} from '../common/http_rpc_engine';
@@ -75,7 +76,6 @@ import {
 } from './flow_events_controller';
 import {globals} from './globals';
 import {LoadingManager} from './loading_manager';
-import {LogsController} from './logs_controller';
 import {MetricsController} from './metrics_controller';
 import {PivotTableReduxController} from './pivot_table_redux_controller';
 import {QueryController, QueryControllerArgs} from './query_controller';
@@ -249,10 +249,6 @@ export class TraceController extends Controller<States> {
         childControllers.push(
             Child('pivot_table_redux', PivotTableReduxController, {engine}));
 
-        childControllers.push(Child('logs', LogsController, {
-          engine,
-          app: globals,
-        }));
         childControllers.push(
             Child('traceError', TraceErrorController, {engine}));
         childControllers.push(Child('metrics', MetricsController, {engine}));
@@ -404,6 +400,7 @@ export class TraceController extends Controller<States> {
       const {pinnedTracks, tracks} = globals.state;
       if (!pinnedTracks.length && !Object.keys(tracks).length) {
         await this.listTracks();
+        await this.listPanels();
       }
     }
 
@@ -481,6 +478,11 @@ export class TraceController extends Controller<States> {
     const engine = assertExists<Engine>(this.engine);
     const actions = await decideTracks(this.engineId, engine);
     globals.dispatchMultiple(actions);
+  }
+
+  private async listPanels() {
+    this.updateStatus('Loading panels');
+    await decidePanels(assertExists(this.engine));
   }
 
   private async listThreads() {

@@ -14,13 +14,14 @@
  * limitations under the License.
  */
 
-#ifndef SRC_KERNEL_UTILS_SYSCALLS_AARCH32_H_
-#define SRC_KERNEL_UTILS_SYSCALLS_AARCH32_H_
+#ifndef SRC_TRACE_PROCESSOR_IMPORTERS_SYSCALLS_SYSCALLS_ARMEABI_H_
+#define SRC_TRACE_PROCESSOR_IMPORTERS_SYSCALLS_SYSCALLS_ARMEABI_H_
 
 namespace perfetto {
+namespace trace_processor {
 
 // See tools/extract_linux_syscall_tables .
-constexpr const char* kSyscalls_Aarch32[] = {
+constexpr const char* kSyscalls_ArmEabi[] = {
     "sys_restart_syscall",         // 0
     "sys_exit",                    // 1
     "sys_fork",                    // 2
@@ -34,7 +35,7 @@ constexpr const char* kSyscalls_Aarch32[] = {
     "sys_unlink",                  // 10
     "sys_execve",                  // 11
     "sys_chdir",                   // 12
-    "",                            // 13
+    "sys_time",                    // 13
     "sys_mknod",                   // 14
     "sys_chmod",                   // 15
     "sys_lchown",                  // 16
@@ -43,15 +44,15 @@ constexpr const char* kSyscalls_Aarch32[] = {
     "sys_lseek",                   // 19
     "sys_getpid",                  // 20
     "sys_mount",                   // 21
-    "",                            // 22
+    "sys_umount",                  // 22
     "sys_setuid",                  // 23
     "sys_getuid",                  // 24
-    "",                            // 25
+    "sys_stime",                   // 25
     "sys_ptrace",                  // 26
-    "",                            // 27
+    "sys_alarm",                   // 27
     "",                            // 28
     "sys_pause",                   // 29
-    "",                            // 30
+    "sys_utime",                   // 30
     "",                            // 31
     "",                            // 32
     "sys_access",                  // 33
@@ -97,21 +98,21 @@ constexpr const char* kSyscalls_Aarch32[] = {
     "sys_sigpending",              // 73
     "sys_sethostname",             // 74
     "sys_setrlimit",               // 75
-    "",                            // 76
+    "sys_getrlimit",               // 76
     "sys_getrusage",               // 77
     "sys_gettimeofday",            // 78
     "sys_settimeofday",            // 79
     "sys_getgroups",               // 80
     "sys_setgroups",               // 81
-    "",                            // 82
+    "sys_select",                  // 82
     "sys_symlink",                 // 83
     "",                            // 84
     "sys_readlink",                // 85
     "sys_uselib",                  // 86
     "sys_swapon",                  // 87
     "sys_reboot",                  // 88
-    "",                            // 89
-    "",                            // 90
+    "sys_readdir",                 // 89
+    "sys_mmap",                    // 90
     "sys_munmap",                  // 91
     "sys_truncate",                // 92
     "sys_ftruncate",               // 93
@@ -123,7 +124,7 @@ constexpr const char* kSyscalls_Aarch32[] = {
     "sys_statfs",                  // 99
     "sys_fstatfs",                 // 100
     "",                            // 101
-    "",                            // 102
+    "sys_socketcall",              // 102
     "sys_syslog",                  // 103
     "sys_setitimer",               // 104
     "sys_getitimer",               // 105
@@ -134,11 +135,11 @@ constexpr const char* kSyscalls_Aarch32[] = {
     "",                            // 110
     "sys_vhangup",                 // 111
     "",                            // 112
-    "",                            // 113
+    "sys_syscall",                 // 113
     "sys_wait4",                   // 114
     "sys_swapoff",                 // 115
     "sys_sysinfo",                 // 116
-    "",                            // 117
+    "sys_ipc",                     // 117
     "sys_fsync",                   // 118
     "sys_sigreturn",               // 119
     "sys_clone",                   // 120
@@ -212,7 +213,7 @@ constexpr const char* kSyscalls_Aarch32[] = {
     "",                            // 188
     "",                            // 189
     "sys_vfork",                   // 190
-    "",                            // 191
+    "sys_ugetrlimit",              // 191
     "sys_mmap2",                   // 192
     "sys_truncate64",              // 193
     "sys_ftruncate64",             // 194
@@ -362,7 +363,7 @@ constexpr const char* kSyscalls_Aarch32[] = {
     "sys_set_robust_list",         // 338
     "sys_get_robust_list",         // 339
     "sys_splice",                  // 340
-    "sys_sync_file_range2",        // 341
+    "sys_arm_sync_file_range",     // 341
     "sys_tee",                     // 342
     "sys_vmsplice",                // 343
     "sys_move_pages",              // 344
@@ -420,8 +421,10 @@ constexpr const char* kSyscalls_Aarch32[] = {
     "sys_pkey_free",               // 396
     "sys_statx",                   // 397
     "sys_rseq",                    // 398
+    "sys_io_pgetevents",           // 399
 };
 
+}  // namespace trace_processor
 }  // namespace perfetto
 
-#endif  // SRC_KERNEL_UTILS_SYSCALLS_AARCH32_H_
+#endif  // SRC_TRACE_PROCESSOR_IMPORTERS_SYSCALLS_SYSCALLS_ARMEABI_H_
