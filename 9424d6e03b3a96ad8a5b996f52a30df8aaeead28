@@ -3,6 +3,63 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a2f61e1c_3f25e754",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-08-12T08:59:47Z",
+      "side": 1,
+      "message": "Didn\u0027t know if you wanted me to take a look yet or not (sorry if I\u0027m too early 😊)",
+      "revId": "9424d6e03b3a96ad8a5b996f52a30df8aaeead28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24c22196_0417670e",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-08-12T08:59:47Z",
+      "side": 1,
+      "message": "I think it may make sense to add a `PERFETTO_DCHECK(type !\u003d protos::pbzero::TrackEvent::TYPE_UNSPECIFIED)` here. An alternative may be to turn the if/else around.\n\n```\n            if (type \u003d\u003d protos::pbzero::TrackEvent::TYPE_UNSPECIFIED) {\n              // Explicitly clear the track, so that the event is not associated\n              // with the default track, but instead uses the legacy mechanism\n              // based on the phase and pid/tid override.\n              event_ctx.event()-\u003eset_track_uuid(0);\n            } else if (!on_current_thread_track) {\n              event_ctx.event()-\u003eset_track_uuid(track.uuid);\n            }\n```\n\nI think the only case where this is important is when you supply pid + tid overrides, which should fall back to the legacy event and thus should specify track_uuid \u003d 0. AFAICT, they will with your code too (thus the DCHECK would be fine), because of the `((flags)\u0026TRACE_EVENT_FLAG_HAS_PROCESS_ID)` check here: https://cs.android.com/android/platform/superproject/+/master:external/perfetto/include/perfetto/tracing/track_event_legacy.h;drc\u003d9b143f6d72c79081eb79f7588eff3283057c9541;l\u003d500",
+      "revId": "9424d6e03b3a96ad8a5b996f52a30df8aaeead28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01fa32a7_0a1080c3",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-08-12T08:59:47Z",
+      "side": 1,
+      "message": "nit: remove 😊",
+      "range": {
+        "startLine": 551,
+        "startChar": 0,
+        "endLine": 551,
+        "endChar": 48
+      },
+      "revId": "9424d6e03b3a96ad8a5b996f52a30df8aaeead28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "861416b8_e560bc2a",
         "filename": "src/tracing/test/api_integrationtest.cc",
         "patchSetId": 6
