@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ef953cb_c73f89cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2022-08-12T02:17:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e22be66d_43d76fc2",
+      "revId": "502ede20536773f20518c3a77d995a8061ea243c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3078f01_3914bec6",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-08-11T16:16:34Z",
       "side": 1,
       "message": "SUPER minor, but can we tweak this string and the other one to \"dex2oat running during launch\" -- just to make the string shorter?",
+      "range": {
+        "startLine": 307,
+        "startChar": 16,
+        "endLine": 307,
+        "endChar": 56
+      },
+      "revId": "502ede20536773f20518c3a77d995a8061ea243c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97f12c6f_d58ed589",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2022-08-12T02:17:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3078f01_3914bec6",
       "range": {
         "startLine": 307,
         "startChar": 16,
