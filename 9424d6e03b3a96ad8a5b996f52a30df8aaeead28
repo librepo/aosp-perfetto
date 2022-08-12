@@ -71,6 +71,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7472cf75_b24ecdf5",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-08-12T09:32:54Z",
+      "side": 1,
+      "message": "So, i would say, we can keep the if-else this way only for now ?",
+      "parentUuid": "75e4fc2d_94072dae",
+      "revId": "9424d6e03b3a96ad8a5b996f52a30df8aaeead28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01fa32a7_0a1080c3",
