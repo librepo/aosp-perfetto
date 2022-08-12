@@ -16,6 +16,23 @@
       "message": "+Lalit or Anna for stamp",
       "revId": "28bf1c522229763039698736322d416c11690362",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d15beab6_23b3777d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-08-12T17:17:14Z",
+      "side": 1,
+      "message": "What would be the impact of this revert? Would opening old proto traces (pre-M91) fail?",
+      "revId": "28bf1c522229763039698736322d416c11690362",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
