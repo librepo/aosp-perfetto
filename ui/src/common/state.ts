@@ -352,11 +352,6 @@ type Selection =
      AreaSelection|PerfSamplesSelection)&{trackId?: string};
 export type SelectionKind = Selection['kind'];  // 'THREAD_STATE' | 'SLICE' ...
 
-export interface LogsPagination {
-  offset: number;
-  count: number;
-}
-
 export interface RecordingTarget {
   name: string;
   os: TargetOs;
@@ -505,7 +500,6 @@ export interface State {
   status: Status;
   currentSelection: Selection|null;
   currentFlamegraphState: FlamegraphState|null;
-  logsPagination: LogsPagination;
   traceConversionInProgress: boolean;
   visualisedArgs: string[];
 

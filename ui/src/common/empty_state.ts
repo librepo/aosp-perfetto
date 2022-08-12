@@ -128,11 +128,6 @@ export function createEmptyState(): State {
       },
     },
 
-    logsPagination: {
-      offset: 0,
-      count: 0,
-    },
-
     status: {msg: '', timestamp: 0},
     currentSelection: null,
     currentFlamegraphState: null,
