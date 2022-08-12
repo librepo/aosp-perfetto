@@ -17,6 +17,7 @@
 
 #include <sys/utsname.h>
 
+#include "perfetto/base/build_config.h"
 #include "src/kernel_utils/syscalls_aarch32.h"
 #include "src/kernel_utils/syscalls_aarch64.h"
 #include "src/kernel_utils/syscalls_armeabi.h"
@@ -80,11 +81,15 @@ Architecture SyscallTable::ArchFromString(base::StringView machine) {
 }
 
 SyscallTable SyscallTable::FromCurrentArch() {
-  struct utsname uname_info;
   Architecture arch = kUnknown;
+
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) || \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+  struct utsname uname_info;
   if (uname(&uname_info) == 0) {
     arch = ArchFromString(uname_info.machine);
   }
+#endif
 
   return SyscallTable(arch);
 }
