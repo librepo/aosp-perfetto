@@ -16,7 +16,6 @@
 
 #include "src/trace_processor/importers/proto/proto_importer_module.h"
 
-#include "src/trace_processor/timestamped_trace_piece.h"
 #include "src/trace_processor/types/trace_processor_context.h"
 
 namespace perfetto {
@@ -37,8 +36,46 @@ ModuleResult ProtoImporterModule::TokenizePacket(
 
 void ProtoImporterModule::ParsePacket(
     const protos::pbzero::TracePacket_Decoder&,
-    const TimestampedTracePiece&,
-    uint32_t /*field_id*/) {}
+    int64_t /*ts*/,
+    const TracePacketData&,
+    uint32_t /*field_id*/) {
+  PERFETTO_FATAL("Wrong parser type");
+}
+void ProtoImporterModule::ParsePacket(
+    const protos::pbzero::TracePacket_Decoder&,
+    int64_t /*ts*/,
+    const FtraceEventData&,
+    uint32_t /*field_id*/) {
+  PERFETTO_FATAL("Wrong parser type");
+}
+void ProtoImporterModule::ParsePacket(
+    const protos::pbzero::TracePacket_Decoder&,
+    int64_t /*ts*/,
+    std::string,
+    uint32_t /*field_id*/) {
+  PERFETTO_FATAL("Wrong parser type");
+}
+void ProtoImporterModule::ParsePacket(
+    const protos::pbzero::TracePacket_Decoder&,
+    int64_t /*ts*/,
+    const FuchsiaRecord&,
+    uint32_t /*field_id*/) {
+  PERFETTO_FATAL("Wrong parser type");
+}
+void ProtoImporterModule::ParsePacket(
+    const protos::pbzero::TracePacket_Decoder&,
+    int64_t /*ts*/,
+    const TrackEventData&,
+    uint32_t /*field_id*/) {
+  PERFETTO_FATAL("Wrong parser type");
+}
+void ProtoImporterModule::ParsePacket(
+    const protos::pbzero::TracePacket_Decoder&,
+    int64_t /*ts*/,
+    const SystraceLine&,
+    uint32_t /*field_id*/) {
+  PERFETTO_FATAL("Wrong parser type");
+}
 
 void ProtoImporterModule::ParseTraceConfig(
     const protos::pbzero::TraceConfig_Decoder&) {}

@@ -483,14 +483,383 @@ void FtraceParser::ParseFtraceStats(ConstBytes blob) {
   }
 }
 
-PERFETTO_ALWAYS_INLINE
 util::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
-                                            const TimestampedTracePiece& ttp) {
-  int64_t ts = ttp.timestamp;
+                                            int64_t ts,
+                                            const FtraceEventData& data) {
+  FirstFtraceParser();
+  if (PERFETTO_UNLIKELY(ts < drop_ftrace_data_before_ts_)) {
+    context_->storage->IncrementStats(
+        stats::ftrace_packet_before_tracing_start);
+    return util::OkStatus();
+  }
+  using protos::pbzero::FtraceEvent;
+  const TraceBlobView& event = data.event;
+  PacketSequenceStateGeneration* seq_state = data.sequence_state.get();
+  ProtoDecoder decoder(event.data(), event.length());
+  uint64_t raw_pid = 0;
+  if (auto pid_field = decoder.FindField(FtraceEvent::kPidFieldNumber)) {
+    raw_pid = pid_field.as_uint64();
+  } else {
+    return util::ErrStatus("Pid field not found in ftrace packet");
+  }
+  uint32_t pid = static_cast<uint32_t>(raw_pid);
 
-  // On the first ftrace packet, check the metadata table for the
-  // ts of the event which is specified in the config. If it exists we can use
-  // it to filter out ftrace packets which happen earlier than it.
+  for (auto fld = decoder.ReadField(); fld.valid(); fld = decoder.ReadField()) {
+    bool is_metadata_field = fld.id() == FtraceEvent::kPidFieldNumber ||
+                             fld.id() == FtraceEvent::kTimestampFieldNumber;
+    if (is_metadata_field)
+      continue;
+
+    ConstBytes fld_bytes = fld.as_bytes();
+    if (fld.id() == FtraceEvent::kGenericFieldNumber) {
+      ParseGenericFtrace(ts, cpu, pid, fld_bytes);
+    } else if (fld.id() != FtraceEvent::kSchedSwitchFieldNumber) {
+      // sched_switch parsing populates the raw table by itself
+      ParseTypedFtraceToRaw(fld.id(), ts, cpu, pid, fld_bytes, seq_state);
+    }
+
+    switch (fld.id()) {
+      case FtraceEvent::kSchedSwitchFieldNumber: {
+        ParseSchedSwitch(cpu, ts, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kSchedWakingFieldNumber: {
+        ParseSchedWaking(ts, pid, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kSchedProcessFreeFieldNumber: {
+        ParseSchedProcessFree(ts, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kCpuFrequencyFieldNumber: {
+        ParseCpuFreq(ts, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kGpuFrequencyFieldNumber: {
+        ParseGpuFreq(ts, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kCpuIdleFieldNumber: {
+        ParseCpuIdle(ts, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kPrintFieldNumber: {
+        ParsePrint(ts, pid, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kZeroFieldNumber: {
+        ParseZero(ts, pid, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kRssStatThrottledFieldNumber:
+      case FtraceEvent::kRssStatFieldNumber: {
+        rss_stat_tracker_.ParseRssStat(ts, fld.id(), pid, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kIonHeapGrowFieldNumber: {
+        ParseIonHeapGrowOrShrink(ts, pid, fld_bytes, true);
+        break;
+      }
+      case FtraceEvent::kIonHeapShrinkFieldNumber: {
+        ParseIonHeapGrowOrShrink(ts, pid, fld_bytes, false);
+        break;
+      }
+      case FtraceEvent::kIonStatFieldNumber: {
+        ParseIonStat(ts, pid, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kDmaHeapStatFieldNumber: {
+        ParseDmaHeapStat(ts, pid, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kSignalGenerateFieldNumber: {
+        ParseSignalGenerate(ts, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kSignalDeliverFieldNumber: {
+        ParseSignalDeliver(ts, pid, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kOomScoreAdjUpdateFieldNumber: {
+        ParseOOMScoreAdjUpdate(ts, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kMarkVictimFieldNumber: {
+        ParseOOMKill(ts, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kMmEventRecordFieldNumber: {
+        ParseMmEventRecord(ts, pid, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kSysEnterFieldNumber: {
+        ParseSysEvent(ts, pid, true, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kSysExitFieldNumber: {
+        ParseSysEvent(ts, pid, false, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kTaskNewtaskFieldNumber: {
+        ParseTaskNewTask(ts, pid, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kTaskRenameFieldNumber: {
+        ParseTaskRename(fld_bytes);
+        break;
+      }
+      case FtraceEvent::kBinderTransactionFieldNumber: {
+        ParseBinderTransaction(ts, pid, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kBinderTransactionReceivedFieldNumber: {
+        ParseBinderTransactionReceived(ts, pid, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kBinderTransactionAllocBufFieldNumber: {
+        ParseBinderTransactionAllocBuf(ts, pid, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kBinderLockFieldNumber: {
+        ParseBinderLock(ts, pid, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kBinderUnlockFieldNumber: {
+        ParseBinderUnlock(ts, pid, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kBinderLockedFieldNumber: {
+        ParseBinderLocked(ts, pid, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kSdeTracingMarkWriteFieldNumber: {
+        ParseSdeTracingMarkWrite(ts, pid, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kClockSetRateFieldNumber: {
+        ParseClockSetRate(ts, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kClockEnableFieldNumber: {
+        ParseClockEnable(ts, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kClockDisableFieldNumber: {
+        ParseClockDisable(ts, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kScmCallStartFieldNumber: {
+        ParseScmCallStart(ts, pid, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kScmCallEndFieldNumber: {
+        ParseScmCallEnd(ts, pid, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kMmVmscanDirectReclaimBeginFieldNumber: {
+        ParseDirectReclaimBegin(ts, pid, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kMmVmscanDirectReclaimEndFieldNumber: {
+        ParseDirectReclaimEnd(ts, pid, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kWorkqueueExecuteStartFieldNumber: {
+        ParseWorkqueueExecuteStart(cpu, ts, pid, fld_bytes, seq_state);
+        break;
+      }
+      case FtraceEvent::kWorkqueueExecuteEndFieldNumber: {
+        ParseWorkqueueExecuteEnd(ts, pid, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kIrqHandlerEntryFieldNumber: {
+        ParseIrqHandlerEntry(cpu, ts, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kIrqHandlerExitFieldNumber: {
+        ParseIrqHandlerExit(cpu, ts, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kSoftirqEntryFieldNumber: {
+        ParseSoftIrqEntry(cpu, ts, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kSoftirqExitFieldNumber: {
+        ParseSoftIrqExit(cpu, ts, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kGpuMemTotalFieldNumber: {
+        ParseGpuMemTotal(ts, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kThermalTemperatureFieldNumber: {
+        ParseThermalTemperature(ts, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kCdevUpdateFieldNumber: {
+        ParseCdevUpdate(ts, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kSchedBlockedReasonFieldNumber: {
+        ParseSchedBlockedReason(fld_bytes, seq_state);
+        break;
+      }
+      case FtraceEvent::kFastrpcDmaStatFieldNumber: {
+        ParseFastRpcDmaStat(ts, pid, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kG2dTracingMarkWriteFieldNumber: {
+        ParseG2dTracingMarkWrite(ts, pid, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kDpuTracingMarkWriteFieldNumber: {
+        ParseDpuTracingMarkWrite(ts, pid, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kMaliTracingMarkWriteFieldNumber: {
+        ParseMaliTracingMarkWrite(ts, pid, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kCpuhpPauseFieldNumber: {
+        ParseCpuhpPause(ts, pid, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kNetifReceiveSkbFieldNumber: {
+        ParseNetifReceiveSkb(cpu, ts, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kNetDevXmitFieldNumber: {
+        ParseNetDevXmit(cpu, ts, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kInetSockSetStateFieldNumber: {
+        ParseInetSockSetState(ts, pid, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kTcpRetransmitSkbFieldNumber: {
+        ParseTcpRetransmitSkb(ts, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kNapiGroReceiveEntryFieldNumber: {
+        ParseNapiGroReceiveEntry(cpu, ts, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kNapiGroReceiveExitFieldNumber: {
+        ParseNapiGroReceiveExit(cpu, ts, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kCpuFrequencyLimitsFieldNumber: {
+        ParseCpuFrequencyLimits(ts, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kKfreeSkbFieldNumber: {
+        ParseKfreeSkb(ts, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kCrosEcSensorhubDataFieldNumber: {
+        ParseCrosEcSensorhubData(ts, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kUfshcdCommandFieldNumber: {
+        ParseUfshcdCommand(ts, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kWakeupSourceActivateFieldNumber: {
+        ParseWakeSourceActivate(ts, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kWakeupSourceDeactivateFieldNumber: {
+        ParseWakeSourceDeactivate(ts, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kUfshcdClkGatingFieldNumber: {
+        ParseUfshcdClkGating(ts, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kSuspendResumeFieldNumber: {
+        ParseSuspendResume(ts, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kDrmVblankEventFieldNumber:
+      case FtraceEvent::kDrmVblankEventDeliveredFieldNumber:
+      case FtraceEvent::kDrmSchedJobFieldNumber:
+      case FtraceEvent::kDrmRunJobFieldNumber:
+      case FtraceEvent::kDrmSchedProcessJobFieldNumber:
+      case FtraceEvent::kDmaFenceInitFieldNumber:
+      case FtraceEvent::kDmaFenceEmitFieldNumber:
+      case FtraceEvent::kDmaFenceSignaledFieldNumber:
+      case FtraceEvent::kDmaFenceWaitStartFieldNumber:
+      case FtraceEvent::kDmaFenceWaitEndFieldNumber: {
+        drm_tracker_.ParseDrm(ts, fld.id(), pid, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kF2fsIostatFieldNumber: {
+        iostat_tracker_.ParseF2fsIostat(ts, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kF2fsIostatLatencyFieldNumber: {
+        iostat_tracker_.ParseF2fsIostatLatency(ts, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kSchedCpuUtilCfsFieldNumber: {
+        ParseSchedCpuUtilCfs(ts, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kI2cReadFieldNumber: {
+        ParseI2cReadEvent(ts, pid, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kI2cWriteFieldNumber: {
+        ParseI2cWriteEvent(ts, pid, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kI2cResultFieldNumber: {
+        ParseI2cResultEvent(ts, pid, fld_bytes);
+        break;
+      }
+      default:
+        break;
+    }
+  }
+
+  PERFETTO_DCHECK(!decoder.bytes_left());
+  return util::OkStatus();
+}
+util::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
+                                            int64_t ts,
+                                            const InlineSchedSwitch& data) {
+  FirstFtraceParser();
+  if (PERFETTO_UNLIKELY(ts < drop_ftrace_data_before_ts_)) {
+    context_->storage->IncrementStats(
+        stats::ftrace_packet_before_tracing_start);
+    return util::OkStatus();
+  }
+
+  using protos::pbzero::FtraceEvent;
+  SchedEventTracker* sched_tracker = SchedEventTracker::GetOrCreate(context_);
+  sched_tracker->PushSchedSwitchCompact(cpu, ts, data.prev_state,
+                                        static_cast<uint32_t>(data.next_pid),
+                                        data.next_prio, data.next_comm);
+  return util::OkStatus();
+}
+util::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
+                                            int64_t ts,
+                                            const InlineSchedWaking& data) {
+  FirstFtraceParser();
+  if (PERFETTO_UNLIKELY(ts < drop_ftrace_data_before_ts_)) {
+    context_->storage->IncrementStats(
+        stats::ftrace_packet_before_tracing_start);
+    return util::OkStatus();
+  }
+  using protos::pbzero::FtraceEvent;
+  SchedEventTracker* sched_tracker = SchedEventTracker::GetOrCreate(context_);
+  sched_tracker->PushSchedWakingCompact(cpu, ts,
+                                        static_cast<uint32_t>(data.pid),
+                                        data.target_cpu, data.prio, data.comm);
+  return util::OkStatus();
+}
+
+void FtraceParser::FirstFtraceParser() {
   if (PERFETTO_UNLIKELY(!has_seen_first_ftrace_packet_)) {
     DropFtraceDataBefore drop_before = context_->config.drop_ftrace_data_before;
     switch (drop_before) {
@@ -515,367 +884,6 @@ util::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
     }
     has_seen_first_ftrace_packet_ = true;
   }
-
-  if (PERFETTO_UNLIKELY(ts < drop_ftrace_data_before_ts_)) {
-    context_->storage->IncrementStats(
-        stats::ftrace_packet_before_tracing_start);
-    return util::OkStatus();
-  }
-
-  using protos::pbzero::FtraceEvent;
-  SchedEventTracker* sched_tracker = SchedEventTracker::GetOrCreate(context_);
-
-  // Handle the (optional) alternative encoding format for sched_switch.
-  if (ttp.type == TimestampedTracePiece::Type::kInlineSchedSwitch) {
-    const auto& event = ttp.sched_switch;
-    sched_tracker->PushSchedSwitchCompact(cpu, ts, event.prev_state,
-                                          static_cast<uint32_t>(event.next_pid),
-                                          event.next_prio, event.next_comm);
-    return util::OkStatus();
-  }
-
-  // Handle the (optional) alternative encoding format for sched_waking.
-  if (ttp.type == TimestampedTracePiece::Type::kInlineSchedWaking) {
-    const auto& event = ttp.sched_waking;
-    sched_tracker->PushSchedWakingCompact(
-        cpu, ts, static_cast<uint32_t>(event.pid), event.target_cpu, event.prio,
-        event.comm);
-    return util::OkStatus();
-  }
-
-  PERFETTO_DCHECK(ttp.type == TimestampedTracePiece::Type::kFtraceEvent);
-  const TraceBlobView& event = ttp.ftrace_event.event;
-  PacketSequenceStateGeneration* seq_state =
-      ttp.ftrace_event.sequence_state.get();
-  ProtoDecoder decoder(event.data(), event.length());
-  uint64_t raw_pid = 0;
-  if (auto pid_field = decoder.FindField(FtraceEvent::kPidFieldNumber)) {
-    raw_pid = pid_field.as_uint64();
-  } else {
-    return util::ErrStatus("Pid field not found in ftrace packet");
-  }
-  uint32_t pid = static_cast<uint32_t>(raw_pid);
-
-  for (auto fld = decoder.ReadField(); fld.valid(); fld = decoder.ReadField()) {
-    bool is_metadata_field = fld.id() == FtraceEvent::kPidFieldNumber ||
-                             fld.id() == FtraceEvent::kTimestampFieldNumber;
-    if (is_metadata_field)
-      continue;
-
-    ConstBytes data = fld.as_bytes();
-    if (fld.id() == FtraceEvent::kGenericFieldNumber) {
-      ParseGenericFtrace(ts, cpu, pid, data);
-    } else if (fld.id() != FtraceEvent::kSchedSwitchFieldNumber) {
-      // sched_switch parsing populates the raw table by itself
-      ParseTypedFtraceToRaw(fld.id(), ts, cpu, pid, data, seq_state);
-    }
-
-    switch (fld.id()) {
-      case FtraceEvent::kSchedSwitchFieldNumber: {
-        ParseSchedSwitch(cpu, ts, data);
-        break;
-      }
-      case FtraceEvent::kSchedWakingFieldNumber: {
-        ParseSchedWaking(ts, pid, data);
-        break;
-      }
-      case FtraceEvent::kSchedProcessFreeFieldNumber: {
-        ParseSchedProcessFree(ts, data);
-        break;
-      }
-      case FtraceEvent::kCpuFrequencyFieldNumber: {
-        ParseCpuFreq(ts, data);
-        break;
-      }
-      case FtraceEvent::kGpuFrequencyFieldNumber: {
-        ParseGpuFreq(ts, data);
-        break;
-      }
-      case FtraceEvent::kCpuIdleFieldNumber: {
-        ParseCpuIdle(ts, data);
-        break;
-      }
-      case FtraceEvent::kPrintFieldNumber: {
-        ParsePrint(ts, pid, data);
-        break;
-      }
-      case FtraceEvent::kZeroFieldNumber: {
-        ParseZero(ts, pid, data);
-        break;
-      }
-      case FtraceEvent::kRssStatThrottledFieldNumber:
-      case FtraceEvent::kRssStatFieldNumber: {
-        rss_stat_tracker_.ParseRssStat(ts, fld.id(), pid, data);
-        break;
-      }
-      case FtraceEvent::kIonHeapGrowFieldNumber: {
-        ParseIonHeapGrowOrShrink(ts, pid, data, true);
-        break;
-      }
-      case FtraceEvent::kIonHeapShrinkFieldNumber: {
-        ParseIonHeapGrowOrShrink(ts, pid, data, false);
-        break;
-      }
-      case FtraceEvent::kIonStatFieldNumber: {
-        ParseIonStat(ts, pid, data);
-        break;
-      }
-      case FtraceEvent::kDmaHeapStatFieldNumber: {
-        ParseDmaHeapStat(ts, pid, data);
-        break;
-      }
-      case FtraceEvent::kSignalGenerateFieldNumber: {
-        ParseSignalGenerate(ts, data);
-        break;
-      }
-      case FtraceEvent::kSignalDeliverFieldNumber: {
-        ParseSignalDeliver(ts, pid, data);
-        break;
-      }
-      case FtraceEvent::kOomScoreAdjUpdateFieldNumber: {
-        ParseOOMScoreAdjUpdate(ts, data);
-        break;
-      }
-      case FtraceEvent::kMarkVictimFieldNumber: {
-        ParseOOMKill(ts, data);
-        break;
-      }
-      case FtraceEvent::kMmEventRecordFieldNumber: {
-        ParseMmEventRecord(ts, pid, data);
-        break;
-      }
-      case FtraceEvent::kSysEnterFieldNumber: {
-        ParseSysEvent(ts, pid, true, data);
-        break;
-      }
-      case FtraceEvent::kSysExitFieldNumber: {
-        ParseSysEvent(ts, pid, false, data);
-        break;
-      }
-      case FtraceEvent::kTaskNewtaskFieldNumber: {
-        ParseTaskNewTask(ts, pid, data);
-        break;
-      }
-      case FtraceEvent::kTaskRenameFieldNumber: {
-        ParseTaskRename(data);
-        break;
-      }
-      case FtraceEvent::kBinderTransactionFieldNumber: {
-        ParseBinderTransaction(ts, pid, data);
-        break;
-      }
-      case FtraceEvent::kBinderTransactionReceivedFieldNumber: {
-        ParseBinderTransactionReceived(ts, pid, data);
-        break;
-      }
-      case FtraceEvent::kBinderTransactionAllocBufFieldNumber: {
-        ParseBinderTransactionAllocBuf(ts, pid, data);
-        break;
-      }
-      case FtraceEvent::kBinderLockFieldNumber: {
-        ParseBinderLock(ts, pid, data);
-        break;
-      }
-      case FtraceEvent::kBinderUnlockFieldNumber: {
-        ParseBinderUnlock(ts, pid, data);
-        break;
-      }
-      case FtraceEvent::kBinderLockedFieldNumber: {
-        ParseBinderLocked(ts, pid, data);
-        break;
-      }
-      case FtraceEvent::kSdeTracingMarkWriteFieldNumber: {
-        ParseSdeTracingMarkWrite(ts, pid, data);
-        break;
-      }
-      case FtraceEvent::kClockSetRateFieldNumber: {
-        ParseClockSetRate(ts, data);
-        break;
-      }
-      case FtraceEvent::kClockEnableFieldNumber: {
-        ParseClockEnable(ts, data);
-        break;
-      }
-      case FtraceEvent::kClockDisableFieldNumber: {
-        ParseClockDisable(ts, data);
-        break;
-      }
-      case FtraceEvent::kScmCallStartFieldNumber: {
-        ParseScmCallStart(ts, pid, data);
-        break;
-      }
-      case FtraceEvent::kScmCallEndFieldNumber: {
-        ParseScmCallEnd(ts, pid, data);
-        break;
-      }
-      case FtraceEvent::kMmVmscanDirectReclaimBeginFieldNumber: {
-        ParseDirectReclaimBegin(ts, pid, data);
-        break;
-      }
-      case FtraceEvent::kMmVmscanDirectReclaimEndFieldNumber: {
-        ParseDirectReclaimEnd(ts, pid, data);
-        break;
-      }
-      case FtraceEvent::kWorkqueueExecuteStartFieldNumber: {
-        ParseWorkqueueExecuteStart(cpu, ts, pid, data, seq_state);
-        break;
-      }
-      case FtraceEvent::kWorkqueueExecuteEndFieldNumber: {
-        ParseWorkqueueExecuteEnd(ts, pid, data);
-        break;
-      }
-      case FtraceEvent::kIrqHandlerEntryFieldNumber: {
-        ParseIrqHandlerEntry(cpu, ts, data);
-        break;
-      }
-      case FtraceEvent::kIrqHandlerExitFieldNumber: {
-        ParseIrqHandlerExit(cpu, ts, data);
-        break;
-      }
-      case FtraceEvent::kSoftirqEntryFieldNumber: {
-        ParseSoftIrqEntry(cpu, ts, data);
-        break;
-      }
-      case FtraceEvent::kSoftirqExitFieldNumber: {
-        ParseSoftIrqExit(cpu, ts, data);
-        break;
-      }
-      case FtraceEvent::kGpuMemTotalFieldNumber: {
-        ParseGpuMemTotal(ts, data);
-        break;
-      }
-      case FtraceEvent::kThermalTemperatureFieldNumber: {
-        ParseThermalTemperature(ts, data);
-        break;
-      }
-      case FtraceEvent::kCdevUpdateFieldNumber: {
-        ParseCdevUpdate(ts, data);
-        break;
-      }
-      case FtraceEvent::kSchedBlockedReasonFieldNumber: {
-        ParseSchedBlockedReason(data, seq_state);
-        break;
-      }
-      case FtraceEvent::kFastrpcDmaStatFieldNumber: {
-        ParseFastRpcDmaStat(ts, pid, data);
-        break;
-      }
-      case FtraceEvent::kG2dTracingMarkWriteFieldNumber: {
-        ParseG2dTracingMarkWrite(ts, pid, data);
-        break;
-      }
-      case FtraceEvent::kDpuTracingMarkWriteFieldNumber: {
-        ParseDpuTracingMarkWrite(ts, pid, data);
-        break;
-      }
-      case FtraceEvent::kMaliTracingMarkWriteFieldNumber: {
-        ParseMaliTracingMarkWrite(ts, pid, data);
-        break;
-      }
-      case FtraceEvent::kCpuhpPauseFieldNumber: {
-        ParseCpuhpPause(ts, pid, data);
-        break;
-      }
-      case FtraceEvent::kNetifReceiveSkbFieldNumber: {
-        ParseNetifReceiveSkb(cpu, ts, data);
-        break;
-      }
-      case FtraceEvent::kNetDevXmitFieldNumber: {
-        ParseNetDevXmit(cpu, ts, data);
-        break;
-      }
-      case FtraceEvent::kInetSockSetStateFieldNumber: {
-        ParseInetSockSetState(ts, pid, data);
-        break;
-      }
-      case FtraceEvent::kTcpRetransmitSkbFieldNumber: {
-        ParseTcpRetransmitSkb(ts, data);
-        break;
-      }
-      case FtraceEvent::kNapiGroReceiveEntryFieldNumber: {
-        ParseNapiGroReceiveEntry(cpu, ts, data);
-        break;
-      }
-      case FtraceEvent::kNapiGroReceiveExitFieldNumber: {
-        ParseNapiGroReceiveExit(cpu, ts, data);
-        break;
-      }
-      case FtraceEvent::kCpuFrequencyLimitsFieldNumber: {
-        ParseCpuFrequencyLimits(ts, data);
-        break;
-      }
-      case FtraceEvent::kKfreeSkbFieldNumber: {
-        ParseKfreeSkb(ts, data);
-        break;
-      }
-      case FtraceEvent::kCrosEcSensorhubDataFieldNumber: {
-        ParseCrosEcSensorhubData(ts, data);
-        break;
-      }
-      case FtraceEvent::kUfshcdCommandFieldNumber: {
-        ParseUfshcdCommand(ts, data);
-        break;
-      }
-      case FtraceEvent::kWakeupSourceActivateFieldNumber: {
-        ParseWakeSourceActivate(ts, data);
-        break;
-      }
-      case FtraceEvent::kWakeupSourceDeactivateFieldNumber: {
-        ParseWakeSourceDeactivate(ts, data);
-        break;
-      }
-      case FtraceEvent::kUfshcdClkGatingFieldNumber: {
-        ParseUfshcdClkGating(ts, data);
-        break;
-      }
-      case FtraceEvent::kSuspendResumeFieldNumber: {
-        ParseSuspendResume(ts, data);
-        break;
-      }
-      case FtraceEvent::kDrmVblankEventFieldNumber:
-      case FtraceEvent::kDrmVblankEventDeliveredFieldNumber:
-      case FtraceEvent::kDrmSchedJobFieldNumber:
-      case FtraceEvent::kDrmRunJobFieldNumber:
-      case FtraceEvent::kDrmSchedProcessJobFieldNumber:
-      case FtraceEvent::kDmaFenceInitFieldNumber:
-      case FtraceEvent::kDmaFenceEmitFieldNumber:
-      case FtraceEvent::kDmaFenceSignaledFieldNumber:
-      case FtraceEvent::kDmaFenceWaitStartFieldNumber:
-      case FtraceEvent::kDmaFenceWaitEndFieldNumber: {
-        drm_tracker_.ParseDrm(ts, fld.id(), pid, data);
-        break;
-      }
-      case FtraceEvent::kF2fsIostatFieldNumber: {
-        iostat_tracker_.ParseF2fsIostat(ts, data);
-        break;
-      }
-      case FtraceEvent::kF2fsIostatLatencyFieldNumber: {
-        iostat_tracker_.ParseF2fsIostatLatency(ts, data);
-        break;
-      }
-      case FtraceEvent::kSchedCpuUtilCfsFieldNumber: {
-        ParseSchedCpuUtilCfs(ts, data);
-        break;
-      }
-      case FtraceEvent::kI2cReadFieldNumber: {
-        ParseI2cReadEvent(ts, pid, data);
-        break;
-      }
-      case FtraceEvent::kI2cWriteFieldNumber: {
-        ParseI2cWriteEvent(ts, pid, data);
-        break;
-      }
-      case FtraceEvent::kI2cResultFieldNumber: {
-        ParseI2cResultEvent(ts, pid, data);
-        break;
-      }
-      default:
-        break;
-    }
-  }
-
-  PERFETTO_DCHECK(!decoder.bytes_left());
-  return util::OkStatus();
 }
 
 void FtraceParser::ParseGenericFtrace(int64_t ts,
@@ -2135,20 +2143,17 @@ void FtraceParser::ParseUfshcdCommand(int64_t timestamp,
 
   // Parse ufs command tag
   base::StackString<32> cmd_track_name("io.ufs.command.tag[%03d]", evt.tag());
-  auto async_track =
-    context_->async_track_set_tracker->InternGlobalTrackSet(
-    context_->storage->InternString(cmd_track_name.string_view()));
+  auto async_track = context_->async_track_set_tracker->InternGlobalTrackSet(
+      context_->storage->InternString(cmd_track_name.string_view()));
   if (evt.str_t() == 0) {
     std::string ufs_op_str = GetUfsCmdString(evt.opcode(), evt.group_id());
-    StringId ufs_slice_name = context_->storage->InternString(
-      base::StringView(ufs_op_str));
-    TrackId start_id =
-      context_->async_track_set_tracker->Begin(async_track, 0);
+    StringId ufs_slice_name =
+        context_->storage->InternString(base::StringView(ufs_op_str));
+    TrackId start_id = context_->async_track_set_tracker->Begin(async_track, 0);
     context_->slice_tracker->Begin(timestamp, start_id, kNullStringId,
                                    ufs_slice_name);
   } else {
-    TrackId end_id =
-      context_->async_track_set_tracker->End(async_track, 0);
+    TrackId end_id = context_->async_track_set_tracker->End(async_track, 0);
     context_->slice_tracker->End(timestamp, end_id);
   }
 }
