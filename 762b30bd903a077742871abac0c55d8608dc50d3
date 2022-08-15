@@ -34,6 +34,24 @@
       "parentUuid": "486cc871_b5903a68",
       "revId": "762b30bd903a077742871abac0c55d8608dc50d3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecda87dd_165f6385",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-08-15T23:28:36Z",
+      "side": 1,
+      "message": "I don\u0027t think there\u0027s any way to know unfortunately. The two that I mentioned are being fixed at least, but I spotted some potential breakage in google3.\n\nThis one is particularly tricky since apps can\u0027t support both v28 and pre-v28 with the same code since it\u0027s a breaking change both ways, so the fix needs to be landed atomically with the roll to v28.\n\nI think we should be more careful about hard compat breaks like this. Hyrum\u0027s law doesn\u0027t take prisoners you know :)",
+      "parentUuid": "252f84da_0453dc17",
+      "revId": "762b30bd903a077742871abac0c55d8608dc50d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
