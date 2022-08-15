@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67dc9679_51c5b111",
+        "filename": "src/trace_processor/importers/common/trace_parser.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-08-15T17:33:36Z",
+      "side": 1,
+      "message": "Shouldn\u0027t be needed.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 54
+      },
+      "revId": "f4184fefddf47c869712bbc3b7e6fa25ea6397cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12b83571_764f3291",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_module.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-08-15T17:33:36Z",
+      "side": 1,
+      "message": "You should use override not virtual - this should be whenever you are not defining here:\n```\nvoid ParseFtracePacket(uint32_t cpu,\n                       int64_t ts,\n                       const FtraceEventData\u0026 data) override;\n```\n\nSame below.",
+      "range": {
+        "startLine": 27,
+        "startChar": 8,
+        "endLine": 30,
+        "endChar": 62
+      },
+      "revId": "f4184fefddf47c869712bbc3b7e6fa25ea6397cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "626f2871_f9ec71b5",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_module_impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-08-15T17:33:36Z",
+      "side": 1,
+      "message": "Most of these shouldn\u0027t be needed - as described above.",
+      "range": {
+        "startLine": 41,
+        "startChar": 34,
+        "endLine": 66,
+        "endChar": 51
+      },
+      "revId": "f4184fefddf47c869712bbc3b7e6fa25ea6397cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efb440d7_36222ac4",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_module_impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-08-15T17:33:36Z",
+      "side": 1,
+      "message": "This is not worth using templates for this - this is just making this more confusing. Just copy/paste the code.",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 3
+      },
+      "revId": "f4184fefddf47c869712bbc3b7e6fa25ea6397cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30af226e_a02bd472",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 862,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-08-15T17:33:36Z",
+      "side": 1,
+      "message": "MaybeOnFirstFtraceEvent",
+      "range": {
+        "startLine": 862,
+        "startChar": 19,
+        "endLine": 862,
+        "endChar": 36
+      },
+      "revId": "f4184fefddf47c869712bbc3b7e6fa25ea6397cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77867a29_e8a1800b",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-08-15T17:33:36Z",
+      "side": 1,
+      "message": "nit: invert this if condition and have an early return.",
+      "range": {
+        "startLine": 863,
+        "startChar": 2,
+        "endLine": 863,
+        "endChar": 58
+      },
+      "revId": "f4184fefddf47c869712bbc3b7e6fa25ea6397cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaf26646_83c35b6b",
+        "filename": "src/trace_processor/importers/proto/proto_importer_module.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-08-15T17:33:36Z",
+      "side": 1,
+      "message": "You shouldn\u0027t FATAL all of these. It\u0027s intended that if the subclass doesn\u0027t implement this, they will",
+      "range": {
+        "startLine": 41,
+        "startChar": 28,
+        "endLine": 42,
+        "endChar": 38
+      },
+      "revId": "f4184fefddf47c869712bbc3b7e6fa25ea6397cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "935712d2_478f3200",
+        "filename": "src/trace_processor/importers/proto/proto_importer_module.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-08-15T17:33:36Z",
+      "side": 1,
+      "message": "Not all of these should be needed. You should only need TracePacket \u0026 Ftrace AFAIK.",
+      "range": {
+        "startLine": 122,
+        "startChar": 27,
+        "endLine": 147,
+        "endChar": 0
+      },
+      "revId": "f4184fefddf47c869712bbc3b7e6fa25ea6397cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f2b1056_781722c1",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-08-15T17:33:36Z",
+      "side": 1,
+      "message": "As above: templates are only making this more complex.",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 15
+      },
+      "revId": "f4184fefddf47c869712bbc3b7e6fa25ea6397cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
