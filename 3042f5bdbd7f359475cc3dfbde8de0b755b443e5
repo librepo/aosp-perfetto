@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da2b3e85_f4353222",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-08-15T08:54:48Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "3042f5bdbd7f359475cc3dfbde8de0b755b443e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27679752_09abe194",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-08-15T08:54:48Z",
+      "side": 1,
+      "message": "nit: Chrome is the only user of events with explicit process ids and currently only ...",
+      "range": {
+        "startLine": 553,
+        "startChar": 25,
+        "endLine": 553,
+        "endChar": 31
+      },
+      "revId": "3042f5bdbd7f359475cc3dfbde8de0b755b443e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fd269cc_e87c36bf",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-08-15T08:54:48Z",
+      "side": 1,
+      "message": "This DCHECK doesn\u0027t work here, since we don\u0027t know the flags. I think your other DCHECKs already cover this well enough, but let\u0027s move the comment over to them.",
+      "range": {
+        "startLine": 557,
+        "startChar": 0,
+        "endLine": 557,
+        "endChar": 74
+      },
+      "revId": "3042f5bdbd7f359475cc3dfbde8de0b755b443e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee67bfc1_76b05893",
+        "filename": "include/perfetto/tracing/track_event_legacy.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-08-15T08:54:48Z",
+      "side": 1,
+      "message": "I think we should never see TRACE_EVENT_FLAG_HAS_PROCESS_ID in this case, because there\u0027s no way to pass the pid. Let\u0027s make this a simple `DCHECK(!(flags \u0026 TRACE_EVENT_FLAG_HAS_PROCESS_ID))`?",
+      "revId": "3042f5bdbd7f359475cc3dfbde8de0b755b443e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4f3369d_55477c4f",
+        "filename": "include/perfetto/tracing/track_event_legacy.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-08-15T08:54:48Z",
+      "side": 1,
+      "message": "While we\u0027re here: Should we add a check on the tid here, e.g.\n\n```\n      } else {\n        // Only synchronous phases are supported for other threads. These phases\n        // are supported in TrackEvent types and receive a track_uuid association\n        // via TrackEventDataSource::TraceForCategoryImpl().\n        PERFETTO_DCHECK(thread_id \u003d\u003d ThreadTrack::Current().tid ||\n                        PhaseToType(phase) !\u003d\n                            protos::pbzero::TrackEvent::TYPE_UNSPECIFIED);\n      }\n```",
+      "range": {
+        "startLine": 374,
+        "startChar": 6,
+        "endLine": 374,
+        "endChar": 7
+      },
+      "revId": "3042f5bdbd7f359475cc3dfbde8de0b755b443e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
