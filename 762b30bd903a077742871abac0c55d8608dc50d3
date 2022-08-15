@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "486cc871_b5903a68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-08-15T09:29:29Z",
+      "side": 1,
+      "message": "Turns out this is breaking a bunch of downstream dependencies (e.g., at least mesa and percetto[1]) :\\\n\nCould we still generate the old type aliases for compatibility?\n\n[1] https://chromium-review.googlesource.com/c/chromiumos/overlays/chromiumos-overlay/+/3830298",
+      "revId": "762b30bd903a077742871abac0c55d8608dc50d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
