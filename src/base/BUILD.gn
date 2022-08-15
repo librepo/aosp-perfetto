@@ -212,7 +212,11 @@ perfetto_unittest_source_set("unittests") {
     ]
   }
   if (is_fuchsia) {
-    deps += [ "//third_party/fuchsia-sdk/sdk/pkg/fdio" ]
+    if (perfetto_build_with_fuchsia) {
+      deps += [ "//sdk/lib/fdio" ]
+    } else {
+      deps += [ "//third_party/fuchsia-sdk/sdk/pkg/fdio" ]
+    }
   }
   if (perfetto_build_standalone || perfetto_build_with_android) {
     # This causes some problems on the chromium waterfall.
