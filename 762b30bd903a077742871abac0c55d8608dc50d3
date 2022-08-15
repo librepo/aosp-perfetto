@@ -16,6 +16,24 @@
       "message": "Turns out this is breaking a bunch of downstream dependencies (e.g., at least mesa and percetto[1]) :\\\n\nCould we still generate the old type aliases for compatibility?\n\n[1] https://chromium-review.googlesource.com/c/chromiumos/overlays/chromiumos-overlay/+/3830298",
       "revId": "762b30bd903a077742871abac0c55d8608dc50d3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "252f84da_0453dc17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-08-15T14:56:52Z",
+      "side": 1,
+      "message": "Do we know how significant the breakages are beyond the quoted diff? Primiano and Alexander seemed to be on the side of enduring the breakages unless they\u0027re too significant, as the long-name constants weren\u0027t intended to be an API (following protoc\u0027s convention).",
+      "parentUuid": "486cc871_b5903a68",
+      "revId": "762b30bd903a077742871abac0c55d8608dc50d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
