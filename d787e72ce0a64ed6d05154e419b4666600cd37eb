@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd603004_5b8b4fa8",
+        "filename": "ui/src/frontend/pivot_table_redux.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-08-15T15:44:04Z",
+      "side": 1,
+      "message": "Nit: the pattern elsewhere in the codebase is to have `default` which throws.",
+      "revId": "d787e72ce0a64ed6d05154e419b4666600cd37eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

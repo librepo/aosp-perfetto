@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e099cb34_450f1ddd",
+        "filename": "ui/src/frontend/pivot_table_redux_query_generator.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-08-15T15:44:04Z",
+      "side": 0,
+      "message": "Why do you use curly brackets for `case` and `default`?",
+      "revId": "14874308ba40333592fcb406f8870c16af2ed951",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
