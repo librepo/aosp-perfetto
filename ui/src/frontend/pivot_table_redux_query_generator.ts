@@ -124,9 +124,6 @@ export function expression(column: TableColumn): string {
     case 'argument': {
       return extractArgumentExpression(column.argument);
     }
-    default: {
-      throw new Error(`malformed table column ${column}`);
-    }
   }
 }
 
