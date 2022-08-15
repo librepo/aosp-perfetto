@@ -19,19 +19,44 @@
 
 #include <stdint.h>
 
+#include "perfetto/ext/base/utils.h"
+#include "perfetto/trace_processor/trace_blob_view.h"
+#include "src/trace_processor/storage/trace_storage.h"
+
 namespace perfetto {
 namespace trace_processor {
 
-struct TimestampedTracePiece;
+class PacketSequenceStateGeneration;
+struct InlineSchedSwitch;
+class FuchsiaRecord;
+struct SystraceLine;
+struct InlineSchedWaking;
+struct TracePacketData;
+struct FtraceEventData;
+struct TrackEventData;
 
 class TraceParser {
  public:
   virtual ~TraceParser();
 
-  virtual void ParseTracePacket(int64_t timestamp, TimestampedTracePiece) = 0;
-  virtual void ParseFtracePacket(uint32_t cpu,
-                                 int64_t timestamp,
-                                 TimestampedTracePiece) = 0;
+  virtual void ParseTracePacket(int64_t, TracePacketData);
+  virtual void ParseTracePacket(int64_t, FtraceEventData);
+  virtual void ParseTracePacket(int64_t, std::string);
+  virtual void ParseTracePacket(int64_t, FuchsiaRecord);
+  virtual void ParseTracePacket(int64_t, TrackEventData);
+  virtual void ParseTracePacket(int64_t, SystraceLine);
+  virtual void ParseTracePacket(int64_t, InlineSchedSwitch);
+
+  virtual void ParseTracePacket(int64_t, InlineSchedWaking);
+
+  virtual void ParseFtracePacket(uint32_t, int64_t, TracePacketData);
+  virtual void ParseFtracePacket(uint32_t, int64_t, FtraceEventData);
+  virtual void ParseFtracePacket(uint32_t, int64_t, std::string);
+  virtual void ParseFtracePacket(uint32_t, int64_t, FuchsiaRecord);
+  virtual void ParseFtracePacket(uint32_t, int64_t, TrackEventData);
+  virtual void ParseFtracePacket(uint32_t, int64_t, SystraceLine);
+  virtual void ParseFtracePacket(uint32_t, int64_t, InlineSchedSwitch);
+  virtual void ParseFtracePacket(uint32_t, int64_t, InlineSchedWaking);
 };
 
 }  // namespace trace_processor

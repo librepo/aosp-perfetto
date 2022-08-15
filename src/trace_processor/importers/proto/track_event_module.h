@@ -42,7 +42,13 @@ class TrackEventModule : public ProtoImporterModule {
   void OnIncrementalStateCleared(uint32_t) override;
 
   void ParsePacket(const protos::pbzero::TracePacket::Decoder& decoder,
-                   const TimestampedTracePiece& ttp,
+                   int64_t ts,
+                   const TrackEventData& data,
+                   uint32_t field_id) override;
+
+  void ParsePacket(const protos::pbzero::TracePacket::Decoder& decoder,
+                   int64_t ts,
+                   const TracePacketData& data,
                    uint32_t field_id) override;
 
  private:

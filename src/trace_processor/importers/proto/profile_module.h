@@ -41,7 +41,8 @@ class ProfileModule : public ProtoImporterModule {
       uint32_t field_id) override;
 
   void ParsePacket(const protos::pbzero::TracePacket::Decoder& decoder,
-                   const TimestampedTracePiece& ttp,
+                   int64_t ts,
+                   const TracePacketData& data,
                    uint32_t field_id) override;
 
   void NotifyEndOfFile() override;

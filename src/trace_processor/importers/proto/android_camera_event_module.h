@@ -44,7 +44,7 @@ class AndroidCameraEventModule : public ProtoImporterModule {
       uint32_t field_id) override;
 
   void ParsePacket(const protos::pbzero::TracePacket::Decoder& decoder,
-                   const TimestampedTracePiece& ttp,
+                   int64_t ts,
                    uint32_t field_id) override;
 
  private:
