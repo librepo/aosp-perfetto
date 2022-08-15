@@ -25,12 +25,9 @@
 #include "perfetto/ext/base/metatrace_events.h"
 #include "perfetto/ext/base/string_view.h"
 #include "perfetto/ext/base/string_writer.h"
-#include "perfetto/ext/base/utils.h"
 #include "perfetto/ext/base/uuid.h"
-#include "perfetto/trace_processor/status.h"
 
 #include "src/trace_processor/importers/common/args_tracker.h"
-#include "src/trace_processor/importers/common/clock_tracker.h"
 #include "src/trace_processor/importers/common/event_tracker.h"
 #include "src/trace_processor/importers/common/process_tracker.h"
 #include "src/trace_processor/importers/common/slice_tracker.h"
@@ -41,19 +38,15 @@
 #include "src/trace_processor/importers/proto/packet_sequence_state.h"
 #include "src/trace_processor/storage/metadata.h"
 #include "src/trace_processor/storage/stats.h"
-#include "src/trace_processor/timestamped_trace_piece.h"
 #include "src/trace_processor/types/trace_processor_context.h"
 #include "src/trace_processor/types/variadic.h"
 #include "src/trace_processor/util/descriptors.h"
 #include "src/trace_processor/util/protozero_to_text.h"
 
-#include "protos/perfetto/common/builtin_clock.pbzero.h"
 #include "protos/perfetto/common/trace_stats.pbzero.h"
 #include "protos/perfetto/config/trace_config.pbzero.h"
 #include "protos/perfetto/trace/chrome/chrome_trace_event.pbzero.h"
-#include "protos/perfetto/trace/interned_data/interned_data.pbzero.h"
 #include "protos/perfetto/trace/perfetto/perfetto_metatrace.pbzero.h"
-#include "protos/perfetto/trace/trace.pbzero.h"
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
 
 namespace perfetto {
@@ -77,19 +70,18 @@ ProtoTraceParser::ProtoTraceParser(TraceProcessorContext* context)
 
 ProtoTraceParser::~ProtoTraceParser() = default;
 
-void ProtoTraceParser::ParseTracePacket(int64_t ts, TimestampedTracePiece ttp) {
-  const TracePacketData* data = nullptr;
-  if (ttp.type == TimestampedTracePiece::Type::kTracePacket) {
-    data = &ttp.packet_data;
-  } else {
-    PERFETTO_DCHECK(ttp.type == TimestampedTracePiece::Type::kTrackEvent);
-    data = &ttp.track_event_data;
-  }
-
-  const TraceBlobView& blob = data->packet;
+void ProtoTraceParser::ParseTracePacket(int64_t ts, TracePacketData data) {
+  const TraceBlobView& blob = data.packet;
   protos::pbzero::TracePacket::Decoder packet(blob.data(), blob.length());
 
-  ParseTracePacketImpl(ts, ttp, data->sequence_state.get(), packet);
+  ParseTracePacketImpl(ts, data, data.sequence_state.get(), packet);
+}
+
+void ProtoTraceParser::ParseTrackEvent(int64_t ts, TrackEventData data) {
+  const TraceBlobView& blob = data.packet;
+  protos::pbzero::TracePacket::Decoder packet(blob.data(), blob.length());
+
+  ParseTracePacketImpl(ts, data, data.sequence_state.get(), packet);
 
   // TODO(lalitm): maybe move this to the flush method in the trace processor
   // once we have it. This may reduce performance in the ArgsTracker though so
@@ -98,9 +90,10 @@ void ProtoTraceParser::ParseTracePacket(int64_t ts, TimestampedTracePiece ttp) {
   PERFETTO_DCHECK(!packet.bytes_left());
 }
 
+template <typename T>
 void ProtoTraceParser::ParseTracePacketImpl(
     int64_t ts,
-    const TimestampedTracePiece& ttp,
+    const T& data,
     PacketSequenceStateGeneration* /*sequence_state*/,
     const protos::pbzero::TracePacket::Decoder& packet) {
   // Chrome doesn't honor the one-of in TracePacket for this field and sets it
@@ -117,7 +110,7 @@ void ProtoTraceParser::ParseTracePacketImpl(
   for (uint32_t field_id = 1; field_id < modules.size(); ++field_id) {
     if (!modules[field_id].empty() && packet.Get(field_id).valid()) {
       for (ProtoImporterModule* module : modules[field_id])
-        module->ParsePacket(packet, ttp, field_id);
+        module->ParsePacket(packet, ts, data, field_id);
       return;
     }
   }
@@ -134,14 +127,28 @@ void ProtoTraceParser::ParseTracePacketImpl(
   }
 }
 
-void ProtoTraceParser::ParseFtracePacket(uint32_t cpu,
-                                         int64_t /*ts*/,
-                                         TimestampedTracePiece ttp) {
-  PERFETTO_DCHECK(ttp.type == TimestampedTracePiece::Type::kFtraceEvent ||
-                  ttp.type == TimestampedTracePiece::Type::kInlineSchedSwitch ||
-                  ttp.type == TimestampedTracePiece::Type::kInlineSchedWaking);
+void ProtoTraceParser::ParseFtraceEvent(uint32_t cpu,
+                                        int64_t ts,
+                                        FtraceEventData data) {
+  ParseFtracePacketImpl(cpu, ts, std::move(data));
+}
+
+void ProtoTraceParser::ParseInlineSchedSwitch(uint32_t cpu,
+                                              int64_t ts,
+                                              InlineSchedSwitch data) {
+  ParseFtracePacketImpl(cpu, ts, std::move(data));
+}
+
+void ProtoTraceParser::ParseInlineSchedWaking(uint32_t cpu,
+                                              int64_t ts,
+                                              InlineSchedWaking data) {
+  ParseFtracePacketImpl(cpu, ts, std::move(data));
+}
+
+template <typename T>
+void ProtoTraceParser::ParseFtracePacketImpl(uint32_t cpu, int64_t ts, T data) {
   PERFETTO_DCHECK(context_->ftrace_module);
-  context_->ftrace_module->ParseFtracePacket(cpu, ttp);
+  context_->ftrace_module->ParseFtracePacket(cpu, ts, data);
 
   // TODO(lalitm): maybe move this to the flush method in the trace processor
   // once we have it. This may reduce performance in the ArgsTracker though so

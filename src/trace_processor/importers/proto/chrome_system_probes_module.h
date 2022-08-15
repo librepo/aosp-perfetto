@@ -32,8 +32,9 @@ class ChromeSystemProbesModule : public ProtoImporterModule {
  public:
   explicit ChromeSystemProbesModule(TraceProcessorContext* context);
 
-  void ParsePacket(const protos::pbzero::TracePacket::Decoder& decoder,
-                   const TimestampedTracePiece& ttp,
+  void ParsePacket(const protos::pbzero::TracePacket_Decoder& decoder,
+                   int64_t ts,
+                   const TracePacketData&,
                    uint32_t field_id) override;
 
  private:
