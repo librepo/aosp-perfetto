@@ -80,6 +80,30 @@
       },
       "revId": "f13a7e7cd40a99f8a7cb76d38a51380663a8bfa4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "508dfe8b_6cfda94e",
+        "filename": "ui/src/frontend/publish.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-08-16T18:31:09Z",
+      "side": 0,
+      "message": "Yep, I\u0027ve decided to use logs as a proving ground for the new api after seeing this code :).",
+      "parentUuid": "7ae2945a_88b56d74",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 10
+      },
+      "revId": "f13a7e7cd40a99f8a7cb76d38a51380663a8bfa4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
