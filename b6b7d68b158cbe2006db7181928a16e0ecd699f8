@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f6db994_5791dbde",
+        "filename": "test/trace_processor/translation/native_symbol_arg.out",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-08-16T10:40:17Z",
+      "side": 1,
+      "message": "Quick question about mojo_interface_tag - why did we use dots instead of :: to separate parts of the namespace historically? We can obviously do the same for mojo_method_name, but propagating :: \"as is\" is simpler.",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 117
+      },
+      "revId": "b6b7d68b158cbe2006db7181928a16e0ecd699f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
