@@ -142,6 +142,42 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "93c0f1ef_eb5acbcd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1958229
+      },
+      "writtenOn": "2022-08-16T11:12:16Z",
+      "side": 1,
+      "message": "I see you added the missing changes in your new commit. Thanks.",
+      "parentUuid": "80ac7475_c458dd2c",
+      "revId": "4ca9377fa55e997c452d1e5ccc977e5f5d659420",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "988b9d68_57dee290",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1958229
+      },
+      "writtenOn": "2022-08-16T11:12:16Z",
+      "side": 1,
+      "message": "Needed your confirmation about the missing v4l2 changes. Now that you have clarified, I have pushed the patch set 3. BTW, Armelle reminded that this change should be merged only after the driver chnage 1990690 is merged, let\u0027s wait for that before merging.",
+      "parentUuid": "d94b0756_1aa3c1a0",
+      "revId": "4ca9377fa55e997c452d1e5ccc977e5f5d659420",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "420938a9_d439a399",
         "filename": "src/tools/ftrace_proto_gen/event_list",
         "patchSetId": 2
