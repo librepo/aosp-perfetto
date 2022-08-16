@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb657ec9_44729cdb",
+        "filename": "src/traced/probes/ftrace/test/data/synthetic/events/v4l2/vb2_v4l2_qbuf/format",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-08-16T15:33:07Z",
+      "side": 0,
+      "message": "Yeah, sorry - fixed now.",
+      "parentUuid": "6b4a5bdb_c8eb5733",
+      "revId": "f13a7e7cd40a99f8a7cb76d38a51380663a8bfa4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22a713dc_1c853f40",
