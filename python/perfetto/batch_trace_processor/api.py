@@ -16,6 +16,7 @@
 
 import concurrent.futures as cf
 import dataclasses as dc
+import time
 from enum import Enum
 import multiprocessing
 from typing import Any, Callable, Dict, Tuple, List, Optional
@@ -193,7 +194,7 @@ class BatchTraceProcessor:
     """
     return self.execute(lambda tp: tp.query(sql).as_pandas_dataframe())
 
-  def query_and_flatten(self, sql: str):
+  def query_and_flatten(self, sql: str, time_execution: bool = False):
     """Executes the provided SQL statement and flattens the result.
 
     The execution happens in parallel across all the traces and the
@@ -230,8 +231,8 @@ class BatchTraceProcessor:
     Raises:
       TraceProcessorException: An error occurred running the query.
     """
-    return self.execute_and_flatten(lambda tp: tp.query(sql).
-                                    as_pandas_dataframe())
+    return self.execute_and_flatten(
+        lambda tp: tp.query(sql).as_pandas_dataframe(), time_execution)
 
   def query_single_result(self, sql: str):
     """Executes the provided SQL statement (returning a single row).
@@ -283,8 +284,9 @@ class BatchTraceProcessor:
 
     return list(self.query_executor.map(wrapped, self.tps_and_metadata))
 
-  def execute_and_flatten(self, fn: Callable[[TraceProcessor], pd.DataFrame]
-                         ) -> pd.DataFrame:
+  def execute_and_flatten(self,
+                          fn: Callable[[TraceProcessor], pd.DataFrame],
+                          time_execution: bool = False) -> pd.DataFrame:
     """Executes the provided function and flattens the result.
 
     The execution happens in parallel across all the trace processor
@@ -302,9 +304,13 @@ class BatchTraceProcessor:
 
     def wrapped(pair: Tuple[TraceProcessor, Metadata]):
       (tp, metadata) = pair
+      start = time.time()
       df = self._execute_handling_failure(fn, tp, metadata)
+      end = time.time()
       for key, value in metadata.items():
         df[key] = value
+      if time_execution:
+        df['running_time_seconds'] = end - start
       return df
 
     df = pd.concat(

@@ -205,6 +205,14 @@ class TestApi(unittest.TestCase):
       df = btp.query_and_flatten('select dur from slice limit 1')
       pd.testing.assert_frame_equal(df, expected, check_dtype=False)
 
+  def test_query_timing(self):
+    with create_batch_tp(
+        traces='simple:path={}'.format(example_android_trace_path())) as btp:
+      df = btp.query_and_flatten(
+          'select dur from slice limit 1', time_execution=True)
+      self.assertTrue((df['running_time_seconds'] > 0).all(),
+                      'Running time should be positive')
+
   def test_recursive_resolver(self):
     dur = [
         178646, 178646, 178646, 178646, 178646, 178646, 178646, 178646, 178646
