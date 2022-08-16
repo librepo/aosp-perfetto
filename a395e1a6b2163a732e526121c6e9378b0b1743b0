@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "32c62e6b_e8d315f0",
+        "filename": "src/trace_processor/importers/ftrace/v4l2_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1898956
+      },
+      "writtenOn": "2022-08-16T12:41:59Z",
+      "side": 1,
+      "message": "I went with scoped because there is nothing stopping one to queue and dequeue buffers on different threads. And also flows show how much time passed between two linked slices.\n\nBut can I do both? In my case there is no need for that, because our userspace code already traces buffers with separate tracks, but I know this is a useful way to display buffer processing time.",
+      "parentUuid": "0d84cc19_bc1b8a23",
+      "range": {
+        "startLine": 278,
+        "startChar": 0,
+        "endLine": 283,
+        "endChar": 9
+      },
+      "revId": "a395e1a6b2163a732e526121c6e9378b0b1743b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "979d2aff_d9eb0f39",
         "filename": "src/trace_processor/importers/ftrace/v4l2_tracker.h",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2022-08-09T07:22:51Z",
       "side": 1,
       "message": "nit: there should be a space between constructors/destructors and everything else.",
+      "range": {
+        "startLine": 43,
+        "startChar": 26,
+        "endLine": 49,
+        "endChar": 3
+      },
+      "revId": "a395e1a6b2163a732e526121c6e9378b0b1743b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dc2c1bc_7b87cbf6",
+        "filename": "src/trace_processor/importers/ftrace/v4l2_tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1898956
+      },
+      "writtenOn": "2022-08-16T12:41:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "979d2aff_d9eb0f39",
       "range": {
         "startLine": 43,
         "startChar": 26,
@@ -93,6 +141,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f804484b_133f1eed",
+        "filename": "src/trace_processor/importers/ftrace/v4l2_tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1898956
+      },
+      "writtenOn": "2022-08-16T12:41:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "226457fb_e386849d",
+      "range": {
+        "startLine": 83,
+        "startChar": 26,
+        "endLine": 83,
+        "endChar": 34
+      },
+      "revId": "a395e1a6b2163a732e526121c6e9378b0b1743b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6526ef2a_55de7f28",
+        "filename": "src/trace_processor/importers/ftrace/v4l2_tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1898956
+      },
+      "writtenOn": "2022-08-16T12:41:59Z",
+      "side": 1,
+      "message": "Yes, definitely",
+      "parentUuid": "1a76d2fa_23c5686c",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 35
+      },
+      "revId": "a395e1a6b2163a732e526121c6e9378b0b1743b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2c36631_b335f79d",
@@ -106,6 +202,30 @@
       "writtenOn": "2022-08-09T07:22:51Z",
       "side": 1,
       "message": "nit: AddArgs",
+      "range": {
+        "startLine": 88,
+        "startChar": 7,
+        "endLine": 88,
+        "endChar": 14
+      },
+      "revId": "a395e1a6b2163a732e526121c6e9378b0b1743b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0de35560_65f7d11b",
+        "filename": "src/trace_processor/importers/ftrace/v4l2_tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1898956
+      },
+      "writtenOn": "2022-08-16T12:41:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2c36631_b335f79d",
       "range": {
         "startLine": 88,
         "startChar": 7,
@@ -139,6 +259,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08c98a28_5bae646e",
+        "filename": "src/trace_processor/importers/ftrace/v4l2_tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1898956
+      },
+      "writtenOn": "2022-08-16T12:41:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af682e49_1bb5e25c",
+      "range": {
+        "startLine": 90,
+        "startChar": 11,
+        "endLine": 90,
+        "endChar": 29
+      },
+      "revId": "a395e1a6b2163a732e526121c6e9378b0b1743b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1caa0ed7_184dcce1",
@@ -162,6 +306,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98f9aab1_07015e13",
+        "filename": "src/trace_processor/importers/ftrace/v4l2_tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1898956
+      },
+      "writtenOn": "2022-08-16T12:41:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1caa0ed7_184dcce1",
+      "range": {
+        "startLine": 91,
+        "startChar": 11,
+        "endLine": 91,
+        "endChar": 28
+      },
+      "revId": "a395e1a6b2163a732e526121c6e9378b0b1743b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e501d760_b2eefa05",
@@ -175,6 +343,30 @@
       "writtenOn": "2022-08-09T07:22:51Z",
       "side": 1,
       "message": "The order inside classes we use is:\n```\nclass/struct definitions\nmember functions\nmember variables\n```\nPlease move this struct and below above all the functions and member variables.",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 29
+      },
+      "revId": "a395e1a6b2163a732e526121c6e9378b0b1743b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c82fb8f5_1c174b12",
+        "filename": "src/trace_processor/importers/ftrace/v4l2_tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1898956
+      },
+      "writtenOn": "2022-08-16T12:41:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e501d760_b2eefa05",
       "range": {
         "startLine": 95,
         "startChar": 0,
