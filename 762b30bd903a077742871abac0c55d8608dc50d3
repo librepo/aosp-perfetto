@@ -52,6 +52,24 @@
       "parentUuid": "252f84da_0453dc17",
       "revId": "762b30bd903a077742871abac0c55d8608dc50d3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f454eba_5c459652",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-08-16T10:51:11Z",
+      "side": 1,
+      "message": "\u003e This one is particularly tricky since apps can\u0027t support both v28 and pre-v28 with the same code since it\u0027s a breaking change both ways, so the fix needs to be landed atomically with the roll to v28.\n\nUnless I\u0027m missing something, the original enclosing-message enum aliases work both before and after the change (e.g. `protos::pbzero::TrackEvent::TYPE_SLICE_END`). Otherwise the perfetto repo itself would\u0027ve needed to change all enum usages.\n\n\u003e I think we should be more careful about hard compat breaks like this.\nAgreed, I\u0027ll be more insistent on backwards compat next time. I\u0027m assuming that for now we\u0027re still not respinning the SDK (and Primiano\u0027s out), but feel free to ping me and insist if this is a significant enough breakage from your point of view.",
+      "parentUuid": "ecda87dd_165f6385",
+      "revId": "762b30bd903a077742871abac0c55d8608dc50d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
