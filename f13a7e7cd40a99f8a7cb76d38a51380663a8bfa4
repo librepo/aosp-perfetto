@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b4a5bdb_c8eb5733",
+        "filename": "src/traced/probes/ftrace/test/data/synthetic/events/v4l2/vb2_v4l2_qbuf/format",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-08-16T15:21:32Z",
+      "side": 0,
+      "message": "There seems to be a lot of unrelated diff in this CR",
+      "revId": "f13a7e7cd40a99f8a7cb76d38a51380663a8bfa4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22a713dc_1c853f40",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-08-16T15:21:32Z",
+      "side": 0,
+      "message": "This will regress the permalink behaviour and I would rather avoid that.",
+      "range": {
+        "startLine": 508,
+        "startChar": 0,
+        "endLine": 508,
+        "endChar": 33
+      },
+      "revId": "f13a7e7cd40a99f8a7cb76d38a51380663a8bfa4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ae2945a_88b56d74",
+        "filename": "ui/src/frontend/publish.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-08-16T15:21:32Z",
+      "side": 0,
+      "message": "Awesome, glad to dump all this junk!",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 10
+      },
+      "revId": "f13a7e7cd40a99f8a7cb76d38a51380663a8bfa4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bd0180a_4abf857a",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-08-16T15:21:32Z",
+      "side": 1,
+      "message": "nit: any time state.ts gets touched we have to bump this number",
+      "revId": "ee8852807a9fdee0fd45688e3fd3c7bafaae557c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "631cc9b4_3519cf2d",
+        "filename": "ui/src/frontend/logs_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-08-16T15:21:32Z",
+      "side": 1,
+      "message": "Logs panel, the KING of tracks!\n\n(nit: KING -\u003e KIND)",
+      "range": {
+        "startLine": 346,
+        "startChar": 42,
+        "endLine": 346,
+        "endChar": 46
+      },
+      "revId": "ee8852807a9fdee0fd45688e3fd3c7bafaae557c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c4697f1_a8bf4d9c",
+        "filename": "ui/src/frontend/logs_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-08-16T15:21:32Z",
+      "side": 1,
+      "message": "Lets avoid calling things view() when they aren\u0027t on a mithril component. Mithril components aren\u0027t strongly typed (any object with a view() method can be a component) so this could lead to all sorts of complicated errors if folks do\n\n```\nm(LogsPanel)\n```\n\ninstead of:\n\n```\nm(\u0027div\u0027, logsPanel.view())\n```",
+      "range": {
+        "startLine": 360,
+        "startChar": 2,
+        "endLine": 360,
+        "endChar": 6
+      },
+      "revId": "ee8852807a9fdee0fd45688e3fd3c7bafaae557c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c0c8a6b_b16865f6",
+        "filename": "ui/src/frontend/logs_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-08-16T15:21:32Z",
+      "side": 1,
+      "message": "nit: TODO(): if this is going to land like this.\n\nIn general something needs to set `key` when you have \u0027lists\u0027 of elements. See https://mithril.js.org/keys.html. It could happen here or it could happen in a wrapper element. I didn\u0027t fully follow the dom to discover if this in a list or not yet.",
+      "range": {
+        "startLine": 361,
+        "startChar": 7,
+        "endLine": 361,
+        "endChar": 12
+      },
+      "revId": "ee8852807a9fdee0fd45688e3fd3c7bafaae557c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
