@@ -13,13 +13,15 @@
 // limitations under the License.
 
 import * as m from 'mithril';
-import {QueryResponse} from 'src/common/queries';
 
+import {assertExists} from '../base/logging';
 import {Actions} from '../common/actions';
 import {isEmptyData} from '../common/aggregation_data';
+import {QueryResponse} from '../common/queries';
+import {Selection} from '../common/state';
 
 import {AggregationPanel} from './aggregation_panel';
-import {ChromeSliceDetailsPanel} from './chrome_slice_panel';
+import {CHROME_SLICE_PANEL_KIND} from './chrome_slice_panel';
 import {CounterDetailsPanel} from './counter_panel';
 import {CpuProfileDetailsPanel} from './cpu_profile_panel';
 import {DEFAULT_DETAILS_CONTENT_HEIGHT} from './css_constants';
@@ -192,6 +194,22 @@ function userVisibleQueryName(id: string): string|null {
   return null;
 }
 
+export function onCurrentSelectionChanged(
+    newSelection: Selection|null, _oldSelection: Selection|null) {
+  assertExists(globals.frontendLocalState.detailsPanels)
+      .closePanelByTag('current_selection');
+  if (newSelection && newSelection.kind === 'CHROME_SLICE') {
+    assertExists(globals.frontendLocalState.detailsPanels).addPanel({
+      kind: CHROME_SLICE_PANEL_KIND,
+      config: {
+        tableName: newSelection.table || 'slice',
+        sliceId: newSelection.id,
+      },
+      panelTag: 'current_selection',
+    });
+  }
+}
+
 export class DetailsPanel implements m.ClassComponent {
   private detailsHeight = getDetailsHeight();
 
@@ -207,9 +225,9 @@ export class DetailsPanel implements m.ClassComponent {
     if (globals.frontendLocalState.detailsPanels) {
       for (const panel of globals.frontendLocalState.detailsPanels.panels) {
         detailsPanels.push({
-          key: panel.uuid,
+          key: panel.panelTag ? panel.panelTag : panel.uuid,
           name: panel.getTitle(),
-          vnode: panel.view(),
+          vnode: panel.createPanelVnode(),
         });
       }
     }
@@ -279,13 +297,6 @@ export class DetailsPanel implements m.ClassComponent {
             vnode: m(CpuProfileDetailsPanel, {
               key: 'cpu_profile_sample',
             }),
-          });
-          break;
-        case 'CHROME_SLICE':
-          detailsPanels.push({
-            key: 'current_selection',
-            name: 'Current Selection',
-            vnode: m(ChromeSliceDetailsPanel, {key: 'chrome_slice'}),
           });
           break;
         case 'THREAD_STATE':

@@ -12,7 +12,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {assertTrue} from '../base/logging';
 import {Arg, Args} from '../common/arg_types';
 import {Engine} from '../common/engine';
 import {
@@ -32,7 +31,6 @@ import {
 } from '../frontend/publish';
 import {SLICE_TRACK_KIND} from '../tracks/chrome_slices';
 
-import {parseArgs} from './args_parser';
 import {Controller} from './controller';
 import {globals} from './globals';
 
@@ -99,173 +97,37 @@ export class SelectionController extends Controller<'main'> {
     }
   }
 
+  // Currently this exports the minimal set of details needed for focus / range
+  // selection to work. This should move to plugins as well.
   async chromeSliceDetails(selection: ChromeSliceSelection) {
     const selectedId = selection.id;
-    const table = selection.table;
-
-    let leafTable: string;
-    let promisedDescription: Promise<Map<string, string>>;
-    let promisedArgs: Promise<Args>;
     // TODO(b/155483804): This is a hack to ensure annotation slices are
     // selectable for now. We should tidy this up when improving this class.
-    if (table === 'annotation') {
-      leafTable = 'annotation_slice';
-      promisedDescription = Promise.resolve(new Map());
-      promisedArgs = Promise.resolve(new Map());
-    } else {
-      const result = await this.args.engine.query(`
-        SELECT
-          type as leafTable,
-          arg_set_id as argSetId
-        FROM slice WHERE id = ${selectedId}`);
+    const table =
+        selection.table === 'annotation' ? 'annotation_slice' : 'slice';
 
-      if (result.numRows() === 0) {
-        return;
-      }
-
-      const row = result.firstRow({
-        leafTable: STR,
-        argSetId: NUM,
-      });
-
-      leafTable = row.leafTable;
-      const argSetId = row.argSetId;
-      promisedDescription = this.describeSlice(selectedId);
-      promisedArgs = this.getArgs(argSetId);
-    }
-
-    const promisedDetails = this.args.engine.query(`
-      SELECT *, ABS_TIME_STR(ts) as absTime FROM ${leafTable} WHERE id = ${
-        selectedId};
+    const queryResult = await this.args.engine.query(`
+SELECT 
+  ts, dur
+FROM ${table}
+WHERE id=${selectedId}
     `);
 
-    const [details, args, description] =
-        await Promise.all([promisedDetails, promisedArgs, promisedDescription]);
+    const it = queryResult.iter({
+      ts: NUM,
+      dur: NUM_NULL,
+    });
 
-    if (details.numRows() <= 0) return;
-    const rowIter = details.iter({});
-    assertTrue(rowIter.valid());
-
-    // A few columns are hard coded as part of the SliceDetails interface.
-    // Long term these should be handled generically as args but for now
-    // handle them specially:
-    let ts = undefined;
-    let absTime = undefined;
-    let dur = undefined;
-    let name = undefined;
-    let category = undefined;
-    let threadDur = undefined;
-    let threadTs = undefined;
-    let trackId = undefined;
-
-    // We select all columns from the leafTable to ensure that we include
-    // additional fields from the child tables (like `thread_dur` from
-    // `thread_slice` or `frame_number` from `frame_slice`).
-    // However, this also includes some basic columns (especially from `slice`)
-    // that are not interesting (i.e. `arg_set_id`, which has already been used
-    // to resolve and show the arguments) and should not be shown to the user.
-    const ignoredColumns = [
-      'type',
-      'depth',
-      'parent_id',
-      'stack_id',
-      'parent_stack_id',
-      'arg_set_id',
-      'thread_instruction_count',
-      'thread_instruction_delta',
-    ];
-
-    for (const k of details.columns()) {
-      const v = rowIter.get(k);
-      switch (k) {
-        case 'id':
-          break;
-        case 'ts':
-          ts = fromNs(Number(v)) - globals.state.traceTime.startSec;
-          break;
-        case 'thread_ts':
-          threadTs = fromNs(Number(v));
-          break;
-        case 'absTime':
-          if (v) absTime = `${v}`;
-          break;
-        case 'name':
-          name = `${v}`;
-          break;
-        case 'dur':
-          dur = fromNs(Number(v));
-          break;
-        case 'thread_dur':
-          threadDur = fromNs(Number(v));
-          break;
-        case 'category':
-        case 'cat':
-          category = `${v}`;
-          break;
-        case 'track_id':
-          trackId = Number(v);
-          break;
-        default:
-          if (!ignoredColumns.includes(k)) args.set(k, `${v}`);
-      }
-    }
-
-    const argsTree = parseArgs(args);
-    const selected: SliceDetails = {
-      id: selectedId,
-      ts,
-      threadTs,
-      absTime,
-      dur,
-      threadDur,
-      name,
-      category,
-      args,
-      argsTree,
-      description,
-    };
-
-    if (trackId !== undefined) {
-      const columnInfo = (await this.args.engine.query(`
-        WITH
-           leafTrackTable AS (SELECT type FROM track WHERE id = ${trackId}),
-           cols AS (
-                SELECT name
-                FROM pragma_table_info((SELECT type FROM leafTrackTable))
-            )
-        SELECT
-           type as leafTrackTable,
-          'upid' in cols AS hasUpid,
-          'utid' in cols AS hasUtid
-        FROM leafTrackTable
-      `)).firstRow({hasUpid: NUM, hasUtid: NUM, leafTrackTable: STR});
-      const hasUpid = columnInfo.hasUpid !== 0;
-      const hasUtid = columnInfo.hasUtid !== 0;
-
-      if (hasUtid) {
-        const utid = (await this.args.engine.query(`
-            SELECT utid
-            FROM ${columnInfo.leafTrackTable}
-            WHERE id = ${trackId};
-        `)).firstRow({
-             utid: NUM,
-           }).utid;
-        Object.assign(selected, await this.computeThreadDetails(utid));
-      } else if (hasUpid) {
-        const upid = (await this.args.engine.query(`
-            SELECT upid
-            FROM ${columnInfo.leafTrackTable}
-            WHERE id = ${trackId};
-        `)).firstRow({
-             upid: NUM,
-           }).upid;
-        Object.assign(selected, await this.computeProcessDetails(upid));
-      }
+    if (!it.valid()) {
+      return;
     }
 
     // Check selection is still the same on completion of query.
     if (selection === globals.state.currentSelection) {
-      publishSliceDetails(selected);
+      publishSliceDetails({
+        ts: fromNs(Number(it.ts)) - globals.state.traceTime.startSec,
+        dur: fromNs(Number(it.dur)),
+      });
     }
   }
 

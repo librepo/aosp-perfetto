@@ -12,10 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import * as m from 'mithril';
 import {v4 as uuidv4} from 'uuid';
 
 import {Engine} from '../common/engine';
 import {Registry} from '../common/registry';
+
+import {Panel as RenderPanel, PanelSize, PanelVNode} from './panel';
 
 export interface NewDetailsPanelArgs {
   engine: Engine;
@@ -29,7 +32,7 @@ export interface NewDetailsPanelArgs {
 export interface DetailsPanelCreator {
   readonly kind: string;
 
-  create(args: NewDetailsPanelArgs): DetailsPanel;
+  create(args: NewDetailsPanelArgs): BaseDetailsPanel;
 }
 
 export const detailsPanelRegistry =
@@ -37,7 +40,7 @@ export const detailsPanelRegistry =
 
 // Controlling a details panel, which is shown as a separate tab in the bottom
 // panel in the Perfetto UI.
-export abstract class DetailsPanel<Config = {}> {
+export abstract class BaseDetailsPanel<Config = {}> {
   // Config for this details panel. Should be serializable.
   protected readonly config: Config;
   // Engine for running queries and fetching additional data.
@@ -63,7 +66,41 @@ export abstract class DetailsPanel<Config = {}> {
 
   // Generate a mithril node for this component.
   // FIXME: This should be PanelVNode, but typescript generics are not helping.
-  abstract view(): any;
+  abstract createPanelVnode(): m.Vnode<any, any>;
+}
+
+// BaseDetailsPanel provides a more generic API allowing users to provide their
+// custom mithril component, which would allow them to listen to mithril
+// lifecycle events. Most cases, however, don't need them and DetailsPanel
+// provides a simplified API for the common case.
+export abstract class DetailsPanel<Config = {}> extends
+    BaseDetailsPanel<Config> {
+  constructor(args: NewDetailsPanelArgs) {
+    super(args);
+  }
+
+  abstract renderCanvas(ctx: CanvasRenderingContext2D, size: PanelSize): void;
+  abstract view(): void|m.Children;
+
+  createPanelVnode(): m.Vnode<any, any> {
+    return m(DetailsPanelAdapter, {key: this.uuid, panel: this});
+  }
+}
+
+interface DetailsPanelAdapterAttrs {
+  panel: DetailsPanel;
+}
+
+class DetailsPanelAdapter extends RenderPanel<DetailsPanelAdapterAttrs> {
+  renderCanvas(
+      ctx: CanvasRenderingContext2D, size: PanelSize,
+      vnode: PanelVNode<DetailsPanelAdapterAttrs>): void {
+    vnode.attrs.panel.renderCanvas(ctx, size);
+  }
+
+  view(vnode: m.CVnode<DetailsPanelAdapterAttrs>): void|m.Children {
+    return vnode.attrs.panel.view();
+  }
 }
 
 export type AddPanelArgs = {
@@ -76,7 +113,7 @@ export type AddPanelResult = {
 }
 
 export class DetailsPanels {
-  panels: DetailsPanel[] = [];
+  panels: BaseDetailsPanel[] = [];
   private engine: Engine;
 
   constructor(engine: Engine) {

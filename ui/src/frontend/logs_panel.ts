@@ -22,7 +22,7 @@ import {formatTimestamp} from '../common/time';
 import {fromNs, TimeSpan, toNsCeil, toNsFloor} from '../common/time';
 
 import {
-  DetailsPanel,
+  BaseDetailsPanel,
   detailsPanelRegistry,
   NewDetailsPanelArgs,
 } from './details_panel_v2';
@@ -342,7 +342,7 @@ class LogsPanelImpl extends Panel<Attrs> {
   renderCanvas() {}
 }
 
-class LogsPanel extends DetailsPanel {
+class LogsPanel extends BaseDetailsPanel {
   static readonly kind = LOGS_PANEL_TRACK_KING;
 
   constructor(args: NewDetailsPanelArgs) {
@@ -357,7 +357,7 @@ class LogsPanel extends DetailsPanel {
     return 'Android Logs';
   }
 
-  view() {
+  createPanelVnode() {
     // FIXME: do we _really_ need to pass `key` here?
     return m(LogsPanelImpl, {engine: this.engine, key: 'logs_panel'});
   }

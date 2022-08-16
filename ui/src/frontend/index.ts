@@ -32,6 +32,7 @@ import {initController} from '../controller/index';
 
 import {AnalyzePage} from './analyze_page';
 import {initCssConstants} from './css_constants';
+import {onCurrentSelectionChanged} from './details_panel';
 import {maybeShowErrorDialog} from './error_dialog';
 import {installFileDropHandler} from './file_drop_handler';
 import {FlagsPage} from './flags_page';
@@ -91,6 +92,11 @@ class FrontendApi {
         globals.rafScheduler.scheduleFullRedraw();
         break;
       }
+    }
+
+    if (this.state.currentSelection !== oldState.currentSelection) {
+      onCurrentSelectionChanged(
+          this.state.currentSelection, oldState.currentSelection);
     }
 
     if (patches.length > 0) {
