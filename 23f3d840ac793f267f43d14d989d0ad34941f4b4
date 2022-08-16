@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4aaa32f8_a426c234",
+        "filename": "ui/src/common/plugin_api.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-08-16T15:28:51Z",
+      "side": 1,
+      "message": "Unless I\u0027m missing something, we don\u0027t have old \"PerfettoPluginArgs\". Is the \"new\" prefix necessary here?",
+      "range": {
+        "startLine": 20,
+        "startChar": 17,
+        "endLine": 20,
+        "endChar": 38
+      },
+      "revId": "23f3d840ac793f267f43d14d989d0ad34941f4b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
