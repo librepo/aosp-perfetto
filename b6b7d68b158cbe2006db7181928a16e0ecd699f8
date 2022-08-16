@@ -22,6 +22,30 @@
       },
       "revId": "b6b7d68b158cbe2006db7181928a16e0ecd699f8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2572f755_cb713ab6",
+        "filename": "test/trace_processor/translation/native_symbol_arg.out",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-08-16T11:13:13Z",
+      "side": 1,
+      "message": "No particular reason, tbh.\n\nCurrently I prefer \"::\" as `extended_tracing_enabled` emits the message name with \"::\".",
+      "parentUuid": "6f6db994_5791dbde",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 117
+      },
+      "revId": "b6b7d68b158cbe2006db7181928a16e0ecd699f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
