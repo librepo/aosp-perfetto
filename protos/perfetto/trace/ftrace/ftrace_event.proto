@@ -68,6 +68,7 @@ import "protos/perfetto/trace/ftrace/systrace.proto";
 import "protos/perfetto/trace/ftrace/task.proto";
 import "protos/perfetto/trace/ftrace/tcp.proto";
 import "protos/perfetto/trace/ftrace/thermal.proto";
+import "protos/perfetto/trace/ftrace/trusty.proto";
 import "protos/perfetto/trace/ftrace/ufs.proto";
 import "protos/perfetto/trace/ftrace/v4l2.proto";
 import "protos/perfetto/trace/ftrace/vmscan.proto";
@@ -529,5 +530,25 @@ message FtraceEvent {
     Vb2V4l2BufDoneFtraceEvent vb2_v4l2_buf_done = 425;
     Vb2V4l2QbufFtraceEvent vb2_v4l2_qbuf = 426;
     Vb2V4l2DqbufFtraceEvent vb2_v4l2_dqbuf = 427;
+    TrustySmcFtraceEvent trusty_smc = 428;
+    TrustySmcDoneFtraceEvent trusty_smc_done = 429;
+    TrustyStdCall32FtraceEvent trusty_std_call32 = 430;
+    TrustyStdCall32DoneFtraceEvent trusty_std_call32_done = 431;
+    TrustyShareMemoryFtraceEvent trusty_share_memory = 432;
+    TrustyShareMemoryDoneFtraceEvent trusty_share_memory_done = 433;
+    TrustyReclaimMemoryFtraceEvent trusty_reclaim_memory = 434;
+    TrustyReclaimMemoryDoneFtraceEvent trusty_reclaim_memory_done = 435;
+    TrustyIrqFtraceEvent trusty_irq = 436;
+    TrustyIpcHandleEventFtraceEvent trusty_ipc_handle_event = 437;
+    TrustyIpcConnectFtraceEvent trusty_ipc_connect = 438;
+    TrustyIpcConnectEndFtraceEvent trusty_ipc_connect_end = 439;
+    TrustyIpcWriteFtraceEvent trusty_ipc_write = 440;
+    TrustyIpcWriteEndFtraceEvent trusty_ipc_write_end = 441;
+    TrustyIpcPollFtraceEvent trusty_ipc_poll = 442;
+    TrustyIpcPollEndFtraceEvent trusty_ipc_poll_end = 443;
+    TrustyIpcReadFtraceEvent trusty_ipc_read = 444;
+    TrustyIpcReadEndFtraceEvent trusty_ipc_read_end = 445;
+    TrustyIpcRxFtraceEvent trusty_ipc_rx = 446;
+    TrustyIpcTxFtraceEvent trusty_ipc_tx = 447;
   }
 }

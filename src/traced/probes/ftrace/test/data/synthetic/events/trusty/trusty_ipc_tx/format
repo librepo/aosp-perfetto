@@ -1,0 +1,12 @@
+name: trusty_ipc_tx
+ID: 1385
+format:
+	field:unsigned short common_type;	offset:0;	size:2;	signed:0;
+	field:unsigned char common_flags;	offset:2;	size:1;	signed:0;
+	field:unsigned char common_preempt_count;	offset:3;	size:1;	signed:0;
+	field:int common_pid;	offset:4;	size:4;	signed:1;
+
+	field:u64 buf_id;	offset:8;	size:8;	signed:0;
+	field:unsigned int free_cnt;	offset:16;	size:4;	signed:0;
+
+print fmt: "buf_id=0x%llx, free_cnt=%u", REC->buf_id, REC->free_cnt

@@ -24,7 +24,7 @@ namespace perfetto {
 namespace trace_processor {
 namespace {
 
-std::array<FtraceMessageDescriptor, 428> descriptors{{
+std::array<FtraceMessageDescriptor, 448> descriptors{{
     {nullptr, 0, {}},
     {nullptr, 0, {}},
     {nullptr, 0, {}},
@@ -4728,6 +4728,200 @@ std::array<FtraceMessageDescriptor, 428> descriptors{{
             {"timecode_userbits2", ProtoSchemaType::kUint32},
             {"timecode_userbits3", ProtoSchemaType::kUint32},
             {"timestamp", ProtoSchemaType::kInt64},
+        },
+    },
+    {
+        "trusty_smc",
+        5,
+        {
+            {},
+            {"r0", ProtoSchemaType::kUint64},
+            {"r1", ProtoSchemaType::kUint64},
+            {"r2", ProtoSchemaType::kUint64},
+            {"r3", ProtoSchemaType::kUint64},
+            {"smcnr", ProtoSchemaType::kString},
+        },
+    },
+    {
+        "trusty_smc_done",
+        1,
+        {
+            {},
+            {"ret", ProtoSchemaType::kUint64},
+        },
+    },
+    {
+        "trusty_std_call32",
+        5,
+        {
+            {},
+            {"r0", ProtoSchemaType::kUint64},
+            {"r1", ProtoSchemaType::kUint64},
+            {"r2", ProtoSchemaType::kUint64},
+            {"r3", ProtoSchemaType::kUint64},
+            {"smcnr", ProtoSchemaType::kString},
+        },
+    },
+    {
+        "trusty_std_call32_done",
+        1,
+        {
+            {},
+            {"ret", ProtoSchemaType::kUint64},
+        },
+    },
+    {
+        "trusty_share_memory",
+        2,
+        {
+            {},
+            {"len", ProtoSchemaType::kUint64},
+            {"nents", ProtoSchemaType::kUint32},
+        },
+    },
+    {
+        "trusty_share_memory_done",
+        3,
+        {
+            {},
+            {"id", ProtoSchemaType::kUint64},
+            {"len", ProtoSchemaType::kUint64},
+            {"nents", ProtoSchemaType::kUint32},
+        },
+    },
+    {
+        "trusty_reclaim_memory",
+        1,
+        {
+            {},
+            {"id", ProtoSchemaType::kUint64},
+        },
+    },
+    {
+        "trusty_reclaim_memory_done",
+        1,
+        {
+            {},
+            {"id", ProtoSchemaType::kUint64},
+        },
+    },
+    {
+        "trusty_irq",
+        1,
+        {
+            {},
+            {"irq", ProtoSchemaType::kInt32},
+        },
+    },
+    {
+        "trusty_ipc_handle_event",
+        3,
+        {
+            {},
+            {"chan", ProtoSchemaType::kUint32},
+            {"event", ProtoSchemaType::kString},
+            {"srv_name", ProtoSchemaType::kString},
+        },
+    },
+    {
+        "trusty_ipc_connect",
+        2,
+        {
+            {},
+            {"chan", ProtoSchemaType::kUint32},
+            {"port", ProtoSchemaType::kString},
+        },
+    },
+    {
+        "trusty_ipc_connect_end",
+        2,
+        {
+            {},
+            {"chan", ProtoSchemaType::kUint32},
+            {"err", ProtoSchemaType::kInt32},
+        },
+    },
+    {
+        "trusty_ipc_write",
+        3,
+        {
+            {},
+            {"chan", ProtoSchemaType::kUint32},
+            {"shm_cnt", ProtoSchemaType::kUint64},
+            {"srv_name", ProtoSchemaType::kString},
+        },
+    },
+    {
+        "trusty_ipc_write_end",
+        7,
+        {
+            {},
+            {"buf_id", ProtoSchemaType::kUint64},
+            {"chan", ProtoSchemaType::kUint32},
+            {"kind_shm0", ProtoSchemaType::kString},
+            {"kind_shm1", ProtoSchemaType::kString},
+            {"len_or_err", ProtoSchemaType::kInt32},
+            {"shm_cnt", ProtoSchemaType::kUint64},
+            {"srv_name", ProtoSchemaType::kString},
+        },
+    },
+    {
+        "trusty_ipc_poll",
+        2,
+        {
+            {},
+            {"chan", ProtoSchemaType::kUint32},
+            {"srv_name", ProtoSchemaType::kString},
+        },
+    },
+    {
+        "trusty_ipc_poll_end",
+        3,
+        {
+            {},
+            {"chan", ProtoSchemaType::kUint32},
+            {"poll_mask", ProtoSchemaType::kUint32},
+            {"srv_name", ProtoSchemaType::kString},
+        },
+    },
+    {
+        "trusty_ipc_read",
+        2,
+        {
+            {},
+            {"chan", ProtoSchemaType::kUint32},
+            {"srv_name", ProtoSchemaType::kString},
+        },
+    },
+    {
+        "trusty_ipc_read_end",
+        5,
+        {
+            {},
+            {"buf_id", ProtoSchemaType::kUint64},
+            {"chan", ProtoSchemaType::kUint32},
+            {"len_or_err", ProtoSchemaType::kInt32},
+            {"shm_cnt", ProtoSchemaType::kUint64},
+            {"srv_name", ProtoSchemaType::kString},
+        },
+    },
+    {
+        "trusty_ipc_rx",
+        3,
+        {
+            {},
+            {"buf_id", ProtoSchemaType::kUint64},
+            {"chan", ProtoSchemaType::kUint32},
+            {"srv_name", ProtoSchemaType::kString},
+        },
+    },
+    {
+        "trusty_ipc_tx",
+        2,
+        {
+            {},
+            {"buf_id", ProtoSchemaType::kUint64},
+            {"free_cnt", ProtoSchemaType::kUint32},
         },
     },
 }};

@@ -6802,6 +6802,105 @@ message CdevUpdateFtraceEvent {
 
 // End of protos/perfetto/trace/ftrace/thermal.proto
 
+// Begin of protos/perfetto/trace/ftrace/trusty.proto
+
+message TrustySmcFtraceEvent {
+  optional uint64 r0 = 1;
+  optional uint64 r1 = 2;
+  optional uint64 r2 = 3;
+  optional uint64 r3 = 4;
+  optional string smcnr = 5;
+}
+message TrustySmcDoneFtraceEvent {
+  optional uint64 ret = 1;
+}
+message TrustyStdCall32FtraceEvent {
+  optional uint64 r0 = 1;
+  optional uint64 r1 = 2;
+  optional uint64 r2 = 3;
+  optional uint64 r3 = 4;
+  optional string smcnr = 5;
+}
+message TrustyStdCall32DoneFtraceEvent {
+  optional uint64 ret = 1;
+}
+message TrustyShareMemoryFtraceEvent {
+  optional uint64 len = 1;
+  optional uint32 nents = 2;
+}
+message TrustyShareMemoryDoneFtraceEvent {
+  optional uint64 id = 1;
+  optional uint64 len = 2;
+  optional uint32 nents = 3;
+}
+message TrustyReclaimMemoryFtraceEvent {
+  optional uint64 id = 1;
+}
+message TrustyReclaimMemoryDoneFtraceEvent {
+  optional uint64 id = 1;
+}
+message TrustyIrqFtraceEvent {
+  optional int32 irq = 1;
+}
+message TrustyIpcHandleEventFtraceEvent {
+  optional uint32 chan = 1;
+  optional string event = 2;
+  optional string srv_name = 3;
+}
+message TrustyIpcConnectFtraceEvent {
+  optional uint32 chan = 1;
+  optional string port = 2;
+}
+message TrustyIpcConnectEndFtraceEvent {
+  optional uint32 chan = 1;
+  optional int32 err = 2;
+}
+message TrustyIpcWriteFtraceEvent {
+  optional uint32 chan = 1;
+  optional uint64 shm_cnt = 2;
+  optional string srv_name = 3;
+}
+message TrustyIpcWriteEndFtraceEvent {
+  optional uint64 buf_id = 1;
+  optional uint32 chan = 2;
+  optional string kind_shm0 = 3;
+  optional string kind_shm1 = 4;
+  optional int32 len_or_err = 5;
+  optional uint64 shm_cnt = 6;
+  optional string srv_name = 7;
+}
+message TrustyIpcPollFtraceEvent {
+  optional uint32 chan = 1;
+  optional string srv_name = 2;
+}
+message TrustyIpcPollEndFtraceEvent {
+  optional uint32 chan = 1;
+  optional uint32 poll_mask = 2;
+  optional string srv_name = 3;
+}
+message TrustyIpcReadFtraceEvent {
+  optional uint32 chan = 1;
+  optional string srv_name = 2;
+}
+message TrustyIpcReadEndFtraceEvent {
+  optional uint64 buf_id = 1;
+  optional uint32 chan = 2;
+  optional int32 len_or_err = 3;
+  optional uint64 shm_cnt = 4;
+  optional string srv_name = 5;
+}
+message TrustyIpcRxFtraceEvent {
+  optional uint64 buf_id = 1;
+  optional uint32 chan = 2;
+  optional string srv_name = 3;
+}
+message TrustyIpcTxFtraceEvent {
+  optional uint64 buf_id = 1;
+  optional uint32 free_cnt = 2;
+}
+
+// End of protos/perfetto/trace/ftrace/trusty.proto
+
 // Begin of protos/perfetto/trace/ftrace/ufs.proto
 
 message UfshcdCommandFtraceEvent {
@@ -7435,6 +7534,26 @@ message FtraceEvent {
     Vb2V4l2BufDoneFtraceEvent vb2_v4l2_buf_done = 425;
     Vb2V4l2QbufFtraceEvent vb2_v4l2_qbuf = 426;
     Vb2V4l2DqbufFtraceEvent vb2_v4l2_dqbuf = 427;
+    TrustySmcFtraceEvent trusty_smc = 428;
+    TrustySmcDoneFtraceEvent trusty_smc_done = 429;
+    TrustyStdCall32FtraceEvent trusty_std_call32 = 430;
+    TrustyStdCall32DoneFtraceEvent trusty_std_call32_done = 431;
+    TrustyShareMemoryFtraceEvent trusty_share_memory = 432;
+    TrustyShareMemoryDoneFtraceEvent trusty_share_memory_done = 433;
+    TrustyReclaimMemoryFtraceEvent trusty_reclaim_memory = 434;
+    TrustyReclaimMemoryDoneFtraceEvent trusty_reclaim_memory_done = 435;
+    TrustyIrqFtraceEvent trusty_irq = 436;
+    TrustyIpcHandleEventFtraceEvent trusty_ipc_handle_event = 437;
+    TrustyIpcConnectFtraceEvent trusty_ipc_connect = 438;
+    TrustyIpcConnectEndFtraceEvent trusty_ipc_connect_end = 439;
+    TrustyIpcWriteFtraceEvent trusty_ipc_write = 440;
+    TrustyIpcWriteEndFtraceEvent trusty_ipc_write_end = 441;
+    TrustyIpcPollFtraceEvent trusty_ipc_poll = 442;
+    TrustyIpcPollEndFtraceEvent trusty_ipc_poll_end = 443;
+    TrustyIpcReadFtraceEvent trusty_ipc_read = 444;
+    TrustyIpcReadEndFtraceEvent trusty_ipc_read_end = 445;
+    TrustyIpcRxFtraceEvent trusty_ipc_rx = 446;
+    TrustyIpcTxFtraceEvent trusty_ipc_tx = 447;
   }
 }
 
