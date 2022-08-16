@@ -16,6 +16,24 @@
       "message": "Why do you use curly brackets for `case` and `default`?",
       "revId": "14874308ba40333592fcb406f8870c16af2ed951",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c481d54f_7e722ad1",
+        "filename": "ui/src/frontend/pivot_table_redux_query_generator.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-08-16T15:20:08Z",
+      "side": 0,
+      "message": "Somewhat a random habit, in some languages having braces on case makes it possible to use variables that are local to the branch. Since there are no variables, removed the braces",
+      "parentUuid": "e099cb34_450f1ddd",
+      "revId": "14874308ba40333592fcb406f8870c16af2ed951",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
