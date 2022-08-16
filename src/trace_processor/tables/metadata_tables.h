@@ -35,6 +35,14 @@ namespace tables {
 
 PERFETTO_TP_TABLE(PERFETTO_TP_RAW_TABLE_DEF);
 
+#define PERFETTO_TP_EXPERIMENTAL_PROTO_CONTENT_TABLE_DEF(NAME, PARENT, C) \
+  NAME(ExperimentalProtoContentTable, "experimental_proto_content")       \
+  PERFETTO_TP_ROOT_TABLE(PARENT, C)                                       \
+  C(StringPool::Id, path)                                                 \
+  C(int64_t, total_size)
+
+PERFETTO_TP_TABLE(PERFETTO_TP_EXPERIMENTAL_PROTO_CONTENT_TABLE_DEF);
+
 // @name args
 #define PERFETTO_TP_ARG_TABLE_DEF(NAME, PARENT, C) \
   NAME(ArgTable, "internal_args")                  \
