@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6c156e74_4fb8958a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-08-16T18:47:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "691f28c5_37613066",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 52
+      },
+      "revId": "a8f1f91b013a32a1f0d81849760a5f99d2776ccb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d4d11960_fd110285",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -60,6 +84,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6c2fdd9c_0b664429",
+        "filename": "include/perfetto/tracing/event_context.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-08-16T18:47:54Z",
+      "side": 1,
+      "message": "I\u0027ve added an extra comment + the experiment disclaimer as a comment. \n\nI don\u0027t think that adding Experimental to the method name would help much, but it would add some noise.\n\nI don\u0027t see a good way to restrict it to Chromium only:\n- Downcasts and the likes are quite risky - we can UB or something\n- For friend declaration - it\u0027s not clear who should be a friend - we use EventContext in tons of different classes in Chromium. And cross-repo friendship also sounds quite brittle/dodgy/etc.",
+      "parentUuid": "9a696a82_17c32457",
+      "revId": "a8f1f91b013a32a1f0d81849760a5f99d2776ccb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8705ac21_ea33eaf3",
         "filename": "include/perfetto/tracing/event_context.h",
         "patchSetId": 4
@@ -71,6 +113,30 @@
       "writtenOn": "2022-08-16T17:58:00Z",
       "side": 1,
       "message": "nit: As a method name, this sounds like it\u0027ll apply filtering, whereas it\u0027s really just a getter. Maybe \"ShouldFilterDebugAnnotations\"?",
+      "range": {
+        "startLine": 68,
+        "startChar": 7,
+        "endLine": 68,
+        "endChar": 29
+      },
+      "revId": "a8f1f91b013a32a1f0d81849760a5f99d2776ccb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "100dca58_4b9b9288",
+        "filename": "include/perfetto/tracing/event_context.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-08-16T18:47:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8705ac21_ea33eaf3",
       "range": {
         "startLine": 68,
         "startChar": 7,
