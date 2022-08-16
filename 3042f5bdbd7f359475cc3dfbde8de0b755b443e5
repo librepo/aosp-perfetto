@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98b765e1_079219dc",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-08-16T11:39:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27679752_09abe194",
+      "range": {
+        "startLine": 553,
+        "startChar": 25,
+        "endLine": 553,
+        "endChar": 31
+      },
+      "revId": "3042f5bdbd7f359475cc3dfbde8de0b755b443e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0fd269cc_e87c36bf",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-08-15T08:54:48Z",
       "side": 1,
       "message": "This DCHECK doesn\u0027t work here, since we don\u0027t know the flags. I think your other DCHECKs already cover this well enough, but let\u0027s move the comment over to them.",
+      "range": {
+        "startLine": 557,
+        "startChar": 0,
+        "endLine": 557,
+        "endChar": 74
+      },
+      "revId": "3042f5bdbd7f359475cc3dfbde8de0b755b443e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4382bca_75f81a84",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-08-16T11:39:06Z",
+      "side": 1,
+      "message": "Yeah... I wrongly pushed incorrect version of CL.",
+      "parentUuid": "0fd269cc_e87c36bf",
       "range": {
         "startLine": 557,
         "startChar": 0,
@@ -81,6 +129,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e12be9ac_21adb79a",
+        "filename": "include/perfetto/tracing/track_event_legacy.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-08-16T11:39:06Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "ee67bfc1_76b05893",
+      "revId": "3042f5bdbd7f359475cc3dfbde8de0b755b443e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4f3369d_55477c4f",
@@ -94,6 +160,30 @@
       "writtenOn": "2022-08-15T08:54:48Z",
       "side": 1,
       "message": "While we\u0027re here: Should we add a check on the tid here, e.g.\n\n```\n      } else {\n        // Only synchronous phases are supported for other threads. These phases\n        // are supported in TrackEvent types and receive a track_uuid association\n        // via TrackEventDataSource::TraceForCategoryImpl().\n        PERFETTO_DCHECK(thread_id \u003d\u003d ThreadTrack::Current().tid ||\n                        PhaseToType(phase) !\u003d\n                            protos::pbzero::TrackEvent::TYPE_UNSPECIFIED);\n      }\n```",
+      "range": {
+        "startLine": 374,
+        "startChar": 6,
+        "endLine": 374,
+        "endChar": 7
+      },
+      "revId": "3042f5bdbd7f359475cc3dfbde8de0b755b443e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c8b52fe_8192cf63",
+        "filename": "include/perfetto/tracing/track_event_legacy.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-08-16T11:39:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4f3369d_55477c4f",
       "range": {
         "startLine": 374,
         "startChar": 6,

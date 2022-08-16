@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23988937_1d082b05",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 4366,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-08-16T11:39:06Z",
+      "side": 1,
+      "message": "`track\u003d0` is correct here. We get `track\u003d0` for this trace macro.",
+      "range": {
+        "startLine": 4366,
+        "startChar": 11,
+        "endLine": 4366,
+        "endChar": 20
+      },
+      "revId": "f8016fb7730a9c9120d42c1ce646e1f02dbe910b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
