@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4d11960_fd110285",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-08-16T17:58:00Z",
+      "side": 1,
+      "message": "+Mohit/Sami FYI",
+      "revId": "a8f1f91b013a32a1f0d81849760a5f99d2776ccb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a696a82_17c32457",
+        "filename": "include/perfetto/tracing/event_context.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-08-16T17:58:00Z",
+      "side": 1,
+      "message": "It may be worth adding some context here (e.g. \"Exposed publicly to emit some TrackEvent fields in Chromium only in local tracing. Long-term, we really shouldn\u0027t be (ab)using the filter_debug_annotation setting for this.\" + \"TODO(kraskevich): Replace with a setting whose name better captures the attributes of data we are disabling, once we have more use cases in chromium.\")\n\nI was also wondering, given we\u0027re unsure about the naming, whether we could put this into private/protected and only allow access to this from chromium code for now somehow (e.g. via casting EventContext or friend declarations or similar)... Alternatively put an \"Experimental, subject to change\" disclaimer here, or name the method \"...Experimental\", or similar?",
+      "revId": "a8f1f91b013a32a1f0d81849760a5f99d2776ccb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8705ac21_ea33eaf3",
+        "filename": "include/perfetto/tracing/event_context.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-08-16T17:58:00Z",
+      "side": 1,
+      "message": "nit: As a method name, this sounds like it\u0027ll apply filtering, whereas it\u0027s really just a getter. Maybe \"ShouldFilterDebugAnnotations\"?",
+      "range": {
+        "startLine": 68,
+        "startChar": 7,
+        "endLine": 68,
+        "endChar": 29
+      },
+      "revId": "a8f1f91b013a32a1f0d81849760a5f99d2776ccb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
