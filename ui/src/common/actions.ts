@@ -35,7 +35,6 @@ import {
   EngineMode,
   FlamegraphStateViewingOption,
   LoadedConfig,
-  LogsPagination,
   NewEngineMode,
   OmniboxState,
   PivotTableReduxResult,
@@ -783,10 +782,6 @@ export const StateActions = {
 
   deselect(state: StateDraft, _: {}): void {
     state.currentSelection = null;
-  },
-
-  updateLogsPagination(state: StateDraft, args: LogsPagination): void {
-    state.logsPagination = args;
   },
 
   startRecording(state: StateDraft, _: {}): void {
