@@ -46,6 +46,30 @@
       },
       "revId": "23f3d840ac793f267f43d14d989d0ad34941f4b4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "433f9cc1_4695f0e6",
+        "filename": "ui/src/common/plugin_api.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-08-16T15:50:48Z",
+      "side": 1,
+      "message": "I prefer name like \"CreatePerfettoPluginArgs\" or \"InitializePerfettoPluginArgs\" for more clarity, but if you want to be consistent with NewTrackArgs I think a comment clarifying the purpose is warranted here",
+      "parentUuid": "f8176709_45ff5218",
+      "range": {
+        "startLine": 20,
+        "startChar": 17,
+        "endLine": 20,
+        "endChar": 38
+      },
+      "revId": "23f3d840ac793f267f43d14d989d0ad34941f4b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
