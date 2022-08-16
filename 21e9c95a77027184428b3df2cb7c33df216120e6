@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b414c2d8_21255041",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952030
+      },
+      "writtenOn": "2022-08-16T22:58:19Z",
+      "side": 1,
+      "message": "Sorry, looks like the rebase with metrics.descriptor reverted the lgtm.",
+      "revId": "21e9c95a77027184428b3df2cb7c33df216120e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
