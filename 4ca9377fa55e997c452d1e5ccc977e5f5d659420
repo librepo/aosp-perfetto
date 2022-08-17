@@ -178,6 +178,42 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "86417823_d22b2869",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-08-17T14:42:59Z",
+      "side": 1,
+      "message": "Right, this patchset looks good, thanks. Let\u0027s wait until the tracepoints get merged and then see if any further changes are necessary here.",
+      "parentUuid": "988b9d68_57dee290",
+      "revId": "4ca9377fa55e997c452d1e5ccc977e5f5d659420",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a014693b_3442febc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-08-17T14:42:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "93c0f1ef_eb5acbcd",
+      "revId": "4ca9377fa55e997c452d1e5ccc977e5f5d659420",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "420938a9_d439a399",
         "filename": "src/tools/ftrace_proto_gen/event_list",
         "patchSetId": 2
@@ -459,6 +495,30 @@
       "writtenOn": "2022-08-12T14:24:49Z",
       "side": 1,
       "message": "Fixed as suggested above",
+      "range": {
+        "startLine": 2347,
+        "startChar": 60,
+        "endLine": 2347,
+        "endChar": 61
+      },
+      "revId": "4ca9377fa55e997c452d1e5ccc977e5f5d659420",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5103bf48_614a8c93",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2347,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-08-17T14:42:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9776819b_afd7f679",
       "range": {
         "startLine": 2347,
         "startChar": 60,
