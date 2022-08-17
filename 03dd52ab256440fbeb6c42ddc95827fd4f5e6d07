@@ -16,6 +16,29 @@
       "message": "Hi Eric, would you please take a look at the change for supporting battery names in the battery counters? Thanks.",
       "revId": "03dd52ab256440fbeb6c42ddc95827fd4f5e6d07",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a37b524f_326753b0",
+        "filename": "src/trace_processor/importers/proto/android_probes_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-08-17T12:15:25Z",
+      "side": 1,
+      "message": "WDYT about \"batt.\u003cname\u003e.\u003cattribute\u003e\", e.g. \"batt.bat1.charge_uah\", to group attributes for one battery under the same prefix?\n\n(not feeling strongly about it though)",
+      "range": {
+        "startLine": 71,
+        "startChar": 38,
+        "endLine": 71,
+        "endChar": 53
+      },
+      "revId": "03dd52ab256440fbeb6c42ddc95827fd4f5e6d07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
