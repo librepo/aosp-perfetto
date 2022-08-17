@@ -13,9 +13,10 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 """Contains classes for BatchTraceProcessor API."""
-
+import abc
 import concurrent.futures as cf
 import dataclasses as dc
+import time
 from enum import Enum
 import multiprocessing
 from typing import Any, Callable, Dict, Tuple, List, Optional
@@ -86,6 +87,13 @@ class Stats:
   # arbitary function); only non-zero if FailureHanding.INCREMENT_STAT is
   # chosen as the execute failure handling type.
   execute_failures: int = 0
+
+
+class BtpObserver(abc.ABC):
+
+  @abc.abstractmethod
+  def trace_processed(self, metadata: Metadata, execution_time_seconds: float):
+    raise NotImplementedError
 
 
 class BatchTraceProcessor:
@@ -193,7 +201,7 @@ class BatchTraceProcessor:
     """
     return self.execute(lambda tp: tp.query(sql).as_pandas_dataframe())
 
-  def query_and_flatten(self, sql: str):
+  def query_and_flatten(self, sql: str, observer: Optional[BtpObserver] = None):
     """Executes the provided SQL statement and flattens the result.
 
     The execution happens in parallel across all the traces and the
@@ -230,8 +238,8 @@ class BatchTraceProcessor:
     Raises:
       TraceProcessorException: An error occurred running the query.
     """
-    return self.execute_and_flatten(lambda tp: tp.query(sql).
-                                    as_pandas_dataframe())
+    return self.execute_and_flatten(
+        lambda tp: tp.query(sql).as_pandas_dataframe(), observer)
 
   def query_single_result(self, sql: str):
     """Executes the provided SQL statement (returning a single row).
@@ -283,7 +291,9 @@ class BatchTraceProcessor:
 
     return list(self.query_executor.map(wrapped, self.tps_and_metadata))
 
-  def execute_and_flatten(self, fn: Callable[[TraceProcessor], pd.DataFrame]
+  def execute_and_flatten(self,
+                          fn: Callable[[TraceProcessor], pd.DataFrame],
+                          observer: Optional[BtpObserver] = None
                          ) -> pd.DataFrame:
     """Executes the provided function and flattens the result.
 
@@ -302,7 +312,11 @@ class BatchTraceProcessor:
 
     def wrapped(pair: Tuple[TraceProcessor, Metadata]):
       (tp, metadata) = pair
+      start = time.time()
       df = self._execute_handling_failure(fn, tp, metadata)
+      end = time.time()
+      if observer is not None:
+        observer.trace_processed(metadata, end - start)
       for key, value in metadata.items():
         df[key] = value
       return df
