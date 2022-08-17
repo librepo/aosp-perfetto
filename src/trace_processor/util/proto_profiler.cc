@@ -29,12 +29,10 @@ using ::google::protobuf::FieldDescriptor;
 using ::protozero::proto_utils::ProtoWireType;
 }  // namespace
 
-base::FlatHashMap<SizeProfileComputer::FieldPath,
-                  SizeProfileComputer::SizeSamples,
-                  SizeProfileComputer::FieldPathHasher>
-SizeProfileComputer::Compute(const uint8_t* ptr,
-                             size_t size,
-                             const google::protobuf::Descriptor* descriptor) {
+SizeProfileComputer::PathToSamplesMap SizeProfileComputer::Compute(
+    const uint8_t* ptr,
+    size_t size,
+    const google::protobuf::Descriptor* descriptor) {
   ComputeInner(ptr, size, descriptor);
   return std::move(path_to_samples_);
 }
