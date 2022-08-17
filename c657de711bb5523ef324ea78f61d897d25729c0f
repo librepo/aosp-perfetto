@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "867947bf_4e0bf03d",
+        "filename": "python/perfetto/batch_trace_processor/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-08-17T03:04:15Z",
+      "side": 1,
+      "message": "As discussed offline, not sure we should add this here or handle this in the same way we should change error handling (i.e. something like the ErrorCollector class from libprotobuf [1])\n\n[1] https://developers.google.com/protocol-buffers/docs/reference/cpp/google.protobuf.io.tokenizer#ErrorCollector",
+      "range": {
+        "startLine": 306,
+        "startChar": 27,
+        "endLine": 313,
+        "endChar": 48
+      },
+      "revId": "c657de711bb5523ef324ea78f61d897d25729c0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
