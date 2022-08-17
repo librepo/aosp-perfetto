@@ -70,6 +70,24 @@
       "parentUuid": "ecda87dd_165f6385",
       "revId": "762b30bd903a077742871abac0c55d8608dc50d3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d7080e7_a3572c00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-08-17T01:53:24Z",
+      "side": 1,
+      "message": "\u003e Unless I\u0027m missing something, the original enclosing-message enum aliases work \n\u003e both before and after the change (e.g.  \n\u003e protos::pbzero::TrackEvent::TYPE_SLICE_END ). Otherwise the perfetto repo itself \n\u003e would\u0027ve needed to change all enum usages.\n\nYou\u0027re right that it\u0027s mostly compatible but not completely. An example of what doesn\u0027t work is this line from mesa: https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/18056/diffs#e868c753a683747f8052074202d251d20459b8cd_142_142\n\nThat is, you can\u0027t declare a `using` type alias as an `enum`, whereas before the type in question was an actual enum.\n\n\u003e I\u0027m assuming that for now we\u0027re still not respinning the SDK\n\nSounds alright. I haven\u0027t come across any more issues so far, although I didn\u0027t check how google3 is faring.",
+      "parentUuid": "3f454eba_5c459652",
+      "revId": "762b30bd903a077742871abac0c55d8608dc50d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
