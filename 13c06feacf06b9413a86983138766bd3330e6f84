@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce18a1b5_a3c4c75a",
+        "filename": "src/tools/protoprofile/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-08-17T13:41:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46e3275c_4c7e549d",
+      "range": {
+        "startLine": 186,
+        "startChar": 2,
+        "endLine": 186,
+        "endChar": 7
+      },
+      "revId": "13c06feacf06b9413a86983138766bd3330e6f84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c639e96_7da5db05",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-08-17T13:27:57Z",
       "side": 1,
       "message": "nit: I think the \"include/\" prefix is not needed here.\n\nhttps://source.corp.google.com/android/external/perfetto/src/trace_processor/importers/android_bugreport/android_log_parser.cc;l\u003d24?q\u003dinclude%20perfetto%2Fext%2Fbase%2Fstring_utils",
+      "range": {
+        "startLine": 19,
+        "startChar": 18,
+        "endLine": 19,
+        "endChar": 48
+      },
+      "revId": "13c06feacf06b9413a86983138766bd3330e6f84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdb64152_787bddb9",
+        "filename": "src/trace_processor/util/proto_profiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-08-17T13:41:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c639e96_7da5db05",
       "range": {
         "startLine": 19,
         "startChar": 18,
