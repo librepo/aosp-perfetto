@@ -33,6 +33,41 @@
       "message": "What would be the impact of this revert? Would opening old proto traces (pre-M91) fail?",
       "revId": "28bf1c522229763039698736322d416c11690362",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95d1d685_f96101cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-08-17T12:06:00Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "28bf1c522229763039698736322d416c11690362",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fff6b64d_bd894712",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-08-17T12:06:00Z",
+      "side": 1,
+      "message": "You\u0027d still be able to open \u003cM91 traces, but parts of their metadata would not be parsed and exposed in trace processor. To be precise, this only affects JSON metadata, so only local traces from \u003cM91 chrome versions. To see that metadata, you\u0027d have to open these traces in an older trace processor / UI version. But I doubt we need to look at any local \u003cM91 trace metadata.",
+      "parentUuid": "d15beab6_23b3777d",
+      "revId": "28bf1c522229763039698736322d416c11690362",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
