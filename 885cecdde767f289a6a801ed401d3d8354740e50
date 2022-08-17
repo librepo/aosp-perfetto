@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86b0f117_01bccb7d",
+        "filename": "include/perfetto/tracing/event_context.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-08-17T09:08:13Z",
+      "side": 1,
+      "message": "nit: remove 😊",
+      "range": {
+        "startLine": 69,
+        "startChar": 46,
+        "endLine": 69,
+        "endChar": 47
+      },
+      "revId": "885cecdde767f289a6a801ed401d3d8354740e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
