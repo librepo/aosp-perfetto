@@ -191,9 +191,6 @@ source_set("unittests") {
   # it in Chromium for now.
   if (!build_with_chromium) {
     sources += [ "proto_profiler_unittest.cc" ]
-    deps += [
-      ":proto_profiler",
-      "../../../gn:protobuf_full",
-    ]
+    deps += [ ":proto_profiler" ]
   }
 }
