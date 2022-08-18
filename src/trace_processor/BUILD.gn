@@ -114,6 +114,8 @@ source_set("storage_minimal") {
     "importers/proto/chrome_system_probes_module.h",
     "importers/proto/chrome_system_probes_parser.cc",
     "importers/proto/chrome_system_probes_parser.h",
+    "importers/proto/content_analyzer.cc",
+    "importers/proto/content_analyzer.h",
     "importers/proto/memory_tracker_snapshot_module.cc",
     "importers/proto/memory_tracker_snapshot_module.h",
     "importers/proto/memory_tracker_snapshot_parser.cc",
@@ -207,6 +209,8 @@ source_set("storage_minimal") {
     "../../protos/perfetto/trace/track_event:zero",
     "../../protos/perfetto/trace/translation:zero",
     "../../src/kernel_utils:syscall_table",
+    "importers:gen_cc_trace_descriptor",
+    "util:proto_profiler",
   ]
 
   # json_utils optionally depends on jsoncpp.
