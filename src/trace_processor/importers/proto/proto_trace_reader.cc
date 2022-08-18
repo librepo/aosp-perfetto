@@ -30,6 +30,7 @@
 #include "src/trace_processor/importers/common/event_tracker.h"
 #include "src/trace_processor/importers/common/track_tracker.h"
 #include "src/trace_processor/importers/ftrace/ftrace_module.h"
+#include "src/trace_processor/importers/proto/content_analyzer.h"
 #include "src/trace_processor/importers/proto/metadata_tracker.h"
 #include "src/trace_processor/importers/proto/packet_sequence_state.h"
 #include "src/trace_processor/importers/proto/proto_incremental_state.h"
@@ -81,6 +82,10 @@ util::Status ProtoTraceReader::ParsePacket(TraceBlobView packet) {
 
   // Any compressed packets should have been handled by the tokenizer.
   PERFETTO_CHECK(!decoder.has_compressed_packets());
+
+  if (context_->content_analyzer) {
+    context_->content_analyzer->ProcessPacket(packet);
+  }
 
   const uint32_t seq_id = decoder.trusted_packet_sequence_id();
   auto* state = GetIncrementalStateForPacketSequence(seq_id);
@@ -406,7 +411,11 @@ util::Status ProtoTraceReader::ParseServiceEvent(int64_t ts, ConstBytes blob) {
   return util::OkStatus();
 }
 
-void ProtoTraceReader::NotifyEndOfFile() {}
+void ProtoTraceReader::NotifyEndOfFile() {
+  if (context_->content_analyzer) {
+    context_->content_analyzer->NotifyEndOfFile();
+  }
+}
 
 }  // namespace trace_processor
 }  // namespace perfetto
