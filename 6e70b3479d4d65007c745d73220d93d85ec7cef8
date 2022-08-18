@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e42af27_f05c348b",
+        "filename": "python/perfetto/batch_trace_processor/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-08-18T12:31:17Z",
+      "side": 1,
+      "message": "We should just call this class Observer and nest it inside the BatchTraceProcessor class.",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 0
+      },
+      "revId": "6e70b3479d4d65007c745d73220d93d85ec7cef8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e667e617_3885f9cf",
+        "filename": "python/perfetto/batch_trace_processor/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-08-18T12:31:17Z",
+      "side": 1,
+      "message": "Can we pass the observer in the constructor rather than passing them on every query?",
+      "range": {
+        "startLine": 204,
+        "startChar": 40,
+        "endLine": 204,
+        "endChar": 78
+      },
+      "revId": "6e70b3479d4d65007c745d73220d93d85ec7cef8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
