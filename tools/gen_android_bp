@@ -314,12 +314,14 @@ def enable_sqlite(module):
     module.android.shared_libs.add('libicu')
     module.android.shared_libs.add('liblog')
     module.android.shared_libs.add('libutils')
+    module.android.shared_libs.add('sqlite_ext_percentile')
     module.host.static_libs.add('libsqlite')
   else:
     module.shared_libs.add('libsqlite')
     module.shared_libs.add('libicu')
     module.shared_libs.add('liblog')
     module.shared_libs.add('libutils')
+    module.shared_libs.add('sqlite_ext_percentile')
 
 
 def enable_zlib(module):

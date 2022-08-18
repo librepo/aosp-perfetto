@@ -2034,6 +2034,7 @@ cc_test {
         "libunwindstack",
         "libutils",
         "libz",
+        "sqlite_ext_percentile",
     ],
     static_libs: [
         "libgmock",
@@ -10957,6 +10958,7 @@ cc_test {
         "libunwindstack",
         "libutils",
         "libz",
+        "sqlite_ext_percentile",
     ],
     static_libs: [
         "libgmock",
@@ -11292,6 +11294,7 @@ cc_binary {
                 "libsqlite",
                 "libutils",
                 "libz",
+                "sqlite_ext_percentile",
             ],
         },
         host: {
