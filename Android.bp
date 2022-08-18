@@ -11292,6 +11292,7 @@ cc_binary {
                 "libsqlite",
                 "libutils",
                 "libz",
+                "sqlite_ext_percentile",
             ],
         },
         host: {
