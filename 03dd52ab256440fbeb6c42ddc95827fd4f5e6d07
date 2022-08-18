@@ -39,6 +39,29 @@
       },
       "revId": "03dd52ab256440fbeb6c42ddc95827fd4f5e6d07",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61f44e8a_ec1c9a55",
+        "filename": "src/traced/probes/power/linux_power_sysfs_data_source.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1276894
+      },
+      "writtenOn": "2022-08-18T02:19:25Z",
+      "side": 1,
+      "message": "std::filesystem::path should be used if perfetto is built in c++17.\nI guess it isn\u0027t from using \"base::Optional\", not std::optional.",
+      "range": {
+        "startLine": 51,
+        "startChar": 6,
+        "endLine": 51,
+        "endChar": 51
+      },
+      "revId": "03dd52ab256440fbeb6c42ddc95827fd4f5e6d07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
