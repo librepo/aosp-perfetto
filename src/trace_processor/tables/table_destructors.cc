@@ -39,6 +39,7 @@ CounterTable::~CounterTable() = default;
 
 // metadata_tables.h
 RawTable::~RawTable() = default;
+ExperimentalProtoContentTable::~ExperimentalProtoContentTable() = default;
 ArgTable::~ArgTable() = default;
 MetadataTable::~MetadataTable() = default;
 CpuTable::~CpuTable() = default;
