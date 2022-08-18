@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fcd920f_68504e25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-08-18T08:17:09Z",
+      "side": 1,
+      "message": "Lalit/Alex, can I ask one of you for another stamp after updating test expectations? (We parse one fewer raw event, which changes the trace bounds and UI tests thus needed a rebaseline.)",
+      "revId": "10f86c0d97bdcc287ce258f1616b0b353d6150e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
