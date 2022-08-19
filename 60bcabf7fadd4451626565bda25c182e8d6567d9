@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a4010f3_be19dad3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-08-19T02:08:59Z",
+      "side": 1,
+      "message": "Let\u0027s run this by +Primiano too.\n\nThe whole `build_with_chromium` mechanism is a fairly invasive special case since Chrome still depends on some internal Perfetto APIs. I\u0027m not sure we should introduce something similar for Fuchsia, since it could end up being a maintenance burden.\n\nCould those non-Chromium Fuchsia pieces instead use Perfetto through the SDK[1]? The `platform_posix.cc` would still make sense with that approach, but instead of hooking into the build files directly, Fuchsia could package the SDK as a system library. We do something similar on ChromeOS for instance.\n\n[1] https://perfetto.dev/docs/instrumentation/tracing-sdk",
+      "revId": "60bcabf7fadd4451626565bda25c182e8d6567d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
