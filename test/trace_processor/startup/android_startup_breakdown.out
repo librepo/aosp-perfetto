@@ -98,6 +98,7 @@ android_startup {
       most_active_non_launch_processes: "init"
       most_active_non_launch_processes: "system_server"
     }
+    slow_start_reason: "long runnable duration"
     startup_type: "cold"
   }
 }
