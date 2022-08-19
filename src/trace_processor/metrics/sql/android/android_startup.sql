@@ -310,6 +310,68 @@ SELECT
         UNION ALL
         SELECT 'installd running during launch' AS slow_cause
         WHERE IS_PROCESS_RUNNING_CONCURRENT_TO_LAUNCH(launches.id, '*installd')
+
+        UNION ALL
+        SELECT 'long runnable duration'
+        AS slow_cause
+        WHERE MAIN_THREAD_TIME_FOR_LAUNCH_AND_STATE(launches.id, 'R') > 2e9
+
+        UNION ALL
+        SELECT 'long uninterruptible_sleep duration'
+        AS slow_cause
+        WHERE MAIN_THREAD_TIME_FOR_LAUNCH_AND_STATE(launches.id, 'D*') > 2e9
+
+        UNION ALL
+        SELECT 'long interruptible_sleep duration'
+        AS slow_cause
+        WHERE MAIN_THREAD_TIME_FOR_LAUNCH_AND_STATE(launches.id, 'S') > 2e9
+
+        UNION ALL
+        SELECT 'long bind_application duration'
+        AS slow_cause
+        WHERE DUR_SUM_SLICE_PROTO_FOR_LAUNCH(launches.id, 'bindApplication') > 2e9
+
+        UNION ALL
+        SELECT 'long inflate duration'
+        AS slow_cause
+        WHERE DUR_SUM_SLICE_PROTO_FOR_LAUNCH(launches.id, 'inflate') > 2e9
+
+        UNION ALL
+        SELECT 'long get_resources duration'
+        AS slow_cause
+        WHERE DUR_SUM_SLICE_PROTO_FOR_LAUNCH(
+		launches.id, 'ResourcesManager#getResources') >= 1e9
+
+        UNION ALL
+        SELECT 'long verify_class duration'
+        AS slow_cause
+        WHERE DUR_SUM_SLICE_PROTO_FOR_LAUNCH(launches.id, 'VerifyClass*') > 2e9
+
+        UNION ALL
+        SELECT 'long jit_thread_pool_on_cpu duration'
+        AS slow_cause
+        WHERE THREAD_TIME_FOR_LAUNCH_STATE_AND_THREAD(
+          launches.id,
+          'Running',
+          'Jit thread pool'
+        ) > 2e9
+
+        UNION ALL
+        SELECT 'long lock_contention_thread_main duration'
+        AS slow_cause
+        WHERE DUR_SUM_MAIN_THREAD_SLICE_PROTO_FOR_LAUNCH(
+          launches.id,
+          'Lock contention on*'
+        ) > 2e9
+
+        UNION ALL
+        SELECT 'long monitor_contention_thread_main duration'
+        AS slow_cause
+        WHERE DUR_SUM_MAIN_THREAD_SLICE_PROTO_FOR_LAUNCH(
+          launches.id,
+          'Lock contention on a monitor*'
+        ) > 2e9
+
       )
     )
   ) as startup
