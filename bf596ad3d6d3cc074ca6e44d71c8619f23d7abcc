@@ -16,6 +16,138 @@
       "message": "Hector\u0027s OOO today and next week.",
       "revId": "bf596ad3d6d3cc074ca6e44d71c8619f23d7abcc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c8307b8_5ebc05e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-08-19T16:03:03Z",
+      "side": 1,
+      "message": "Overall looks reasonable but some comments below.",
+      "revId": "bf596ad3d6d3cc074ca6e44d71c8619f23d7abcc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27f6336a_9a96df2d",
+        "filename": "src/trace_processor/BUILD.gn",
+        "patchSetId": 16
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-08-19T16:03:03Z",
+      "side": 1,
+      "message": "Why not put this in storage_minimal? Wouldn\u0027t that make sense to avoid bloating trace size?",
+      "range": {
+        "startLine": 116,
+        "startChar": 52,
+        "endLine": 118,
+        "endChar": 41
+      },
+      "revId": "bf596ad3d6d3cc074ca6e44d71c8619f23d7abcc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b01b479_d2f026e1",
+        "filename": "src/trace_processor/importers/proto/content_analyzer.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-08-19T16:03:03Z",
+      "side": 1,
+      "message": "nit: comment for this class?",
+      "range": {
+        "startLine": 27,
+        "startChar": 6,
+        "endLine": 27,
+        "endChar": 21
+      },
+      "revId": "bf596ad3d6d3cc074ca6e44d71c8619f23d7abcc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "297a37d4_c0da0215",
+        "filename": "src/trace_processor/importers/proto/proto_trace_reader.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-08-19T16:03:03Z",
+      "side": 1,
+      "message": "Why are we doing this rather than overriding ProtoTraceModule::Tokenize?",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 0
+      },
+      "revId": "bf596ad3d6d3cc074ca6e44d71c8619f23d7abcc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c16f661e_786b0648",
+        "filename": "src/trace_processor/tables/metadata_tables.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-08-19T16:03:03Z",
+      "side": 1,
+      "message": "Not sure if there\u0027s a better place but it definitely doesn\u0027t belong in this header. Maybe create a new header?",
+      "range": {
+        "startLine": 186,
+        "startChar": 56,
+        "endLine": 196,
+        "endChar": 0
+      },
+      "revId": "bf596ad3d6d3cc074ca6e44d71c8619f23d7abcc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37370d5e_45436a78",
+        "filename": "src/trace_processor/types/trace_processor_context.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-08-19T16:03:03Z",
+      "side": 1,
+      "message": "nit:\n```\nstd::unique_ptr\u003cProtoContentAnalyzer\u003e proto_content_analyzer;\n```\n\nAlso should\u0027t this be Destructible actually? Since we are putting this only in storage_full?",
+      "range": {
+        "startLine": 130,
+        "startChar": 18,
+        "endLine": 130,
+        "endChar": 33
+      },
+      "revId": "bf596ad3d6d3cc074ca6e44d71c8619f23d7abcc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
