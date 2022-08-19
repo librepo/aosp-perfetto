@@ -178,6 +178,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "00e2efbf_aeb0fd90",
+        "filename": "src/trace_processor/importers/proto/proto_trace_reader.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-08-19T16:44:12Z",
+      "side": 1,
+      "message": "We should just add the ability to register for all fields: once we add that, all the other problems in the patch neatly resolve themselves.",
+      "parentUuid": "f2f80b33_34a8583c",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 0
+      },
+      "revId": "bf596ad3d6d3cc074ca6e44d71c8619f23d7abcc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c16f661e_786b0648",
         "filename": "src/trace_processor/tables/metadata_tables.h",
         "patchSetId": 16
