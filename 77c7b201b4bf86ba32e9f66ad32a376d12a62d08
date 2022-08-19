@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a34b8f34_1974621a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-08-19T08:21:26Z",
+      "side": 1,
+      "message": "Hold on. Removing enum values doesn\u0027t actually look good to me. Let me see why this was done.",
+      "revId": "77c7b201b4bf86ba32e9f66ad32a376d12a62d08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
