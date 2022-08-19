@@ -16,6 +16,23 @@
       "message": "Hold on. Removing enum values doesn\u0027t actually look good to me. Let me see why this was done.",
       "revId": "77c7b201b4bf86ba32e9f66ad32a376d12a62d08",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6605e328_9ca52033",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-08-19T08:22:57Z",
+      "side": 1,
+      "message": "Ah, this looks to be a revert: https://chromium-review.googlesource.com/c/chromium/src/+/3830020\n\nLet\u0027s wait for the reland.",
+      "revId": "77c7b201b4bf86ba32e9f66ad32a376d12a62d08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
