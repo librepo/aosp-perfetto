@@ -310,6 +310,67 @@ SELECT
         UNION ALL
         SELECT 'installd running during launch' AS slow_cause
         WHERE IS_PROCESS_RUNNING_CONCURRENT_TO_LAUNCH(launches.id, '*installd')
+
+        UNION ALL
+        SELECT 'Main Thread - Time spent in Runnable state'
+        AS slow_cause
+        WHERE MAIN_THREAD_TIME_FOR_LAUNCH_AND_STATE(launches.id, 'R') > 2e9
+
+        UNION ALL
+        SELECT 'Significant time spent in binding application'
+        AS slow_cause
+        WHERE DUR_SUM_FOR_LAUNCH_AND_SLICE(launches.id, 'bindApplication') > 2e9
+
+        UNION ALL
+        SELECT 'Significant time spent in inflating'
+        AS slow_cause
+        WHERE DUR_SUM_FOR_LAUNCH_AND_SLICE(launches.id, 'inflate') > 2e9
+
+        UNION ALL
+        SELECT 'Significant time spent in getting resources'
+        AS slow_cause
+        WHERE DUR_SUM_FOR_LAUNCH_AND_SLICE(
+          launches.id, 'ResourcesManager#getResources') > 2e9
+
+        UNION ALL
+        SELECT 'Significant time spent in verifying classes'
+        AS slow_cause
+        WHERE DUR_SUM_FOR_LAUNCH_AND_SLICE(launches.id, 'VerifyClass*') > 2e9
+
+        UNION ALL
+        SELECT 'Significant JIT Activity'
+        AS slow_cause
+        WHERE THREAD_TIME_FOR_LAUNCH_STATE_AND_THREAD(
+          launches.id,
+          'Running',
+          'Jit thread pool'
+        ) > 2e9
+
+        UNION ALL
+        SELECT 'Main Thread - Significant lock contention'
+        AS slow_cause
+        WHERE DUR_SUM_MAIN_THREAD_FOR_LAUNCH_AND_SLICE(
+          launches.id,
+          'Lock contention on*'
+        ) > 2e9
+
+        UNION ALL
+        SELECT 'Main Thread - Significant monitor contention'
+        AS slow_cause
+        WHERE DUR_SUM_MAIN_THREAD_FOR_LAUNCH_AND_SLICE(
+          launches.id,
+          'Lock contention on a monitor*'
+        ) > 2e9
+
+	UNION ALL
+        SELECT 'Significant total time spent in GC'
+        WHERE TOTAL_GC_TIME_BY_LAUNCH(launches.id) > 2e9
+
+        UNION ALL
+        SELECT 'Significant time spend in GC on CPU'
+        FROM running_gc_slices_materialized
+        WHERE launches.id = launch_id
+        AND sum_dur > 2e9
       )
     )
   ) as startup
