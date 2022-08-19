@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "862b3a4f_7566db2a",
+        "filename": "src/trace_processor/BUILD.gn",
+        "patchSetId": 16
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-08-19T16:41:57Z",
+      "side": 1,
+      "message": "Do you mean storage_full? It\u0027s in storage_minimal at the moment.\n\nThe reason is - something needs to tell ContentAnalyzer that the trace is over. The reasonable candidates for this are TraceProcessorStorageImpl are ProtoTraceParser - neither depends on storage_full.\n\nThis also boils down to whether ContentAnalyzer should be a ProtoImporterModule (see comment thread below) - if it is, we don\u0027t have this issue.",
+      "parentUuid": "27f6336a_9a96df2d",
+      "range": {
+        "startLine": 116,
+        "startChar": 52,
+        "endLine": 118,
+        "endChar": 41
+      },
+      "revId": "bf596ad3d6d3cc074ca6e44d71c8619f23d7abcc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3b01b479_d2f026e1",
         "filename": "src/trace_processor/importers/proto/content_analyzer.h",
         "patchSetId": 16
@@ -71,6 +95,30 @@
       "writtenOn": "2022-08-19T16:03:03Z",
       "side": 1,
       "message": "nit: comment for this class?",
+      "range": {
+        "startLine": 27,
+        "startChar": 6,
+        "endLine": 27,
+        "endChar": 21
+      },
+      "revId": "bf596ad3d6d3cc074ca6e44d71c8619f23d7abcc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b9dfa7e_6be5f4d4",
+        "filename": "src/trace_processor/importers/proto/content_analyzer.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-08-19T16:41:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b01b479_d2f026e1",
       "range": {
         "startLine": 27,
         "startChar": 6,
@@ -106,6 +154,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f2f80b33_34a8583c",
+        "filename": "src/trace_processor/importers/proto/proto_trace_reader.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-08-19T16:41:57Z",
+      "side": 1,
+      "message": "The thing with ProtoImporterModule\u0027s is that they need to explicitly register for a specific fields with TracePacket (via RegisterForField call). But this one should get packets for all fields.\n\nTechnically, we can make it a ProtoImporterModule, not register it for any field (I don\u0027t see a good way to register it for all fields with the current API), and then call Tokenize for it explicitly here (to implement this call for all fields semantics). Not sure if it\u0027s cleaner than the current version?",
+      "parentUuid": "297a37d4_c0da0215",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 0
+      },
+      "revId": "bf596ad3d6d3cc074ca6e44d71c8619f23d7abcc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c16f661e_786b0648",
         "filename": "src/trace_processor/tables/metadata_tables.h",
         "patchSetId": 16
@@ -117,6 +189,30 @@
       "writtenOn": "2022-08-19T16:03:03Z",
       "side": 1,
       "message": "Not sure if there\u0027s a better place but it definitely doesn\u0027t belong in this header. Maybe create a new header?",
+      "range": {
+        "startLine": 186,
+        "startChar": 56,
+        "endLine": 196,
+        "endChar": 0
+      },
+      "revId": "bf596ad3d6d3cc074ca6e44d71c8619f23d7abcc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2cd954a_e0ce8097",
+        "filename": "src/trace_processor/tables/metadata_tables.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-08-19T16:41:57Z",
+      "side": 1,
+      "message": "I\u0027ve created a new file trace_proto_tables.h.",
+      "parentUuid": "c16f661e_786b0648",
       "range": {
         "startLine": 186,
         "startChar": 56,
@@ -140,6 +236,30 @@
       "writtenOn": "2022-08-19T16:03:03Z",
       "side": 1,
       "message": "nit:\n```\nstd::unique_ptr\u003cProtoContentAnalyzer\u003e proto_content_analyzer;\n```\n\nAlso should\u0027t this be Destructible actually? Since we are putting this only in storage_full?",
+      "range": {
+        "startLine": 130,
+        "startChar": 18,
+        "endLine": 130,
+        "endChar": 33
+      },
+      "revId": "bf596ad3d6d3cc074ca6e44d71c8619f23d7abcc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "392ee369_8214c71f",
+        "filename": "src/trace_processor/types/trace_processor_context.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-08-19T16:41:57Z",
+      "side": 1,
+      "message": "Let\u0027s resolve the question whether it should a ProtoImporterModule in the comments above - if it is, this issue would go away automatically.",
+      "parentUuid": "37370d5e_45436a78",
       "range": {
         "startLine": 130,
         "startChar": 18,
