@@ -16,6 +16,23 @@
       "message": "This change is ready for review.",
       "revId": "c27786721f965874258202e8d6388b8128a838f2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f412fb8_2e7ee646",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-08-19T16:42:50Z",
+      "side": 1,
+      "message": "Will leave to Hector or Octavian to look at this.",
+      "revId": "c27786721f965874258202e8d6388b8128a838f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
