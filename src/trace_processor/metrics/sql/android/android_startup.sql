@@ -310,6 +310,83 @@ SELECT
         UNION ALL
         SELECT 'installd running during launch' AS slow_cause
         WHERE IS_PROCESS_RUNNING_CONCURRENT_TO_LAUNCH(launches.id, '*installd')
+
+        UNION ALL
+        SELECT 'runnerable(ms): ' + (
+		MAIN_THREAD_TIME_FOR_LAUNCH_AND_STATE(launches.id, 'R') / 1e6)
+        AS slow_cause
+        WHERE MAIN_THREAD_TIME_FOR_LAUNCH_AND_STATE(launches.id, 'R') > 2e9
+
+        UNION ALL
+        SELECT 'uninterruptible_sleep(ms): ' + (
+		MAIN_THREAD_TIME_FOR_LAUNCH_AND_STATE(launches.id, 'D*') / 1e6)
+        AS slow_cause
+        WHERE MAIN_THREAD_TIME_FOR_LAUNCH_AND_STATE(launches.id, 'D*') > 2e9
+
+        UNION ALL
+        SELECT 'uninterruptible_sleep(ms): ' + (
+		MAIN_THREAD_TIME_FOR_LAUNCH_AND_STATE(launches.id, 'S') / 1e6)
+        AS slow_cause
+        WHERE MAIN_THREAD_TIME_FOR_LAUNCH_AND_STATE(launches.id, 'S') > 2e9
+
+        UNION ALL
+        SELECT 'bind_application(ms): ' + (
+		DUR_SUM_SLICE_PROTO_FOR_LAUNCH(launches.id, 'bindApplication') / 1e6)
+        AS slow_cause
+        WHERE DUR_SUM_SLICE_PROTO_FOR_LAUNCH(launches.id, 'bindApplication') > 2e9
+
+        UNION ALL
+        SELECT 'inflate(ms): ' + (
+		DUR_SUM_SLICE_PROTO_FOR_LAUNCH(launches.id, 'inflate') / 1e6)
+        AS slow_cause
+        WHERE DUR_SUM_SLICE_PROTO_FOR_LAUNCH(launches.id, 'inflate') > 2e9
+
+        UNION ALL
+        SELECT 'get_resources(ms): ' + (
+		DUR_SUM_SLICE_PROTO_FOR_LAUNCH(
+			launches.id, 'ResourcesManager#getResources') / 1e6)
+        AS slow_cause
+        WHERE DUR_SUM_SLICE_PROTO_FOR_LAUNCH(
+		launches.id, 'ResourcesManager#getResources') > 2e9
+
+        UNION ALL
+        SELECT 'verify_class(ms): ' + (
+		DUR_SUM_SLICE_PROTO_FOR_LAUNCH(launches.id, 'VerifyClass*') / 1e6)
+        AS slow_cause
+        WHERE DUR_SUM_SLICE_PROTO_FOR_LAUNCH(launches.id, 'VerifyClass*') > 2e9
+
+        UNION ALL
+        SELECT 'jit_thread_pool_on_cpu(ms): ' + (THREAD_TIME_FOR_LAUNCH_STATE_AND_THREAD(
+          launches.id,
+          'Running',
+          'Jit thread pool') / 1e6)
+        AS slow_cause
+        WHERE THREAD_TIME_FOR_LAUNCH_STATE_AND_THREAD(
+          launches.id,
+          'Running',
+          'Jit thread pool'
+        ) > 2e9
+
+        UNION ALL
+        SELECT 'lock_contention_thread_main(ms): ' + (DUR_SUM_MAIN_THREAD_SLICE_PROTO_FOR_LAUNCH(
+          launches.id,
+          'Lock contention on*') / 1e6)
+        AS slow_cause
+        WHERE DUR_SUM_MAIN_THREAD_SLICE_PROTO_FOR_LAUNCH(
+          launches.id,
+          'Lock contention on*'
+        ) > 2e9
+
+        UNION ALL
+        SELECT 'monitor_contention_thread_main(ms): ' + (DUR_SUM_MAIN_THREAD_SLICE_PROTO_FOR_LAUNCH(
+          launches.id,
+          'Lock contention on a monitor*') / 1e6)
+        AS slow_cause
+        WHERE DUR_SUM_MAIN_THREAD_SLICE_PROTO_FOR_LAUNCH(
+          launches.id,
+          'Lock contention on a monitor*'
+        ) > 2e9
+
       )
     )
   ) as startup
