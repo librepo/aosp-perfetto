@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d98e9fb8_81e76eab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-08-22T11:56:54Z",
+      "side": 1,
+      "message": "LGTM % nits.",
+      "revId": "c835a93bb50fe0008d9a8b31062bd1b23f58089b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "835b8e97_a7d3e444",
+        "filename": "src/trace_processor/importers/proto/content_analyzer.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-08-22T11:56:54Z",
+      "side": 1,
+      "message": "exports the data to an SQL table (separate is confusing word and not sure it adds any value).",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 24
+      },
+      "revId": "c835a93bb50fe0008d9a8b31062bd1b23f58089b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0266e610_41a573c3",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-08-22T11:56:54Z",
+      "side": 1,
+      "message": "To be consistent, I\u0027d put this *before* the per-field loopp",
+      "range": {
+        "startLine": 111,
+        "startChar": 51,
+        "endLine": 115,
+        "endChar": 7
+      },
+      "revId": "c835a93bb50fe0008d9a8b31062bd1b23f58089b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc39df37_f13b029a",
+        "filename": "src/trace_processor/importers/proto/proto_trace_reader.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-08-22T11:56:54Z",
+      "side": 1,
+      "message": "You\u0027re not using ModuleResult here. You still need to look at the return value and return if ignored.",
+      "range": {
+        "startLine": 200,
+        "startChar": 70,
+        "endLine": 205,
+        "endChar": 7
+      },
+      "revId": "c835a93bb50fe0008d9a8b31062bd1b23f58089b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2a7a164_a24941a3",
+        "filename": "src/trace_processor/tables/table_destructors.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-08-22T11:56:54Z",
+      "side": 1,
+      "message": "needs to be moved.",
+      "range": {
+        "startLine": 42,
+        "startChar": 32,
+        "endLine": 43,
+        "endChar": 74
+      },
+      "revId": "c835a93bb50fe0008d9a8b31062bd1b23f58089b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
