@@ -173,6 +173,7 @@ source_set("storage_minimal") {
     "containers",
     "importers:gen_cc_chrome_track_event_descriptor",
     "importers:gen_cc_statsd_atoms_descriptor",
+    "importers:gen_cc_trace_descriptor",
     "importers:gen_cc_track_event_descriptor",
     "importers/common",
     "importers/memory_tracker:graph_processor",
@@ -257,6 +258,8 @@ source_set("storage_full") {
     "importers/proto/android_probes_parser.h",
     "importers/proto/android_probes_tracker.cc",
     "importers/proto/android_probes_tracker.h",
+    "importers/proto/content_analyzer.cc",
+    "importers/proto/content_analyzer.h",
     "importers/proto/frame_timeline_event_parser.cc",
     "importers/proto/frame_timeline_event_parser.h",
     "importers/proto/gpu_event_parser.cc",
@@ -303,6 +306,7 @@ source_set("storage_full") {
     "types",
     "util",
     "util:gzip",
+    "util:proto_profiler",
     "views",
   ]
   if (enable_perfetto_trace_processor_json) {

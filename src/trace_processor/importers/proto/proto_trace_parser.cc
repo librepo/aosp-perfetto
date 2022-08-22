@@ -109,6 +109,10 @@ void ProtoTraceParser::ParseTracePacketImpl(
     if (!modules[field_id].empty() && packet.Get(field_id).valid()) {
       for (ProtoImporterModule* module : modules[field_id])
         module->ParsePacket(packet, ttp, field_id);
+      for (ProtoImporterModule* global_module :
+           context_->modules_for_all_fields) {
+        global_module->ParsePacket(packet, ttp, field_id);
+      }
       return;
     }
   }
