@@ -67,6 +67,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b5732541_94b041be",
+        "filename": "src/trace_processor/importers/proto/android_probes_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-08-22T09:34:15Z",
+      "side": 1,
+      "message": "Let\u0027s dynamic string concatenation for simplicity and revisit the design if it turns out to be causing performance problems.",
+      "parentUuid": "702c31e2_61c32f01",
+      "range": {
+        "startLine": 71,
+        "startChar": 38,
+        "endLine": 71,
+        "endChar": 53
+      },
+      "revId": "03dd52ab256440fbeb6c42ddc95827fd4f5e6d07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "61f44e8a_ec1c9a55",
         "filename": "src/traced/probes/power/linux_power_sysfs_data_source.cc",
         "patchSetId": 1
