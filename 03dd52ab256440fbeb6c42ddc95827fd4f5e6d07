@@ -91,6 +91,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "fb422eba_3363b05d",
+        "filename": "src/trace_processor/importers/proto/android_probes_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-08-22T09:45:15Z",
+      "side": 1,
+      "message": "It should do a concat + hash + map lookup each time, but it shouldn\u0027t add additional copies of the string. I assumed you were not going to record these values very frequently (since the battery doesn\u0027t discharge very fast, and these counters tend not to be very precise). If that doesn\u0027t hold, we could consider interning the names on the proto level, too.",
+      "parentUuid": "b5732541_94b041be",
+      "range": {
+        "startLine": 71,
+        "startChar": 38,
+        "endLine": 71,
+        "endChar": 53
+      },
+      "revId": "03dd52ab256440fbeb6c42ddc95827fd4f5e6d07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "61f44e8a_ec1c9a55",
         "filename": "src/traced/probes/power/linux_power_sysfs_data_source.cc",
         "patchSetId": 1
