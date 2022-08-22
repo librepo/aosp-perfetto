@@ -479,7 +479,7 @@ export class AdbConnectionOverWebusb implements AdbConnection {
 // of this class based on a stream id match.
 export class AdbOverWebusbStream implements ByteStream {
   private adbConnection: AdbConnectionOverWebusb;
-  private _isOpen: boolean;
+  private _isConnected: boolean;
   localStreamId: number;
   remoteStreamId = -1;
 
@@ -493,20 +493,21 @@ export class AdbOverWebusbStream implements ByteStream {
     this.localStreamId = localStreamId;
     this.remoteStreamId = remoteStreamId;
     // When the stream is created, the connection has been already established.
-    this._isOpen = true;
+    this._isConnected = true;
   }
 
   close(): void {
     this.adbConnection.streamClose(this);
-    this._isOpen = false;
+    this.onStreamClose();
+    this._isConnected = false;
   }
 
   write(msg: string|Uint8Array): void {
     this.adbConnection.streamWrite(msg, this);
   }
 
-  isOpen(): boolean {
-    return this._isOpen;
+  isConnected(): boolean {
+    return this._isConnected;
   }
 }
 
