@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "702c31e2_61c32f01",
+        "filename": "src/trace_processor/importers/proto/android_probes_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-08-22T06:41:27Z",
+      "side": 1,
+      "message": "Sounds good. I wonder whether this could cause heap churn by concatenating strings repeatedly in the trace processor. If the answer is yes, we can use a map of battery name \u003d\u003e StringIds of the battery to intern the string only once for the StringIds for default anonymous and named batteries.",
+      "parentUuid": "a37b524f_326753b0",
+      "range": {
+        "startLine": 71,
+        "startChar": 38,
+        "endLine": 71,
+        "endChar": 53
+      },
+      "revId": "03dd52ab256440fbeb6c42ddc95827fd4f5e6d07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "61f44e8a_ec1c9a55",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-08-18T02:19:25Z",
       "side": 1,
       "message": "std::filesystem::path should be used if perfetto is built in c++17.\nI guess it isn\u0027t from using \"base::Optional\", not std::optional.",
+      "range": {
+        "startLine": 51,
+        "startChar": 6,
+        "endLine": 51,
+        "endChar": 51
+      },
+      "revId": "03dd52ab256440fbeb6c42ddc95827fd4f5e6d07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ee48a93_2fb0e747",
+        "filename": "src/traced/probes/power/linux_power_sysfs_data_source.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-08-22T06:41:27Z",
+      "side": 1,
+      "message": "std::optional can\u0027t be used in Perfetto. The base::Optional comment points this out: https://cs.android.com/android/platform/superproject/+/master:external/perfetto/include/perfetto/ext/base/optional.h;l\u003d403;drc\u003d3ad59fe5c9435ec10542fe01b7e359dcb23769cd",
+      "parentUuid": "61f44e8a_ec1c9a55",
       "range": {
         "startLine": 51,
         "startChar": 6,
