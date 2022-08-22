@@ -37,6 +37,7 @@ export class AndroidWebsocketTarget implements RecordingTargetV2 {
       androidApiLevel: undefined,
       dataSources: [],
       name: this.serialNumber + ' WebSocket',
+      isVirtual: false,
     };
   }
 
