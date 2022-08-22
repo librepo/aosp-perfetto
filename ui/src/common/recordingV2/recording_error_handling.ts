@@ -25,6 +25,7 @@ import {
 import {
   WEBSOCKET_UNABLE_TO_CONNECT,
 } from './adb_connection_over_websocket';
+import {NO_DEVICE_SELECTED} from './adb_over_webusb_utils';
 import {EXTENSION_NOT_INSTALLED} from './chrome_utils';
 import {OnMessageCallback} from './recording_interfaces_v2';
 import {
@@ -87,7 +88,7 @@ export function showRecordingModal(message: string): void {
     showConnectionLostError();
   } else if (message === ALLOW_USB_DEBUGGING) {
     showAllowUSBDebugging();
-  } else if (message === 'No device selected.') {
+  } else if (message === NO_DEVICE_SELECTED) {
     showNoDeviceSelected();
   } else if (WEBSOCKET_UNABLE_TO_CONNECT === message) {
     showWebsocketConnectionIssue(message);
@@ -109,7 +110,7 @@ interface ErrorLikeObject {
 
 // Attempt to coerce an error object into a string message.
 // Sometimes an error message is wrapped in an Error object, sometimes not.
-function getErrorMessage(e: unknown|undefined|null) {
+export function getErrorMessage(e: unknown|undefined|null) {
   if (e && typeof e === 'object') {
     const errorObject = e as ErrorLikeObject;
     if (errorObject.message) {  // regular Error Object

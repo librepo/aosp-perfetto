@@ -19,7 +19,7 @@ import {
   findInterfaceAndEndpoint,
 } from '../adb_over_webusb_utils';
 import {AdbKeyManager} from '../auth/adb_key_manager';
-import {RecordingError} from '../recording_error_handling';
+import {getErrorMessage, RecordingError} from '../recording_error_handling';
 import {
   OnTargetChangeCallback,
   RecordingTargetV2,
@@ -69,8 +69,13 @@ export class AndroidWebusbTargetFactory implements TargetFactory {
   }
 
   async connectNewTarget(): Promise<RecordingTargetV2> {
-    const device: USBDevice =
-        await this.usb.requestDevice({filters: [ADB_DEVICE_FILTER]});
+    let device: USBDevice;
+    try {
+      device = await this.usb.requestDevice({filters: [ADB_DEVICE_FILTER]});
+    } catch (e) {
+      throw new RecordingError(getErrorMessage(e));
+    }
+
     const deviceValid = this.checkDeviceValidity(device);
     if (!deviceValid.isValid) {
       throw new RecordingError(deviceValid.issues.join('\n'));
