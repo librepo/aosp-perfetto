@@ -21,6 +21,7 @@
 #include "src/trace_processor/tables/metadata_tables.h"
 #include "src/trace_processor/tables/profiler_tables.h"
 #include "src/trace_processor/tables/slice_tables.h"
+#include "src/trace_processor/tables/trace_proto_tables.h"
 #include "src/trace_processor/tables/track_tables.h"
 
 namespace perfetto {
@@ -39,6 +40,7 @@ CounterTable::~CounterTable() = default;
 
 // metadata_tables.h
 RawTable::~RawTable() = default;
+ExperimentalProtoContentTable::~ExperimentalProtoContentTable() = default;
 ArgTable::~ArgTable() = default;
 MetadataTable::~MetadataTable() = default;
 CpuTable::~CpuTable() = default;
