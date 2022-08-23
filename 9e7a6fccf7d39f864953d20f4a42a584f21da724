@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07ab8ed6_28294cc1",
+        "filename": "test/trace_processor/startup/android_startup_breakdown.out",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-08-23T15:34:21Z",
+      "side": 1,
+      "message": "Can we add a couple of tests for these slow start reasons? Now that we\u0027re adding more, we don\u0027t want these to silently break without us noticing.",
+      "range": {
+        "startLine": 76,
+        "startChar": 5,
+        "endLine": 100,
+        "endChar": 5
+      },
+      "revId": "9e7a6fccf7d39f864953d20f4a42a584f21da724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
