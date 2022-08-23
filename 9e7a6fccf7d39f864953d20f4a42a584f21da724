@@ -22,6 +22,30 @@
       },
       "revId": "9e7a6fccf7d39f864953d20f4a42a584f21da724",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39ce881c_ee32f53b",
+        "filename": "test/trace_processor/startup/android_startup_breakdown.out",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2022-08-23T19:41:26Z",
+      "side": 1,
+      "message": "Great point, I was in the process of looking through how to create new inputs for the slow start tests. Since I had to delay all the DUR_SUM_SLICE_PROTO_FOR_LAUNCH() related slow start implementations to another Cl, was going to include all of them in the same CL. But you are right, it is safer to make sure each CL has the complete tests.",
+      "parentUuid": "07ab8ed6_28294cc1",
+      "range": {
+        "startLine": 76,
+        "startChar": 5,
+        "endLine": 100,
+        "endChar": 5
+      },
+      "revId": "9e7a6fccf7d39f864953d20f4a42a584f21da724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
