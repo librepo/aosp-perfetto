@@ -50,6 +50,24 @@
       "message": "Hi, thanks for your contribution! I don\u0027t think that such a button is necessary though: it\u0027s possible to scroll to the top by pressing Home button (you might need to click somewhere in the timeline area first)",
       "revId": "c27786721f965874258202e8d6388b8128a838f2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "172bc04c_09385815",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1945881
+      },
+      "writtenOn": "2022-08-23T12:30:22Z",
+      "side": 1,
+      "message": "ok, I understand, thanks!",
+      "parentUuid": "36cf547e_302e09bb",
+      "revId": "c27786721f965874258202e8d6388b8128a838f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
