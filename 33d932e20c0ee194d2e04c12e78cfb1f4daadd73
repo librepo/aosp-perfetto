@@ -52,6 +52,24 @@
       "parentUuid": "f05a0212_9f91c314",
       "revId": "33d932e20c0ee194d2e04c12e78cfb1f4daadd73",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d328d16_d13e0c0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-08-24T14:48:43Z",
+      "side": 1,
+      "message": "\u003e but I think this is only a problem while tracing scheduler functions.\n\nNo, this is a problem whenever you trace any function that might end up hitting a schedule() (which is really a lot of functions).\nIf you trace enough times you will hit this (unless you are tracing something that does pure computation without calling into any other symbol)\n\nTBH none of the proposals here sound great. The problem is more \"conceptual\" than technical, I\u0027d like to see a sound solution on how we intend to deal with cpu-migrations if we go to the route of adding funcgraph processing, because this will happen.\nWe shouldn\u0027t have features that work only 50% (or even 80%) of the times. Users will be very annoyed the remaining time when it suddently and silently breaks.",
+      "parentUuid": "f1606de4_84722225",
+      "revId": "33d932e20c0ee194d2e04c12e78cfb1f4daadd73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
