@@ -13,6 +13,20 @@ package perfetto.protos;
 
 option go_package = "github.com/google/perfetto/perfetto_proto";
 
+// Begin of protos/perfetto/metrics/android/android_display_frameworks.proto
+
+message AndroidDisplayFrameworks {
+
+  // Stats to measure the latency of updating the power state in
+  // DisplayPowerController
+  message UpdatePowerState {
+    optional double latency = 1;
+  }
+
+  repeated UpdatePowerState update_power_state = 1;
+}
+// End of protos/perfetto/metrics/android/android_display_frameworks.proto
+
 // Begin of protos/perfetto/metrics/android/process_metadata.proto
 
 message AndroidProcessMetadata {
@@ -1751,7 +1765,7 @@ message TraceAnalysisStats {
 
 // Root message for all Perfetto-based metrics.
 //
-// Next id: 49
+// Next id: 50
 message TraceMetrics {
   reserved 4, 10, 13, 14, 16, 19;
 
@@ -1882,6 +1896,9 @@ message TraceMetrics {
 
   // Metrics for app deadline missed.
   optional AndroidFrameTimelineMetric android_frame_timeline_metric = 47;
+
+  // Metrics for Android Display Frameworks
+  optional AndroidDisplayFrameworks android_display_frameworks = 49;
 
   // Demo extensions.
   extensions 450 to 499;
