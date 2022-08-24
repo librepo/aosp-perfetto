@@ -263,6 +263,22 @@ message AndroidCpuMetric {
 
 // End of protos/perfetto/metrics/android/cpu_metric.proto
 
+// Begin of protos/perfetto/metrics/android/android_display_frameworks.proto
+message AndroidDisplayFrameworks {
+
+  // Stats to measure the latency of updating the power state in
+  // DisplayPowerController
+  message UpdatePowerState {
+    optional int64 start_time = 1;
+    optional int64 end_time = 2;
+    optional double latency = 3;
+  }
+
+  repeated UpdatePowerState updatePowerState = 1;
+}
+
+// End of protos/perfetto/metrics/android/android_display_frameworks.proto
+
 // Begin of protos/perfetto/metrics/android/display_metrics.proto
 
 message AndroidDisplayMetrics {
