@@ -1,0 +1,5 @@
+android_display_frameworks {
+  update_power_state {
+    latency: 5000000
+  }
+}
