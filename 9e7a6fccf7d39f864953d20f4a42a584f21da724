@@ -1,6 +1,91 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "944963dc_075c74eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1170070
+      },
+      "writtenOn": "2022-08-24T01:05:17Z",
+      "side": 1,
+      "message": "As we discussed, workshopped some of these names to potentially make them a bit more understandable to a developer encountering them in a list. I\u0027d be interested to hear others\u0027 thoughts on these suggestions as well!",
+      "revId": "9e7a6fccf7d39f864953d20f4a42a584f21da724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adeb6a82_4acb8756",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1170070
+      },
+      "writtenOn": "2022-08-24T01:05:17Z",
+      "side": 1,
+      "message": "How about \"Main Thread - Time spent in Runnable state\"?",
+      "revId": "9e7a6fccf7d39f864953d20f4a42a584f21da724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68d17f55_26177e0c",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1170070
+      },
+      "writtenOn": "2022-08-24T01:05:17Z",
+      "side": 1,
+      "message": "\"Main Thread - Time spent in Blocking I/O\"?\n\n(That\u0027s correct, right - that D* corresponds to blocking IO specifically (and not just other uninterruptible sleep) in the perfetto UI?)",
+      "revId": "9e7a6fccf7d39f864953d20f4a42a584f21da724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66a2a28b_de690563",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1170070
+      },
+      "writtenOn": "2022-08-24T01:05:17Z",
+      "side": 1,
+      "message": "\"Main Thread - Time spent Sleeping\" ?",
+      "revId": "9e7a6fccf7d39f864953d20f4a42a584f21da724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c756a53f_54e89ffe",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1170070
+      },
+      "writtenOn": "2022-08-24T01:05:17Z",
+      "side": 1,
+      "message": "\"Significant JIT Activity\"",
+      "revId": "9e7a6fccf7d39f864953d20f4a42a584f21da724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07ab8ed6_28294cc1",
