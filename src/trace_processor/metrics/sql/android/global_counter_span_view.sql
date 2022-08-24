@@ -14,14 +14,18 @@
 -- limitations under the License.
 --
 
-DROP VIEW IF EXISTS {{table_name}}_span;
-CREATE VIEW {{table_name}}_span AS
+DROP table IF EXISTS {{table_name}}_span;
+CREATE table {{table_name}}_span AS
 SELECT
   ts,
   LEAD(ts, 1, (SELECT end_ts + 1 FROM trace_bounds))
-      OVER(PARTITION BY track_id ORDER BY ts) - ts AS dur,
-  value AS {{table_name}}_val
-FROM counter c JOIN counter_track t
-  ON t.id = c.track_id
-WHERE t.type = 'counter_track'
-  AND name = '{{counter_name}}';
+      OVER(ORDER BY ts) - ts AS dur,
+  CAST(value AS INT) AS {{table_name}}_val
+FROM (
+    SELECT ts, value, LAG(value) OVER (ORDER BY ts) as lag_value
+    FROM counter c JOIN counter_track t
+      ON t.id = c.track_id
+    WHERE t.type = 'counter_track'
+      AND name = '{{counter_name}}'
+)
+WHERE value != lag_value;
