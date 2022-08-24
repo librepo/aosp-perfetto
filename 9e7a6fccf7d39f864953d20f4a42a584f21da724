@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "602a36c8_9a028420",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-08-24T09:02:48Z",
+      "side": 1,
+      "message": "No this is not correct. If you want disk sleep, you will also need to see if `io_wait` in the `thread_state` table is set to true.\n\nThis will probably need some refactoring of the MAIN_THREAD_TIME_FOR_LAUNCH_AND_STATE function (and the backing table).",
+      "parentUuid": "68d17f55_26177e0c",
+      "revId": "9e7a6fccf7d39f864953d20f4a42a584f21da724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "66a2a28b_de690563",
         "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
         "patchSetId": 4
