@@ -52,6 +52,23 @@
       "parentUuid": "aca8a419_37699db9",
       "revId": "60bcabf7fadd4451626565bda25c182e8d6567d9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e23cf257_fed6ca21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-08-24T12:28:36Z",
+      "side": 1,
+      "message": "Two comments:\n\n1. I am generally fine with this as long as we agree on the expectation that we (perfetto team) will not actively maintain this upstream. What I mean is: we will not break it deliberately, but this might break accidentally if somebody refactors GN files. I think in practice this will be extremely rare, but if that happens you\u0027ll have to catch-up async.\n\n2. In terms of this CL, what I\u0027d do is a small edit to gn/perfetto.gni:\n  - Add a perfetto_build_with_fuchsia\u003dfalse in the first declare_args() block, next to were perfetto_build_with_android\u003dfalse is defined\n  - Define perfetto_build_with_fuchsia\u003dtrue in your in-tree builds\n  - Then the other GN files can just use perfetto_build_with_fuchsia without having to remember about the extra defined(...) check.\n  \n  \n  ",
+      "revId": "60bcabf7fadd4451626565bda25c182e8d6567d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
