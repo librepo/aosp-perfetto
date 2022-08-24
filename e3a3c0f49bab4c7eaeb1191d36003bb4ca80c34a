@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9023d735_2c56bdf9",
+        "filename": "include/perfetto/tracing/internal/write_track_event_args.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-08-24T17:39:48Z",
+      "side": 1,
+      "message": "Exact same code as above version of `WriteTrackEventArgs`.\n\nWe could have taken templated param `EventNameType` above for event_name, and pass it along `event_ctx.AddDebugAnnotation` but that would require a `std::enable_if` to restrict it to `const char*` or `perfetto::DynamicString`. It would have been very ugly TMP.\nNote that std::enable_if is necessary in this case, because `WriteTrackEventArgs` is a general purpose function that takes cares of all the params passed in trace macro. We need explicit-type for each argument of it so that it can use the correct overloading with appropriate instantiations.",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 73
+      },
+      "revId": "e3a3c0f49bab4c7eaeb1191d36003bb4ca80c34a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
