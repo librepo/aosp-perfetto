@@ -33,6 +33,24 @@
       "message": "Why is this a table? This should almost certainly be a view. In fact, these days, I would argue this should be a VIEW_FUNCTION [1]\n\n[1] https://perfetto.dev/docs/analysis/metrics#create_view_function-",
       "revId": "673e60d156e4390c9aaa3b345bf9cb736e02ab9d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78c81f03_f89d9c12",
+        "filename": "src/trace_processor/metrics/sql/android/global_counter_span_view_merged.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2022-08-25T11:55:13Z",
+      "side": 1,
+      "message": "Oops, switched back to view. I\u0027d rather leave this as a view rather than a view function since it has several peers and I don\u0027t want to port them all...",
+      "parentUuid": "8ec0371f_fd7a32f1",
+      "revId": "673e60d156e4390c9aaa3b345bf9cb736e02ab9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
