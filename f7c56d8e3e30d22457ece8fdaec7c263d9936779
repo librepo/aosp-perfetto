@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "176b7c70_ac513113",
+        "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_cause_queuing_delay.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-08-25T11:02:22Z",
+      "side": 1,
+      "message": "Is this just a simplification unlocked by new SQLlite features?",
+      "revId": "f7c56d8e3e30d22457ece8fdaec7c263d9936779",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
