@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "91f45091_238cf365",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-08-25T01:54:03Z",
+      "side": 1,
+      "message": "To recap the offline discussion, let\u0027s see if we can trigger a forced disconnection when this happens.",
+      "range": {
+        "startLine": 287,
+        "startChar": 7,
+        "endLine": 287,
+        "endChar": 16
+      },
+      "revId": "624ef41fd21bd9e99399ecde25ccf45b0e38df6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2444cef5_a11fe594",
         "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.h",
         "patchSetId": 1
