@@ -12,6 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {getErrorMessage} from 'src/common/errors';
+
 import {assertExists} from '../../../base/logging';
 import {RECORDING_V2_FLAG} from '../../feature_flags';
 import {
@@ -69,8 +71,13 @@ export class AndroidWebusbTargetFactory implements TargetFactory {
   }
 
   async connectNewTarget(): Promise<RecordingTargetV2> {
-    const device: USBDevice =
-        await this.usb.requestDevice({filters: [ADB_DEVICE_FILTER]});
+    let device: USBDevice;
+    try {
+      device = await this.usb.requestDevice({filters: [ADB_DEVICE_FILTER]});
+    } catch (e) {
+      throw new RecordingError(getErrorMessage(e));
+    }
+
     const deviceValid = this.checkDeviceValidity(device);
     if (!deviceValid.isValid) {
       throw new RecordingError(deviceValid.issues.join('\n'));
