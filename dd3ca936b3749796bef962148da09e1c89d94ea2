@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf4a1e8e_388e82bf",
+        "filename": "src/trace_processor/metrics/sql/android/global_counter_span_view_merged.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-08-25T11:56:45Z",
+      "side": 1,
+      "message": "Still looks like a TABLE as of latest PS?",
+      "range": {
+        "startLine": 17,
+        "startChar": 5,
+        "endLine": 17,
+        "endChar": 10
+      },
+      "revId": "dd3ca936b3749796bef962148da09e1c89d94ea2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
