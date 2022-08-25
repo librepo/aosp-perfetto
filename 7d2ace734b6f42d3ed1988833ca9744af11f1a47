@@ -16,6 +16,24 @@
       "message": "Triggered chrome CI to see if anything breaks.\n\nhttps://crrev.com/c/3673076",
       "revId": "7d2ace734b6f42d3ed1988833ca9744af11f1a47",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e52c42d9_c67fd652",
+        "filename": "include/perfetto/tracing/track_event_legacy.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-08-25T10:30:48Z",
+      "side": 1,
+      "message": "Looks like some tests are failing. Are you intending to remove those?",
+      "parentUuid": "312ca7e7_1ce366b5",
+      "revId": "7d2ace734b6f42d3ed1988833ca9744af11f1a47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
