@@ -155,6 +155,10 @@ export interface AdbConnection {
   // this will be false when we can not claim the interface (Which most likely
   // means that 'adb server' is running locally.).
   canConnectWithoutContention(): Promise<boolean>;
+
+  // Disconnection can happen synchronously(for Websocket) or asynchronously
+  // (for Webusb).
+  disconnect(): Promise<void>|void;
 }
 
 // A stream for a connection between a target and a tracing session.
@@ -167,6 +171,10 @@ export interface ByteStream {
   isConnected(): boolean;
   write(data: string|Uint8Array): void;
   close(): void;
+
+  // Teardown can happen synchronously(for Websocket) or asynchronously
+  // (for Webusb).
+  closeAndWaitForTeardown(): Promise<void>|void;
 }
 
 // Handles binary messages received over the ByteStream.
