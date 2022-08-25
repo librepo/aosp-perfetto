@@ -70,11 +70,15 @@ class AnalyticsImpl implements Analytics {
     // [1] https://developers.google.com/analytics/devguides/collection/gtagjs .
     gtagGlobals.dataLayer = gtagGlobals.dataLayer || [];
 
+<<<<<<< HEAD   (5760d0 Merge remote-tracking branch 'origin/master' into ui-canary)
     // tslint:disable-next-line no-any
     function gtagFunction(...args: any[]) {
+=======
+    function gtagFunction(..._: any[]) {
+>>>>>>> CHANGE (c80e79 ui: Re-enable events for analytics)
       // This needs to be a function and not a lambda. |arguments| behaves
       // slightly differently in a lambda and breaks GA.
-      gtagGlobals.dataLayer.push(args);
+      gtagGlobals.dataLayer.push(arguments);
     }
     gtagGlobals.gtag = gtagFunction;
     gtagGlobals.gtag('js', new Date());
