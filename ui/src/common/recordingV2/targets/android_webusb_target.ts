@@ -51,6 +51,7 @@ export class AndroidWebusbTarget implements RecordingTargetV2 {
       androidApiLevel: this.androidApiLevel,
       dataSources: [],
       name,
+      isVirtual: false,
     };
   }
 
