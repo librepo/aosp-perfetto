@@ -22,6 +22,47 @@
       },
       "revId": "e3a3c0f49bab4c7eaeb1191d36003bb4ca80c34a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "346cd879_cbf83ca0",
+        "filename": "include/perfetto/tracing/internal/write_track_event_args.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-08-25T10:29:57Z",
+      "side": 1,
+      "message": "Yeah this makes sense. We only want to catch char* \u0026 DynamicString in these overloads, and the duplication isn\u0027t huge here. Thanks for the explanation!",
+      "parentUuid": "9023d735_2c56bdf9",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 73
+      },
+      "revId": "e3a3c0f49bab4c7eaeb1191d36003bb4ca80c34a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34e3b6d4_4137efae",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4305,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-08-25T10:29:57Z",
+      "side": 1,
+      "message": "nit: move below to the second TRACE_EVENT_INSTANT1 (after changing arg_name1), which is what this comment should refer to, I believe 😊",
+      "revId": "e3a3c0f49bab4c7eaeb1191d36003bb4ca80c34a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
