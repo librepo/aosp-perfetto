@@ -34,6 +34,24 @@
       "parentUuid": "312ca7e7_1ce366b5",
       "revId": "7d2ace734b6f42d3ed1988833ca9744af11f1a47",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76fa16c2_39e66971",
+        "filename": "include/perfetto/tracing/track_event_legacy.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-08-25T11:44:35Z",
+      "side": 1,
+      "message": "Yeah. Those are the only two tests. They are removed in https://crrev.com/c/3825906 , which is blocked on `aosp/2194519`, which is good to go, just waiting for the CI to finish.",
+      "parentUuid": "e52c42d9_c67fd652",
+      "revId": "7d2ace734b6f42d3ed1988833ca9744af11f1a47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
