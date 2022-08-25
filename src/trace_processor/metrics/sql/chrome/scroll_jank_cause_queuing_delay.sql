@@ -16,54 +16,6 @@
 SELECT RUN_METRIC('chrome/chrome_thread_slice.sql');
 SELECT RUN_METRIC('chrome/scroll_flow_event_queuing_delay.sql');
 
--- See b/184134310 why we remove ThreadController active.
-DROP VIEW IF EXISTS blocking_tasks_no_threadcontroller_active;
-CREATE VIEW blocking_tasks_no_threadcontroller_active AS
- SELECT
-    slice.*,
-    ancestor.id AS task_ancestor_id,
-    ancestor.name AS task_ancestor_name
-  FROM
-    chrome_thread_slice AS slice LEFT JOIN
-    ancestor_slice(slice.id) as ancestor ON ancestor.id = slice.parent_id
-  WHERE
-    slice.name != "ThreadController active" AND
-    (slice.depth = 0 OR ancestor.name = "ThreadController active");
-
--- Sort track ids to optimize joining with slices
--- as engine doesn't do the sort to join in O(LogN)
--- per row by default
-DROP VIEW IF EXISTS chrome_annotated_threads_and_processes;
-CREATE VIEW chrome_annotated_threads_and_processes AS
-  SELECT
-    thread_track.id AS track_id,
-    chrome_thread.canonical_name AS thread_name,
-    chrome_process.process_type AS process_name
-  FROM
-    thread_track JOIN
-    chrome_thread JOIN
-    chrome_process ON
-    thread_track.utid = chrome_thread.utid AND
-    chrome_thread.upid = chrome_process.upid
-  ORDER BY
-    track_id ASC;
-
--- See b/166441398 & crbug/1094361 for why we remove threadpool (originally
--- the -to-End step). In essence -to-End is often reported on the ThreadPool
--- after the fact with explicit timestamps so it being blocked isn't noteworthy.
-DROP VIEW IF EXISTS blocking_chrome_tasks_without_threadpool;
-CREATE VIEW blocking_chrome_tasks_without_threadpool AS
-  SELECT
-     slice.*,
-     annotations.thread_name AS thread_name,
-     annotations.process_name AS process_name
-  FROM
-    blocking_tasks_no_threadcontroller_active AS slice JOIN
-    chrome_annotated_threads_and_processes AS annotations ON
-    annotations.track_id = slice.track_id
-  WHERE
-    NOT (thread_name GLOB "*ThreadPool*");
-
 -- This view grabs any slice that could have prevented any GestureScrollUpdate
 -- flow event from being run (queuing delays). For RunTask we know that its
 -- generic (and thus hard to figure out whats the cause) so we grab the src
@@ -74,6 +26,43 @@ CREATE VIEW blocking_chrome_tasks_without_threadpool AS
 -- previously).
 DROP TABLE IF EXISTS blocking_tasks_queuing_delay;
 CREATE TABLE blocking_tasks_queuing_delay AS
+  WITH chrome_annotated_threads_and_processes AS MATERIALIZED (
+    SELECT
+      thread_track.id AS track_id,
+      chrome_thread.canonical_name AS thread_name,
+      chrome_process.process_type AS process_name
+    FROM thread_track
+    JOIN chrome_thread USING (utid)
+    JOIN chrome_process USING (upid)
+  ),
+  blocking_tasks_no_threadcontroller_active AS (
+    -- See b/184134310 why we remove ThreadController active.
+     SELECT
+      slice.*,
+      ancestor.id AS task_ancestor_id,
+      ancestor.name AS task_ancestor_name
+    FROM
+      chrome_thread_slice AS slice LEFT JOIN
+      ancestor_slice(slice.id) as ancestor ON ancestor.id = slice.parent_id
+    WHERE
+      slice.name != "ThreadController active" AND
+      (slice.depth = 0 OR ancestor.name = "ThreadController active")
+  ),
+  blocking_chrome_tasks_without_threadpool AS MATERIALIZED (
+    -- See b/166441398 & crbug/1094361 for why we remove threadpool (originally
+    -- the -to-End step). In essence -to-End is often reported on the ThreadPool
+    -- after the fact with explicit timestamps so it being blocked isn't noteworthy.
+    SELECT
+      slice.*,
+      annotations.thread_name AS thread_name,
+      annotations.process_name AS process_name
+    FROM
+      blocking_tasks_no_threadcontroller_active AS slice
+    JOIN
+      chrome_annotated_threads_and_processes AS annotations USING (track_id)
+    WHERE
+      NOT (thread_name GLOB "*ThreadPool*")
+  )
   SELECT
     EXTRACT_ARG(slice.arg_set_id, "task.posted_from.file_name") as file,
     EXTRACT_ARG(slice.arg_set_id, "task.posted_from.function_name") as function,

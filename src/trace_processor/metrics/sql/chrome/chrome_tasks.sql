@@ -307,7 +307,7 @@ WITH
     ORDER BY id
   ),
   -- Generate full names for mojo slices.
-  mojo_slices AS (
+  mojo_slices AS MATERIALIZED (
     SELECT
       printf('%s %s (hash=%d)',
         interface_name, message_type, ipc_hash) as full_name,
