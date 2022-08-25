@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e19e499_b6638313",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-08-25T17:10:22Z",
+      "side": 1,
+      "message": "Many thanks! can we also cherry pick this into canary at least?",
+      "revId": "c80e7969cfbac39b584b0b59bc5dc89626a66f2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
