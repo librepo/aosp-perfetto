@@ -16,6 +16,24 @@
       "message": "LGTM from the perspective of me having never seen `JsonTraceTokenizer::ParseInternal` before, and being very lost in which `break` goes where, as well as why there are +1 char offsets on some sections but not others. \n\nStill, LGTM as long as the results are correct.",
       "revId": "39213bcbd0440732d927024c0156e433d53ee97c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6db6130d_8e55b322",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-08-26T10:22:40Z",
+      "side": 1,
+      "message": "Yeah this code is not pretty but given it\u0027s for a legacy format which is really supported very best effort, it is what it is.",
+      "parentUuid": "3f813726_3190d3ea",
+      "revId": "39213bcbd0440732d927024c0156e433d53ee97c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
