@@ -16,6 +16,23 @@
       "message": "+Primiano to comment on this",
       "revId": "2bddc122dedfbbe436d726d2c505a0a759ea4791",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab0b9747_343eafe5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-08-26T15:51:38Z",
+      "side": 1,
+      "message": "This requires some more context.\nIt\u0027s not obvious at all neither from the CL description, nor for the bug, why you are removing ext4 and block events. WHat happens to users that rely on them?\n",
+      "revId": "2bddc122dedfbbe436d726d2c505a0a759ea4791",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
