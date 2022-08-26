@@ -43,6 +43,48 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c161176f_760f2a6f",
+        "filename": "protos/perfetto/trace/trace_packet.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-08-26T14:47:08Z",
+      "side": 1,
+      "message": "I\u0027ve added a comment about old producers not emitting this - so the lack of this field should not used as evidence for data loss.\n\nDo I also need to add a specific version (vNN)? If so, where can I get this number?",
+      "parentUuid": "47c0df5d_950d1218",
+      "range": {
+        "startLine": 286,
+        "startChar": 10,
+        "endLine": 286,
+        "endChar": 30
+      },
+      "revId": "0d792b45193ed4a9be513281f91e62ca1c755743",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0f70ed2_0f78d145",
+        "filename": "protos/perfetto/trace/trace_packet.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-08-26T14:47:08Z",
+      "side": 1,
+      "message": "I\u0027ve made a TraceWriterImpl change, PTAL.",
+      "parentUuid": "8b8587e4_63c62b5f",
+      "revId": "0d792b45193ed4a9be513281f91e62ca1c755743",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "20c9cce8_0c5288df",
         "filename": "protos/perfetto/trace/trace_packet.proto",
         "patchSetId": 4
@@ -87,6 +129,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1df2111_5a41abea",
+        "filename": "protos/perfetto/trace/trace_packet.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-08-26T14:47:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a3b8880_df4b1b5b",
+      "range": {
+        "startLine": 291,
+        "startChar": 71,
+        "endLine": 291,
+        "endChar": 72
+      },
+      "revId": "0d792b45193ed4a9be513281f91e62ca1c755743",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "439b5d68_7b1e3d28",
+        "filename": "protos/perfetto/trace/trace_packet.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-08-26T14:47:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20c9cce8_0c5288df",
+      "range": {
+        "startLine": 291,
+        "startChar": 42,
+        "endLine": 291,
+        "endChar": 50
+      },
+      "revId": "0d792b45193ed4a9be513281f91e62ca1c755743",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d24c5a9_9ee5d429",
@@ -100,6 +190,30 @@
       "writtenOn": "2022-08-26T13:44:13Z",
       "side": 1,
       "message": "nit: sequence",
+      "range": {
+        "startLine": 292,
+        "startChar": 42,
+        "endLine": 292,
+        "endChar": 50
+      },
+      "revId": "0d792b45193ed4a9be513281f91e62ca1c755743",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89fe0af8_1c0a8ca0",
+        "filename": "protos/perfetto/trace/trace_packet.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-08-26T14:47:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d24c5a9_9ee5d429",
       "range": {
         "startLine": 292,
         "startChar": 42,
