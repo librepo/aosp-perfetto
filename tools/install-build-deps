@@ -225,29 +225,32 @@ BUILD_DEPS_HOST = [
         'all', 'all'),
 
     # These dependencies are for libunwindstack, which is used by src/profiling.
-    Dependency('buildtools/android-core',
-               'https://android.googlesource.com/platform/system/core.git',
-               '9e6cef7f07d8c11b3ea820938aeb7ff2e9dbaa52', 'all', 'all'),
     Dependency(
         'buildtools/android-unwinding',
         'https://android.googlesource.com/platform/system/unwinding.git',
-        '215644709bd7bbda4c05a9db4d55e96be61bcf64', 'all', 'all'),
-    Dependency('buildtools/android-logging',
-               'https://android.googlesource.com/platform/system/logging.git',
-               '7b36b566c9113fc703d68f76e8f40c0c2432481c', 'all', 'all'),
+        'e9e82f6218611da15f4fc3023dacb5f6ce57f9f8', 'all', 'all'),
     Dependency('buildtools/android-libbase',
                'https://android.googlesource.com/platform/system/libbase.git',
-               '78f1c2f83e625bdf66d55b48bdb3a301c20d2fb3', 'all', 'all'),
+               '55f3f005930249a1031e6aa5ccb84e47f5a84c8b', 'all', 'all'),
     Dependency(
         'buildtools/android-libprocinfo',
         'https://android.googlesource.com/platform/system/libprocinfo.git',
-        'fd214c13ededecae97a3b15b5fccc8925a749a84', 'all', 'all'),
+        'ad9e6cd57e0135be0e76b7d0570141fb4aaf87a3', 'all', 'all'),
     Dependency('buildtools/lzma',
                'https://android.googlesource.com/platform/external/lzma.git',
-               '7851dce6f4ca17f5caa1c93a4e0a45686b1d56c3', 'all', 'all'),
+               'acfb0b80b751899760deb8c14730652a0a6f0fb1', 'all', 'all'),
+    # Not used by libunwindstack outside of Android (so it could be in the
+    # --android part of deps), *except* libbase files (that libunwindstack
+    # depends on) depend on logging as well.
+    Dependency('buildtools/android-logging',
+               'https://android.googlesource.com/platform/system/logging.git',
+               'b44816aaac2a044fa29d348e21a4f4f32471d09e', 'all', 'all'),
+
+    # Used by traced_perf for kernel uapi headers, and for extra
+    # Android-specific internals when building libunwindstack for Android.
     Dependency('buildtools/bionic',
                'https://android.googlesource.com/platform/bionic.git',
-               '332065d57e734b65f56474d136d22d767e36cbcd', 'all', 'all'),
+               'cfc991608cfd1bd81dc23547632ba7d19ed8de81', 'all', 'all'),
 
     # Zlib used both in the tracing binaries, as well as the trace processor and
     # assorted tools.
