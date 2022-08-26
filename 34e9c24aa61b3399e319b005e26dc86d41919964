@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01e3e3b3_efd2d385",
+        "filename": "src/trace_processor/importers/android_bugreport/android_bugreport_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-08-26T15:46:25Z",
+      "side": 1,
+      "message": "I was trying to  prepare myself for the days of quasi-real-time streaming. Although it\u0027s irrelevant here because bugreports will never be streaming. removed.",
+      "parentUuid": "5e7b528e_6ebfd830",
+      "range": {
+        "startLine": 60,
+        "startChar": 3,
+        "endLine": 63,
+        "endChar": 34
+      },
+      "revId": "34e9c24aa61b3399e319b005e26dc86d41919964",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9a02102_7f38f461",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-08-26T15:11:33Z",
       "side": 1,
       "message": "Isn\u0027t this going to be very inefficient as we\u0027re constantly creating and destroying a vector with a single element opn every line?",
+      "range": {
+        "startLine": 155,
+        "startChar": 40,
+        "endLine": 157,
+        "endChar": 62
+      },
+      "revId": "34e9c24aa61b3399e319b005e26dc86d41919964",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5aa85adc_9e96ea2e",
+        "filename": "src/trace_processor/importers/android_bugreport/android_bugreport_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-08-26T15:46:25Z",
+      "side": 1,
+      "message": "Good point. Hoisted out.",
+      "parentUuid": "f9a02102_7f38f461",
       "range": {
         "startLine": 155,
         "startChar": 40,
@@ -104,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34bfe2a0_445ba689",
+        "filename": "src/trace_processor/importers/android_bugreport/android_bugreport_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-08-26T15:46:25Z",
+      "side": 1,
+      "message": "Ahh right, forgot now we clear everything. I even reviewed that patch while you were out ;)",
+      "parentUuid": "66c24f26_b2926523",
+      "range": {
+        "startLine": 222,
+        "startChar": 3,
+        "endLine": 225,
+        "endChar": 34
+      },
+      "revId": "34e9c24aa61b3399e319b005e26dc86d41919964",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c18ad7b_e69faa88",
@@ -127,6 +199,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e93b8d7_27e2c79c",
+        "filename": "src/trace_processor/importers/android_bugreport/android_log_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-08-26T15:46:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c18ad7b_e69faa88",
+      "range": {
+        "startLine": 221,
+        "startChar": 46,
+        "endLine": 221,
+        "endChar": 56
+      },
+      "revId": "34e9c24aa61b3399e319b005e26dc86d41919964",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1082b477_6638304d",
@@ -140,6 +236,30 @@
       "writtenOn": "2022-08-26T15:11:33Z",
       "side": 1,
       "message": "It\u0027s not clear from this description what the value of |dedupe_idx| index should be. From just this, seems like this can just be a boolean (which I don\u0027t think it can?)",
+      "range": {
+        "startLine": 64,
+        "startChar": 19,
+        "endLine": 67,
+        "endChar": 69
+      },
+      "revId": "34e9c24aa61b3399e319b005e26dc86d41919964",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "996cde20_dabb0247",
+        "filename": "src/trace_processor/importers/android_bugreport/android_log_parser.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-08-26T15:46:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1082b477_6638304d",
       "range": {
         "startLine": 64,
         "startChar": 19,
