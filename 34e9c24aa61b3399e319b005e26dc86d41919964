@@ -18,6 +18,92 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "518ea6d9_995681aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-08-26T15:11:33Z",
+      "side": 1,
+      "message": "Overall LGTM - just some small comments",
+      "revId": "34e9c24aa61b3399e319b005e26dc86d41919964",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e7b528e_6ebfd830",
+        "filename": "src/trace_processor/importers/android_bugreport/android_bugreport_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-08-26T15:11:33Z",
+      "side": 1,
+      "message": "Why do we need to do this? NotifyEndOfFile should only be called at the very end of the trace so AFAIK this should already be empty.",
+      "range": {
+        "startLine": 60,
+        "startChar": 3,
+        "endLine": 63,
+        "endChar": 34
+      },
+      "revId": "34e9c24aa61b3399e319b005e26dc86d41919964",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9a02102_7f38f461",
+        "filename": "src/trace_processor/importers/android_bugreport/android_bugreport_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-08-26T15:11:33Z",
+      "side": 1,
+      "message": "Isn\u0027t this going to be very inefficient as we\u0027re constantly creating and destroying a vector with a single element opn every line?",
+      "range": {
+        "startLine": 155,
+        "startChar": 40,
+        "endLine": 157,
+        "endChar": 62
+      },
+      "revId": "34e9c24aa61b3399e319b005e26dc86d41919964",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66c24f26_b2926523",
+        "filename": "src/trace_processor/importers/android_bugreport/android_bugreport_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-08-26T15:11:33Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be necessary as AndroidBugreportParser will be destroyed after all NotifyEndOfFile happens so this memory will be automatically freed.",
+      "range": {
+        "startLine": 222,
+        "startChar": 3,
+        "endLine": 225,
+        "endChar": 34
+      },
+      "revId": "34e9c24aa61b3399e319b005e26dc86d41919964",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c18ad7b_e69faa88",
@@ -36,6 +122,29 @@
         "startChar": 46,
         "endLine": 221,
         "endChar": 56
+      },
+      "revId": "34e9c24aa61b3399e319b005e26dc86d41919964",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1082b477_6638304d",
+        "filename": "src/trace_processor/importers/android_bugreport/android_log_parser.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-08-26T15:11:33Z",
+      "side": 1,
+      "message": "It\u0027s not clear from this description what the value of |dedupe_idx| index should be. From just this, seems like this can just be a boolean (which I don\u0027t think it can?)",
+      "range": {
+        "startLine": 64,
+        "startChar": 19,
+        "endLine": 67,
+        "endChar": 69
       },
       "revId": "34e9c24aa61b3399e319b005e26dc86d41919964",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
