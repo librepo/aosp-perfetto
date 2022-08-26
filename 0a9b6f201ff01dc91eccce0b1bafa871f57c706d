@@ -56,6 +56,30 @@
       },
       "revId": "0a9b6f201ff01dc91eccce0b1bafa871f57c706d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcf5d018_169f3574",
+        "filename": "gn/standalone/toolchain/win_find_msvc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-08-26T13:43:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b5b8d7b_7de49fd9",
+      "range": {
+        "startLine": 66,
+        "startChar": 46,
+        "endLine": 66,
+        "endChar": 61
+      },
+      "revId": "0a9b6f201ff01dc91eccce0b1bafa871f57c706d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
