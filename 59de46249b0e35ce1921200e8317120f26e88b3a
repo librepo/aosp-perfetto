@@ -22,6 +22,30 @@
       },
       "revId": "59de46249b0e35ce1921200e8317120f26e88b3a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26324038_a610ea9c",
+        "filename": "src/trace_processor/importers/android_bugreport/android_bugreport_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-08-26T13:26:42Z",
+      "side": 1,
+      "message": "You are right about timestamps/truncation. I wrote this thinking that the persistent logcat (FD/data/misc/...) and the logcat in dumpstate are disjoint by design. In other words, I thought that when logd serializes logs into /data/misc it clears the in-memory buffer. \nBUt then I checked and it\u0027s not the case. You are right, this would run into dupes :/\n\nBy looking more, I also realized there are even more dupes, e.g. the KERNEL dumpstate section is in reality a full dupe because SYSTEM log is a superset.\n\nAnyhow, added some deduping logic which should get us covered here. Mind taking a look at PS2..PS4?",
+      "parentUuid": "8e81c536_fea7955f",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 199,
+        "endChar": 0
+      },
+      "revId": "59de46249b0e35ce1921200e8317120f26e88b3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
