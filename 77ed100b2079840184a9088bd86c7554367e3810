@@ -16,6 +16,23 @@
       "message": "Ptal.",
       "revId": "77ed100b2079840184a9088bd86c7554367e3810",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72724852_f736c751",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-08-26T09:41:22Z",
+      "side": 1,
+      "message": "Adding Andrew as Primiano is out today.",
+      "revId": "77ed100b2079840184a9088bd86c7554367e3810",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
