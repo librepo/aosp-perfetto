@@ -52,6 +52,24 @@
       "parentUuid": "e52c42d9_c67fd652",
       "revId": "7d2ace734b6f42d3ed1988833ca9744af11f1a47",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaf96cb4_52ae2569",
+        "filename": "include/perfetto/tracing/track_event_legacy.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-08-26T14:00:27Z",
+      "side": 1,
+      "message": "Submitting it now because those chrome tests are fixed now (CL submitted).",
+      "parentUuid": "76fa16c2_39e66971",
+      "revId": "7d2ace734b6f42d3ed1988833ca9744af11f1a47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
