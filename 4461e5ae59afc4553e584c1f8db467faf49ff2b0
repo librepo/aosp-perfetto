@@ -39,6 +39,46 @@
       "message": "Let me pull in Primano, Sami, and Lalit in case anyone has concerns on writing this field from TraceWriterImpl directly.\n\nThis has the advantage that all producers and all data sources will set this field (provided they compile against a recent SDK). This field could also be used to relax incremental state parsing (first_packet_on_sequence\u003dtrue \u003d\u003d\u003e assume that incr state is clear, too), removing one surprise factor there.\n\nAlternatively, we could do this from:\n- The individual data sources we care about (similar to the other sequence flags), without above advantage.\n- The tracing service (similar to the previous_packet_dropped flag), but that requires a lot more per-sequence state tracking \u0026 will exclude older Androids.",
       "revId": "4461e5ae59afc4553e584c1f8db467faf49ff2b0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d3837ac_0ed0d70e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-08-26T15:12:54Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "4461e5ae59afc4553e584c1f8db467faf49ff2b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4440633f_d7b77f45",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 11287,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-08-26T15:12:54Z",
+      "side": 1,
+      "message": "nit: present",
+      "range": {
+        "startLine": 11287,
+        "startChar": 10,
+        "endLine": 11287,
+        "endChar": 11
+      },
+      "revId": "4461e5ae59afc4553e584c1f8db467faf49ff2b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
