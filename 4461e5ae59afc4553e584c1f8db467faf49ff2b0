@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6769af4d_e912032b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-08-26T15:08:49Z",
+      "side": 1,
+      "message": "That\u0027s not quite right, I think -- the thread (and definitely the producer) likely started before the first packet.\n\nMaybe \"to identify sequences/threads that began in the middle of a trace file\u0027s retained timeline\"? And \"This can help decide whether a thread that appears in the middle of the timeline is a newly started thread or a thread with data loss, and will be used to identify reliable timeline ranges.\"",
+      "range": {
+        "startLine": 9,
+        "startChar": 104,
+        "endLine": 9,
+        "endChar": 149
+      },
+      "revId": "4461e5ae59afc4553e584c1f8db467faf49ff2b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19e7862d_6f853582",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-08-26T15:08:49Z",
+      "side": 1,
+      "message": "Let me pull in Primano, Sami, and Lalit in case anyone has concerns on writing this field from TraceWriterImpl directly.\n\nThis has the advantage that all producers and all data sources will set this field (provided they compile against a recent SDK). This field could also be used to relax incremental state parsing (first_packet_on_sequence\u003dtrue \u003d\u003d\u003e assume that incr state is clear, too), removing one surprise factor there.\n\nAlternatively, we could do this from:\n- The individual data sources we care about (similar to the other sequence flags), without above advantage.\n- The tracing service (similar to the previous_packet_dropped flag), but that requires a lot more per-sequence state tracking \u0026 will exclude older Androids.",
+      "revId": "4461e5ae59afc4553e584c1f8db467faf49ff2b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
