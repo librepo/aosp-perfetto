@@ -46,6 +46,30 @@
       },
       "revId": "59de46249b0e35ce1921200e8317120f26e88b3a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5228b926_84af9c58",
+        "filename": "src/trace_processor/importers/android_bugreport/android_bugreport_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1006497
+      },
+      "writtenOn": "2022-08-26T13:37:41Z",
+      "side": 1,
+      "message": "Deduping LGTM.",
+      "parentUuid": "26324038_a610ea9c",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 199,
+        "endChar": 0
+      },
+      "revId": "59de46249b0e35ce1921200e8317120f26e88b3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

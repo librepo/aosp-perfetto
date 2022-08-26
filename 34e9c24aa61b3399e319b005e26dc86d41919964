@@ -16,6 +16,29 @@
       "message": "Lalit mind doing a final pass here?",
       "revId": "34e9c24aa61b3399e319b005e26dc86d41919964",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c18ad7b_e69faa88",
+        "filename": "src/trace_processor/importers/android_bugreport/android_log_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1006497
+      },
+      "writtenOn": "2022-08-26T13:37:41Z",
+      "side": 1,
+      "message": "nit: persistent",
+      "range": {
+        "startLine": 221,
+        "startChar": 46,
+        "endLine": 221,
+        "endChar": 56
+      },
+      "revId": "34e9c24aa61b3399e319b005e26dc86d41919964",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
