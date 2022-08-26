@@ -20,9 +20,10 @@ import("../gn/standalone/sanitizers/vars.gni")
 assert(perfetto_build_standalone || is_perfetto_build_generator)
 
 # This is to make sure that we don't add accidental dependencies from build
-# files in src/ or include/ to buildtools. All deps (outside of /gn/*) should
-# go via the groups defined in gn/BUILD.gn, not directly into buildtools. This
-# is to allow embedders to re-route targets to their third_party directories.
+# files in src/ or include/ to buildtools. All deps (outside of /, gn/*)
+# should go via the groups defined in gn/BUILD.gn, not directly into
+# buildtools. This is to allow embedders to re-route targets to their
+# third_party directories.
 _buildtools_visibility = [
   "./*",
   "../gn:*",
@@ -58,24 +59,6 @@ config("test_warning_suppressions") {
       "-Wno-uninitialized",
     ]
   }
-}
-
-config("libunwindstack_config") {
-  visibility = _buildtools_visibility
-  cflags = [
-    # Using -isystem instead of include_dirs (-I), so we don't need to suppress
-    # warnings coming from libunwindstack headers. Doing so would mask warnings
-    # in our own code.
-    perfetto_isystem_cflag,
-    rebase_path("android-unwinding/libunwindstack/include", root_build_dir),
-    perfetto_isystem_cflag,
-    rebase_path("android-libprocinfo/include", root_build_dir),
-    perfetto_isystem_cflag,
-    rebase_path("android-libbase/include", root_build_dir),
-    perfetto_isystem_cflag,
-    rebase_path("android-core/demangle/include", root_build_dir),
-  ]
-  defines = [ "NO_LIBDEXFILE_SUPPORT" ]
 }
 
 # Config to include gtest.h in test targets.
@@ -926,6 +909,7 @@ source_set("lzma") {
   cflags = [
     "-Wno-empty-body",
     "-Wno-enum-conversion",
+    "-Wno-logical-op-parentheses",
   ]
   deps = [ "//gn:default_deps" ]
 }
@@ -982,34 +966,72 @@ config("zlib_config") {
   }
 }
 
+config("libunwindstack_config") {
+  visibility = _buildtools_visibility
+  cflags = [
+    # Using -isystem instead of include_dirs (-I), so we don't need to suppress
+    # warnings coming from libunwindstack headers. Doing so would mask warnings
+    # in our own code.
+    perfetto_isystem_cflag,
+    rebase_path("android-unwinding/libunwindstack/include", root_build_dir),
+    perfetto_isystem_cflag,
+    rebase_path("android-libprocinfo/include", root_build_dir),
+    perfetto_isystem_cflag,
+    rebase_path("android-libbase/include", root_build_dir),
+  ]
+  # TODO(rsavitski): libunwindstack switched to DEXFILE_SUPPORT instead?
+  defines = [ "NO_LIBDEXFILE_SUPPORT" ]
+}
+
 # Here be dragons. Used only by standalone profiler builds, which are
 # considered best effort. Since the headers use c++17 features, this source_set
 # pushes -std=c++17 flags up the dependency tree, whereas the rest of the
 # project continues to build under c++11. So the profilers end up linking
 # together code built under different standards, and rely on that to be ABI
 # compatible.
+#
+# TODO: outdated:
+# Notes on maintaining this source set:
+# * libunwindstack implements some concrete unwinders (e.g. to unwind a stack
+#   using ptrace), we exclude some of those sources from our build as they'll
+#   be unused. At the time of writing: AndroidUnwinder.cpp, Dexfiles.cpp,
+#   Dexfile.cpp, MemoryMte.cpp, ThreadEntry.cpp, ThreadUnwinder.cpp.
+# * when |is_android|, there are extra deps due to android logging (liblog and
+#   bionic/async_safe) and some android-specific code in libunwindstack behind
+#   __BIONIC__ macros (bionic/mte and bionic/pac), since the build assumes that
+#   it'll run with bionic libc.
 source_set("libunwindstack") {
   visibility = _buildtools_visibility
   include_dirs = [
     "android-unwinding/libunwindstack/include",
-    "android-unwinding/libunwindstack",
     "android-libbase/include",
-    "android-logging/liblog/include",
     "android-libprocinfo/include",
-    "android-core/include",
-    "android-core/libcutils/include",
-    "bionic/libc/async_safe/include",
-    "bionic/libc/platform/",
     "lzma/C",
+    # needed outside of android due to libbase, see below:
+    "android-logging/liblog/include",
   ]
+  if (is_android) {
+    include_dirs += [
+      "bionic/libc/async_safe/include",
+      "bionic/libc/platform/",
+    ]
+  }
   deps = [
     ":lzma",
     "//gn:default_deps",
   ]
   sources = [
+    # libunwindstack isn't ndk-clean, so we need to build some pieces of libbase:
     "android-libbase/file.cpp",
     "android-libbase/stringprintf.cpp",
     "android-libbase/strings.cpp",
+    # logging.cpp needed because libbase files above reference it. Note: on
+    # standalone release builds, the code gets elimninated prior to linking, so
+    # we technically only need this for debug / unoptimised builds.
+    # TODO: is this !android?
+    "android-libbase/logging.cpp",
+    "liblog/logger_write.cpp",
+
     "android-unwinding/libunwindstack/ArmExidx.cpp",
     "android-unwinding/libunwindstack/DwarfCfa.cpp",
     "android-unwinding/libunwindstack/DwarfEhFrameWithHdr.cpp",
@@ -1034,19 +1056,16 @@ source_set("libunwindstack") {
     "android-unwinding/libunwindstack/RegsX86_64.cpp",
     "android-unwinding/libunwindstack/Symbols.cpp",
     "android-unwinding/libunwindstack/Unwinder.cpp",
+    # TODO: needed on linux-clang-debug, but then bionic now wants hwcap2.h
+    # from arm64 kernel uapi (behind a __has_include), and I can't get this to work...
+    "android-unwinding/libunwindstack/MemoryMte.cpp",
   ]
-  if (!is_android) {
-    sources += [
-      "android-libbase/liblog_symbols.cpp",
-      "android-libbase/logging.cpp",
-      "android-libbase/threads.cpp",
-      "android-logging/liblog/logger_write.cpp",
-      "android-logging/liblog/properties.cpp",
-      "android-unwinding/libunwindstack/LogStdout.cpp",
-      "android-unwinding/libunwindstack/MemoryMte.cpp",
-    ]
-  } else {
+  # TODO(rsavitski): look into implementing a single PerfettoLogger.cpp, might
+  # let us cut the direct dependency on liblog here.
+  if (is_android) {
     sources += [ "android-unwinding/libunwindstack/LogAndroid.cpp" ]
+  } else {
+    sources += [ "android-unwinding/libunwindstack/LogStdout.cpp", ]
   }
   if (current_cpu == "x86") {
     sources += [ "android-unwinding/libunwindstack/AsmGetRegsX86.S" ]
@@ -1058,7 +1077,6 @@ source_set("libunwindstack") {
     "//gn/standalone:c++11",
     "//gn/standalone:visibility_hidden",
   ]
-  cflags = [ "-DFAKE_LOG_DEVICE=1" ]
   public_configs = [
     ":libunwindstack_config",
     "//gn/standalone:c++17",
