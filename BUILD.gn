@@ -86,6 +86,11 @@ if (enable_perfetto_tools) {
     "src/tools",
     "src/websocket_bridge",
   ]
+
+  # Windows does not have an IPC implementation.
+  if (!is_win) {
+    all_targets += [ "src/websocket_bridge" ]
+  }
 }
 
 if (enable_perfetto_unittests) {
