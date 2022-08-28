@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca9e73ce_4f733e93",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2022-08-28T18:58:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adeb6a82_4acb8756",
+      "revId": "9e7a6fccf7d39f864953d20f4a42a584f21da724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68d17f55_26177e0c",
@@ -87,6 +105,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab42ecdb_feb563a3",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2022-08-28T18:58:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "66a2a28b_de690563",
+      "revId": "9e7a6fccf7d39f864953d20f4a42a584f21da724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c756a53f_54e89ffe",
@@ -100,6 +136,24 @@
       "writtenOn": "2022-08-24T01:05:17Z",
       "side": 1,
       "message": "\"Significant JIT Activity\"",
+      "revId": "9e7a6fccf7d39f864953d20f4a42a584f21da724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b569006_e4834bf6",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2022-08-28T18:58:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c756a53f_54e89ffe",
       "revId": "9e7a6fccf7d39f864953d20f4a42a584f21da724",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -141,6 +195,30 @@
       "side": 1,
       "message": "Great point, I was in the process of looking through how to create new inputs for the slow start tests. Since I had to delay all the DUR_SUM_SLICE_PROTO_FOR_LAUNCH() related slow start implementations to another Cl, was going to include all of them in the same CL. But you are right, it is safer to make sure each CL has the complete tests.",
       "parentUuid": "07ab8ed6_28294cc1",
+      "range": {
+        "startLine": 76,
+        "startChar": 5,
+        "endLine": 100,
+        "endChar": 5
+      },
+      "revId": "9e7a6fccf7d39f864953d20f4a42a584f21da724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f64a2dd_a1fea427",
+        "filename": "test/trace_processor/startup/android_startup_breakdown.out",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2022-08-28T18:58:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39ce881c_ee32f53b",
       "range": {
         "startLine": 76,
         "startChar": 5,
