@@ -88,6 +88,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "345633b9_f215c9bc",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2022-08-29T04:42:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "602a36c8_9a028420",
+      "revId": "9e7a6fccf7d39f864953d20f4a42a584f21da724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66a2a28b_de690563",
