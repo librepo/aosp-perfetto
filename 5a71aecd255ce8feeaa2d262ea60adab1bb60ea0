@@ -16,6 +16,24 @@
       "message": "Drive by idle comment: can we ellipsize the ending of the line to indicate that there\u0027s more to the query? Feel like this would make clear that what you see is not all there is.",
       "revId": "5a71aecd255ce8feeaa2d262ea60adab1bb60ea0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1aa45264_2a37a117",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-08-30T09:58:09Z",
+      "side": 1,
+      "message": "It is ellipsized, not sure whether it can be seen on the second screenshot in CL description.",
+      "parentUuid": "2a62c8f4_9415938a",
+      "revId": "5a71aecd255ce8feeaa2d262ea60adab1bb60ea0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
