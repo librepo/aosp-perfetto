@@ -22,7 +22,7 @@ import {
 import {targetFactoryRegistry} from '../target_factory_registry';
 import {ChromeTarget} from '../targets/chrome_target';
 
-const CHROME_TARGET_FACTORY = 'ChromeTargetFactory';
+export const CHROME_TARGET_FACTORY = 'ChromeTargetFactory';
 
 // Sample user agent for Chrome on Chrome OS:
 // "Mozilla/5.0 (X11; CrOS x86_64 14816.99.0) AppleWebKit/537.36
