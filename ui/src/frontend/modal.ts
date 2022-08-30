@@ -60,11 +60,20 @@ import {globals} from './globals';
 
 type AnyAttrsVnode = m.Vnode<unknown, {}>;
 
-export interface ModalDefinition {
+export interface ModalContent {
   title: string;
   content: AnyAttrsVnode;
   vAlign?: 'MIDDLE' /* default */ | 'TOP';
   buttons?: Button[];
+}
+
+export interface ModalAttributes {
+  getModalContent: () => ModalContent;
+  close?: boolean;
+  onClose?: () => void;
+}
+
+export interface ModalDefinition extends ModalContent {
   close?: boolean;
   onClose?: () => void;
 }
@@ -84,7 +93,7 @@ export interface Button {
 // that onbeforeremove is emitted only when the *parent* component removes the
 // children from the vdom hierarchy. So we need a parent/child in our control to
 // trigger this.
-export class Modal implements m.ClassComponent<ModalDefinition> {
+export class Modal implements m.ClassComponent<ModalAttributes> {
   private requestClose = false;
 
   close() {
@@ -94,7 +103,7 @@ export class Modal implements m.ClassComponent<ModalDefinition> {
     globals.rafScheduler.scheduleFullRedraw();
   }
 
-  view(vnode: m.Vnode<ModalDefinition>) {
+  view(vnode: m.Vnode<ModalAttributes>) {
     if (this.requestClose || vnode.attrs.close) {
       return null;
     }
@@ -103,7 +112,7 @@ export class Modal implements m.ClassComponent<ModalDefinition> {
   }
 }
 
-interface ModalImplAttrs extends ModalDefinition {
+interface ModalImplAttrs extends ModalAttributes {
   parent: Modal;
 }
 
@@ -118,8 +127,9 @@ class ModalImpl implements m.ClassComponent<ModalImplAttrs> {
     this.onClose = attrs.onClose;
     this.parent = attrs.parent;
 
+    const modalContent = attrs.getModalContent();
     const buttons: Array<m.Vnode<Button>> = [];
-    for (const button of attrs.buttons || []) {
+    for (const button of modalContent.buttons || []) {
       buttons.push(m('button.modal-btn', {
         class: button.primary ? 'modal-btn-primary' : '',
         id: button.id,
@@ -132,7 +142,8 @@ class ModalImpl implements m.ClassComponent<ModalImplAttrs> {
     }
 
     const aria = '[aria-labelledby=mm-title][aria-model][role=dialog]';
-    const align = attrs.vAlign === 'TOP' ? '.modal-dialog-valign-top' : '';
+    const align =
+        modalContent.vAlign === 'TOP' ? '.modal-dialog-valign-top' : '';
     return m(
         '.modal-backdrop',
         {
@@ -146,16 +157,16 @@ class ModalImpl implements m.ClassComponent<ModalImplAttrs> {
             `.modal-dialog${align}${aria}`,
             m(
                 'header',
-                m('h2', {id: 'mm-title'}, attrs.title),
+                m('h2', {id: 'mm-title'}, modalContent.title),
                 m(
                     'button[aria-label=Close Modal]',
                     {onclick: () => attrs.parent.close()},
                     m.trust('&#x2715'),
+                    ),
                 ),
-            ),
-            m('main', attrs.content),
+            m('main', modalContent.content),
             m('footer', buttons),
-        ));
+            ));
   }
 
   oncreate(vnode: m.VnodeDOM<ModalImplAttrs>) {
@@ -258,7 +269,7 @@ export class ModalContainer {
     // recreates the component when the generation changes, rather than updating
     // the same component. `key` works only when returning arrays.
     return [m(Modal, {
-      ...this.attrs,
+      getModalContent: () => this.attrs,
       onClose: () => {
         // Remember the fact that the dialog was dismissed, in case the whole
         // ModalContainer gets instantiated from a different page (which would
@@ -271,7 +282,7 @@ export class ModalContainer {
       },
       close: this.closeGeneration === this.generation ? true : this.attrs.close,
       key: this.generation,
-    })];
+    } as ModalAttributes)];
   }
 }
 
