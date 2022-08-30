@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d584a674_811c880d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-08-30T12:43:59Z",
+      "side": 1,
+      "message": "Out of curiosity, how will this work:\n\n1) for ring-buffer traces, where the flag will be dropped while wrapping in the buffer?\n\n2) At the TraceProcessor level as we can\u0027t tell if we should expect the flag (because the code is too old) or it\u0027s missing?",
+      "revId": "8d012294d41ec1d1923b763d8f92cf41861784e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
