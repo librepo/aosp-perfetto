@@ -14,6 +14,7 @@
 
 import {Actions} from '../common/actions';
 import {Area} from '../common/state';
+import {TimeSpan} from '../common/time';
 
 import {Flow, globals} from './globals';
 import {toggleHelp} from './help_modal';
@@ -114,6 +115,10 @@ export function handleKey(e: KeyboardEvent, down: boolean): boolean {
   }
   if (down && '[' === key && noModifiers) {
     moveByFocusedFlow('Backward');
+    return true;
+  }
+  if (down && 'g' === key && noModifiers) {
+    zoomToCurrentSelection();
     return true;
   }
   return false;
@@ -274,5 +279,13 @@ export function findCurrentSelection() {
 
   if (selection.trackId) {
     verticalScrollToTrack(selection.trackId, true);
+  }
+}
+
+export function zoomToCurrentSelection() {
+  const range = findTimeRangeOfSelection();
+  if (range.startTs !== -1 && range.endTs !== -1) {
+    globals.frontendLocalState.updateVisibleTime(
+        new TimeSpan(range.startTs, range.endTs));
   }
 }
