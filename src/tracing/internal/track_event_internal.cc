@@ -58,14 +58,22 @@ constexpr auto kClockIdIncremental =
 constexpr auto kClockIdAbsolute = TrackEventIncrementalState::kClockIdAbsolute;
 
 void ForEachObserver(
-    std::function<bool(TrackEventSessionObserver*&)> callback) {
-  // Session observers, shared by all track event data source instances.
+    std::function<bool(const TrackEventCategoryRegistry*&,
+                       TrackEventSessionObserver*&)> callback) {
+  // Total number of session observers, across all track event data source
+  // instances. Observers can tell which instance they are called for by the
+  // TrackEventCategoryRegistry pointer.
   static constexpr int kMaxObservers = 8;
   static std::recursive_mutex* mutex = new std::recursive_mutex{};  // Leaked.
-  static std::array<TrackEventSessionObserver*, kMaxObservers> observers{};
+  static std::array<
+      std::pair<const TrackEventCategoryRegistry*, TrackEventSessionObserver*>,
+      kMaxObservers>
+      registry_observer_pairs{};
   std::unique_lock<std::recursive_mutex> lock(*mutex);
-  for (auto& o : observers) {
-    if (!callback(o))
+  for (auto& registry_observer_pair : registry_observer_pairs) {
+    auto& registry = registry_observer_pair.first;
+    auto& observer = registry_observer_pair.second;
+    if (!callback(registry, observer))
       break;
   }
 }
@@ -137,29 +145,35 @@ bool TrackEventInternal::Initialize(
 
 // static
 bool TrackEventInternal::AddSessionObserver(
+    const TrackEventCategoryRegistry& registry,
     TrackEventSessionObserver* observer) {
   bool result = false;
-  ForEachObserver([&](TrackEventSessionObserver*& o) {
-    if (!o) {
-      o = observer;
-      result = true;
-      return false;
-    }
-    return true;
-  });
+  ForEachObserver(
+      [&](const TrackEventCategoryRegistry*& r, TrackEventSessionObserver*& o) {
+        if (!o) {
+          r = &registry;
+          o = observer;
+          result = true;
+          return false;
+        }
+        return true;
+      });
   return result;
 }
 
 // static
 void TrackEventInternal::RemoveSessionObserver(
+    const TrackEventCategoryRegistry& registry,
     TrackEventSessionObserver* observer) {
-  ForEachObserver([&](TrackEventSessionObserver*& o) {
-    if (o == observer) {
-      o = nullptr;
-      return false;
-    }
-    return true;
-  });
+  ForEachObserver(
+      [&](const TrackEventCategoryRegistry*& r, TrackEventSessionObserver*& o) {
+        if (r == &registry && o == observer) {
+          r = nullptr;
+          o = nullptr;
+          return false;
+        }
+        return true;
+      });
 }
 
 // static
@@ -171,44 +185,50 @@ void TrackEventInternal::EnableTracing(
     if (IsCategoryEnabled(registry, config, *registry.GetCategory(i)))
       registry.EnableCategoryForInstance(i, args.internal_instance_index);
   }
-  ForEachObserver([&](TrackEventSessionObserver*& o) {
-    if (o)
-      o->OnSetup(args);
-    return true;
-  });
+  ForEachObserver(
+      [&](const TrackEventCategoryRegistry*& r, TrackEventSessionObserver*& o) {
+        if (r == &registry && o)
+          o->OnSetup(args);
+        return true;
+      });
 }
 
 // static
-void TrackEventInternal::OnStart(const DataSourceBase::StartArgs& args) {
+void TrackEventInternal::OnStart(const TrackEventCategoryRegistry& registry,
+                                 const DataSourceBase::StartArgs& args) {
   session_count_.fetch_add(1);
-  ForEachObserver([&](TrackEventSessionObserver*& o) {
-    if (o)
-      o->OnStart(args);
-    return true;
-  });
+  ForEachObserver(
+      [&](const TrackEventCategoryRegistry*& r, TrackEventSessionObserver*& o) {
+        if (r == &registry && o)
+          o->OnStart(args);
+        return true;
+      });
 }
 
 // static
 void TrackEventInternal::DisableTracing(
     const TrackEventCategoryRegistry& registry,
     const DataSourceBase::StopArgs& args) {
-  ForEachObserver([&](TrackEventSessionObserver*& o) {
-    if (o)
-      o->OnStop(args);
-    return true;
-  });
+  ForEachObserver(
+      [&](const TrackEventCategoryRegistry*& r, TrackEventSessionObserver*& o) {
+        if (r == &registry && o)
+          o->OnStop(args);
+        return true;
+      });
   for (size_t i = 0; i < registry.category_count(); i++)
     registry.DisableCategoryForInstance(i, args.internal_instance_index);
 }
 
 // static
 void TrackEventInternal::WillClearIncrementalState(
+    const TrackEventCategoryRegistry& registry,
     const DataSourceBase::ClearIncrementalStateArgs& args) {
-  ForEachObserver([&](TrackEventSessionObserver*& o) {
-    if (o)
-      o->WillClearIncrementalState(args);
-    return true;
-  });
+  ForEachObserver(
+      [&](const TrackEventCategoryRegistry*& r, TrackEventSessionObserver*& o) {
+        if (r == &registry && o)
+          o->WillClearIncrementalState(args);
+        return true;
+      });
 }
 
 // static
