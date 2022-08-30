@@ -16,6 +16,24 @@
       "message": "Out of curiosity, how will this work:\n\n1) for ring-buffer traces, where the flag will be dropped while wrapping in the buffer?\n\n2) At the TraceProcessor level as we can\u0027t tell if we should expect the flag (because the code is too old) or it\u0027s missing?",
       "revId": "8d012294d41ec1d1923b763d8f92cf41861784e0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b037b734_ed91e74e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-08-30T12:57:05Z",
+      "side": 1,
+      "message": "The rough idea is a follows (covers both cases):\n- If TraceProcessor sees the flag, it says that for this thread the trace is reliable from the very beginning\n- If Trace Processor doesn\u0027t see this flag, it assumes that the thread data is reliable from the first valid event - because it doesn\u0027t know what happened before\n\nSo the presence of this flag can only increase the \"reliable range\", but its absence cannot make it smaller than the current status quo.\n\nA real-life situation when it helps - in Chromium, Render Main threads are \"important\" (~\u003d if the Render Main data is lost, I don\u0027t want to do any analysis on that part of the trace). But some Renderers start after Browser Main be design. If I were to crop the trace with the current information (i.e. the first event in a thread), I\u0027d drop everything before the last Render Main start. With this new flag, I don\u0027t need to crop anything for late starting Renderers. If they do wrap around in ring buffer mode, I want to crop by the first event - because there\u0027s data loss for this thread before it in practice (although technically buffer wrap is not an error).",
+      "parentUuid": "d584a674_811c880d",
+      "revId": "8d012294d41ec1d1923b763d8f92cf41861784e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
