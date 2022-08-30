@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "261d8489_8cd08a6f",
+        "filename": "src/trace_processor/importers/common/trace_parser.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-08-30T16:36:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67dc9679_51c5b111",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 54
+      },
+      "revId": "f4184fefddf47c869712bbc3b7e6fa25ea6397cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12b83571_764f3291",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-08-15T17:33:36Z",
       "side": 1,
       "message": "You should use override not virtual - this should be whenever you are not defining here:\n```\nvoid ParseFtracePacket(uint32_t cpu,\n                       int64_t ts,\n                       const FtraceEventData\u0026 data) override;\n```\n\nSame below.",
+      "range": {
+        "startLine": 27,
+        "startChar": 8,
+        "endLine": 30,
+        "endChar": 62
+      },
+      "revId": "f4184fefddf47c869712bbc3b7e6fa25ea6397cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5df91111_eca649bc",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_module.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-08-30T16:36:42Z",
+      "side": 1,
+      "message": "But I am not overriding anything here, those are new functions that are being overridden somewhere else.",
+      "parentUuid": "12b83571_764f3291",
       "range": {
         "startLine": 27,
         "startChar": 8,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dab7f5e_e337fc0e",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_module_impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-08-30T16:36:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "626f2871_f9ec71b5",
+      "range": {
+        "startLine": 41,
+        "startChar": 34,
+        "endLine": 66,
+        "endChar": 51
+      },
+      "revId": "f4184fefddf47c869712bbc3b7e6fa25ea6397cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "efb440d7_36222ac4",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-08-15T17:33:36Z",
       "side": 1,
       "message": "This is not worth using templates for this - this is just making this more confusing. Just copy/paste the code.",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 3
+      },
+      "revId": "f4184fefddf47c869712bbc3b7e6fa25ea6397cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fefa0217_07a43895",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_module_impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-08-30T16:36:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efb440d7_36222ac4",
       "range": {
         "startLine": 67,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b571a3cd_44130950",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 862,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-08-30T16:36:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30af226e_a02bd472",
+      "range": {
+        "startLine": 862,
+        "startChar": 19,
+        "endLine": 862,
+        "endChar": 36
+      },
+      "revId": "f4184fefddf47c869712bbc3b7e6fa25ea6397cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77867a29_e8a1800b",
@@ -129,6 +249,30 @@
       "writtenOn": "2022-08-15T17:33:36Z",
       "side": 1,
       "message": "nit: invert this if condition and have an early return.",
+      "range": {
+        "startLine": 863,
+        "startChar": 2,
+        "endLine": 863,
+        "endChar": 58
+      },
+      "revId": "f4184fefddf47c869712bbc3b7e6fa25ea6397cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f4fbfc7_294483d4",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-08-30T16:36:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77867a29_e8a1800b",
       "range": {
         "startLine": 863,
         "startChar": 2,
@@ -162,6 +306,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8afb8b99_0c82f70e",
+        "filename": "src/trace_processor/importers/proto/proto_importer_module.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-08-30T16:36:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aaf26646_83c35b6b",
+      "range": {
+        "startLine": 41,
+        "startChar": 28,
+        "endLine": 42,
+        "endChar": 38
+      },
+      "revId": "f4184fefddf47c869712bbc3b7e6fa25ea6397cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "935712d2_478f3200",
@@ -185,6 +353,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4ccd670_5260fcbd",
+        "filename": "src/trace_processor/importers/proto/proto_importer_module.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-08-30T16:36:42Z",
+      "side": 1,
+      "message": "And TrackEvent",
+      "parentUuid": "935712d2_478f3200",
+      "range": {
+        "startLine": 122,
+        "startChar": 27,
+        "endLine": 147,
+        "endChar": 0
+      },
+      "revId": "f4184fefddf47c869712bbc3b7e6fa25ea6397cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f2b1056_781722c1",
@@ -198,6 +390,30 @@
       "writtenOn": "2022-08-15T17:33:36Z",
       "side": 1,
       "message": "As above: templates are only making this more complex.",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 15
+      },
+      "revId": "f4184fefddf47c869712bbc3b7e6fa25ea6397cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b1ca41f_9cdf73e1",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-08-30T16:36:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f2b1056_781722c1",
       "range": {
         "startLine": 92,
         "startChar": 0,
