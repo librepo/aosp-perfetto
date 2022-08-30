@@ -16,6 +16,23 @@
       "message": "Ptal.",
       "revId": "3c90400489009f31a4d1bb0577c677fe24e2f963",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4b05afe_3bc9c7da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-08-30T15:03:47Z",
+      "side": 1,
+      "message": "Hmm it\u0027s not fully clear to me what the problem is here, can ask you to expand and explain why we need yet another indirection layer?\n\n",
+      "revId": "3c90400489009f31a4d1bb0577c677fe24e2f963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
