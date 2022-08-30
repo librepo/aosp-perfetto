@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d00914e9_30aac6aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-08-30T15:52:29Z",
+      "side": 1,
+      "message": "LGTM with one nit - thanks a lot for the great work here 😊",
+      "revId": "931f1181ead2dbbd77e2aaad358b59ebf585da8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aad24e67_0c060f3b",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-08-30T15:52:29Z",
+      "side": 1,
+      "message": "At its core, this is just TOTAL_GC_TIME_BY_LAUNCH - I\u0027d use that for consistency.",
+      "range": {
+        "startLine": 212,
+        "startChar": 24,
+        "endLine": 221,
+        "endChar": 11
+      },
+      "revId": "931f1181ead2dbbd77e2aaad358b59ebf585da8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
