@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21c838e1_b1dca174",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-08-30T17:40:15Z",
+      "side": 1,
+      "message": "Thanks! +Sami FYI",
+      "revId": "7b297b4af7b0828d1b149ea0b98f184ebb36a008",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ee3abf3_90b839e8",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-08-30T17:40:15Z",
+      "side": 1,
+      "message": "I am wondering whether we\u0027re approaching a point where we should reconsider this static-sized iterate-and-find/set/clear construct for session observers...\n\ne.g. maybe a separately tracked map + mutex + helpers could make this easier to understand/read?:\n\n```\n  class TrackEventSessionObservers {\n   public:\n    static TrackEventSessionObservers* GetInstance();  // Leaked.\n   \n    void RegisterObserver(..);\n    void UnregisterObserver(..);\n    \n    void ForEachObserverForRegistry(const TrackEventCategoryRegistry\u0026, std::function\u003cvoid(TrackEventSessionObserver*)\u003e);\n  \n   private:\n    struct RegisteredObserver {\n      const TrackEventCategoryRegistry\u0026 registry;\n      TrackEventSessionObserver* observer;\n    };\n    \n    std::recursive_mutex mutex_;\n    std::vector\u003cRegisteredObserver\u003e observers_;\n  };\n```\n\nThat\u0027d also (I think?) remove the need for the max number of observers.",
+      "range": {
+        "startLine": 60,
+        "startChar": 5,
+        "endLine": 60,
+        "endChar": 20
+      },
+      "revId": "7b297b4af7b0828d1b149ea0b98f184ebb36a008",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "caf88b1c_ee80727b",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-08-30T17:40:15Z",
+      "side": 1,
+      "message": "Maybe we can follow what some of the other dual-namespace tests do, and instead add some methods to src/tracing/test/tracing_module.h/cc to register/unregister an observer on the namespaced TrackEvent data source there.",
+      "revId": "7b297b4af7b0828d1b149ea0b98f184ebb36a008",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
