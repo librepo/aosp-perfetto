@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01d9fbd0_ef0fde4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1170070
+      },
+      "writtenOn": "2022-08-30T21:45:14Z",
+      "side": 1,
+      "message": "This change looks great! I suggested a few tweaks to some of the names with the goal of making them short and consistent with each other - let me know what you think! \n",
+      "revId": "931f1181ead2dbbd77e2aaad358b59ebf585da8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aad24e67_0c060f3b",
@@ -37,6 +54,142 @@
         "endLine": 221,
         "endChar": 11
       },
+      "revId": "931f1181ead2dbbd77e2aaad358b59ebf585da8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f74b929f_186c607c",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1170070
+      },
+      "writtenOn": "2022-08-30T21:45:14Z",
+      "side": 1,
+      "message": "Let\u0027s change this to \"Time spent in bindApplication\"? - because that specific slice is the one we\u0027re looking at here, let\u0027s be specific about the name.\n\nI think we might want to remove the \"Significant\" from the beginning of a few of these as well. I want to keep an eye on the length of these strings so that they\u0027ll fit into our dashboards and stuff easily, and I think it\u0027s fair to assume that if we\u0027re flagging some amount of time spent doing one of these things it\u0027s \"significant\"",
+      "revId": "931f1181ead2dbbd77e2aaad358b59ebf585da8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f64f13ed_00bbc79c",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1170070
+      },
+      "writtenOn": "2022-08-30T21:45:14Z",
+      "side": 1,
+      "message": "\"Time spent in view inflation\"",
+      "revId": "931f1181ead2dbbd77e2aaad358b59ebf585da8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1628a110_a5b7f37e",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1170070
+      },
+      "writtenOn": "2022-08-30T21:45:14Z",
+      "side": 1,
+      "message": "\"Time spent in ResourcesManager#getResources\"",
+      "revId": "931f1181ead2dbbd77e2aaad358b59ebf585da8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c1e5c0c_57171f79",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1170070
+      },
+      "writtenOn": "2022-08-30T21:45:14Z",
+      "side": 1,
+      "message": "\"Time spent verifying classes\"",
+      "revId": "931f1181ead2dbbd77e2aaad358b59ebf585da8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de31b495_42a69182",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1170070
+      },
+      "writtenOn": "2022-08-30T21:45:14Z",
+      "side": 1,
+      "message": "\"Main Thread - Lock contention\"",
+      "revId": "931f1181ead2dbbd77e2aaad358b59ebf585da8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afff0344_f9684260",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1170070
+      },
+      "writtenOn": "2022-08-30T21:45:14Z",
+      "side": 1,
+      "message": "\"Main Thread - Monitor contention\"\n\nI\u0027ll note that this one is a subset of the above lock contention one. That\u0027s not wrong but I wonder if we want to streamline this at some point in the future (Like so we\u0027re not showing both \u0027lock contention\u0027 and \u0027monitor contention\u0027 if most of it is \u0027monitor contention\u0027 specifically)",
+      "revId": "931f1181ead2dbbd77e2aaad358b59ebf585da8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5af2a4c_29290931",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1170070
+      },
+      "writtenOn": "2022-08-30T21:45:14Z",
+      "side": 1,
+      "message": "\"GC - Total time\"",
+      "revId": "931f1181ead2dbbd77e2aaad358b59ebf585da8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03bc6ff1_e1cae471",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1170070
+      },
+      "writtenOn": "2022-08-30T21:45:14Z",
+      "side": 1,
+      "message": "\"GC - Time on CPU\"",
       "revId": "931f1181ead2dbbd77e2aaad358b59ebf585da8e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
