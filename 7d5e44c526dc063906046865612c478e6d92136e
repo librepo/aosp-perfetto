@@ -16,6 +16,29 @@
       "message": "PTAL thankS!",
       "revId": "7d5e44c526dc063906046865612c478e6d92136e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1ad7bfb_d8887c69",
+        "filename": "src/trace_processor/metrics/sql/android/startup/launches.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2022-08-31T12:50:46Z",
+      "side": 1,
+      "message": "Won\u0027t that be overly permissive? Or do you expect that checking the launch_type IS NOT NULL is going to be good enough?",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 42
+      },
+      "revId": "7d5e44c526dc063906046865612c478e6d92136e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
