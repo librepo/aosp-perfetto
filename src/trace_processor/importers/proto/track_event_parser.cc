@@ -229,7 +229,8 @@ class TrackEventParser::EventImporter {
   EventImporter(TrackEventParser* parser,
                 int64_t ts,
                 const TrackEventData* event_data,
-                ConstBytes blob)
+                ConstBytes blob,
+                uint32_t packet_sequence_id)
       : context_(parser->context_),
         track_event_tracker_(parser->track_event_tracker_),
         storage_(context_->storage.get()),
@@ -243,7 +244,8 @@ class TrackEventParser::EventImporter {
         legacy_event_(event_.legacy_event()),
         defaults_(event_data->sequence_state->GetTrackEventDefaults()),
         thread_timestamp_(event_data->thread_timestamp),
-        thread_instruction_count_(event_data->thread_instruction_count) {}
+        thread_instruction_count_(event_data->thread_instruction_count),
+        packet_sequence_id_(packet_sequence_id) {}
 
   util::Status Import() {
     // TODO(eseckler): This legacy event field will eventually be replaced by
@@ -1159,6 +1161,15 @@ class TrackEventParser::EventImporter {
       PERFETTO_DLOG("ParseTrackEventArgs error: %s", status.c_message());
     };
 
+    // Mark the first event on the sequence with "is_first_packet_on_sequence".
+    // This implies that there was no data loss (including ring buffer wraps)
+    // on the sequence.
+    if (track_event_tracker_->SequenceHasFirstPacket(packet_sequence_id_)) {
+      inserter->AddArg(parser_->is_first_packet_on_sequence_key_id_,
+                       Variadic::Boolean(true));
+      track_event_tracker_->ClearHasFirstPacket(packet_sequence_id_);
+    }
+
     if (event_.has_source_location_iid()) {
       log_errors(AddSourceLocationArgs(event_.source_location_iid(), inserter));
     }
@@ -1351,6 +1362,8 @@ class TrackEventParser::EventImporter {
   // store it in the slice/track model. To pass the utid through to the json
   // export, we store it in an arg.
   base::Optional<UniqueTid> legacy_passthrough_utid_;
+
+  uint32_t packet_sequence_id_;
 };
 
 TrackEventParser::TrackEventParser(TraceProcessorContext* context,
@@ -1431,6 +1444,8 @@ TrackEventParser::TrackEventParser(TraceProcessorContext* context,
           context->storage->InternString("chrome.process_label")),
       chrome_process_type_id_(
           context_->storage->InternString("chrome.process_type")),
+      is_first_packet_on_sequence_key_id_(
+          context_->storage->InternString("is_first_packet_on_sequence")),
       chrome_string_lookup_(context->storage.get()),
       counter_unit_ids_{{kNullStringId, context_->storage->InternString("ns"),
                          context_->storage->InternString("count"),
@@ -1497,7 +1512,8 @@ void TrackEventParser::ParseTrackDescriptor(
 
   // Ensure that the track and its parents are resolved. This may start a new
   // process and/or thread (i.e. new upid/utid).
-  TrackId track_id = *track_event_tracker_->GetDescriptorTrack(decoder.uuid());
+  TrackId track_id =
+      *track_event_tracker_->GetDescriptorTrack(decoder.uuid(), kNullStringId);
 
   if (decoder.has_thread()) {
     UniqueTid utid = ParseThreadDescriptor(decoder.thread());
@@ -1651,9 +1667,11 @@ void TrackEventParser::ParseCounterDescriptor(
 
 void TrackEventParser::ParseTrackEvent(int64_t ts,
                                        const TrackEventData* event_data,
-                                       ConstBytes blob) {
+                                       ConstBytes blob,
+                                       uint32_t packet_sequence_id) {
   util::Status status =
-      EventImporter(this, ts, event_data, std::move(blob)).Import();
+      EventImporter(this, ts, event_data, std::move(blob), packet_sequence_id)
+          .Import();
   if (!status.ok()) {
     context_->storage->IncrementStats(stats::track_event_parser_errors);
     PERFETTO_DLOG("ParseTrackEvent error: %s", status.c_message());

@@ -555,6 +555,10 @@ void TrackEventTracker::OnIncrementalStateCleared(uint32_t packet_sequence_id) {
   }
 }
 
+void TrackEventTracker::OnFirstPacketOnSequence(uint32_t packet_sequence_id) {
+  sequences_with_first_packet_.insert(packet_sequence_id);
+}
+
 TrackEventTracker::ResolvedDescriptorTrack
 TrackEventTracker::ResolvedDescriptorTrack::Process(UniquePid upid,
                                                     bool is_counter,

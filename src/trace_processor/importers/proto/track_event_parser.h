@@ -59,7 +59,8 @@ class TrackEventParser {
 
   void ParseTrackEvent(int64_t ts,
                        const TrackEventData* event_data,
-                       protozero::ConstBytes);
+                       protozero::ConstBytes,
+                       uint32_t);
 
  private:
   class EventImporter;
@@ -111,6 +112,7 @@ class TrackEventParser {
   const StringId chrome_crash_trace_id_name_id_;
   const StringId chrome_process_label_flat_key_id_;
   const StringId chrome_process_type_id_;
+  const StringId is_first_packet_on_sequence_key_id_;
 
   ChromeStringLookup chrome_string_lookup_;
   std::array<StringId, 4> counter_unit_ids_;

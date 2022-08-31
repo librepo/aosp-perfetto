@@ -17,6 +17,8 @@
 #ifndef SRC_TRACE_PROCESSOR_IMPORTERS_PROTO_TRACK_EVENT_TRACKER_H_
 #define SRC_TRACE_PROCESSOR_IMPORTERS_PROTO_TRACK_EVENT_TRACKER_H_
 
+#include <unordered_set>
+
 #include "src/trace_processor/importers/common/args_tracker.h"
 #include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/types/trace_processor_context.h"
@@ -127,6 +129,17 @@ class TrackEventTracker {
   // the sequence identified by |packet_sequence_id|.
   void OnIncrementalStateCleared(uint32_t packet_sequence_id);
 
+  void OnFirstPacketOnSequence(uint32_t packet_sequence_id);
+
+  bool SequenceHasFirstPacket(uint32_t packet_sequence_id) const {
+    return sequences_with_first_packet_.find(packet_sequence_id) !=
+           sequences_with_first_packet_.end();
+  }
+
+  bool ClearHasFirstPacket(uint32_t packet_sequence_id) {
+    return sequences_with_first_packet_.erase(packet_sequence_id);
+  }
+
  private:
   struct DescriptorTrackReservation {
     uint64_t parent_uuid = 0;
@@ -220,6 +233,8 @@ class TrackEventTracker {
   // for the given upid / utid. Used for pid/tid reuse detection.
   std::map<UniquePid, uint64_t /*uuid*/> descriptor_uuids_by_upid_;
   std::map<UniqueTid, uint64_t /*uuid*/> descriptor_uuids_by_utid_;
+
+  std::unordered_set<uint32_t> sequences_with_first_packet_;
 
   const StringId source_key_ = kNullStringId;
   const StringId source_id_key_ = kNullStringId;
