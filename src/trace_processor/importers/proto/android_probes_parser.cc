@@ -29,6 +29,7 @@
 #include "src/trace_processor/importers/syscalls/syscall_tracker.h"
 #include "src/trace_processor/types/trace_processor_context.h"
 
+#include "protos/perfetto/common/android_energy_consumer_descriptor.pbzero.h"
 #include "protos/perfetto/common/android_log_constants.pbzero.h"
 #include "protos/perfetto/common/builtin_clock.pbzero.h"
 #include "protos/perfetto/config/trace_config.pbzero.h"
@@ -37,6 +38,7 @@
 #include "protos/perfetto/trace/android/android_system_property.pbzero.h"
 #include "protos/perfetto/trace/android/initial_display_state.pbzero.h"
 #include "protos/perfetto/trace/android/packages_list.pbzero.h"
+#include "protos/perfetto/trace/power/android_energy_estimation_breakdown.pbzero.h"
 #include "protos/perfetto/trace/power/battery_counters.pbzero.h"
 #include "protos/perfetto/trace/power/power_rails.pbzero.h"
 #include "protos/perfetto/trace/ps/process_stats.pbzero.h"
@@ -115,6 +117,83 @@ void AndroidProbesParser::ParsePowerRails(int64_t ts, ConstBytes blob) {
 
   // DCHECK that we only got one message.
   PERFETTO_DCHECK(!++it);
+}
+
+void AndroidProbesParser::ParseEnergyBreakdown(int64_t ts, ConstBytes blob) {
+  protos::pbzero::AndroidEnergyEstimationBreakdown::Decoder event(blob.data,
+                                                                  blob.size);
+
+  protos::pbzero::AndroidEnergyConsumerDescriptor::Decoder descriptor(
+      event.energy_consumer_descriptor());
+
+  for (auto it = descriptor.energy_consumers(); it; ++it) {
+    protos::pbzero::AndroidEnergyConsumer::Decoder consumer(*it);
+    auto consumer_id = consumer.energy_consumer_id();
+    auto consumer_type = context_->storage->InternString(consumer.type());
+    auto consumer_ordinal = consumer.ordinal();
+    auto consumer_name = context_->storage->InternString(consumer.name());
+
+    TrackId track = context_->track_tracker->InternEnergyCounterTrack(
+        consumer_name, consumer_id, consumer_type, consumer_ordinal);
+
+    EnergyConsumerSpecs energy_consumer_specs = {
+        track, consumer_name, consumer_type, consumer_ordinal};
+
+    auto const iterator = energy_counter_track_ids_.insert(
+        std::make_pair(consumer_id, energy_consumer_specs));
+
+    if (!iterator.second) {
+      iterator.first->second = energy_consumer_specs;
+    }
+  }
+
+  if (!event.has_energy_consumer_id()) {
+    PERFETTO_ELOG("Missing energy_consumer_id value");
+    context_->storage->IncrementStats(stats::energy_counter_missing_values);
+    return;
+  }
+
+  if (!event.has_energy_uws()) {
+    PERFETTO_ELOG("Missing energy value for consumer_id");
+    context_->storage->IncrementStats(stats::energy_counter_missing_values);
+    return;
+  }
+
+  auto total_energy = static_cast<double>(event.energy_uws());
+  context_->event_tracker->PushCounter(
+      ts, total_energy,
+      energy_counter_track_ids_[event.energy_consumer_id()].track);
+
+  // Consumers providing per-process breakdown
+  for (auto it = event.per_uid_breakdown(); it; ++it) {
+    protos::pbzero::AndroidEnergyEstimationBreakdown_EnergyUidBreakdown::Decoder
+        breakdown(*it);
+
+    if (!breakdown.has_uid()) {
+      // TODO: Add error in IncrementalStats
+      PERFETTO_ELOG("Missing process uid");
+      context_->storage->IncrementStats(stats::energy_process_missing_values);
+      continue;
+    }
+
+    if (!breakdown.has_energy_uws()) {
+      // TODO: Add error in IncrementalStats
+      PERFETTO_ELOG("Missing process energy_uws value");
+      context_->storage->IncrementStats(stats::energy_process_missing_values);
+      continue;
+    }
+
+    auto process_consumer_id = event.energy_consumer_id();
+    auto process_uid = breakdown.uid();
+
+    // TODO: Change the name passed for process_counter_track?
+    TrackId track = context_->track_tracker->InternEnergyProcessCounterTrack(
+        energy_counter_track_ids_[process_consumer_id].consumer_name,
+        process_uid, process_consumer_id);
+
+    auto process_energy = static_cast<double>(breakdown.energy_uws());
+    context_->event_tracker->PushCounter(ts, process_energy, track);
+  }
 }
 
 void AndroidProbesParser::ParseAndroidLogPacket(ConstBytes blob) {

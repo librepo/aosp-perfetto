@@ -135,6 +135,25 @@ PERFETTO_TP_TABLE(PERFETTO_TP_GPU_COUNTER_TRACK_DEF);
 
 PERFETTO_TP_TABLE(PERFETTO_TP_PERF_COUNTER_TRACK_DEF);
 
+// @tablegroup Tracks
+#define PERFETTO_TP_ENERGY_COUNTER_TRACK_DEF(NAME, PARENT, C) \
+  NAME(EnergyCounterTrackTable, "energy_counter_track")       \
+  PARENT(PERFETTO_TP_COUNTER_TRACK_DEF, C)                    \
+  C(int32_t, consumer_id)                                     \
+  C(StringPool::Id, consumer_type)                            \
+  C(int32_t, ordinal)
+
+PERFETTO_TP_TABLE(PERFETTO_TP_ENERGY_COUNTER_TRACK_DEF);
+
+// @tablegroup Tracks
+#define PERFETTO_TP_ENERGY_PROCESS_COUNTER_TRACK_DEF(NAME, PARENT, C)  \
+  NAME(EnergyProcessCounterTrackTable, "energy_process_counter_track") \
+  PARENT(PERFETTO_TP_PROCESS_COUNTER_TRACK_DEF, C)                     \
+  C(int32_t, consumer_id)                                              \
+  C(int32_t, uid)
+
+PERFETTO_TP_TABLE(PERFETTO_TP_ENERGY_PROCESS_COUNTER_TRACK_DEF);
+
 }  // namespace tables
 }  // namespace trace_processor
 }  // namespace perfetto

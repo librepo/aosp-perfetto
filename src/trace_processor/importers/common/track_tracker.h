@@ -93,6 +93,17 @@ class TrackTracker {
   // Interns a counter track associated with a GPU into the storage.
   TrackId InternGpuCounterTrack(StringId name, uint32_t gpu_id);
 
+  // Interns a counter track associated with a Energy into the storage.
+  TrackId InternEnergyCounterTrack(StringId name,
+                                   int32_t consumer_id,
+                                   StringId consumer_type,
+                                   int32_t ordinal);
+  // Interns a per process energy counter track associated with a
+  // Energy into the storage.
+  TrackId InternEnergyProcessCounterTrack(StringId name,
+                                          int32_t uid,
+                                          int32_t consumer_id);
+
   // Creates a counter track associated with a GPU into the storage.
   TrackId CreateGpuCounterTrack(StringId name,
                                 uint32_t gpu_id,
@@ -106,6 +117,18 @@ class TrackTracker {
                                  uint32_t cpu,
                                  bool is_timebase);
 
+  // Creates a counter track for energy consumers within energy estimation
+  // breakdown.
+  TrackId CreateEnergyCounterTrack(StringId name,
+                                   int32_t consumer_id,
+                                   StringId consumer_type,
+                                   int32_t ordinal);
+
+  // Creates a process counter track for energy per process within energy
+  // estimation breakdown.
+  TrackId CreateEnergyProcessCounterTrack(StringId name,
+                                          int32_t uid,
+                                          int32_t consumer_id);
   // NOTE:
   // The below method should only be called by AsyncTrackSetTracker
 
@@ -157,6 +180,9 @@ class TrackTracker {
   std::map<std::pair<StringId, int32_t>, TrackId> irq_counter_tracks_;
   std::map<std::pair<StringId, int32_t>, TrackId> softirq_counter_tracks_;
   std::map<std::pair<StringId, uint32_t>, TrackId> gpu_counter_tracks_;
+  std::map<std::pair<StringId, int32_t>, TrackId> energy_counter_tracks_;
+  std::map<std::pair<StringId, int32_t>, TrackId>
+      energy_process_counter_tracks_;
 
   base::Optional<TrackId> chrome_global_instant_track_id_;
   base::Optional<TrackId> trigger_track_id_;

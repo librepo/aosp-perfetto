@@ -360,6 +360,22 @@ class TraceStorage {
     return &gpu_counter_track_table_;
   }
 
+  const tables::EnergyCounterTrackTable& energy_counter_track_table() const {
+    return energy_counter_track_table_;
+  }
+  tables::EnergyCounterTrackTable* mutable_energy_counter_track_table() {
+    return &energy_counter_track_table_;
+  }
+
+  const tables::EnergyProcessCounterTrackTable&
+  energy_process_counter_track_table() const {
+    return energy_process_counter_track_table_;
+  }
+  tables::EnergyProcessCounterTrackTable*
+  mutable_energy_process_counter_track_table() {
+    return &energy_process_counter_track_table_;
+  }
+
   const tables::IrqCounterTrackTable& irq_counter_track_table() const {
     return irq_counter_track_table_;
   }
@@ -790,6 +806,10 @@ class TraceStorage {
       &string_pool_, &counter_track_table_};
   tables::GpuCounterTrackTable gpu_counter_track_table_{&string_pool_,
                                                         &counter_track_table_};
+  tables::EnergyCounterTrackTable energy_counter_track_table_{
+      &string_pool_, &counter_track_table_};
+  tables::EnergyProcessCounterTrackTable energy_process_counter_track_table_{
+      &string_pool_, &process_counter_track_table_};
   tables::GpuCounterGroupTable gpu_counter_group_table_{&string_pool_, nullptr};
   tables::PerfCounterTrackTable perf_counter_track_table_{
       &string_pool_, &counter_track_table_};

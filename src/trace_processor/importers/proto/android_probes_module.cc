@@ -84,6 +84,8 @@ AndroidProbesModule::AndroidProbesModule(TraceProcessorContext* context)
           context->storage->InternString("subsystem_name")) {
   RegisterForField(TracePacket::kBatteryFieldNumber, context);
   RegisterForField(TracePacket::kPowerRailsFieldNumber, context);
+  RegisterForField(TracePacket::kAndroidEnergyEstimationBreakdownFieldNumber,
+                   context);
   RegisterForField(TracePacket::kAndroidLogFieldNumber, context);
   RegisterForField(TracePacket::kPackagesListFieldNumber, context);
   RegisterForField(TracePacket::kAndroidGameInterventionListFieldNumber,
@@ -184,6 +186,10 @@ void AndroidProbesModule::ParsePacket(const TracePacket::Decoder& decoder,
       return;
     case TracePacket::kPowerRailsFieldNumber:
       parser_.ParsePowerRails(ttp.timestamp, decoder.power_rails());
+      return;
+    case TracePacket::kAndroidEnergyEstimationBreakdownFieldNumber:
+      parser_.ParseEnergyBreakdown(
+          ttp.timestamp, decoder.android_energy_estimation_breakdown());
       return;
     case TracePacket::kAndroidLogFieldNumber:
       parser_.ParseAndroidLogPacket(decoder.android_log());
