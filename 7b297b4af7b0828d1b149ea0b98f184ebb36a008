@@ -82,6 +82,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a193a060_78c1eae7",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2022-08-31T14:10:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99a9add2_e663ebe7",
+      "range": {
+        "startLine": 60,
+        "startChar": 5,
+        "endLine": 60,
+        "endChar": 20
+      },
+      "revId": "7b297b4af7b0828d1b149ea0b98f184ebb36a008",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "caf88b1c_ee80727b",
@@ -113,6 +137,24 @@
       "side": 1,
       "message": "Yeah, this kind of defining and undefining shenanigans is pretty risky, since `TRACE_EVENT` and the other macros depend on the definition of `PERFETTO_TRACK_EVENT_NAMESPACE` too (hoping to fix that soon). I think testing this via the other module like Eric suggested would be better.",
       "parentUuid": "caf88b1c_ee80727b",
+      "revId": "7b297b4af7b0828d1b149ea0b98f184ebb36a008",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "470186df_5943418e",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2022-08-31T14:10:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66fa263b_756604fc",
       "revId": "7b297b4af7b0828d1b149ea0b98f184ebb36a008",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
