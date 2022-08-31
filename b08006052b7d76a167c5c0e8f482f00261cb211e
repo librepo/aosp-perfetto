@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f9934d2_084e8bf1",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_lantency_to_breakdowns.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-08-31T14:56:39Z",
+      "side": 1,
+      "message": "nit: event_latency_breakdowns or event_latency_breakdowns_rows\n\nbreakdown is a bit to generic and since these tables remain behind we should keep them named well.",
+      "range": {
+        "startLine": 31,
+        "startChar": 12,
+        "endLine": 31,
+        "endChar": 22
+      },
+      "revId": "b08006052b7d76a167c5c0e8f482f00261cb211e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f8b8eb6_6284c3ec",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_lantency_to_breakdowns.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-08-31T14:56:39Z",
+      "side": 1,
+      "message": "you should add slice.ts, slice.track_id, slice.id as slice_id\n\nThese columns (plus dur) are required to have the jump to slice functionality",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 25
+      },
+      "revId": "b08006052b7d76a167c5c0e8f482f00261cb211e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ceb2839f_5d572de8",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_lantency_to_breakdowns.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-08-31T14:56:39Z",
+      "side": 1,
+      "message": "leave this as just |dur| so just to slice functionality works.",
+      "range": {
+        "startLine": 35,
+        "startChar": 15,
+        "endLine": 35,
+        "endChar": 24
+      },
+      "revId": "b08006052b7d76a167c5c0e8f482f00261cb211e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "845ae2b5_dab09ff9",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_lantency_to_breakdowns.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-08-31T14:56:39Z",
+      "side": 1,
+      "message": "Make sure to add event_latency_track_id here as well.",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 18
+      },
+      "revId": "b08006052b7d76a167c5c0e8f482f00261cb211e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "584e154a_a19ad6ec",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_lantency_to_breakdowns.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-08-31T14:56:39Z",
+      "side": 1,
+      "message": "Don\u0027t forget to add a concat separator for errors.",
+      "range": {
+        "startLine": 96,
+        "startChar": 5,
+        "endLine": 96,
+        "endChar": 7
+      },
+      "revId": "b08006052b7d76a167c5c0e8f482f00261cb211e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2906ef2b_a9354a85",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_lantency_to_breakdowns.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-08-31T14:56:39Z",
+      "side": 1,
+      "message": "We can replace this with a function.\n\n```\nSELECT CREATE_FUNCTION(\n  \u0027InvalidNameOrNull(name STRING)\u0027\n  \u0027STRING\u0027,\n  \u0027SELECT CASE WHEN\n      $name not in (\n          \"...\",\n          \"...\", \u0027\u0027\u0027) THEN $name ELSE NULL END\u0027\n);\n\n....\n\ngroup_concat(InvalidNameOrNull(slice_name));\n```",
+      "range": {
+        "startLine": 94,
+        "startChar": 2,
+        "endLine": 96,
+        "endChar": 28
+      },
+      "revId": "b08006052b7d76a167c5c0e8f482f00261cb211e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd1c5eaa_a0506f4c",
+        "filename": "test/trace_processor/chrome/event_lantency_to_breakdowns_test.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-08-31T14:56:39Z",
+      "side": 1,
+      "message": "We can\u0027t select * because not all values are stable (slice_id, track_id, etc for example).\n\nSo you should do as the comment above, select certain columns (with some reasonable limit and ORDER BY so the results are stable) and then manually verify them in the trace to ensure its correct.",
+      "range": {
+        "startLine": 31,
+        "startChar": 7,
+        "endLine": 31,
+        "endChar": 9
+      },
+      "revId": "b08006052b7d76a167c5c0e8f482f00261cb211e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

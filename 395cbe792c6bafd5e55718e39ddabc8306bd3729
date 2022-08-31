@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d94d392_0d734992",
+        "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_breakdown.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-08-31T14:56:39Z",
+      "side": 1,
+      "message": "I think we don\u0027t need to join to scroll_jank.sql quite yet, because we might find that some EventLatencies are missing or perhaps InputLatency.\n\nThis ties the two metrics together quite early and prevents any sort of",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 41
+      },
+      "revId": "395cbe792c6bafd5e55718e39ddabc8306bd3729",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
