@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb83310a_6ca38e70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-08-31T01:44:39Z",
+      "side": 1,
+      "message": "Thanks, overall idea looks good to me.",
+      "revId": "7b297b4af7b0828d1b149ea0b98f184ebb36a008",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ee3abf3_90b839e8",
@@ -43,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "99a9add2_e663ebe7",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-08-31T01:44:39Z",
+      "side": 1,
+      "message": "Yeah, this seems like a good idea. It does mean we\u0027d be leaking a bit more stuff, but I don\u0027t think that\u0027s easily avoidable. `Tracing::Shutdown` could perhaps clean up some of this.",
+      "parentUuid": "6ee3abf3_90b839e8",
+      "range": {
+        "startLine": 60,
+        "startChar": 5,
+        "endLine": 60,
+        "endChar": 20
+      },
+      "revId": "7b297b4af7b0828d1b149ea0b98f184ebb36a008",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "caf88b1c_ee80727b",
         "filename": "src/tracing/test/api_integrationtest.cc",
         "patchSetId": 1
@@ -54,6 +95,24 @@
       "writtenOn": "2022-08-30T17:40:15Z",
       "side": 1,
       "message": "Maybe we can follow what some of the other dual-namespace tests do, and instead add some methods to src/tracing/test/tracing_module.h/cc to register/unregister an observer on the namespaced TrackEvent data source there.",
+      "revId": "7b297b4af7b0828d1b149ea0b98f184ebb36a008",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66fa263b_756604fc",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-08-31T01:44:39Z",
+      "side": 1,
+      "message": "Yeah, this kind of defining and undefining shenanigans is pretty risky, since `TRACE_EVENT` and the other macros depend on the definition of `PERFETTO_TRACK_EVENT_NAMESPACE` too (hoping to fix that soon). I think testing this via the other module like Eric suggested would be better.",
+      "parentUuid": "caf88b1c_ee80727b",
       "revId": "7b297b4af7b0828d1b149ea0b98f184ebb36a008",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
