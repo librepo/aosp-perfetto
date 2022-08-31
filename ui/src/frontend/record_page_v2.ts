@@ -741,7 +741,8 @@ function getRecordContainer(subpage?: string): m.Vnode<any, any> {
   return m('.record-container', components);
 }
 
-export const RecordPageV2 = createPage({
+export class RecordPageComponent implements m.ClassComponent<PageAttrs> {
+  shouldDisplayModal = true;
 
   oninit(): void {
     for (const targetFactory of targetFactoryRegistry.listTargetFactories()) {
@@ -756,17 +757,22 @@ export const RecordPageV2 = createPage({
           AndroidWebsocketTargetFactory;
       websocketTargetFactory.tryEstablishWebsocket(adbWebsocketUrl);
     }
-  },
+  }
 
-  view({attrs}: m.Vnode<PageAttrs>): void |
-      m.Children {
-        if (!recordingTargetV2) {
-          assignRecordingTarget(targetFactoryRegistry.listTargets()[0]);
-        }
+  view({attrs}: m.Vnode<PageAttrs>): void|m.Children {
+    if (!recordingTargetV2) {
+      assignRecordingTarget(targetFactoryRegistry.listTargets()[0]);
+    }
 
-        return m(
-            '.record-page',
-            tracingSessionWrapper ? m('.hider') : [],
-            getRecordContainer(attrs.subpage));
-      },
-});
+    if (this.shouldDisplayModal) {
+      // TODO: display modal
+    }
+
+    return m(
+        '.record-page',
+        tracingSessionWrapper ? m('.hider') : [],
+        getRecordContainer(attrs.subpage));
+  }
+}
+
+export const RecordPageV2 = createPage(RecordPageComponent);
