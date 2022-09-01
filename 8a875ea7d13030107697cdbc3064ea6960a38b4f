@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c43a0f0d_bf3002a5",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-09-01T10:54:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "654136b5_29edc669",
+      "range": {
+        "startLine": 544,
+        "startChar": 0,
+        "endLine": 545,
+        "endChar": 41
+      },
+      "revId": "8a875ea7d13030107697cdbc3064ea6960a38b4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "013d14cd_70fd1454",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-08-31T14:21:55Z",
       "side": 1,
       "message": "Do you need the export? normally in bash I think you can do just:\n\n```\nFOO\u003d\u0027foo\u0027 BAR\u003d\u0027bar\u0027 some command\n```\n\ne.g.:\n\n```\nbash-3.2$ FOO\u003d\u0027bar\u0027 env\nFOO\u003dbar\nTERM_PROGRAM\u003diTerm.app\nSHELL\u003d/opt/homebrew/bin/fish\nTER\nM\u003dxterm-256color\n[...]\n```\n\nMaybe whatever shell android is using (ash?) is different though.",
+      "range": {
+        "startLine": 159,
+        "startChar": 11,
+        "endLine": 159,
+        "endChar": 17
+      },
+      "revId": "8a875ea7d13030107697cdbc3064ea6960a38b4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b40fffd4_8ad558cd",
+        "filename": "ui/src/common/recordingV2/targets/android_webusb_target.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-09-01T10:54:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "013d14cd_70fd1454",
       "range": {
         "startLine": 159,
         "startChar": 11,
