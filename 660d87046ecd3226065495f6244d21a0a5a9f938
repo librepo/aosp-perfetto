@@ -16,6 +16,52 @@
       "message": "PTAL thanks!",
       "revId": "660d87046ecd3226065495f6244d21a0a5a9f938",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab1a7417_fcc5a1ce",
+        "filename": "docs/analysis/common-queries.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-09-01T13:06:04Z",
+      "side": 1,
+      "message": "I don\u0027t think brackets are needed. As a general rule, if you end a sentence with brackets it means you are doing something wrong",
+      "range": {
+        "startLine": 62,
+        "startChar": 52,
+        "endLine": 63,
+        "endChar": 18
+      },
+      "revId": "660d87046ecd3226065495f6244d21a0a5a9f938",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3352665a_3d2c7014",
+        "filename": "docs/analysis/common-queries.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-09-01T13:06:04Z",
+      "side": 1,
+      "message": "This sentence is to long and this part is difficult to understand. Can you break it into smaller ones?",
+      "range": {
+        "startLine": 64,
+        "startChar": 50,
+        "endLine": 65,
+        "endChar": 38
+      },
+      "revId": "660d87046ecd3226065495f6244d21a0a5a9f938",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
