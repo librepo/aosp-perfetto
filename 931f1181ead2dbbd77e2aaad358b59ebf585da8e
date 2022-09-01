@@ -52,6 +52,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2eda3f7_529d156f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2022-09-01T02:27:53Z",
+      "side": 1,
+      "message": "Yeah, I thought of that too. We also want the reasons to stay short, let\u0027s discuss offline and add the amounts of time in another CL if necessary.",
+      "parentUuid": "1d7a9fa9_785ee3da",
+      "revId": "931f1181ead2dbbd77e2aaad358b59ebf585da8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aad24e67_0c060f3b",
@@ -65,6 +83,30 @@
       "writtenOn": "2022-08-30T15:52:29Z",
       "side": 1,
       "message": "At its core, this is just TOTAL_GC_TIME_BY_LAUNCH - I\u0027d use that for consistency.",
+      "range": {
+        "startLine": 212,
+        "startChar": 24,
+        "endLine": 221,
+        "endChar": 11
+      },
+      "revId": "931f1181ead2dbbd77e2aaad358b59ebf585da8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2033ffa2_25ec3897",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2022-09-01T02:27:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aad24e67_0c060f3b",
       "range": {
         "startLine": 212,
         "startChar": 24,
@@ -92,6 +134,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "842c42b9_feec4dab",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2022-09-01T02:27:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f74b929f_186c607c",
+      "revId": "931f1181ead2dbbd77e2aaad358b59ebf585da8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f64f13ed_00bbc79c",
@@ -105,6 +165,24 @@
       "writtenOn": "2022-08-30T21:45:14Z",
       "side": 1,
       "message": "\"Time spent in view inflation\"",
+      "revId": "931f1181ead2dbbd77e2aaad358b59ebf585da8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "900bf26b_a38f2ef7",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2022-09-01T02:27:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f64f13ed_00bbc79c",
       "revId": "931f1181ead2dbbd77e2aaad358b59ebf585da8e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -126,6 +204,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b759699b_7b355468",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2022-09-01T02:27:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1628a110_a5b7f37e",
+      "revId": "931f1181ead2dbbd77e2aaad358b59ebf585da8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c1e5c0c_57171f79",
@@ -139,6 +235,24 @@
       "writtenOn": "2022-08-30T21:45:14Z",
       "side": 1,
       "message": "\"Time spent verifying classes\"",
+      "revId": "931f1181ead2dbbd77e2aaad358b59ebf585da8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d931b4d_eac8eac3",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2022-09-01T02:27:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c1e5c0c_57171f79",
       "revId": "931f1181ead2dbbd77e2aaad358b59ebf585da8e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -160,6 +274,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f7b37fe_c4aa6a2b",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2022-09-01T02:27:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de31b495_42a69182",
+      "revId": "931f1181ead2dbbd77e2aaad358b59ebf585da8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "afff0344_f9684260",
@@ -173,6 +305,24 @@
       "writtenOn": "2022-08-30T21:45:14Z",
       "side": 1,
       "message": "\"Main Thread - Monitor contention\"\n\nI\u0027ll note that this one is a subset of the above lock contention one. That\u0027s not wrong but I wonder if we want to streamline this at some point in the future (Like so we\u0027re not showing both \u0027lock contention\u0027 and \u0027monitor contention\u0027 if most of it is \u0027monitor contention\u0027 specifically)",
+      "revId": "931f1181ead2dbbd77e2aaad358b59ebf585da8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b932c2c_c444c464",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2022-09-01T02:27:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afff0344_f9684260",
       "revId": "931f1181ead2dbbd77e2aaad358b59ebf585da8e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -194,6 +344,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51280e47_0e725231",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2022-09-01T02:27:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5af2a4c_29290931",
+      "revId": "931f1181ead2dbbd77e2aaad358b59ebf585da8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03bc6ff1_e1cae471",
@@ -207,6 +375,24 @@
       "writtenOn": "2022-08-30T21:45:14Z",
       "side": 1,
       "message": "\"GC - Time on CPU\"",
+      "revId": "931f1181ead2dbbd77e2aaad358b59ebf585da8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67ce0635_ce53bff3",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2022-09-01T02:27:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03bc6ff1_e1cae471",
       "revId": "931f1181ead2dbbd77e2aaad358b59ebf585da8e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
