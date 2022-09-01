@@ -16,6 +16,23 @@
       "message": "In the end I went the slightly longer route of rewriting the pprof generation code to use the trace_processor tables directly. As a nice side effect we no longer have the strange dependencies.\n\nAs a follow up I will need to look into the frame annotations (was planning to have an EXPERIMENTAL_ANNOTATED_PERF_PROFILE func for that) and heap profiles.\n\nKeeping the old code in traceconv will also give us the chance to test the new code a bit by comparing their outputs.\n\nLMKWYT",
       "revId": "fc2ba6efedf3597851230f47926afd1e5e9eb0ce",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5697d80b_8eefeefe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2022-09-01T14:22:37Z",
+      "side": 1,
+      "message": "Lalit, maybe you can help me figure out why PerfettoStartupTracingApiTest/PerfettoStartupTracingApiTest.Callbacks/System is falling on the Perfetto CI. ",
+      "revId": "fc2ba6efedf3597851230f47926afd1e5e9eb0ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
