@@ -96,6 +96,30 @@
       },
       "revId": "fc2ba6efedf3597851230f47926afd1e5e9eb0ce",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e41bff1b_d1f6bd96",
+        "filename": "src/trace_processor/util/profile_builder.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2022-09-01T17:57:20Z",
+      "side": 1,
+      "message": "It is somewhat similar. The main difference is that this class directly stores the strings in the serialised proto. It uses a table like format, that is, the string id is the index into the table where the string is stored. This is a requirement of the proto file format.\n\nWe could use a StringPool to keep the strings, and then during Finalize() write them all out to the proto. But we would still need to map StringPool::Id to consecutive increasingly ids, so some extra bookkeeping would be required. And I would want to wrap all that somewhere, so I would end up having this class too 😊 \n\nDoes that make sense?",
+      "parentUuid": "ad96836b_b20dcd04",
+      "range": {
+        "startLine": 54,
+        "startChar": 9,
+        "endLine": 95,
+        "endChar": 27
+      },
+      "revId": "fc2ba6efedf3597851230f47926afd1e5e9eb0ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
