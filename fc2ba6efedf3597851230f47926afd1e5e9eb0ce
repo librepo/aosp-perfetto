@@ -33,6 +33,69 @@
       "message": "Lalit, maybe you can help me figure out why PerfettoStartupTracingApiTest/PerfettoStartupTracingApiTest.Callbacks/System is falling on the Perfetto CI. ",
       "revId": "fc2ba6efedf3597851230f47926afd1e5e9eb0ce",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23cb829f_d24b922e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-01T16:32:41Z",
+      "side": 1,
+      "message": "Overall seems very reasonable. Some small thoughts.",
+      "revId": "fc2ba6efedf3597851230f47926afd1e5e9eb0ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a50c243_889b39c3",
+        "filename": "src/trace_processor/sqlite/pprof_functions.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-01T16:32:41Z",
+      "side": 1,
+      "message": "nit: needs a person or bug number",
+      "range": {
+        "startLine": 144,
+        "startChar": 55,
+        "endLine": 145,
+        "endChar": 46
+      },
+      "revId": "fc2ba6efedf3597851230f47926afd1e5e9eb0ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad96836b_b20dcd04",
+        "filename": "src/trace_processor/util/profile_builder.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-01T16:32:41Z",
+      "side": 1,
+      "message": "I don\u0027t understand this class at all. This feels like we\u0027re just re-implementing StringPool - why do we need any of this?",
+      "range": {
+        "startLine": 54,
+        "startChar": 9,
+        "endLine": 95,
+        "endChar": 27
+      },
+      "revId": "fc2ba6efedf3597851230f47926afd1e5e9eb0ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
