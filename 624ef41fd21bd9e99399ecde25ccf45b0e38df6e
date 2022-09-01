@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca92cd9b_5bb11549",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1953991
+      },
+      "writtenOn": "2022-09-01T21:25:12Z",
+      "side": 1,
+      "message": "Done. Triggering a disconnect mid-IPC handler was not the easiest thing in the world, please look at the solution \u0026 comments.",
+      "parentUuid": "91f45091_238cf365",
+      "range": {
+        "startLine": 287,
+        "startChar": 7,
+        "endLine": 287,
+        "endChar": 16
+      },
+      "revId": "624ef41fd21bd9e99399ecde25ccf45b0e38df6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2444cef5_a11fe594",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-08-24T15:46:24Z",
       "side": 1,
       "message": "can we either call it with _fuchsia  in the name or #ifdef OS_FUCHSIA?",
+      "range": {
+        "startLine": 127,
+        "startChar": 27,
+        "endLine": 127,
+        "endChar": 47
+      },
+      "revId": "624ef41fd21bd9e99399ecde25ccf45b0e38df6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d49bdd1_94b549cd",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1953991
+      },
+      "writtenOn": "2022-09-01T21:25:12Z",
+      "side": 1,
+      "message": "Added fuchsia suffix.",
+      "parentUuid": "2444cef5_a11fe594",
       "range": {
         "startLine": 127,
         "startChar": 27,
