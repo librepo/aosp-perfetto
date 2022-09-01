@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b1b656b_e6f9aaac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-09-01T13:51:10Z",
+      "side": 1,
+      "message": "PTAL, I won\u0027t submit straight away so that we\u0027ve had a chance to remember all the ways in which the existing order /could/ have become load bearing.",
+      "revId": "059e72c9c2b737a53ca5026b00f3be0b8758053c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
