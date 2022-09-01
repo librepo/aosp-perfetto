@@ -56,6 +56,30 @@
       },
       "revId": "368406d26cd675cc35dca2bb5c92941ba611be1a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6552f1f6_c30071d4",
+        "filename": "ui/src/common/recordingV2/targets/android_webusb_target.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-09-01T16:46:09Z",
+      "side": 1,
+      "message": "Done(tested the new command. Thanks.",
+      "parentUuid": "438be903_17de1c45",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 41
+      },
+      "revId": "368406d26cd675cc35dca2bb5c92941ba611be1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
