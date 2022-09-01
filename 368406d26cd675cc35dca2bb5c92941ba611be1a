@@ -16,6 +16,46 @@
       "message": "Ptal.",
       "revId": "368406d26cd675cc35dca2bb5c92941ba611be1a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2314167_81264d55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-09-01T16:14:57Z",
+      "side": 1,
+      "message": "lgtm after the nit is addressed",
+      "revId": "368406d26cd675cc35dca2bb5c92941ba611be1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "438be903_17de1c45",
+        "filename": "ui/src/common/recordingV2/targets/android_webusb_target.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-09-01T16:14:57Z",
+      "side": 1,
+      "message": "nit: is the `sh -c` still needed? (In any case this comment seems old since it mentions `\u0026\u0026`)",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 41
+      },
+      "revId": "368406d26cd675cc35dca2bb5c92941ba611be1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
