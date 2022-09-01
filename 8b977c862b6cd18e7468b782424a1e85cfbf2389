@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "328dfd6d_d125b7f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-09-01T10:51:17Z",
+      "side": 1,
+      "message": "LGTM but, as I wrote in the bug, dlclose and \"graceful shutdown\" are just not part of my belief system. What you are doing here seems right, but also won\u0027t be surprised at all if then somebody finds something else elsewhere. \n\nI still have mixed feelings about Santa Claus, but I stopped believing on graceful shutdown when I was 6 or 7 :P\n",
+      "revId": "8b977c862b6cd18e7468b782424a1e85cfbf2389",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
