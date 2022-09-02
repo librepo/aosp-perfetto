@@ -34,6 +34,24 @@
       "parentUuid": "67eaea52_b97dfc86",
       "revId": "d7846494f42445025637f5636feb484a720ca209",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4332d64d_5954944b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-09-02T11:12:08Z",
+      "side": 1,
+      "message": "Thanks for the reminder, I had forgotten about global test environments. I think that\u0027s more maintainable longer term -- I\u0027ve switched to those instead.\n\nI don\u0027t think these tests run anywhere outside Perfetto\u0027s standalone build, so this *should* be straightforward. Let\u0027s see what the bots say...:)",
+      "parentUuid": "52d0c203_eafffa28",
+      "revId": "d7846494f42445025637f5636feb484a720ca209",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
