@@ -22,6 +22,7 @@
 #include "src/trace_processor/importers/proto/heap_graph_module.h"
 #include "src/trace_processor/importers/proto/statsd_module.h"
 #include "src/trace_processor/importers/proto/system_probes_module.h"
+#include "src/trace_processor/importers/proto/track_event_module.h"
 #include "src/trace_processor/importers/proto/translation_table_module.h"
 
 namespace perfetto {
@@ -43,6 +44,9 @@ void RegisterAdditionalModules(TraceProcessorContext* context) {
   context->modules.emplace_back(new FtraceModuleImpl(context));
   context->ftrace_module =
       static_cast<FtraceModule*>(context->modules.back().get());
+  context->modules.emplace_back(new TrackEventModule(context));
+  context->track_module =
+      static_cast<TrackEventModule*>(context->modules.back().get());
 }
 
 }  // namespace trace_processor
