@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37a13d42_3a30665d",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1953991
+      },
+      "writtenOn": "2022-09-02T18:00:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6595b446_555a9436",
+      "range": {
+        "startLine": 110,
+        "startChar": 35,
+        "endLine": 110,
+        "endChar": 44
+      },
+      "revId": "93f505fc96c8ac21ae5f4237c218907ed5ddfabf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2b14b0e_f1804a87",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-09-02T04:36:08Z",
       "side": 1,
       "message": "Reminder to remove :)",
+      "range": {
+        "startLine": 111,
+        "startChar": 5,
+        "endLine": 111,
+        "endChar": 20
+      },
+      "revId": "93f505fc96c8ac21ae5f4237c218907ed5ddfabf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a160ef5_0f730d53",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1953991
+      },
+      "writtenOn": "2022-09-02T18:00:16Z",
+      "side": 1,
+      "message": "😊\nDone",
+      "parentUuid": "e2b14b0e_f1804a87",
       "range": {
         "startLine": 111,
         "startChar": 5,
@@ -104,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4175cbd8_b3a1bae6",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1953991
+      },
+      "writtenOn": "2022-09-02T18:00:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "363cb4d4_cda4d58f",
+      "range": {
+        "startLine": 294,
+        "startChar": 9,
+        "endLine": 294,
+        "endChar": 16
+      },
+      "revId": "93f505fc96c8ac21ae5f4237c218907ed5ddfabf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be3d12e5_f2707892",
@@ -117,6 +189,30 @@
       "writtenOn": "2022-09-02T12:19:51Z",
       "side": 1,
       "message": "tbh I don\u0027t think there is a lot of value in wrappng this in base::Optional, as a std::function can be, by itself, null.\nI\u0027d remove unless you need both semantics (null vs nullopt)",
+      "range": {
+        "startLine": 128,
+        "startChar": 2,
+        "endLine": 128,
+        "endChar": 17
+      },
+      "revId": "93f505fc96c8ac21ae5f4237c218907ed5ddfabf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9555409_bea1c1a3",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1953991
+      },
+      "writtenOn": "2022-09-02T18:00:16Z",
+      "side": 1,
+      "message": "Ah, for some reason I thought that std::function\u003c\u003es weren\u0027t nullable. Done.",
+      "parentUuid": "be3d12e5_f2707892",
       "range": {
         "startLine": 128,
         "startChar": 2,

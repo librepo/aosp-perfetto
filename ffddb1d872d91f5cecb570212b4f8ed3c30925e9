@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b623825_0b3fd5f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1953991
+      },
+      "writtenOn": "2022-09-02T18:00:16Z",
+      "side": 1,
+      "message": "Gerrit took away my +2\u0027s when I uploaded a PS, so please review my latest PS and vote accordingly 😊",
+      "revId": "ffddb1d872d91f5cecb570212b4f8ed3c30925e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
