@@ -52,6 +52,24 @@
       "parentUuid": "52d0c203_eafffa28",
       "revId": "d7846494f42445025637f5636feb484a720ca209",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3e0ccb2_06192db2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-09-02T11:21:26Z",
+      "side": 1,
+      "message": "Nice -- this looks neater, indeed 😊\n\n\u003e I don\u0027t think these tests run anywhere outside Perfetto\u0027s standalone build, so this *should* be straightforward. Let\u0027s see what the bots say...:)\n\nYeah I think we only run perfetto_unittests on the chromium bots.",
+      "parentUuid": "4332d64d_5954944b",
+      "revId": "d7846494f42445025637f5636feb484a720ca209",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
