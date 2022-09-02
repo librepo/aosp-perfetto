@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7a52f51_655b2309",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1962678
+      },
+      "writtenOn": "2022-09-02T20:27:32Z",
+      "side": 1,
+      "message": "I believe I don\u0027t need the build_with_fuchsia change. We build with perfetto_build_with_embedder, and then linking against libperfetto_client_experimental means the unittests end up not being pulled in and I don\u0027t need the fdio path change after all.",
+      "revId": "f4dd29d1bf2b476f9a1753178c5995b2038af3c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
