@@ -71,13 +71,17 @@ base::Status GetDescendants(
                            static_cast<uint32_t>(starting_id.value));
   }
 
-  // All nested descendents must be on the same track, with a ts between
-  // |start_id.ts| and |start_id.ts| + |start_id.dur|, and who's depth is larger
-  // then |start_row|'s. So we just use Filter to select all relevant slices.
-  auto cs = {slices.ts().ge(start_ref->ts()),
-             slices.ts().le(start_ref->ts() + start_ref->dur()),
-             slices.track_id().eq(start_ref->track_id().value),
-             slices.depth().gt(start_ref->depth())};
+  // All nested descendents must be on the same track, with a ts greater than
+  // |start_id.ts and whose depth is larger than |start_row|'s.
+  std::vector<Constraint> cs({slices.ts().ge(start_ref->ts()),
+                              slices.track_id().eq(start_ref->track_id().value),
+                              slices.depth().gt(start_ref->depth())});
+
+  // Unless dur = -1 (i.e. the slice was unfinished), then only slices until
+  // the end of this slice should be included.
+  if (start_ref->dur() >= 0) {
+    cs.emplace_back(slices.ts().le(start_ref->ts() + start_ref->dur()));
+  }
 
   // It's important we insert directly into |row_numbers_accumulator| and not
   // overwrite it because we expect the existing elements in
