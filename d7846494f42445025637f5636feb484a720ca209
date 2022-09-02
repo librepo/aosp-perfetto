@@ -16,6 +16,24 @@
       "message": "PTAnL, to make the tests work I had to unify the startup tests into the main fixture, because it\u0027s not possible to reinitialize Perfetto after calling Shutdown(). Without introducing a global finalizer there wasn\u0027t any other straightforward way to make sure the same test runner won\u0027t try to run any other tests that would try to initialize the API again.",
       "revId": "d7846494f42445025637f5636feb484a720ca209",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52d0c203_eafffa28",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-09-02T10:20:52Z",
+      "side": 1,
+      "message": "I wonder if a global environment setup / teardown would be more appropriate, so as to not constrain us as much in #test suites? Then again, not sure how easy it is to add one to our test runners... IIRC we just use gtest\u0027s main today (\u0026 Chromium\u0027s test runners when building in chrome), so this may be a bit complicated -- unless we\u0027re happy to do this via a initializing a global variable.\n\nhttps://google.github.io/googletest/advanced.html#global-set-up-and-tear-down",
+      "parentUuid": "67eaea52_b97dfc86",
+      "revId": "d7846494f42445025637f5636feb484a720ca209",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
