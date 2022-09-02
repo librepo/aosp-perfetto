@@ -33,6 +33,24 @@
       "message": "`wakee_runnable.utid \u003d wakee_runnable.utid` should be always true. Did you mean `sched.utid \u003d wakee_runnable.utid`?",
       "revId": "c4334c564eb3d57354907e5808a4eaf5d82e6b2e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3534831_6d488d09",
+        "filename": "docs/analysis/common-queries.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-02T14:14:16Z",
+      "side": 1,
+      "message": "Fixed in aosp/2203562 - thanks for pointing out!",
+      "parentUuid": "ffc775e4_895ba3cf",
+      "revId": "c4334c564eb3d57354907e5808a4eaf5d82e6b2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
