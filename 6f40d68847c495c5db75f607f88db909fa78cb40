@@ -16,6 +16,46 @@
       "message": "Friendly ping.",
       "revId": "6f40d68847c495c5db75f607f88db909fa78cb40",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a35a9318_57ceccc3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-09-02T04:41:18Z",
+      "side": 1,
+      "message": "lgtm with a suggestion.",
+      "revId": "6f40d68847c495c5db75f607f88db909fa78cb40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e728367b_54fdda5a",
+        "filename": "src/ipc/host_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-09-02T04:41:18Z",
+      "side": 1,
+      "message": "If fd !\u003d kInvalid, we probably want to check that this callback is set to something valid instead of silently dropping the fd.",
+      "range": {
+        "startLine": 311,
+        "startChar": 6,
+        "endLine": 311,
+        "endChar": 32
+      },
+      "revId": "6f40d68847c495c5db75f607f88db909fa78cb40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
