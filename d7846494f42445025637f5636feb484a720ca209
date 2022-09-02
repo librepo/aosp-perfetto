@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67eaea52_b97dfc86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-09-02T08:33:25Z",
+      "side": 1,
+      "message": "PTAnL, to make the tests work I had to unify the startup tests into the main fixture, because it\u0027s not possible to reinitialize Perfetto after calling Shutdown(). Without introducing a global finalizer there wasn\u0027t any other straightforward way to make sure the same test runner won\u0027t try to run any other tests that would try to initialize the API again.",
+      "revId": "d7846494f42445025637f5636feb484a720ca209",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

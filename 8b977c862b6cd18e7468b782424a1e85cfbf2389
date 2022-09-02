@@ -16,6 +16,24 @@
       "message": "LGTM but, as I wrote in the bug, dlclose and \"graceful shutdown\" are just not part of my belief system. What you are doing here seems right, but also won\u0027t be surprised at all if then somebody finds something else elsewhere. \n\nI still have mixed feelings about Santa Claus, but I stopped believing on graceful shutdown when I was 6 or 7 :P\n",
       "revId": "8b977c862b6cd18e7468b782424a1e85cfbf2389",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6efc5c0_f494b366",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-09-02T08:33:25Z",
+      "side": 1,
+      "message": "100% agreed, but unfortunately Mesa is pretty adamant about dlopening and dlclosing driver binaries on demand :\\",
+      "parentUuid": "328dfd6d_d125b7f3",
+      "revId": "8b977c862b6cd18e7468b782424a1e85cfbf2389",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
