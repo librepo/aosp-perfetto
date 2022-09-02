@@ -116,6 +116,11 @@ struct TracingInitArgs {
   // callback instead of being logged directly.
   LogMessageCallback log_message_callback = nullptr;
 
+  // When this flag is ON, we cannot have multiple concurrent tracing sessions.
+  // When a tracing session is already running and if we attempt to start
+  // another, it will fail.
+  bool disallow_concurrent_sessions = false;
+
  protected:
   friend class Tracing;
   friend class internal::TracingMuxerImpl;
@@ -124,10 +129,12 @@ struct TracingInitArgs {
   // same in case of re-initialization.
   bool operator==(const TracingInitArgs& other) const {
     return std::tie(backends, custom_backend, platform, shmem_size_hint_kb,
-                    shmem_page_size_hint_kb, in_process_backend_factory_,
-                    system_backend_factory_, dcheck_is_on_) ==
+                    shmem_page_size_hint_kb, disallow_concurrent_sessions,
+                    in_process_backend_factory_, system_backend_factory_,
+                    dcheck_is_on_) ==
            std::tie(other.backends, other.custom_backend, other.platform,
                     other.shmem_size_hint_kb, other.shmem_page_size_hint_kb,
+                    other.disallow_concurrent_sessions,
                     other.in_process_backend_factory_,
                     other.system_backend_factory_, other.dcheck_is_on_);
   }
