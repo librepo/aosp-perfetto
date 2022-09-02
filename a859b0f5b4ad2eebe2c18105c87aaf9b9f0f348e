@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd9686c3_37ffdc9f",
+        "filename": "src/trace_processor/importers/additional_modules.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-02T14:56:48Z",
+      "side": 1,
+      "message": "not needed",
+      "range": {
+        "startLine": 24,
+        "startChar": 69,
+        "endLine": 25,
+        "endChar": 67
+      },
+      "revId": "a859b0f5b4ad2eebe2c18105c87aaf9b9f0f348e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74b1b116_3f821d22",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 828,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-02T14:56:48Z",
+      "side": 1,
+      "message": "ParseInlineSchedSwitch",
+      "range": {
+        "startLine": 828,
+        "startChar": 27,
+        "endLine": 828,
+        "endChar": 43
+      },
+      "revId": "a859b0f5b4ad2eebe2c18105c87aaf9b9f0f348e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17765860_071adf5d",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 846,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-02T14:56:48Z",
+      "side": 1,
+      "message": "ParseInlineSchedWaking",
+      "range": {
+        "startLine": 846,
+        "startChar": 27,
+        "endLine": 846,
+        "endChar": 43
+      },
+      "revId": "a859b0f5b4ad2eebe2c18105c87aaf9b9f0f348e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce91f0f5_2d4eaa5b",
+        "filename": "src/trace_processor/importers/proto/proto_importer_module.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-02T14:56:48Z",
+      "side": 1,
+      "message": "Not needed",
+      "range": {
+        "startLine": 41,
+        "startChar": 29,
+        "endLine": 46,
+        "endChar": 0
+      },
+      "revId": "a859b0f5b4ad2eebe2c18105c87aaf9b9f0f348e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
