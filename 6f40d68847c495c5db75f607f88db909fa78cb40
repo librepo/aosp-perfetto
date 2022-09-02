@@ -73,6 +73,30 @@
       },
       "revId": "6f40d68847c495c5db75f607f88db909fa78cb40",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c48cc0e_36e71934",
+        "filename": "src/ipc/host_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1953991
+      },
+      "writtenOn": "2022-09-02T18:06:06Z",
+      "side": 1,
+      "message": "For Fuchsia or other platforms?\n\nOn Fuchsia, it\u0027s not possible; the Adopt() method unconditionally emplaces a value into the optional\u003c\u003e send_fd_fuchsia. On other platforms, the Send() method takes the non-invalid FDs.\n\nI added a DCHECK to document the fact that the callback must be set on Fuchsia.",
+      "parentUuid": "e728367b_54fdda5a",
+      "range": {
+        "startLine": 311,
+        "startChar": 6,
+        "endLine": 311,
+        "endChar": 32
+      },
+      "revId": "6f40d68847c495c5db75f607f88db909fa78cb40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

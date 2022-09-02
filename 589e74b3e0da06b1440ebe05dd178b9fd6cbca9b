@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "210b590c_bef0f0c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1953991
+      },
+      "writtenOn": "2022-09-02T18:06:06Z",
+      "side": 1,
+      "message": "Gerrit took away my preciousss LGTMs. Please review the latest PS and vote accordingly. Thanks!",
+      "revId": "589e74b3e0da06b1440ebe05dd178b9fd6cbca9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
