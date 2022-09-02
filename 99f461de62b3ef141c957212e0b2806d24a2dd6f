@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99213748_bfa20c7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-02T10:37:55Z",
+      "side": 1,
+      "message": "LG with a question",
+      "revId": "99f461de62b3ef141c957212e0b2806d24a2dd6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c00b1aed_05b5dd30",
+        "filename": "src/trace_processor/importers/proto/track_event_tracker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-02T10:37:55Z",
+      "side": 1,
+      "message": "Can these ever be remitted? If so, will we set multiple tracks with the same UUID to have this arg?",
+      "range": {
+        "startLine": 227,
+        "startChar": 71,
+        "endLine": 232,
+        "endChar": 3
+      },
+      "revId": "99f461de62b3ef141c957212e0b2806d24a2dd6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
