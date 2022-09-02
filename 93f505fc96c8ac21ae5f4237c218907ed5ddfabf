@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3128bf1_943b7840",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-09-02T12:19:51Z",
+      "side": 1,
+      "message": "One note on top of Sami\u0027s comments (see below)",
+      "revId": "93f505fc96c8ac21ae5f4237c218907ed5ddfabf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6595b446_555a9436",
@@ -82,6 +99,29 @@
         "startChar": 9,
         "endLine": 294,
         "endChar": 16
+      },
+      "revId": "93f505fc96c8ac21ae5f4237c218907ed5ddfabf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be3d12e5_f2707892",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-09-02T12:19:51Z",
+      "side": 1,
+      "message": "tbh I don\u0027t think there is a lot of value in wrappng this in base::Optional, as a std::function can be, by itself, null.\nI\u0027d remove unless you need both semantics (null vs nullopt)",
+      "range": {
+        "startLine": 128,
+        "startChar": 2,
+        "endLine": 128,
+        "endChar": 17
       },
       "revId": "93f505fc96c8ac21ae5f4237c218907ed5ddfabf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
