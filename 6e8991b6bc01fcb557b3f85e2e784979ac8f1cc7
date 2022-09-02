@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8645454_446b6099",
+        "filename": "src/trace_processor/importers/common/trace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-09-02T09:49:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "437db9fa_9e6ed6ee",
+      "revId": "6e8991b6bc01fcb557b3f85e2e784979ac8f1cc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8624b99_564de3b2",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-08-31T13:14:47Z",
       "side": 1,
       "message": "nit: space",
+      "range": {
+        "startLine": 826,
+        "startChar": 26,
+        "endLine": 827,
+        "endChar": 1
+      },
+      "revId": "6e8991b6bc01fcb557b3f85e2e784979ac8f1cc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15950c94_d7f415ea",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-09-02T09:49:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8624b99_564de3b2",
       "range": {
         "startLine": 826,
         "startChar": 26,
@@ -81,6 +123,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e275f400_f02031b7",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 844,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-09-02T09:49:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a5a1178_075e246c",
+      "range": {
+        "startLine": 844,
+        "startChar": 0,
+        "endLine": 844,
+        "endChar": 1
+      },
+      "revId": "6e8991b6bc01fcb557b3f85e2e784979ac8f1cc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6d340a7_dae78a6e",
@@ -104,6 +170,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b129f26_f9201181",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-09-02T09:49:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6d340a7_dae78a6e",
+      "range": {
+        "startLine": 863,
+        "startChar": 6,
+        "endLine": 863,
+        "endChar": 23
+      },
+      "revId": "6e8991b6bc01fcb557b3f85e2e784979ac8f1cc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50482112_bf08c71d",
@@ -117,6 +207,30 @@
       "writtenOn": "2022-08-31T13:14:47Z",
       "side": 1,
       "message": "The #IF shouldn\u0027t actually be necessary anymore tbh.",
+      "range": {
+        "startLine": 64,
+        "startChar": 69,
+        "endLine": 67,
+        "endChar": 6
+      },
+      "revId": "6e8991b6bc01fcb557b3f85e2e784979ac8f1cc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d9acab9_f45fd152",
+        "filename": "src/trace_processor/importers/json/json_trace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-09-02T09:49:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50482112_bf08c71d",
       "range": {
         "startLine": 64,
         "startChar": 69,
