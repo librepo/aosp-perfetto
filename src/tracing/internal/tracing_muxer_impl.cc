@@ -457,14 +457,15 @@ void TracingMuxerImpl::ConsumerImpl::NotifyError(const TracingError& error) {
 
 void TracingMuxerImpl::ConsumerImpl::NotifyStopComplete() {
   PERFETTO_DCHECK_THREAD(thread_checker_);
+  stop_complete_ = true;
   if (stop_complete_callback_) {
     muxer_->task_runner_->PostTask(std::move(stop_complete_callback_));
     stop_complete_callback_ = nullptr;
   }
-  if (blocking_stop_complete_callback_) {
-    muxer_->task_runner_->PostTask(std::move(blocking_stop_complete_callback_));
-    blocking_stop_complete_callback_ = nullptr;
+  for(auto& callback : blocking_stop_complete_callbacks_) {
+    muxer_->task_runner_->PostTask(std::move(callback));
   }
+  blocking_stop_complete_callbacks_.clear();
 }
 
 void TracingMuxerImpl::ConsumerImpl::OnTraceData(
@@ -676,10 +677,11 @@ void TracingMuxerImpl::TracingSessionImpl::StopBlocking() {
       tracing_stopped.Notify();
       return;
     }
-    PERFETTO_DCHECK(!consumer->blocking_stop_complete_callback_);
-    consumer->blocking_stop_complete_callback_ = [&] {
+    consumer->blocking_stop_complete_callbacks_.push_back([&] {
+      // PERFETTO_LOG("Found = %d", muxer->FindConsumer(session_id) != nullptr);
+      PERFETTO_LOG("blocking_stop_complete_callbacks_ ; consumer->stop_pending_ = %d", consumer->stop_pending_);
       tracing_stopped.Notify();
-    };
+    });
     muxer->StopTracingSession(session_id);
   });
   tracing_stopped.Wait();
@@ -821,6 +823,7 @@ void TracingMuxerImpl::Initialize(const TracingInitArgs& args) {
   PERFETTO_DCHECK_THREAD(thread_checker_);  // Rebind the thread checker.
 
   policy_ = args.tracing_policy;
+  disallow_concurrent_sessions_ = args.disallow_concurrent_sessions;
 
   auto add_backend = [this, &args](TracingBackend* backend, BackendType type) {
     if (!backend) {
@@ -1813,6 +1816,9 @@ void TracingMuxerImpl::OnConsumerDisconnected(ConsumerImpl* consumer) {
     auto pred = [consumer](const std::unique_ptr<ConsumerImpl>& con) {
       return con.get() == consumer;
     };
+    if (consumer->backend_id_ == backend.id) {
+      PERFETTO_LOG("Erasing consumer with session_id = %llu", consumer ? consumer->session_id_ : 0u);      
+    }
     backend.consumers.erase(std::remove_if(backend.consumers.begin(),
                                            backend.consumers.end(), pred),
                             backend.consumers.end());
@@ -1943,6 +1949,90 @@ std::unique_ptr<TraceWriterBase> TracingMuxerImpl::CreateTraceWriter(
                                     buffer_exhausted_policy);
 }
 
+
+void TracingMuxerImpl::CreateTracingSessionImpl(
+      TracingSessionGlobalID session_id, BackendType requested_backend_type) {
+  PERFETTO_DCHECK_THREAD(thread_checker_);
+
+  auto IsMoreImportantSessionThan = [&](const ConsumerImpl* consumer) {
+    return (consumer->backend_type_ == kCustomBackend && requested_backend_type != kCustomBackend);
+  };
+
+  if (disallow_concurrent_sessions_) {
+    for (RegisteredBackend& backend : backends_) {
+      for (auto& consumer : backend.consumers) {
+        if (!consumer->stop_complete_) {
+          if (IsMoreImportantSessionThan(consumer.get())) {
+            consumer->blocking_stop_complete_callbacks_.push_back([this, session_id, requested_backend_type](){
+              this->CreateTracingSessionImpl(session_id, requested_backend_type);
+            });
+          } else {
+            PERFETTO_ELOG(
+                "Another session alrady running. Failed to create tracing session.");
+          }
+          return;
+        }
+      }
+    }
+  }
+  for (RegisteredBackend& backend : backends_) {
+    if (requested_backend_type && backend.type &&
+        backend.type != requested_backend_type) {
+      continue;
+    }
+
+    TracingBackendId backend_id = backend.id;
+
+    // Create the consumer now, even if we have to ask the embedder below, so
+    // that any other tasks executing after this one can find the consumer and
+    // change its pending attributes.
+    backend.consumers.emplace_back(
+        new ConsumerImpl(this, backend.type, backend.id, session_id));
+
+    // The last registered backend in |backends_| is the unsupported backend
+    // without a valid type.
+    if (!backend.type) {
+      PERFETTO_ELOG(
+          "No tracing backend ready for type=%d, consumer will disconnect",
+          requested_backend_type);
+      InitializeConsumer(session_id);
+      return;
+    }
+
+    // Check if the embedder wants to be asked for permission before
+    // connecting the consumer.
+    if (!policy_) {
+      InitializeConsumer(session_id);
+      return;
+    }
+
+    TracingPolicy::ShouldAllowConsumerSessionArgs args;
+    args.backend_type = backend.type;
+    args.result_callback = [this, backend_id, session_id](bool allow) {
+      task_runner_->PostTask([this, backend_id, session_id, allow] {
+        if (allow) {
+          InitializeConsumer(session_id);
+          return;
+        }
+
+        PERFETTO_ELOG(
+            "Consumer session for backend type type=%d forbidden, "
+            "consumer will disconnect",
+            backends_[backend_id].type);
+
+        auto* consumer = FindConsumer(session_id);
+        if (!consumer)
+          return;
+
+        consumer->OnDisconnect();
+      });
+    };
+    policy_->ShouldAllowConsumerSession(args);
+    return;
+  }
+  PERFETTO_DFATAL("Not reached");
+}
+
 // This is called via the public API Tracing::NewTrace().
 // Can be called from any thread.
 std::unique_ptr<TracingSession> TracingMuxerImpl::CreateTracingSession(
@@ -1953,65 +2043,9 @@ std::unique_ptr<TracingSession> TracingMuxerImpl::CreateTracingSession(
   PERFETTO_CHECK((requested_backend_type & (requested_backend_type - 1)) == 0);
 
   // Capturing |this| is fine because the TracingMuxer is a leaky singleton.
-  task_runner_->PostTask([this, requested_backend_type, session_id] {
-    for (RegisteredBackend& backend : backends_) {
-      if (requested_backend_type && backend.type &&
-          backend.type != requested_backend_type) {
-        continue;
-      }
-
-      TracingBackendId backend_id = backend.id;
-
-      // Create the consumer now, even if we have to ask the embedder below, so
-      // that any other tasks executing after this one can find the consumer and
-      // change its pending attributes.
-      backend.consumers.emplace_back(
-          new ConsumerImpl(this, backend.type, backend.id, session_id));
-
-      // The last registered backend in |backends_| is the unsupported backend
-      // without a valid type.
-      if (!backend.type) {
-        PERFETTO_ELOG(
-            "No tracing backend ready for type=%d, consumer will disconnect",
-            requested_backend_type);
-        InitializeConsumer(session_id);
-        return;
-      }
-
-      // Check if the embedder wants to be asked for permission before
-      // connecting the consumer.
-      if (!policy_) {
-        InitializeConsumer(session_id);
-        return;
-      }
-
-      TracingPolicy::ShouldAllowConsumerSessionArgs args;
-      args.backend_type = backend.type;
-      args.result_callback = [this, backend_id, session_id](bool allow) {
-        task_runner_->PostTask([this, backend_id, session_id, allow] {
-          if (allow) {
-            InitializeConsumer(session_id);
-            return;
-          }
-
-          PERFETTO_ELOG(
-              "Consumer session for backend type type=%d forbidden, "
-              "consumer will disconnect",
-              backends_[backend_id].type);
-
-          auto* consumer = FindConsumer(session_id);
-          if (!consumer)
-            return;
-
-          consumer->OnDisconnect();
-        });
-      };
-      policy_->ShouldAllowConsumerSession(args);
-      return;
-    }
-    PERFETTO_DFATAL("Not reached");
+  task_runner_->PostTask([this, requested_backend_type, session_id]() {
+    this->CreateTracingSessionImpl(session_id, requested_backend_type);
   });
-
   return std::unique_ptr<TracingSession>(
       new TracingSessionImpl(this, session_id, requested_backend_type));
 }
