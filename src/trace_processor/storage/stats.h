@@ -33,6 +33,8 @@ namespace stats {
   F(android_log_num_total,              kSingle,  kInfo,     kTrace,    ""),   \
   F(counter_events_out_of_order,        kSingle,  kError,    kAnalysis, ""),   \
   F(deobfuscate_location_parse_error,   kSingle,  kError,    kTrace,    ""),   \
+  F(energy_breakdown_missing_values,    kSingle,  kError,    kAnalysis, ""),   \
+  F(energy_descriptor_invalid,          kSingle,  kError,    kAnalysis, ""),   \
   F(frame_timeline_event_parser_errors, kSingle,  kInfo,     kAnalysis, ""),   \
   F(ftrace_bundle_tokenizer_errors,     kSingle,  kError,    kAnalysis, ""),   \
   F(ftrace_cpu_bytes_read_begin,        kIndexed, kInfo,     kTrace,    ""),   \
@@ -139,6 +141,7 @@ namespace stats {
       "emitted. The outcome of this is that slices can appear to be closed "   \
       "before they were closed in reality"),                                   \
   F(tokenizer_skipped_packets,          kSingle,  kInfo,     kAnalysis, ""),   \
+  F(uid_missing_values,                 kSingle,  kError,    kAnalysis, ""),   \
   F(vmstat_unknown_keys,                kSingle,  kError,    kAnalysis, ""),   \
   F(vulkan_allocations_invalid_string_id,                                      \
                                         kSingle,  kError,    kTrace,    ""),   \
