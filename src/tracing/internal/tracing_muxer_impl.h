@@ -127,6 +127,8 @@ class TracingMuxerImpl : public TracingMuxer {
                            InterceptorBase::TLSFactory,
                            InterceptorBase::TracePacketCallback) override;
 
+  void CreateTracingSessionImpl(
+        TracingSessionGlobalID session_id, BackendType requested_backend_type);
   std::unique_ptr<TracingSession> CreateTracingSession(BackendType);
   std::unique_ptr<StartupTracingSession> CreateStartupTracingSession(
       const TraceConfig& config,
@@ -310,6 +312,13 @@ class TracingMuxerImpl : public TracingMuxer {
     // automatically (e.g., when there are no data sources).
     bool stopped_ = false;
 
+    enum SessionState {SESSION_NOT_STARTED, SESSION_START_INITIATED, SESSION_STARTED,
+          SESSION_END_INITIATED, SESSION_ENDED};
+
+    // Will be set to true before `blocking_stop_complete_callbacks_`
+    // callbacks are executed.
+    SessionState session_state_ = SESSION_NOT_STARTED;
+
     // shared_ptr because it's posted across threads. This is to avoid copying
     // it more than once.
     std::shared_ptr<TraceConfig> trace_config_;
@@ -331,7 +340,7 @@ class TracingMuxerImpl : public TracingMuxer {
     std::function<void()> stop_complete_callback_;
 
     // An internal callback used to implement StopBlocking().
-    std::function<void()> blocking_stop_complete_callback_;
+    std::vector<std::function<void()>> blocking_stop_complete_callbacks_;
 
     // Callback passed to ReadTrace().
     std::function<void(TracingSession::ReadTraceCallbackArgs)>
@@ -475,6 +484,7 @@ class TracingMuxerImpl : public TracingMuxer {
   std::vector<RegisteredBackend> backends_;
   std::vector<RegisteredInterceptor> interceptors_;
   TracingPolicy* policy_ = nullptr;
+  bool disallow_concurrent_sessions_ = false;
 
   std::atomic<TracingSessionGlobalID> next_tracing_session_id_{};
   std::atomic<uint32_t> next_data_source_index_{};

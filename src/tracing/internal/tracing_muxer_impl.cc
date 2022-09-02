@@ -14,6 +14,8 @@
  * limitations under the License.
  */
 
+#pragma GCC diagnostic ignored "-Wunreachable-code"
+
 #include "src/tracing/internal/tracing_muxer_impl.h"
 
 #include <algorithm>
@@ -436,6 +438,9 @@ void TracingMuxerImpl::ConsumerImpl::OnTracingDisabled(
 
 void TracingMuxerImpl::ConsumerImpl::NotifyStartComplete() {
   PERFETTO_DCHECK_THREAD(thread_checker_);
+  if (session_state_ == SESSION_START_INITIATED) {
+    session_state_ = SESSION_STARTED;
+  }
   if (start_complete_callback_) {
     muxer_->task_runner_->PostTask(std::move(start_complete_callback_));
     start_complete_callback_ = nullptr;
@@ -457,14 +462,17 @@ void TracingMuxerImpl::ConsumerImpl::NotifyError(const TracingError& error) {
 
 void TracingMuxerImpl::ConsumerImpl::NotifyStopComplete() {
   PERFETTO_DCHECK_THREAD(thread_checker_);
+  if (session_state_ == SESSION_END_INITIATED) {
+    session_state_ = SESSION_ENDED;
+  }
   if (stop_complete_callback_) {
     muxer_->task_runner_->PostTask(std::move(stop_complete_callback_));
     stop_complete_callback_ = nullptr;
   }
-  if (blocking_stop_complete_callback_) {
-    muxer_->task_runner_->PostTask(std::move(blocking_stop_complete_callback_));
-    blocking_stop_complete_callback_ = nullptr;
+  for(auto& callback : blocking_stop_complete_callbacks_) {
+    muxer_->task_runner_->PostTask(std::move(callback));
   }
+  blocking_stop_complete_callbacks_.clear();
 }
 
 void TracingMuxerImpl::ConsumerImpl::OnTraceData(
@@ -676,10 +684,11 @@ void TracingMuxerImpl::TracingSessionImpl::StopBlocking() {
       tracing_stopped.Notify();
       return;
     }
-    PERFETTO_DCHECK(!consumer->blocking_stop_complete_callback_);
-    consumer->blocking_stop_complete_callback_ = [&] {
+    consumer->blocking_stop_complete_callbacks_.push_back([&] {
+      // PERFETTO_LOG("Found = %d", muxer->FindConsumer(session_id) != nullptr);
+      PERFETTO_LOG("blocking_stop_complete_callbacks_");
       tracing_stopped.Notify();
-    };
+    });
     muxer->StopTracingSession(session_id);
   });
   tracing_stopped.Wait();
@@ -821,6 +830,7 @@ void TracingMuxerImpl::Initialize(const TracingInitArgs& args) {
   PERFETTO_DCHECK_THREAD(thread_checker_);  // Rebind the thread checker.
 
   policy_ = args.tracing_policy;
+  disallow_concurrent_sessions_ = args.disallow_concurrent_sessions;
 
   auto add_backend = [this, &args](TracingBackend* backend, BackendType type) {
     if (!backend) {
@@ -1579,6 +1589,38 @@ void TracingMuxerImpl::StartTracingSession(TracingSessionGlobalID session_id) {
     return;
   }
 
+  // Is consumer1 more important than consumer2 ?
+  auto IsMoreImportantSession = [](const ConsumerImpl* consumer1, const ConsumerImpl* consumer2) {
+    // return true;
+    return (consumer1->backend_type_ == kCustomBackend && consumer2->backend_type_ != kCustomBackend);
+  };
+
+  if (disallow_concurrent_sessions_) {
+    for (RegisteredBackend& backend : backends_) {
+      for (auto& other_consumer : backend.consumers) {
+        if (other_consumer.get() == consumer) continue;
+        if (other_consumer->session_state_ != ConsumerImpl::SESSION_NOT_STARTED && other_consumer->session_state_ != ConsumerImpl::SESSION_ENDED) {
+          if (IsMoreImportantSession(consumer, other_consumer.get())) {
+            other_consumer->blocking_stop_complete_callbacks_.push_back([this, session_id]() {
+              this->StartTracingSession(session_id);
+            });
+            if (other_consumer->session_state_ != ConsumerImpl::SESSION_END_INITIATED) {
+              PERFETTO_LOG("Stopping the existing session.");
+              StopTracingSession(other_consumer->session_id_);
+            }
+          } else {
+            PERFETTO_ELOG(
+                "Another session alrady running. Failed to create tracing session.");
+            consumer->NotifyStartComplete();
+          }
+          return;
+        }
+      }
+    }
+  }
+
+  consumer->session_state_ = ConsumerImpl::SESSION_START_INITIATED;
+
   if (!consumer->connected_) {
     consumer->start_pending_ = true;
     return;
@@ -1637,6 +1679,21 @@ void TracingMuxerImpl::StopTracingSession(TracingSessionGlobalID session_id) {
   if (!consumer)
     return;
 
+  PERFETTO_LOG("@StopTracingSession, consumer->session_state_ = %d", int(consumer->session_state_));
+
+  if (consumer->session_state_ == ConsumerImpl::SESSION_ENDED) {
+    consumer->NotifyStopComplete();
+    return;
+  }
+
+  if (consumer->session_state_ == ConsumerImpl::SESSION_NOT_STARTED) {
+    PERFETTO_LOG("Stopped because it was never started.");
+    consumer->NotifyStopComplete();
+    return;
+  }
+  if (consumer->session_state_ == ConsumerImpl::SESSION_STARTED)
+    consumer->session_state_ = ConsumerImpl::SESSION_END_INITIATED;
+
   if (consumer->start_pending_) {
     // If the session hasn't started yet, wait until it does before stopping.
     consumer->stop_pending_ = true;
@@ -1652,6 +1709,7 @@ void TracingMuxerImpl::StopTracingSession(TracingSessionGlobalID session_id) {
     PERFETTO_ELOG("Must call Setup(config) and Start() first");
     return;
   } else {
+    PERFETTO_LOG("consumer->service_->DisableTracing()");
     consumer->service_->DisableTracing();
   }
 
@@ -1813,6 +1871,9 @@ void TracingMuxerImpl::OnConsumerDisconnected(ConsumerImpl* consumer) {
     auto pred = [consumer](const std::unique_ptr<ConsumerImpl>& con) {
       return con.get() == consumer;
     };
+    if (consumer->backend_id_ == backend.id) {
+      PERFETTO_LOG("Erasing consumer with session_id = %llu", consumer ? consumer->session_id_ : 0u);      
+    }
     backend.consumers.erase(std::remove_if(backend.consumers.begin(),
                                            backend.consumers.end(), pred),
                             backend.consumers.end());
