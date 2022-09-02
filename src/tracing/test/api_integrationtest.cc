@@ -494,6 +494,9 @@ class PerfettoApiTest : public ::testing::TestWithParam<perfetto::BackendType> {
   }
 
   void TearDown() override {
+    if (startup_session_) {
+      AbortStartupTracing();
+    }
     instance = nullptr;
     sessions_.clear();
     perfetto::Tracing::ResetForTesting();
@@ -869,8 +872,39 @@ class PerfettoApiTest : public ::testing::TestWithParam<perfetto::BackendType> {
     }
   }
 
+  bool PrepareStartupTracingTest() {
+    // Only the system backend supports startup tracing.
+    return GetParam() == perfetto::kSystemBackend;
+  }
+
+  using SetupStartupTracingOpts = perfetto::Tracing::SetupStartupTracingOpts;
+  void SetupStartupTracing(perfetto::TraceConfig cfg = {},
+                           SetupStartupTracingOpts opts = {}) {
+    // Setup startup tracing in the current process.
+    cfg.set_duration_ms(500);
+    cfg.add_buffers()->set_size_kb(1024);
+    auto* ds_cfg = cfg.add_data_sources()->mutable_config();
+    ds_cfg->set_name("track_event");
+
+    perfetto::protos::gen::TrackEventConfig te_cfg;
+    te_cfg.add_disabled_categories("*");
+    te_cfg.add_enabled_categories("test");
+    ds_cfg->set_track_event_config_raw(te_cfg.SerializeAsString());
+
+    opts.backend = GetParam();
+    startup_session_ =
+        perfetto::Tracing::SetupStartupTracingBlocking(cfg, std::move(opts));
+    EXPECT_EQ(TRACE_EVENT_CATEGORY_ENABLED("test"), true);
+  }
+
+  void AbortStartupTracing() {
+    startup_session_->AbortBlocking();
+    startup_session_.reset();
+  }
+
   std::map<std::string, TestDataSourceHandle> data_sources_;
   std::list<TestTracingSessionHandle> sessions_;  // Needs stable pointers.
+  std::unique_ptr<perfetto::StartupTracingSession> startup_session_;
 };
 
 // ---------------------------------------------
@@ -5218,63 +5252,10 @@ TEST_P(PerfettoApiTest, ConsecutiveEmptyEventsSkipped) {
   EXPECT_EQ(it->trace_stats().buffer_stats()[0].chunks_read(), 1u);
 }
 
-class PerfettoStartupTracingApiTest : public PerfettoApiTest {
- public:
-  using SetupStartupTracingOpts = perfetto::Tracing::SetupStartupTracingOpts;
-  void SetupStartupTracing(perfetto::TraceConfig cfg = {},
-                           SetupStartupTracingOpts opts = {}) {
-    // Setup startup tracing in the current process.
-    cfg.set_duration_ms(500);
-    cfg.add_buffers()->set_size_kb(1024);
-    auto* ds_cfg = cfg.add_data_sources()->mutable_config();
-    ds_cfg->set_name("track_event");
-
-    perfetto::protos::gen::TrackEventConfig te_cfg;
-    te_cfg.add_disabled_categories("*");
-    te_cfg.add_enabled_categories("test");
-    ds_cfg->set_track_event_config_raw(te_cfg.SerializeAsString());
-
-    opts.backend = GetParam();
-    session_ =
-        perfetto::Tracing::SetupStartupTracingBlocking(cfg, std::move(opts));
-    EXPECT_EQ(TRACE_EVENT_CATEGORY_ENABLED("test"), true);
-  }
-
-  void AbortStartupTracing() {
-    session_->AbortBlocking();
-    session_.reset();
-  }
-
-  void TearDown() override {
-    if (session_) {
-      AbortStartupTracing();
-    }
-    // We need to sync producer because when we start StartupTracing, the
-    // producer is disconnected to reconnect again. Note that
-    // `SetupStartupTracingBlocking` returns right after data sources are
-    // started. `SetupStartupTracingBlocking` doesn't wait for reconnection
-    // to succeed before returning. Hence we need to wait for reconnection here
-    // because `TracingMuxerImpl::ResetForTesting` will destroy the
-    // producer if it find it is not connected to service. Which is problematic
-    // because when reconnection happens (via service transport), it will be
-    // referencing a deleted producer, which will lead to crash.
-    perfetto::test::SyncProducers();
-    this->PerfettoApiTest::TearDown();
-  }
-
-  static void TearDownTestSuite() {
-    // Keep it empty to avoid running TearDownTestSuite() of parent class.
-    // because `PerfettoApiTest::TearDownTestSuite` is not really a cleanup
-    // step but it is just another test case which should run after all other
-    // tests. hence we don't need to run it again here.
-  }
-
- protected:
-  std::unique_ptr<perfetto::StartupTracingSession> session_;
-};
-
 // Test `SetupStartupTracing` API (non block version).
-TEST_P(PerfettoStartupTracingApiTest, NonBlockingAPI) {
+TEST_P(PerfettoApiTest, Startup_NonBlockingAPI) {
+  if (!PrepareStartupTracingTest())
+    return;
   // Setup startup tracing in the current process.
   perfetto::TraceConfig cfg;
   cfg.set_duration_ms(500);
@@ -5289,7 +5270,8 @@ TEST_P(PerfettoStartupTracingApiTest, NonBlockingAPI) {
 
   SetupStartupTracingOpts opts;
   opts.backend = GetParam();
-  session_ = perfetto::Tracing::SetupStartupTracing(cfg, std::move(opts));
+  startup_session_ =
+      perfetto::Tracing::SetupStartupTracing(cfg, std::move(opts));
   // We need perfetto::test::SyncProducers() to Round-trip to ensure that the
   // muxer has enabled startup tracing.
   perfetto::test::SyncProducers();
@@ -5311,7 +5293,9 @@ TEST_P(PerfettoStartupTracingApiTest, NonBlockingAPI) {
   EXPECT_THAT(slices, ElementsAre("B:test.Event", "E"));
 }
 
-TEST_P(PerfettoStartupTracingApiTest, WithExistingSmb) {
+TEST_P(PerfettoApiTest, Startup_WithExistingSmb) {
+  if (!PrepareStartupTracingTest())
+    return;
   {
     // Start and tear down a first session, just to set up the SMB.
     auto* tracing_session = NewTraceWithCategories({"foo"});
@@ -5336,7 +5320,9 @@ TEST_P(PerfettoStartupTracingApiTest, WithExistingSmb) {
   EXPECT_THAT(slices, ElementsAre("B:test.Event", "E"));
 }
 
-TEST_P(PerfettoStartupTracingApiTest, WithProducerProvidedSmb) {
+TEST_P(PerfettoApiTest, Startup_WithProducerProvidedSmb) {
+  if (!PrepareStartupTracingTest())
+    return;
   ASSERT_FALSE(perfetto::test::TracingMuxerImplInternalsForTest::
                    DoesSystemBackendHaveSMB());
   // The backend has no SMB set up yet. Instead, the SDK will
@@ -5358,7 +5344,9 @@ TEST_P(PerfettoStartupTracingApiTest, WithProducerProvidedSmb) {
   EXPECT_THAT(slices, ElementsAre("B:test.Event", "E"));
 }
 
-TEST_P(PerfettoStartupTracingApiTest, DontTraceBeforeStartupSetup) {
+TEST_P(PerfettoApiTest, Startup_DontTraceBeforeStartupSetup) {
+  if (!PrepareStartupTracingTest())
+    return;
   // This event should not be recorded.
   TRACE_EVENT_BEGIN("test", "EventBeforeStartupTrace");
   SetupStartupTracing();
@@ -5380,7 +5368,9 @@ TEST_P(PerfettoStartupTracingApiTest, DontTraceBeforeStartupSetup) {
 // Test the StartupTracing when there are multiple data sources registered
 // (2 data sources in this test) but only a few of them contribute in startup
 // tracing.
-TEST_P(PerfettoStartupTracingApiTest, MultipleDataSourceFewContributing) {
+TEST_P(PerfettoApiTest, Startup_MultipleDataSourceFewContributing) {
+  if (!PrepareStartupTracingTest())
+    return;
   perfetto::TraceConfig cfg;
   auto* ds_cfg = cfg.add_data_sources()->mutable_config();
   ds_cfg->set_name("CustomDataSource");
@@ -5415,7 +5405,9 @@ TEST_P(PerfettoStartupTracingApiTest, MultipleDataSourceFewContributing) {
 // Test the StartupTracing when there are multiple data sources registered
 // (2 data sources in this test) and all of them are contributing in startup
 // tracing.
-TEST_P(PerfettoStartupTracingApiTest, MultipleDataSourceAllContributing) {
+TEST_P(PerfettoApiTest, Startup_MultipleDataSourceAllContributing) {
+  if (!PrepareStartupTracingTest())
+    return;
   perfetto::TraceConfig cfg;
   auto* ds_cfg = cfg.add_data_sources()->mutable_config();
   ds_cfg->set_name("CustomDataSource");
@@ -5456,7 +5448,9 @@ TEST_P(PerfettoStartupTracingApiTest, MultipleDataSourceAllContributing) {
 // Startup tracing requires BufferExhaustedPolicy::kDrop, i.e. once the SMB is
 // filled with startup events, any further events should be dropped.
 // TODO(mohitms): It seems flaky. Debug and enable again - go/aosp_ci_failure23
-TEST_P(PerfettoStartupTracingApiTest, DISABLED_DropPolicy) {
+TEST_P(PerfettoApiTest, DISABLED_Startup_DropPolicy) {
+  if (!PrepareStartupTracingTest())
+    return;
   SetupStartupTracing();
   constexpr int kNumEvents = 100000;
   for (int i = 0; i < kNumEvents; i++) {
@@ -5480,7 +5474,9 @@ TEST_P(PerfettoStartupTracingApiTest, DISABLED_DropPolicy) {
 }
 
 // TODO(mohitms): It seems flaky. Debug and enable again.
-TEST_P(PerfettoStartupTracingApiTest, DISABLED_Abort) {
+TEST_P(PerfettoApiTest, DISABLED_Startup_Abort) {
+  if (!PrepareStartupTracingTest())
+    return;
   SetupStartupTracing();
   TRACE_EVENT_BEGIN("test", "StartupEvent");
   AbortStartupTracing();
@@ -5498,7 +5494,9 @@ TEST_P(PerfettoStartupTracingApiTest, DISABLED_Abort) {
   EXPECT_THAT(slices, ElementsAre("B:test.MainEvent"));
 }
 
-TEST_P(PerfettoStartupTracingApiTest, AbortAndRestart) {
+TEST_P(PerfettoApiTest, Startup_AbortAndRestart) {
+  if (!PrepareStartupTracingTest())
+    return;
   SetupStartupTracing();
   TRACE_EVENT_BEGIN("test", "StartupEvent1");
   AbortStartupTracing();
@@ -5518,7 +5516,9 @@ TEST_P(PerfettoStartupTracingApiTest, AbortAndRestart) {
   EXPECT_THAT(slices, ElementsAre("B:test.StartupEvent2", "B:test.MainEvent"));
 }
 
-TEST_P(PerfettoStartupTracingApiTest, Timeout) {
+TEST_P(PerfettoApiTest, Startup_Timeout) {
+  if (!PrepareStartupTracingTest())
+    return;
   SetupStartupTracingOpts args;
   args.timeout_ms = 2000;
   SetupStartupTracing({}, args);
@@ -5539,7 +5539,9 @@ TEST_P(PerfettoStartupTracingApiTest, Timeout) {
   EXPECT_THAT(slices, ElementsAre("B:test.MainEvent"));
 }
 
-TEST_P(PerfettoStartupTracingApiTest, Callbacks) {
+TEST_P(PerfettoApiTest, Startup_Callbacks) {
+  if (!PrepareStartupTracingTest())
+    return;
   for (bool abort : {true, false}) {
     SetupStartupTracingOpts args;
     std::vector<std::string> callback_events;
@@ -5580,14 +5582,18 @@ TEST_P(PerfettoStartupTracingApiTest, Callbacks) {
 }
 
 // Test that it's ok if main tracing is never started.
-TEST_P(PerfettoStartupTracingApiTest, DISABLED_MainTracingNeverStarted) {
+TEST_P(PerfettoApiTest, DISABLED_Startup_MainTracingNeverStarted) {
+  if (!PrepareStartupTracingTest())
+    return;
   SetupStartupTracing();
   TRACE_EVENT_BEGIN("test", "StartupEvent");
 }
 
 // Validates that Startup Trace works fine if we dont emit any event
 // during startup tracing session.
-TEST_P(PerfettoStartupTracingApiTest, NoEventInStartupTracing) {
+TEST_P(PerfettoApiTest, Startup_NoEventInStartupTracing) {
+  if (!PrepareStartupTracingTest())
+    return;
   SetupStartupTracing();
   auto* tracing_session = NewTraceWithCategories({"test"});
   tracing_session->get()->StartBlocking();
@@ -5621,12 +5627,6 @@ INSTANTIATE_TEST_SUITE_P(PerfettoApiTest,
                          PerfettoApiTest,
                          ::testing::Values(perfetto::kInProcessBackend,
                                            perfetto::kSystemBackend),
-                         BackendTypeAsString());
-
-// In-process backend doesn't support startup tracing.
-INSTANTIATE_TEST_SUITE_P(PerfettoStartupTracingApiTest,
-                         PerfettoStartupTracingApiTest,
-                         ::testing::Values(perfetto::kSystemBackend),
                          BackendTypeAsString());
 
 }  // namespace
