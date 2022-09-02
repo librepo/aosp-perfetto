@@ -16,6 +16,23 @@
       "message": "PTAL thanks!",
       "revId": "47e030fadb1001ce413448506fa052870eed4b23",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec774c27_e67f2cdb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-09-02T10:55:52Z",
+      "side": 1,
+      "message": "Please ping me once a building patchset is uploaded.",
+      "revId": "47e030fadb1001ce413448506fa052870eed4b23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
