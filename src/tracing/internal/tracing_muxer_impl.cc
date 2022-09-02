@@ -2329,6 +2329,7 @@ void TracingMuxerImpl::Shutdown() {
 
   std::unique_ptr<base::TaskRunner> owned_task_runner(
       muxer->task_runner_.get());
+  auto* platform = muxer->platform_;
   base::WaitableEvent shutdown_done;
   owned_task_runner->PostTask([muxer, &shutdown_done] {
     // Check that no consumer session is currently active on any backend.
@@ -2351,6 +2352,7 @@ void TracingMuxerImpl::Shutdown() {
     shutdown_done.Notify();
   });
   shutdown_done.Wait();
+  platform->Shutdown();
 }
 
 TracingMuxer::~TracingMuxer() = default;
