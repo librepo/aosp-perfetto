@@ -16,6 +16,23 @@
       "message": "Thanks!",
       "revId": "c4334c564eb3d57354907e5808a4eaf5d82e6b2e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffc775e4_895ba3cf",
+        "filename": "docs/analysis/common-queries.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1965132
+      },
+      "writtenOn": "2022-09-02T08:58:04Z",
+      "side": 1,
+      "message": "`wakee_runnable.utid \u003d wakee_runnable.utid` should be always true. Did you mean `sched.utid \u003d wakee_runnable.utid`?",
+      "revId": "c4334c564eb3d57354907e5808a4eaf5d82e6b2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
