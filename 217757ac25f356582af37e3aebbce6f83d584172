@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5da73b70_f052c652",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_lantency_to_breakdowns.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-09-02T14:33:08Z",
+      "side": 1,
+      "message": "nit: one more space to line up with the \u0027*\u0027 above. go/sqlstyle#whitespace-characters",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 12
+      },
+      "revId": "217757ac25f356582af37e3aebbce6f83d584172",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d6ff241_62293c02",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_lantency_to_breakdowns.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-09-02T14:33:08Z",
+      "side": 1,
+      "message": "INNER is the default we can remove it.",
+      "range": {
+        "startLine": 42,
+        "startChar": 11,
+        "endLine": 42,
+        "endChar": 16
+      },
+      "revId": "217757ac25f356582af37e3aebbce6f83d584172",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17885d06_cbfaf25e",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_lantency_to_breakdowns.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-09-02T14:33:08Z",
+      "side": 1,
+      "message": "Lets add some comments here that describes this function, classic doc stuff like input, output, reason for existance.",
+      "revId": "217757ac25f356582af37e3aebbce6f83d584172",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c37157a_5c90af83",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_lantency_to_breakdowns.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-09-02T14:33:08Z",
+      "side": 1,
+      "message": "Perhaps we can format this better either like this:\n\n\n```\n`SELECT CASE WHEN\n   $name NOT IN (\n     \"GenerationToBrowserMain\",\n     \"GenerationToRendererCompositor\",\n     ...,\n     \"Activation\"\n   ) THEN\n     $name\n   ELSE\n      NULL\n   END\u0027\n```\n\nOr with multiple per line but not everything on one line.",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 1233
+      },
+      "revId": "217757ac25f356582af37e3aebbce6f83d584172",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e6b106d_f4fb05ff",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_lantency_to_breakdowns.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-09-02T14:33:08Z",
+      "side": 1,
+      "message": "nit typo: EventLatency",
+      "range": {
+        "startLine": 58,
+        "startChar": 52,
+        "endLine": 58,
+        "endChar": 65
+      },
+      "revId": "217757ac25f356582af37e3aebbce6f83d584172",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dc11e58_febf37eb",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_lantency_to_breakdowns.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-09-02T14:33:08Z",
+      "side": 1,
+      "message": "nit typo: breakdowns",
+      "range": {
+        "startLine": 58,
+        "startChar": 97,
+        "endLine": 58,
+        "endChar": 107
+      },
+      "revId": "217757ac25f356582af37e3aebbce6f83d584172",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1487a83d_e48a52b9",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_lantency_to_breakdowns.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-09-02T14:33:08Z",
+      "side": 1,
+      "message": "nit phrasing: Creates a view where each row contains information about one EventLatency event.",
+      "range": {
+        "startLine": 58,
+        "startChar": 3,
+        "endLine": 58,
+        "endChar": 36
+      },
+      "revId": "217757ac25f356582af37e3aebbce6f83d584172",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9f983d1_d6a81c98",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_lantency_to_breakdowns.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-09-02T14:33:08Z",
+      "side": 1,
+      "message": "nit phrasing: In the result...",
+      "range": {
+        "startLine": 59,
+        "startChar": 3,
+        "endLine": 59,
+        "endChar": 12
+      },
+      "revId": "217757ac25f356582af37e3aebbce6f83d584172",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3937cf8_b46a385d",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_lantency_to_breakdowns.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-09-02T14:33:08Z",
+      "side": 1,
+      "message": "nit: typo event_lantency -\u003e event_latency",
+      "range": {
+        "startLine": 63,
+        "startChar": 26,
+        "endLine": 63,
+        "endChar": 34
+      },
+      "revId": "217757ac25f356582af37e3aebbce6f83d584172",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af0e4b95_b9f4a581",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_lantency_to_breakdowns.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-09-02T14:33:08Z",
+      "side": 1,
+      "message": "We generally just us Camel the whole way so\n\nGenerationToRendererCompositorNs is probably fine.",
+      "range": {
+        "startLine": 72,
+        "startChar": 100,
+        "endLine": 72,
+        "endChar": 103
+      },
+      "revId": "217757ac25f356582af37e3aebbce6f83d584172",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6068dc26_c95f7048",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_lantency_to_breakdowns.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-09-02T14:33:08Z",
+      "side": 1,
+      "message": "nit: unknown_stages_seen perhaps?",
+      "range": {
+        "startLine": 110,
+        "startChar": 49,
+        "endLine": 110,
+        "endChar": 70
+      },
+      "revId": "217757ac25f356582af37e3aebbce6f83d584172",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
