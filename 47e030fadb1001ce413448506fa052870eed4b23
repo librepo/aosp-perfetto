@@ -33,6 +33,24 @@
       "message": "Please ping me once a building patchset is uploaded.",
       "revId": "47e030fadb1001ce413448506fa052870eed4b23",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dce0d407_1dd1ef9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-02T14:07:51Z",
+      "side": 1,
+      "message": "Compiling correctly now - sorry about that was a silly typo.",
+      "parentUuid": "ec774c27_e67f2cdb",
+      "revId": "47e030fadb1001ce413448506fa052870eed4b23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
