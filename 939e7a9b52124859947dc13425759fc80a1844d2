@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52bbcb91_8cf9f79d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-09-02T15:37:43Z",
+      "side": 1,
+      "message": "Thanks, this makes much more sense than the ptr+1 callsites",
+      "revId": "939e7a9b52124859947dc13425759fc80a1844d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
