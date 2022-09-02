@@ -39,6 +39,30 @@
       },
       "revId": "99f461de62b3ef141c957212e0b2806d24a2dd6f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1bd5cf1_38930250",
+        "filename": "src/trace_processor/importers/proto/track_event_tracker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-09-02T10:59:14Z",
+      "side": 1,
+      "message": "TrackEventTracker has a uuid -\u003e TrackId map (http://cs/android/external/perfetto/src/trace_processor/importers/proto/track_event_tracker.h;l\u003d217;rcl\u003d583182427e7b9ed18f60484841479715c89047a6). \n\nThere\u0027re no deletes from this map and it\u0027s never cleared, and we check for an entry in the beginning of GetDescriptorTrackImpl (http://cs/android/external/perfetto/src/trace_processor/importers/proto/track_event_tracker.cc;l\u003d190;rcl\u003d583182427e7b9ed18f60484841479715c89047a6). \n\nSo this part of code is reached at most once for each uuid.",
+      "parentUuid": "c00b1aed_05b5dd30",
+      "range": {
+        "startLine": 227,
+        "startChar": 71,
+        "endLine": 232,
+        "endChar": 3
+      },
+      "revId": "99f461de62b3ef141c957212e0b2806d24a2dd6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
