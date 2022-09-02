@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0180d009_3852896a",
+        "filename": "src/trace_processor/importers/additional_modules.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-02T14:53:19Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be in default_modules where TrackEventModule is currently added?",
+      "range": {
+        "startLine": 46,
+        "startChar": 64,
+        "endLine": 49,
+        "endChar": 68
+      },
+      "revId": "188e771a78ee79d87af8131171a397712c1eff85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a41da508_b134f9d0",
+        "filename": "src/trace_processor/importers/proto/proto_importer_module.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-02T14:53:19Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be needed anymore",
+      "range": {
+        "startLine": 126,
+        "startChar": 59,
+        "endLine": 130,
+        "endChar": 0
+      },
+      "revId": "188e771a78ee79d87af8131171a397712c1eff85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
