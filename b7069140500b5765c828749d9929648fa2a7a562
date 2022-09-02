@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dee8395_6c5489ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-02T14:45:52Z",
+      "side": 1,
+      "message": "PTAL again - now that Android bump has landed we should be safe to land this again.",
+      "revId": "b7069140500b5765c828749d9929648fa2a7a562",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
