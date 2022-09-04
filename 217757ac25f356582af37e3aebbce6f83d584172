@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f15e667e_3ac035e2",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_lantency_to_breakdowns.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-09-04T17:40:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5da73b70_f052c652",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 12
+      },
+      "revId": "217757ac25f356582af37e3aebbce6f83d584172",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d6ff241_62293c02",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-09-02T14:33:08Z",
       "side": 1,
       "message": "INNER is the default we can remove it.",
+      "range": {
+        "startLine": 42,
+        "startChar": 11,
+        "endLine": 42,
+        "endChar": 16
+      },
+      "revId": "217757ac25f356582af37e3aebbce6f83d584172",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57ca890d_50b4cb26",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_lantency_to_breakdowns.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-09-04T17:40:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d6ff241_62293c02",
       "range": {
         "startLine": 42,
         "startChar": 11,
@@ -64,6 +112,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c6b88a5_ce9edae7",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_lantency_to_breakdowns.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-09-04T17:40:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17885d06_cbfaf25e",
+      "revId": "217757ac25f356582af37e3aebbce6f83d584172",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c37157a_5c90af83",
@@ -77,6 +143,30 @@
       "writtenOn": "2022-09-02T14:33:08Z",
       "side": 1,
       "message": "Perhaps we can format this better either like this:\n\n\n```\n`SELECT CASE WHEN\n   $name NOT IN (\n     \"GenerationToBrowserMain\",\n     \"GenerationToRendererCompositor\",\n     ...,\n     \"Activation\"\n   ) THEN\n     $name\n   ELSE\n      NULL\n   END\u0027\n```\n\nOr with multiple per line but not everything on one line.",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 1233
+      },
+      "revId": "217757ac25f356582af37e3aebbce6f83d584172",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91ce0f86_c54169ba",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_lantency_to_breakdowns.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-09-04T17:40:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c37157a_5c90af83",
       "range": {
         "startLine": 52,
         "startChar": 0,
@@ -156,6 +246,78 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae8468bf_ce2011fb",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_lantency_to_breakdowns.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-09-04T17:40:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1487a83d_e48a52b9",
+      "range": {
+        "startLine": 58,
+        "startChar": 3,
+        "endLine": 58,
+        "endChar": 36
+      },
+      "revId": "217757ac25f356582af37e3aebbce6f83d584172",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90621bf7_e0e212b0",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_lantency_to_breakdowns.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-09-04T17:40:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6dc11e58_febf37eb",
+      "range": {
+        "startLine": 58,
+        "startChar": 97,
+        "endLine": 58,
+        "endChar": 107
+      },
+      "revId": "217757ac25f356582af37e3aebbce6f83d584172",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89ac437d_51e91d9a",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_lantency_to_breakdowns.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-09-04T17:40:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e6b106d_f4fb05ff",
+      "range": {
+        "startLine": 58,
+        "startChar": 52,
+        "endLine": 58,
+        "endChar": 65
+      },
+      "revId": "217757ac25f356582af37e3aebbce6f83d584172",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9f983d1_d6a81c98",
@@ -169,6 +331,30 @@
       "writtenOn": "2022-09-02T14:33:08Z",
       "side": 1,
       "message": "nit phrasing: In the result...",
+      "range": {
+        "startLine": 59,
+        "startChar": 3,
+        "endLine": 59,
+        "endChar": 12
+      },
+      "revId": "217757ac25f356582af37e3aebbce6f83d584172",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cf32219_6549f420",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_lantency_to_breakdowns.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-09-04T17:40:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9f983d1_d6a81c98",
       "range": {
         "startLine": 59,
         "startChar": 3,
@@ -202,6 +388,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "773a2881_b6b79ddb",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_lantency_to_breakdowns.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-09-04T17:40:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3937cf8_b46a385d",
+      "range": {
+        "startLine": 63,
+        "startChar": 26,
+        "endLine": 63,
+        "endChar": 34
+      },
+      "revId": "217757ac25f356582af37e3aebbce6f83d584172",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af0e4b95_b9f4a581",
@@ -225,6 +435,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9d7bdaf_fdcb8b36",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_lantency_to_breakdowns.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-09-04T17:40:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af0e4b95_b9f4a581",
+      "range": {
+        "startLine": 72,
+        "startChar": 100,
+        "endLine": 72,
+        "endChar": 103
+      },
+      "revId": "217757ac25f356582af37e3aebbce6f83d584172",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6068dc26_c95f7048",
@@ -238,6 +472,30 @@
       "writtenOn": "2022-09-02T14:33:08Z",
       "side": 1,
       "message": "nit: unknown_stages_seen perhaps?",
+      "range": {
+        "startLine": 110,
+        "startChar": 49,
+        "endLine": 110,
+        "endChar": 70
+      },
+      "revId": "217757ac25f356582af37e3aebbce6f83d584172",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cbb392b_8b4f8c56",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_lantency_to_breakdowns.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-09-04T17:40:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6068dc26_c95f7048",
       "range": {
         "startLine": 110,
         "startChar": 49,
