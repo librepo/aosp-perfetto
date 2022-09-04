@@ -16,7 +16,6 @@
 
 #include "src/trace_processor/importers/proto/android_probes_parser.h"
 
-#include "perfetto/base/logging.h"
 #include "perfetto/ext/base/optional.h"
 #include "perfetto/ext/base/string_utils.h"
 #include "perfetto/ext/traced/sys_stats_counters.h"
@@ -29,6 +28,7 @@
 #include "src/trace_processor/importers/syscalls/syscall_tracker.h"
 #include "src/trace_processor/types/trace_processor_context.h"
 
+#include "protos/perfetto/common/android_energy_consumer_descriptor.pbzero.h"
 #include "protos/perfetto/common/android_log_constants.pbzero.h"
 #include "protos/perfetto/common/builtin_clock.pbzero.h"
 #include "protos/perfetto/config/trace_config.pbzero.h"
@@ -37,6 +37,7 @@
 #include "protos/perfetto/trace/android/android_system_property.pbzero.h"
 #include "protos/perfetto/trace/android/initial_display_state.pbzero.h"
 #include "protos/perfetto/trace/android/packages_list.pbzero.h"
+#include "protos/perfetto/trace/power/android_energy_estimation_breakdown.pbzero.h"
 #include "protos/perfetto/trace/power/battery_counters.pbzero.h"
 #include "protos/perfetto/trace/power/power_rails.pbzero.h"
 #include "protos/perfetto/trace/ps/process_stats.pbzero.h"
@@ -130,6 +131,97 @@ void AndroidProbesParser::ParsePowerRails(int64_t ts, ConstBytes blob) {
 
   // DCHECK that we only got one message.
   PERFETTO_DCHECK(!++it);
+}
+
+void AndroidProbesParser::ParseEnergyBreakdown(int64_t ts, ConstBytes blob) {
+  protos::pbzero::AndroidEnergyEstimationBreakdown::Decoder event(blob.data,
+                                                                  blob.size);
+
+  protos::pbzero::AndroidEnergyConsumerDescriptor::Decoder descriptor(
+      event.energy_consumer_descriptor());
+
+  for (auto it = descriptor.energy_consumers(); it; ++it) {
+    protos::pbzero::AndroidEnergyConsumer::Decoder consumer(*it);
+
+    if (!consumer.has_energy_consumer_id()) {
+      context_->storage->IncrementStats(stats::energy_descriptor_invalid);
+      continue;
+    }
+
+    int32_t consumer_id = consumer.energy_consumer_id();
+    auto it_consumer_descriptor =
+        energy_consumer_descriptors_.find(consumer_id);
+
+    if (it_consumer_descriptor != energy_consumer_descriptors_.end()) {
+      // Either descriptor was repeated or it came after per uid data.
+
+      context_->storage->IncrementStats(stats::energy_descriptor_invalid);
+      continue;
+    }
+
+    StringId consumer_name = context_->storage->InternString(consumer.name());
+    StringId consumer_type = context_->storage->InternString(consumer.type());
+    int32_t consumer_ordinal = consumer.ordinal();
+
+    EnergyConsumerSpecs energy_consumer_specs = {consumer_name, consumer_type,
+                                                 consumer_ordinal};
+    energy_consumer_descriptors_.emplace(consumer_id, energy_consumer_specs);
+  }
+
+  if (!event.has_energy_consumer_id()) {
+    context_->storage->IncrementStats(stats::energy_breakdown_missing_values);
+    return;
+  }
+
+  if (!event.has_energy_uws()) {
+    context_->storage->IncrementStats(stats::energy_breakdown_missing_values);
+    return;
+  }
+
+  auto consumer_id = event.energy_consumer_id();
+
+  if (energy_consumer_descriptors_.find(consumer_id) ==
+      energy_consumer_descriptors_.end()) {
+    context_->storage->IncrementStats(stats::energy_breakdown_missing_values);
+    return;
+  }
+
+  auto total_energy = static_cast<double>(event.energy_uws());
+  auto consumer_name = energy_consumer_descriptors_[consumer_id].consumer_name;
+  auto consumer_type = energy_consumer_descriptors_[consumer_id].consumer_type;
+  auto ordinal = energy_consumer_descriptors_[consumer_id].ordinal;
+
+  TrackId energy_track = context_->track_tracker->InternEnergyCounterTrack(
+      consumer_name, consumer_id, consumer_type, ordinal);
+  context_->event_tracker->PushCounter(ts, total_energy, energy_track);
+
+  // Consumers providing per-uid energy breakdown
+  for (auto it = event.per_uid_breakdown(); it; ++it) {
+    protos::pbzero::AndroidEnergyEstimationBreakdown_EnergyUidBreakdown::Decoder
+        breakdown(*it);
+
+    if (!breakdown.has_uid()) {
+      context_->storage->IncrementStats(
+          stats::energy_uid_breakdown_missing_values);
+      continue;
+    }
+
+    auto process_uid = breakdown.uid();
+
+    if (!breakdown.has_energy_uws()) {
+      context_->storage->IncrementStats(
+          stats::energy_uid_breakdown_missing_values);
+      continue;
+    }
+
+    auto process_energy = static_cast<double>(breakdown.energy_uws());
+
+    TrackId uid_track = context_->track_tracker->InternUidCounterTrack(
+        energy_consumer_descriptors_[consumer_id].consumer_name, process_uid,
+        consumer_id);
+
+    context_->event_tracker->PushCounter(ts, process_energy, uid_track);
+  }
 }
 
 void AndroidProbesParser::ParseAndroidLogPacket(ConstBytes blob) {
