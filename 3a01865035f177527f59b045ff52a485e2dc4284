@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6acae96_d0815365",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-09-04T15:53:19Z",
+      "side": 0,
+      "message": "Moved to the top (outside this class).",
+      "revId": "3a01865035f177527f59b045ff52a485e2dc4284",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b715695f_a088e2d3",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4926,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-09-04T15:53:19Z",
+      "side": 0,
+      "message": "Renamed because overloads of this function-name are splitted to `class members` and `global functions`.",
+      "range": {
+        "startLine": 4926,
+        "startChar": 18,
+        "endLine": 4926,
+        "endChar": 37
+      },
+      "revId": "3a01865035f177527f59b045ff52a485e2dc4284",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
