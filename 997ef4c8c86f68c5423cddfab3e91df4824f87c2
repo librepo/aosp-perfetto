@@ -342,6 +342,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9850a589_b2b0c846",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_websocket.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-09-05T14:11:45Z",
+      "side": 1,
+      "message": "yep updating to 2020 is fine 😊",
+      "parentUuid": "ec825b77_b39424e1",
+      "range": {
+        "startLine": 160,
+        "startChar": 12,
+        "endLine": 160,
+        "endChar": 23
+      },
+      "revId": "997ef4c8c86f68c5423cddfab3e91df4824f87c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f6a9c783_1d9541f4",
         "filename": "ui/src/common/recordingV2/adb_connection_over_websocket.ts",
         "patchSetId": 6
@@ -447,6 +471,30 @@
       "writtenOn": "2022-08-24T15:46:40Z",
       "side": 1,
       "message": "Done",
+      "parentUuid": "87ac2d38_d1cd7307",
+      "range": {
+        "startLine": 31,
+        "startChar": 28,
+        "endLine": 31,
+        "endChar": 29
+      },
+      "revId": "997ef4c8c86f68c5423cddfab3e91df4824f87c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e12931a_3ac5e0c3",
+        "filename": "ui/src/common/recordingV2/targets/android_websocket_target.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-09-05T14:11:45Z",
+      "side": 1,
+      "message": "thanks!",
       "parentUuid": "87ac2d38_d1cd7307",
       "range": {
         "startLine": 31,

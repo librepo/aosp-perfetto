@@ -16,6 +16,29 @@
       "message": "Please take a look.",
       "revId": "a522bb7951bb46ec5ebde119c97ea36d02d1c08e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b0167e6_dd46dd31",
+        "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-09-05T14:11:45Z",
+      "side": 1,
+      "message": "nit: TODO(name or bug)",
+      "range": {
+        "startLine": 130,
+        "startChar": 9,
+        "endLine": 130,
+        "endChar": 13
+      },
+      "revId": "a522bb7951bb46ec5ebde119c97ea36d02d1c08e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
