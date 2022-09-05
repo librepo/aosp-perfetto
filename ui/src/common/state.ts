@@ -608,6 +608,7 @@ export function hasActiveProbes(config: RecordConfig) {
   for (key in config) {
     if (typeof (config[key]) === 'boolean' && config[key] === true &&
         !fieldsWithEmptyResult.has(key)) {
+      console.log('key: ' + key);
       return true;
     }
   }

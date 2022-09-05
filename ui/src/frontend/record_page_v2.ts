@@ -44,7 +44,6 @@ import {
 import {
   targetFactoryRegistry,
 } from '../common/recordingV2/target_factory_registry';
-import {hasActiveProbes} from '../common/state';
 
 import {globals} from './globals';
 import {fullscreenModalContainer} from './modal';
@@ -78,6 +77,7 @@ const controller = new RecordingPageController();
 const recordConfigUtils = new RecordingConfigUtils();
 // Whether the target selection modal is displayed.
 let shouldDisplayTargetModal: boolean = false;
+// let latestRecordingCommand?: ConfigProtoEncoded;
 
 // Options for displaying a target selection menu.
 export interface TargetSelectionOptions {
@@ -237,8 +237,6 @@ function Instructions(cssClass: string) {
   if (controller.getState() < RecordingState.TARGET_SELECTED) {
     return undefined;
   }
-  // We will have a valid target at this step because we checked the state.
-  const targetInfo = assertExists(controller.getTargetInfo());
 
   return m(
       `.record-section.instructions${cssClass}`,
@@ -253,7 +251,7 @@ function Instructions(cssClass: string) {
             },
             'Share recording settings') :
           null,
-      RecordingSnippet(targetInfo),
+      RecordingSnippet(),
       BufferUsageProgressBar(),
       m('.buttons', StopCancelButtons()));
 }
@@ -319,7 +317,11 @@ function RecordingNotes() {
         'It looks like you didn\'t add any probes. ' +
             'Please add at least one to get a non-empty trace.');
 
-  if (!hasActiveProbes(globals.state.recordConfig)) {
+  const targetInfo = controller.getTargetInfo();
+  if (targetInfo &&
+      recordConfigUtils
+          .fetchLatestRecordCommand(globals.state.recordConfig, targetInfo)
+          .hasDataSources) {
     notes.push(msgZeroProbes);
   }
 
@@ -363,7 +365,11 @@ function RecordingNotes() {
   return notes.length > 0 ? m('div', notes) : undefined;
 }
 
-function RecordingSnippet(targetInfo: TargetInfo) {
+function RecordingSnippet() {
+  // We will have a valid target at this step because we checked the state prior
+  // to calling this method.
+  const targetInfo: TargetInfo = assertExists(controller.getTargetInfo());
+
   // We don't need commands to start tracing on chrome
   if (isChromeTargetInfo(targetInfo)) {
     if (controller.getState() > RecordingState.AUTH_P2) {
@@ -380,11 +386,11 @@ function RecordingSnippet(targetInfo: TargetInfo) {
 }
 
 function getRecordCommand(targetInfo: TargetInfo): string {
-  const data = recordConfigUtils.fetchLatestRecordCommand(
+  const recordCommand = recordConfigUtils.fetchLatestRecordCommand(
       globals.state.recordConfig, targetInfo);
 
-  const pbBase64 = data ? data.configProtoBase64 : '';
-  const pbtx = data ? data.configProtoText : '';
+  const pbBase64 = recordCommand ? recordCommand.configProtoBase64 : '';
+  const pbtx = recordCommand ? recordCommand.configProtoText : '';
   let cmd = '';
   if (targetInfo.targetType === 'ANDROID' &&
       targetInfo.androidApiLevel === 28) {
@@ -413,6 +419,10 @@ function RecordingButtons() {
   if (targetInfo.isVirtual) {
     return undefined;
   }
+  const hasDataSources =
+      recordConfigUtils
+          .fetchLatestRecordCommand(globals.state.recordConfig, targetInfo)
+          .hasDataSources;
 
   const start =
       m(`button`,
@@ -425,11 +435,12 @@ function RecordingButtons() {
         START_RECORDING_MESSAGE);
 
   const buttons: m.Children = [];
-  if (targetInfo.targetType === 'ANDROID' &&
+  if (hasDataSources && targetInfo.targetType === 'ANDROID' &&
       globals.state.recordConfig.mode !== 'LONG_TRACE') {
     buttons.push(start);
   } else if (
-      isChromeTargetInfo(targetInfo) && targetInfo.isExtensionInstalled) {
+      hasDataSources && isChromeTargetInfo(targetInfo) &&
+      targetInfo.isExtensionInstalled) {
     buttons.push(start);
   }
   return m('.button', buttons);
