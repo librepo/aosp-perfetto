@@ -16,6 +16,24 @@
       "message": "Doesn\u0027t look like anything was uploaded?\n\nAlso re tests in a different CL: that\u0027s not a good idea. Generally we prefer to add in the same CL.",
       "revId": "3ea41dba977c95b296c596d8525ba8557ffa783f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00bcce12_4f5a53cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1945245
+      },
+      "writtenOn": "2022-09-05T10:18:52Z",
+      "side": 1,
+      "message": "Weird. Uploaded again.",
+      "parentUuid": "1be83268_a689432d",
+      "revId": "3ea41dba977c95b296c596d8525ba8557ffa783f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
