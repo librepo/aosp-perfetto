@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86dcd3c4_390fd5af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-05T12:30:01Z",
+      "side": 1,
+      "message": "Looks like Android build is failing because of an issue with some ifdefed code.",
+      "revId": "2725ee9d635c70da3fc365a84885da368850f856",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
