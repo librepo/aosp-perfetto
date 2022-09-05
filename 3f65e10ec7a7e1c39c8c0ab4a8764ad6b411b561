@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fbc78f9_1425e312",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-09-05T12:24:15Z",
+      "side": 1,
+      "message": "I use InputLatency now, but since it\u0027s deprecated we will have to add \"is_coalesced\" and \"gesture_scroll_id\" to EventLatency.",
+      "revId": "3f65e10ec7a7e1c39c8c0ab4a8764ad6b411b561",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

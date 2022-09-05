@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d998d65_58041be0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-09-05T12:24:15Z",
+      "side": 1,
+      "message": "I didn\u0027t test it with Batch Trace Processor yet.",
+      "revId": "db973db7031d1b4618aa89c6877cfee9918d2370",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
