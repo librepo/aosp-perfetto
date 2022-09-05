@@ -20,7 +20,7 @@
 #include <limits>
 #include <tuple>
 
-#include "perfetto/base/flat_set.h"
+#include "perfetto/ext/base/flat_hash_map.h"
 
 #include "perfetto/ext/base/string_view.h"
 #include "src/kernel_utils/syscall_table.h"
@@ -55,7 +55,7 @@ class SyscallTracker : public Destructible {
                                      name);
 
       if (name == sys_write_string_id_) {
-        in_sys_write_.insert(utid);
+        in_sys_write_.Insert(utid, ts);
       }
     }
   }
@@ -63,27 +63,37 @@ class SyscallTracker : public Destructible {
   void Exit(int64_t ts, UniqueTid utid, uint32_t syscall_num) {
     StringId name = SyscallNumberToStringId(syscall_num);
     if (!name.is_null()) {
+      TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
+
       if (name == sys_write_string_id_) {
-        // Either seeing an exit event without the corresponding entry at the
-        // start of the trace, or the slice was closed by
-        // MaybeTruncateOngoingWriteSlice.
-        if (!in_sys_write_.count(utid))
+        // TODO: need to make instant names different, to distinguish begin vs
+        // end
+        // TODO: weird that only orphaned sys_write ends are turned into
+        // instants, would need to do something similar for other syscalls
+        if (!in_sys_write_.Find(utid)) {
+          context_->slice_tracker->Scoped(ts, track_id, kNullStringId, name, 0);
           return;
-        in_sys_write_.erase(utid);
+        }
+        in_sys_write_.Erase(utid);
       }
 
-      TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
       context_->slice_tracker->End(ts, track_id, kNullStringId /* cat */, name);
     }
   }
 
   // Resolves slice nesting issues when the sys_write is for an atrace slice on
   // android. See callsite for details.
-  void MaybeTruncateOngoingWriteSlice(int64_t ts, UniqueTid utid) {
-    if (!in_sys_write_.count(utid))
+  void MaybeTruncateOngoingWriteSlice(UniqueTid utid) {
+    int64_t* ts_begin = in_sys_write_.Find(utid);
+    if (!ts_begin)
       return;
+    in_sys_write_.Erase(utid);
+
+    // Turn into an instant. This is *unsafe* because something else (e.g.
+    // kernel systrace) could've been nested under the slice we're
+    // instantifying. We ignore this possibility.
     TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
-    context_->slice_tracker->End(ts, track_id, kNullStringId,
+    context_->slice_tracker->End(*ts_begin, track_id, kNullStringId,
                                  sys_write_string_id_);
   }
 
@@ -104,7 +114,7 @@ class SyscallTracker : public Destructible {
   std::array<StringId, kMaxSyscalls> arch_syscall_to_string_id_{};
   StringId sys_write_string_id_ = std::numeric_limits<StringId>::max();
 
-  base::FlatSet<UniqueTid> in_sys_write_;
+  base::FlatHashMap<UniqueTid, /*ts*/ int64_t> in_sys_write_;
 };
 
 }  // namespace trace_processor

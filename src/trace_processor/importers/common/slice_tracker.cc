@@ -209,11 +209,11 @@ base::Optional<SliceId> SliceTracker::CompleteSlice(
     TrackId track_id,
     SetArgsCallback args_callback,
     std::function<base::Optional<uint32_t>(const SlicesStack&)> finder) {
-  // At this stage all events should be globally timestamp ordered.
-  if (timestamp < prev_timestamp_) {
-    context_->storage->IncrementStats(stats::slice_out_of_order);
-    return base::nullopt;
-  }
+  //  // At this stage all events should be globally timestamp ordered.
+  //  if (timestamp < prev_timestamp_) {
+  //    context_->storage->IncrementStats(stats::slice_out_of_order);
+  //    return base::nullopt;
+  //  }
   prev_timestamp_ = timestamp;
 
   auto it = stacks_.Find(track_id);
