@@ -20,6 +20,8 @@
 #include <limits>
 #include <tuple>
 
+#include "perfetto/base/flat_set.h"
+
 #include "perfetto/ext/base/string_view.h"
 #include "src/kernel_utils/syscall_table.h"
 #include "src/trace_processor/importers/common/slice_tracker.h"
@@ -51,15 +53,39 @@ class SyscallTracker : public Destructible {
       TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
       context_->slice_tracker->Begin(ts, track_id, kNullStringId /* cat */,
                                      name);
+
+      if (name == sys_write_string_id_) {
+        in_sys_write_.insert(utid);
+      }
     }
   }
 
   void Exit(int64_t ts, UniqueTid utid, uint32_t syscall_num) {
     StringId name = SyscallNumberToStringId(syscall_num);
     if (!name.is_null()) {
+      if (name == sys_write_string_id_) {
+        // Either seeing an exit event without the corresponding entry at the
+        // start of the trace, or the slice was closed by
+        // MaybeTruncateOngoingWriteSlice.
+        if (!in_sys_write_.count(utid))
+          return;
+        in_sys_write_.erase(utid);
+      }
+
       TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
       context_->slice_tracker->End(ts, track_id, kNullStringId /* cat */, name);
     }
+  }
+
+  // Resolves slice nesting issues when the sys_write is for an atrace slice on
+  // android. See callsite for details.
+  void MaybeTruncateOngoingWriteSlice(int64_t ts, UniqueTid utid) {
+    if (!in_sys_write_.count(utid))
+      return;
+    in_sys_write_.erase(utid);
+    TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
+    context_->slice_tracker->End(ts, track_id, kNullStringId,
+                                 sys_write_string_id_);
   }
 
  private:
@@ -70,13 +96,7 @@ class SyscallTracker : public Destructible {
   inline StringId SyscallNumberToStringId(uint32_t syscall_num) {
     if (syscall_num > kMaxSyscalls)
       return kNullStringId;
-    // We see two write sys calls around each userspace slice that is going via
-    // trace_marker, this violates the assumption that userspace slices are
-    // perfectly nested. For the moment ignore all write sys calls.
-    // TODO(hjd): Remove this limitation.
     StringId id = arch_syscall_to_string_id_[syscall_num];
-    if (id == sys_write_string_id_)
-      return kNullStringId;
     return id;
   }
 
@@ -84,6 +104,8 @@ class SyscallTracker : public Destructible {
   // the relevant StringId (this avoids having to always do two conversions).
   std::array<StringId, kMaxSyscalls> arch_syscall_to_string_id_{};
   StringId sys_write_string_id_ = std::numeric_limits<StringId>::max();
+
+  base::FlatSet<UniqueTid> in_sys_write_;
 };
 
 }  // namespace trace_processor
