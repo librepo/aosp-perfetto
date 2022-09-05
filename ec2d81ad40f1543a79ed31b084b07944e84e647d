@@ -16,6 +16,46 @@
       "message": "Possible out of scope of this CL, but two questions to consider:\na) Concurrent startup tracing sessions.\nb) Concurrent startup and non-startup tracing session.\n\nIn my opinion, it doesn\u0027t make sense to allow (a) if there\u0027s no way we can adopt both sessions (i.e. when concurrent sessions are disallowed).\n\nAs for (b), in most cases (tests/benchmarks/etc) when we observe this situation, it means that something has been misconfigured: we should have adopted the startup session but didn\u0027t. It would be nice to fail more obviously in this case, e.g. don\u0027t start the tracing session if there\u0027s a startup session that we can\u0027t adopt. Otherwise it\u0027s a situation that is hard to debug.",
       "revId": "ec2d81ad40f1543a79ed31b084b07944e84e647d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "242471c8_aa1ddd7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-09-05T14:59:54Z",
+      "side": 1,
+      "message": "Thanks Mohit! I skipped more detailed comments, mainly to ask how you are thinking about preventing multiple active data source instances if consumers start a session from outside of the current process.\n\nFor Chrome in particular, system tracing sessions are started not via the muxer, but via other consumers on the device (e.g. via Perfetto UI). The way we deal with this in Chrome is to apply the \"one session at a time\" check on the producer level, rather than the consumer level: When a StartDataSource call is received from the system backend, it is only allowed if there is no active mojo session. When a StartDataSource call is received from the mojo backend, any active system data sources are first stopped (by unregistering them from the system backend temporarily, until the data source instances are teared down).",
+      "revId": "ec2d81ad40f1543a79ed31b084b07944e84e647d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40bdfef6_20b16157",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-09-05T14:59:54Z",
+      "side": 1,
+      "message": "Let\u0027s mention the replacement/prioritization logic here too.",
+      "range": {
+        "startLine": 120,
+        "startChar": 5,
+        "endLine": 121,
+        "endChar": 27
+      },
+      "revId": "ec2d81ad40f1543a79ed31b084b07944e84e647d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
