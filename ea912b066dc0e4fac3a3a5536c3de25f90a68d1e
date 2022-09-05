@@ -157,6 +157,30 @@
       },
       "revId": "ea912b066dc0e4fac3a3a5536c3de25f90a68d1e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f14d864_28511a0c",
+        "filename": "ui/src/frontend/recording/android_settings.ts",
+        "patchSetId": 23
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-09-05T14:11:15Z",
+      "side": 1,
+      "message": "You could add a tag in the QueryServiceState return call for example.",
+      "parentUuid": "dc35ebe5_e8c0a5fe",
+      "range": {
+        "startLine": 97,
+        "startChar": 22,
+        "endLine": 97,
+        "endChar": 69
+      },
+      "revId": "ea912b066dc0e4fac3a3a5536c3de25f90a68d1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
