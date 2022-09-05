@@ -112,15 +112,200 @@ trace.add_atrace_end(ts=to_s(280), pid=APP_PID, tid=SECOND_APP_TID)
 
 # JIT compilation slices
 trace.add_atrace_begin(
+    ts=to_s(100), pid=APP_PID, tid=JIT_TID, buf='JIT compiling someting')
+trace.add_atrace_end(ts=to_s(101), pid=APP_PID, tid=JIT_TID)
+
+# JIT compilation slices
+trace.add_atrace_begin(
+    ts=to_s(102), pid=APP_PID, tid=JIT_TID, buf='JIT compiling someting')
+trace.add_atrace_end(ts=to_s(103), pid=APP_PID, tid=JIT_TID)
+
+# JIT compilation slices
+trace.add_atrace_begin(
+    ts=to_s(104), pid=APP_PID, tid=JIT_TID, buf='JIT compiling someting')
+trace.add_atrace_end(ts=to_s(105), pid=APP_PID, tid=JIT_TID)
+
+# JIT compilation slices
+trace.add_atrace_begin(
+    ts=to_s(106), pid=APP_PID, tid=JIT_TID, buf='JIT compiling someting')
+trace.add_atrace_end(ts=to_s(107), pid=APP_PID, tid=JIT_TID)
+
+# JIT compilation slices
+trace.add_atrace_begin(
+    ts=to_s(108), pid=APP_PID, tid=JIT_TID, buf='JIT compiling someting')
+trace.add_atrace_end(ts=to_s(109), pid=APP_PID, tid=JIT_TID)
+
+# JIT compilation slices
+trace.add_atrace_begin(
+    ts=to_s(110), pid=APP_PID, tid=JIT_TID, buf='JIT compiling someting')
+trace.add_atrace_end(ts=to_s(111), pid=APP_PID, tid=JIT_TID)
+
+# JIT compilation slices
+trace.add_atrace_begin(
+    ts=to_s(112), pid=APP_PID, tid=JIT_TID, buf='JIT compiling someting')
+trace.add_atrace_end(ts=to_s(113), pid=APP_PID, tid=JIT_TID)
+
+# JIT compilation slices
+trace.add_atrace_begin(
+    ts=to_s(114), pid=APP_PID, tid=JIT_TID, buf='JIT compiling someting')
+trace.add_atrace_end(ts=to_s(115), pid=APP_PID, tid=JIT_TID)
+
+# JIT compilation slices
+trace.add_atrace_begin(
+    ts=to_s(116), pid=APP_PID, tid=JIT_TID, buf='JIT compiling someting')
+trace.add_atrace_end(ts=to_s(117), pid=APP_PID, tid=JIT_TID)
+
+# JIT compilation slices
+trace.add_atrace_begin(
+    ts=to_s(118), pid=APP_PID, tid=JIT_TID, buf='JIT compiling someting')
+trace.add_atrace_end(ts=to_s(119), pid=APP_PID, tid=JIT_TID)
+
+# JIT compilation slices
+trace.add_atrace_begin(
+    ts=to_s(120), pid=APP_PID, tid=JIT_TID, buf='JIT compiling someting')
+trace.add_atrace_end(ts=to_s(121), pid=APP_PID, tid=JIT_TID)
+
+# JIT compilation slices
+trace.add_atrace_begin(
+    ts=to_s(122), pid=APP_PID, tid=JIT_TID, buf='JIT compiling someting')
+trace.add_atrace_end(ts=to_s(123), pid=APP_PID, tid=JIT_TID)
+
+# JIT compilation slices
+trace.add_atrace_begin(
+    ts=to_s(124), pid=APP_PID, tid=JIT_TID, buf='JIT compiling someting')
+trace.add_atrace_end(ts=to_s(125), pid=APP_PID, tid=JIT_TID)
+
+# JIT compilation slices
+trace.add_atrace_begin(
+    ts=to_s(126), pid=APP_PID, tid=JIT_TID, buf='JIT compiling someting')
+trace.add_atrace_end(ts=to_s(127), pid=APP_PID, tid=JIT_TID)
+
+# JIT compilation slices
+trace.add_atrace_begin(
+    ts=to_s(128), pid=APP_PID, tid=JIT_TID, buf='JIT compiling someting')
+trace.add_atrace_end(ts=to_s(129), pid=APP_PID, tid=JIT_TID)
+
+# JIT compilation slices
+trace.add_atrace_begin(
+    ts=to_s(130), pid=APP_PID, tid=JIT_TID, buf='JIT compiling someting')
+trace.add_atrace_end(ts=to_s(131), pid=APP_PID, tid=JIT_TID)
+
+# JIT compilation slices
+trace.add_atrace_begin(
+    ts=to_s(132), pid=APP_PID, tid=JIT_TID, buf='JIT compiling someting')
+trace.add_atrace_end(ts=to_s(133), pid=APP_PID, tid=JIT_TID)
+
+# JIT compilation slices
+trace.add_atrace_begin(
+    ts=to_s(134), pid=APP_PID, tid=JIT_TID, buf='JIT compiling someting')
+trace.add_atrace_end(ts=to_s(135), pid=APP_PID, tid=JIT_TID)
+
+# JIT compilation slices
+trace.add_atrace_begin(
+    ts=to_s(136), pid=APP_PID, tid=JIT_TID, buf='JIT compiling someting')
+trace.add_atrace_end(ts=to_s(137), pid=APP_PID, tid=JIT_TID)
+
+# JIT compilation slices
+trace.add_atrace_begin(
+    ts=to_s(138), pid=APP_PID, tid=JIT_TID, buf='JIT compiling someting')
+trace.add_atrace_end(ts=to_s(139), pid=APP_PID, tid=JIT_TID)
+
+# JIT compilation slices
+trace.add_atrace_begin(
+    ts=to_s(140), pid=APP_PID, tid=JIT_TID, buf='JIT compiling someting')
+trace.add_atrace_end(ts=to_s(141), pid=APP_PID, tid=JIT_TID)
+
+# JIT compilation slices
+trace.add_atrace_begin(
+    ts=to_s(142), pid=APP_PID, tid=JIT_TID, buf='JIT compiling someting')
+trace.add_atrace_end(ts=to_s(143), pid=APP_PID, tid=JIT_TID)
+
+# JIT compilation slices
+trace.add_atrace_begin(
+    ts=to_s(144), pid=APP_PID, tid=JIT_TID, buf='JIT compiling someting')
+trace.add_atrace_end(ts=to_s(145), pid=APP_PID, tid=JIT_TID)
+
+# JIT compilation slices
+trace.add_atrace_begin(
+    ts=to_s(146), pid=APP_PID, tid=JIT_TID, buf='JIT compiling someting')
+trace.add_atrace_end(ts=to_s(147), pid=APP_PID, tid=JIT_TID)
+
+# JIT compilation slices
+trace.add_atrace_begin(
+    ts=to_s(148), pid=APP_PID, tid=JIT_TID, buf='JIT compiling someting')
+trace.add_atrace_end(ts=to_s(149), pid=APP_PID, tid=JIT_TID)
+
+# JIT compilation slices
+trace.add_atrace_begin(
     ts=to_s(150), pid=APP_PID, tid=JIT_TID, buf='JIT compiling someting')
-trace.add_atrace_end(ts=to_s(160), pid=APP_PID, tid=JIT_TID)
+trace.add_atrace_end(ts=to_s(151), pid=APP_PID, tid=JIT_TID)
+
+# JIT compilation slices
+trace.add_atrace_begin(
+    ts=to_s(152), pid=APP_PID, tid=JIT_TID, buf='JIT compiling someting')
+trace.add_atrace_end(ts=to_s(153), pid=APP_PID, tid=JIT_TID)
+
+# JIT compilation slices
+trace.add_atrace_begin(
+    ts=to_s(154), pid=APP_PID, tid=JIT_TID, buf='JIT compiling someting')
+trace.add_atrace_end(ts=to_s(155), pid=APP_PID, tid=JIT_TID)
+
+# JIT compilation slices
+trace.add_atrace_begin(
+    ts=to_s(156), pid=APP_PID, tid=JIT_TID, buf='JIT compiling someting')
+trace.add_atrace_end(ts=to_s(157), pid=APP_PID, tid=JIT_TID)
+
+# JIT compilation slices
+trace.add_atrace_begin(
+    ts=to_s(158), pid=APP_PID, tid=JIT_TID, buf='JIT compiling someting')
+trace.add_atrace_end(ts=to_s(159), pid=APP_PID, tid=JIT_TID)
 
 trace.add_sched(ts=to_s(155), prev_pid=0, next_pid=JIT_TID)
 trace.add_sched(ts=to_s(165), prev_pid=JIT_TID, next_pid=0)
 
 trace.add_atrace_begin(
+    ts=to_s(168), pid=APP_PID, tid=JIT_TID, buf='JIT compiling something else')
+trace.add_atrace_end(ts=to_s(169), pid=APP_PID, tid=JIT_TID)
+
+trace.add_atrace_begin(
     ts=to_s(170), pid=APP_PID, tid=JIT_TID, buf='JIT compiling something else')
-trace.add_atrace_end(ts=to_s(190), pid=APP_PID, tid=JIT_TID)
+trace.add_atrace_end(ts=to_s(171), pid=APP_PID, tid=JIT_TID)
+
+trace.add_atrace_begin(
+    ts=to_s(172), pid=APP_PID, tid=JIT_TID, buf='JIT compiling something else')
+trace.add_atrace_end(ts=to_s(173), pid=APP_PID, tid=JIT_TID)
+
+trace.add_atrace_begin(
+    ts=to_s(174), pid=APP_PID, tid=JIT_TID, buf='JIT compiling something else')
+trace.add_atrace_end(ts=to_s(175), pid=APP_PID, tid=JIT_TID)
+
+trace.add_atrace_begin(
+    ts=to_s(176), pid=APP_PID, tid=JIT_TID, buf='JIT compiling something else')
+trace.add_atrace_end(ts=to_s(177), pid=APP_PID, tid=JIT_TID)
+
+trace.add_atrace_begin(
+    ts=to_s(178), pid=APP_PID, tid=JIT_TID, buf='JIT compiling something else')
+trace.add_atrace_end(ts=to_s(179), pid=APP_PID, tid=JIT_TID)
+
+trace.add_atrace_begin(
+    ts=to_s(180), pid=APP_PID, tid=JIT_TID, buf='JIT compiling something else')
+trace.add_atrace_end(ts=to_s(181), pid=APP_PID, tid=JIT_TID)
+
+trace.add_atrace_begin(
+    ts=to_s(182), pid=APP_PID, tid=JIT_TID, buf='JIT compiling something else')
+trace.add_atrace_end(ts=to_s(183), pid=APP_PID, tid=JIT_TID)
+
+trace.add_atrace_begin(
+    ts=to_s(184), pid=APP_PID, tid=JIT_TID, buf='JIT compiling something else')
+trace.add_atrace_end(ts=to_s(185), pid=APP_PID, tid=JIT_TID)
+
+trace.add_atrace_begin(
+    ts=to_s(186), pid=APP_PID, tid=JIT_TID, buf='JIT compiling something else')
+trace.add_atrace_end(ts=to_s(187), pid=APP_PID, tid=JIT_TID)
+
+trace.add_atrace_begin(
+    ts=to_s(188), pid=APP_PID, tid=JIT_TID, buf='JIT compiling something else')
+trace.add_atrace_end(ts=to_s(189), pid=APP_PID, tid=JIT_TID)
 
 trace.add_sched(ts=to_s(170), prev_pid=0, next_pid=JIT_TID)
 trace.add_sched(ts=to_s(175), prev_pid=JIT_TID, next_pid=0, prev_state='R')
