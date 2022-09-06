@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "000f126f_2773f877",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2022-09-06T23:09:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60ad8119_233b2b57",
+      "range": {
+        "startLine": 374,
+        "startChar": 15,
+        "endLine": 375,
+        "endChar": 50
+      },
+      "revId": "ab374341a731a2ed0247697c6251f3697f378faa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3eefc59_7a7ac4a8",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23092dc8_d81e63b0",
+        "filename": "test/trace_processor/startup/android_startup_attribution_slow.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2022-09-06T23:09:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3eefc59_7a7ac4a8",
+      "range": {
+        "startLine": 111,
+        "startChar": 67,
+        "endLine": 148,
+        "endChar": 24
+      },
+      "revId": "ab374341a731a2ed0247697c6251f3697f378faa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e46e1542_16dc3cbb",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-09-05T21:10:17Z",
       "side": 1,
       "message": "Wouldn\u0027t making some loops here remove some repetition? We do have the full power of Python available after all :)",
+      "range": {
+        "startLine": 116,
+        "startChar": 42,
+        "endLine": 149,
+        "endChar": 42
+      },
+      "revId": "ab374341a731a2ed0247697c6251f3697f378faa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "415b4e33_e625381d",
+        "filename": "test/trace_processor/startup/android_startup_broadcast_multiple.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2022-09-06T23:09:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e46e1542_16dc3cbb",
       "range": {
         "startLine": 116,
         "startChar": 42,
