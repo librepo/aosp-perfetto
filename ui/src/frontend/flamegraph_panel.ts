@@ -90,8 +90,13 @@ export class FlamegraphDetailsPanel extends Panel<FlamegraphDetailsPanelAttrs> {
         flamegraphDetails.durNs !== undefined &&
         flamegraphDetails.pids !== undefined &&
         flamegraphDetails.upids !== undefined) {
+<<<<<<< HEAD   (ef7b05 ui: Re-enable events for analytics)
       this.profileType = toProfileType(flamegraphDetails.type);
       this.ts = flamegraphDetails.durNs;
+=======
+      this.profileType = profileType(flamegraphDetails.type);
+      this.ts = flamegraphDetails.startNs + flamegraphDetails.durNs;
+>>>>>>> CHANGE (f8d465 Fix "Download profile" button from flamegraphs)
       this.pids = flamegraphDetails.pids;
       if (flamegraphDetails.flamegraph) {
         this.flamegraph.updateDataIfChanged(
