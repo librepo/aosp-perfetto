@@ -34,6 +34,24 @@
       "parentUuid": "2fbc78f9_1425e312",
       "revId": "3f65e10ec7a7e1c39c8c0ab4a8764ad6b411b561",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b1be727_e650925c",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-09-06T12:21:06Z",
+      "side": 1,
+      "message": "How to get a `process_id`? I don\u0027t see it in the `slice` table and how to join it with some other table (e.g process_track)\nhttps://screenshot.googleplex.com/3fRyaJVVcjuLjrV",
+      "parentUuid": "bbbf4d65_7749e03d",
+      "revId": "3f65e10ec7a7e1c39c8c0ab4a8764ad6b411b561",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

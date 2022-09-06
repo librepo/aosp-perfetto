@@ -141,6 +141,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3f16e5a0_8f1fd3dd",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-09-06T12:21:06Z",
+      "side": 1,
+      "message": "I thought that for each \"GestureScrollUpdate\" in InputLatency there is one \"INERTIAL_GESTURE_SCROLL_UPDATE\" or \"FIRST_GESTURE_SCROLL_UPDATE\" or \"GESTURE_SCROLL_UPDATE\" in EventLatency. Is it not true?\n\nAlso I see some traces where for one \"InputLatency::GestureScrollBegin\" there are two \"GESTURE_SCROLL_BEGIN\" (they have the same `ts`). How is it possible?",
+      "parentUuid": "de73352d_2cfdbb56",
+      "range": {
+        "startLine": 76,
+        "startChar": 26,
+        "endLine": 76,
+        "endChar": 30
+      },
+      "revId": "6dece32a82f69fc9c4c173b1ba505eee889e24fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "acf5e7b0_464c5c29",
         "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank.sql",
         "patchSetId": 8
