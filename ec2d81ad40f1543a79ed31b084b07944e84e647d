@@ -71,6 +71,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8e4c3a4_50dbb5b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-09-06T14:34:11Z",
+      "side": 1,
+      "message": "Having a mechanism to avoid concurrent sessions is a stop-gap for Chrome, to limit how much we\u0027re changing at once with the SDK migration. There are a lot of places in Chrome that assume there\u0027s only a single active session (both in consumer, e.g. devtools, as well as producer, e.g. CrOS/Cast/Arc data sources, sampling profiler, etc.) -- we do want to get rid of that restriction ultimately, but don\u0027t want to block the SDK migration on it. Thus, Mohit is devising a way to prevent multiple sessions / data source instances, so we can migrate before solving all those problems.",
+      "parentUuid": "f8176276_379db2e4",
+      "revId": "ec2d81ad40f1543a79ed31b084b07944e84e647d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40bdfef6_20b16157",
