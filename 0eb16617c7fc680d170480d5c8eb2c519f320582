@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72193575_3337218a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-09-06T10:41:22Z",
+      "side": 1,
+      "message": "PTAL, ultimately going with:\n* truncating slice durations since instants are too visually noisy\n* a stats entry to count truncations, trying to attach the real durations to args requires more bookkeeping (until sys_exit), and I don\u0027t believe it\u0027ll be used in practice.",
+      "revId": "0eb16617c7fc680d170480d5c8eb2c519f320582",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
