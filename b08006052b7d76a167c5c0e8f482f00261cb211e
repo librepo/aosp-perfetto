@@ -424,6 +424,30 @@
       },
       "revId": "b08006052b7d76a167c5c0e8f482f00261cb211e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0507d0af_2edd45d3",
+        "filename": "test/trace_processor/chrome/event_lantency_to_breakdowns_test.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-09-06T09:25:16Z",
+      "side": 1,
+      "message": "event_latency_id, event_latency_track_id are also not stable (they are slice_id \u0026 track_id). Could you send a follow up patch?",
+      "parentUuid": "665d7f2d_c351aa82",
+      "range": {
+        "startLine": 31,
+        "startChar": 7,
+        "endLine": 31,
+        "endChar": 9
+      },
+      "revId": "b08006052b7d76a167c5c0e8f482f00261cb211e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
