@@ -1,0 +1,303 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e39c4716_167d1248",
+        "filename": "src/trace_processor/importers/common/track_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-06T15:47:23Z",
+      "side": 1,
+      "message": "Shouldn\u0027t be needed (you are setting it when you construct the track)",
+      "range": {
+        "startLine": 364,
+        "startChar": 24,
+        "endLine": 365,
+        "endChar": 18
+      },
+      "revId": "a5eaa7f86989eec1625670a8591223a69d256dbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "991b0371_b91f16ae",
+        "filename": "src/trace_processor/importers/common/track_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-06T15:47:23Z",
+      "side": 1,
+      "message": "Consumder id does not make sense here tbh - either this should be an arg or in a table subclass.",
+      "range": {
+        "startLine": 374,
+        "startChar": 46,
+        "endLine": 375,
+        "endChar": 32
+      },
+      "revId": "a5eaa7f86989eec1625670a8591223a69d256dbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15cad141_a3a139fc",
+        "filename": "src/trace_processor/importers/common/track_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-06T15:47:23Z",
+      "side": 1,
+      "message": "Shouldn\u0027t be needed.",
+      "range": {
+        "startLine": 376,
+        "startChar": 16,
+        "endLine": 377,
+        "endChar": 18
+      },
+      "revId": "a5eaa7f86989eec1625670a8591223a69d256dbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2c6d321_bb247968",
+        "filename": "src/trace_processor/importers/common/track_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-06T15:47:23Z",
+      "side": 1,
+      "message": "This should really be inlined.",
+      "range": {
+        "startLine": 356,
+        "startChar": 0,
+        "endLine": 379,
+        "endChar": 1
+      },
+      "revId": "a5eaa7f86989eec1625670a8591223a69d256dbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee2bbc8c_fd0ed13b",
+        "filename": "src/trace_processor/importers/proto/android_probes_module.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-06T15:47:23Z",
+      "side": 1,
+      "message": "Instead of doing this, I\u0027d move the code as-is below the breakdown if.",
+      "range": {
+        "startLine": 104,
+        "startChar": 24,
+        "endLine": 111,
+        "endChar": 0
+      },
+      "revId": "a5eaa7f86989eec1625670a8591223a69d256dbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2158ff96_89c63aa1",
+        "filename": "src/trace_processor/importers/proto/android_probes_module.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-06T15:47:23Z",
+      "side": 1,
+      "message": "I\u0027d rephrase as:\n```\nThe energy descriptor packet does not have a timestamp so needs to be handled at the tokenization phase.\n```",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 47
+      },
+      "revId": "a5eaa7f86989eec1625670a8591223a69d256dbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "136427e7_971a9fde",
+        "filename": "src/trace_processor/importers/proto/android_probes_module.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-06T15:47:23Z",
+      "side": 1,
+      "message": "nit: this can just be blob",
+      "range": {
+        "startLine": 233,
+        "startChar": 66,
+        "endLine": 234,
+        "endChar": 75
+      },
+      "revId": "a5eaa7f86989eec1625670a8591223a69d256dbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "001ebffd_38bee93f",
+        "filename": "src/trace_processor/importers/proto/android_probes_parser.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-06T15:47:23Z",
+      "side": 1,
+      "message": "Not needed.",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 73
+      },
+      "revId": "a5eaa7f86989eec1625670a8591223a69d256dbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45dfb9c1_20bada1c",
+        "filename": "src/trace_processor/importers/proto/android_probes_tracker.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-06T15:47:23Z",
+      "side": 1,
+      "message": "Shouldn\u0027t be needed.",
+      "range": {
+        "startLine": 41,
+        "startChar": 20,
+        "endLine": 42,
+        "endChar": 24
+      },
+      "revId": "a5eaa7f86989eec1625670a8591223a69d256dbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "316a88c5_1b8fb7ff",
+        "filename": "src/trace_processor/importers/proto/android_probes_tracker.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-06T15:47:23Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be base::Optional\u003cEnergyConsumerSpecs\u003e? that way you can avoid the ugly \"is_null_struct\" bool.",
+      "range": {
+        "startLine": 77,
+        "startChar": 2,
+        "endLine": 77,
+        "endChar": 21
+      },
+      "revId": "a5eaa7f86989eec1625670a8591223a69d256dbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9738a03d_bdf6719f",
+        "filename": "src/trace_processor/importers/proto/android_probes_tracker.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-06T15:47:23Z",
+      "side": 1,
+      "message": "Just return base::nullopt here.",
+      "range": {
+        "startLine": 81,
+        "startChar": 51,
+        "endLine": 83,
+        "endChar": 19
+      },
+      "revId": "a5eaa7f86989eec1625670a8591223a69d256dbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a147292_3b1d14df",
+        "filename": "src/trace_processor/importers/proto/android_probes_tracker.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-06T15:47:23Z",
+      "side": 1,
+      "message": "nit: *it",
+      "range": {
+        "startLine": 86,
+        "startChar": 11,
+        "endLine": 86,
+        "endChar": 52
+      },
+      "revId": "a5eaa7f86989eec1625670a8591223a69d256dbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4d317cd_9f735bd6",
+        "filename": "src/trace_processor/importers/proto/android_probes_tracker.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-06T15:47:23Z",
+      "side": 1,
+      "message": "This is just:\n```\n    energy_consumer_descriptors_[consumer_id] \u003d EnergyConsumerSpecs{name, type, ordinal, false};\n```",
+      "range": {
+        "startLine": 98,
+        "startChar": 13,
+        "endLine": 100,
+        "endChar": 61
+      },
+      "revId": "a5eaa7f86989eec1625670a8591223a69d256dbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
