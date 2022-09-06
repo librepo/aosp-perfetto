@@ -64,6 +64,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f887f5f3_fdec2af6",
+        "filename": "src/trace_processor/importers/proto/android_probes_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1945245
+      },
+      "writtenOn": "2022-09-06T15:37:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe66d81f_cb2795e9",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 56
+      },
+      "revId": "884728881c2562a1ed249af2fde750cc831654ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5555c72_220c5c21",
@@ -81,6 +105,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a7f88b4_0f993c80",
+        "filename": "src/trace_processor/importers/proto/android_probes_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1945245
+      },
+      "writtenOn": "2022-09-06T15:37:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5555c72_220c5c21",
+      "revId": "884728881c2562a1ed249af2fde750cc831654ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6cf9081e_7313259d",
@@ -94,6 +136,30 @@
       "writtenOn": "2022-09-05T11:00:52Z",
       "side": 1,
       "message": "It would be cleaner if these were inlined tbh.",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 0
+      },
+      "revId": "884728881c2562a1ed249af2fde750cc831654ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e57c85f_5cb532ef",
+        "filename": "src/trace_processor/importers/proto/android_probes_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1945245
+      },
+      "writtenOn": "2022-09-06T15:37:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cf9081e_7313259d",
       "range": {
         "startLine": 161,
         "startChar": 0,
@@ -127,6 +193,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66dbad5a_82602207",
+        "filename": "src/trace_processor/importers/proto/android_probes_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1945245
+      },
+      "writtenOn": "2022-09-06T15:37:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23f7253b_b4f9bffe",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 187,
+        "endChar": 3
+      },
+      "revId": "884728881c2562a1ed249af2fde750cc831654ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68189663_55268d33",
@@ -150,6 +240,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2afb83ad_212aa2c5",
+        "filename": "src/trace_processor/importers/proto/android_probes_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1945245
+      },
+      "writtenOn": "2022-09-06T15:37:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68189663_55268d33",
+      "range": {
+        "startLine": 189,
+        "startChar": 62,
+        "endLine": 192,
+        "endChar": 67
+      },
+      "revId": "884728881c2562a1ed249af2fde750cc831654ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a18160b_9787a992",
@@ -163,6 +277,30 @@
       "writtenOn": "2022-09-05T11:00:52Z",
       "side": 1,
       "message": "I\u0027d just fold this and the above if statement into a single one given they are identical.",
+      "range": {
+        "startLine": 210,
+        "startChar": 0,
+        "endLine": 215,
+        "endChar": 5
+      },
+      "revId": "884728881c2562a1ed249af2fde750cc831654ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5375e05d_472aa057",
+        "filename": "src/trace_processor/importers/proto/android_probes_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1945245
+      },
+      "writtenOn": "2022-09-06T15:37:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a18160b_9787a992",
       "range": {
         "startLine": 210,
         "startChar": 0,
