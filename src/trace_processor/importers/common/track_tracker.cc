@@ -305,6 +305,32 @@ TrackId TrackTracker::InternGpuCounterTrack(StringId name, uint32_t gpu_id) {
   return track;
 }
 
+TrackId TrackTracker::InternEnergyCounterTrack(StringId name,
+                                               int32_t consumer_id,
+                                               StringId consumer_type,
+                                               int32_t ordinal) {
+  auto it = energy_counter_tracks_.find(std::make_pair(name, consumer_id));
+  if (it != energy_counter_tracks_.end()) {
+    return it->second;
+  }
+  TrackId track =
+      CreateEnergyCounterTrack(name, consumer_id, consumer_type, ordinal);
+  energy_counter_tracks_[std::make_pair(name, consumer_id)] = track;
+  return track;
+}
+
+TrackId TrackTracker::InternUidCounterTrack(StringId name,
+                                            int32_t uid,
+                                            int32_t consumer_id) {
+  auto it = uid_counter_tracks_.find(std::make_pair(name, uid));
+  if (it != uid_counter_tracks_.end()) {
+    return it->second;
+  }
+  TrackId track = CreateUidCounterTrack(name, uid, consumer_id);
+  uid_counter_tracks_[std::make_pair(name, uid)] = track;
+  return track;
+}
+
 TrackId TrackTracker::CreateGpuCounterTrack(StringId name,
                                             uint32_t gpu_id,
                                             StringId description,
@@ -328,5 +354,28 @@ TrackId TrackTracker::CreatePerfCounterTrack(StringId name,
   return context_->storage->mutable_perf_counter_track_table()->Insert(row).id;
 }
 
+TrackId TrackTracker::CreateEnergyCounterTrack(StringId name,
+                                               int32_t consumer_id,
+                                               StringId consumer_type,
+                                               int32_t ordinal) {
+  tables::EnergyCounterTrackTable::Row row(name);
+  row.consumer_id = consumer_id;
+  row.consumer_type = consumer_type;
+  row.ordinal = ordinal;
+  row.name = name;
+  return context_->storage->mutable_energy_counter_track_table()
+      ->Insert(row)
+      .id;
+}
+
+TrackId TrackTracker::CreateUidCounterTrack(StringId name,
+                                            int32_t uid,
+                                            int32_t consumer_id) {
+  tables::UidCounterTrackTable::Row row(name);
+  row.consumer_id = consumer_id;
+  row.uid = uid;
+  row.name = name;
+  return context_->storage->mutable_uid_counter_track_table()->Insert(row).id;
+}
 }  // namespace trace_processor
 }  // namespace perfetto

@@ -35,6 +35,7 @@ class AndroidProbesParser {
 
   void ParseBatteryCounters(int64_t ts, ConstBytes);
   void ParsePowerRails(int64_t ts, ConstBytes);
+  void ParseEnergyBreakdown(int64_t ts, ConstBytes);
   void ParseAndroidLogPacket(ConstBytes);
   void ParseAndroidLogEvent(ConstBytes);
   void ParseAndroidLogStats(ConstBytes);
@@ -46,6 +47,8 @@ class AndroidProbesParser {
 
  private:
   TraceProcessorContext* const context_;
+
+  std::unordered_map<int32_t, TrackId> energy_process_counter_track_ids_;
 
   const StringId batt_charge_id_;
   const StringId batt_capacity_id_;
