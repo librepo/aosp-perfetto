@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b22cb1e8_93eace90",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1953991
+      },
+      "writtenOn": "2022-09-06T20:33:47Z",
+      "side": 1,
+      "message": "No worries, that makes sense. Done.",
+      "parentUuid": "bfb294c5_9af6d21f",
+      "range": {
+        "startLine": 231,
+        "startChar": 71,
+        "endLine": 231,
+        "endChar": 75
+      },
+      "revId": "ffddb1d872d91f5cecb570212b4f8ed3c30925e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "871dffc6_5e4e3485",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-09-05T01:22:51Z",
       "side": 1,
       "message": "nit: PERFETTO_ELOG",
+      "range": {
+        "startLine": 306,
+        "startChar": 6,
+        "endLine": 306,
+        "endChar": 18
+      },
+      "revId": "ffddb1d872d91f5cecb570212b4f8ed3c30925e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70df8ec1_94f8ea6e",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1953991
+      },
+      "writtenOn": "2022-09-06T20:33:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "871dffc6_5e4e3485",
       "range": {
         "startLine": 306,
         "startChar": 6,
