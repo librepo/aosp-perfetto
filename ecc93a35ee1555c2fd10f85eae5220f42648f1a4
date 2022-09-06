@@ -16,6 +16,23 @@
       "message": "PTAL. Note: I have no idea what I\u0027m doing with css/html, and just edited things until it rendered correctly locally. Do tell if this is not the right diff.",
       "revId": "ecc93a35ee1555c2fd10f85eae5220f42648f1a4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74b72443_aa60eb89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-09-06T14:45:51Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "ecc93a35ee1555c2fd10f85eae5220f42648f1a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
