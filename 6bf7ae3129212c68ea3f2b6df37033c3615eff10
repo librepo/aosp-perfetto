@@ -16,6 +16,52 @@
       "message": "ty",
       "revId": "6bf7ae3129212c68ea3f2b6df37033c3615eff10",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28b06d91_53e736a7",
+        "filename": "src/trace_processor/importers/syscalls/syscall_tracker.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-06T15:35:29Z",
+      "side": 1,
+      "message": "I think this should be utid \u003e\u003d in_sys_write_.size()",
+      "range": {
+        "startLine": 70,
+        "startChar": 39,
+        "endLine": 71,
+        "endChar": 38
+      },
+      "revId": "6bf7ae3129212c68ea3f2b6df37033c3615eff10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b679651_4d640497",
+        "filename": "src/trace_processor/importers/syscalls/syscall_tracker.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-06T15:35:29Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 87,
+        "startChar": 67,
+        "endLine": 89,
+        "endChar": 37
+      },
+      "revId": "6bf7ae3129212c68ea3f2b6df37033c3615eff10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
