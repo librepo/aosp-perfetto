@@ -53,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8176276_379db2e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-09-06T11:27:02Z",
+      "side": 1,
+      "message": "Stephen - The fundamental reason is chrome\u0027s DS are not designed by keeping multiple concurrent sessions in mind.. As a result, they behave badly when multiple concurrent sessions are started (which internally make multiple instances of data sources).\nProper fix would have been to fix those chrome\u0027s data sources instead.\nHowever, for time being, we are getting away with disallowing multiple sessions from perfetto side when this flag is ON.\n\nEric - Makes sense. Let me think about it.",
+      "parentUuid": "5bdae6cb_09d26f33",
+      "revId": "ec2d81ad40f1543a79ed31b084b07944e84e647d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40bdfef6_20b16157",
