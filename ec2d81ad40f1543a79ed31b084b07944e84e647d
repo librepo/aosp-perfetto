@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5bdae6cb_09d26f33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-09-06T09:28:37Z",
+      "side": 1,
+      "message": "This echos my concern here, this is a producer side restriction being promoted to SDK client side. Is there a fundamental reason we can\u0027t have multiple concurrent start up sessions? Perfetto SDK is built around concurrent sessions, and seems strange to introduce that restriction here we hope to eventually remove after we\u0027re fully on the SDK.",
+      "parentUuid": "242471c8_aa1ddd7d",
+      "revId": "ec2d81ad40f1543a79ed31b084b07944e84e647d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "40bdfef6_20b16157",
         "filename": "include/perfetto/tracing/tracing.h",
         "patchSetId": 7
