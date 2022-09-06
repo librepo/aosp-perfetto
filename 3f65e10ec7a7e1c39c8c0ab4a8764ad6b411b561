@@ -16,6 +16,24 @@
       "message": "I use InputLatency now, but since it\u0027s deprecated we will have to add \"is_coalesced\" and \"gesture_scroll_id\" to EventLatency.",
       "revId": "3f65e10ec7a7e1c39c8c0ab4a8764ad6b411b561",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbbf4d65_7749e03d",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-09-06T09:22:55Z",
+      "side": 1,
+      "message": "is_coalesced should be detectable without input_latency if we look at what stages there are (coalesced ones won\u0027t go all the way to the GPU so they\u0027ll have fewer stages). We can look for existance/non-existance of certain stages. Lets look at some traces together to decide.\n\ngesture_scroll_id is useful to comparing within a scroll and to ensure we don\u0027t compare outside of it. But we could also compute it ourselves if we need to because EventLatency is per compositor whereas the older one was a Global track which made it more difficult. Here we could just use process_id to group to a single renderer and then find the Begin and perhaps the End (though it appears we don\u0027t have EventLatency for End so might be a bit tricky there but we can paint everything up to the next end).\n\nIf we find we really need these values we can consider adding it, but I think we should be able to do without as well.",
+      "parentUuid": "2fbc78f9_1425e312",
+      "revId": "3f65e10ec7a7e1c39c8c0ab4a8764ad6b411b561",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
