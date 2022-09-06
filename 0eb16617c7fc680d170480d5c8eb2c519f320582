@@ -16,6 +16,69 @@
       "message": "PTAL, ultimately going with:\n* truncating slice durations since instants are too visually noisy\n* a stats entry to count truncations, trying to attach the real durations to args requires more bookkeeping (until sys_exit), and I don\u0027t believe it\u0027ll be used in practice.",
       "revId": "0eb16617c7fc680d170480d5c8eb2c519f320582",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9205c88_046f7ad5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-06T14:16:33Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "0eb16617c7fc680d170480d5c8eb2c519f320582",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4df86b2_6c94f751",
+        "filename": "src/trace_processor/importers/syscalls/syscall_tracker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-06T14:16:33Z",
+      "side": 1,
+      "message": "nit: inline",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 58
+      },
+      "revId": "0eb16617c7fc680d170480d5c8eb2c519f320582",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7aa1135_dca62daf",
+        "filename": "src/trace_processor/importers/syscalls/syscall_tracker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-06T14:16:33Z",
+      "side": 1,
+      "message": "Would probably be both space and memory efficient to make this a bitvector.",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 41
+      },
+      "revId": "0eb16617c7fc680d170480d5c8eb2c519f320582",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
