@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb9fa71f_c09ba08e",
+        "filename": "src/trace_processor/importers/common/track_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1945245
+      },
+      "writtenOn": "2022-09-06T16:29:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e39c4716_167d1248",
+      "range": {
+        "startLine": 364,
+        "startChar": 24,
+        "endLine": 365,
+        "endChar": 18
+      },
+      "revId": "a5eaa7f86989eec1625670a8591223a69d256dbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "991b0371_b91f16ae",
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "072a4bfe_f154a7c2",
+        "filename": "src/trace_processor/importers/common/track_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1945245
+      },
+      "writtenOn": "2022-09-06T16:29:51Z",
+      "side": 1,
+      "message": "We need consumer_id to keep a track for the parent consumer. This will help us create a global track of the consumer and display per process energy usage.",
+      "parentUuid": "991b0371_b91f16ae",
+      "range": {
+        "startLine": 374,
+        "startChar": 46,
+        "endLine": 375,
+        "endChar": 32
+      },
+      "revId": "a5eaa7f86989eec1625670a8591223a69d256dbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "15cad141_a3a139fc",
         "filename": "src/trace_processor/importers/common/track_tracker.cc",
         "patchSetId": 4
@@ -60,6 +108,30 @@
       "writtenOn": "2022-09-06T15:47:23Z",
       "side": 1,
       "message": "Shouldn\u0027t be needed.",
+      "range": {
+        "startLine": 376,
+        "startChar": 16,
+        "endLine": 377,
+        "endChar": 18
+      },
+      "revId": "a5eaa7f86989eec1625670a8591223a69d256dbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb8ef925_277195d1",
+        "filename": "src/trace_processor/importers/common/track_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1945245
+      },
+      "writtenOn": "2022-09-06T16:29:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15cad141_a3a139fc",
       "range": {
         "startLine": 376,
         "startChar": 16,
@@ -95,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6649b955_06fba8fe",
+        "filename": "src/trace_processor/importers/common/track_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1945245
+      },
+      "writtenOn": "2022-09-06T16:29:51Z",
+      "side": 1,
+      "message": "I am not sure if I understand. What exactly should be inlined?",
+      "parentUuid": "b2c6d321_bb247968",
+      "range": {
+        "startLine": 356,
+        "startChar": 0,
+        "endLine": 379,
+        "endChar": 1
+      },
+      "revId": "a5eaa7f86989eec1625670a8591223a69d256dbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ee2bbc8c_fd0ed13b",
         "filename": "src/trace_processor/importers/proto/android_probes_module.cc",
         "patchSetId": 4
@@ -106,6 +202,30 @@
       "writtenOn": "2022-09-06T15:47:23Z",
       "side": 1,
       "message": "Instead of doing this, I\u0027d move the code as-is below the breakdown if.",
+      "range": {
+        "startLine": 104,
+        "startChar": 24,
+        "endLine": 111,
+        "endChar": 0
+      },
+      "revId": "a5eaa7f86989eec1625670a8591223a69d256dbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f8de10d_b8d98842",
+        "filename": "src/trace_processor/importers/proto/android_probes_module.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1945245
+      },
+      "writtenOn": "2022-09-06T16:29:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee2bbc8c_fd0ed13b",
       "range": {
         "startLine": 104,
         "startChar": 24,
@@ -139,6 +259,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56a95199_7c063063",
+        "filename": "src/trace_processor/importers/proto/android_probes_module.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1945245
+      },
+      "writtenOn": "2022-09-06T16:29:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2158ff96_89c63aa1",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 47
+      },
+      "revId": "a5eaa7f86989eec1625670a8591223a69d256dbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "136427e7_971a9fde",
@@ -152,6 +296,30 @@
       "writtenOn": "2022-09-06T15:47:23Z",
       "side": 1,
       "message": "nit: this can just be blob",
+      "range": {
+        "startLine": 233,
+        "startChar": 66,
+        "endLine": 234,
+        "endChar": 75
+      },
+      "revId": "a5eaa7f86989eec1625670a8591223a69d256dbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddc44838_9af50f63",
+        "filename": "src/trace_processor/importers/proto/android_probes_module.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1945245
+      },
+      "writtenOn": "2022-09-06T16:29:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "136427e7_971a9fde",
       "range": {
         "startLine": 233,
         "startChar": 66,
@@ -185,6 +353,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6bda317_a15f58d4",
+        "filename": "src/trace_processor/importers/proto/android_probes_parser.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1945245
+      },
+      "writtenOn": "2022-09-06T16:29:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "001ebffd_38bee93f",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 73
+      },
+      "revId": "a5eaa7f86989eec1625670a8591223a69d256dbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45dfb9c1_20bada1c",
@@ -198,6 +390,30 @@
       "writtenOn": "2022-09-06T15:47:23Z",
       "side": 1,
       "message": "Shouldn\u0027t be needed.",
+      "range": {
+        "startLine": 41,
+        "startChar": 20,
+        "endLine": 42,
+        "endChar": 24
+      },
+      "revId": "a5eaa7f86989eec1625670a8591223a69d256dbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "911c6960_47a250c1",
+        "filename": "src/trace_processor/importers/proto/android_probes_tracker.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1945245
+      },
+      "writtenOn": "2022-09-06T16:29:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45dfb9c1_20bada1c",
       "range": {
         "startLine": 41,
         "startChar": 20,
@@ -231,6 +447,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f2badde_0dcbc397",
+        "filename": "src/trace_processor/importers/proto/android_probes_tracker.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1945245
+      },
+      "writtenOn": "2022-09-06T16:29:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "316a88c5_1b8fb7ff",
+      "range": {
+        "startLine": 77,
+        "startChar": 2,
+        "endLine": 77,
+        "endChar": 21
+      },
+      "revId": "a5eaa7f86989eec1625670a8591223a69d256dbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9738a03d_bdf6719f",
@@ -244,6 +484,30 @@
       "writtenOn": "2022-09-06T15:47:23Z",
       "side": 1,
       "message": "Just return base::nullopt here.",
+      "range": {
+        "startLine": 81,
+        "startChar": 51,
+        "endLine": 83,
+        "endChar": 19
+      },
+      "revId": "a5eaa7f86989eec1625670a8591223a69d256dbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc16eaed_1a553071",
+        "filename": "src/trace_processor/importers/proto/android_probes_tracker.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1945245
+      },
+      "writtenOn": "2022-09-06T16:29:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9738a03d_bdf6719f",
       "range": {
         "startLine": 81,
         "startChar": 51,
@@ -290,6 +554,30 @@
       "writtenOn": "2022-09-06T15:47:23Z",
       "side": 1,
       "message": "This is just:\n```\n    energy_consumer_descriptors_[consumer_id] \u003d EnergyConsumerSpecs{name, type, ordinal, false};\n```",
+      "range": {
+        "startLine": 98,
+        "startChar": 13,
+        "endLine": 100,
+        "endChar": 61
+      },
+      "revId": "a5eaa7f86989eec1625670a8591223a69d256dbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aafae46a_e471e30a",
+        "filename": "src/trace_processor/importers/proto/android_probes_tracker.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1945245
+      },
+      "writtenOn": "2022-09-06T16:29:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4d317cd_9f735bd6",
       "range": {
         "startLine": 98,
         "startChar": 13,
