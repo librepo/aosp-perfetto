@@ -16,6 +16,23 @@
       "message": "Friendly ping. The scope of this CL was reduced to simply making a POSIX class build on Fuchsia.",
       "revId": "63b4a0b5f3caae29f8e3642fee69436bfc86cf42",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1dd47f8_be2b258f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-09-07T01:50:39Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "63b4a0b5f3caae29f8e3642fee69436bfc86cf42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
