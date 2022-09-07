@@ -16,6 +16,23 @@
       "message": "Sami, PTAL. I addressed a C++14 compile check (initialization in lambda capture list not supported pre-14).",
       "revId": "60dbad0cc4d63353f80029811c468d2c30961912",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b388b8a_608ede0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-09-07T02:32:11Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "60dbad0cc4d63353f80029811c468d2c30961912",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
