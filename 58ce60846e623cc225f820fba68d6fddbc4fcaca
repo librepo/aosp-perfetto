@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "491af4d3_52e7497d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1944905
+      },
+      "writtenOn": "2022-09-07T10:37:56Z",
+      "side": 1,
+      "message": "Hey Michael,\n\nCan you please take a look, and ack that we need this support for display frameworks. I will then request the perfetto team to review this\n\nFor context, this CL is to add a new metric - `android_display_frameworks` to perfetto. The proto will look something like\n```\nandroid_display_frameworks {\n  update_power_state {\n    latency: 4000000\n  }\n}\n```\n where latency is the average time taken by the trace of interest.\n \nWe will then leverage this to benchmark the latency of the DisplayPowerController:updatePowerState",
+      "revId": "58ce60846e623cc225f820fba68d6fddbc4fcaca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
