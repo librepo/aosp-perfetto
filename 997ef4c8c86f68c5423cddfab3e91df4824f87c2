@@ -364,6 +364,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1d92621_a0d5eb41",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_websocket.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-09-07T09:36:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9850a589_b2b0c846",
+      "range": {
+        "startLine": 160,
+        "startChar": 12,
+        "endLine": 160,
+        "endChar": 23
+      },
+      "revId": "997ef4c8c86f68c5423cddfab3e91df4824f87c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6a9c783_1d9541f4",
