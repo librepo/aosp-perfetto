@@ -15,12 +15,6 @@
 import {Actions} from '../common/actions';
 import {AggregateData, isEmptyData} from '../common/aggregation_data';
 import {ConversionJobStatusUpdate} from '../common/conversion_jobs';
-import {
-  LogBoundsKey,
-  LogEntriesKey,
-  LogExists,
-  LogExistsKey,
-} from '../common/logs';
 import {MetricResult} from '../common/metric_data';
 import {CurrentSearchResults, SearchSummary} from '../common/search_data';
 
@@ -54,12 +48,7 @@ export function publishOverviewData(
 
 export function publishTrackData(args: {id: string, data: {}}) {
   globals.setTrackData(args.id, args.data);
-  if ([LogExistsKey, LogBoundsKey, LogEntriesKey].includes(args.id)) {
-    const data = globals.trackDataStore.get(LogExistsKey) as LogExists;
-    if (data && data.exists) globals.rafScheduler.scheduleFullRedraw();
-  } else {
-    globals.rafScheduler.scheduleRedraw();
-  }
+  globals.rafScheduler.scheduleRedraw();
 }
 
 export function publishMetricResult(metricResult: MetricResult) {

@@ -17,12 +17,11 @@ import {v4 as uuidv4} from 'uuid';
 import {Engine} from '../common/engine';
 import {Registry} from '../common/registry';
 
-import {PanelVNode} from './panel';
-
 export interface NewDetailsPanelArgs {
   engine: Engine;
   panelTag?: string;
   uuid: string;
+  config: {};
 }
 
 // Interface for allowing registration and creation of details panels.
@@ -52,8 +51,8 @@ export abstract class DetailsPanel<Config = {}> {
   // panel
   readonly uuid: string;
 
-  constructor(args: NewDetailsPanelArgs, config: Config) {
-    this.config = config;
+  constructor(args: NewDetailsPanelArgs) {
+    this.config = args.config as Config;
     this.engine = args.engine;
     this.panelTag = args.panelTag;
     this.uuid = args.uuid;
@@ -63,7 +62,8 @@ export abstract class DetailsPanel<Config = {}> {
   abstract getTitle(): string;
 
   // Generate a mithril node for this component.
-  abstract view(): PanelVNode;
+  // FIXME: This should be PanelVNode, but typescript generics are not helping.
+  abstract view(): any;
 }
 
 export type AddPanelArgs = {
@@ -92,6 +92,7 @@ export class DetailsPanels {
       engine: this.engine,
       uuid,
       panelTag: args.panelTag,
+      config: args.config,
     });
 
     const index = args.panelTag ?
