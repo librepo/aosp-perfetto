@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0433c609_593423d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1006497
+      },
+      "writtenOn": "2022-09-07T14:25:10Z",
+      "side": 1,
+      "message": "What\u0027s the point of the metric? Do we need to add one in order to track the runtime cost in the field?",
+      "revId": "e891fba0afc76a4951af4863c231fa3d6069917a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51627ae6_15c88616",
+        "filename": "protos/perfetto/metrics/android/android_display_frameworks.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1006497
+      },
+      "writtenOn": "2022-09-07T14:25:10Z",
+      "side": 1,
+      "message": "nit: `runtime_ms`?\n\nSeems more appropriate than latency -- is usually a measurement between two events, whereas this is really just the runtime of the method.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 32
+      },
+      "revId": "e891fba0afc76a4951af4863c231fa3d6069917a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb677421_ebedee8c",
+        "filename": "protos/perfetto/metrics/metrics.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1006497
+      },
+      "writtenOn": "2022-09-07T14:25:10Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this end in -Metric? (i.e. `AndroidDisplayMetric`)",
+      "range": {
+        "startLine": 238,
+        "startChar": 11,
+        "endLine": 238,
+        "endChar": 35
+      },
+      "revId": "e891fba0afc76a4951af4863c231fa3d6069917a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d5b61df_582c9876",
+        "filename": "src/trace_processor/metrics/sql/android/android_display_frameworks.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1006497
+      },
+      "writtenOn": "2022-09-07T14:25:10Z",
+      "side": 1,
+      "message": "nit: year",
+      "range": {
+        "startLine": 2,
+        "startChar": 13,
+        "endLine": 2,
+        "endChar": 17
+      },
+      "revId": "e891fba0afc76a4951af4863c231fa3d6069917a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a955ac43_df0b9fdf",
+        "filename": "src/trace_processor/metrics/sql/android/android_display_frameworks.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1006497
+      },
+      "writtenOn": "2022-09-07T14:25:10Z",
+      "side": 1,
+      "message": "is this actually per frame? Or just an average?",
+      "range": {
+        "startLine": 17,
+        "startChar": 30,
+        "endLine": 17,
+        "endChar": 40
+      },
+      "revId": "e891fba0afc76a4951af4863c231fa3d6069917a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
