@@ -833,7 +833,6 @@ class JsonExporter {
 
       const auto& thread_track = storage_->thread_track_table();
       const auto& process_track = storage_->process_track_table();
-      const auto& thread_slices = storage_->thread_slice_table();
       const auto& virtual_track_slices = storage_->virtual_track_slices();
 
       int64_t duration_ns = slices.dur()[i];
@@ -843,15 +842,11 @@ class JsonExporter {
       base::Optional<int64_t> thread_instruction_delta;
 
       SliceId id = slices.id()[i];
-      base::Optional<uint32_t> thread_slice_row =
-          thread_slices.id().IndexOf(id);
-      if (thread_slice_row) {
-        thread_ts_ns = thread_slices.thread_ts()[*thread_slice_row];
-        thread_duration_ns = thread_slices.thread_dur()[*thread_slice_row];
-        thread_instruction_count =
-            thread_slices.thread_instruction_count()[*thread_slice_row];
-        thread_instruction_delta =
-            thread_slices.thread_instruction_delta()[*thread_slice_row];
+      if (slices.thread_ts()[i]) {
+        thread_ts_ns = slices.thread_ts()[i];
+        thread_duration_ns = slices.thread_dur()[i];
+        thread_instruction_count = slices.thread_instruction_count()[i];
+        thread_instruction_delta = slices.thread_instruction_delta()[i];
       } else {
         base::Optional<uint32_t> vtrack_slice_row =
             virtual_track_slices.FindRowForSliceId(id);
