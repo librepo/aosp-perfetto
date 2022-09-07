@@ -22,6 +22,7 @@ import {TRACE_MARGIN_TIME_S} from '../common/constants';
 import {Engine} from '../common/engine';
 import {featureFlags, Flag, PERF_SAMPLE_FLAG} from '../common/feature_flags';
 import {HttpRpcEngine} from '../common/http_rpc_engine';
+import {tracePluginRegistry} from '../common/plugins';
 import {NUM, NUM_NULL, QueryError, STR, STR_NULL} from '../common/query_result';
 import {defaultTraceTime, EngineMode, ProfileType} from '../common/state';
 import {TimeSpan, toNs, toNsCeil, toNsFloor} from '../common/time';
@@ -302,6 +303,14 @@ export class TraceController extends Controller<States> {
         this.engineId, enginePort, LoadingManager.getInstance);
     }
     this.engine = engine;
+
+    frontendGlobals.plugins = {};
+    for (const pluginCreator of tracePluginRegistry.values()) {
+      const plugin = pluginCreator.create({
+        engine,
+      });
+      frontendGlobals.plugins[pluginCreator.kind] = plugin;
+    }
 
     frontendGlobals.engines.set(this.engineId, engine);
     globals.dispatch(Actions.setEngineReady({
