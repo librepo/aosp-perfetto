@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe59631b_200ac713",
+        "filename": "src/trace_processor/importers/common/track_tracker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1945245
+      },
+      "writtenOn": "2022-09-07T16:32:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27447c1f_86214f05",
+      "range": {
+        "startLine": 376,
+        "startChar": 0,
+        "endLine": 388,
+        "endChar": 1
+      },
+      "revId": "ad730e9e477c2026138c23b5779d3eba9260c840",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9150c4e_a03f33fa",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-09-07T16:03:57Z",
       "side": 1,
       "message": "For these tables and below, can you add a description of the table (in a format similar to perf_counter_track above) which describes the purpose of the table and each column.",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 21
+      },
+      "revId": "ad730e9e477c2026138c23b5779d3eba9260c840",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdd9c473_a97d958b",
+        "filename": "src/trace_processor/tables/track_tables.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1945245
+      },
+      "writtenOn": "2022-09-07T16:32:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9150c4e_a03f33fa",
       "range": {
         "startLine": 137,
         "startChar": 0,
