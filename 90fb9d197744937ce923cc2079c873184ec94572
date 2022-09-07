@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dae709d2_7131e9d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-07T13:05:46Z",
+      "side": 1,
+      "message": "Great stuff! Just a few more nits but otherwise LGTM",
+      "revId": "90fb9d197744937ce923cc2079c873184ec94572",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ee76708_3245cab8",
+        "filename": "test/trace_processor/power/energy_breakdown_event_test.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-07T13:05:46Z",
+      "side": 1,
+      "message": "SELECT ts, value\nFROM counter\nJOIN energy_counter_track ON counter.track_id \u003d energy_counter_track.id\nORDER BY ts",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 0
+      },
+      "revId": "90fb9d197744937ce923cc2079c873184ec94572",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18f4c006_4b5710e4",
+        "filename": "test/trace_processor/power/energy_breakdown_uid_event_test.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-07T13:05:46Z",
+      "side": 1,
+      "message": "SELECT ts, value\nFROM counter\nJOIN uid_counter_track ON counter.track_id \u003d uid_counter_track.id\nORDER BY ts",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 11
+      },
+      "revId": "90fb9d197744937ce923cc2079c873184ec94572",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

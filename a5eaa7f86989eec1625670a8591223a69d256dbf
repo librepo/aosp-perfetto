@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a9f2dacd_a3b6991c",
+        "filename": "src/trace_processor/importers/common/track_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-07T13:05:46Z",
+      "side": 1,
+      "message": "I understand but on a table named \"uid_counter_track\" consumer_id does not make sense. You would expect that table to be the same as counter_track except with a uid column.\n\nMy point is, if you want consumer_id as a column you need a subclass of uid_counter_track named energy_per_uid_counter_track or similar named.",
+      "parentUuid": "072a4bfe_f154a7c2",
+      "range": {
+        "startLine": 374,
+        "startChar": 46,
+        "endLine": 375,
+        "endChar": 32
+      },
+      "revId": "a5eaa7f86989eec1625670a8591223a69d256dbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "15cad141_a3a139fc",
         "filename": "src/trace_processor/importers/common/track_tracker.cc",
         "patchSetId": 4
@@ -179,6 +203,30 @@
       "side": 1,
       "message": "I am not sure if I understand. What exactly should be inlined?",
       "parentUuid": "b2c6d321_bb247968",
+      "range": {
+        "startLine": 356,
+        "startChar": 0,
+        "endLine": 379,
+        "endChar": 1
+      },
+      "revId": "a5eaa7f86989eec1625670a8591223a69d256dbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9067175_10e17428",
+        "filename": "src/trace_processor/importers/common/track_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-07T13:05:46Z",
+      "side": 1,
+      "message": "The Create* functions don\u0027t add any value being separate over inlining them into Intern* methods.",
+      "parentUuid": "6649b955_06fba8fe",
       "range": {
         "startLine": 356,
         "startChar": 0,
