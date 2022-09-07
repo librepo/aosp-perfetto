@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f9bf00f_321ece2e",
+        "filename": "src/trace_processor/importers/syscalls/syscall_tracker.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-09-07T11:22:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28b06d91_53e736a7",
+      "range": {
+        "startLine": 70,
+        "startChar": 39,
+        "endLine": 71,
+        "endChar": 38
+      },
+      "revId": "6bf7ae3129212c68ea3f2b6df37033c3615eff10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b679651_4d640497",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-09-06T15:35:29Z",
       "side": 1,
       "message": "As above",
+      "range": {
+        "startLine": 87,
+        "startChar": 67,
+        "endLine": 89,
+        "endChar": 37
+      },
+      "revId": "6bf7ae3129212c68ea3f2b6df37033c3615eff10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ee09026_8836dbf1",
+        "filename": "src/trace_processor/importers/syscalls/syscall_tracker.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-09-07T11:22:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b679651_4d640497",
       "range": {
         "startLine": 87,
         "startChar": 67,
