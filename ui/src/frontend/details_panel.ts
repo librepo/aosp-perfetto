@@ -17,7 +17,6 @@ import {QueryResponse} from 'src/common/queries';
 
 import {Actions} from '../common/actions';
 import {isEmptyData} from '../common/aggregation_data';
-import {LogExists, LogExistsKey} from '../common/logs';
 
 import {AggregationPanel} from './aggregation_panel';
 import {ChromeSliceDetailsPanel} from './chrome_slice_panel';
@@ -31,7 +30,6 @@ import {
   FlowEventsPanel,
 } from './flow_events_panel';
 import {globals} from './globals';
-import {LogPanel} from './logs_panel';
 import {NotesEditorPanel} from './notes_panel';
 import {AnyAttrsVnode, PanelContainer} from './panel_container';
 import {PivotTableRedux} from './pivot_table_redux';
@@ -57,11 +55,6 @@ function getFullScreenHeight() {
   } else {
     return getDetailsHeight();
   }
-}
-
-function hasLogs(): boolean {
-  const data = globals.trackDataStore.get(LogExistsKey) as LogExists;
-  return data && data.exists;
 }
 
 interface Tab {
@@ -210,6 +203,17 @@ export class DetailsPanel implements m.ClassComponent {
     }
 
     const detailsPanels: DetailsPanel[] = [];
+
+    if (globals.frontendLocalState.detailsPanels) {
+      for (const panel of globals.frontendLocalState.detailsPanels.panels) {
+        detailsPanels.push({
+          key: panel.uuid,
+          name: panel.getTitle(),
+          vnode: panel.view(),
+        });
+      }
+    }
+
     const curSelection = globals.state.currentSelection;
     if (curSelection) {
       switch (curSelection.kind) {
@@ -294,13 +298,6 @@ export class DetailsPanel implements m.ClassComponent {
         default:
           break;
       }
-    }
-    if (hasLogs()) {
-      detailsPanels.push({
-        key: 'android_logs',
-        name: 'Android Logs',
-        vnode: m(LogPanel, {key: 'logs_panel'}),
-      });
     }
 
     const queryResults = [];
