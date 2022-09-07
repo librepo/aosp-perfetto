@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39059e37_8d4a4880",
+        "filename": "test/trace_processor/chrome/event_latency_to_breakdowns_test.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-09-07T15:16:40Z",
+      "side": 1,
+      "message": "nit: remove these columns since they are ids can\u0027t aren\u0027t stable",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 27
+      },
+      "revId": "88530fa30a721a9e4273fc52da2cf9e22c71ad9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
