@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f0e1df2_7471d998",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-09-07T08:50:12Z",
+      "side": 1,
+      "message": "There\u0027s already `slices` in scope, but since there is already an index for `slice` table, I\u0027ve simplified the code somewhat",
+      "parentUuid": "ffae7ba0_87224351",
+      "range": {
+        "startLine": 836,
+        "startChar": 18,
+        "endLine": 836,
+        "endChar": 31
+      },
+      "revId": "4fed0d332c8fc31d42e71baedbe547c116f3a04d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8462bb35_481a6bad",
@@ -81,6 +105,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b4ec38a_1887254f",
+        "filename": "src/trace_processor/importers/json/json_trace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-09-07T08:50:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8462bb35_481a6bad",
+      "range": {
+        "startLine": 166,
+        "startChar": 14,
+        "endLine": 166,
+        "endChar": 26
+      },
+      "revId": "4fed0d332c8fc31d42e71baedbe547c116f3a04d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "185cc7b6_431a9d32",
@@ -94,6 +142,30 @@
       "writtenOn": "2022-09-06T14:13:01Z",
       "side": 1,
       "message": "make_slice_row?",
+      "range": {
+        "startLine": 194,
+        "startChar": 34,
+        "endLine": 194,
+        "endChar": 55
+      },
+      "revId": "4fed0d332c8fc31d42e71baedbe547c116f3a04d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d61883c_2b350514",
+        "filename": "src/trace_processor/importers/json/json_trace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-09-07T08:50:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "185cc7b6_431a9d32",
       "range": {
         "startLine": 194,
         "startChar": 34,
