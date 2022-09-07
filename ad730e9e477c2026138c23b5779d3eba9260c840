@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf552e6c_9ee73937",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-07T16:03:57Z",
+      "side": 1,
+      "message": "LGTM with a couple of comments.",
+      "revId": "ad730e9e477c2026138c23b5779d3eba9260c840",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27447c1f_86214f05",
+        "filename": "src/trace_processor/importers/common/track_tracker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-07T16:03:57Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be inlined above?",
+      "range": {
+        "startLine": 376,
+        "startChar": 0,
+        "endLine": 388,
+        "endChar": 1
+      },
+      "revId": "ad730e9e477c2026138c23b5779d3eba9260c840",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9150c4e_a03f33fa",
+        "filename": "src/trace_processor/tables/track_tables.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-07T16:03:57Z",
+      "side": 1,
+      "message": "For these tables and below, can you add a description of the table (in a format similar to perf_counter_track above) which describes the purpose of the table and each column.",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 21
+      },
+      "revId": "ad730e9e477c2026138c23b5779d3eba9260c840",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
