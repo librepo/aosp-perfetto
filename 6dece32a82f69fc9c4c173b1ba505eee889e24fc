@@ -165,6 +165,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1ee9fe86_22ba4f1d",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-09-07T15:20:22Z",
+      "side": 1,
+      "message": "It appears we have some double reporting when we have two renderers here (http://goto.google.com/crtrace/a1d4e7f3a481aef260220a323032322f30372f3035) and we should remove ones that area \"coalesced\" I.E. has the stage RendererCompositorToTermination\n\nIf we remove those we should be able to tell which are which.",
+      "parentUuid": "3f16e5a0_8f1fd3dd",
+      "range": {
+        "startLine": 76,
+        "startChar": 26,
+        "endLine": 76,
+        "endChar": 30
+      },
+      "revId": "6dece32a82f69fc9c4c173b1ba505eee889e24fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "acf5e7b0_464c5c29",
         "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank.sql",
         "patchSetId": 8

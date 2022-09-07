@@ -52,6 +52,24 @@
       "parentUuid": "bbbf4d65_7749e03d",
       "revId": "3f65e10ec7a7e1c39c8c0ab4a8764ad6b411b561",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bf7e25f_e7e03dd2",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-09-07T15:20:22Z",
+      "side": 1,
+      "message": "slice JOIN process_track ON slice.track_id \u003d process_track.id\n\nand process_track.upid (is not the pid, but better for our usecase).",
+      "parentUuid": "9b1be727_e650925c",
+      "revId": "3f65e10ec7a7e1c39c8c0ab4a8764ad6b411b561",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
