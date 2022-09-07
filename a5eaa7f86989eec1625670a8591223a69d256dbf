@@ -119,6 +119,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39173c4c_b391e695",
+        "filename": "src/trace_processor/importers/common/track_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1945245
+      },
+      "writtenOn": "2022-09-07T15:10:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a9f2dacd_a3b6991c",
+      "range": {
+        "startLine": 374,
+        "startChar": 46,
+        "endLine": 375,
+        "endChar": 32
+      },
+      "revId": "a5eaa7f86989eec1625670a8591223a69d256dbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15cad141_a3a139fc",
@@ -227,6 +251,30 @@
       "side": 1,
       "message": "The Create* functions don\u0027t add any value being separate over inlining them into Intern* methods.",
       "parentUuid": "6649b955_06fba8fe",
+      "range": {
+        "startLine": 356,
+        "startChar": 0,
+        "endLine": 379,
+        "endChar": 1
+      },
+      "revId": "a5eaa7f86989eec1625670a8591223a69d256dbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b073af19_1b05c1d2",
+        "filename": "src/trace_processor/importers/common/track_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1945245
+      },
+      "writtenOn": "2022-09-07T15:10:15Z",
+      "side": 1,
+      "message": "Oh, okay. I thought that\u0027s the code structure we are following. I\u0027ll change that.",
+      "parentUuid": "d9067175_10e17428",
       "range": {
         "startLine": 356,
         "startChar": 0,
