@@ -181,6 +181,30 @@
       },
       "revId": "ea912b066dc0e4fac3a3a5536c3de25f90a68d1e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ef23945_f7194878",
+        "filename": "ui/src/frontend/recording/android_settings.ts",
+        "patchSetId": 23
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-09-07T09:04:28Z",
+      "side": 1,
+      "message": "I don\u0027t understand what you mean here.\n\nDo you mean replacing the \u0027unknown\u0027 field \nhttps://source.corp.google.com/android/external/perfetto/ui/src/common/recordingV2/recording_interfaces_v2.ts;l\u003d56\nwith an interface that can have several values, where each value has a type. Something like:\n\n```\nexport interface DataSource {\n  name: string;\n  descriptor: DescriptorOptions;\n}\n\ntype DescriptorOptions \u003d DataSourceDescriptor;\n\ninterface DataSourceDescriptor {\n  type: \u0027DATA_SOURCE_DESCRIPTOR\u0027,\n  value: unknown\n}\n```",
+      "parentUuid": "6f14d864_28511a0c",
+      "range": {
+        "startLine": 97,
+        "startChar": 22,
+        "endLine": 97,
+        "endChar": 69
+      },
+      "revId": "ea912b066dc0e4fac3a3a5536c3de25f90a68d1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
