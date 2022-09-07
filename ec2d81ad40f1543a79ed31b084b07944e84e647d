@@ -107,6 +107,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d91399c7_c7a82e39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-09-07T17:15:24Z",
+      "side": 1,
+      "message": "Agree, we should make it clear that this should not be used outside chromium (and that it will go away eventually).\n\n\u003e Removing the restriction on the producer side doesn\u0027t mean we have to remove it on the consumer side (inside chrome for devtools).\n\nTrue, except that such consumers can get confused if other consumers start tracing at the same time (via various callbacks/notifications etc).\n\n\u003e I can see the desire to separate that to a post SDK switch work item since its likely to be gnarly, although I\u0027m a bit worried that this might be complex to fully cover in the SDK given its fundamentally outside the SDK\u0027s design philosophy.\n\nWe\u0027ll need something \"good enough\". The Chrome side seems more complicated to me, because there isn\u0027t just a single data source to \"fix\", and some of these data sources have dependencies on platform-specific mechanisms (like communication with a system service via CrOS\u0027s dbus interface). Likely it would ultimately involve a combination of making some data sources (like stack sampling?) \"support\" concurrent sessions, while, for others, it may only be possible to limit them to one session at a time (maybe through a per-data-source mechanism?).",
+      "parentUuid": "15bb710c_46fd86a5",
+      "revId": "ec2d81ad40f1543a79ed31b084b07944e84e647d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40bdfef6_20b16157",
