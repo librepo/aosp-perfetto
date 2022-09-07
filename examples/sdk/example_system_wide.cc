@@ -15,6 +15,36 @@
  */
 
 // This example demonstrates system-wide tracing with Perfetto.
+//
+// To use it, first build the `traced` (tracing service) and `perfetto`
+// (consumer client) targets.
+// 1). Compile and run tracing service. Its a long running process / daemon.
+// `ninja -C out/default/ traced && ./out/default/traced`
+//
+// 2). Compile and run this file. This is main application to trace.
+// `ninja -C out/default/ example_system_wide`
+// `./out/default/example_system_wide`
+//
+// 3). Compile perfetto client, and use it to start a session and record trace
+//     in a file.
+// `./out/default/perfetto  -c /tmp/trace_config.txt --txt -o /tmp/trace_output`
+//
+// but before running that command, put following trace config (protobuf config)
+// in a file named `/tmp/trace_config.txt`
+// ---------------------
+// buffers: {
+//     size_kb: 63488
+// }
+// data_sources: {
+//     config {
+//         name: "track_event"
+//     }
+// }
+// duration_ms: 10000
+// ---------------------
+// After running the command above, trace will be saved in `/tmp/trace_output`
+// file. It is a binary content. We can read it using:
+// `./tools/traceconv text /tmp/trace_output`
 
 #include "trace_categories.h"
 
@@ -23,10 +53,12 @@
 #include <fstream>
 #include <thread>
 
+namespace {
+
 class Observer : public perfetto::TrackEventSessionObserver {
  public:
   Observer() { perfetto::TrackEvent::AddSessionObserver(this); }
-  ~Observer() { perfetto::TrackEvent::RemoveSessionObserver(this); }
+  ~Observer() override { perfetto::TrackEvent::RemoveSessionObserver(this); }
 
   void OnStart(const perfetto::DataSourceBase::StartArgs&) override {
     std::unique_lock<std::mutex> lock(mutex);
@@ -66,6 +98,8 @@ void DrawGame() {
   DrawPlayer(1);
   DrawPlayer(2);
 }
+
+}  // namespace
 
 int main(int, const char**) {
   InitializePerfetto();
