@@ -89,6 +89,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15bb710c_46fd86a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-09-07T15:52:11Z",
+      "side": 1,
+      "message": "I didn\u0027t realize we had decided to not update our DataSource during the migration itself. This was the missing context for me.\n\nRemoving the restriction on the producer side doesn\u0027t mean we have to remove it on the consumer side (inside chrome for devtools). However this still requires rewriting our internal DataSource to a SDK compliant one. I can see the desire to separate that to a post SDK switch work item since its likely to be gnarly, although I\u0027m a bit worried that this might be complex to fully cover in the SDK given its fundamentally outside the SDK\u0027s design philosophy.\n\nSo SGTM, but should we make it clear this is discouraged in our API we decide on?",
+      "parentUuid": "b8e4c3a4_50dbb5b4",
+      "revId": "ec2d81ad40f1543a79ed31b084b07944e84e647d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40bdfef6_20b16157",
