@@ -16,6 +16,23 @@
       "message": "Small fix, PTAL.",
       "revId": "aa46ad98b77a2200fd2fa3f4c49d18fe58fe0c32",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9373c1dd_d96ee95c",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2563,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-09-08T21:54:29Z",
+      "side": 1,
+      "message": "Would it also be worth testing this with an explicit lambda (in case we ever change how we handle/implement perfetto::Flow)?",
+      "revId": "aa46ad98b77a2200fd2fa3f4c49d18fe58fe0c32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
