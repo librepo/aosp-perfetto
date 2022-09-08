@@ -17,7 +17,6 @@ import {_TextDecoder} from 'custom_utils';
 import {defer, Deferred} from '../../base/deferred';
 
 import {AdbConnectionImpl} from './adb_connection_impl';
-import {buildAbdWebsocketCommand} from './adb_over_websocket_utils';
 import {ALLOW_USB_DEBUGGING} from './adb_targets_utils';
 import {RecordingError} from './recording_error_handling';
 import {
@@ -26,6 +25,7 @@ import {
   OnStreamCloseCallback,
   OnStreamDataCallback,
 } from './recording_interfaces_v2';
+import {buildAbdWebsocketCommand} from './targets/recording_utils';
 
 const textDecoder = new _TextDecoder();
 
