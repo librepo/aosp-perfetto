@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4568be29_d8779762",
+        "filename": "examples/sdk/example_system_wide.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-09-08T10:05:05Z",
+      "side": 1,
+      "message": "Can we use tracebox instead?\n\nhttps://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/tracebox/",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 57
+      },
+      "revId": "8d14259530efe40ae68f366fa2f5311f66fb9852",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2992413_85e73c87",
+        "filename": "examples/sdk/example_system_wide.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-09-08T10:05:05Z",
+      "side": 1,
+      "message": "This is also part of tracebox.",
+      "range": {
+        "startLine": 28,
+        "startChar": 15,
+        "endLine": 28,
+        "endChar": 23
+      },
+      "revId": "8d14259530efe40ae68f366fa2f5311f66fb9852",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f709cb3a_23eecb53",
+        "filename": "examples/sdk/example_system_wide.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-09-08T10:05:05Z",
+      "side": 1,
+      "message": "I think we want to recommend people load it into trace processor or the UI right? Why do we suggest text format?",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 47,
+        "endChar": 45
+      },
+      "revId": "8d14259530efe40ae68f366fa2f5311f66fb9852",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
