@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4834a265_ef3a63ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1944905
+      },
+      "writtenOn": "2022-09-08T11:35:10Z",
+      "side": 1,
+      "message": "Seems like the pipeline is unstable, which is causing the presubmit to fail. Will rebase once that is fixed",
+      "revId": "dbbcd66b7fcfe8bfaa6a0db8840838ca7e9b3385",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

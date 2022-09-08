@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99fb7324_bf894002",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1944905
+      },
+      "writtenOn": "2022-09-08T11:35:10Z",
+      "side": 1,
+      "message": "This briefly touches on why we need a metric on top of these traces: https://g3doc.corp.google.com/company/teams/android-crystalball/features/perfetto.md#perfettohelper-and-perfettolistener. Essentially for benchmark testing, I plan to use CrystalBall, which internally will use PerfettoListener to fetch these metrics, and validate if the avg runtime of the updatePowerState function is in limits.",
+      "parentUuid": "0433c609_593423d0",
+      "revId": "e891fba0afc76a4951af4863c231fa3d6069917a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51627ae6_15c88616",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-09-07T14:25:10Z",
       "side": 1,
       "message": "nit: `runtime_ms`?\n\nSeems more appropriate than latency -- is usually a measurement between two events, whereas this is really just the runtime of the method.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 32
+      },
+      "revId": "e891fba0afc76a4951af4863c231fa3d6069917a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00fa8fcd_37600a2e",
+        "filename": "protos/perfetto/metrics/android/android_display_frameworks.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1944905
+      },
+      "writtenOn": "2022-09-08T11:35:10Z",
+      "side": 1,
+      "message": "Changed to avg_runtime_ms",
+      "parentUuid": "51627ae6_15c88616",
       "range": {
         "startLine": 26,
         "startChar": 0,
@@ -64,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81688891_d10b8b55",
+        "filename": "protos/perfetto/metrics/metrics.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1944905
+      },
+      "writtenOn": "2022-09-08T11:35:10Z",
+      "side": 1,
+      "message": "Seems like that already exists. Added UpdatePowerState stats to that",
+      "parentUuid": "bb677421_ebedee8c",
+      "range": {
+        "startLine": 238,
+        "startChar": 11,
+        "endLine": 238,
+        "endChar": 35
+      },
+      "revId": "e891fba0afc76a4951af4863c231fa3d6069917a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d5b61df_582c9876",
@@ -87,6 +153,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc6247aa_6807e720",
+        "filename": "src/trace_processor/metrics/sql/android/android_display_frameworks.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1944905
+      },
+      "writtenOn": "2022-09-08T11:35:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d5b61df_582c9876",
+      "range": {
+        "startLine": 2,
+        "startChar": 13,
+        "endLine": 2,
+        "endChar": 17
+      },
+      "revId": "e891fba0afc76a4951af4863c231fa3d6069917a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a955ac43_df0b9fdf",
@@ -100,6 +190,30 @@
       "writtenOn": "2022-09-07T14:25:10Z",
       "side": 1,
       "message": "is this actually per frame? Or just an average?",
+      "range": {
+        "startLine": 17,
+        "startChar": 30,
+        "endLine": 17,
+        "endChar": 40
+      },
+      "revId": "e891fba0afc76a4951af4863c231fa3d6069917a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cc45b88_cc705ae4",
+        "filename": "src/trace_processor/metrics/sql/android/android_display_frameworks.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1944905
+      },
+      "writtenOn": "2022-09-08T11:35:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a955ac43_df0b9fdf",
       "range": {
         "startLine": 17,
         "startChar": 30,
