@@ -340,7 +340,7 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
   }
 
   renderAggregationHeaderCell(aggregation: Aggregation, removeItem: boolean):
-      m.Child {
+      m.Children {
     const column = aggregation.column;
     const popupItems: PopupMenuItem[] = [];
     const state = globals.state.nonSerializableState.pivotTableRedux;
@@ -418,11 +418,13 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
       popupItems.push(sliceAggregationsItem);
     }
 
-    return m(
-        'td', this.readableAggregationName(aggregation), m(PopupMenuButton, {
-          icon,
-          items: popupItems,
-        }));
+    return [
+      this.readableAggregationName(aggregation),
+      m(PopupMenuButton, {
+        icon,
+        items: popupItems,
+      }),
+    ];
   }
 
   showModal = false;
@@ -583,7 +585,16 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
                         {queryRequested: true}));
                   },
             }),
-            aggregationTableHeaders,
+            m(ReorderableCellGroup, {
+              cells: aggregationTableHeaders,
+              onReorder:
+                  (from: number, to: number, direction: DropDirection) => {
+                    globals.dispatch(Actions.changePivotTableAggregationOrder(
+                        {from, to, direction}));
+                    globals.dispatch(Actions.setPivotTableQueryRequested(
+                        {queryRequested: true}));
+                  },
+            }),
             m('td.menu', m(PopupMenuButton, {
                 icon: 'menu',
                 items: [{
