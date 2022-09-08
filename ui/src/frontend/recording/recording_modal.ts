@@ -14,10 +14,10 @@
 
 import * as m from 'mithril';
 
-import {EXTENSION_URL} from '../../common/recordingV2/chrome_utils';
 import {
   RecordingTargetV2,
 } from '../../common/recordingV2/recording_interfaces_v2';
+import {EXTENSION_URL} from '../../common/recordingV2/recording_utils';
 import {fullscreenModalContainer, ModalDefinition, showModal} from '../modal';
 import {CodeSnippet} from '../record_widgets';
 

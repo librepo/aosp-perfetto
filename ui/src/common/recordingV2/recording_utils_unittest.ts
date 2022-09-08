@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {isCrOS} from './chrome_target_factory';
+import {isCrOS} from './target_factories/chrome_target_factory';
 
 test('parse Chrome on Chrome OS user agent', () => {
   const userAgent = 'Mozilla/5.0 (X11; CrOS x86_64 14816.99.0) ' +
