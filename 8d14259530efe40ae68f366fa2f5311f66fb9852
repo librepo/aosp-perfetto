@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2320669d_f1392466",
+        "filename": "examples/sdk/example_system_wide.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-09-08T11:52:22Z",
+      "side": 1,
+      "message": "But by not using tracebox you\u0027ve lost traced_perf (so no ftrace in your system trace) and various other losses.\n\nI think it would be a lot better to include tracebox for usage and then reference docs about tracing or what it uses under the hood? That then let people know about traced and command line: https://perfetto.dev/docs/quickstart/android-tracing#recording-a-trace-through-the-cmdline\n\nThe example should work for the first thing people will use it for (ftrace data).\n\n\nOr another possible is to reference tracebox but then mention the roughly equivalent direct command (but I think just tracebox + link to perfetto docs should be fine).",
+      "parentUuid": "bdb22c4e_3ec46931",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 57
+      },
+      "revId": "8d14259530efe40ae68f366fa2f5311f66fb9852",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f2992413_85e73c87",
         "filename": "examples/sdk/example_system_wide.cc",
         "patchSetId": 2
