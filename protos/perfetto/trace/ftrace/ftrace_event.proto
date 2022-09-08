@@ -533,5 +533,7 @@ message FtraceEvent {
     DsiCmdFifoStatusFtraceEvent dsi_cmd_fifo_status = 428;
     DsiRxFtraceEvent dsi_rx = 429;
     DsiTxFtraceEvent dsi_tx = 430;
+    FuncgraphEntryFtraceEvent funcgraph_entry = 431;
+    FuncgraphExitFtraceEvent funcgraph_exit = 432;
   }
 }

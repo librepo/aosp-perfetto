@@ -122,8 +122,22 @@ bool MergeFieldInfo(const FtraceEvent::Field& ftrace_field,
   PERFETTO_DCHECK(!field->ftrace_size);
   PERFETTO_DCHECK(!field->ftrace_type);
 
-  if (!InferFtraceType(ftrace_field.type_and_name, ftrace_field.size,
-                       ftrace_field.is_signed, &field->ftrace_type)) {
+  // hack because the default type inference won't convert "unsigned long"
+  // to a pointer type.
+  if ((!strcmp("funcgraph_entry", event_name_for_debug) ||
+       !strcmp("funcgraph_exit", event_name_for_debug)) &&
+      (ftrace_field.type_and_name == "unsigned long func")) {
+    PERFETTO_LOG(
+        "ZXF: replacing func type for \"%s.%s\" (type:\"%s\" "
+        "size:%d "
+        "signed:%d)",
+        event_name_for_debug, field->ftrace_name,
+        ftrace_field.type_and_name.c_str(), ftrace_field.size,
+        ftrace_field.is_signed);
+    field->ftrace_type = kFtraceSymAddr64;
+
+  } else if (!InferFtraceType(ftrace_field.type_and_name, ftrace_field.size,
+                              ftrace_field.is_signed, &field->ftrace_type)) {
     PERFETTO_FATAL(
         "Failed to infer ftrace field type for \"%s.%s\" (type:\"%s\" "
         "size:%d "
@@ -296,6 +310,9 @@ bool InferFtraceType(const std::string& type_and_name,
     return true;
   }
 
+  // TODO(rsavitski): this needs to be more general.
+  // TODO(rsavitski): won't work with funcgraph_entry as it's an unsigned long
+  //
   // Kernel addresses that need symbolization via kallsyms. Only 64-bit kernels
   // are supported for now. 32-bit kernels seems to be going away.
   if ((base::StartsWith(type_and_name, "void*") ||

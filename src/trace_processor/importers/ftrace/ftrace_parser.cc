@@ -90,7 +90,7 @@ struct FtraceEventAndFieldId {
 // TODO(lalitm): going through this array is O(n) on a hot-path (see
 // ParseTypedFtraceToRaw). Consider changing this if we end up adding a lot of
 // events here.
-constexpr auto kKernelFunctionFields = std::array<FtraceEventAndFieldId, 3>{
+constexpr auto kKernelFunctionFields = std::array<FtraceEventAndFieldId, 5>{
     {FtraceEventAndFieldId{
          protos::pbzero::FtraceEvent::kSchedBlockedReasonFieldNumber,
          protos::pbzero::SchedBlockedReasonFtraceEvent::kCallerFieldNumber},
@@ -100,7 +100,14 @@ constexpr auto kKernelFunctionFields = std::array<FtraceEventAndFieldId, 3>{
              kFunctionFieldNumber},
      FtraceEventAndFieldId{
          protos::pbzero::FtraceEvent::kWorkqueueQueueWorkFieldNumber,
-         protos::pbzero::WorkqueueQueueWorkFtraceEvent::kFunctionFieldNumber}}};
+         protos::pbzero::WorkqueueQueueWorkFtraceEvent::kFunctionFieldNumber},
+
+     FtraceEventAndFieldId{
+         protos::pbzero::FtraceEvent::kFuncgraphEntryFieldNumber,
+         protos::pbzero::FuncgraphEntryFtraceEvent::kFuncFieldNumber},
+     FtraceEventAndFieldId{
+         protos::pbzero::FtraceEvent::kFuncgraphExitFieldNumber,
+         protos::pbzero::FuncgraphExitFtraceEvent::kFuncFieldNumber}}};
 
 std::string GetUfsCmdString(uint32_t ufsopcode, uint32_t gid) {
   std::string buffer;
@@ -869,6 +876,15 @@ util::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
         ParseI2cResultEvent(ts, pid, data);
         break;
       }
+
+      case FtraceEvent::kFuncgraphEntryFieldNumber: {
+        ParseFuncgraphEntry(ts, pid, data, seq_state);
+        break;
+      }
+      case FtraceEvent::kFuncgraphExitFieldNumber: {
+        ParseFuncgraphExit(ts, pid, data, seq_state);
+        break;
+      }
       default:
         break;
     }
@@ -1608,6 +1624,58 @@ void FtraceParser::ParseDirectReclaimEnd(int64_t timestamp,
       };
   context_->slice_tracker->End(timestamp, track_id, kNullStringId,
                                kNullStringId, args_inserter);
+}
+
+void FtraceParser::ParseFuncgraphEntry(
+    int64_t timestamp,
+    uint32_t pid,
+    ConstBytes blob,
+    PacketSequenceStateGeneration* seq_state) {
+  protos::pbzero::FuncgraphEntryFtraceEvent::Decoder evt(blob.data, blob.size);
+
+  auto* interned_string = seq_state->LookupInternedMessage<
+      protos::pbzero::InternedData::kKernelSymbolsFieldNumber,
+      protos::pbzero::InternedString>(static_cast<uint32_t>(evt.func()));
+  StringId name_id;
+  if (interned_string) {
+    protozero::ConstBytes str = interned_string->str();
+    name_id = context_->storage->InternString(
+        base::StringView(reinterpret_cast<const char*>(str.data), str.size));
+  } else {
+    base::StackString<255> slice_name("func=%#" PRIx64, evt.func());
+    name_id = context_->storage->InternString(slice_name.string_view());
+  }
+
+  UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
+  TrackId track = context_->track_tracker->InternThreadTrack(utid);
+
+  context_->slice_tracker->Begin(timestamp, track, kNullStringId, name_id);
+}
+
+void FtraceParser::ParseFuncgraphExit(
+    int64_t timestamp,
+    uint32_t pid,
+    ConstBytes blob,
+    PacketSequenceStateGeneration* seq_state) {
+  protos::pbzero::FuncgraphExitFtraceEvent::Decoder evt(blob.data, blob.size);
+
+  auto* interned_string = seq_state->LookupInternedMessage<
+      protos::pbzero::InternedData::kKernelSymbolsFieldNumber,
+      protos::pbzero::InternedString>(static_cast<uint32_t>(evt.func()));
+  StringId name_id;
+  if (interned_string) {
+    protozero::ConstBytes str = interned_string->str();
+    name_id = context_->storage->InternString(
+        base::StringView(reinterpret_cast<const char*>(str.data), str.size));
+  } else {
+    base::StackString<255> slice_name("func=%#" PRIx64, evt.func());
+    name_id = context_->storage->InternString(slice_name.string_view());
+  }
+
+  UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
+  TrackId track = context_->track_tracker->InternThreadTrack(utid);
+
+  context_->slice_tracker->End(timestamp, track, kNullStringId, name_id);
 }
 
 void FtraceParser::ParseWorkqueueExecuteStart(
