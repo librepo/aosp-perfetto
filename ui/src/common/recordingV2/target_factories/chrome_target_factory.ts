@@ -39,7 +39,7 @@ export class ChromeTargetFactory implements TargetFactory {
   constructor() {
     this.targets = [new ChromeTarget('Chrome', 'CHROME')];
     if (isCrOS(navigator.userAgent)) {
-      this.targets.push(new ChromeTarget('Chrome', 'CHROME_OS'));
+      this.targets.push(new ChromeTarget('ChromeOS', 'CHROME_OS'));
     }
   }
 
