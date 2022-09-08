@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bae5e0f_16bb983a",
+        "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
+        "patchSetId": 20
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-09-08T14:25:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5fb51fcb_f5900e49",
+      "range": {
+        "startLine": 95,
+        "startChar": 50,
+        "endLine": 95,
+        "endChar": 75
+      },
+      "revId": "5c50eba2a7d564383b10adf1bbe05a692e45e33d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d3a9acd_e135349c",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "Yes, I don\u0027t want to make multiple concurrent calls to QSS.",
       "parentUuid": "1d3a9acd_e135349c",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 5
+      },
+      "revId": "5c50eba2a7d564383b10adf1bbe05a692e45e33d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c180821_24f20369",
+        "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
+        "patchSetId": 20
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-09-08T14:25:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d67d24e7_9140deff",
       "range": {
         "startLine": 115,
         "startChar": 0,

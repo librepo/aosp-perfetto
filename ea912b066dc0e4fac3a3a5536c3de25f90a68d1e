@@ -205,6 +205,30 @@
       },
       "revId": "ea912b066dc0e4fac3a3a5536c3de25f90a68d1e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f4892d8_d488cbb1",
+        "filename": "ui/src/frontend/recording/android_settings.ts",
+        "patchSetId": 23
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-09-08T14:25:08Z",
+      "side": 1,
+      "message": "Resolved offline",
+      "parentUuid": "6ef23945_f7194878",
+      "range": {
+        "startLine": 97,
+        "startChar": 22,
+        "endLine": 97,
+        "endChar": 69
+      },
+      "revId": "ea912b066dc0e4fac3a3a5536c3de25f90a68d1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
