@@ -24,6 +24,10 @@ import {
 } from '../recording_utils';
 import {targetFactoryRegistry} from '../target_factory_registry';
 import {AndroidWebsocketTarget} from '../targets/android_websocket_target';
+import {
+  buildAbdWebsocketCommand,
+  WEBSOCKET_CLOSED_ABNORMALLY_CODE,
+} from '../targets/recording_utils';
 
 export const ANDROID_WEBSOCKET_TARGET_FACTORY = 'AndroidWebsocketTargetFactory';
 
