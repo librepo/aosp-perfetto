@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdb22c4e_3ec46931",
+        "filename": "examples/sdk/example_system_wide.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-09-08T11:07:14Z",
+      "side": 1,
+      "message": "One additional goal of this example_system_wide.cc is to explain how tracing works.. and to explain which component does what..\n\nUsing `traced` and `perfetto` separately is really helpful in explaining their role, and help connects the dot of \"life of tracing\". On the other hand, tracebox hides the details.",
+      "parentUuid": "4568be29_d8779762",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 57
+      },
+      "revId": "8d14259530efe40ae68f366fa2f5311f66fb9852",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2992413_85e73c87",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb71f8c8_160ea0d6",
+        "filename": "examples/sdk/example_system_wide.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-09-08T11:07:14Z",
+      "side": 1,
+      "message": "Answered above.",
+      "parentUuid": "f2992413_85e73c87",
+      "range": {
+        "startLine": 28,
+        "startChar": 15,
+        "endLine": 28,
+        "endChar": 23
+      },
+      "revId": "8d14259530efe40ae68f366fa2f5311f66fb9852",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f709cb3a_23eecb53",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-09-08T10:05:05Z",
       "side": 1,
       "message": "I think we want to recommend people load it into trace processor or the UI right? Why do we suggest text format?",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 47,
+        "endChar": 45
+      },
+      "revId": "8d14259530efe40ae68f366fa2f5311f66fb9852",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16a242c6_472a6fd0",
+        "filename": "examples/sdk/example_system_wide.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-09-08T11:07:14Z",
+      "side": 1,
+      "message": "I see of these `example.cc` file as playground for trying out different macros and different things.. I would want to see the value as quickly as possible.... and to see what all actual packets are being emitted.\n\nThe trace-processor or UI doesn\u0027t add much value for such trivial example. There is already a comment about perfetto UI being an additional option to visualize these traces.",
+      "parentUuid": "f709cb3a_23eecb53",
       "range": {
         "startLine": 46,
         "startChar": 8,
