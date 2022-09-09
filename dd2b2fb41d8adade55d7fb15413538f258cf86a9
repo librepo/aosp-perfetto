@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bf0f51d_160a4260",
+        "filename": "src/trace_processor/importers/common/track_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-09T15:11:07Z",
+      "side": 1,
+      "message": "Shouldn\u0027t the uid also be used to distinguish the track?",
+      "range": {
+        "startLine": 344,
+        "startChar": 42,
+        "endLine": 344,
+        "endChar": 75
+      },
+      "revId": "dd2b2fb41d8adade55d7fb15413538f258cf86a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
