@@ -22,6 +22,30 @@
       },
       "revId": "c96dd6e05a6ec0466b8822883b5a19a18b88d0b5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ef70a2c_a723799e",
+        "filename": "gn/perfetto.gni",
+        "patchSetId": 2
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-09-09T14:07:48Z",
+      "side": 1,
+      "message": "Makes sense. Fixed.",
+      "parentUuid": "65731d85_9dbe484f",
+      "range": {
+        "startLine": 215,
+        "startChar": 6,
+        "endLine": 215,
+        "endChar": 17
+      },
+      "revId": "c96dd6e05a6ec0466b8822883b5a19a18b88d0b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
