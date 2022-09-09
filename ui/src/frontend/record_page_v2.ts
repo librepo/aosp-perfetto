@@ -68,7 +68,6 @@ import {RecordingSectionAttrs} from './recording/recording_sections';
 import {RecordingSettings} from './recording/recording_settings';
 import {
   FORCE_RESET_MESSAGE,
-  getWebsocketTargetFactory,
 } from './recording/recording_ui_utils';
 
 const START_RECORDING_MESSAGE = 'Start Recording';
@@ -151,10 +150,6 @@ function addNewTargetModal() {
     }
   };
 
-  const onWebsocketPathChange = (websocketPath: string) => {
-    getWebsocketTargetFactory().tryEstablishWebsocket(websocketPath);
-  };
-
   const getMultipleTargetsSelection = (targets: RecordingTargetV2[]) => {
     return targetSelection(targets, /* defaultSelectedIndex */ -1, {
       attributes: {size: targets.length, multiple: 'multiple'},
@@ -165,7 +160,6 @@ function addNewTargetModal() {
   return {
     ...addNewTarget(
         onConnectNewTarget,
-        onWebsocketPathChange,
         () => controller.onStartRecordingPressed(),
         getMultipleTargetsSelection),
     onClose: () => shouldDisplayTargetModal = false,

@@ -55,6 +55,7 @@ export class HostOsTarget implements RecordingTargetV2 {
 
     this.websocket = new WebSocket(websocketUrl);
     this.websocket.onclose = this.onClose.bind(this);
+    this.websocket.onerror = this.onError.bind(this);
   }
 
   getInfo(): HostOsTargetInfo {
@@ -123,6 +124,13 @@ export class HostOsTarget implements RecordingTargetV2 {
               this.getUrl()} error above, if present. It occurs when ` +
           'checking the connection to the local Websocket server.');
     }
+    this.disconnect();
+  }
+
+  // 'onError' gets called when the websocketURL where the UI tries to connect
+  // is disallowed by the Content Security Policy. In this case, we disconnect
+  // the target.
+  private onError(): void {
     this.disconnect();
   }
 }
