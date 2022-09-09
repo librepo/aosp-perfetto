@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1802826_9129c017",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-09T17:56:45Z",
+      "side": 1,
+      "message": "Lost LGTM because I added some files: PTAL again.",
+      "revId": "7d4c280f7b1709167babb3423af667a5fb3a78b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

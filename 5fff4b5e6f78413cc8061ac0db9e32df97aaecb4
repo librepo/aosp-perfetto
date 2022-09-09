@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f668468_5daf167b",
+        "filename": "docs/design-docs/batch-trace-processor.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-09T17:56:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05298b56_d359cf36",
+      "range": {
+        "startLine": 7,
+        "startChar": 52,
+        "endLine": 7,
+        "endChar": 54
+      },
+      "revId": "5fff4b5e6f78413cc8061ac0db9e32df97aaecb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97c8ea00_d702246a",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-09-08T14:09:54Z",
       "side": 1,
       "message": "nit: trails off. Did you still want this paragraph",
+      "range": {
+        "startLine": 42,
+        "startChar": 25,
+        "endLine": 42,
+        "endChar": 36
+      },
+      "revId": "5fff4b5e6f78413cc8061ac0db9e32df97aaecb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25b842b5_122b6d28",
+        "filename": "docs/design-docs/batch-trace-processor.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-09T17:56:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97c8ea00_d702246a",
       "range": {
         "startLine": 42,
         "startChar": 25,
@@ -104,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8168f4cd_01e69207",
+        "filename": "docs/design-docs/batch-trace-processor.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-09T17:56:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46f2ddc2_e9ff6a02",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 3
+      },
+      "revId": "5fff4b5e6f78413cc8061ac0db9e32df97aaecb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05c6be25_1112d76e",
@@ -127,6 +199,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c15f57fb_52271d51",
+        "filename": "docs/design-docs/batch-trace-processor.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-09T17:56:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05c6be25_1112d76e",
+      "range": {
+        "startLine": 114,
+        "startChar": 58,
+        "endLine": 114,
+        "endChar": 59
+      },
+      "revId": "5fff4b5e6f78413cc8061ac0db9e32df97aaecb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c801cb9_1cea8650",
@@ -140,6 +236,30 @@
       "writtenOn": "2022-09-08T14:09:54Z",
       "side": 1,
       "message": "nit: silently",
+      "range": {
+        "startLine": 150,
+        "startChar": 40,
+        "endLine": 150,
+        "endChar": 46
+      },
+      "revId": "5fff4b5e6f78413cc8061ac0db9e32df97aaecb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b51a56b9_6aa77702",
+        "filename": "docs/design-docs/batch-trace-processor.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-09T17:56:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c801cb9_1cea8650",
       "range": {
         "startLine": 150,
         "startChar": 40,
