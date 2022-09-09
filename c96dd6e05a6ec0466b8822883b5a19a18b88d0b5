@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65731d85_9dbe484f",
+        "filename": "gn/perfetto.gni",
+        "patchSetId": 2
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-09-09T13:59:30Z",
+      "side": 1,
+      "message": "Why are we checking for this? is_android should be mutually exclusive with is_win and is_mac, right?\n\nhttps://cs.android.com/android/platform/superproject/+/master:external/perfetto/gn/standalone/BUILDCONFIG.gn;l\u003d34;drc\u003de0e3b31fa10cd54c14bc41d11ef87d2e3a1e3133",
+      "range": {
+        "startLine": 215,
+        "startChar": 6,
+        "endLine": 215,
+        "endChar": 17
+      },
+      "revId": "c96dd6e05a6ec0466b8822883b5a19a18b88d0b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
