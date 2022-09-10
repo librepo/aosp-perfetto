@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5d688b7_7dba10f5",
+        "filename": "examples/sdk/example_system_wide.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-09-10T10:56:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2320669d_f1392466",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 57
+      },
+      "revId": "8d14259530efe40ae68f366fa2f5311f66fb9852",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2992413_85e73c87",
