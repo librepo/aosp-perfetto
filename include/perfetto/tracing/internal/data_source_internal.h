@@ -111,6 +111,16 @@ struct DataSourceState {
   // the following slots.
   uint32_t interceptor_id = 0;
 
+  enum DataSourceInstanceState {
+    NOT_STARTED,
+    CONFIGURED,
+    STARTED,
+    STOPPING,
+    STOPPED
+  };
+
+  DataSourceInstanceState state = NOT_STARTED;
+
   // This lock is not held to implement Trace() and it's used only if the trace
   // code wants to access its own data source state.
   // This is to prevent that accessing the data source on an arbitrary embedder
