@@ -116,6 +116,18 @@ struct TracingInitArgs {
   // callback instead of being logged directly.
   LogMessageCallback log_message_callback = nullptr;
 
+  // When this flag is OFF, we cannot have multiple concurrent tracing sessions.
+  // When a tracing session is already running and if we attempt to start
+  // another, it will fail unless it is more important than already running
+  // session. In that case, the existing session will be stopped and new one
+  // will be started.
+  // Importance Order:
+  //    Backends: kCustomBackend > kInProcessBackend > kSystemBackend.
+  // Note that, even when this flag is true but a custom data source doesn't
+  // support concurrent_sessions, then concurrent instances of those data
+  // sources will be not be created.
+  bool support_concurrent_sessions = true;
+
  protected:
   friend class Tracing;
   friend class internal::TracingMuxerImpl;

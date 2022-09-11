@@ -176,6 +176,7 @@ class DataSource : public DataSourceBase {
   // drop data on shared memory overruns.
   constexpr static BufferExhaustedPolicy kBufferExhaustedPolicy =
       BufferExhaustedPolicy::kDrop;
+  static constexpr bool kSupportsMultipleInstances = false;
 
   // Argument passed to the lambda function passed to Trace() (below).
   class TraceContext {
@@ -466,9 +467,11 @@ class DataSource : public DataSourceBase {
       return std::unique_ptr<DataSourceBase>(
           new DataSourceType(constructor_args...));
     };
+    auto support_multiple_instances =
+        DataSourceType::kSupportsMultipleInstances;
     auto* tracing_impl = internal::TracingMuxer::Get();
-    return tracing_impl->RegisterDataSource(descriptor, factory,
-                                            &static_state_);
+    return tracing_impl->RegisterDataSource(
+        descriptor, factory, support_multiple_instances, &static_state_);
   }
 
   // Updates the data source descriptor.
