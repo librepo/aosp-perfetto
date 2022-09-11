@@ -259,6 +259,7 @@ void TracingMuxerImpl::ProducerImpl::SetupDataSource(
     DataSourceInstanceID id,
     const DataSourceConfig& cfg) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
+  PERFETTO_LOG("TracingMuxerImpl::ProducerImpl::SetupDataSource");
   if (!muxer_)
     return;
   muxer_->SetupDataSource(
@@ -268,6 +269,7 @@ void TracingMuxerImpl::ProducerImpl::SetupDataSource(
 void TracingMuxerImpl::ProducerImpl::StartDataSource(DataSourceInstanceID id,
                                                      const DataSourceConfig&) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
+  PERFETTO_LOG("TracingMuxerImpl::ProducerImpl::StartDataSource");
   if (!muxer_)
     return;
   muxer_->StartDataSource(backend_id_, id);
@@ -877,6 +879,7 @@ void TracingMuxerImpl::Initialize(const TracingInitArgs& args) {
 bool TracingMuxerImpl::RegisterDataSource(
     const DataSourceDescriptor& descriptor,
     DataSourceFactory factory,
+    bool support_multiple_instances,
     DataSourceStaticState* static_state) {
   // Ignore repeated registrations.
   if (static_state->index != kMaxDataSources)
@@ -903,11 +906,12 @@ bool TracingMuxerImpl::RegisterDataSource(
   hash.Update(base::GetWallTimeNs().count());
   static_state->id = hash.digest() ? hash.digest() : 1;
 
-  task_runner_->PostTask([this, descriptor, factory, static_state] {
+  task_runner_->PostTask([this, descriptor, factory, static_state, support_multiple_instances] {
     data_sources_.emplace_back();
     RegisteredDataSource& rds = data_sources_.back();
     rds.descriptor = descriptor;
     rds.factory = factory;
+    rds.support_multiple_instances = support_multiple_instances;
     rds.static_state = static_state;
 
     UpdateDataSourceOnAllBackends(rds, /*is_changed=*/false);
@@ -1066,6 +1070,26 @@ void TracingMuxerImpl::SetupDataSource(TracingBackendId backend_id,
   }
 }
 
+#pragma GCC diagnostic ignored "-Wunreachable-code-return"
+#pragma GCC diagnostic ignored "-Wunreachable-code"
+
+// Is backend_type1 more important than backend_type2 ?
+// Importance order: kCustomBackend > kInProcessBackend > kSystemBackend
+static bool IsMoreImportantBackend(BackendType backend_type1,
+                                 BackendType backend_type2) {
+  // return true;
+  switch (backend_type1) {
+    case kCustomBackend:
+      return backend_type2 != kCustomBackend;
+    case kInProcessBackend:
+      return backend_type2 == kSystemBackend;
+    case kSystemBackend:
+    case kUnspecifiedBackend:
+      return false;
+  }
+  return false;
+}
+
 TracingMuxerImpl::FindDataSourceRes TracingMuxerImpl::SetupDataSourceImpl(
     const RegisteredDataSource& rds,
     TracingBackendId backend_id,
@@ -1077,6 +1101,44 @@ TracingMuxerImpl::FindDataSourceRes TracingMuxerImpl::SetupDataSourceImpl(
     TracingSessionGlobalID startup_session_id) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   DataSourceStaticState& static_state = *rds.static_state;
+
+  if (!rds.support_multiple_instances) {
+    for (uint32_t i = 0; i < kMaxDataSourceInstances; i++) {
+      auto* instance = static_state.TryGet(i);
+      if (!instance) continue;
+      auto* internal_state =
+          reinterpret_cast<DataSourceState*>(&static_state.instances[i]);
+      bool need_to_stop_other_ds = false;
+      {
+        std::lock_guard<std::recursive_mutex> guard(internal_state->lock);
+        if (!internal_state->data_source && !internal_state->trace_lambda_enabled)
+          continue;
+        bool is_more_important = IsMoreImportantBackend(
+            backends_[backend_id].type, backends_[internal_state->backend_id].type);
+        if (!is_more_important) return FindDataSourceRes();
+        switch(internal_state->state) {
+          case DataSourceState::NOT_STARTED:
+          case DataSourceState::STOPPED: break;
+          case DataSourceState::CONFIGURED:
+            internal_state->data_source.reset();
+            break;
+          case DataSourceState::STARTED:
+            need_to_stop_other_ds = true;
+            // FallThrough Intended.
+          case DataSourceState::STOPPING: {
+            if (internal_state->trace_lambda_enabled) {
+              internal_state->trace_lambda_enabled = false;
+              ++this->generation_;
+            }
+            break;
+          }
+        }
+      } // unlocked `internal_state->lock`.
+      if (need_to_stop_other_ds) {
+        StopDataSource_AsyncBegin(internal_state->backend_id, internal_state->data_source_instance_id);
+      }
+    }
+  }
 
   for (uint32_t i = 0; i < kMaxDataSourceInstances; i++) {
     // Find a free slot.
@@ -1147,6 +1209,7 @@ TracingMuxerImpl::FindDataSourceRes TracingMuxerImpl::SetupDataSourceImpl(
     DataSourceBase::SetupArgs setup_args;
     setup_args.config = &cfg;
     setup_args.internal_instance_index = i;
+    internal_state->state = DataSourceState::CONFIGURED;
     internal_state->data_source->OnSetup(setup_args);
     return FindDataSourceRes(&static_state, internal_state, i);
   }
@@ -1231,8 +1294,12 @@ void TracingMuxerImpl::StartDataSourceImpl(const FindDataSourceRes& ds) {
   std::lock_guard<std::recursive_mutex> guard(ds.internal_state->lock);
   if (ds.internal_state->interceptor)
     ds.internal_state->interceptor->OnStart({});
-  ds.internal_state->trace_lambda_enabled = true;
-  ds.internal_state->data_source->OnStart(start_args);
+  ds.internal_state->trace_lambda_enabled = (ds.internal_state->data_source != nullptr);
+  if (ds.internal_state->state == DataSourceState::CONFIGURED)
+    ds.internal_state->state = DataSourceState::STARTED;
+  if (ds.internal_state->data_source) {
+    ds.internal_state->data_source->OnStart(start_args);
+  }
 }
 
 // Called by the service of one of the backends.
@@ -1275,9 +1342,13 @@ void TracingMuxerImpl::StopDataSource_AsyncBeginImpl(
 
   {
     std::lock_guard<std::recursive_mutex> guard(ds.internal_state->lock);
+    if (ds.internal_state->state == DataSourceState::STARTED)
+      ds.internal_state->state = DataSourceState::STOPPING;
     if (ds.internal_state->interceptor)
       ds.internal_state->interceptor->OnStop({});
-    ds.internal_state->data_source->OnStop(stop_args);
+    if (ds.internal_state->data_source) {
+      ds.internal_state->data_source->OnStop(stop_args);
+    }
   }
 
   // If the embedder hasn't called StopArgs.HandleStopAsynchronously() run the
@@ -1319,6 +1390,8 @@ void TracingMuxerImpl::StopDataSource_AsyncEnd(TracingBackendId backend_id,
   {
     std::lock_guard<std::recursive_mutex> guard(ds.internal_state->lock);
     ds.internal_state->trace_lambda_enabled = false;
+    if (ds.internal_state->state == DataSourceState::STOPPING)
+      ds.internal_state->state = DataSourceState::STOPPED;
     ds.internal_state->data_source.reset();
     ds.internal_state->interceptor.reset();
     startup_buffer_reservation =
@@ -1396,8 +1469,10 @@ void TracingMuxerImpl::ClearDataSourceIncrementalState(
 
   {
     std::lock_guard<std::recursive_mutex> guard(ds.internal_state->lock);
-    ds.internal_state->data_source->WillClearIncrementalState(
-        clear_incremental_state_args);
+    if (ds.internal_state->data_source) {
+      ds.internal_state->data_source->WillClearIncrementalState(
+          clear_incremental_state_args);
+    }
   }
 
   // Make DataSource::TraceContext::GetIncrementalState() eventually notice that

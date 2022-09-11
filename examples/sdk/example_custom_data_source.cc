@@ -39,14 +39,25 @@ namespace {
 // automatically created and destroyed by Perfetto.
 class CustomDataSource : public perfetto::DataSource<CustomDataSource> {
  public:
+  CustomDataSource() {
+    PERFETTO_LOG("CustomDataSource::CustomDataSource");
+  }
+  ~CustomDataSource() override {
+    PERFETTO_LOG("~CustomDataSource");
+  }
   void OnSetup(const SetupArgs&) override {
+    PERFETTO_LOG("CustomDataSource::OnSetup");
     // Use this callback to apply any custom configuration to your data source
     // based on the TraceConfig in SetupArgs.
   }
 
   // Optional callbacks for tracking the lifecycle of the data source.
-  void OnStart(const StartArgs&) override {}
-  void OnStop(const StopArgs&) override {}
+  void OnStart(const StartArgs&) override {
+    PERFETTO_LOG("CustomDataSource::OnStart");
+  }
+  void OnStop(const StopArgs&) override {
+    PERFETTO_LOG("CustomDataSource::OnStop");
+  }
 };
 
 void InitializePerfetto() {
@@ -79,7 +90,7 @@ std::unique_ptr<perfetto::TracingSession> StartTracing() {
   return tracing_session;
 }
 
-void StopTracing(std::unique_ptr<perfetto::TracingSession> tracing_session) {
+void StopTracing(const char* filename, std::unique_ptr<perfetto::TracingSession> tracing_session) {
   // Flush to make sure the last written event ends up in the trace.
   CustomDataSource::Trace(
       [](CustomDataSource::TraceContext ctx) { ctx.Flush(); });
@@ -92,7 +103,6 @@ void StopTracing(std::unique_ptr<perfetto::TracingSession> tracing_session) {
   // Note: To save memory with longer traces, you can tell Perfetto to write
   // directly into a file by passing a file descriptor into Setup() above.
   std::ofstream output;
-  const char* filename = "example_custom_data_source.pftrace";
   output.open(filename, std::ios::out | std::ios::binary);
   output.write(&trace_data[0], static_cast<std::streamsize>(trace_data.size()));
   output.close();
@@ -109,15 +119,36 @@ PERFETTO_DEFINE_DATA_SOURCE_STATIC_MEMBERS(CustomDataSource);
 
 int main(int, const char**) {
   InitializePerfetto();
-  auto tracing_session = StartTracing();
+  auto tracing_session1 = StartTracing();
 
   // Write an event using our custom data source.
   CustomDataSource::Trace([](CustomDataSource::TraceContext ctx) {
     auto packet = ctx.NewTracePacket();
     packet->set_timestamp(42);
-    packet->set_for_testing()->set_str("Hello world!");
+    packet->set_for_testing()->set_str("Hello world1");
   });
 
-  StopTracing(std::move(tracing_session));
+  auto tracing_session2 = StartTracing();
+
+  CustomDataSource::Trace([](CustomDataSource::TraceContext ctx) {
+    auto packet = ctx.NewTracePacket();
+    packet->set_timestamp(42);
+    packet->set_for_testing()->set_str("Hello world2!");
+  });
+
+  StopTracing("example_custom_data_source2.pftrace", std::move(tracing_session2));
+
+  StopTracing("example_custom_data_source1.pftrace", std::move(tracing_session1));
+
+  auto tracing_session3 = StartTracing();
+
+  CustomDataSource::Trace([](CustomDataSource::TraceContext ctx) {
+    auto packet = ctx.NewTracePacket();
+    packet->set_timestamp(42);
+    packet->set_for_testing()->set_str("Hello world3!");
+  });
+
+  StopTracing("example_custom_data_source3.pftrace", std::move(tracing_session3));
+
   return 0;
 }
