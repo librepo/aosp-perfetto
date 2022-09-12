@@ -38,7 +38,7 @@ const char kAndroidGameInterventionListFileName[] =
 // making the descriptor static
 const ProbesDataSource::Descriptor
     AndroidGameInterventionListDataSource::descriptor = {
-        /* name */ "android.game_interventions",
+        /* name */ "android.game_intervention_list",
         /* flags */ Descriptor::kFlagsNone,
         /* fill_descriptor_func */ nullptr,
 };
