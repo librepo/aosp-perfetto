@@ -242,6 +242,8 @@ declare_args() {
   enable_perfetto_x64_cpu_opt =
       current_cpu == "x64" && is_linux && !is_wasm &&
       perfetto_build_standalone && !is_perfetto_build_generator
+
+  enable_perfetto_consumer_ipc_system_backend = true
 }
 
 declare_args() {

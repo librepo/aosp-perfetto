@@ -38,6 +38,7 @@ void InitializePerfetto() {
   // are going to use the in-process tracing service, which only includes in-app
   // events.
   args.backends = perfetto::kInProcessBackend;
+  args.backends |= perfetto::kSystemBackend;
 
   perfetto::Tracing::Initialize(args);
   perfetto::TrackEvent::Register();
