@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "320525e2_f1ef790c",
+        "filename": "gn/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-09-12T17:28:05Z",
+      "side": 1,
+      "message": "We already have enable_perfetto_ipc\n\nwhich is used around the code base to avoid calling into IPC related code:\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/src/tracing/test/api_test_support.cc;l\u003d77;drc\u003ddfa1591e20f3908f5e57f4bd3ceff0968747dbd6\n\nAs well as when to link code: https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/BUILD.gn;l\u003d283;drc\u003d6a641aa713dbdd49b4b46b23ce1d7517a714d236\n\nShould we be doing something like this here?\n\nSuch that rather then adding a CHECK(FATAL) we instead check\n\nENABLED_PERFETTO_CONSUMER_IPC and then avoid the calls and also linking them at all?\n\nHere we still take the compile penalty and assume the linker removes them, I\u0027m not sure how difficult this is so this isn\u0027t a strict requirement, but I believe we originally had plans to do this such that you could add/remove either consumer or producer.\n\nI\u0027m not an expert in BUILD file manipulation though so I will defer a bit here.",
+      "revId": "b5f2ed9e499dc582528429a0238448b196fa5520",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
