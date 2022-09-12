@@ -16,6 +16,23 @@
       "message": "Hey Lalit, Can you/someone from your team please review this?\n\nThe motivation here is to add a new field to the existing `display_metric`, which will help us track the performance of the traces it is linked to",
       "revId": "1a83fb809f1d3f788852f0605d5fa4b67333778a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd0e469d_038afa84",
+        "filename": "src/trace_processor/metrics/sql/android/display_metrics.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1944905
+      },
+      "writtenOn": "2022-09-12T11:05:37Z",
+      "side": 1,
+      "message": "I am worried that anyone can add a trace with the same name and make this metric noisy. Is there any recommendation on how can I ensure that this is coming from the system-server process? Perhaps some join with the track table? I did see we take a join for the hwui metrics to compute draw_frame_avg, but unsure if we need that here",
+      "revId": "1a83fb809f1d3f788852f0605d5fa4b67333778a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
