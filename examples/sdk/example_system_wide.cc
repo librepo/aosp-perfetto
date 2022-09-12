@@ -61,6 +61,7 @@
 #include <condition_variable>
 #include <fstream>
 #include <thread>
+#include <iostream>
 
 namespace {
 
@@ -96,16 +97,31 @@ void InitializePerfetto() {
   perfetto::TrackEvent::Register();
 }
 
-void DrawPlayer(int player_number) {
-  TRACE_EVENT("rendering", "DrawPlayer", "player_number", player_number);
-  // Sleep to simulate a long computation.
-  std::this_thread::sleep_for(std::chrono::milliseconds(500));
+uint64_t GetBootTimeNs() {
+  return static_cast<uint64_t>(perfetto::base::GetBootTimeNs().count());
 }
 
-void DrawGame() {
-  TRACE_EVENT("rendering", "DrawGame");
-  DrawPlayer(1);
-  DrawPlayer(2);
+uint64_t WithInternedString() {
+  constexpr size_t times = 1000000;
+  auto t1 = GetBootTimeNs();
+  for (size_t i = 0; i < times; i++)
+    TRACE_EVENT_INSTANT("rendering", "EventName");
+  auto t2 = GetBootTimeNs();
+  return (t2 - t1 ) / times;
+}
+
+uint64_t WithoutInternedString() {
+  constexpr size_t times = 1000000;
+  std::vector<std::string> a(times);
+  for (size_t i = 0; i < times; i++) {
+    a[i] = "Event" + std::to_string(i);
+  }
+  auto t1 = GetBootTimeNs();
+  for (size_t i = 0; i < times; i++) {
+    TRACE_EVENT_INSTANT("rendering", perfetto::DynamicString{a[i].c_str()});
+  }
+  auto t2 = GetBootTimeNs();
+  return (t2 - t1 ) / times;
 }
 
 }  // namespace
@@ -120,7 +136,9 @@ int main(int, const char**) {
   // Note that we don't start and stop tracing here; for system-wide tracing
   // this needs to be done through the "perfetto" command line tool or the
   // Perfetto UI (https://ui.perfetto.dev).
-  DrawGame();
+
+  std::cout << "CostOfInternedString = " << WithInternedString() << std::endl;
+  std::cout << "CostOfNonInternedString = " << WithoutInternedString() << std::endl;
 
   // Make sure the last event is closed for this example.
   perfetto::TrackEvent::Flush();

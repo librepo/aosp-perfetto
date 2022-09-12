@@ -29,6 +29,8 @@
 #include <chrono>
 #include <fstream>
 #include <thread>
+#include <iostream>
+#include <vector>
 
 namespace {
 
@@ -78,22 +80,31 @@ void StopTracing(std::unique_ptr<perfetto::TracingSession> tracing_session) {
       "text form, run `./tools/traceconv text example.pftrace`");
 }
 
-void DrawPlayer(int player_number) {
-  TRACE_EVENT("rendering", "DrawPlayer", "player_number", player_number);
-  // Sleep to simulate a long computation.
-  std::this_thread::sleep_for(std::chrono::milliseconds(500));
+uint64_t GetBootTimeNs() {
+  return static_cast<uint64_t>(perfetto::base::GetBootTimeNs().count());
 }
 
-void DrawGame() {
-  // This is an example of an unscoped slice, which begins and ends at specific
-  // points (instead of at the end of the current block scope).
-  TRACE_EVENT_BEGIN("rendering", "DrawGame");
-  DrawPlayer(1);
-  DrawPlayer(2);
-  TRACE_EVENT_END("rendering");
+uint64_t WithInternedString() {
+  constexpr size_t times = 1000000;
+  auto t1 = GetBootTimeNs();
+  for (size_t i = 0; i < times; i++)
+    TRACE_EVENT_INSTANT("rendering", "EventName");
+  auto t2 = GetBootTimeNs();
+  return (t2 - t1 ) / times;
+}
 
-  // Record the rendering framerate as a counter sample.
-  TRACE_COUNTER("rendering", "Framerate", 120);
+uint64_t WithoutInternedString() {
+  constexpr size_t times = 1000000;
+  std::vector<std::string> a(times);
+  for (size_t i = 0; i < times; i++) {
+    a[i] = "Event" + std::to_string(i);
+  }
+  auto t1 = GetBootTimeNs();
+  for (size_t i = 0; i < times; i++) {
+    TRACE_EVENT_INSTANT("rendering", perfetto::DynamicString{a[i].c_str()});
+  }
+  auto t2 = GetBootTimeNs();
+  return (t2 - t1 ) / times;
 }
 
 }  // namespace
@@ -101,16 +112,8 @@ void DrawGame() {
 int main(int, const char**) {
   InitializePerfetto();
   auto tracing_session = StartTracing();
-
-  // Give a custom name for the traced process.
-  perfetto::ProcessTrack process_track = perfetto::ProcessTrack::Current();
-  perfetto::protos::gen::TrackDescriptor desc = process_track.Serialize();
-  desc.mutable_process()->set_process_name("Example");
-  perfetto::TrackEvent::SetTrackDescriptor(process_track, desc);
-
-  // Simulate some work that emits trace events.
-  DrawGame();
-
+  std::cout << "CostOfInternedString = " << WithInternedString() << std::endl;
+  std::cout << "CostOfNonInternedString = " << WithoutInternedString() << std::endl;
   StopTracing(std::move(tracing_session));
   return 0;
 }
