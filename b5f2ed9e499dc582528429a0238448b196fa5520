@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f46183e6_519ced4d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-09-12T20:50:59Z",
+      "side": 1,
+      "message": "Please update this to refer to the new buildflag this introduces.\n\nReducing the binary size is an effect of the change you make, but it\u0027s also important to mention what is actually changing to make this happen 😊.",
+      "revId": "b5f2ed9e499dc582528429a0238448b196fa5520",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "320525e2_f1ef790c",
         "filename": "gn/BUILD.gn",
         "patchSetId": 3
