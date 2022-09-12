@@ -22,6 +22,30 @@
       },
       "revId": "63a00f744aa62ae86ed4b903026d16a45ae1830b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c232d4e_c0d99105",
+        "filename": "examples/sdk/example_system_wide.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-09-12T15:23:19Z",
+      "side": 1,
+      "message": "I updated the message a bit, but still kept the `traced` and `perfetto` separate.\nI understand the `tracebox` command takes care of everything but when you start the application first, it hangs on retrying \"Unable to connect to the service\"..\nHence we need 3 steps : 1). Start tracing service, 2). Start main application, 3). Start the tracing session via consumer.\n\nIt looks fine to me for now. If it doesn\u0027t look fine, we can bikeshed on it offline and fix it later.",
+      "parentUuid": "8445390a_71a46a42",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 29
+      },
+      "revId": "63a00f744aa62ae86ed4b903026d16a45ae1830b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
