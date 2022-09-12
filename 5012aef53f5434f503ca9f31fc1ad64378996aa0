@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63eed8d4_05da4f76",
+        "filename": "ui/src/common/comparator_builder.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-09-12T16:21:10Z",
+      "side": 1,
+      "message": "Nit. Triple equals?",
+      "revId": "5012aef53f5434f503ca9f31fc1ad64378996aa0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
