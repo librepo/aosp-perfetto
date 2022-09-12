@@ -68,6 +68,24 @@
       "parentUuid": "bd0e469d_038afa84",
       "revId": "1a83fb809f1d3f788852f0605d5fa4b67333778a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22f33809_f9f08df4",
+        "filename": "src/trace_processor/metrics/sql/android/display_metrics.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1944905
+      },
+      "writtenOn": "2022-09-12T12:46:27Z",
+      "side": 1,
+      "message": "Ack. Thanks Lalit for the prompt review!",
+      "parentUuid": "7f5b5df8_ece62d7e",
+      "revId": "1a83fb809f1d3f788852f0605d5fa4b67333778a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
