@@ -16,6 +16,7 @@ import("../../../../gn/perfetto.gni")
 import("../../../../gn/perfetto_component.gni")
 
 assert(enable_perfetto_ipc)
+assert(enable_perfetto_consumer_ipc)
 
 # Posix specialization of the tracing library for Linux / Android / Mac.
 # Provides an IPC transport over a UNIX socket for the consumer interface.
