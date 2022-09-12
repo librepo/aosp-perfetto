@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fea4e4a_7467b11f",
+        "filename": "src/tracing/internal/system_tracing_backend.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-09-12T09:46:37Z",
+      "side": 1,
+      "message": "Is this true for EVERY android user? recall that Chrome isn\u0027t the only system tracing user of the SDK.\n\nI see this is Android and in general only certain things can contact the socket, but I\u0027m not so sure that ALL android builds would agree.\n\nLike if a OEM opens up the socket and makes their own perfetto client is that wrong? What about custom Android builds?\n\nI do like the binary savings, but perhaps we could instead do something more in the build files then in the code itself? Or add a build option to strip out consumer related code if the user won\u0027t need it?",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 5
+      },
+      "revId": "d920cf3a2cbd3a7c2878cc53edd39b5dfc5123e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
