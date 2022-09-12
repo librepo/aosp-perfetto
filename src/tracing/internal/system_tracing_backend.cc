@@ -73,10 +73,18 @@ std::unique_ptr<ProducerEndpoint> SystemTracingBackend::ConnectProducer(
 
 std::unique_ptr<ConsumerEndpoint> SystemTracingBackend::ConnectConsumer(
     const ConnectConsumerArgs& args) {
+#if PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD)
+  (void) args;
+  // This check saves 313 KB binary size in android. Since `ConsumerIPCClient`
+  // is not being used, linker will eliminate the dead code.
+  PERFETTO_FATAL("ConsumerIPCClient should not be used in android build");
+  return nullptr;
+#else
   auto endpoint = ConsumerIPCClient::Connect(GetConsumerSocket(), args.consumer,
                                              args.task_runner);
   PERFETTO_CHECK(endpoint);
   return endpoint;
+#endif
 }
 
 }  // namespace internal
