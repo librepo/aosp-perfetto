@@ -28,6 +28,20 @@ executable("sdk_example") {
   ]
 }
 
+executable("sdk_benchmark") {
+  sources = [
+    "benchmark.cc",
+    "trace_categories.cc",
+    "trace_categories.h",
+  ]
+  defines = [ "PERFETTO_SDK_EXAMPLE_USE_INTERNAL_HEADERS" ]
+  testonly = true
+  deps = [
+    "../..:libperfetto_client_experimental",
+    "../../gn:default_deps",
+  ]
+}
+
 executable("example_system_wide") {
   sources = [
     "example_system_wide.cc",
