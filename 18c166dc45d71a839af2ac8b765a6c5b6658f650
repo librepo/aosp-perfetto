@@ -35,6 +35,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b4c8ff9_376c26d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-09-12T11:49:48Z",
+      "side": 1,
+      "message": "Thanks! Couple small comments 😊",
+      "revId": "18c166dc45d71a839af2ac8b765a6c5b6658f650",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4102e7fe_c5ed51dd",
@@ -53,6 +70,29 @@
         "startChar": 0,
         "endLine": 1,
         "endChar": 32
+      },
+      "revId": "18c166dc45d71a839af2ac8b765a6c5b6658f650",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93b61943_812c706c",
+        "filename": "ui/src/frontend/trace_info_page.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-09-12T11:49:48Z",
+      "side": 1,
+      "message": "nit: `\u003d\u003d\u003d` here and below please (welcome to the wonders of javascript XD)\n\nAlso would be awesome to have a code search link to where these are defined in a comment if that is possible :)",
+      "range": {
+        "startLine": 212,
+        "startChar": 27,
+        "endLine": 212,
+        "endChar": 29
       },
       "revId": "18c166dc45d71a839af2ac8b765a6c5b6658f650",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"

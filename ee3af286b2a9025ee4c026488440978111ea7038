@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36254486_ab3d0d16",
+        "filename": "src/traced/probes/android_game_intervention_list/android_game_intervention_list_data_source.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-09-12T11:49:48Z",
+      "side": 0,
+      "message": "I forget, did this ship in a version of android already? If it did please don\u0027t change this, it\u0027s not worth having to remember to add both names forever just to have a slightly better name.\n\n(If you do keep this https://source.corp.google.com/android/external/perfetto/protos/perfetto/config/data_source_config.proto;l\u003d120?q\u003d%22Data%20source%20name:%20android.game_intervention_list%22\u0026sq\u003dpackage:android$%20f:external%2Fperfetto also has to be updated to match).",
+      "range": {
+        "startLine": 41,
+        "startChar": 20,
+        "endLine": 41,
+        "endChar": 46
+      },
+      "revId": "ee3af286b2a9025ee4c026488440978111ea7038",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
