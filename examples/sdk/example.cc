@@ -29,6 +29,10 @@
 #include <chrono>
 #include <fstream>
 #include <thread>
+#include <iostream>
+#include <vector>
+
+#include <benchmark/benchmark.h>
 
 namespace {
 
@@ -78,38 +82,37 @@ void StopTracing(std::unique_ptr<perfetto::TracingSession> tracing_session) {
       "text form, run `./tools/traceconv text example.pftrace`");
 }
 
-void DrawPlayer(int player_number) {
-  TRACE_EVENT("rendering", "DrawPlayer", "player_number", player_number);
-  // Sleep to simulate a long computation.
-  std::this_thread::sleep_for(std::chrono::milliseconds(500));
-}
-
-void DrawGame() {
-  // This is an example of an unscoped slice, which begins and ends at specific
-  // points (instead of at the end of the current block scope).
-  TRACE_EVENT_BEGIN("rendering", "DrawGame");
-  DrawPlayer(1);
-  DrawPlayer(2);
-  TRACE_EVENT_END("rendering");
-
-  // Record the rendering framerate as a counter sample.
-  TRACE_COUNTER("rendering", "Framerate", 120);
-}
-
 }  // namespace
 
-int main(int, const char**) {
+static void BM_WithoutInterning(benchmark::State& state) {
+  constexpr size_t times = 1000000;
+  std::vector<std::string> a(times);
+  for (size_t i = 0; i < times; i++) {
+    a[i] = "Event" + std::to_string(i);
+  }
+  size_t i = 0;
+  for (auto _ : state) {
+    TRACE_EVENT_INSTANT("rendering", perfetto::DynamicString{a[i].c_str()});
+    i = (i+1) % times;
+  }
+}
+
+static void BM_WithInterning(benchmark::State& state) {
+  for (auto _ : state) {
+    TRACE_EVENT_INSTANT("rendering", "EventName");
+  }
+}
+
+BENCHMARK(BM_WithInterning);
+BENCHMARK(BM_WithoutInterning);
+
+int main() {
   InitializePerfetto();
   auto tracing_session = StartTracing();
-
-  // Give a custom name for the traced process.
-  perfetto::ProcessTrack process_track = perfetto::ProcessTrack::Current();
-  perfetto::protos::gen::TrackDescriptor desc = process_track.Serialize();
-  desc.mutable_process()->set_process_name("Example");
-  perfetto::TrackEvent::SetTrackDescriptor(process_track, desc);
-
-  // Simulate some work that emits trace events.
-  DrawGame();
+  char* argv[] = {nullptr};
+  int argc = 1;
+  ::benchmark::Initialize(&argc, argv);
+  ::benchmark::RunSpecifiedBenchmarks();
 
   StopTracing(std::move(tracing_session));
   return 0;

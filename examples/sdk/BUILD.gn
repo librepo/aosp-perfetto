@@ -25,6 +25,7 @@ executable("sdk_example") {
   deps = [
     "../..:libperfetto_client_experimental",
     "../../gn:default_deps",
+    "../../gn:benchmark"
   ]
 }
 
