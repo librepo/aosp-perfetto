@@ -172,7 +172,7 @@ perfetto_unittest_source_set("unittests") {
 
 # System backend: connects to an external "traced" instance via a UNIX socket.
 # Requires the IPC layer and is supported only on posix systems.
-if (enable_perfetto_ipc) {
+if (enable_perfetto_ipc && enable_perfetto_consumer_ipc) {
   source_set("system_backend") {
     public_deps = [ "../../include/perfetto/tracing" ]
     deps = [
