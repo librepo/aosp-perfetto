@@ -18,6 +18,29 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d433462_c4cc1d2c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-09-12T09:52:46Z",
+      "side": 1,
+      "message": "and you can use short links like aosp/2214061 in this case.",
+      "range": {
+        "startLine": 7,
+        "startChar": 106,
+        "endLine": 7,
+        "endChar": 194
+      },
+      "revId": "99354837321938a14464cbc1fa8a7cf4b63043ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "75abb2fc_b4a87c1a",
