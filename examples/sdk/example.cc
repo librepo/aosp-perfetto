@@ -29,6 +29,8 @@
 #include <chrono>
 #include <fstream>
 #include <thread>
+#include <iostream>
+#include <vector>
 
 namespace {
 
@@ -98,6 +100,50 @@ void DrawGame() {
 
 }  // namespace
 
+
+
+#include <chrono>  // NOLINT
+
+#pragma GCC diagnostic ignored "-Wmissing-variable-declarations"
+#pragma GCC diagnostic ignored "-Wunused-function"
+#pragma GCC diagnostic ignored "-Wold-style-cast"
+#pragma GCC diagnostic ignored "-Wglobal-constructors"
+
+
+static auto start = std::chrono::high_resolution_clock::now();
+
+inline uint64_t GetEpochNanos() {
+  // using namespace std::chrono;  // NOLINT
+  // // auto epoch_time = system_clock::now().time_since_epoch();
+  // auto epoch_time = std::chrono::high_resolution_clock::now();
+  // return duration_cast<nanoseconds>(epoch_time - start).count();
+  return static_cast<uint64_t>(perfetto::base::GetWallTimeNs().count());
+}
+
+static uint64_t OverheadPerMacro(uint repeat, const char* event_name) {
+  uint64_t t1 = GetEpochNanos();
+  for (uint i = 0; i < repeat; i++) {
+    TRACE_EVENT_BEGIN("rendering", perfetto::StaticString{event_name});
+  }
+  uint64_t t2 = GetEpochNanos();
+  return t2 - t1;
+}
+
+const char* g_buffer[900000];
+int g_buffer_ptr = 0;
+
+static uint64_t OverheadPerMacro2(uint repeat, const char* event_name) {
+  uint64_t t1 = GetEpochNanos();
+  for (uint i = 0; i < repeat; i++) {
+    g_buffer[g_buffer_ptr++] = "rendering";
+    g_buffer[g_buffer_ptr++] = event_name;
+    g_buffer[g_buffer_ptr++] = (const char*)GetEpochNanos();
+  }
+  uint64_t t2 = GetEpochNanos();
+  return t2 - t1;
+}
+
+
 int main(int, const char**) {
   InitializePerfetto();
   auto tracing_session = StartTracing();
@@ -110,6 +156,18 @@ int main(int, const char**) {
 
   // Simulate some work that emits trace events.
   DrawGame();
+
+  std::vector<std::string> v(13);  
+  for (uint i = 0; i < 13; i++) {
+    v[i] = "Event" + std::to_string(i);
+  }
+
+  for (uint i = 0; i < 13; i++) {
+    g_buffer_ptr = 0;
+    uint repeat = i < 3 ? (i+1u) : (i-2u)*10000;
+    std::cout << "repeat = " << repeat << ", time = ";
+    std::cout << OverheadPerMacro(repeat, v[i].c_str()) / repeat << std::endl;
+  }
 
   StopTracing(std::move(tracing_session));
   return 0;
