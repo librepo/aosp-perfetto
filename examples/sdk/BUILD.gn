@@ -24,6 +24,7 @@ executable("sdk_example") {
   testonly = true
   deps = [
     "../..:libperfetto_client_experimental",
+    "../../gn:benchmark",
     "../../gn:default_deps",
   ]
 }
@@ -38,6 +39,7 @@ executable("example_system_wide") {
   testonly = true
   deps = [
     "../..:libperfetto_client_experimental",
+    "../../gn:benchmark",
     "../../gn:default_deps",
     "../../src/base",
   ]
