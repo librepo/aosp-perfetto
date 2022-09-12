@@ -46,6 +46,30 @@
       },
       "revId": "63a00f744aa62ae86ed4b903026d16a45ae1830b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cc604e1_3cc969d7",
+        "filename": "examples/sdk/example_system_wide.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-09-12T17:20:07Z",
+      "side": 1,
+      "message": "That doesn\u0027t sound right, it sounds like the application doesn\u0027t do retries properly? Or that you should start tracing service and tracing without the separate commands and then start the application (so it can connect).\n\nBut really the application shouldn\u0027t be blocking on tracing being available (I assume that the StartBlocking is the issue). It should instead wait for OnConnected before, I would rather have 1) the application fixed such that it can\u0027t deadlock like this, or if not possible 2) tracebox started before as step one without specifying the applet (with a trace long enough to see the application come alive) Perhaps the app could trigger the trace to be collected.",
+      "parentUuid": "0c232d4e_c0d99105",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 29
+      },
+      "revId": "63a00f744aa62ae86ed4b903026d16a45ae1830b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
