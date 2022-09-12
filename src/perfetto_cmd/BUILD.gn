@@ -59,8 +59,10 @@ source_set("perfetto_cmd") {
     "../base",
     "../base:version",
     "../protozero",
-    "../tracing/ipc/consumer",
   ]
+  if (enable_perfetto_consumer_ipc) {
+    deps += [ "../tracing/ipc/consumer" ]
+  }
   if (enable_perfetto_zlib) {
     deps += [ "../../gn:zlib" ]
   }
