@@ -15,11 +15,13 @@
 import {assertExists, assertTrue} from '../../base/logging';
 import {globals} from '../../frontend/globals';
 import {autosaveConfigStore} from '../../frontend/record_config';
-import {couldNotClaimInterface} from '../../frontend/recording/recording_modal';
 import {
   DEFAULT_ADB_WEBSOCKET_URL,
   DEFAULT_TRACED_WEBSOCKET_URL,
 } from '../../frontend/recording/recording_ui_utils';
+import {
+  couldNotClaimInterface,
+} from '../../frontend/recording/reset_interface_modal';
 import {Actions} from '../actions';
 import {TRACE_SUFFIX} from '../constants';
 import {TraceConfig} from '../protos';
