@@ -117,10 +117,12 @@ if (enable_perfetto_benchmarks || is_fuzzer ||
     testonly = true
     public_deps = [
       "../protos/perfetto/trace:cpp",
-      "../src/tracing/ipc/consumer",
       "../src/tracing/ipc/producer",
       "../src/tracing/ipc/service",
     ]
+    if (enable_perfetto_consumer_ipc) {
+      public_deps += [ "../src/tracing/ipc/consumer" ]
+    }
     deps = [
       "../gn:default_deps",
       "../protos/perfetto/config:cpp",

@@ -69,10 +69,12 @@ if (enable_perfetto_ipc) {
       "../../base",
       "../../base:test_support",
       "../core:service",
-      "../ipc/consumer",
       "../ipc/producer",
       "../ipc/service",
     ]
+    if (enable_perfetto_consumer_ipc) {
+      deps += [ "../ipc/consumer" ]
+    }
     sources = [ "tracing_integration_test.cc" ]
 
     # TODO(primiano): remove the build_with_chromium conditional once the root
