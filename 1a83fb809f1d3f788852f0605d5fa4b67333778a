@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87ef99ba_007769ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-12T11:47:37Z",
+      "side": 1,
+      "message": "LGTM thanks!",
+      "revId": "1a83fb809f1d3f788852f0605d5fa4b67333778a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd0e469d_038afa84",
@@ -31,6 +48,24 @@
       "writtenOn": "2022-09-12T11:05:37Z",
       "side": 1,
       "message": "I am worried that anyone can add a trace with the same name and make this metric noisy. Is there any recommendation on how can I ensure that this is coming from the system-server process? Perhaps some join with the track table? I did see we take a join for the hwui metrics to compute draw_frame_avg, but unsure if we need that here",
+      "revId": "1a83fb809f1d3f788852f0605d5fa4b67333778a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f5b5df8_ece62d7e",
+        "filename": "src/trace_processor/metrics/sql/android/display_metrics.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-12T11:47:37Z",
+      "side": 1,
+      "message": "While a theoretical concern, in practice, I don\u0027t think this will happen.\n\nIf you really did want to defend against this, you can add\n\n```\n...\nFROM slice\nJOIN thread_track on thread_track.id \u003d slice.track_id\nJOIN thread USING (utid)\nJOIN process USING (upid)\nWHERE\n  slice.name\u003d\u0027DisplayPowerController#updatePowerState\u0027 AND\n  slice.dur \u003e\u003d 0 AND\n  process.name \u003d \u0027system_server\u0027;\n```\n\nBut honestly I wouldn\u0027t bother. I\u0027m pretty sure your biggest noise worry will be in kernel scheduling delay or lock contention not from someone else emitting events 😊",
+      "parentUuid": "bd0e469d_038afa84",
       "revId": "1a83fb809f1d3f788852f0605d5fa4b67333778a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
