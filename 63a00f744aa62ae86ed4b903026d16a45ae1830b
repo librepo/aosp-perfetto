@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8445390a_71a46a42",
+        "filename": "examples/sdk/example_system_wide.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-09-12T09:28:24Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be \n\n\nstep 1). ninja -C out/default tracebox example_system_wide\n\nstep 2). ./out/default/example_system_wide\n\nstep 3. ./out/default/tracebox -c /tmp/trace_config.txt --txt -o /tmp/trace_output.pftrace\n\n\nAnd then you can explain that internally tracebox will start traced, traced_probes and various other perfetto applets, and then will issue a command using the perfetto command line.\n\n\nAnd then you can link to https://perfetto.dev/docs/quickstart/linux-tracing#capturing-a-trace",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 29
+      },
+      "revId": "63a00f744aa62ae86ed4b903026d16a45ae1830b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
