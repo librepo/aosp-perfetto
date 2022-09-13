@@ -16,6 +16,24 @@
       "message": "Nit. Triple equals?",
       "revId": "5012aef53f5434f503ca9f31fc1ad64378996aa0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86b9c253_22d0fb7b",
+        "filename": "ui/src/common/comparator_builder.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-09-13T10:02:28Z",
+      "side": 1,
+      "message": "Oops, fixed",
+      "parentUuid": "63eed8d4_05da4f76",
+      "revId": "5012aef53f5434f503ca9f31fc1ad64378996aa0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
