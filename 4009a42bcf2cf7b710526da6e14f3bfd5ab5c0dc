@@ -117,6 +117,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb83d501_4f35c744",
+        "filename": "src/tracing/test/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-09-13T20:49:14Z",
+      "side": 1,
+      "message": "Makes sense... Done..\n\nBasically I have added `assert(enable_perfetto_consumer_ipc)` in `consumer/BUILD.gn` and I would want to ensure this assert never fail.",
+      "parentUuid": "a690f666_8fbfea91",
+      "revId": "4009a42bcf2cf7b710526da6e14f3bfd5ab5c0dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f0a91cf_31378aa2",
