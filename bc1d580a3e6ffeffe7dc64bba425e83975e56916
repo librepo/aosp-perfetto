@@ -16,6 +16,190 @@
       "message": "Ptal.",
       "revId": "bc1d580a3e6ffeffe7dc64bba425e83975e56916",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e7689f1_02663105",
+        "filename": "ui/src/common/recordingV2/recording_interfaces_v2.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-09-13T11:30:21Z",
+      "side": 1,
+      "message": "based AdbConnections",
+      "range": {
+        "startLine": 159,
+        "startChar": 57,
+        "endLine": 159,
+        "endChar": 58
+      },
+      "revId": "bc1d580a3e6ffeffe7dc64bba425e83975e56916",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85b4923e_6a4f61c3",
+        "filename": "ui/src/common/recordingV2/recording_interfaces_v2.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-09-13T11:30:21Z",
+      "side": 1,
+      "message": "nit: missing white space",
+      "range": {
+        "startLine": 159,
+        "startChar": 43,
+        "endLine": 159,
+        "endChar": 44
+      },
+      "revId": "bc1d580a3e6ffeffe7dc64bba425e83975e56916",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e138c647_940cd05e",
+        "filename": "ui/src/common/recordingV2/recording_interfaces_v2.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-09-13T11:30:21Z",
+      "side": 1,
+      "message": "Does this work? Like I guess you can\u0027t await a method that might not return a Promise?\n\nDesign wise it might be nicer to have `disconnect(): Promise\u003cvoid\u003e` (which is always async) and `disconnectSynchronously(): void` which is only defined on subclasses that support that.",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 35
+      },
+      "revId": "bc1d580a3e6ffeffe7dc64bba425e83975e56916",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c57970c_9810c5cb",
+        "filename": "ui/src/common/recordingV2/recording_interfaces_v2.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-09-13T11:30:21Z",
+      "side": 1,
+      "message": "nit: dito",
+      "range": {
+        "startLine": 175,
+        "startChar": 38,
+        "endLine": 175,
+        "endChar": 40
+      },
+      "revId": "bc1d580a3e6ffeffe7dc64bba425e83975e56916",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b75d533c_4b311ca5",
+        "filename": "ui/src/common/recordingV2/recording_interfaces_v2.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-09-13T11:30:21Z",
+      "side": 1,
+      "message": "Same here",
+      "range": {
+        "startLine": 177,
+        "startChar": 2,
+        "endLine": 177,
+        "endChar": 48
+      },
+      "revId": "bc1d580a3e6ffeffe7dc64bba425e83975e56916",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95a0c648_04c34f31",
+        "filename": "ui/src/common/recordingV2/targets/android_target.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-09-13T11:30:21Z",
+      "side": 1,
+      "message": "nit: ws",
+      "range": {
+        "startLine": 46,
+        "startChar": 67,
+        "endLine": 46,
+        "endChar": 69
+      },
+      "revId": "bc1d580a3e6ffeffe7dc64bba425e83975e56916",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31a26e3c_9c75f1f7",
+        "filename": "ui/src/common/recordingV2/targets/android_target.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-09-13T11:30:21Z",
+      "side": 1,
+      "message": "super nit: maybe tracingSessionListener -\u003e listener then stuff might wrap less",
+      "range": {
+        "startLine": 54,
+        "startChar": 24,
+        "endLine": 54,
+        "endChar": 46
+      },
+      "revId": "bc1d580a3e6ffeffe7dc64bba425e83975e56916",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d318801f_3122c8cf",
+        "filename": "ui/src/common/recordingV2/targets/android_target.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-09-13T11:30:21Z",
+      "side": 1,
+      "message": "Splitting this out will be more readable",
+      "range": {
+        "startLine": 107,
+        "startChar": 8,
+        "endLine": 108,
+        "endChar": 17
+      },
+      "revId": "bc1d580a3e6ffeffe7dc64bba425e83975e56916",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
