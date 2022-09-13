@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8a223d6_e4812b34",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-09-13T17:21:24Z",
+      "side": 1,
+      "message": "nit: \".. which allows excluding only the consumer portion of the SDK\u0027s system backend.\"",
+      "range": {
+        "startLine": 9,
+        "startChar": 51,
+        "endLine": 9,
+        "endChar": 52
+      },
+      "revId": "4009a42bcf2cf7b710526da6e14f3bfd5ab5c0dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67ff15c7_4ff62d40",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-09-13T17:21:24Z",
+      "side": 1,
+      "message": "nit: \"Chrome on Android isn\u0027t allowed to start system tracing sessions, so there\u0027s no point including consumer IPC code in the Chrome binary.\"",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 65
+      },
+      "revId": "4009a42bcf2cf7b710526da6e14f3bfd5ab5c0dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b14755c_338d4864",
+        "filename": "src/perfetto_cmd/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-09-13T17:21:24Z",
+      "side": 1,
+      "message": "This probably needs to stay in the regular deps -- perfetto_cmd doesn\u0027t work without this dependency.\n\nWe\u0027d probably need to restrict the build flag to either only affect the source_set(\"system_backend\"), or exclude all targets in that configuration that don\u0027t work without the consumer IPC (similar to what we do for enable_perfetto_ipc).",
+      "revId": "4009a42bcf2cf7b710526da6e14f3bfd5ab5c0dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "011ef5e3_52d27085",
+        "filename": "src/tracing/test/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-09-13T17:21:24Z",
+      "side": 1,
+      "message": "Same here -- I don\u0027t think the tracing_integration_test.cc can work without consumer support.",
+      "revId": "4009a42bcf2cf7b710526da6e14f3bfd5ab5c0dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f0a91cf_31378aa2",
+        "filename": "test/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-09-13T17:21:24Z",
+      "side": 1,
+      "message": "same for test_helper.h/cc",
+      "revId": "4009a42bcf2cf7b710526da6e14f3bfd5ab5c0dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
