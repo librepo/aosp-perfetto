@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e7a4abf_024094fd",
+        "filename": "docs/analysis/pivot-tables.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-09-13T17:30:36Z",
+      "side": 1,
+      "message": "nit: \"A Pivot Table\" or \"Pivot Tables are ..\" (same below)",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 5
+      },
+      "revId": "68b65f8f5cca3a2aae3acf1278da7094f159c330",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b43a15a9_c3689807",
+        "filename": "docs/analysis/pivot-tables.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-09-13T17:30:36Z",
+      "side": 1,
+      "message": "I doubt many Perfetto users know what the \"slice aggregation panel\" is. Maybe we should just say something like: \"To create a pivot table, you just need to select a an timeline area that contains slices. The table will then show an aggregation of the selected slices.\"",
+      "revId": "68b65f8f5cca3a2aae3acf1278da7094f159c330",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8047ec9_b675a55a",
+        "filename": "docs/analysis/pivot-tables.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-09-13T17:30:36Z",
+      "side": 1,
+      "message": "nit: aggregations",
+      "range": {
+        "startLine": 35,
+        "startChar": 19,
+        "endLine": 35,
+        "endChar": 30
+      },
+      "revId": "68b65f8f5cca3a2aae3acf1278da7094f159c330",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

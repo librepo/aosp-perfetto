@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa6a8dad_10217724",
+        "filename": "docs/design-docs/pivot-tables.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-09-13T17:30:36Z",
+      "side": 0,
+      "message": "Should we keep some of these links to old docs (e.g. with an annotation that they are for an earlier version) / link to other pivot table v2 implementation docs?",
+      "revId": "97689a688df949d123ad524e90901836fb45d71a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
