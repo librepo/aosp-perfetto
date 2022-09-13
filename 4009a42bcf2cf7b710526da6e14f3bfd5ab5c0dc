@@ -101,6 +101,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a690f666_8fbfea91",
+        "filename": "src/tracing/test/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-09-13T19:21:45Z",
+      "side": 1,
+      "message": "I don\u0027t think I follow. If these targets should not be supported with `enable_perfetto_consumer_ipc \u003d false`, then let\u0027s wrap them in a `if (enable_perfetto_ipc \u0026\u0026 enable_perfetto_consumer_ipc)`?",
+      "parentUuid": "59ee5272_3051a0f9",
+      "revId": "4009a42bcf2cf7b710526da6e14f3bfd5ab5c0dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0f0a91cf_31378aa2",
         "filename": "test/BUILD.gn",
         "patchSetId": 6
