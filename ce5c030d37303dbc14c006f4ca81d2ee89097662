@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34852c83_f48602f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-09-13T11:39:33Z",
+      "side": 1,
+      "message": "Great big improvement!",
+      "revId": "ce5c030d37303dbc14c006f4ca81d2ee89097662",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "236c002f_c7c51646",
+        "filename": "ui/src/common/recordingV2/recording_page_controller.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-09-13T11:39:33Z",
+      "side": 1,
+      "message": "do you always do `stateGeneratioNr +\u003d 1;` after `maybeSetState`? If so maybe it should be part of `maybeSetState`",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 30
+      },
+      "revId": "ce5c030d37303dbc14c006f4ca81d2ee89097662",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb95f36a_83703f07",
+        "filename": "ui/src/common/recordingV2/recording_page_controller.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-09-13T11:39:33Z",
+      "side": 1,
+      "message": "nit: this probably needs some comment explaining why we only set this if no tracing session otherwise it really seems like a bug.",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 178,
+        "endChar": 30
+      },
+      "revId": "ce5c030d37303dbc14c006f4ca81d2ee89097662",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4038cdd1_572b8b3c",
+        "filename": "ui/src/common/recordingV2/recording_page_controller.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-09-13T11:39:33Z",
+      "side": 1,
+      "message": "nit: this probably needs some comment explaining why we only set this if no tracing session otherwise it really seems like a bug.",
+      "range": {
+        "startLine": 190,
+        "startChar": 2,
+        "endLine": 190,
+        "endChar": 30
+      },
+      "revId": "ce5c030d37303dbc14c006f4ca81d2ee89097662",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6be6cf1e_837e8595",
+        "filename": "ui/src/common/recordingV2/recording_page_controller.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-09-13T11:39:33Z",
+      "side": 1,
+      "message": "nit: stateGenerationNr -\u003e just stateGeneration or generation is fine, if you want to put number in I think the full stateGenerationNumber is better.",
+      "range": {
+        "startLine": 219,
+        "startChar": 0,
+        "endLine": 219,
+        "endChar": 32
+      },
+      "revId": "ce5c030d37303dbc14c006f4ca81d2ee89097662",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fced8289_0b257ecd",
+        "filename": "ui/src/common/recordingV2/recording_page_controller.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-09-13T11:39:33Z",
+      "side": 1,
+      "message": "nit: getStateGenerationNr -\u003e getStateGeneration or getStateGenerationNumber",
+      "range": {
+        "startLine": 229,
+        "startChar": 2,
+        "endLine": 229,
+        "endChar": 22
+      },
+      "revId": "ce5c030d37303dbc14c006f4ca81d2ee89097662",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7775efe2_008293a5",
+        "filename": "ui/src/common/recordingV2/recording_page_controller.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-09-13T11:39:33Z",
+      "side": 1,
+      "message": "Did you want to rethrow here? Currently seems like the only difference between `e.message !\u003d\u003d BUFFER_USAGE_INCORRECT_FORMAT` and `e.message \u003d\u003d\u003d BUFFER_USAGE_INCORRECT_FORMAT` is the `scheduleFullRedraw` below.",
+      "range": {
+        "startLine": 407,
+        "startChar": 0,
+        "endLine": 410,
+        "endChar": 15
+      },
+      "revId": "ce5c030d37303dbc14c006f4ca81d2ee89097662",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
