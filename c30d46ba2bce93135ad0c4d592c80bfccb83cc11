@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7afad40a_8f6a2f49",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_reliable_range.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-09-13T17:06:41Z",
+      "side": 1,
+      "message": "What\u0027s the word wrap limit here? Seems much higher than 80 chars, but I dunno if we enforce it in .sql files.",
+      "revId": "c30d46ba2bce93135ad0c4d592c80bfccb83cc11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
