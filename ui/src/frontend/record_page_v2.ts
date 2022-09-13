@@ -22,10 +22,6 @@ import {
   RecordingConfigUtils,
 } from '../common/recordingV2/recording_config_utils';
 import {
-  RecordingError,
-  showRecordingModal,
-} from '../common/recordingV2/recording_error_handling';
-import {
   ChromeTargetInfo,
   RecordingTargetV2,
   TargetInfo,
@@ -38,9 +34,6 @@ import {
   EXTENSION_NAME,
   EXTENSION_URL,
 } from '../common/recordingV2/recording_utils';
-import {
-  ANDROID_WEBUSB_TARGET_FACTORY,
-} from '../common/recordingV2/target_factories/android_webusb_target_factory';
 import {
   targetFactoryRegistry,
 } from '../common/recordingV2/target_factory_registry';
@@ -63,12 +56,12 @@ import {CpuSettings} from './recording/cpu_settings';
 import {GpuSettings} from './recording/gpu_settings';
 import {MemorySettings} from './recording/memory_settings';
 import {PowerSettings} from './recording/power_settings';
-import {addNewTarget} from './recording/recording_modal';
 import {RecordingSectionAttrs} from './recording/recording_sections';
 import {RecordingSettings} from './recording/recording_settings';
 import {
   FORCE_RESET_MESSAGE,
 } from './recording/recording_ui_utils';
+import {addNewTarget} from './recording/reset_target_modal';
 
 const START_RECORDING_MESSAGE = 'Start Recording';
 
@@ -126,59 +119,30 @@ function RecordingPlatformSelection() {
         m('i.material-icons', 'add')));
 
   if (controller.getState() > RecordingState.NO_TARGET) {
-    components.push(targetSelection(
-        targetFactoryRegistry.listTargets(),
-        /* defaultSelectedIndex */ 0));
+    components.push(targetSelection());
   }
 
   return m('.target', components);
 }
 
 function addNewTargetModal() {
-  const onConnectNewTarget = async () => {
-    try {
-      const target =
-          await targetFactoryRegistry.get(ANDROID_WEBUSB_TARGET_FACTORY)
-              .connectNewTarget();
-      controller.selectTarget(target);
-    } catch (e) {
-      if (e instanceof RecordingError) {
-        showRecordingModal(e.message);
-      } else {
-        throw e;
-      }
-    }
-  };
-
-  const getMultipleTargetsSelection = (targets: RecordingTargetV2[]) => {
-    return targetSelection(targets, /* defaultSelectedIndex */ -1, {
-      attributes: {size: targets.length, multiple: 'multiple'},
-      shouldDisplayLabel: false,
-    });
-  };
-
   return {
-    ...addNewTarget(
-        onConnectNewTarget,
-        () => controller.onStartRecordingPressed(),
-        getMultipleTargetsSelection),
+    ...addNewTarget(controller),
     onClose: () => shouldDisplayTargetModal = false,
   };
 }
 
-export function targetSelection(
-    targets: RecordingTargetV2[],
-    defaultSelectedIndex: number,
-    targetSelectionOptions?: TargetSelectionOptions): m.Vnode|undefined {
+export function targetSelection(): m.Vnode|undefined {
   if (!(RecordingState.NO_TARGET < controller.getState() &&
         controller.getState() < RecordingState.RECORDING)) {
     return undefined;
   }
 
+  const targets: RecordingTargetV2[] = targetFactoryRegistry.listTargets();
   const targetNames = [];
   // defaultSelectedIndex is the index selected as a fallback case (-1 if
   // nothing is selected).
-  let selectedIndex = defaultSelectedIndex;
+  let selectedIndex = 0;
   for (let i = 0; i < targets.length; i++) {
     const targetName = targets[i].getInfo().name;
     targetNames.push(m('option', targetName));
@@ -188,12 +152,9 @@ export function targetSelection(
     }
   }
 
-  const attributes =
-      targetSelectionOptions ? targetSelectionOptions.attributes : [];
   return m(
       'label',
-      targetSelectionOptions?.shouldDisplayLabel ? 'Target platform:' :
-                                                   undefined,
+      'Target platform:',
       m('select',
         {
           selectedIndex,
@@ -211,7 +172,6 @@ export function targetSelection(
             // correct index here after any new children were added.
             (select.dom as HTMLSelectElement).selectedIndex = selectedIndex;
           },
-          ...attributes,
         },
         ...targetNames),
   );
