@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e008a3f_edfa35c2",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 841,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-09-14T20:10:33Z",
+      "side": 1,
+      "message": "Should we chat at some point about the end of the reliable range (discard mode traces)? 😊",
+      "range": {
+        "startLine": 841,
+        "startChar": 27,
+        "endLine": 841,
+        "endChar": 40
+      },
+      "revId": "cd2973e739b0eafccac804656845a737ba34c3ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
