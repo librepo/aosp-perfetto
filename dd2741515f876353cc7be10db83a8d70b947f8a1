@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7008bf72_d909f71b",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-09-14T11:43:29Z",
+      "side": 1,
+      "message": "Only a top level question.\n\nDo we want to expose this? I think we\u0027ve settled that diff tests are almost always the right level of tests for trace_processor. And that these API direct reading is quite brittle.",
+      "revId": "dd2741515f876353cc7be10db83a8d70b947f8a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
