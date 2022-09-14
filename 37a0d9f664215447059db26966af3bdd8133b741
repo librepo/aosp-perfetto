@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e0f9c12_9d149fe3",
+        "filename": "gn/perfetto.gni",
+        "patchSetId": 9
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-09-14T13:16:58Z",
+      "side": 1,
+      "message": "Makes sense. Done.\n\nThough it is unlikely to have side effects even if `enable_perfetto_consumer_ipc \u003d true`  when `enable_perfetto_ipc \u003d false`.\n\nbecause we have put extra restrictions only when `enable_perfetto_consumer_ipc \u003d true`. We are not relaxing anything.",
+      "parentUuid": "086c9802_5aad4cef",
+      "range": {
+        "startLine": 249,
+        "startChar": 35,
+        "endLine": 249,
+        "endChar": 39
+      },
+      "revId": "37a0d9f664215447059db26966af3bdd8133b741",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a98b193e_8ea61153",
@@ -41,6 +65,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afd90492_072988d1",
+        "filename": "src/tracing/internal/system_tracing_backend.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-09-14T13:16:58Z",
+      "side": 1,
+      "message": "yes, it is only a system consumer.\n\nDo you mean, fail things at compile time when someone attempt to use this function \nwhen this flag is OFF ?\n\nIt is a pure-virtual function. it must have some implementation even when its not used for a SystemTracingBackend code to compile even when consumer is not being used.\n\nPS: The interface `Backend::ConnectConsumer` is being used for other backends. So we cannot get rid of the function.",
+      "parentUuid": "a98b193e_8ea61153",
+      "revId": "37a0d9f664215447059db26966af3bdd8133b741",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0649a761_9183343a",
@@ -54,6 +96,30 @@
       "writtenOn": "2022-09-14T11:36:05Z",
       "side": 1,
       "message": "assert(enable_perfetto_ipc \u0026\u0026 enable_perfetto_consumer_ipc \u0026\u0026 \n\nWe want to ensure that either enable_perfetto_consumer_ipc is false OR its true AND enable_perfetto_ipc is true as well.\n```\nassert(!enable_perfetto_consumer || \n       (enable_perfetto_ipc \u0026\u0026 enable_perfetto_consumer))\n```",
+      "range": {
+        "startLine": 19,
+        "startChar": 7,
+        "endLine": 19,
+        "endChar": 35
+      },
+      "revId": "37a0d9f664215447059db26966af3bdd8133b741",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "637bd546_9467159f",
+        "filename": "src/tracing/ipc/consumer/BUILD.gn",
+        "patchSetId": 9
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-09-14T13:16:58Z",
+      "side": 1,
+      "message": "Why do we want to allow `enable_perfetto_consumer_ipc` to be false in this file ?",
+      "parentUuid": "0649a761_9183343a",
       "range": {
         "startLine": 19,
         "startChar": 7,
