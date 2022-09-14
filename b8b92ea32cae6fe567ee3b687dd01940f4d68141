@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "62dd601e_2268b7bd",
+        "filename": "src/perfetto_cmd/BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-09-14T09:52:09Z",
+      "side": 1,
+      "message": "Hi Eric,\n\nIn general, There are two thing that we can do:\n\n1). `if (enable_perfetto_consumer_ipc) { deps +\u003d [ \"../tracing/ipc/consumer\" ] }`\n\n2). Wrap the entire block of target declaration around  `if (enable_perfetto_consumer_ipc)`\n\nFrom your comments it was evident that you would prefer the second one... i.e. let\u0027s not have the target on the first place instead of it failing at link time.\n\nIt makes all the sense... \n\nBut:\n\nHere are few things - there are so many dependents of those lower level targets (`test_helper`), like `end_to_end_benchmarks`, `integrationtests`, `client_api_example` etc.. and these targets have further dependents like `sdk_example`, `example_system_wide`.. and many more..\n\nIn those examples (Say `example.cc`), even if `consumer_ipc`  is not being used, they are being forced to be wrapped in `if (enable_perfetto_consumer_ipc)`.. i.e. these targets cannot exists when `enable_perfetto_consumer_ipc \u003d false`... even if they are not using consumer_ipc in their code at all... All this because they are dependent on `test_helper`, which is a general purpose target ( and can be used by integrationTest which actually needs consumer_ipc).\n\nHence, the right way of handling it should not be to exclude these targets to exists on the first place.\n\nThe right way should be the first one - that is to not include `\"../tracing/ipc/consumer\" ` in `deps`  when `enable_perfetto_consumer_ipc` flag is OFF..\n\nSo that - those targets like `example.cc` could exist, and if `enable_perfetto_consumer_ipc` is set to `false`, the binary will fail to link with errors indicating consumer_ipc related symbols not found, and which is not hard for a developer to realise it is because of supplied build flag `enable_perfetto_consumer_ipc \u003d false`...\n\nAs a result - integration tests will fail to link when `enable_perfetto_consumer_ipc \u003d false`... which is fine.. it is as expected...\n\n`example.cc` will continue to compile and build... even with `enable_perfetto_consumer_ipc \u003d false`..\n\nhowever, if `example.cc` is edited to make use of consumer_ipc, it will fail to link....",
+      "parentUuid": "01700be7_d6127849",
+      "revId": "b8b92ea32cae6fe567ee3b687dd01940f4d68141",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e5bf6396_328fd77a",
         "filename": "src/tracing/internal/system_tracing_backend.cc",
         "patchSetId": 8
@@ -48,6 +66,30 @@
       "writtenOn": "2022-09-13T23:53:44Z",
       "side": 1,
       "message": "nit: \"System backend consumer support disabled\"",
+      "range": {
+        "startLine": 86,
+        "startChar": 18,
+        "endLine": 86,
+        "endChar": 71
+      },
+      "revId": "b8b92ea32cae6fe567ee3b687dd01940f4d68141",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05f16321_4c0ed47f",
+        "filename": "src/tracing/internal/system_tracing_backend.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-09-14T09:52:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5bf6396_328fd77a",
       "range": {
         "startLine": 86,
         "startChar": 18,
