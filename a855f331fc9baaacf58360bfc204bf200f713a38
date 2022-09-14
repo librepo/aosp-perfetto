@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "57ef54f7_beed1256",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-14T13:17:04Z",
+      "side": 1,
+      "message": "This is a flake. You can see it failed because of a network issue.",
+      "parentUuid": "306b98fd_90abf304",
+      "revId": "a855f331fc9baaacf58360bfc204bf200f713a38",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "680461cc_1f7ee76a",
         "filename": "src/trace_processor/sqlite/sqlite_table.cc",
         "patchSetId": 1
@@ -48,6 +66,30 @@
       "writtenOn": "2022-09-14T07:32:00Z",
       "side": 1,
       "message": "Why not full name - operator? Is is so widely used that everybody will know what op is? I didn\u0027t :(",
+      "range": {
+        "startLine": 47,
+        "startChar": 12,
+        "endLine": 47,
+        "endChar": 15
+      },
+      "revId": "a855f331fc9baaacf58360bfc204bf200f713a38",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea9d9064_5ef49d96",
+        "filename": "src/trace_processor/sqlite/sqlite_table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-14T13:17:04Z",
+      "side": 1,
+      "message": "1. operator is a keyword in C++ [1] and so cannot be used as a variable name. While I could use it as part of a function name, I feel being consistent is best here.\n2. op is a well known shortening of operator and is used in a lot of compsci contexts including outside of coding (e.g. devop role)\n\n[1] https://en.cppreference.com/w/cpp/keyword/operator",
+      "parentUuid": "680461cc_1f7ee76a",
       "range": {
         "startLine": 47,
         "startChar": 12,
