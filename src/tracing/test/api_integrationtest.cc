@@ -5326,6 +5326,18 @@ TEST_P(PerfettoApiTest, ConsecutiveEmptyEventsSkipped) {
   EXPECT_EQ(it->trace_stats().buffer_stats()[0].chunks_read(), 1u);
 }
 
+TEST_P(PerfettoApiTest, StoppingMultipleTimes) {
+  auto* tracing_session = NewTraceWithCategories({"cat"});
+  tracing_session->get()->StartBlocking();
+  TRACE_EVENT_BEGIN("cat", "Event");
+  perfetto::TrackEvent::Flush();
+  tracing_session->get()->StopBlocking();
+  tracing_session->get()->StopBlocking();
+  auto trace = tracing_session->get()->ReadTraceBlocking();
+  auto slices = ReadSlicesFromTrace(trace);
+  EXPECT_THAT(slices, ElementsAre("B:cat.Event"));
+}
+
 // Make sure that we set correct track_uuid for legacy events
 // of type TrackEvent::TYPE_UNSPECIFIED.
 // For such events we set fields of `track_event.legacy_event` and

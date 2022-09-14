@@ -330,8 +330,10 @@ class TracingMuxerImpl : public TracingMuxer {
     // OnTracingDisabled() is invoked.
     std::function<void()> stop_complete_callback_;
 
-    // An internal callback used to implement StopBlocking().
-    std::function<void()> blocking_stop_complete_callback_;
+    // A vector of internal callbacks which are invoked in sequence when a
+    // tracing session is stopped. It can be used for implementing
+    // `StopBlocking()`.
+    std::vector<std::function<void()>> blocking_stop_complete_callbacks_;
 
     // Callback passed to ReadTrace().
     std::function<void(TracingSession::ReadTraceCallbackArgs)>

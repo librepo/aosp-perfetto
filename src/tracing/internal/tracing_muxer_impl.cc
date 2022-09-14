@@ -461,10 +461,10 @@ void TracingMuxerImpl::ConsumerImpl::NotifyStopComplete() {
     muxer_->task_runner_->PostTask(std::move(stop_complete_callback_));
     stop_complete_callback_ = nullptr;
   }
-  if (blocking_stop_complete_callback_) {
-    muxer_->task_runner_->PostTask(std::move(blocking_stop_complete_callback_));
-    blocking_stop_complete_callback_ = nullptr;
+  for (auto& cb : blocking_stop_complete_callbacks_) {
+    muxer_->task_runner_->PostTask(std::move(cb));
   }
+  blocking_stop_complete_callbacks_.clear();
 }
 
 void TracingMuxerImpl::ConsumerImpl::OnTraceData(
@@ -676,10 +676,8 @@ void TracingMuxerImpl::TracingSessionImpl::StopBlocking() {
       tracing_stopped.Notify();
       return;
     }
-    PERFETTO_DCHECK(!consumer->blocking_stop_complete_callback_);
-    consumer->blocking_stop_complete_callback_ = [&] {
-      tracing_stopped.Notify();
-    };
+    consumer->blocking_stop_complete_callbacks_.push_back(
+        [&] { tracing_stopped.Notify(); });
     muxer->StopTracingSession(session_id);
   });
   tracing_stopped.Wait();
