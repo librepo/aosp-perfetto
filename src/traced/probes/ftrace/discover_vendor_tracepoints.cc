@@ -20,6 +20,8 @@
 #include <string>
 #include <vector>
 
+#include "perfetto/ext/base/file_utils.h"
+#include "protos/perfetto/android_vendor/atrace_categories.gen.h"
 #include "src/traced/probes/ftrace/atrace_hal_wrapper.h"
 #include "src/traced/probes/ftrace/ftrace_procfs.h"
 #include "src/traced/probes/ftrace/proto_translation_table.h"
@@ -46,6 +48,7 @@ std::vector<GroupAndName> DiscoverTracepoints(AtraceHalWrapper* hal,
   ftrace->DisableAllEvents();
   return events;
 }
+
 }  // namespace
 
 std::map<std::string, std::vector<GroupAndName>>
@@ -53,6 +56,33 @@ DiscoverVendorTracepointsWithHal(AtraceHalWrapper* hal, FtraceProcfs* ftrace) {
   std::map<std::string, std::vector<GroupAndName>> results;
   for (const auto& category : hal->ListCategories()) {
     results.emplace(category, DiscoverTracepoints(hal, ftrace, category));
+  }
+  return results;
+}
+
+std::map<std::string, std::vector<GroupAndName>>
+DiscoverVendorTracepointsWithFile(
+    const std::string& vendor_atrace_categories_path) {
+  std::map<std::string, std::vector<GroupAndName>> results;
+  std::string contents;
+  bool res = base::ReadFile(vendor_atrace_categories_path, &contents);
+  if (!res) {
+    PERFETTO_PLOG("Cannot read vendor atrace file: %s",
+                  vendor_atrace_categories_path.c_str());
+    return results;
+  }
+  perfetto::protos::atrace::gen::Categories categories;
+  res = categories.ParseFromString(contents);
+  if (!res) {
+    PERFETTO_ELOG("Cannot parse vendor atrace file");
+    return results;
+  }
+  for (auto& cat : categories.categories()) {
+    std::vector<GroupAndName> events;
+    for (const auto& event : cat.events()) {
+      events.push_back(GroupAndName(event.grp(), event.name()));
+    }
+    results[cat.name()] = events;
   }
   return results;
 }

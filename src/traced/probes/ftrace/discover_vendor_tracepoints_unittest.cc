@@ -20,6 +20,8 @@
 
 #include "test/gtest_and_gmock.h"
 
+#include "protos/perfetto/android_vendor/atrace_categories.gen.h"
+#include "src/base/test/tmp_dir_tree.h"
 #include "src/traced/probes/ftrace/atrace_hal_wrapper.h"
 #include "src/traced/probes/ftrace/ftrace_procfs.h"
 
@@ -90,6 +92,28 @@ TEST(DiscoverVendorTracepointsTest, DiscoverVendorTracepointsWithHal) {
   EXPECT_THAT(DiscoverVendorTracepointsWithHal(&hal, &ftrace),
               ElementsAre(Pair("gfx", ElementsAre(GroupAndName("foo", "bar"),
                                                   GroupAndName("a", "b")))));
+}
+
+TEST(DiscoverVendorTracepointsTest, DiscoverVendorTracepointsWithFile) {
+  base::TmpDirTree tree;
+
+  perfetto::protos::atrace::gen::Categories categories;
+
+  auto* gfx = categories.add_categories();
+  gfx->set_name("gfx");
+  auto* evt1 = gfx->add_events();
+  evt1->set_grp("foo");
+  evt1->set_name("bar");
+  auto* evt2 = gfx->add_events();
+  evt2->set_grp("a");
+  evt2->set_name("b");
+
+  tree.AddFile("vendor_atrace.pb", categories.SerializeAsString());
+
+  EXPECT_THAT(
+      DiscoverVendorTracepointsWithFile(tree.AbsolutePath("vendor_atrace.pb")),
+      ElementsAre(Pair("gfx", ElementsAre(GroupAndName("foo", "bar"),
+                                          GroupAndName("a", "b")))));
 }
 
 }  // namespace
