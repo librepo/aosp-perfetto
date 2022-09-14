@@ -15,27 +15,38 @@
 import * as m from 'mithril';
 
 import {
-  RecordingTargetV2,
-} from '../../common/recordingV2/recording_interfaces_v2';
+  RecordingError,
+  showRecordingModal,
+} from '../../common/recordingV2/recording_error_handling';
+import {
+  RecordingPageController,
+} from '../../common/recordingV2/recording_page_controller';
 import {EXTENSION_URL} from '../../common/recordingV2/recording_utils';
 import {
   ANDROID_WEBSOCKET_TARGET_FACTORY,
-  // clang-format off
 } from
+    // clang-format off
 '../../common/recordingV2/target_factories/android_websocket_target_factory';
 // clang-format on
+import {
+  ANDROID_WEBUSB_TARGET_FACTORY,
+} from
+    '../../common/recordingV2/target_factories/android_webusb_target_factory';
 import {
   HOST_OS_TARGET_FACTORY,
 } from '../../common/recordingV2/target_factories/host_os_target_factory';
 import {
+  targetFactoryRegistry,
+} from '../../common/recordingV2/target_factory_registry';
+import {
   WebsocketMenuController,
 } from '../../common/recordingV2/websocket_menu_controller';
 import {globals} from '../globals';
-import {fullscreenModalContainer, ModalDefinition, showModal} from '../modal';
+import {fullscreenModalContainer, ModalDefinition} from '../modal';
 import {CodeSnippet} from '../record_widgets';
 
+import {RecordingMultipleChoice} from './recording_multiple_choice';
 import {
-  FORCE_RESET_MESSAGE,
   getChromeTargetsOptions,
 } from './recording_ui_utils';
 
@@ -44,69 +55,33 @@ const RUN_WEBSOCKET_CMD = 'curl -LO https://get.perfetto.dev/tracebox\n' +
     'adb start-server\n' +
     './tracebox websocket_bridge\n';
 
-export function couldNotClaimInterface(
-    onReset: () => Promise<void>, onCancel: () => void) {
-  let hasPressedAButton = false;
-  showModal({
-    title: 'Could not claim the USB interface',
-    content: m(
-        'div',
-        m('text',
-          'This can happen if you have the Android Debug Bridge ' +
-              '(adb) running on your workstation or any other tool which is ' +
-              'taking exclusive access of the USB interface.'),
-        m('br'),
-        m('br'),
-        m('text.small-font',
-          'Resetting will cause the ADB server to disconnect and ' +
-              'will try to reassign the interface to the current browser.'),
-        ),
-    buttons: [
-      {
-        text: FORCE_RESET_MESSAGE,
-        primary: true,
-        id: 'force_USB_interface',
-        action: () => {
-          hasPressedAButton = true;
-          onReset();
-        },
-      },
-      {
-        text: 'Cancel',
-        primary: false,
-        id: 'cancel_USB_interface',
-        action: () => {
-          hasPressedAButton = true;
-          onCancel();
-        },
-      },
-    ],
-  }).then(() => {
-    // If the user has clicked away from the modal, we interpret that as a
-    // 'Cancel'.
-    if (!hasPressedAButton) {
-      onCancel();
+export function addNewTarget(recordingPageController: RecordingPageController):
+    ModalDefinition {
+  const onConnectNewTarget = async () => {
+    try {
+      const target =
+          await targetFactoryRegistry.get(ANDROID_WEBUSB_TARGET_FACTORY)
+              .connectNewTarget();
+      recordingPageController.selectTarget(target);
+    } catch (e) {
+      if (e instanceof RecordingError) {
+        showRecordingModal(e.message);
+      } else {
+        throw e;
+      }
     }
-  });
-}
+  };
 
-export function addNewTarget(
-    onConnectNewTarget: () => Promise<void>,
-    onStartRecordingPressed: () => void,
-    getMultipleTargetsSelection: (targets: RecordingTargetV2[]) =>
-        m.Vnode | undefined): ModalDefinition {
   const components = [];
   components.push(m('text', 'Select platform:'));
 
   components.push(assembleWebusbSection(onConnectNewTarget));
 
   components.push(m('.line'));
-  components.push(assembleWebsocketSection(
-      onStartRecordingPressed, getMultipleTargetsSelection));
+  components.push(assembleWebsocketSection(recordingPageController));
 
   components.push(m('.line'));
-  components.push(assembleChromeSection(
-      onStartRecordingPressed, getMultipleTargetsSelection));
+  components.push(assembleChromeSection(recordingPageController));
 
   return {
     title: 'Add new recording target',
@@ -140,9 +115,7 @@ function assembleWebusbSection(onConnectNewTarget: () => Promise<void>):
 }
 
 function assembleWebsocketSection(
-    onStartRecordingPressed: () => void,
-    getTargetSelection: (targets: RecordingTargetV2[]) =>
-        m.Vnode | undefined): m.Vnode {
+    recordingPageController: RecordingPageController): m.Vnode {
   const websocketComponents = [];
   websocketComponents.push(
       m('h3', 'Android / Linux / MacOS device via Websocket'));
@@ -196,16 +169,8 @@ function assembleWebsocketSection(
   if (websocketTargets.length > 0) {
     websocketComponents.push(m('text', 'Select device:'));
     websocketComponents.push(
-        m('.record-modal-command',
-          getTargetSelection(websocketTargets),
-          m('.record-modal-button-high',
-            {
-              onclick: () => {
-                fullscreenModalContainer.close();
-                onStartRecordingPressed();
-              },
-            },
-            'Connect')));
+        m(RecordingMultipleChoice,
+          {controller: recordingPageController, targets: websocketTargets}));
   }
 
   return m(
@@ -215,9 +180,7 @@ function assembleWebsocketSection(
 }
 
 function assembleChromeSection(
-    onStartRecordingPressed: () => void,
-    getTargetSelection: (targets: RecordingTargetV2[]) =>
-        m.Vnode | undefined): m.Vnode|undefined {
+    recordingPageController: RecordingPageController): m.Vnode|undefined {
   const chromeTargetOptions = getChromeTargetsOptions();
   if (chromeTargetOptions.chromeTargetsStatus === 'NO_CHROME_FACTORY') {
     return undefined;
@@ -234,17 +197,10 @@ function assembleChromeSection(
           'and refresh the page.'));
   } else {
     chromeComponents.push(m('text', 'Select target:'));
-    chromeComponents.push(
-        m('.record-modal-command',
-          getTargetSelection(chromeTargetOptions.chromeTargets),
-          m('.record-modal-button-high',
-            {
-              onclick: () => {
-                fullscreenModalContainer.close();
-                onStartRecordingPressed();
-              },
-            },
-            'Select')));
+    chromeComponents.push(m(RecordingMultipleChoice, {
+      controller: recordingPageController,
+      targets: chromeTargetOptions.chromeTargets,
+    }));
   }
 
   return m(

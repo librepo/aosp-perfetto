@@ -171,10 +171,13 @@
     border-width: 0;
   }
 
+  .record-modal-button-high:disabled {
+    background-color: #808080;
+  }
+
   .record-modal-button-high {
     height: 100%;
     align-self: center;
-
     display: flex;
     align-items: center;
   }
