@@ -150,9 +150,18 @@ std::unique_ptr<FtraceController> FtraceController::Create(
   if (!table)
     return nullptr;
 
-  AtraceHalWrapper hal;
-  auto vendor_evts = vendor_tracepoints::DiscoverVendorTracepointsWithHal(
-      &hal, ftrace_procfs.get());
+  std::map<std::string, std::vector<GroupAndName>> vendor_evts;
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+  const char* kVendor = "/vendor/etc/atrace/atrace_categories.pb";
+  if (base::FileExists(kVendor)) {
+    vendor_evts =
+        vendor_tracepoints::DiscoverVendorTracepointsWithFile(kVendor);
+  } else {
+    AtraceHalWrapper hal;
+    vendor_evts = vendor_tracepoints::DiscoverVendorTracepointsWithHal(
+        &hal, ftrace_procfs.get());
+  }
+#endif
 
   auto syscalls = SyscallTable::FromCurrentArch();
 
