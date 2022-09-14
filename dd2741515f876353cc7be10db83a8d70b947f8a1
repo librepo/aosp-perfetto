@@ -16,6 +16,24 @@
       "message": "Only a top level question.\n\nDo we want to expose this? I think we\u0027ve settled that diff tests are almost always the right level of tests for trace_processor. And that these API direct reading is quite brittle.",
       "revId": "dd2741515f876353cc7be10db83a8d70b947f8a1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4330433_d7e99d7f",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-09-14T12:41:56Z",
+      "side": 1,
+      "message": "You meant expose it outside this file ? I am not sure of a use case.\n\nWhy exposing it outside PerfettoApiTest ?\n\nBecause we want to create another test suit similar to `PerfettoApiTest` but with different Setup/TearDown.. and we want to use `ReadSlicesFromTrace` from that too... [ See aosp/2203568 ]\n\nCan we totally get rid of `ReadSlicesFromTrace` ? May be yes sometime in future but at the moment it would require major refactoring.",
+      "parentUuid": "7008bf72_d909f71b",
+      "revId": "dd2741515f876353cc7be10db83a8d70b947f8a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
