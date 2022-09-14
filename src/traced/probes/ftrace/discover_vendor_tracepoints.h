@@ -33,6 +33,11 @@ namespace vendor_tracepoints {
 std::map<std::string, std::vector<GroupAndName>>
 DiscoverVendorTracepointsWithHal(AtraceHalWrapper* hal, FtraceProcfs* ftrace);
 
+// Returns a map from vendor category to events we should enable
+std::map<std::string, std::vector<GroupAndName>>
+DiscoverVendorTracepointsWithFile(
+    const std::string& vendor_atrace_categories_path);
+
 }  // namespace vendor_tracepoints
 }  // namespace perfetto
 
