@@ -16,6 +16,24 @@
       "message": "What\u0027s the word wrap limit here? Seems much higher than 80 chars, but I dunno if we enforce it in .sql files.",
       "revId": "c30d46ba2bce93135ad0c4d592c80bfccb83cc11",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf799973_0dc3c071",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_reliable_range.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-09-14T07:26:53Z",
+      "side": 1,
+      "message": "I can see \u003e 80 in other in SQL files in this directory. Presubmit is not complaining, so I\u0027ll keep it as is for now - it\u0027s easy to change later if we need to.",
+      "parentUuid": "7afad40a_8f6a2f49",
+      "revId": "c30d46ba2bce93135ad0c4d592c80bfccb83cc11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
