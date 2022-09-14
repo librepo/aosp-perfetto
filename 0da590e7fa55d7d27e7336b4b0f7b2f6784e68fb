@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32adcf5d_cd82439e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-09-14T15:56:34Z",
+      "side": 1,
+      "message": "+Sami for opinions and a question on DestroyStoppedTraceWritersForCurrentThread below.",
+      "revId": "0da590e7fa55d7d27e7336b4b0f7b2f6784e68fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6500866_50e3c357",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-09-14T15:56:34Z",
+      "side": 1,
+      "message": "Let\u0027s add a comment on this, too. I think it should default to `true`, given that\u0027s the current behavior of the SDK.",
+      "revId": "0da590e7fa55d7d27e7336b4b0f7b2f6784e68fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "734a7809_259db183",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-09-14T15:56:34Z",
+      "side": 1,
+      "message": "false",
+      "range": {
+        "startLine": 119,
+        "startChar": 23,
+        "endLine": 119,
+        "endChar": 26
+      },
+      "revId": "0da590e7fa55d7d27e7336b4b0f7b2f6784e68fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0507e7dc_4d5643c4",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-09-14T15:56:34Z",
+      "side": 1,
+      "message": "Should we call this `disable_multiple_data_source_instances` to clarify that it affects the data sources and not the consumers?\n\nI\u0027d probably update the comment to mention something like \"When true, disables multiple data source instances for all data sources in the current process, overriding any DataSource::kSupportsMultipleInstances values. The effect of this is that [..]. When false, individual data sources can still disable support for multiple sessions via DataSource::kSupportsMultipleInstances.\"",
+      "range": {
+        "startLine": 129,
+        "startChar": 7,
+        "endLine": 129,
+        "endChar": 34
+      },
+      "revId": "0da590e7fa55d7d27e7336b4b0f7b2f6784e68fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf5e26b6_f8b7667f",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1125,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-09-14T15:56:34Z",
+      "side": 1,
+      "message": "I\u0027m a little worried about some of the state transitions. It seems rather brittle to reach deep into the instance state and reset the object here, and similarly to disabling lambda \u0026 incrementing generation in the STOPPING transition. It\u0027d help if you could comment on why these actions are \"safe\".\n\nFor example, I\u0027d have expected that a data source instance should be able to rely on observing `OnStop` after `OnSetup` or `OnStart`.. Is there a precedent for destroying a data source instance directly after calling `OnSetup` or `OnStart`?\n\nThe tracing service seems to call `OnStop` even for data sources that have only ever been configured, for example: https://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/tracing/core/tracing_service_impl.cc;drc\u003d5860970a8606bb48059aa31ee506328286b9bf92;l\u003d1280\n\nI also found this comment about stopping active data sources when the system service connection breaks.. and I\u0027m actually wondering if it does the \"right thing\" (it mentions stopping data sources in DestroyStoppedTraceWritersForCurrentThread(), but that doesn\u0027t actually call `OnStop`): https://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/tracing/internal/tracing_muxer_impl.cc;drc\u003d5860970a8606bb48059aa31ee506328286b9bf92;l\u003d222 (Sami, am I missing something? Is this OK?)\n\n---\n\nTo put an alternative out there: Should we perform all the transitions as if the data source was being stopped by the service, and wait for the transitions to conclude?\n\ne.g. if the data source is CONFIGURED or started: stop it, and wait for the stop to conclude before starting the new one.\n\ne.g. if the data source is STOPPING: wait for the stop to complete before starting the new one.\n\nIn particular, I think not waiting for the stop to complete before creating a new instance doesn\u0027t really align with \"no concurrent instances\". At minimum, we should guarantee that no two instance objects are alive at the same time, which this doesn\u0027t seem to do.\n\nI realize that\u0027d add complexity: We couldn\u0027t return a FindDataSourceRes here (but instead would have to schedule the SetupDataSourceImpl call to occur again after the stop is complete), which means the code to start a startup session would become more complicated (more asynchronous). And we\u0027d need to handle cases where yet another instance start request comes in while another one is already pending (and replace the pending one with the new one if it\u0027s higher priority).\n\nWDYT?",
+      "revId": "0da590e7fa55d7d27e7336b4b0f7b2f6784e68fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d38143ca_2f07b72d",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1302,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-09-14T15:56:34Z",
+      "side": 1,
+      "message": "Can you end up here without being in CONFIGURED mode? If so, let\u0027s add a comment why leaving the state as-is is ok. (Maybe DCHECK for the expected state in an `else`?)\n\nSame for the other transitions below.",
+      "revId": "0da590e7fa55d7d27e7336b4b0f7b2f6784e68fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

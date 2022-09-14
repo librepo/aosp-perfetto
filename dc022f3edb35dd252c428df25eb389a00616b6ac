@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20035245_67e58b74",
+        "filename": "include/perfetto/tracing/internal/tracing_muxer.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-09-14T15:56:34Z",
+      "side": 1,
+      "message": "nit: \"supports\" for consistency (elsewhere too)",
+      "range": {
+        "startLine": 65,
+        "startChar": 39,
+        "endLine": 65,
+        "endChar": 46
+      },
+      "revId": "dc022f3edb35dd252c428df25eb389a00616b6ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0b1e55b_ba0874d4",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1077,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-09-14T15:56:34Z",
+      "side": 1,
+      "message": "nit: could you add a comment about its behavior when type1\u003d\u003dtype2?",
+      "revId": "dc022f3edb35dd252c428df25eb389a00616b6ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0a64b19_f5f1fc58",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1127,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-09-14T15:56:34Z",
+      "side": 1,
+      "message": "You can use `PERFETTO_FALLTHROUGH;` to annotate this (in a compiler-warning-compatible way).",
+      "revId": "dc022f3edb35dd252c428df25eb389a00616b6ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
