@@ -35,6 +35,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "946dcbd6_28361e47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1944905
+      },
+      "writtenOn": "2022-09-14T10:15:05Z",
+      "side": 1,
+      "message": "Hey Michael,\n\nCan you please review this? Perfetto has a multi-week release cadence, so once this is reviewed and merged, the metric will take some time to get propagated to prebuilts I believe. ",
+      "revId": "1a83fb809f1d3f788852f0605d5fa4b67333778a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd0e469d_038afa84",
