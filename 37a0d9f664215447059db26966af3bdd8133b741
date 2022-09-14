@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "086c9802_5aad4cef",
+        "filename": "gn/perfetto.gni",
+        "patchSetId": 9
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-09-14T11:36:05Z",
+      "side": 1,
+      "message": "Should this be defaulted to enable_perfetto_ipc?\n\nI.E. if we have IPC assume you want consumer_ipc as well, but otherwise assume no?\n\nMaybe even an assert somewhere that ensures enable_consumer_ipc can\u0027t be true without enable_perfetto_ipc.",
+      "range": {
+        "startLine": 249,
+        "startChar": 35,
+        "endLine": 249,
+        "endChar": 39
+      },
+      "revId": "37a0d9f664215447059db26966af3bdd8133b741",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a98b193e_8ea61153",
+        "filename": "src/tracing/internal/system_tracing_backend.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-09-14T11:36:05Z",
+      "side": 1,
+      "message": "Is this only system consumer? Or in process consumer as well? If it is only system consumer should we mention that?\n\nI would think that we wouldn\u0027t even have this function if we don\u0027t have consumer IPC (again rather then crashing there just isn\u0027t a function to call).",
+      "revId": "37a0d9f664215447059db26966af3bdd8133b741",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0649a761_9183343a",
+        "filename": "src/tracing/ipc/consumer/BUILD.gn",
+        "patchSetId": 9
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-09-14T11:36:05Z",
+      "side": 1,
+      "message": "assert(enable_perfetto_ipc \u0026\u0026 enable_perfetto_consumer_ipc \u0026\u0026 \n\nWe want to ensure that either enable_perfetto_consumer_ipc is false OR its true AND enable_perfetto_ipc is true as well.\n```\nassert(!enable_perfetto_consumer || \n       (enable_perfetto_ipc \u0026\u0026 enable_perfetto_consumer))\n```",
+      "range": {
+        "startLine": 19,
+        "startChar": 7,
+        "endLine": 19,
+        "endChar": 35
+      },
+      "revId": "37a0d9f664215447059db26966af3bdd8133b741",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

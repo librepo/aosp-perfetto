@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3b53bf8b_1be25528",
+        "filename": "src/perfetto_cmd/BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-09-14T11:36:05Z",
+      "side": 1,
+      "message": "Perhaps I didn\u0027t follow but I think Eric is only speaking about perfetto_cmd which likely doesn\u0027t make to much sense without consumer ipc (though there is a mode that only uses producer socket although the code would need to be changed to be buildable without consumer ipc).\n\nFailing to link shouldn\u0027t be something that happens, instead it shouldn\u0027t be a target that is buildable is the ideal state. This might mean we need to actually use our new BUILD flag to avoid usages of the consumer IPC API in code.\n\nI also didn\u0027t understand why we would need to wrap example.cc, wouldn\u0027t we just make it so that the consumer parts of example wouldn\u0027t be included if you set \u003d false?\n\nI should be able to do `ninja -C out/debug` and build all targets even when enable_perfetto_consumer_ipc is false.",
+      "parentUuid": "62dd601e_2268b7bd",
+      "revId": "b8b92ea32cae6fe567ee3b687dd01940f4d68141",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e5bf6396_328fd77a",
         "filename": "src/tracing/internal/system_tracing_backend.cc",
         "patchSetId": 8
