@@ -52,6 +52,24 @@
       "parentUuid": "b4330433_d7e99d7f",
       "revId": "dd2741515f876353cc7be10db83a8d70b947f8a1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6559c919_d1134009",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-09-14T19:52:23Z",
+      "side": 1,
+      "message": "Regarding Stephen\u0027s high-level question: I think for Perfetto SDK tests, looking at the proto directly makes sense -- we want to verify that the proto format is correct, rather than that trace processor import of what the SDK emits works fine... although I could be convinced that some of the tests below could also use TP for the expectations ;)\n\nI don\u0027t mind moving this out of the class, so lgtm.",
+      "parentUuid": "0cf8f80e_2ef72cee",
+      "revId": "dd2741515f876353cc7be10db83a8d70b947f8a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
