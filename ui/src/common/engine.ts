@@ -378,6 +378,14 @@ export abstract class Engine {
     return new TimeSpan(bounds.startTs / 1e9, bounds.endTs / 1e9);
   }
 
+  async getTraceReliableRangeStart(): Promise<number> {
+    const result =
+        await this.query(`SELECT RUN_METRIC('chrome/chrome_reliable_range.sql');
+         SELECT start FROM chrome_reliable_range`);
+    const bounds = result.firstRow({start: NUM});
+    return bounds.start / 1e9;
+  }
+
   async getTracingMetadataTimeBounds(): Promise<TimeSpan> {
     const queryRes = await this.query(`select
          name,

@@ -817,5 +817,9 @@ async function computeVisibleTime(
         Math.max(visibleStartSec, mdTime.start - TRACE_MARGIN_TIME_S);
     visibleEndSec = Math.min(visibleEndSec, mdTime.end + TRACE_MARGIN_TIME_S);
   }
+
+  const reliableRangeStart = await engine.getTraceReliableRangeStart();
+  visibleStartSec = Math.max(visibleStartSec, reliableRangeStart);
+
   return [visibleStartSec, visibleEndSec];
 }
