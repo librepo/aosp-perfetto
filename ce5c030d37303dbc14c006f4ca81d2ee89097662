@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b006ca3f_4d9824db",
+        "filename": "ui/src/common/recordingV2/recording_page_controller.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-09-14T09:08:02Z",
+      "side": 1,
+      "message": "I don\u0027t always increment `stateGeneratioNr` after calling `maybeSetState`. In any method, in the last call to `maybeSetState` I don\u0027t increment `stateGeneratioNr` because it won\u0027t be used after.\n\nIt would make sense to increment `stateGeneratioNr` at the end of `maybeSetState`.\n\nAn issue is that `stateGeneratioNr` is a local variable(and I can\u0027t make it a field because the methods are async).\nTherefore, I would have to pass a callback which increments the local variable. Seems a bit convoluted to me. What do you think?",
+      "parentUuid": "236c002f_c7c51646",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 30
+      },
+      "revId": "ce5c030d37303dbc14c006f4ca81d2ee89097662",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fb95f36a_83703f07",
         "filename": "ui/src/common/recordingV2/recording_page_controller.ts",
         "patchSetId": 16
@@ -54,6 +78,30 @@
       "writtenOn": "2022-09-13T11:39:33Z",
       "side": 1,
       "message": "nit: this probably needs some comment explaining why we only set this if no tracing session otherwise it really seems like a bug.",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 178,
+        "endChar": 30
+      },
+      "revId": "ce5c030d37303dbc14c006f4ca81d2ee89097662",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03400171_c0514284",
+        "filename": "ui/src/common/recordingV2/recording_page_controller.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-09-14T09:08:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb95f36a_83703f07",
       "range": {
         "startLine": 178,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "198618e3_80011ba1",
+        "filename": "ui/src/common/recordingV2/recording_page_controller.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-09-14T09:08:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4038cdd1_572b8b3c",
+      "range": {
+        "startLine": 190,
+        "startChar": 2,
+        "endLine": 190,
+        "endChar": 30
+      },
+      "revId": "ce5c030d37303dbc14c006f4ca81d2ee89097662",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6be6cf1e_837e8595",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-09-13T11:39:33Z",
       "side": 1,
       "message": "nit: stateGenerationNr -\u003e just stateGeneration or generation is fine, if you want to put number in I think the full stateGenerationNumber is better.",
+      "range": {
+        "startLine": 219,
+        "startChar": 0,
+        "endLine": 219,
+        "endChar": 32
+      },
+      "revId": "ce5c030d37303dbc14c006f4ca81d2ee89097662",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d3af47f_c51952a8",
+        "filename": "ui/src/common/recordingV2/recording_page_controller.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-09-14T09:08:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6be6cf1e_837e8595",
       "range": {
         "startLine": 219,
         "startChar": 0,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c979414f_7773a374",
+        "filename": "ui/src/common/recordingV2/recording_page_controller.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-09-14T09:08:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fced8289_0b257ecd",
+      "range": {
+        "startLine": 229,
+        "startChar": 2,
+        "endLine": 229,
+        "endChar": 22
+      },
+      "revId": "ce5c030d37303dbc14c006f4ca81d2ee89097662",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7775efe2_008293a5",
@@ -146,6 +266,30 @@
       "writtenOn": "2022-09-13T11:39:33Z",
       "side": 1,
       "message": "Did you want to rethrow here? Currently seems like the only difference between `e.message !\u003d\u003d BUFFER_USAGE_INCORRECT_FORMAT` and `e.message \u003d\u003d\u003d BUFFER_USAGE_INCORRECT_FORMAT` is the `scheduleFullRedraw` below.",
+      "range": {
+        "startLine": 407,
+        "startChar": 0,
+        "endLine": 410,
+        "endChar": 15
+      },
+      "revId": "ce5c030d37303dbc14c006f4ca81d2ee89097662",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19df798a_4628fd99",
+        "filename": "ui/src/common/recordingV2/recording_page_controller.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-09-14T09:08:02Z",
+      "side": 1,
+      "message": "I didn\u0027t want to rethrow because the other errors (at the moment only BUFFER_USAGE_NOT_ACCESSIBLE https://source.corp.google.com/search?q\u003dBUFFER_USAGE_NOT_ACCESSIBLE\u0026sq\u003dpackage:android$%20f:perfetto) don\u0027t block the overall recording session.\n\nThe most common case where other errors are thrown is when there are pending stats messages when the logic terminates a tracing session: \nhttps://source.corp.google.com/android/external/perfetto/ui/src/common/recordingV2/traced_tracing_session.ts;l\u003d220",
+      "parentUuid": "7775efe2_008293a5",
       "range": {
         "startLine": 407,
         "startChar": 0,
