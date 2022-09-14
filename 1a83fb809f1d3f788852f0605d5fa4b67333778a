@@ -52,6 +52,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc1b56ee_4adbdbad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-14T13:08:29Z",
+      "side": 1,
+      "message": "Once this CL lands, you can roll the prebuilt in CB essentially straight away. You just need to follow the process described here: https://g3doc.corp.google.com/company/teams/perfetto/releasing.md#releasing-trace-processor-shell-for-crystalball",
+      "parentUuid": "946dcbd6_28361e47",
+      "revId": "1a83fb809f1d3f788852f0605d5fa4b67333778a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd0e469d_038afa84",
