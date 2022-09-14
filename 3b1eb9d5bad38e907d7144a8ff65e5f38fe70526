@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d1fab65_1073cbf5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-09-14T20:18:55Z",
+      "side": 1,
+      "message": "There is no reasons but what if they do ? I mean, it\u0027s public API. people could make mistake and call it twice. This change makes it robust w.r.t. that possibility.",
+      "parentUuid": "453d8e2b_a70038ab",
+      "range": {
+        "startLine": 7,
+        "startChar": 16,
+        "endLine": 7,
+        "endChar": 43
+      },
+      "revId": "3b1eb9d5bad38e907d7144a8ff65e5f38fe70526",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f85841c6_9247025d",
