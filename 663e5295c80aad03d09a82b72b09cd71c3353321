@@ -1,6 +1,52 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "dec9509b_279a6d52",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-09-14T11:40:53Z",
+      "side": 1,
+      "message": "nit: roughly",
+      "range": {
+        "startLine": 20,
+        "startChar": 28,
+        "endLine": 20,
+        "endChar": 34
+      },
+      "revId": "663e5295c80aad03d09a82b72b09cd71c3353321",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24807c88_97c9d9ca",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-09-14T11:40:53Z",
+      "side": 1,
+      "message": "What was the value before the sql version increase? (just for context)",
+      "range": {
+        "startLine": 20,
+        "startChar": 44,
+        "endLine": 20,
+        "endChar": 49
+      },
+      "revId": "663e5295c80aad03d09a82b72b09cd71c3353321",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "542f97d7_42b92a25",
