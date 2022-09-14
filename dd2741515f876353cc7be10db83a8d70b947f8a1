@@ -34,6 +34,24 @@
       "parentUuid": "7008bf72_d909f71b",
       "revId": "dd2741515f876353cc7be10db83a8d70b947f8a1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cf8f80e_2ef72cee",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-09-14T19:41:29Z",
+      "side": 1,
+      "message": "An alternative for aosp/2203568 may be to subclass instead? Sorry, I haven\u0027t looked too deeply into the test code there yet 😊",
+      "parentUuid": "b4330433_d7e99d7f",
+      "revId": "dd2741515f876353cc7be10db83a8d70b947f8a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
