@@ -100,6 +100,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4adee73a_331b8de9",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1125,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-09-14T16:28:18Z",
+      "side": 1,
+      "message": "100% agree on \"not guaranteeing against not multiple instances existing at a moment\"... but as you mentioned, that would make thing way more complex... We will have to maintain a queue of all the commands coming from service.. For example, if we deferred/scheduled a `SetupDataSource` to execute when existing instance finishes it\u0027s work (Similar to how it was implemented in Patch-1 of this CL, i.e. consumer side restriction), then service will not know about it, as a result, it will send `StartDataSource` command, which cannot take place. We will need to `queue` this command until `SetupDataSource` takes places..\n\nSince the service is independent entity, it can keep on sending more and more requests and queue will continue to fill up, and would be much harder to handle it well.\n\nOne solution is to respond service with an asynchronous `Ack` on every command. The service should wait for the Ack before sending more commands around that data source. At the same time, service should not be blocked (at IPC level) while it waits for `Ack`. The service should be free to do its own other stuff (like starting other data sources).\n\nThis will require contract changes at service level.",
+      "parentUuid": "cf5e26b6_f8b7667f",
+      "revId": "0da590e7fa55d7d27e7336b4b0f7b2f6784e68fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d38143ca_2f07b72d",
         "filename": "src/tracing/internal/tracing_muxer_impl.cc",
         "patchSetId": 14
@@ -111,6 +129,24 @@
       "writtenOn": "2022-09-14T15:56:34Z",
       "side": 1,
       "message": "Can you end up here without being in CONFIGURED mode? If so, let\u0027s add a comment why leaving the state as-is is ok. (Maybe DCHECK for the expected state in an `else`?)\n\nSame for the other transitions below.",
+      "revId": "0da590e7fa55d7d27e7336b4b0f7b2f6784e68fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b256ce27_f1299a49",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1302,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-09-14T16:28:18Z",
+      "side": 1,
+      "message": "It was mainly to protect it from `StartDataSource` being called before `SetupDataSource` was called.. but DCHECK makes more sense. Thanks.",
+      "parentUuid": "d38143ca_2f07b72d",
       "revId": "0da590e7fa55d7d27e7336b4b0f7b2f6784e68fb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
