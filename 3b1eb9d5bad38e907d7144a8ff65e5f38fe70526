@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "697a8f90_17130d5b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-09-14T15:56:25Z",
+      "side": 1,
+      "message": "Yes. Explained a bit more in commit-message. Basically StopBlocking could hang forever if multiple callbacks (via multiple StopBlocking requests) are not invoked by the consumer when tracing session ends.",
+      "parentUuid": "469edd77_a4a039a6",
+      "range": {
+        "startLine": 7,
+        "startChar": 16,
+        "endLine": 7,
+        "endChar": 43
+      },
+      "revId": "3b1eb9d5bad38e907d7144a8ff65e5f38fe70526",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f85841c6_9247025d",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-09-14T11:45:17Z",
       "side": 1,
       "message": "comment needs update",
+      "range": {
+        "startLine": 333,
+        "startChar": 11,
+        "endLine": 333,
+        "endChar": 27
+      },
+      "revId": "3b1eb9d5bad38e907d7144a8ff65e5f38fe70526",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29144f6d_5304b89b",
+        "filename": "src/tracing/internal/tracing_muxer_impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-09-14T15:56:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f85841c6_9247025d",
       "range": {
         "startLine": 333,
         "startChar": 11,
