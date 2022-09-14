@@ -118,6 +118,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "53a94cab_83886916",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1125,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-09-14T19:12:29Z",
+      "side": 1,
+      "message": "That (having to buffer all other IPCs) is a great point, which makes this even more complicated. Changing the DataSource IPCs is probably not an option, because it would require service-side changes, and Chrome would have to continue supporting old system services on older Android versions.\n\nMohit and I synced offline briefly:\n\nWe had a look at Chrome\u0027s code, and AFAICT, it doesn\u0027t really handle the situation when e.g. a StopDataSource() is received while a StartDataSource() is still waiting on CanStartTracing() to disconnect/stop an older data source. Seems like that code is a bit brittle in that sense, too.\n\nChrome\u0027s current logic also doesn\u0027t prioritize Perfetto UI sessions over other system service sessions, so it\u0027s not perfect right now either. It just helps for Chrome-initiated sessions (e.g. DevTools).\n\nTo reduce complexity, we ended up with this suggestion:\n 1) For now, we just add a flag to disallow a second instance of a data source. No prioritization or stopping of the active session whatsoever. We could consider spawning an instance of a \"fake\" data source instead of the second instance, to write an error metadata packet into the trace. The effect is that whatever \"already active\" session is active takes precedence -- for Chrome this means \"if the system service is already tracing, chrome-internal tracing will fail\", and vice-versa. It doesn\u0027t affect two different chrome-internal consumers competing with each other (e.g. DevTools vs. background tracing -- that is still handled by the mojo service).\n 2) If we do want a way for Chrome-internal sessions to supersede any system sessions, we could add a separate (async) Muxer API that temporarily disconnects the system backend (and/or stops all active data source instances). Chrome could call this Muxer API before starting a new mojo session (e.g. before calling NewTrace() in the DevTools handler).\n\nUltimately we still want to support multiple concurrent sessions in Chrome -- Maybe we can live without 2) until then, given that Chrome\u0027s system tracing is really just happening on userdebug devices?",
+      "parentUuid": "4adee73a_331b8de9",
+      "revId": "0da590e7fa55d7d27e7336b4b0f7b2f6784e68fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d38143ca_2f07b72d",
         "filename": "src/tracing/internal/tracing_muxer_impl.cc",
         "patchSetId": 14
