@@ -125,6 +125,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "737467fd_717619d6",
+        "filename": "src/perfetto_cmd/BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-09-14T15:59:54Z",
+      "side": 1,
+      "message": "Also removed the `assert(enable_perfetto_system_consumer)` because this assert doesn\u0027t make sense now after renaming `enable_perfetto_consumer_ipc` to `enable_perfetto_system_consumer`.",
+      "parentUuid": "ea82caed_aa0180c5",
+      "revId": "b8b92ea32cae6fe567ee3b687dd01940f4d68141",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5bf6396_328fd77a",
