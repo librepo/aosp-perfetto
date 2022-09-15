@@ -18,14 +18,25 @@ import {
   RecordingTargetV2,
 } from '../../common/recordingV2/recording_interfaces_v2';
 import {EXTENSION_URL} from '../../common/recordingV2/recording_utils';
+import {
+  ANDROID_WEBSOCKET_TARGET_FACTORY,
+  // clang-format off
+} from
+'../../common/recordingV2/target_factories/android_websocket_target_factory';
+// clang-format on
+import {
+  HOST_OS_TARGET_FACTORY,
+} from '../../common/recordingV2/target_factories/host_os_target_factory';
+import {
+  WebsocketMenuController,
+} from '../../common/recordingV2/websocket_menu_controller';
+import {globals} from '../globals';
 import {fullscreenModalContainer, ModalDefinition, showModal} from '../modal';
 import {CodeSnippet} from '../record_widgets';
 
 import {
-  DEFAULT_ADB_WEBSOCKET_URL,
   FORCE_RESET_MESSAGE,
   getChromeTargetsOptions,
-  getWebsocketTargetFactory,
 } from './recording_ui_utils';
 
 const RUN_WEBSOCKET_CMD = 'curl -LO https://get.perfetto.dev/tracebox\n' +
@@ -81,7 +92,6 @@ export function couldNotClaimInterface(
 
 export function addNewTarget(
     onConnectNewTarget: () => Promise<void>,
-    onPathChange: (websocketPath: string) => void,
     onStartRecordingPressed: () => void,
     getMultipleTargetsSelection: (targets: RecordingTargetV2[]) =>
         m.Vnode | undefined): ModalDefinition {
@@ -92,7 +102,7 @@ export function addNewTarget(
 
   components.push(m('.line'));
   components.push(assembleWebsocketSection(
-      onPathChange, onStartRecordingPressed, getMultipleTargetsSelection));
+      onStartRecordingPressed, getMultipleTargetsSelection));
 
   components.push(m('.line'));
   components.push(assembleChromeSection(
@@ -130,7 +140,6 @@ function assembleWebusbSection(onConnectNewTarget: () => Promise<void>):
 }
 
 function assembleWebsocketSection(
-    onPathChange: (websocketPath: string) => void,
     onStartRecordingPressed: () => void,
     getTargetSelection: (targets: RecordingTargetV2[]) =>
         m.Vnode | undefined): m.Vnode {
@@ -143,25 +152,47 @@ function assembleWebsocketSection(
             'running on your machine.'));
   websocketComponents.push(
       m('.record-modal-command', m(CodeSnippet, {text: RUN_WEBSOCKET_CMD})));
+
+  websocketComponents.push(m('text', 'Please choose which targets to record.'));
+  websocketComponents.push(m(
+      'label',
+      m('span', 'Android devices'),
+      m(`input[type=radio]`, {
+        checked: websocketMenuController.getFactoryKind() ===
+            ANDROID_WEBSOCKET_TARGET_FACTORY,
+        oninput: () => {
+          websocketMenuController.setFactoryKind(
+              ANDROID_WEBSOCKET_TARGET_FACTORY);
+          globals.rafScheduler.scheduleFullRedraw();
+        },
+      }),
+      m('span', 'Host operating system'),
+      m(`input[type=radio]`, {
+        checked:
+            websocketMenuController.getFactoryKind() === HOST_OS_TARGET_FACTORY,
+        oninput: () => {
+          websocketMenuController.setFactoryKind(HOST_OS_TARGET_FACTORY);
+          globals.rafScheduler.scheduleFullRedraw();
+        },
+      })));
+
   websocketComponents.push(m(
       '.record-modal-command',
       m('text', 'Websocket bridge address: '),
       m('input[type=text]', {
-        value: websocketPathState.getPath(),
+        value: websocketMenuController.getPath(),
         oninput() {
-          websocketPathState.setPath(this.value);
+          websocketMenuController.setPath(this.value);
         },
       }),
       m('.record-modal-logo-button',
         {
-          onclick: () => {
-            onPathChange(websocketPathState.getPath());
-          },
+          onclick: () => websocketMenuController.onPathChange(),
         },
         m('i.material-icons', 'refresh')),
       ));
 
-  const websocketTargets = getWebsocketTargetFactory().listTargets();
+  const websocketTargets = websocketMenuController.listTargets();
   if (websocketTargets.length > 0) {
     websocketComponents.push(m('text', 'Select device:'));
     websocketComponents.push(
@@ -222,16 +253,4 @@ function assembleChromeSection(
       m('div.record-modal-description', ...chromeComponents));
 }
 
-class WebsocketPathState {
-  private path = DEFAULT_ADB_WEBSOCKET_URL;
-
-  getPath() {
-    return this.path;
-  }
-
-  setPath(value: string) {
-    this.path = value;
-  }
-}
-
-const websocketPathState = new WebsocketPathState();
+const websocketMenuController = new WebsocketMenuController();
