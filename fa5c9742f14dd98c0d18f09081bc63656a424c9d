@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d931c151_f0928f21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-09-15T13:22:32Z",
+      "side": 1,
+      "message": "Seems reasonable. Sami, any concerns or suggestions?",
+      "revId": "fa5c9742f14dd98c0d18f09081bc63656a424c9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4c1622b_5b58b9f7",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1247,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-09-15T13:22:32Z",
+      "side": 1,
+      "message": "We don\u0027t need these data_source (!\u003d nullptr) checks anymore now, right?",
+      "revId": "fa5c9742f14dd98c0d18f09081bc63656a424c9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00950737_119ac764",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 5708,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-09-15T13:22:32Z",
+      "side": 1,
+      "message": "nit: ConcurrentSessionTest",
+      "range": {
+        "startLine": 5708,
+        "startChar": 6,
+        "endLine": 5708,
+        "endChar": 23
+      },
+      "revId": "fa5c9742f14dd98c0d18f09081bc63656a424c9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50da25f9_8411e66e",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 5754,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-09-15T13:22:32Z",
+      "side": 1,
+      "message": "nit: ConcurrentBackends ?\n\nI think other tests above should already start two sessions at the same time, but on the same backend. There\u0027s probably value in having this test still, given that it uses two different backends at the same time.",
+      "range": {
+        "startLine": 5754,
+        "startChar": 26,
+        "endLine": 5754,
+        "endChar": 31
+      },
+      "revId": "fa5c9742f14dd98c0d18f09081bc63656a424c9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
