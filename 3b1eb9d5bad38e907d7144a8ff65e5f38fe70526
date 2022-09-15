@@ -120,6 +120,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78e13a33_a876ff8f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-09-15T21:02:49Z",
+      "side": 1,
+      "message": "Makes sense. Also this change is not super important for now. So we can skip it.",
+      "parentUuid": "0d1ecb44_d045e4a1",
+      "range": {
+        "startLine": 7,
+        "startChar": 16,
+        "endLine": 7,
+        "endChar": 43
+      },
+      "revId": "3b1eb9d5bad38e907d7144a8ff65e5f38fe70526",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f85841c6_9247025d",
