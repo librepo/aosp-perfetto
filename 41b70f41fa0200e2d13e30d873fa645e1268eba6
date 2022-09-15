@@ -22,6 +22,30 @@
       },
       "revId": "41b70f41fa0200e2d13e30d873fa645e1268eba6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb8bf5df_62592135",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-15T18:37:25Z",
+      "side": 0,
+      "message": "Please send a CL to change this back if it\u0027s important!",
+      "parentUuid": "420c65ef_e5a019d8",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 43
+      },
+      "revId": "41b70f41fa0200e2d13e30d873fa645e1268eba6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
