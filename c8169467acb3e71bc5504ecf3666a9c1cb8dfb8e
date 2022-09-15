@@ -16,6 +16,23 @@
       "message": "Fixed issues with commit message, please let me know if there are  any additional thoughts.",
       "revId": "c8169467acb3e71bc5504ecf3666a9c1cb8dfb8e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "796a17e3_306f1561",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-09-15T12:22:21Z",
+      "side": 1,
+      "message": "lgtm, thanks for this!",
+      "revId": "c8169467acb3e71bc5504ecf3666a9c1cb8dfb8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
