@@ -22,6 +22,30 @@
       },
       "revId": "cd2973e739b0eafccac804656845a737ba34c3ac",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f17d93ab_2d789286",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 841,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-09-15T07:40:20Z",
+      "side": 1,
+      "message": "Yes, makes sense.",
+      "parentUuid": "1e008a3f_edfa35c2",
+      "range": {
+        "startLine": 841,
+        "startChar": 27,
+        "endLine": 841,
+        "endChar": 40
+      },
+      "revId": "cd2973e739b0eafccac804656845a737ba34c3ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
