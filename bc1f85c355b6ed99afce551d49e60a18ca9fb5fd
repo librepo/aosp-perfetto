@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50e18525_952c78a8",
+        "filename": "docs/contributing/common-tasks.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-09-15T15:35:34Z",
+      "side": 1,
+      "message": "tools/build_all_configs.py builds perfetto many times and takes some time. Is it required? Should we link to /docs/contributing/build-instructions instead to explain how to build instead?\n\nFormatting looks fine:-)",
+      "range": {
+        "startLine": 24,
+        "startChar": 8,
+        "endLine": 24,
+        "endChar": 36
+      },
+      "revId": "bc1f85c355b6ed99afce551d49e60a18ca9fb5fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
