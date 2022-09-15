@@ -39,6 +39,30 @@
       },
       "revId": "5e66598a4523fa7a91008b862bbf64911c2895e7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f91ab190_75838b0b",
+        "filename": "docs/contributing/common-tasks.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-09-15T14:21:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f21a132d_b5f4d9d0",
+      "range": {
+        "startLine": 23,
+        "startChar": 75,
+        "endLine": 23,
+        "endChar": 76
+      },
+      "revId": "5e66598a4523fa7a91008b862bbf64911c2895e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
