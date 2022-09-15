@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16d546bf_00896a4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-09-15T09:01:47Z",
+      "side": 1,
+      "message": "Yes.. mainly because some of the data source at chrome side... It\u0027s difficult to make them support multiple instances.\n\nMore details on another thread on this CL:\n\nhttps://android-review.googlesource.com/c/platform/external/perfetto/+/2203568/comments/242471c8_aa1ddd7d",
+      "parentUuid": "a555a399_ce82c2b0",
+      "revId": "0da590e7fa55d7d27e7336b4b0f7b2f6784e68fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6500866_50e3c357",
