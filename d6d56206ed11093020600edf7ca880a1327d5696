@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d32b9449_37bde78a",
+        "filename": "src/trace_processor/metrics/sql/android/p_state.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-15T16:38:27Z",
+      "side": 1,
+      "message": "Not needed as of aosp/2198416",
+      "range": {
+        "startLine": 21,
+        "startChar": 49,
+        "endLine": 21,
+        "endChar": 74
+      },
+      "revId": "d6d56206ed11093020600edf7ca880a1327d5696",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17f099c1_bc0e73da",
+        "filename": "src/trace_processor/metrics/sql/android/p_state.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-15T16:38:27Z",
+      "side": 1,
+      "message": "You should actually do the following instead of changing the default window table:\n\n```CREATE VIRTUAL TABLE window_p_state USING window;```\n\nAnd then use window_p_state in the function.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 25
+      },
+      "revId": "d6d56206ed11093020600edf7ca880a1327d5696",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02c5ab78_32adf79d",
+        "filename": "src/trace_processor/metrics/sql/android/p_state.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-15T16:38:27Z",
+      "side": 1,
+      "message": "needs better naming - maybe p_state_idle.",
+      "range": {
+        "startLine": 29,
+        "startChar": 22,
+        "endLine": 29,
+        "endChar": 26
+      },
+      "revId": "d6d56206ed11093020600edf7ca880a1327d5696",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "662d6a97_2a13834d",
+        "filename": "src/trace_processor/metrics/sql/android/p_state.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-15T16:38:27Z",
+      "side": 1,
+      "message": "Shouldn\u0027t have spaces - should just be \"cpuidle\"",
+      "range": {
+        "startLine": 45,
+        "startChar": 14,
+        "endLine": 45,
+        "endChar": 23
+      },
+      "revId": "d6d56206ed11093020600edf7ca880a1327d5696",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ffd2088_f16850c4",
+        "filename": "src/trace_processor/metrics/sql/android/p_state.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-15T16:38:27Z",
+      "side": 1,
+      "message": "As above: better naming needed.",
+      "range": {
+        "startLine": 47,
+        "startChar": 23,
+        "endLine": 47,
+        "endChar": 38
+      },
+      "revId": "d6d56206ed11093020600edf7ca880a1327d5696",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1de8d431_630c5ad8",
+        "filename": "src/trace_processor/metrics/sql/android/p_state.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-15T16:38:27Z",
+      "side": 1,
+      "message": "Most of this % the update should be outside of the function.",
+      "range": {
+        "startLine": 19,
+        "startChar": 3,
+        "endLine": 57,
+        "endChar": 0
+      },
+      "revId": "d6d56206ed11093020600edf7ca880a1327d5696",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
