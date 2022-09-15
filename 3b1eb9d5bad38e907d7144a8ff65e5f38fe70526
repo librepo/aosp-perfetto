@@ -96,6 +96,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d1ecb44_d045e4a1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-09-15T14:47:26Z",
+      "side": 1,
+      "message": "I\u0027m not convinced that we need to make this possible. The method isn\u0027t really intended to be called twice for the same session -- and the existing `PERFETTO_DCHECK(!consumer-\u003eblocking_stop_complete_callback_);` should trigger if a consumer does try calling it twice, right? (If not, maybe we should add another DCHECK that the session hasn\u0027t been stopped yet?)\n\nIf we were to fix something, I\u0027d try addressing the `// TODO(skyostil): Signal an error to the user.` a few lines earlier if the corresponding consumer couldn\u0027t be found 😊",
+      "parentUuid": "3d1fab65_1073cbf5",
+      "range": {
+        "startLine": 7,
+        "startChar": 16,
+        "endLine": 7,
+        "endChar": 43
+      },
+      "revId": "3b1eb9d5bad38e907d7144a8ff65e5f38fe70526",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f85841c6_9247025d",
