@@ -106,7 +106,9 @@ export class HostOsTarget implements RecordingTargetV2 {
     for (const stream of this.streams) {
       stream.close();
     }
+    // We remove the existing target from the factory if present.
     this.maybeClearTarget(this);
+    // We run the onDisconnect callback in case this target is used for tracing.
     this.onDisconnect();
   }
 
