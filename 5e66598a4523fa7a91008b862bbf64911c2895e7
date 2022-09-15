@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4978d5a7_97914416",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-15T14:20:03Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "5e66598a4523fa7a91008b862bbf64911c2895e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f21a132d_b5f4d9d0",
+        "filename": "docs/contributing/common-tasks.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-15T14:20:03Z",
+      "side": 1,
+      "message": "nit: whitespace",
+      "range": {
+        "startLine": 23,
+        "startChar": 75,
+        "endLine": 23,
+        "endChar": 76
+      },
+      "revId": "5e66598a4523fa7a91008b862bbf64911c2895e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
