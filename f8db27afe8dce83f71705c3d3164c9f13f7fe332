@@ -33,6 +33,24 @@
       "message": "Imo it would be nice to have the feature flags grouped in a file to have an overview of all A/B testing being done in the code.",
       "revId": "f8db27afe8dce83f71705c3d3164c9f13f7fe332",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaf23b9d_9585a4d0",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-09-15T15:56:06Z",
+      "side": 1,
+      "message": "Yeah agreed we should move them all at some point.",
+      "parentUuid": "b2601636_1f2a3bfa",
+      "revId": "f8db27afe8dce83f71705c3d3164c9f13f7fe332",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
