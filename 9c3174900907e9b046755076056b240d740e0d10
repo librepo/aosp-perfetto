@@ -16,6 +16,23 @@
       "message": "Thanks!",
       "revId": "9c3174900907e9b046755076056b240d740e0d10",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0d3b46b_277f1cc1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-09-15T17:54:24Z",
+      "side": 1,
+      "message": "Thanks a lot for the optimisations here!\n\nOne question – how necessary is replacing views with \"with\" statements?\nIn my experience, when you are using WITH, it\u0027s really painful to see intermediate results and therefore debug / iterate on the script.",
+      "revId": "9c3174900907e9b046755076056b240d740e0d10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
