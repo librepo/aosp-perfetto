@@ -46,6 +46,30 @@
       },
       "revId": "bc1f85c355b6ed99afce551d49e60a18ca9fb5fd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d706118c_cf07a48a",
+        "filename": "docs/contributing/common-tasks.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-09-15T15:52:15Z",
+      "side": 1,
+      "message": "I was wrong. tools/build_all_configs.py doesn\u0027t really build anything unless you pass the --build flag.",
+      "parentUuid": "50e18525_952c78a8",
+      "range": {
+        "startLine": 24,
+        "startChar": 8,
+        "endLine": 24,
+        "endChar": 36
+      },
+      "revId": "bc1f85c355b6ed99afce551d49e60a18ca9fb5fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
