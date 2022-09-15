@@ -34,7 +34,7 @@ import {profileType} from '../controller/flamegraph_controller';
 import {PerfettoMouseEvent} from './events';
 import {Flamegraph, NodeRendering} from './flamegraph';
 import {globals} from './globals';
-import {Modal, ModalDefinition} from './modal';
+import {Modal} from './modal';
 import {Panel, PanelSize} from './panel';
 import {debounce} from './rate_limiters';
 import {Router} from './router';
@@ -162,25 +162,30 @@ export class FlamegraphDetailsPanel extends Panel<FlamegraphDetailsPanelAttrs> {
       return undefined;
     }
     return m(Modal, {
-      title: 'The flamegraph is incomplete',
-      vAlign: 'TOP',
-      content: m('div',
-          'The current trace does not have a fully formed flamegraph'),
-      buttons: [
-        {
-          text: 'Show the errors',
-          primary: true,
-          action: () => Router.navigate('#!/info'),
-        },
-        {
-          text: 'Skip',
-          action: () => {
-            globals.dispatch(Actions.dismissFlamegraphModal({}));
-            globals.rafScheduler.scheduleFullRedraw();
-          },
-        },
-      ],
-    } as ModalDefinition);
+      getModalDefinition: () => {
+        return {
+          title: 'The flamegraph is incomplete',
+          vAlign: 'TOP',
+          content:
+              m('div',
+                'The current trace does not have a fully formed flamegraph'),
+          buttons: [
+            {
+              text: 'Show the errors',
+              primary: true,
+              action: () => Router.navigate('#!/info'),
+            },
+            {
+              text: 'Skip',
+              action: () => {
+                globals.dispatch(Actions.dismissFlamegraphModal({}));
+                globals.rafScheduler.scheduleFullRedraw();
+              },
+            },
+          ],
+        };
+      },
+    });
   }
 
   private getTitle(): string {
