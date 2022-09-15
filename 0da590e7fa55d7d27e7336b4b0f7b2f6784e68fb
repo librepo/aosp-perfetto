@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a555a399_ce82c2b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-09-15T00:01:58Z",
+      "side": 1,
+      "message": "I haven\u0027t look through this in detail yet, but one high level question I didn\u0027t find the answer for yet: *Why* do we need this capability exactly? :) If it\u0027s about issues with Chrome\u0027s data sources, would it be easier to solve the problems at that level?",
+      "revId": "0da590e7fa55d7d27e7336b4b0f7b2f6784e68fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6500866_50e3c357",
