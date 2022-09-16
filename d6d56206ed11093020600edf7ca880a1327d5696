@@ -119,6 +119,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c001581a_3b49d860",
+        "filename": "src/trace_processor/metrics/sql/android/p_state.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-09-16T15:12:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ed0023b_be2c345b",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 25
+      },
+      "revId": "d6d56206ed11093020600edf7ca880a1327d5696",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02c5ab78_32adf79d",
@@ -321,6 +345,30 @@
       "side": 1,
       "message": "No not as a separate metric, just above the CREATE_VIEW_FUNCTION (i.e. it shouldn\u0027t be the case that every time you run this funciton you create these views/tables - instead they should only created once when you call RUN_METRIC).",
       "parentUuid": "2c1a1cbc_5f276dd7",
+      "range": {
+        "startLine": 19,
+        "startChar": 3,
+        "endLine": 57,
+        "endChar": 0
+      },
+      "revId": "d6d56206ed11093020600edf7ca880a1327d5696",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b316dbfb_2228294d",
+        "filename": "src/trace_processor/metrics/sql/android/p_state.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-09-16T15:12:23Z",
+      "side": 1,
+      "message": "Thanks, didn\u0027t think about it",
+      "parentUuid": "e81a3819_e6d5e87a",
       "range": {
         "startLine": 19,
         "startChar": 3,
