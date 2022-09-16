@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a327a9f4_529ea35c",
+        "filename": "src/trace_processor/metrics/sql/android/p_state.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-09-16T10:16:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d32b9449_37bde78a",
+      "range": {
+        "startLine": 21,
+        "startChar": 49,
+        "endLine": 21,
+        "endChar": 74
+      },
+      "revId": "d6d56206ed11093020600edf7ca880a1327d5696",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17f099c1_bc0e73da",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-09-15T16:38:27Z",
       "side": 1,
       "message": "You should actually do the following instead of changing the default window table:\n\n```CREATE VIRTUAL TABLE window_p_state USING window;```\n\nAnd then use window_p_state in the function.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 25
+      },
+      "revId": "d6d56206ed11093020600edf7ca880a1327d5696",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b146843e_1d723d82",
+        "filename": "src/trace_processor/metrics/sql/android/p_state.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-09-16T10:16:17Z",
+      "side": 1,
+      "message": "I don\u0027t get it - there is some issue with this comment",
+      "parentUuid": "17f099c1_bc0e73da",
       "range": {
         "startLine": 22,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1ba99ac_b3151714",
+        "filename": "src/trace_processor/metrics/sql/android/p_state.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-09-16T10:16:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02c5ab78_32adf79d",
+      "range": {
+        "startLine": 29,
+        "startChar": 22,
+        "endLine": 29,
+        "endChar": 26
+      },
+      "revId": "d6d56206ed11093020600edf7ca880a1327d5696",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "662d6a97_2a13834d",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-09-15T16:38:27Z",
       "side": 1,
       "message": "Shouldn\u0027t have spaces - should just be \"cpuidle\"",
+      "range": {
+        "startLine": 45,
+        "startChar": 14,
+        "endLine": 45,
+        "endChar": 23
+      },
+      "revId": "d6d56206ed11093020600edf7ca880a1327d5696",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7823764b_8b3a3db2",
+        "filename": "src/trace_processor/metrics/sql/android/p_state.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-09-16T10:16:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "662d6a97_2a13834d",
       "range": {
         "startLine": 45,
         "startChar": 14,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "636a8b7f_2a650bbe",
+        "filename": "src/trace_processor/metrics/sql/android/p_state.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-09-16T10:16:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ffd2088_f16850c4",
+      "range": {
+        "startLine": 47,
+        "startChar": 23,
+        "endLine": 47,
+        "endChar": 38
+      },
+      "revId": "d6d56206ed11093020600edf7ca880a1327d5696",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1de8d431_630c5ad8",
@@ -129,6 +249,30 @@
       "writtenOn": "2022-09-15T16:38:27Z",
       "side": 1,
       "message": "Most of this % the update should be outside of the function.",
+      "range": {
+        "startLine": 19,
+        "startChar": 3,
+        "endLine": 57,
+        "endChar": 0
+      },
+      "revId": "d6d56206ed11093020600edf7ca880a1327d5696",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c1a1cbc_5f276dd7",
+        "filename": "src/trace_processor/metrics/sql/android/p_state.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-09-16T10:16:17Z",
+      "side": 1,
+      "message": "As a separate metric? And it should only be run in a function? Is that what you mean?",
+      "parentUuid": "1de8d431_630c5ad8",
       "range": {
         "startLine": 19,
         "startChar": 3,
