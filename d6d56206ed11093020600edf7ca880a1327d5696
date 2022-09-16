@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4ed0023b_be2c345b",
+        "filename": "src/trace_processor/metrics/sql/android/p_state.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-16T11:37:14Z",
+      "side": 1,
+      "message": "Yeah Gerrit ate my comment it seems. I mean to say this:\n\nInstead of changing the default window table, run the following query (above the CREATE_VIEW_FUNCTION:\n```\nCREATE VIRTUAL TABLE window_p_state USING window;\n```\n\nThe inside the function, in the  `UPDATE` statement, use `window_p_state` instead of `window`",
+      "parentUuid": "b146843e_1d723d82",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 25
+      },
+      "revId": "d6d56206ed11093020600edf7ca880a1327d5696",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "02c5ab78_32adf79d",
         "filename": "src/trace_processor/metrics/sql/android/p_state.sql",
         "patchSetId": 2
@@ -273,6 +297,30 @@
       "side": 1,
       "message": "As a separate metric? And it should only be run in a function? Is that what you mean?",
       "parentUuid": "1de8d431_630c5ad8",
+      "range": {
+        "startLine": 19,
+        "startChar": 3,
+        "endLine": 57,
+        "endChar": 0
+      },
+      "revId": "d6d56206ed11093020600edf7ca880a1327d5696",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e81a3819_e6d5e87a",
+        "filename": "src/trace_processor/metrics/sql/android/p_state.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-16T11:37:14Z",
+      "side": 1,
+      "message": "No not as a separate metric, just above the CREATE_VIEW_FUNCTION (i.e. it shouldn\u0027t be the case that every time you run this funciton you create these views/tables - instead they should only created once when you call RUN_METRIC).",
+      "parentUuid": "2c1a1cbc_5f276dd7",
       "range": {
         "startLine": 19,
         "startChar": 3,
