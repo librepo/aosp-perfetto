@@ -652,8 +652,7 @@ def main(argv):
                   'perfetto --txt -c - -o ' + profile_device_path + ' -d')
 
   if args.disable_selinux:
-    enforcing = subprocess.check_output(['adb', 'shell',
-                                         'getenforce']).decode('utf-8').strip()
+    enforcing = subprocess.check_output(['adb', 'shell', 'getenforce'])
     atexit.register(
         subprocess.check_call,
         ['adb', 'shell', 'su root setenforce %s' % enforcing])
