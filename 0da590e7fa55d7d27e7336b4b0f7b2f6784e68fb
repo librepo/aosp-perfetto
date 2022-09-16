@@ -253,6 +253,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3500c07_0d994597",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1125,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-09-16T19:48:52Z",
+      "side": 1,
+      "message": "Resolving this thread.",
+      "parentUuid": "43e7316f_2f5791f0",
+      "revId": "0da590e7fa55d7d27e7336b4b0f7b2f6784e68fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d38143ca_2f07b72d",
