@@ -16,6 +16,23 @@
       "message": "Please help to submit, I don\u0027t have permission, thank you",
       "revId": "12267c6b4e33c7743add89cd1490b075f45f39e2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "935622dd_e99e657e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-16T15:18:35Z",
+      "side": 1,
+      "message": "Anna: can you stamp this? Since i rebased I cannot seem to submit.",
+      "revId": "12267c6b4e33c7743add89cd1490b075f45f39e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
