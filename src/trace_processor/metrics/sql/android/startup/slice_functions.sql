@@ -36,12 +36,21 @@ SELECT
   launch_threads.is_main_thread AS is_main_thread,
   slice.arg_set_id AS arg_set_id,
   slice.name AS slice_name,
-  slice.ts AS slice_ts,
-  slice.dur AS slice_dur
+  (CASE
+    WHEN slice.ts < launch_threads.ts
+      THEN launch_threads.ts
+      ELSE slice.ts
+  END) AS slice_ts,
+  (CASE
+    WHEN slice.ts < launch_threads.ts
+      THEN slice.ts + slice.dur - launch_threads.ts
+      ELSE slice.dur
+  END) AS slice_dur
 FROM launch_threads
 JOIN thread_track USING (utid)
 JOIN slice ON (slice.track_id = thread_track.id)
-WHERE slice.ts BETWEEN launch_threads.ts AND launch_threads.ts + launch_threads.dur;
+WHERE (slice.ts BETWEEN launch_threads.ts AND launch_threads.ts + launch_threads.dur)
+  OR (slice.ts + slice.dur BETWEEN launch_threads.ts AND launch_threads.ts + launch_threads.dur);
 
 -- Given a launch id and GLOB for a slice name, returns columns for matching slices.
 SELECT CREATE_VIEW_FUNCTION(
