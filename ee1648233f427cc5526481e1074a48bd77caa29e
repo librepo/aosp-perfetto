@@ -1,5 +1,29 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5272f6e_b9a31d0d",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1096,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-09-19T19:02:03Z",
+      "side": 1,
+      "message": "Rather then a loop could we just do a direct comparisons? \n\nI.E add a method to static_state and call that.\n```\nstatic_state {\n  bool isActive() {\n     // If any bit is set, then some data source is active.\n     return static_state.valid_instances.load(std::memory_order_acquire) \u0026 1xFFFFFF !\u003d 0;\n  }\n}\n```\n\nThen we go from kMaxDataSourceInstances calls of atomics to just one load which I think would be better.",
+      "range": {
+        "startLine": 1087,
+        "startChar": 0,
+        "endLine": 1096,
+        "endChar": 3
+      },
+      "revId": "ee1648233f427cc5526481e1074a48bd77caa29e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
