@@ -74,6 +74,11 @@ ProtoTraceParser::~ProtoTraceParser() = default;
 void ProtoTraceParser::ParseTracePacket(int64_t ts, TracePacketData data) {
   const TraceBlobView& blob = data.packet;
   protos::pbzero::TracePacket::Decoder packet(blob.data(), blob.length());
+
+  if (packet.has_trace_config()) {
+    ParseTraceConfig(packet.trace_config());
+  }
+
   // TODO(eseckler): Propagate statuses from modules.
   auto& modules = context_->modules_by_field;
   for (uint32_t field_id = 1; field_id < modules.size(); ++field_id) {
@@ -97,10 +102,6 @@ void ProtoTraceParser::ParseTracePacket(int64_t ts, TracePacketData data) {
 
   if (packet.has_perfetto_metatrace()) {
     ParseMetatraceEvent(ts, packet.perfetto_metatrace());
-  }
-
-  if (packet.has_trace_config()) {
-    ParseTraceConfig(packet.trace_config());
   }
 }
 
