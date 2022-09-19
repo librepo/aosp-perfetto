@@ -22,6 +22,30 @@
       },
       "revId": "ee1648233f427cc5526481e1074a48bd77caa29e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9a29278_d09135f7",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1096,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-09-19T19:03:33Z",
+      "side": 1,
+      "message": "Or load it once ourselves and then use TryGetCached",
+      "parentUuid": "b5272f6e_b9a31d0d",
+      "range": {
+        "startLine": 1087,
+        "startChar": 0,
+        "endLine": 1096,
+        "endChar": 3
+      },
+      "revId": "ee1648233f427cc5526481e1074a48bd77caa29e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
