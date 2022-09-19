@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bdab6e3_4567e33b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-09-19T17:03:03Z",
+      "side": 1,
+      "message": "PTAL, there\u0027s some extra context in the bug. Difftest deltas aren\u0027t accidental, since \u0027I\u0027 is in fact unrelated to \u0027x\u0027.",
+      "revId": "c60a630cfe02715b18589c01e22ea5fe77a15b31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
