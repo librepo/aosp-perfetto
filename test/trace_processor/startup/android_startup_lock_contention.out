@@ -65,5 +65,6 @@ android_startup {
       broadcast_received_count: 0
     }
     startup_type: "cold"
+    slow_start_reason: "No baseline or cloud profiles"
   }
 }
