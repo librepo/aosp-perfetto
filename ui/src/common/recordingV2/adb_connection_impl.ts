@@ -50,8 +50,8 @@ export abstract class AdbConnectionImpl implements AdbConnection {
 
   // Starts a shell command, then gathers all its output and returns it as
   // a string.
-  async shellAndGetOutput(cmd: string): Promise<string> {
-    const adbStream = await this.shell(cmd);
+  async shellAndGetOutput(cmd: string, shouldForce?: boolean): Promise<string> {
+    const adbStream = await this.shell(cmd, shouldForce);
     const commandOutput = new ArrayBufferBuilder();
     const onStreamingEnded = defer<string>();
 
@@ -76,13 +76,15 @@ export abstract class AdbConnectionImpl implements AdbConnection {
     await byteStream.closeAndWaitForTeardown();
   }
 
-  abstract shell(cmd: string): Promise<ByteStream>;
+  abstract shell(cmd: string, shouldForce?: boolean): Promise<ByteStream>;
 
   abstract canConnectWithoutContention(): Promise<boolean>;
 
-  abstract connectSocket(path: string): Promise<ByteStream>;
+  abstract connectSocket(path: string, shouldForce?: boolean):
+      Promise<ByteStream>;
 
   abstract disconnect(disconnectMessage?: string): Promise<void>;
 
-  protected abstract openStream(destination: string): Promise<ByteStream>;
+  protected abstract openStream(destination: string, shouldForce?: boolean):
+      Promise<ByteStream>;
 }

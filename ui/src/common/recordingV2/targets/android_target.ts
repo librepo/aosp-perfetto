@@ -63,8 +63,9 @@ export abstract class AndroidTarget implements RecordingTargetV2 {
 
     if (!this.androidApiLevel) {
       // 1. Fetch the API version from the device.
+      const shouldForce = !(await this.canConnectWithoutContention());
       const version = await this.adbConnection.shellAndGetOutput(
-          'getprop ro.build.version.sdk');
+          'getprop ro.build.version.sdk', shouldForce);
       this.androidApiLevel = Number(version);
 
       this.onTargetChange();
@@ -81,8 +82,9 @@ export abstract class AndroidTarget implements RecordingTargetV2 {
       }
     }
 
-    const adbStream =
-        await this.adbConnection.connectSocket(this.consumerSocketPath);
+    const shouldForce = !(await this.canConnectWithoutContention());
+    const adbStream = await this.adbConnection.connectSocket(
+        this.consumerSocketPath, shouldForce);
 
     // 3. Start a tracing session.
     const tracingSession =

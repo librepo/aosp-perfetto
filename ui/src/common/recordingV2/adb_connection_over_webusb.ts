@@ -100,12 +100,13 @@ export class AdbConnectionOverWebusb extends AdbConnectionImpl {
   }
 
 
-  shell(cmd: string): Promise<AdbOverWebusbStream> {
-    return this.openStream('shell:' + cmd);
+  shell(cmd: string, shouldForce?: boolean): Promise<AdbOverWebusbStream> {
+    return this.openStream('shell:' + cmd, shouldForce);
   }
 
-  connectSocket(path: string): Promise<AdbOverWebusbStream> {
-    return this.openStream(path);
+  connectSocket(path: string, shouldForce?: boolean):
+      Promise<AdbOverWebusbStream> {
+    return this.openStream(path, shouldForce);
   }
 
   async canConnectWithoutContention(): Promise<boolean> {
@@ -120,26 +121,29 @@ export class AdbConnectionOverWebusb extends AdbConnectionImpl {
     }
   }
 
-  protected async openStream(destination: string):
+  protected async openStream(destination: string, shouldForce?: boolean):
       Promise<AdbOverWebusbStream> {
     const streamId = ++this.lastStreamId;
     const connectingStream = defer<AdbOverWebusbStream>();
     this.connectingStreams.set(streamId, connectingStream);
     // We create the stream before trying to establish the connection, so
     // that if we fail to connect, we will reject the connecting stream.
-    await this.ensureConnectionEstablished();
+    await this.ensureConnectionEstablished(shouldForce);
     await this.sendMessage('OPEN', streamId, 0, destination);
     return connectingStream;
   }
 
-  private async ensureConnectionEstablished(): Promise<void> {
+  private async ensureConnectionEstablished(shouldForce?: boolean):
+      Promise<void> {
     if (this.state === AdbState.CONNECTED) {
       return;
     }
 
     if (this.state === AdbState.DISCONNECTED) {
       await this.device.open();
-      await this.device.reset();
+      if (shouldForce) {
+        await this.device.reset();
+      }
       const usbInterfaceNumber = await this.setupUsbInterface();
       await this.device.claimInterface(usbInterfaceNumber);
     }
