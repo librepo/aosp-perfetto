@@ -62,6 +62,10 @@ android_startup {
     slow_start_reason: "Main Thread - Time spent in Running state"
     slow_start_reason: "Main Thread - Time spent in Runnable state"
     slow_start_reason: "Main Thread - Time spent in interruptible sleep state"
+<<<<<<< PATCH SET (a1e622 Check baseline or cloud profiles for slow start reasons.)
+    slow_start_reason: "No baseline or cloud profiles"
+=======
     slow_start_reason: "Main Thread - Time spent in Blocking I/O"
+>>>>>>> BASE      (c7e6da Merge "Check blocking I/O for slow_start_reason.")
   }
 }
