@@ -553,6 +553,8 @@ void TrackEventTracker::OnIncrementalStateCleared(uint32_t packet_sequence_id) {
   // of packet sequences, incremental state clearing at O(trace second), and
   // total number of tracks in O(thousands), a linear scan through all tracks
   // here might not be fast enough.
+  // PERFETTO_ELOG("DEBUG TrackEventTracker::OnIncrementalStateCleared %d",
+  // packet_sequence_id);
   for (auto& entry : reserved_descriptor_tracks_) {
     DescriptorTrackReservation& reservation = entry.second;
     // Only consider incremental counter tracks for current sequence.

@@ -56,6 +56,9 @@ class TrackEventModule : public ProtoImporterModule {
   std::unique_ptr<TrackEventTracker> track_event_tracker_;
   TrackEventTokenizer tokenizer_;
   TrackEventParser parser_;
+
+  std::map<uint32_t, std::vector<int64_t>> seq_id_to_ts_;
+  std::map<uint32_t, std::vector<int64_t>> all_;
 };
 
 }  // namespace trace_processor
