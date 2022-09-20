@@ -1085,13 +1085,11 @@ TracingMuxerImpl::FindDataSourceRes TracingMuxerImpl::SetupDataSourceImpl(
   DataSourceStaticState& static_state = *rds.static_state;
 
   if (!rds.supports_multiple_instances) {
-    for (uint32_t i = 0; i < kMaxDataSourceInstances; i++) {
-      if (static_state.TryGet(i)) {
-        PERFETTO_ELOG(
-            "Failed to setup data source because some another instance of this "
-            "data source is already active");
-        return FindDataSourceRes();
-      }
+    if (static_state.valid_instances.load(std::memory_order_acquire) != 0) {
+      PERFETTO_ELOG(
+          "Failed to setup data source because some another instance of this "
+          "data source is already active");
+      return FindDataSourceRes();
     }
   }
 
