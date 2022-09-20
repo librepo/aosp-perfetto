@@ -59,5 +59,6 @@ android_startup {
       most_active_non_launch_processes: "com.google.android.calendar"
     }
     startup_type: "warm"
+    slow_start_reason: "No baseline or cloud profiles"
   }
 }
