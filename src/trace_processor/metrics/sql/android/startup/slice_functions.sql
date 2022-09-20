@@ -149,3 +149,45 @@ SELECT CREATE_FUNCTION(
           )
   '
 );
+
+-- Given a launch id, returns the total number of slices baseline profile
+SELECT CREATE_FUNCTION(
+  'COUNT_BASELINE_PROFILE_FOR_LAUNCH(launch_id LONG)',
+  'INT',
+  '
+    SELECT COUNT(slice_name)
+    FROM (
+      SELECT *
+      FROM SLICES_FOR_LAUNCH_AND_SLICE_NAME(
+        $launch_id,
+        "location=* status=* filter=* reason=*"
+      )
+      ORDER BY slice_name
+    )
+    WHERE
+      -- compilation filter is "speed-profile" and the reason is "install"
+      STR_SPLIT(STR_SPLIT(slice_name, " filter=", 1), " reason=", 0) = "speed-profile"
+      AND STR_SPLIT(slice_name, " reason=", 1) = "install"
+  '
+);
+
+-- Given a launch id, returns the total number of slices with cloud profile
+SELECT CREATE_FUNCTION(
+  'COUNT_CLOUD_PROFILE_FOR_LAUNCH(launch_id LONG)',
+  'INT',
+  '
+    SELECT COUNT(slice_name)
+    FROM (
+      SELECT *
+      FROM SLICES_FOR_LAUNCH_AND_SLICE_NAME(
+        $launch_id,
+        "location=* status=* filter=* reason=*"
+      )
+      ORDER BY slice_name
+    )
+    WHERE
+      -- compilation filter is "speed-profile" and the reason is "install-dm"
+      STR_SPLIT(STR_SPLIT(slice_name, " filter=", 1), " reason=", 0) = "speed-profile"
+      AND STR_SPLIT(slice_name, " reason=", 1) = "install-dm"
+  '
+);
