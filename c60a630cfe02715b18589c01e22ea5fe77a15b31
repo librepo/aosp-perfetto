@@ -16,6 +16,23 @@
       "message": "PTAL, there\u0027s some extra context in the bug. Difftest deltas aren\u0027t accidental, since \u0027I\u0027 is in fact unrelated to \u0027x\u0027.",
       "revId": "c60a630cfe02715b18589c01e22ea5fe77a15b31",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f2e3270_efcc21e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-09-20T11:45:58Z",
+      "side": 1,
+      "message": "Hector, do you happen to have bandwidth for this?",
+      "revId": "c60a630cfe02715b18589c01e22ea5fe77a15b31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
