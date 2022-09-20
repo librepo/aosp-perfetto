@@ -16,6 +16,24 @@
       "message": "Should we keep some of these links to old docs (e.g. with an annotation that they are for an earlier version) / link to other pivot table v2 implementation docs?",
       "revId": "97689a688df949d123ad524e90901836fb45d71a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec73da48_b1b32878",
+        "filename": "docs/design-docs/pivot-tables.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-09-20T09:23:05Z",
+      "side": 0,
+      "message": "I haven\u0027t look at these for a while, but my hunch is that they are probably not going to be useful. Happy to add the links if you think otherwise",
+      "parentUuid": "aa6a8dad_10217724",
+      "revId": "97689a688df949d123ad524e90901836fb45d71a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
