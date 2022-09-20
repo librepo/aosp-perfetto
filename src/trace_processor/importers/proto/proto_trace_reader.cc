@@ -94,6 +94,8 @@ util::Status ProtoTraceReader::ParsePacket(TraceBlobView packet) {
   if (decoder.incremental_state_cleared() ||
       sequence_flags &
           protos::pbzero::TracePacket::SEQ_INCREMENTAL_STATE_CLEARED) {
+    // PERFETTO_ELOG("DEBUG ProtoTraceReader::OnIncrementalStateCleared %d",
+    // seq_id);
     HandleIncrementalStateCleared(decoder);
   } else if (decoder.previous_packet_dropped()) {
     HandlePreviousPacketDropped(decoder);
@@ -140,6 +142,9 @@ util::Status ProtoTraceReader::ParsePacket(TraceBlobView packet) {
       return util::OkStatus();
     }
   }
+
+  // PERFETTO_ELOG("DEBUG: seq_id=%d, gen=%zu", seq_id,
+  // state->current_generation()->generation_index());
 
   protos::pbzero::TracePacketDefaults::Decoder* defaults =
       state->current_generation()->GetTracePacketDefaults();

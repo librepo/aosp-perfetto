@@ -1501,6 +1501,9 @@ void TrackEventParser::ParseTrackDescriptor(
     uint32_t packet_sequence_id) {
   protos::pbzero::TrackDescriptor::Decoder decoder(track_descriptor);
 
+  // PERFETTO_ELOG("DEBUG TrackEventParser::ParseTrackDescriptor %d",
+  // packet_sequence_id);
+
   // Ensure that the track and its parents are resolved. This may start a new
   // process and/or thread (i.e. new upid/utid).
   TrackId track_id = *track_event_tracker_->GetDescriptorTrack(
@@ -1512,6 +1515,8 @@ void TrackEventParser::ParseTrackDescriptor(
       ParseChromeThreadDescriptor(utid, decoder.chrome_thread());
   } else if (decoder.has_process()) {
     UniquePid upid = ParseProcessDescriptor(decoder.process());
+    PERFETTO_ELOG("ParseProcessDescriptor seq_id=%d upid=%u",
+                  packet_sequence_id, upid);
     if (decoder.has_chrome_process())
       ParseChromeProcessDescriptor(upid, decoder.chrome_process());
   } else if (decoder.has_counter()) {

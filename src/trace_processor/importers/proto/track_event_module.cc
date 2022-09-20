@@ -25,6 +25,7 @@
 #include "protos/perfetto/config/data_source_config.pbzero.h"
 #include "protos/perfetto/config/trace_config.pbzero.h"
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
+#include "protos/perfetto/trace/track_event/track_descriptor.pbzero.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -41,7 +42,46 @@ TrackEventModule::TrackEventModule(TraceProcessorContext* context)
   RegisterForField(TracePacket::kProcessDescriptorFieldNumber, context);
 }
 
-TrackEventModule::~TrackEventModule() = default;
+TrackEventModule::~TrackEventModule() {
+  PERFETTO_ELOG("~TrackEventModule()");
+  /*
+  PERFETTO_ELOG("ALL: %zu", all_.size());
+  for (const auto& item : all_) {
+    std::string s = std::to_string(item.first);
+    s += ":";
+    for (const auto& v : item.second) {
+      s += " " + std::to_string(v);
+    }
+    PERFETTO_ELOG("Item %s", s.c_str());
+  }
+  */
+  const std::vector<int64_t> ts = {1183975004291850ll, 1183980008871850ll};
+  PERFETTO_ELOG("With Process: %zu", seq_id_to_ts_.size());
+  for (const auto& item : seq_id_to_ts_) {
+    std::string s = std::to_string(item.first);
+    s += ":";
+    for (const auto& v : item.second) {
+      s += " " + std::to_string(static_cast<double>(std::min(
+                                    std::abs(ts[0] - v), std::abs(ts[1] - v))) /
+                                1e9);
+    }
+    PERFETTO_ELOG("Item %s", s.c_str());
+
+    /*
+    const auto& gs = all_[item.first];
+    s = std::to_string(item.first);
+    s += ":";
+    for (const auto& v : gs) {
+      s += " " + std::to_string(v);
+    }
+    PERFETTO_ELOG("All  %s", s.c_str());
+
+    if (gs != item.second) {
+      PERFETTO_ELOG("PROCESS DESCRIPTOR MISSING!");
+    }
+    */
+  }
+}
 
 ModuleResult TrackEventModule::TokenizePacket(
     const TracePacket::Decoder& decoder,
@@ -72,14 +112,28 @@ void TrackEventModule::ParseTrackEventData(const TracePacket::Decoder& decoder,
 }
 
 void TrackEventModule::ParseTracePacketData(const TracePacket::Decoder& decoder,
-                                            int64_t,
+                                            int64_t ts,
                                             const TracePacketData&,
                                             uint32_t field_id) {
+  auto seq_id = decoder.trusted_packet_sequence_id();
+  auto& gs = all_[seq_id];
+  if (gs.empty() || gs.back() != ts) {
+    gs.push_back(ts);
+  }
   switch (field_id) {
-    case TracePacket::kTrackDescriptorFieldNumber:
+    case TracePacket::kTrackDescriptorFieldNumber: {
+      // PERFETTO_ELOG("TrackEventModule::ParseTrackDescriptor
+      // generation_index=%zu",
+      // ttp.track_event_data.sequence_state->generation_index());
+      protos::pbzero::TrackDescriptor::Decoder inner_decoder(
+          decoder.track_descriptor());
+      if (inner_decoder.has_process()) {
+        seq_id_to_ts_[seq_id].push_back(ts);
+      }
       parser_.ParseTrackDescriptor(decoder.track_descriptor(),
                                    decoder.trusted_packet_sequence_id());
       break;
+    }
     case TracePacket::kProcessDescriptorFieldNumber:
       // TODO(eseckler): Remove once Chrome has switched to TrackDescriptors.
       parser_.ParseProcessDescriptor(decoder.process_descriptor());
