@@ -14,7 +14,6 @@
 
 import * as m from 'mithril';
 
-import {assertExists} from '../../base/logging';
 import {
   RecordingTargetV2,
 } from '../../common/recordingV2/recording_interfaces_v2';
@@ -39,18 +38,18 @@ export class RecordingMultipleChoice implements
   targetSelection(
       targets: RecordingTargetV2[],
       controller: RecordingPageController): m.Vnode|undefined {
-    if (!(RecordingState.NO_TARGET < controller.getState() &&
+    if (!(RecordingState.NO_TARGET <= controller.getState() &&
           controller.getState() < RecordingState.RECORDING)) {
       return undefined;
     }
 
+    const targetInfo = controller.getTargetInfo();
     const targetNames = [];
     this.selectedIndex = -1;
     for (let i = 0; i < targets.length; i++) {
       const targetName = targets[i].getInfo().name;
       targetNames.push(m('option', targetName));
-      // We know that we have targetInfo because we checked the state.
-      if (targetName === assertExists(controller.getTargetInfo()).name) {
+      if (targetInfo && targetName === targetInfo.name) {
         this.selectedIndex = i;
       }
     }
