@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ef8a34d_155eac69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-09-21T08:29:45Z",
+      "side": 1,
+      "message": "lgtm % Stephen\u0027s comment \u0026 relanding the original patch",
+      "revId": "585c35507764ffe691e07282b865d38f5d183369",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "959b09bf_d5e6b330",
