@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c772017_415ade3c",
+        "filename": "src/trace_processor/metrics/sql/android/startup/slice_functions.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1949865
+      },
+      "writtenOn": "2022-09-21T20:17:41Z",
+      "side": 1,
+      "message": "my understanding is the install vs install-dm distinction cannot necessarily differentiate between baseline and cloud profile, though the overall grouping is correct for determining that there are neither - maybe we should just combine into one method?",
+      "revId": "a55f83449cf2a7365787fa55939a51dc7176f521",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
