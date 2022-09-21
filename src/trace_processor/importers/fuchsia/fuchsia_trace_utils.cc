@@ -173,6 +173,12 @@ bool RecordCursor::ReadDouble(double* out) {
   return true;
 }
 
+bool RecordCurser::ReadBlob(size_t num_bytes, std::vector<uint8_t>&out) {
+  const uint8_t* data = begin_ + sizeof(uint64_t) * word_index_;
+  word_index_ += (num_bytes + 7)/8;
+  out.insert(out.end(), data, data + num_bytes);
+}
+
 bool RecordCursor::ReadWords(size_t num_words, const uint8_t** data_out) {
   const uint8_t* data = begin_ + sizeof(uint64_t) * word_index_;
   // This addition is unconditional so that callers with data_out == nullptr do
