@@ -161,6 +161,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e1bd0366_73e57b60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2022-09-21T21:21:04Z",
+      "side": 1,
+      "message": "Thank you, the fix has resolved the build failure.",
+      "parentUuid": "81f40808_bb64eef1",
+      "revId": "c60a630cfe02715b18589c01e22ea5fe77a15b31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "87e6c4b6_b45aa06d",
         "filename": "src/trace_processor/sqlite/sqlite_raw_table.cc",
         "patchSetId": 4
