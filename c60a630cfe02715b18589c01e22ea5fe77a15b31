@@ -105,6 +105,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "91376d33_0302711e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-09-21T15:25:03Z",
+      "side": 1,
+      "message": "Ah, sorry. If it\u0027s indeed just the headers, let me send a fixforward. If that doesn\u0027t resolve the autorolled, we can rollback and I\u0027ll investigate in more detail.",
+      "parentUuid": "40536ac9_1068a5ab",
+      "revId": "c60a630cfe02715b18589c01e22ea5fe77a15b31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "87e6c4b6_b45aa06d",
