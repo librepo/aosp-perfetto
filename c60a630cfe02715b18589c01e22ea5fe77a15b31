@@ -72,6 +72,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "616e71e3_6af1a141",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2022-09-21T15:15:45Z",
+      "side": 1,
+      "message": "This patch appears to coincide with the start of failures in the Perfetto into Chromium AutoRoller.\n\nI will trigger a revert, however, before doing so, it looks like there are still known issues according to the patch description - would these issues impact the roller?",
+      "revId": "c60a630cfe02715b18589c01e22ea5fe77a15b31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "87e6c4b6_b45aa06d",
         "filename": "src/trace_processor/sqlite/sqlite_raw_table.cc",
         "patchSetId": 4
