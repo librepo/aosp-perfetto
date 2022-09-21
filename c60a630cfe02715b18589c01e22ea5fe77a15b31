@@ -33,6 +33,69 @@
       "message": "Hector, do you happen to have bandwidth for this?",
       "revId": "c60a630cfe02715b18589c01e22ea5fe77a15b31",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9adfe69c_18c8fb2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-09-21T09:30:15Z",
+      "side": 1,
+      "message": "Oh man thanks so much for looking into this! These files really are a nightmare maze of twisty little flags. lgtm",
+      "revId": "c60a630cfe02715b18589c01e22ea5fe77a15b31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87e6c4b6_b45aa06d",
+        "filename": "src/trace_processor/sqlite/sqlite_raw_table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-09-21T09:30:15Z",
+      "side": 1,
+      "message": "ah :( sad times",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 73
+      },
+      "revId": "c60a630cfe02715b18589c01e22ea5fe77a15b31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d4d4bee_e14b82de",
+        "filename": "src/trace_processor/types/task_state.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-09-21T09:30:15Z",
+      "side": 1,
+      "message": "Since you\u0027re here, is this long enough? The buffer below is 32 and I can\u0027t figure out which combination of flags are possible.",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 43
+      },
+      "revId": "c60a630cfe02715b18589c01e22ea5fe77a15b31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
