@@ -285,7 +285,11 @@ export class AdbConnectionOverWebusb extends AdbConnectionImpl {
         this.isUsbReceiveLoopRunning = false;
         return;
       }
-      assertTrue(res.status === 'ok');
+      if (res.status !== 'ok') {
+        console.error(
+            `Received message with unexpected status '${res.status}'`);
+        continue;
+      }
 
       const msg = AdbMsg.decodeHeader(res.data!);
       if (msg.dataLen > 0) {
