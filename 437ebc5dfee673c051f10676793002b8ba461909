@@ -51,6 +51,230 @@
       "parentUuid": "36c5c706_d31b84bb",
       "revId": "437ebc5dfee673c051f10676793002b8ba461909",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d747b36a_c0740149",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-09-22T14:52:11Z",
+      "side": 1,
+      "message": "First pass comments at various level of abstraction. Sorry for the rambling in advance. Trying to understand the use-cases better.\n\nA meta question (feel free to answer in private if that\u0027s easier): what are the next steps and intended uses of these functions? Are the resulting pprofs going to be used only for manual visualisation by users, or ingested by machines? \nUnrelated: are we replacing traceconv with these functions once they\u0027re performant enough?\nUnrelated: do we need to think about making the annotations more flexible (i.e. a more dynamic input into the function), or are there no uses besides the ART states right now, so let\u0027s keep it simple?",
+      "revId": "437ebc5dfee673c051f10676793002b8ba461909",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5a02abd_d05aabb9",
+        "filename": "src/trace_processor/sqlite/pprof_functions.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-09-22T14:52:11Z",
+      "side": 1,
+      "message": "nit: name on TODO please",
+      "range": {
+        "startLine": 54,
+        "startChar": 4,
+        "endLine": 54,
+        "endChar": 12
+      },
+      "revId": "437ebc5dfee673c051f10676793002b8ba461909",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f3ee912_dfebc18a",
+        "filename": "src/trace_processor/util/annotated_callsites.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-09-22T14:52:11Z",
+      "side": 1,
+      "message": "Is there a problem with calling InternString and having a non-optional type?\n\nI can see how it works (if there was a frame called this, then the string would\u0027ve already been interned), but I wonder if this indirect cleverness is necessary, since an unfamiliar reader might not make the connection.",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 31,
+        "endChar": 70
+      },
+      "revId": "437ebc5dfee673c051f10676793002b8ba461909",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb454db2_746ebad2",
+        "filename": "src/trace_processor/util/annotated_callsites.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-09-22T14:52:11Z",
+      "side": 1,
+      "message": "optional: consider using emplace() throughout this file, so this line would become:\n`states_.emplace(callsite.id(), state);`\nMore so for readability than minimising copies.",
+      "range": {
+        "startLine": 97,
+        "startChar": 4,
+        "endLine": 97,
+        "endChar": 43
+      },
+      "revId": "437ebc5dfee673c051f10676793002b8ba461909",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebecc7d3_a8c779a4",
+        "filename": "src/trace_processor/util/annotated_callsites.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-09-22T14:52:11Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 41,
+        "startChar": 48,
+        "endLine": 41,
+        "endChar": 62
+      },
+      "revId": "437ebc5dfee673c051f10676793002b8ba461909",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cb695e5_1f5d74e8",
+        "filename": "src/trace_processor/util/profile_builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-09-22T14:52:11Z",
+      "side": 1,
+      "message": "A bit of history of why traceconv does this:\n\nOriginally, I thought that for android profiling, classifying frames based on their ART state would be useful, hence experimental_annotated_callstack. It also made sense to mix this data in when writing pprofs as it helped navigate flamegraphs visually, as well as filter out \"common-frame\" ART internals that aren\u0027t that interesting. At the time pprof ui didn\u0027t have any other means of filtering than frame/mapping names, so I just affixed the annotations to the function \"name\" strings.\n\nI believe (but haven\u0027t tried) that there\u0027s now support for \"tag\" (Label in proto terms) filtering in the UI now though. I wonder if we should consider moving the annotations into there, as to not pollute the names? (I haven\u0027t thought through whether it\u0027d simplify code here or not).\n\nSee the other comment on \"who\u0027s the audience for this\", since if it\u0027s just for people to load into visualisers, then mixing the annotations into function names is probably still more convenient when looking at flamegraphs.",
+      "range": {
+        "startLine": 112,
+        "startChar": 26,
+        "endLine": 112,
+        "endChar": 73
+      },
+      "revId": "437ebc5dfee673c051f10676793002b8ba461909",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83154408_3236bd49",
+        "filename": "src/trace_processor/util/profile_builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-09-22T14:52:11Z",
+      "side": 1,
+      "message": "Three distinct questions (I might be missing some details):\n* Is this specific rounding necessary and/or needed with the profiles we currently collect? The comment doesn\u0027t help me understand why there would be such discrepancies, nor why it\u0027s desireable to dedupe them.\n* Is there a concrete need for (or benefit in) deduping mappings across different memory spaces?\n* If this function allows mixing callsites from distinct memory spaces, what does it do if there are multiple \"overlapping\" (i.e. covering the smae virtual address) mappings referenced? Are pprof tools happy to accept overlapping mappings anyway? Does it interfere with this MappingKey at all?",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 33
+      },
+      "revId": "437ebc5dfee673c051f10676793002b8ba461909",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50b08f56_1fb234e0",
+        "filename": "src/trace_processor/util/profile_builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-09-22T14:52:11Z",
+      "side": 1,
+      "message": "pre-existing issue: at least the pprof web ui looks primarily at \"name\", so in case the string isn\u0027t mangled (e.g. \"sys_read\"), we should set \"name\" to be the same as \"system_name\".\nIn other words: https://android-review.googlesource.com/c/platform/external/perfetto/+/2227118/1/src/trace_processor/util/profile_builder.cc",
+      "range": {
+        "startLine": 429,
+        "startChar": 4,
+        "endLine": 429,
+        "endChar": 18
+      },
+      "revId": "437ebc5dfee673c051f10676793002b8ba461909",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b411416_0a94eee8",
+        "filename": "src/trace_processor/util/profile_builder.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-09-22T14:52:11Z",
+      "side": 1,
+      "message": "Not the type we want to be using here. The PackedVarInt type\u0027s purpose is to buffer a nontrivial amount of varints to serialize them compactly. This is distinct from representing a few varints compactly in memory. More to the point: sizeof(PackedVarInt) is 8KB and we\u0027re using that to transfer a single varint.\n\nhttps://cs.android.com/android/platform/superproject/+/master:external/perfetto/include/perfetto/protozero/packed_repeated_fields.h;l\u003d48;drc\u003d40e1aaf3e1ba6965349c644b7ebe56faad09ce93",
+      "range": {
+        "startLine": 50,
+        "startChar": 56,
+        "endLine": 50,
+        "endChar": 68
+      },
+      "revId": "437ebc5dfee673c051f10676793002b8ba461909",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de1d7b66_9ef0ac0f",
+        "filename": "src/trace_processor/util/profile_builder.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-09-22T14:52:11Z",
+      "side": 1,
+      "message": "nit: can we use `perfetto::base::Hash` for consistency with other types in this file? I don\u0027t think there will be a significant perf or collision rate difference, so it\u0027s primarily a consistency-for-readability request.",
+      "range": {
+        "startLine": 109,
+        "startChar": 15,
+        "endLine": 109,
+        "endChar": 24
+      },
+      "revId": "437ebc5dfee673c051f10676793002b8ba461909",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
