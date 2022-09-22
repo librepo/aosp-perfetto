@@ -72,10 +72,12 @@ class TrackEventArgsParser : public util::ProtoToArgsParser::Delegate {
  public:
   TrackEventArgsParser(BoundInserter& inserter,
                        TraceStorage& storage,
-                       PacketSequenceStateGeneration& sequence_state)
+                       PacketSequenceStateGeneration& sequence_state,
+                       int64_t ts)
       : inserter_(inserter),
         storage_(storage),
-        sequence_state_(sequence_state) {}
+        sequence_state_(sequence_state),
+        ts_(ts) {}
 
   ~TrackEventArgsParser() override;
 
@@ -146,12 +148,15 @@ class TrackEventArgsParser : public util::ProtoToArgsParser::Delegate {
     return sequence_state_.GetInternedMessageView(field_id, iid);
   }
 
+  int64_t timestamp() final { return ts_; }
+
   PacketSequenceStateGeneration* seq_state() final { return &sequence_state_; }
 
  private:
   BoundInserter& inserter_;
   TraceStorage& storage_;
   PacketSequenceStateGeneration& sequence_state_;
+  int64_t ts_;
 };
 
 TrackEventArgsParser::~TrackEventArgsParser() = default;
@@ -1177,7 +1182,8 @@ class TrackEventParser::EventImporter {
           ParseHistogramName(event_.chrome_histogram_sample(), inserter));
     }
 
-    TrackEventArgsParser args_writer(*inserter, *storage_, *sequence_state_);
+    TrackEventArgsParser args_writer(*inserter, *storage_, *sequence_state_,
+                                     ts_);
     int unknown_extensions = 0;
     log_errors(parser_->args_parser_.ParseMessage(
         blob_, ".perfetto.protos.TrackEvent", &parser_->reflect_fields_,
@@ -1489,6 +1495,15 @@ TrackEventParser::TrackEventParser(TraceProcessorContext* context,
         key.RemoveFieldSuffix();
         util::DebugAnnotationParser annotation_parser(args_parser_);
         return annotation_parser.Parse(data, delegate);
+      });
+
+  // TODO(kraskevich): this looks ugly, find a better way?
+  args_parser_.AddParsingOverrideForField(
+      "active_processes.pid", [&](const protozero::Field& field,
+                                  util::ProtoToArgsParser::Delegate& delegate) {
+        active_processes_tracker_.AddActiveProcessMetadata(
+            field.as_int32(), delegate.timestamp());
+        return util::OkStatus();
       });
 
   for (uint16_t index : kReflectFields) {
