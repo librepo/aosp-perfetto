@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91b0ec43_c57bc885",
+        "filename": "src/trace_processor/metrics/sql/android/p_state.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-09-22T14:54:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "932bbb1e_a2ed5457",
+      "range": {
+        "startLine": 14,
+        "startChar": 33,
+        "endLine": 15,
+        "endChar": 6
+      },
+      "revId": "6df292ab32531476c37f740d36e241931e645c49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c8bdf07_6f7c21cb",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-09-22T12:20:51Z",
       "side": 1,
       "message": "Can just be one line now",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 44
+      },
+      "revId": "6df292ab32531476c37f740d36e241931e645c49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb101c61_3a06398e",
+        "filename": "src/trace_processor/metrics/sql/android/p_state.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-09-22T14:54:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c8bdf07_6f7c21cb",
       "range": {
         "startLine": 15,
         "startChar": 0,
@@ -81,6 +129,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bccc8e6_eddddbbb",
+        "filename": "src/trace_processor/metrics/sql/android/p_state.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-09-22T14:54:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb551311_53672df6",
+      "revId": "6df292ab32531476c37f740d36e241931e645c49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6de6bad_fd8374e2",
@@ -104,6 +170,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88836a0e_94c467d0",
+        "filename": "src/trace_processor/metrics/sql/android/p_state.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-09-22T14:54:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6de6bad_fd8374e2",
+      "range": {
+        "startLine": 38,
+        "startChar": 7,
+        "endLine": 38,
+        "endChar": 14
+      },
+      "revId": "6df292ab32531476c37f740d36e241931e645c49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b50b653_95682deb",
@@ -117,6 +207,30 @@
       "writtenOn": "2022-09-22T12:20:51Z",
       "side": 1,
       "message": "Functions should be all capitals generally. Also this needs a better (more descriptive) name - open to suggestions!",
+      "range": {
+        "startLine": 45,
+        "startChar": 5,
+        "endLine": 45,
+        "endChar": 16
+      },
+      "revId": "6df292ab32531476c37f740d36e241931e645c49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b6b3b14_92470cbe",
+        "filename": "src/trace_processor/metrics/sql/android/p_state.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-09-22T14:54:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b50b653_95682deb",
       "range": {
         "startLine": 45,
         "startChar": 5,
