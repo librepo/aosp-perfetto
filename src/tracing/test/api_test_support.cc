@@ -16,6 +16,7 @@
 
 #include "src/tracing/test/api_test_support.h"
 
+#include "perfetto/base/compiler.h"
 #include "perfetto/base/proc_utils.h"
 #include "perfetto/base/time.h"
 #include "perfetto/ext/base/temp_file.h"
@@ -47,35 +48,47 @@ class InProcessSystemService {
     test_helper_.StartServiceIfRequired();
   }
 
+  void CleanEnv() { test_helper_.CleanEnv(); }
+
  private:
   perfetto::base::TestTaskRunner task_runner_;
   perfetto::TestHelper test_helper_;
 };
 
+InProcessSystemService* g_system_service = nullptr;
+
 }  // namespace
 
 bool StartSystemService() {
-  static InProcessSystemService* system_service;
-
   // If there already was a system service running, make sure the new one is
   // running before tearing down the old one. This avoids a 1 second
   // reconnection delay between each test since the connection to the new
   // service succeeds immediately.
-  std::unique_ptr<InProcessSystemService> old_service(system_service);
-  system_service = new InProcessSystemService();
+  std::unique_ptr<InProcessSystemService> old_service(g_system_service);
+  if (old_service) {
+    old_service->CleanEnv();
+  }
+  g_system_service = new InProcessSystemService();
 
   // Tear down the service at process exit to make sure temporary files get
   // deleted.
   static bool cleanup_registered;
   if (!cleanup_registered) {
-    atexit([] { delete system_service; });
+    atexit([] { delete g_system_service; });
     cleanup_registered = true;
   }
   return true;
 }
+void CleanSystemService() {
+  if (g_system_service) {
+    g_system_service->CleanEnv();
+  }
+}
 #else   // !PERFETTO_BUILDFLAG(PERFETTO_IPC)
 bool StartSystemService() {
   return false;
+}
+void StopSystemService() {
 }
 #endif  // !PERFETTO_BUILDFLAG(PERFETTO_IPC)
 
