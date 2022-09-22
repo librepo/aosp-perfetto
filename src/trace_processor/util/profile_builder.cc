@@ -367,6 +367,8 @@ uint64_t GProfileBuilder::WriteFunctionIfNeeded(
         demangle::Demangle(context_.storage->GetString(frame.name()).c_str());
     if (demangled) {
       name = string_table_.InternString(demangled.get());
+    } else {  // demangling failed, expected if the name wasn't mangled
+      name = system_name;
     }
   }
 
