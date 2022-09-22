@@ -144,6 +144,7 @@ async function main() {
   parser.addArgument(['--no-wasm', '-W'], {action: 'storeTrue'});
   parser.addArgument(['--run-unittests', '-t'], {action: 'storeTrue'});
   parser.addArgument(['--run-integrationtests', '-T'], {action: 'storeTrue'});
+  parser.addArgument(['--run-enginetests'], {action: 'storeTrue'});
   parser.addArgument(['--debug', '-d'], {action: 'storeTrue'});
   parser.addArgument(['--interactive', '-i'], {action: 'storeTrue'});
   parser.addArgument(['--rebaseline', '-r'], {action: 'storeTrue'});
@@ -266,6 +267,9 @@ async function main() {
   }
   if (args.run_integrationtests) {
     runTests('jest.integrationtest.config.js');
+  }
+  if (args.run_enginetests) {
+    runTests('jest.enginetest.config.js');
   }
 }
 
