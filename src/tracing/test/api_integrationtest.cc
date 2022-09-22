@@ -708,6 +708,7 @@ class PerfettoApiTest : public ::testing::TestWithParam<perfetto::BackendType> {
   void TearDown() override {
     instance = nullptr;
     sessions_.clear();
+    perfetto::test::CleanSystemService();
     perfetto::Tracing::ResetForTesting();
   }
 
