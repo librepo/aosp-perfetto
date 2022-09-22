@@ -16,6 +16,29 @@
       "message": "Ioannis: can I ask you to take a look at this?",
       "revId": "eae91c3fab3f07b959c97dfbf585185a78dbf9bc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc477d5d_2ad3da98",
+        "filename": "src/trace_processor/metrics/sql/android/startup/slice_functions.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2022-09-22T13:43:23Z",
+      "side": 1,
+      "message": "Could you put a comment explaining why we are doing this? I\u0027m quite sure we\u0027ll forget in some months.",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 85
+      },
+      "revId": "eae91c3fab3f07b959c97dfbf585185a78dbf9bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
