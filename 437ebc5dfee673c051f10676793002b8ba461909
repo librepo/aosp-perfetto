@@ -185,6 +185,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e112698_39d66f56",
+        "filename": "src/trace_processor/util/profile_builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-09-22T15:36:11Z",
+      "side": 1,
+      "message": "Ah, disregard the part about tags, they\u0027re on samples so they wouldn\u0027t help with classifying anything besides the leafmost frame.",
+      "parentUuid": "4cb695e5_1f5d74e8",
+      "range": {
+        "startLine": 112,
+        "startChar": 26,
+        "endLine": 112,
+        "endChar": 73
+      },
+      "revId": "437ebc5dfee673c051f10676793002b8ba461909",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83154408_3236bd49",
