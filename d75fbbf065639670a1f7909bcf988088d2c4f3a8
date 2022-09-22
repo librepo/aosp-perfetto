@@ -1,0 +1,320 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe4bbeb5_c029631e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-09-22T08:12:35Z",
+      "side": 1,
+      "message": "Nice, thanks! 😊 This makes sense to me overall, but Hector should probably validate the technical details. A few grammar nits below 😊",
+      "revId": "d75fbbf065639670a1f7909bcf988088d2c4f3a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cd40004_eb014c8b",
+        "filename": "docs/contributing/ui-development.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-09-22T08:12:35Z",
+      "side": 1,
+      "message": "nit: the",
+      "range": {
+        "startLine": 10,
+        "startChar": 10,
+        "endLine": 10,
+        "endChar": 11
+      },
+      "revId": "d75fbbf065639670a1f7909bcf988088d2c4f3a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f32cb22f_271f53ab",
+        "filename": "docs/contributing/ui-development.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-09-22T08:12:35Z",
+      "side": 1,
+      "message": "Alternative might be to move the UI-specific build instructions into this page.",
+      "range": {
+        "startLine": 14,
+        "startChar": 5,
+        "endLine": 14,
+        "endChar": 23
+      },
+      "revId": "d75fbbf065639670a1f7909bcf988088d2c4f3a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3658e333_98401cab",
+        "filename": "docs/contributing/ui-development.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-09-22T08:12:35Z",
+      "side": 1,
+      "message": "How do you specify this flag?",
+      "range": {
+        "startLine": 20,
+        "startChar": 64,
+        "endLine": 21,
+        "endChar": 41
+      },
+      "revId": "d75fbbf065639670a1f7909bcf988088d2c4f3a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "563259df_ef6245e3",
+        "filename": "docs/contributing/ui-development.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-09-22T08:12:35Z",
+      "side": 1,
+      "message": "nit: the",
+      "range": {
+        "startLine": 26,
+        "startChar": 16,
+        "endLine": 26,
+        "endChar": 17
+      },
+      "revId": "d75fbbf065639670a1f7909bcf988088d2c4f3a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b801d5c1_76b770e9",
+        "filename": "docs/contributing/ui-development.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-09-22T08:12:35Z",
+      "side": 1,
+      "message": "nit: Most components / The majority of components",
+      "range": {
+        "startLine": 27,
+        "startChar": 11,
+        "endLine": 27,
+        "endChar": 19
+      },
+      "revId": "d75fbbf065639670a1f7909bcf988088d2c4f3a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c40d784_9c6320d0",
+        "filename": "docs/contributing/ui-development.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-09-22T08:12:35Z",
+      "side": 1,
+      "message": "nit: \"the Mithril library\" or just \"Mithril\"",
+      "range": {
+        "startLine": 28,
+        "startChar": 73,
+        "endLine": 29,
+        "endChar": 7
+      },
+      "revId": "d75fbbf065639670a1f7909bcf988088d2c4f3a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0fa2b9d_27c8dab7",
+        "filename": "docs/contributing/ui-development.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-09-22T08:12:35Z",
+      "side": 1,
+      "message": "nit: \"Component state\" / \"Components\u0027 state\" / \"State of components\"",
+      "range": {
+        "startLine": 35,
+        "startChar": 3,
+        "endLine": 35,
+        "endChar": 13
+      },
+      "revId": "d75fbbf065639670a1f7909bcf988088d2c4f3a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ba629bb_e360bcbc",
+        "filename": "docs/contributing/ui-development.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-09-22T08:12:35Z",
+      "side": 1,
+      "message": "nit: different",
+      "range": {
+        "startLine": 38,
+        "startChar": 58,
+        "endLine": 38,
+        "endChar": 61
+      },
+      "revId": "d75fbbf065639670a1f7909bcf988088d2c4f3a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f212b4a3_4608e5bc",
+        "filename": "docs/contributing/ui-development.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-09-22T08:12:35Z",
+      "side": 1,
+      "message": "the",
+      "range": {
+        "startLine": 39,
+        "startChar": 9,
+        "endLine": 39,
+        "endChar": 10
+      },
+      "revId": "d75fbbf065639670a1f7909bcf988088d2c4f3a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13995b8b_68755419",
+        "filename": "docs/contributing/ui-development.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-09-22T08:12:35Z",
+      "side": 1,
+      "message": "s/a file //",
+      "range": {
+        "startLine": 40,
+        "startChar": 14,
+        "endLine": 40,
+        "endChar": 20
+      },
+      "revId": "d75fbbf065639670a1f7909bcf988088d2c4f3a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0347c81b_63eee52b",
+        "filename": "docs/contributing/ui-development.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-09-22T08:12:35Z",
+      "side": 1,
+      "message": "nit: New fields / A new field",
+      "range": {
+        "startLine": 40,
+        "startChar": 50,
+        "endLine": 40,
+        "endChar": 55
+      },
+      "revId": "d75fbbf065639670a1f7909bcf988088d2c4f3a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09ebfb62_a02677ca",
+        "filename": "docs/contributing/ui-development.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-09-22T08:12:35Z",
+      "side": 1,
+      "message": "the",
+      "range": {
+        "startLine": 47,
+        "startChar": 9,
+        "endLine": 47,
+        "endChar": 10
+      },
+      "revId": "d75fbbf065639670a1f7909bcf988088d2c4f3a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f381507_35f420f3",
+        "filename": "docs/contributing/ui-development.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-09-22T08:12:35Z",
+      "side": 1,
+      "message": "nit: objects",
+      "range": {
+        "startLine": 48,
+        "startChar": 17,
+        "endLine": 48,
+        "endChar": 23
+      },
+      "revId": "d75fbbf065639670a1f7909bcf988088d2c4f3a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
