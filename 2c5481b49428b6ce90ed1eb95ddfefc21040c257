@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b13216f_9f213b2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-09-22T13:43:22Z",
+      "side": 1,
+      "message": "I see. Only one quesiton.\nI understand using clang++ rather than the built-in one, but why can\u0027t we just use the bundled ninja and gn?",
+      "revId": "2c5481b49428b6ce90ed1eb95ddfefc21040c257",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "155f5c95_7bf79994",
+        "filename": "tools/gn_utils.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-09-22T13:43:22Z",
+      "side": 1,
+      "message": "why do we need to unwrap the execution of gn and ninja? Can we not use the bundled ones?",
+      "range": {
+        "startLine": 97,
+        "startChar": 18,
+        "endLine": 97,
+        "endChar": 20
+      },
+      "revId": "2c5481b49428b6ce90ed1eb95ddfefc21040c257",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
