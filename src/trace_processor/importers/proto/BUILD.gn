@@ -14,6 +14,8 @@
 
 source_set("storage_minimal") {
   sources = [
+    "active_processes_tracker.cc",
+    "active_processes_tracker.h",
     "heap_profile_tracker.cc",
     "heap_profile_tracker.h",
     "profiler_util.cc",

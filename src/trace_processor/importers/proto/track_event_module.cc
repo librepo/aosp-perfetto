@@ -72,17 +72,17 @@ void TrackEventModule::ParseTrackEventData(const TracePacket::Decoder& decoder,
 }
 
 void TrackEventModule::ParseTracePacketData(const TracePacket::Decoder& decoder,
-                                            int64_t,
+                                            int64_t ts,
                                             const TracePacketData&,
                                             uint32_t field_id) {
   switch (field_id) {
     case TracePacket::kTrackDescriptorFieldNumber:
       parser_.ParseTrackDescriptor(decoder.track_descriptor(),
-                                   decoder.trusted_packet_sequence_id());
+                                   decoder.trusted_packet_sequence_id(), ts);
       break;
     case TracePacket::kProcessDescriptorFieldNumber:
       // TODO(eseckler): Remove once Chrome has switched to TrackDescriptors.
-      parser_.ParseProcessDescriptor(decoder.process_descriptor());
+      parser_.ParseProcessDescriptor(decoder.process_descriptor(), ts);
       break;
     case TracePacket::kThreadDescriptorFieldNumber:
       // TODO(eseckler): Remove once Chrome has switched to TrackDescriptors.
