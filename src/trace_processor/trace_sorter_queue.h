@@ -17,9 +17,14 @@
 #ifndef SRC_TRACE_PROCESSOR_TRACE_SORTER_QUEUE_H_
 #define SRC_TRACE_PROCESSOR_TRACE_SORTER_QUEUE_H_
 
+#include <array>
+#include <cstdint>
 #include <deque>
+#include "perfetto/base/logging.h"
+#include "perfetto/ext/base/optional.h"
 #include "perfetto/ext/base/utils.h"
 #include "perfetto/trace_processor/basic_types.h"
+#include "src/trace_processor/parser_types.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -29,6 +34,21 @@ namespace trace_sorter_internal {
 // need to often append and remove blocks for big traces, but small enough to
 // not overuse memory for small traces.
 static constexpr uint32_t kDefaultSize = 1 * 1024 * 1024;  // 1MB
+
+template <typename T>
+char* AppendUnchecked(char* ptr, T value) {
+  new (ptr) T(std::move(value));
+  return ptr + sizeof(T);
+}
+
+template <typename T>
+T EvictUnchecked(char** ptr) {
+  T* type_ptr = reinterpret_cast<T*>(ptr);
+  T out(std::move(*type_ptr));
+  type_ptr->~T();
+  *ptr += sizeof(T);
+  return out;
+}
 
 // Used for storing the data for all different packet data types.
 class VariadicQueue {
@@ -52,14 +72,8 @@ class VariadicQueue {
   // Moves packet data type to the end of the queue storage.
   template <typename T>
   uint32_t Append(T value) {
-    PERFETTO_DCHECK(!mem_blocks_.empty());
-
-    if (PERFETTO_UNLIKELY(!mem_blocks_.back().HasSpace<T>())) {
-      mem_blocks_.emplace_back(Block(block_size_));
-    }
-
-    auto& back_block = mem_blocks_.back();
-    PERFETTO_DCHECK(back_block.HasSpace<T>());
+    size_t size = Placer<T>::size(value);
+    auto& back_block = FetchAppendBlock(size);
     return GlobalMemOffsetFromLastBlockOffset(
         back_block.Append(std::move(value)));
   }
@@ -101,12 +115,22 @@ class VariadicQueue {
               base::AlignedAllocTyped<uint64_t>(size_ / sizeof(uint64_t))) {}
 
     template <typename T>
-    bool HasSpace() const {
+    bool HasSpace(const T& value) const {
 #if PERFETTO_DCHECK_IS_ON()
-      return sizeof(T) + sizeof(uint64_t) <= size_ - offset_;
+      return Placer<T>::size(value) + sizeof(uint64_t) <= size_ - offset_;
 #else
-      return sizeof(T) <= size_ - offset_;
+      return Placer<T>::size(value) <= size_ - offset_;
 #endif
+    }
+
+    template <typename T>
+    char* LocatePtr(const T& value) {
+      PERFETTO_DCHECK(offset_ % 8 == 0);
+      PERFETTO_DCHECK(HasSpace(value));
+
+      char* storage_begin_ptr = reinterpret_cast<char*>(storage_.get());
+      char* ptr = storage_begin_ptr + offset_;
+      return ptr;
     }
 
     template <typename T>
@@ -114,22 +138,16 @@ class VariadicQueue {
       static_assert(alignof(T) <= 8,
                     "Class must have at most 8 byte alignment");
 
-      PERFETTO_DCHECK(offset_ % 8 == 0);
-      PERFETTO_DCHECK(HasSpace<T>());
-
-      uint32_t cur_offset = offset_;
-      char* storage_begin_ptr = reinterpret_cast<char*>(storage_.get());
-      char* ptr = storage_begin_ptr + cur_offset;
+      auto ptr = LocatePtr(value);
 #if PERFETTO_DCHECK_IS_ON()
-      uint64_t* size_ptr = reinterpret_cast<uint64_t*>(ptr);
-      *size_ptr = sizeof(T);
-      ptr += sizeof(uint64_t);
+      ptr = AppendUnchecked(ptr, Placer<T>::size(value));
 #endif
-      new (ptr) T(std::move(value));
+      ptr = Placer<T>::Append(ptr, std::move(value));
       num_elements_++;
-      ptr += sizeof(T);
-      offset_ = static_cast<uint32_t>(
-          base::AlignUp<8>(static_cast<uint32_t>(ptr - storage_begin_ptr)));
+
+      auto cur_offset = offset_;
+      offset_ = static_cast<uint32_t>(base::AlignUp<8>(static_cast<uint32_t>(
+          ptr - reinterpret_cast<char*>(storage_.get()))));
       return cur_offset;
     }
 
@@ -139,16 +157,9 @@ class VariadicQueue {
       PERFETTO_DCHECK(offset % 8 == 0);
 
       char* ptr = reinterpret_cast<char*>(storage_.get()) + offset;
-#if PERFETTO_DCHECK_IS_ON()
-      uint64_t size = *reinterpret_cast<uint64_t*>(ptr);
-      PERFETTO_DCHECK(size == sizeof(T));
-      ptr += sizeof(uint64_t);
-#endif
-      T* type_ptr = reinterpret_cast<T*>(ptr);
-      T out(std::move(*type_ptr));
-      type_ptr->~T();
+      T value = Placer<T>::Evict(ptr);
       num_elements_evicted_++;
-      return out;
+      return value;
     }
 
     uint32_t offset() const { return offset_; }
@@ -164,6 +175,70 @@ class VariadicQueue {
     base::AlignedUniquePtr<uint64_t> storage_;
   };
 
+  template <typename T>
+  class Placer {
+   public:
+    static char* Append(char* ptr, T value) {
+      return AppendUnchecked(ptr, std::move(value));
+    }
+    static T Evict(char* ptr) {
+#if PERFETTO_DCHECK_IS_ON()
+      uint64_t size = EvictUnchecked<size_t>(&ptr);
+      PERFETTO_DCHECK(size == sizeof(T));
+#endif
+      return EvictUnchecked<T>(&ptr);
+    }
+    static size_t size(const T&) { return sizeof(T); }
+  };
+
+  //   template <>
+  //   class Placer<TrackEventData> {
+  //    public:
+  //     static char* Append(char* ptr, TrackEventData value) {
+  //       auto ted_desc = TrackEventData::TedDescriptor(value);
+  //       TracePacketData tpd(
+  //           {std::move(value.packet), std::move(value.sequence_state)});
+  //       ptr = AppendUnchecked(ptr, std::move(tpd));
+  //       ptr = AppendUnchecked(ptr, ted_desc);
+  //       if (ted_desc.hasThreadTimestamp()) {
+  //         ptr = AppendUnchecked(ptr, value.thread_timestamp.value());
+  //       }
+  //       if (ted_desc.hasThreadInstructionCount()) {
+  //         ptr = AppendUnchecked(ptr, value.thread_instruction_count.value());
+  //       }
+  //       if (ted_desc.numberOfCounterValues() > 0) {
+  //         for (size_t i = 0; i < ted_desc.numberOfCounterValues(); i++) {
+  //           ptr = AppendUnchecked(ptr, value.extra_counter_values[i]);
+  //         }
+  //       }
+  //       return ptr;
+  //     }
+  //     static TrackEventData Evict(char* ptr) {
+  //       size_t size = 0;
+  // #if PERFETTO_DCHECK_IS_ON()
+  //       size = EvictUnchecked<size_t>(&ptr);
+  //       ptr += sizeof(uint64_t);
+  // #endif
+  //       TrackEventData ted(EvictUnchecked<TracePacketData>(&ptr));
+  //       auto ted_desc = EvictUnchecked<TrackEventData::TedDescriptor>(&ptr);
+  //       PERFETTO_DCHECK(size == ted_desc.TrackEventDataSize());
+  //       if (ted_desc.hasThreadTimestamp()) {
+  //         ted.thread_timestamp = EvictUnchecked<int64_t>(&ptr);
+  //       }
+  //       if (ted_desc.hasThreadInstructionCount()) {
+  //         ted.thread_instruction_count = EvictUnchecked<int64_t>(&ptr);
+  //       }
+  //       if (ted_desc.numberOfCounterValues() > 0) {
+  //         for (size_t i = 0; i < ted_desc.numberOfCounterValues(); i++) {
+  //           ted.extra_counter_values[i] = EvictUnchecked<double>(&ptr);
+  //         }
+  //       }
+  //       return ted;
+  //     }
+  //     static size_t size(const TrackEventData& value) { return
+  //     value.sizeOf(); }
+  //   };
+
   explicit VariadicQueue(uint32_t block_size) : block_size_(block_size) {
     mem_blocks_.emplace_back(Block(block_size_));
   }
@@ -172,6 +247,18 @@ class VariadicQueue {
     return (deleted_blocks_ + static_cast<uint32_t>(mem_blocks_.size()) - 1) *
                block_size_ +
            block_offset;
+  }
+
+  Block& FetchAppendBlock(uint64_t size) {
+    PERFETTO_DCHECK(!mem_blocks_.empty());
+
+    if (PERFETTO_UNLIKELY(!mem_blocks_.back().HasSpace(size))) {
+      mem_blocks_.emplace_back(Block(block_size_));
+    }
+
+    auto& back_block = mem_blocks_.back();
+    PERFETTO_DCHECK(back_block.HasSpace(size));
+    return back_block;
   }
 
   std::deque<Block> mem_blocks_;
