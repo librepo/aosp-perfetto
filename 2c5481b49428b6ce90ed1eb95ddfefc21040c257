@@ -63,6 +63,30 @@
       },
       "revId": "2c5481b49428b6ce90ed1eb95ddfefc21040c257",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e79425fd_3e031c8a",
+        "filename": "tools/gn_utils.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-09-23T02:08:36Z",
+      "side": 1,
+      "message": "Or maybe the term \u0027toolchain\u0027 is misleading: gn and ninja are not counted as toolchain. Should I use --system_buildtools or something else?",
+      "parentUuid": "feee6e61_16a8a52a",
+      "range": {
+        "startLine": 97,
+        "startChar": 18,
+        "endLine": 97,
+        "endChar": 20
+      },
+      "revId": "2c5481b49428b6ce90ed1eb95ddfefc21040c257",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
