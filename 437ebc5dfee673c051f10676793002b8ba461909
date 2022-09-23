@@ -620,6 +620,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18d7df9f_00cbd40f",
+        "filename": "src/trace_processor/util/profile_builder.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-09-23T13:43:43Z",
+      "side": 1,
+      "message": "The proto decoders will accept both a packed and a normal representation of a repeated varint. protozero::PackedVarInt is only necessary to emit the packed representation, otherwise we can use the typical \"add_foo()\" methods. \n\nThis would only pack within the set of values for a single sample, so the difference is minimal.\n\nThat said, let\u0027s just keep it as is for now. The stack usage shouldn\u0027t be that big of a deal for effectively a leaf frame.",
+      "parentUuid": "0ed87f92_575712f2",
+      "range": {
+        "startLine": 50,
+        "startChar": 56,
+        "endLine": 50,
+        "endChar": 68
+      },
+      "revId": "437ebc5dfee673c051f10676793002b8ba461909",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de1d7b66_9ef0ac0f",
