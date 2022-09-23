@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c9563a8_c726f697",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-09-23T16:48:43Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "60be90fc827ddc07c974aa49c6da0880ffed292b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9edcbd16_c85b9af0",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5745,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-09-23T16:48:43Z",
+      "side": 1,
+      "message": "I changed this in the previous CL, with the following incremental the test seems to pass on android:\n\n```\ndiff --git a/src/tracing/test/api_integrationtest.cc b/src/tracing/test/api_integrationtest.cc\nindex 5095894eaf..870d0d9670 100644\n--- a/src/tracing/test/api_integrationtest.cc\n+++ b/src/tracing/test/api_integrationtest.cc\n@@ -5742,7 +5742,8 @@ TEST_P(PerfettoStartupTracingApiTest, NoEventInStartupTracing) {\n class ConcurrentSessionTest : public ::testing::Test {\n  public:\n   void SetUp() override {\n-    if (!perfetto::test::StartSystemService()) {\n+    system_service_ \u003d perfetto::test::SystemService::Start();\n+    if (!system_service_.valid()) {\n       GTEST_SKIP();\n     }\n     ASSERT_FALSE(perfetto::Tracing::IsInitialized());\n@@ -5782,6 +5783,8 @@ class ConcurrentSessionTest : public ::testing::Test {\n     std::vector\u003cchar\u003e trace_data(tracing_session-\u003eReadTraceBlocking());\n     return ReadSlicesFromTrace(trace_data, expect_incremental_state_cleared);\n   }\n+\n+  perfetto::test::SystemService system_service_;\n };\n \n // Verify that concurrent sessions works well by default.\n\n```",
+      "range": {
+        "startLine": 5745,
+        "startChar": 9,
+        "endLine": 5745,
+        "endChar": 43
+      },
+      "revId": "60be90fc827ddc07c974aa49c6da0880ffed292b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
