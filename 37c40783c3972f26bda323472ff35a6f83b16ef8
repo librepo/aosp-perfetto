@@ -299,6 +299,30 @@
       },
       "revId": "37c40783c3972f26bda323472ff35a6f83b16ef8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ff6d215_315a310c",
+        "filename": "test/test_helper.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-09-23T15:49:52Z",
+      "side": 1,
+      "message": "I meant we could just delete both move and copy.. and move-ctr will not be required when move-constructing when there is guaranteed copy-elision.\n\nBTW, it seems we need move-assignment as well that cannot be avoided without implementing it manually.",
+      "parentUuid": "d834a230_5f71f414",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 3
+      },
+      "revId": "37c40783c3972f26bda323472ff35a6f83b16ef8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
