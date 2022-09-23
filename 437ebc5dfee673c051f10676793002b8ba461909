@@ -111,6 +111,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc6480f1_53fe6161",
+        "filename": "src/trace_processor/sqlite/pprof_functions.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2022-09-23T09:33:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5a02abd_d05aabb9",
+      "range": {
+        "startLine": 54,
+        "startChar": 4,
+        "endLine": 54,
+        "endChar": 12
+      },
+      "revId": "437ebc5dfee673c051f10676793002b8ba461909",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f3ee912_dfebc18a",
@@ -124,6 +148,30 @@
       "writtenOn": "2022-09-22T14:52:11Z",
       "side": 1,
       "message": "Is there a problem with calling InternString and having a non-optional type?\n\nI can see how it works (if there was a frame called this, then the string would\u0027ve already been interned), but I wonder if this indirect cleverness is necessary, since an unfamiliar reader might not make the connection.",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 31,
+        "endChar": 70
+      },
+      "revId": "437ebc5dfee673c051f10676793002b8ba461909",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e48a297f_c3be91bf",
+        "filename": "src/trace_processor/util/annotated_callsites.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2022-09-23T09:33:21Z",
+      "side": 1,
+      "message": "That is the reason yes. And I can no longer have a const TraceProcessorContext. I was thinking on the reader that would wonder why this would do any changes to the TraceProcessorContext. Happy to change it",
+      "parentUuid": "6f3ee912_dfebc18a",
       "range": {
         "startLine": 30,
         "startChar": 6,
@@ -157,6 +205,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2287974e_094d759f",
+        "filename": "src/trace_processor/util/annotated_callsites.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2022-09-23T09:33:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb454db2_746ebad2",
+      "range": {
+        "startLine": 97,
+        "startChar": 4,
+        "endLine": 97,
+        "endChar": 43
+      },
+      "revId": "437ebc5dfee673c051f10676793002b8ba461909",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ebecc7d3_a8c779a4",
@@ -170,6 +242,30 @@
       "writtenOn": "2022-09-22T14:52:11Z",
       "side": 1,
       "message": "nit: typo",
+      "range": {
+        "startLine": 41,
+        "startChar": 48,
+        "endLine": 41,
+        "endChar": 62
+      },
+      "revId": "437ebc5dfee673c051f10676793002b8ba461909",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b11331bc_7d0e340a",
+        "filename": "src/trace_processor/util/annotated_callsites.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2022-09-23T09:33:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebecc7d3_a8c779a4",
       "range": {
         "startLine": 41,
         "startChar": 48,
@@ -297,6 +393,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cac1f26c_f9506d3f",
+        "filename": "src/trace_processor/util/profile_builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2022-09-23T09:33:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50b08f56_1fb234e0",
+      "range": {
+        "startLine": 429,
+        "startChar": 4,
+        "endLine": 429,
+        "endChar": 18
+      },
+      "revId": "437ebc5dfee673c051f10676793002b8ba461909",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b411416_0a94eee8",
@@ -322,6 +442,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b941984e_fe5d6929",
+        "filename": "src/trace_processor/util/profile_builder.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2022-09-23T09:33:21Z",
+      "side": 1,
+      "message": "This method just serializes that PackedVarInt (see impl) I took this from the original traceconv implementation. 8KB sounds quite a bit excessive, so happy to change it to whatever makes more sense. I do need to be able to accept a variable number of values (as many as sample types, see constructor), do you have any suggestions as what would work better here?",
+      "parentUuid": "9b411416_0a94eee8",
+      "range": {
+        "startLine": 50,
+        "startChar": 56,
+        "endLine": 50,
+        "endChar": 68
+      },
+      "revId": "437ebc5dfee673c051f10676793002b8ba461909",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "de1d7b66_9ef0ac0f",
         "filename": "src/trace_processor/util/profile_builder.h",
         "patchSetId": 4
@@ -333,6 +477,30 @@
       "writtenOn": "2022-09-22T14:52:11Z",
       "side": 1,
       "message": "nit: can we use `perfetto::base::Hash` for consistency with other types in this file? I don\u0027t think there will be a significant perf or collision rate difference, so it\u0027s primarily a consistency-for-readability request.",
+      "range": {
+        "startLine": 109,
+        "startChar": 15,
+        "endLine": 109,
+        "endChar": 24
+      },
+      "revId": "437ebc5dfee673c051f10676793002b8ba461909",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e14ee8af_b6d19ed1",
+        "filename": "src/trace_processor/util/profile_builder.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2022-09-23T09:33:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de1d7b66_9ef0ac0f",
       "range": {
         "startLine": 109,
         "startChar": 15,
