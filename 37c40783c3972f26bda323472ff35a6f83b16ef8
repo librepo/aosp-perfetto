@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1fb98419_dd160882",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-09-23T11:51:16Z",
+      "side": 1,
+      "message": "I thought about this, but:\n\n* StartSystemService() is called on SetUp(), not SetUpTestSuite().\n* I\u0027d like the environment variables to be cleaned when they\u0027re not used. The tests with perfetto::kInProcessBackend don\u0027t set the environment variables. I want them to execute with a clean environment.\n\nIn general this problem happened because we leak global state. I\u0027d like each **test** (not testsuite) to avoid leaking global state, if possible.\n\nI wish we could avoid having g_system_service as global state, but I didn\u0027t want to make more changes in this CL.\n\nWDYT?",
+      "parentUuid": "113473bf_cd27ab56",
+      "revId": "37c40783c3972f26bda323472ff35a6f83b16ef8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "01d8e26f_10f84c04",
         "filename": "src/tracing/test/api_test_support.cc",
         "patchSetId": 1
@@ -31,6 +49,30 @@
       "writtenOn": "2022-09-23T10:36:55Z",
       "side": 1,
       "message": "Can we use `std::unique_ptr\u003cInProcessSystemService\u003e` here also ?",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 23
+      },
+      "revId": "37c40783c3972f26bda323472ff35a6f83b16ef8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3963f2d_6c101a68",
+        "filename": "src/tracing/test/api_test_support.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-09-23T11:51:16Z",
+      "side": 1,
+      "message": "Not really. We cannot have global variables that are not trivially destructible, we have a warning against that (in order to circumvent the infamous \"static initialization order fiasco\")",
+      "parentUuid": "01d8e26f_10f84c04",
       "range": {
         "startLine": 58,
         "startChar": 0,
@@ -64,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78dcea11_1a14001b",
+        "filename": "src/tracing/test/api_test_support.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-09-23T11:51:16Z",
+      "side": 1,
+      "message": "True, but I don\u0027t think we can switch to unique_ptr",
+      "parentUuid": "cf2a3209_707dc7df",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 79,
+        "endChar": 3
+      },
+      "revId": "37c40783c3972f26bda323472ff35a6f83b16ef8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ed0bdd0_b8153a8b",
@@ -77,6 +143,24 @@
       "writtenOn": "2022-09-23T10:36:55Z",
       "side": 1,
       "message": "Is it compiling on `enable_perfetto_ipc \u003d false` mode ?\n\n`g_system_service` is declared only in `enable_perfetto_ipc \u003d true` mode.\n\nWe can skip `base::ignore_result` line.",
+      "revId": "37c40783c3972f26bda323472ff35a6f83b16ef8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1573dd22_4115bf28",
+        "filename": "src/tracing/test/api_test_support.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-09-23T11:51:16Z",
+      "side": 1,
+      "message": "You\u0027re right, fixed, thanks!",
+      "parentUuid": "2ed0bdd0_b8153a8b",
       "revId": "37c40783c3972f26bda323472ff35a6f83b16ef8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -106,6 +190,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "8502b7f8_7514a1c4",
+        "filename": "test/test_helper.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-09-23T11:51:16Z",
+      "side": 1,
+      "message": "`vector\u0026 operator\u003d( vector\u0026\u0026 other )` leaves `other` in a valid but unspecified state.\n\n`other.clear()` should be perfectly safe.",
+      "parentUuid": "d46a7a8a_413a8a5d",
+      "range": {
+        "startLine": 92,
+        "startChar": 4,
+        "endLine": 92,
+        "endChar": 27
+      },
+      "revId": "37c40783c3972f26bda323472ff35a6f83b16ef8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "760f5a2a_84a1357d",
         "filename": "test/test_helper.h",
         "patchSetId": 1
@@ -117,6 +225,30 @@
       "writtenOn": "2022-09-23T11:05:43Z",
       "side": 1,
       "message": "The Cost of not using C++17 😄\n\nThere is guaranteed copy elision in C++17 and this move ctr/assignment would not have been required.\n\nThough, even in current compiler it will be [almost] never executed but it must exist.",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 3
+      },
+      "revId": "37c40783c3972f26bda323472ff35a6f83b16ef8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d834a230_5f71f414",
+        "filename": "test/test_helper.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-09-23T11:51:16Z",
+      "side": 1,
+      "message": "Even in C++17, I need `obj.prev_state_.clear()`, because `vector\u0026 operator\u003d( vector\u0026\u0026 other )` leaves `other` in a valid but unspecified state.",
+      "parentUuid": "760f5a2a_84a1357d",
       "range": {
         "startLine": 89,
         "startChar": 0,
