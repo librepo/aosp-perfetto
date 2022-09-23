@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa335d58_c03eceea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-23T12:14:13Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "43dbe736ff9fb5a1d9b4c5e93664c779c2e5f265",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fb727cb_5dda597f",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-23T12:14:13Z",
+      "side": 1,
+      "message": "Return a RAII object here.",
+      "range": {
+        "startLine": 679,
+        "startChar": 9,
+        "endLine": 679,
+        "endChar": 45
+      },
+      "revId": "43dbe736ff9fb5a1d9b4c5e93664c779c2e5f265",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05c17272_676f4282",
+        "filename": "test/test_helper.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-23T12:14:13Z",
+      "side": 1,
+      "message": "Enforce that |this| is empty or not overlapping with |obj|.",
+      "range": {
+        "startLine": 89,
+        "startChar": 51,
+        "endLine": 92,
+        "endChar": 28
+      },
+      "revId": "43dbe736ff9fb5a1d9b4c5e93664c779c2e5f265",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
