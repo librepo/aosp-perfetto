@@ -694,6 +694,15 @@ class TraceStorage {
     return &experimental_proto_content_table_;
   }
 
+  const tables::ExperimentalMissingProcessDataTable&
+  experimental_missing_process_data_table() const {
+    return experimental_missing_process_data_table_;
+  }
+  tables::ExperimentalMissingProcessDataTable*
+  mutable_experimental_missing_process_data_table() {
+    return &experimental_missing_process_data_table_;
+  }
+
   const views::ThreadSliceView& thread_slice_view() const {
     return thread_slice_view_;
   }
@@ -926,6 +935,9 @@ class TraceStorage {
 
   tables::ExperimentalProtoContentTable experimental_proto_content_table_{
       &string_pool_, nullptr};
+
+  tables::ExperimentalMissingProcessDataTable
+      experimental_missing_process_data_table_{&string_pool_, nullptr};
 
   views::ThreadSliceView thread_slice_view_{&slice_table_, &thread_track_table_,
                                             &thread_table_};

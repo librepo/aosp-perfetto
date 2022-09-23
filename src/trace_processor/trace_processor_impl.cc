@@ -1136,6 +1136,8 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
   RegisterDbTable(storage->memory_snapshot_edge_table());
 
   RegisterDbTable(storage->experimental_proto_content_table());
+
+  RegisterDbTable(storage->experimental_missing_process_data_table());
 }
 
 TraceProcessorImpl::~TraceProcessorImpl() = default;

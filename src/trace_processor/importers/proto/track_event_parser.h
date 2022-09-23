@@ -25,6 +25,7 @@
 #include "src/trace_processor/importers/common/args_tracker.h"
 #include "src/trace_processor/importers/common/slice_tracker.h"
 #include "src/trace_processor/importers/common/trace_parser.h"
+#include "src/trace_processor/importers/proto/active_processes_tracker.h"
 #include "src/trace_processor/importers/proto/chrome_string_lookup.h"
 #include "src/trace_processor/parser_types.h"
 #include "src/trace_processor/storage/trace_storage.h"
@@ -54,14 +55,19 @@ class TrackEventParser {
  public:
   TrackEventParser(TraceProcessorContext*, TrackEventTracker*);
 
-  void ParseTrackDescriptor(protozero::ConstBytes, uint32_t packet_sequence_id);
-  UniquePid ParseProcessDescriptor(protozero::ConstBytes);
+  void ParseTrackDescriptor(protozero::ConstBytes,
+                            uint32_t packet_sequence_id,
+                            int64_t packet_timestamp);
+  UniquePid ParseProcessDescriptor(protozero::ConstBytes,
+                                   int64_t packet_timestamp);
   UniqueTid ParseThreadDescriptor(protozero::ConstBytes);
 
   void ParseTrackEvent(int64_t ts,
                        const TrackEventData* event_data,
                        protozero::ConstBytes,
                        uint32_t packet_sequence_id);
+
+  void NotifyEndOfFile();
 
  private:
   class EventImporter;
@@ -118,6 +124,8 @@ class TrackEventParser {
   std::array<StringId, 4> counter_unit_ids_;
 
   std::vector<uint16_t> reflect_fields_;
+
+  ActiveProcessesTracker active_processes_tracker_;
 };
 
 }  // namespace trace_processor
