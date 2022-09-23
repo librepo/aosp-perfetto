@@ -106,6 +106,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53dc43cc_5ac550c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2022-09-23T12:19:46Z",
+      "side": 1,
+      "message": "wrt varadic function: I was thinking of that too, I even have a patch with it. The only reason I did not like it is that it is a bit cumbersome to use:\n\nGENERATE_PROFILE(callsite_id, \u0027samples\u0027, \u0027count\u0027, 1) \u003d\u003d\u003d PERF_PROFILE(callsite)\n\nfor a heap profile it ends up looking like this:\n\nGENERATE_PROFILE(callsite_id, \u0027space\u0027, \u0027bytes\u0027, space, \u0027alloc_space\u0027, bytes\u0027, alloc_space, \u0027objects\u0027, \u0027count\u0027, \u0027alloc_objects\u0027, \u0027count\u0027, alloc_objects) \u003d\u003d\u003d HEAP_PROFILE(callsite, space, alloc_space, objects, alloc_onjects)\n\nFor PERF_PROFILE this is just a lot of boilerplate, for HEAP_PROFILE you could argue that it actually helps you not confuse the param ordering. You then also need to know that pprof has some conventions on what is the first sample type.\n\nregarding memory, that is a good point, I don\u0027t think the new impl uses more, actually it might use less in some cases), but something we should keep in mind.",
+      "parentUuid": "43345bed_594f82c5",
+      "revId": "437ebc5dfee673c051f10676793002b8ba461909",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5a02abd_d05aabb9",
@@ -438,6 +456,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6ca01b44_4b42721f",
+        "filename": "src/trace_processor/util/profile_builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2022-09-23T12:19:46Z",
+      "side": 1,
+      "message": "\u003e \u003e size rounding\n\u003e \n\u003e Let\u0027s remove it until we find that it\u0027s useful in practice.\nI\u0027ll try with some of my profiles.\n\u003e \n\u003e \u003e Yes, I can think of different processes running the same code at different addresses (ALR).\n\u003e \n\u003e My question was more of: will any pprof tooling strictly care if there are two Foo() functions from two foo.so mappings, or will it treat the two as the same anyway. I suppose you\u0027re also emitting the sampled addresses (traceconv drops them), so deduping might be more valuable. In other words, let\u0027s keep the MappingKey.\n\u003e \n\u003e \u003e pprof merge works like this\n\u003e \n\u003e Right, makes sense. We\u0027ll find out if some assumptions don\u0027t hold.",
+      "parentUuid": "7bdba39c_6aa52462",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 33
+      },
+      "revId": "437ebc5dfee673c051f10676793002b8ba461909",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "50b08f56_1fb234e0",
         "filename": "src/trace_processor/util/profile_builder.cc",
         "patchSetId": 4
@@ -544,6 +586,30 @@
       "side": 1,
       "message": "Pre-existing impl is also a bit silly :-). It\u0027s a question of how much we care about the packed-ness of the values (it\u0027s unlikely to ever be \u003e5 values per sample, so the savings are not that big).\n\nIf we want packed, then this 8KB buffer needs to exist somewhere anyway.\nIf we are ok with the typical repeated representation, we can change this to std::vector.\n\nFor this CL, feel free to keep as is and add a TODO(rsavitski): reconsider PackedVarInt vs std::vector.",
       "parentUuid": "b941984e_fe5d6929",
+      "range": {
+        "startLine": 50,
+        "startChar": 56,
+        "endLine": 50,
+        "endChar": 68
+      },
+      "revId": "437ebc5dfee673c051f10676793002b8ba461909",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ed87f92_575712f2",
+        "filename": "src/trace_processor/util/profile_builder.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2022-09-23T12:19:46Z",
+      "side": 1,
+      "message": "I think I am missing something. Do you need a protozero::PackedVarInt to serialize this into the proto? Does using a vector change the representation in the serialized proto? We are going to write a lot of 1\u0027s in the PERF_PROFILE case, so using a serialized representation that saves saves makes a lot of sense. But we are just writing one 1 per sample. IIRC proto already uses a variable length encoding for numbers right? or do you hace to specify that when you serialize?\n\nTo recap. I am happy to do any change needed to save space in the serialized version if you tell me what the best approach is.",
+      "parentUuid": "8bcc7186_94d0957b",
       "range": {
         "startLine": 50,
         "startChar": 56,
