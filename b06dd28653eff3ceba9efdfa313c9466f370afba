@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50acd203_d9847692",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-09-23T15:38:07Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "b06dd28653eff3ceba9efdfa313c9466f370afba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c43fdcb3_dcdcdb7d",
+        "filename": "docs/contributing/ui-development.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-09-23T15:38:07Z",
+      "side": 1,
+      "message": "nit: this should be before \"Build Instructions\" instead 😊\n\nSee the Build Instructions page for details ...",
+      "range": {
+        "startLine": 14,
+        "startChar": 57,
+        "endLine": 14,
+        "endChar": 60
+      },
+      "revId": "b06dd28653eff3ceba9efdfa313c9466f370afba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7f16adb_87619fd5",
+        "filename": "docs/contributing/ui-development.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-09-23T15:38:07Z",
+      "side": 1,
+      "message": "nit: a",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 11
+      },
+      "revId": "b06dd28653eff3ceba9efdfa313c9466f370afba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
