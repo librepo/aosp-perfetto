@@ -43,6 +43,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cf2a3209_707dc7df",
+        "filename": "src/tracing/test/api_test_support.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-09-23T11:05:43Z",
+      "side": 1,
+      "message": "This section could be removed after switching to unique_ptr.",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 79,
+        "endChar": 3
+      },
+      "revId": "37c40783c3972f26bda323472ff35a6f83b16ef8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2ed0bdd0_b8153a8b",
         "filename": "src/tracing/test/api_test_support.cc",
         "patchSetId": 1
@@ -54,6 +77,29 @@
       "writtenOn": "2022-09-23T10:36:55Z",
       "side": 1,
       "message": "Is it compiling on `enable_perfetto_ipc \u003d false` mode ?\n\n`g_system_service` is declared only in `enable_perfetto_ipc \u003d true` mode.\n\nWe can skip `base::ignore_result` line.",
+      "revId": "37c40783c3972f26bda323472ff35a6f83b16ef8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "760f5a2a_84a1357d",
+        "filename": "test/test_helper.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-09-23T11:05:43Z",
+      "side": 1,
+      "message": "The Cost of not using C++17 😄\n\nThere is guaranteed copy elision in C++17 and this move ctr/assignment would not have been required.\n\nThough, even in current compiler it will be [almost] never executed but it must exist.",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 3
+      },
       "revId": "37c40783c3972f26bda323472ff35a6f83b16ef8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
