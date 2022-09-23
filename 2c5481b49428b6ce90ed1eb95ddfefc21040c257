@@ -39,6 +39,30 @@
       },
       "revId": "2c5481b49428b6ce90ed1eb95ddfefc21040c257",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "feee6e61_16a8a52a",
+        "filename": "tools/gn_utils.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-09-23T02:04:59Z",
+      "side": 1,
+      "message": "gn and ninja are also installed in tools/install-build-deps. The ChromeOS chroot doesn\u0027t allow downloads in ebuilds. The Perfetto ebuild works as follows:\n\n1. git clone the source from AOSP to /tmp\n  (install-build-deps is skipped)\n2. gn gen\nhttps://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/chromiumos-overlay/chromeos-base/perfetto/perfetto-29.0-r2.ebuild\n3. ninja\nhttps://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/chromiumos-overlay/chromeos-base/perfetto/perfetto-29.0-r2.ebuild;l\u003d99\n\nAll the deps are managed by portage and assumed to be there when building Perfetto. The long list of GN_ARGS in the ebuild isused to make this work, and this also applies to gen_amalgamated in the CL to use the --system_toolchain in http://crrev/c/3908039",
+      "parentUuid": "155f5c95_7bf79994",
+      "range": {
+        "startLine": 97,
+        "startChar": 18,
+        "endLine": 97,
+        "endChar": 20
+      },
+      "revId": "2c5481b49428b6ce90ed1eb95ddfefc21040c257",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
