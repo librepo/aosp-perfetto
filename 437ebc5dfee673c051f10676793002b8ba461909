@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6c9e7385_eab6fbdc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2022-09-23T08:39:00Z",
+      "side": 1,
+      "message": "The main use case is to be able to create smaller profiles for just some interesting samples, e.g for example while looking at jank issues only consider samples that happen during janky periods.\n\nEric also wanted to be able to select some samples from the UI and generate a profile for those.\n\nI haven\u0027t thought of any automated ingestion, but I want to have automation to process traces (for later human consumption)\n\nI do intend to replace all profile generation logic in traceconv with just a call to this function. this is to avoid having duplicated code to generate the profiles.\n\nI do not really need the annotations, nor have any future plans for it. Actually I don\u0027t find them quite useful because they generate \"new functions\" so some aggregations on the UI will not quite work (see comment I added to the AnnotatedCallsite class). The only reason I am sending this patch is so I can then remove the profile generation code from traceconv.\n\nSo to recap, I only need the EXPERIMENTAL_PERF_PROFILE function, but given that this would create some unnecessary duplication I am happy to migrate all of traceconv profile generation to use functions instead. I have a patch lined up for EXPERIMENTAL_HEAP_PROFILE, once all those are in, and we are happy with the generated profiles, I will change traceconv to just use all these function and remove all profile gen code from there. I am happy to consider other usecases, as you say it might make sense to have different annotations. Does this make sense? Happy to chat offline about this.",
+      "parentUuid": "d747b36a_c0740149",
+      "revId": "437ebc5dfee673c051f10676793002b8ba461909",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d5a02abd_d05aabb9",
         "filename": "src/trace_processor/sqlite/pprof_functions.cc",
         "patchSetId": 4
@@ -222,6 +240,30 @@
       "writtenOn": "2022-09-22T14:52:11Z",
       "side": 1,
       "message": "Three distinct questions (I might be missing some details):\n* Is this specific rounding necessary and/or needed with the profiles we currently collect? The comment doesn\u0027t help me understand why there would be such discrepancies, nor why it\u0027s desireable to dedupe them.\n* Is there a concrete need for (or benefit in) deduping mappings across different memory spaces?\n* If this function allows mixing callsites from distinct memory spaces, what does it do if there are multiple \"overlapping\" (i.e. covering the smae virtual address) mappings referenced? Are pprof tools happy to accept overlapping mappings anyway? Does it interfere with this MappingKey at all?",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 33
+      },
+      "revId": "437ebc5dfee673c051f10676793002b8ba461909",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "042560ce_e5e1fad3",
+        "filename": "src/trace_processor/util/profile_builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2022-09-23T08:39:00Z",
+      "side": 1,
+      "message": "\u003e Three distinct questions (I might be missing some details):\n\u003e * Is this specific rounding necessary and/or needed with the profiles we currently collect? The comment doesn\u0027t help me understand why there would be such discrepancies, nor why it\u0027s desireable to dedupe them.\nI took inspiration from pprof code. Have not seen this myself but seemed reasonable there.\n\u003e * Is there a concrete need for (or benefit in) deduping mappings across different memory spaces?\nYes, I can think of different processes running the same code at different addresses (ALR).\n\u003e * If this function allows mixing callsites from distinct memory spaces, what does it do if there are multiple \"overlapping\" (i.e. covering the smae virtual address) mappings referenced? Are pprof tools happy to accept overlapping mappings anyway? Does it interfere with this MappingKey at all?\npprof merge works like this \nhttps://github.com/google/pprof/blob/main/profile/merge.go I used this as inspiration and assumed tools would work 😊",
+      "parentUuid": "83154408_3236bd49",
       "range": {
         "startLine": 123,
         "startChar": 0,
