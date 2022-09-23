@@ -101,6 +101,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75f0477c_1fadc98c",
+        "filename": "src/tracing/test/api_test_support.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-09-23T15:40:41Z",
+      "side": 1,
+      "message": "Though usage of `atexit` is even more dangerous than \"static initialization order fiasco\" because it might not even bother about order of construction.\n\nThe standard way of defeating \"static initialization order fiasco\" is, using function-static-local.. I don\u0027t know if we have a macro for that (would be good to have if not), but a lot of people have a macro for that.\n\n#define SAFE_GLOBAL(type, var, init) auto\u0026 var() { static type tmp \u003d init; return tmp; }\n\nSAFE_GLOBAL(std::unique_ptr\u003cInProcessSystemService\u003e, g_system_service, nullptr);\n\nand use `g_system_service()` thereafter, instead of `g_system_service`\n\n{\n   ...\n   g_system_service().reset(new InProcessSystemService());\n   ...\n}",
+      "parentUuid": "b3963f2d_6c101a68",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 23
+      },
+      "revId": "37c40783c3972f26bda323472ff35a6f83b16ef8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf2a3209_707dc7df",
