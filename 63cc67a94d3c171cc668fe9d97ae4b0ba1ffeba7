@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbbc82ad_a2f3053d",
+        "filename": "src/trace_processor/metrics/sql/android/startup/thread_state_breakdown.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-23T12:51:08Z",
+      "side": 1,
+      "message": "Instead of making two tables, I\u0027d just make a single one (this table) and rewrite `launch_thread_state_dur_sum` into a view based on top of `launch_thread_state_io_wait_dur_sum` (i.e. with one less layer of grouping by).\n\nThat way, you minimize the amount of memory being used.",
+      "range": {
+        "startLine": 47,
+        "startChar": 20,
+        "endLine": 62,
+        "endChar": 23
+      },
+      "revId": "63cc67a94d3c171cc668fe9d97ae4b0ba1ffeba7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
