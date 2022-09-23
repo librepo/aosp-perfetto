@@ -88,6 +88,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43345bed_594f82c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-09-23T11:10:26Z",
+      "side": 1,
+      "message": "Thanks, plan/direction sound good to me. Let\u0027s keep the annotations for traceconv parity.\n\nLonger term, I wonder if we can make this a variadic aggregation function (if that\u0027s even a thing in SQLite) and have the \"sample.value\"s supplied by the inputs, rather than having to make dedicated functions for heap/perf/etc profiles.\n\nSide-note: traceconv is also compiled to wasm and invoked from the UI for heap profile \"download pprof\" button. So we\u0027ll need to be conscious of intermediate memory footprint (since wasm mem is limited) when generating pprofs if we migrate to these functions.",
+      "parentUuid": "6c9e7385_eab6fbdc",
+      "revId": "437ebc5dfee673c051f10676793002b8ba461909",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5a02abd_d05aabb9",
@@ -172,6 +190,30 @@
       "side": 1,
       "message": "That is the reason yes. And I can no longer have a const TraceProcessorContext. I was thinking on the reader that would wonder why this would do any changes to the TraceProcessorContext. Happy to change it",
       "parentUuid": "6f3ee912_dfebc18a",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 31,
+        "endChar": 70
+      },
+      "revId": "437ebc5dfee673c051f10676793002b8ba461909",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb539e92_ffcb6517",
+        "filename": "src/trace_processor/util/annotated_callsites.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-09-23T11:10:26Z",
+      "side": 1,
+      "message": "Let\u0027s keep it const, but would be nice to see a single line comment here to explain the absent case.",
+      "parentUuid": "e48a297f_c3be91bf",
       "range": {
         "startLine": 30,
         "startChar": 6,
@@ -372,6 +414,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7bdba39c_6aa52462",
+        "filename": "src/trace_processor/util/profile_builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-09-23T11:10:26Z",
+      "side": 1,
+      "message": "\u003e size rounding\n\nLet\u0027s remove it until we find that it\u0027s useful in practice.\n\n\u003e Yes, I can think of different processes running the same code at different addresses (ALR).\n\nMy question was more of: will any pprof tooling strictly care if there are two Foo() functions from two foo.so mappings, or will it treat the two as the same anyway. I suppose you\u0027re also emitting the sampled addresses (traceconv drops them), so deduping might be more valuable. In other words, let\u0027s keep the MappingKey.\n\n\u003e pprof merge works like this\n\nRight, makes sense. We\u0027ll find out if some assumptions don\u0027t hold.",
+      "parentUuid": "042560ce_e5e1fad3",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 33
+      },
+      "revId": "437ebc5dfee673c051f10676793002b8ba461909",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "50b08f56_1fb234e0",
         "filename": "src/trace_processor/util/profile_builder.cc",
         "patchSetId": 4
@@ -454,6 +520,30 @@
       "side": 1,
       "message": "This method just serializes that PackedVarInt (see impl) I took this from the original traceconv implementation. 8KB sounds quite a bit excessive, so happy to change it to whatever makes more sense. I do need to be able to accept a variable number of values (as many as sample types, see constructor), do you have any suggestions as what would work better here?",
       "parentUuid": "9b411416_0a94eee8",
+      "range": {
+        "startLine": 50,
+        "startChar": 56,
+        "endLine": 50,
+        "endChar": 68
+      },
+      "revId": "437ebc5dfee673c051f10676793002b8ba461909",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bcc7186_94d0957b",
+        "filename": "src/trace_processor/util/profile_builder.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-09-23T11:10:26Z",
+      "side": 1,
+      "message": "Pre-existing impl is also a bit silly :-). It\u0027s a question of how much we care about the packed-ness of the values (it\u0027s unlikely to ever be \u003e5 values per sample, so the savings are not that big).\n\nIf we want packed, then this 8KB buffer needs to exist somewhere anyway.\nIf we are ok with the typical repeated representation, we can change this to std::vector.\n\nFor this CL, feel free to keep as is and add a TODO(rsavitski): reconsider PackedVarInt vs std::vector.",
+      "parentUuid": "b941984e_fe5d6929",
       "range": {
         "startLine": 50,
         "startChar": 56,

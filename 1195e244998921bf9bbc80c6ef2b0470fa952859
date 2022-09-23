@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f86ee44_54aae14a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-09-23T11:10:26Z",
+      "side": 1,
+      "message": "LGTM with a couple of outstanding nits. Thanks.",
+      "revId": "1195e244998921bf9bbc80c6ef2b0470fa952859",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
