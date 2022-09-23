@@ -210,6 +210,11 @@ class TraceSorter {
 
   int64_t max_timestamp() const { return global_max_ts_; }
 
+  std::unique_ptr<TraceParser> SwapParser(std::unique_ptr<TraceParser> parser) {
+    std::swap(parser_, parser);
+    return parser;
+  }
+
  private:
   // Stores offset and type of metadat.
   struct Descriptor {

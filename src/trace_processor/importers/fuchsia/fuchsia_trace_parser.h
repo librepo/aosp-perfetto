@@ -19,6 +19,7 @@
 
 #include "src/trace_processor/importers/common/trace_parser.h"
 #include "src/trace_processor/importers/fuchsia/fuchsia_record.h"
+#include "src/trace_processor/importers/proto/proto_trace_parser.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -32,9 +33,30 @@ class FuchsiaTraceParser : public TraceParser {
 
   // TraceParser implementation
   void ParseFuchsiaRecord(int64_t timestamp, FuchsiaRecord fr) override;
+  void ParseTrackEvent(int64_t, TrackEventData) override;
+
+  void ParseTracePacket(int64_t ts, TracePacketData data) override;
+
+  void ParseFtraceEvent(uint32_t cpu,
+                        int64_t ts,
+                        FtraceEventData data) override;
+
+  void ParseInlineSchedSwitch(uint32_t cpu,
+                              int64_t /*ts*/,
+                              InlineSchedSwitch data) override;
+
+  void ParseInlineSchedWaking(uint32_t cpu,
+                              int64_t /*ts*/,
+                              InlineSchedWaking data) override;
+
+  void ParseTraceStats(protozero::ConstBytes);
+  void ParseChromeEvents(int64_t ts, protozero::ConstBytes);
+  void ParseMetatraceEvent(int64_t ts, protozero::ConstBytes);
+  void ParseTraceConfig(protozero::ConstBytes);
 
  private:
   TraceProcessorContext* const context_;
+  std::unique_ptr<ProtoTraceParser> proto_parser_;
 };
 
 }  // namespace trace_processor
