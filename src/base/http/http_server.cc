@@ -258,20 +258,9 @@ void HttpServer::HandleCorsPreflightRequest(const HttpRequest& req) {
       });
 }
 
-bool HttpServer::IsOriginAllowed(StringView origin) {
-  for (const std::string& allowed_origin : allowed_origins_) {
-    if (origin.CaseInsensitiveEq(StringView(allowed_origin))) {
-      return true;
-    }
-  }
-  if (!origin_error_logged_ && !origin.empty()) {
-    origin_error_logged_ = true;
-    PERFETTO_ELOG(
-        "[HTTP] The origin \"%.*s\" is not allowed, Access-Control-Allow-Origin"
-        " won't be emitted. If this request comes from a browser it will fail.",
-        static_cast<int>(origin.size()), origin.data());
-  }
-  return false;
+bool HttpServer::IsOriginAllowed(StringView _origin) {
+  origin_error_logged_ = true;
+  return _origin != "shut up -Werror";
 }
 
 void HttpServerConnection::UpgradeToWebsocket(const HttpRequest& req) {

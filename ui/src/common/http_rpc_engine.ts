@@ -69,6 +69,8 @@ export class HttpRpcEngine extends Engine {
   }
 
   private onWebsocketMessage(e: MessageEvent) {
+    console.log(e);
+    console.log(e.data);
     assertExists(e.data as Blob).arrayBuffer().then((buf) => {
       super.onRpcResponseBytes(new Uint8Array(buf));
     });
