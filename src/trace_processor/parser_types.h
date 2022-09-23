@@ -18,6 +18,7 @@
 #define SRC_TRACE_PROCESSOR_PARSER_TYPES_H_
 
 #include <stdint.h>
+#include <cstddef>
 
 #include "perfetto/ext/base/utils.h"
 #include "perfetto/trace_processor/trace_blob_view.h"
@@ -52,9 +53,71 @@ struct FtraceEventData {
 };
 
 struct TrackEventData : public TracePacketData {
+  // Stores details of TrackEventData description: presence of attributes and
+  // lenght of the array.
+  struct TedDescriptor {
+   public:
+    static constexpr uint8_t kThreadTimestampMask = (1 << 7);
+    static constexpr uint8_t kThreadInstructionCountMask = (1 << 6);
+
+    TedDescriptor(bool has_thread_timestamp,
+                  bool has_thread_instruction_count,
+                  uint8_t number_of_counter_values)
+        : packed_value_(
+              (static_cast<uint8_t>(has_thread_timestamp << 7)) |
+              static_cast<uint8_t>(has_thread_instruction_count << 6) |
+              number_of_counter_values) {}
+
+    explicit TedDescriptor(const TrackEventData& ted)
+        : TedDescriptor(ted.thread_timestamp.has_value(),
+                        ted.thread_instruction_count.has_value(),
+                        static_cast<uint8_t>(ted.extra_counter_values.size())) {
+    }
+
+    bool hasThreadTimestamp() const {
+      return static_cast<bool>(packed_value_ & kThreadTimestampMask);
+    }
+
+    bool hasThreadInstructionCount() const {
+      return static_cast<bool>(packed_value_ & kThreadInstructionCountMask);
+    }
+
+    uint8_t numberOfCounterValues() const {
+      return static_cast<uint8_t>(packed_value_ & ~(3 << 6));
+    }
+
+    uint64_t TrackEventDataSize() const {
+      return sizeof(TracePacketData) +
+             8l * (hasThreadTimestamp() + hasThreadInstructionCount() +
+                   numberOfCounterValues());
+    }
+
+   private:
+    uint8_t packed_value_ = 0;
+  };
   TrackEventData(TraceBlobView pv,
                  RefPtr<PacketSequenceStateGeneration> generation)
       : TracePacketData{std::move(pv), std::move(generation)} {}
+
+  explicit TrackEventData(TracePacketData tpd)
+      : TracePacketData({std::move(tpd)}) {}
+
+  size_t sizeOf() const {
+    return sizeof(TracePacketData) +
+           8l * (thread_timestamp.has_value() +
+                 thread_instruction_count.has_value() +
+                 number_of_counter_values());
+  }
+
+  size_t number_of_counter_values() const {
+    size_t num = 0;
+    while (!std::equal_to<double>()(extra_counter_values[num], 0) &&
+           (num < kMaxNumExtraCounters))
+      num++;
+    return num;
+  }
+
+  TedDescriptor get_descriptor() { return TedDescriptor(*this); }
 
   static constexpr size_t kMaxNumExtraCounters = 8;
 

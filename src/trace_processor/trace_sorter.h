@@ -22,6 +22,7 @@
 #include <utility>
 #include <vector>
 
+#include "perfetto/base/logging.h"
 #include "perfetto/ext/base/circular_queue.h"
 #include "perfetto/ext/base/utils.h"
 #include "perfetto/trace_processor/basic_types.h"
@@ -211,7 +212,7 @@ class TraceSorter {
   int64_t max_timestamp() const { return global_max_ts_; }
 
  private:
-  // Stores offset and type of metadat.
+  // Stores offset and type of metadata.
   struct Descriptor {
    public:
     static constexpr uint8_t kTypeBits = 4;
