@@ -81,6 +81,29 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d46a7a8a_413a8a5d",
+        "filename": "test/test_helper.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1931849
+      },
+      "writtenOn": "2022-09-23T11:17:05Z",
+      "side": 1,
+      "message": "Can we do : `obj.prev_state_ \u003d {}` instead ?\n\nNot sure if calling `clear` (or any method apart from assignment) to a moved-from object is valid.",
+      "range": {
+        "startLine": 92,
+        "startChar": 4,
+        "endLine": 92,
+        "endChar": 27
+      },
+      "revId": "37c40783c3972f26bda323472ff35a6f83b16ef8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "760f5a2a_84a1357d",
