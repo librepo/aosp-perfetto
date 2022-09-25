@@ -141,6 +141,8 @@ chrome_sql_files = [
   "chrome/cpu_time_by_rail_mode.sql",
   "chrome/estimated_power_by_category.sql",
   "chrome/estimated_power_by_rail_mode.sql",
+  "chrome/event_latency_scroll_jank.sql",
+  "chrome/event_lantency_to_breakdowns.sql",
   "chrome/gesture_flow_event_queuing_delay.sql",
   "chrome/gesture_flow_event.sql",
   "chrome/gesture_jank.sql",
