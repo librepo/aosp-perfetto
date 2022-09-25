@@ -159,6 +159,7 @@ CREATE VIEW {{id_field}}_update AS
     begin_track_id,
     begin_trace_id,
     COALESCE({{id_field}}, begin_trace_id) AS {{id_field}},
+    end_ts,
     CASE WHEN
       end_ts_and_dur > ts + dur THEN
         end_ts_and_dur
