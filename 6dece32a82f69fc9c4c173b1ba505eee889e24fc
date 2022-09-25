@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79067040_d54c5207",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-09-25T16:27:36Z",
+      "side": 1,
+      "message": "scroll_jank_maybe_null_prev_and_next",
+      "parentUuid": "b74cfdd9_d2d6a4c6",
+      "range": {
+        "startLine": 11,
+        "startChar": 8,
+        "endLine": 12,
+        "endChar": 91
+      },
+      "revId": "6dece32a82f69fc9c4c173b1ba505eee889e24fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd5ef10c_5d51d600",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-09-06T09:22:55Z",
       "side": 1,
       "message": "Do you have the trace to inspect? Is it just the new stage (that InputLatency didn\u0027t have?) Or is something else being tracked?",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 88
+      },
+      "revId": "6dece32a82f69fc9c4c173b1ba505eee889e24fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e4b0a99_1d61c146",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-09-25T16:27:36Z",
+      "side": 1,
+      "message": "https://ui.perfetto.dev/#!/?s\u003db3ac6df5e3db5a89268d5b3b77185259784866f7ce5e5bc7921712a23ef255\n\nIf remove \"SubmitCompositorFrameToPresentationCompositorFrame\" breakdown, results are the same.",
+      "parentUuid": "bd5ef10c_5d51d600",
       "range": {
         "startLine": 13,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f3547c7_873d2d68",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-09-25T16:27:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55bb2abc_e2b3869b",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 0
+      },
+      "revId": "6dece32a82f69fc9c4c173b1ba505eee889e24fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d86e6436_4b88023e",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-09-06T09:22:55Z",
       "side": 1,
       "message": "nit: remove \"as ts\"",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 11
+      },
+      "revId": "6dece32a82f69fc9c4c173b1ba505eee889e24fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a70384f_478cf6ef",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-09-25T16:27:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d86e6436_4b88023e",
       "range": {
         "startLine": 41,
         "startChar": 4,
@@ -187,6 +283,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06d9f07e_7558f9b2",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-09-25T16:27:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ee9fe86_22ba4f1d",
+      "range": {
+        "startLine": 76,
+        "startChar": 26,
+        "endLine": 76,
+        "endChar": 30
+      },
+      "revId": "6dece32a82f69fc9c4c173b1ba505eee889e24fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "acf5e7b0_464c5c29",
@@ -223,6 +343,30 @@
       "writtenOn": "2022-09-06T09:22:55Z",
       "side": 1,
       "message": "gesture_scroll_id, slice_id, next_id, and prev_id should not be tested against (it isn\u0027t a stable value and different trace processor versions could assign them differently.",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 12
+      },
+      "revId": "6dece32a82f69fc9c4c173b1ba505eee889e24fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0109b3e_013b9b5d",
+        "filename": "test/trace_processor/chrome/event_latency_scroll_jank_test.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-09-25T16:27:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d089955_c67e87e2",
       "range": {
         "startLine": 24,
         "startChar": 4,

@@ -70,6 +70,24 @@
       "parentUuid": "9b1be727_e650925c",
       "revId": "3f65e10ec7a7e1c39c8c0ab4a8764ad6b411b561",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "020dcd54_d051b787",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-09-25T16:27:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1bf7e25f_e7e03dd2",
+      "revId": "3f65e10ec7a7e1c39c8c0ab4a8764ad6b411b561",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
