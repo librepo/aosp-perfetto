@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fae17a0f_421fa747",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1513,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-09-26T08:36:32Z",
+      "side": 1,
+      "message": "This is somewhat ugly.\n\nWhat I really want to do is just parse the active_processes ChromeTrackEvent field. But I don\u0027t think there\u0027s a way to do it directly, given that ActiveProcesses is TrackEvent proto extension.\n\nAnother option is moving active_processes from an extension to a normal TrackEvent field, but this may be painful, given that all proto CLs are already in.",
+      "range": {
+        "startLine": 1500,
+        "startChar": 2,
+        "endLine": 1513,
+        "endChar": 9
+      },
+      "revId": "e931c2f17a496599ec383a636b3c4e2d822f7567",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
