@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fad98ec4_aaafb829",
+        "filename": "src/trace_processor/importers/proto/active_processes_tracker.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-26T12:15:31Z",
+      "side": 1,
+      "message": "What if the incremental period is set to something smaller/larger? Should we verify this somehow?",
+      "range": {
+        "startLine": 14,
+        "startChar": 66,
+        "endLine": 18,
+        "endChar": 51
+      },
+      "revId": "e931c2f17a496599ec383a636b3c4e2d822f7567",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d2301cc_19e720e5",
         "filename": "src/trace_processor/importers/proto/active_processes_tracker.h",
         "patchSetId": 13
@@ -36,6 +59,29 @@
         "startChar": 6,
         "endLine": 39,
         "endChar": 28
+      },
+      "revId": "e931c2f17a496599ec383a636b3c4e2d822f7567",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3647d7c_6029fc55",
+        "filename": "src/trace_processor/importers/proto/active_processes_tracker.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-26T12:15:31Z",
+      "side": 1,
+      "message": "Are you sure you want to use pid? What about pid reuse? SHould this not be upid?",
+      "range": {
+        "startLine": 55,
+        "startChar": 20,
+        "endLine": 55,
+        "endChar": 27
       },
       "revId": "e931c2f17a496599ec383a636b3c4e2d822f7567",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
@@ -129,6 +175,53 @@
         "startChar": 2,
         "endLine": 1706,
         "endChar": 3
+      },
+      "revId": "e931c2f17a496599ec383a636b3c4e2d822f7567",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b23f89a8_1139f55e",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1706,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-26T12:15:31Z",
+      "side": 1,
+      "message": "+1 but please call it NotifyEndOfFile - don\u0027t mix Flush vs NotifyEndOfFile",
+      "parentUuid": "078ce9f4_81140d95",
+      "range": {
+        "startLine": 1699,
+        "startChar": 2,
+        "endLine": 1706,
+        "endChar": 3
+      },
+      "revId": "e931c2f17a496599ec383a636b3c4e2d822f7567",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "558cf32d_8771454a",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-26T12:15:31Z",
+      "side": 1,
+      "message": "You should just make this a string inside the method. No reason to live here.",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 65
       },
       "revId": "e931c2f17a496599ec383a636b3c4e2d822f7567",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
