@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8375d36_6468b738",
+        "filename": "src/trace_processor/metrics/sql/android/startup/slice_functions.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-26T12:13:05Z",
+      "side": 1,
+      "message": "LGTM but we should also have a test for this to make sure this *doesn\u0027t* fire.",
+      "range": {
+        "startLine": 153,
+        "startChar": 2,
+        "endLine": 157,
+        "endChar": 63
+      },
+      "revId": "fd3fb86161f7ac063bbd36487faca98b7c7ea624",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
