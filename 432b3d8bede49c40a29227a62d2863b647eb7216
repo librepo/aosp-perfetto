@@ -60,6 +60,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dfab8a31_0c34844a",
+        "filename": "src/trace_processor/importers/fuchsia/fuchsia_trace_utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1101724
+      },
+      "writtenOn": "2022-09-26T20:32:45Z",
+      "side": 1,
+      "message": "|out| should be a pointer type.\n\nI think the name ought to reflect how the data is written to |out|. It\u0027s ambiguous as to whether |out| is appended to or clobbered.",
+      "revId": "432b3d8bede49c40a29227a62d2863b647eb7216",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e6a222db_a21c58b6",
         "filename": "src/trace_processor/importers/fuchsia/fuchsia_trace_utils.cc",
         "patchSetId": 3
