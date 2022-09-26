@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70327891_e61483cf",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 919,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-26T12:18:56Z",
+      "side": 1,
+      "message": "By itself printing the offset doesn\u0027t help anybody. Really we need to conver this to a line number/character number and print the piece of code around the failure.\n\nHow to reason about this: as an engineer if I gave you a piece of SQL and a byte offset in that SQL, would you think the error message is helpful at all? I would think not, and so there\u0027s no reason to print it directly.",
+      "range": {
+        "startLine": 916,
+        "startChar": 50,
+        "endLine": 919,
+        "endChar": 57
+      },
+      "revId": "9116b7945c328df4ca7dbc2e48239f29feb62195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
