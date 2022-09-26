@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7a12632b_611737b8",
+        "filename": "src/trace_processor/importers/proto/active_processes_tracker.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-09-26T12:48:11Z",
+      "side": 1,
+      "message": "Sadly Chrome field traces don\u0027t include the config in the uploaded metadata I think, otherwise we could make this dependent on what\u0027s configured in the config (incremental_state_config).",
+      "parentUuid": "fad98ec4_aaafb829",
+      "range": {
+        "startLine": 14,
+        "startChar": 66,
+        "endLine": 18,
+        "endChar": 51
+      },
+      "revId": "e931c2f17a496599ec383a636b3c4e2d822f7567",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d2301cc_19e720e5",
         "filename": "src/trace_processor/importers/proto/active_processes_tracker.h",
         "patchSetId": 13
