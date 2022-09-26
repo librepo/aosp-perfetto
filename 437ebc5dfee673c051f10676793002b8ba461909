@@ -242,6 +242,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52b6b659_920c90cf",
+        "filename": "src/trace_processor/util/annotated_callsites.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2022-09-26T14:58:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb539e92_ffcb6517",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 31,
+        "endChar": 70
+      },
+      "revId": "437ebc5dfee673c051f10676793002b8ba461909",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb454db2_746ebad2",
@@ -468,6 +492,30 @@
       "side": 1,
       "message": "\u003e \u003e size rounding\n\u003e \n\u003e Let\u0027s remove it until we find that it\u0027s useful in practice.\nI\u0027ll try with some of my profiles.\n\u003e \n\u003e \u003e Yes, I can think of different processes running the same code at different addresses (ALR).\n\u003e \n\u003e My question was more of: will any pprof tooling strictly care if there are two Foo() functions from two foo.so mappings, or will it treat the two as the same anyway. I suppose you\u0027re also emitting the sampled addresses (traceconv drops them), so deduping might be more valuable. In other words, let\u0027s keep the MappingKey.\n\u003e \n\u003e \u003e pprof merge works like this\n\u003e \n\u003e Right, makes sense. We\u0027ll find out if some assumptions don\u0027t hold.",
       "parentUuid": "7bdba39c_6aa52462",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 33
+      },
+      "revId": "437ebc5dfee673c051f10676793002b8ba461909",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8dfdc3d_78dd5cbf",
+        "filename": "src/trace_processor/util/profile_builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2022-09-26T14:58:43Z",
+      "side": 1,
+      "message": "Removed rounding.",
+      "parentUuid": "6ca01b44_4b42721f",
       "range": {
         "startLine": 123,
         "startChar": 0,
