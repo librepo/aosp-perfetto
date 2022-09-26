@@ -140,7 +140,8 @@ inline base::Status PrepareStmt(sqlite3* db,
   int err = sqlite3_prepare_v2(db, sql, -1, &raw_stmt, tail);
   stmt->reset(raw_stmt);
   if (err != SQLITE_OK)
-    return base::ErrStatus("%s (errcode: %d)", sqlite3_errmsg(db), err);
+    return base::ErrStatus("%s (errcode: %d, erroffset: %d)",
+                           sqlite3_errmsg(db), err, sqlite3_error_offset(db));
   return base::OkStatus();
 }
 
@@ -158,8 +159,9 @@ inline base::Status StepStmtUntilDone(sqlite3_stmt* stmt) {
   for (err = sqlite3_step(stmt); err == SQLITE_ROW; err = sqlite3_step(stmt)) {
   }
   if (err != SQLITE_DONE) {
-    return base::ErrStatus("%s (errcode: %d)",
-                           sqlite3_errmsg(sqlite3_db_handle(stmt)), err);
+    auto db = sqlite3_db_handle(stmt);
+    return base::ErrStatus("%s (errcode: %d, erroffset: %d)",
+                           sqlite3_errmsg(db), err, sqlite3_error_offset(db));
   }
   return base::OkStatus();
 }

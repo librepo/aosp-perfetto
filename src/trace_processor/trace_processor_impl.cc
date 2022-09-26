@@ -914,7 +914,9 @@ base::Status PrepareAndStepUntilLastValidStmt(
       // we will have executed any dependent bytecode in this one.
       int err = sqlite3_step(*cur_stmt);
       if (err != SQLITE_ROW && err != SQLITE_DONE)
-        return base::ErrStatus("%s (errcode: %d)", sqlite3_errmsg(db), err);
+        return base::ErrStatus("%s (errcode: %d, erroffset: %d)",
+                               sqlite3_errmsg(db), err,
+                               sqlite3_error_offset(db));
     }
 
     // Increment the neecessary counts for the statement.
