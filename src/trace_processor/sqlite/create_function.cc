@@ -254,9 +254,9 @@ base::Status CreateFunction::Run(CreateFunction::Context* ctx,
   if (ret != SQLITE_OK) {
     return base::ErrStatus(
         "CREATE_FUNCTION[prototype=%s]: SQLite error when preparing "
-        "statement "
-        "%s",
-        prototype_str.ToStdString().c_str(), sqlite3_errmsg(ctx->db));
+        "statement %s (erroffset: %d)",
+        prototype_str.ToStdString().c_str(), sqlite3_errmsg(ctx->db),
+        sqlite3_error_offset(ctx->db));
   }
   stmt.reset(stmt_raw);
 

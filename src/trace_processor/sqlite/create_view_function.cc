@@ -127,8 +127,9 @@ base::Status CreatedViewFunction::Init(int argc,
     return base::ErrStatus(
         "%s: Failed to prepare SQL statement for function. "
         "Check the SQL defintion this function for syntax errors. "
-        "(SQLite error: %s).",
-        prototype_.function_name.c_str(), sqlite3_errmsg(db_));
+        "(SQLite error: %s, erroffset: %d).",
+        prototype_.function_name.c_str(), sqlite3_errmsg(db_),
+        sqlite3_error_offset(db_));
   }
 
   // Verify that every argument name in the function appears in the
@@ -346,8 +347,9 @@ int CreatedViewFunction::Cursor::Next() {
   is_eof_ = ret == SQLITE_DONE;
   if (ret != SQLITE_ROW && ret != SQLITE_DONE) {
     table_->SetErrorMessage(sqlite3_mprintf(
-        "%s: SQLite error while stepping statement: %s",
-        table_->prototype_.function_name.c_str(), sqlite3_errmsg(table_->db_)));
+        "%s: SQLite error while stepping statement: %s (erroffset: %d)",
+        table_->prototype_.function_name.c_str(), sqlite3_errmsg(table_->db_),
+        sqlite3_error_offset(table_->db_)));
     return ret;
   }
   return SQLITE_OK;
