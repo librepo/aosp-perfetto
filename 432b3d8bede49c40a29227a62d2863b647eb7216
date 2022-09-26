@@ -16,6 +16,63 @@
       "message": "+bhamrick as author of the Fuchsia trace importer",
       "revId": "432b3d8bede49c40a29227a62d2863b647eb7216",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73c5dfb2_ddee0d60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-09-26T07:48:26Z",
+      "side": 1,
+      "message": "lgtm, but I defer to bhamrick@ on the Fuchsia specifics.",
+      "revId": "432b3d8bede49c40a29227a62d2863b647eb7216",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4453cea_06b09ff1",
+        "filename": "src/trace_processor/importers/fuchsia/fuchsia_parser_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-09-26T07:48:26Z",
+      "side": 1,
+      "message": "nit: it might be easier to convince myself there aren\u0027t any leaks here if we used `std::make_unique` to initialize the fields of `context_` and then grabbed the raw pointers with `context_.foo.get()`.",
+      "range": {
+        "startLine": 99,
+        "startChar": 21,
+        "endLine": 99,
+        "endChar": 26
+      },
+      "revId": "432b3d8bede49c40a29227a62d2863b647eb7216",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6a222db_a21c58b6",
+        "filename": "src/trace_processor/importers/fuchsia/fuchsia_trace_utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-09-26T07:48:26Z",
+      "side": 1,
+      "message": "I think this needs a bounds check.",
+      "revId": "432b3d8bede49c40a29227a62d2863b647eb7216",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
