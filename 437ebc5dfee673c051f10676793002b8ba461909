@@ -692,6 +692,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6be0870d_f9f977a2",
+        "filename": "src/trace_processor/util/profile_builder.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2022-09-26T15:05:35Z",
+      "side": 1,
+      "message": "I could not find the add_value method. It is not generated. AFAICT repeated int fields are always packed in proto3 and protozero only generates a set_value method.",
+      "parentUuid": "18d7df9f_00cbd40f",
+      "range": {
+        "startLine": 50,
+        "startChar": 56,
+        "endLine": 50,
+        "endChar": 68
+      },
+      "revId": "437ebc5dfee673c051f10676793002b8ba461909",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de1d7b66_9ef0ac0f",
