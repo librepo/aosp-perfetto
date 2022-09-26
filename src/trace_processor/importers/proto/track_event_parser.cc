@@ -72,10 +72,12 @@ class TrackEventArgsParser : public util::ProtoToArgsParser::Delegate {
  public:
   TrackEventArgsParser(BoundInserter& inserter,
                        TraceStorage& storage,
-                       PacketSequenceStateGeneration& sequence_state)
+                       PacketSequenceStateGeneration& sequence_state,
+                       int64_t packet_timestamp)
       : inserter_(inserter),
         storage_(storage),
-        sequence_state_(sequence_state) {}
+        sequence_state_(sequence_state),
+        packet_timestamp_(packet_timestamp) {}
 
   ~TrackEventArgsParser() override;
 
@@ -146,12 +148,15 @@ class TrackEventArgsParser : public util::ProtoToArgsParser::Delegate {
     return sequence_state_.GetInternedMessageView(field_id, iid);
   }
 
+  int64_t PacketTimestamp() final { return packet_timestamp_; }
+
   PacketSequenceStateGeneration* seq_state() final { return &sequence_state_; }
 
  private:
   BoundInserter& inserter_;
   TraceStorage& storage_;
   PacketSequenceStateGeneration& sequence_state_;
+  int64_t packet_timestamp_;
 };
 
 TrackEventArgsParser::~TrackEventArgsParser() = default;
@@ -1177,7 +1182,8 @@ class TrackEventParser::EventImporter {
           ParseHistogramName(event_.chrome_histogram_sample(), inserter));
     }
 
-    TrackEventArgsParser args_writer(*inserter, *storage_, *sequence_state_);
+    TrackEventArgsParser args_writer(*inserter, *storage_, *sequence_state_,
+                                     ts_);
     int unknown_extensions = 0;
     log_errors(parser_->args_parser_.ParseMessage(
         blob_, ".perfetto.protos.TrackEvent", &parser_->reflect_fields_,
@@ -1439,7 +1445,8 @@ TrackEventParser::TrackEventParser(TraceProcessorContext* context,
       chrome_string_lookup_(context->storage.get()),
       counter_unit_ids_{{kNullStringId, context_->storage->InternString("ns"),
                          context_->storage->InternString("count"),
-                         context_->storage->InternString("bytes")}} {
+                         context_->storage->InternString("bytes")}},
+      active_chrome_processes_tracker_(context) {
   args_parser_.AddParsingOverrideForField(
       "chrome_mojo_event_info.mojo_interface_method_iid",
       [](const protozero::Field& field,
@@ -1491,6 +1498,17 @@ TrackEventParser::TrackEventParser(TraceProcessorContext* context,
         return annotation_parser.Parse(data, delegate);
       });
 
+  args_parser_.AddParsingOverrideForField(
+      "active_processes.pid", [&](const protozero::Field& field,
+                                  util::ProtoToArgsParser::Delegate& delegate) {
+        UniquePid upid = context_->process_tracker->GetOrCreateProcess(
+            static_cast<uint32_t>(field.as_int32()));
+        active_chrome_processes_tracker_.AddActiveProcessMetadata(
+            upid, delegate.PacketTimestamp());
+        // Fallthrough so that the parser adds pid as a regular arg.
+        return base::nullopt;
+      });
+
   for (uint16_t index : kReflectFields) {
     reflect_fields_.push_back(index);
   }
@@ -1498,7 +1516,8 @@ TrackEventParser::TrackEventParser(TraceProcessorContext* context,
 
 void TrackEventParser::ParseTrackDescriptor(
     protozero::ConstBytes track_descriptor,
-    uint32_t packet_sequence_id) {
+    uint32_t packet_sequence_id,
+    int64_t packet_timestamp) {
   protos::pbzero::TrackDescriptor::Decoder decoder(track_descriptor);
 
   // Ensure that the track and its parents are resolved. This may start a new
@@ -1511,7 +1530,8 @@ void TrackEventParser::ParseTrackDescriptor(
     if (decoder.has_chrome_thread())
       ParseChromeThreadDescriptor(utid, decoder.chrome_thread());
   } else if (decoder.has_process()) {
-    UniquePid upid = ParseProcessDescriptor(decoder.process());
+    UniquePid upid =
+        ParseProcessDescriptor(decoder.process(), packet_timestamp);
     if (decoder.has_chrome_process())
       ParseChromeProcessDescriptor(upid, decoder.chrome_process());
   } else if (decoder.has_counter()) {
@@ -1527,10 +1547,12 @@ void TrackEventParser::ParseTrackDescriptor(
 }
 
 UniquePid TrackEventParser::ParseProcessDescriptor(
-    protozero::ConstBytes process_descriptor) {
+    protozero::ConstBytes process_descriptor,
+    int64_t packet_timestamp) {
   protos::pbzero::ProcessDescriptor::Decoder decoder(process_descriptor);
   UniquePid upid = context_->process_tracker->GetOrCreateProcess(
       static_cast<uint32_t>(decoder.pid()));
+  active_chrome_processes_tracker_.AddProcessDescriptor(upid, packet_timestamp);
   if (decoder.has_process_name() && decoder.process_name().size) {
     // Don't override system-provided names.
     context_->process_tracker->SetProcessNameIfUnset(
@@ -1667,6 +1689,10 @@ void TrackEventParser::ParseTrackEvent(int64_t ts,
     context_->storage->IncrementStats(stats::track_event_parser_errors);
     PERFETTO_DLOG("ParseTrackEvent error: %s", status.c_message());
   }
+}
+
+void TrackEventParser::NotifyEndOfFile() {
+  active_chrome_processes_tracker_.NotifyEndOfFile();
 }
 
 }  // namespace trace_processor
