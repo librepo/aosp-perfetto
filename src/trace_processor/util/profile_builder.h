@@ -41,6 +41,11 @@ class TraceProcessorContext;
 // Builds a |perftools.profiles.Profile| proto.
 class GProfileBuilder {
  public:
+  struct ValueType {
+    std::string type;
+    std::string unit;
+  };
+
   // |sample_types| A description of the values stored with each sample.
   // |annotated| Whether to annotate callstack frames.
   //
@@ -52,17 +57,18 @@ class GProfileBuilder {
   // from pprof perspective we now have different functions. So in flame graphs
   // for example you will have one separate slice for each of these same
   // functions with different annotations.
-  GProfileBuilder(
-      const TraceProcessorContext* context,
-      const std::vector<std::pair<std::string, std::string>>& sample_types,
-      bool annotated);
+  GProfileBuilder(const TraceProcessorContext* context,
+                  std::vector<ValueType> sample_types,
+                  bool annotated);
   ~GProfileBuilder();
-  void AddSample(uint32_t callsite_id, const protozero::PackedVarInt& values);
+  bool AddSample(uint32_t callsite_id, const protozero::PackedVarInt& values);
 
   // Finalizes the profile and returns the serialized proto. Can be called
   // multiple times but after the first invocation `AddSample` calls will have
   // no effect.
   std::string Build();
+
+  const std::vector<ValueType>& sample_types() const { return sample_types_; }
 
  private:
   static constexpr int64_t kEmptyStringIndex = 0;
@@ -280,8 +286,7 @@ class GProfileBuilder {
   void WriteFunctions();
   void WriteLocations();
 
-  void WriteSampleTypes(
-      const std::vector<std::pair<std::string, std::string>>& sample_types);
+  void WriteSampleTypes();
 
   void Finalize();
 
@@ -298,9 +303,8 @@ class GProfileBuilder {
       result_;
 
   const TraceProcessorContext& context_;
+  const std::vector<ValueType> sample_types_;
   StringTable string_table_;
-
-  const size_t num_sample_types_;
 
   bool finalized_{false};
   base::Optional<AnnotatedCallsites> annotations_;
