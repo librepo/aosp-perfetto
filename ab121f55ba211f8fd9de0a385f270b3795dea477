@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94904bf7_5a7d32e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-09-27T09:02:00Z",
+      "side": 1,
+      "message": "Thanks, lgtm! 😊 Let\u0027s make sure we don\u0027t forget updating this one when we change params in chrome... -- maybe we should add a note to the perfetto_config.cc in Chrome? WDYT?",
+      "revId": "ab121f55ba211f8fd9de0a385f270b3795dea477",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
