@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cbfbc76_14b971b7",
+        "filename": "ui/src/common/recordingV2/recording_page_controller.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-09-27T13:02:36Z",
+      "side": 1,
+      "message": "Yeah, don\u0027t do that. Sorry thought this was on the other class. I\u0027m not convinced that having the session wrapper actually helps for reasons like this but lets just leave it now.",
+      "parentUuid": "b006ca3f_4d9824db",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 30
+      },
+      "revId": "ce5c030d37303dbc14c006f4ca81d2ee89097662",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb95f36a_83703f07",
@@ -290,6 +314,30 @@
       "side": 1,
       "message": "I didn\u0027t want to rethrow because the other errors (at the moment only BUFFER_USAGE_NOT_ACCESSIBLE https://source.corp.google.com/search?q\u003dBUFFER_USAGE_NOT_ACCESSIBLE\u0026sq\u003dpackage:android$%20f:perfetto) don\u0027t block the overall recording session.\n\nThe most common case where other errors are thrown is when there are pending stats messages when the logic terminates a tracing session: \nhttps://source.corp.google.com/android/external/perfetto/ui/src/common/recordingV2/traced_tracing_session.ts;l\u003d220",
       "parentUuid": "7775efe2_008293a5",
+      "range": {
+        "startLine": 407,
+        "startChar": 0,
+        "endLine": 410,
+        "endChar": 15
+      },
+      "revId": "ce5c030d37303dbc14c006f4ca81d2ee89097662",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32596270_34bf56d4",
+        "filename": "ui/src/common/recordingV2/recording_page_controller.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-09-27T13:02:36Z",
+      "side": 1,
+      "message": "Sorry, I don\u0027t understand.\n\nIf I read the code correctly there are three kinds of handling for the errors here:\n\n- All errors which are *not* instanceof RecordingError \u003d\u003e Rethrow\n- BUFFER_USAGE_INCORRECT_FORMAT errors \u003d\u003e ignore but don\u0027t redraw\n- other RecordingErrors \u003d\u003e redraw\n\nWhy do we redraw for most RecordingErrors but not BUFFER_USAGE_INCORRECT_FORMAT?\nWhat does the comment mean? Since as far as I can see we ignore BUFFER_USAGE_INCORRECT_FORMAT errors also?",
+      "parentUuid": "19df798a_4628fd99",
       "range": {
         "startLine": 407,
         "startChar": 0,
