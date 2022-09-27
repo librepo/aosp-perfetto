@@ -60,6 +60,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8c5e2739_422997fd",
+        "filename": "src/trace_processor/importers/fuchsia/fuchsia_trace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1471783
+      },
+      "writtenOn": "2022-09-27T18:02:58Z",
+      "side": 1,
+      "message": "Where do these methods (the ones that just forward to `proto_parser_`) get called? I\u0027m not sure if they somehow get called through `context_` but it would be preferable if we can call the methods on the `ProtoTraceParser` directly instead of needing to forward like this.",
+      "revId": "432b3d8bede49c40a29227a62d2863b647eb7216",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dfab8a31_0c34844a",
         "filename": "src/trace_processor/importers/fuchsia/fuchsia_trace_utils.cc",
         "patchSetId": 3
