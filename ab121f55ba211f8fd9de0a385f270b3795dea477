@@ -52,6 +52,24 @@
       "parentUuid": "100876cb_70e0b02e",
       "revId": "ab121f55ba211f8fd9de0a385f270b3795dea477",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5258abf1_7122f257",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2022-09-27T10:55:44Z",
+      "side": 1,
+      "message": "Ah, I see. Of course, we can add new fields to the config. I don\u0027t think we should explain that in the comments though: it\u0027s pretty obvious that when you add a new field, at first no clients set it, everyone uses a default value, then you can switch clients (Perfetto UI, finch configs, Telemetry, etc) to set it to a different value.",
+      "parentUuid": "bbdd6ef4_2f5e0d48",
+      "revId": "ab121f55ba211f8fd9de0a385f270b3795dea477",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
