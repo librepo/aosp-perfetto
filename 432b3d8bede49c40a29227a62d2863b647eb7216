@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbc91946_829e3e90",
+        "filename": "src/trace_processor/importers/fuchsia/fuchsia_parser_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1962678
+      },
+      "writtenOn": "2022-09-27T22:01:00Z",
+      "side": 1,
+      "message": "I believe perfetto builds with C++11 so make_unique isn\u0027t available. However, I reordered the field initialization so that either the field is being reset with a new pointer that it takes ownership of or it is .get() ing it from a unique pointer.",
+      "parentUuid": "f4453cea_06b09ff1",
+      "range": {
+        "startLine": 99,
+        "startChar": 21,
+        "endLine": 99,
+        "endChar": 26
+      },
+      "revId": "432b3d8bede49c40a29227a62d2863b647eb7216",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c5e2739_422997fd",
@@ -71,6 +95,24 @@
       "writtenOn": "2022-09-27T18:02:58Z",
       "side": 1,
       "message": "Where do these methods (the ones that just forward to `proto_parser_`) get called? I\u0027m not sure if they somehow get called through `context_` but it would be preferable if we can call the methods on the `ProtoTraceParser` directly instead of needing to forward like this.",
+      "revId": "432b3d8bede49c40a29227a62d2863b647eb7216",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5e370b6_71b6cca4",
+        "filename": "src/trace_processor/importers/fuchsia/fuchsia_trace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1962678
+      },
+      "writtenOn": "2022-09-27T22:01:00Z",
+      "side": 1,
+      "message": "src/trace_processor/trace_sorter has a TraceParser which it uses to parse trace packets. Because our tokenizer can produce both Proto and Fuchsia events, it will call `parser_-\u003eParseFuchsiaRecord`/`parser_-\u003eParseTrackEvent`/`parser_-\u003eParseTracePacket` as it encounters the events.\n\nSince the sorter only holds one parser, the parser it has needs to be able to handle all types, so we pass it a fuchsia parser that handles the fuchsia records itself and then forwards to an internal proto parser for all other types of records teh proto parser can handle.",
+      "parentUuid": "8c5e2739_422997fd",
       "revId": "432b3d8bede49c40a29227a62d2863b647eb7216",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -92,6 +134,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "466ce3b4_2dc85508",
+        "filename": "src/trace_processor/importers/fuchsia/fuchsia_trace_utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1962678
+      },
+      "writtenOn": "2022-09-27T22:01:00Z",
+      "side": 1,
+      "message": "Changed the name from out to append_buffer. It\u0027s passed as reference because the buffer should never be null.",
+      "parentUuid": "dfab8a31_0c34844a",
+      "revId": "432b3d8bede49c40a29227a62d2863b647eb7216",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6a222db_a21c58b6",
@@ -105,6 +165,24 @@
       "writtenOn": "2022-09-26T07:48:26Z",
       "side": 1,
       "message": "I think this needs a bounds check.",
+      "revId": "432b3d8bede49c40a29227a62d2863b647eb7216",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3234c7f8_b17f7cbe",
+        "filename": "src/trace_processor/importers/fuchsia/fuchsia_trace_utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1962678
+      },
+      "writtenOn": "2022-09-27T22:01:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6a222db_a21c58b6",
       "revId": "432b3d8bede49c40a29227a62d2863b647eb7216",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
