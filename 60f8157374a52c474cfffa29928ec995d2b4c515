@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cb4f1637_c07c5ced",
+        "filename": "src/trace_processor/importers/proto/active_processes_tracker.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-09-27T07:42:44Z",
+      "side": 1,
+      "message": "It\u0027s not called from any other non-test class at the moment.\n\nAt the same time, it looks sensible from the class API standpoint, and it allows us to write clean/simple unit tests (without storage, tables, mocks, etc., and without any `friend class`es).",
+      "parentUuid": "55161d97_ce186947",
+      "range": {
+        "startLine": 51,
+        "startChar": 3,
+        "endLine": 52,
+        "endChar": 68
+      },
+      "revId": "60f8157374a52c474cfffa29928ec995d2b4c515",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d74fea6_77c1d33d",
         "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
         "patchSetId": 15
@@ -37,6 +61,30 @@
       "writtenOn": "2022-09-26T17:07:48Z",
       "side": 1,
       "message": "Here and below: by convention, timestamp is always the first field so I\u0027d move that before everything else.",
+      "range": {
+        "startLine": 75,
+        "startChar": 68,
+        "endLine": 76,
+        "endChar": 47
+      },
+      "revId": "60f8157374a52c474cfffa29928ec995d2b4c515",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18ec156b_c758f94d",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-09-27T07:42:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d74fea6_77c1d33d",
       "range": {
         "startLine": 75,
         "startChar": 68,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91e50b41_2e69c6da",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-09-27T07:42:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2414975f_a7e6ad09",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 2
+      },
+      "revId": "60f8157374a52c474cfffa29928ec995d2b4c515",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ff057a9_6e087e2a",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-09-26T17:07:48Z",
       "side": 1,
       "message": "packet_timestamp",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 51
+      },
+      "revId": "60f8157374a52c474cfffa29928ec995d2b4c515",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d8113d3_18dec7cb",
+        "filename": "src/trace_processor/util/proto_to_args_parser.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-09-27T07:42:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ff057a9_6e087e2a",
       "range": {
         "startLine": 97,
         "startChar": 0,
