@@ -22,6 +22,30 @@
       },
       "revId": "947919cae7dc0cac0792faa057061d6963aba492",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6c89d4c_d1870ab9",
+        "filename": "ui/src/common/recordingV2/recording_page_controller.ts",
+        "patchSetId": 20
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-09-27T16:35:55Z",
+      "side": 1,
+      "message": "This is the session used for fetching target info. It is cancelled after creation:\n```\n  async fetchTargetInfo(listener: TracingSessionListener): Promise\u003cvoid\u003e {\n    const tracingSession \u003d await this.createTracingSession(listener);\n    tracingSession.cancel();\n  }\n```",
+      "parentUuid": "1b757a1f_38fe5b29",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 28
+      },
+      "revId": "947919cae7dc0cac0792faa057061d6963aba492",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

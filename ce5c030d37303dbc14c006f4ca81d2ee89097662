@@ -346,6 +346,30 @@
       },
       "revId": "ce5c030d37303dbc14c006f4ca81d2ee89097662",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad675abb_b33a3d46",
+        "filename": "ui/src/common/recordingV2/recording_page_controller.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-09-27T16:35:55Z",
+      "side": 1,
+      "message": "BUFFER_USAGE_INCORRECT_FORMAT - is returned when the buffer message we receive is incorrectly formatted; at that point we want to redraw, to query for buffer usage again;\n\nBUFFER_USAGE_NOT_ACCESSIBLE - for this we don\u0027t want to query the buffer usage again so we don\u0027t redraw;\n\nEx1: \n\n```\n  private clearState() {\n    for (const statsMessage of this.pendingStatsMessages) {\n      statsMessage.reject(new RecordingError(BUFFER_USAGE_NOT_ACCESSIBLE));\n    }\n    this.pendingStatsMessages \u003d [];\n    this.pendingDataSources \u003d [];\n    this.pendingQssMessage \u003d undefined;\n    }\n```\nHere we\u0027re ending the tracing session so we don\u0027t want to query the buffers again.\n\n\n\nEx2:\n```\n  getTraceBufferUsage(): Promise\u003cnumber\u003e {\n    if (!this.tracingSession) {\n      throw new RecordingError(BUFFER_USAGE_NOT_ACCESSIBLE);\n    }\n    return this.tracingSession.getTraceBufferUsage();\n  }\n```\n\nHere there\u0027s no tracing session so there\u0027s no need to redraw.",
+      "parentUuid": "32596270_34bf56d4",
+      "range": {
+        "startLine": 407,
+        "startChar": 0,
+        "endLine": 410,
+        "endChar": 15
+      },
+      "revId": "ce5c030d37303dbc14c006f4ca81d2ee89097662",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
