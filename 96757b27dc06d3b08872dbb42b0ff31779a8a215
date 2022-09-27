@@ -1,0 +1,412 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0b2b401_1a108409",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-27T17:11:35Z",
+      "side": 1,
+      "message": "Structure wise looks really good! A bunch of small nits: mainly around comments and naming.",
+      "revId": "96757b27dc06d3b08872dbb42b0ff31779a8a215",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "628a9089_6c3edab5",
+        "filename": "src/trace_processor/parser_types.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-27T17:11:35Z",
+      "side": 1,
+      "message": "{} is not necessary here.",
+      "range": {
+        "startLine": 60,
+        "startChar": 24,
+        "endLine": 60,
+        "endChar": 40
+      },
+      "revId": "96757b27dc06d3b08872dbb42b0ff31779a8a215",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7006a53_445306ab",
+        "filename": "src/trace_processor/trace_sorter_queue.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-27T17:11:35Z",
+      "side": 1,
+      "message": "Why is this not inlined? this is only used once.",
+      "range": {
+        "startLine": 122,
+        "startChar": 10,
+        "endLine": 122,
+        "endChar": 19
+      },
+      "revId": "96757b27dc06d3b08872dbb42b0ff31779a8a215",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcf4f6e0_dde49ef8",
+        "filename": "src/trace_processor/trace_sorter_queue.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-27T17:11:35Z",
+      "side": 1,
+      "message": "AppendedSize to match the placer suggestion?",
+      "range": {
+        "startLine": 161,
+        "startChar": 18,
+        "endLine": 161,
+        "endChar": 29
+      },
+      "revId": "96757b27dc06d3b08872dbb42b0ff31779a8a215",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6f3034b_d7746b58",
+        "filename": "src/trace_processor/trace_sorter_queue.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-27T17:11:35Z",
+      "side": 1,
+      "message": "This class needs a comment describing what it does.",
+      "range": {
+        "startLine": 180,
+        "startChar": 4,
+        "endLine": 182,
+        "endChar": 23
+      },
+      "revId": "96757b27dc06d3b08872dbb42b0ff31779a8a215",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a4a2ae5_a4479580",
+        "filename": "src/trace_processor/trace_sorter_queue.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-27T17:11:35Z",
+      "side": 1,
+      "message": "Consider a better name for this. Placer just doesn\u0027t say enough about what this is doing.",
+      "range": {
+        "startLine": 183,
+        "startChar": 8,
+        "endLine": 183,
+        "endChar": 14
+      },
+      "revId": "96757b27dc06d3b08872dbb42b0ff31779a8a215",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46c2e98d_8a41d48f",
+        "filename": "src/trace_processor/trace_sorter_queue.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-27T17:11:35Z",
+      "side": 1,
+      "message": "This needs to be moved out of here and live in Evict at the queue level.",
+      "range": {
+        "startLine": 188,
+        "startChar": 31,
+        "endLine": 192,
+        "endChar": 6
+      },
+      "revId": "96757b27dc06d3b08872dbb42b0ff31779a8a215",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61f4c79d_5ae0aa69",
+        "filename": "src/trace_processor/trace_sorter_queue.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-27T17:11:35Z",
+      "side": 1,
+      "message": "AppendedSize maybe? Size is just not descriptive neough - it\u0027s really the size one you call Append",
+      "range": {
+        "startLine": 195,
+        "startChar": 18,
+        "endLine": 195,
+        "endChar": 22
+      },
+      "revId": "96757b27dc06d3b08872dbb42b0ff31779a8a215",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dbb4046_a846d874",
+        "filename": "src/trace_processor/trace_sorter_queue.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-27T17:11:35Z",
+      "side": 1,
+      "message": "This too generic - what is \"number\"? Everything here is a number pretty much 😄",
+      "range": {
+        "startLine": 203,
+        "startChar": 30,
+        "endLine": 203,
+        "endChar": 45
+      },
+      "revId": "96757b27dc06d3b08872dbb42b0ff31779a8a215",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de9db9ae_6f7c302f",
+        "filename": "src/trace_processor/trace_sorter_queue.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-27T17:11:35Z",
+      "side": 1,
+      "message": "AppendedSize?",
+      "range": {
+        "startLine": 246,
+        "startChar": 13,
+        "endLine": 246,
+        "endChar": 31
+      },
+      "revId": "96757b27dc06d3b08872dbb42b0ff31779a8a215",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c94ffc79_609110ca",
+        "filename": "src/trace_processor/trace_sorter_queue.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-27T17:11:35Z",
+      "side": 1,
+      "message": "This should be moved to the front, matching the order inside TrackEventData",
+      "range": {
+        "startLine": 249,
+        "startChar": 19,
+        "endLine": 249,
+        "endChar": 38
+      },
+      "revId": "96757b27dc06d3b08872dbb42b0ff31779a8a215",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a8f070e_498da77a",
+        "filename": "src/trace_processor/trace_sorter_queue.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-27T17:11:35Z",
+      "side": 1,
+      "message": "Add a comment about why this is uint8_t not uint64_t (alignment).",
+      "range": {
+        "startLine": 252,
+        "startChar": 11,
+        "endLine": 253,
+        "endChar": 31
+      },
+      "revId": "96757b27dc06d3b08872dbb42b0ff31779a8a215",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c4575d9_ffa080dd",
+        "filename": "src/trace_processor/trace_sorter_queue.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-27T17:11:35Z",
+      "side": 1,
+      "message": "This should be moved before the Placer above so that the two placer implementations can be side by side.",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 254,
+        "endChar": 4
+      },
+      "revId": "96757b27dc06d3b08872dbb42b0ff31779a8a215",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a7a77e0_c3344e9f",
+        "filename": "src/trace_processor/trace_sorter_queue.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-27T17:11:35Z",
+      "side": 1,
+      "message": "This needs a comment.",
+      "range": {
+        "startLine": 255,
+        "startChar": 0,
+        "endLine": 257,
+        "endChar": 32
+      },
+      "revId": "96757b27dc06d3b08872dbb42b0ff31779a8a215",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a0a0754_c5aa3d74",
+        "filename": "src/trace_processor/trace_sorter_queue.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-27T17:11:35Z",
+      "side": 1,
+      "message": "If condition is not needed.",
+      "range": {
+        "startLine": 271,
+        "startChar": 7,
+        "endLine": 272,
+        "endChar": 49
+      },
+      "revId": "96757b27dc06d3b08872dbb42b0ff31779a8a215",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dfc469e_dfb33b43",
+        "filename": "src/trace_processor/trace_sorter_queue.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-27T17:11:35Z",
+      "side": 1,
+      "message": "If condition is not needed.",
+      "range": {
+        "startLine": 295,
+        "startChar": 7,
+        "endLine": 296,
+        "endChar": 49
+      },
+      "revId": "96757b27dc06d3b08872dbb42b0ff31779a8a215",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d278707_ca84eac4",
+        "filename": "src/trace_processor/trace_sorter_queue.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-27T17:11:35Z",
+      "side": 1,
+      "message": "I wonder if we should move all of this to a new header to avoid polluting this file so much: maybe called trace_sorter_internal.h?",
+      "range": {
+        "startLine": 180,
+        "startChar": 4,
+        "endLine": 308,
+        "endChar": 0
+      },
+      "revId": "96757b27dc06d3b08872dbb42b0ff31779a8a215",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd15fc15_7bffa7b7",
+        "filename": "src/trace_processor/trace_sorter_queue.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-27T17:11:35Z",
+      "side": 1,
+      "message": "GetOrCreateBlockForSize",
+      "range": {
+        "startLine": 319,
+        "startChar": 9,
+        "endLine": 319,
+        "endChar": 25
+      },
+      "revId": "96757b27dc06d3b08872dbb42b0ff31779a8a215",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
