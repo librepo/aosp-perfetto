@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8803e0db_1f9af1d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-27T17:13:01Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "b2b93b2322d2bbe5230121c882bb36d28edda8be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1f4cd75_e5f9990e",
+        "filename": "src/trace_processor/importers/proto/active_processes_tracker.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-27T17:13:01Z",
+      "side": 1,
+      "message": "nit: copyright header missing.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "b2b93b2322d2bbe5230121c882bb36d28edda8be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
