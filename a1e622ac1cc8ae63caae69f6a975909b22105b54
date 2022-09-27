@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "852b4424_8d7dcf3f",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1170070
+      },
+      "writtenOn": "2022-09-27T17:08:15Z",
+      "side": 1,
+      "message": "Sorry this one is really complicated! I think we need to add an additional case here, because this would also mark any apps that have already run background compilation as \"no baseline or cloud profiles\". In those cases, we don\u0027t necessarily know whether there are baseline or cloud profiles because that state has been overridden with a background compilation.\n\nUltimately here\u0027s the breakdown:\nIf the reason is install or install-dm, we\u0027re looking at the compilation state after installing. If that state is speed-profile, then they had a baseline/cloud profile, and if not, they didn\u0027t.\nBUT, if the reason is not install or install-dm, then we\u0027ve overridden whatever the compilation state was at install and we don\u0027t know whether they had a baseline/cloud profile. (Currently, I believe this code would show \u0027no baseline or cloud profiles\u0027 for that case, and that would be incorrect - correct me if I\u0027m wrong on that though!)\n\nAlso, we really only care about the app\u0027s main odex file for this compilation. The compilation state of other libraries doesn\u0027t relate to whether there\u0027s a baseline profile.\n\nSo maybe we should update this function to have it named to switch the logic, something like MISSING_BASELINE_PROFILE (rather than being a count). Then, instead of looking at all compilation modes, we can look specifically for:\n1) on the main odex file\n2) install or install-dm reason\n3) If compilation state is not speed-profile, then there\u0027s no baseline profile. If compilation state is speed-profile, there is a baseline profile. If any of the prerequisites are missing, we don\u0027t know whether there\u0027s a baseline profile or not.\n\nHow does all this sound?",
+      "revId": "a1e622ac1cc8ae63caae69f6a975909b22105b54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ebe0ce0_62a7b444",
+        "filename": "src/trace_processor/metrics/sql/android/startup/slice_functions.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1170070
+      },
+      "writtenOn": "2022-09-27T17:08:15Z",
+      "side": 1,
+      "message": "nit: update the comment here to say \"install\" or \"install-dm\"?",
+      "revId": "a1e622ac1cc8ae63caae69f6a975909b22105b54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
