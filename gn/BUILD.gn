@@ -130,7 +130,7 @@ config("default_config") {
   visibility = [ "../*" ]  # Prevent chromium targets from depending on this
                            # (breaks component).
   configs = [ ":public_config" ]
-  defines = [ "PERFETTO_IMPLEMENTATION" ]
+  defines = [ "PERFETTO_CLIENT_LIB_IMPLEMENTATION" ]
   include_dirs = [
     "..",
     "../src/profiling/memory/include",
