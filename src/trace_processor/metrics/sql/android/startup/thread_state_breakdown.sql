@@ -20,7 +20,8 @@ SELECT
   ts,
   IIF(dur = -1, (SELECT end_ts FROM trace_bounds), dur) AS dur,
   utid,
-  state
+  state,
+  io_wait
 FROM thread_state;
 
 DROP TABLE IF EXISTS launch_threads_by_thread_state;
@@ -33,7 +34,7 @@ USING SPAN_JOIN(
 -- Materialized to avoid repeatedly span joining per each thread state.
 DROP TABLE IF EXISTS launch_thread_state_dur_sum;
 CREATE TABLE launch_thread_state_dur_sum AS
-SELECT launch_id, state, is_main_thread, thread_name, SUM(dur) AS dur
+SELECT launch_id, state, is_main_thread, thread_name, io_wait, SUM(dur) AS dur
 FROM launch_threads_by_thread_state l
 WHERE
   is_main_thread OR
@@ -43,7 +44,7 @@ WHERE
   thread_name IN (
     'Jit thread pool'
   )
-GROUP BY 1, 2, 3, 4;
+GROUP BY 1, 2, 3, 4, 5;
 
 -- Given a launch id and thread state value, returns the aggregate sum
 -- of time spent in that state by the main thread of the process being started up.
@@ -54,6 +55,18 @@ SELECT CREATE_FUNCTION(
     SELECT SUM(dur)
     FROM launch_thread_state_dur_sum l
     WHERE l.launch_id = $launch_id AND state GLOB $state AND is_main_thread;
+  '
+);
+
+-- Given a launch id, thread state value, and flag for io_wait, returns the aggregate sum
+-- of time spent in that state by the main thread of the process being started up.
+SELECT CREATE_FUNCTION(
+  'MAIN_THREAD_TIME_FOR_LAUNCH_STATE_AND_IO_WAIT(launch_id INT, state STRING, io_wait BOOL)',
+  'INT',
+  '
+    SELECT SUM(dur)
+    FROM launch_thread_state_dur_sum l
+    WHERE l.launch_id = $launch_id AND state GLOB $state AND l.io_wait = $io_wait AND is_main_thread;
   '
 );
 
