@@ -34,6 +34,24 @@
       "parentUuid": "94904bf7_5a7d32e1",
       "revId": "ab121f55ba211f8fd9de0a385f270b3795dea477",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbdd6ef4_2f5e0d48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-09-27T10:35:58Z",
+      "side": 1,
+      "message": "I could imagine us adding more track event settings, and using those in chrome (e.g. similar to enableThreadTimeSampling). I agree, the format itself shouldn\u0027t change much.",
+      "parentUuid": "100876cb_70e0b02e",
+      "revId": "ab121f55ba211f8fd9de0a385f270b3795dea477",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
