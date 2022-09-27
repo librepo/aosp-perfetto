@@ -23,6 +23,7 @@
 #include "src/trace_processor/importers/ftrace/binder_tracker.h"
 #include "src/trace_processor/importers/ftrace/thread_state_tracker.h"
 #include "src/trace_processor/importers/ftrace/v4l2_tracker.h"
+#include "src/trace_processor/importers/ftrace/virtio_video_tracker.h"
 #include "src/trace_processor/importers/i2c/i2c_tracker.h"
 #include "src/trace_processor/importers/proto/async_track_set_tracker.h"
 #include "src/trace_processor/importers/proto/metadata_tracker.h"
@@ -828,6 +829,14 @@ util::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
                                                            fld_bytes);
         break;
       }
+      case FtraceEvent::kVirtioVideoCmdFieldNumber:
+      case FtraceEvent::kVirtioVideoCmdDoneFieldNumber:
+      case FtraceEvent::kVirtioVideoResourceQueueFieldNumber:
+      case FtraceEvent::kVirtioVideoResourceQueueDoneFieldNumber: {
+        VirtioVideoTracker::GetOrCreate(context_)->ParseVirtioVideoEvent(
+            fld.id(), ts, fld_bytes);
+        break;
+      }
       default:
         break;
     }
@@ -981,8 +990,9 @@ void FtraceParser::ParseTypedFtraceToRaw(
           protos::pbzero::InternedString>(fld.as_uint64());
 
       // If we don't have the string for this field (can happen if
-      // symbolization wasn't enabled, if reading the symbols errored out or
-      // on legacy traces) then just add the field as a normal arg.
+      // symbolization wasn't enabled, if reading the symbols errored
+      // out or on legacy traces) then just add the field as a normal
+      // arg.
       if (interned_string) {
         protozero::ConstBytes str = interned_string->str();
         StringId str_id = context_->storage->InternString(base::StringView(
@@ -1009,8 +1019,8 @@ void FtraceParser::ParseTypedFtraceToRaw(
       case ProtoSchemaType::kFixed32:
       case ProtoSchemaType::kFixed64: {
         // Note that SQLite functions will still treat unsigned values
-        // as a signed 64 bit integers (but the translation back to ftrace
-        // refers to this storage directly).
+        // as a signed 64 bit integers (but the translation back to
+        // ftrace refers to this storage directly).
         inserter.AddArg(name_id, Variadic::UnsignedInteger(fld.as_uint64()));
         break;
       }
@@ -1100,12 +1110,13 @@ void FtraceParser::ParseCpuIdle(int64_t timestamp, ConstBytes blob) {
 void FtraceParser::ParsePrint(int64_t timestamp,
                               uint32_t pid,
                               ConstBytes blob) {
-  // Atrace slices are emitted as begin/end events written into the tracefs
-  // trace_marker. If we're tracing syscalls, the reconstructed atrace slice
-  // would start and end in the middle of different sys_write slices (on the
-  // same track). Since trace_processor enforces strict slice nesting, we need
-  // to resolve this conflict. The chosen approach is to distort the data, and
-  // pretend that the write syscall ended at the atrace slice's boundary.
+  // Atrace slices are emitted as begin/end events written into the
+  // tracefs trace_marker. If we're tracing syscalls, the reconstructed
+  // atrace slice would start and end in the middle of different
+  // sys_write slices (on the same track). Since trace_processor
+  // enforces strict slice nesting, we need to resolve this conflict.
+  // The chosen approach is to distort the data, and pretend that the
+  // write syscall ended at the atrace slice's boundary.
   //
   // In other words, this true structure:
   // [write...].....[write...]
@@ -1236,9 +1247,9 @@ void FtraceParser::ParseIonHeapGrowOrShrink(int64_t timestamp,
   context_->event_tracker->PushCounter(
       timestamp, static_cast<double>(change_bytes), track);
 
-  // We are reusing the same function for ion_heap_grow and ion_heap_shrink.
-  // It is fine as the arguments are the same, but we need to be sure that the
-  // protobuf field id for both are the same.
+  // We are reusing the same function for ion_heap_grow and
+  // ion_heap_shrink. It is fine as the arguments are the same, but we
+  // need to be sure that the protobuf field id for both are the same.
   static_assert(
       static_cast<int>(
           protos::pbzero::IonHeapGrowFtraceEvent::kTotalAllocatedFieldNumber) ==
@@ -1327,8 +1338,9 @@ void FtraceParser::ParseDmaHeapStat(int64_t timestamp,
   }
 }
 
-// This event has both the pid of the thread that sent the signal and the
-// destination of the signal. Currently storing the pid of the destination.
+// This event has both the pid of the thread that sent the signal and
+// the destination of the signal. Currently storing the pid of the
+// destination.
 void FtraceParser::ParseSignalGenerate(int64_t timestamp, ConstBytes blob) {
   protos::pbzero::SignalGenerateFtraceEvent::Decoder sig(blob.data, blob.size);
 
@@ -1360,8 +1372,8 @@ void FtraceParser::ParseSignalDeliver(int64_t timestamp,
 void FtraceParser::ParseOOMScoreAdjUpdate(int64_t timestamp, ConstBytes blob) {
   protos::pbzero::OomScoreAdjUpdateFtraceEvent::Decoder evt(blob.data,
                                                             blob.size);
-  // The int16_t static cast is because older version of the on-device tracer
-  // had a bug on negative varint encoding (b/120618641).
+  // The int16_t static cast is because older version of the on-device
+  // tracer had a bug on negative varint encoding (b/120618641).
   int16_t oom_adj = static_cast<int16_t>(evt.oom_score_adj());
   uint32_t tid = static_cast<uint32_t>(evt.pid());
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(tid);
@@ -1415,8 +1427,8 @@ void FtraceParser::ParseSysEvent(int64_t timestamp,
   }
 
   // We are reusing the same function for sys_enter and sys_exit.
-  // It is fine as the arguments are the same, but we need to be sure that the
-  // protobuf field id for both are the same.
+  // It is fine as the arguments are the same, but we need to be sure
+  // that the protobuf field id for both are the same.
   static_assert(
       static_cast<int>(protos::pbzero::SysEnterFtraceEvent::kIdFieldNumber) ==
           static_cast<int>(protos::pbzero::SysExitFtraceEvent::kIdFieldNumber),
@@ -1468,8 +1480,8 @@ void FtraceParser::ParseTaskNewTask(int64_t timestamp,
   StringId new_comm = context_->storage->InternString(evt.comm());
   auto* proc_tracker = context_->process_tracker.get();
 
-  // task_newtask is raised both in the case of a new process creation (fork()
-  // family) and thread creation (clone(CLONE_THREAD, ...)).
+  // task_newtask is raised both in the case of a new process creation
+  // (fork() family) and thread creation (clone(CLONE_THREAD, ...)).
   static const uint32_t kCloneThread = 0x00010000;  // From kernel's sched.h.
 
   // If the process is a fork, start a new process.
@@ -1480,8 +1492,8 @@ void FtraceParser::ParseTaskNewTask(int64_t timestamp,
     return;
   }
 
-  // This is a pthread_create or similar. Bind the two threads together, so
-  // they get resolved to the same process.
+  // This is a pthread_create or similar. Bind the two threads together,
+  // so they get resolved to the same process.
   auto source_utid = proc_tracker->GetOrCreateThread(source_tid);
   auto new_utid = proc_tracker->StartNewThread(timestamp, new_tid);
   proc_tracker->UpdateThreadNameByUtid(new_utid, new_comm,
@@ -1778,19 +1790,19 @@ void FtraceParser::ParseGpuMemTotal(int64_t timestamp,
         gpu_mem_total_name_id_, {}, gpu_mem_total_unit_id_,
         gpu_mem_total_global_desc_id_);
   } else {
-    // It's possible for GpuMemTotal ftrace events to be emitted by kworker
-    // threads *after* process death. In this case, we simply want to discard
-    // the event as otherwise we would create fake processes which we
-    // definitely want to avoid.
-    // See b/192274404 for more info.
+    // It's possible for GpuMemTotal ftrace events to be emitted by
+    // kworker threads *after* process death. In this case, we simply
+    // want to discard the event as otherwise we would create fake
+    // processes which we definitely want to avoid. See b/192274404 for
+    // more info.
     base::Optional<UniqueTid> opt_utid =
         context_->process_tracker->GetThreadOrNull(pid);
     if (!opt_utid)
       return;
 
-    // If the thread does exist, the |pid| in gpu_mem_total events is always a
-    // true process id (and not a thread id) so ensure there is an association
-    // between the tid and pid.
+    // If the thread does exist, the |pid| in gpu_mem_total events is
+    // always a true process id (and not a thread id) so ensure there is
+    // an association between the tid and pid.
     UniqueTid updated_utid = context_->process_tracker->UpdateThread(pid, pid);
     PERFETTO_DCHECK(updated_utid == *opt_utid);
 
@@ -2205,7 +2217,8 @@ void FtraceParser::ParseWakeSourceActivate(int64_t timestamp,
 
   active_wakelock_to_count_[event_name] += 1;
 
-  // There is already an active track with this name, don't create another.
+  // There is already an active track with this name, don't create
+  // another.
   if (count > 0) {
     return;
   }
