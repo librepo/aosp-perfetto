@@ -74,6 +74,11 @@
                 font-family: var(--monospace-font);
                 padding-left: 0;
             }
+            textarea {
+                margin: auto 0;
+                color: #9ddc67;
+                background-color: #111;
+            }
             &:before {
                 content: 'attach_money';
                 color: #9ddc67;

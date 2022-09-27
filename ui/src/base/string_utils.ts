@@ -115,3 +115,17 @@ export function binaryDecode(str: string): Uint8Array {
 export function sqliteString(str: string): string {
   return `'${str.replace('\'', '\'\'')}'`;
 }
+
+export function countOccurrences(haystack: string, needle: string): number {
+  let count = 0;
+  let start = 0;
+  while (true) {
+    const occurrence = haystack.indexOf(needle, start);
+    if (occurrence === -1) {
+      break;
+    }
+    count++;
+    start = occurrence + 1;
+  }
+  return count;
+}
