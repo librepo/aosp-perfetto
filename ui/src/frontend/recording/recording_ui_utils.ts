@@ -13,13 +13,6 @@
 // limitations under the License.
 
 import {
-  ANDROID_WEBSOCKET_TARGET_FACTORY,
-  AndroidWebsocketTargetFactory,
-} from
-    // clang-format off
-'../../common/recordingV2/target_factories/android_websocket_target_factory';
-// clang-format on
-import {
   CHROME_TARGET_FACTORY,
 } from '../../common/recordingV2/target_factories/chrome_target_factory';
 import {
@@ -51,9 +44,4 @@ export function getChromeTargetsOptions(): ChromeTargetsOptions {
       'EXTENSION_NOT_INSTALLED' :
       'CHROME_TARGETS_TRACEABLE';
   return {chromeTargetsStatus, chromeTargets};
-}
-
-export function getWebsocketTargetFactory(): AndroidWebsocketTargetFactory {
-  return targetFactoryRegistry.get(ANDROID_WEBSOCKET_TARGET_FACTORY) as
-      AndroidWebsocketTargetFactory;
 }
