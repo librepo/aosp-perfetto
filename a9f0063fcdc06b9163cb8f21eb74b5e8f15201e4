@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97d1c498_ed730483",
+        "filename": "src/traced/probes/ftrace/discover_vendor_tracepoints.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-09-28T15:28:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2c21d34_98397788",
+      "range": {
+        "startLine": 76,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 10
+      },
+      "revId": "a9f0063fcdc06b9163cb8f21eb74b5e8f15201e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2b50bf9_a033cbd4",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-09-28T13:43:47Z",
       "side": 1,
       "message": "nit: can this be `const`?",
+      "range": {
+        "startLine": 81,
+        "startChar": 7,
+        "endLine": 81,
+        "endChar": 11
+      },
+      "revId": "a9f0063fcdc06b9163cb8f21eb74b5e8f15201e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24494f7d_f09aa0ef",
+        "filename": "src/traced/probes/ftrace/discover_vendor_tracepoints.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-09-28T15:28:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2b50bf9_a033cbd4",
       "range": {
         "startLine": 81,
         "startChar": 7,
@@ -106,6 +154,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "12dfec29_897c1df1",
+        "filename": "src/traced/probes/ftrace/discover_vendor_tracepoints.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-09-28T15:28:32Z",
+      "side": 1,
+      "message": "Oh, if the same category is listed twice, operator[] will overwrite it, while emplace will not.\n\nI think it makes more sense to overwrite, given that this is what protobuf does when parsing maps (https://developers.google.com/protocol-buffers/docs/proto#maps-features) and this is kind of a map.",
+      "parentUuid": "62088656_3cb2029c",
+      "range": {
+        "startLine": 88,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 43
+      },
+      "revId": "a9f0063fcdc06b9163cb8f21eb74b5e8f15201e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3860a432_7ee064b9",
         "filename": "src/traced/probes/ftrace/discover_vendor_tracepoints.h",
         "patchSetId": 8
@@ -117,6 +189,30 @@
       "writtenOn": "2022-09-28T13:43:47Z",
       "side": 1,
       "message": "nit: returns a status not a bool",
+      "range": {
+        "startLine": 45,
+        "startChar": 11,
+        "endLine": 45,
+        "endChar": 16
+      },
+      "revId": "a9f0063fcdc06b9163cb8f21eb74b5e8f15201e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "505fe86c_842618f1",
+        "filename": "src/traced/probes/ftrace/discover_vendor_tracepoints.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-09-28T15:28:32Z",
+      "side": 1,
+      "message": "Right :-), let me remove the comment, base::Status should be self explanatory.",
+      "parentUuid": "3860a432_7ee064b9",
       "range": {
         "startLine": 45,
         "startChar": 11,
@@ -150,6 +246,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "432a7d5e_0fc20713",
+        "filename": "test/vts/Android.bp",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-09-28T15:28:32Z",
+      "side": 1,
+      "message": "Oops, debugging leftovers. Let me remove them.",
+      "parentUuid": "84d7968d_136bdba4",
+      "range": {
+        "startLine": 14,
+        "startChar": 1,
+        "endLine": 14,
+        "endChar": 2
+      },
+      "revId": "a9f0063fcdc06b9163cb8f21eb74b5e8f15201e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1de56191_b562dc12",
@@ -163,6 +283,30 @@
       "writtenOn": "2022-09-28T13:43:47Z",
       "side": 1,
       "message": "nit: 2022 if this is a new file, if it\u0027s a move or exact copy this is fine.",
+      "range": {
+        "startLine": 2,
+        "startChar": 19,
+        "endLine": 2,
+        "endChar": 23
+      },
+      "revId": "a9f0063fcdc06b9163cb8f21eb74b5e8f15201e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4c8b604_32cb9e35",
+        "filename": "test/vts/AndroidTest.xml",
+        "patchSetId": 8
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-09-28T15:28:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1de56191_b562dc12",
       "range": {
         "startLine": 2,
         "startChar": 19,
