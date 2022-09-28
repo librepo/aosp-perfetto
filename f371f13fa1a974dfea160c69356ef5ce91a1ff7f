@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa1d1e52_5a57e093",
+        "filename": "src/trace_processor/trace_sorter_internal.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-09-28T15:05:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30ecf8bb_9b408bde",
+      "range": {
+        "startLine": 74,
+        "startChar": 8,
+        "endLine": 74,
+        "endChar": 75
+      },
+      "revId": "f371f13fa1a974dfea160c69356ef5ce91a1ff7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14ebb822_9d0c6b23",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-09-28T14:46:58Z",
       "side": 1,
       "message": "I think it would actually be better to extract this into a function called `CountNumberOfCounterValues` and then pass it to the other constructor by doing above\n````\n      : TrackEventDataDescriptor(ted.thread_timestamp.has_value(),\n                                 ted.thread_instruction_count.has_value(),\n                                 CountNumberOfCounterValues(ted)) {\n                                 ````",
+      "range": {
+        "startLine": 75,
+        "startChar": 61,
+        "endLine": 81,
+        "endChar": 5
+      },
+      "revId": "f371f13fa1a974dfea160c69356ef5ce91a1ff7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "868a680f_65e7e5a0",
+        "filename": "src/trace_processor/trace_sorter_internal.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-09-28T15:05:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14ebb822_9d0c6b23",
       "range": {
         "startLine": 75,
         "startChar": 61,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26ccdce9_191b1de1",
+        "filename": "src/trace_processor/trace_sorter_internal.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-09-28T15:05:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a10f86b_2a8eb414",
+      "range": {
+        "startLine": 84,
+        "startChar": 9,
+        "endLine": 84,
+        "endChar": 17
+      },
+      "revId": "f371f13fa1a974dfea160c69356ef5ce91a1ff7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e89433c_995d4dbf",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1d6df10_81eafce6",
+        "filename": "src/trace_processor/trace_sorter_queue.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-09-28T15:05:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e89433c_995d4dbf",
+      "range": {
+        "startLine": 100,
+        "startChar": 17,
+        "endLine": 100,
+        "endChar": 26
+      },
+      "revId": "f371f13fa1a974dfea160c69356ef5ce91a1ff7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97a67927_c090de65",
@@ -106,6 +202,30 @@
       "writtenOn": "2022-09-28T14:46:58Z",
       "side": 1,
       "message": "Still not done.",
+      "range": {
+        "startLine": 178,
+        "startChar": 16,
+        "endLine": 178,
+        "endChar": 39
+      },
+      "revId": "f371f13fa1a974dfea160c69356ef5ce91a1ff7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b0d22a6_06b3d277",
+        "filename": "src/trace_processor/trace_sorter_queue.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-09-28T15:05:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97a67927_c090de65",
       "range": {
         "startLine": 178,
         "startChar": 16,
