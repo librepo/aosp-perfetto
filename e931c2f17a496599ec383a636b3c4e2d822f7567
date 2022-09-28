@@ -325,6 +325,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7182163_369804cc",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1513,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-09-28T07:50:10Z",
+      "side": 1,
+      "message": "The final version looks reasonable - so marking this as resolved.",
+      "parentUuid": "262beb1e_9efc4a9c",
+      "range": {
+        "startLine": 1500,
+        "startChar": 2,
+        "endLine": 1513,
+        "endChar": 9
+      },
+      "revId": "e931c2f17a496599ec383a636b3c4e2d822f7567",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "078ce9f4_81140d95",
