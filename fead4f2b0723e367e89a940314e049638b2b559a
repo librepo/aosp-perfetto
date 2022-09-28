@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb6499c6_96a26819",
+        "filename": "src/trace_processor/importers/fuchsia/fuchsia_trace_utils.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-09-28T00:35:54Z",
+      "side": 1,
+      "message": "Should we check that `num_bytes` is word-aligned, since it doesn\u0027t look like we can represent non-word-aligned offsets here?",
+      "range": {
+        "startLine": 176,
+        "startChar": 35,
+        "endLine": 176,
+        "endChar": 44
+      },
+      "revId": "fead4f2b0723e367e89a940314e049638b2b559a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
