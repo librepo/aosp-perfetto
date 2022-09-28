@@ -46,6 +46,30 @@
       },
       "revId": "727f56ed22ee9e6f922991339ad9e3ba9f6b6d08",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0959a95a_34187485",
+        "filename": "ui/src/frontend/recording/chrome_settings.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-09-28T14:36:23Z",
+      "side": 1,
+      "message": "Hmm, maybe we have to tweak the CSS a bit to make that look nice (probably should be aligned with the \"Remove\" rather than the toggle). I think the main point I\u0027d like to bring across is that this isn\u0027t something you should enable by default and forget about.\n\n\"Not recommended unless you intend to share the trace with third-parties.\" Or similar is probably enough.",
+      "parentUuid": "e6435513_31f05968",
+      "range": {
+        "startLine": 125,
+        "startChar": 18,
+        "endLine": 125,
+        "endChar": 19
+      },
+      "revId": "727f56ed22ee9e6f922991339ad9e3ba9f6b6d08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
