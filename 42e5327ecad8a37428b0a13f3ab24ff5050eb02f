@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d36c7fcf_d9de0af5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-09-28T08:06:41Z",
+      "side": 1,
+      "message": "lgtm % nit",
+      "revId": "42e5327ecad8a37428b0a13f3ab24ff5050eb02f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4cd7aa6_80f1195d",
+        "filename": "src/trace_processor/importers/proto/active_processes_tracker.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-09-28T08:06:41Z",
+      "side": 1,
+      "message": "nit: let\u0027s rename the file to match the class name",
+      "range": {
+        "startLine": 17,
+        "startChar": 50,
+        "endLine": 17,
+        "endChar": 51
+      },
+      "revId": "42e5327ecad8a37428b0a13f3ab24ff5050eb02f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
