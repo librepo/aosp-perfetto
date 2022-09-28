@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36859fd8_de695dd6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-09-28T16:54:38Z",
+      "side": 1,
+      "message": "Oh I forgot about this -- IIRC we did [1] this because the regular SQLite version in Chrome disables a few features that we really don\u0027t want disabled. It\u0027s possible that this has since changed. +Mika do you recall details?\n\nLet\u0027s not land this without verifying.\n\n[1] https://android-review.googlesource.com/c/platform/external/perfetto/+/1255829/",
+      "revId": "83df42c360f11783278cd050a9b08d56005b4c08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
