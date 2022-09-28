@@ -33,6 +33,23 @@
       "message": "I\u0027ll flip PR+1 for CI to generate the UI build",
       "revId": "a47edc8c63d2fb78c800774eb256373ea34a7c4d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a85543d4_0e811dd7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-09-28T13:28:48Z",
+      "side": 1,
+      "message": "One problem is that flipping that toggle on makes the \"no probes\" message to disappear if you don\u0027t have anything selected, which is not desirable in this situation. You\u0027ll have to add a new key you\u0027ve added to RecordConfig to a list of ignored fields in this function: https://crsrc.org/o/src/aosp/external/perfetto/ui/src/common/state.ts;l\u003d605?q\u003df:state.ts%20f:perfetto%20hasActiveProbes\n\nOtherwise LGTM, I\u0027d like Eric to confirm on the wording of the UI component though.",
+      "revId": "a47edc8c63d2fb78c800774eb256373ea34a7c4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
