@@ -46,6 +46,30 @@
       },
       "revId": "947919cae7dc0cac0792faa057061d6963aba492",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63bcc6f4_a79ff6eb",
+        "filename": "ui/src/common/recordingV2/recording_page_controller.ts",
+        "patchSetId": 20
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-09-28T14:22:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b6c89d4c_d1870ab9",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 28
+      },
+      "revId": "947919cae7dc0cac0792faa057061d6963aba492",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
