@@ -139,7 +139,7 @@ export class QueryTable extends Panel<QueryTableAttrs> {
       m(
           'header.overview',
           m('span', `Query result - ${Math.round(resp.durationMs)} ms`),
-          m('span.code', resp.query),
+          m('span.code.text-select', resp.query),
           m('span.spacer'),
           resp.error ? null :
                        m('button.query-ctrl',
