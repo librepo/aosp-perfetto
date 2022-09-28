@@ -22,6 +22,30 @@
       },
       "revId": "fead4f2b0723e367e89a940314e049638b2b559a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5650ea3a_91c7a1a6",
+        "filename": "src/trace_processor/importers/fuchsia/fuchsia_trace_utils.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1962678
+      },
+      "writtenOn": "2022-09-28T16:34:18Z",
+      "side": 1,
+      "message": "It\u0027s expected that num_bytes likely isn\u0027t word aligned here. The FXT record contains the unpadded number of blob bytes (https://fuchsia.dev/fuchsia-src/reference/tracing/trace-format#blob-record) which is what gets passed into this function. It\u0027s expected that the record then contains 0 padding up to the word boundary.",
+      "parentUuid": "eb6499c6_96a26819",
+      "range": {
+        "startLine": 176,
+        "startChar": 35,
+        "endLine": 176,
+        "endChar": 44
+      },
+      "revId": "fead4f2b0723e367e89a940314e049638b2b559a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
