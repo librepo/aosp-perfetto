@@ -328,7 +328,7 @@ if (enable_perfetto_trace_processor_sqlite) {
       public_deps = [ "//buildtools:sqlite" ]
     } else {
       if (build_with_chromium) {
-        public_deps = [ "//third_party/sqlite:sqlite_dev" ]
+        public_deps = [ "//third_party/sqlite:sqlite" ]
       } else {
         public_deps = [ "//third_party/sqlite:sqlite" ]
       }
@@ -339,7 +339,7 @@ if (enable_perfetto_trace_processor_sqlite) {
 
 config("sqlite_third_party_include_path") {
   if (build_with_chromium) {
-    include_dirs = [ "//third_party/sqlite/dev" ]
+    include_dirs = [ "//third_party/sqlite" ]
   } else {
     include_dirs = [ "//third_party/sqlite" ]
   }
