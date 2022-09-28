@@ -54,7 +54,7 @@ export class HostOsByteStream implements ByteStream {
     this.onStreamCloseCallbacks = [];
   }
 
-  closeAndWaitForTeardown(): Promise<void>|void {
+  async closeAndWaitForTeardown(): Promise<void> {
     this.close();
   }
 
