@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab3649e6_592cfbe1",
+        "filename": "ui/src/frontend/record_page_v2.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-09-28T15:12:19Z",
+      "side": 1,
+      "message": "Two things:\n1. Can we flip this to be not showing the buttons for virtual targets? (So `target.isRecordable()`)\n2. Can push the logic into the target for these?\n\nCould be a todo for now.",
+      "range": {
+        "startLine": 389,
+        "startChar": 0,
+        "endLine": 397,
+        "endChar": 0
+      },
+      "revId": "d48478b13b87908cb6bb56937a4a4a75dfffd4cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
