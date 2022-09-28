@@ -670,6 +670,7 @@ perfetto_filegroup(
         "src/android_internal/health_hal.h",
         "src/android_internal/incident_service.h",
         "src/android_internal/power_stats.h",
+        "src/android_internal/statsd_cmd.h",
         "src/android_internal/statsd_logging.h",
         "src/android_internal/tracing_service_proxy.h",
     ],
@@ -2065,6 +2066,8 @@ perfetto_filegroup(
 perfetto_filegroup(
     name = "src_traced_probes_statsd_client_statsd_client",
     srcs = [
+        "src/traced/probes/statsd_client/statsd_backend.cc",
+        "src/traced/probes/statsd_client/statsd_backend.h",
         "src/traced/probes/statsd_client/statsd_data_source.cc",
         "src/traced/probes/statsd_client/statsd_data_source.h",
     ],
