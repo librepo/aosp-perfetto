@@ -60,6 +60,7 @@ export class HostOsTargetFactory implements TargetFactory {
     }
     this.target = new HostOsTarget(
         websocketUrl, this.maybeClearTarget.bind(this), this.onTargetChange);
+    this.onTargetChange();
   }
 
   maybeClearTarget(target: HostOsTarget): void {
