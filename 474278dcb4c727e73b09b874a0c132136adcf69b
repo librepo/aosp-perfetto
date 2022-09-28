@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "080d33a0_64323d2c",
+        "filename": "ui/src/frontend/recording/recording_multiple_choice.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-09-28T14:56:57Z",
+      "side": 1,
+      "message": "better to list all the states where it\u0027s valid, people don\u0027t expect to have to have to not order the numbering of enums in situations like this.\n\n(alternatively the controller could expose a boolean method like `shouldShowFoo()` etc)",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 62
+      },
+      "revId": "474278dcb4c727e73b09b874a0c132136adcf69b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1db2aeb8_2a63af67",
+        "filename": "ui/src/frontend/recording/recording_ui_utils.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-09-28T14:56:57Z",
+      "side": 1,
+      "message": "Why is this a function on the target not on the factory?",
+      "range": {
+        "startLine": 49,
+        "startChar": 58,
+        "endLine": 49,
+        "endChar": 78
+      },
+      "revId": "474278dcb4c727e73b09b874a0c132136adcf69b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae549ad5_e20e1217",
+        "filename": "ui/src/frontend/recording/reset_target_modal.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-09-28T14:56:57Z",
+      "side": 1,
+      "message": "Could this be moved back to controller?",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 5
+      },
+      "revId": "474278dcb4c727e73b09b874a0c132136adcf69b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f504dcee_570a7226",
+        "filename": "ui/src/frontend/recording/reset_target_modal.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-09-28T14:56:57Z",
+      "side": 1,
+      "message": "could this take recordingPageController instead?",
+      "range": {
+        "startLine": 67,
+        "startChar": 40,
+        "endLine": 67,
+        "endChar": 58
+      },
+      "revId": "474278dcb4c727e73b09b874a0c132136adcf69b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a036d33_99df57af",
+        "filename": "ui/src/frontend/recording/reset_target_modal.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-09-28T14:56:57Z",
+      "side": 1,
+      "message": "Maybe this should just return the factory like for websocket?",
+      "range": {
+        "startLine": 170,
+        "startChar": 35,
+        "endLine": 170,
+        "endChar": 48
+      },
+      "revId": "474278dcb4c727e73b09b874a0c132136adcf69b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c90cdc5_a5589292",
+        "filename": "ui/src/frontend/recording/reset_target_modal.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-09-28T14:56:57Z",
+      "side": 1,
+      "message": "nit: not needed",
+      "range": {
+        "startLine": 176,
+        "startChar": 9,
+        "endLine": 176,
+        "endChar": 12
+      },
+      "revId": "474278dcb4c727e73b09b874a0c132136adcf69b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54306bb8_cd75038f",
+        "filename": "ui/src/frontend/recording/reset_target_modal.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-09-28T14:56:57Z",
+      "side": 1,
+      "message": "not: not needed",
+      "range": {
+        "startLine": 177,
+        "startChar": 9,
+        "endLine": 177,
+        "endChar": 12
+      },
+      "revId": "474278dcb4c727e73b09b874a0c132136adcf69b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
