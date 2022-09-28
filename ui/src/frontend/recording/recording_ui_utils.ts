@@ -29,6 +29,7 @@ import {ChromeTarget} from '../../common/recordingV2/targets/chrome_target';
 
 export const FORCE_RESET_MESSAGE = 'Force reset the USB interface';
 export const DEFAULT_ADB_WEBSOCKET_URL = 'ws://127.0.0.1:8037/adb';
+export const DEFAULT_TRACED_WEBSOCKET_URL = 'ws://127.0.0.1:8037/traced';
 
 type ChromeTargetsStatus =
     'NO_CHROME_FACTORY'|'EXTENSION_NOT_INSTALLED'|'CHROME_TARGETS_TRACEABLE';

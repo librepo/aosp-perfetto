@@ -386,12 +386,11 @@ function RecordingButtons() {
         START_RECORDING_MESSAGE);
 
   const buttons: m.Children = [];
-  if (hasDataSources && targetInfo.targetType === 'ANDROID' &&
-      globals.state.recordConfig.mode !== 'LONG_TRACE') {
+  if (hasDataSources && isChromeTargetInfo(targetInfo) &&
+      targetInfo.isExtensionInstalled) {
     buttons.push(start);
   } else if (
-      hasDataSources && isChromeTargetInfo(targetInfo) &&
-      targetInfo.isExtensionInstalled) {
+      hasDataSources && globals.state.recordConfig.mode !== 'LONG_TRACE') {
     buttons.push(start);
   }
   return m('.button', buttons);
