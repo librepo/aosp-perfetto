@@ -16,6 +16,24 @@
       "message": "Here, I\u0027m passing callbacks to the modal, so that the modal does not depend on the recording controller and thus have a circular dependency.\n\nThis will be refactored in aosp/2215142, where the components of the two modals are placed in separate files and instead of these callbacks, the modal will receive a reference to the controller.",
       "revId": "c35945b9a07b9482ab0676ca2502bb9293058a2e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "609e0933_cb4d0134",
+        "filename": "ui/src/frontend/record_page_v2.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-09-28T10:57:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf9a0bef_83005ddc",
+      "revId": "c35945b9a07b9482ab0676ca2502bb9293058a2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
