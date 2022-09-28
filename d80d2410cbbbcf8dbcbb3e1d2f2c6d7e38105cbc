@@ -1,0 +1,366 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29fe5d03_0ba021d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-28T12:47:22Z",
+      "side": 1,
+      "message": "Another round of code style and naming nits: looking better and better!",
+      "revId": "d80d2410cbbbcf8dbcbb3e1d2f2c6d7e38105cbc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dee0626d_b0b73d2b",
+        "filename": "src/trace_processor/trace_sorter_internal.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-28T12:47:22Z",
+      "side": 1,
+      "message": "kBitsForCounterValues",
+      "range": {
+        "startLine": 53,
+        "startChar": 28,
+        "endLine": 53,
+        "endChar": 55
+      },
+      "revId": "d80d2410cbbbcf8dbcbb3e1d2f2c6d7e38105cbc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96264417_dc3cb7af",
+        "filename": "src/trace_processor/trace_sorter_internal.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-28T12:47:22Z",
+      "side": 1,
+      "message": "This can actually be removed - this is just TrackEventData::kMaxNumExtraCounters right?",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 79
+      },
+      "revId": "d80d2410cbbbcf8dbcbb3e1d2f2c6d7e38105cbc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2ed8e17_115b7502",
+        "filename": "src/trace_processor/trace_sorter_internal.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-28T12:47:22Z",
+      "side": 1,
+      "message": "Outer brackets not needed",
+      "range": {
+        "startLine": 57,
+        "startChar": 7,
+        "endLine": 57,
+        "endChar": 47
+      },
+      "revId": "d80d2410cbbbcf8dbcbb3e1d2f2c6d7e38105cbc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3bd5da0_068de608",
+        "filename": "src/trace_processor/trace_sorter_internal.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-28T12:47:22Z",
+      "side": 1,
+      "message": "Brackets not needed",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 41
+      },
+      "revId": "d80d2410cbbbcf8dbcbb3e1d2f2c6d7e38105cbc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "458f5146_6922a877",
+        "filename": "src/trace_processor/trace_sorter_internal.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-28T12:47:22Z",
+      "side": 1,
+      "message": "Here and below: I think the static cast should happen *before* the shift i.e. \n```\nstatic_cast\u003cuint64_t\u003e(has_thread_timestamp) \u003c\u003c (KBitsForCounterValuesNumber + 1)\n```\n\nSimilarily for has_thread_instruction_count.",
+      "range": {
+        "startLine": 65,
+        "startChar": 13,
+        "endLine": 65,
+        "endChar": 55
+      },
+      "revId": "d80d2410cbbbcf8dbcbb3e1d2f2c6d7e38105cbc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc929bf1_ea8eaf8e",
+        "filename": "src/trace_processor/trace_sorter_internal.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-28T12:47:22Z",
+      "side": 1,
+      "message": "This should be extracted into a function to be easier to read",
+      "range": {
+        "startLine": 64,
+        "startChar": 22,
+        "endLine": 69,
+        "endChar": 36
+      },
+      "revId": "d80d2410cbbbcf8dbcbb3e1d2f2c6d7e38105cbc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a853adac_75ac6140",
+        "filename": "src/trace_processor/trace_sorter_internal.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-28T12:47:22Z",
+      "side": 1,
+      "message": "number_of_counter_values \u003c\u003d TrackEventData::kMaxNumExtraCounters is more accurate I think.",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 66
+      },
+      "revId": "d80d2410cbbbcf8dbcbb3e1d2f2c6d7e38105cbc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f1aeb87_afe57cab",
+        "filename": "src/trace_processor/trace_sorter_internal.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-28T12:47:22Z",
+      "side": 1,
+      "message": "I hope you\u0027ll agree the following is neater 😊\n\n```\nfor (size_t num \u003d 0; num \u003c TrackEventData::kMaxNumExtraCounters; ++num) {\n  if (std::equal_to\u003cdouble\u003e()(ted.extra_counter_values[num], 0)) {\n    packed_value_ |\u003d num;\n    break;\n  }\n}\n```",
+      "range": {
+        "startLine": 79,
+        "startChar": 19,
+        "endLine": 83,
+        "endChar": 25
+      },
+      "revId": "d80d2410cbbbcf8dbcbb3e1d2f2c6d7e38105cbc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dd56768_1ed5d55c",
+        "filename": "src/trace_processor/trace_sorter_internal.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-28T12:47:22Z",
+      "side": 1,
+      "message": "Can be overriden",
+      "range": {
+        "startLine": 112,
+        "startChar": 58,
+        "endLine": 112,
+        "endChar": 76
+      },
+      "revId": "d80d2410cbbbcf8dbcbb3e1d2f2c6d7e38105cbc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e309535_f84cef73",
+        "filename": "src/trace_processor/trace_sorter_internal.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-28T12:47:22Z",
+      "side": 1,
+      "message": ". All",
+      "range": {
+        "startLine": 113,
+        "startChar": 52,
+        "endLine": 113,
+        "endChar": 54
+      },
+      "revId": "d80d2410cbbbcf8dbcbb3e1d2f2c6d7e38105cbc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afc792b7_c10ff70e",
+        "filename": "src/trace_processor/trace_sorter_internal.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-28T12:47:22Z",
+      "side": 1,
+      "message": "child",
+      "range": {
+        "startLine": 113,
+        "startChar": 58,
+        "endLine": 113,
+        "endChar": 68
+      },
+      "revId": "d80d2410cbbbcf8dbcbb3e1d2f2c6d7e38105cbc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4159cb65_514da484",
+        "filename": "src/trace_processor/trace_sorter_internal.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-28T12:47:22Z",
+      "side": 1,
+      "message": "nit: space",
+      "range": {
+        "startLine": 163,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 3
+      },
+      "revId": "d80d2410cbbbcf8dbcbb3e1d2f2c6d7e38105cbc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0db6fe6_279ebea8",
+        "filename": "src/trace_processor/trace_sorter_queue.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-28T12:47:22Z",
+      "side": 1,
+      "message": "Still not inlined",
+      "range": {
+        "startLine": 100,
+        "startChar": 17,
+        "endLine": 100,
+        "endChar": 26
+      },
+      "revId": "d80d2410cbbbcf8dbcbb3e1d2f2c6d7e38105cbc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72ce42b2_e0449382",
+        "filename": "src/trace_processor/trace_sorter_queue.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-28T12:47:22Z",
+      "side": 1,
+      "message": "Since we write the size first this should be \n```\n      return sizeof(size_t) + TypedMemoryAccessor\u003cT\u003e::AppendSize(value);\n```\n\nAlso, we should add a comment here about why we do this (as a sanity check to make sure the sizes of the data we add is correct).",
+      "range": {
+        "startLine": 145,
+        "startChar": 27,
+        "endLine": 146,
+        "endChar": 72
+      },
+      "revId": "d80d2410cbbbcf8dbcbb3e1d2f2c6d7e38105cbc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00f518a0_165edd1c",
+        "filename": "src/trace_processor/trace_sorter_queue.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-28T12:47:22Z",
+      "side": 1,
+      "message": "Only used once so can be inlined",
+      "range": {
+        "startLine": 175,
+        "startChar": 9,
+        "endLine": 175,
+        "endChar": 32
+      },
+      "revId": "d80d2410cbbbcf8dbcbb3e1d2f2c6d7e38105cbc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
