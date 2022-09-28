@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eef45e00_ab9b0b21",
+        "filename": "ui/src/frontend/query_table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-09-28T17:16:27Z",
+      "side": 1,
+      "message": "Thanks! \n\nI looked at this and it seems long queries nowadays are truncated (https://screenshot.googleplex.com/6KbyX4w7gufctc8).\n\nI wonder if we could add a \"Copy query\" button here?",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 49
+      },
+      "revId": "83e736fd857bfcede555c462d8bb71b482d3f0df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
