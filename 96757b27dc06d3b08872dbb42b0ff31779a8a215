@@ -300,6 +300,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "239168d7_c9cefc9a",
+        "filename": "src/trace_processor/trace_sorter_queue.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-09-28T08:47:43Z",
+      "side": 1,
+      "message": "I did it on block level, same as with append",
+      "parentUuid": "af42fce1_535fc512",
+      "range": {
+        "startLine": 188,
+        "startChar": 31,
+        "endLine": 192,
+        "endChar": 6
+      },
+      "revId": "96757b27dc06d3b08872dbb42b0ff31779a8a215",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61f4c79d_5ae0aa69",
