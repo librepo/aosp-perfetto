@@ -14,6 +14,7 @@
 
 import * as m from 'mithril';
 
+import {countOccurrences} from '../base/string_utils';
 import {Actions} from '../common/actions';
 import * as version from '../gen/perfetto_version';
 
@@ -85,10 +86,45 @@ function onKeyUp(e: Event) {
 }
 
 class Omnibox implements m.ClassComponent {
-  oncreate(vnode: m.VnodeDOM) {
-    const txt = vnode.dom.querySelector('input') as HTMLInputElement;
-    txt.addEventListener('keydown', onKeyDown);
-    txt.addEventListener('keyup', onKeyUp);
+  textareaRows = 1;
+  // The local copy of omnibox state is needed due to the fact that
+  // frontendLocalState.setOmnibox is debounced, leading to flickering in the
+  // UI. Having the Mithril component render the state local to an object
+  // makes the flicker disappear.
+  localOmniboxCopy = globals.frontendLocalState.omnibox;
+
+  renderQueryInput(): m.Child {
+    return m(
+        'textarea',
+        {
+          oninput: (e: InputEvent) => {
+            const target = e.target as HTMLTextAreaElement;
+            const lineCount = countOccurrences(target.value, '\n') + 1;
+            this.textareaRows = Math.min(lineCount, 10);
+            this.localOmniboxCopy = target.value;
+            globals.frontendLocalState.setOmnibox(
+                this.localOmniboxCopy, 'COMMAND');
+            globals.rafScheduler.scheduleFullRedraw();
+          },
+          onkeydown: (e: KeyboardEvent) => {
+            if (e.key == 'Enter' && (e.metaKey || e.ctrlKey)) {
+              const queryId = `command_${queryCount++}`;
+              globals.dispatch(Actions.executeQuery(
+                  {queryId, query: this.localOmniboxCopy}));
+            }
+            // Required to prevent the global keyboard handler set in
+            // pan_and_zoom_handler.ts
+            e.stopPropagation();
+          },
+          onkeyup: (e: Event) => {
+            onKeyUp(e);
+          },
+          oncreate: (vnode: m.VnodeDOM) => {
+            (vnode.dom as HTMLTextAreaElement).focus();
+          },
+          rows: this.textareaRows,
+        },
+        this.localOmniboxCopy);
   }
 
   view() {
@@ -111,7 +147,7 @@ class Omnibox implements m.ClassComponent {
     const commandMode = mode === COMMAND;
     return m(
         `.omnibox${commandMode ? '.command-mode' : ''}`,
-        m('input', {
+        commandMode ? this.renderQueryInput() : m('input', {
           placeholder: PLACEHOLDER[mode],
           oninput: (e: InputEvent) => {
             const value = (e.target as HTMLInputElement).value;
@@ -122,6 +158,8 @@ class Omnibox implements m.ClassComponent {
               globals.dispatch(Actions.setSearchIndex({index: -1}));
             }
           },
+          onkeydown: onKeyDown,
+          onkeyup: onKeyUp,
           value: globals.frontendLocalState.omnibox,
         }),
         displayStepThrough ?

@@ -68,11 +68,17 @@
             max-width: 100%;
             margin-top: 0;
             border-left: 1px solid #404854;
-            height: var(--topbar-height);
-            input {
-                color: #9ddc67;
+            min-height: var(--topbar-height);
+            textarea {
+                margin: auto 0;
                 font-family: var(--monospace-font);
-                padding-left: 0;
+                color: #9ddc67;
+                background-color: #111;
+                border: none;
+                &:focus {
+                    border: none;
+                    outline-style: none;
+                }
             }
             &:before {
                 content: 'attach_money';
