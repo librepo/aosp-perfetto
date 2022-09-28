@@ -68,6 +68,29 @@
       "parentUuid": "a85543d4_0e811dd7",
       "revId": "a47edc8c63d2fb78c800774eb256373ea34a7c4d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a34c5854_e4e56c37",
+        "filename": "ui/src/frontend/recording/chrome_settings.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-09-28T14:04:47Z",
+      "side": 1,
+      "message": "WDYT about \"Remove untyped and sensitive data like URLs from the trace\"",
+      "range": {
+        "startLine": 124,
+        "startChar": 18,
+        "endLine": 124,
+        "endChar": 65
+      },
+      "revId": "a47edc8c63d2fb78c800774eb256373ea34a7c4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73d86f33_ecb3fa44",
+        "filename": "ui/src/frontend/recording/chrome_settings.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-09-28T14:04:47Z",
+      "side": 1,
+      "message": "Is this \"descr\" visible somewhere? I wonder if we should put a note here that this restricts the usefulness of the trace and isn\u0027t recommended for typical local debugging (unless you want to share the trace with third parties, for example).",
+      "range": {
+        "startLine": 125,
+        "startChar": 18,
+        "endLine": 125,
+        "endChar": 19
+      },
+      "revId": "727f56ed22ee9e6f922991339ad9e3ba9f6b6d08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
