@@ -16,6 +16,161 @@
       "message": "Hi Hector!\n\nWould you mind starting taking a look at this?\n\nHigh level questions:\n* is a proto the right format for this file? (I think yes)\n* should the proto live in perfetto? I think yes, otherwise we should make a copy of it in third_party eventually anyway\n",
       "revId": "a9f0063fcdc06b9163cb8f21eb74b5e8f15201e4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92eac161_d5d7fd06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-09-28T13:43:47Z",
+      "side": 1,
+      "message": "awesome, thanks!",
+      "revId": "a9f0063fcdc06b9163cb8f21eb74b5e8f15201e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2c21d34_98397788",
+        "filename": "src/traced/probes/ftrace/discover_vendor_tracepoints.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-09-28T13:43:47Z",
+      "side": 1,
+      "message": "nit: the outer perfetto may not be needed, but up to you.",
+      "range": {
+        "startLine": 76,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 10
+      },
+      "revId": "a9f0063fcdc06b9163cb8f21eb74b5e8f15201e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2b50bf9_a033cbd4",
+        "filename": "src/traced/probes/ftrace/discover_vendor_tracepoints.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-09-28T13:43:47Z",
+      "side": 1,
+      "message": "nit: can this be `const`?",
+      "range": {
+        "startLine": 81,
+        "startChar": 7,
+        "endLine": 81,
+        "endChar": 11
+      },
+      "revId": "a9f0063fcdc06b9163cb8f21eb74b5e8f15201e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62088656_3cb2029c",
+        "filename": "src/traced/probes/ftrace/discover_vendor_tracepoints.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-09-28T13:43:47Z",
+      "side": 1,
+      "message": "Is this better than `categories_map-\u003eemplace(cat.name(), events);`?\n(I assume there is some complicated C++ reason why which I\u0027m excited to discover)",
+      "range": {
+        "startLine": 88,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 43
+      },
+      "revId": "a9f0063fcdc06b9163cb8f21eb74b5e8f15201e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3860a432_7ee064b9",
+        "filename": "src/traced/probes/ftrace/discover_vendor_tracepoints.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-09-28T13:43:47Z",
+      "side": 1,
+      "message": "nit: returns a status not a bool",
+      "range": {
+        "startLine": 45,
+        "startChar": 11,
+        "endLine": 45,
+        "endChar": 16
+      },
+      "revId": "a9f0063fcdc06b9163cb8f21eb74b5e8f15201e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84d7968d_136bdba4",
+        "filename": "test/vts/Android.bp",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-09-28T13:43:47Z",
+      "side": 1,
+      "message": "Are these supposed to be commented out? (also below)",
+      "range": {
+        "startLine": 14,
+        "startChar": 1,
+        "endLine": 14,
+        "endChar": 2
+      },
+      "revId": "a9f0063fcdc06b9163cb8f21eb74b5e8f15201e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1de56191_b562dc12",
+        "filename": "test/vts/AndroidTest.xml",
+        "patchSetId": 8
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-09-28T13:43:47Z",
+      "side": 1,
+      "message": "nit: 2022 if this is a new file, if it\u0027s a move or exact copy this is fine.",
+      "range": {
+        "startLine": 2,
+        "startChar": 19,
+        "endLine": 2,
+        "endChar": 23
+      },
+      "revId": "a9f0063fcdc06b9163cb8f21eb74b5e8f15201e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
