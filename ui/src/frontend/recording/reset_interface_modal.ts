@@ -12,11 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import * as m from 'mithril';
-
 import {showModal} from '../modal';
-
-export const FORCE_RESET_MESSAGE = 'Force reset the USB interface';
+import {FORCE_RESET_MESSAGE} from './recording_ui_utils';
 
 export function couldNotClaimInterface(
     onReset: () => Promise<void>, onCancel: () => void) {
