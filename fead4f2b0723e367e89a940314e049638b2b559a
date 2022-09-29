@@ -46,6 +46,30 @@
       },
       "revId": "fead4f2b0723e367e89a940314e049638b2b559a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0070e67_fc712123",
+        "filename": "src/trace_processor/importers/fuchsia/fuchsia_trace_utils.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-09-29T05:22:16Z",
+      "side": 1,
+      "message": "Thanks! This would be a great comment to add here :)",
+      "parentUuid": "5650ea3a_91c7a1a6",
+      "range": {
+        "startLine": 176,
+        "startChar": 35,
+        "endLine": 176,
+        "endChar": 44
+      },
+      "revId": "fead4f2b0723e367e89a940314e049638b2b559a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
