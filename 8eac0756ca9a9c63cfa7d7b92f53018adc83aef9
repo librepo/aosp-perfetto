@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a4bd38c_8f36719d",
+        "filename": "src/trace_processor/trace_sorter_internal.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-09-29T14:26:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a1b5acf_95bee20c",
+      "range": {
+        "startLine": 78,
+        "startChar": 23,
+        "endLine": 78,
+        "endChar": 24
+      },
+      "revId": "8eac0756ca9a9c63cfa7d7b92f53018adc83aef9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab041eea_7178ea32",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-09-29T14:17:29Z",
       "side": 1,
       "message": "nit: sizeof(TrackEventDataDescriptor) should go first.",
+      "range": {
+        "startLine": 176,
+        "startChar": 57,
+        "endLine": 178,
+        "endChar": 44
+      },
+      "revId": "8eac0756ca9a9c63cfa7d7b92f53018adc83aef9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ad81856_3aa02462",
+        "filename": "src/trace_processor/trace_sorter_internal.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-09-29T14:26:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab041eea_7178ea32",
       "range": {
         "startLine": 176,
         "startChar": 57,
