@@ -16,6 +16,29 @@
       "message": "lgtm, thanks!",
       "revId": "eeea69ccc7238a67d228da88aef6c9a34db03c47",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2c0dde6_20ab7f3d",
+        "filename": "ui/src/frontend/query_table.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-09-29T17:14:11Z",
+      "side": 1,
+      "message": "Maybe we should rename it now to \u0027Copy result (.tsv)\u0027 to distinguish from \u0027Copy query\u0027?",
+      "range": {
+        "startLine": 158,
+        "startChar": 26,
+        "endLine": 158,
+        "endChar": 38
+      },
+      "revId": "eeea69ccc7238a67d228da88aef6c9a34db03c47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
