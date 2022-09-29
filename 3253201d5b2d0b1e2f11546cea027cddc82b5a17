@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fd96d29_e5634b73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-09-29T16:55:57Z",
+      "side": 1,
+      "message": "PTAL, a rewrite of Bartlomiej\u0027s aosp/2177822.",
+      "revId": "3253201d5b2d0b1e2f11546cea027cddc82b5a17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
