@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5f3df6f_5d164e59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-09-29T16:58:21Z",
+      "side": 1,
+      "message": "Hey, sorry for the silence from Perfetto side. I\u0027ve ended up adapting your work and resending it as aosp/2236794 and aosp/2238599. I believe it\u0027ll cover the same features that you\u0027ve proposed here.",
+      "revId": "12baea873661415dcb5e7afda519dfa626a7df53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
