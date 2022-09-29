@@ -544,5 +544,64 @@ TEST(EventFilterTest, EnableEventsFrom) {
   EXPECT_TRUE(empty_filter.IsEventEnabled(1));
 }
 
+TEST(TranslationTableTest, FuncgraphEvents) {
+  std::string path =
+      base::GetTestDataPath("src/traced/probes/ftrace/test/data/synthetic/");
+  FtraceProcfs ftrace_procfs(path);
+  auto table = ProtoTranslationTable::Create(
+      &ftrace_procfs, GetStaticEventInfo(), GetStaticCommonFieldsInfo());
+  PERFETTO_CHECK(table);
+
+  {
+    auto event = table->GetEvent(GroupAndName("ftrace", "funcgraph_entry"));
+    EXPECT_EQ(std::string(event->name), "funcgraph_entry");
+    EXPECT_EQ(std::string(event->group), "ftrace");
+
+    // field:unsigned long func;  offset:8;   size:8;  signed:0;
+    // field:int depth;           offset:16;  size:4;  signed:1;
+    ASSERT_EQ(event->fields.size(), 2u);
+    // note: fields in struct are ordered as in the proto, not the format file
+    bool found_func = false;
+    for (const Field& field : event->fields) {
+      if (strcmp(field.ftrace_name, "func"))
+        continue;
+      found_func = true;
+      EXPECT_EQ(field.ftrace_offset, 8u);
+      // Check that we detect the kernel function pointer, even though the
+      // ftrace type is u64:
+      EXPECT_EQ(field.ftrace_type, kFtraceSymAddr64);
+      EXPECT_EQ(field.strategy, kFtraceSymAddr64ToUint64);
+      break;
+    }
+    ASSERT_TRUE(found_func);
+  }
+  {
+    auto event = table->GetEvent(GroupAndName("ftrace", "funcgraph_exit"));
+    EXPECT_EQ(std::string(event->name), "funcgraph_exit");
+    EXPECT_EQ(std::string(event->group), "ftrace");
+
+    // field:unsigned long func;           offset:8;   size:8;  signed:0;
+    // field:int depth;                    offset:16;  size:4;  signed:1;
+    // field:unsigned int overrun;         offset:20;  size:4;  signed:0;
+    // field:unsigned long long calltime;  offset:24;  size:8;  signed:0;
+    // field:unsigned long long rettime;   offset:32;  size:8;  signed:0;
+    ASSERT_EQ(event->fields.size(), 5u);
+    // note: fields in struct are ordered as in the proto, not the format file
+    bool found_func = false;
+    for (const Field& field : event->fields) {
+      if (strcmp(field.ftrace_name, "func"))
+        continue;
+      found_func = true;
+      EXPECT_EQ(field.ftrace_offset, 8u);
+      // Check that we detect the kernel function pointer, even though the
+      // ftrace type is u64:
+      EXPECT_EQ(field.ftrace_type, kFtraceSymAddr64);
+      EXPECT_EQ(field.strategy, kFtraceSymAddr64ToUint64);
+      break;
+    }
+    ASSERT_TRUE(found_func);
+  }
+}
+
 }  // namespace
 }  // namespace perfetto
