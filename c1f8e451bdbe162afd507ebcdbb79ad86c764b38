@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ff371d6_de66f456",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1310511
+      },
+      "writtenOn": "2022-09-29T00:43:59Z",
+      "side": 1,
+      "message": "Hi Primiano,\n\nCould we revert this commit first because a test failure is caused by https://android-review.googlesource.com/c/platform/frameworks/native/+/2237180 ?\n\nThanks.\nYH Lin",
+      "revId": "c1f8e451bdbe162afd507ebcdbb79ad86c764b38",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
