@@ -71,6 +71,9 @@ util::Status ForwardingTraceParser::Parse(TraceBlobView blob) {
       auto scoped_trace = context_->storage->TraceExecutionTimeIntoStats(
           stats::guess_trace_type_duration_ns);
       trace_type = GuessTraceType(blob.data(), blob.size());
+      // For gzipped traces, their format will be determined after unpacking.
+      if (trace_type != kGzipTraceType)
+        context_->trace_type = trace_type;
     }
     switch (trace_type) {
       case kJsonTraceType: {
