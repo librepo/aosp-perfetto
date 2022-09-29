@@ -16,6 +16,29 @@
       "message": "+Lalit for TP changes,\n+Andrew for UI changes.\n\nPTAL!",
       "revId": "7cda6847f1fb6db652cc797ea148d0a0ea1ae980",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fba63a5f_e2490ac0",
+        "filename": "src/trace_processor/forwarding_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-09-29T17:18:00Z",
+      "side": 1,
+      "message": "I wouldn\u0027t bother with this. Just set it and let gzip overwrite it.",
+      "range": {
+        "startLine": 73,
+        "startChar": 60,
+        "endLine": 76,
+        "endChar": 42
+      },
+      "revId": "7cda6847f1fb6db652cc797ea148d0a0ea1ae980",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
