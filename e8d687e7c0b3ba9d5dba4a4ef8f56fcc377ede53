@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40f38e50_5143b9cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-09-29T16:54:55Z",
+      "side": 1,
+      "message": "PTAL, finally got around to this. Basically a rewrite of aosp/2175548.",
+      "revId": "e8d687e7c0b3ba9d5dba4a4ef8f56fcc377ede53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
