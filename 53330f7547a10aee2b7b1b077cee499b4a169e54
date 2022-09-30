@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86585f0f_bda88d25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-09-30T10:41:23Z",
+      "side": 1,
+      "message": "Oh right, I think I meant that to be a ./ not /. ANyhow, removing the leading / should do the trick as well. THanks!",
+      "revId": "53330f7547a10aee2b7b1b077cee499b4a169e54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
