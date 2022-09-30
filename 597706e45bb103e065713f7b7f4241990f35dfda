@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7506be85_f686cd89",
+        "filename": "src/trace_processor/metrics/sql/android/startup/thread_state_breakdown.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1949865
+      },
+      "writtenOn": "2022-09-30T18:14:49Z",
+      "side": 1,
+      "message": "is it necessary to have this rather than just using the one with io_wait?",
+      "revId": "597706e45bb103e065713f7b7f4241990f35dfda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
