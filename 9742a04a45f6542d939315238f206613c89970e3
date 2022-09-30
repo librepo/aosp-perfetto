@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69499c30_651ae115",
+        "filename": "src/traced/probes/ftrace/proto_translation_table_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-09-30T14:10:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8444e59_730651d1",
+      "range": {
+        "startLine": 556,
+        "startChar": 4,
+        "endLine": 556,
+        "endChar": 8
+      },
+      "revId": "9742a04a45f6542d939315238f206613c89970e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4836c5e9_1849e914",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-09-30T11:43:47Z",
       "side": 1,
       "message": "EXPECT_THAT(\n          event-\u003efields,\n          Contains(\n              AllOf(testing::Field(\u0026Field::ftrace_name, StrEq(\"func\")),\n                    testing::Field(\u0026Field::ftrace_offset, Eq(8u)),\n                    testing::Field(\u0026Field::ftrace_type, kFtraceSymAddr64),\n                    testing::Field(\u0026Field::strategy, kFtraceSymAddr64ToUint64))));",
+      "range": {
+        "startLine": 563,
+        "startChar": 0,
+        "endLine": 577,
+        "endChar": 0
+      },
+      "revId": "9742a04a45f6542d939315238f206613c89970e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b5cfd5d_0ba31bfa",
+        "filename": "src/traced/probes/ftrace/proto_translation_table_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-09-30T14:10:09Z",
+      "side": 1,
+      "message": "aha, done, thanks",
+      "parentUuid": "4836c5e9_1849e914",
       "range": {
         "startLine": 563,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5b47222_cc51c829",
+        "filename": "src/traced/probes/ftrace/proto_translation_table_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-09-30T14:10:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de118d62_0f3e03f5",
+      "range": {
+        "startLine": 579,
+        "startChar": 4,
+        "endLine": 579,
+        "endChar": 8
+      },
+      "revId": "9742a04a45f6542d939315238f206613c89970e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03d3631f_8e040d6c",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-09-30T11:43:47Z",
       "side": 1,
       "message": "EXPECT_THAT(\n        event-\u003efields,\n        Contains(\n            AllOf(testing::Field(\u0026Field::ftrace_name, StrEq(\"func\")),\n                  testing::Field(\u0026Field::ftrace_offset, Eq(8u)),\n                  testing::Field(\u0026Field::ftrace_type, kFtraceSymAddr64),\n                  testing::Field(\u0026Field::strategy, kFtraceSymAddr64ToUint64))));",
+      "range": {
+        "startLine": 589,
+        "startChar": 0,
+        "endLine": 603,
+        "endChar": 0
+      },
+      "revId": "9742a04a45f6542d939315238f206613c89970e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "095640ef_42b610c1",
+        "filename": "src/traced/probes/ftrace/proto_translation_table_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-09-30T14:10:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03d3631f_8e040d6c",
       "range": {
         "startLine": 589,
         "startChar": 0,
