@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c752c6e6_cff86dcc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-09-30T11:43:47Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "9742a04a45f6542d939315238f206613c89970e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8444e59_730651d1",
+        "filename": "src/traced/probes/ftrace/proto_translation_table_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-09-30T11:43:47Z",
+      "side": 1,
+      "message": "Nit: auto*",
+      "range": {
+        "startLine": 556,
+        "startChar": 4,
+        "endLine": 556,
+        "endChar": 8
+      },
+      "revId": "9742a04a45f6542d939315238f206613c89970e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4836c5e9_1849e914",
+        "filename": "src/traced/probes/ftrace/proto_translation_table_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-09-30T11:43:47Z",
+      "side": 1,
+      "message": "EXPECT_THAT(\n          event-\u003efields,\n          Contains(\n              AllOf(testing::Field(\u0026Field::ftrace_name, StrEq(\"func\")),\n                    testing::Field(\u0026Field::ftrace_offset, Eq(8u)),\n                    testing::Field(\u0026Field::ftrace_type, kFtraceSymAddr64),\n                    testing::Field(\u0026Field::strategy, kFtraceSymAddr64ToUint64))));",
+      "range": {
+        "startLine": 563,
+        "startChar": 0,
+        "endLine": 577,
+        "endChar": 0
+      },
+      "revId": "9742a04a45f6542d939315238f206613c89970e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de118d62_0f3e03f5",
+        "filename": "src/traced/probes/ftrace/proto_translation_table_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-09-30T11:43:47Z",
+      "side": 1,
+      "message": "Nit: auto*",
+      "range": {
+        "startLine": 579,
+        "startChar": 4,
+        "endLine": 579,
+        "endChar": 8
+      },
+      "revId": "9742a04a45f6542d939315238f206613c89970e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03d3631f_8e040d6c",
+        "filename": "src/traced/probes/ftrace/proto_translation_table_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-09-30T11:43:47Z",
+      "side": 1,
+      "message": "EXPECT_THAT(\n        event-\u003efields,\n        Contains(\n            AllOf(testing::Field(\u0026Field::ftrace_name, StrEq(\"func\")),\n                  testing::Field(\u0026Field::ftrace_offset, Eq(8u)),\n                  testing::Field(\u0026Field::ftrace_type, kFtraceSymAddr64),\n                  testing::Field(\u0026Field::strategy, kFtraceSymAddr64ToUint64))));",
+      "range": {
+        "startLine": 589,
+        "startChar": 0,
+        "endLine": 603,
+        "endChar": 0
+      },
+      "revId": "9742a04a45f6542d939315238f206613c89970e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
