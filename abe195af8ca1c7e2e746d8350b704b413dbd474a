@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ad2b27c_9f0b53f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-09-30T14:01:39Z",
+      "side": 1,
+      "message": "Had a quick pass, overall makes sense to me (Assuming you sort out the proto compilation at build time for /vendor but I guess that will happen is elsewhere)\nWill leave the rest to hector",
+      "revId": "abe195af8ca1c7e2e746d8350b704b413dbd474a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bb2fcc5_9ad35bf5",
+        "filename": "src/traced/probes/ftrace/discover_vendor_tracepoints.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-09-30T14:01:39Z",
+      "side": 1,
+      "message": "emplace_back? (not that this  is perf-sensitive but might trigger RVO reduce slightly code size)",
+      "range": {
+        "startLine": 85,
+        "startChar": 15,
+        "endLine": 85,
+        "endChar": 24
+      },
+      "revId": "abe195af8ca1c7e2e746d8350b704b413dbd474a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b96ae95_41bf35da",
+        "filename": "src/traced/probes/ftrace/discover_vendor_tracepoints.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-09-30T14:01:39Z",
+      "side": 1,
+      "message": "std::move(events)",
+      "range": {
+        "startLine": 88,
+        "startChar": 36,
+        "endLine": 88,
+        "endChar": 42
+      },
+      "revId": "abe195af8ca1c7e2e746d8350b704b413dbd474a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ba9f8e9_5758e179",
+        "filename": "src/traced/probes/ftrace/discover_vendor_tracepoints.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-09-30T14:01:39Z",
+      "side": 1,
+      "message": "minor naming bikeshedding but IMHO this file should be just named vendor_tracepoints.h\n\nWhat happens if one day you add another function here other than Discover...?",
+      "revId": "abe195af8ca1c7e2e746d8350b704b413dbd474a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e32717db_ee285544",
+        "filename": "src/traced/probes/ftrace/discover_vendor_tracepoints.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-09-30T14:01:39Z",
+      "side": 1,
+      "message": "can you give an example of what vendor_atrace_categories_path is?\nIs this going to be always /vendor/etc/.... % tests?\n(make it clear if that\u0027s the case)",
+      "range": {
+        "startLine": 43,
+        "startChar": 4,
+        "endLine": 43,
+        "endChar": 33
+      },
+      "revId": "abe195af8ca1c7e2e746d8350b704b413dbd474a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
