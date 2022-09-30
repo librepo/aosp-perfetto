@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d181d42c_fcfccb65",
+        "filename": "src/trace_processor/importers/fuchsia/fuchsia_trace_tokenizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1471783
+      },
+      "writtenOn": "2022-09-30T00:32:13Z",
+      "side": 1,
+      "message": "Going along with the other comments about understandability, why was this `SwapParser` dance necessary? Since `FuchsiaTraceParser` was set up to forward Perfetto-type packets to `ProtoTraceParser`, I would have expected it to be fine to leave the `TraceSorter`\u0027s parser as the Fuchsia parser the whole time.",
+      "revId": "fead4f2b0723e367e89a940314e049638b2b559a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eb6499c6_96a26819",
         "filename": "src/trace_processor/importers/fuchsia/fuchsia_trace_utils.cc",
         "patchSetId": 4

@@ -119,6 +119,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "70aaee2b_9739df7f",
+        "filename": "src/trace_processor/importers/fuchsia/fuchsia_trace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1471783
+      },
+      "writtenOn": "2022-09-30T00:32:13Z",
+      "side": 1,
+      "message": "I hate to hold back this CL for this reason since functionally this approach works, but I think that it brings us closer to a point where the data flow is very difficult to discern from reading the code (arguably there\u0027s already some designs that contribute before the CL). I know that if we say \"we\u0027ll fix it later\" then it will never actually get fixed.\n\nEssentially, FuchsiaTraceParser should handle Fuchsia trace data, and Fuchsia trace data _only_. When the Perfetto data is part of a Fuchsia blob record, it is Fuchsia trace data, but once we unpack it from the blob, it is no longer Fuchsia trace data and so it should never be coming back to this class.\n\nAs I understand it, the data flow with this CL looks something like this:\n\n```\nFuchsia events: FuchsiaTraceTokenizer -\u003e TraceSorter -\u003e FuchsiaTraceParser -\u003e TraceStorage\nPerfetto events: FuchsiaTraceTokenizer -\u003e ProtoTraceReader -\u003e TraceSorter -\u003e FuchsiaTraceParser -\u003e ProtoTraceParser -\u003e TraceStorage\n```\n\nThe second pathway is overly complicated, and it should look like this:\n\n```\nFuchsiaTraceTokenizer -\u003e ProtoTraceReader -\u003e TraceSorter -\u003e ProtoTraceParser -\u003e TraceStorage\n```\n\nFrom what I see (please feel free to correct if I\u0027ve misunderstood, although if I\u0027ve misunderstood then that is also signal that this code structure is hard to understand), the reason that we have the extraneous `TraceSorter -\u003e FuchsiaTraceParser -\u003e ProtoTraceParser` steps is that `TraceSorter` is a member of `TraceProcessorContext` and this creates an assumption that there is only one `TraceSorter` in the entire pipeline, leading to this design where all types of data are being mixed together again and require this extra dance to separate them out.\n\nIn contrast to other members of `TraceProcessorContext`, it does not seem that this assumption is necessary (e.g. we definitely _do_ want there to be exactly one `TraceStorage` so that we don\u0027t accidentally end up with different parts of the code writing to different places and silently dropping data when we read from one particular `TraceStorage` object).\n\nLooking at the references to `TraceProcessorContext.sorter`[0], they fall into three categories:\n1) Unit tests, which are explicitly constructing the sorter and could reference it through another path anyway.\n2) Pushing data along the `ChunkedTraceReader -\u003e TraceSorter` step of the pipeline.\n3) Same as (2), but from a `ProtoImporterModule`.\n\nThat indicates to me that the `TraceSorter` should not be a member of `TraceProcessorContext`, but rather should be a member of the subclass of `ChunkedTraceReader` (i.e. `FuchsiaTraceTokenizer` and `ProtoTraceReader`), as the `ChunkedTraceReader`s are the ones that care about having a unique `TraceSorter` to output data to. This helps our pipeline layout as we would have two distinct `TraceSorter` instantiations:\n\n```\nFuchsia events: FuchsiaTraceTokenizer -\u003e TraceSorter(fuchsia) -\u003e FuchsiaTraceparser -\u003e TraceStorage\nPerfetto events: FuchsiaTraceTokenizer -\u003e ProtoTraceReader -\u003e TraceSorter(perfetto) -\u003e ProtoTraceParser -\u003e TraceStorage\n```\n\nThe `ProtoImporterModules` would simply need to store a pointer to the `TraceSorter` alongside their pointer to `TraceProcessorContext`.\n\n[0] https://source.corp.google.com/android/external/perfetto/src/trace_processor/types/trace_processor_context.h;l\u003d69;bpv\u003d1;bpt\u003d1;rcl\u003dHEAD (click on `sorter` to open the references)",
+      "parentUuid": "b5e370b6_71b6cca4",
+      "revId": "432b3d8bede49c40a29227a62d2863b647eb7216",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dfab8a31_0c34844a",
         "filename": "src/trace_processor/importers/fuchsia/fuchsia_trace_utils.cc",
         "patchSetId": 3
