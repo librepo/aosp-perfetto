@@ -16,6 +16,69 @@
       "message": "Ryan the test failure reported by CI seems completely unrelated. I am not able to reproduce locally... Looks like a flake to me. WDYT?",
       "revId": "69b9eeb61ae398df62ae04bb51d854c530bc2e27",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "641ba45a_2f5c8a9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-09-30T13:55:28Z",
+      "side": 1,
+      "message": "Thanks. I only did a skimming pass, but lgtm as long as it works. CI indeed looks like a flake.\n\nAlso, for my understanding: is the reason we need distinct heap-allocated objects because they need independent builder lifetimes?",
+      "revId": "69b9eeb61ae398df62ae04bb51d854c530bc2e27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a47c82b_9ce70971",
+        "filename": "src/trace_processor/sqlite/pprof_functions.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-09-30T13:55:28Z",
+      "side": 1,
+      "message": "optional nit: prefer snake_case for variable names",
+      "range": {
+        "startLine": 65,
+        "startChar": 8,
+        "endLine": 65,
+        "endChar": 12
+      },
+      "revId": "69b9eeb61ae398df62ae04bb51d854c530bc2e27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47ffec2b_798e9a98",
+        "filename": "src/trace_processor/sqlite/pprof_functions.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-09-30T13:55:28Z",
+      "side": 1,
+      "message": "optional nit: prefer snake_case for variable names",
+      "range": {
+        "startLine": 126,
+        "startChar": 28,
+        "endLine": 126,
+        "endChar": 32
+      },
+      "revId": "69b9eeb61ae398df62ae04bb51d854c530bc2e27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
