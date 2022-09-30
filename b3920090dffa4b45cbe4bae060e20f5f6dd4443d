@@ -16,6 +16,24 @@
       "message": "Maybe add a comment somewhere (e.g. \"Process 2 is marked as active, but its process descriptors are not present. Therefore, there is data loss until the end of the trace and the reliable range starts at the last packet\u0027s timestamp.\")",
       "revId": "b3920090dffa4b45cbe4bae060e20f5f6dd4443d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c49bdc03_705b5b47",
+        "filename": "test/trace_processor/chrome/chrome_reliable_range_missing_processes.textproto",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-09-30T11:04:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27807afb_d72339f1",
+      "revId": "b3920090dffa4b45cbe4bae060e20f5f6dd4443d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
