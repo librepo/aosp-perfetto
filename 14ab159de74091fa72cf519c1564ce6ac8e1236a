@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71e5efff_f7e2f8d2",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-10-03T12:33:54Z",
+      "side": 1,
+      "message": "I think we need some logic a bit like this below.",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 0
+      },
+      "revId": "14ab159de74091fa72cf519c1564ce6ac8e1236a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62bf6512_d84917b0",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-10-03T12:33:54Z",
+      "side": 1,
+      "message": "Thanks for looking at this!\n\nRather than just not doing this at all for metric slices (since metric slices can have upid/utids[1]) maybe instead we could have a bit of logic a bit like what we have above for `leafTable`? Something like this:\n\n    if (table \u003d\u003d\u003d \u0027annotation\u0027) {\n      leafTrackTable \u003d \u0027annotation_slice_track\u0027;\n    } else {\n      leafTrackTable \u003d await this.args.engine.query(`SELECT type FROM track WHERE id \u003d ${trackId}`);\n    }\n    \nSo then it would get the right columns for annotation tables.\n    \n[1]: https://source.corp.google.com/android/external/perfetto/ui/src/controller/trace_controller.ts;l\u003d757?q\u003dannotation_slice\u0026sq\u003dpackage:android$%20f:external%2Fperfetto",
+      "range": {
+        "startLine": 231,
+        "startChar": 30,
+        "endLine": 231,
+        "endChar": 75
+      },
+      "revId": "14ab159de74091fa72cf519c1564ce6ac8e1236a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
