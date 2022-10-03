@@ -225,7 +225,7 @@ export class SelectionController extends Controller<'main'> {
       description,
     };
 
-    if (trackId !== undefined) {
+    if (trackId !== undefined && table !== 'annotation') {
       const columnInfo = (await this.args.engine.query(`
         WITH
            leafTrackTable AS (SELECT type FROM track WHERE id = ${trackId}),
