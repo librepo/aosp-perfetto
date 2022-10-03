@@ -35,6 +35,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92c44cd0_fc4c4431",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-10-03T09:55:49Z",
+      "side": 1,
+      "message": "Great to see this coming.\nWill leave the rest to daniele, only one question.\n\nAlso a further question: I thought this was uid-limited to shell? How did we resolve that?",
+      "revId": "0f142c241e2459bd911b58ea1f9eceeb839e2541",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a8f9f46_fc6c2347",
@@ -76,6 +93,29 @@
         "startChar": 1,
         "endLine": 37,
         "endChar": 10
+      },
+      "revId": "0f142c241e2459bd911b58ea1f9eceeb839e2541",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc8ab02b_2c69e328",
+        "filename": "src/traced/probes/statsd_client/statsd_binder_backend.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-10-03T09:55:49Z",
+      "side": 1,
+      "message": "only one question here: did you check ownership of FDs to avoid leaking them? DOes binder dup() a copy itself or take ownership?",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 30
       },
       "revId": "0f142c241e2459bd911b58ea1f9eceeb839e2541",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
