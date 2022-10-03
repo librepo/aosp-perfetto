@@ -18,6 +18,7 @@ import {Registry} from '../common/registry';
 import {TraceTime, TrackState} from '../common/state';
 import {fromNs, toNs} from '../common/time';
 import {LIMIT, TrackData} from '../common/track_data';
+import {publishTrackData} from '../frontend/publish';
 
 import {Controller} from './controller';
 import {ControllerFactory} from './controller';
@@ -93,13 +94,11 @@ export abstract class TrackController<
 
   publish(data: Data): void {
     this.data = data;
-    globals.publish('TrackData', {id: this.trackId, data});
+    publishTrackData({id: this.trackId, data});
   }
 
-  /**
-   * Returns a valid SQL table name with the given prefix that should be unique
-   * for each track.
-   */
+  // Returns a valid SQL table name with the given prefix that should be unique
+  // for each track.
   tableName(prefix: string) {
     // Derive table name from, since that is unique for each track.
     // Track ID can be UUID but '-' is not valid for sql table name.
@@ -115,11 +114,6 @@ export abstract class TrackController<
 
   protected async query(query: string) {
     const result = await this.engine.query(query);
-    return result;
-  }
-
-  protected async queryV2(query: string) {
-    const result = await this.engine.queryV2(query);
     return result;
   }
 
@@ -270,7 +264,7 @@ export abstract class TrackController<
                   visibleState.endSec + dur,
                   resolution);
             })
-            .then(data => {
+            .then((data) => {
               this.publish(data);
             })
             .finally(() => {
@@ -295,4 +289,5 @@ export interface TrackControllerFactory extends
   kind: string;
 }
 
-export const trackControllerRegistry = new Registry<TrackControllerFactory>();
+export const trackControllerRegistry =
+    Registry.kindRegistry<TrackControllerFactory>();

@@ -15,12 +15,12 @@
 import {Draft, produce} from 'immer';
 import * as m from 'mithril';
 
+import {assertExists} from '../base/logging';
 import {Actions} from '../common/actions';
-import {RecordConfig} from '../common/state';
+import {RecordConfig} from '../controller/record_config_types';
 
 import {copyToClipboard} from './clipboard';
 import {globals} from './globals';
-import {assertExists} from '../base/logging';
 
 declare type Setter<T> = (draft: Draft<RecordConfig>, val: T) => void;
 declare type Getter<T> = (cfg: RecordConfig) => T;
@@ -54,6 +54,7 @@ class DocsChip implements m.ClassComponent<DocsChipAttrs> {
 export interface ProbeAttrs {
   title: string;
   img: string|null;
+  compact?: boolean;
   descr: m.Children;
   isEnabled: Getter<boolean>;
   setEnabled: Setter<boolean>;
@@ -62,7 +63,7 @@ export interface ProbeAttrs {
 export class Probe implements m.ClassComponent<ProbeAttrs> {
   view({attrs, children}: m.CVnode<ProbeAttrs>) {
     const onToggle = (enabled: boolean) => {
-      const traceCfg = produce(globals.state.recordConfig, draft => {
+      const traceCfg = produce(globals.state.recordConfig, (draft) => {
         attrs.setEnabled(draft, enabled);
       });
       globals.dispatch(Actions.setRecordConfig({config: traceCfg}));
@@ -71,7 +72,7 @@ export class Probe implements m.ClassComponent<ProbeAttrs> {
     const enabled = attrs.isEnabled(globals.state.recordConfig);
 
     return m(
-        `.probe${enabled ? '.enabled' : ''}`,
+        `.probe${attrs.compact ? '.compact' : ''}${enabled ? '.enabled' : ''}`,
         attrs.img && m('img', {
           src: `${globals.root}assets/${attrs.img}`,
           onclick: () => onToggle(!enabled),
@@ -84,8 +85,25 @@ export class Probe implements m.ClassComponent<ProbeAttrs> {
             },
           }),
           m('span', attrs.title)),
-        m('div', m('div', attrs.descr), m('.probe-config', children)));
+        attrs.compact ?
+            '' :
+            m('div', m('div', attrs.descr), m('.probe-config', children)));
   }
+}
+
+export function CompactProbe(args: {
+  title: string,
+  isEnabled: Getter<boolean>,
+  setEnabled: Setter<boolean>
+}) {
+  return m(Probe, {
+    title: args.title,
+    img: null,
+    compact: true,
+    descr: '',
+    isEnabled: args.isEnabled,
+    setEnabled: args.setEnabled,
+  } as ProbeAttrs);
 }
 
 // +-------------------------------------------------------------+
@@ -103,7 +121,7 @@ export interface ToggleAttrs {
 export class Toggle implements m.ClassComponent<ToggleAttrs> {
   view({attrs}: m.CVnode<ToggleAttrs>) {
     const onToggle = (enabled: boolean) => {
-      const traceCfg = produce(globals.state.recordConfig, draft => {
+      const traceCfg = produce(globals.state.recordConfig, (draft) => {
         attrs.setEnabled(draft, enabled);
       });
       globals.dispatch(Actions.setRecordConfig({config: traceCfg}));
@@ -141,16 +159,16 @@ export interface SliderAttrs {
   min?: number;
   description?: string;
   disabled?: boolean;
+  zeroIsDefault?: boolean;
 }
 
 export class Slider implements m.ClassComponent<SliderAttrs> {
   onValueChange(attrs: SliderAttrs, newVal: number) {
-    const traceCfg = produce(globals.state.recordConfig, draft => {
+    const traceCfg = produce(globals.state.recordConfig, (draft) => {
       attrs.set(draft, newVal);
     });
     globals.dispatch(Actions.setRecordConfig({config: traceCfg}));
   }
-
 
   onTimeValueChange(attrs: SliderAttrs, hms: string) {
     try {
@@ -169,7 +187,10 @@ export class Slider implements m.ClassComponent<SliderAttrs> {
     const id = attrs.title.replace(/[^a-z0-9]/gmi, '_').toLowerCase();
     const maxIdx = attrs.values.length - 1;
     const val = attrs.get(globals.state.recordConfig);
-    const min = attrs.min;
+    let min = attrs.min || 1;
+    if (attrs.zeroIsDefault) {
+      min = Math.min(0, min);
+    }
     const description = attrs.description;
     const disabled = attrs.disabled;
 
@@ -189,11 +210,13 @@ export class Slider implements m.ClassComponent<SliderAttrs> {
         },
       };
     } else {
+      const isDefault = attrs.zeroIsDefault && val === 0;
       spinnerCfg = {
         type: 'number',
-        value: val,
+        value: isDefault ? '' : val,
+        placeholder: isDefault ? '(default)' : '',
         oninput: (e: InputEvent) => {
-          this.onTimeValueChange(attrs, (e.target as HTMLInputElement).value);
+          this.onValueChange(attrs, +(e.target as HTMLInputElement).value);
         },
       };
     }
@@ -202,15 +225,13 @@ export class Slider implements m.ClassComponent<SliderAttrs> {
         m('header', attrs.title),
         description ? m('header.descr', attrs.description) : '',
         attrs.icon !== undefined ? m('i.material-icons', attrs.icon) : [],
-        m(`input[id="${id}"][type=range][min=0][max=${maxIdx}][value=${idx}]
-        ${disabled ? '[disabled]' : ''}`,
-          {
-            oninput: (e: InputEvent) => {
-              this.onSliderChange(attrs, +(e.target as HTMLInputElement).value);
-            },
-          }),
-        m(`input.spinner[min=${min !== undefined ? min : 1}][for=${id}]`,
-          spinnerCfg),
+        m(`input[id="${id}"][type=range][min=0][max=${maxIdx}][value=${idx}]`, {
+          disabled,
+          oninput: (e: InputEvent) => {
+            this.onSliderChange(attrs, +(e.target as HTMLInputElement).value);
+          },
+        }),
+        m(`input.spinner[min=${min}][for=${id}]`, spinnerCfg),
         m('.unit', attrs.unit));
   }
 }
@@ -245,7 +266,7 @@ export class Dropdown implements m.ClassComponent<DropdownAttrs> {
       const item = assertExists(dom.selectedOptions.item(i));
       selKeys.push(item.value);
     }
-    const traceCfg = produce(globals.state.recordConfig, draft => {
+    const traceCfg = produce(globals.state.recordConfig, (draft) => {
       attrs.set(draft, selKeys);
     });
     globals.dispatch(Actions.setRecordConfig({config: traceCfg}));
@@ -296,7 +317,7 @@ export interface TextareaAttrs {
 
 export class Textarea implements m.ClassComponent<TextareaAttrs> {
   onChange(attrs: TextareaAttrs, dom: HTMLTextAreaElement) {
-    const traceCfg = produce(globals.state.recordConfig, draft => {
+    const traceCfg = produce(globals.state.recordConfig, (draft) => {
       attrs.set(draft, dom.value);
     });
     globals.dispatch(Actions.setRecordConfig({config: traceCfg}));
@@ -312,7 +333,7 @@ export class Textarea implements m.ClassComponent<TextareaAttrs> {
           onchange: (e: Event) =>
               this.onChange(attrs, e.target as HTMLTextAreaElement),
           placeholder: attrs.placeholder,
-          value: attrs.get(globals.state.recordConfig)
+          value: attrs.get(globals.state.recordConfig),
         }));
   }
 }
@@ -338,5 +359,76 @@ export class CodeSnippet implements m.ClassComponent<CodeSnippetAttrs> {
           m('i.material-icons', 'assignment')),
         m('code', attrs.text),
     );
+  }
+}
+
+
+interface CategoriesCheckboxListParams {
+  categories: Map<string, string>;
+  title: string;
+  get: Getter<string[]>;
+  set: Setter<string[]>;
+}
+
+export class CategoriesCheckboxList implements
+    m.ClassComponent<CategoriesCheckboxListParams> {
+  updateValue(
+      attrs: CategoriesCheckboxListParams, value: string, enabled: boolean) {
+    const traceCfg = produce(globals.state.recordConfig, (draft) => {
+      const values = attrs.get(draft);
+      const index = values.indexOf(value);
+      if (enabled && index === -1) {
+        values.push(value);
+      }
+      if (!enabled && index !== -1) {
+        values.splice(index, 1);
+      }
+    });
+    globals.dispatch(Actions.setRecordConfig({config: traceCfg}));
+  }
+
+  view({attrs}: m.CVnode<CategoriesCheckboxListParams>) {
+    const enabled = new Set(attrs.get(globals.state.recordConfig));
+    return m(
+        '.categories-list',
+        m('h3',
+          attrs.title,
+          m('button.config-button',
+            {
+              onclick: () => {
+                const config = produce(globals.state.recordConfig, (draft) => {
+                  attrs.set(draft, Array.from(attrs.categories.keys()));
+                });
+                globals.dispatch(Actions.setRecordConfig({config}));
+              },
+            },
+            'All'),
+          m('button.config-button',
+            {
+              onclick: () => {
+                const config = produce(globals.state.recordConfig, (draft) => {
+                  attrs.set(draft, []);
+                });
+                globals.dispatch(Actions.setRecordConfig({config}));
+              },
+            },
+            'None')),
+        m('ul.checkboxes',
+          Array.from(attrs.categories.entries()).map(([key, value]) => {
+            const id = `category-checkbox-${key}`;
+            return m(
+                'label',
+                {'for': id},
+                m('li',
+                  m('input[type=checkbox]', {
+                    id,
+                    checked: enabled.has(key),
+                    onclick: (e: InputEvent) => {
+                      const target = e.target as HTMLInputElement;
+                      this.updateValue(attrs, key, target.checked);
+                    },
+                  }),
+                  value));
+          })));
   }
 }

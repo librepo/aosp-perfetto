@@ -22,7 +22,7 @@
 // The classes in this file are organized as follows:
 //
 // QueryResultImpl:
-// The object returned by the Engine.queryV2(sql) method.
+// The object returned by the Engine.query(sql) method.
 // This object is a holder of row data. Batches of raw get appended
 // incrementally as they are received by the remote TraceProcessor instance.
 // QueryResultImpl also deals with asynchronicity of queries and allows callers
@@ -53,23 +53,83 @@ import {defer, Deferred} from '../base/deferred';
 import {assertExists, assertFalse, assertTrue} from '../base/logging';
 import {utf8Decode} from '../base/string_utils';
 
-import {
-  columnTypeToString,
-  NUM,
-  NUM_NULL,
-  Row,
-  RowIterator,
-  RowIteratorBase,
-  STR,
-  STR_NULL
-} from './query_iterator';
+export const NUM = 0;
+export const STR = 'str';
+export const NUM_NULL: number|null = 1;
+export const STR_NULL: string|null = 'str_null';
+
+export type ColumnType = string|number|null;
+
+// Info that could help debug a query error. For example the query
+// in question, the stack where the query was issued, the active
+// plugin etc.
+export interface QueryErrorInfo {
+  query: string;
+}
+
+export class QueryError extends Error {
+  readonly query: string;
+
+  constructor(message: string, info: QueryErrorInfo) {
+    super(message);
+    this.query = info.query;
+  }
+
+  toString() {
+    return `Query: ${this.query}\n` + super.toString();
+  }
+}
+
+// One row extracted from an SQL result:
+export interface Row {
+  [key: string]: ColumnType;
+}
+
+// The methods that any iterator has to implement.
+export interface RowIteratorBase {
+  valid(): boolean;
+  next(): void;
+
+  // Reflection support for cases where the column names are not known upfront
+  // (e.g. the query result table for user-provided SQL queries).
+  // It throws if the passed column name doesn't exist.
+  // Example usage:
+  // for (const it = queryResult.iter({}); it.valid(); it.next()) {
+  //   for (const columnName : queryResult.columns()) {
+  //      console.log(it.get(columnName));
+  get(columnName: string): ColumnType;
+}
+
+// A RowIterator is a type that has all the fields defined in the query spec
+// plus the valid() and next() operators. This is to ultimately allow the
+// clients to do:
+// const result = await engine.query("select name, surname, id from people;");
+// const iter = queryResult.iter({name: STR, surname: STR, id: NUM});
+// for (; iter.valid(); iter.next())
+//  console.log(iter.name, iter.surname);
+export type RowIterator<T extends Row> = RowIteratorBase&T;
+
+function columnTypeToString(t: ColumnType): string {
+  switch (t) {
+    case NUM:
+      return 'NUM';
+    case NUM_NULL:
+      return 'NUM_NULL';
+    case STR:
+      return 'STR';
+    case STR_NULL:
+      return 'STR_NULL';
+    default:
+      return `INVALID(${t})`;
+  }
+}
 
 // Disable Long.js support in protobuf. This seems to be enabled only in tests
 // but not in production code. In any case, for now we want casting to number
 // accepting the 2**53 limitation. This is consistent with passing
 // --force-number in the protobuf.js codegen invocation in //ui/BUILD.gn .
 // See also https://github.com/protobufjs/protobuf.js/issues/1253 .
-(protobuf.util as {} as {Long: undefined}).Long = undefined;
+(protobuf.util as {} as {Long: undefined}).Long = undefined;
 protobuf.configure();
 
 // This has to match CellType in trace_processor.proto.
@@ -123,6 +183,18 @@ export interface QueryResult {
   // have been fetched. The promise return value is always the object iself.
   waitAllRows(): Promise<QueryResult>;
 
+  // Can return an empty array if called before the first batch is resolved.
+  // This should be called only after having awaited for at least one batch.
+  columns(): string[];
+
+  // Returns the number of SQL statements in the query
+  // (e.g. 2 'if SELECT 1; SELECT 2;')
+  statementCount(): number;
+
+  // Returns the number of SQL statement that produced output rows. This number
+  // is <= statementCount().
+  statementWithOutputCount(): number;
+
   // TODO(primiano): next CLs will introduce a waitMoreRows() to allow tracks
   // to await until some more data (but not necessarily all) is available. For
   // now everything uses waitAllRows().
@@ -132,7 +204,7 @@ export interface QueryResult {
 export interface WritableQueryResult extends QueryResult {
   // |resBytes| is a proto-encoded trace_processor.QueryResult message.
   //  The overall flow looks as follows:
-  // - The user calls engine.queryV2('select ...') and gets a QueryResult back.
+  // - The user calls engine.query('select ...') and gets a QueryResult back.
   // - The query call posts a message to the worker that runs the SQL engine (
   //   or sends a HTTP request in case of the RPC+HTTP interface).
   // - The returned QueryResult object is initially empty.
@@ -153,6 +225,13 @@ class QueryResultImpl implements QueryResult, WritableQueryResult {
   private _error?: string;
   private _numRows = 0;
   private _isComplete = false;
+  private _errorInfo: QueryErrorInfo;
+  private _statementCount = 0;
+  private _statementWithOutputCount = 0;
+
+  constructor(errorInfo: QueryErrorInfo) {
+    this._errorInfo = errorInfo;
+  }
 
   // --- QueryResult implementation.
 
@@ -177,6 +256,15 @@ class QueryResultImpl implements QueryResult, WritableQueryResult {
   }
   error(): string|undefined {
     return this._error;
+  }
+  columns(): string[] {
+    return this.columnNames;
+  }
+  statementCount(): number {
+    return this._statementCount;
+  }
+  statementWithOutputCount(): number {
+    return this._statementWithOutputCount;
   }
 
   iter<T extends Row>(spec: T): RowIterator<T> {
@@ -213,6 +301,7 @@ class QueryResultImpl implements QueryResult, WritableQueryResult {
     const reader = protobuf.Reader.create(resBytes);
     assertTrue(reader.pos === 0);
     const columnNamesEmptyAtStartOfBatch = this.columnNames.length === 0;
+    const columnNamesSet = new Set<string>();
     while (reader.pos < reader.len) {
       const tag = reader.uint32();
       switch (tag >>> 3) {
@@ -220,7 +309,20 @@ class QueryResultImpl implements QueryResult, WritableQueryResult {
           // Only the first batch should contain the column names. If this fires
           // something is going wrong in the handling of the batch stream.
           assertTrue(columnNamesEmptyAtStartOfBatch);
-          this.columnNames.push(reader.string());
+          const origColName = reader.string();
+          let colName = origColName;
+          // In some rare cases two columns can have the same name (b/194891824)
+          // e.g. `select 1 as x, 2 as x`. These queries don't happen in the
+          // UI code, but they can happen when the user types a query (e.g.
+          // with a join). The most practical thing we can do here is renaming
+          // the columns with a suffix. Keeping the same name will break when
+          // iterating, because column names become iterator object keys.
+          for (let i = 1; columnNamesSet.has(colName); ++i) {
+            colName = `${origColName}_${i}`;
+            assertTrue(i < 100);  // Give up at some point;
+          }
+          columnNamesSet.add(colName);
+          this.columnNames.push(colName);
           break;
         case 2:  // error
           // The query has errored only if the |error| field is non-empty.
@@ -251,6 +353,15 @@ class QueryResultImpl implements QueryResult, WritableQueryResult {
             assertTrue(parsedBatch.numCells === 0);
           }
           break;
+
+        case 4:
+          this._statementCount = reader.uint32();
+          break;
+
+        case 5:
+          this._statementWithOutputCount = reader.uint32();
+          break;
+
         default:
           console.warn(`Unexpected QueryResult field ${tag >>> 3}`);
           reader.skipType(tag & 7);
@@ -270,11 +381,11 @@ class QueryResultImpl implements QueryResult, WritableQueryResult {
     return assertExists(this.allRowsPromise);
   }
 
-  private resolveOrReject(promise: Deferred<QueryResult>, arg: QueryResult) {
+  private resolveOrReject(promise: Deferred<QueryResult>, arg: QueryResult) {
     if (this._error === undefined) {
       promise.resolve(arg);
     } else {
-      promise.reject(new Error(this._error));
+      promise.reject(new QueryError(this._error, this._errorInfo));
     }
   }
 }
@@ -449,6 +560,17 @@ class RowIteratorImpl implements RowIteratorBase {
     return this.isValid;
   }
 
+
+  get(columnName: string): ColumnType {
+    const res = this.rowData[columnName];
+    if (res === undefined) {
+      throw new Error(
+          `Column '${columnName}' doesn't exist. ` +
+          `Actual columns: [${this.columnNames.join(',')}]`);
+    }
+    return res;
+  }
+
   // Moves the cursor next by one row and updates |isValid|.
   // When this fails to move, two cases are possible:
   // 1. We reached the end of the result set (this is the case if
@@ -551,40 +673,48 @@ class RowIteratorImpl implements RowIteratorBase {
 
     // Check that the cells types are consistent.
     const numColumns = this.numColumns;
-    if (numColumns === 0) {
-      assertTrue(batch.numCells === 0);
-    } else {
-      for (let i = this.nextCellTypeOff; i < this.cellTypesEnd; i++) {
-        const col = (i - this.nextCellTypeOff) % numColumns;
-        const colName = this.columnNames[col];
-        const actualType = this.batchBytes[i] as CellType;
-        const expType = this.rowSpec[colName];
+    if (batch.numCells === 0) {
+      // This can happen if the query result contains just an error. In this
+      // an empty batch with isLastBatch=true is appended as an EOF marker.
+      // In theory TraceProcessor could return an empty batch in the middle and
+      // that would be fine from a protocol viewpoint. In practice, no code path
+      // does that today so it doesn't make sense trying supporting it with a
+      // recursive call to tryMoveToNextBatch().
+      assertTrue(batch.isLastBatch);
+      return false;
+    }
 
-        // If undefined, the caller doesn't want to read this column at all, so
-        // it can be whatever.
-        if (expType === undefined) continue;
+    assertTrue(numColumns > 0);
+    for (let i = this.nextCellTypeOff; i < this.cellTypesEnd; i++) {
+      const col = (i - this.nextCellTypeOff) % numColumns;
+      const colName = this.columnNames[col];
+      const actualType = this.batchBytes[i] as CellType;
+      const expType = this.rowSpec[colName];
 
-        let err = '';
-        if (actualType === CellType.CELL_NULL &&
-            (expType !== STR_NULL && expType !== NUM_NULL)) {
-          err = 'SQL value is NULL but that was not expected' +
-              ` (expected type: ${columnTypeToString(expType)}).` +
-              'Did you intend to use NUM_NULL or STRING_NULL?';
-        } else if (
-            ((actualType === CellType.CELL_VARINT ||
-              actualType === CellType.CELL_FLOAT64) &&
-             (expType !== NUM && expType !== NUM_NULL)) ||
-            ((actualType === CellType.CELL_STRING) &&
-             (expType !== STR && expType !== STR_NULL))) {
-          err = `Incompatible cell type. Expected: ${
-              columnTypeToString(
-                  expType)} actual: ${CELL_TYPE_NAMES[actualType]}`;
-        }
-        if (err.length > 0) {
-          throw new Error(
-              `Error @ row: ${Math.floor(i / numColumns)} col: '` +
-              `${colName}': ${err}`);
-        }
+      // If undefined, the caller doesn't want to read this column at all, so
+      // it can be whatever.
+      if (expType === undefined) continue;
+
+      let err = '';
+      if (actualType === CellType.CELL_NULL &&
+          (expType !== STR_NULL && expType !== NUM_NULL)) {
+        err = 'SQL value is NULL but that was not expected' +
+            ` (expected type: ${columnTypeToString(expType)}). ` +
+            'Did you intend to use NUM_NULL or STR_NULL?';
+      } else if (
+          ((actualType === CellType.CELL_VARINT ||
+            actualType === CellType.CELL_FLOAT64) &&
+           (expType !== NUM && expType !== NUM_NULL)) ||
+          ((actualType === CellType.CELL_STRING) &&
+           (expType !== STR && expType !== STR_NULL))) {
+        err = `Incompatible cell type. Expected: ${
+            columnTypeToString(
+                expType)} actual: ${CELL_TYPE_NAMES[actualType]}`;
+      }
+      if (err.length > 0) {
+        throw new Error(
+            `Error @ row: ${Math.floor(i / numColumns)} col: '` +
+            `${colName}': ${err}`);
       }
     }
     return true;
@@ -601,6 +731,7 @@ class RowIteratorImplWithRowData implements RowIteratorBase {
 
   next: () => void;
   valid: () => boolean;
+  get: (columnName: string) => ColumnType;
 
   constructor(querySpec: Row, res: QueryResultImpl) {
     const thisAsRow = this as {} as Row;
@@ -608,6 +739,7 @@ class RowIteratorImplWithRowData implements RowIteratorBase {
     this._impl = new RowIteratorImpl(querySpec, thisAsRow, res);
     this.next = this._impl.next.bind(this._impl);
     this.valid = this._impl.valid.bind(this._impl);
+    this.get = this._impl.get.bind(this._impl);
   }
 }
 
@@ -619,27 +751,40 @@ class RowIteratorImplWithRowData implements RowIteratorBase {
 // 2. Clients that know how to handle the streaming can use it straight away.
 class WaitableQueryResultImpl implements QueryResult, WritableQueryResult,
                                          PromiseLike<QueryResult> {
-  private impl = new QueryResultImpl();
+  private impl: QueryResultImpl;
   private thenCalled = false;
+
+  constructor(errorInfo: QueryErrorInfo) {
+    this.impl = new QueryResultImpl(errorInfo);
+  }
 
   // QueryResult implementation. Proxies all calls to the impl object.
   iter<T extends Row>(spec: T) {
-     return this.impl.iter(spec);
+    return this.impl.iter(spec);
   }
   firstRow<T extends Row>(spec: T) {
-     return this.impl.firstRow(spec);
+    return this.impl.firstRow(spec);
   }
   waitAllRows() {
-     return this.impl.waitAllRows();
+    return this.impl.waitAllRows();
   }
   isComplete() {
-     return this.impl.isComplete();
+    return this.impl.isComplete();
   }
   numRows() {
-     return this.impl.numRows();
+    return this.impl.numRows();
+  }
+  columns() {
+    return this.impl.columns();
   }
   error() {
-     return this.impl.error();
+    return this.impl.error();
+  }
+  statementCount() {
+    return this.impl.statementCount();
+  }
+  statementWithOutputCount() {
+    return this.impl.statementWithOutputCount();
   }
 
   // WritableQueryResult implementation.
@@ -649,29 +794,29 @@ class WaitableQueryResultImpl implements QueryResult, WritableQueryResult,
 
   // PromiseLike<QueryResult> implementaton.
 
-  // tslint:disable-next-line no-any
   then(onfulfilled: any, onrejected: any): any {
     assertFalse(this.thenCalled);
     this.thenCalled = true;
     return this.impl.ensureAllRowsPromise().then(onfulfilled, onrejected);
   }
 
-  // tslint:disable-next-line no-any
   catch(error: any): any {
     return this.impl.ensureAllRowsPromise().catch(error);
   }
 
-  // tslint:disable-next-line no-any
   finally(callback: () => void): any {
     return this.impl.ensureAllRowsPromise().finally(callback);
   }
 
+  // eslint and clang-format disagree on how to format get[foo](). Let
+  // clang-format win:
+  // eslint-disable-next-line keyword-spacing
   get[Symbol.toStringTag](): string {
     return 'Promise<WaitableQueryResult>';
   }
 }
 
-export function createQueryResult(): QueryResult&Promise<QueryResult>&
-    WritableQueryResult {
-  return new WaitableQueryResultImpl();
+export function createQueryResult(errorInfo: QueryErrorInfo): QueryResult&
+    Promise<QueryResult>&WritableQueryResult {
+  return new WaitableQueryResultImpl(errorInfo);
 }

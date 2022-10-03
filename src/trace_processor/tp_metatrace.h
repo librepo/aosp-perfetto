@@ -48,7 +48,7 @@ struct Record {
   uint64_t timestamp_ns;
 
   // Duration of the event.
-  uint32_t duration_ns;
+  uint64_t duration_ns;
 
   // The name of the event.
   // This is assumed to be a static/long lived string.
@@ -75,6 +75,10 @@ struct Record {
   }
 
   void AddArg(base::StringView key, const std::string& value) {
+    AddArg(key, base::StringView(value));
+  }
+
+  void AddArg(base::StringView key, const char* value) {
     AddArg(key, base::StringView(value));
   }
 };
@@ -145,7 +149,7 @@ class ScopedEvent {
     if (RingBuffer::GetInstance()->HasOverwritten(record_idx_))
       return;
     auto now = TraceTimeNowNs();
-    record_->duration_ns = static_cast<uint32_t>(now - record_->timestamp_ns);
+    record_->duration_ns = now - record_->timestamp_ns;
   }
 
   ScopedEvent(ScopedEvent&& value) {

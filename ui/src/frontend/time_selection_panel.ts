@@ -142,9 +142,8 @@ export class TimeSelectionPanel extends Panel {
       this.renderSpan(ctx, size, new TimeSpan(start, end));
     }
 
-    if (globals.frontendLocalState.hoveredLogsTimestamp !== -1) {
-      this.renderHover(
-          ctx, size, globals.frontendLocalState.hoveredLogsTimestamp);
+    if (globals.state.hoveredLogsTimestamp !== -1) {
+      this.renderHover(ctx, size, globals.state.hoveredLogsTimestamp);
     }
 
     for (const note of Object.values(globals.state.notes)) {
@@ -180,7 +179,7 @@ export class TimeSelectionPanel extends Panel {
           x: TRACK_SHELL_WIDTH + xLeft,
           y: 0,
           width: xRight - xLeft,
-          height: size.height
+          height: size.height,
         },
         this.bounds(size),
         label);
@@ -191,7 +190,7 @@ export class TimeSelectionPanel extends Panel {
       x: TRACK_SHELL_WIDTH,
       y: 0,
       width: size.width - TRACK_SHELL_WIDTH,
-      height: size.height
+      height: size.height,
     };
   }
 }

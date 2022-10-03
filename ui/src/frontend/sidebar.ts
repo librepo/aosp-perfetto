@@ -16,9 +16,10 @@ import * as m from 'mithril';
 
 import {assertExists, assertTrue} from '../base/logging';
 import {Actions} from '../common/actions';
+import {getCurrentChannel} from '../common/channels';
 import {TRACE_SUFFIX} from '../common/constants';
 import {ConversionJobStatus} from '../common/conversion_jobs';
-import {QueryResponse} from '../common/queries';
+import {Engine} from '../common/engine';
 import {EngineMode, TraceArrayBufferSource} from '../common/state';
 import * as version from '../gen/perfetto_version';
 
@@ -31,11 +32,12 @@ import {
   openFileWithLegacyTraceViewer,
 } from './legacy_trace_viewer';
 import {showModal} from './modal';
+import {Router} from './router';
 import {isDownloadable, isShareable} from './trace_attrs';
 import {
   convertToJson,
   convertTraceToJsonAndDownload,
-  convertTraceToSystraceAndDownload
+  convertTraceToSystraceAndDownload,
 } from './trace_converter';
 
 const ALL_PROCESSES_QUERY = 'select name, pid from process order by name;';
@@ -97,20 +99,34 @@ limit 100;`;
 
 const SQL_STATS = `
 with first as (select started as ts from sqlstats limit 1)
-select query,
+select
     round((max(ended - started, 0))/1e6) as runtime_ms,
-    round((max(started - queued, 0))/1e6) as latency_ms,
-    round((started - first.ts)/1e6) as t_start_ms
+    round((started - first.ts)/1e6) as t_start_ms,
+    query
 from sqlstats, first
 order by started desc`;
 
+const GITILES_URL =
+    'https://android.googlesource.com/platform/external/perfetto';
+
 let lastTabTitle = '';
+
+function getBugReportUrl(): string {
+  if (globals.isInternalUser) {
+    return 'https://goto.google.com/perfetto-ui-bug';
+  } else {
+    return 'https://github.com/google/perfetto/issues/new';
+  }
+}
+
+function shouldShowHiringBanner(): boolean {
+  return globals.isInternalUser;
+}
 
 function createCannedQuery(query: string): (_: Event) => void {
   return (e: Event) => {
     e.preventDefault();
     globals.dispatch(Actions.executeQuery({
-      engineId: '0',
       queryId: 'command',
       query,
     }));
@@ -121,7 +137,7 @@ function showDebugTrack(): (_: Event) => void {
   return (e: Event) => {
     e.preventDefault();
     globals.dispatch(Actions.addDebugTrack({
-      engineId: Object.keys(globals.state.engines)[0],
+      engineId: assertExists(globals.state.currentEngineId),
       name: 'Debug Slices',
     }));
   };
@@ -141,6 +157,8 @@ interface SectionItem {
   isVisible?: () => boolean;
   internalUserOnly?: boolean;
   checkDownloadDisabled?: boolean;
+  checkMetatracingEnabled?: boolean;
+  checkMetatracingDisabled?: boolean;
 }
 
 interface Section {
@@ -163,7 +181,7 @@ const SECTIONS: Section[] = [
       {
         t: 'Open with legacy UI',
         a: popupFileSelectionDialogOldUI,
-        i: 'filter_none'
+        i: 'filter_none',
       },
       {t: 'Record new trace', a: navigateRecord, i: 'fiber_smart_record'},
     ],
@@ -240,12 +258,28 @@ const SECTIONS: Section[] = [
       {
         t: 'Open Android example',
         a: openTraceUrl(EXAMPLE_ANDROID_TRACE_URL),
-        i: 'description'
+        i: 'description',
       },
       {
         t: 'Open Chrome example',
         a: openTraceUrl(EXAMPLE_CHROME_TRACE_URL),
-        i: 'description'
+        i: 'description',
+      },
+    ],
+  },
+
+  {
+    title: 'Support',
+    expanded: true,
+    summary: 'Documentation & Bugs',
+    items: [
+      {t: 'Keyboard shortcuts', a: openHelp, i: 'help'},
+      {t: 'Documentation', a: 'https://perfetto.dev', i: 'find_in_page'},
+      {t: 'Flags', a: navigateFlags, i: 'emoji_flags'},
+      {
+        t: 'Report a bug',
+        a: () => window.open(getBugReportUrl()),
+        i: 'bug_report',
       },
     ],
   },
@@ -254,10 +288,18 @@ const SECTIONS: Section[] = [
     title: 'Sample queries',
     summary: 'Compute summary statistics',
     items: [
+      {t: 'Show Debug Track', a: showDebugTrack(), i: 'view_day'},
       {
-        t: 'Show Debug Track',
-        a: showDebugTrack(),
-        i: 'view_day',
+        t: 'Record metatrace',
+        a: recordMetatrace,
+        i: 'fiber_smart_record',
+        checkMetatracingDisabled: true,
+      },
+      {
+        t: 'Finalise metatrace',
+        a: finaliseMetatrace,
+        i: 'file_download',
+        checkMetatracingEnabled: true,
       },
       {
         t: 'All Processes',
@@ -292,38 +334,7 @@ const SECTIONS: Section[] = [
     ],
   },
 
-  {
-    title: 'Support',
-    summary: 'Documentation & Bugs',
-    items: [
-      {
-        t: 'Controls',
-        a: openHelp,
-        i: 'help',
-      },
-      {
-        t: 'Documentation',
-        a: 'https://perfetto.dev',
-        i: 'find_in_page',
-      },
-      {
-        t: 'Report a bug',
-        a: 'https://goto.google.com/perfetto-ui-bug',
-        i: 'bug_report',
-      },
-    ],
-  },
-
 ];
-
-const vidSection = {
-  title: 'Video',
-  summary: 'Open a screen recording',
-  expanded: true,
-  items: [
-    {t: 'Open video file', a: popupVideoSelectionDialog, i: 'folder_open'},
-  ],
-};
 
 function openHelp(e: Event) {
   e.preventDefault();
@@ -338,13 +349,11 @@ function getFileElement(): HTMLInputElement {
 function popupFileSelectionDialog(e: Event) {
   e.preventDefault();
   delete getFileElement().dataset['useCatapultLegacyUi'];
-  delete getFileElement().dataset['video'];
   getFileElement().click();
 }
 
 function popupFileSelectionDialogOldUI(e: Event) {
   e.preventDefault();
-  delete getFileElement().dataset['video'];
   getFileElement().dataset['useCatapultLegacyUi'] = '1';
   getFileElement().click();
 }
@@ -355,9 +364,9 @@ function downloadTraceFromUrl(url: string): Promise<File> {
     url,
     // TODO(hjd): Once mithril is updated we can use responseType here rather
     // than using config and remove the extract below.
-    config: xhr => {
+    config: (xhr) => {
       xhr.responseType = 'blob';
-      xhr.onprogress = progress => {
+      xhr.onprogress = (progress) => {
         const percent = (100 * progress.loaded / progress.total).toFixed(1);
         globals.dispatch(Actions.updateStatus({
           msg: `Downloading trace ${percent}%`,
@@ -365,15 +374,15 @@ function downloadTraceFromUrl(url: string): Promise<File> {
         }));
       };
     },
-    extract: xhr => {
+    extract: (xhr) => {
       return xhr.response;
-    }
+    },
   });
 }
 
 export async function getCurrentTrace(): Promise<Blob> {
   // Caller must check engine exists.
-  const engine = assertExists(Object.values(globals.state.engines)[0]);
+  const engine = assertExists(globals.getCurrentEngine());
   const src = engine.source;
   if (src.type === 'ARRAY_BUFFER') {
     return new Blob([src.buffer]);
@@ -392,10 +401,10 @@ function openCurrentTraceWithOldUI(e: Event) {
   globals.logging.logEvent('Trace Actions', 'Open current trace in legacy UI');
   if (!isTraceLoaded) return;
   getCurrentTrace()
-      .then(file => {
+      .then((file) => {
         openInOldUIWithSizeCheck(file);
       })
-      .catch(error => {
+      .catch((error) => {
         throw new Error(`Failed to get current trace ${error}`);
       });
 }
@@ -406,10 +415,10 @@ function convertTraceToSystrace(e: Event) {
   globals.logging.logEvent('Trace Actions', 'Convert to .systrace');
   if (!isTraceLoaded) return;
   getCurrentTrace()
-      .then(file => {
+      .then((file) => {
         convertTraceToSystraceAndDownload(file);
       })
-      .catch(error => {
+      .catch((error) => {
         throw new Error(`Failed to get current trace ${error}`);
       });
 }
@@ -420,31 +429,22 @@ function convertTraceToJson(e: Event) {
   globals.logging.logEvent('Trace Actions', 'Convert to .json');
   if (!isTraceLoaded) return;
   getCurrentTrace()
-      .then(file => {
+      .then((file) => {
         convertTraceToJsonAndDownload(file);
       })
-      .catch(error => {
+      .catch((error) => {
         throw new Error(`Failed to get current trace ${error}`);
       });
 }
 
-function isTraceLoaded(): boolean {
-  const engine = Object.values(globals.state.engines)[0];
-  return engine !== undefined;
-}
-
-function popupVideoSelectionDialog(e: Event) {
-  e.preventDefault();
-  delete getFileElement().dataset['useCatapultLegacyUi'];
-  getFileElement().dataset['video'] = '1';
-  getFileElement().click();
+export function isTraceLoaded(): boolean {
+  return globals.getCurrentEngine() !== undefined;
 }
 
 function openTraceUrl(url: string): (e: Event) => void {
-  return e => {
+  return (e) => {
     globals.logging.logEvent('Trace Actions', 'Open example trace');
     e.preventDefault();
-    globals.frontendLocalState.localOnlyMode = false;
     globals.dispatch(Actions.openTraceFromUrl({url}));
   };
 }
@@ -458,35 +458,11 @@ function onInputElementFileSelectionChanged(e: Event) {
   // Reset the value so onchange will be fired with the same file.
   e.target.value = '';
 
-  globals.frontendLocalState.localOnlyMode = false;
-
   if (e.target.dataset['useCatapultLegacyUi'] === '1') {
     openWithLegacyUi(file);
     return;
   }
 
-  if (e.target.dataset['video'] === '1') {
-    // TODO(hjd): Update this to use a controller and publish.
-    globals.logging.logEvent('Trace Actions', 'Open video');
-    globals.dispatch(Actions.executeQuery({
-      engineId: '0', queryId: 'command',
-      query: `select ts from slices where name = 'first_frame' union ` +
-             `select start_ts from trace_bounds`}));
-    setTimeout(() => {
-      const resp = globals.queryResults.get('command') as QueryResponse;
-      // First value is screenrecord trace event timestamp
-      // and second value is trace boundary's start timestamp
-      const offset = (Number(resp.rows[1]['ts'].toString()) -
-                      Number(resp.rows[0]['ts'].toString())) /
-          1e9;
-      globals.queryResults.delete('command');
-      globals.rafScheduler.scheduleFullRedraw();
-      globals.dispatch(Actions.deleteQuery({queryId: 'command'}));
-      globals.dispatch(Actions.setVideoOffset({offset}));
-    }, 1000);
-    globals.dispatch(Actions.openVideoFromFile({file}));
-    return;
-  }
   globals.logging.logEvent('Trace Actions', 'Open trace from file');
   globals.dispatch(Actions.openTraceFromFile({file}));
 }
@@ -522,69 +498,62 @@ function openInOldUIWithSizeCheck(trace: Blob) {
             m('a',
               {
                 href: 'https://goto.google.com/opening-large-traces',
-                target: '_blank'
+                target: '_blank',
               },
               'go/opening-large-traces'),
             '.')),
     buttons: [
       {
         text: 'Open full trace (not recommended)',
-        primary: false,
-        id: 'open',
-        action: () => {
-          convertToJson(trace);
-        }
+        action: () => convertToJson(trace),
       },
       {
         text: 'Open beginning of trace',
-        primary: true,
-        id: 'truncate-start',
-        action: () => {
-          convertToJson(trace, /*truncate*/ 'start');
-        }
+        action: () => convertToJson(trace, /* truncate*/ 'start'),
       },
       {
         text: 'Open end of trace',
         primary: true,
-        id: 'truncate-end',
-        action: () => {
-          convertToJson(trace, /*truncate*/ 'end');
-        }
-      }
-
-    ]
+        action: () => convertToJson(trace, /* truncate*/ 'end'),
+      },
+    ],
   });
   return;
 }
 
 function navigateRecord(e: Event) {
   e.preventDefault();
-  globals.dispatch(Actions.navigate({route: '/record'}));
+  Router.navigate('#!/record');
 }
 
 function navigateAnalyze(e: Event) {
   e.preventDefault();
-  globals.dispatch(Actions.navigate({route: '/query'}));
+  Router.navigate('#!/query');
+}
+
+function navigateFlags(e: Event) {
+  e.preventDefault();
+  Router.navigate('#!/flags');
 }
 
 function navigateMetrics(e: Event) {
   e.preventDefault();
-  globals.dispatch(Actions.navigate({route: '/metrics'}));
+  Router.navigate('#!/metrics');
 }
 
 function navigateInfo(e: Event) {
   e.preventDefault();
-  globals.dispatch(Actions.navigate({route: '/info'}));
+  Router.navigate('#!/info');
 }
 
 function navigateViewer(e: Event) {
   e.preventDefault();
-  globals.dispatch(Actions.navigate({route: '/viewer'}));
+  Router.navigate('#!/viewer');
 }
 
 function shareTrace(e: Event) {
   e.preventDefault();
-  const engine = assertExists(Object.values(globals.state.engines)[0]);
+  const engine = assertExists(globals.getCurrentEngine());
   const traceUrl = (engine.source as (TraceArrayBufferSource)).url || '';
 
   // If the trace is not shareable (has been pushed via postMessage()) but has
@@ -603,7 +572,6 @@ function shareTrace(e: Event) {
     showModal({
       title: 'Cannot create permalink from external trace',
       content: m('div', msg),
-      buttons: []
     });
     return;
   }
@@ -619,12 +587,23 @@ function shareTrace(e: Event) {
   }
 }
 
+function downloadUrl(url: string, fileName: string) {
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = fileName;
+  a.target = '_blank';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
 function downloadTrace(e: Event) {
   e.preventDefault();
   if (!isDownloadable() || !isTraceLoaded()) return;
   globals.logging.logEvent('Trace Actions', 'Download trace');
 
-  const engine = Object.values(globals.state.engines)[0];
+  const engine = globals.getCurrentEngine();
   if (!engine) return;
   let url = '';
   let fileName = `trace${TRACE_SUFFIX}`;
@@ -645,15 +624,79 @@ function downloadTrace(e: Event) {
   } else {
     throw new Error(`Download from ${JSON.stringify(src)} is not supported`);
   }
+  downloadUrl(url, fileName);
+}
 
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = fileName;
-  a.target = '_blank';
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
+function getCurrentEngine(): Engine|undefined {
+  const engineId = globals.getCurrentEngine()?.id;
+  if (engineId === undefined) return undefined;
+  return globals.engines.get(engineId);
+}
+
+function highPrecisionTimersAvailable(): boolean {
+  // High precision timers are available either when the page is cross-origin
+  // isolated or when the trace processor is a standalone binary.
+  return window.crossOriginIsolated ||
+      globals.getCurrentEngine()?.mode === 'HTTP_RPC';
+}
+
+function recordMetatrace(e: Event) {
+  e.preventDefault();
+  globals.logging.logEvent('Trace Actions', 'Record metatrace');
+
+  const engine = getCurrentEngine();
+  if (!engine) return;
+
+  if (!highPrecisionTimersAvailable()) {
+    const PROMPT =
+        `High-precision timers are not available to WASM trace processor yet.
+
+Modern browsers restrict high-precision timers to cross-origin-isolated pages.
+As Perfetto UI needs to open traces via postMessage, it can't be cross-origin
+isolated until browsers ship support for
+'Cross-origin-opener-policy: restrict-properties'.
+
+Do you still want to record a metatrace?
+Note that events under timer precision (1ms) will dropped.
+Alternatively, connect to a trace_processor_shell --httpd instance.
+`;
+    showModal({
+      title: `Trace processor doesn't have high-precision timers`,
+      content: m('.modal-pre', PROMPT),
+      buttons: [
+        {
+          text: 'YES, record metatrace',
+          primary: true,
+          action: () => {
+            engine.enableMetatrace();
+          },
+        },
+        {
+          text: 'NO, cancel',
+        },
+      ],
+    });
+  } else {
+    engine.enableMetatrace();
+  }
+}
+
+async function finaliseMetatrace(e: Event) {
+  e.preventDefault();
+  globals.logging.logEvent('Trace Actions', 'Finalise metatrace');
+
+  const engine = getCurrentEngine();
+  if (!engine) return;
+
+  const result = await engine.stopAndGetMetatrace();
+  if (result.error.length !== 0) {
+    throw new Error(`Failed to read metatrace: ${result.error}`);
+  }
+
+  const blob = new Blob([result.metatrace], {type: 'application/octet-stream'});
+  const url = URL.createObjectURL(blob);
+
+  downloadUrl(url, 'metatrace');
 }
 
 
@@ -705,7 +748,7 @@ const EngineRPCWidget: m.Component = {
         {title},
         m('div', label),
         m('div', `${failed ? 'FAIL' : globals.numQueuedQueries}`));
-  }
+  },
 };
 
 const ServiceWorkerWidget: m.Component = {
@@ -756,19 +799,13 @@ const ServiceWorkerWidget: m.Component = {
           {
             text: 'Disable and reload',
             primary: true,
-            id: 'sw-bypass-enable',
             action: () => {
               globals.serviceWorkerController.setBypass(true).then(
                   () => location.reload());
-            }
+            },
           },
-          {
-            text: 'Cancel',
-            primary: false,
-            id: 'sw-bypass-cancel',
-            action: () => {}
-          }
-        ]
+          {text: 'Cancel'},
+        ],
       });
     };
 
@@ -777,7 +814,7 @@ const ServiceWorkerWidget: m.Component = {
         {title, ondblclick: toggle},
         m('div', 'SW'),
         m('div', label));
-  }
+  },
 };
 
 const SidebarFooter: m.Component = {
@@ -786,7 +823,7 @@ const SidebarFooter: m.Component = {
         '.sidebar-footer',
         m('button',
           {
-            onclick: () => globals.frontendLocalState.togglePerfDebug(),
+            onclick: () => globals.dispatch(Actions.togglePerfDebug({})),
           },
           m('i.material-icons',
             {title: 'Toggle Perf Debug Mode'},
@@ -797,22 +834,34 @@ const SidebarFooter: m.Component = {
             '.version',
             m('a',
               {
-                href: `https://github.com/google/perfetto/tree/${
-                    version.SCM_REVISION}/ui`,
-                title: `Channel: ${globals.channel}`,
+                href: `${GITILES_URL}/+/${version.SCM_REVISION}/ui`,
+                title: `Channel: ${getCurrentChannel()}`,
                 target: '_blank',
               },
-              `${version.VERSION}`),
+              `${version.VERSION.substr(0, 11)}`),
             ),
     );
-  }
+  },
 };
 
+class HiringBanner implements m.ClassComponent {
+  view() {
+    return m(
+        '.hiring-banner',
+        m('a',
+          {
+            href: 'http://go/perfetto-open-roles',
+            target: '_blank',
+          },
+          'We\'re hiring!'));
+  }
+}
 
 export class Sidebar implements m.ClassComponent {
   private _redrawWhileAnimating =
       new Animation(() => globals.rafScheduler.scheduleFullRedraw());
   view() {
+    if (globals.hideSidebar) return null;
     const vdomSections = [];
     for (const section of SECTIONS) {
       if (section.hideIfNoTraceLoaded && !isTraceLoaded()) continue;
@@ -827,23 +876,41 @@ export class Sidebar implements m.ClassComponent {
           href: typeof item.a === 'string' ? item.a : '#',
           target: typeof item.a === 'string' ? '_blank' : null,
           disabled: false,
+          id: item.t.toLowerCase().replace(/[^\w]/g, '_'),
         };
         if (item.isPending && item.isPending()) {
-          attrs.onclick = e => e.preventDefault();
+          attrs.onclick = (e) => e.preventDefault();
           css = '.pending';
         }
         if (item.internalUserOnly && !globals.isInternalUser) {
           continue;
         }
+        if (item.checkMetatracingEnabled || item.checkMetatracingDisabled) {
+          const engine = getCurrentEngine();
+          if (!engine) continue;
+          if (item.checkMetatracingEnabled === true &&
+              !engine.isMetatracingEnabled()) {
+            continue;
+          }
+          if (item.checkMetatracingDisabled === true &&
+              engine.isMetatracingEnabled()) {
+            continue;
+          }
+          if (item.checkMetatracingDisabled &&
+              !highPrecisionTimersAvailable()) {
+            attrs.disabled = true;
+          }
+        }
         if (item.checkDownloadDisabled && !isDownloadable()) {
           attrs = {
-            onclick: e => {
+            onclick: (e) => {
               e.preventDefault();
               alert('Can not download external trace.');
             },
             href: '#',
             target: null,
             disabled: true,
+            id: '',
           };
         }
         vdomItems.push(m(
@@ -891,61 +958,34 @@ export class Sidebar implements m.ClassComponent {
                 onclick: () => {
                   section.expanded = !section.expanded;
                   globals.rafScheduler.scheduleFullRedraw();
-                }
+                },
               },
               m('h1', {title: section.summary}, section.title),
               m('h2', section.summary)),
             m('.section-content', m('ul', vdomItems))));
     }
-    if (globals.state.videoEnabled) {
-      const videoVdomItems = [];
-      for (const item of vidSection.items) {
-        videoVdomItems.push(
-          m('li',
-            m(`a`,
-              {
-                onclick: typeof item.a === 'function' ? item.a : null,
-                href: typeof item.a === 'string' ? item.a : '#',
-              },
-              m('i.material-icons', item.i),
-              item.t)));
-      }
-      vdomSections.push(
-        m(`section${vidSection.expanded ? '.expanded' : ''}`,
-          m('.section-header',
-            {
-              onclick: () => {
-                vidSection.expanded = !vidSection.expanded;
-                globals.rafScheduler.scheduleFullRedraw();
-              }
-            },
-            m('h1', vidSection.title),
-            m('h2', vidSection.summary), ),
-          m('.section-content', m('ul', videoVdomItems))));
-    }
     return m(
         'nav.sidebar',
         {
-          class: globals.frontendLocalState.sidebarVisible ? 'show-sidebar' :
-                                                             'hide-sidebar',
+          class: globals.state.sidebarVisible ? 'show-sidebar' : 'hide-sidebar',
           // 150 here matches --sidebar-timing in the css.
           ontransitionstart: () => this._redrawWhileAnimating.start(150),
           ontransitionend: () => this._redrawWhileAnimating.stop(),
         },
+        shouldShowHiringBanner() ? m(HiringBanner) : null,
         m(
-            `header.${globals.channel}`,
+            `header.${getCurrentChannel()}`,
             m(`img[src=${globals.root}assets/brand.png].brand`),
             m('button.sidebar-button',
               {
                 onclick: () => {
-                  globals.frontendLocalState.toggleSidebar();
+                  globals.dispatch(Actions.toggleSidebar({}));
                 },
               },
               m('i.material-icons',
                 {
-                  title: globals.frontendLocalState.sidebarVisible ?
-                      'Hide menu' :
-                      'Show menu',
+                  title: globals.state.sidebarVisible ? 'Hide menu' :
+                                                        'Show menu',
                 },
                 'menu')),
             ),
@@ -969,7 +1009,7 @@ function createTraceLink(title: string, url: string) {
     href: url,
     title: 'Click to copy the URL',
     target: '_blank',
-    onclick: onClickCopy(url)
+    onclick: onClickCopy(url),
   };
   return m('a.trace-file-name', linkProps, title);
 }

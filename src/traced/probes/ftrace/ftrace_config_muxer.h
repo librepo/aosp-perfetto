@@ -20,6 +20,7 @@
 #include <map>
 #include <set>
 
+#include "src/kernel_utils/syscall_table.h"
 #include "src/traced/probes/ftrace/compact_sched.h"
 #include "src/traced/probes/ftrace/ftrace_config_utils.h"
 #include "src/traced/probes/ftrace/ftrace_controller.h"
@@ -28,15 +29,25 @@
 
 namespace perfetto {
 
+namespace protos {
+namespace pbzero {
+enum FtraceClock : int32_t;
+}  // namespace pbzero
+}  // namespace protos
+
+struct FtraceSetupErrors;
+
 // State held by the muxer per data source, used to parse ftrace according to
 // that data source's config.
 struct FtraceDataSourceConfig {
   FtraceDataSourceConfig(EventFilter _event_filter,
+                         EventFilter _syscall_filter,
                          CompactSchedConfig _compact_sched,
                          std::vector<std::string> _atrace_apps,
                          std::vector<std::string> _atrace_categories,
                          bool _symbolize_ksyms)
       : event_filter(std::move(_event_filter)),
+        syscall_filter(std::move(_syscall_filter)),
         compact_sched(_compact_sched),
         atrace_apps(std::move(_atrace_apps)),
         atrace_categories(std::move(_atrace_categories)),
@@ -45,6 +56,10 @@ struct FtraceDataSourceConfig {
   // The event filter allows to quickly check if a certain ftrace event with id
   // x is enabled for this data source.
   EventFilter event_filter;
+
+  // Specifies the syscalls (by id) that are enabled for this data source. An
+  // empty filter implies all events are enabled.
+  EventFilter syscall_filter;
 
   // Configuration of the optional compact encoding of scheduling events.
   const CompactSchedConfig compact_sched;
@@ -71,11 +86,12 @@ struct FtraceDataSourceConfig {
 // When you are finished with a config you can signal that with |RemoveConfig|.
 class FtraceConfigMuxer {
  public:
-  // The FtraceConfigMuxer and ProtoTranslationTable
+  // The FtraceProcfs and ProtoTranslationTable
   // should outlive this instance.
   FtraceConfigMuxer(
       FtraceProcfs* ftrace,
       ProtoTranslationTable* table,
+      SyscallTable syscalls,
       std::map<std::string, std::vector<GroupAndName>> vendor_events);
   virtual ~FtraceConfigMuxer();
 
@@ -87,7 +103,8 @@ class FtraceConfigMuxer {
   // (if you enable an atrace category we try to give you the matching events).
   // If someone else is tracing we won't touch atrace (since it resets the
   // buffer).
-  FtraceConfigId SetupConfig(const FtraceConfig& request);
+  FtraceConfigId SetupConfig(const FtraceConfig& request,
+                             FtraceSetupErrors* = nullptr);
 
   // Activate ftrace for the given config (if not already active).
   bool ActivateConfig(FtraceConfigId);
@@ -109,6 +126,10 @@ class FtraceConfigMuxer {
     SetupClock(request);
   }
 
+  protos::pbzero::FtraceClock ftrace_clock() const {
+    return current_state_.ftrace_clock;
+  }
+
   std::set<GroupAndName> GetFtraceEventsForTesting(
       const FtraceConfig& request,
       const ProtoTranslationTable* table) {
@@ -119,17 +140,25 @@ class FtraceConfigMuxer {
     return &current_state_.ftrace_events;
   }
 
+  const std::set<size_t>& GetSyscallFilterForTesting() const {
+    return current_state_.syscall_filter;
+  }
+
  private:
   static bool StartAtrace(const std::vector<std::string>& apps,
-                          const std::vector<std::string>& categories);
+                          const std::vector<std::string>& categories,
+                          std::string* atrace_errors);
 
   struct FtraceState {
     EventFilter ftrace_events;
+    std::set<size_t> syscall_filter;
+
     // Used only in Android for ATRACE_EVENT/os.Trace() userspace
     std::vector<std::string> atrace_apps;
     std::vector<std::string> atrace_categories;
     size_t cpu_buffer_size_pages = 0;
     bool atrace_on = false;
+    protos::pbzero::FtraceClock ftrace_clock{};
   };
 
   FtraceConfigMuxer(const FtraceConfigMuxer&) = delete;
@@ -137,7 +166,7 @@ class FtraceConfigMuxer {
 
   void SetupClock(const FtraceConfig& request);
   void SetupBufferSize(const FtraceConfig& request);
-  void UpdateAtrace(const FtraceConfig& request);
+  void UpdateAtrace(const FtraceConfig& request, std::string* atrace_errors);
   void DisableAtrace();
 
   // This processes the config to get the exact events.
@@ -147,11 +176,30 @@ class FtraceConfigMuxer {
   std::set<GroupAndName> GetFtraceEvents(const FtraceConfig& request,
                                          const ProtoTranslationTable*);
 
+  // Returns true if the event filter has at least one event from group.
+  bool FilterHasGroup(const EventFilter& filter, const std::string& group);
+
+  // Configs have three states:
+  // 1. The config does not include raw_syscall ftrace events (empty filter).
+  // 2. The config has at least one raw_syscall ftrace events, then either:
+  //   a. The syscall_events is left empty (match all events).
+  //   b. The syscall_events is non-empty (match only those events).
+  EventFilter BuildSyscallFilter(const EventFilter& ftrace_filter,
+                                 const FtraceConfig& request);
+
+  // Updates the ftrace syscall filters such that they satisfy all ds_configs_
+  // and the extra_syscalls provided here. The filter is set to be the union of
+  // all configs meaning no config will lose events, but concurrent configs can
+  // see additional events. You may provide a syscall filter during SetUpConfig
+  // so the filter can be updated before ds_configs_.
+  bool SetSyscallEventFilter(const EventFilter& extra_syscalls);
+
   FtraceConfigId GetNextId();
 
   FtraceConfigId last_id_ = 1;
   FtraceProcfs* ftrace_;
   ProtoTranslationTable* table_;
+  SyscallTable syscalls_;
 
   FtraceState current_state_;
 

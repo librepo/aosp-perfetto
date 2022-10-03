@@ -21,16 +21,21 @@
 #include "src/trace_processor/importers/common/args_tracker.h"
 #include "src/trace_processor/importers/common/process_tracker.h"
 #include "src/trace_processor/importers/ftrace/binder_tracker.h"
+#include "src/trace_processor/importers/ftrace/thread_state_tracker.h"
+#include "src/trace_processor/importers/i2c/i2c_tracker.h"
 #include "src/trace_processor/importers/proto/async_track_set_tracker.h"
+#include "src/trace_processor/importers/proto/metadata_tracker.h"
 #include "src/trace_processor/importers/syscalls/syscall_tracker.h"
 #include "src/trace_processor/importers/systrace/systrace_parser.h"
 #include "src/trace_processor/storage/stats.h"
 #include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/types/softirq_action.h"
+#include "src/trace_processor/types/tcp_state.h"
 
 #include "protos/perfetto/common/gpu_counter_descriptor.pbzero.h"
 #include "protos/perfetto/trace/ftrace/binder.pbzero.h"
 #include "protos/perfetto/trace/ftrace/cpuhp.pbzero.h"
+#include "protos/perfetto/trace/ftrace/cros_ec.pbzero.h"
 #include "protos/perfetto/trace/ftrace/dmabuf_heap.pbzero.h"
 #include "protos/perfetto/trace/ftrace/dpu.pbzero.h"
 #include "protos/perfetto/trace/ftrace/fastrpc.pbzero.h"
@@ -40,12 +45,14 @@
 #include "protos/perfetto/trace/ftrace/g2d.pbzero.h"
 #include "protos/perfetto/trace/ftrace/generic.pbzero.h"
 #include "protos/perfetto/trace/ftrace/gpu_mem.pbzero.h"
+#include "protos/perfetto/trace/ftrace/i2c.pbzero.h"
 #include "protos/perfetto/trace/ftrace/ion.pbzero.h"
 #include "protos/perfetto/trace/ftrace/irq.pbzero.h"
 #include "protos/perfetto/trace/ftrace/kmem.pbzero.h"
 #include "protos/perfetto/trace/ftrace/lowmemorykiller.pbzero.h"
 #include "protos/perfetto/trace/ftrace/mali.pbzero.h"
 #include "protos/perfetto/trace/ftrace/mm_event.pbzero.h"
+#include "protos/perfetto/trace/ftrace/net.pbzero.h"
 #include "protos/perfetto/trace/ftrace/oom.pbzero.h"
 #include "protos/perfetto/trace/ftrace/power.pbzero.h"
 #include "protos/perfetto/trace/ftrace/raw_syscalls.pbzero.h"
@@ -53,9 +60,14 @@
 #include "protos/perfetto/trace/ftrace/scm.pbzero.h"
 #include "protos/perfetto/trace/ftrace/sde.pbzero.h"
 #include "protos/perfetto/trace/ftrace/signal.pbzero.h"
+#include "protos/perfetto/trace/ftrace/skb.pbzero.h"
+#include "protos/perfetto/trace/ftrace/sock.pbzero.h"
 #include "protos/perfetto/trace/ftrace/systrace.pbzero.h"
 #include "protos/perfetto/trace/ftrace/task.pbzero.h"
+#include "protos/perfetto/trace/ftrace/tcp.pbzero.h"
 #include "protos/perfetto/trace/ftrace/thermal.pbzero.h"
+#include "protos/perfetto/trace/ftrace/ufs.pbzero.h"
+#include "protos/perfetto/trace/ftrace/vmscan.pbzero.h"
 #include "protos/perfetto/trace/ftrace/workqueue.pbzero.h"
 #include "protos/perfetto/trace/interned_data/interned_data.pbzero.h"
 
@@ -66,11 +78,6 @@ namespace {
 
 using protozero::ConstBytes;
 using protozero::ProtoDecoder;
-
-// kthreadd is the parent process for all kernel threads and always has
-// pid == 2 on Linux and Android.
-const uint32_t kKthreaddPid = 2;
-const char kKthreaddName[] = "kthreadd";
 
 struct FtraceEventAndFieldId {
   uint32_t event_id;
@@ -95,16 +102,116 @@ constexpr auto kKernelFunctionFields = std::array<FtraceEventAndFieldId, 3>{
          protos::pbzero::FtraceEvent::kWorkqueueQueueWorkFieldNumber,
          protos::pbzero::WorkqueueQueueWorkFtraceEvent::kFunctionFieldNumber}}};
 
+std::string GetUfsCmdString(uint32_t ufsopcode, uint32_t gid) {
+  std::string buffer;
+  switch (ufsopcode) {
+    case 4:
+      buffer = "FORMAT UNIT";
+      break;
+    case 18:
+      buffer = "INQUIRY";
+      break;
+    case 85:
+      buffer = "MODE SELECT (10)";
+      break;
+    case 90:
+      buffer = "MODE SENSE (10)";
+      break;
+    case 52:
+      buffer = "PRE-FETCH (10)";
+      break;
+    case 144:
+      buffer = "PRE-FETCH (16)";
+      break;
+    case 8:
+      buffer = "READ (6)";
+      break;
+    case 40:
+      buffer = "READ (10)";
+      break;
+    case 136:
+      buffer = "READ (16)";
+      break;
+    case 60:
+      buffer = "READ BUFFER";
+      break;
+    case 37:
+      buffer = "READ CAPACITY (10)";
+      break;
+    case 158:
+      buffer = "READ CAPACITY (16)";
+      break;
+    case 160:
+      buffer = "REPORT LUNS";
+      break;
+    case 3:
+      buffer = "REQUEST SENSE";
+      break;
+    case 162:
+      buffer = "SECURITY PROTOCOL IN";
+      break;
+    case 181:
+      buffer = "SECURITY PROTOCOL OUT";
+      break;
+    case 29:
+      buffer = "SEND DIAGNOSTIC";
+      break;
+    case 27:
+      buffer = "START STOP UNIT";
+      break;
+    case 53:
+      buffer = "SYNCHRONIZE CACHE (10)";
+      break;
+    case 145:
+      buffer = "SYNCHRONIZE CACHE (16)";
+      break;
+    case 0:
+      buffer = "TEST UNIT READY";
+      break;
+    case 66:
+      buffer = "UNMAP";
+      break;
+    case 47:
+      buffer = "VERIFY";
+      break;
+    case 10:
+      buffer = "WRITE (6)";
+      break;
+    case 42:
+      buffer = "WRITE (10)";
+      break;
+    case 138:
+      buffer = "WRITE (16)";
+      break;
+    case 59:
+      buffer = "WRITE BUFFER";
+      break;
+    default:
+      buffer = "UNDEFINED";
+      break;
+  }
+  if (gid > 0) {
+    base::StackString<32> gid_str(" (GID=0x%x)", gid);
+    buffer = buffer + gid_str.c_str();
+  }
+  return buffer;
+}
 }  // namespace
 
 FtraceParser::FtraceParser(TraceProcessorContext* context)
     : context_(context),
       rss_stat_tracker_(context),
+      drm_tracker_(context),
+      iostat_tracker_(context),
       sched_wakeup_name_id_(context->storage->InternString("sched_wakeup")),
       sched_waking_name_id_(context->storage->InternString("sched_waking")),
+      cpu_id_(context->storage->InternString("cpu")),
       cpu_freq_name_id_(context->storage->InternString("cpufreq")),
       gpu_freq_name_id_(context->storage->InternString("gpufreq")),
       cpu_idle_name_id_(context->storage->InternString("cpuidle")),
+      suspend_resume_name_id_(
+          context->storage->InternString("Suspend/Resume Latency")),
+      kfree_skb_name_id_(context->storage->InternString("Kfree Skb IP Prot")),
       ion_total_id_(context->storage->InternString("mem.ion")),
       ion_change_id_(context->storage->InternString("mem.ion_change")),
       ion_buffer_id_(context->storage->InternString("mem.ion_buffer")),
@@ -124,7 +231,22 @@ FtraceParser::FtraceParser(TraceProcessorContext* context)
       oom_kill_id_(context_->storage->InternString("mem.oom_kill")),
       workqueue_id_(context_->storage->InternString("workqueue")),
       irq_id_(context_->storage->InternString("irq")),
+      tcp_state_id_(context_->storage->InternString("tcp_state")),
+      tcp_event_id_(context_->storage->InternString("tcp_event")),
+      protocol_arg_id_(context_->storage->InternString("protocol")),
+      napi_gro_id_(context_->storage->InternString("napi_gro")),
+      tcp_retransmited_name_id_(
+          context_->storage->InternString("TCP Retransmit Skb")),
       ret_arg_id_(context_->storage->InternString("ret")),
+      len_arg_id_(context->storage->InternString("len")),
+      direct_reclaim_nr_reclaimed_id_(
+          context->storage->InternString("direct_reclaim_nr_reclaimed")),
+      direct_reclaim_order_id_(
+          context->storage->InternString("direct_reclaim_order")),
+      direct_reclaim_may_writepage_id_(
+          context->storage->InternString("direct_reclaim_may_writepage")),
+      direct_reclaim_gfp_flags_id_(
+          context->storage->InternString("direct_reclaim_gfp_flags")),
       vec_arg_id_(context->storage->InternString("vec")),
       gpu_mem_total_name_id_(context->storage->InternString("GPU Memory")),
       gpu_mem_total_unit_id_(context->storage->InternString(
@@ -133,10 +255,16 @@ FtraceParser::FtraceParser(TraceProcessorContext* context)
           "Total GPU memory used by the entire system")),
       gpu_mem_total_proc_desc_id_(context->storage->InternString(
           "Total GPU memory used by this process")),
-      sched_blocked_reason_id_(
-          context->storage->InternString("sched_blocked_reason")),
       io_wait_id_(context->storage->InternString("io_wait")),
-      function_id_(context->storage->InternString("function")) {
+      function_id_(context->storage->InternString("function")),
+      waker_utid_id_(context->storage->InternString("waker_utid")),
+      cros_ec_arg_num_id_(context->storage->InternString("ec_num")),
+      cros_ec_arg_ec_id_(context->storage->InternString("ec_delta")),
+      cros_ec_arg_sample_ts_id_(context->storage->InternString("sample_ts")),
+      ufs_clkgating_id_(context->storage->InternString(
+          "io.ufs.clkgating (OFF:0/REQ_OFF/REQ_ON/ON:3)")),
+      ufs_command_count_id_(
+          context->storage->InternString("io.ufs.command.count")) {
   // Build the lookup table for the strings inside ftrace events (e.g. the
   // name of ftrace event fields and the names of their args).
   for (size_t i = 0; i < GetDescriptorsSize(); i++) {
@@ -212,8 +340,14 @@ FtraceParser::FtraceParser(TraceProcessorContext* context)
 
 void FtraceParser::ParseFtraceStats(ConstBytes blob) {
   protos::pbzero::FtraceStats::Decoder evt(blob.data, blob.size);
-  size_t phase =
-      evt.phase() == protos::pbzero::FtraceStats_Phase_END_OF_TRACE ? 1 : 0;
+  bool is_start =
+      evt.phase() == protos::pbzero::FtraceStats::Phase::START_OF_TRACE;
+  bool is_end = evt.phase() == protos::pbzero::FtraceStats::Phase::END_OF_TRACE;
+  if (!is_start && !is_end) {
+    PERFETTO_ELOG("Ignoring unknown ftrace stats phase %d", evt.phase());
+    return;
+  }
+  size_t phase = is_end ? 1 : 0;
 
   // This code relies on the fact that each ftrace_cpu_XXX_end event is
   // just after the corresponding ftrace_cpu_XXX_begin event.
@@ -227,15 +361,81 @@ void FtraceParser::ParseFtraceStats(ConstBytes blob) {
   for (auto it = evt.cpu_stats(); it; ++it) {
     protos::pbzero::FtraceCpuStats::Decoder cpu_stats(*it);
     int cpu = static_cast<int>(cpu_stats.cpu());
+
+    int64_t entries = static_cast<int64_t>(cpu_stats.entries());
+    int64_t overrun = static_cast<int64_t>(cpu_stats.overrun());
+    int64_t commit_overrun = static_cast<int64_t>(cpu_stats.commit_overrun());
+    int64_t bytes_read = static_cast<int64_t>(cpu_stats.bytes_read());
+    int64_t dropped_events = static_cast<int64_t>(cpu_stats.dropped_events());
+    int64_t read_events = static_cast<int64_t>(cpu_stats.read_events());
+    int64_t now_ts = static_cast<int64_t>(cpu_stats.now_ts() * 1e9);
+
     storage->SetIndexedStats(stats::ftrace_cpu_entries_begin + phase, cpu,
-                             static_cast<int64_t>(cpu_stats.entries()));
+                             entries);
     storage->SetIndexedStats(stats::ftrace_cpu_overrun_begin + phase, cpu,
-                             static_cast<int64_t>(cpu_stats.overrun()));
+                             overrun);
     storage->SetIndexedStats(stats::ftrace_cpu_commit_overrun_begin + phase,
-                             cpu,
-                             static_cast<int64_t>(cpu_stats.commit_overrun()));
+                             cpu, commit_overrun);
     storage->SetIndexedStats(stats::ftrace_cpu_bytes_read_begin + phase, cpu,
-                             static_cast<int64_t>(cpu_stats.bytes_read()));
+                             bytes_read);
+    storage->SetIndexedStats(stats::ftrace_cpu_dropped_events_begin + phase,
+                             cpu, dropped_events);
+    storage->SetIndexedStats(stats::ftrace_cpu_read_events_begin + phase, cpu,
+                             read_events);
+    storage->SetIndexedStats(stats::ftrace_cpu_now_ts_begin + phase, cpu,
+                             now_ts);
+
+    if (is_end) {
+      auto opt_entries_begin =
+          storage->GetIndexedStats(stats::ftrace_cpu_entries_begin, cpu);
+      if (opt_entries_begin) {
+        int64_t delta_entries = entries - opt_entries_begin.value();
+        storage->SetIndexedStats(stats::ftrace_cpu_entries_delta, cpu,
+                                 delta_entries);
+      }
+
+      auto opt_overrun_begin =
+          storage->GetIndexedStats(stats::ftrace_cpu_overrun_begin, cpu);
+      if (opt_overrun_begin) {
+        int64_t delta_overrun = overrun - opt_overrun_begin.value();
+        storage->SetIndexedStats(stats::ftrace_cpu_overrun_delta, cpu,
+                                 delta_overrun);
+      }
+
+      auto opt_commit_overrun_begin =
+          storage->GetIndexedStats(stats::ftrace_cpu_commit_overrun_begin, cpu);
+      if (opt_commit_overrun_begin) {
+        int64_t delta_commit_overrun =
+            commit_overrun - opt_commit_overrun_begin.value();
+        storage->SetIndexedStats(stats::ftrace_cpu_commit_overrun_delta, cpu,
+                                 delta_commit_overrun);
+      }
+
+      auto opt_bytes_read_begin =
+          storage->GetIndexedStats(stats::ftrace_cpu_bytes_read_begin, cpu);
+      if (opt_bytes_read_begin) {
+        int64_t delta_bytes_read = bytes_read - opt_bytes_read_begin.value();
+        storage->SetIndexedStats(stats::ftrace_cpu_bytes_read_delta, cpu,
+                                 delta_bytes_read);
+      }
+
+      auto opt_dropped_events_begin =
+          storage->GetIndexedStats(stats::ftrace_cpu_dropped_events_begin, cpu);
+      if (opt_dropped_events_begin) {
+        int64_t delta_dropped_events =
+            dropped_events - opt_dropped_events_begin.value();
+        storage->SetIndexedStats(stats::ftrace_cpu_dropped_events_delta, cpu,
+                                 delta_dropped_events);
+      }
+
+      auto opt_read_events_begin =
+          storage->GetIndexedStats(stats::ftrace_cpu_read_events_begin, cpu);
+      if (opt_read_events_begin) {
+        int64_t delta_read_events = read_events - opt_read_events_begin.value();
+        storage->SetIndexedStats(stats::ftrace_cpu_read_events_delta, cpu,
+                                 delta_read_events);
+      }
+    }
 
     // oldest_event_ts can often be set to very high values, possibly because
     // of wrapping. Ensure that we are not overflowing to avoid ubsan
@@ -255,81 +455,46 @@ void FtraceParser::ParseFtraceStats(ConstBytes blob) {
       storage->SetIndexedStats(stats::ftrace_cpu_oldest_event_ts_begin + phase,
                                cpu, static_cast<int64_t>(oldest_event_ts));
     }
+  }
 
-    storage->SetIndexedStats(stats::ftrace_cpu_now_ts_begin + phase, cpu,
-                             static_cast<int64_t>(cpu_stats.now_ts() * 1e9));
-    storage->SetIndexedStats(stats::ftrace_cpu_dropped_events_begin + phase,
-                             cpu,
-                             static_cast<int64_t>(cpu_stats.dropped_events()));
-    storage->SetIndexedStats(stats::ftrace_cpu_read_events_begin + phase, cpu,
-                             static_cast<int64_t>(cpu_stats.read_events()));
+  // Compute atrace + ftrace setup errors. We do two things here:
+  // 1. We add up all the errors and put the counter in the stats table (which
+  //    can hold only numerals). This will raise an orange flag in the UI.
+  // 2. We concatenate together all the errors in a string and put that in the
+  //    medatata table.
+  // Both will be reported in the 'Info & stats' page in the UI.
+  if (is_start) {
+    std::string error_str;
+    for (auto it = evt.failed_ftrace_events(); it; ++it) {
+      storage->IncrementStats(stats::ftrace_setup_errors, 1);
+      error_str += "Ftrace event failed: " + it->as_std_string() + "\n";
+    }
+    for (auto it = evt.unknown_ftrace_events(); it; ++it) {
+      storage->IncrementStats(stats::ftrace_setup_errors, 1);
+      error_str += "Ftrace event unknown: " + it->as_std_string() + "\n";
+    }
+    if (evt.atrace_errors().size > 0) {
+      storage->IncrementStats(stats::ftrace_setup_errors, 1);
+      error_str += "Atrace failures: " + evt.atrace_errors().ToStdString();
+    }
+    auto error_str_id = storage->InternString(base::StringView(error_str));
+    context_->metadata_tracker->SetMetadata(metadata::ftrace_setup_errors,
+                                            Variadic::String(error_str_id));
   }
 }
 
-PERFETTO_ALWAYS_INLINE
 util::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
-                                            const TimestampedTracePiece& ttp) {
-  int64_t ts = ttp.timestamp;
-
-  // On the first ftrace packet, check the metadata table for the
-  // ts of the event which is specified in the config. If it exists we can use
-  // it to filter out ftrace packets which happen earlier than it.
-  if (PERFETTO_UNLIKELY(!has_seen_first_ftrace_packet_)) {
-    DropFtraceDataBefore drop_before = context_->config.drop_ftrace_data_before;
-    switch (drop_before) {
-      case DropFtraceDataBefore::kNoDrop: {
-        drop_ftrace_data_before_ts_ = 0;
-        break;
-      }
-      case DropFtraceDataBefore::kAllDataSourcesStarted:
-      case DropFtraceDataBefore::kTracingStarted: {
-        metadata::KeyId event_key =
-            drop_before == DropFtraceDataBefore::kAllDataSourcesStarted
-                ? metadata::all_data_source_started_ns
-                : metadata::tracing_started_ns;
-        const auto& metadata = context_->storage->metadata_table();
-        base::Optional<uint32_t> opt_row =
-            metadata.name().IndexOf(metadata::kNames[event_key]);
-        if (opt_row) {
-          drop_ftrace_data_before_ts_ = *metadata.int_value()[*opt_row];
-        }
-        break;
-      }
-    }
-    has_seen_first_ftrace_packet_ = true;
-  }
-
+                                            int64_t ts,
+                                            const FtraceEventData& data) {
+  MaybeOnFirstFtraceEvent();
   if (PERFETTO_UNLIKELY(ts < drop_ftrace_data_before_ts_)) {
     context_->storage->IncrementStats(
         stats::ftrace_packet_before_tracing_start);
     return util::OkStatus();
   }
-
   using protos::pbzero::FtraceEvent;
-  SchedEventTracker* sched_tracker = SchedEventTracker::GetOrCreate(context_);
-
-  // Handle the (optional) alternative encoding format for sched_switch.
-  if (ttp.type == TimestampedTracePiece::Type::kInlineSchedSwitch) {
-    const auto& event = ttp.sched_switch;
-    sched_tracker->PushSchedSwitchCompact(cpu, ts, event.prev_state,
-                                          static_cast<uint32_t>(event.next_pid),
-                                          event.next_prio, event.next_comm);
-    return util::OkStatus();
-  }
-
-  // Handle the (optional) alternative encoding format for sched_waking.
-  if (ttp.type == TimestampedTracePiece::Type::kInlineSchedWaking) {
-    const auto& event = ttp.sched_waking;
-    sched_tracker->PushSchedWakingCompact(
-        cpu, ts, static_cast<uint32_t>(event.pid), event.target_cpu, event.prio,
-        event.comm);
-    return util::OkStatus();
-  }
-
-  PERFETTO_DCHECK(ttp.type == TimestampedTracePiece::Type::kFtraceEvent);
-  const TraceBlobView& event = ttp.ftrace_event.event;
-  PacketSequenceStateGeneration* seq_state =
-      ttp.ftrace_event.sequence_state.get();
+  const TraceBlobView& event = data.event;
+  PacketSequenceStateGeneration* seq_state = data.sequence_state.get();
   ProtoDecoder decoder(event.data(), event.length());
   uint64_t raw_pid = 0;
   if (auto pid_field = decoder.FindField(FtraceEvent::kPidFieldNumber)) {
@@ -345,217 +510,311 @@ util::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
     if (is_metadata_field)
       continue;
 
-    ConstBytes data = fld.as_bytes();
+    ConstBytes fld_bytes = fld.as_bytes();
     if (fld.id() == FtraceEvent::kGenericFieldNumber) {
-      ParseGenericFtrace(ts, cpu, pid, data);
+      ParseGenericFtrace(ts, cpu, pid, fld_bytes);
     } else if (fld.id() != FtraceEvent::kSchedSwitchFieldNumber) {
       // sched_switch parsing populates the raw table by itself
-      ParseTypedFtraceToRaw(fld.id(), ts, cpu, pid, data, seq_state);
+      ParseTypedFtraceToRaw(fld.id(), ts, cpu, pid, fld_bytes, seq_state);
     }
 
     switch (fld.id()) {
       case FtraceEvent::kSchedSwitchFieldNumber: {
-        ParseSchedSwitch(cpu, ts, data);
-        break;
-      }
-      case FtraceEvent::kSchedWakeupFieldNumber: {
-        ParseSchedWakeup(ts, data);
+        ParseSchedSwitch(cpu, ts, fld_bytes);
         break;
       }
       case FtraceEvent::kSchedWakingFieldNumber: {
-        ParseSchedWaking(ts, data);
+        ParseSchedWaking(ts, pid, fld_bytes);
         break;
       }
       case FtraceEvent::kSchedProcessFreeFieldNumber: {
-        ParseSchedProcessFree(ts, data);
+        ParseSchedProcessFree(ts, fld_bytes);
         break;
       }
       case FtraceEvent::kCpuFrequencyFieldNumber: {
-        ParseCpuFreq(ts, data);
+        ParseCpuFreq(ts, fld_bytes);
         break;
       }
       case FtraceEvent::kGpuFrequencyFieldNumber: {
-        ParseGpuFreq(ts, data);
+        ParseGpuFreq(ts, fld_bytes);
         break;
       }
       case FtraceEvent::kCpuIdleFieldNumber: {
-        ParseCpuIdle(ts, data);
+        ParseCpuIdle(ts, fld_bytes);
         break;
       }
       case FtraceEvent::kPrintFieldNumber: {
-        ParsePrint(ts, pid, data);
+        ParsePrint(ts, pid, fld_bytes);
         break;
       }
       case FtraceEvent::kZeroFieldNumber: {
-        ParseZero(ts, pid, data);
+        ParseZero(ts, pid, fld_bytes);
         break;
       }
+      case FtraceEvent::kRssStatThrottledFieldNumber:
       case FtraceEvent::kRssStatFieldNumber: {
-        rss_stat_tracker_.ParseRssStat(ts, pid, data);
+        rss_stat_tracker_.ParseRssStat(ts, fld.id(), pid, fld_bytes);
         break;
       }
       case FtraceEvent::kIonHeapGrowFieldNumber: {
-        ParseIonHeapGrowOrShrink(ts, pid, data, true);
+        ParseIonHeapGrowOrShrink(ts, pid, fld_bytes, true);
         break;
       }
       case FtraceEvent::kIonHeapShrinkFieldNumber: {
-        ParseIonHeapGrowOrShrink(ts, pid, data, false);
+        ParseIonHeapGrowOrShrink(ts, pid, fld_bytes, false);
         break;
       }
       case FtraceEvent::kIonStatFieldNumber: {
-        ParseIonStat(ts, pid, data);
+        ParseIonStat(ts, pid, fld_bytes);
         break;
       }
       case FtraceEvent::kDmaHeapStatFieldNumber: {
-        ParseDmaHeapStat(ts, pid, data);
+        ParseDmaHeapStat(ts, pid, fld_bytes);
         break;
       }
       case FtraceEvent::kSignalGenerateFieldNumber: {
-        ParseSignalGenerate(ts, data);
+        ParseSignalGenerate(ts, fld_bytes);
         break;
       }
       case FtraceEvent::kSignalDeliverFieldNumber: {
-        ParseSignalDeliver(ts, pid, data);
-        break;
-      }
-      case FtraceEvent::kLowmemoryKillFieldNumber: {
-        ParseLowmemoryKill(ts, data);
+        ParseSignalDeliver(ts, pid, fld_bytes);
         break;
       }
       case FtraceEvent::kOomScoreAdjUpdateFieldNumber: {
-        ParseOOMScoreAdjUpdate(ts, data);
+        ParseOOMScoreAdjUpdate(ts, fld_bytes);
         break;
       }
       case FtraceEvent::kMarkVictimFieldNumber: {
-        ParseOOMKill(ts, data);
+        ParseOOMKill(ts, fld_bytes);
         break;
       }
       case FtraceEvent::kMmEventRecordFieldNumber: {
-        ParseMmEventRecord(ts, pid, data);
+        ParseMmEventRecord(ts, pid, fld_bytes);
         break;
       }
       case FtraceEvent::kSysEnterFieldNumber: {
-        ParseSysEvent(ts, pid, true, data);
+        ParseSysEvent(ts, pid, true, fld_bytes);
         break;
       }
       case FtraceEvent::kSysExitFieldNumber: {
-        ParseSysEvent(ts, pid, false, data);
+        ParseSysEvent(ts, pid, false, fld_bytes);
         break;
       }
       case FtraceEvent::kTaskNewtaskFieldNumber: {
-        ParseTaskNewTask(ts, pid, data);
+        ParseTaskNewTask(ts, pid, fld_bytes);
         break;
       }
       case FtraceEvent::kTaskRenameFieldNumber: {
-        ParseTaskRename(data);
+        ParseTaskRename(fld_bytes);
         break;
       }
       case FtraceEvent::kBinderTransactionFieldNumber: {
-        ParseBinderTransaction(ts, pid, data);
+        ParseBinderTransaction(ts, pid, fld_bytes);
         break;
       }
       case FtraceEvent::kBinderTransactionReceivedFieldNumber: {
-        ParseBinderTransactionReceived(ts, pid, data);
+        ParseBinderTransactionReceived(ts, pid, fld_bytes);
         break;
       }
       case FtraceEvent::kBinderTransactionAllocBufFieldNumber: {
-        ParseBinderTransactionAllocBuf(ts, pid, data);
+        ParseBinderTransactionAllocBuf(ts, pid, fld_bytes);
         break;
       }
       case FtraceEvent::kBinderLockFieldNumber: {
-        ParseBinderLock(ts, pid, data);
+        ParseBinderLock(ts, pid, fld_bytes);
         break;
       }
       case FtraceEvent::kBinderUnlockFieldNumber: {
-        ParseBinderUnlock(ts, pid, data);
+        ParseBinderUnlock(ts, pid, fld_bytes);
         break;
       }
       case FtraceEvent::kBinderLockedFieldNumber: {
-        ParseBinderLocked(ts, pid, data);
+        ParseBinderLocked(ts, pid, fld_bytes);
         break;
       }
       case FtraceEvent::kSdeTracingMarkWriteFieldNumber: {
-        ParseSdeTracingMarkWrite(ts, pid, data);
+        ParseSdeTracingMarkWrite(ts, pid, fld_bytes);
         break;
       }
       case FtraceEvent::kClockSetRateFieldNumber: {
-        ParseClockSetRate(ts, data);
+        ParseClockSetRate(ts, fld_bytes);
         break;
       }
       case FtraceEvent::kClockEnableFieldNumber: {
-        ParseClockEnable(ts, data);
+        ParseClockEnable(ts, fld_bytes);
         break;
       }
       case FtraceEvent::kClockDisableFieldNumber: {
-        ParseClockDisable(ts, data);
+        ParseClockDisable(ts, fld_bytes);
         break;
       }
       case FtraceEvent::kScmCallStartFieldNumber: {
-        ParseScmCallStart(ts, pid, data);
+        ParseScmCallStart(ts, pid, fld_bytes);
         break;
       }
       case FtraceEvent::kScmCallEndFieldNumber: {
-        ParseScmCallEnd(ts, pid, data);
+        ParseScmCallEnd(ts, pid, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kMmVmscanDirectReclaimBeginFieldNumber: {
+        ParseDirectReclaimBegin(ts, pid, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kMmVmscanDirectReclaimEndFieldNumber: {
+        ParseDirectReclaimEnd(ts, pid, fld_bytes);
         break;
       }
       case FtraceEvent::kWorkqueueExecuteStartFieldNumber: {
-        ParseWorkqueueExecuteStart(ts, pid, data, seq_state);
+        ParseWorkqueueExecuteStart(cpu, ts, pid, fld_bytes, seq_state);
         break;
       }
       case FtraceEvent::kWorkqueueExecuteEndFieldNumber: {
-        ParseWorkqueueExecuteEnd(ts, pid, data);
+        ParseWorkqueueExecuteEnd(ts, pid, fld_bytes);
         break;
       }
       case FtraceEvent::kIrqHandlerEntryFieldNumber: {
-        ParseIrqHandlerEntry(cpu, ts, data);
+        ParseIrqHandlerEntry(cpu, ts, fld_bytes);
         break;
       }
       case FtraceEvent::kIrqHandlerExitFieldNumber: {
-        ParseIrqHandlerExit(cpu, ts, data);
+        ParseIrqHandlerExit(cpu, ts, fld_bytes);
         break;
       }
       case FtraceEvent::kSoftirqEntryFieldNumber: {
-        ParseSoftIrqEntry(cpu, ts, data);
+        ParseSoftIrqEntry(cpu, ts, fld_bytes);
         break;
       }
       case FtraceEvent::kSoftirqExitFieldNumber: {
-        ParseSoftIrqExit(cpu, ts, data);
+        ParseSoftIrqExit(cpu, ts, fld_bytes);
         break;
       }
       case FtraceEvent::kGpuMemTotalFieldNumber: {
-        ParseGpuMemTotal(ts, data);
+        ParseGpuMemTotal(ts, fld_bytes);
         break;
       }
       case FtraceEvent::kThermalTemperatureFieldNumber: {
-        ParseThermalTemperature(ts, data);
+        ParseThermalTemperature(ts, fld_bytes);
         break;
       }
       case FtraceEvent::kCdevUpdateFieldNumber: {
-        ParseCdevUpdate(ts, data);
+        ParseCdevUpdate(ts, fld_bytes);
         break;
       }
       case FtraceEvent::kSchedBlockedReasonFieldNumber: {
-        ParseSchedBlockedReason(ts, data, seq_state);
+        ParseSchedBlockedReason(fld_bytes, seq_state);
         break;
       }
       case FtraceEvent::kFastrpcDmaStatFieldNumber: {
-        ParseFastRpcDmaStat(ts, pid, data);
+        ParseFastRpcDmaStat(ts, pid, fld_bytes);
         break;
       }
       case FtraceEvent::kG2dTracingMarkWriteFieldNumber: {
-        ParseG2dTracingMarkWrite(ts, pid, data);
+        ParseG2dTracingMarkWrite(ts, pid, fld_bytes);
         break;
       }
       case FtraceEvent::kDpuTracingMarkWriteFieldNumber: {
-        ParseDpuTracingMarkWrite(ts, pid, data);
+        ParseDpuTracingMarkWrite(ts, pid, fld_bytes);
         break;
       }
       case FtraceEvent::kMaliTracingMarkWriteFieldNumber: {
-        ParseMaliTracingMarkWrite(ts, pid, data);
+        ParseMaliTracingMarkWrite(ts, pid, fld_bytes);
         break;
       }
       case FtraceEvent::kCpuhpPauseFieldNumber: {
-        ParseCpuhpPause(ts, pid, data);
+        ParseCpuhpPause(ts, pid, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kNetifReceiveSkbFieldNumber: {
+        ParseNetifReceiveSkb(cpu, ts, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kNetDevXmitFieldNumber: {
+        ParseNetDevXmit(cpu, ts, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kInetSockSetStateFieldNumber: {
+        ParseInetSockSetState(ts, pid, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kTcpRetransmitSkbFieldNumber: {
+        ParseTcpRetransmitSkb(ts, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kNapiGroReceiveEntryFieldNumber: {
+        ParseNapiGroReceiveEntry(cpu, ts, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kNapiGroReceiveExitFieldNumber: {
+        ParseNapiGroReceiveExit(cpu, ts, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kCpuFrequencyLimitsFieldNumber: {
+        ParseCpuFrequencyLimits(ts, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kKfreeSkbFieldNumber: {
+        ParseKfreeSkb(ts, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kCrosEcSensorhubDataFieldNumber: {
+        ParseCrosEcSensorhubData(ts, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kUfshcdCommandFieldNumber: {
+        ParseUfshcdCommand(ts, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kWakeupSourceActivateFieldNumber: {
+        ParseWakeSourceActivate(ts, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kWakeupSourceDeactivateFieldNumber: {
+        ParseWakeSourceDeactivate(ts, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kUfshcdClkGatingFieldNumber: {
+        ParseUfshcdClkGating(ts, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kSuspendResumeFieldNumber: {
+        ParseSuspendResume(ts, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kDrmVblankEventFieldNumber:
+      case FtraceEvent::kDrmVblankEventDeliveredFieldNumber:
+      case FtraceEvent::kDrmSchedJobFieldNumber:
+      case FtraceEvent::kDrmRunJobFieldNumber:
+      case FtraceEvent::kDrmSchedProcessJobFieldNumber:
+      case FtraceEvent::kDmaFenceInitFieldNumber:
+      case FtraceEvent::kDmaFenceEmitFieldNumber:
+      case FtraceEvent::kDmaFenceSignaledFieldNumber:
+      case FtraceEvent::kDmaFenceWaitStartFieldNumber:
+      case FtraceEvent::kDmaFenceWaitEndFieldNumber: {
+        drm_tracker_.ParseDrm(ts, fld.id(), pid, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kF2fsIostatFieldNumber: {
+        iostat_tracker_.ParseF2fsIostat(ts, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kF2fsIostatLatencyFieldNumber: {
+        iostat_tracker_.ParseF2fsIostatLatency(ts, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kSchedCpuUtilCfsFieldNumber: {
+        ParseSchedCpuUtilCfs(ts, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kI2cReadFieldNumber: {
+        ParseI2cReadEvent(ts, pid, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kI2cWriteFieldNumber: {
+        ParseI2cWriteEvent(ts, pid, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kI2cResultFieldNumber: {
+        ParseI2cResultEvent(ts, pid, fld_bytes);
         break;
       }
       default:
@@ -565,6 +824,70 @@ util::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
 
   PERFETTO_DCHECK(!decoder.bytes_left());
   return util::OkStatus();
+}
+util::Status FtraceParser::ParseInlineSchedSwitch(
+    uint32_t cpu,
+    int64_t ts,
+    const InlineSchedSwitch& data) {
+  MaybeOnFirstFtraceEvent();
+  if (PERFETTO_UNLIKELY(ts < drop_ftrace_data_before_ts_)) {
+    context_->storage->IncrementStats(
+        stats::ftrace_packet_before_tracing_start);
+    return util::OkStatus();
+  }
+
+  using protos::pbzero::FtraceEvent;
+  SchedEventTracker* sched_tracker = SchedEventTracker::GetOrCreate(context_);
+  sched_tracker->PushSchedSwitchCompact(cpu, ts, data.prev_state,
+                                        static_cast<uint32_t>(data.next_pid),
+                                        data.next_prio, data.next_comm);
+  return util::OkStatus();
+}
+
+util::Status FtraceParser::ParseInlineSchedWaking(
+    uint32_t cpu,
+    int64_t ts,
+    const InlineSchedWaking& data) {
+  MaybeOnFirstFtraceEvent();
+  if (PERFETTO_UNLIKELY(ts < drop_ftrace_data_before_ts_)) {
+    context_->storage->IncrementStats(
+        stats::ftrace_packet_before_tracing_start);
+    return util::OkStatus();
+  }
+  using protos::pbzero::FtraceEvent;
+  SchedEventTracker* sched_tracker = SchedEventTracker::GetOrCreate(context_);
+  sched_tracker->PushSchedWakingCompact(cpu, ts,
+                                        static_cast<uint32_t>(data.pid),
+                                        data.target_cpu, data.prio, data.comm);
+  return util::OkStatus();
+}
+
+void FtraceParser::MaybeOnFirstFtraceEvent() {
+  if (PERFETTO_LIKELY(has_seen_first_ftrace_packet_)) {
+    return;
+  }
+  DropFtraceDataBefore drop_before = context_->config.drop_ftrace_data_before;
+  switch (drop_before) {
+    case DropFtraceDataBefore::kNoDrop: {
+      drop_ftrace_data_before_ts_ = 0;
+      break;
+    }
+    case DropFtraceDataBefore::kAllDataSourcesStarted:
+    case DropFtraceDataBefore::kTracingStarted: {
+      metadata::KeyId event_key =
+          drop_before == DropFtraceDataBefore::kAllDataSourcesStarted
+              ? metadata::all_data_source_started_ns
+              : metadata::tracing_started_ns;
+      const auto& metadata = context_->storage->metadata_table();
+      base::Optional<uint32_t> opt_row =
+          metadata.name().IndexOf(metadata::kNames[event_key]);
+      if (opt_row) {
+        drop_ftrace_data_before_ts_ = *metadata.int_value()[*opt_row];
+      }
+      break;
+    }
+  }
+  has_seen_first_ftrace_packet_ = true;
 }
 
 void FtraceParser::ParseGenericFtrace(int64_t ts,
@@ -612,7 +935,7 @@ void FtraceParser::ParseTypedFtraceToRaw(
     return;
   }
 
-  MessageDescriptor* m = GetMessageDescriptorForId(ftrace_id);
+  FtraceMessageDescriptor* m = GetMessageDescriptorForId(ftrace_id);
   const auto& message_strings = ftrace_message_strings_[ftrace_id];
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(tid);
   RawId id =
@@ -717,24 +1040,17 @@ void FtraceParser::ParseSchedSwitch(uint32_t cpu,
       next_pid, ss.next_comm(), ss.next_prio());
 }
 
-void FtraceParser::ParseSchedWakeup(int64_t timestamp, ConstBytes blob) {
-  protos::pbzero::SchedWakeupFtraceEvent::Decoder sw(blob.data, blob.size);
-  uint32_t wakee_pid = static_cast<uint32_t>(sw.pid());
-  StringId name_id = context_->storage->InternString(sw.comm());
-  auto utid = context_->process_tracker->UpdateThreadName(
-      wakee_pid, name_id, ThreadNamePriority::kFtrace);
-  context_->event_tracker->PushInstant(timestamp, sched_wakeup_name_id_, utid,
-                                       RefType::kRefUtid);
-}
-
-void FtraceParser::ParseSchedWaking(int64_t timestamp, ConstBytes blob) {
+void FtraceParser::ParseSchedWaking(int64_t timestamp,
+                                    uint32_t pid,
+                                    ConstBytes blob) {
   protos::pbzero::SchedWakingFtraceEvent::Decoder sw(blob.data, blob.size);
   uint32_t wakee_pid = static_cast<uint32_t>(sw.pid());
   StringId name_id = context_->storage->InternString(sw.comm());
-  auto utid = context_->process_tracker->UpdateThreadName(
+  auto wakee_utid = context_->process_tracker->UpdateThreadName(
       wakee_pid, name_id, ThreadNamePriority::kFtrace);
-  context_->event_tracker->PushInstant(timestamp, sched_waking_name_id_, utid,
-                                       RefType::kRefUtid);
+  UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
+  ThreadStateTracker::GetOrCreate(context_)->PushWakingEvent(timestamp,
+                                                             wakee_utid, utid);
 }
 
 void FtraceParser::ParseSchedProcessFree(int64_t timestamp, ConstBytes blob) {
@@ -773,6 +1089,28 @@ void FtraceParser::ParseCpuIdle(int64_t timestamp, ConstBytes blob) {
 void FtraceParser::ParsePrint(int64_t timestamp,
                               uint32_t pid,
                               ConstBytes blob) {
+  // Atrace slices are emitted as begin/end events written into the tracefs
+  // trace_marker. If we're tracing syscalls, the reconstructed atrace slice
+  // would start and end in the middle of different sys_write slices (on the
+  // same track). Since trace_processor enforces strict slice nesting, we need
+  // to resolve this conflict. The chosen approach is to distort the data, and
+  // pretend that the write syscall ended at the atrace slice's boundary.
+  //
+  // In other words, this true structure:
+  // [write...].....[write...]
+  // ....[atrace_slice..].....
+  //
+  // Is turned into:
+  // [wr][atrace_slice..]
+  // ...............[wri]
+  //
+  base::Optional<UniqueTid> opt_utid =
+      context_->process_tracker->GetThreadOrNull(pid);
+  if (opt_utid) {
+    SyscallTracker::GetOrCreate(context_)->MaybeTruncateOngoingWriteSlice(
+        timestamp, *opt_utid);
+  }
+
   protos::pbzero::PrintFtraceEvent::Decoder evt(blob.data, blob.size);
   SystraceParser::GetOrCreate(context_)->ParsePrintEvent(timestamp, pid,
                                                          evt.buf());
@@ -796,7 +1134,7 @@ void FtraceParser::ParseSdeTracingMarkWrite(int64_t timestamp,
   }
 
   uint32_t tgid = static_cast<uint32_t>(evt.pid());
-  SystraceParser::GetOrCreate(context_)->ParseTracingMarkWrite(
+  SystraceParser::GetOrCreate(context_)->ParseKernelTracingMarkWrite(
       timestamp, pid, static_cast<char>(evt.trace_type()), evt.trace_begin(),
       evt.trace_name(), tgid, evt.value());
 }
@@ -812,14 +1150,7 @@ void FtraceParser::ParseDpuTracingMarkWrite(int64_t timestamp,
   }
 
   uint32_t tgid = static_cast<uint32_t>(evt.pid());
-  // For kernel counter events, they will become thread counter tracks.
-  // But, we want to use the pid field specified in the event as the thread ID
-  // of the thread_counter_track instead of using the thread ID that emitted
-  // the events. So here, we need to override pid = tgid.
-  if (static_cast<char>(evt.type()) == 'C') {
-    pid = tgid;
-  }
-  SystraceParser::GetOrCreate(context_)->ParseTracingMarkWrite(
+  SystraceParser::GetOrCreate(context_)->ParseKernelTracingMarkWrite(
       timestamp, pid, static_cast<char>(evt.type()), false /*trace_begin*/,
       evt.name(), tgid, evt.value());
 }
@@ -835,14 +1166,7 @@ void FtraceParser::ParseG2dTracingMarkWrite(int64_t timestamp,
   }
 
   uint32_t tgid = static_cast<uint32_t>(evt.pid());
-  // For kernel counter events, they will become thread counter tracks.
-  // But, we want to use the pid field specified in the event as the thread ID
-  // of the thread_counter_track instead of using the thread ID that emitted
-  // the events. So here, we need to override pid = tgid.
-  if (static_cast<char>(evt.type()) == 'C') {
-    pid = tgid;
-  }
-  SystraceParser::GetOrCreate(context_)->ParseTracingMarkWrite(
+  SystraceParser::GetOrCreate(context_)->ParseKernelTracingMarkWrite(
       timestamp, pid, static_cast<char>(evt.type()), false /*trace_begin*/,
       evt.name(), tgid, evt.value());
 }
@@ -858,7 +1182,7 @@ void FtraceParser::ParseMaliTracingMarkWrite(int64_t timestamp,
   }
 
   uint32_t tgid = static_cast<uint32_t>(evt.pid());
-  SystraceParser::GetOrCreate(context_)->ParseTracingMarkWrite(
+  SystraceParser::GetOrCreate(context_)->ParseKernelTracingMarkWrite(
       timestamp, pid, static_cast<char>(evt.type()), false /*trace_begin*/,
       evt.name(), tgid, evt.value());
 }
@@ -877,14 +1201,14 @@ void FtraceParser::ParseIonHeapGrowOrShrink(int64_t timestamp,
   StringId change_name_id = ion_change_unknown_id_;
 
   if (ion.has_heap_name()) {
-    char counter_name[255];
     base::StringView heap_name = ion.heap_name();
-    snprintf(counter_name, sizeof(counter_name), "mem.ion.%.*s",
-             int(heap_name.size()), heap_name.data());
-    global_name_id = context_->storage->InternString(counter_name);
-    snprintf(counter_name, sizeof(counter_name), "mem.ion_change.%.*s",
-             int(heap_name.size()), heap_name.data());
-    change_name_id = context_->storage->InternString(counter_name);
+    base::StackString<255> ion_name("mem.ion.%.*s", int(heap_name.size()),
+                                    heap_name.data());
+    global_name_id = context_->storage->InternString(ion_name.string_view());
+
+    base::StackString<255> change_name("mem.ion_change.%.*s",
+                                       int(heap_name.size()), heap_name.data());
+    change_name_id = context_->storage->InternString(change_name.string_view());
   }
 
   // Push the global counter.
@@ -999,11 +1323,13 @@ void FtraceParser::ParseSignalGenerate(int64_t timestamp, ConstBytes blob) {
 
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(
       static_cast<uint32_t>(sig.pid()));
-  InstantId id = context_->event_tracker->PushInstant(
-      timestamp, signal_generate_id_, utid, RefType::kRefUtid);
-
-  context_->args_tracker->AddArgsTo(id).AddArg(signal_name_id_,
-                                               Variadic::Integer(sig.sig()));
+  int signal = sig.sig();
+  TrackId track = context_->track_tracker->InternThreadTrack(utid);
+  context_->slice_tracker->Scoped(
+      timestamp, track, kNullStringId, signal_generate_id_, 0,
+      [this, signal](ArgsTracker::BoundInserter* inserter) {
+        inserter->AddArg(signal_name_id_, Variadic::Integer(signal));
+      });
 }
 
 void FtraceParser::ParseSignalDeliver(int64_t timestamp,
@@ -1011,36 +1337,13 @@ void FtraceParser::ParseSignalDeliver(int64_t timestamp,
                                       ConstBytes blob) {
   protos::pbzero::SignalDeliverFtraceEvent::Decoder sig(blob.data, blob.size);
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
-  InstantId id = context_->event_tracker->PushInstant(
-      timestamp, signal_deliver_id_, utid, RefType::kRefUtid);
-
-  context_->args_tracker->AddArgsTo(id).AddArg(signal_name_id_,
-                                               Variadic::Integer(sig.sig()));
-}
-
-void FtraceParser::ParseLowmemoryKill(int64_t timestamp, ConstBytes blob) {
-  // TODO(hjd): Store the pagecache_size, pagecache_limit and free fields
-  // in an args table
-  protos::pbzero::LowmemoryKillFtraceEvent::Decoder lmk(blob.data, blob.size);
-
-  // Store the pid of the event that is lmk-ed.
-  auto pid = static_cast<uint32_t>(lmk.pid());
-  auto opt_utid = context_->process_tracker->GetThreadOrNull(pid);
-
-  // Don't add LMK events for threads we've never seen before. This works
-  // around the case where we get an LMK event after a thread has already been
-  // killed.
-  if (!opt_utid)
-    return;
-
-  InstantId id = context_->event_tracker->PushInstant(
-      timestamp, lmk_id_, opt_utid.value(), RefType::kRefUtid, true);
-
-  // Store the comm as an arg.
-  auto comm_id = context_->storage->InternString(
-      lmk.has_comm() ? lmk.comm() : base::StringView());
-  context_->args_tracker->AddArgsTo(id).AddArg(comm_name_id_,
-                                               Variadic::String(comm_id));
+  int signal = sig.sig();
+  TrackId track = context_->track_tracker->InternThreadTrack(utid);
+  context_->slice_tracker->Scoped(
+      timestamp, track, kNullStringId, signal_deliver_id_, 0,
+      [this, signal](ArgsTracker::BoundInserter* inserter) {
+        inserter->AddArg(signal_name_id_, Variadic::Integer(signal));
+      });
 }
 
 void FtraceParser::ParseOOMScoreAdjUpdate(int64_t timestamp, ConstBytes blob) {
@@ -1059,8 +1362,9 @@ void FtraceParser::ParseOOMKill(int64_t timestamp, ConstBytes blob) {
   protos::pbzero::MarkVictimFtraceEvent::Decoder evt(blob.data, blob.size);
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(
       static_cast<uint32_t>(evt.pid()));
-  context_->event_tracker->PushInstant(timestamp, oom_kill_id_, utid,
-                                       RefType::kRefUtid, true);
+  TrackId track = context_->track_tracker->InternThreadTrack(utid);
+  context_->slice_tracker->Scoped(timestamp, track, kNullStringId, oom_kill_id_,
+                                  0);
 }
 
 void FtraceParser::ParseMmEventRecord(int64_t timestamp,
@@ -1108,6 +1412,42 @@ void FtraceParser::ParseSysEvent(int64_t timestamp,
       "field mismatch");
 }
 
+void FtraceParser::ParseI2cReadEvent(int64_t timestamp,
+                                     uint32_t pid,
+                                     protozero::ConstBytes blob) {
+  protos::pbzero::I2cReadFtraceEvent::Decoder evt(blob.data, blob.size);
+  uint32_t adapter_nr = static_cast<uint32_t>(evt.adapter_nr());
+  uint32_t msg_nr = static_cast<uint32_t>(evt.msg_nr());
+  UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
+
+  I2cTracker* i2c_tracker = I2cTracker::GetOrCreate(context_);
+  i2c_tracker->Enter(timestamp, utid, adapter_nr, msg_nr);
+}
+
+void FtraceParser::ParseI2cWriteEvent(int64_t timestamp,
+                                      uint32_t pid,
+                                      protozero::ConstBytes blob) {
+  protos::pbzero::I2cWriteFtraceEvent::Decoder evt(blob.data, blob.size);
+  uint32_t adapter_nr = static_cast<uint32_t>(evt.adapter_nr());
+  uint32_t msg_nr = static_cast<uint32_t>(evt.msg_nr());
+  UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
+
+  I2cTracker* i2c_tracker = I2cTracker::GetOrCreate(context_);
+  i2c_tracker->Enter(timestamp, utid, adapter_nr, msg_nr);
+}
+
+void FtraceParser::ParseI2cResultEvent(int64_t timestamp,
+                                       uint32_t pid,
+                                       protozero::ConstBytes blob) {
+  protos::pbzero::I2cResultFtraceEvent::Decoder evt(blob.data, blob.size);
+  uint32_t adapter_nr = static_cast<uint32_t>(evt.adapter_nr());
+  uint32_t nr_msgs = static_cast<uint32_t>(evt.nr_msgs());
+  UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
+
+  I2cTracker* i2c_tracker = I2cTracker::GetOrCreate(context_);
+  i2c_tracker->Exit(timestamp, utid, adapter_nr, nr_msgs);
+}
+
 void FtraceParser::ParseTaskNewTask(int64_t timestamp,
                                     uint32_t source_tid,
                                     ConstBytes blob) {
@@ -1121,18 +1461,12 @@ void FtraceParser::ParseTaskNewTask(int64_t timestamp,
   // family) and thread creation (clone(CLONE_THREAD, ...)).
   static const uint32_t kCloneThread = 0x00010000;  // From kernel's sched.h.
 
-  // If the process is a fork, start a new process except if the source tid is
-  // kthreadd in which case just make it a new thread associated with
-  // kthreadd.
-  if ((clone_flags & kCloneThread) == 0 && source_tid != kKthreaddPid) {
+  // If the process is a fork, start a new process.
+  if ((clone_flags & kCloneThread) == 0) {
     // This is a plain-old fork() or equivalent.
-    proc_tracker->StartNewProcess(timestamp, source_tid, new_tid, new_comm);
+    proc_tracker->StartNewProcess(timestamp, source_tid, new_tid, new_comm,
+                                  ThreadNamePriority::kFtrace);
     return;
-  }
-
-  if (source_tid == kKthreaddPid) {
-    context_->process_tracker->SetProcessMetadata(
-        kKthreaddPid, base::nullopt, kKthreaddName, base::StringView());
   }
 
   // This is a pthread_create or similar. Bind the two threads together, so
@@ -1148,9 +1482,8 @@ void FtraceParser::ParseTaskRename(ConstBytes blob) {
   protos::pbzero::TaskRenameFtraceEvent::Decoder evt(blob.data, blob.size);
   uint32_t tid = static_cast<uint32_t>(evt.pid());
   StringId comm = context_->storage->InternString(evt.newcomm());
-  context_->process_tracker->UpdateThreadName(tid, comm,
-                                              ThreadNamePriority::kFtrace);
-  context_->process_tracker->UpdateProcessNameFromThreadName(tid, comm);
+  context_->process_tracker->UpdateThreadNameAndMaybeProcessName(
+      tid, comm, ThreadNamePriority::kFtrace);
 }
 
 void FtraceParser::ParseBinderTransaction(int64_t timestamp,
@@ -1159,8 +1492,8 @@ void FtraceParser::ParseBinderTransaction(int64_t timestamp,
   protos::pbzero::BinderTransactionFtraceEvent::Decoder evt(blob.data,
                                                             blob.size);
   int32_t dest_node = static_cast<int32_t>(evt.target_node());
-  int32_t dest_tgid = static_cast<int32_t>(evt.to_proc());
-  int32_t dest_tid = static_cast<int32_t>(evt.to_thread());
+  uint32_t dest_tgid = static_cast<uint32_t>(evt.to_proc());
+  uint32_t dest_tid = static_cast<uint32_t>(evt.to_thread());
   int32_t transaction_id = static_cast<int32_t>(evt.debug_id());
   bool is_reply = static_cast<int32_t>(evt.reply()) == 1;
   uint32_t flags = static_cast<uint32_t>(evt.flags());
@@ -1236,11 +1569,10 @@ void FtraceParser::ClockRate(int64_t timestamp,
                              base::StringView clock_name,
                              base::StringView subtitle,
                              uint64_t rate) {
-  char counter_name[255];
-  snprintf(counter_name, sizeof(counter_name), "%.*s %.*s",
-           int(clock_name.size()), clock_name.data(), int(subtitle.size()),
-           subtitle.data());
-  StringId name = context_->storage->InternString(counter_name);
+  base::StackString<255> counter_name("%.*s %.*s", int(clock_name.size()),
+                                      clock_name.data(), int(subtitle.size()),
+                                      subtitle.data());
+  StringId name = context_->storage->InternString(counter_name.c_str());
   TrackId track = context_->track_tracker->InternGlobalCounterTrack(name);
   context_->event_tracker->PushCounter(timestamp, static_cast<double>(rate),
                                        track);
@@ -1268,7 +1600,52 @@ void FtraceParser::ParseScmCallEnd(int64_t timestamp,
   context_->slice_tracker->End(timestamp, track_id);
 }
 
+void FtraceParser::ParseDirectReclaimBegin(int64_t timestamp,
+                                           uint32_t pid,
+                                           ConstBytes blob) {
+  UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
+  TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
+  protos::pbzero::MmVmscanDirectReclaimBeginFtraceEvent::Decoder
+      direct_reclaim_begin(blob.data, blob.size);
+
+  StringId name_id =
+      context_->storage->InternString("mm_vmscan_direct_reclaim");
+
+  auto args_inserter = [this, &direct_reclaim_begin](
+                           ArgsTracker::BoundInserter* inserter) {
+    inserter->AddArg(direct_reclaim_order_id_,
+                     Variadic::Integer(direct_reclaim_begin.order()));
+    inserter->AddArg(direct_reclaim_may_writepage_id_,
+                     Variadic::Integer(direct_reclaim_begin.may_writepage()));
+    inserter->AddArg(
+        direct_reclaim_gfp_flags_id_,
+        Variadic::UnsignedInteger(direct_reclaim_begin.gfp_flags()));
+  };
+  context_->slice_tracker->Begin(timestamp, track_id, kNullStringId, name_id,
+                                 args_inserter);
+}
+
+void FtraceParser::ParseDirectReclaimEnd(int64_t timestamp,
+                                         uint32_t pid,
+                                         ConstBytes blob) {
+  protos::pbzero::ScmCallEndFtraceEvent::Decoder evt(blob.data, blob.size);
+  UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
+  TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
+  protos::pbzero::MmVmscanDirectReclaimEndFtraceEvent::Decoder
+      direct_reclaim_end(blob.data, blob.size);
+
+  auto args_inserter =
+      [this, &direct_reclaim_end](ArgsTracker::BoundInserter* inserter) {
+        inserter->AddArg(
+            direct_reclaim_nr_reclaimed_id_,
+            Variadic::UnsignedInteger(direct_reclaim_end.nr_reclaimed()));
+      };
+  context_->slice_tracker->End(timestamp, track_id, kNullStringId,
+                               kNullStringId, args_inserter);
+}
+
 void FtraceParser::ParseWorkqueueExecuteStart(
+    uint32_t cpu,
     int64_t timestamp,
     uint32_t pid,
     ConstBytes blob,
@@ -1285,15 +1662,18 @@ void FtraceParser::ParseWorkqueueExecuteStart(
     name_id = context_->storage->InternString(
         base::StringView(reinterpret_cast<const char*>(str.data), str.size));
   } else {
-    char slice_name[255];
-    snprintf(slice_name, base::ArraySize(slice_name), "%#" PRIx64,
-             evt.function());
-    name_id = context_->storage->InternString(base::StringView(slice_name));
+    base::StackString<255> slice_name("%#" PRIx64, evt.function());
+    name_id = context_->storage->InternString(slice_name.string_view());
   }
 
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
   TrackId track = context_->track_tracker->InternThreadTrack(utid);
-  context_->slice_tracker->Begin(timestamp, track, workqueue_id_, name_id);
+
+  auto args_inserter = [this, cpu](ArgsTracker::BoundInserter* inserter) {
+    inserter->AddArg(cpu_id_, Variadic::Integer(cpu));
+  };
+  context_->slice_tracker->Begin(timestamp, track, workqueue_id_, name_id,
+                                 args_inserter);
 }
 
 void FtraceParser::ParseWorkqueueExecuteEnd(int64_t timestamp,
@@ -1310,14 +1690,15 @@ void FtraceParser::ParseIrqHandlerEntry(uint32_t cpu,
                                         int64_t timestamp,
                                         protozero::ConstBytes blob) {
   protos::pbzero::IrqHandlerEntryFtraceEvent::Decoder evt(blob.data, blob.size);
-  char track_name[255];
-  snprintf(track_name, sizeof(track_name), "Irq Cpu %d", cpu);
-  StringId track_name_id = context_->storage->InternString(track_name);
-  char slice_name[255];
+  base::StackString<255> track_name("Irq Cpu %d", cpu);
+  StringId track_name_id =
+      context_->storage->InternString(track_name.string_view());
+
   base::StringView irq_name = evt.name();
-  snprintf(slice_name, sizeof(slice_name), "IRQ (%.*s)", int(irq_name.size()),
-           irq_name.data());
-  StringId slice_name_id = context_->storage->InternString(slice_name);
+  base::StackString<255> slice_name("IRQ (%.*s)", int(irq_name.size()),
+                                    irq_name.data());
+  StringId slice_name_id =
+      context_->storage->InternString(slice_name.string_view());
   TrackId track = context_->track_tracker->InternCpuTrack(track_name_id, cpu);
   context_->slice_tracker->Begin(timestamp, track, irq_id_, slice_name_id);
 }
@@ -1326,14 +1707,13 @@ void FtraceParser::ParseIrqHandlerExit(uint32_t cpu,
                                        int64_t timestamp,
                                        protozero::ConstBytes blob) {
   protos::pbzero::IrqHandlerExitFtraceEvent::Decoder evt(blob.data, blob.size);
-  char track_name[255];
-  snprintf(track_name, sizeof(track_name), "Irq Cpu %d", cpu);
-  StringId track_name_id = context_->storage->InternString(track_name);
+  base::StackString<255> track_name("Irq Cpu %d", cpu);
+  StringId track_name_id =
+      context_->storage->InternString(track_name.string_view());
   TrackId track = context_->track_tracker->InternCpuTrack(track_name_id, cpu);
-  char status[255];
-  snprintf(status, sizeof(status), "%s",
-           evt.ret() == 1 ? "handled" : "unhandled");
-  StringId status_id = context_->storage->InternString(status);
+
+  base::StackString<255> status("%s", evt.ret() == 1 ? "handled" : "unhandled");
+  StringId status_id = context_->storage->InternString(status.string_view());
   auto args_inserter = [this,
                         &status_id](ArgsTracker::BoundInserter* inserter) {
     inserter->AddArg(ret_arg_id_, Variadic::String(status_id));
@@ -1345,9 +1725,9 @@ void FtraceParser::ParseSoftIrqEntry(uint32_t cpu,
                                      int64_t timestamp,
                                      protozero::ConstBytes blob) {
   protos::pbzero::SoftirqEntryFtraceEvent::Decoder evt(blob.data, blob.size);
-  char track_name[255];
-  snprintf(track_name, sizeof(track_name), "SoftIrq Cpu %d", cpu);
-  StringId track_name_id = context_->storage->InternString(track_name);
+  base::StackString<255> track_name("SoftIrq Cpu %d", cpu);
+  StringId track_name_id =
+      context_->storage->InternString(track_name.string_view());
   auto num_actions = sizeof(kActionNames) / sizeof(*kActionNames);
   if (evt.vec() >= num_actions) {
     PERFETTO_DFATAL("No action name at index %d for softirq event.", evt.vec());
@@ -1363,9 +1743,9 @@ void FtraceParser::ParseSoftIrqExit(uint32_t cpu,
                                     int64_t timestamp,
                                     protozero::ConstBytes blob) {
   protos::pbzero::SoftirqExitFtraceEvent::Decoder evt(blob.data, blob.size);
-  char track_name[255];
-  snprintf(track_name, sizeof(track_name), "SoftIrq Cpu %d", cpu);
-  StringId track_name_id = context_->storage->InternString(track_name);
+  base::StackString<255> track_name("SoftIrq Cpu %d", cpu);
+  StringId track_name_id =
+      context_->storage->InternString(track_name.string_view());
   TrackId track = context_->track_tracker->InternCpuTrack(track_name_id, cpu);
   auto vec = evt.vec();
   auto args_inserter = [this, vec](ArgsTracker::BoundInserter* inserter) {
@@ -1384,7 +1764,7 @@ void FtraceParser::ParseGpuMemTotal(int64_t timestamp,
   if (pid == 0) {
     // Pid 0 is used to indicate the global total
     track = context_->track_tracker->InternGlobalCounterTrack(
-        gpu_mem_total_name_id_, gpu_mem_total_unit_id_,
+        gpu_mem_total_name_id_, {}, gpu_mem_total_unit_id_,
         gpu_mem_total_global_desc_id_);
   } else {
     // It's possible for GpuMemTotal ftrace events to be emitted by kworker
@@ -1417,91 +1797,85 @@ void FtraceParser::ParseGpuMemTotal(int64_t timestamp,
 
 void FtraceParser::ParseThermalTemperature(int64_t timestamp,
                                            protozero::ConstBytes blob) {
-  protos::pbzero::ThermalTemperatureFtraceEvent::Decoder evt(blob.data,
-                                                             blob.size);
-  char counter_name[255];
-  base::StringView thermal_zone = evt.thermal_zone();
-  snprintf(counter_name, sizeof(counter_name), "%.*s Temperature",
-           int(thermal_zone.size()), thermal_zone.data());
-  StringId name = context_->storage->InternString(counter_name);
+  protos::pbzero::ThermalTemperatureFtraceEvent::Decoder event(blob.data,
+                                                               blob.size);
+  base::StringView thermal_zone = event.thermal_zone();
+  base::StackString<255> counter_name(
+      "%.*s Temperature", int(thermal_zone.size()), thermal_zone.data());
+  StringId name = context_->storage->InternString(counter_name.string_view());
   TrackId track = context_->track_tracker->InternGlobalCounterTrack(name);
-  context_->event_tracker->PushCounter(timestamp, evt.temp(), track);
+  context_->event_tracker->PushCounter(timestamp, event.temp(), track);
 }
 
 void FtraceParser::ParseCdevUpdate(int64_t timestamp,
                                    protozero::ConstBytes blob) {
-  protos::pbzero::CdevUpdateFtraceEvent::Decoder evt(blob.data, blob.size);
-  char counter_name[255];
-  base::StringView type = evt.type();
-  snprintf(counter_name, sizeof(counter_name), "%.*s Cooling Device",
-           int(type.size()), type.data());
-  StringId name = context_->storage->InternString(counter_name);
+  protos::pbzero::CdevUpdateFtraceEvent::Decoder event(blob.data, blob.size);
+  base::StringView type = event.type();
+  base::StackString<255> counter_name("%.*s Cooling Device", int(type.size()),
+                                      type.data());
+  StringId name = context_->storage->InternString(counter_name.string_view());
   TrackId track = context_->track_tracker->InternGlobalCounterTrack(name);
   context_->event_tracker->PushCounter(
-      timestamp, static_cast<double>(evt.target()), track);
+      timestamp, static_cast<double>(event.target()), track);
 }
 
 void FtraceParser::ParseSchedBlockedReason(
-    int64_t timestamp,
     protozero::ConstBytes blob,
     PacketSequenceStateGeneration* seq_state) {
-  protos::pbzero::SchedBlockedReasonFtraceEvent::Decoder evt(blob);
-  uint32_t pid = static_cast<uint32_t>(evt.pid());
+  protos::pbzero::SchedBlockedReasonFtraceEvent::Decoder event(blob);
+  uint32_t pid = static_cast<uint32_t>(event.pid());
   auto utid = context_->process_tracker->GetOrCreateThread(pid);
-  InstantId id = context_->event_tracker->PushInstant(
-      timestamp, sched_blocked_reason_id_, utid, RefType::kRefUtid, false);
-
-  auto inserter = context_->args_tracker->AddArgsTo(id);
-  inserter.AddArg(io_wait_id_, Variadic::Boolean(evt.io_wait()));
-
-  uint32_t caller_iid = static_cast<uint32_t>(evt.caller());
+  uint32_t caller_iid = static_cast<uint32_t>(event.caller());
   auto* interned_string = seq_state->LookupInternedMessage<
       protos::pbzero::InternedData::kKernelSymbolsFieldNumber,
       protos::pbzero::InternedString>(caller_iid);
 
+  base::Optional<StringId> blocked_function_str_id = base::nullopt;
   if (interned_string) {
     protozero::ConstBytes str = interned_string->str();
-    StringId str_id = context_->storage->InternString(
+    blocked_function_str_id = context_->storage->InternString(
         base::StringView(reinterpret_cast<const char*>(str.data), str.size));
-    inserter.AddArg(function_id_, Variadic::String(str_id));
   }
+
+  ThreadStateTracker::GetOrCreate(context_)->PushBlockedReason(
+      utid, event.io_wait(), blocked_function_str_id);
 }
 
 void FtraceParser::ParseFastRpcDmaStat(int64_t timestamp,
                                        uint32_t pid,
                                        protozero::ConstBytes blob) {
-  protos::pbzero::FastrpcDmaStatFtraceEvent::Decoder evt(blob.data, blob.size);
+  protos::pbzero::FastrpcDmaStatFtraceEvent::Decoder event(blob.data,
+                                                           blob.size);
 
   StringId name;
-  if (0 <= evt.cid() && evt.cid() < static_cast<int32_t>(kFastRpcCounterSize)) {
-    name = fast_rpc_delta_names_[static_cast<size_t>(evt.cid())];
+  if (0 <= event.cid() &&
+      event.cid() < static_cast<int32_t>(kFastRpcCounterSize)) {
+    name = fast_rpc_delta_names_[static_cast<size_t>(event.cid())];
   } else {
-    char str[64];
-    snprintf(str, sizeof(str), "mem.fastrpc[%" PRId32 "]", evt.cid());
-    name = context_->storage->InternString(str);
+    base::StackString<64> str("mem.fastrpc[%" PRId32 "]", event.cid());
+    name = context_->storage->InternString(str.string_view());
   }
 
   StringId total_name;
-  if (0 <= evt.cid() && evt.cid() < static_cast<int32_t>(kFastRpcCounterSize)) {
-    total_name = fast_rpc_total_names_[static_cast<size_t>(evt.cid())];
+  if (0 <= event.cid() &&
+      event.cid() < static_cast<int32_t>(kFastRpcCounterSize)) {
+    total_name = fast_rpc_total_names_[static_cast<size_t>(event.cid())];
   } else {
-    char str[64];
-    snprintf(str, sizeof(str), "mem.fastrpc[%" PRId32 "]", evt.cid());
-    total_name = context_->storage->InternString(str);
+    base::StackString<64> str("mem.fastrpc[%" PRId32 "]", event.cid());
+    total_name = context_->storage->InternString(str.string_view());
   }
 
   // Push the global counter.
   TrackId track = context_->track_tracker->InternGlobalCounterTrack(total_name);
   context_->event_tracker->PushCounter(
-      timestamp, static_cast<double>(evt.total_allocated()), track);
+      timestamp, static_cast<double>(event.total_allocated()), track);
 
   // Push the change counter.
-  // TODO(b/121331269): these should really be instant events.
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
   TrackId delta_track =
       context_->track_tracker->InternThreadCounterTrack(name, utid);
   context_->event_tracker->PushCounter(
-      timestamp, static_cast<double>(evt.len()), delta_track);
+      timestamp, static_cast<double>(event.len()), delta_track);
 }
 
 void FtraceParser::ParseCpuhpPause(int64_t,
@@ -1509,6 +1883,407 @@ void FtraceParser::ParseCpuhpPause(int64_t,
                                    protozero::ConstBytes blob) {
   protos::pbzero::CpuhpPauseFtraceEvent::Decoder evt(blob.data, blob.size);
   // TODO(b/183110813): Parse and visualize this event.
+}
+
+void FtraceParser::ParseNetifReceiveSkb(uint32_t cpu,
+                                        int64_t timestamp,
+                                        protozero::ConstBytes blob) {
+  protos::pbzero::NetifReceiveSkbFtraceEvent::Decoder event(blob.data,
+                                                            blob.size);
+  base::StringView net_device = event.name();
+  base::StackString<255> counter_name("%.*s Received KB",
+                                      static_cast<int>(net_device.size()),
+                                      net_device.data());
+  StringId name = context_->storage->InternString(counter_name.string_view());
+
+  nic_received_bytes_[name] += event.len();
+
+  uint64_t nic_received_kilobytes = nic_received_bytes_[name] / 1024;
+  TrackId track = context_->track_tracker->InternGlobalCounterTrack(name);
+  base::Optional<CounterId> id = context_->event_tracker->PushCounter(
+      timestamp, static_cast<double>(nic_received_kilobytes), track);
+  if (!id) {
+    return;
+  }
+  // Store cpu & len as args for metrics computation
+  StringId cpu_key = context_->storage->InternString("cpu");
+  StringId len_key = context_->storage->InternString("len");
+  context_->args_tracker->AddArgsTo(*id)
+      .AddArg(cpu_key, Variadic::UnsignedInteger(cpu))
+      .AddArg(len_key, Variadic::UnsignedInteger(event.len()));
+}
+
+void FtraceParser::ParseNetDevXmit(uint32_t cpu,
+                                   int64_t timestamp,
+                                   protozero::ConstBytes blob) {
+  protos::pbzero::NetDevXmitFtraceEvent::Decoder evt(blob.data, blob.size);
+  base::StringView net_device = evt.name();
+  base::StackString<255> counter_name("%.*s Transmitted KB",
+                                      static_cast<int>(net_device.size()),
+                                      net_device.data());
+  StringId name = context_->storage->InternString(counter_name.string_view());
+
+  // Make sure driver took care of packet.
+  if (evt.rc() != 0) {
+    return;
+  }
+  nic_transmitted_bytes_[name] += evt.len();
+
+  uint64_t nic_transmitted_kilobytes = nic_transmitted_bytes_[name] / 1024;
+  TrackId track = context_->track_tracker->InternGlobalCounterTrack(name);
+  base::Optional<CounterId> id = context_->event_tracker->PushCounter(
+      timestamp, static_cast<double>(nic_transmitted_kilobytes), track);
+  if (!id) {
+    return;
+  }
+  // Store cpu & len as args for metrics computation.
+  context_->args_tracker->AddArgsTo(*id)
+      .AddArg(cpu_id_, Variadic::UnsignedInteger(cpu))
+      .AddArg(len_arg_id_, Variadic::UnsignedInteger(evt.len()));
+}
+
+void FtraceParser::ParseInetSockSetState(int64_t timestamp,
+                                         uint32_t pid,
+                                         protozero::ConstBytes blob) {
+  protos::pbzero::InetSockSetStateFtraceEvent::Decoder evt(blob.data,
+                                                           blob.size);
+
+  // Skip non TCP protocol.
+  if (evt.protocol() != kIpprotoTcp) {
+    PERFETTO_ELOG("skip non tcp protocol");
+    return;
+  }
+
+  // Skip non IP protocol.
+  if (evt.family() != kAfNet && evt.family() != kAfNet6) {
+    PERFETTO_ELOG("skip non IP protocol");
+    return;
+  }
+
+  // Skip invalid TCP state.
+  if (evt.newstate() >= TCP_MAX_STATES || evt.oldstate() >= TCP_MAX_STATES) {
+    PERFETTO_ELOG("skip invalid tcp state");
+    return;
+  }
+
+  auto got = skaddr_to_stream_.find(evt.skaddr());
+  if (got == skaddr_to_stream_.end()) {
+    skaddr_to_stream_[evt.skaddr()] = ++num_of_tcp_stream_;
+  }
+  uint32_t stream = skaddr_to_stream_[evt.skaddr()];
+  char stream_str[64];
+  sprintf(stream_str, "TCP stream#%" PRIu32 "", stream);
+  StringId stream_id = context_->storage->InternString(stream_str);
+
+  StringId slice_name_id;
+  if (evt.newstate() == TCP_SYN_SENT) {
+    base::StackString<32> str("%s(pid=%" PRIu32 ")",
+                              kTcpStateNames[evt.newstate()], pid);
+    slice_name_id = context_->storage->InternString(str.string_view());
+  } else if (evt.newstate() == TCP_ESTABLISHED) {
+    base::StackString<64> str("%s(sport=%" PRIu32 ",dport=%" PRIu32 ")",
+                              kTcpStateNames[evt.newstate()], evt.sport(),
+                              evt.dport());
+    slice_name_id = context_->storage->InternString(str.string_view());
+  } else {
+    base::StringView slice_name = kTcpStateNames[evt.newstate()];
+    slice_name_id = context_->storage->InternString(slice_name);
+  }
+
+  // Push to async task set tracker.
+  auto async_track =
+      context_->async_track_set_tracker->InternGlobalTrackSet(stream_id);
+  TrackId end_id = context_->async_track_set_tracker->End(
+      async_track, static_cast<int64_t>(evt.skaddr()));
+  context_->slice_tracker->End(timestamp, end_id);
+  TrackId start_id = context_->async_track_set_tracker->Begin(
+      async_track, static_cast<int64_t>(evt.skaddr()));
+  context_->slice_tracker->Begin(timestamp, start_id, tcp_state_id_,
+                                 slice_name_id);
+}
+
+void FtraceParser::ParseTcpRetransmitSkb(int64_t timestamp,
+                                         protozero::ConstBytes blob) {
+  protos::pbzero::TcpRetransmitSkbFtraceEvent::Decoder evt(blob.data,
+                                                           blob.size);
+
+  // Push event as instant to async task set tracker.
+  auto async_track = context_->async_track_set_tracker->InternGlobalTrackSet(
+      tcp_retransmited_name_id_);
+  base::StackString<64> str("sport=%" PRIu32 ",dport=%" PRIu32 "", evt.sport(),
+                            evt.dport());
+  StringId slice_name_id = context_->storage->InternString(str.string_view());
+  TrackId track_id =
+      context_->async_track_set_tracker->Scoped(async_track, timestamp, 0);
+  context_->slice_tracker->Scoped(timestamp, track_id, tcp_event_id_,
+                                  slice_name_id, 0);
+}
+
+void FtraceParser::ParseNapiGroReceiveEntry(uint32_t cpu,
+                                            int64_t timestamp,
+                                            protozero::ConstBytes blob) {
+  protos::pbzero::NapiGroReceiveEntryFtraceEvent::Decoder evt(blob.data,
+                                                              blob.size);
+  base::StackString<255> track_name("Napi Gro Cpu %d", cpu);
+  StringId track_name_id =
+      context_->storage->InternString(track_name.string_view());
+  base::StringView net_device = evt.name();
+  StringId slice_name_id = context_->storage->InternString(net_device);
+  TrackId track = context_->track_tracker->InternCpuTrack(track_name_id, cpu);
+  auto len = evt.len();
+  auto args_inserter = [this, len](ArgsTracker::BoundInserter* inserter) {
+    inserter->AddArg(len_arg_id_, Variadic::Integer(len));
+  };
+  context_->slice_tracker->Begin(timestamp, track, napi_gro_id_, slice_name_id,
+                                 args_inserter);
+}
+
+void FtraceParser::ParseNapiGroReceiveExit(uint32_t cpu,
+                                           int64_t timestamp,
+                                           protozero::ConstBytes blob) {
+  protos::pbzero::NapiGroReceiveExitFtraceEvent::Decoder evt(blob.data,
+                                                             blob.size);
+  base::StackString<255> track_name("Napi Gro Cpu %d", cpu);
+  StringId track_name_id =
+      context_->storage->InternString(track_name.string_view());
+  TrackId track = context_->track_tracker->InternCpuTrack(track_name_id, cpu);
+  auto ret = evt.ret();
+  auto args_inserter = [this, ret](ArgsTracker::BoundInserter* inserter) {
+    inserter->AddArg(ret_arg_id_, Variadic::Integer(ret));
+  };
+  context_->slice_tracker->End(timestamp, track, napi_gro_id_, {},
+                               args_inserter);
+}
+
+void FtraceParser::ParseCpuFrequencyLimits(int64_t timestamp,
+                                           protozero::ConstBytes blob) {
+  protos::pbzero::CpuFrequencyLimitsFtraceEvent::Decoder evt(blob.data,
+                                                             blob.size);
+  base::StackString<255> max_counter_name("Cpu %" PRIu32 " Max Freq Limit",
+                                          evt.cpu_id());
+  base::StackString<255> min_counter_name("Cpu %" PRIu32 " Min Freq Limit",
+                                          evt.cpu_id());
+  // Push max freq to global counter.
+  StringId max_name = context_->storage->InternString(max_counter_name.c_str());
+  TrackId max_track =
+      context_->track_tracker->InternGlobalCounterTrack(max_name);
+  context_->event_tracker->PushCounter(
+      timestamp, static_cast<double>(evt.max_freq()), max_track);
+
+  // Push min freq to global counter.
+  StringId min_name = context_->storage->InternString(min_counter_name.c_str());
+  TrackId min_track =
+      context_->track_tracker->InternGlobalCounterTrack(min_name);
+  context_->event_tracker->PushCounter(
+      timestamp, static_cast<double>(evt.min_freq()), min_track);
+}
+
+void FtraceParser::ParseKfreeSkb(int64_t timestamp,
+                                 protozero::ConstBytes blob) {
+  protos::pbzero::KfreeSkbFtraceEvent::Decoder evt(blob.data, blob.size);
+
+  // Skip non IP & IPV6 protocol.
+  if (evt.protocol() != kEthPIp && evt.protocol() != kEthPIp6) {
+    return;
+  }
+  num_of_kfree_skb_ip_prot += 1;
+
+  TrackId track =
+      context_->track_tracker->InternGlobalCounterTrack(kfree_skb_name_id_);
+  base::Optional<CounterId> id = context_->event_tracker->PushCounter(
+      timestamp, static_cast<double>(num_of_kfree_skb_ip_prot), track);
+  if (!id) {
+    return;
+  }
+  base::StackString<255> prot("%s", evt.protocol() == kEthPIp ? "IP" : "IPV6");
+  StringId prot_id = context_->storage->InternString(prot.string_view());
+  // Store protocol as args for metrics computation.
+  context_->args_tracker->AddArgsTo(*id).AddArg(protocol_arg_id_,
+                                                Variadic::String(prot_id));
+}
+
+void FtraceParser::ParseCrosEcSensorhubData(int64_t timestamp,
+                                            protozero::ConstBytes blob) {
+  protos::pbzero::CrosEcSensorhubDataFtraceEvent::Decoder evt(blob.data,
+                                                              blob.size);
+
+  // Push the global counter.
+  TrackId track = context_->track_tracker->InternGlobalCounterTrack(
+      context_->storage->InternString(
+          base::StringView("cros_ec.cros_ec_sensorhub_data." +
+                           std::to_string(evt.ec_sensor_num()))));
+
+  auto args_inserter = [this, &evt](ArgsTracker::BoundInserter* inserter) {
+    inserter->AddArg(cros_ec_arg_num_id_,
+                     Variadic::Integer(evt.ec_sensor_num()));
+    inserter->AddArg(
+        cros_ec_arg_ec_id_,
+        Variadic::Integer(evt.fifo_timestamp() - evt.current_timestamp()));
+    inserter->AddArg(cros_ec_arg_sample_ts_id_,
+                     Variadic::Integer(evt.current_timestamp()));
+  };
+
+  context_->event_tracker->PushCounter(
+      timestamp,
+      static_cast<double>(evt.current_time() - evt.current_timestamp()), track,
+      args_inserter);
+}
+
+void FtraceParser::ParseUfshcdClkGating(int64_t timestamp,
+                                        protozero::ConstBytes blob) {
+  protos::pbzero::UfshcdClkGatingFtraceEvent::Decoder evt(blob.data, blob.size);
+  int32_t clk_state = 0;
+
+  switch (evt.state()) {
+    case 1:
+      // Change ON state to 3
+      clk_state = 3;
+      break;
+    case 2:
+      // Change REQ_OFF state to 1
+      clk_state = 1;
+      break;
+    case 3:
+      // Change REQ_ON state to 2
+      clk_state = 2;
+      break;
+  }
+  TrackId track =
+      context_->track_tracker->InternGlobalCounterTrack(ufs_clkgating_id_);
+  context_->event_tracker->PushCounter(timestamp,
+                                       static_cast<double>(clk_state), track);
+}
+
+void FtraceParser::ParseUfshcdCommand(int64_t timestamp,
+                                      protozero::ConstBytes blob) {
+  protos::pbzero::UfshcdCommandFtraceEvent::Decoder evt(blob.data, blob.size);
+
+  // Parse occupied ufs command queue
+  uint32_t num = evt.doorbell() > 0
+                     ? static_cast<uint32_t>(PERFETTO_POPCOUNT(evt.doorbell()))
+                     : (evt.str_t() == 1 ? 0 : 1);
+  TrackId track =
+      context_->track_tracker->InternGlobalCounterTrack(ufs_command_count_id_);
+  context_->event_tracker->PushCounter(timestamp, static_cast<double>(num),
+                                       track);
+
+  // Parse ufs command tag
+  base::StackString<32> cmd_track_name("io.ufs.command.tag[%03d]", evt.tag());
+  auto async_track = context_->async_track_set_tracker->InternGlobalTrackSet(
+      context_->storage->InternString(cmd_track_name.string_view()));
+  if (evt.str_t() == 0) {
+    std::string ufs_op_str = GetUfsCmdString(evt.opcode(), evt.group_id());
+    StringId ufs_slice_name =
+        context_->storage->InternString(base::StringView(ufs_op_str));
+    TrackId start_id = context_->async_track_set_tracker->Begin(async_track, 0);
+    context_->slice_tracker->Begin(timestamp, start_id, kNullStringId,
+                                   ufs_slice_name);
+  } else {
+    TrackId end_id = context_->async_track_set_tracker->End(async_track, 0);
+    context_->slice_tracker->End(timestamp, end_id);
+  }
+}
+
+void FtraceParser::ParseWakeSourceActivate(int64_t timestamp,
+                                           protozero::ConstBytes blob) {
+  protos::pbzero::WakeupSourceActivateFtraceEvent::Decoder evt(blob.data,
+                                                               blob.size);
+  std::string event_name = evt.name().ToStdString();
+
+  uint32_t count = active_wakelock_to_count_[event_name];
+
+  active_wakelock_to_count_[event_name] += 1;
+
+  // There is already an active track with this name, don't create another.
+  if (count > 0) {
+    return;
+  }
+
+  base::StackString<32> str("Wakelock(%s)", event_name.c_str());
+  StringId stream_id = context_->storage->InternString(str.string_view());
+
+  auto async_track =
+      context_->async_track_set_tracker->InternGlobalTrackSet(stream_id);
+
+  TrackId start_id = context_->async_track_set_tracker->Begin(async_track, 0);
+
+  context_->slice_tracker->Begin(timestamp, start_id, kNullStringId, stream_id);
+}
+
+void FtraceParser::ParseWakeSourceDeactivate(int64_t timestamp,
+                                             protozero::ConstBytes blob) {
+  protos::pbzero::WakeupSourceDeactivateFtraceEvent::Decoder evt(blob.data,
+                                                                 blob.size);
+
+  std::string event_name = evt.name().ToStdString();
+  uint32_t count = active_wakelock_to_count_[event_name];
+  active_wakelock_to_count_[event_name] = count > 0 ? count - 1 : 0;
+  if (count != 1) {
+    return;
+  }
+
+  base::StackString<32> str("Wakelock(%s)", event_name.c_str());
+  StringId stream_id = context_->storage->InternString(str.string_view());
+  auto async_track =
+      context_->async_track_set_tracker->InternGlobalTrackSet(stream_id);
+
+  TrackId end_id = context_->async_track_set_tracker->End(async_track, 0);
+  context_->slice_tracker->End(timestamp, end_id);
+}
+
+void FtraceParser::ParseSuspendResume(int64_t timestamp,
+                                      protozero::ConstBytes blob) {
+  protos::pbzero::SuspendResumeFtraceEvent::Decoder evt(blob.data, blob.size);
+
+  auto async_track = context_->async_track_set_tracker->InternGlobalTrackSet(
+      suspend_resume_name_id_);
+
+  base::StackString<64> str("%s(%" PRIu32 ")",
+                            evt.action().ToStdString().c_str(), evt.val());
+  StringId slice_name_id = context_->storage->InternString(str.string_view());
+
+  if (evt.start()) {
+    TrackId start_id = context_->async_track_set_tracker->Begin(
+        async_track, static_cast<int64_t>(evt.val()));
+    context_->slice_tracker->Begin(timestamp, start_id, suspend_resume_name_id_,
+                                   slice_name_id);
+  } else {
+    TrackId end_id = context_->async_track_set_tracker->End(
+        async_track, static_cast<int64_t>(evt.val()));
+    context_->slice_tracker->End(timestamp, end_id);
+  }
+}
+
+void FtraceParser::ParseSchedCpuUtilCfs(int64_t timestamp,
+                                        protozero::ConstBytes blob) {
+  protos::pbzero::SchedCpuUtilCfsFtraceEvent::Decoder evt(blob.data, blob.size);
+  base::StackString<255> util_track_name("Cpu %" PRIu32 " Util", evt.cpu());
+  StringId util_track_name_id =
+      context_->storage->InternString(util_track_name.string_view());
+
+  TrackId util_track =
+      context_->track_tracker->InternGlobalCounterTrack(util_track_name_id);
+  context_->event_tracker->PushCounter(
+      timestamp, static_cast<double>(evt.cpu_util()), util_track);
+
+  base::StackString<255> cap_track_name("Cpu %" PRIu32 " Cap", evt.cpu());
+  StringId cap_track_name_id =
+      context_->storage->InternString(cap_track_name.string_view());
+
+  TrackId cap_track =
+      context_->track_tracker->InternGlobalCounterTrack(cap_track_name_id);
+  context_->event_tracker->PushCounter(
+      timestamp, static_cast<double>(evt.capacity()), cap_track);
+
+  base::StackString<255> nrr_track_name("Cpu %" PRIu32 " Nr Running",
+                                        evt.cpu());
+  StringId nrr_track_name_id =
+      context_->storage->InternString(nrr_track_name.string_view());
+
+  TrackId nrr_track =
+      context_->track_tracker->InternGlobalCounterTrack(nrr_track_name_id);
+  context_->event_tracker->PushCounter(
+      timestamp, static_cast<double>(evt.nr_running()), nrr_track);
 }
 
 }  // namespace trace_processor

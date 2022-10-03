@@ -64,7 +64,7 @@ class TrackEventDataSource;
 
 // Base class with the virtual methods to get start/stop notifications.
 // Embedders are supposed to derive the templated version below, not this one.
-class PERFETTO_EXPORT DataSourceBase {
+class PERFETTO_EXPORT_COMPONENT DataSourceBase {
  public:
   virtual ~DataSourceBase();
 
@@ -121,6 +121,13 @@ class PERFETTO_EXPORT DataSourceBase {
     uint32_t internal_instance_index = 0;
   };
   virtual void OnStop(const StopArgs&);
+
+  class ClearIncrementalStateArgs {
+   public:
+    // The index of this data source instance (0..kMaxDataSourceInstances - 1).
+    uint32_t internal_instance_index = 0;
+  };
+  virtual void WillClearIncrementalState(const ClearIncrementalStateArgs&);
 };
 
 struct DefaultDataSourceTraits {
@@ -129,6 +136,10 @@ struct DefaultDataSourceTraits {
   // for when incremental state needs to be cleared. See
   // TraceContext::GetIncrementalState().
   using IncrementalStateType = void;
+  // |TlsStateType| can optionally be used to store custom per-sequence
+  // session data, which is not reset when incremental state is cleared
+  // (e.g. configuration options).
+  using TlsStateType = void;
 
   // Allows overriding what type of thread-local state configuration the data
   // source uses. By default every data source gets independent thread-local
@@ -180,7 +191,21 @@ class DataSource : public DataSourceBase {
         Flush();
     }
 
+    // Adds an empty trace packet to the trace to ensure that the service can
+    // safely read the last event from the trace buffer.
+    // See PERFETTO_INTERNAL_ADD_EMPTY_EVENT macros for context.
+    void AddEmptyTracePacket() {
+      // Only add a new empty packet if the previous packet wasn't empty.
+      // Otherwise, there's nothing to flush, so adding more empty packets
+      // serves no purpose.
+      if (tls_inst_->last_packet_was_empty)
+        return;
+      tls_inst_->last_packet_was_empty = true;
+      tls_inst_->trace_writer->NewTracePacket();
+    }
+
     TracePacketHandle NewTracePacket() {
+      tls_inst_->last_packet_was_empty = false;
       return tls_inst_->trace_writer->NewTracePacket();
     }
 
@@ -214,13 +239,21 @@ class DataSource : public DataSourceBase {
     // immediately before calling this. The caller is supposed to check for its
     // validity before using it. After checking, the handle is guaranteed to
     // remain valid until the handle goes out of scope.
-    LockedHandle<DataSourceType> GetDataSourceLocked() {
+    LockedHandle<DataSourceType> GetDataSourceLocked() const {
       auto* internal_state = static_state_.TryGet(instance_index_);
       if (!internal_state)
         return LockedHandle<DataSourceType>();
+      std::unique_lock<std::recursive_mutex> lock(internal_state->lock);
       return LockedHandle<DataSourceType>(
-          &internal_state->lock,
+          std::move(lock),
           static_cast<DataSourceType*>(internal_state->data_source.get()));
+    }
+
+    // Post-condition: returned ptr will be non-null.
+    typename DataSourceTraits::TlsStateType* GetCustomTlsState() {
+      PERFETTO_DCHECK(tls_inst_->data_source_custom_tls);
+      return reinterpret_cast<typename DataSourceTraits::TlsStateType*>(
+          tls_inst_->data_source_custom_tls.get());
     }
 
     typename DataSourceTraits::IncrementalStateType* GetIncrementalState() {
@@ -387,9 +420,13 @@ class DataSource : public DataSourceBase {
         instance_state = static_state_.TryGetCached(instances, i);
         if (!instance_state || !instance_state->trace_lambda_enabled)
           continue;
+        tls_inst.muxer_id_for_testing = instance_state->muxer_id_for_testing;
         tls_inst.backend_id = instance_state->backend_id;
         tls_inst.backend_connection_id = instance_state->backend_connection_id;
         tls_inst.buffer_id = instance_state->buffer_id;
+        tls_inst.startup_target_buffer_reservation =
+            instance_state->startup_target_buffer_reservation.load(
+                std::memory_order_relaxed);
         tls_inst.data_source_instance_id =
             instance_state->data_source_instance_id;
         tls_inst.is_intercepted = instance_state->interceptor_id != 0;
@@ -397,7 +434,7 @@ class DataSource : public DataSourceBase {
             &static_state_, i, instance_state,
             DataSourceType::kBufferExhaustedPolicy);
         CreateIncrementalState(&tls_inst);
-
+        CreateDataSourceCustomTLS(TraceContext(&tls_inst, i));
         // Even in the case of out-of-IDs, SharedMemoryArbiterImpl returns a
         // NullTraceWriter. The returned pointer should never be null.
         assert(tls_inst.trace_writer);
@@ -434,6 +471,12 @@ class DataSource : public DataSourceBase {
                                             &static_state_);
   }
 
+  // Updates the data source descriptor.
+  static void UpdateDescriptor(const DataSourceDescriptor& descriptor) {
+    auto* tracing_impl = internal::TracingMuxer::Get();
+    tracing_impl->UpdateDataSourceDescriptor(descriptor, &static_state_);
+  }
+
  private:
   // Traits for customizing the behavior of a specific trace point.
   struct DefaultTracePointTraits {
@@ -467,7 +510,7 @@ class DataSource : public DataSourceBase {
         static_state_.incremental_state_generation.load(
             std::memory_order_relaxed);
     tls_inst->incremental_state =
-        internal::DataSourceInstanceThreadLocalState::IncrementalStatePointer(
+        internal::DataSourceInstanceThreadLocalState::ObjectWithDeleter(
             reinterpret_cast<void*>(new T()),
             [](void* p) { delete reinterpret_cast<T*>(p); });
   }
@@ -481,6 +524,27 @@ class DataSource : public DataSourceBase {
     CreateIncrementalStateImpl(
         tls_inst,
         static_cast<typename DataSourceTraits::IncrementalStateType*>(nullptr));
+  }
+
+  // Create the user provided custom tls state in the given TraceContext's
+  // thread-local storage.  Note: The second parameter here is used to
+  // specialize the case where there is no incremental state type.
+  template <typename T>
+  static void CreateDataSourceCustomTLSImpl(const TraceContext& trace_context,
+                                            const T*) {
+    PERFETTO_DCHECK(!trace_context.tls_inst_->data_source_custom_tls);
+    trace_context.tls_inst_->data_source_custom_tls =
+        internal::DataSourceInstanceThreadLocalState::ObjectWithDeleter(
+            reinterpret_cast<void*>(new T(trace_context)),
+            [](void* p) { delete reinterpret_cast<T*>(p); });
+  }
+
+  static void CreateDataSourceCustomTLSImpl(const TraceContext&, const void*) {}
+
+  static void CreateDataSourceCustomTLS(const TraceContext& trace_context) {
+    CreateDataSourceCustomTLSImpl(
+        trace_context,
+        static_cast<typename DataSourceTraits::TlsStateType*>(nullptr));
   }
 
   // Note that the returned object is one per-thread per-data-source-type, NOT
@@ -533,25 +597,17 @@ PERFETTO_THREAD_LOCAL internal::DataSourceThreadLocalState*
 
 // This macro must be used once for each data source next to the data source's
 // declaration.
-#define PERFETTO_DECLARE_DATA_SOURCE_STATIC_MEMBERS(...)              \
-  template <>                                                         \
-  PERFETTO_COMPONENT_EXPORT perfetto::internal::DataSourceStaticState \
-      perfetto::DataSource<__VA_ARGS__>::static_state_;               \
-  template <>                                                         \
-  PERFETTO_COMPONENT_EXPORT PERFETTO_THREAD_LOCAL                     \
-      perfetto::internal::DataSourceThreadLocalState*                 \
-          perfetto::DataSource<__VA_ARGS__>::tls_state_
+#define PERFETTO_DECLARE_DATA_SOURCE_STATIC_MEMBERS(...)  \
+  PERFETTO_DECLARE_DATA_SOURCE_STATIC_MEMBERS_WITH_ATTRS( \
+      PERFETTO_COMPONENT_EXPORT, __VA_ARGS__)
 
-// MSVC has a bug where explicit template member specialization declarations
-// can't have thread_local as the storage class specifier. The generated code
-// seems correct without the specifier, so drop it until the bug gets fixed.
-// See https://developercommunity2.visualstudio.com/t/Unable-to-specialize-
-// static-thread_local/1302689.
-#if PERFETTO_BUILDFLAG(PERFETTO_COMPILER_MSVC)
-#define PERFETTO_TEMPLATE_THREAD_LOCAL
-#else
-#define PERFETTO_TEMPLATE_THREAD_LOCAL PERFETTO_THREAD_LOCAL
-#endif
+// Similar to `PERFETTO_DECLARE_DATA_SOURCE_STATIC_MEMBERS` but it also takes
+// custom attributes, which are useful when DataSource is defined in a component
+// where a component specific export macro is used.
+#define PERFETTO_DECLARE_DATA_SOURCE_STATIC_MEMBERS_WITH_ATTRS(attrs, ...) \
+  template <>                                                              \
+  attrs perfetto::internal::DataSourceStaticState                          \
+      perfetto::DataSource<__VA_ARGS__>::static_state_
 
 // This macro must be used once for each data source in one source file to
 // allocate static storage for the data source's static state.
@@ -560,13 +616,16 @@ PERFETTO_THREAD_LOCAL internal::DataSourceThreadLocalState*
 // permissive- flag to enable standards-compliant mode. See
 // https://developercommunity.visualstudio.com/content/problem/319447/
 // explicit-specialization-of-static-data-member-inco.html.
-#define PERFETTO_DEFINE_DATA_SOURCE_STATIC_MEMBERS(...)               \
-  template <>                                                         \
-  PERFETTO_COMPONENT_EXPORT perfetto::internal::DataSourceStaticState \
-      perfetto::DataSource<__VA_ARGS__>::static_state_{};             \
-  template <>                                                         \
-  PERFETTO_COMPONENT_EXPORT PERFETTO_TEMPLATE_THREAD_LOCAL            \
-      perfetto::internal::DataSourceThreadLocalState*                 \
-          perfetto::DataSource<__VA_ARGS__>::tls_state_ = nullptr
+#define PERFETTO_DEFINE_DATA_SOURCE_STATIC_MEMBERS(...)  \
+  PERFETTO_DEFINE_DATA_SOURCE_STATIC_MEMBERS_WITH_ATTRS( \
+      PERFETTO_COMPONENT_EXPORT, __VA_ARGS__)
+
+// Similar to `PERFETTO_DEFINE_DATA_SOURCE_STATIC_MEMBERS` but it also takes
+// custom attributes, which are useful when DataSource is defined in a component
+// where a component specific export macro is used.
+#define PERFETTO_DEFINE_DATA_SOURCE_STATIC_MEMBERS_WITH_ATTRS(attrs, ...) \
+  template <>                                                             \
+  attrs perfetto::internal::DataSourceStaticState                         \
+      perfetto::DataSource<__VA_ARGS__>::static_state_ {}
 
 #endif  // INCLUDE_PERFETTO_TRACING_DATA_SOURCE_H_

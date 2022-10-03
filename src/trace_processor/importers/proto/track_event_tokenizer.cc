@@ -17,6 +17,7 @@
 #include "src/trace_processor/importers/proto/track_event_tokenizer.h"
 
 #include "perfetto/base/logging.h"
+#include "perfetto/trace_processor/trace_blob_view.h"
 #include "src/trace_processor/importers/common/clock_tracker.h"
 #include "src/trace_processor/importers/common/process_tracker.h"
 #include "src/trace_processor/importers/common/track_tracker.h"
@@ -26,7 +27,6 @@
 #include "src/trace_processor/storage/stats.h"
 #include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/trace_sorter.h"
-#include "src/trace_processor/util/trace_blob_view.h"
 
 #include "protos/perfetto/common/builtin_clock.pbzero.h"
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
@@ -71,6 +71,11 @@ ModuleResult TrackEventTokenizer::TokenizeTrackDescriptorPacket(
   StringId name_id = kNullStringId;
   if (track.has_name())
     name_id = context_->storage->InternString(track.name());
+
+  if (packet.has_trusted_pid()) {
+    context_->process_tracker->UpdateTrustedPid(
+        static_cast<uint32_t>(packet.trusted_pid()), track.uuid());
+  }
 
   if (track.has_thread()) {
     protos::pbzero::ThreadDescriptor::Decoder thread(track.thread());
@@ -209,8 +214,7 @@ void TrackEventTokenizer::TokenizeTrackEventPacket(
       state->current_generation()->GetTrackEventDefaults();
 
   int64_t timestamp;
-  std::unique_ptr<TrackEventData> data(
-      new TrackEventData(std::move(*packet_blob), state->current_generation()));
+  TrackEventData data(std::move(*packet_blob), state->current_generation());
 
   // TODO(eseckler): Remove handling of timestamps relative to ThreadDescriptors
   // once all producers have switched to clock-domain timestamps (e.g.
@@ -257,11 +261,11 @@ void TrackEventTokenizer::TokenizeTrackEventPacket(
       context_->storage->IncrementStats(stats::tokenizer_skipped_packets);
       return;
     }
-    data->thread_timestamp = state->IncrementAndGetTrackEventThreadTimeNs(
+    data.thread_timestamp = state->IncrementAndGetTrackEventThreadTimeNs(
         event.thread_time_delta_us() * 1000);
   } else if (event.has_thread_time_absolute_us()) {
     // One-off absolute timestamps don't affect delta computation.
-    data->thread_timestamp = event.thread_time_absolute_us() * 1000;
+    data.thread_timestamp = event.thread_time_absolute_us() * 1000;
   }
 
   if (event.has_thread_instruction_count_delta()) {
@@ -271,12 +275,12 @@ void TrackEventTokenizer::TokenizeTrackEventPacket(
       context_->storage->IncrementStats(stats::tokenizer_skipped_packets);
       return;
     }
-    data->thread_instruction_count =
+    data.thread_instruction_count =
         state->IncrementAndGetTrackEventThreadInstructionCount(
             event.thread_instruction_count_delta());
   } else if (event.has_thread_instruction_count_absolute()) {
     // One-off absolute timestamps don't affect delta computation.
-    data->thread_instruction_count = event.thread_instruction_count_absolute();
+    data.thread_instruction_count = event.thread_instruction_count_absolute();
   }
 
   if (event.type() == protos::pbzero::TrackEvent::TYPE_COUNTER) {
@@ -321,13 +325,13 @@ void TrackEventTokenizer::TokenizeTrackEventPacket(
       return;
     }
 
-    data->counter_value = *value;
+    data.counter_value = *value;
   }
 
   size_t index = 0;
   const protozero::RepeatedFieldIterator<uint64_t> kEmptyIterator;
   auto result = AddExtraCounterValues(
-      *data, index, packet.trusted_packet_sequence_id(),
+      data, index, packet.trusted_packet_sequence_id(),
       event.extra_counter_values(), event.extra_counter_track_uuids(),
       defaults ? defaults->extra_counter_track_uuids() : kEmptyIterator);
   if (!result.ok()) {
@@ -336,7 +340,7 @@ void TrackEventTokenizer::TokenizeTrackEventPacket(
     return;
   }
   result = AddExtraCounterValues(
-      *data, index, packet.trusted_packet_sequence_id(),
+      data, index, packet.trusted_packet_sequence_id(),
       event.extra_double_counter_values(),
       event.extra_double_counter_track_uuids(),
       defaults ? defaults->extra_double_counter_track_uuids() : kEmptyIterator);

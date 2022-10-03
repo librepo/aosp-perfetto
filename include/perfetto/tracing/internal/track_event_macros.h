@@ -23,6 +23,7 @@
 
 #include "perfetto/base/compiler.h"
 #include "perfetto/tracing/internal/track_event_data_source.h"
+#include "perfetto/tracing/string_helpers.h"
 #include "perfetto/tracing/track_event_category_registry.h"
 
 // Ignore GCC warning about a missing argument for a variadic macro parameter.
@@ -59,11 +60,15 @@
   /* variable), we need two separate copies of the registry with different */ \
   /* storage specifiers. */                                                   \
   /**/                                                                        \
+  /* Note that because of a Clang/Windows bug, the constexpr category */      \
+  /* registry isn't given the enabled/disabled state array. All access */     \
+  /* to the category states should therefore be done through the */           \
+  /* non-constexpr registry. See */                                           \
+  /* https://bugs.llvm.org/show_bug.cgi?id=51558 */                           \
+  /**/                                                                        \
   /* TODO(skyostil): Unify these using a C++17 inline constexpr variable. */  \
   constexpr ::perfetto::internal::TrackEventCategoryRegistry                  \
-      kConstExprCategoryRegistry(kCategoryCount,                              \
-                                 &kCategories[0],                             \
-                                 &g_category_state_storage[0]);               \
+      kConstExprCategoryRegistry(kCategoryCount, &kCategories[0], nullptr);   \
   PERFETTO_COMPONENT_EXPORT extern const ::perfetto::internal::               \
       TrackEventCategoryRegistry kCategoryRegistry;                           \
   static_assert(kConstExprCategoryRegistry.ValidateCategories(),              \
@@ -75,7 +80,7 @@
   namespace internal {                                   \
   PERFETTO_COMPONENT_EXPORT std::atomic<uint8_t>         \
       g_category_state_storage[kCategoryCount];          \
-  PERFETTO_COMPONENT_EXPORT const ::perfetto::internal:: \
+  PERFETTO_EXPORT_COMPONENT const ::perfetto::internal:: \
       TrackEventCategoryRegistry kCategoryRegistry(      \
           kCategoryCount,                                \
           &kCategories[0],                               \
@@ -83,10 +88,17 @@
   }  // namespace internal
 
 // Defines the TrackEvent data source for the current track event namespace.
+// `virtual ~TrackEvent` is added to avoid `-Wweak-vtables` warning.
+// Learn more : aosp/2019906
 #define PERFETTO_INTERNAL_DECLARE_TRACK_EVENT_DATA_SOURCE() \
   struct PERFETTO_COMPONENT_EXPORT TrackEvent               \
       : public ::perfetto::internal::TrackEventDataSource<  \
-            TrackEvent, &internal::kCategoryRegistry> {}
+            TrackEvent, &internal::kCategoryRegistry> {     \
+    virtual ~TrackEvent();                                  \
+  }
+
+#define PERFETTO_INTERNAL_DEFINE_TRACK_EVENT_DATA_SOURCE() \
+  TrackEvent::~TrackEvent() = default;
 
 // At compile time, turns a category name represented by a static string into an
 // index into the current category registry. A build error will be generated if
@@ -104,8 +116,9 @@
 
 // Efficiently determines whether tracing is enabled for the given category, and
 // if so, emits one trace event with the given arguments.
-#define PERFETTO_INTERNAL_TRACK_EVENT(category, ...)                           \
+#define PERFETTO_INTERNAL_TRACK_EVENT(category, name, ...)                     \
   do {                                                                         \
+    perfetto::internal::ValidateEventNameType<decltype(name)>();               \
     namespace tns = ::PERFETTO_TRACK_EVENT_NAMESPACE;                          \
     /* Compute the category index outside the lambda to work around a */       \
     /* GCC 7 bug */                                                            \
@@ -115,7 +128,7 @@
     if (tns::internal::IsDynamicCategory(category)) {                          \
       tns::TrackEvent::CallIfEnabled(                                          \
           [&](uint32_t instances) PERFETTO_NO_THREAD_SAFETY_ANALYSIS {         \
-            tns::TrackEvent::TraceForCategory(instances, category,             \
+            tns::TrackEvent::TraceForCategory(instances, category, name,       \
                                               ##__VA_ARGS__);                  \
           });                                                                  \
     } else {                                                                   \
@@ -126,7 +139,7 @@
                 instances,                                                     \
                 PERFETTO_UID(                                                  \
                     kCatIndex_ADD_TO_PERFETTO_DEFINE_CATEGORIES_IF_FAILS_),    \
-                ##__VA_ARGS__);                                                \
+                name, ##__VA_ARGS__);                                          \
           });                                                                  \
     }                                                                          \
   } while (false)
@@ -143,6 +156,12 @@
       /* scope if used in a single line if statement.                      */ \
       EventFinalizer(...) {}                                                  \
       ~EventFinalizer() { TRACE_EVENT_END(category); }                        \
+                                                                              \
+      EventFinalizer(const EventFinalizer&) = delete;                         \
+      inline EventFinalizer& operator=(const EventFinalizer&) = delete;       \
+                                                                              \
+      EventFinalizer(EventFinalizer&&) = default;                             \
+      EventFinalizer& operator=(EventFinalizer&&) = delete;                   \
     } finalizer;                                                              \
   } PERFETTO_UID(scoped_event) {                                              \
     [&]() {                                                                   \
@@ -157,5 +176,23 @@
              IsDynamicCategoryEnabled(::perfetto::DynamicCategory(category)) \
        : ::PERFETTO_TRACK_EVENT_NAMESPACE::TrackEvent::IsCategoryEnabled(    \
              PERFETTO_GET_CATEGORY_INDEX(category)))
+
+// Emits an empty trace packet into the trace to ensure that the service can
+// safely read the last event from the trace buffer. This can be used to
+// periodically "flush" the last event on threads that don't support explicit
+// flushing of the shared memory buffer chunk when the tracing session stops
+// (e.g. thread pool workers in Chromium).
+//
+// This workaround is only required because the tracing service cannot safely
+// read the last trace packet from an incomplete SMB chunk (crbug.com/1021571
+// and b/162206162) when scraping the SMB. Adding an empty trace packet ensures
+// that all prior events can be scraped by the service.
+#define PERFETTO_INTERNAL_ADD_EMPTY_EVENT()                                  \
+  do {                                                                       \
+    ::PERFETTO_TRACK_EVENT_NAMESPACE::TrackEvent::Trace(                     \
+        [](::PERFETTO_TRACK_EVENT_NAMESPACE::TrackEvent::TraceContext ctx) { \
+          ctx.AddEmptyTracePacket();                                         \
+        });                                                                  \
+  } while (false)
 
 #endif  // INCLUDE_PERFETTO_TRACING_INTERNAL_TRACK_EVENT_MACROS_H_

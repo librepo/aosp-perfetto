@@ -6,6 +6,7 @@
 .cproject
 .deps_sha1
 .DS_Store
+.eslintcache
 .gclient*
 .gm-actuals
 .gradle
@@ -25,5 +26,8 @@
 /node_modules/
 /out*
 /ui/dist
-TAGS
 /venv/*
+perf.data*
+TAGS
+/*.pftrace
+examples/sdk/build/

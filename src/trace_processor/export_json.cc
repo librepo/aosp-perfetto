@@ -85,8 +85,11 @@ const char kLegacyEventLocalIdKey[] = "local_id";
 const char kLegacyEventIdScopeKey[] = "id_scope";
 const char kStrippedArgument[] = "__stripped__";
 
-const char* GetNonNullString(const TraceStorage* storage, StringId id) {
-  return id == kNullStringId ? "" : storage->GetString(id).c_str();
+const char* GetNonNullString(const TraceStorage* storage,
+                             base::Optional<StringId> id) {
+  return id == base::nullopt || *id == kNullStringId
+             ? ""
+             : storage->GetString(*id).c_str();
 }
 
 class JsonExporter {
@@ -561,6 +564,8 @@ class JsonExporter {
           return base::Uint64ToHexString(variadic.pointer_value);
         case Variadic::kBool:
           return variadic.bool_value;
+        case Variadic::kNull:
+          return base::Uint64ToHexString(0);
         case Variadic::kJson:
           Json::CharReaderBuilder b;
           auto reader = std::unique_ptr<Json::CharReader>(b.newCharReader());
@@ -704,7 +709,7 @@ class JsonExporter {
     const auto& thread_table = storage_->thread_table();
     for (UniqueTid utid = 0; utid < thread_table.row_count(); ++utid) {
       auto opt_name = thread_table.name()[utid];
-      if (!opt_name.is_null()) {
+      if (opt_name.has_value()) {
         const char* thread_name = GetNonNullString(storage_, opt_name);
         auto pid_and_tid = UtidToPidAndTid(utid);
         writer_.WriteMetadataEvent("thread_name", "name", thread_name,
@@ -718,7 +723,7 @@ class JsonExporter {
     const auto& process_table = storage_->process_table();
     for (UniquePid upid = 0; upid < process_table.row_count(); ++upid) {
       auto opt_name = process_table.name()[upid];
-      if (!opt_name.is_null()) {
+      if (opt_name.has_value()) {
         const char* process_name = GetNonNullString(storage_, opt_name);
         writer_.WriteMetadataEvent("process_name", "name", process_name,
                                    UpidToPid(upid), /*tid=*/0);
@@ -772,27 +777,28 @@ class JsonExporter {
 
   util::Status ExportSlices() {
     const auto& slices = storage_->slice_table();
-    for (uint32_t i = 0; i < slices.row_count(); ++i) {
+    for (auto it = slices.IterateRows(); it; ++it) {
       // Skip slices with empty category - these are ftrace/system slices that
       // were also imported into the raw table and will be exported from there
       // by trace_to_text.
       // TODO(b/153609716): Add a src column or do_not_export flag instead.
-      auto cat = slices.category().GetString(i);
+      if (!it.category())
+        continue;
+      auto cat = storage_->GetString(*it.category());
       if (cat.c_str() == nullptr || cat == "binder")
         continue;
 
       Json::Value event;
-      event["ts"] = Json::Int64(slices.ts()[i] / 1000);
-      event["cat"] = GetNonNullString(storage_, slices.category()[i]);
-      event["name"] = GetNonNullString(storage_, slices.name()[i]);
+      event["ts"] = Json::Int64(it.ts() / 1000);
+      event["cat"] = GetNonNullString(storage_, it.category());
+      event["name"] = GetNonNullString(storage_, it.name());
       event["pid"] = 0;
       event["tid"] = 0;
 
       base::Optional<UniqueTid> legacy_utid;
       std::string legacy_phase;
 
-      event["args"] =
-          args_builder_.GetArgs(slices.arg_set_id()[i]);  // Makes a copy.
+      event["args"] = args_builder_.GetArgs(it.arg_set_id());  // Makes a copy.
       if (event["args"].isMember(kLegacyEventArgsKey)) {
         const auto& legacy_args = event["args"][kLegacyEventArgsKey];
 
@@ -810,12 +816,12 @@ class JsonExporter {
       // or chrome tracks (i.e. TrackEvent slices). Slices on other tracks may
       // also be present as raw events and handled by trace_to_text. Only add
       // more track types here if they are not already covered by trace_to_text.
-      TrackId track_id = slices.track_id()[i];
+      TrackId track_id = it.track_id();
 
       const auto& track_table = storage_->track_table();
 
-      uint32_t track_row = *track_table.id().IndexOf(track_id);
-      auto track_args_id = track_table.source_arg_set_id()[track_row];
+      auto track_row_ref = *track_table.FindById(track_id);
+      auto track_args_id = track_row_ref.source_arg_set_id();
       const Json::Value* track_args = nullptr;
       bool legacy_chrome_track = false;
       bool is_child_track = false;
@@ -828,26 +834,21 @@ class JsonExporter {
 
       const auto& thread_track = storage_->thread_track_table();
       const auto& process_track = storage_->process_track_table();
-      const auto& thread_slices = storage_->thread_slice_table();
       const auto& virtual_track_slices = storage_->virtual_track_slices();
 
-      int64_t duration_ns = slices.dur()[i];
+      int64_t duration_ns = it.dur();
       base::Optional<int64_t> thread_ts_ns;
       base::Optional<int64_t> thread_duration_ns;
       base::Optional<int64_t> thread_instruction_count;
       base::Optional<int64_t> thread_instruction_delta;
 
-      SliceId id = slices.id()[i];
-      base::Optional<uint32_t> thread_slice_row =
-          thread_slices.id().IndexOf(id);
-      if (thread_slice_row) {
-        thread_ts_ns = thread_slices.thread_ts()[*thread_slice_row];
-        thread_duration_ns = thread_slices.thread_dur()[*thread_slice_row];
-        thread_instruction_count =
-            thread_slices.thread_instruction_count()[*thread_slice_row];
-        thread_instruction_delta =
-            thread_slices.thread_instruction_delta()[*thread_slice_row];
+      if (it.thread_dur()) {
+        thread_ts_ns = it.thread_ts();
+        thread_duration_ns = it.thread_dur();
+        thread_instruction_count = it.thread_instruction_count();
+        thread_instruction_delta = it.thread_instruction_delta();
       } else {
+        SliceId id = it.id();
         base::Optional<uint32_t> vtrack_slice_row =
             virtual_track_slices.FindRowForSliceId(id);
         if (vtrack_slice_row) {
@@ -1003,7 +1004,7 @@ class JsonExporter {
           // write the end event in this case.
           if (duration_ns > 0) {
             event["ph"] = legacy_phase.empty() ? "e" : "F";
-            event["ts"] = Json::Int64((slices.ts()[i] + duration_ns) / 1000);
+            event["ts"] = Json::Int64((it.ts() + duration_ns) / 1000);
             if (thread_ts_ns && thread_duration_ns && *thread_ts_ns > 0) {
               event["tts"] =
                   Json::Int64((*thread_ts_ns + *thread_duration_ns) / 1000);
@@ -1111,8 +1112,10 @@ class JsonExporter {
       } else {
         auto opt_slice_out_idx = slice_table.id().IndexOf(slice_out);
         PERFETTO_DCHECK(opt_slice_out_idx.has_value());
-        StringId cat_id = slice_table.category()[opt_slice_out_idx.value()];
-        StringId name_id = slice_table.name()[opt_slice_out_idx.value()];
+        base::Optional<StringId> cat_id =
+            slice_table.category()[opt_slice_out_idx.value()];
+        base::Optional<StringId> name_id =
+            slice_table.name()[opt_slice_out_idx.value()];
         cat = GetNonNullString(storage_, cat_id);
         name = GetNonNullString(storage_, name_id);
       }
@@ -1409,17 +1412,17 @@ class JsonExporter {
               storage_->symbol_table().name()[*opt_symbol_set_id]);
         }
 
-        char frame_entry[1024];
-        snprintf(frame_entry, sizeof(frame_entry), "%s - %s [%s]\n",
-                 (symbol_name.empty()
-                      ? base::Uint64ToHexString(
-                            static_cast<uint64_t>(frames.rel_pc()[frame_row]))
-                            .c_str()
-                      : symbol_name.c_str()),
-                 GetNonNullString(storage_, mappings.name()[mapping_row]),
-                 GetNonNullString(storage_, mappings.build_id()[mapping_row]));
+        base::StackString<1024> frame_entry(
+            "%s - %s [%s]\n",
+            (symbol_name.empty()
+                 ? base::Uint64ToHexString(
+                       static_cast<uint64_t>(frames.rel_pc()[frame_row]))
+                       .c_str()
+                 : symbol_name.c_str()),
+            GetNonNullString(storage_, mappings.name()[mapping_row]),
+            GetNonNullString(storage_, mappings.build_id()[mapping_row]));
 
-        callstack.emplace_back(frame_entry);
+        callstack.emplace_back(frame_entry.ToStdString());
 
         opt_callsite_id = callsites.parent_id()[callsite_row];
       }
@@ -1929,4 +1932,3 @@ util::Status ExportJson(const TraceStorage* storage, FILE* output) {
 }  // namespace json
 }  // namespace trace_processor
 }  // namespace perfetto
-

@@ -14,8 +14,7 @@
 
 import * as protoNamespace from '../gen/protos';
 
-import {NUM, NUM_NULL, STR, STR_NULL} from './query_iterator';
-import {createQueryResult} from './query_result';
+import {createQueryResult, NUM, NUM_NULL, STR, STR_NULL} from './query_result';
 
 const T = protoNamespace.perfetto.protos.QueryResult.CellsBatch.CellType;
 const QueryResultProto = protoNamespace.perfetto.protos.QueryResult;
@@ -33,7 +32,7 @@ test('QueryResult.SimpleOneRow', () => {
     batch: [batch],
   });
 
-  const qr = createQueryResult();
+  const qr = createQueryResult({query: 'Some query'});
   qr.appendResultBatch(QueryResultProto.encode(resProto).finish());
   expect(qr.isComplete()).toBe(true);
   expect(qr.numRows()).toBe(1);
@@ -74,7 +73,7 @@ test('QueryResult.BigNumbers', () => {
   ];
   const batch = QueryResultProto.CellsBatch.create({
     cells: new Array<number>(numAndExpectedStr.length).fill(T.CELL_VARINT),
-    varintCells: numAndExpectedStr.map(x => x[0]) as number[],
+    varintCells: numAndExpectedStr.map((x) => x[0]) as number[],
     isLastBatch: true,
   });
   const resProto = QueryResultProto.create({
@@ -82,13 +81,13 @@ test('QueryResult.BigNumbers', () => {
     batch: [batch],
   });
 
-  const qr = createQueryResult();
+  const qr = createQueryResult({query: 'Some query'});
   qr.appendResultBatch(QueryResultProto.encode(resProto).finish());
   const actual: string[] = [];
   for (const iter = qr.iter({n: NUM}); iter.valid(); iter.next()) {
     actual.push(BigInt(iter.n).toString());
   }
-  expect(actual).toEqual(numAndExpectedStr.map(x => x[1]) as string[]);
+  expect(actual).toEqual(numAndExpectedStr.map((x) => x[1]) as string[]);
 });
 
 test('QueryResult.Floats', () => {
@@ -113,7 +112,7 @@ test('QueryResult.Floats', () => {
     batch: [batch],
   });
 
-  const qr = createQueryResult();
+  const qr = createQueryResult({query: 'Some query'});
   qr.appendResultBatch(QueryResultProto.encode(resProto).finish());
   const actual: number[] = [];
   for (const iter = qr.iter({n: NUM}); iter.valid(); iter.next()) {
@@ -129,7 +128,7 @@ test('QueryResult.Strings', () => {
     '',
     'hello world',
     'In einem Bächlein helle da schoß in froher Eil',
-    '色は匂へど散りぬるを我が世誰ぞ常ならん有為の奥山今日越えて浅き夢見じ酔ひもせず'
+    '色は匂へど散りぬるを我が世誰ぞ常ならん有為の奥山今日越えて浅き夢見じ酔ひもせず',
   ];
   const batch = QueryResultProto.CellsBatch.create({
     cells: new Array<number>(strings.length).fill(T.CELL_STRING),
@@ -141,7 +140,7 @@ test('QueryResult.Strings', () => {
     batch: [batch],
   });
 
-  const qr = createQueryResult();
+  const qr = createQueryResult({query: 'Some query'});
   qr.appendResultBatch(QueryResultProto.encode(resProto).finish());
   const actual: string[] = [];
   for (const iter = qr.iter({s: STR}); iter.valid(); iter.next()) {
@@ -166,7 +165,7 @@ test('QueryResult.NullChecks', () => {
     batch: [batch],
   });
 
-  const qr = createQueryResult();
+  const qr = createQueryResult({query: 'Some query'});
   qr.appendResultBatch(QueryResultProto.encode(resProto).finish());
   const actualNums = new Array<number|null>();
   const actualStrings = new Array<string|null>();
@@ -189,14 +188,16 @@ test('QueryResult.NullChecks', () => {
 
 test('QueryResult.EarlyError', () => {
   const resProto = QueryResultProto.create({
-    columnNames: ['n', 's'],
+    columnNames: [],
     batch: [{isLastBatch: true}],
     error: 'Oh dear, this SQL query is too complicated, I give up',
   });
-  const qr = createQueryResult();
+  const qr = createQueryResult({query: 'Some query'});
   qr.appendResultBatch(QueryResultProto.encode(resProto).finish());
   expect(qr.error()).toContain('Oh dear');
   expect(qr.isComplete()).toBe(true);
+  const iter = qr.iter({});
+  expect(iter.valid()).toBe(false);
 });
 
 test('QueryResult.LateError', () => {
@@ -215,7 +216,7 @@ test('QueryResult.LateError', () => {
     ],
     error: 'I tried, I was getting there, but then I failed',
   });
-  const qr = createQueryResult();
+  const qr = createQueryResult({query: 'Some query'});
   qr.appendResultBatch(QueryResultProto.encode(resProto).finish());
   expect(qr.error()).toContain('I failed');
   const rows: number[] = [];
@@ -244,7 +245,7 @@ test('QueryResult.MultipleBatches', async () => {
     }],
   });
 
-  const qr = createQueryResult();
+  const qr = createQueryResult({query: 'Some query'});
   expect(qr.isComplete()).toBe(false);
 
   qr.appendResultBatch(QueryResultProto.encode(batch1).finish());
@@ -257,4 +258,45 @@ test('QueryResult.MultipleBatches', async () => {
 
   expect(awaitRes.numRows()).toBe(2);
   expect(qr.numRows()).toBe(2);
+});
+
+
+// Regression test for b/194891824 .
+test('QueryResult.DuplicateColumnNames', () => {
+  const batch = QueryResultProto.CellsBatch.create({
+    cells: [
+      T.CELL_VARINT,
+      T.CELL_STRING,
+      T.CELL_FLOAT64,
+      T.CELL_STRING,
+      T.CELL_STRING,
+    ],
+    varintCells: [42],
+    stringCells: ['a', 'b', 'c'].join('\0'),
+    float64Cells: [4.2],
+    isLastBatch: true,
+  });
+  const resProto = QueryResultProto.create({
+    columnNames: ['x', 'y', 'x', 'x', 'y'],
+    batch: [batch],
+  });
+
+  const qr = createQueryResult({query: 'Some query'});
+  qr.appendResultBatch(QueryResultProto.encode(resProto).finish());
+  expect(qr.isComplete()).toBe(true);
+  expect(qr.numRows()).toBe(1);
+  expect(qr.columns()).toEqual(['x', 'y', 'x_1', 'x_2', 'y_1']);
+  // First try iterating without selecting any column.
+  {
+    const iter = qr.iter({x: NUM, y: STR, x_1: NUM, x_2: STR, y_1: STR});
+    expect(iter.valid()).toBe(true);
+    expect(iter.x).toBe(42);
+    expect(iter.y).toBe('a');
+    expect(iter.x_1).toBe(4.2);
+    expect(iter.x_2).toBe('b');
+    expect(iter.y_1).toBe('c');
+    iter.next();
+    expect(iter.valid()).toBe(false);
+  }
+  expect(() => qr.iter({x_3: NUM})).toThrowError(/\bx_3\b.*not found/);
 });

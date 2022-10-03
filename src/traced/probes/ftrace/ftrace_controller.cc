@@ -98,6 +98,20 @@ bool ClearFile(const char* path) {
   return !!fd;
 }
 
+base::Optional<int64_t> ReadFtraceNowTs(const base::ScopedFile& cpu_stats_fd) {
+  PERFETTO_CHECK(cpu_stats_fd);
+
+  char buf[512];
+  ssize_t res = PERFETTO_EINTR(pread(*cpu_stats_fd, buf, sizeof(buf) - 1, 0));
+  if (res <= 0)
+    return base::nullopt;
+  buf[res] = '\0';
+
+  FtraceCpuStats stats{};
+  DumpCpuStats(buf, &stats);
+  return static_cast<int64_t>(stats.now_ts * 1000 * 1000 * 1000);
+}
+
 }  // namespace
 
 // Method of last resort to reset ftrace state.
@@ -140,8 +154,11 @@ std::unique_ptr<FtraceController> FtraceController::Create(
   auto vendor_evts =
       vendor_tracepoints::DiscoverVendorTracepoints(&hal, ftrace_procfs.get());
 
-  std::unique_ptr<FtraceConfigMuxer> model = std::unique_ptr<FtraceConfigMuxer>(
-      new FtraceConfigMuxer(ftrace_procfs.get(), table.get(), vendor_evts));
+  auto syscalls = SyscallTable::FromCurrentArch();
+
+  std::unique_ptr<FtraceConfigMuxer> model =
+      std::unique_ptr<FtraceConfigMuxer>(new FtraceConfigMuxer(
+          ftrace_procfs.get(), table.get(), std::move(syscalls), vendor_evts));
   return std::unique_ptr<FtraceController>(
       new FtraceController(std::move(ftrace_procfs), std::move(table),
                            std::move(model), runner, observer));
@@ -158,6 +175,7 @@ FtraceController::FtraceController(std::unique_ptr<FtraceProcfs> ftrace_procfs,
       ftrace_procfs_(std::move(ftrace_procfs)),
       table_(std::move(table)),
       ftrace_config_muxer_(std::move(model)),
+      ftrace_clock_snapshot_(new FtraceClockSnapshot()),
       weak_factory_(this) {}
 
 FtraceController::~FtraceController() {
@@ -173,6 +191,7 @@ uint64_t FtraceController::NowMs() const {
 }
 
 void FtraceController::StartIfNeeded() {
+  using FtraceClock = protos::pbzero::FtraceClock;
   if (started_data_sources_.size() > 1)
     return;
   PERFETTO_DCHECK(!started_data_sources_.empty());
@@ -184,13 +203,20 @@ void FtraceController::StartIfNeeded() {
         base::PagedMemory::Allocate(base::kPageSize * kParsingBufferSizePages);
   }
 
+  // If we're not using the boot clock, snapshot the ftrace clock.
+  FtraceClock clock = ftrace_config_muxer_->ftrace_clock();
+  if (clock != FtraceClock::FTRACE_CLOCK_UNSPECIFIED) {
+    cpu_zero_stats_fd_ = ftrace_procfs_->OpenCpuStats(0 /* cpu */);
+    MaybeSnapshotFtraceClock();
+  }
+
   per_cpu_.clear();
   per_cpu_.reserve(ftrace_procfs_->NumberOfCpus());
   size_t period_page_quota = ftrace_config_muxer_->GetPerCpuBufferSizePages();
   for (size_t cpu = 0; cpu < ftrace_procfs_->NumberOfCpus(); cpu++) {
-    auto reader = std::unique_ptr<CpuReader>(
-        new CpuReader(cpu, table_.get(), symbolizer_.get(),
-                      ftrace_procfs_->OpenPipeForCpu(cpu)));
+    auto reader = std::unique_ptr<CpuReader>(new CpuReader(
+        cpu, table_.get(), symbolizer_.get(), ftrace_clock_snapshot_.get(),
+        ftrace_procfs_->OpenPipeForCpu(cpu)));
     per_cpu_.emplace_back(std::move(reader), period_page_quota);
   }
 
@@ -249,13 +275,16 @@ void FtraceController::ReadTick(int generation) {
   // Read all cpu buffers with remaining per-period quota.
   bool all_cpus_done = true;
   uint8_t* parsing_buf = reinterpret_cast<uint8_t*>(parsing_mem_.Get());
+  const auto ftrace_clock = ftrace_config_muxer_->ftrace_clock();
   for (size_t i = 0; i < per_cpu_.size(); i++) {
     size_t orig_quota = per_cpu_[i].period_page_quota;
     if (orig_quota == 0)
       continue;
 
     size_t max_pages = std::min(orig_quota, kMaxPagesPerCpuPerReadTick);
-    size_t pages_read = per_cpu_[i].reader->ReadCycle(
+    CpuReader& cpu_reader = *per_cpu_[i].reader;
+    cpu_reader.set_ftrace_clock(ftrace_clock);
+    size_t pages_read = cpu_reader.ReadCycle(
         parsing_buf, kParsingBufferSizePages, max_pages, started_data_sources_);
 
     size_t new_quota = (pages_read >= orig_quota) ? 0 : orig_quota - pages_read;
@@ -287,6 +316,10 @@ void FtraceController::ReadTick(int generation) {
     size_t period_page_quota = ftrace_config_muxer_->GetPerCpuBufferSizePages();
     for (auto& per_cpu : per_cpu_)
       per_cpu.period_page_quota = period_page_quota;
+
+    // Snapshot the clock so the data in the next period will be clock synced as
+    // well.
+    MaybeSnapshotFtraceClock();
 
     auto drain_period_ms = GetDrainPeriodMs();
     task_runner_->PostDelayedTask(
@@ -351,7 +384,11 @@ void FtraceController::StopIfNeeded() {
   // non-graceful stop.
 
   per_cpu_.clear();
-  symbolizer_->Destroy();
+  cpu_zero_stats_fd_.reset();
+  if (!retain_ksyms_on_stop_) {
+    symbolizer_->Destroy();
+  }
+  retain_ksyms_on_stop_ = false;
 
   if (parsing_mem_.IsValid()) {
     parsing_mem_.AdviseDontNeed(parsing_mem_.Get(), parsing_mem_.size());
@@ -362,7 +399,8 @@ bool FtraceController::AddDataSource(FtraceDataSource* data_source) {
   if (!ValidConfig(data_source->config()))
     return false;
 
-  auto config_id = ftrace_config_muxer_->SetupConfig(data_source->config());
+  auto config_id = ftrace_config_muxer_->SetupConfig(
+      data_source->config(), data_source->mutable_setup_errors());
   if (!config_id)
     return false;
 
@@ -386,20 +424,20 @@ bool FtraceController::StartDataSource(FtraceDataSource* data_source) {
   started_data_sources_.insert(data_source);
   StartIfNeeded();
 
-  // If the config is requesting to symbolize kernel addresses, create the
-  // symbolizer and parse /proc/kallsyms (it will take 200-300 ms). This is not
-  // strictly required here but is to avoid hitting the parsing cost while
-  // processing the first ftrace event batch in CpuReader.
+  // Parse kernel symbols if required by the config. This can be an expensive
+  // operation (cpu-bound for 500ms+), so delay the StartDataSource
+  // acknowledgement until after we're done. This lets a consumer wait for the
+  // expensive work to be done by waiting on the "all data sources started"
+  // fence. This helps isolate the effects of the cpu-bound work on
+  // frequency scaling of cpus when recording benchmarks (b/236143653).
+  // Note that we're already recording data into the kernel ftrace
+  // buffers while doing the symbol parsing.
   if (data_source->config().symbolize_ksyms()) {
-    if (data_source->config().initialize_ksyms_synchronously_for_testing()) {
-      symbolizer_->GetOrCreateKernelSymbolMap();
-    } else {
-      auto weak_this = weak_factory_.GetWeakPtr();
-      task_runner_->PostTask([weak_this] {
-        if (weak_this)
-          weak_this->symbolizer_->GetOrCreateKernelSymbolMap();
-      });
-    }
+    symbolizer_->GetOrCreateKernelSymbolMap();
+    // If at least one config sets the KSYMS_RETAIN flag, keep the ksysm map
+    // around in StopIfNeeded().
+    const auto KRET = FtraceConfig::KSYMS_RETAIN;
+    retain_ksyms_on_stop_ |= data_source->config().ksyms_mem_policy() == KRET;
   }
 
   return true;
@@ -423,6 +461,23 @@ void FtraceController::DumpFtraceStats(FtraceStats* stats) {
     stats->kernel_symbols_mem_kb =
         static_cast<uint32_t>(symbol_map->size_bytes() / 1024);
   }
+}
+
+void FtraceController::MaybeSnapshotFtraceClock() {
+  if (!cpu_zero_stats_fd_)
+    return;
+
+  auto ftrace_clock = ftrace_config_muxer_->ftrace_clock();
+  PERFETTO_DCHECK(ftrace_clock != protos::pbzero::FTRACE_CLOCK_UNSPECIFIED);
+
+  // Snapshot the boot clock *before* reading CPU stats so that
+  // two clocks are as close togher as possible (i.e. if it was the
+  // other way round, we'd skew by the const of string parsing).
+  ftrace_clock_snapshot_->boot_clock_ts = base::GetBootTimeNs().count();
+
+  // A value of zero will cause this snapshot to be skipped.
+  ftrace_clock_snapshot_->ftrace_clock_ts =
+      ReadFtraceNowTs(cpu_zero_stats_fd_).value_or(0);
 }
 
 FtraceController::Observer::~Observer() = default;

@@ -12,7 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-export type Arg = string|{kind: 'SLICE', trackId: string, sliceId: number};
+export type Arg = string|
+    {kind: 'SLICE', trackId: string, sliceId: number, description?: string};
 export type Args = Map<string, Arg>;
 
 export type ArgsTree = ArgsTreeMap|ArgsTreeArray|string;
@@ -22,9 +23,9 @@ export interface ArgsTreeMap {
 }
 
 export function isArgTreeArray(item: ArgsTree): item is ArgsTreeArray {
-  return typeof item === 'object' && item.length !== undefined;
+  return typeof item === 'object' && Array.isArray(item);
 }
 
 export function isArgTreeMap(item: ArgsTree): item is ArgsTreeMap {
-  return typeof item === 'object' && item.length === undefined;
+  return typeof item === 'object' && !Array.isArray(item);
 }

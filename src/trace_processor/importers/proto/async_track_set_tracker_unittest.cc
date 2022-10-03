@@ -29,7 +29,8 @@ class AsyncTrackSetTrackerUnittest : public testing::Test {
  public:
   AsyncTrackSetTrackerUnittest() {
     context_.storage.reset(new TraceStorage());
-    context_.global_args_tracker.reset(new GlobalArgsTracker(&context_));
+    context_.global_args_tracker.reset(
+        new GlobalArgsTracker(context_.storage.get()));
     context_.args_tracker.reset(new ArgsTracker(&context_));
     context_.track_tracker.reset(new TrackTracker(&context_));
     context_.async_track_set_tracker.reset(new AsyncTrackSetTracker(&context_));
@@ -39,8 +40,8 @@ class AsyncTrackSetTrackerUnittest : public testing::Test {
 
     unnestable_id_ = tracker_->CreateUnnestableTrackSetForTesting(
         1, storage_->InternString("test"));
-    legacy_unnestable_id_ =
-        tracker_->InternAndroidSet(2, storage_->InternString("test"));
+    legacy_unnestable_id_ = tracker_->InternAndroidLegacyUnnestableTrackSet(
+        2, storage_->InternString("test"));
   }
 
  protected:
@@ -57,7 +58,8 @@ class AsyncTrackSetTrackerUnittest : public testing::Test {
 namespace {
 
 TEST_F(AsyncTrackSetTrackerUnittest, Smoke) {
-  auto set_id = tracker_->InternAndroidSet(1, storage_->InternString("test"));
+  auto set_id = tracker_->InternAndroidLegacyUnnestableTrackSet(
+      1, storage_->InternString("test"));
 
   auto begin = tracker_->Begin(set_id, 1);
   auto end = tracker_->End(set_id, 1);

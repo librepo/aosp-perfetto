@@ -15,30 +15,39 @@
 import * as m from 'mithril';
 import {QueryResponse} from 'src/common/queries';
 
+import {Actions} from '../common/actions';
+import {isEmptyData} from '../common/aggregation_data';
 import {LogExists, LogExistsKey} from '../common/logs';
 
 import {AggregationPanel} from './aggregation_panel';
 import {ChromeSliceDetailsPanel} from './chrome_slice_panel';
 import {CounterDetailsPanel} from './counter_panel';
 import {CpuProfileDetailsPanel} from './cpu_profile_panel';
+import {DEFAULT_DETAILS_CONTENT_HEIGHT} from './css_constants';
 import {DragGestureHandler} from './drag_gesture_handler';
+import {FlamegraphDetailsPanel} from './flamegraph_panel';
 import {
   FlowEventsAreaSelectedPanel,
-  FlowEventsPanel
+  FlowEventsPanel,
 } from './flow_events_panel';
 import {globals} from './globals';
-import {HeapProfileDetailsPanel} from './heap_profile_panel';
 import {LogPanel} from './logs_panel';
 import {NotesEditorPanel} from './notes_panel';
 import {AnyAttrsVnode, PanelContainer} from './panel_container';
+import {PivotTableRedux} from './pivot_table_redux';
 import {QueryTable} from './query_table';
-import {SliceDetailsPanel} from './slice_panel';
+import {SliceDetailsPanel} from './slice_details_panel';
 import {ThreadStatePanel} from './thread_state_panel';
 
 const UP_ICON = 'keyboard_arrow_up';
 const DOWN_ICON = 'keyboard_arrow_down';
 const DRAG_HANDLE_HEIGHT_PX = 28;
-const DEFAULT_DETAILS_HEIGHT_PX = 230 + DRAG_HANDLE_HEIGHT_PX;
+
+function getDetailsHeight() {
+  // This needs to be a function instead of a const to ensure the CSS constants
+  // have been initialized by the time we perform this calculation;
+  return DEFAULT_DETAILS_CONTENT_HEIGHT + DRAG_HANDLE_HEIGHT_PX;
+}
 
 function getFullScreenHeight() {
   const panelContainer =
@@ -46,7 +55,7 @@ function getFullScreenHeight() {
   if (panelContainer !== null) {
     return panelContainer.clientHeight;
   } else {
-    return DEFAULT_DETAILS_HEIGHT_PX;
+    return getDetailsHeight();
   }
 }
 
@@ -64,6 +73,7 @@ interface DragHandleAttrs {
   height: number;
   resize: (height: number) => void;
   tabs: Tab[];
+  currentTabKey?: string;
 }
 
 class DragHandle implements m.ClassComponent<DragHandleAttrs> {
@@ -74,7 +84,7 @@ class DragHandle implements m.ClassComponent<DragHandleAttrs> {
   private isClosed = this.height <= DRAG_HANDLE_HEIGHT_PX;
   private isFullscreen = false;
   // We can't get real fullscreen height until the pan_and_zoom_handler exists.
-  private fullscreenHeight = DEFAULT_DETAILS_HEIGHT_PX;
+  private fullscreenHeight = getDetailsHeight();
 
   oncreate({dom, attrs}: m.CVnodeDOM<DragHandleAttrs>) {
     this.resize = attrs.resize;
@@ -113,27 +123,16 @@ class DragHandle implements m.ClassComponent<DragHandleAttrs> {
   view({attrs}: m.CVnode<DragHandleAttrs>) {
     const icon = this.isClosed ? UP_ICON : DOWN_ICON;
     const title = this.isClosed ? 'Show panel' : 'Hide panel';
-    const activeTabExists = globals.frontendLocalState.currentTab &&
-        attrs.tabs.map(tab => tab.key)
-            .includes(globals.frontendLocalState.currentTab);
-    if (!activeTabExists) {
-      globals.frontendLocalState.currentTab = undefined;
-    }
     const renderTab = (tab: Tab) => {
-      if (globals.frontendLocalState.currentTab === tab.key ||
-          globals.frontendLocalState.currentTab === undefined &&
-              attrs.tabs.keys().next().value === tab.key) {
-        // Update currentTab in case we didn't have one before.
-        globals.frontendLocalState.currentTab = tab.key;
+      if (attrs.currentTabKey === tab.key) {
         return m('.tab[active]', tab.name);
       }
       return m(
           '.tab',
           {
             onclick: () => {
-              globals.frontendLocalState.currentTab = tab.key;
-              globals.rafScheduler.scheduleFullRedraw();
-            }
+              globals.dispatch(Actions.setCurrentTab({tab: tab.key}));
+            },
           },
           tab.name);
     };
@@ -150,7 +149,7 @@ class DragHandle implements m.ClassComponent<DragHandleAttrs> {
                 globals.rafScheduler.scheduleFullRedraw();
               },
               title: 'Open fullscreen',
-              disabled: this.isFullscreen
+              disabled: this.isFullscreen,
             },
             'vertical_align_top'),
           m('i.material-icons',
@@ -159,7 +158,7 @@ class DragHandle implements m.ClassComponent<DragHandleAttrs> {
                 if (this.height === DRAG_HANDLE_HEIGHT_PX) {
                   this.isClosed = false;
                   if (this.previousHeight === 0) {
-                    this.previousHeight = DEFAULT_DETAILS_HEIGHT_PX;
+                    this.previousHeight = getDetailsHeight();
                   }
                   this.resize(this.previousHeight);
                 } else {
@@ -170,16 +169,38 @@ class DragHandle implements m.ClassComponent<DragHandleAttrs> {
                 }
                 globals.rafScheduler.scheduleFullRedraw();
               },
-              title
+              title,
             },
             icon)));
   }
 }
 
+// For queries that are supposed to be displayed in the bottom bar, return a
+// name for a tab. Otherwise, return null.
+function userVisibleQueryName(id: string): string|null {
+  if (id === 'command') {
+    return 'Omnibox Query';
+  }
+  if (id === 'analyze-page-query') {
+    return 'Standalone Query';
+  }
+  if (id.startsWith('command_')) {
+    return 'Pinned Query';
+  }
+  if (id.startsWith('pivot_table_details_')) {
+    return 'Pivot Table Details';
+  }
+  if (id.startsWith('slices_with_arg_value_')) {
+    return `Arg: ${id.substr('slices_with_arg_value_'.length)}`;
+  }
+  if (id === 'chrome_scroll_jank_long_tasks') {
+    return 'Scroll Jank: long tasks';
+  }
+  return null;
+}
+
 export class DetailsPanel implements m.ClassComponent {
-  private detailsHeight = DEFAULT_DETAILS_HEIGHT_PX;
-  // Used to set details panel to default height on selection.
-  private showDetailsPanel = true;
+  private detailsHeight = getDetailsHeight();
 
   view() {
     interface DetailsPanel {
@@ -199,7 +220,7 @@ export class DetailsPanel implements m.ClassComponent {
             vnode: m(NotesEditorPanel, {
               key: 'notes',
               id: curSelection.id,
-            })
+            }),
           });
           break;
         case 'AREA':
@@ -210,7 +231,14 @@ export class DetailsPanel implements m.ClassComponent {
               vnode: m(NotesEditorPanel, {
                 key: 'area_notes',
                 id: curSelection.noteId,
-              })
+              }),
+            });
+          }
+          if (globals.flamegraphDetails.isInAreaSelection) {
+            detailsPanels.push({
+              key: 'flamegraph_selection',
+              name: 'Flamegraph Selection',
+              vnode: m(FlamegraphDetailsPanel, {key: 'flamegraph'}),
             });
           }
           break;
@@ -220,7 +248,7 @@ export class DetailsPanel implements m.ClassComponent {
             name: 'Current Selection',
             vnode: m(SliceDetailsPanel, {
               key: 'slice',
-            })
+            }),
           });
           break;
         case 'COUNTER':
@@ -229,14 +257,15 @@ export class DetailsPanel implements m.ClassComponent {
             name: 'Current Selection',
             vnode: m(CounterDetailsPanel, {
               key: 'counter',
-            })
+            }),
           });
           break;
+        case 'PERF_SAMPLES':
         case 'HEAP_PROFILE':
           detailsPanels.push({
             key: 'current_selection',
             name: 'Current Selection',
-            vnode: m(HeapProfileDetailsPanel, {key: 'heap_profile'})
+            vnode: m(FlamegraphDetailsPanel, {key: 'flamegraph'}),
           });
           break;
         case 'CPU_PROFILE_SAMPLE':
@@ -245,21 +274,21 @@ export class DetailsPanel implements m.ClassComponent {
             name: 'Current Selection',
             vnode: m(CpuProfileDetailsPanel, {
               key: 'cpu_profile_sample',
-            })
+            }),
           });
           break;
         case 'CHROME_SLICE':
           detailsPanels.push({
             key: 'current_selection',
             name: 'Current Selection',
-            vnode: m(ChromeSliceDetailsPanel, {key: 'chrome_slice'})
+            vnode: m(ChromeSliceDetailsPanel, {key: 'chrome_slice'}),
           });
           break;
         case 'THREAD_STATE':
           detailsPanels.push({
             key: 'current_selection',
             name: 'Current Selection',
-            vnode: m(ThreadStatePanel, {key: 'thread_state'})
+            vnode: m(ThreadStatePanel, {key: 'thread_state'}),
           });
           break;
         default:
@@ -270,17 +299,39 @@ export class DetailsPanel implements m.ClassComponent {
       detailsPanels.push({
         key: 'android_logs',
         name: 'Android Logs',
-        vnode: m(LogPanel, {key: 'logs_panel'})
+        vnode: m(LogPanel, {key: 'logs_panel'}),
       });
     }
 
-    if (globals.queryResults.has('command')) {
+    const queryResults = [];
+    for (const queryId of globals.queryResults.keys()) {
+      const readableName = userVisibleQueryName(queryId);
+      if (readableName !== null) {
+        queryResults.push({queryId, name: readableName});
+      }
+    }
+
+    for (const {queryId, name} of queryResults) {
       const count =
-          (globals.queryResults.get('command') as QueryResponse).rows.length;
+          (globals.queryResults.get(queryId) as QueryResponse).rows.length;
       detailsPanels.push({
-        key: 'query_result',
-        name: `Query Result (${count})`,
-        vnode: m(QueryTable, {key: 'query', queryId: 'command'})
+        key: `query_result_${queryId}`,
+        name: `${name} (${count})`,
+        vnode: m(QueryTable, {key: `query_${queryId}`, queryId}),
+      });
+    }
+
+
+    if (globals.state.nonSerializableState.pivotTableRedux.selectionArea !==
+        undefined) {
+      detailsPanels.push({
+        key: 'pivot_table_redux',
+        name: 'Pivot Table',
+        vnode: m(PivotTableRedux, {
+          key: 'pivot_table_redux',
+          selectionArea:
+              globals.state.nonSerializableState.pivotTableRedux.selectionArea,
+        }),
       });
     }
 
@@ -288,16 +339,16 @@ export class DetailsPanel implements m.ClassComponent {
       detailsPanels.push({
         key: 'bound_flows',
         name: 'Flow Events',
-        vnode: m(FlowEventsPanel, {key: 'flow_events'})
+        vnode: m(FlowEventsPanel, {key: 'flow_events'}),
       });
     }
 
     for (const [key, value] of globals.aggregateDataStore.entries()) {
-      if (value.columns.length > 0 && value.columns[0].data.length > 0) {
+      if (!isEmptyData(value)) {
         detailsPanels.push({
           key: value.tabName,
           name: value.tabName,
-          vnode: m(AggregationPanel, {kind: key, key, data: value})
+          vnode: m(AggregationPanel, {kind: key, key, data: value}),
         });
       }
     }
@@ -307,18 +358,17 @@ export class DetailsPanel implements m.ClassComponent {
       detailsPanels.push({
         key: 'selected_flows',
         name: 'Flow Events',
-        vnode: m(FlowEventsAreaSelectedPanel)
+        vnode: m(FlowEventsAreaSelectedPanel, {key: 'flow_events_area'}),
       });
     }
 
-    this.showDetailsPanel = detailsPanels.length > 0;
+    let currentTabDetails =
+        detailsPanels.find((tab) => tab.key === globals.state.currentTab);
+    if (currentTabDetails === undefined && detailsPanels.length > 0) {
+      currentTabDetails = detailsPanels[0];
+    }
 
-    const currentTabDetails = detailsPanels.filter(
-        tab => tab.key === globals.frontendLocalState.currentTab)[0];
-
-    const panel = currentTabDetails ?
-        currentTabDetails.vnode :
-        detailsPanels.values().next().value?.vnode;
+    const panel = currentTabDetails?.vnode;
     const panels = panel ? [panel] : [];
 
     return m(
@@ -326,19 +376,20 @@ export class DetailsPanel implements m.ClassComponent {
         {
           style: {
             height: `${this.detailsHeight}px`,
-            display: this.showDetailsPanel ? null : 'none'
-          }
+            display: detailsPanels.length > 0 ? null : 'none',
+          },
         },
         m(DragHandle, {
           resize: (height: number) => {
             this.detailsHeight = Math.max(height, DRAG_HANDLE_HEIGHT_PX);
           },
           height: this.detailsHeight,
-          tabs: detailsPanels.map(tab => {
+          tabs: detailsPanels.map((tab) => {
             return {key: tab.key, name: tab.name};
           }),
+          currentTabKey: currentTabDetails?.key,
         }),
-        m('.details-panel-container',
+        m('.details-panel-container.x-scrollable',
           m(PanelContainer, {doesScroll: true, panels, kind: 'DETAILS'})));
   }
 }

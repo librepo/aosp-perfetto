@@ -95,6 +95,14 @@ class FakeClient : public base::UnixSocket::EventListener {
                                       base::SockType::kStream);
   }
 
+  FakeClient(base::ScopedSocketHandle connected_socket,
+             base::TaskRunner* task_runner) {
+    sock_ = base::UnixSocket::AdoptConnected(std::move(connected_socket), this,
+                                             task_runner, kTestSocket.family(),
+                                             base::SockType::kStream);
+    task_runner->PostTask([this]() { OnConnect(); });
+  }
+
   ~FakeClient() override = default;
 
   void BindService(const std::string& service_name) {
@@ -170,11 +178,23 @@ class HostImplTest : public ::testing::Test {
   void SetUp() override {
     kTestSocket.Destroy();
     task_runner_.reset(new base::TestTaskRunner());
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_FUCHSIA)
+    Host* host = Host::CreateInstance_Fuchsia(task_runner_.get()).release();
+    auto socket_pair = base::UnixSocketRaw::CreatePairPosix(
+        base::SockFamily::kUnix, base::SockType::kStream);
+    host->AdoptConnectedSocket_Fuchsia(
+        base::ScopedSocketHandle(socket_pair.first.ReleaseFd()),
+        [](int) { return false; });
+    cli_.reset(
+        new FakeClient(base::ScopedSocketHandle(socket_pair.second.ReleaseFd()),
+                       task_runner_.get()));
+#else
     Host* host =
         Host::CreateInstance(kTestSocket.name(), task_runner_.get()).release();
+    cli_.reset(new FakeClient(task_runner_.get()));
+#endif
     ASSERT_NE(nullptr, host);
     host_.reset(static_cast<HostImpl*>(host));
-    cli_.reset(new FakeClient(task_runner_.get()));
     auto on_connect = task_runner_->CreateCheckpoint("on_connect");
     EXPECT_CALL(*cli_, OnConnect()).WillOnce(Invoke(on_connect));
     task_runner_->RunUntilCheckpoint("on_connect");
@@ -321,7 +341,8 @@ TEST_F(HostImplTest, InvokeMethodDropReply) {
   task_runner_->RunUntilCheckpoint("on_reply_received");
 }
 
-#if !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+#if !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN) && \
+    !PERFETTO_BUILDFLAG(PERFETTO_OS_FUCHSIA)
 // File descriptor sending over IPC is not supported on Windows.
 TEST_F(HostImplTest, SendFileDescriptor) {
   FakeService* fake_service = new FakeService("FakeService");
@@ -477,6 +498,39 @@ TEST_F(HostImplTest, MoveReplyObjectAndReplyAsynchronously) {
           }));
   task_runner_->RunUntilCheckpoint("on_reply_received");
 }
+
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) || \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+// Check ClientInfo of the service.
+TEST_F(HostImplTest, ServiceClientInfo) {
+  FakeService* fake_service = new FakeService("FakeService");
+  ASSERT_TRUE(host_->ExposeService(std::unique_ptr<Service>(fake_service)));
+  auto on_bind = task_runner_->CreateCheckpoint("on_bind");
+  cli_->BindService("FakeService");
+  EXPECT_CALL(*cli_, OnServiceBound(_)).WillOnce(InvokeWithoutArgs(on_bind));
+  task_runner_->RunUntilCheckpoint("on_bind");
+
+  RequestProto req_args;
+  req_args.set_data("foo");
+  cli_->InvokeMethod(cli_->last_bound_service_id_, 1, req_args);
+  EXPECT_CALL(*fake_service, OnFakeMethod1(_, _))
+      .WillOnce(
+          Invoke([fake_service](const RequestProto& req, DeferredBase* reply) {
+            ASSERT_EQ("foo", req.data());
+            std::unique_ptr<ReplyProto> reply_args(new ReplyProto());
+            reply_args->set_data("bar");
+            reply->Resolve(AsyncResult<ProtoMessage>(
+                std::unique_ptr<ProtoMessage>(reply_args.release())));
+            // Verifies the pid() and uid() values in ClientInfo.
+            const auto& client_info = fake_service->client_info();
+            ASSERT_EQ(client_info.uid(), getuid());
+            ASSERT_EQ(client_info.pid(), getpid());
+          }));
+
+  EXPECT_CALL(*cli_, OnInvokeMethodReply(_)).WillOnce(Return());
+  task_runner_->RunUntilIdle();
+}
+#endif  // OS_WIN
 
 // TODO(primiano): add the tests below in next CLs.
 // TEST(HostImplTest, ManyClients) {}

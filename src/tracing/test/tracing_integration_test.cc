@@ -16,6 +16,7 @@
 
 #include <cinttypes>
 
+#include "perfetto/ext/base/string_utils.h"
 #include "perfetto/ext/base/temp_file.h"
 #include "perfetto/ext/tracing/core/consumer.h"
 #include "perfetto/ext/tracing/core/producer.h"
@@ -112,6 +113,11 @@ void CheckTraceStats(const protos::gen::TracePacket& packet) {
   EXPECT_EQ(0u, buf_stats.readaheads_failed());
   EXPECT_EQ(0u, buf_stats.abi_violations());
 }
+
+static_assert(TracingServiceImpl::kMaxTracePacketSliceSize <=
+                  ipc::kIPCBufferSize - 512,
+              "Tracing service max packet slice should be smaller than IPC "
+              "buffer size (with some headroom)");
 
 }  // namespace
 
@@ -275,7 +281,7 @@ TEST_F(TracingIntegrationTest, WithIPCTransport) {
   const size_t kNumPackets = 10;
   for (size_t i = 0; i < kNumPackets; i++) {
     char buf[16];
-    sprintf(buf, "evt_%zu", i);
+    base::SprintfTrunc(buf, sizeof(buf), "evt_%zu", i);
     writer->NewTracePacket()->set_for_testing()->set_str(buf, strlen(buf));
   }
 
@@ -310,7 +316,7 @@ TEST_F(TracingIntegrationTest, WithIPCTransport) {
                   encoded_packet.GetRawBytesForTesting()));
               if (packet.has_for_testing()) {
                 char buf[8];
-                sprintf(buf, "evt_%zu", num_pack_rx++);
+                base::SprintfTrunc(buf, sizeof(buf), "evt_%zu", num_pack_rx++);
                 EXPECT_EQ(std::string(buf), packet.for_testing().str());
               } else if (packet.has_clock_snapshot()) {
                 EXPECT_GE(packet.clock_snapshot().clocks_size(),
@@ -408,7 +414,7 @@ TEST_F(TracingIntegrationTest, WriteIntoFile) {
   const size_t kNumPackets = 10;
   for (size_t i = 0; i < kNumPackets; i++) {
     char buf[16];
-    sprintf(buf, "evt_%zu", i);
+    base::SprintfTrunc(buf, sizeof(buf), "evt_%zu", i);
     writer->NewTracePacket()->set_for_testing()->set_str(buf, strlen(buf));
   }
   auto on_data_committed = task_runner_->CreateCheckpoint("on_data_committed");

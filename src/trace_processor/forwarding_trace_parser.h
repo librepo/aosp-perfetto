@@ -24,6 +24,8 @@
 namespace perfetto {
 namespace trace_processor {
 
+constexpr size_t kGuessTraceMaxLookahead = 64;
+
 enum TraceType {
   kUnknownTraceType,
   kProtoTraceType,
@@ -33,6 +35,7 @@ enum TraceType {
   kGzipTraceType,
   kCtraceTraceType,
   kNinjaLogTraceType,
+  kAndroidBugreportTraceType,
 };
 
 TraceType GuessTraceType(const uint8_t* data, size_t size);
@@ -43,7 +46,7 @@ class ForwardingTraceParser : public ChunkedTraceReader {
   ~ForwardingTraceParser() override;
 
   // ChunkedTraceReader implementation
-  util::Status Parse(std::unique_ptr<uint8_t[]>, size_t) override;
+  util::Status Parse(TraceBlobView) override;
   void NotifyEndOfFile() override;
 
  private:

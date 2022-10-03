@@ -15,23 +15,16 @@
 import {applyPatches, Patch} from 'immer';
 
 import {assertExists} from '../base/logging';
-import {Remote} from '../base/remote';
 import {DeferredAction} from '../common/actions';
-import {createEmptyState, State} from '../common/state';
-import {ControllerAny} from './controller';
+import {createEmptyState} from '../common/empty_state';
+import {State} from '../common/state';
+import {globals as frontendGlobals} from '../frontend/globals';
 
-type PublishKinds = 'OverviewData'|'TrackData'|'Threads'|'QueryResult'|
-    'LegacyTrace'|'SliceDetails'|'CounterDetails'|'HeapProfileDetails'|
-    'HeapProfileFlamegraph'|'FileDownload'|'Loading'|'Search'|'BufferUsage'|
-    'RecordingLog'|'SearchResult'|'AggregateData'|'CpuProfileDetails'|
-    'TraceErrors'|'UpdateChromeCategories'|'ConnectedFlows'|'SelectedFlows'|
-    'ThreadStateDetails'|'MetricError'|'MetricResult'|'HasFtrace'|
-    'ConversionJobStatusUpdate';
+import {ControllerAny} from './controller';
 
 export interface App {
   state: State;
   dispatch(action: DeferredAction): void;
-  publish(what: PublishKinds, data: {}, transferList?: Array<{}>): void;
 }
 
 /**
@@ -40,30 +33,30 @@ export interface App {
 class Globals implements App {
   private _state?: State;
   private _rootController?: ControllerAny;
-  private _frontend?: Remote;
   private _runningControllers = false;
 
-  initialize(rootController: ControllerAny, frontendProxy: Remote) {
+  initialize(rootController: ControllerAny) {
     this._rootController = rootController;
-    this._frontend = frontendProxy;
     this._state = createEmptyState();
   }
 
   dispatch(action: DeferredAction): void {
-    this.dispatchMultiple([action]);
+    frontendGlobals.dispatch(action);
   }
 
   // Send the passed dispatch actions to the frontend. The frontend logic
   // will run the actions, compute the new state and invoke patchState() so
   // our copy is updated.
   dispatchMultiple(actions: DeferredAction[]): void {
-    assertExists(this._frontend).send<void>('dispatchMultiple', [actions]);
+    for (const action of actions) {
+      this.dispatch(action);
+    }
   }
 
   // This is called by the frontend logic which now owns and handle the
   // source-of-truth state, to give us an update on the newer state updates.
   patchState(patches: Patch[]): void {
-    this._state = applyPatches(this._state, patches);
+    this._state = applyPatches(assertExists(this._state), patches);
     this.runControllers();
   }
 
@@ -81,25 +74,6 @@ class Globals implements App {
         this._runningControllers = false;
       }
     }
-  }
-
-  // TODO: this needs to be cleaned up.
-  publish(what: PublishKinds, data: {}, transferList?: Transferable[]) {
-    assertExists(this._frontend)
-        .send<void>(`publish${what}`, [data], transferList);
-  }
-
-  // Returns the port of the MessageChannel that can be used to communicate with
-  // the Wasm Engine (issue SQL queries and retrieve results).
-  resetEngineWorker() {
-    const chan = new MessageChannel();
-    const port = chan.port1;
-    // Invokes resetEngineWorker() in frontend/index.ts. It will spawn a new
-    // worker and assign it the passed |port|.
-    assertExists(this._frontend).send<void>('resetEngineWorker', [port], [
-      port
-    ]);
-    return chan.port2;
   }
 
   get state(): State {

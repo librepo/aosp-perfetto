@@ -18,7 +18,7 @@ from os import sys, path
 import synth_common
 
 APP_PID = 3
-APP_TID = 1
+APP_TID = APP_PID
 SECOND_APP_TID = 3
 JIT_TID = 4
 GC_TID = 5
@@ -34,7 +34,7 @@ trace = synth_common.create_trace()
 trace.add_packet()
 trace.add_process(1, 0, 'init')
 trace.add_process(SYSTEM_SERVER_PID, 1, 'system_server')
-trace.add_process(APP_PID, 1, 'com.some.app')
+trace.add_process(APP_PID, 1, 'com.some.app', uid=10001)
 trace.add_thread(tid=SECOND_APP_TID, tgid=APP_PID, cmdline='second_thread')
 trace.add_thread(
     tid=JIT_TID,
@@ -47,6 +47,8 @@ trace.add_thread(
     tid=GC2_TID, tgid=APP_PID, cmdline='HeapTaskDaemon', name='HeapTaskDaemon')
 trace.add_thread(tid=BINDER_TID, tgid=APP_PID, cmdline='Binder', name='Binder')
 trace.add_thread(tid=FONTS_TID, tgid=APP_PID, cmdline='fonts', name='fonts')
+
+trace.add_package_list(ts=99, name='com.some.app', uid=10001, version_code=123)
 
 trace.add_ftrace_packet(cpu=0)
 # Start intent.
@@ -64,6 +66,10 @@ trace.add_atrace_async_begin(
     pid=SYSTEM_SERVER_PID,
     tid=SYSTEM_SERVER_TID,
     buf='launching: com.some.app')
+
+# Emulate a hot start (and therefore that we only see activityResume).
+trace.add_atrace_begin(ts=125, tid=APP_TID, pid=APP_PID, buf='activityResume')
+trace.add_atrace_end(ts=130, tid=APP_TID, pid=APP_PID)
 
 # OpenDex slices within the startup.
 trace.add_atrace_begin(

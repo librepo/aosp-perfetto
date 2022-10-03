@@ -80,13 +80,13 @@ Windows.
 
 The resulting profile proto contains four views on the data
 
-* **space**: how many bytes were allocated but not freed at this callstack the
-  moment the dump was created.
-* **alloc\_space**: how many bytes were allocated (including ones freed at the
+* **Unreleased size**: how many bytes were allocated but not freed at this
+  callstack the moment the dump was created.
+* **Total size**: how many bytes were allocated (including ones freed at the
   moment of the dump) at this callstack
-* **objects**: how many allocations without matching frees were done at this
-  callstack.
-* **alloc\_objects**: how many allocations (including ones with matching frees)
+* **Unreleased count**: how many allocations without matching frees were done at
+  this callstack.
+* **Total count**: how many allocations (including ones with matching frees)
   were done at this callstack.
 
 _(Googlers: You can also open the gzipped protos using http://pprof/)_
@@ -245,13 +245,7 @@ You only need to do this once.
 
 To use symbolization, your system must have llvm-symbolizer installed and
 accessible from `$PATH` as `llvm-symbolizer`. On Debian, you can install it
-using `sudo apt install llvm-9`.
-This will create `/usr/bin/llvm-symbolizer-9`. Symlink that to somewhere in
-your `$PATH` as `llvm-symbolizer`.
-
-For instance, `ln -s /usr/bin/llvm-symbolizer-9 ~/bin/llvm-symbolizer`, and
-add `~/bin` to your path (or run the commands below with `PATH=~/bin:$PATH`
-prefixed).
+using `sudo apt install llvm`.
 
 ### Symbolize your profile
 
@@ -424,6 +418,13 @@ LD_PRELOAD=out/linux_clang_release/libheapprofd_glibc_preload.so out/linux_clang
 Then, Ctrl-C the Perfetto invocation and upload ~/heapprofd-trace to the
 [Perfetto UI](https://ui.perfetto.dev).
 
+NOTE: by default, heapprofd lazily initalizes to avoid blocking your program's
+main thread. However, if your program makes memory allocations on startup,
+these can be missed. To avoid this from happening, set the enironment variable
+`PERFETTO_HEAPPROFD_BLOCKING_INIT=1`; on the first malloc, your program will
+be blocked until heapprofd initializes fully but means every allocation will
+be correctly tracked.
+
 ## Known Issues
 
 ### {#known-issues-android11} Android 11
@@ -566,9 +567,12 @@ subject to change**.
 
 ```sql
 select name, map_name, cumulative_size
-       from experimental_flamegraph(8300973884377,1,'native')
+       from experimental_flamegraph
+       where ts = 8300973884377
+            and upid = 1
+            and profile_type = 'native'
        order by abs(cumulative_size) desc;
-``` 
+```
 
 | name | map_name | cumulative_size |
 |------|----------|----------------|

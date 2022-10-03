@@ -3,11 +3,14 @@
 * [Quickstart](#)
   * [Record traces on Android](quickstart/android-tracing.md)
   * [Record traces on Linux](quickstart/linux-tracing.md)
+  * [Record Chrome traces](quickstart/chrome-tracing.md)
   * [SQL analysis and metrics](quickstart/trace-analysis.md)
   * [Trace conversion](quickstart/traceconv.md)
   * [Heap profiling](quickstart/heap-profiling.md)
+  * [Callstack sampling on Android](quickstart/callstack-sampling.md)
 
 * [Case studies](#)
+  * [Android boot tracing](case-studies/android-boot-tracing.md)
   * [Debugging memory usage](case-studies/memory.md)
 
 * [Data sources](#)
@@ -33,7 +36,9 @@
 
 * [Trace analysis](#)
   * [Trace Processor (SQL)](analysis/trace-processor.md)
+  * [Batch Trace Processor](analysis/batch-trace-processor.md)
   * [Trace-based metrics](analysis/metrics.md)
+  * [Common queries](analysis/common-queries.md)
   * [SQL tables](analysis/sql-tables.autogen)
   * [Stats table](analysis/sql-stats.autogen)
 
@@ -67,11 +72,14 @@
 
 * [Design documents](#)
     * [API and ABI surface](design-docs/api-and-abi.md)
+    * [Batch Trace Processor](design-docs/batch-trace-processor.md)
     * [Heapprofd design](design-docs/heapprofd-design.md)
     * [Heapprofd wire protocol](design-docs/heapprofd-wire-protocol.md)
     * [Heapprofd sampling](design-docs/heapprofd-sampling.md)
     * [Life of a tracing session](design-docs/life-of-a-tracing-session.md)
     * [Perfetto CI](design-docs/continuous-integration.md)
+    * [Pivot tables](design-docs/pivot-tables.md)
     * [ProtoZero](design-docs/protozero.md)
     * [Security model](design-docs/security-model.md)
     * [Statsd Checkpoint Atoms](design-docs/checkpoint-atoms.md)
+

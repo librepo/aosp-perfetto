@@ -13,33 +13,40 @@
 // limitations under the License.
 
 import {assertExists} from '../base/logging';
-import {DeferredAction} from '../common/actions';
+import {Actions, DeferredAction} from '../common/actions';
 import {AggregateData} from '../common/aggregation_data';
 import {Args, ArgsTree} from '../common/arg_types';
 import {
   ConversionJobName,
-  ConversionJobStatus
+  ConversionJobStatus,
 } from '../common/conversion_jobs';
+import {createEmptyState} from '../common/empty_state';
+import {Engine} from '../common/engine';
 import {MetricResult} from '../common/metric_data';
 import {CurrentSearchResults, SearchSummary} from '../common/search_data';
-import {CallsiteInfo, createEmptyState, State} from '../common/state';
+import {CallsiteInfo, EngineConfig, ProfileType, State} from '../common/state';
 import {fromNs, toNs} from '../common/time';
 
 import {Analytics, initAnalytics} from './analytics';
 import {FrontendLocalState} from './frontend_local_state';
 import {RafScheduler} from './raf_scheduler';
+import {Router} from './router';
 import {ServiceWorkerController} from './service_worker_controller';
 
 type Dispatch = (action: DeferredAction) => void;
 type TrackDataStore = Map<string, {}>;
-type QueryResultsStore = Map<string, {}>;
+type QueryResultsStore = Map<string, {}|undefined>;
 type AggregateDataStore = Map<string, AggregateData>;
 type Description = Map<string, string>;
+
 export interface SliceDetails {
   ts?: number;
+  absTime?: string;
   dur?: number;
+  threadTs?: number;
+  threadDur?: number;
   priority?: number;
-  endState?: string;
+  endState?: string|null;
   cpu?: number;
   id?: number;
   threadStateId?: number;
@@ -49,6 +56,13 @@ export interface SliceDetails {
   wakerCpu?: number;
   category?: string;
   name?: string;
+  tid?: number;
+  threadName?: string;
+  pid?: number;
+  processName?: string;
+  uid?: number;
+  packageName?: string;
+  versionCode?: number;
   args?: Args;
   argsTree?: ArgsTree;
   description?: Description;
@@ -62,8 +76,19 @@ export interface FlowPoint {
   sliceId: number;
   sliceStartTs: number;
   sliceEndTs: number;
+  // Thread and process info. Only set in sliceSelected not in areaSelected as
+  // the latter doesn't display per-flow info and it'd be a waste to join
+  // additional tables for undisplayed info in that case. Nothing precludes
+  // adding this in a future iteration however.
+  threadName: string;
+  processName: string;
 
   depth: number;
+
+  // TODO(altimin): Ideally we should have a generic mechanism for allowing to
+  // customise the name here, but for now we are hardcording a few
+  // Chrome-specific bits in the query here.
+  sliceChromeCustomName?: string;
 }
 
 export interface Flow {
@@ -71,6 +96,7 @@ export interface Flow {
 
   begin: FlowPoint;
   end: FlowPoint;
+  dur: number;
 
   category?: string;
   name?: string;
@@ -81,6 +107,7 @@ export interface CounterDetails {
   value?: number;
   delta?: number;
   duration?: number;
+  name?: string;
 }
 
 export interface ThreadStateDetails {
@@ -93,17 +120,23 @@ export interface ThreadStateDetails {
   blockedFunction?: string;
 }
 
-export interface HeapProfileDetails {
-  type?: string;
+export interface FlamegraphDetails {
+  type?: ProfileType;
   id?: number;
-  ts?: number;
-  tsNs?: number;
-  pid?: number;
-  upid?: number;
+  startNs?: number;
+  durNs?: number;
+  pids?: number[];
+  upids?: number[];
   flamegraph?: CallsiteInfo[];
   expandedCallsite?: CallsiteInfo;
   viewingOption?: string;
   expandedId?: number;
+  // isInAreaSelection is true if a flamegraph is part of the current area
+  // selection.
+  isInAreaSelection?: boolean;
+  // When heap_graph_non_finalized_graph has a count >0, we mark the graph
+  // as incomplete.
+  graphIncomplete?: boolean;
 }
 
 export interface CpuProfileDetails {
@@ -153,14 +186,12 @@ class Globals {
 
   private _testing = false;
   private _dispatch?: Dispatch = undefined;
-  private _controllerWorker?: Worker = undefined;
   private _state?: State = undefined;
   private _frontendLocalState?: FrontendLocalState = undefined;
   private _rafScheduler?: RafScheduler = undefined;
   private _serviceWorkerController?: ServiceWorkerController = undefined;
   private _logging?: Analytics = undefined;
   private _isInternalUser: boolean|undefined = undefined;
-  private _channel: string|undefined = undefined;
 
   // TODO(hjd): Unify trackDataStore, queryResults, overviewStore, threads.
   private _trackDataStore?: TrackDataStore = undefined;
@@ -174,7 +205,7 @@ class Globals {
   private _selectedFlows?: Flow[] = undefined;
   private _visibleFlowCategories?: Map<string, boolean> = undefined;
   private _counterDetails?: CounterDetails = undefined;
-  private _heapProfileDetails?: HeapProfileDetails = undefined;
+  private _flamegraphDetails?: FlamegraphDetails = undefined;
   private _cpuProfileDetails?: CpuProfileDetails = undefined;
   private _numQueriesQueued = 0;
   private _bufferUsage?: number = undefined;
@@ -184,11 +215,17 @@ class Globals {
   private _metricResult?: MetricResult = undefined;
   private _hasFtrace?: boolean = undefined;
   private _jobStatus?: Map<ConversionJobName, ConversionJobStatus> = undefined;
+  private _router?: Router = undefined;
+  private _embeddedMode?: boolean = undefined;
+  private _hideSidebar?: boolean = undefined;
+
+  // TODO(hjd): Remove once we no longer need to update UUID on redraw.
+  private _publishRedraw?: () => void = undefined;
 
   private _currentSearchResults: CurrentSearchResults = {
-    sliceIds: [],
-    tsStarts: [],
-    utids: [],
+    sliceIds: new Float64Array(0),
+    tsStarts: new Float64Array(0),
+    utids: new Float64Array(0),
     trackIds: [],
     sources: [],
     totalResults: 0,
@@ -199,15 +236,17 @@ class Globals {
     count: new Uint8Array(0),
   };
 
-  initialize(dispatch: Dispatch, controllerWorker: Worker) {
+  engines = new Map<string, Engine>();
+
+  initialize(dispatch: Dispatch, router: Router) {
     this._dispatch = dispatch;
-    this._controllerWorker = controllerWorker;
+    this._router = router;
     this._state = createEmptyState();
     this._frontendLocalState = new FrontendLocalState();
     this._rafScheduler = new RafScheduler();
     this._serviceWorkerController = new ServiceWorkerController();
     this._testing =
-        self.location && self.location.hash.indexOf('testing=1') >= 0;
+        self.location && self.location.search.indexOf('testing=1') >= 0;
     this._logging = initAnalytics();
 
     // TODO(hjd): Unify trackDataStore, queryResults, overviewStore, threads.
@@ -222,8 +261,21 @@ class Globals {
     this._visibleFlowCategories = new Map<string, boolean>();
     this._counterDetails = {};
     this._threadStateDetails = {};
-    this._heapProfileDetails = {};
+    this._flamegraphDetails = {};
     this._cpuProfileDetails = {};
+    this.engines.clear();
+  }
+
+  get router(): Router {
+    return assertExists(this._router);
+  }
+
+  get publishRedraw(): () => void {
+    return this._publishRedraw || (() => {});
+  }
+
+  set publishRedraw(f: () => void) {
+    this._publishRedraw = f;
   }
 
   get state(): State {
@@ -323,12 +375,12 @@ class Globals {
     return assertExists(this._aggregateDataStore);
   }
 
-  get heapProfileDetails() {
-    return assertExists(this._heapProfileDetails);
+  get flamegraphDetails() {
+    return assertExists(this._flamegraphDetails);
   }
 
-  set heapProfileDetails(click: HeapProfileDetails) {
-    this._heapProfileDetails = assertExists(click);
+  set flamegraphDetails(click: FlamegraphDetails) {
+    this._flamegraphDetails = assertExists(click);
   }
 
   get traceErrors() {
@@ -415,6 +467,22 @@ class Globals {
     return this._jobStatus;
   }
 
+  get embeddedMode(): boolean {
+    return !!this._embeddedMode;
+  }
+
+  set embeddedMode(value: boolean) {
+    this._embeddedMode = value;
+  }
+
+  get hideSidebar(): boolean {
+    return !!this._hideSidebar;
+  }
+
+  set hideSidebar(value: boolean) {
+    this._hideSidebar = value;
+  }
+
   setBufferUsage(bufferUsage: number) {
     this._bufferUsage = bufferUsage;
   }
@@ -462,11 +530,18 @@ class Globals {
     return resolution;
   }
 
+  getCurrentEngine(): EngineConfig|undefined {
+    if (!this.state.currentEngineId) {
+      return undefined;
+    }
+    return this.state.engines[this.state.currentEngineId];
+  }
+
   makeSelection(action: DeferredAction<{}>, tabToOpen = 'current_selection') {
     // A new selection should cancel the current search selection.
-    globals.frontendLocalState.searchIndex = -1;
-    globals.frontendLocalState.currentTab =
-        action.type === 'deselect' ? undefined : tabToOpen;
+    globals.dispatch(Actions.setSearchIndex({index: -1}));
+    const tab = action.type === 'deselect' ? undefined : tabToOpen;
+    globals.dispatch(Actions.setCurrentTab({tab}));
     globals.dispatch(action);
   }
 
@@ -488,9 +563,9 @@ class Globals {
     this._numQueriesQueued = 0;
     this._metricResult = undefined;
     this._currentSearchResults = {
-      sliceIds: [],
-      tsStarts: [],
-      utids: [],
+      sliceIds: new Float64Array(0),
+      tsStarts: new Float64Array(0),
+      utids: new Float64Array(0),
       trackIds: [],
       sources: [],
       totalResults: 0,
@@ -515,13 +590,6 @@ class Globals {
     this._isInternalUser = value;
   }
 
-  get channel() {
-    if (this._channel === undefined) {
-      this._channel = localStorage.getItem('perfettoUiChannel') || 'stable';
-    }
-    return this._channel;
-  }
-
   get testing() {
     return this._testing;
   }
@@ -531,7 +599,6 @@ class Globals {
   // however pending RAFs and workers seem to outlive the |window| and need to
   // be cleaned up explicitly.
   shutdown() {
-    this._controllerWorker!.terminate();
     this._rafScheduler!.shutdown();
   }
 }

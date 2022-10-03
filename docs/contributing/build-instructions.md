@@ -30,7 +30,7 @@ git clone https://android.googlesource.com/platform/external/perfetto/
 #### Pull dependent libraries and toolchains
 
 ```bash
-tools/install-build-deps [--android] [--ui]
+tools/install-build-deps [--android] [--ui] [--linux-arm]
 ```
 
 `--android` will pull the Android NDK, emulator and other deps required
@@ -39,6 +39,12 @@ to build for `target_os = "android"`.
 `--ui` will pull NodeJS and all the NPM modules required to build the
 Web UI. See the [UI Development](#ui-development) section below for more.
 
+`--linux-arm` will pull the sysroots for cross-compiling for Linux ARM/64.
+
+WARNING: Note that if you're using an M1 or any later ARM Mac, your Python
+version should be at least 3.9.1 to work around
+[this Python Bug](https://bugs.python.org/issue42704).
+
 #### Generate the build files via GN
 
 Perfetto uses [GN](https://gn.googlesource.com/gn/+/HEAD/docs/quick_start.md)
@@ -46,7 +52,7 @@ as primary build system. See the [Build files](#build-files) section below for
 more.
 
 ```bash
-tools/gn args out/android` 
+tools/gn args out/android
 ```
 
 This will open an editor to customize the GN args. Enter:
@@ -78,7 +84,7 @@ tools/ninja -C out/android \
   traced_probes \          # Ftrace interop and /proc poller.
   perfetto \               # Cmdline client.
   trace_processor_shell \  # Trace parsing.
-  trace_to_text            # Trace conversion.
+  traceconv                # Trace conversion.
 ...
 ```
 
@@ -135,6 +141,14 @@ The server supports live reloading of CSS and TS/JS contents. Whenever a ui
 source file is changed it, the script will automatically re-build it and show a
 prompt in the web page.
 
+UI unit tests are located next to the functionality being tested, and have
+`_unittest.ts` or `_jsdomtest.ts` suffixes. The following command runs all unit
+tests:
+
+```bash
+ui/run-unittests
+```
+
 ## Build files
 
 The source of truth of our build file is in the BUILD.gn files, which are based
@@ -158,6 +172,7 @@ Android.bp file. If you are adding a new target, add a new entry to the
 
 - Hermetic clang + libcxx toolchain (both following chromium's revisions)
 - GCC-7 and libstdc++ 6
+- Cross-compiling for arm and arm64 (more below).
 
 **Android**
 
@@ -187,7 +202,7 @@ chrome://tracing). The MSVC build is maintained best-effort.
 The following targets are supported on Windows:
 
 - `trace_processor_shell`: the trace importer and SQL query engine.
-- `trace_to_text`: the trace conversion tool.
+- `traceconv`: the trace conversion tool.
 - `traced` and `perfetto`: the tracing service and cmdline client. They use an
   alternative implementation of the [inter-process tracing protocol](/docs/design-docs/api-and-abi.md#tracing-protocol-abi)
   based on a TCP socket and named shared memory. This configuration is only for
@@ -239,6 +254,39 @@ is_clang = false  # Will use MSVC 2019.
 ```bash
 python3 tools/ninja -C out/win perfetto traced trace_processor_shell
 ```
+
+### Cross-compiling for Linux ARM/64
+
+When cross-compiling for Linux you will need a sysroot. You have two options:
+
+#### 1. Use the built-in sysroots based on Debian Sid
+
+```bash
+tools/install-build-deps --linux-arm
+```
+
+Then set the following GN args:
+
+```python
+target_os = "linux"
+target_cpu = "arm"
+# or
+target_cpu = "arm64"
+```
+
+#### 2. Use your own sysroot
+
+In this case you need to manually specify the sysroot location and the
+toolchain prefix triplet to use.
+
+```python
+target_os = "linux"
+target_sysroot = "/path/to/sysroot"
+target_triplet = "aarch64-linux-gnu"  # Or any other supported triplet.
+```
+
+For more details see the [Using cutom toolchains](#custom-toolchain) section
+below.
 
 ## Build configurations
 

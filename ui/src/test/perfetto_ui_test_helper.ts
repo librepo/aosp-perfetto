@@ -13,10 +13,13 @@
 // limitations under the License.
 
 import * as fs from 'fs';
-import * as libpng from 'node-libpng';
+import * as net from 'net';
 import * as path from 'path';
 import * as pixelmatch from 'pixelmatch';
+import {PNG} from 'pngjs';
 import * as puppeteer from 'puppeteer';
+
+console.log(PNG);
 
 // These constants have been hand selected by comparing the diffs of screenshots
 // between Linux on Mac. Unfortunately font-rendering is platform-specific.
@@ -34,12 +37,13 @@ export async function waitForPerfettoIdle(
     page: puppeteer.Page, minIdleMs?: number) {
   minIdleMs = minIdleMs || 3000;
   const tickMs = 250;
-  const timeoutMs = 30000;
+  const timeoutMs = 60000;
   const minIdleTicks = Math.ceil(minIdleMs / tickMs);
   const timeoutTicks = Math.ceil(timeoutMs / tickMs);
   let consecutiveIdleTicks = 0;
+  let reasons: string[] = [];
   for (let ticks = 0; ticks < timeoutTicks; ticks++) {
-    await new Promise(r => setTimeout(r, tickMs));
+    await new Promise((r) => setTimeout(r, tickMs));
     const isShowingMsg = !!(await page.$('.omnibox.message-mode'));
     const isShowingAnim = !!(await page.$('.progress.progress-anim'));
     const hasPendingRedraws =
@@ -49,6 +53,16 @@ export async function waitForPerfettoIdle(
 
     if (isShowingAnim || isShowingMsg || hasPendingRedraws) {
       consecutiveIdleTicks = 0;
+      reasons = [];
+      if (isShowingAnim) {
+        reasons.push('showing progress animation');
+      }
+      if (isShowingMsg) {
+        reasons.push('showing omnibox message');
+      }
+      if (hasPendingRedraws) {
+        reasons.push('has pending redraws');
+      }
       continue;
     }
     if (++consecutiveIdleTicks >= minIdleTicks) {
@@ -56,7 +70,9 @@ export async function waitForPerfettoIdle(
     }
   }
   throw new Error(
-      `waitForPerfettoIdle() failed. Did not reach idle after ${timeoutMs} ms`);
+      `waitForPerfettoIdle() failed. Did not reach idle after ${
+          timeoutMs} ms. ` +
+      `Reasons not considered idle: ${reasons.join(', ')}`);
 }
 
 export function getTestTracePath(fname: string): string {
@@ -68,25 +84,50 @@ export function getTestTracePath(fname: string): string {
 }
 
 export async function compareScreenshots(
-    actualFilename: string, expectedFilename: string) {
+    reportPath: string, actualFilename: string, expectedFilename: string) {
   if (!fs.existsSync(expectedFilename)) {
     throw new Error(
         `Could not find ${expectedFilename}. Run wih REBASELINE=1.`);
   }
-  const actualImg = await libpng.readPngFile(actualFilename);
-  const expectedImg = await libpng.readPngFile(expectedFilename);
+  const actualImg = PNG.sync.read(fs.readFileSync(actualFilename));
+  const expectedImg = PNG.sync.read(fs.readFileSync(expectedFilename));
   const {width, height} = actualImg;
   expect(width).toEqual(expectedImg.width);
   expect(height).toEqual(expectedImg.height);
-  const diffBuff = Buffer.alloc(actualImg.data.byteLength);
+  const diffPng = new PNG({width, height});
   const diff = await pixelmatch(
-      actualImg.data, expectedImg.data, diffBuff, width, height, {
-        threshold: DIFF_PER_PIXEL_THRESHOLD
+      actualImg.data, expectedImg.data, diffPng.data, width, height, {
+        threshold: DIFF_PER_PIXEL_THRESHOLD,
       });
   if (diff > DIFF_MAX_PIXELS) {
     const diffFilename = actualFilename.replace('.png', '-diff.png');
-    libpng.writePngFile(diffFilename, diffBuff, {width, height});
+    fs.writeFileSync(diffFilename, PNG.sync.write(diffPng));
+    fs.appendFileSync(
+        reportPath,
+        `${path.basename(actualFilename)};${path.basename(diffFilename)}\n`);
     fail(`Diff test failed on ${diffFilename}, delta: ${diff} pixels`);
   }
   return diff;
+}
+
+
+// If the user has a trace_processor_shell --httpd instance open, bail out,
+// as that will invalidate the test loading different data.
+export async function failIfTraceProcessorHttpdIsActive() {
+  return new Promise<void>((resolve, reject) => {
+    const client = new net.Socket();
+    client.connect(9001, '127.0.0.1', () => {
+      const err = 'trace_processor_shell --httpd detected on port 9001. ' +
+          'Bailing out as it interferes with the tests. ' +
+          'Please kill that and run the test again.';
+      console.error(err);
+      client.destroy();
+      reject(err);
+    });
+    client.on('error', (e: {code: string}) => {
+      expect(e.code).toBe('ECONNREFUSED');
+      resolve();
+    });
+    client.end();
+  });
 }

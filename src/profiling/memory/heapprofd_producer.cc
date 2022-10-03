@@ -192,9 +192,8 @@ bool HeapprofdConfigToClientConfiguration(
                     HEAPPROFD_HEAP_NAME_SZ - 1);
       continue;
     }
-    strncpy(&cli_config->heaps[n].name[0], heap.c_str(),
-            sizeof(cli_config->heaps[0].name));
-    cli_config->heaps[n].name[sizeof(cli_config->heaps[0].name) - 1] = '\0';
+    base::StringCopy(&cli_config->heaps[n].name[0], heap.c_str(),
+                     sizeof(cli_config->heaps[n].name));
     cli_config->heaps[n].interval = interval;
     n++;
   }
@@ -618,6 +617,11 @@ void HeapprofdProducer::ShutdownDataSource(DataSource* data_source) {
         if (ds_it != weak_producer->data_sources_.end()) {
           PERFETTO_ELOG("Final dump timed out.");
           DataSource& ds = ds_it->second;
+
+          for (const auto& pid_and_process_state : ds.process_states) {
+            pid_t pid = pid_and_process_state.first;
+            weak_producer->UnwinderForPID(pid).PostPurgeProcess(pid);
+          }
           // Do not dump any stragglers, just trigger the Flush and tear down
           // the data source.
           ds.process_states.clear();
@@ -1028,7 +1032,10 @@ void HeapprofdProducer::HandleAllocRecord(AllocRecord* alloc_rec) {
   const auto& prefixes = ds.config.skip_symbol_prefix();
   if (!prefixes.empty()) {
     for (unwindstack::FrameData& frame_data : alloc_rec->frames) {
-      const std::string& map = frame_data.map_name;
+      if (frame_data.map_info == nullptr) {
+        continue;
+      }
+      const std::string& map = frame_data.map_info->name();
       if (std::find_if(prefixes.cbegin(), prefixes.cend(),
                        [&map](const std::string& prefix) {
                          return base::StartsWith(map, prefix);

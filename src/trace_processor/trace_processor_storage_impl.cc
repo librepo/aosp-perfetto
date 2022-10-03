@@ -21,11 +21,13 @@
 #include "src/trace_processor/forwarding_trace_parser.h"
 #include "src/trace_processor/importers/chrome_track_event.descriptor.h"
 #include "src/trace_processor/importers/common/args_tracker.h"
+#include "src/trace_processor/importers/common/args_translation_table.h"
 #include "src/trace_processor/importers/common/clock_tracker.h"
 #include "src/trace_processor/importers/common/event_tracker.h"
 #include "src/trace_processor/importers/common/flow_tracker.h"
 #include "src/trace_processor/importers/common/process_tracker.h"
 #include "src/trace_processor/importers/common/slice_tracker.h"
+#include "src/trace_processor/importers/common/slice_translation_table.h"
 #include "src/trace_processor/importers/common/track_tracker.h"
 #include "src/trace_processor/importers/default_modules.h"
 #include "src/trace_processor/importers/proto/async_track_set_tracker.h"
@@ -49,16 +51,21 @@ TraceProcessorStorageImpl::TraceProcessorStorageImpl(const Config& cfg) {
   context_.track_tracker.reset(new TrackTracker(&context_));
   context_.async_track_set_tracker.reset(new AsyncTrackSetTracker(&context_));
   context_.args_tracker.reset(new ArgsTracker(&context_));
+  context_.args_translation_table.reset(
+      new ArgsTranslationTable(context_.storage.get()));
   context_.slice_tracker.reset(new SliceTracker(&context_));
+  context_.slice_translation_table.reset(
+      new SliceTranslationTable(context_.storage.get()));
   context_.flow_tracker.reset(new FlowTracker(&context_));
   context_.event_tracker.reset(new EventTracker(&context_));
   context_.process_tracker.reset(new ProcessTracker(&context_));
-  context_.clock_tracker.reset(new ClockTracker(&context_));
+  context_.clock_tracker.reset(new ClockTracker(context_.storage.get()));
   context_.heap_profile_tracker.reset(new HeapProfileTracker(&context_));
   context_.perf_sample_tracker.reset(new PerfSampleTracker(&context_));
   context_.global_stack_profile_tracker.reset(new GlobalStackProfileTracker());
-  context_.metadata_tracker.reset(new MetadataTracker(&context_));
-  context_.global_args_tracker.reset(new GlobalArgsTracker(&context_));
+  context_.metadata_tracker.reset(new MetadataTracker(context_.storage.get()));
+  context_.global_args_tracker.reset(
+      new GlobalArgsTracker(context_.storage.get()));
   {
     context_.descriptor_pool_.reset(new DescriptorPool());
     auto status = context_.descriptor_pool_->AddFromFileDescriptorSet(
@@ -82,9 +89,8 @@ TraceProcessorStorageImpl::TraceProcessorStorageImpl(const Config& cfg) {
 
 TraceProcessorStorageImpl::~TraceProcessorStorageImpl() {}
 
-util::Status TraceProcessorStorageImpl::Parse(std::unique_ptr<uint8_t[]> data,
-                                              size_t size) {
-  if (size == 0)
+util::Status TraceProcessorStorageImpl::Parse(TraceBlobView blob) {
+  if (blob.size() == 0)
     return util::OkStatus();
   if (unrecoverable_parse_error_)
     return util::ErrStatus(
@@ -96,10 +102,10 @@ util::Status TraceProcessorStorageImpl::Parse(std::unique_ptr<uint8_t[]> data,
       stats::parse_trace_duration_ns);
 
   if (hash_input_size_remaining_ > 0 && !context_.uuid_found_in_trace) {
-    const size_t hash_size = std::min(hash_input_size_remaining_, size);
+    const size_t hash_size = std::min(hash_input_size_remaining_, blob.size());
     hash_input_size_remaining_ -= hash_size;
 
-    trace_hash_.Update(reinterpret_cast<const char*>(data.get()), hash_size);
+    trace_hash_.Update(reinterpret_cast<const char*>(blob.data()), hash_size);
     base::Uuid uuid(static_cast<int64_t>(trace_hash_.digest()), 0);
     const StringId id_for_uuid =
         context_.storage->InternString(base::StringView(uuid.ToPrettyString()));
@@ -107,26 +113,41 @@ util::Status TraceProcessorStorageImpl::Parse(std::unique_ptr<uint8_t[]> data,
                                            Variadic::String(id_for_uuid));
   }
 
-  util::Status status = context_.chunk_reader->Parse(std::move(data), size);
+  util::Status status = context_.chunk_reader->Parse(std::move(blob));
   unrecoverable_parse_error_ |= !status.ok();
   return status;
+}
+
+void TraceProcessorStorageImpl::Flush() {
+  if (unrecoverable_parse_error_)
+    return;
+
+  if (context_.sorter)
+    context_.sorter->ExtractEventsForced();
 }
 
 void TraceProcessorStorageImpl::NotifyEndOfFile() {
   if (unrecoverable_parse_error_ || !context_.chunk_reader)
     return;
-
+  Flush();
   context_.chunk_reader->NotifyEndOfFile();
-  if (context_.sorter)
-    context_.sorter->ExtractEventsForced();
-  context_.event_tracker->FlushPendingEvents();
-  context_.slice_tracker->FlushPendingSlices();
-  context_.heap_profile_tracker->NotifyEndOfFile();
-  context_.process_tracker->NotifyEndOfFile();
   for (std::unique_ptr<ProtoImporterModule>& module : context_.modules) {
     module->NotifyEndOfFile();
   }
+  context_.event_tracker->FlushPendingEvents();
+  context_.slice_tracker->FlushPendingSlices();
+  context_.heap_profile_tracker->NotifyEndOfFile();
   context_.args_tracker->Flush();
+  context_.process_tracker->NotifyEndOfFile();
+}
+
+void TraceProcessorStorageImpl::DestroyContext() {
+  TraceProcessorContext context;
+  context.storage = std::move(context_.storage);
+  context.heap_graph_tracker = std::move(context_.heap_graph_tracker);
+  context.clock_tracker = std::move(context_.clock_tracker);
+
+  context_ = std::move(context);
 }
 
 }  // namespace trace_processor
