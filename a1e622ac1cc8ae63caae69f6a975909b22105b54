@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0e1898a_c754eb60",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2022-10-03T06:01:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "852b4424_8d7dcf3f",
+      "revId": "a1e622ac1cc8ae63caae69f6a975909b22105b54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ebe0ce0_62a7b444",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-09-27T17:08:15Z",
       "side": 1,
       "message": "nit: update the comment here to say \"install\" or \"install-dm\"?",
+      "revId": "a1e622ac1cc8ae63caae69f6a975909b22105b54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1505ec6b_210803ae",
+        "filename": "src/trace_processor/metrics/sql/android/startup/slice_functions.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2022-10-03T06:01:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ebe0ce0_62a7b444",
       "revId": "a1e622ac1cc8ae63caae69f6a975909b22105b54",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
