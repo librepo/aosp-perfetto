@@ -69,6 +69,30 @@
       },
       "revId": "14ab159de74091fa72cf519c1564ce6ac8e1236a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a00672e_2dd7e45d",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-10-03T14:18:06Z",
+      "side": 1,
+      "message": "`annotation_slice_track` doesn\u0027t have a `type` column (probably it ought to - but that\u0027s a different bug). My suggestion is to do something like:\n\n```\nif (trackId !\u003d\u003d undefined) {\n\n\n  if (table \u003d\u003d\u003d \u0027annotation\u0027) {\n    leafTrackTable \u003d \u0027annotation_slice_track\u0027;\n  } else {\n    const r \u003d await this.args.engine.query(`SELECT type FROM track WHERE id \u003d ${trackId}`);\n    leafTrackTable \u003d r.firstRow(...);\n  }\n  \n  const columnInfo \u003d (await this.args.engine.query(`\n         WITH\n           cols AS (\n                SELECT name\n                FROM pragma_table_info(${leafTrackTable})\n            )\n        SELECT\n           ${leafTrackTable} as leafTrackTable,\n          \u0027upid\u0027 in cols AS hasUpid,\n          \u0027utid\u0027 in cols AS hasUtid\n        FROM ${leafTrackTable}`)).firstRow({hasUpid: NUM, hasUtid: NUM, leafTrackTable: STR});\n  \n  // ...\n}```\n\nSo in the end the query would look like:\n\n```\n        WITH\n           cols AS (\n                SELECT name\n                FROM pragma_table_info(\u0027annotation_slice_track\u0027)\n            )\n        SELECT\n          \u0027annotation_slice_track\u0027 as leafTrackTable,\n          \u0027upid\u0027 in cols AS hasUpid,\n          \u0027utid\u0027 in cols AS hasUtid\n        FROM \u0027annotation_slice_track\u0027\n```\n\nwhich works:\n\nhttps://screenshot.googleplex.com/6tmK4S8TBYehuoV",
+      "parentUuid": "e7a8a137_d3e62483",
+      "range": {
+        "startLine": 231,
+        "startChar": 30,
+        "endLine": 231,
+        "endChar": 75
+      },
+      "revId": "14ab159de74091fa72cf519c1564ce6ac8e1236a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
