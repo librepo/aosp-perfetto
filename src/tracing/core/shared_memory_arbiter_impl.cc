@@ -104,89 +104,94 @@ Chunk SharedMemoryArbiterImpl::GetNewChunk(
   static const int kAssertAtNStalls = 200;
 
   for (;;) {
-    // TODO(primiano): Probably this lock is not really required and this code
-    // could be rewritten leveraging only the Try* atomic operations in
-    // SharedMemoryABI. But let's not be too adventurous for the moment.
-    {
-      std::unique_lock<std::mutex> scoped_lock(lock_);
+    // If ever unbound, we do not support stalling. In theory, we could
+    // support stalling for TraceWriters created after the arbiter and startup
+    // buffer reservations were bound, but to avoid raciness between the
+    // creation of startup writers and binding, we categorically forbid kStall
+    // mode.
 
-      // If ever unbound, we do not support stalling. In theory, we could
-      // support stalling for TraceWriters created after the arbiter and startup
-      // buffer reservations were bound, but to avoid raciness between the
-      // creation of startup writers and binding, we categorically forbid kStall
-      // mode.
-      PERFETTO_DCHECK(was_always_bound_ ||
-                      buffer_exhausted_policy == BufferExhaustedPolicy::kDrop);
+    // @beforeCommmit: this used to be locked!
+    PERFETTO_DCHECK(was_always_bound_ ||
+                    buffer_exhausted_policy == BufferExhaustedPolicy::kDrop);
 
-      task_runner_runs_on_current_thread =
-          task_runner_ && task_runner_->RunsTasksOnCurrentThread();
+    const size_t initial_page_idx = page_idx_.load(std::memory_order_relaxed);
+    for (size_t i = 0; i < shmem_abi_.num_pages(); i++) {
+      page_idx_.store((initial_page_idx + i) % shmem_abi_.num_pages(),
+                      std::memory_order_relaxed);
+      bool is_new_page = false;
 
-      // If more than half of the SMB.size() is filled with completed chunks for
-      // which we haven't notified the service yet (i.e. they are still enqueued
-      // in |commit_data_req_|), force a synchronous CommitDataRequest() even if
-      // we acquire a chunk, to reduce the likeliness of stalling the writer.
-      //
-      // We can only do this if we're writing on the same thread that we access
-      // the producer endpoint on, since we cannot notify the producer endpoint
-      // to commit synchronously on a different thread. Attempting to flush
-      // synchronously on another thread will lead to subtle bugs caused by
-      // out-of-order commit requests (crbug.com/919187#c28).
-      bool should_commit_synchronously =
-          task_runner_runs_on_current_thread &&
-          buffer_exhausted_policy == BufferExhaustedPolicy::kStall &&
-          commit_data_req_ && bytes_pending_commit_ >= shmem_abi_.size() / 2;
+      // TODO(primiano): make the page layout dynamic.
+      auto layout = SharedMemoryArbiterImpl::default_page_layout;
 
-      const size_t initial_page_idx = page_idx_;
-      for (size_t i = 0; i < shmem_abi_.num_pages(); i++) {
-        page_idx_ = (initial_page_idx + i) % shmem_abi_.num_pages();
-        bool is_new_page = false;
+      if (shmem_abi_.is_page_free(page_idx_)) {
+        // TODO(primiano): Use the |size_hint| here to decide the layout.
+        is_new_page = shmem_abi_.TryPartitionPage(page_idx_, layout);
+      }
+      uint32_t free_chunks;
+      if (is_new_page) {
+        free_chunks = (1 << SharedMemoryABI::kNumChunksForLayout[layout]) - 1;
+      } else {
+        free_chunks = shmem_abi_.GetFreeChunks(page_idx_);
+      }
 
-        // TODO(primiano): make the page layout dynamic.
-        auto layout = SharedMemoryArbiterImpl::default_page_layout;
-
-        if (shmem_abi_.is_page_free(page_idx_)) {
-          // TODO(primiano): Use the |size_hint| here to decide the layout.
-          is_new_page = shmem_abi_.TryPartitionPage(page_idx_, layout);
-        }
-        uint32_t free_chunks;
-        if (is_new_page) {
-          free_chunks = (1 << SharedMemoryABI::kNumChunksForLayout[layout]) - 1;
-        } else {
-          free_chunks = shmem_abi_.GetFreeChunks(page_idx_);
+      for (uint32_t chunk_idx = 0; free_chunks;
+           chunk_idx++, free_chunks >>= 1) {
+        if (!(free_chunks & 1))
+          continue;
+        // We found a free chunk.
+        Chunk chunk =
+            shmem_abi_.TryAcquireChunkForWriting(page_idx_, chunk_idx, &header);
+        if (!chunk.is_valid())
+          continue;
+        if (stall_count > kLogAfterNStalls) {
+          PERFETTO_LOG("Recovered from stall after %d iterations", stall_count);
         }
 
-        for (uint32_t chunk_idx = 0; free_chunks;
-             chunk_idx++, free_chunks >>= 1) {
-          if (!(free_chunks & 1))
-            continue;
-          // We found a free chunk.
-          Chunk chunk = shmem_abi_.TryAcquireChunkForWriting(
-              page_idx_, chunk_idx, &header);
-          if (!chunk.is_valid())
-            continue;
-          if (stall_count > kLogAfterNStalls) {
-            PERFETTO_LOG("Recovered from stall after %d iterations",
-                         stall_count);
-          }
+        // TODO(primiano): Probably this lock is not really required and this
+        // code could be rewritten leveraging only the Try* atomic operations
+        // in SharedMemoryABI. But let's not be too adventurous for the
+        // moment.
+        {
+          std::unique_lock<std::mutex> scoped_lock(lock_);
+
+          task_runner_runs_on_current_thread =
+              task_runner_ && task_runner_->RunsTasksOnCurrentThread();
+
+          // If more than half of the SMB.size() is filled with completed
+          // chunks for which we haven't notified the service yet (i.e. they
+          // are still enqueued in |commit_data_req_|), force a synchronous
+          // CommitDataRequest() even if we acquire a chunk, to reduce the
+          // likeliness of stalling the writer.
+          //
+          // We can only do this if we're writing on the same thread that we
+          // access the producer endpoint on, since we cannot notify the
+          // producer endpoint to commit synchronously on a different thread.
+          // Attempting to flush synchronously on another thread will lead to
+          // subtle bugs caused by out-of-order commit requests
+          // (crbug.com/919187#c28).
+          bool should_commit_synchronously =
+              task_runner_runs_on_current_thread &&
+              buffer_exhausted_policy == BufferExhaustedPolicy::kStall &&
+              commit_data_req_ &&
+              bytes_pending_commit_ >= shmem_abi_.size() / 2;
 
           if (should_commit_synchronously) {
             // We can't flush while holding the lock.
             scoped_lock.unlock();
             FlushPendingCommitDataRequests();
-            return chunk;
-          } else {
-            return chunk;
           }
-        }
+          return chunk;
+        }  // scoped_lock
       }
-    }  // scoped_lock
+    }
 
     if (buffer_exhausted_policy == BufferExhaustedPolicy::kDrop) {
       PERFETTO_DLOG("Shared memory buffer exhausted, returning invalid Chunk!");
       return Chunk();
     }
 
-    // Stalling is not supported if we were ever unbound (see earlier comment).
+    // Stalling is not supported if we were ever unbound (see earlier
+    // comment).
     PERFETTO_CHECK(was_always_bound_);
 
     // All chunks are taken (either kBeingWritten by us or kBeingRead by the
