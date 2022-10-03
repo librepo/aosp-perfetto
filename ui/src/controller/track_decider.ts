@@ -36,12 +36,10 @@ import {
   TrackSortKey,
   UtidToTrackSortKey,
 } from '../common/state';
+import {globals as frontendGlobals} from '../frontend/globals';
 import {ACTUAL_FRAMES_SLICE_TRACK_KIND} from '../tracks/actual_frames';
 import {ANDROID_LOGS_TRACK_KIND} from '../tracks/android_log';
 import {ASYNC_SLICE_TRACK_KIND} from '../tracks/async_slices';
-import {
-  decideTracks as scrollJankDecideTracks,
-} from '../tracks/chrome_scroll_jank';
 import {SLICE_TRACK_KIND} from '../tracks/chrome_slices';
 import {COUNTER_TRACK_KIND, CounterScaleOptions} from '../tracks/counter';
 import {CPU_FREQ_TRACK_KIND} from '../tracks/cpu_freq';
@@ -1649,15 +1647,13 @@ class TrackDecider {
     await this.addThreadCpuSampleTracks();
     await this.addLogsTrack();
 
-    // TODO(hjd): Move into plugin API.
-    {
-      const result = scrollJankDecideTracks(this.engine, (utid, upid) => {
+    for (const plugin of Object.values(frontendGlobals.plugins)) {
+      const result = plugin.decideTracks((utid, upid) => {
         return this.getUuid(utid, upid);
       });
-      if (result !== null) {
-        const {tracksToAdd} = await result;
-        this.tracksToAdd.push(...tracksToAdd);
-      }
+      if (result === null) continue;
+      const {tracksToAdd} = await result;
+      this.tracksToAdd.push(...tracksToAdd);
     }
 
     this.addTrackGroupActions.push(

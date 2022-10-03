@@ -19,7 +19,7 @@ import {
 import {TrackCreator} from '../frontend/track';
 import {trackRegistry} from '../frontend/track_registry';
 
-import {PluginContext, PluginInfo} from './plugin_api';
+import {PluginContext, PluginInfo, TracePluginCreator} from './plugin_api';
 import {Registry} from './registry';
 
 // Every plugin gets its own PluginContext. This is how we keep track
@@ -39,7 +39,13 @@ export class PluginContextImpl implements PluginContext {
   registerTrack(track: TrackCreator): void {
     trackRegistry.register(track);
   }
+
+  registerTracePlugin(plugin: TracePluginCreator): void {
+    tracePluginRegistry.register(plugin);
+  }
 }
+
+export const tracePluginRegistry = Registry.kindRegistry<TracePluginCreator>();
 
 export const pluginRegistry = new Registry<PluginInfo>((info) => {
   return info.pluginId;

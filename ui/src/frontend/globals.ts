@@ -23,6 +23,7 @@ import {
 import {createEmptyState} from '../common/empty_state';
 import {Engine} from '../common/engine';
 import {MetricResult} from '../common/metric_data';
+import {PerfettoPlugin} from '../common/plugin_api';
 import {CurrentSearchResults, SearchSummary} from '../common/search_data';
 import {CallsiteInfo, EngineConfig, ProfileType, State} from '../common/state';
 import {fromNs, toNs} from '../common/time';
@@ -237,6 +238,7 @@ class Globals {
   };
 
   engines = new Map<string, Engine>();
+  plugins: {[pluginId: string]: PerfettoPlugin} = {};
 
   initialize(dispatch: Dispatch, router: Router) {
     this._dispatch = dispatch;

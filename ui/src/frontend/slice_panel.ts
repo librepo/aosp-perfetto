@@ -24,8 +24,8 @@ import {Panel} from './panel';
 //
 // Result can be undefined if both name and process are, in this case result is
 // not going to be displayed in the UI.
-function getDisplayName(name: string|undefined, id: number|undefined): string|
-    undefined {
+export function getDisplayName(
+    name: string|undefined, id: number|undefined): string|undefined {
   if (name === undefined) {
     return id === undefined ? undefined : `${id}`;
   } else {

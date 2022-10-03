@@ -14,15 +14,19 @@
 
 import {v4 as uuidv4} from 'uuid';
 
-import {Actions, AddTrackArgs} from '../../common/actions';
-import {Engine} from '../../common/engine';
+import {Actions} from '../../common/actions';
 import {featureFlags} from '../../common/feature_flags';
 import {
+  DecideTracksResult,
+  GetTrackGroupUuidFn,
+  NewPerfettoPluginArgs,
+  PerfettoPlugin,
   PluginContext,
 } from '../../common/plugin_api';
 import {NUM} from '../../common/query_result';
 import {InThreadTrackSortKey} from '../../common/state';
 import {globals} from '../../frontend/globals';
+
 import {
   NamedSliceTrack,
   NamedSliceTrackTypes,
@@ -56,67 +60,70 @@ class ChromeScrollJankTrack extends
 create view ${tableName} as
 select s2.ts, s2.dur, s2.id, 0 as depth, s1.full_name as name
 from chrome_tasks_delaying_input_processing s1
-join slice s2 on s2.id=s1.slice_id
+join slice s2 on s1.slice_id=s2.id
     `);
   }
 }
 
-export type DecideTracksResult = {
-  tracksToAdd: AddTrackArgs[],
-};
+class ChromeScrollJankPlugin extends PerfettoPlugin {
+  static readonly kind = 'perfetto.ChromeScrollJank';
 
-export type GetTrackGroupUuidFn = (utid: number, upid: number|null) => string;
-
-export async function decideTracks(
-    engine: Engine,
-    getTrackGroupUuid: GetTrackGroupUuidFn): Promise<DecideTracksResult> {
-  const result: DecideTracksResult = {
-    tracksToAdd: [],
-  };
-  if (!ENABLE_CHROME_SCROLL_JANK_PLUGIN.get()) {
-    return result;
+  constructor(args: NewPerfettoPluginArgs) {
+    super(args);
   }
 
-  const queryResult = await engine.query(`
+  static create(args: NewPerfettoPluginArgs) {
+    return new ChromeScrollJankPlugin(args);
+  }
+
+  async decideTracks(getTrackGroupUuid: GetTrackGroupUuidFn):
+      Promise<DecideTracksResult> {
+    const result: DecideTracksResult = {
+      tracksToAdd: [],
+    };
+    if (!ENABLE_CHROME_SCROLL_JANK_PLUGIN.get()) {
+      return result;
+    }
+
+    const queryResult = await this.engine.query(`
     select utid, upid
     from thread
     where name='CrBrowserMain'
     `);
 
-  const it = queryResult.iter({
-    utid: NUM,
-    upid: NUM,
-  });
+    const it = queryResult.iter({
+      utid: NUM,
+      upid: NUM,
+    });
 
-  if (!it.valid()) {
-    return result;
-  }
+    if (!it.valid()) {
+      return result;
+    }
 
-  result.tracksToAdd.push({
-    id: uuidv4(),
-    engineId: engine.id,
-    kind: ChromeScrollJankTrack.kind,
-    trackSortKey: {
-      utid: it.utid,
-      priority: InThreadTrackSortKey.ORDINARY,
-    },
-    name: 'Scroll Jank causes - long tasks',
-    config: {},
-    trackGroup: getTrackGroupUuid(it.utid, it.upid),
-  });
+    result.tracksToAdd.push({
+      id: uuidv4(),
+      engineId: this.engine.id,
+      kind: ChromeScrollJankTrack.kind,
+      trackSortKey: {
+        utid: it.utid,
+        priority: InThreadTrackSortKey.ORDINARY,
+      },
+      name: 'Scroll Jank causes - long tasks',
+      config: {},
+      trackGroup: getTrackGroupUuid(it.utid, it.upid),
+    });
 
-  // Initialise the chrome_tasks_delaying_input_processing table. It will be
-  // used in the sql table above.
-  await engine.query(`
+    // Initialise the chrome_tasks_delaying_input_processing table. It will be
+    // used in the sql table above.
+    await this.engine.query(`
 select RUN_METRIC(
    'chrome/chrome_tasks_delaying_input_processing.sql',
    'duration_causing_jank_ms',
    /* duration_causing_jank_ms = */ '8');`);
 
-
-  globals.dispatch(Actions.executeQuery({
-    queryId: 'chrome_scroll_jank_long_tasks',
-    query: `
+    globals.dispatch(Actions.executeQuery({
+      queryId: 'chrome_scroll_jank_long_tasks',
+      query: `
      select
        s1.full_name,
        s1.duration_ms,
@@ -129,13 +136,19 @@ select RUN_METRIC(
      from chrome_tasks_delaying_input_processing s1
      join slice s2 on s1.slice_id=s2.id
      `,
-  }));
+    }));
 
-  return result;
+    return result;
+  }
 }
 
 function activate(ctx: PluginContext) {
+  if (!ENABLE_CHROME_SCROLL_JANK_PLUGIN.get()) {
+    return;
+  }
+
   ctx.registerTrack(ChromeScrollJankTrack);
+  ctx.registerTracePlugin(ChromeScrollJankPlugin);
 }
 
 export const plugin = {

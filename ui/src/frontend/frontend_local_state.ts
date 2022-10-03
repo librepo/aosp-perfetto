@@ -23,6 +23,7 @@ import {
   VisibleState,
 } from '../common/state';
 import {TimeSpan} from '../common/time';
+import {DetailsPanels} from './details_panel_v2';
 
 import {globals} from './globals';
 import {debounce, ratelimit} from './rate_limiters';
@@ -76,6 +77,7 @@ export class FrontendLocalState {
   httpRpcState: HttpRpcState = {connected: false};
   newVersionAvailable = false;
   showPivotTable = false;
+  detailsPanels?: DetailsPanels;
 
   // This is used to calculate the tracks within a Y range for area selection.
   areaY: Range = {};

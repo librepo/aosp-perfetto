@@ -20,6 +20,8 @@ import {
   isArgTreeArray,
   isArgTreeMap,
 } from '../common/arg_types';
+import {Engine} from '../common/engine';
+import {STR, STR_NULL} from '../common/query_result';
 
 // Converts a flats sequence of key-value pairs into a JSON-like nested
 // structure. Dots in keys are used to create a nested dictionary, indices in
@@ -45,7 +47,7 @@ import {
 //     ]
 //   }
 // }
-export function parseArgs(args: Args): ArgsTree|undefined {
+export function parseArgs(args: Args): ArgsTree {
   const result: ArgsTreeMap = {};
   for (const [key, value] of args) {
     if (typeof value === 'string') {
@@ -133,4 +135,27 @@ function parsePathSegment(segment: string): [string, number?] {
   const indexStart = segment.indexOf('[');
   const indexString = segment.substring(indexStart + 1, segment.length - 1);
   return [segment.substring(0, indexStart), Math.floor(Number(indexString))];
+}
+
+export async function getArgsFromSql(
+    engine: Engine, argSetId: number): Promise<ArgsTreeMap> {
+  const query = await engine.query(`
+  select
+    key,
+    display_value as value
+  from args
+  where arg_set_id=${argSetId}
+  `);
+
+  const it = query.iter({
+    key: STR,
+    value: STR_NULL,
+  });
+
+  const result: ArgsTreeMap = {};
+  for (; it.valid(); it.next()) {
+    const value = it.value || 'NULL';
+    fillObject(result, it.key.split('.'), value);
+  }
+  return result;
 }
