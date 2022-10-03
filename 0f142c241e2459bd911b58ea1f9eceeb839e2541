@@ -16,6 +16,69 @@
       "message": "ptal, thanks!",
       "revId": "0f142c241e2459bd911b58ea1f9eceeb839e2541",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b856a506_5477ee50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-10-03T09:35:35Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "0f142c241e2459bd911b58ea1f9eceeb839e2541",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a8f9f46_fc6c2347",
+        "filename": "src/traced/probes/statsd_client/statsd_backend.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-10-03T09:35:35Z",
+      "side": 1,
+      "message": "destroyed",
+      "range": {
+        "startLine": 32,
+        "startChar": 35,
+        "endLine": 32,
+        "endChar": 43
+      },
+      "revId": "0f142c241e2459bd911b58ea1f9eceeb839e2541",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58945b2b_a09af12c",
+        "filename": "src/traced/probes/statsd_client/statsd_backend.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-10-03T09:35:35Z",
+      "side": 1,
+      "message": "https://google.github.io/styleguide/cppguide.html#Inheritance says (and I think I agree) that data members should be private.\n\nI suggest moving these (if required) to both ExecStatsdBackend and BinderStatsdBacked, even if there is some duplication.",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 10
+      },
+      "revId": "0f142c241e2459bd911b58ea1f9eceeb839e2541",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
