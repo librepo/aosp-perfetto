@@ -45,6 +45,30 @@
       },
       "revId": "14ab159de74091fa72cf519c1564ce6ac8e1236a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7a8a137_d3e62483",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-10-03T14:05:20Z",
+      "side": 1,
+      "message": "Unless I\u0027m misunderstanding something your suggestion here doesn\u0027t really work:\n\n```\nQuery: \n        WITH\n           leafTrackTable AS (\n               SELECT type FROM annotation_slice_track WHERE id \u003d 2\n           ),\n           cols AS (\n                SELECT name\n                FROM pragma_table_info((SELECT type FROM leafTrackTable))\n            )\n        SELECT\n           type as leafTrackTable,\n          \u0027upid\u0027 in cols AS hasUpid,\n          \u0027utid\u0027 in cols AS hasUtid\n        FROM leafTrackTable\n      \nError: no such column: type (errcode: 1)\n```\n\nAlso, to clarify: the link you\u0027ve added shows only upids for custom slices, not utids, right?",
+      "parentUuid": "62bf6512_d84917b0",
+      "range": {
+        "startLine": 231,
+        "startChar": 30,
+        "endLine": 231,
+        "endChar": 75
+      },
+      "revId": "14ab159de74091fa72cf519c1564ce6ac8e1236a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
