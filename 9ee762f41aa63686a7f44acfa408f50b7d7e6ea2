@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc8056db_81554ecf",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-10-04T14:05:38Z",
+      "side": 1,
+      "message": "So the case I was thinking about in the original bug is about recorded traces, I think if the trace has been opened via file or URL automatic logic is fine IMO.\n\nIIUC, ARRAY_BUFFER should correspond to the case of recorded trace so probably move prompt logic here and leave the pre-filled option for the other cases.\n\nAlso, I\u0027m not sure what in the code causes that but it seems that providing the name omits `.gz` suffix for some reason?",
+      "range": {
+        "startLine": 633,
+        "startChar": 4,
+        "endLine": 633,
+        "endChar": 42
+      },
+      "revId": "9ee762f41aa63686a7f44acfa408f50b7d7e6ea2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
