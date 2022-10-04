@@ -16,6 +16,23 @@
       "message": "CI is failing because you need to update the diff tests - see https://perfetto.dev/docs/analysis/trace-processor#diff-tests for info on these tests.\n\nTLDR I think you need to run:\n```\ntools/diff_test_trace_processor.py --rebase\n```",
       "revId": "3e99eaa4664a9a82cfcd800d4dd859ea29ae33a9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec095295_3989484e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-04T17:54:13Z",
+      "side": 1,
+      "message": "Sorry that should be:\n```\ntools/diff_test_trace_processor.py --rebase \u003cout directory\u003e/trace_processor_shell\n```",
+      "revId": "3e99eaa4664a9a82cfcd800d4dd859ea29ae33a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
