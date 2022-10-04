@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49871229_9bdca607",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-10-04T16:11:36Z",
+      "side": 1,
+      "message": "Please take a look.\n\nI\u0027m not particularly attached to the filter configuration format.\n\nIf you feel like we need something more powerful of simpler, I\u0027d be happy to change it.",
+      "revId": "b03f47224ba2e6c26e903d00cbfe0a78fdfb9966",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
