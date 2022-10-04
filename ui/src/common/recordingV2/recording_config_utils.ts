@@ -34,7 +34,7 @@ import {
   VmstatCounters,
 } from '../protos';
 
-import {TargetInfo} from './recording_interfaces_v2';
+import {RecordingTargetV2, TargetInfo} from './recording_interfaces_v2';
 
 export interface ConfigProtoEncoded {
   configProtoText?: string;
@@ -46,8 +46,9 @@ export class RecordingConfigUtils {
   private configProtoText?: string;
   private configProtoBase64?: string;
 
-  fetchLatestRecordCommand(recordConfig: RecordConfig, targetInfo: TargetInfo):
-      ConfigProtoEncoded {
+  fetchLatestRecordCommand(
+      recordConfig: RecordConfig,
+      target: RecordingTargetV2): ConfigProtoEncoded {
     if (recordConfig === this.lastConfig) {
       return {
         configProtoText: this.configProtoText,
@@ -56,7 +57,7 @@ export class RecordingConfigUtils {
     }
     this.lastConfig = recordConfig;
     const configProto =
-        TraceConfig.encode(genTraceConfig(this.lastConfig, targetInfo))
+        TraceConfig.encode(genTraceConfig(this.lastConfig, target.getInfo()))
             .finish();
     this.configProtoText = toPbtxt(configProto);
     this.configProtoBase64 = base64Encode(configProto);
