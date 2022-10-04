@@ -37,6 +37,7 @@
 #include "src/traced/probes/ftrace/ftrace_config_muxer.h"
 #include "src/traced/probes/ftrace/ftrace_controller.h"
 #include "src/traced/probes/ftrace/ftrace_data_source.h"
+#include "src/traced/probes/ftrace/ftrace_print_filter.h"
 #include "src/traced/probes/ftrace/proto_translation_table.h"
 
 #include "protos/perfetto/trace/ftrace/ftrace_event.pbzero.h"
@@ -153,6 +154,49 @@ void LogInvalidPage(const void* start, size_t size) {
   for (base::StringSplitter ss(std::move(hexdump), '\n'); ss.Next();) {
     PERFETTO_ELOG("%s", ss.cur_token());
   }
+}
+
+// Return true if the "ftrace/print" event (encoded from `start` to `end`)
+// should be ignored according to `filter`.
+//
+// If the event should be disallowed (i.e. ignored), returns true.
+// If the event should be allowed, or if there was a problem parsing it, returns
+// false.
+bool IsPrintEventIgnored(const uint8_t* start,
+                         const uint8_t* end,
+                         const ProtoTranslationTable& table,
+                         const FtracePrintFilter& filter) {
+  PERFETTO_DCHECK(start < end);
+  const size_t length = static_cast<size_t>(end - start);
+
+  if (!table.ftrace_print_event()) {
+    return false;
+  }
+  const Event& info = *table.ftrace_print_event();
+
+  // If the end of the buffer is before the end of the event, give up.
+  if (info.size > length) {
+    PERFETTO_DFATAL("Buffer overflowed.");
+    return false;
+  }
+
+  for (const Field& field : info.fields) {
+    if (strcmp(field.ftrace_name, "buf") == 0) {
+      const uint8_t* field_start = start + field.ftrace_offset;
+
+      if (field.strategy == kFixedCStringToString) {
+        return !filter.IsAllowed(reinterpret_cast<const char*>(field_start),
+                                 field.ftrace_size);
+      }
+      if (field.strategy == kCStringToString) {
+        return !filter.IsAllowed(reinterpret_cast<const char*>(field_start),
+                                 static_cast<size_t>(end - field_start));
+      }
+      return false;
+    }
+  }
+
+  return false;
 }
 
 }  // namespace
@@ -622,6 +666,9 @@ size_t CpuReader::ParsePagePayload(const uint8_t* start_of_payload,
           const CompactSchedWakingFormat& sched_waking_format =
               table->compact_sched_format().sched_waking;
 
+          bool ftrace_print_filter_enabled =
+              ds_config->print_filter.has_value();
+
           // compact sched_switch
           if (compact_sched_enabled &&
               ftrace_event_id == sched_switch_format.event_id) {
@@ -640,6 +687,18 @@ size_t CpuReader::ParsePagePayload(const uint8_t* start_of_payload,
             ParseSchedWakingCompact(start, timestamp, &sched_waking_format,
                                     compact_sched_buffer, metadata);
 
+          } else if (ftrace_print_filter_enabled &&
+                     table->ftrace_print_event() &&
+                     ftrace_event_id ==
+                         table->ftrace_print_event()->ftrace_event_id) {
+            if (!IsPrintEventIgnored(start, next, *table,
+                                     *ds_config->print_filter)) {
+              protos::pbzero::FtraceEvent* event = bundle->add_event();
+              event->set_timestamp(timestamp);
+              if (!ParseEvent(ftrace_event_id, start, next, table, event,
+                              metadata))
+                return 0;
+            }
           } else {
             // Common case: parse all other types of enabled events.
             protos::pbzero::FtraceEvent* event = bundle->add_event();

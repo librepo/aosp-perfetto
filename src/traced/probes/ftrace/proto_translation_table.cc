@@ -514,6 +514,7 @@ ProtoTranslationTable::ProtoTranslationTable(
     name_to_events_[event.name].push_back(&events_.at(event.ftrace_event_id));
     group_to_events_[event.group].push_back(&events_.at(event.ftrace_event_id));
   }
+  ftrace_print_event_ = GetEvent({"ftrace", "print"});
 }
 
 const Event* ProtoTranslationTable::GetOrCreateEvent(
