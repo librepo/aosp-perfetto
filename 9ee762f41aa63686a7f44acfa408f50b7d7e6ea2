@@ -22,6 +22,30 @@
       },
       "revId": "9ee762f41aa63686a7f44acfa408f50b7d7e6ea2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06b0c15e_435a20de",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1965235
+      },
+      "writtenOn": "2022-10-04T15:32:44Z",
+      "side": 1,
+      "message": "Yes, I also think that the prompt should be asked only when downloading the recorded trace, so changed the instrumentation.\n\nI have added a .gz suffix in the name itself as TRACE_SUFFIX is simply \"perfetto-trace\".",
+      "parentUuid": "bc8056db_81554ecf",
+      "range": {
+        "startLine": 633,
+        "startChar": 4,
+        "endLine": 633,
+        "endChar": 42
+      },
+      "revId": "9ee762f41aa63686a7f44acfa408f50b7d7e6ea2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
