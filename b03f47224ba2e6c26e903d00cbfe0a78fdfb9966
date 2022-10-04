@@ -16,6 +16,46 @@
       "message": "Please take a look.\n\nI\u0027m not particularly attached to the filter configuration format.\n\nIf you feel like we need something more powerful of simpler, I\u0027d be happy to change it.",
       "revId": "b03f47224ba2e6c26e903d00cbfe0a78fdfb9966",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6165a09_42bc8447",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2022-10-04T16:21:29Z",
+      "side": 1,
+      "message": "Not sure I\u0027m qualified to look at the code but I have a question...",
+      "revId": "b03f47224ba2e6c26e903d00cbfe0a78fdfb9966",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8a72d70_d112e157",
+        "filename": "protos/perfetto/config/ftrace/ftrace_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2022-10-04T16:21:29Z",
+      "side": 1,
+      "message": "Would it make sense to have an option for default deny?\n\nOr could you add prefix\u003d\"\" allow\u003dfalse at the end? (And if that would work could it be documented here?)",
+      "range": {
+        "startLine": 46,
+        "startChar": 44,
+        "endLine": 47,
+        "endChar": 34
+      },
+      "revId": "b03f47224ba2e6c26e903d00cbfe0a78fdfb9966",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
