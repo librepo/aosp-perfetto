@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cccf9b6_7e7ed6a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-04T14:44:44Z",
+      "side": 1,
+      "message": "Thanks for the comments Greg. Can you take a look at this in a follow up Bartlomiej?",
+      "revId": "f536a014dff59937eef6b3e22738884772ced73d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0878f929_7986cc31",
