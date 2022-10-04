@@ -56,6 +56,30 @@
       },
       "revId": "b03f47224ba2e6c26e903d00cbfe0a78fdfb9966",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e1a66bc_a9dd2a59",
+        "filename": "protos/perfetto/config/ftrace/ftrace_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-10-04T17:32:57Z",
+      "side": 1,
+      "message": "\u003e Or could you add prefix\u003d\"\" allow\u003dfalse at the end? (And if that would work could it be documented here?)\n\nExactly. I had a test for this, but let me document it here, as you suggest. Thanks!",
+      "parentUuid": "b8a72d70_d112e157",
+      "range": {
+        "startLine": 46,
+        "startChar": 44,
+        "endLine": 47,
+        "endChar": 34
+      },
+      "revId": "b03f47224ba2e6c26e903d00cbfe0a78fdfb9966",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
