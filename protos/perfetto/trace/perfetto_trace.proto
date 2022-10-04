@@ -466,7 +466,7 @@ message ChromeConfig {
 
 // Begin of protos/perfetto/config/ftrace/ftrace_config.proto
 
-// Next id: 22.
+// Next id: 23.
 message FtraceConfig {
   repeated string ftrace_events = 1;
   repeated string atrace_categories = 2;
@@ -484,6 +484,14 @@ message FtraceConfig {
     optional bool enabled = 1;
   }
   optional CompactSchedConfig compact_sched = 12;
+
+  // e.g. allow_types="BES", which will match {B|..., E|..., S|...}.
+  message PrintFilter {
+    optional string allow_types = 1;
+    optional string deny_types = 2;
+    optional bool default_allow = 3;
+  }
+  optional PrintFilter print_filter = 22;
 
   // Enables symbol name resolution against /proc/kallsyms.
   // It requires that either traced_probes is running as root or that

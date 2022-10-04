@@ -319,6 +319,7 @@ static void BM_ParsePageFullOfSchedSwitch(benchmark::State& state) {
   FtraceDataSourceConfig ds_config{EventFilter{},
                                    EventFilter{},
                                    DisabledCompactSchedConfigForTesting(),
+                                   perfetto::base::nullopt,
                                    {},
                                    {},
                                    false /*symbolize_ksyms*/};
