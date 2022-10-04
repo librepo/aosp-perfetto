@@ -1,5 +1,115 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64157426_280e94e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2022-10-04T14:28:45Z",
+      "side": 1,
+      "message": "Post-submit drive-by of a couple lines that maybe were copy/paste or maybe intended something else.",
+      "revId": "f536a014dff59937eef6b3e22738884772ced73d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0878f929_7986cc31",
+        "filename": "src/trace_processor/importers/ftrace/v4l2_tracker.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2022-10-04T14:28:45Z",
+      "side": 1,
+      "message": "This will always be false.  Any value ANDed with 0 will be 0.  Not sure if we intended to check against a different value here.",
+      "range": {
+        "startLine": 513,
+        "startChar": 0,
+        "endLine": 514,
+        "endChar": 49
+      },
+      "revId": "f536a014dff59937eef6b3e22738884772ced73d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28683ee4_909326d5",
+        "filename": "src/trace_processor/importers/ftrace/v4l2_tracker.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2022-10-04T14:28:45Z",
+      "side": 1,
+      "message": "Similarly, this will also always be false.",
+      "range": {
+        "startLine": 521,
+        "startChar": 0,
+        "endLine": 522,
+        "endChar": 46
+      },
+      "revId": "f536a014dff59937eef6b3e22738884772ced73d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1ab15eb_d14922df",
+        "filename": "src/trace_processor/importers/ftrace/v4l2_tracker.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2022-10-04T14:28:45Z",
+      "side": 1,
+      "message": "Here we\u0027re returning from the function if \u0027flags\u0027 is 0...",
+      "range": {
+        "startLine": 537,
+        "startChar": 0,
+        "endLine": 538,
+        "endChar": 25
+      },
+      "revId": "f536a014dff59937eef6b3e22738884772ced73d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdfd9424_387ddcd3",
+        "filename": "src/trace_processor/importers/ftrace/v4l2_tracker.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2022-10-04T14:28:45Z",
+      "side": 1,
+      "message": "...so we\u0027ll never make it to this line with the value of \u0027flags\u0027 as 0.  Unsure if we meant something else here.",
+      "range": {
+        "startLine": 549,
+        "startChar": 0,
+        "endLine": 550,
+        "endChar": 52
+      },
+      "revId": "f536a014dff59937eef6b3e22738884772ced73d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
