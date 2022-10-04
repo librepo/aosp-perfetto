@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "31c636b2_b2cc2006",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-10-04T12:57:02Z",
+      "side": 1,
+      "message": "Would be good to update the Change list to mention this so others can tell.",
+      "parentUuid": "79067040_d54c5207",
+      "range": {
+        "startLine": 11,
+        "startChar": 8,
+        "endLine": 12,
+        "endChar": 91
+      },
+      "revId": "6dece32a82f69fc9c4c173b1ba505eee889e24fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bd5ef10c_5d51d600",
         "filename": "/COMMIT_MSG",
         "patchSetId": 8
@@ -320,6 +344,30 @@
       "writtenOn": "2022-09-06T09:22:55Z",
       "side": 1,
       "message": "nit: space (here and below there are a couple spots more).",
+      "range": {
+        "startLine": 88,
+        "startChar": 8,
+        "endLine": 88,
+        "endChar": 9
+      },
+      "revId": "6dece32a82f69fc9c4c173b1ba505eee889e24fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54d96fbc_e0438e08",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-10-04T12:57:02Z",
+      "side": 1,
+      "message": "Plenty of spaces at end of lines still (in gerrit you can see them as pink spaces: https://screenshot.googleplex.com/A8mJGVST2Qbgvpa",
+      "parentUuid": "acf5e7b0_464c5c29",
       "range": {
         "startLine": 88,
         "startChar": 8,
