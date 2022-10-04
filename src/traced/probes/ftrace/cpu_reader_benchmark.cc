@@ -321,7 +321,8 @@ static void BM_ParsePageFullOfSchedSwitch(benchmark::State& state) {
                                    DisabledCompactSchedConfigForTesting(),
                                    {},
                                    {},
-                                   false /*symbolize_ksyms*/};
+                                   false /*symbolize_ksyms*/,
+                                   false /*preserve_ftrace_buffer*/};
   ds_config.event_filter.AddEnabledEvent(
       table->EventToFtraceId(GroupAndName("sched", "sched_switch")));
 

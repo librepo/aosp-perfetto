@@ -98,4 +98,8 @@ message FtraceConfig {
   // are enabled, this setting has no effect. Example: ["sys_read", "sys_open"].
   // Introduced in: Android U.
   repeated string syscall_events = 18;
+
+  // Does not clear ftrace buffers before the start of the program, can be
+  // useful gathering boot traces.
+  optional bool preserve_ftrace_buffer = 19;
 }
