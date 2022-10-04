@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2a6cfd0_c5139848",
+        "filename": "ui/src/common/recordingV2/host_os_byte_stream.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-10-04T14:58:53Z",
+      "side": 1,
+      "message": "Do you mean suffix? Added.",
+      "parentUuid": "d42e39e5_35cecfc2",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 17
+      },
+      "revId": "d50a610711c427e010360f5d3e1dfb6d88729716",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59889e6c_3041a080",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-10-04T14:19:37Z",
       "side": 1,
       "message": "Ditto",
+      "range": {
+        "startLine": 44,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 18
+      },
+      "revId": "d50a610711c427e010360f5d3e1dfb6d88729716",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5af3488c_43a6c561",
+        "filename": "ui/src/common/recordingV2/host_os_byte_stream.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-10-04T14:58:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59889e6c_3041a080",
       "range": {
         "startLine": 44,
         "startChar": 2,
