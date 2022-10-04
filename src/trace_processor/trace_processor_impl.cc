@@ -68,6 +68,7 @@
 #include "src/trace_processor/util/protozero_to_text.h"
 #include "src/trace_processor/util/status_macros.h"
 
+#include "protos/perfetto/common/builtin_clock.pbzero.h"
 #include "protos/perfetto/trace/perfetto/perfetto_metatrace.pbzero.h"
 #include "protos/perfetto/trace/trace.pbzero.h"
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
@@ -705,6 +706,43 @@ base::Status AbsTimeStr::Run(ClockTracker* tracker,
   return base::OkStatus();
 }
 
+struct ConvertBootToMonotonic : public SqlFunction {
+  using Context = ClockTracker;
+  static base::Status Run(ClockTracker* tracker,
+                          size_t argc,
+                          sqlite3_value** argv,
+                          SqlValue& out,
+                          Destructors& destructors);
+};
+
+base::Status ConvertBootToMonotonic::Run(ClockTracker* tracker,
+                             size_t argc,
+                             sqlite3_value** argv,
+                             SqlValue& out,
+                             Destructors& destructors) {
+  if (argc != 1) {
+    return base::ErrStatus("CONVERT_BOOT_TO_MONOTONIC: 1 arg required");
+  }
+
+  // If the timestamp is null, just return null as the result.
+  if (sqlite3_value_type(argv[0]) == SQLITE_NULL) {
+    return base::OkStatus();
+  }
+  if (sqlite3_value_type(argv[0]) != SQLITE_INTEGER) {
+    return base::ErrStatus("CONVERT_BOOT_TO_MONOTONIC: first argument should be timestamp");
+  }
+
+  int64_t ts = sqlite3_value_int64(argv[0]);
+  base::Optional<int64_t> monotonic = tracker->Convert(protos::pbzero::BUILTIN_CLOCK_BOOTTIME, ts,
+                                                       protos::pbzero::BUILTIN_CLOCK_MONOTONIC);
+  if (!monotonic.has_value()) {
+    return base::OkStatus();
+  }
+
+  out = SqlValue::Long(*monotonic);
+  return base::OkStatus();
+}
+
 std::vector<std::string> SanitizeMetricMountPaths(
     const std::vector<std::string>& mount_paths) {
   std::vector<std::string> sanitized;
@@ -984,6 +1022,8 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
                                false);
   RegisterFunction<ExtractArg>(db, "EXTRACT_ARG", 2, context_.storage.get());
   RegisterFunction<AbsTimeStr>(db, "ABS_TIME_STR", 1,
+                               context_.clock_tracker.get());
+  RegisterFunction<ConvertBootToMonotonic>(db, "CONVERT_BOOT_TO_MONOTONIC", 1,
                                context_.clock_tracker.get());
   RegisterFunction<CreateFunction>(
       db, "CREATE_FUNCTION", 3,
