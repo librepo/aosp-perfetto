@@ -170,6 +170,8 @@ class ProtoTranslationTable {
     return printk_formats_.at(address);
   }
 
+  const Event* ftrace_print_event() const { return ftrace_print_event_; }
+
  private:
   ProtoTranslationTable(const ProtoTranslationTable&) = delete;
   ProtoTranslationTable& operator=(const ProtoTranslationTable&) = delete;
@@ -191,6 +193,8 @@ class ProtoTranslationTable {
   std::set<std::string> interned_strings_;
   CompactSchedEventFormat compact_sched_format_;
   PrintkMap printk_formats_;
+  // The "ftrace/print" event. nullptr means not found.
+  const Event* ftrace_print_event_ = nullptr;
 };
 
 // Class for efficient 'is event with id x enabled?' checks.
