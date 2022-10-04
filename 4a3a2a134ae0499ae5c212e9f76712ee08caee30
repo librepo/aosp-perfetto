@@ -16,6 +16,24 @@
       "message": "Thanks!\n\nI\u0027ve been trying to refactor the details rendering to make it more modular as well (aosp/2240067).\n\nI\u0027m hoping to get it polished and send it out for a review by the end of the week, but please feel free to take bits of it over.",
       "revId": "4a3a2a134ae0499ae5c212e9f76712ee08caee30",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63e87bad_e2b05405",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-10-04T12:56:23Z",
+      "side": 1,
+      "message": "I\u0027m a bit confused since this is the only comment and no verdict - do you want me to wait until you merge your changes before submitting this CL?",
+      "parentUuid": "826596f3_78701526",
+      "revId": "4a3a2a134ae0499ae5c212e9f76712ee08caee30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
