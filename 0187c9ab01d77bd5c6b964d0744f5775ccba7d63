@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a0ca944_988050a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-04T06:29:38Z",
+      "side": 1,
+      "message": "From my perspective LGTM but Carmen: are you happy with it as well?",
+      "revId": "0187c9ab01d77bd5c6b964d0744f5775ccba7d63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
