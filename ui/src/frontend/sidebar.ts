@@ -621,21 +621,27 @@ function downloadTrace(e: Event) {
   const engine = globals.getCurrentEngine();
   if (!engine) return;
   let url = '';
-  let fileName = `trace${TRACE_SUFFIX}`;
+  const inputFileName =
+      window.prompt('Please enter a name for your file or leave blank');
+  let fileName = `${inputFileName}_trace${TRACE_SUFFIX}`;
   const src = engine.source;
   if (src.type === 'URL') {
     url = src.url;
-    fileName = url.split('/').slice(-1)[0];
+    if (!inputFileName) {
+      fileName = url.split('/').slice(-1)[0];
+    }
   } else if (src.type === 'ARRAY_BUFFER') {
     const blob = new Blob([src.buffer], {type: 'application/octet-stream'});
-    if (src.fileName) {
+    if (src.fileName && !inputFileName) {
       fileName = src.fileName;
     }
     url = URL.createObjectURL(blob);
   } else if (src.type === 'FILE') {
     const file = src.file;
     url = URL.createObjectURL(file);
-    fileName = file.name;
+    if (!inputFileName) {
+      fileName = file.name;
+    }
   } else {
     throw new Error(`Download from ${JSON.stringify(src)} is not supported`);
   }
