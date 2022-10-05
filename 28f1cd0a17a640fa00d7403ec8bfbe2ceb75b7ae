@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69bf1e6c_dd99e5d3",
+        "filename": "src/trace_processor/trace_sorter_queue.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-10-05T08:46:42Z",
+      "side": 1,
+      "message": "That was the most possible culprit",
+      "range": {
+        "startLine": 137,
+        "startChar": 28,
+        "endLine": 137,
+        "endChar": 36
+      },
+      "revId": "28f1cd0a17a640fa00d7403ec8bfbe2ceb75b7ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
