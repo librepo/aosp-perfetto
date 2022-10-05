@@ -66,6 +66,74 @@ TEST_F(GetColumnsForTableTest, UnknownType) {
   ASSERT_FALSE(status.ok());
 }
 
+TEST(FindLineTest, InvalidOffset1) {
+  std::string str = "abc\ndef\n\nghi";
+  base::StringView string_view(str);
+  size_t offset = 3;
+
+  auto error = sqlite_utils::FindLine(string_view, offset);
+
+  ASSERT_EQ(error.line_num, 0ul);
+}
+
+TEST(FindLineTest, InvalidOffset2) {
+  const char* str = "abc\ndef\n\nghi";
+  size_t offset = 8;
+
+  char* str_cp = strdup(str);
+  auto error = sqlite_utils::FindLine(str_cp, offset);
+
+  ASSERT_EQ(error.line_num, 0ul);
+}
+
+TEST(FindLineTest, FirstCharacter) {
+  const char* str = "abc\ndef\n\nghi";
+  size_t offset = 0;
+
+  char* str_cp = strdup(str);
+  auto error = sqlite_utils::FindLine(str_cp, offset);
+
+  ASSERT_EQ(error.line_num, 1ul);
+  ASSERT_EQ(error.offset, 0ul);
+  ASSERT_EQ(error.line, "abc");
+}
+
+TEST(FindLineTest, StandardCheck) {
+  const char* str = "abc\ndef\n\nghi";
+  size_t offset = 5;
+
+  char* str_cp = strdup(str);
+  auto error = sqlite_utils::FindLine(str_cp, offset);
+
+  ASSERT_EQ(error.line_num, 2ul);
+  ASSERT_EQ(error.offset, 1ul);
+  ASSERT_EQ(error.line, "def");
+}
+
+TEST(FindLineTest, TwoBreakLines) {
+  const char* str = "abc\ndef\n\nghi";
+  size_t offset = 10;
+
+  char* str_cp = strdup(str);
+  auto error = sqlite_utils::FindLine(str_cp, offset);
+
+  ASSERT_EQ(error.line_num, 4ul);
+  ASSERT_EQ(error.offset, 1ul);
+  ASSERT_EQ(error.line, "ghi");
+}
+
+TEST(FindLineTest, EndsWithBreakLine) {
+  const char* str = "abc\ndef\n\nghi\n";
+  size_t offset = 10;
+
+  char* str_cp = strdup(str);
+  auto error = sqlite_utils::FindLine(str_cp, offset);
+
+  ASSERT_EQ(error.line_num, 4ul);
+  ASSERT_EQ(error.offset, 1ul);
+  ASSERT_EQ(error.line, "ghi");
+}
+
 }  // namespace
 }  // namespace trace_processor
 }  // namespace perfetto
