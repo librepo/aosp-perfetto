@@ -30,6 +30,11 @@
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
 #include "protos/third_party/statsd/shell_config.pbzero.h"
 
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID) && \
+    PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD)
+#include "src/traced/probes/statsd_client/statsd_binder_backend.h"
+#endif
+
 using ::perfetto::protos::pbzero::StatsdPullAtomConfig;
 using ::perfetto::protos::pbzero::StatsdShellSubscription;
 using ::perfetto::protos::pbzero::StatsdTracingConfig;
@@ -71,7 +76,7 @@ void AddPushAtoms(protozero::RepeatedFieldIterator<int32_t> it,
 
 // Exec "cmd stats data-subscribe" and read/write stdin/stdout. This is
 // the only way to make this work when side loading but for in tree
-// builds this causes to many denials:
+// builds this causes too many denials:
 // avc: denied { execute_no_trans } for comm="traced_probes"
 // path="/system/bin/cmd" dev="dm-0" ino=200 scontext=u:r:traced_probes:s0
 // tcontext=u:object_r:system_file:s0 tclass=file permissive=1 avc: denied {
@@ -118,16 +123,17 @@ ExecStatsdBackend::~ExecStatsdBackend() = default;
 
 std::unique_ptr<StatsdBackend> GetStatsdBackend(std::string in,
                                                 base::ScopedFile&& out) {
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID) && \
+    PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD)
+  return std::unique_ptr<StatsdBackend>(
+      new BinderStatsdBackend(std::move(in), std::move(out)));
+#else
   return std::unique_ptr<StatsdBackend>(
       new ExecStatsdBackend(std::move(in), std::move(out)));
+#endif
 }
 
 }  // namespace
-
-StatsdBackend::StatsdBackend(std::string input, base::ScopedFile output_wr)
-    : input_(std::move(input)), output_wr_(std::move(output_wr)) {}
-
-StatsdBackend::~StatsdBackend() = default;
 
 SizetPrefixedMessageReader::SizetPrefixedMessageReader()
     : RingBufferMessageReader() {}
