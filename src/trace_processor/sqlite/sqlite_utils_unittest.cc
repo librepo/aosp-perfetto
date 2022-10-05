@@ -66,6 +66,68 @@ TEST_F(GetColumnsForTableTest, UnknownType) {
   ASSERT_FALSE(status.ok());
 }
 
+TEST(FindLineTest, InvalidOffset1) {
+  std::string str = "abc\ndef\n\nghi";
+  size_t offset = 3;
+
+  auto error = sqlite_utils::FindLine(base::StringView(str), offset);
+
+  ASSERT_EQ(error.line_num, 0ul);
+}
+
+TEST(FindLineTest, InvalidOffset2) {
+  std::string str = "abc\ndef\n\nghi";
+  size_t offset = 8;
+
+  auto error = sqlite_utils::FindLine(base::StringView(str), offset);
+
+  ASSERT_EQ(error.line_num, 0ul);
+}
+
+TEST(FindLineTest, FirstCharacter) {
+  std::string str = "abc\ndef\n\nghi";
+  size_t offset = 0;
+
+  auto error = sqlite_utils::FindLine(base::StringView(str), offset);
+
+  ASSERT_EQ(error.line_num, 1ul);
+  ASSERT_EQ(error.offset, 0ul);
+  ASSERT_EQ(error.line, "abc");
+}
+
+TEST(FindLineTest, StandardCheck) {
+  std::string str = "abc\ndef\n\nghi";
+  size_t offset = 5;
+
+  auto error = sqlite_utils::FindLine(base::StringView(str), offset);
+
+  ASSERT_EQ(error.line_num, 2ul);
+  ASSERT_EQ(error.offset, 1ul);
+  ASSERT_EQ(error.line, "def");
+}
+
+TEST(FindLineTest, TwoBreakLines) {
+  std::string str = "abc\ndef\n\nghi";
+  size_t offset = 10;
+
+  auto error = sqlite_utils::FindLine(base::StringView(str), offset);
+
+  ASSERT_EQ(error.line_num, 4ul);
+  ASSERT_EQ(error.offset, 1ul);
+  ASSERT_EQ(error.line, "ghi");
+}
+
+TEST(FindLineTest, EndsWithBreakLine) {
+  std::string str = "abc\ndef\n\nghi\n";
+  size_t offset = 10;
+
+  auto error = sqlite_utils::FindLine(base::StringView(str), offset);
+
+  ASSERT_EQ(error.line_num, 4ul);
+  ASSERT_EQ(error.offset, 1ul);
+  ASSERT_EQ(error.line, "ghi");
+}
+
 }  // namespace
 }  // namespace trace_processor
 }  // namespace perfetto
