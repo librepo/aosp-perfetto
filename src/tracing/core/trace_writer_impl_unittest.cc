@@ -676,6 +676,7 @@ TEST_P(TraceWriterImplTest, FragmentingPacketWhileBufferExhausted) {
 
   // Starting a new packet should cause TraceWriter to attempt to grab a new
   // chunk again, because we wrote enough data to wrap the garbage chunk.
+  PERFETTO_LOG("Next chunk grabbing should succeed");
   packet3->Finalize();
   auto packet4 = writer->NewTracePacket();
 
