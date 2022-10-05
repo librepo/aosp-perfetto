@@ -806,9 +806,7 @@ TEST(CpuReaderTest, ParsePrintWithAndWithoutFilter) {
         table->EventToFtraceId(GroupAndName("ftrace", "print")));
 
     FtraceConfig::PrintFilter conf;
-    auto* rule = conf.add_rules();
-    rule->set_prefix("Good ");
-    rule->set_allow(false);
+    conf.set_deny_chars("H");
     ds_config_with_filter.print_filter =
         FtracePrintFilterConfig::Create(conf, table);
     ASSERT_TRUE(ds_config_with_filter.print_filter.has_value());
@@ -828,7 +826,7 @@ TEST(CpuReaderTest, ParsePrintWithAndWithoutFilter) {
             &protos::gen::FtraceEventBundle::event,
             ElementsAre(Property(&protos::gen::FtraceEvent::print,
                                  Property(&protos::gen::PrintFtraceEvent::buf,
-                                          "Hello, world!\n")),
+                                          "Good afternoon, world!\n")),
                         Property(&protos::gen::FtraceEvent::print,
                                  Property(&protos::gen::PrintFtraceEvent::buf,
                                           "Goodbye, world!\n"))))));
