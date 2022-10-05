@@ -621,11 +621,11 @@ BENCHMARK(BM_ParsePageFullOfPrint);
 
 void BM_ParsePageFullOfPrintWithFilterRules(benchmark::State& state) {
   FtraceConfig::PrintFilter filter_conf;
+  std::string deny_chars;
   for (int i = 0; i < state.range(0); i++) {
-    auto* rule = filter_conf.add_rules();
-    rule->set_prefix("X");  // This rule will not match
-    rule->set_allow(false);
+    deny_chars.push_back(static_cast<char>('a') + static_cast<char>(i));
   }
+  filter_conf.set_deny_chars(deny_chars);
   DoParse(g_full_page_print, {GroupAndName("ftrace", "print")}, filter_conf,
           state);
 }
