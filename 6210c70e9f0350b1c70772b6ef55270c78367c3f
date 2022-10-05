@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0924fee4_acb85402",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-10-05T16:54:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9a1e0a8_386238a6",
+      "range": {
+        "startLine": 165,
+        "startChar": 5,
+        "endLine": 165,
+        "endChar": 24
+      },
+      "revId": "6210c70e9f0350b1c70772b6ef55270c78367c3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb2368e7_d3c930c9",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-10-05T10:07:16Z",
       "side": 1,
       "message": "Maybe we could work out the field offset once in advance?",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 184,
+        "endChar": 48
+      },
+      "revId": "6210c70e9f0350b1c70772b6ef55270c78367c3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b05b29d_5e54f236",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-10-05T16:54:43Z",
+      "side": 1,
+      "message": "I didn\u0027t want to overcomplicate this, but based on benchmarks, it seemed to have a small impact.\n\nDone, thanks!",
+      "parentUuid": "bb2368e7_d3c930c9",
       "range": {
         "startLine": 183,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a25366f_577dc4f0",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-10-05T16:54:43Z",
+      "side": 1,
+      "message": "Discussed offline: the table-\u003efiltered_print_event_id is global, while the filter is per data source, so we still need two checks.",
+      "parentUuid": "f9784aba_37b781e6",
+      "range": {
+        "startLine": 690,
+        "startChar": 21,
+        "endLine": 693,
+        "endChar": 69
+      },
+      "revId": "6210c70e9f0350b1c70772b6ef55270c78367c3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "436dc9c3_4467accc",
@@ -104,6 +176,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "680652ff_d660f21e",
+        "filename": "src/traced/probes/ftrace/ftrace_print_filter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-10-05T16:54:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "436dc9c3_4467accc",
+      "revId": "6210c70e9f0350b1c70772b6ef55270c78367c3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa5c1a29_1583d8b7",
@@ -117,6 +207,30 @@
       "writtenOn": "2022-10-05T10:07:16Z",
       "side": 1,
       "message": "nit: I think we use \u003cstring.h\u003e form most places, I forget if what actual differences there are if any.",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 18
+      },
+      "revId": "6210c70e9f0350b1c70772b6ef55270c78367c3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cce1e014_8b484c5e",
+        "filename": "src/traced/probes/ftrace/ftrace_print_filter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-10-05T16:54:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa5c1a29_1583d8b7",
       "range": {
         "startLine": 3,
         "startChar": 0,
