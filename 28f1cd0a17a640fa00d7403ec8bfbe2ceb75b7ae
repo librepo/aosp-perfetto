@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87ae7299_17302084",
+        "filename": "src/trace_processor/trace_sorter_internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-10-05T14:01:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6f7e4f4_d4c37d67",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 79,
+        "endChar": 10
+      },
+      "revId": "28f1cd0a17a640fa00d7403ec8bfbe2ceb75b7ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b51c2a00_6e2f2770",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebf34c7f_ccbffd48",
+        "filename": "src/trace_processor/trace_sorter_internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-10-05T14:01:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b51c2a00_6e2f2770",
+      "range": {
+        "startLine": 156,
+        "startChar": 9,
+        "endLine": 156,
+        "endChar": 15
+      },
+      "revId": "28f1cd0a17a640fa00d7403ec8bfbe2ceb75b7ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "adbfc660_db104b51",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-10-05T13:44:48Z",
       "side": 1,
       "message": "uint32_t",
+      "range": {
+        "startLine": 172,
+        "startChar": 9,
+        "endLine": 172,
+        "endChar": 15
+      },
+      "revId": "28f1cd0a17a640fa00d7403ec8bfbe2ceb75b7ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a81227d5_d31c0e3a",
+        "filename": "src/trace_processor/trace_sorter_internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-10-05T14:01:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adbfc660_db104b51",
       "range": {
         "startLine": 172,
         "startChar": 9,
