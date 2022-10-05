@@ -239,5 +239,5 @@ export const RECORDING_V2_FLAG = featureFlags.register({
   id: 'recordingv2',
   name: 'Recording V2',
   description: 'Record using V2 interface',
-  defaultValue: false,
+  defaultValue: true,
 });
