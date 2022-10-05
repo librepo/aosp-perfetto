@@ -19,9 +19,13 @@
 
 #include <math.h>
 #include <sqlite3.h>
+#include <cstddef>
+#include <cstring>
 
+#include "perfetto/base/logging.h"
 #include "perfetto/base/status.h"
 #include "perfetto/ext/base/string_utils.h"
+#include "perfetto/ext/base/string_view.h"
 #include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/sqlite/scoped_db.h"
 #include "src/trace_processor/sqlite/sqlite_table.h"
@@ -132,6 +136,65 @@ inline void ReportSqlValue(
   }
 }
 
+struct OffsetError {
+  base::StringView line;
+  size_t offset;
+  size_t line_num;
+};
+
+inline OffsetError FindLine(base::StringView sql, size_t offset) {
+  const char kNewLine = '\n';
+  size_t line_offset = 0;
+  size_t line_count = 1;
+  for (size_t i = 0; i < sql.size(); ++i) {
+    if (sql.at(i) == kNewLine) {
+      line_offset = i + 1;
+      line_count++;
+      continue;
+    }
+    if (i == offset) {
+      size_t end_offset = sql.find(kNewLine, i);
+      if (end_offset == std::string::npos) {
+        end_offset = sql.size();
+      }
+      return OffsetError{sql.substr(line_offset, end_offset - line_offset),
+                         offset - line_offset, line_count};
+    }
+  }
+  return {base::StringView(""), 0, 0};
+}
+
+inline base::Status CodeError(base::StringView sql, sqlite3* db) {
+  int offset = sqlite3_error_offset(db);
+
+  OffsetError error = FindLine(sql, static_cast<size_t>(offset));
+
+  if (error.line_num == 0) {
+    return base::ErrStatus("Error: %s", sqlite3_errmsg(db));
+  }
+
+  return base::ErrStatus(
+      "Error in line:%lu, col: %lu.\n"
+      ">>%s\n"
+      ">>%s^\n"
+      "%s\n",
+      error.line_num, error.offset + 1, error.line.ToStdString().c_str(),
+      std::string(error.offset, ' ').c_str(), sqlite3_errmsg(db));
+}
+
+inline base::Status CodeError(sqlite3_stmt* stmt, sqlite3* db) {
+  if (!stmt) {
+    PERFETTO_ELOG("stmt is null");
+    return base::ErrStatus("Error in stmt. ");
+  }
+  char* sql = sqlite3_expanded_sql(stmt);
+  if (!sql) {
+    PERFETTO_ELOG("Sql expanded from stmt is null");
+    return base::ErrStatus("Error in stmt. ");
+  }
+  return CodeError(sql, db);
+}
+
 inline base::Status PrepareStmt(sqlite3* db,
                                 const char* sql,
                                 ScopedStmt* stmt,
@@ -140,7 +203,8 @@ inline base::Status PrepareStmt(sqlite3* db,
   int err = sqlite3_prepare_v2(db, sql, -1, &raw_stmt, tail);
   stmt->reset(raw_stmt);
   if (err != SQLITE_OK)
-    return base::ErrStatus("%s (errcode: %d)", sqlite3_errmsg(db), err);
+    return base::ErrStatus("Errcode: %d\n%s", err,
+                           CodeError(sql, db).c_message());
   return base::OkStatus();
 }
 
@@ -162,8 +226,9 @@ inline base::Status StepStmtUntilDone(sqlite3_stmt* stmt) {
   for (err = sqlite3_step(stmt); err == SQLITE_ROW; err = sqlite3_step(stmt)) {
   }
   if (err != SQLITE_DONE) {
-    return base::ErrStatus("%s (errcode: %d)",
-                           sqlite3_errmsg(sqlite3_db_handle(stmt)), err);
+    auto db = sqlite3_db_handle(stmt);
+    return base::ErrStatus("Errcode: %d\n%s", err,
+                           CodeError(stmt, db).c_message());
   }
   return base::OkStatus();
 }
