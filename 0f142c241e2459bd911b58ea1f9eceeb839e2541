@@ -52,6 +52,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0871a004_41dedcdd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-10-05T17:47:50Z",
+      "side": 1,
+      "message": "So I\u0027m going to dupe the cmd method into a new binder API ...but since that\u0027s 95% the same as this % the exact method in binder I thought I would land this and then do the statsd change.",
+      "parentUuid": "92c44cd0_fc4c4431",
+      "revId": "0f142c241e2459bd911b58ea1f9eceeb839e2541",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a8f9f46_fc6c2347",
@@ -65,6 +83,30 @@
       "writtenOn": "2022-10-03T09:35:35Z",
       "side": 1,
       "message": "destroyed",
+      "range": {
+        "startLine": 32,
+        "startChar": 35,
+        "endLine": 32,
+        "endChar": 43
+      },
+      "revId": "0f142c241e2459bd911b58ea1f9eceeb839e2541",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c722e99_3eb741ce",
+        "filename": "src/traced/probes/statsd_client/statsd_backend.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-10-05T17:47:50Z",
+      "side": 1,
+      "message": "That one is a novel spelling even for me XD Thanks!",
+      "parentUuid": "7a8f9f46_fc6c2347",
       "range": {
         "startLine": 32,
         "startChar": 35,
@@ -98,6 +140,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cec4519_fc58a646",
+        "filename": "src/traced/probes/statsd_client/statsd_backend.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-10-05T17:47:50Z",
+      "side": 1,
+      "message": "thanks :) Made private and created public accessors for these (as https://google.github.io/styleguide/cppguide.html#Access_Control)",
+      "parentUuid": "58945b2b_a09af12c",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 10
+      },
+      "revId": "0f142c241e2459bd911b58ea1f9eceeb839e2541",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc8ab02b_2c69e328",
@@ -111,6 +177,30 @@
       "writtenOn": "2022-10-03T09:55:49Z",
       "side": 1,
       "message": "only one question here: did you check ownership of FDs to avoid leaking them? DOes binder dup() a copy itself or take ownership?",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 30
+      },
+      "revId": "0f142c241e2459bd911b58ea1f9eceeb839e2541",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "442a097e_5b343dc8",
+        "filename": "src/traced/probes/statsd_client/statsd_binder_backend.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-10-05T17:47:50Z",
+      "side": 1,
+      "message": "At the moment it doesn\u0027t dup() or take ownership\n\nhttps://cs.android.com/android/platform/superproject/+/master:frameworks/native/libs/binder/Binder.cpp;l\u003d114;drc\u003d89b01aeaa9e19377ff547baab791277719b8aaf3;bpv\u003d0;bpt\u003d1\n\nhttps://cs.android.com/android/platform/superproject/+/master:frameworks/native/libs/binder/include/binder/Parcel.h;l\u003d324;drc\u003d89b01aeaa9e19377ff547baab791277719b8aaf3;bpv\u003d0;bpt\u003d1\n\nYou just have to make sure the fd outlives the parcel for the send - so I think it works?\n\nSince I have to change this anyway I will take care to use the writeDupFd interface which makes this clearer.",
+      "parentUuid": "dc8ab02b_2c69e328",
       "range": {
         "startLine": 53,
         "startChar": 0,
