@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1c583e4_a766d807",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-10-05T17:02:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1618b1c0_2294e1ab",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 24
+      },
+      "revId": "90351a612424e40a16bcd3c11a17aac811eaa488",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aab9cf4d_2e90b965",
@@ -41,6 +65,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "912546e9_65023f5e",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-10-05T17:02:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aab9cf4d_2e90b965",
+      "revId": "90351a612424e40a16bcd3c11a17aac811eaa488",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f7c2455_9951f87b",
@@ -54,6 +96,24 @@
       "writtenOn": "2022-10-04T12:57:02Z",
       "side": 1,
       "message": "Comments should describe why not the how. In this case this represents a frame that was actually presented to the screen right?\n\nAgain might want to add a boolean column.",
+      "revId": "90351a612424e40a16bcd3c11a17aac811eaa488",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dea2911_9d5990d9",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-10-05T17:02:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f7c2455_9951f87b",
       "revId": "90351a612424e40a16bcd3c11a17aac811eaa488",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -81,6 +141,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8276c7a5_2b892363",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-10-05T17:02:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20e82182_1b95a37f",
+      "range": {
+        "startLine": 94,
+        "startChar": 20,
+        "endLine": 94,
+        "endChar": 44
+      },
+      "revId": "90351a612424e40a16bcd3c11a17aac811eaa488",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7df5c7f_a6aba5fd",
@@ -94,6 +178,30 @@
       "writtenOn": "2022-10-04T12:57:02Z",
       "side": 1,
       "message": "This deserves a comment above, why include GestureScrollBegin?",
+      "range": {
+        "startLine": 104,
+        "startChar": 16,
+        "endLine": 104,
+        "endChar": 36
+      },
+      "revId": "90351a612424e40a16bcd3c11a17aac811eaa488",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a790a10_d297bac4",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-10-05T17:02:01Z",
+      "side": 1,
+      "message": "Actually I don\u0027t know why GestureScrollBegin sometimes works not like updates. I noticed this while exploring traces",
+      "parentUuid": "d7df5c7f_a6aba5fd",
       "range": {
         "startLine": 104,
         "startChar": 16,
@@ -150,6 +258,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "271084e3_e93dad2a",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-10-05T17:02:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "070f88b7_625486f4",
+      "range": {
+        "startLine": 143,
+        "startChar": 2,
+        "endLine": 143,
+        "endChar": 55
+      },
+      "revId": "90351a612424e40a16bcd3c11a17aac811eaa488",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "062d146f_9eeff7d7",
@@ -163,6 +295,30 @@
       "writtenOn": "2022-10-04T12:57:02Z",
       "side": 1,
       "message": "these aren\u0027t grouped by nor are the aggregated by, are they promised to be related to the value in MAX(ts + dur) or are they random?",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 6
+      },
+      "revId": "90351a612424e40a16bcd3c11a17aac811eaa488",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "546e9115_67853ef6",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-10-05T17:02:01Z",
+      "side": 1,
+      "message": "`Queries of the form: \"SELECT max(x), y FROM table\" returns the value of y on the same row that contains the maximum x value.`\nhttp://www.sqlite.org/releaselog/3_7_11.html\n\nI assume we use sqlite version older than this ;)",
+      "parentUuid": "062d146f_9eeff7d7",
       "range": {
         "startLine": 168,
         "startChar": 0,
@@ -196,6 +352,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01a67c45_ea44ce15",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-10-05T17:02:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d366b72_90dbc610",
+      "range": {
+        "startLine": 206,
+        "startChar": 1,
+        "endLine": 214,
+        "endChar": 17
+      },
+      "revId": "90351a612424e40a16bcd3c11a17aac811eaa488",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9bc9f1c9_c55d80cf",
@@ -219,6 +399,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a620ec1_39c4b604",
+        "filename": "test/trace_processor/chrome/event_latency_scroll_jank_test.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-10-05T17:02:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bc9f1c9_c55d80cf",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 14
+      },
+      "revId": "90351a612424e40a16bcd3c11a17aac811eaa488",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b3430d6_468cc9a5",
@@ -232,6 +436,30 @@
       "writtenOn": "2022-10-04T12:57:02Z",
       "side": 1,
       "message": "end_ts is just begin_ts + dur right? Do we need it?",
+      "range": {
+        "startLine": 22,
+        "startChar": 4,
+        "endLine": 22,
+        "endChar": 10
+      },
+      "revId": "90351a612424e40a16bcd3c11a17aac811eaa488",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62d36da1_f9740425",
+        "filename": "test/trace_processor/chrome/event_latency_scroll_jank_test.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-10-05T17:02:01Z",
+      "side": 1,
+      "message": "no\n`dur` is a duration of one slice\n`begin_ts` is a begin of a whole gesture\n\nRenamed fields",
+      "parentUuid": "0b3430d6_468cc9a5",
       "range": {
         "startLine": 22,
         "startChar": 4,
@@ -282,6 +510,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f836904_2edbc54c",
+        "filename": "test/trace_processor/chrome/event_latency_scroll_jank_test.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-10-05T17:02:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ea61da0_b90593ca",
+      "range": {
+        "startLine": 26,
+        "startChar": 8,
+        "endLine": 26,
+        "endChar": 13
+      },
+      "revId": "90351a612424e40a16bcd3c11a17aac811eaa488",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e8108fb_237c4131",
@@ -301,6 +553,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e3f07bfe_77beed3f",
+        "filename": "test/trace_processor/chrome/event_latency_scroll_jank_test.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-10-05T17:02:01Z",
+      "side": 1,
+      "message": "What\u0027s the problem to test all fields? Maybe there will be a bug and even hardcoded fields will work not as expected.",
+      "parentUuid": "4e8108fb_237c4131",
+      "revId": "90351a612424e40a16bcd3c11a17aac811eaa488",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9b4cb914_0b38a0e3",
         "filename": "test/trace_processor/chrome/event_latency_scroll_jank_test.sql",
         "patchSetId": 13
@@ -312,6 +582,30 @@
       "writtenOn": "2022-10-04T12:57:02Z",
       "side": 1,
       "message": "Do we just janky? Probably want to include a couple non-janky ones (but only a couple not all of them).",
+      "range": {
+        "startLine": 34,
+        "startChar": 6,
+        "endLine": 34,
+        "endChar": 37
+      },
+      "revId": "90351a612424e40a16bcd3c11a17aac811eaa488",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8720b4b5_98a1711a",
+        "filename": "test/trace_processor/chrome/event_latency_scroll_jank_test.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-10-05T17:02:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b4cb914_0b38a0e3",
       "range": {
         "startLine": 34,
         "startChar": 6,
