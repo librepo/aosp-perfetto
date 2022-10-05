@@ -3,6 +3,92 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0f98a764_7b0b24ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-05T13:44:48Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "28f1cd0a17a640fa00d7403ec8bfbe2ceb75b7ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6f7e4f4_d4c37d67",
+        "filename": "src/trace_processor/trace_sorter_internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-05T13:44:48Z",
+      "side": 1,
+      "message": "uint32_t (and I\u0027d return uint32_t as well tbh).",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 79,
+        "endChar": 10
+      },
+      "revId": "28f1cd0a17a640fa00d7403ec8bfbe2ceb75b7ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b51c2a00_6e2f2770",
+        "filename": "src/trace_processor/trace_sorter_internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-05T13:44:48Z",
+      "side": 1,
+      "message": "uint32_t",
+      "range": {
+        "startLine": 156,
+        "startChar": 9,
+        "endLine": 156,
+        "endChar": 15
+      },
+      "revId": "28f1cd0a17a640fa00d7403ec8bfbe2ceb75b7ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adbfc660_db104b51",
+        "filename": "src/trace_processor/trace_sorter_internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-05T13:44:48Z",
+      "side": 1,
+      "message": "uint32_t",
+      "range": {
+        "startLine": 172,
+        "startChar": 9,
+        "endLine": 172,
+        "endChar": 15
+      },
+      "revId": "28f1cd0a17a640fa00d7403ec8bfbe2ceb75b7ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "69bf1e6c_dd99e5d3",
         "filename": "src/trace_processor/trace_sorter_queue.h",
         "patchSetId": 3
