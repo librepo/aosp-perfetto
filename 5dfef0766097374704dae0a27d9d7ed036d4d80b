@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd355d9c_5b4aa387",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2022-10-05T10:43:23Z",
+      "side": 1,
+      "message": "We already have unit tests for the ClockTracke#Convert. However, I tried to add diff tests like: https://source.corp.google.com/android/external/perfetto/test/trace_processor/dynamic/index;l\u003d22?q\u003df:perfetto%20f:dynamic%2Findex\u0026sq\u003dpackage:%5Eandroid$%20case:no but I\u0027m struggling to run the test:\n\nI tried ./tools/diff_test_trace_processor.py /usr/local/ssd/extra/android/aosp/out-cf/host/linux-x86/bin/trace_processor_shell but after a series of prompts it fails with the following error: https://paste.googleplex.com/4897290895491072",
+      "revId": "5dfef0766097374704dae0a27d9d7ed036d4d80b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
