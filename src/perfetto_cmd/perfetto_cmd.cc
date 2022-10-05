@@ -664,6 +664,8 @@ base::Optional<int> PerfettoCmd::ParseCmdlineAndMaybeDaemonize(int argc,
       has_android_reporter_package &&
       !trace_config_->android_report_config().skip_report() && !has_triggers;
 
+exit(1);  // test
+
   // Respect the wishes of the config with respect to statsd logging or fall
   // back on the presence of the --upload flag if not set.
   switch (trace_config_->statsd_logging()) {
