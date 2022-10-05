@@ -115,7 +115,11 @@ export class AndroidWebusbTargetFactory implements TargetFactory {
       const serialNumber = assertExists(ev.device.serialNumber);
       await assertExists(this.targets.get(serialNumber))
           .disconnect(`Device with serial ${serialNumber} was disconnected.`);
-      this.targets.delete(serialNumber);
+      const target: AndroidWebusbTarget|undefined =
+          this.targets.get(serialNumber);
+      if (target && !target.isResetting()) {
+        this.targets.delete(serialNumber);
+      }
       this.onTargetChange();
     });
   }

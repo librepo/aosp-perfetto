@@ -29,7 +29,11 @@ import {
   OnStreamCloseCallback,
   OnStreamDataCallback,
 } from './recording_interfaces_v2';
-import {ALLOW_USB_DEBUGGING, findInterfaceAndEndpoint} from './recording_utils';
+import {
+  ALLOW_USB_DEBUGGING,
+  findInterfaceAndEndpoint,
+  poll,
+} from './recording_utils';
 
 const textEncoder = new _TextEncoder();
 const textDecoder = new _TextDecoder();
@@ -37,15 +41,18 @@ const textDecoder = new _TextDecoder();
 export const VERSION_WITH_CHECKSUM = 0x01000000;
 export const VERSION_NO_CHECKSUM = 0x01000001;
 export const DEFAULT_MAX_PAYLOAD_BYTES = 256 * 1024;
+const ADB_CLAIM_POLLING_PERIOD_MS = 100;
+const ADB_CLAIM_POLLING_MAX_TRIES = 10;
 
 export enum AdbState {
   DISCONNECTED = 0,
+  RESETTING = 1,
   // Authentication steps, see AdbConnectionOverWebUsb's handleAuthentication().
-  AUTH_STARTED = 1,
-  AUTH_WITH_PRIVATE = 2,
-  AUTH_WITH_PUBLIC = 3,
+  AUTH_STARTED = 2,
+  AUTH_WITH_PRIVATE = 3,
+  AUTH_WITH_PUBLIC = 4,
 
-  CONNECTED = 4,
+  CONNECTED = 5,
 }
 
 enum AuthCmd {
@@ -120,6 +127,10 @@ export class AdbConnectionOverWebusb extends AdbConnectionImpl {
     }
   }
 
+  isResetting(): boolean {
+    return this.state === AdbState.RESETTING;
+  }
+
   protected async openStream(destination: string):
       Promise<AdbOverWebusbStream> {
     const streamId = ++this.lastStreamId;
@@ -139,11 +150,22 @@ export class AdbConnectionOverWebusb extends AdbConnectionImpl {
 
     if (this.state === AdbState.DISCONNECTED) {
       await this.device.open();
-      if (!(await this.canConnectWithoutContention())) {
-        await this.device.reset();
-      }
       const usbInterfaceNumber = await this.setupUsbInterface();
-      await this.device.claimInterface(usbInterfaceNumber);
+      if (!(await this.canConnectWithoutContention())) {
+        this.state = AdbState.RESETTING;
+        await this.device.reset();
+        const hasClaimedInterface = await poll(
+            () => this.device.claimInterface(usbInterfaceNumber),
+            ADB_CLAIM_POLLING_PERIOD_MS,
+            ADB_CLAIM_POLLING_MAX_TRIES);
+        if (!hasClaimedInterface) {
+          // TODO: make this a handled message
+          await this.disconnect('Could not reset interface.');
+          return;
+        }
+      } else {
+        await this.device.claimInterface(usbInterfaceNumber);
+      }
     }
 
     await this.startAdbAuth();

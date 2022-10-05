@@ -37,7 +37,7 @@ export abstract class AndroidTarget implements RecordingTargetV2 {
   protected dataSources?: DataSource[];
 
   protected constructor(
-      private adbConnection: AdbConnectionImpl,
+      protected adbConnection: AdbConnectionImpl,
       private onTargetChange: OnTargetChangeCallback) {}
 
   abstract getInfo(): TargetInfo;

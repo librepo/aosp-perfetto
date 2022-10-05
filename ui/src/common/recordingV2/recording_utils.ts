@@ -124,6 +124,27 @@ export function findInterfaceAndEndpoint(device: USBDevice):
   return undefined;
 }
 
+async function sleep(millis: number) {
+  return new Promise((resolve) => setTimeout(resolve, millis));
+}
+
+// Calls f, retrying every periodMs if it trows an exception, for max maxRetries
+// times.
+export async function poll(
+    f: () => Promise<void>, periodMs: number, maxRetries: number):
+    Promise<boolean> {
+  for (let tries = 1; tries <= maxRetries; tries++) {
+    try {
+      await f();
+      console.debug('Succeded after', tries, 'tries');
+      return true;
+    } catch (_) {
+      await sleep(periodMs);
+    }
+  }
+  return false;
+}
+
 // End Webusb //////////////////////////////////////////////////////////////
 
 
