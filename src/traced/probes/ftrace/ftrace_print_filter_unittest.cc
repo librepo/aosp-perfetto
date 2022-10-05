@@ -32,98 +32,76 @@ TEST(FtracePrintFilterTest, EmptyConfigDefaultAllows) {
   EXPECT_TRUE(filter.IsAllowed("word", 4));
 }
 
-TEST(FtracePrintFilterTest, OneRuleMatchesAllows) {
+TEST(FtracePrintFilterTest, EmptyDenyAllows) {
   FtraceConfig::PrintFilter conf;
-  auto* rule = conf.add_rules();
-  rule->set_prefix("w");
-  rule->set_allow(true);
+  conf.set_deny_chars("");
   FtracePrintFilter filter(conf);
 
-  EXPECT_TRUE(filter.IsAllowed("word", 4));
+  EXPECT_TRUE(filter.IsAllowed("anything", 8));
 }
 
-TEST(FtracePrintFilterTest, OneRuleMatchesDenies) {
+TEST(FtracePrintFilterTest, EmptyAllowDenies) {
   FtraceConfig::PrintFilter conf;
-  auto* rule = conf.add_rules();
-  rule->set_prefix("w");
-  rule->set_allow(false);
-  FtracePrintFilter filter(conf);
-
-  EXPECT_FALSE(filter.IsAllowed("word", 4));
-}
-
-TEST(FtracePrintFilterTest, OneRuleMatchesLongSize) {
-  FtraceConfig::PrintFilter conf;
-  auto* rule = conf.add_rules();
-  rule->set_prefix("w");
-  rule->set_allow(false);
-  FtracePrintFilter filter(conf);
-
-  EXPECT_FALSE(filter.IsAllowed("word", 120));
-}
-
-TEST(FtracePrintFilterTest, OneRuleMatchesShortSize) {
-  FtraceConfig::PrintFilter conf;
-  auto* rule = conf.add_rules();
-  rule->set_prefix("w");
-  rule->set_allow(false);
-  FtracePrintFilter filter(conf);
-
-  EXPECT_FALSE(filter.IsAllowed("word", 1));
-}
-
-TEST(FtracePrintFilterTest, OneRuleDoesntMatchLongSize) {
-  FtraceConfig::PrintFilter conf;
-  auto* rule = conf.add_rules();
-  rule->set_prefix("verylongprefix");
-  rule->set_allow(false);
-  FtracePrintFilter filter(conf);
-
-  EXPECT_TRUE(filter.IsAllowed("short", 120));
-}
-
-TEST(FtracePrintFilterTest, OneRuleWildcard) {
-  FtraceConfig::PrintFilter conf;
-  auto* rule = conf.add_rules();
-  rule->set_prefix("");
-  rule->set_allow(false);
+  conf.set_allow_chars("");
   FtracePrintFilter filter(conf);
 
   EXPECT_FALSE(filter.IsAllowed("anything", 8));
 }
 
-TEST(FtracePrintFilterTest, TwoRulesMatchFirst) {
+TEST(FtracePrintFilterTest, OneRuleMatchesAllows) {
   FtraceConfig::PrintFilter conf;
-  {
-    auto* rule = conf.add_rules();
-    rule->set_prefix("word");
-    rule->set_allow(false);
-  }
-  {
-    auto* rule = conf.add_rules();
-    rule->set_prefix("doesntmatch");
-    rule->set_allow(true);
-  }
+  conf.set_allow_chars("A");
   FtracePrintFilter filter(conf);
 
-  EXPECT_FALSE(filter.IsAllowed("word", 120));
+  EXPECT_TRUE(filter.IsAllowed("AXXX", 4));
+}
+
+TEST(FtracePrintFilterTest, OneRuleMatchesDenies) {
+  FtraceConfig::PrintFilter conf;
+  conf.set_deny_chars("A");
+  FtracePrintFilter filter(conf);
+
+  EXPECT_FALSE(filter.IsAllowed("AXXX", 4));
+}
+
+TEST(FtracePrintFilterTest, OneRuleMatchesLongSize) {
+  FtraceConfig::PrintFilter conf;
+  conf.set_deny_chars("A");
+  FtracePrintFilter filter(conf);
+
+  EXPECT_FALSE(filter.IsAllowed("AXXX", 120));
+}
+
+TEST(FtracePrintFilterTest, OneRuleMatchesShortSize) {
+  FtraceConfig::PrintFilter conf;
+  conf.set_deny_chars("A");
+  FtracePrintFilter filter(conf);
+
+  EXPECT_FALSE(filter.IsAllowed("AXXX", 1));
+}
+
+TEST(FtracePrintFilterTest, OneRuleDoesntMatchZeroSize) {
+  FtraceConfig::PrintFilter conf;
+  conf.set_deny_chars("A");
+  FtracePrintFilter filter(conf);
+
+  EXPECT_TRUE(filter.IsAllowed("short", 0));
+}
+
+TEST(FtracePrintFilterTest, TwoRulesMatchFirst) {
+  FtraceConfig::PrintFilter conf;
+  conf.set_deny_chars("AB");
+  FtracePrintFilter filter(conf);
+
+  EXPECT_FALSE(filter.IsAllowed("AXXX", 120));
 }
 
 TEST(FtracePrintFilterTest, TwoRulesMatchesSecond) {
   FtraceConfig::PrintFilter conf;
-  {
-    auto* rule = conf.add_rules();
-    rule->set_prefix("doesntmatch");
-    rule->set_allow(true);
-  }
-  {
-    auto* rule = conf.add_rules();
-    rule->set_prefix("word");
-    rule->set_allow(false);
-  }
+  conf.set_deny_chars("AB");
   FtracePrintFilter filter(conf);
 
-  EXPECT_FALSE(filter.IsAllowed("word", 120));
+  EXPECT_FALSE(filter.IsAllowed("BXXX", 120));
 }
 
 }  // namespace

@@ -38,11 +38,12 @@ class FtracePrintFilter {
   bool IsAllowed(const char* start, size_t size) const;
 
  private:
-  struct Rule {
-    std::string prefix;
-    bool allow;
-  };
-  std::vector<Rule> rules_;
+  // If the first character of a string is contained in `filter_chars_`, the
+  // string matches the filter.
+  std::string filter_chars_;
+  // If true, a string will be allowed if and only if it matches the filter.
+  // If false, a string will be disallowed if and only if it matches the filter.
+  bool filter_allow_ = false;
 };
 
 }  // namespace perfetto

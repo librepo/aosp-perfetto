@@ -39,19 +39,18 @@ message FtraceConfig {
 
   // Optional filter for "ftrace/print" events.
   //
-  // The filter consists of multiple rules. A rule matches if its prefix matches
-  // exactly with the beginning of the "ftrace/print" "buf" field. As soon as a
-  // rule matches (the rules are processed in order), its `allow` field will be
-  // used as the outcome: if `allow` is true, the event will be included in the
-  // trace, otherwise it will be discarded. If an event does not match any rule,
-  // it will be allowed by default (a rule with an empty prefix and allow=false,
-  // disallows everything by default).
+  // Filters on the first character of the "buf" field of the event.
+
+  // If `allow_chars` is specified, only allows an event if the first character
+  // appears in `allow_chars`, otherwise discards it.
+  //
+  // If `deny_chars` is specified, discards an event if the first character
+  // appears in `deny_chars`, otherwise allows it.
   message PrintFilter {
-    message Rule {
-      optional string prefix = 1;
-      optional bool allow = 2;
+    oneof filter {
+      string allow_chars = 1;
+      string deny_chars = 2;
     }
-    repeated Rule rules = 1;
   }
   optional PrintFilter print_filter = 22;
 
