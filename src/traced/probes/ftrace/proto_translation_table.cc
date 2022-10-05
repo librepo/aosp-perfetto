@@ -514,6 +514,15 @@ ProtoTranslationTable::ProtoTranslationTable(
     name_to_events_[event.name].push_back(&events_.at(event.ftrace_event_id));
     group_to_events_[event.group].push_back(&events_.at(event.ftrace_event_id));
   }
+  ftrace_print_event_ = GetEvent({"ftrace", "print"});
+  if (ftrace_print_event_) {
+    for (const Field& field : ftrace_print_event_->fields) {
+      if (strcmp(field.ftrace_name, "buf") == 0) {
+        ftrace_print_buf_field_ = &field;
+        continue;
+      }
+    }
+  }
 }
 
 const Event* ProtoTranslationTable::GetOrCreateEvent(
