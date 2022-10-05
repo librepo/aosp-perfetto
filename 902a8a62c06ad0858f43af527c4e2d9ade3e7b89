@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "deb6e062_9fd151e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-10-05T09:48:19Z",
+      "side": 1,
+      "message": "An alternative is adding --extra_gn_args and leave --gn_args as is if changing the semantics of --gn_args can cause breakages (it doesn\u0027t look to be for me though).",
+      "revId": "902a8a62c06ad0858f43af527c4e2d9ade3e7b89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
