@@ -15,29 +15,36 @@
 import * as m from 'mithril';
 
 import {
+  RecordingError,
+} from '../../common/recordingV2/recording_error_handling';
+import {
   RecordingPageController,
 } from '../../common/recordingV2/recording_page_controller';
 import {EXTENSION_URL} from '../../common/recordingV2/recording_utils';
+import {
+  ANDROID_WEBSOCKET_TARGET_FACTORY,
+} from
+    // clang-format off
+'../../common/recordingV2/target_factories/android_websocket_target_factory';
+// clang-format on
 import {
   CHROME_TARGET_FACTORY,
   ChromeTargetFactory,
 } from '../../common/recordingV2/target_factories/chrome_target_factory';
 import {
+  HOST_OS_TARGET_FACTORY,
+} from '../../common/recordingV2/target_factories/host_os_target_factory';
+import {
   targetFactoryRegistry,
 } from '../../common/recordingV2/target_factory_registry';
+import {
+  WebsocketMenuController,
+} from '../../common/recordingV2/websocket_menu_controller';
+import {globals} from '../globals';
 import {fullscreenModalContainer, ModalDefinition} from '../modal';
 import {CodeSnippet} from '../record_widgets';
 
 import {RecordingMultipleChoice} from './recording_multiple_choice';
-import {
-  DEFAULT_ADB_WEBSOCKET_URL,
-  getWebsocketTargetFactory,
-} from './recording_ui_utils';
-
-const RUN_WEBSOCKET_CMD = 'curl -LO https://get.perfetto.dev/tracebox\n' +
-    'chmod +x ./tracebox\n' +
-    'adb start-server\n' +
-    './tracebox websocket_bridge\n';
 
 export function addNewTarget(recordingPageController: RecordingPageController):
     ModalDefinition {
@@ -91,31 +98,53 @@ function assembleWebsocketSection(
   websocketComponents.push(
       m('text',
         'This option assumes that the adb server is already ' +
-            'running on your machine.'));
-  websocketComponents.push(
-      m('.record-modal-command', m(CodeSnippet, {text: RUN_WEBSOCKET_CMD})));
+            'running on your machine.'),
+      m('.record-modal-command', m(CodeSnippet, {
+          text: getWebsocketCommand(websocketMenuController.getFactoryKind()),
+        })));
+
+  websocketComponents.push(m('text', 'Please choose which targets to record.'));
+  websocketComponents.push(m(
+      'label',
+      m('span', 'Android devices'),
+      m(`input[type=radio]`, {
+        checked: websocketMenuController.getFactoryKind() ===
+            ANDROID_WEBSOCKET_TARGET_FACTORY,
+        oninput: () => {
+          websocketMenuController.setFactoryKind(
+              ANDROID_WEBSOCKET_TARGET_FACTORY);
+          globals.rafScheduler.scheduleFullRedraw();
+        },
+      }),
+      m('span', 'Host operating system'),
+      m(`input[type=radio]`, {
+        checked:
+            websocketMenuController.getFactoryKind() === HOST_OS_TARGET_FACTORY,
+        oninput: () => {
+          websocketMenuController.setFactoryKind(HOST_OS_TARGET_FACTORY);
+          globals.rafScheduler.scheduleFullRedraw();
+        },
+      })));
+
   websocketComponents.push(m(
       '.record-modal-command',
       m('text', 'Websocket bridge address: '),
       m('input[type=text]', {
-        value: websocketPathState.getPath(),
+        value: websocketMenuController.getPath(),
         oninput() {
-          websocketPathState.setPath(this.value);
+          websocketMenuController.setPath(this.value);
         },
       }),
       m('.record-modal-logo-button',
         {
-          onclick: () => {
-            getWebsocketTargetFactory().tryEstablishWebsocket(
-                websocketPathState.getPath());
-          },
+          onclick: () => websocketMenuController.onPathChange(),
         },
         m('i.material-icons', 'refresh')),
       ));
 
   websocketComponents.push(m(RecordingMultipleChoice, {
     controller: recordingPageController,
-    targetFactory: getWebsocketTargetFactory(),
+    targetFactory: websocketMenuController.getTargetFactory(),
   }));
 
   return m(
@@ -155,16 +184,23 @@ function assembleChromeSection(
       m('.record-modal-description', ...chromeComponents));
 }
 
-class WebsocketPathState {
-  private path = DEFAULT_ADB_WEBSOCKET_URL;
-
-  getPath() {
-    return this.path;
+function getWebsocketCommand(factoryKind: string) {
+  let targetSpecificCommand = '';
+  switch (factoryKind) {
+    case ANDROID_WEBSOCKET_TARGET_FACTORY:
+      targetSpecificCommand = 'adb start-server';
+      break;
+    case HOST_OS_TARGET_FACTORY:
+      targetSpecificCommand = './tracebox traced --background\n' +
+          './tracebox traced_probes --background';
+      break;
+    default:
+      throw new RecordingError(
+          'Trying to display websocket command for unknown target.');
   }
-
-  setPath(value: string) {
-    this.path = value;
-  }
+  return 'curl -LO https://get.perfetto.dev/tracebox\n' +
+      'chmod +x ./tracebox\n' + targetSpecificCommand + '\n' +
+      './tracebox websocket_bridge\n';
 }
 
-const websocketPathState = new WebsocketPathState();
+const websocketMenuController = new WebsocketMenuController();
