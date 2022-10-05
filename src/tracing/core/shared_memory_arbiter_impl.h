@@ -244,13 +244,15 @@ class SharedMemoryArbiterImpl : public SharedMemoryArbiter {
   // Only accessed on |task_runner_| after the producer endpoint was bound.
   TracingService::ProducerEndpoint* producer_endpoint_ = nullptr;
 
+  // Only accessed in GetNewChunk.
+  std::atomic_size_t page_idx_{0};
+
   // --- Begin lock-protected members ---
 
   std::mutex lock_;
 
   base::TaskRunner* task_runner_ = nullptr;
   SharedMemoryABI shmem_abi_;
-  size_t page_idx_ = 0;
   std::unique_ptr<CommitDataRequest> commit_data_req_;
   size_t bytes_pending_commit_ = 0;  // SUM(chunk.size() : commit_data_req_).
   IdAllocator<WriterID> active_writer_ids_;
