@@ -35,6 +35,42 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad027e23_e5a3072d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1898956
+      },
+      "writtenOn": "2022-10-05T07:57:52Z",
+      "side": 1,
+      "message": "Yes, I didn\u0027t catch that while copying from kernel header. Thank you!",
+      "parentUuid": "64157426_280e94e0",
+      "revId": "f536a014dff59937eef6b3e22738884772ced73d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3eec6428_2a4301ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1898956
+      },
+      "writtenOn": "2022-10-05T07:57:52Z",
+      "side": 1,
+      "message": "Yes, I uploaded a new CL aosp/2241656.",
+      "parentUuid": "3cccf9b6_7e7ed6a1",
+      "revId": "f536a014dff59937eef6b3e22738884772ced73d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0878f929_7986cc31",
@@ -48,6 +84,30 @@
       "writtenOn": "2022-10-04T14:28:45Z",
       "side": 1,
       "message": "This will always be false.  Any value ANDed with 0 will be 0.  Not sure if we intended to check against a different value here.",
+      "range": {
+        "startLine": 513,
+        "startChar": 0,
+        "endLine": 514,
+        "endChar": 49
+      },
+      "revId": "f536a014dff59937eef6b3e22738884772ced73d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "612cf065_b0ed6353",
+        "filename": "src/trace_processor/importers/ftrace/v4l2_tracker.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1898956
+      },
+      "writtenOn": "2022-10-05T07:57:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0878f929_7986cc31",
       "range": {
         "startLine": 513,
         "startChar": 0,
@@ -81,6 +141,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4068695_571ffdd5",
+        "filename": "src/trace_processor/importers/ftrace/v4l2_tracker.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1898956
+      },
+      "writtenOn": "2022-10-05T07:57:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28683ee4_909326d5",
+      "range": {
+        "startLine": 521,
+        "startChar": 0,
+        "endLine": 522,
+        "endChar": 46
+      },
+      "revId": "f536a014dff59937eef6b3e22738884772ced73d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1ab15eb_d14922df",
@@ -104,6 +188,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0d985e7_ed665b32",
+        "filename": "src/trace_processor/importers/ftrace/v4l2_tracker.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1898956
+      },
+      "writtenOn": "2022-10-05T07:57:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1ab15eb_d14922df",
+      "range": {
+        "startLine": 537,
+        "startChar": 0,
+        "endLine": 538,
+        "endChar": 25
+      },
+      "revId": "f536a014dff59937eef6b3e22738884772ced73d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cdfd9424_387ddcd3",
@@ -117,6 +225,30 @@
       "writtenOn": "2022-10-04T14:28:45Z",
       "side": 1,
       "message": "...so we\u0027ll never make it to this line with the value of \u0027flags\u0027 as 0.  Unsure if we meant something else here.",
+      "range": {
+        "startLine": 549,
+        "startChar": 0,
+        "endLine": 550,
+        "endChar": 52
+      },
+      "revId": "f536a014dff59937eef6b3e22738884772ced73d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f3728da_0cb35f53",
+        "filename": "src/trace_processor/importers/ftrace/v4l2_tracker.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1898956
+      },
+      "writtenOn": "2022-10-05T07:57:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdfd9424_387ddcd3",
       "range": {
         "startLine": 549,
         "startChar": 0,
