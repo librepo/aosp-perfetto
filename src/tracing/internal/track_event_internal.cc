@@ -82,11 +82,20 @@ class TrackEventSessionObserverRegistry {
   void ForEachObserverForRegistry(
       const TrackEventCategoryRegistry& registry,
       std::function<void(TrackEventSessionObserver*)> callback) {
-    std::unique_lock<std::recursive_mutex> lock(mutex_);
-    for (auto& registered_observer : observers_) {
-      if (&registry == registered_observer.registry) {
-        callback(registered_observer.observer);
+    std::vector<TrackEventSessionObserver*> observers_to_invoke;
+
+    {
+      std::unique_lock<std::recursive_mutex> lock(mutex_);
+      for (auto& registered_observer : observers_) {
+        if (&registry == registered_observer.registry) {
+          observers_to_invoke.push_back(registered_observer.observer);
+        }
       }
+    }
+
+    // Run embedder code out of the lock.
+    for (auto& observer : observers_to_invoke) {
+      callback(observer);
     }
   }
 

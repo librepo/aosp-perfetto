@@ -1244,12 +1244,19 @@ void TracingMuxerImpl::StartDataSourceImpl(const FindDataSourceRes& ds) {
   DataSourceBase::StartArgs start_args{};
   start_args.internal_instance_index = ds.instance_idx;
 
-  std::lock_guard<std::recursive_mutex> guard(ds.internal_state->lock);
-  if (ds.internal_state->interceptor)
-    ds.internal_state->interceptor->OnStart({});
-  ds.internal_state->trace_lambda_enabled = true;
-  PERFETTO_DCHECK(ds.internal_state->data_source != nullptr);
-  ds.internal_state->data_source->OnStart(start_args);
+  DataSourceBase* data_source = nullptr;
+  {
+    std::lock_guard<std::recursive_mutex> guard(ds.internal_state->lock);
+    if (ds.internal_state->interceptor)
+      ds.internal_state->interceptor->OnStart({});
+    ds.internal_state->trace_lambda_enabled = true;
+    data_source = ds.internal_state->data_source.get();
+    PERFETTO_DCHECK(data_source != nullptr);
+  }
+
+  // |data_source| can only be destroyed on the sequence we're currently
+  // running, so it's safe to assume the pointer is still valid.
+  data_source->OnStart(start_args);
 }
 
 // Called by the service of one of the backends.
