@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d360d1dd_f0897a83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-10-06T16:01:49Z",
+      "side": 1,
+      "message": "\u003e most of these checks can be performed at config setup\n\nAh, I did not realize that. That\u0027s a good idea. Done, thanks!",
+      "parentUuid": "d9c11eb2_58f3150e",
+      "revId": "bbd671e582411e44c2ef782d01527845af18cf83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24c3260b_d6b8a947",
@@ -41,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "416dd024_042e0b61",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-10-06T16:01:49Z",
+      "side": 1,
+      "message": "I was just speculating on future changes.\n\nI\u0027m just handling kCStringToString now, thanks!",
+      "parentUuid": "24c3260b_d6b8a947",
+      "range": {
+        "startLine": 185,
+        "startChar": 24,
+        "endLine": 185,
+        "endChar": 45
+      },
+      "revId": "bbd671e582411e44c2ef782d01527845af18cf83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "304a2c06_64e7b723",
@@ -54,6 +96,30 @@
       "writtenOn": "2022-10-06T14:02:00Z",
       "side": 1,
       "message": "Need a comment (maybe above eveyrthing so that it also covers the existing map fields) as to why internal pointers are safe (always pointing into std::maps, which guarantee ptr stability) on a movable type without a custom move implementation. Otherwise this looks like a bug at first glance.",
+      "range": {
+        "startLine": 199,
+        "startChar": 0,
+        "endLine": 202,
+        "endChar": 49
+      },
+      "revId": "bbd671e582411e44c2ef782d01527845af18cf83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69faae26_6f58b9c3",
+        "filename": "src/traced/probes/ftrace/proto_translation_table.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-10-06T16:01:49Z",
+      "side": 1,
+      "message": "Makes sense. I followed your suggestion on the other comment and checked for this at data source setup time, so this shouldn\u0027t be a concern anymore.",
+      "parentUuid": "304a2c06_64e7b723",
       "range": {
         "startLine": 199,
         "startChar": 0,
