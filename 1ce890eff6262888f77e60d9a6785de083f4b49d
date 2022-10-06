@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f96afeb_64f9a71b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-10-06T10:02:17Z",
+      "side": 1,
+      "message": "Hi Primiano,\n\nThis is an attempt to bring LFS to linux (and also CrOS) by default. Would you please take a look?\n\nAn alternative is we guard these flags behind a GN argument like enable_large_file_support if there\u0027s concern of regressions.",
+      "revId": "1ce890eff6262888f77e60d9a6785de083f4b49d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
