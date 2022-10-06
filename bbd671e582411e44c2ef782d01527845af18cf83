@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9c11eb2_58f3150e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-10-06T14:02:00Z",
+      "side": 1,
+      "message": "LGTM to unblock the feature, but FTR I don\u0027t like the extra pointers in the ProtoTranslationTable, and especially how every filter evaluation has to go and recheck whether a print event still exists, what the type of the \"buf\" field is, etc. It\u0027s not a matter of efficiency, but rather that most of these checks can be performed at config setup, simplifying code because there won\u0027t be need to handle nullptrs.\n\nBut again, this isn\u0027t worth spending more time on, let\u0027s keep this version.",
+      "revId": "bbd671e582411e44c2ef782d01527845af18cf83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24c3260b_d6b8a947",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-10-06T14:02:00Z",
+      "side": 1,
+      "message": "Do we know of kernels with this print event typing? Or is this speculating on future changes? I\u0027m pretty sure it\u0027ll be kCStringToString in 100% of cases.\n\nAnd if we\u0027re speculating, then we should be handling kStringPtrToString too, right now it\u0027s in an inbetween state, which is misleading.",
+      "range": {
+        "startLine": 185,
+        "startChar": 24,
+        "endLine": 185,
+        "endChar": 45
+      },
+      "revId": "bbd671e582411e44c2ef782d01527845af18cf83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "304a2c06_64e7b723",
+        "filename": "src/traced/probes/ftrace/proto_translation_table.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-10-06T14:02:00Z",
+      "side": 1,
+      "message": "Need a comment (maybe above eveyrthing so that it also covers the existing map fields) as to why internal pointers are safe (always pointing into std::maps, which guarantee ptr stability) on a movable type without a custom move implementation. Otherwise this looks like a bug at first glance.",
+      "range": {
+        "startLine": 199,
+        "startChar": 0,
+        "endLine": 202,
+        "endChar": 49
+      },
+      "revId": "bbd671e582411e44c2ef782d01527845af18cf83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
