@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ead327e_d429a3fe",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 699,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-10-07T12:57:27Z",
+      "side": 1,
+      "message": "optional nit:\n\"ftrace/print (unexpected format for filtering)\"\nor similar, as the \"failed_ftrace_events\" proto field is currently documented as just a list of the event names. I can see how it\u0027d be useful to also add details, so we can break that convention, but putting the event\u0027s name first is clearer imo.",
+      "range": {
+        "startLine": 699,
+        "startChar": 13,
+        "endLine": 699,
+        "endChar": 63
+      },
+      "revId": "f928c31b42bea445befc9a0c8e0c48872c7befd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e74cba2a_e8aa9a02",
+        "filename": "src/traced/probes/ftrace/ftrace_print_filter.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-10-07T12:57:27Z",
+      "side": 1,
+      "message": "Was this supposed to be `print_event-\u003esize`? Should be the same value either way though.",
+      "range": {
+        "startLine": 80,
+        "startChar": 20,
+        "endLine": 80,
+        "endChar": 44
+      },
+      "revId": "f928c31b42bea445befc9a0c8e0c48872c7befd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac7556d6_f8616bf0",
+        "filename": "src/traced/probes/ftrace/ftrace_print_filter.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-10-07T12:57:27Z",
+      "side": 1,
+      "message": "optional: \"\u003e\u003d\" might read slightly better, in that we expect at least 1 byte of the null-terminated \"buf\" field. Though not that big of a deal since IsAllowed needs to do the size checks anyway.",
+      "range": {
+        "startLine": 94,
+        "startChar": 18,
+        "endLine": 94,
+        "endChar": 19
+      },
+      "revId": "f928c31b42bea445befc9a0c8e0c48872c7befd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
