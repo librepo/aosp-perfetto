@@ -22,6 +22,30 @@
       },
       "revId": "19e80460597c1b885e4b2d41b1e254d727b35a18",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a11a71a8_2448e8c2",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2266,
+      "author": {
+        "id": 1872738
+      },
+      "writtenOn": "2022-10-07T17:19:24Z",
+      "side": 1,
+      "message": "I think timekeeping_freeze doesn\u0027t handle trace_suspend_resume well.\nFrom trace, the result shows timekeeping_freeze would start \u0026 end at diff core.\n\n```\n2057           \u003cidle\u003e-0     (-----) [000] .... 595451.442358: suspend_resume: val\u003d0 action\u003dtimekeeping_freeze start\u003d1\n2058           \u003cidle\u003e-0     (-----) [003] .... 595474.072446: suspend_resume: val\u003d3 action\u003dtimekeeping_freeze start\u003d0\n```\n\nIt should do the same thing as below that store the cpu to local variable \u0026 use the same variable to enter \u0026 exit\n\n\n```\n1316         int cpu, error \u003d 0;                                                                         \n1317                                                                                                     \n1318         cpu_maps_update_begin();                                                                    \n1319         if (!cpu_online(primary))                                                                   \n1320                 primary \u003d cpumask_first(cpu_online_mask);                                           \n1321         /*                                                                                          \n1322          * We take down all of the non-boot CPUs in one shot to avoid races                         \n1323          * with the userspace trying to use the CPU hotplug at the same time                        \n1324          */                                                                                         \n1325         cpumask_clear(frozen_cpus);                                                                 \n1326                                                                                                     \n1327         pr_info(\"Disabling non-boot CPUs ...\\n\");                                                   \n1328         for_each_online_cpu(cpu) {                                                                  \n1329                 if (cpu \u003d\u003d primary)                                                                 \n1330                         continue;                                                                   \n1331                                                                                                     \n1332                 if (pm_wakeup_pending()) {                                                          \n1333                         pr_info(\"Wakeup pending. Abort CPU freeze\\n\");                              \n1334                         error \u003d -EBUSY;                                                             \n1335                         break;                                                                      \n1336                 }                                                                                   \n1337                                                                                                     \n1338                 trace_suspend_resume(TPS(\"CPU_OFF\"), cpu, true);                                    \n1339                 error \u003d _cpu_down(cpu, 1, CPUHP_OFFLINE);                                           \n1340                 trace_suspend_resume(TPS(\"CPU_OFF\"), cpu, false);\n```\nNot just call smp_processor_id directly\n```\n492                 trace_suspend_resume(TPS(\"timekeeping_freeze\"),                                     \n493                                      smp_processor_id(), true);  \n```\n\nSince the kernel is too old (no new rom to release), I would perfer to add a workaround at perfetto side. \n\nI recalled I did scan the code use trace_suspend_resume and they use the local variable in the same function.",
+      "parentUuid": "0f7022a0_819c8a80",
+      "range": {
+        "startLine": 2261,
+        "startChar": 0,
+        "endLine": 2266,
+        "endChar": 75
+      },
+      "revId": "19e80460597c1b885e4b2d41b1e254d727b35a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
