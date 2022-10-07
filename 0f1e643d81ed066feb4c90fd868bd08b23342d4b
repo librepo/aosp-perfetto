@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9eb3be0_cbdeb486",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1967915
+      },
+      "writtenOn": "2022-10-07T08:30:43Z",
+      "side": 1,
+      "message": "How about:\n\n  if (const auto status \u003d ...; !status.ok()) {\n  ...\n  }\n \n?",
+      "revId": "0f1e643d81ed066feb4c90fd868bd08b23342d4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
