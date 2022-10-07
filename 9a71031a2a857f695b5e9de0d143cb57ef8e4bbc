@@ -70,6 +70,30 @@
       },
       "revId": "9a71031a2a857f695b5e9de0d143cb57ef8e4bbc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d9ea178_767fb4b6",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1249,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2022-10-07T13:24:17Z",
+      "side": 1,
+      "message": "Yes, it makes sense to do this for OnStop too. Thanks for the suggestion!",
+      "parentUuid": "0dd71cc4_9ead909e",
+      "range": {
+        "startLine": 1249,
+        "startChar": 20,
+        "endLine": 1249,
+        "endChar": 40
+      },
+      "revId": "9a71031a2a857f695b5e9de0d143cb57ef8e4bbc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
