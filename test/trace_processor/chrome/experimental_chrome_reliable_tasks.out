@@ -1,0 +1,52 @@
+
+"full_name","task_type","count"
+"OnLibevent","other",1153
+"VSync","other",440
+"viz.mojom.BeginFrameObserver message (hash=2365631060)","mojo",344
+"Choreographer(java_views=)","choreographer",313
+"ChromePowerModeVoter.onCoordinatorTouchEvent","java",194
+"sendTouchEvent","java",194
+"RunTask(posted_from=base/task/thread_pool/delayed_task_manager.cc:ScheduleProcessRipeTasksOnServiceThread)","scheduler",105
+"blink.mojom.WidgetInputHandler message (hash=3392143105)","mojo",97
+"blink.mojom.WidgetInputHandler reply (hash=3392143105)","mojo",97
+"RunTask(posted_from=components/power_scheduler/power_mode_arbiter.cc:OnVotesUpdated)","scheduler",96
+"RunTask(posted_from=base/tracing/perfetto_task_runner.cc:PostDelayedTask)","scheduler",95
+"viz.mojom.CompositorFrameSinkClient message (hash=3114070324)","mojo",95
+"viz.mojom.CompositorFrameSink message (hash=3089589715)","mojo",93
+"RunTask(posted_from=base/task/sequence_manager/task_queue_impl.cc:PushOntoDelayedIncomingQueue)","scheduler",91
+"RunTask(posted_from=cc/scheduler/scheduler.cc:ScheduleBeginImplFrameDeadline)","scheduler",81
+"RunTask(posted_from=ipc/ipc_mojo_bootstrap.cc:SendMessage)","scheduler",78
+"RunTask(posted_from=components/power_scheduler/power_mode_arbiter.cc:UpdatePendingResets)","scheduler",51
+"RunTask(posted_from=mojo/public/cpp/bindings/lib/interface_endpoint_client.cc:SendMessage)","scheduler",47
+"RunTask(posted_from=mojo/public/cpp/system/simple_watcher.cc:Notify)","mojo",41
+"RunTask(posted_from=cc/trees/proxy_impl.cc:ScheduledActionSendBeginMainFrame)","scheduler",40
+"RunTask(posted_from=cc/trees/proxy_main.cc:BeginMainFrame)","scheduler",40
+"RunTask(posted_from=mojo/public/cpp/system/simple_watcher.cc:ArmOrNotify)","scheduler",38
+"RunTask(posted_from=components/power_scheduler/power_mode_arbiter.cc:ResetVoteAfterTimeout)","scheduler",25
+"tracing.mojom.ProducerHost message (hash=2180696659)","mojo",25
+"tracing.mojom.ProducerHost reply (hash=2180696659)","mojo",24
+"RunTask(posted_from=net/disk_cache/simple/simple_entry_impl.cc:CloseInternal)","scheduler",22
+"RunTask(posted_from=net/disk_cache/simple/simple_entry_impl.cc:WriteDataInternal)","scheduler",21
+"viz.mojom.CompositorFrameSink message (hash=1654984935)","mojo",21
+"RunTask(posted_from=base/android/task_scheduler/task_runner_android.cc:PostDelayedTask)","scheduler",19
+"blink.mojom.AssociatedInterfaceProvider message (hash=2648115757)","mojo",19
+"RunTask(posted_from=net/disk_cache/simple/simple_entry_impl.cc:CreateEntryInternal)","scheduler",18
+"Looper.dispatch: android.view.ViewRootImpl$ViewRootHandler(null)","other",16
+"RunTask(posted_from=gpu/command_buffer/service/scheduler.cc:RunNextTask)","scheduler",15
+"RunTask(posted_from=gpu/ipc/service/gpu_channel_manager.cc:ScheduleWakeUpGpu)","scheduler",15
+"viz.mojom.CompositorFrameSinkClient message (hash=50871626)","mojo",15
+"TaskGraphRunner::RunTask","other",14
+"RunTask(posted_from=gpu/command_buffer/service/scheduler.cc:TryScheduleSequence)","scheduler",13
+"RunTask(posted_from=services/service_manager/public/cpp/interface_binder.h:BindInterface)","scheduler",13
+"RunTask(posted_from=third_party/blink/renderer/platform/widget/input/main_thread_event_queue.cc:PostTaskToMainThread)","scheduler",13
+"blink.mojom.WidgetInputHandler message (hash=1243813610)","mojo",13
+"tracing.mojom.ProducerHost message (hash=3013694824)","mojo",13
+"RunTask(posted_from=content/browser/gpu/gpu_process_host.cc:CallOnIO)","scheduler",12
+"RunTask(posted_from=third_party/blink/renderer/platform/scheduler/main_thread/main_thread_scheduler_impl.cc:UpdatePolicyLocked)","scheduler",12
+"Choreographer(java_views=ToolbarLayout,ToolbarPhone.updateLocationBarLayoutForExpansionAnimation)","choreographer",11
+"network.mojom.URLLoaderFactory message (hash=4026588969)","mojo",10
+"Looper.dispatch: com.android.internal.view.IInputConnectionWrapper$MyHandler(null)","other",9
+"RunTask(posted_from=components/viz/service/display_embedder/skia_output_surface_dependency_impl.cc:PostTaskToClientThread)","scheduler",9
+"RunTask(posted_from=net/disk_cache/simple/simple_entry_impl.cc:EntryOperationComplete)","scheduler",9
+"RunTask(posted_from=net/disk_cache/simple/simple_entry_impl.cc:ReturnEntryToCallerAsync)","scheduler",9
+"blink.mojom.BrowserInterfaceBroker message (hash=2708892102)","mojo",9
