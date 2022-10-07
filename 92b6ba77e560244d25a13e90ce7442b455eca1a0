@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a38002b_112c4d8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-07T15:42:20Z",
+      "side": 1,
+      "message": "LGTM but will leave to Hector (who owns UI) to make final call.",
+      "revId": "92b6ba77e560244d25a13e90ce7442b455eca1a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a22c82d_7f205251",
+        "filename": "ui/build.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-07T15:42:20Z",
+      "side": 1,
+      "message": "Why are we doing this?",
+      "range": {
+        "startLine": 259,
+        "startChar": 26,
+        "endLine": 259,
+        "endChar": 30
+      },
+      "revId": "92b6ba77e560244d25a13e90ce7442b455eca1a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
