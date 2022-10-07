@@ -127,6 +127,10 @@ struct PERFETTO_EXPORT_COMPONENT Config {
   //
   // The flag has no impact on non-proto traces.
   bool analyze_trace_proto_content = false;
+
+  // When set to true, trace processor will expose a bunch of helpful SQL
+  // functions for local development
+  bool enable_dev_functions = false;
 };
 
 // Represents a dynamically typed value returned by SQL.
