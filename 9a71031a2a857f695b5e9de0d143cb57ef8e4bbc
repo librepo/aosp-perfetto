@@ -22,6 +22,30 @@
       },
       "revId": "9a71031a2a857f695b5e9de0d143cb57ef8e4bbc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01afeac2_d852c842",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1249,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2022-10-07T10:11:07Z",
+      "side": 1,
+      "message": "The issue is lock order inversion between two threads.\n\nOn one thread, we have embedder code that calls Perfetto under a lock. In this particular case it\u0027s Chrome\u0027s `PostTask`. `PostTask` emits trace events in locked sections of the code, and TRACE_EVENT sometimes has to lock `ds.internal_state-\u003elock`.\n\nOn the other thread, we have Perfetto code that calls Chrome code under the `ds.internal_state-\u003elock` (e.g. `OnStart` here). If `OnStart` then decides to post a task (which is actually the case), we have the same two locks locked in a different order, so it\u0027s just a matter of chance whether we have a deadlock or not.\n\nI actually think it\u0027s not the only place where this problem arises. It will appear any time an embedder instruments some locked parts of common code with trace events.\n\nSince it\u0027s unreasonable to expect embedders to never emit trace events under any type of lock, so the general solution to this problem would be to never call embedder code from inside Perfetto under an internal Perfetto lock.",
+      "parentUuid": "1b2601e5_babfd029",
+      "range": {
+        "startLine": 1249,
+        "startChar": 20,
+        "endLine": 1249,
+        "endChar": 40
+      },
+      "revId": "9a71031a2a857f695b5e9de0d143cb57ef8e4bbc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
