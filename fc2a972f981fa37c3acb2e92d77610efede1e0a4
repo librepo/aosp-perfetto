@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "faa7f440_8e0d667a",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-07T17:50:52Z",
+      "side": 1,
+      "message": "No automatic documentation. We document these sort of functions here: https://perfetto.dev/docs/analysis/trace-processor#helper-functions",
+      "parentUuid": "26d889cb_c67de793",
+      "revId": "fc2a972f981fa37c3acb2e92d77610efede1e0a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6d57ca2a_68dcc5cb",
         "filename": "src/trace_processor/trace_processor_impl.cc",
         "patchSetId": 5
