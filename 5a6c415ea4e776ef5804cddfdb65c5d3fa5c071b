@@ -110,6 +110,30 @@
       },
       "revId": "5a6c415ea4e776ef5804cddfdb65c5d3fa5c071b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1c3846f_33b39d3a",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-07T16:43:24Z",
+      "side": 1,
+      "message": "Yeah it was a mistake to write traceconv in that way... We only realised later but never migrated traceconv since it\u0027s a host-side only tool.",
+      "parentUuid": "5fe5c149_9cf59dd2",
+      "range": {
+        "startLine": 485,
+        "startChar": 65,
+        "endLine": 491,
+        "endChar": 37
+      },
+      "revId": "5a6c415ea4e776ef5804cddfdb65c5d3fa5c071b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
