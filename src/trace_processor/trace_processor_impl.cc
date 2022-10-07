@@ -17,12 +17,16 @@
 #include "src/trace_processor/trace_processor_impl.h"
 
 #include <algorithm>
+#include <cerrno>
+#include <cstdio>
+#include <cstring>
 #include <memory>
 
 #include "perfetto/base/logging.h"
 #include "perfetto/base/status.h"
 #include "perfetto/base/time.h"
 #include "perfetto/ext/base/base64.h"
+#include "perfetto/ext/base/scoped_file.h"
 #include "perfetto/ext/base/string_splitter.h"
 #include "perfetto/ext/base/string_utils.h"
 #include "perfetto/ext/trace_processor/demangle.h"
@@ -51,6 +55,7 @@
 #include "src/trace_processor/importers/systrace/systrace_trace_parser.h"
 #include "src/trace_processor/iterator_impl.h"
 #include "src/trace_processor/sqlite/create_function.h"
+#include "src/trace_processor/sqlite/create_function_internal.h"
 #include "src/trace_processor/sqlite/create_view_function.h"
 #include "src/trace_processor/sqlite/pprof_functions.h"
 #include "src/trace_processor/sqlite/register_function.h"
@@ -447,6 +452,61 @@ base::Status Demangle::Run(void*,
   destructors.string_destructor = free;
   out = SqlValue::String(demangled.release());
   return base::OkStatus();
+}
+
+struct WriteFile : public SqlFunction {
+  using Context = TraceStorage;
+  static base::Status Run(TraceStorage* storage,
+                          size_t,
+                          sqlite3_value** argv,
+                          SqlValue&,
+                          Destructors&);
+};
+
+base::Status WriteFile::Run(TraceStorage*,
+                            size_t argc,
+                            sqlite3_value** argv,
+                            SqlValue& out,
+                            Destructors&) {
+  if (argc != 2) {
+    return base::ErrStatus("WRITE_FILE: expected %d args but got %zu", 2, argc);
+  }
+
+  base::Status status = TypeCheckSqliteValue(argv[0], SqlValue::kString);
+  if (!status.ok()) {
+    return base::ErrStatus("WRITE_FILE: argument 1, filename; %s",
+                           status.c_message());
+  }
+
+  status = TypeCheckSqliteValue(argv[1], SqlValue::kBytes);
+  if (!status.ok()) {
+    return base::ErrStatus("WRITE_FILE: argument 2, content; %s",
+                           status.c_message());
+  }
+
+  const char* filename =
+      reinterpret_cast<const char*>(sqlite3_value_text(argv[0]));
+
+  base::ScopedFstream file(fopen(filename, "wb"));
+  if (!file) {
+    return base::ErrStatus("WRITE_FILE: Couldn't open output file %s (%s)",
+                           filename, strerror(errno));
+  }
+
+  int int_len = sqlite3_value_bytes(argv[1]);
+  PERFETTO_CHECK(int_len >= 0);
+  size_t len = (static_cast<size_t>(int_len));
+  // MAke sure to call last as sqlite3_value_bytes can invalidate pointer
+  // returned.
+  const void* data = sqlite3_value_text(argv[1]);
+  if (fwrite(data, 1, len, file.get()) != len || fflush(file.get()) != 0) {
+    return base::ErrStatus("WRITE_FILE: Failed to write to file %s (%s)",
+                           filename, strerror(errno));
+  }
+
+  out = SqlValue::Long(int_len);
+
+  return util::OkStatus();
 }
 
 void LastNonNullStep(sqlite3_context* ctx, int argc, sqlite3_value** argv) {
@@ -962,6 +1022,11 @@ const char* TraceTypeToString(TraceType trace_type) {
   PERFETTO_FATAL("For GCC");
 }
 
+// Register SQL functions only used in local development instances.
+void RegisterDevFunctions(sqlite3* db) {
+  RegisterFunction<WriteFile>(db, "WRITE_FILE", 2);
+}
+
 }  // namespace
 
 template <typename View>
@@ -999,6 +1064,9 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
   db_.reset(std::move(db));
 
   // New style function registration.
+  if (cfg.enable_dev_features) {
+    RegisterDevFunctions(db);
+  }
   RegisterFunction<Glob>(db, "glob", 2);
   RegisterFunction<Hash>(db, "HASH", -1);
   RegisterFunction<Base64Encode>(db, "BASE64_ENCODE", 1);
