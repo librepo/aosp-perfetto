@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90d1a232_a7850f5e",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 699,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-10-07T15:22:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ead327e_d429a3fe",
+      "range": {
+        "startLine": 699,
+        "startChar": 13,
+        "endLine": 699,
+        "endChar": 63
+      },
+      "revId": "f928c31b42bea445befc9a0c8e0c48872c7befd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e74cba2a_e8aa9a02",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b675fa52_7762705f",
+        "filename": "src/traced/probes/ftrace/ftrace_print_filter.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-10-07T15:22:45Z",
+      "side": 1,
+      "message": "Yes, very good catch, thanks!",
+      "parentUuid": "e74cba2a_e8aa9a02",
+      "range": {
+        "startLine": 80,
+        "startChar": 20,
+        "endLine": 80,
+        "endChar": 44
+      },
+      "revId": "f928c31b42bea445befc9a0c8e0c48872c7befd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac7556d6_f8616bf0",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-10-07T12:57:27Z",
       "side": 1,
       "message": "optional: \"\u003e\u003d\" might read slightly better, in that we expect at least 1 byte of the null-terminated \"buf\" field. Though not that big of a deal since IsAllowed needs to do the size checks anyway.",
+      "range": {
+        "startLine": 94,
+        "startChar": 18,
+        "endLine": 94,
+        "endChar": 19
+      },
+      "revId": "f928c31b42bea445befc9a0c8e0c48872c7befd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fac89ea_ba8a7d20",
+        "filename": "src/traced/probes/ftrace/ftrace_print_filter.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-10-07T15:22:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac7556d6_f8616bf0",
       "range": {
         "startLine": 94,
         "startChar": 18,
