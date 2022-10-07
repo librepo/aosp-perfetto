@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6aecf1f_b60a4243",
+        "filename": "include/perfetto/trace_processor/basic_types.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2022-10-07T15:58:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69f5a103_fea50582",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 36
+      },
+      "revId": "5a6c415ea4e776ef5804cddfdb65c5d3fa5c071b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09bf8896_d3dc4416",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-10-07T12:45:49Z",
       "side": 1,
       "message": "Please don\u0027t use streams - they have a mssive binary size impact. Just use open/write.",
+      "range": {
+        "startLine": 485,
+        "startChar": 65,
+        "endLine": 491,
+        "endChar": 37
+      },
+      "revId": "5a6c415ea4e776ef5804cddfdb65c5d3fa5c071b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fe5c149_9cf59dd2",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2022-10-07T15:58:20Z",
+      "side": 1,
+      "message": "Interesting, I had started that way until I realised that traceconv uses streams. Will change it back.\n\nAlso fixed the fd leak 😮 with a base::ScopedFstream",
+      "parentUuid": "09bf8896_d3dc4416",
       "range": {
         "startLine": 485,
         "startChar": 65,
