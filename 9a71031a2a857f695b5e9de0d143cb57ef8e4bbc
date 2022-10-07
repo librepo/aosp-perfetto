@@ -46,6 +46,30 @@
       },
       "revId": "9a71031a2a857f695b5e9de0d143cb57ef8e4bbc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dd71cc4_9ead909e",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1249,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-10-07T11:38:38Z",
+      "side": 1,
+      "message": "Ah, I see, it\u0027s two separate locks. That makes sense.\n\nI wonder if we should do this for OnStop too at the same time? That can be a follow-up too if you want to resolve the immediate deadlock first.",
+      "parentUuid": "01afeac2_d852c842",
+      "range": {
+        "startLine": 1249,
+        "startChar": 20,
+        "endLine": 1249,
+        "endChar": 40
+      },
+      "revId": "9a71031a2a857f695b5e9de0d143cb57ef8e4bbc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
