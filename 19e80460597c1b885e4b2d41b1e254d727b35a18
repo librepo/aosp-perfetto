@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f7022a0_819c8a80",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2266,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-07T12:40:09Z",
+      "side": 1,
+      "message": "is this just for timekeeping or does it happen for other actions as well? If not, why not?",
+      "range": {
+        "startLine": 2261,
+        "startChar": 0,
+        "endLine": 2266,
+        "endChar": 75
+      },
+      "revId": "19e80460597c1b885e4b2d41b1e254d727b35a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
