@@ -835,3 +835,20 @@ button.query-ctrl {
     border-right-color: red;
   }
 }
+
+.history-item {
+  border-bottom: 1px solid hsl(213, 22%, 75%);
+  padding: 1em;
+
+  pre {
+    margin: 0;
+  }
+}
+
+.history-item-buttons {
+  float: right;
+
+  button {
+    margin: 0 0.5rem;
+  }
+}
