@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b2601e5_babfd029",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1249,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-10-07T05:04:51Z",
+      "side": 1,
+      "message": "Looking at the description from the bug, it looks like this lock is the issue, is that right? Since this already a recursive mutex, it should be possible for the embedder to call back into code that takes this lock again. Or is there another non-recursive lock involved?",
+      "range": {
+        "startLine": 1249,
+        "startChar": 20,
+        "endLine": 1249,
+        "endChar": 40
+      },
+      "revId": "9a71031a2a857f695b5e9de0d143cb57ef8e4bbc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
