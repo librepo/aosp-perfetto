@@ -39,6 +39,30 @@
       },
       "revId": "92b6ba77e560244d25a13e90ce7442b455eca1a0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc6a1e82_08a2001f",
+        "filename": "ui/build.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1969982
+      },
+      "writtenOn": "2022-10-07T16:21:08Z",
+      "side": 1,
+      "message": "When we use ui/build it gives logs like this\n\n[01.675] 1/61irst build to complete... 0 s\n\nso I added \\t\\t to fix this.",
+      "parentUuid": "9a22c82d_7f205251",
+      "range": {
+        "startLine": 259,
+        "startChar": 26,
+        "endLine": 259,
+        "endChar": 30
+      },
+      "revId": "92b6ba77e560244d25a13e90ce7442b455eca1a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
