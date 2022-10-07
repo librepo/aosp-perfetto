@@ -34,6 +34,24 @@
       "parentUuid": "d9eb3be0_cbdeb486",
       "revId": "0f1e643d81ed066feb4c90fd868bd08b23342d4b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea6489bd_be9b2e2e",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-07T12:45:49Z",
+      "side": 1,
+      "message": "C++11 actually 😞",
+      "parentUuid": "380e8603_9c06611a",
+      "revId": "0f1e643d81ed066feb4c90fd868bd08b23342d4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
