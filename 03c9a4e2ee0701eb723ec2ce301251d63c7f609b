@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a44e7552_7bb7f73c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-10-09T23:25:35Z",
+      "side": 1,
+      "message": "lgtm % a comment.",
+      "revId": "03c9a4e2ee0701eb723ec2ce301251d63c7f609b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a13334d_af72a5bb",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-10-09T23:25:35Z",
+      "side": 1,
+      "message": "I think here we can\u0027t avoid holding the lock, because the observer can unregister themselves at any time. Unlike with the data sources, the lifetime of the pointer isn\u0027t known.",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 96,
+        "endChar": 41
+      },
+      "revId": "03c9a4e2ee0701eb723ec2ce301251d63c7f609b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
