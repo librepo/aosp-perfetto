@@ -38,7 +38,8 @@ ModuleResult TranslationTableModule::TokenizePacket(
     TraceBlobView* /*packet*/,
     int64_t /*packet_timestamp*/,
     PacketSequenceState* /*state*/,
-    uint32_t field_id) {
+    uint32_t field_id,
+    TraceSorter*) {
   if (field_id != TracePacket::kTranslationTableFieldNumber) {
     return ModuleResult::Ignored();
   }

@@ -35,7 +35,8 @@ class SystemProbesModule : public ProtoImporterModule {
                               TraceBlobView* packet,
                               int64_t packet_timestamp,
                               PacketSequenceState*,
-                              uint32_t field_id) override;
+                              uint32_t field_id,
+                              TraceSorter* sorter) override;
 
   void ParseTracePacketData(const protos::pbzero::TracePacket::Decoder& decoder,
                             int64_t ts,

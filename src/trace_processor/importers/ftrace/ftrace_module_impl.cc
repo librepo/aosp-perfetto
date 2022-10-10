@@ -38,12 +38,13 @@ ModuleResult FtraceModuleImpl::TokenizePacket(
     TraceBlobView* packet,
     int64_t /*packet_timestamp*/,
     PacketSequenceState* seq_state,
-    uint32_t field_id) {
+    uint32_t field_id,
+    TraceSorter* sorter) {
   if (field_id == TracePacket::kFtraceEventsFieldNumber) {
     auto ftrace_field = decoder.ftrace_events();
     return tokenizer_.TokenizeFtraceBundle(
         packet->slice(ftrace_field.data, ftrace_field.size), seq_state,
-        decoder.trusted_packet_sequence_id());
+        decoder.trusted_packet_sequence_id(), sorter);
   }
   return ModuleResult::Ignored();
 }

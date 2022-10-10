@@ -20,6 +20,7 @@
 #include "perfetto/ext/base/optional.h"
 #include "perfetto/trace_processor/status.h"
 #include "src/trace_processor/importers/common/trace_parser.h"
+#include "src/trace_processor/trace_sorter.h"
 
 namespace perfetto {
 
@@ -108,7 +109,8 @@ class ProtoImporterModule {
       TraceBlobView* packet,
       int64_t packet_timestamp,
       PacketSequenceState*,
-      uint32_t field_id);
+      uint32_t field_id,
+      TraceSorter* sorter);
 
   // Called by ProtoTraceReader during the tokenization stage i.e. before
   // sorting. Indicates that sequence with id |packet_sequence_id| has cleared

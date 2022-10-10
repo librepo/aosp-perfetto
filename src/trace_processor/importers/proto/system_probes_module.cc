@@ -39,7 +39,8 @@ ModuleResult SystemProbesModule::TokenizePacket(
     TraceBlobView*,
     int64_t,
     PacketSequenceState*,
-    uint32_t field_id) {
+    uint32_t field_id,
+    TraceSorter*) {
   switch (field_id) {
     case TracePacket::kSystemInfoFieldNumber:
       parser_.ParseSystemInfo(decoder.system_info());

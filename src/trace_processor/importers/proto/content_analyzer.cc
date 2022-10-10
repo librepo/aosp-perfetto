@@ -41,7 +41,8 @@ ModuleResult ContentAnalyzerModule::TokenizePacket(
     TraceBlobView* packet,
     int64_t /*packet_timestamp*/,
     PacketSequenceState*,
-    uint32_t /*field_id*/) {
+    uint32_t /*field_id*/,
+    TraceSorter*) {
   util::SizeProfileComputer computer(&pool_);
   auto packet_samples = computer.Compute(packet->data(), packet->length(),
                                          ".perfetto.protos.TracePacket");
