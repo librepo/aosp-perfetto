@@ -935,11 +935,14 @@ class TrackDecider {
         select
           process_track.upid as upid,
           process_track.name as trackName,
-          group_concat(process_track.id) as trackIds,
+          group_concat(distinct process_track.id) as trackIds,
+          count(distinct process_track.id) as trackCount,
+          IFNULL(max(slice.depth), 0) as maxDepth,
           process.name as processName,
           process.pid as pid
         from process_track
         left join process using(upid)
+        join slice on slice.track_id = process_track.id 
         where
             process_track.name is null or
             process_track.name not like "% Timeline"
@@ -952,6 +955,8 @@ class TrackDecider {
       upid: NUM,
       trackName: STR_NULL,
       trackIds: STR,
+      trackCount: NUM,
+      maxDepth: NUM,
       processName: STR_NULL,
       pid: NUM_NULL,
     });
@@ -965,12 +970,20 @@ class TrackDecider {
 
       const uuid = this.getUuid(0, upid);
 
-      // TODO(hjd): 1+N queries are bad in the track_decider
-      const depthResult = await engine.query(`
-      SELECT IFNULL(MAX(layout_depth), 0) as depth
-      FROM experimental_slice_layout('${rawTrackIds}');
-    `);
-      const maxDepth = depthResult.firstRow({depth: NUM}).depth;
+      let maxDepth = 0;
+      if (it.trackCount === 1) {
+        // If the group contains only one track, do not bother running
+        // experimental_slice_layout: max depth for the group will be equal
+        // for the max depth for the track.
+        maxDepth = it.maxDepth;
+      } else {
+        // TODO(hjd): 1+N queries are bad in the track_decider
+        const depthResult = await engine.query(`
+        SELECT IFNULL(MAX(layout_depth), 0) as depth
+        FROM experimental_slice_layout('${rawTrackIds}');
+      `);
+        maxDepth = depthResult.firstRow({depth: NUM}).depth;
+      }
 
       const kind = ASYNC_SLICE_TRACK_KIND;
       const name = TrackDecider.getTrackName(
