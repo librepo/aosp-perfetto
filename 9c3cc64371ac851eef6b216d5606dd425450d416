@@ -33,6 +33,75 @@
       "message": "PTAL",
       "revId": "9c3cc64371ac851eef6b216d5606dd425450d416",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41f78704_c8646f91",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 945,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-10-10T13:49:49Z",
+      "side": 1,
+      "message": "Nit: looks like trailing space at the end?\n\nAlso I\u0027m a bit wary of joining with full `slice` table here - looks like a lot of slices would have to be processed. Or I guess that\u0027s fine since `experimental_slice_layout` would have to process these slices anyway?",
+      "range": {
+        "startLine": 945,
+        "startChar": 55,
+        "endLine": 945,
+        "endChar": 56
+      },
+      "revId": "9c3cc64371ac851eef6b216d5606dd425450d416",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47dc707b_abb66ee4",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 973,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-10-10T13:49:49Z",
+      "side": 1,
+      "message": "Nit: you can do uninitialized `let maxDepth: number;` here instead; TypeScript is smart enough to understand that the binding would be initialised in both branches",
+      "range": {
+        "startLine": 973,
+        "startChar": 6,
+        "endLine": 973,
+        "endChar": 23
+      },
+      "revId": "9c3cc64371ac851eef6b216d5606dd425450d416",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d943d8ee_a5ed0790",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 984,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-10-10T13:49:49Z",
+      "side": 1,
+      "message": "Nit: please indent these lines for easier readability",
+      "range": {
+        "startLine": 982,
+        "startChar": 0,
+        "endLine": 984,
+        "endChar": 9
+      },
+      "revId": "9c3cc64371ac851eef6b216d5606dd425450d416",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
