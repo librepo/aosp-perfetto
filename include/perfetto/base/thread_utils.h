@@ -28,6 +28,7 @@ __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 }
 #elif PERFETTO_BUILDFLAG(PERFETTO_OS_FUCHSIA)
 #include <zircon/process.h>
+#include <zircon/syscalls.h>
 #include <zircon/types.h>
 #elif PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) || \
     PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
@@ -52,9 +53,15 @@ inline PlatformThreadId GetThreadId() {
   return static_cast<pid_t>(syscall(__NR_gettid));
 }
 #elif PERFETTO_BUILDFLAG(PERFETTO_OS_FUCHSIA)
-using PlatformThreadId = zx_handle_t;
+using PlatformThreadId = zx_koid_t;
 inline PlatformThreadId GetThreadId() {
-  return zx_thread_self();
+  zx_info_handle_basic_t basic;
+  zx_status_t status =
+      zx_object_get_info(zx_thread_self(), ZX_INFO_HANDLE_BASIC, &basic,
+                         sizeof(basic), nullptr, nullptr);
+  if (status != ZX_OK)
+    return ZX_KOID_INVALID;
+  return basic.koid;
 }
 #elif PERFETTO_BUILDFLAG(PERFETTO_OS_APPLE)
 using PlatformThreadId = uint64_t;
