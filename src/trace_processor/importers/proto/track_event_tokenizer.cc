@@ -200,7 +200,8 @@ void TrackEventTokenizer::TokenizeTrackEventPacket(
     PacketSequenceState* state,
     const protos::pbzero::TracePacket::Decoder& packet,
     TraceBlobView* packet_blob,
-    int64_t packet_timestamp) {
+    int64_t packet_timestamp,
+    TraceSorter* sorter) {
   if (PERFETTO_UNLIKELY(!packet.has_trusted_packet_sequence_id())) {
     PERFETTO_ELOG("TrackEvent packet without trusted_packet_sequence_id");
     context_->storage->IncrementStats(stats::track_event_tokenizer_errors);
@@ -350,7 +351,7 @@ void TrackEventTokenizer::TokenizeTrackEventPacket(
     return;
   }
 
-  context_->sorter->PushTrackEventPacket(timestamp, std::move(data));
+  sorter->PushTrackEventPacket(timestamp, std::move(data));
 }
 
 template <typename T>

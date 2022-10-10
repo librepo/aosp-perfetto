@@ -56,7 +56,8 @@ class TrackEventTokenizer {
   void TokenizeTrackEventPacket(PacketSequenceState* state,
                                 const protos::pbzero::TracePacket_Decoder&,
                                 TraceBlobView* packet,
-                                int64_t packet_timestamp);
+                                int64_t packet_timestamp,
+                                TraceSorter* sorter);
 
  private:
   void TokenizeThreadDescriptor(

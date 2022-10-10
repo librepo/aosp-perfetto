@@ -31,14 +31,15 @@ class TraceBlobView;
 
 class FtraceModuleImpl : public FtraceModule {
  public:
-  FtraceModuleImpl(TraceProcessorContext* context);
+  explicit FtraceModuleImpl(TraceProcessorContext* context);
 
   ModuleResult TokenizePacket(
       const protos::pbzero::TracePacket::Decoder& decoder,
       TraceBlobView* packet,
       int64_t packet_timestamp,
       PacketSequenceState* state,
-      uint32_t field_id) override;
+      uint32_t field_id,
+      TraceSorter* sorter) override;
 
   void ParseTracePacketData(const protos::pbzero::TracePacket_Decoder&,
                             int64_t ts,

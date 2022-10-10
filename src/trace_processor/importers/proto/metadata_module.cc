@@ -48,7 +48,9 @@ ModuleResult MetadataModule::TokenizePacket(
     TraceBlobView*,
     int64_t,
     PacketSequenceState*,
-    uint32_t field_id) {
+    uint32_t field_id,
+    TraceSorter* /*sorter*/
+) {
   switch (field_id) {
     case TracePacket::kUiStateFieldNumber: {
       auto ui_state = decoder.ui_state();

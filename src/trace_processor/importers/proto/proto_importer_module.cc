@@ -30,7 +30,9 @@ ModuleResult ProtoImporterModule::TokenizePacket(
     TraceBlobView* /*packet*/,
     int64_t /*packet_timestamp*/,
     PacketSequenceState*,
-    uint32_t /*field_id*/) {
+    uint32_t /*field_id*/,
+    TraceSorter* /*sorter*/
+) {
   return ModuleResult::Ignored();
 }
 

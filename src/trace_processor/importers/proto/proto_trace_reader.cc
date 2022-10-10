@@ -204,14 +204,16 @@ util::Status ProtoTraceReader::ParsePacket(TraceBlobView packet) {
     if (!modules[field_id].empty() && decoder.Get(field_id).valid()) {
       for (ProtoImporterModule* global_module :
            context_->modules_for_all_fields) {
-        ModuleResult res = global_module->TokenizePacket(
-            decoder, &packet, timestamp, state, field_id);
+        ModuleResult res =
+            global_module->TokenizePacket(decoder, &packet, timestamp, state,
+                                          field_id, context_->sorter.get());
         if (!res.ignored())
           return res.ToStatus();
       }
       for (ProtoImporterModule* module : modules[field_id]) {
-        ModuleResult res = module->TokenizePacket(decoder, &packet, timestamp,
-                                                  state, field_id);
+        ModuleResult res =
+            module->TokenizePacket(decoder, &packet, timestamp, state, field_id,
+                                   context_->sorter.get());
         if (!res.ignored())
           return res.ToStatus();
       }

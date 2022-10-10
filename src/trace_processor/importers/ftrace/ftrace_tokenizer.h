@@ -36,26 +36,31 @@ class FtraceTokenizer {
 
   base::Status TokenizeFtraceBundle(TraceBlobView bundle,
                                     PacketSequenceState*,
-                                    uint32_t packet_sequence_id);
+                                    uint32_t packet_sequence_id,
+                                    TraceSorter* sorter);
 
  private:
   void TokenizeFtraceEvent(uint32_t cpu,
                            ClockTracker::ClockId,
                            TraceBlobView event,
-                           PacketSequenceState* state);
+                           PacketSequenceState* state,
+                           TraceSorter* sorter);
   void TokenizeFtraceCompactSched(uint32_t cpu,
                                   ClockTracker::ClockId,
-                                  protozero::ConstBytes);
+                                  protozero::ConstBytes,
+                                  TraceSorter* sorter);
   void TokenizeFtraceCompactSchedSwitch(
       uint32_t cpu,
       ClockTracker::ClockId,
       const protos::pbzero::FtraceEventBundle::CompactSched::Decoder& compact,
-      const std::vector<StringId>& string_table);
+      const std::vector<StringId>& string_table,
+      TraceSorter* sorter);
   void TokenizeFtraceCompactSchedWaking(
       uint32_t cpu,
       ClockTracker::ClockId,
       const protos::pbzero::FtraceEventBundle::CompactSched::Decoder& compact,
-      const std::vector<StringId>& string_table);
+      const std::vector<StringId>& string_table,
+      TraceSorter* sorter);
 
   void HandleFtraceClockSnapshot(int64_t ftrace_ts,
                                  int64_t boot_ts,

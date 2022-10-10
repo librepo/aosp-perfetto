@@ -37,7 +37,8 @@ class TrackEventModule : public ProtoImporterModule {
       TraceBlobView* packet,
       int64_t packet_timestamp,
       PacketSequenceState* state,
-      uint32_t field_id) override;
+      uint32_t field_id,
+      TraceSorter* sorter) override;
 
   void OnIncrementalStateCleared(uint32_t) override;
 

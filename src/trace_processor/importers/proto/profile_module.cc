@@ -66,11 +66,12 @@ ModuleResult ProfileModule::TokenizePacket(const TracePacket::Decoder& decoder,
                                            TraceBlobView* packet,
                                            int64_t /*packet_timestamp*/,
                                            PacketSequenceState* state,
-                                           uint32_t field_id) {
+                                           uint32_t field_id,
+                                           TraceSorter* sorter) {
   switch (field_id) {
     case TracePacket::kStreamingProfilePacketFieldNumber:
-      return TokenizeStreamingProfilePacket(state, packet,
-                                            decoder.streaming_profile_packet());
+      return TokenizeStreamingProfilePacket(
+          state, packet, decoder.streaming_profile_packet(), sorter);
   }
   return ModuleResult::Ignored();
 }
@@ -110,7 +111,8 @@ void ProfileModule::ParseTracePacketData(
 ModuleResult ProfileModule::TokenizeStreamingProfilePacket(
     PacketSequenceState* sequence_state,
     TraceBlobView* packet,
-    ConstBytes streaming_profile_packet) {
+    ConstBytes streaming_profile_packet,
+    TraceSorter* sorter) {
   protos::pbzero::StreamingProfilePacket::Decoder decoder(
       streaming_profile_packet.data, streaming_profile_packet.size);
 
@@ -136,8 +138,7 @@ ModuleResult ProfileModule::TokenizeStreamingProfilePacket(
     sequence_state->IncrementAndGetTrackEventTimeNs(*timestamp_it * 1000);
   }
 
-  context_->sorter->PushTracePacket(packet_ts, sequence_state,
-                                    std::move(*packet));
+  sorter->PushTracePacket(packet_ts, sequence_state, std::move(*packet));
   return ModuleResult::Handled();
 }
 

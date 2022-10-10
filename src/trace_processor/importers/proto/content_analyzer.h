@@ -37,7 +37,8 @@ class ContentAnalyzerModule : public ProtoImporterModule {
                               TraceBlobView* packet,
                               int64_t packet_timestamp,
                               PacketSequenceState*,
-                              uint32_t field_id) override;
+                              uint32_t field_id,
+                              TraceSorter* sorter) override;
 
   void NotifyEndOfFile() override;
 
