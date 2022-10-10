@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d308d077_096fbad5",
+        "filename": "include/perfetto/trace_processor/trace_processor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-10T15:48:37Z",
+      "side": 1,
+      "message": "Please don\u0027t pollute headers (especially a public one) with pbzero ones. Either have a wrapper struct or forward declare this.",
+      "range": {
+        "startLine": 28,
+        "startChar": 61,
+        "endLine": 29,
+        "endChar": 72
+      },
+      "revId": "ce5d6c86e1cd645c40698b63d8c15f9d66018d1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "425dc0e2_051bb58b",
+        "filename": "protos/perfetto/trace_processor/metatrace_categories.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-10T15:48:37Z",
+      "side": 1,
+      "message": "Can we have two modes instead:\nQUERY \u003d 2,\nFUNCTION \u003d 4",
+      "range": {
+        "startLine": 25,
+        "startChar": 12,
+        "endLine": 26,
+        "endChar": 15
+      },
+      "revId": "ce5d6c86e1cd645c40698b63d8c15f9d66018d1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d6a2577_dff57651",
+        "filename": "src/trace_processor/metrics/metrics.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-10T15:48:37Z",
+      "side": 1,
+      "message": "QUERY",
+      "range": {
+        "startLine": 736,
+        "startChar": 29,
+        "endLine": 736,
+        "endChar": 37
+      },
+      "revId": "ce5d6c86e1cd645c40698b63d8c15f9d66018d1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a72edf0c_d07eb384",
+        "filename": "src/trace_processor/sqlite/create_function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-10T15:48:37Z",
+      "side": 1,
+      "message": "FUNCTION",
+      "range": {
+        "startLine": 75,
+        "startChar": 27,
+        "endLine": 75,
+        "endChar": 35
+      },
+      "revId": "ce5d6c86e1cd645c40698b63d8c15f9d66018d1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6124c7a_f7995b8f",
+        "filename": "src/trace_processor/sqlite/create_view_function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-10T15:48:37Z",
+      "side": 1,
+      "message": "FUNCTION",
+      "range": {
+        "startLine": 252,
+        "startChar": 41,
+        "endLine": 252,
+        "endChar": 49
+      },
+      "revId": "ce5d6c86e1cd645c40698b63d8c15f9d66018d1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa398b45_944d8687",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-10T15:48:37Z",
+      "side": 1,
+      "message": "QUERY",
+      "range": {
+        "startLine": 472,
+        "startChar": 45,
+        "endLine": 472,
+        "endChar": 53
+      },
+      "revId": "ce5d6c86e1cd645c40698b63d8c15f9d66018d1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "374e0204_8db72289",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-10T15:48:37Z",
+      "side": 1,
+      "message": "QUERY",
+      "range": {
+        "startLine": 498,
+        "startChar": 27,
+        "endLine": 498,
+        "endChar": 35
+      },
+      "revId": "ce5d6c86e1cd645c40698b63d8c15f9d66018d1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da1dcc23_b8594b2c",
+        "filename": "src/trace_processor/sqlite/span_join_operator_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-10T15:48:37Z",
+      "side": 1,
+      "message": "QUERY",
+      "range": {
+        "startLine": 417,
+        "startChar": 41,
+        "endLine": 417,
+        "endChar": 49
+      },
+      "revId": "ce5d6c86e1cd645c40698b63d8c15f9d66018d1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd0e2672_f4f4e198",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 884,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-10T15:48:37Z",
+      "side": 1,
+      "message": "Here and below: FUNCTION",
+      "range": {
+        "startLine": 884,
+        "startChar": 45,
+        "endLine": 884,
+        "endChar": 53
+      },
+      "revId": "ce5d6c86e1cd645c40698b63d8c15f9d66018d1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5471200_bc36baf5",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1461,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-10T15:48:37Z",
+      "side": 1,
+      "message": "I\u0027d snapshots the clocks closer together rather than putting protobuf code inbetween the two.",
+      "range": {
+        "startLine": 1446,
+        "startChar": 3,
+        "endLine": 1461,
+        "endChar": 5
+      },
+      "revId": "ce5d6c86e1cd645c40698b63d8c15f9d66018d1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
