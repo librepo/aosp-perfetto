@@ -24,6 +24,7 @@
 #include "src/trace_processor/importers/common/process_tracker.h"
 #include "src/trace_processor/importers/common/slice_tracker.h"
 #include "src/trace_processor/importers/fuchsia/fuchsia_record.h"
+#include "src/trace_processor/importers/fuchsia/fuchsia_trace_parser.h"
 #include "src/trace_processor/trace_sorter.h"
 #include "src/trace_processor/types/task_state.h"
 #include "src/trace_processor/types/trace_processor_context.h"
@@ -66,6 +67,10 @@ constexpr uint32_t kArgKernelObject = 8;
 FuchsiaTraceTokenizer::FuchsiaTraceTokenizer(TraceProcessorContext* context)
     : context_(context) {
   RegisterProvider(0, "");
+  sorter_.reset(new TraceSorter(
+      context_,
+      std::unique_ptr<FuchsiaTraceParser>(new FuchsiaTraceParser(context)),
+      TraceSorter::SortingMode::kFullSort));
 }
 
 FuchsiaTraceTokenizer::~FuchsiaTraceTokenizer() = default;
@@ -186,7 +191,6 @@ void FuchsiaTraceTokenizer::ParseRecord(TraceBlobView tbv) {
 
   TraceStorage* storage = context_->storage.get();
   ProcessTracker* procs = context_->process_tracker.get();
-  TraceSorter* sorter = context_->sorter.get();
 
   fuchsia_trace_utils::RecordCursor cursor(tbv.data(), tbv.length());
   uint64_t header;
@@ -359,7 +363,7 @@ void FuchsiaTraceTokenizer::ParseRecord(TraceBlobView tbv) {
         cursor.SetWordIndex(arg_base + arg_size_words);
       }
 
-      sorter->PushFuchsiaRecord(ts, std::move(record));
+      sorter_->PushFuchsiaRecord(ts, std::move(record));
       break;
     }
     case kKernelObject: {
@@ -569,6 +573,9 @@ void FuchsiaTraceTokenizer::RegisterProvider(uint32_t provider_id,
 }
 
 void FuchsiaTraceTokenizer::NotifyEndOfFile() {}
+void FuchsiaTraceTokenizer::Flush() {
+  sorter_->ExtractEventsForced();
+}
 
 }  // namespace trace_processor
 }  // namespace perfetto

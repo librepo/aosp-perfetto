@@ -83,12 +83,12 @@ class TraceSorterTest : public ::testing::Test {
     parser_ = parser.get();
     auto sorting_mode = full_sort ? TraceSorter::SortingMode::kFullSort
                                   : TraceSorter::SortingMode::kDefault;
-    context_.sorter.reset(
-        new TraceSorter(&context_, std::move(parser), sorting_mode));
+    sorter_.reset(new TraceSorter(&context_, std::move(parser), sorting_mode));
   }
 
  protected:
   TraceProcessorContext context_;
+  std::unique_ptr<TraceSorter> sorter_;
   MockTraceParser* parser_;
   NiceMock<MockTraceStorage>* storage_;
   TraceBlobView test_buffer_;
@@ -98,17 +98,17 @@ TEST_F(TraceSorterTest, TestFtrace) {
   PacketSequenceState state(&context_);
   TraceBlobView view = test_buffer_.slice_off(0, 1);
   EXPECT_CALL(*parser_, MOCK_ParseFtracePacket(0, 1000, view.data(), 1));
-  context_.sorter->PushFtraceEvent(0 /*cpu*/, 1000 /*timestamp*/,
-                                   std::move(view), &state);
-  context_.sorter->ExtractEventsForced();
+  sorter_->PushFtraceEvent(0 /*cpu*/, 1000 /*timestamp*/, std::move(view),
+                           &state);
+  sorter_->ExtractEventsForced();
 }
 
 TEST_F(TraceSorterTest, TestTracePacket) {
   PacketSequenceState state(&context_);
   TraceBlobView view = test_buffer_.slice_off(0, 1);
   EXPECT_CALL(*parser_, MOCK_ParseTracePacket(1000, view.data(), 1));
-  context_.sorter->PushTracePacket(1000, &state, std::move(view));
-  context_.sorter->ExtractEventsForced();
+  sorter_->PushTracePacket(1000, &state, std::move(view));
+  sorter_->ExtractEventsForced();
 }
 
 TEST_F(TraceSorterTest, Ordering) {
@@ -125,13 +125,13 @@ TEST_F(TraceSorterTest, Ordering) {
   EXPECT_CALL(*parser_, MOCK_ParseTracePacket(1100, view_3.data(), 3));
   EXPECT_CALL(*parser_, MOCK_ParseFtracePacket(2, 1200, view_4.data(), 4));
 
-  context_.sorter->PushFtraceEvent(2 /*cpu*/, 1200 /*timestamp*/,
-                                   std::move(view_4), &state);
-  context_.sorter->PushTracePacket(1001, &state, std::move(view_2));
-  context_.sorter->PushTracePacket(1100, &state, std::move(view_3));
-  context_.sorter->PushFtraceEvent(0 /*cpu*/, 1000 /*timestamp*/,
-                                   std::move(view_1), &state);
-  context_.sorter->ExtractEventsForced();
+  sorter_->PushFtraceEvent(2 /*cpu*/, 1200 /*timestamp*/, std::move(view_4),
+                           &state);
+  sorter_->PushTracePacket(1001, &state, std::move(view_2));
+  sorter_->PushTracePacket(1100, &state, std::move(view_3));
+  sorter_->PushFtraceEvent(0 /*cpu*/, 1000 /*timestamp*/, std::move(view_1),
+                           &state);
+  sorter_->ExtractEventsForced();
 }
 
 TEST_F(TraceSorterTest, IncrementalExtraction) {
@@ -147,23 +147,23 @@ TEST_F(TraceSorterTest, IncrementalExtraction) {
 
   // Flush at the start of packet sequence to match behavior of the
   // service.
-  context_.sorter->NotifyFlushEvent();
-  context_.sorter->PushTracePacket(1200, &state, std::move(view_2));
-  context_.sorter->PushTracePacket(1100, &state, std::move(view_1));
+  sorter_->NotifyFlushEvent();
+  sorter_->PushTracePacket(1200, &state, std::move(view_2));
+  sorter_->PushTracePacket(1100, &state, std::move(view_1));
 
   // No data should be exttracted at this point because we haven't
   // seen two flushes yet.
-  context_.sorter->NotifyReadBufferEvent();
+  sorter_->NotifyReadBufferEvent();
 
   // Now that we've seen two flushes, we should be ready to start extracting
   // data on the next OnReadBufer call (after two flushes as usual).
-  context_.sorter->NotifyFlushEvent();
-  context_.sorter->NotifyReadBufferEvent();
+  sorter_->NotifyFlushEvent();
+  sorter_->NotifyReadBufferEvent();
 
-  context_.sorter->NotifyFlushEvent();
-  context_.sorter->NotifyFlushEvent();
-  context_.sorter->PushTracePacket(1400, &state, std::move(view_4));
-  context_.sorter->PushTracePacket(1300, &state, std::move(view_3));
+  sorter_->NotifyFlushEvent();
+  sorter_->NotifyFlushEvent();
+  sorter_->PushTracePacket(1400, &state, std::move(view_4));
+  sorter_->PushTracePacket(1300, &state, std::move(view_3));
 
   // This ReadBuffer call should finally extract until the first OnReadBuffer
   // call.
@@ -172,26 +172,26 @@ TEST_F(TraceSorterTest, IncrementalExtraction) {
     EXPECT_CALL(*parser_, MOCK_ParseTracePacket(1100, test_buffer_.data(), 1));
     EXPECT_CALL(*parser_, MOCK_ParseTracePacket(1200, test_buffer_.data(), 2));
   }
-  context_.sorter->NotifyReadBufferEvent();
+  sorter_->NotifyReadBufferEvent();
 
-  context_.sorter->NotifyFlushEvent();
-  context_.sorter->PushTracePacket(1500, &state, std::move(view_5));
+  sorter_->NotifyFlushEvent();
+  sorter_->PushTracePacket(1500, &state, std::move(view_5));
 
   // Nothing should be extracted as we haven't seen the second flush.
-  context_.sorter->NotifyReadBufferEvent();
+  sorter_->NotifyReadBufferEvent();
 
   // Now we've seen the second flush we should extract the next two packets.
-  context_.sorter->NotifyFlushEvent();
+  sorter_->NotifyFlushEvent();
   {
     InSequence s;
     EXPECT_CALL(*parser_, MOCK_ParseTracePacket(1300, test_buffer_.data(), 3));
     EXPECT_CALL(*parser_, MOCK_ParseTracePacket(1400, test_buffer_.data(), 4));
   }
-  context_.sorter->NotifyReadBufferEvent();
+  sorter_->NotifyReadBufferEvent();
 
   // The forced extraction should get the last packet.
   EXPECT_CALL(*parser_, MOCK_ParseTracePacket(1500, test_buffer_.data(), 5));
-  context_.sorter->ExtractEventsForced();
+  sorter_->ExtractEventsForced();
 }
 
 // Simulate a producer bug where the third packet is emitted
@@ -206,33 +206,33 @@ TEST_F(TraceSorterTest, OutOfOrder) {
   TraceBlobView view_3 = test_buffer_.slice_off(0, 3);
   TraceBlobView view_4 = test_buffer_.slice_off(0, 4);
 
-  context_.sorter->NotifyFlushEvent();
-  context_.sorter->NotifyFlushEvent();
-  context_.sorter->PushTracePacket(1200, &state, std::move(view_2));
-  context_.sorter->PushTracePacket(1100, &state, std::move(view_1));
-  context_.sorter->NotifyReadBufferEvent();
+  sorter_->NotifyFlushEvent();
+  sorter_->NotifyFlushEvent();
+  sorter_->PushTracePacket(1200, &state, std::move(view_2));
+  sorter_->PushTracePacket(1100, &state, std::move(view_1));
+  sorter_->NotifyReadBufferEvent();
 
   // Both of the packets should have been pushed through.
-  context_.sorter->NotifyFlushEvent();
-  context_.sorter->NotifyFlushEvent();
+  sorter_->NotifyFlushEvent();
+  sorter_->NotifyFlushEvent();
   {
     InSequence s;
     EXPECT_CALL(*parser_, MOCK_ParseTracePacket(1100, test_buffer_.data(), 1));
     EXPECT_CALL(*parser_, MOCK_ParseTracePacket(1200, test_buffer_.data(), 2));
   }
-  context_.sorter->NotifyReadBufferEvent();
+  sorter_->NotifyReadBufferEvent();
 
   // Now, pass the third packet out of order.
-  context_.sorter->NotifyFlushEvent();
-  context_.sorter->NotifyFlushEvent();
-  context_.sorter->PushTracePacket(1150, &state, std::move(view_3));
-  context_.sorter->NotifyReadBufferEvent();
+  sorter_->NotifyFlushEvent();
+  sorter_->NotifyFlushEvent();
+  sorter_->PushTracePacket(1150, &state, std::move(view_3));
+  sorter_->NotifyReadBufferEvent();
 
   // The third packet should still be pushed through.
-  context_.sorter->NotifyFlushEvent();
-  context_.sorter->NotifyFlushEvent();
+  sorter_->NotifyFlushEvent();
+  sorter_->NotifyFlushEvent();
   EXPECT_CALL(*parser_, MOCK_ParseTracePacket(1150, test_buffer_.data(), 3));
-  context_.sorter->NotifyReadBufferEvent();
+  sorter_->NotifyReadBufferEvent();
 
   // But we should also increment the stat that this was out of order.
   ASSERT_EQ(
@@ -240,14 +240,14 @@ TEST_F(TraceSorterTest, OutOfOrder) {
       1);
 
   // Push the fourth packet also out of order but after third.
-  context_.sorter->NotifyFlushEvent();
-  context_.sorter->NotifyFlushEvent();
-  context_.sorter->PushTracePacket(1170, &state, std::move(view_4));
-  context_.sorter->NotifyReadBufferEvent();
+  sorter_->NotifyFlushEvent();
+  sorter_->NotifyFlushEvent();
+  sorter_->PushTracePacket(1170, &state, std::move(view_4));
+  sorter_->NotifyReadBufferEvent();
 
   // The fourt packet should still be pushed through.
   EXPECT_CALL(*parser_, MOCK_ParseTracePacket(1170, test_buffer_.data(), 4));
-  context_.sorter->ExtractEventsForced();
+  sorter_->ExtractEventsForced();
 
   // But we should also increment the stat that this was out of order.
   ASSERT_EQ(
@@ -287,11 +287,11 @@ TEST_F(TraceSorterTest, MultiQueueSorting) {
     for (int j = 0; j < num_cpus; j++) {
       uint32_t cpu = static_cast<uint32_t>(rnd_engine() % 32);
       expectations[ts].push_back(cpu);
-      context_.sorter->PushFtraceEvent(cpu, ts, TraceBlobView(), &state);
+      sorter_->PushFtraceEvent(cpu, ts, TraceBlobView(), &state);
     }
   }
 
-  context_.sorter->ExtractEventsForced();
+  sorter_->ExtractEventsForced();
   EXPECT_TRUE(expectations.empty());
 }
 

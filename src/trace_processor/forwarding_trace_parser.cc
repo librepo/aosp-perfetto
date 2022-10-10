@@ -22,7 +22,6 @@
 #include "src/trace_processor/importers/ninja/ninja_log_parser.h"
 #include "src/trace_processor/importers/proto/proto_trace_parser.h"
 #include "src/trace_processor/importers/proto/proto_trace_reader.h"
-#include "src/trace_processor/trace_sorter.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -38,17 +37,6 @@ inline bool isspace(unsigned char c) {
 std::string RemoveWhitespace(std::string str) {
   str.erase(std::remove_if(str.begin(), str.end(), isspace), str.end());
   return str;
-}
-
-TraceSorter::SortingMode ConvertSortingMode(SortingMode sorting_mode) {
-  switch (sorting_mode) {
-    case SortingMode::kDefaultHeuristics:
-    case SortingMode::kForceFlushPeriodWindowedSort:
-      return TraceSorter::SortingMode::kDefault;
-    case SortingMode::kForceFullSort:
-      return TraceSorter::SortingMode::kFullSort;
-  }
-  PERFETTO_FATAL("For GCC");
 }
 
 // Fuchsia traces have a magic number as documented here:
@@ -76,13 +64,9 @@ util::Status ForwardingTraceParser::Parse(TraceBlobView blob) {
     switch (trace_type) {
       case kJsonTraceType: {
         PERFETTO_DLOG("JSON trace detected");
-        if (context_->json_trace_tokenizer && context_->json_trace_parser) {
-          reader_ = std::move(context_->json_trace_tokenizer);
 
-          // JSON traces have no guarantees about the order of events in them.
-          context_->sorter.reset(
-              new TraceSorter(context_, std::move(context_->json_trace_parser),
-                              TraceSorter::SortingMode::kFullSort));
+        if (context_->json_trace_tokenizer) {
+          reader_ = context_->json_trace_tokenizer;
         } else {
           return util::ErrStatus("JSON support is disabled");
         }
@@ -90,30 +74,19 @@ util::Status ForwardingTraceParser::Parse(TraceBlobView blob) {
       }
       case kProtoTraceType: {
         PERFETTO_DLOG("Proto trace detected");
-        auto sorting_mode = ConvertSortingMode(context_->config.sorting_mode);
-        reader_.reset(new ProtoTraceReader(context_));
-        context_->sorter.reset(new TraceSorter(
-            context_,
-            std::unique_ptr<TraceParser>(new ProtoTraceParser(context_)),
-            sorting_mode));
+        reader_ = std::make_shared<ProtoTraceReader>(context_);
         context_->process_tracker->SetPidZeroIsUpidZeroIdleProcess();
         break;
       }
       case kNinjaLogTraceType: {
         PERFETTO_DLOG("Ninja log detected");
-        reader_.reset(new NinjaLogParser(context_));
+        reader_ = std::make_shared<NinjaLogParser>(context_);
         break;
       }
       case kFuchsiaTraceType: {
         PERFETTO_DLOG("Fuchsia trace detected");
-        if (context_->fuchsia_trace_parser &&
-            context_->fuchsia_trace_tokenizer) {
-          reader_ = std::move(context_->fuchsia_trace_tokenizer);
-
-          // Fuschia traces can have massively out of order events.
-          context_->sorter.reset(new TraceSorter(
-              context_, std::move(context_->fuchsia_trace_parser),
-              TraceSorter::SortingMode::kFullSort));
+        if (context_->fuchsia_trace_tokenizer) {
+          reader_ = context_->fuchsia_trace_tokenizer;
         } else {
           return util::ErrStatus("Fuchsia support is disabled");
         }
@@ -123,7 +96,7 @@ util::Status ForwardingTraceParser::Parse(TraceBlobView blob) {
         PERFETTO_DLOG("Systrace trace detected");
         context_->process_tracker->SetPidZeroIsUpidZeroIdleProcess();
         if (context_->systrace_trace_parser) {
-          reader_ = std::move(context_->systrace_trace_parser);
+          reader_ = context_->systrace_trace_parser;
           break;
         } else {
           return util::ErrStatus("Systrace support is disabled");
@@ -136,14 +109,14 @@ util::Status ForwardingTraceParser::Parse(TraceBlobView blob) {
           PERFETTO_DLOG("ctrace trace detected");
         }
         if (context_->gzip_trace_parser) {
-          reader_ = std::move(context_->gzip_trace_parser);
+          reader_ = context_->gzip_trace_parser;
           break;
         } else {
           return util::ErrStatus(kNoZlibErr);
         }
       case kAndroidBugreportTraceType:
         if (context_->android_bugreport_parser) {
-          reader_ = std::move(context_->android_bugreport_parser);
+          reader_ = context_->android_bugreport_parser;
           break;
         }
         return util::ErrStatus("Android Bugreport support is disabled. %s",
@@ -160,6 +133,10 @@ util::Status ForwardingTraceParser::Parse(TraceBlobView blob) {
 
 void ForwardingTraceParser::NotifyEndOfFile() {
   reader_->NotifyEndOfFile();
+}
+
+void ForwardingTraceParser::Flush() {
+  reader_->Flush();
 }
 
 TraceType GuessTraceType(const uint8_t* data, size_t size) {
