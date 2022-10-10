@@ -39,6 +39,30 @@
       },
       "revId": "03c9a4e2ee0701eb723ec2ce301251d63c7f609b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "742318b3_77878208",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2022-10-10T12:23:25Z",
+      "side": 1,
+      "message": "Yeah, it\u0027s not safe here, I agree.\n\nUnfortunately, a couple more deadlocks appear when this is called under a lock.\n\nI had to remove the lock around OnSetup() and WillClearIncrementalState() callbacks in the tracing muxer. This should solve the issue. PTAL!",
+      "parentUuid": "1a13334d_af72a5bb",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 96,
+        "endChar": 41
+      },
+      "revId": "03c9a4e2ee0701eb723ec2ce301251d63c7f609b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
