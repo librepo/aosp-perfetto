@@ -103,6 +103,7 @@ class JsonTraceTokenizer : public ChunkedTraceReader {
   // ChunkedTraceReader implementation.
   util::Status Parse(TraceBlobView) override;
   void NotifyEndOfFile() override;
+  void Flush() override;
 
  private:
   // Enum which tracks which type of JSON trace we are dealing with.
@@ -139,6 +140,8 @@ class JsonTraceTokenizer : public ChunkedTraceReader {
                              const char** next);
 
   TraceProcessorContext* const context_;
+  // JSON traces have no guarantees about the order of events in them.
+  std::unique_ptr<TraceSorter> sorter_;
 
   TraceFormat format_ = TraceFormat::kOuterDictionary;
   TracePosition position_ = TracePosition::kDictionaryKey;

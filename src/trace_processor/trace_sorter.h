@@ -112,6 +112,18 @@ class TraceSorter {
     kFullSort,
   };
 
+  static TraceSorter::SortingMode ConvertSortingMode(
+      trace_processor::SortingMode sorting_mode) {
+    switch (sorting_mode) {
+      case trace_processor::SortingMode::kDefaultHeuristics:
+      case trace_processor::SortingMode::kForceFlushPeriodWindowedSort:
+        return TraceSorter::SortingMode::kDefault;
+      case trace_processor::SortingMode::kForceFullSort:
+        return TraceSorter::SortingMode::kFullSort;
+    }
+    PERFETTO_FATAL("For GCC");
+  }
+
   TraceSorter(TraceProcessorContext* context,
               std::unique_ptr<TraceParser> parser,
               SortingMode);
