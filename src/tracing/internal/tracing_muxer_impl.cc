@@ -1101,70 +1101,79 @@ TracingMuxerImpl::FindDataSourceRes TracingMuxerImpl::SetupDataSourceImpl(
 
     auto* internal_state =
         reinterpret_cast<DataSourceState*>(&static_state.instances[i]);
-    std::lock_guard<std::recursive_mutex> guard(internal_state->lock);
-    static_assert(
-        std::is_same<decltype(internal_state->data_source_instance_id),
-                     DataSourceInstanceID>::value,
-        "data_source_instance_id type mismatch");
-    internal_state->muxer_id_for_testing = muxer_id_for_testing_;
+    FindDataSourceRes find_data_source_res;
+    DataSourceBase* data_source = nullptr;
+    DataSourceBase::SetupArgs setup_args;
+    {
+      std::lock_guard<std::recursive_mutex> guard(internal_state->lock);
+      static_assert(
+          std::is_same<decltype(internal_state->data_source_instance_id),
+                       DataSourceInstanceID>::value,
+          "data_source_instance_id type mismatch");
+      internal_state->muxer_id_for_testing = muxer_id_for_testing_;
 
-    if (startup_session_id) {
-      RegisteredBackend& backend = backends_[backend_id];
-      uint16_t& last_reservation =
-          backend.producer->last_startup_target_buffer_reservation_;
-      if (last_reservation == std::numeric_limits<uint16_t>::max()) {
-        PERFETTO_ELOG(
-            "Startup buffer reservations exhausted, dropping data source");
-        return FindDataSourceRes();
+      if (startup_session_id) {
+        RegisteredBackend& backend = backends_[backend_id];
+        uint16_t& last_reservation =
+            backend.producer->last_startup_target_buffer_reservation_;
+        if (last_reservation == std::numeric_limits<uint16_t>::max()) {
+          PERFETTO_ELOG(
+              "Startup buffer reservations exhausted, dropping data source");
+          return FindDataSourceRes();
+        }
+        internal_state->startup_target_buffer_reservation.store(
+            ++last_reservation, std::memory_order_relaxed);
+      } else {
+        internal_state->startup_target_buffer_reservation.store(
+            0, std::memory_order_relaxed);
       }
-      internal_state->startup_target_buffer_reservation.store(
-          ++last_reservation, std::memory_order_relaxed);
-    } else {
-      internal_state->startup_target_buffer_reservation.store(
-          0, std::memory_order_relaxed);
-    }
 
-    internal_state->backend_id = backend_id;
-    internal_state->backend_connection_id = backend_connection_id;
-    internal_state->data_source_instance_id = instance_id;
-    internal_state->buffer_id =
-        static_cast<internal::BufferId>(cfg.target_buffer());
-    internal_state->config_hash = config_hash;
-    internal_state->startup_session_id = startup_session_id;
-    internal_state->startup_config_hash = startup_config_hash;
-    internal_state->data_source = rds.factory();
-    internal_state->interceptor = nullptr;
-    internal_state->interceptor_id = 0;
+      internal_state->backend_id = backend_id;
+      internal_state->backend_connection_id = backend_connection_id;
+      internal_state->data_source_instance_id = instance_id;
+      internal_state->buffer_id =
+          static_cast<internal::BufferId>(cfg.target_buffer());
+      internal_state->config_hash = config_hash;
+      internal_state->startup_session_id = startup_session_id;
+      internal_state->startup_config_hash = startup_config_hash;
+      internal_state->data_source = rds.factory();
+      internal_state->interceptor = nullptr;
+      internal_state->interceptor_id = 0;
 
-    if (cfg.has_interceptor_config()) {
-      for (size_t j = 0; j < interceptors_.size(); j++) {
-        if (cfg.interceptor_config().name() ==
-            interceptors_[j].descriptor.name()) {
-          PERFETTO_DLOG("Intercepting data source %" PRIu64
-                        " \"%s\" into \"%s\"",
-                        instance_id, cfg.name().c_str(),
+      if (cfg.has_interceptor_config()) {
+        for (size_t j = 0; j < interceptors_.size(); j++) {
+          if (cfg.interceptor_config().name() ==
+              interceptors_[j].descriptor.name()) {
+            PERFETTO_DLOG("Intercepting data source %" PRIu64
+                          " \"%s\" into \"%s\"",
+                          instance_id, cfg.name().c_str(),
+                          cfg.interceptor_config().name().c_str());
+            internal_state->interceptor_id = static_cast<uint32_t>(j + 1);
+            internal_state->interceptor = interceptors_[j].factory();
+            internal_state->interceptor->OnSetup({cfg});
+            break;
+          }
+        }
+        if (!internal_state->interceptor_id) {
+          PERFETTO_ELOG("Unknown interceptor configured for data source: %s",
                         cfg.interceptor_config().name().c_str());
-          internal_state->interceptor_id = static_cast<uint32_t>(j + 1);
-          internal_state->interceptor = interceptors_[j].factory();
-          internal_state->interceptor->OnSetup({cfg});
-          break;
         }
       }
-      if (!internal_state->interceptor_id) {
-        PERFETTO_ELOG("Unknown interceptor configured for data source: %s",
-                      cfg.interceptor_config().name().c_str());
-      }
+
+      // This must be made at the end. See matching acquire-load in
+      // DataSource::Trace().
+      static_state.valid_instances.fetch_or(1 << i, std::memory_order_release);
+
+      setup_args.config = &cfg;
+      setup_args.internal_instance_index = i;
+      find_data_source_res =
+          FindDataSourceRes(&static_state, internal_state, i);
+      data_source = internal_state->data_source.get();
     }
-
-    // This must be made at the end. See matching acquire-load in
-    // DataSource::Trace().
-    static_state.valid_instances.fetch_or(1 << i, std::memory_order_release);
-
-    DataSourceBase::SetupArgs setup_args;
-    setup_args.config = &cfg;
-    setup_args.internal_instance_index = i;
-    internal_state->data_source->OnSetup(setup_args);
-    return FindDataSourceRes(&static_state, internal_state, i);
+    // |data_source| can only be destroyed on the sequence we're currently
+    // running, so it's safe to assume the pointer is still valid.
+    data_source->OnSetup(setup_args);
+    return find_data_source_res;
   }
   PERFETTO_ELOG(
       "Maximum number of data source instances exhausted. "
@@ -1244,12 +1253,19 @@ void TracingMuxerImpl::StartDataSourceImpl(const FindDataSourceRes& ds) {
   DataSourceBase::StartArgs start_args{};
   start_args.internal_instance_index = ds.instance_idx;
 
-  std::lock_guard<std::recursive_mutex> guard(ds.internal_state->lock);
-  if (ds.internal_state->interceptor)
-    ds.internal_state->interceptor->OnStart({});
-  ds.internal_state->trace_lambda_enabled = true;
-  PERFETTO_DCHECK(ds.internal_state->data_source != nullptr);
-  ds.internal_state->data_source->OnStart(start_args);
+  DataSourceBase* data_source = nullptr;
+  {
+    std::lock_guard<std::recursive_mutex> guard(ds.internal_state->lock);
+    if (ds.internal_state->interceptor)
+      ds.internal_state->interceptor->OnStart({});
+    ds.internal_state->trace_lambda_enabled = true;
+    data_source = ds.internal_state->data_source.get();
+    PERFETTO_DCHECK(data_source != nullptr);
+  }
+
+  // |data_source| can only be destroyed on the sequence we're currently
+  // running, so it's safe to assume the pointer is still valid.
+  data_source->OnStart(start_args);
 }
 
 // Called by the service of one of the backends.
@@ -1290,12 +1306,16 @@ void TracingMuxerImpl::StopDataSource_AsyncBeginImpl(
         });
   };
 
+  DataSourceBase* data_source = nullptr;
   {
     std::lock_guard<std::recursive_mutex> guard(ds.internal_state->lock);
     if (ds.internal_state->interceptor)
       ds.internal_state->interceptor->OnStop({});
-    ds.internal_state->data_source->OnStop(stop_args);
+    data_source = ds.internal_state->data_source.get();
   }
+  // |data_source| can only be destroyed on the sequence we're currently
+  // running, so it's safe to assume the pointer is still valid.
+  data_source->OnStop(stop_args);
 
   // If the embedder hasn't called StopArgs.HandleStopAsynchronously() run the
   // async closure here. In theory we could avoid the PostTask and call
@@ -1411,11 +1431,8 @@ void TracingMuxerImpl::ClearDataSourceIncrementalState(
   DataSourceBase::ClearIncrementalStateArgs clear_incremental_state_args;
   clear_incremental_state_args.internal_instance_index = ds.instance_idx;
 
-  {
-    std::lock_guard<std::recursive_mutex> guard(ds.internal_state->lock);
     ds.internal_state->data_source->WillClearIncrementalState(
         clear_incremental_state_args);
-  }
 
   // Make DataSource::TraceContext::GetIncrementalState() eventually notice that
   // the incremental state should be cleared.
