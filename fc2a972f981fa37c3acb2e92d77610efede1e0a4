@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6356e5e0_91559f29",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2022-10-10T08:46:08Z",
+      "side": 1,
+      "message": "Should I document it here? I see no other EXPERIMENTAL function documented here, so I assumed that we just do not document EXPERIMENTAL features there as a rule.",
+      "parentUuid": "faa7f440_8e0d667a",
+      "revId": "fc2a972f981fa37c3acb2e92d77610efede1e0a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6d57ca2a_68dcc5cb",
         "filename": "src/trace_processor/trace_processor_impl.cc",
         "patchSetId": 5
@@ -49,6 +67,24 @@
       "writtenOn": "2022-10-07T17:48:34Z",
       "side": 1,
       "message": "I think Windows uses UTF-16 for filenames (unless explicitly told to use UTF-8).  \n\n\u0027filename\u0027 would hold a UTF-8 encoded string here.  Would this be an issue?",
+      "revId": "fc2a972f981fa37c3acb2e92d77610efede1e0a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34a7bc21_59040cb0",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2022-10-10T08:46:08Z",
+      "side": 1,
+      "message": "Ahh you just brought back memories from me dealing with EBCDIC that give me the chills 😄 Thought I had left all this codepage stuff behind.\n\nDid some digging here, it seems this would use the ANSI codepage and if we wanted to use UTF16 we would need to call _wfopen [1]\n\nI had a look at the rest of the code and I have seen no special casing for Windows in any other call to fopen. But from a quick look it seems that the strings passed to it would always be \"correctly\" encoded: string constants (I am assuming compiling on Windows generated those), base::CreateTempFile().\n\nSo happy to add a special case for Windows here. Lalit WDYT?\n\n[1] https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/fopen-wfopen?view\u003dmsvc-170",
+      "parentUuid": "6d57ca2a_68dcc5cb",
       "revId": "fc2a972f981fa37c3acb2e92d77610efede1e0a4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
