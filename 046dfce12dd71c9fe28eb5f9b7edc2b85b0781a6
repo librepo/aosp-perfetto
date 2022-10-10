@@ -56,6 +56,30 @@
       },
       "revId": "046dfce12dd71c9fe28eb5f9b7edc2b85b0781a6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3d30e2a_554a1e8e",
+        "filename": "src/trace_processor/rpc/rpc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-10-10T21:38:23Z",
+      "side": 1,
+      "message": "What else could we capture here? \n\nThe |data| pointer is not useful on its own, I think, while serialising the entire |data| seems to be a bit much :).\n\nWould internal stuff (eof_, bytes_parsed_) be useful?",
+      "parentUuid": "ccd564b6_1b3fa08e",
+      "range": {
+        "startLine": 266,
+        "startChar": 34,
+        "endLine": 266,
+        "endChar": 74
+      },
+      "revId": "046dfce12dd71c9fe28eb5f9b7edc2b85b0781a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
