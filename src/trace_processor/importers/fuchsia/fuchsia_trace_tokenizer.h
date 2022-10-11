@@ -60,6 +60,7 @@ class FuchsiaTraceTokenizer : public ChunkedTraceReader {
   TraceProcessorContext* const context_;
   std::unique_ptr<TraceSorter> sorter_;
   std::vector<uint8_t> leftover_bytes_;
+  std::vector<uint8_t> perfetto_bytes_;
 
   // Map from tid to pid. Used because in some places we do not get pid info.
   // Fuchsia tids are never reused.

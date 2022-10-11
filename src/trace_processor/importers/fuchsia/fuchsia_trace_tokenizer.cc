@@ -21,6 +21,7 @@
 #include "perfetto/base/logging.h"
 #include "perfetto/ext/base/string_view.h"
 #include "perfetto/trace_processor/trace_blob.h"
+#include "src/trace_processor/forwarding_trace_parser.h"
 #include "src/trace_processor/importers/common/process_tracker.h"
 #include "src/trace_processor/importers/common/slice_tracker.h"
 #include "src/trace_processor/importers/fuchsia/fuchsia_record.h"
@@ -39,6 +40,7 @@ constexpr uint32_t kInitialization = 1;
 constexpr uint32_t kString = 2;
 constexpr uint32_t kThread = 3;
 constexpr uint32_t kEvent = 4;
+constexpr uint32_t kBlob = 5;
 constexpr uint32_t kKernelObject = 7;
 constexpr uint32_t kContextSwitch = 8;
 
@@ -178,7 +180,18 @@ util::Status FuchsiaTraceTokenizer::Parse(TraceBlobView blob) {
   leftover_bytes_.insert(leftover_bytes_.end(),
                          full_view.data() + record_offset,
                          full_view.data() + size);
-  return util::OkStatus();
+
+  if (perfetto_bytes_.empty()) {
+    return util::OkStatus();
+  }
+
+  TraceBlob perfetto_blob =
+      TraceBlob::CopyFrom(perfetto_bytes_.data(), perfetto_bytes_.size());
+  perfetto_bytes_.clear();
+  ForwardingTraceParser parser(context_);
+  auto status = parser.Parse(TraceBlobView(std::move(perfetto_blob)));
+  parser.Flush();
+  return status;
 }
 
 // Most record types are read and recorded in |TraceStorage| here directly.
@@ -364,6 +377,36 @@ void FuchsiaTraceTokenizer::ParseRecord(TraceBlobView tbv) {
       }
 
       sorter_->PushFuchsiaRecord(ts, std::move(record));
+      break;
+    }
+    case kBlob: {
+      constexpr uint32_t kPerfettoBlob = 3;
+      uint32_t blob_type =
+          fuchsia_trace_utils::ReadField<uint32_t>(header, 48, 55);
+      if (blob_type == kPerfettoBlob) {
+        FuchsiaRecord record(std::move(tbv));
+        uint32_t blob_size =
+            fuchsia_trace_utils::ReadField<uint32_t>(header, 32, 46);
+        uint32_t name_ref =
+            fuchsia_trace_utils::ReadField<uint32_t>(header, 16, 31);
+
+        // We don't need the name, but we still need to parse it in case it is
+        // inline
+        if (fuchsia_trace_utils::IsInlineString(name_ref)) {
+          base::StringView name_view;
+          if (!cursor.ReadInlineString(name_ref, &name_view)) {
+            storage->IncrementStats(stats::fuchsia_invalid_event);
+            return;
+          }
+        }
+
+        // Append the Blob into the embedded perfetto bytes -- we'll parse them
+        // all after the main pass is done.
+        if (!cursor.ReadBlob(blob_size, perfetto_bytes_)) {
+          storage->IncrementStats(stats::fuchsia_invalid_event);
+          return;
+        }
+      }
       break;
     }
     case kKernelObject: {
