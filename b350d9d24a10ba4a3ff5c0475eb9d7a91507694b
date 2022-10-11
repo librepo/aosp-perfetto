@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31b96492_b4d74bd8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-10-11T07:09:47Z",
+      "side": 1,
+      "message": "Still lgtm if bhamrick@ is happy",
+      "revId": "b350d9d24a10ba4a3ff5c0475eb9d7a91507694b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
