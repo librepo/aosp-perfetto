@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5facbb4_7146be1a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1471783
+      },
+      "writtenOn": "2022-10-11T23:07:46Z",
+      "side": 1,
+      "message": "Typo? (`to of` -\u003e `type of`)",
+      "revId": "0632802724e134e210f50a350b09067d2ba8b898",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3cda808_af6a88db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1471783
+      },
+      "writtenOn": "2022-10-11T23:07:46Z",
+      "side": 1,
+      "message": "Thanks, this looks good to me! Let\u0027s make sure the Perfetto team also takes a look at the reorganization and make sure it makes sense to them.",
+      "revId": "0632802724e134e210f50a350b09067d2ba8b898",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f8b4b6f_90061585",
+        "filename": "src/trace_processor/types/trace_processor_context.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1471783
+      },
+      "writtenOn": "2022-10-11T23:07:46Z",
+      "side": 1,
+      "message": "This method is fine by me (especially since it minimizes the amount of changes in this CL) but reading this code has made me wonder if it\u0027s really needed to have all these separate fields. It seems like we could probably get by with a single field for the top-level `ChunkedTraceReader`, and that would remove the asymmetry between the cases for the forwarding parsers, that sometimes reuse one of these fields and sometimes creates a new reader (and become always creating a new reader).",
+      "revId": "0632802724e134e210f50a350b09067d2ba8b898",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
