@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75a73398_b9dff4a8",
+        "filename": "include/perfetto/base/thread_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1014369
+      },
+      "writtenOn": "2022-10-11T00:02:32Z",
+      "side": 1,
+      "message": "You want to memoize this in a thread local variable, otherwise the syscall overhead will negatively affect traces.",
+      "range": {
+        "startLine": 64,
+        "startChar": 15,
+        "endLine": 64,
+        "endChar": 19
+      },
+      "revId": "b6c858e79f7a1d67e90918119cf54eb99207caa8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
