@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb5229fd_fae40a2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-10-11T07:07:18Z",
+      "side": 1,
+      "message": "Lalit, could you take a look at this one please?",
+      "revId": "8f17d0bd77e4bc2e6c1c9877b282aba379f7a211",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
