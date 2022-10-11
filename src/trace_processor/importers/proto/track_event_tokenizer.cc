@@ -22,6 +22,7 @@
 #include "src/trace_processor/importers/common/process_tracker.h"
 #include "src/trace_processor/importers/common/track_tracker.h"
 #include "src/trace_processor/importers/proto/packet_sequence_state.h"
+#include "src/trace_processor/importers/proto/proto_trace_parser.h"
 #include "src/trace_processor/importers/proto/proto_trace_reader.h"
 #include "src/trace_processor/importers/proto/track_event_tracker.h"
 #include "src/trace_processor/storage/stats.h"
@@ -200,7 +201,8 @@ void TrackEventTokenizer::TokenizeTrackEventPacket(
     PacketSequenceState* state,
     const protos::pbzero::TracePacket::Decoder& packet,
     TraceBlobView* packet_blob,
-    int64_t packet_timestamp) {
+    int64_t packet_timestamp,
+    TraceSorter* sorter) {
   if (PERFETTO_UNLIKELY(!packet.has_trusted_packet_sequence_id())) {
     PERFETTO_ELOG("TrackEvent packet without trusted_packet_sequence_id");
     context_->storage->IncrementStats(stats::track_event_tokenizer_errors);
@@ -350,7 +352,7 @@ void TrackEventTokenizer::TokenizeTrackEventPacket(
     return;
   }
 
-  context_->sorter->PushTrackEventPacket(timestamp, std::move(data));
+  sorter->PushTrackEventPacket(timestamp, std::move(data));
 }
 
 template <typename T>

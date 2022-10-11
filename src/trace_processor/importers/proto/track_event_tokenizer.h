@@ -22,6 +22,7 @@
 #include "perfetto/protozero/proto_decoder.h"
 #include "src/trace_processor/importers/proto/proto_importer_module.h"
 #include "src/trace_processor/storage/trace_storage.h"
+#include "src/trace_processor/trace_sorter.h"
 
 namespace perfetto {
 
@@ -56,7 +57,8 @@ class TrackEventTokenizer {
   void TokenizeTrackEventPacket(PacketSequenceState* state,
                                 const protos::pbzero::TracePacket_Decoder&,
                                 TraceBlobView* packet,
-                                int64_t packet_timestamp);
+                                int64_t packet_timestamp,
+                                TraceSorter* sorter);
 
  private:
   void TokenizeThreadDescriptor(

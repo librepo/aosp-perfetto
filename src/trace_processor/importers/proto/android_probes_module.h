@@ -23,6 +23,7 @@
 
 #include "protos/perfetto/config/trace_config.pbzero.h"
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
+#include "src/trace_processor/trace_sorter.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -35,7 +36,8 @@ class AndroidProbesModule : public ProtoImporterModule {
                               TraceBlobView* packet,
                               int64_t packet_timestamp,
                               PacketSequenceState*,
-                              uint32_t field_id) override;
+                              uint32_t field_id,
+                              TraceSorter* sorter) override;
 
   void ParseTracePacketData(const protos::pbzero::TracePacket_Decoder& decoder,
                             int64_t ts,

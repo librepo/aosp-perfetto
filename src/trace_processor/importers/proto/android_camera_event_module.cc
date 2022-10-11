@@ -18,6 +18,7 @@
 #include "perfetto/ext/base/string_utils.h"
 #include "protos/perfetto/trace/android/camera_event.pbzero.h"
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
+#include "src/trace_processor/importers/android_bugreport/android_bugreport_parser.h"
 #include "src/trace_processor/importers/common/slice_tracker.h"
 #include "src/trace_processor/importers/common/track_tracker.h"
 #include "src/trace_processor/importers/proto/async_track_set_tracker.h"
@@ -43,14 +44,15 @@ ModuleResult AndroidCameraEventModule::TokenizePacket(
     TraceBlobView* packet,
     int64_t /*packet_timestamp*/,
     PacketSequenceState* state,
-    uint32_t field_id) {
+    uint32_t field_id,
+    TraceSorter* sorter) {
   if (field_id != TracePacket::kAndroidCameraFrameEventFieldNumber) {
     return ModuleResult::Ignored();
   }
   const auto android_camera_frame_event =
       protos::pbzero::AndroidCameraFrameEvent::Decoder(
           decoder.android_camera_frame_event());
-  context_->sorter->PushTracePacket(
+  sorter->PushTracePacket(
       android_camera_frame_event.request_processing_started_ns(), state,
       std::move(*packet));
   return ModuleResult::Handled();

@@ -55,10 +55,10 @@ PERFETTO_ALWAYS_INLINE base::Optional<int64_t> ResolveTraceTime(
 }  // namespace
 
 PERFETTO_ALWAYS_INLINE
-base::Status FtraceTokenizer::TokenizeFtraceBundle(
-    TraceBlobView bundle,
-    PacketSequenceState* state,
-    uint32_t packet_sequence_id) {
+base::Status FtraceTokenizer::TokenizeFtraceBundle(TraceBlobView bundle,
+                                                   PacketSequenceState* state,
+                                                   uint32_t packet_sequence_id,
+                                                   TraceSorter* sorter) {
   protos::pbzero::FtraceEventBundle::Decoder decoder(bundle.data(),
                                                      bundle.length());
 
@@ -100,12 +100,12 @@ base::Status FtraceTokenizer::TokenizeFtraceBundle(
   }
 
   if (decoder.has_compact_sched()) {
-    TokenizeFtraceCompactSched(cpu, clock_id, decoder.compact_sched());
+    TokenizeFtraceCompactSched(cpu, clock_id, decoder.compact_sched(), sorter);
   }
 
   for (auto it = decoder.event(); it; ++it) {
     TokenizeFtraceEvent(cpu, clock_id, bundle.slice(it->data(), it->size()),
-                        state);
+                        state, sorter);
   }
   return base::OkStatus();
 }
@@ -114,7 +114,8 @@ PERFETTO_ALWAYS_INLINE
 void FtraceTokenizer::TokenizeFtraceEvent(uint32_t cpu,
                                           ClockTracker::ClockId clock_id,
                                           TraceBlobView event,
-                                          PacketSequenceState* state) {
+                                          PacketSequenceState* state,
+                                          TraceSorter* sorter) {
   constexpr auto kTimestampFieldNumber =
       protos::pbzero::FtraceEvent::kTimestampFieldNumber;
   constexpr auto kTimestampFieldTag = MakeTagVarInt(kTimestampFieldNumber);
@@ -153,13 +154,14 @@ void FtraceTokenizer::TokenizeFtraceEvent(uint32_t cpu,
       ResolveTraceTime(context_, clock_id, int64_timestamp);
   if (!timestamp)
     return;
-  context_->sorter->PushFtraceEvent(cpu, *timestamp, std::move(event), state);
+  sorter->PushFtraceEvent(cpu, *timestamp, std::move(event), state);
 }
 
 PERFETTO_ALWAYS_INLINE
 void FtraceTokenizer::TokenizeFtraceCompactSched(uint32_t cpu,
                                                  ClockTracker::ClockId clock_id,
-                                                 protozero::ConstBytes packet) {
+                                                 protozero::ConstBytes packet,
+                                                 TraceSorter* sorter) {
   FtraceEventBundle::CompactSched::Decoder compact_sched(packet);
 
   // Build the interning table for comm fields.
@@ -170,15 +172,18 @@ void FtraceTokenizer::TokenizeFtraceCompactSched(uint32_t cpu,
     string_table.push_back(value);
   }
 
-  TokenizeFtraceCompactSchedSwitch(cpu, clock_id, compact_sched, string_table);
-  TokenizeFtraceCompactSchedWaking(cpu, clock_id, compact_sched, string_table);
+  TokenizeFtraceCompactSchedSwitch(cpu, clock_id, compact_sched, string_table,
+                                   sorter);
+  TokenizeFtraceCompactSchedWaking(cpu, clock_id, compact_sched, string_table,
+                                   sorter);
 }
 
 void FtraceTokenizer::TokenizeFtraceCompactSchedSwitch(
     uint32_t cpu,
     ClockTracker::ClockId clock_id,
     const FtraceEventBundle::CompactSched::Decoder& compact,
-    const std::vector<StringId>& string_table) {
+    const std::vector<StringId>& string_table,
+    TraceSorter* sorter) {
   // Accumulator for timestamp deltas.
   int64_t timestamp_acc = 0;
 
@@ -211,7 +216,7 @@ void FtraceTokenizer::TokenizeFtraceCompactSchedSwitch(
         ResolveTraceTime(context_, clock_id, event_timestamp);
     if (!timestamp)
       return;
-    context_->sorter->PushInlineFtraceEvent(cpu, *timestamp, event);
+    sorter->PushInlineFtraceEvent(cpu, *timestamp, event);
   }
 
   // Check that all packed buffers were decoded correctly, and fully.
@@ -225,7 +230,8 @@ void FtraceTokenizer::TokenizeFtraceCompactSchedWaking(
     uint32_t cpu,
     ClockTracker::ClockId clock_id,
     const FtraceEventBundle::CompactSched::Decoder& compact,
-    const std::vector<StringId>& string_table) {
+    const std::vector<StringId>& string_table,
+    TraceSorter* sorter) {
   // Accumulator for timestamp deltas.
   int64_t timestamp_acc = 0;
 
@@ -259,7 +265,7 @@ void FtraceTokenizer::TokenizeFtraceCompactSchedWaking(
         ResolveTraceTime(context_, clock_id, event_timestamp);
     if (!timestamp)
       return;
-    context_->sorter->PushInlineFtraceEvent(cpu, *timestamp, event);
+    sorter->PushInlineFtraceEvent(cpu, *timestamp, event);
   }
 
   // Check that all packed buffers were decoded correctly, and fully.

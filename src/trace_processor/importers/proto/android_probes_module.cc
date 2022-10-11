@@ -29,6 +29,7 @@
 #include "protos/perfetto/trace/power/android_energy_estimation_breakdown.pbzero.h"
 #include "protos/perfetto/trace/power/power_rails.pbzero.h"
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
+#include "src/trace_processor/importers/proto/proto_trace_parser.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -100,7 +101,8 @@ ModuleResult AndroidProbesModule::TokenizePacket(
     TraceBlobView* packet,
     int64_t packet_timestamp,
     PacketSequenceState* state,
-    uint32_t field_id) {
+    uint32_t field_id,
+    TraceSorter* sorter) {
   protos::pbzero::TracePacket::Decoder decoder(packet->data(),
                                                packet->length());
 
@@ -178,8 +180,7 @@ ModuleResult AndroidProbesModule::TokenizePacket(
 
     std::vector<uint8_t> vec = data_packet.SerializeAsArray();
     TraceBlob blob = TraceBlob::CopyFrom(vec.data(), vec.size());
-    context_->sorter->PushTracePacket(actual_ts, state,
-                                      TraceBlobView(std::move(blob)));
+    sorter->PushTracePacket(actual_ts, state, TraceBlobView(std::move(blob)));
   }
 
   return ModuleResult::Handled();

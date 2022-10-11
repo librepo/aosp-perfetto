@@ -48,14 +48,15 @@ ModuleResult TrackEventModule::TokenizePacket(
     TraceBlobView* packet,
     int64_t packet_timestamp,
     PacketSequenceState* state,
-    uint32_t field_id) {
+    uint32_t field_id,
+    TraceSorter* sorter) {
   switch (field_id) {
     case TracePacket::kTrackDescriptorFieldNumber:
       return tokenizer_.TokenizeTrackDescriptorPacket(state, decoder,
                                                       packet_timestamp);
     case TracePacket::kTrackEventFieldNumber:
       tokenizer_.TokenizeTrackEventPacket(state, decoder, packet,
-                                          packet_timestamp);
+                                          packet_timestamp, sorter);
       return ModuleResult::Handled();
     case TracePacket::kThreadDescriptorFieldNumber:
       // TODO(eseckler): Remove once Chrome has switched to TrackDescriptors.

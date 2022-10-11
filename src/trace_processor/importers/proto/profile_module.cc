@@ -28,6 +28,7 @@
 #include "src/trace_processor/importers/proto/perf_sample_tracker.h"
 #include "src/trace_processor/importers/proto/profile_packet_utils.h"
 #include "src/trace_processor/importers/proto/profiler_util.h"
+#include "src/trace_processor/importers/proto/proto_trace_parser.h"
 #include "src/trace_processor/importers/proto/stack_profile_tracker.h"
 #include "src/trace_processor/storage/stats.h"
 #include "src/trace_processor/storage/trace_storage.h"
@@ -66,11 +67,12 @@ ModuleResult ProfileModule::TokenizePacket(const TracePacket::Decoder& decoder,
                                            TraceBlobView* packet,
                                            int64_t /*packet_timestamp*/,
                                            PacketSequenceState* state,
-                                           uint32_t field_id) {
+                                           uint32_t field_id,
+                                           TraceSorter* sorter) {
   switch (field_id) {
     case TracePacket::kStreamingProfilePacketFieldNumber:
-      return TokenizeStreamingProfilePacket(state, packet,
-                                            decoder.streaming_profile_packet());
+      return TokenizeStreamingProfilePacket(
+          state, packet, decoder.streaming_profile_packet(), sorter);
   }
   return ModuleResult::Ignored();
 }
@@ -110,7 +112,8 @@ void ProfileModule::ParseTracePacketData(
 ModuleResult ProfileModule::TokenizeStreamingProfilePacket(
     PacketSequenceState* sequence_state,
     TraceBlobView* packet,
-    ConstBytes streaming_profile_packet) {
+    ConstBytes streaming_profile_packet,
+    TraceSorter* sorter) {
   protos::pbzero::StreamingProfilePacket::Decoder decoder(
       streaming_profile_packet.data, streaming_profile_packet.size);
 
@@ -136,8 +139,7 @@ ModuleResult ProfileModule::TokenizeStreamingProfilePacket(
     sequence_state->IncrementAndGetTrackEventTimeNs(*timestamp_it * 1000);
   }
 
-  context_->sorter->PushTracePacket(packet_ts, sequence_state,
-                                    std::move(*packet));
+  sorter->PushTracePacket(packet_ts, sequence_state, std::move(*packet));
   return ModuleResult::Handled();
 }
 

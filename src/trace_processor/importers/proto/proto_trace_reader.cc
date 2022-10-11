@@ -33,6 +33,7 @@
 #include "src/trace_processor/importers/proto/metadata_tracker.h"
 #include "src/trace_processor/importers/proto/packet_sequence_state.h"
 #include "src/trace_processor/importers/proto/proto_incremental_state.h"
+#include "src/trace_processor/importers/proto/proto_trace_parser.h"
 #include "src/trace_processor/storage/stats.h"
 #include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/trace_sorter.h"
@@ -52,7 +53,11 @@ namespace perfetto {
 namespace trace_processor {
 
 ProtoTraceReader::ProtoTraceReader(TraceProcessorContext* ctx)
-    : context_(ctx) {}
+    : context_(ctx),
+      sorter_(std::unique_ptr<TraceSorter>(new TraceSorter(
+          context_,
+          std::unique_ptr<TraceParser>(new ProtoTraceParser(context_)),
+          TraceSorter::ConvertSortingMode(context_->config.sorting_mode)))) {}
 ProtoTraceReader::~ProtoTraceReader() = default;
 
 util::Status ProtoTraceReader::Parse(TraceBlobView blob) {
@@ -195,7 +200,7 @@ util::Status ProtoTraceReader::ParsePacket(TraceBlobView packet) {
       timestamp = trace_ts.value();
     }
   } else {
-    timestamp = std::max(latest_timestamp_, context_->sorter->max_timestamp());
+    timestamp = std::max(latest_timestamp_, sorter_->max_timestamp());
   }
   latest_timestamp_ = std::max(timestamp, latest_timestamp_);
 
@@ -205,13 +210,13 @@ util::Status ProtoTraceReader::ParsePacket(TraceBlobView packet) {
       for (ProtoImporterModule* global_module :
            context_->modules_for_all_fields) {
         ModuleResult res = global_module->TokenizePacket(
-            decoder, &packet, timestamp, state, field_id);
+            decoder, &packet, timestamp, state, field_id, sorter_.get());
         if (!res.ignored())
           return res.ToStatus();
       }
       for (ProtoImporterModule* module : modules[field_id]) {
-        ModuleResult res = module->TokenizePacket(decoder, &packet, timestamp,
-                                                  state, field_id);
+        ModuleResult res = module->TokenizePacket(
+            decoder, &packet, timestamp, state, field_id, sorter_.get());
         if (!res.ignored())
           return res.ToStatus();
       }
@@ -224,7 +229,7 @@ util::Status ProtoTraceReader::ParsePacket(TraceBlobView packet) {
 
   // Use parent data and length because we want to parse this again
   // later to get the exact type of the packet.
-  context_->sorter->PushTracePacket(timestamp, state, std::move(packet));
+  sorter_->PushTracePacket(timestamp, state, std::move(packet));
 
   return util::OkStatus();
 }
@@ -416,15 +421,18 @@ util::Status ProtoTraceReader::ParseServiceEvent(int64_t ts, ConstBytes blob) {
         metadata::all_data_source_started_ns, Variadic::Integer(ts));
   }
   if (tse.all_data_sources_flushed()) {
-    context_->sorter->NotifyFlushEvent();
+    sorter_->NotifyFlushEvent();
   }
   if (tse.read_tracing_buffers_completed()) {
-    context_->sorter->NotifyReadBufferEvent();
+    sorter_->NotifyReadBufferEvent();
   }
   return util::OkStatus();
 }
 
 void ProtoTraceReader::NotifyEndOfFile() {}
+void ProtoTraceReader::Flush() {
+  sorter_->ExtractEventsForced();
+}
 
 }  // namespace trace_processor
 }  // namespace perfetto

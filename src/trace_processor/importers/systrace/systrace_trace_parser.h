@@ -37,6 +37,7 @@ class SystraceTraceParser : public ChunkedTraceReader {
   // ChunkedTraceReader implementation.
   util::Status Parse(TraceBlobView) override;
   void NotifyEndOfFile() override;
+  void Flush() override;
 
  private:
   enum ParseState {
