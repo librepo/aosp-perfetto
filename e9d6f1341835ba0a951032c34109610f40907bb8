@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "396ba0d6_c8dee805",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1869780
+      },
+      "writtenOn": "2022-10-11T21:43:59Z",
+      "side": 1,
+      "message": "Has it been considered to use std::array\u003cstd::string_view, 1\u003e instead of std::string[]?",
+      "range": {
+        "startLine": 309,
+        "startChar": 10,
+        "endLine": 309,
+        "endChar": 21
+      },
+      "revId": "e9d6f1341835ba0a951032c34109610f40907bb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d77695c8_8e35602e",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1869780
+      },
+      "writtenOn": "2022-10-11T21:43:59Z",
+      "side": 1,
+      "message": "Please add a comment that explains where this hardcoded device name comes from.",
+      "range": {
+        "startLine": 310,
+        "startChar": 8,
+        "endLine": 310,
+        "endChar": 13
+      },
+      "revId": "e9d6f1341835ba0a951032c34109610f40907bb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a49cb87_a5e9a597",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1869780
+      },
+      "writtenOn": "2022-10-11T21:43:59Z",
+      "side": 1,
+      "message": "String concatenation is inefficient. Consider using ostringstream or asprintf() instead. See also https://g3doc.corp.google.com/devtools/library_club/g3doc/totw/3.md.",
+      "range": {
+        "startLine": 320,
+        "startChar": 54,
+        "endLine": 320,
+        "endChar": 55
+      },
+      "revId": "e9d6f1341835ba0a951032c34109610f40907bb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8930dcf7_4c1ec630",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1869780
+      },
+      "writtenOn": "2022-10-11T21:43:59Z",
+      "side": 1,
+      "message": "std::string_view?",
+      "range": {
+        "startLine": 321,
+        "startChar": 47,
+        "endLine": 321,
+        "endChar": 58
+      },
+      "revId": "e9d6f1341835ba0a951032c34109610f40907bb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db9c07be_d1401756",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1869780
+      },
+      "writtenOn": "2022-10-11T21:43:59Z",
+      "side": 1,
+      "message": "Please add a comment that explains where the number 2048 comes from.",
+      "range": {
+        "startLine": 341,
+        "startChar": 68,
+        "endLine": 341,
+        "endChar": 74
+      },
+      "revId": "e9d6f1341835ba0a951032c34109610f40907bb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
