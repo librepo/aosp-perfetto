@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50032563_37b6285f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-10-11T11:44:40Z",
+      "side": 1,
+      "message": "Would be nice to have a screenshot and an example trace if you have one.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 107
+      },
+      "revId": "e2c646927ac40d5a8a04ba4abfdfd4e22c48184a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "824b4673_56a8f560",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-10-11T11:44:40Z",
+      "side": 1,
+      "message": "e",
+      "revId": "e2c646927ac40d5a8a04ba4abfdfd4e22c48184a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
