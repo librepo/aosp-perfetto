@@ -44,9 +44,7 @@ SELECT CREATE_FUNCTION(
     JOIN thread_track
       ON thread_track.id = s.track_id
     JOIN thread
-      ON thread.utid = thread_track.utid
-      AND thread.name = "Chrome_IOThread"
-      AND s.name = "SequenceManager PostTask"');
+      ON thread.utid = thread_track.utid');
 
 SELECT CREATE_FUNCTION(
   '{{function_prefix}}GET_MOJO_PARENT_INTERFACE_TAG(id LONG)',
