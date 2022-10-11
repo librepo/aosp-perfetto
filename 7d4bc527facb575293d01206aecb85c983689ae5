@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00483142_ffc06d75",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1172,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-10-11T00:31:25Z",
+      "side": 1,
+      "message": "Let\u0027s add a little hint here:\n\n    }  // lock scope",
+      "range": {
+        "startLine": 1172,
+        "startChar": 4,
+        "endLine": 1172,
+        "endChar": 5
+      },
+      "revId": "7d4bc527facb575293d01206aecb85c983689ae5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f451dbd3_f7c66db1",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1175,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-10-11T00:31:25Z",
+      "side": 1,
+      "message": "This one gave me a pause: it\u0027s not uncommon for OnSetup() to stash away some settings for the tracing session, which is then looked up in individual trace points[1]. If we remove locking, then trace points can no longer safely access this kind of data since the OnSetup call might be running concurrently. I think we need some other way to deal with this. Possibly bad ideas include having a \"I don\u0027t need locking\" data source property, or maybe another API to drop the lock before making recursive calls into Perfetto.\n\n[1] for example here, although this is an interceptor, but similar things I think happen with regular data sources: https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/aosp/external/perfetto/src/tracing/console_interceptor.cc;drc\u003de29fa07d14e6e7c3ca2f877190d10442399e9dc9;l\u003d268",
+      "range": {
+        "startLine": 1175,
+        "startChar": 17,
+        "endLine": 1175,
+        "endChar": 24
+      },
+      "revId": "7d4bc527facb575293d01206aecb85c983689ae5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
