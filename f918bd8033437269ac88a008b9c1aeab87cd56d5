@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d35f7bd_84960ef6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1471783
+      },
+      "writtenOn": "2022-10-11T23:37:57Z",
+      "side": 1,
+      "message": "LGTM with a question, but I\u0027m happy if you want to submit the code as is.",
+      "revId": "f918bd8033437269ac88a008b9c1aeab87cd56d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18c3ae89_80aeecb0",
+        "filename": "src/trace_processor/importers/fuchsia/fuchsia_trace_tokenizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1471783
+      },
+      "writtenOn": "2022-10-11T23:37:57Z",
+      "side": 1,
+      "message": "This seems fine but seems to mean that we\u0027re effectively reusing the `ProtoTraceReader` that\u0027s (co-)owned by `context_`, where I would have expected to have a `ProtoTraceReader` that\u0027s owned by the `FuchsiaTraceTokenizer`. Was there a particular reason to go this route?",
+      "revId": "f918bd8033437269ac88a008b9c1aeab87cd56d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
