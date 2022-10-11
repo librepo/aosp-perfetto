@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "006c5dd0_d03f80cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-10-11T14:14:10Z",
+      "side": 1,
+      "message": "Sorry for the need to revert this change. is_perfetto_build_generator doesn\u0027t play well with shipping the CrOS SDK as a static library. I thought about forward-fixing this by introducing a new GN variable, but that complicates things, too. So I\u0027d just like not to assume a set of default GN args for generating the SDK.",
+      "revId": "ae24f9b4a19273b67b9eb4b8df5afe6ee93b000a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
