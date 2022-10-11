@@ -304,6 +304,89 @@ void SystemProbesParser::ParseSysStats(int64_t ts, ConstBytes blob) {
       order++;
     }
   }
+
+  for (auto it = sys_stats.disk_stat(); it; ++it) {
+    const std::string device_list[] = {
+        "sda",
+    };
+    protos::pbzero::SysStats::DiskStat::Decoder ds(*it);
+    std::string device_name = ds.device_name().ToStdString();
+    bool exist = std::find(std::begin(device_list), std::end(device_list),
+                           device_name) != std::end(device_list);
+    if (!exist) {
+      continue;
+    }
+
+    std::string tag_prefix = std::string("diskstat.") + "[" + device_name + "]";
+    auto push_counter = [this, ts, tag_prefix](const char* counter_name,
+                                               double value) {
+      std::string track_name = tag_prefix + "." + std::string(counter_name);
+      StringId string_id = context_->storage->InternString(track_name.c_str());
+      TrackId track =
+          context_->track_tracker->InternGlobalCounterTrack(string_id);
+      context_->event_tracker->PushCounter(ts, value, track);
+    };
+
+    int64_t cur_read_amount = static_cast<int64_t>(ds.read_sectors());
+    int64_t cur_write_amount = static_cast<int64_t>(ds.write_sectors());
+    int64_t cur_discard_amount = static_cast<int64_t>(ds.discard_sectors());
+    int64_t cur_flush_count = static_cast<int64_t>(ds.flush_count());
+    int64_t cur_read_time = static_cast<int64_t>(ds.read_time_ms());
+    int64_t cur_write_time = static_cast<int64_t>(ds.write_time_ms());
+    int64_t cur_discard_time = static_cast<int64_t>(ds.discard_time_ms());
+    int64_t cur_flush_time = static_cast<int64_t>(ds.flush_time_ms());
+
+    if (prev_read_amount != -1) {
+      double read_amount =
+          static_cast<double>(cur_read_amount - prev_read_amount) / 2048.0;
+      double write_amount =
+          static_cast<double>(cur_write_amount - prev_write_amount) / 2048.0;
+      double discard_amount =
+          static_cast<double>(cur_discard_amount - prev_discard_amount) /
+          2048.0;
+      double flush_count =
+          static_cast<double>(cur_flush_count - prev_flush_count) / 2048.0;
+      int64_t read_time_diff = cur_read_time - prev_read_time;
+      int64_t write_time_diff = cur_write_time - prev_write_time;
+      int64_t discard_time_diff = cur_discard_time - prev_discard_time;
+      int64_t flush_time_diff = cur_flush_time - prev_flush_time;
+
+      double read_thpt =
+          read_time_diff == 0
+              ? 0
+              : read_amount * 1000.0 / static_cast<double>(read_time_diff);
+      double write_thpt =
+          write_time_diff == 0
+              ? 0
+              : write_amount * 1000.0 / static_cast<double>(write_time_diff);
+      double discard_thpt = discard_time_diff == 0
+                                ? 0
+                                : discard_amount * 1000.0 /
+                                      static_cast<double>(discard_time_diff);
+      double flush_thpt =
+          flush_time_diff == 0
+              ? 0
+              : flush_count * 1000.0 / static_cast<double>(flush_time_diff);
+
+      push_counter("read_amount(mg)", read_amount);
+      push_counter("read_throughput(mg/s)", read_thpt);
+      push_counter("write_amount(mg)", write_amount);
+      push_counter("write_throughput(mg/s)", write_thpt);
+      push_counter("discard_amount(mg)", discard_amount);
+      push_counter("discard_throughput(mg/s)", discard_thpt);
+      push_counter("flush_amount(count)", flush_count);
+      push_counter("flush_throughput(count/s)", flush_thpt);
+    }
+
+    prev_read_amount = cur_read_amount;
+    prev_write_amount = cur_write_amount;
+    prev_discard_amount = cur_discard_amount;
+    prev_flush_count = cur_flush_count;
+    prev_read_time = cur_read_time;
+    prev_write_time = cur_write_time;
+    prev_discard_time = cur_discard_time;
+    prev_flush_time = cur_flush_time;
+  }
 }
 
 void SystemProbesParser::ParseProcessTree(ConstBytes blob) {
