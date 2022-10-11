@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17f17138_2ab8e597",
+        "filename": "src/trace_processor/importers/fuchsia/fuchsia_trace_tokenizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1962678
+      },
+      "writtenOn": "2022-10-11T06:27:19Z",
+      "side": 1,
+      "message": "Removed that, it\u0027s no longer needed.",
+      "parentUuid": "d181d42c_fcfccb65",
+      "revId": "fead4f2b0723e367e89a940314e049638b2b559a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb6499c6_96a26819",

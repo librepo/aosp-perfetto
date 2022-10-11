@@ -135,6 +135,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1898efe_82930f73",
+        "filename": "src/trace_processor/importers/fuchsia/fuchsia_trace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1962678
+      },
+      "writtenOn": "2022-10-11T06:27:19Z",
+      "side": 1,
+      "message": "Refactored how TraceSorter is owned in the stacked patches and rebased on top of it. This patch is much more straight forwards now!",
+      "parentUuid": "70aaee2b_9739df7f",
+      "revId": "432b3d8bede49c40a29227a62d2863b647eb7216",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfab8a31_0c34844a",
