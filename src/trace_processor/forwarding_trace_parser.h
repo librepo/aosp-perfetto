@@ -36,10 +36,11 @@ class ForwardingTraceParser : public ChunkedTraceReader {
   // ChunkedTraceReader implementation
   util::Status Parse(TraceBlobView) override;
   void NotifyEndOfFile() override;
+  void Flush() override;
 
  private:
   TraceProcessorContext* const context_;
-  std::unique_ptr<ChunkedTraceReader> reader_;
+  std::shared_ptr<ChunkedTraceReader> reader_;
 };
 
 }  // namespace trace_processor

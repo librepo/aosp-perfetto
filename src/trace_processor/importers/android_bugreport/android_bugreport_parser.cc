@@ -64,6 +64,8 @@ void AndroidBugreportParser::NotifyEndOfFile() {
   SortAndStoreLogcat();
 }
 
+void AndroidBugreportParser::Flush() {}
+
 void AndroidBugreportParser::ParseDumpstateTxt() {
   // Dumpstate is organized in a two level hierarchy, beautifully flattened into
   // one text file with load bearing ----- markers:

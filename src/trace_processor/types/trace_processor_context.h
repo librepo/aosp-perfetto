@@ -78,7 +78,6 @@ class TraceProcessorContext {
   std::unique_ptr<TraceStorage> storage;
 
   std::unique_ptr<ChunkedTraceReader> chunk_reader;
-  std::unique_ptr<TraceSorter> sorter;
 
   // Keep the global tracker before the args tracker as we access the global
   // tracker in the destructor of the args tracker. Also keep it before other
@@ -120,17 +119,11 @@ class TraceProcessorContext {
   // These fields are trace readers which will be called by |forwarding_parser|
   // once the format of the trace is discovered. They are placed here as they
   // are only available in the storage_full target.
-  std::unique_ptr<ChunkedTraceReader> json_trace_tokenizer;
-  std::unique_ptr<ChunkedTraceReader> fuchsia_trace_tokenizer;
-  std::unique_ptr<ChunkedTraceReader> android_bugreport_parser;
-  std::unique_ptr<ChunkedTraceReader> systrace_trace_parser;
-  std::unique_ptr<ChunkedTraceReader> gzip_trace_parser;
-
-  // These fields are trace parsers which will be called by |forwarding_parser|
-  // once the format of the trace is discovered. They are placed here as they
-  // are only available in the storage_full target.
-  std::unique_ptr<TraceParser> json_trace_parser;
-  std::unique_ptr<TraceParser> fuchsia_trace_parser;
+  std::shared_ptr<ChunkedTraceReader> json_trace_tokenizer;
+  std::shared_ptr<ChunkedTraceReader> fuchsia_trace_tokenizer;
+  std::shared_ptr<ChunkedTraceReader> android_bugreport_parser;
+  std::shared_ptr<ChunkedTraceReader> systrace_trace_parser;
+  std::shared_ptr<ChunkedTraceReader> gzip_trace_parser;
 
   // This field contains the list of proto descriptors that can be used by
   // reflection-based parsers.

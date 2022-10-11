@@ -66,6 +66,7 @@ class SerializingProtoTraceReader : public ChunkedTraceReader {
   }
 
   void NotifyEndOfFile() override {}
+  void Flush() override {}
 
  private:
   static constexpr uint8_t kTracePacketTag =

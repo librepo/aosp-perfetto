@@ -122,8 +122,8 @@ void TraceProcessorStorageImpl::Flush() {
   if (unrecoverable_parse_error_)
     return;
 
-  if (context_.sorter)
-    context_.sorter->ExtractEventsForced();
+  if (context_.chunk_reader)
+    context_.chunk_reader->Flush();
 }
 
 void TraceProcessorStorageImpl::NotifyEndOfFile() {

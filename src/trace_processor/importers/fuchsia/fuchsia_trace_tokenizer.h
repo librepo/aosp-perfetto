@@ -20,6 +20,7 @@
 #include "src/trace_processor/importers/common/chunked_trace_reader.h"
 #include "src/trace_processor/importers/fuchsia/fuchsia_trace_utils.h"
 #include "src/trace_processor/storage/trace_storage.h"
+#include "src/trace_processor/trace_sorter.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -36,6 +37,7 @@ class FuchsiaTraceTokenizer : public ChunkedTraceReader {
   // ChunkedTraceReader implementation
   util::Status Parse(TraceBlobView) override;
   void NotifyEndOfFile() override;
+  void Flush() override;
 
  private:
   struct ProviderInfo {
@@ -56,7 +58,9 @@ class FuchsiaTraceTokenizer : public ChunkedTraceReader {
   void RegisterProvider(uint32_t, std::string);
 
   TraceProcessorContext* const context_;
+  std::unique_ptr<TraceSorter> sorter_;
   std::vector<uint8_t> leftover_bytes_;
+  std::vector<uint8_t> perfetto_bytes_;
 
   // Map from tid to pid. Used because in some places we do not get pid info.
   // Fuchsia tids are never reused.

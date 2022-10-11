@@ -201,6 +201,7 @@ util::Status SystraceTraceParser::Parse(TraceBlobView blob) {
 }
 
 void SystraceTraceParser::NotifyEndOfFile() {}
+void SystraceTraceParser::Flush() {}
 
 }  // namespace trace_processor
 }  // namespace perfetto
