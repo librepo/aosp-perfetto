@@ -212,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f28fe12_975ed7bd",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-10-12T01:28:12Z",
+      "side": 1,
+      "message": "I left a comment on the new comments, but let me know if anything isn\u0027t clear.",
+      "parentUuid": "1a790a10_d297bac4",
+      "range": {
+        "startLine": 104,
+        "startChar": 16,
+        "endLine": 104,
+        "endChar": 36
+      },
+      "revId": "90351a612424e40a16bcd3c11a17aac811eaa488",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37bf02e2_3601acbe",
@@ -343,6 +367,30 @@
       "side": 1,
       "message": "`Queries of the form: \"SELECT max(x), y FROM table\" returns the value of y on the same row that contains the maximum x value.`\nhttp://www.sqlite.org/releaselog/3_7_11.html\n\nI assume we use sqlite version older than this ;)",
       "parentUuid": "062d146f_9eeff7d7",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 6
+      },
+      "revId": "90351a612424e40a16bcd3c11a17aac811eaa488",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcd35954_72f3fa45",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-10-12T01:28:12Z",
+      "side": 1,
+      "message": "Good to know 😊\n\nWe currently use 3.39: https://cs.android.com/android/platform/superproject/+/master:external/perfetto/tools/install-build-deps;l\u003d202;drc\u003d7b9cb0dc4cbb76a10be87054698ad04bd6e0f59e\n\nSo we\u0027re set.",
+      "parentUuid": "546e9115_67853ef6",
       "range": {
         "startLine": 168,
         "startChar": 0,
@@ -589,6 +637,24 @@
       "side": 1,
       "message": "What\u0027s the problem to test all fields? Maybe there will be a bug and even hardcoded fields will work not as expected.",
       "parentUuid": "4e8108fb_237c4131",
+      "revId": "90351a612424e40a16bcd3c11a17aac811eaa488",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31342ebd_b6853468",
+        "filename": "test/trace_processor/chrome/event_latency_scroll_jank_test.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-10-12T01:28:12Z",
+      "side": 1,
+      "message": "It makes reading the test expectation harder.",
+      "parentUuid": "e3f07bfe_77beed3f",
       "revId": "90351a612424e40a16bcd3c11a17aac811eaa488",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
