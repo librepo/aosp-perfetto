@@ -18,6 +18,7 @@
 #define SRC_TRACE_PROCESSOR_TRACE_SORTER_H_
 
 #include <algorithm>
+#include <cstdint>
 #include <memory>
 #include <utility>
 #include <vector>
@@ -120,32 +121,32 @@ class TraceSorter {
   inline void PushTracePacket(int64_t timestamp,
                               PacketSequenceState* state,
                               TraceBlobView event) {
-    uint32_t offset = variadic_queue_.Append(
+    auto offset_and_comp = variadic_queue_.Append(
         TracePacketData{std::move(event), state->current_generation()});
-    AppendNonFtraceEvent(timestamp, offset, EventType::kTracePacket);
+    AppendNonFtraceEvent(timestamp, offset_and_comp, EventType::kTracePacket);
   }
 
   inline void PushJsonValue(int64_t timestamp, std::string json_value) {
-    uint32_t offset = variadic_queue_.Append(std::move(json_value));
-    AppendNonFtraceEvent(timestamp, offset, EventType::kJsonValue);
+    auto offset_and_comp = variadic_queue_.Append(std::move(json_value));
+    AppendNonFtraceEvent(timestamp, offset_and_comp, EventType::kJsonValue);
   }
 
   inline void PushFuchsiaRecord(int64_t timestamp,
                                 FuchsiaRecord fuchsia_record) {
-    uint32_t offset = variadic_queue_.Append(std::move(fuchsia_record));
-    AppendNonFtraceEvent(timestamp, offset, EventType::kFuchsiaRecord);
+    auto offset_and_comp = variadic_queue_.Append(std::move(fuchsia_record));
+    AppendNonFtraceEvent(timestamp, offset_and_comp, EventType::kFuchsiaRecord);
   }
 
   inline void PushSystraceLine(SystraceLine systrace_line) {
     auto ts = systrace_line.ts;
-    auto offset = variadic_queue_.Append(std::move(systrace_line));
-    AppendNonFtraceEvent(ts, offset, EventType::kSystraceLine);
+    auto offset_and_comp = variadic_queue_.Append(std::move(systrace_line));
+    AppendNonFtraceEvent(ts, offset_and_comp, EventType::kSystraceLine);
   }
 
   inline void PushTrackEventPacket(int64_t timestamp,
                                    TrackEventData track_event) {
-    uint32_t offset = variadic_queue_.Append(std::move(track_event));
-    AppendNonFtraceEvent(timestamp, offset, EventType::kTrackEvent);
+    auto offset_and_comp = variadic_queue_.Append(std::move(track_event));
+    AppendNonFtraceEvent(timestamp, offset_and_comp, EventType::kTrackEvent);
   }
 
   inline void PushFtraceEvent(uint32_t cpu,
@@ -153,10 +154,10 @@ class TraceSorter {
                               TraceBlobView event,
                               PacketSequenceState* state) {
     auto* queue = GetQueue(cpu + 1);
-    uint32_t offset = variadic_queue_.Append(
+    auto offset_and_comp = variadic_queue_.Append(
         FtraceEventData{std::move(event), state->current_generation()});
     queue->Append(TimestampedDescriptor{
-        timestamp, Descriptor(offset, EventType::kFtraceEvent)});
+        timestamp, Descriptor(EventType::kFtraceEvent, offset_and_comp)});
     UpdateGlobalTs(queue);
   }
   inline void PushInlineFtraceEvent(uint32_t cpu,
@@ -170,9 +171,9 @@ class TraceSorter {
     // merge-sort fashion
     // // instead.
     auto* queue = GetQueue(cpu + 1);
-    uint32_t offset = variadic_queue_.Append(inline_sched_switch);
+    auto offset_and_comp = variadic_queue_.Append(inline_sched_switch);
     queue->Append(TimestampedDescriptor{
-        timestamp, Descriptor(offset, EventType::kInlineSchedSwitch)});
+        timestamp, Descriptor(EventType::kInlineSchedSwitch, offset_and_comp)});
     UpdateGlobalTs(queue);
   }
   inline void PushInlineFtraceEvent(uint32_t cpu,
@@ -180,9 +181,9 @@ class TraceSorter {
                                     InlineSchedWaking inline_sched_waking) {
     auto* queue = GetQueue(cpu + 1);
 
-    uint32_t offset = variadic_queue_.Append(inline_sched_waking);
+    auto offset_and_comp = variadic_queue_.Append(inline_sched_waking);
     queue->Append(TimestampedDescriptor{
-        timestamp, Descriptor(offset, EventType::kInlineSchedWaking)});
+        timestamp, Descriptor(EventType::kInlineSchedWaking, offset_and_comp)});
     UpdateGlobalTs(queue);
   }
 
@@ -211,27 +212,44 @@ class TraceSorter {
   int64_t max_timestamp() const { return global_max_ts_; }
 
  private:
-  // Stores offset and type of metadata.
+  // Stores offset, type of metadata and whether this object is stored as
+  // compressed or uncompressed.
+  // {.. offset (59 bits) ..|.. type (4 bits) ..|.. compressed( 1 bit)}
   struct Descriptor {
    public:
     static constexpr uint8_t kTypeBits = 4;
-    static constexpr uint64_t kTypeMask = (1 << kTypeBits) - 1;
-    static constexpr uint64_t kOffsetShift = kTypeBits;
+    static constexpr uint8_t kCompressionBits = 1;
+    static constexpr uint64_t kTypeMask = ((1 << kTypeBits) - 1)
+                                          << kCompressionBits;
+    static constexpr uint64_t kCompressionMask = 1;
+    static constexpr uint64_t kOffsetShift = kTypeBits + kCompressionBits;
     static constexpr uint64_t kMaxType = kTypeMask;
 
     static_assert(static_cast<uint8_t>(EventType::kSize) <= kTypeMask,
                   "Too many bits for type");
 
-    Descriptor(uint32_t offset, EventType type)
+    Descriptor(uint32_t offset, EventType type, bool compressed)
         : packed_value_((static_cast<uint64_t>(offset) << kOffsetShift) |
-                        static_cast<uint64_t>(type)) {}
+                        (static_cast<uint64_t>(type) << kCompressionBits) |
+                        static_cast<uint64_t>(compressed)) {}
+
+    Descriptor(EventType type,
+               trace_sorter_internal::OffsetAndTBVCompression offset_and_comp)
+        : Descriptor(offset_and_comp.offset,
+                     type,
+                     offset_and_comp.tbv_compressed) {}
 
     uint32_t offset() const {
       return static_cast<uint32_t>(packed_value_ >> kOffsetShift);
     }
 
     EventType type() const {
-      return static_cast<EventType>(packed_value_ & kTypeMask);
+      return static_cast<EventType>((packed_value_ & kTypeMask) >>
+                                    kCompressionBits);
+    }
+
+    bool TraceBlobViewCompressed() const {
+      return static_cast<bool>(packed_value_ & kCompressionMask);
     }
 
    private:
@@ -314,11 +332,12 @@ class TraceSorter {
     return &queues_[index];
   }
 
-  inline void AppendNonFtraceEvent(int64_t ts,
-                                   uint32_t offset,
-                                   EventType type) {
+  inline void AppendNonFtraceEvent(
+      int64_t ts,
+      trace_sorter_internal::OffsetAndTBVCompression offset_and_comp,
+      EventType type) {
     Queue* queue = GetQueue(0);
-    queue->Append(TimestampedDescriptor{ts, Descriptor{offset, type}});
+    queue->Append(TimestampedDescriptor{ts, Descriptor{type, offset_and_comp}});
     UpdateGlobalTs(queue);
   }
 
@@ -332,7 +351,9 @@ class TraceSorter {
 
   template <typename T>
   T EvictTypedVariadic(const TimestampedDescriptor& ts_desc) {
-    return variadic_queue_.Evict<T>(ts_desc.descriptor.offset());
+    return variadic_queue_.Evict<T>(
+        {ts_desc.descriptor.offset(),
+         ts_desc.descriptor.TraceBlobViewCompressed()});
   }
 
   void EvictVariadic(const TimestampedDescriptor& ts_desc);
