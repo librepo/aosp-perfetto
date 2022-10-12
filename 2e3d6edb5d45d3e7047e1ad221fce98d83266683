@@ -50,6 +50,46 @@
       "message": "The name of the function may have been a poor choice. It is \"last\" as in \"most recent\", not as in \"final\". It is intended to fill NULLs in rows with the value of the \"most recent\" row containing a non-null value. So, it doesn\u0027t really make sense to use it in a forward-looking window.",
       "revId": "2e3d6edb5d45d3e7047e1ad221fce98d83266683",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a9530ee_8c210820",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-12T11:27:09Z",
+      "side": 1,
+      "message": "Small nit but Pascal\u0027s comment is more important.",
+      "revId": "2e3d6edb5d45d3e7047e1ad221fce98d83266683",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2ac0d99_201b88ab",
+        "filename": "test/trace_processor/functions/index",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-12T11:27:09Z",
+      "side": 1,
+      "message": "Can we suffix with textproto instead? And put in common?",
+      "range": {
+        "startLine": 1,
+        "startChar": 6,
+        "endLine": 1,
+        "endChar": 8
+      },
+      "revId": "2e3d6edb5d45d3e7047e1ad221fce98d83266683",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
