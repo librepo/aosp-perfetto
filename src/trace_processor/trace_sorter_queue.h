@@ -32,6 +32,11 @@ namespace trace_sorter_internal {
 // not overuse memory for small traces.
 static constexpr uint32_t kDefaultSize = 1 * 1024 * 1024;  // 1MB
 
+struct OffsetAndCompression {
+  uint32_t offset;
+  bool tbv_compressed;
+};
+
 // Used for storing the data for all different packet data types.
 class VariadicQueue {
  public:
@@ -53,7 +58,7 @@ class VariadicQueue {
 
   // Moves packet data type to the end of the queue storage.
   template <typename T>
-  uint32_t Append(T value) {
+  OffsetAndCompression Append(T value) {
     PERFETTO_DCHECK(!mem_blocks_.empty());
 
     uint64_t size = Block::AppendSize<T>(value);
@@ -62,16 +67,19 @@ class VariadicQueue {
     }
     auto& back_block = mem_blocks_.back();
     PERFETTO_DCHECK(back_block.HasSpace(size));
-    return GlobalMemOffsetFromLastBlockOffset(
-        back_block.Append(std::move(value)));
+    OffsetAndCompression offset_and_comp = back_block.Append(std::move(value));
+    return {GlobalMemOffsetFromLastBlockOffset(offset_and_comp.offset),
+            offset_and_comp.tbv_compressed};
   }
 
   // Moves object out of queue storage.
   template <typename T>
-  T Evict(uint32_t global_offset) {
-    uint32_t block = (global_offset / block_size_) - deleted_blocks_;
-    uint32_t block_offset = global_offset % block_size_;
-    return mem_blocks_[block].Evict<T>(block_offset);
+  T Evict(OffsetAndCompression offset_and_tbv_compressed) {
+    uint32_t offset = offset_and_tbv_compressed.offset;
+    uint32_t block = (offset / block_size_) - deleted_blocks_;
+    uint32_t block_offset = offset % block_size_;
+    return mem_blocks_[block].Evict<T>(
+        {block_offset, offset_and_tbv_compressed.tbv_compressed});
   }
 
   // Clears the empty front of queue storage.
@@ -105,7 +113,7 @@ class VariadicQueue {
     bool HasSpace(uint64_t size) const { return size <= size_ - offset_; }
 
     template <typename T>
-    uint32_t Append(T value) {
+    OffsetAndCompression Append(T value) {
       static_assert(alignof(T) <= 8,
                     "Class must have at most 8 byte alignment");
       PERFETTO_DCHECK(offset_ % 8 == 0);
@@ -117,26 +125,30 @@ class VariadicQueue {
 #if PERFETTO_DCHECK_IS_ON()
       ptr = AppendUnchecked(ptr, TypedMemoryAccessor<T>::AppendSize(value));
 #endif
-      ptr = TypedMemoryAccessor<T>::Append(ptr, std::move(value));
+      auto ptr_and_comp =
+          TypedMemoryAccessor<T>::Append(ptr, std::move(value), &blobs_);
+      ptr = ptr_and_comp.ptr;
       num_elements_++;
 
       auto cur_offset = offset_;
       offset_ = static_cast<uint32_t>(base::AlignUp<8>(static_cast<uint32_t>(
           ptr - reinterpret_cast<char*>(storage_.get()))));
-      return cur_offset;
+      return {cur_offset, ptr_and_comp.tbv_compressed};
     }
 
     template <typename T>
-    T Evict(uint32_t offset) {
-      PERFETTO_DCHECK(offset < size_);
-      PERFETTO_DCHECK(offset % 8 == 0);
+    T Evict(OffsetAndCompression offset_and_comp) {
+      PERFETTO_DCHECK(offset_and_comp.offset < size_);
+      PERFETTO_DCHECK(offset_and_comp.offset % 8 == 0);
 
-      char* ptr = reinterpret_cast<char*>(storage_.get()) + offset;
+      char* ptr =
+          reinterpret_cast<char*>(storage_.get()) + offset_and_comp.offset;
       uint64_t size = 0;
 #if PERFETTO_DCHECK_IS_ON()
       size = EvictUnchecked<uint64_t>(&ptr);
 #endif
-      T value = TypedMemoryAccessor<T>::Evict(ptr);
+      T value = TypedMemoryAccessor<T>::Evict(
+          ptr, offset_and_comp.tbv_compressed, &blobs_);
       PERFETTO_DCHECK(size == TypedMemoryAccessor<T>::AppendSize(value));
       num_elements_evicted_++;
       return value;
@@ -164,9 +176,11 @@ class VariadicQueue {
     uint32_t num_elements_ = 0;
     uint32_t num_elements_evicted_ = 0;
 
+    std::vector<RefPtr<TraceBlob>> blobs_;
     base::AlignedUniquePtr<uint64_t> storage_;
   };
 
+ private:
   explicit VariadicQueue(uint32_t block_size) : block_size_(block_size) {
     mem_blocks_.emplace_back(Block(block_size_));
   }
