@@ -33,6 +33,115 @@
       "message": "I would ask Anna to do the first pass. I\u0027ll do a pass once Anna takes a look.",
       "revId": "8f17d0bd77e4bc2e6c1c9877b282aba379f7a211",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ff72fe0_f674e018",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-10-12T09:34:49Z",
+      "side": 1,
+      "message": "Could you please explain further why do you need to do this change? Maybe show the next CL, that would use this refactor.",
+      "revId": "8f17d0bd77e4bc2e6c1c9877b282aba379f7a211",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2c397eb_eafaca56",
+        "filename": "src/trace_processor/importers/proto/content_analyzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-10-12T09:34:49Z",
+      "side": 1,
+      "message": "You don\u0027t need to add the description of object when type is self-explanatory",
+      "range": {
+        "startLine": 45,
+        "startChar": 17,
+        "endLine": 45,
+        "endChar": 27
+      },
+      "revId": "8f17d0bd77e4bc2e6c1c9877b282aba379f7a211",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bab1596_fe0bc54c",
+        "filename": "src/trace_processor/importers/proto/metadata_module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-10-12T09:34:49Z",
+      "side": 1,
+      "message": "not needed",
+      "range": {
+        "startLine": 52,
+        "startChar": 17,
+        "endLine": 52,
+        "endChar": 27
+      },
+      "revId": "8f17d0bd77e4bc2e6c1c9877b282aba379f7a211",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77448977_5976873f",
+        "filename": "src/trace_processor/importers/proto/proto_importer_module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-10-12T09:34:49Z",
+      "side": 1,
+      "message": "Not needed",
+      "range": {
+        "startLine": 34,
+        "startChar": 17,
+        "endLine": 34,
+        "endChar": 27
+      },
+      "revId": "8f17d0bd77e4bc2e6c1c9877b282aba379f7a211",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c7f69bb_31c3d386",
+        "filename": "src/trace_processor/importers/proto/system_probes_module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-10-12T09:34:49Z",
+      "side": 1,
+      "message": "I don\u0027t think this is needed",
+      "range": {
+        "startLine": 43,
+        "startChar": 17,
+        "endLine": 43,
+        "endChar": 27
+      },
+      "revId": "8f17d0bd77e4bc2e6c1c9877b282aba379f7a211",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
