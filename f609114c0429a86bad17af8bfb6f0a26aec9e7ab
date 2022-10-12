@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c04d4ef_ed94fff6",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-12T12:26:23Z",
+      "side": 1,
+      "message": "I would put the IFNULL inside DUR_OF_PROCESS_RUNNING_CONCURRENT_TO_LAUNCH",
+      "range": {
+        "startLine": 312,
+        "startChar": 13,
+        "endLine": 313,
+        "endChar": 90
+      },
+      "revId": "f609114c0429a86bad17af8bfb6f0a26aec9e7ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbf7f8b3_698d67d9",
+        "filename": "src/trace_processor/metrics/sql/android/startup/system_state.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-12T12:26:23Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be necessary once you delete the fields.",
+      "range": {
+        "startLine": 42,
+        "startChar": 31,
+        "endLine": 50,
+        "endChar": 2
+      },
+      "revId": "f609114c0429a86bad17af8bfb6f0a26aec9e7ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
