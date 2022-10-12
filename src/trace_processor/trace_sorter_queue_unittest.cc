@@ -33,61 +33,62 @@ using ::testing::_;
 TEST(VariadicQueueUnittest, AddAndEvict) {
   VariadicQueue queue =
       VariadicQueue::VariadicQueueForTesting(8 + RESERVED_SIZE_BYTES);
-  auto offset = queue.Append<int64_t>(10);
-  int64_t evicted_val = queue.Evict<int64_t>(offset);
+  auto offset = queue.Append<int64_t>(10).offset;
+  int64_t evicted_val = queue.Evict<int64_t>({offset, false});
   ASSERT_EQ(evicted_val, 10l);
 }
 
 TEST(VariadicQueueUnittest, AddAndEvictFirstElement) {
   VariadicQueue queue =
       VariadicQueue::VariadicQueueForTesting(8 + RESERVED_SIZE_BYTES);
-  auto offset1 = queue.Append<int64_t>(10);
-  auto offset2 = queue.Append<int64_t>(20);
-  ASSERT_EQ(queue.Evict<int64_t>(offset1), 10);
-  ASSERT_EQ(queue.Evict<int64_t>(offset2), 20);
+  auto offset1 = queue.Append<int64_t>(10).offset;
+  auto offset2 = queue.Append<int64_t>(20).offset;
+  ASSERT_EQ(queue.Evict<int64_t>({offset1, false}), 10);
+  ASSERT_EQ(queue.Evict<int64_t>({offset2, false}), 20);
 }
 
 TEST(VariadicQueueUnittest, AppendAfterEviction) {
   VariadicQueue queue =
       VariadicQueue::VariadicQueueForTesting(8 + RESERVED_SIZE_BYTES);
-  auto offset = queue.Append<int64_t>(10);
-  ASSERT_EQ(queue.Evict<int64_t>(offset), 10);
-  offset = queue.Append<int64_t>(20);
-  ASSERT_EQ(queue.Evict<int64_t>(offset), 20);
+  auto offset = queue.Append<int64_t>(10).offset;
+  ASSERT_EQ(queue.Evict<int64_t>({offset, false}), 10);
+  offset = queue.Append<int64_t>(20).offset;
+  ASSERT_EQ(queue.Evict<int64_t>({offset, false}), 20);
 }
 
 TEST(VariadicQueueUnittest, FreeAllMemory) {
   VariadicQueue queue =
       VariadicQueue::VariadicQueueForTesting(8 + RESERVED_SIZE_BYTES);
-  auto offset1 = queue.Append<int64_t>(10);
-  auto offset2 = queue.Append<int64_t>(20);
-  ASSERT_EQ(queue.Evict<int64_t>(offset1), 10);
-  ASSERT_EQ(queue.Evict<int64_t>(offset2), 20);
+  auto offset1 = queue.Append<int64_t>(10).offset;
+  auto offset2 = queue.Append<int64_t>(20).offset;
+  ASSERT_EQ(queue.Evict<int64_t>({offset1, false}), 10);
+  ASSERT_EQ(queue.Evict<int64_t>({offset2, false}), 20);
   queue.FreeMemory();
 }
 
 TEST(VariadicQueueUnittest, FreeMemoryPartially) {
   VariadicQueue queue =
       VariadicQueue::VariadicQueueForTesting(8 + RESERVED_SIZE_BYTES);
-  uint32_t offset1 = queue.Append<int64_t>(10);
-  uint32_t offset2 = queue.Append<int64_t>(20);
-  ASSERT_EQ(queue.Evict<int64_t>(offset1), 10);
+  uint32_t offset1 = queue.Append<int64_t>(10).offset;
+  uint32_t offset2 = queue.Append<int64_t>(20).offset;
+  ASSERT_EQ(queue.Evict<int64_t>({offset1, false}), 10);
   queue.FreeMemory();
-  ASSERT_EQ(queue.Evict<int64_t>(offset2), 20);
+  ASSERT_EQ(queue.Evict<int64_t>({offset2, false}), 20);
   queue.FreeMemory();
 }
 
 TEST(VariadicQueueUnittest, AppendDifferentSizes) {
   VariadicQueue queue =
       VariadicQueue::VariadicQueueForTesting(8 + RESERVED_SIZE_BYTES);
-  uint32_t offset_long_long = queue.Append<int64_t>(10);
-  uint32_t offset_int = queue.Append<int32_t>(20);
-  uint32_t offset_short = queue.Append<int16_t>(30);
-  uint32_t offset_char = queue.Append<char>('s');
-  ASSERT_EQ(queue.Evict<int64_t>(offset_long_long), 10l);
-  ASSERT_EQ(queue.Evict<int32_t>(offset_int), 20);
-  ASSERT_EQ(queue.Evict<int16_t>(offset_short), static_cast<int16_t>(30));
-  ASSERT_EQ(queue.Evict<char>(offset_char), 's');
+  uint32_t offset_long_long = queue.Append<int64_t>(10).offset;
+  uint32_t offset_int = queue.Append<int32_t>(20).offset;
+  uint32_t offset_short = queue.Append<int16_t>(30).offset;
+  uint32_t offset_char = queue.Append<char>('s').offset;
+  ASSERT_EQ(queue.Evict<int64_t>({offset_long_long, false}), 10l);
+  ASSERT_EQ(queue.Evict<int32_t>({offset_int, false}), 20);
+  ASSERT_EQ(queue.Evict<int16_t>({offset_short, false}),
+            static_cast<int16_t>(30));
+  ASSERT_EQ(queue.Evict<char>({offset_char, false}), 's');
 }
 
 }  // namespace trace_sorter_internal
