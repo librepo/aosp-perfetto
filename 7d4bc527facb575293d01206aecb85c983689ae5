@@ -117,6 +117,30 @@
       },
       "revId": "7d4bc527facb575293d01206aecb85c983689ae5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b023b93_7c5878a1",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1175,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2022-10-12T14:42:08Z",
+      "side": 1,
+      "message": "Hm, I see the problem.\n\nI\u0027m afraid the lock order inversion is inevitable in the current setup. Consider a function f() that runs under a lock (say, f_lock) and is instrumented with trace events. Then we have:\n1) Perfetto thread locks shared state lock -\u003e calls OnSetup -\u003e calls f() -\u003e locks f_lock.\n2) Some other thread calls f() -\u003e locks f_lock -\u003e emits a trace event -\u003e locks shared state lock.\n\nWhatever we do on Perfetto side, as long as we keep the shared state lock around OnSetup, the lock order inversion is there, so there\u0027s always a potential deadlock.\n\nThe only way to deal with this that I see is to require Perfetto embedders to protect their state explicitly, using their own locks, including from OnSetup etc. Then we can remove the shared state lock around OnSetup.\n\nI actually think there\u0027s a problem in the code you pointed to. It uses GetDataSourceLocked() to manage concurrent access to GpuDataSource data members, but this is not guaranteed. According to GetDataSourceLocked description [1], it guarantees that the datasource will not be deleted while locked, nothing else. When we\u0027re using it to protect individual data source members, we\u0027re basically exploiting the internal Perfetto lock for the purpose it wasn\u0027t intended for. Also the fact that Perfetto uses the same lock to run OnSetup is just a coincidence and implementation detail. I don\u0027t think any non-Perfetto code should rely on that.\n\nLet me know if this make sense to you. I can also summarize my point in a doc to have a wider discussion if necessary.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/include/perfetto/tracing/data_source.h;l\u003d241?q\u003dgetdatasourcelocked\u0026ss\u003dchromium%2Fchromium%2Fsrc",
+      "parentUuid": "8c334f70_cf4b8ac8",
+      "range": {
+        "startLine": 1175,
+        "startChar": 17,
+        "endLine": 1175,
+        "endChar": 24
+      },
+      "revId": "7d4bc527facb575293d01206aecb85c983689ae5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
