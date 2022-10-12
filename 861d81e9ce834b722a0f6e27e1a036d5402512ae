@@ -16,6 +16,24 @@
       "message": "So this will sometimes now be the Chrome_IOThread and sometimes the compositor if we don\u0027t have a post task? Or will this be where the IO thread first handles the batch of messages?",
       "revId": "861d81e9ce834b722a0f6e27e1a036d5402512ae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d9d3da6_4b9fc7bb",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_input_to_browser_intervals_template.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-10-12T12:07:34Z",
+      "side": 0,
+      "message": "This will now select the max flow_out slice, which should either be sequence manager post task on the main thread or on the IO thread.",
+      "parentUuid": "794a6e17_cb1f78a0",
+      "revId": "861d81e9ce834b722a0f6e27e1a036d5402512ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
