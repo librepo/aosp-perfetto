@@ -143,6 +143,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c002d79_273f4493",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-12T11:28:19Z",
+      "side": 1,
+      "message": "See below.",
+      "parentUuid": "b8db9aa9_f4ea1c12",
+      "revId": "fc2a972f981fa37c3acb2e92d77610efede1e0a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93a83580_0a53fae1",
