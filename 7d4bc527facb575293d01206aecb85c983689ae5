@@ -93,6 +93,30 @@
       },
       "revId": "7d4bc527facb575293d01206aecb85c983689ae5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c334f70_cf4b8ac8",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1175,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-10-12T02:31:17Z",
+      "side": 1,
+      "message": "Yes, trace points do run concurrently, but I was specifically thinking about the case where a trace point looks up the shared data source state via `GetDataSourceLocked()`, e.g.:\n\nhttps://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/mesa/src/tool/pps/pps_datasource.cc;drc\u003d21a1c6995c3ee0fa8374247914784f083919150f;l\u003d360\n\nIt seems reasonable to assume that that shared state is protected from concurrent modification from OnSetup/OnStart.",
+      "parentUuid": "22e5e384_63dd6fd3",
+      "range": {
+        "startLine": 1175,
+        "startChar": 17,
+        "endLine": 1175,
+        "endChar": 24
+      },
+      "revId": "7d4bc527facb575293d01206aecb85c983689ae5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
