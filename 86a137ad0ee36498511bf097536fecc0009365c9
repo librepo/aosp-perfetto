@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b914cdbe_a6bcfa03",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-12T12:27:01Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be here. I would put this in the SystemState message.",
+      "range": {
+        "startLine": 33,
+        "startChar": 59,
+        "endLine": 35,
+        "endChar": 38
+      },
+      "revId": "86a137ad0ee36498511bf097536fecc0009365c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0fd0038_f712d58b",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-12T12:27:01Z",
+      "side": 1,
+      "message": "You should probably deprecate these fields TBH. No need to have both these and new ones.",
+      "range": {
+        "startLine": 183,
+        "startChar": 23,
+        "endLine": 189,
+        "endChar": 0
+      },
+      "revId": "86a137ad0ee36498511bf097536fecc0009365c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
