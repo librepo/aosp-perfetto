@@ -16,6 +16,23 @@
       "message": "We should remake riscv support patch for \"src/profiling/perf/regs_parsing.cc\".",
       "revId": "d8a1d1793e0f7352618437f5f78cdcabc00c7181",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04e4f82d_b6ceb918",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1969641
+      },
+      "writtenOn": "2022-10-12T02:28:07Z",
+      "side": 1,
+      "message": "hello",
+      "revId": "d8a1d1793e0f7352618437f5f78cdcabc00c7181",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
