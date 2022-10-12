@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcd3f0cb_cf440c08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2022-10-12T07:22:05Z",
+      "side": 1,
+      "message": "LAST_NON_NULL seems to be broken. AFAICT my new test should pass, right? Issue is in the LastNonNullInverse function. Happy to send a patch if we agree this is indeed a bug.",
+      "revId": "2e3d6edb5d45d3e7047e1ad221fce98d83266683",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
