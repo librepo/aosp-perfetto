@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f89bd35e_10c0ff80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-10-12T20:15:55Z",
+      "side": 1,
+      "message": "UI side lgtm % nits, I didn\u0027t look at the C++ at all though.\nLooks like lalitm@ +1 for that though so with mine that makes +2 ;)",
+      "revId": "410d82f49616db26b94643467eb5ae81dddf1f72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8c57d55_c633eb9c",
+        "filename": "ui/src/common/engine.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-10-12T20:15:55Z",
+      "side": 1,
+      "message": "nit: left over?",
+      "revId": "410d82f49616db26b94643467eb5ae81dddf1f72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75ca6f56_212b7693",
+        "filename": "ui/src/common/metatracing.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-10-12T20:15:55Z",
+      "side": 1,
+      "message": "nit: interface unless there is some reason it has to be type I\u0027m missing in which this is fine.",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 4
+      },
+      "revId": "410d82f49616db26b94643467eb5ae81dddf1f72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
