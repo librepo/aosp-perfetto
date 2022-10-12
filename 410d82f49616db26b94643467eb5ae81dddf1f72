@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7441daa0_6b0b17cf",
+        "filename": "ui/src/common/engine.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-10-12T21:26:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8c57d55_c633eb9c",
+      "revId": "410d82f49616db26b94643467eb5ae81dddf1f72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75ca6f56_212b7693",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-10-12T20:15:55Z",
       "side": 1,
       "message": "nit: interface unless there is some reason it has to be type I\u0027m missing in which this is fine.",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 4
+      },
+      "revId": "410d82f49616db26b94643467eb5ae81dddf1f72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "615e8e2e_53271ddc",
+        "filename": "ui/src/common/metatracing.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-10-12T21:26:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75ca6f56_212b7693",
       "range": {
         "startLine": 66,
         "startChar": 0,
