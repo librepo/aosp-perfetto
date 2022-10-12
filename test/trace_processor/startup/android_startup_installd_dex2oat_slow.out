@@ -26,6 +26,8 @@ android_startup {
       installd_running: false
       broadcast_dispatched_count: 0
       broadcast_received_count: 0
+      installd_dur_ns: 0
+       dex2oat_dur_ns: 0
     }
   }
   startup {
@@ -41,6 +43,7 @@ android_startup {
         interruptible_sleep_dur_ns: 0
         uninterruptible_io_sleep_dur_ns: 0
         uninterruptible_non_io_sleep_dur_ns: 0
+        installd_dur_ns: 0
       }
       other_processes_spawned_count: 0
       dur_ms: 100000.0
@@ -56,6 +59,8 @@ android_startup {
       broadcast_dispatched_count: 0
       broadcast_received_count: 0
       most_active_non_launch_processes: "dex2oat64"
+      installd_dur_ns: 5000000000
+      dex2oat_dur_ns: 5000000000
     }
     slow_start_reason: "dex2oat running during launch"
   }
@@ -87,6 +92,8 @@ android_startup {
       broadcast_dispatched_count: 0
       broadcast_received_count: 0
       most_active_non_launch_processes: "installd"
+      installd_dur_ns: 5000000000
+       dex2oat_dur_ns: 0
     }
     slow_start_reason: "installd running during launch"
   }
@@ -119,6 +126,8 @@ android_startup {
       broadcast_received_count: 0
       most_active_non_launch_processes: "dex2oat64"
       most_active_non_launch_processes: "installd"
+      installd_dur_ns: 5000000000
+      dex2oat_dur_ns: 5000000000
     }
     slow_start_reason: "dex2oat running during launch"
     slow_start_reason: "installd running during launch"
