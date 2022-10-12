@@ -174,8 +174,13 @@ SELECT
         ),
         'uninterruptible_non_io_sleep_dur_ns', IFNULL(
           MAIN_THREAD_TIME_FOR_LAUNCH_STATE_AND_IO_WAIT(launches.id, 'D*', false), 0
+        ),
+        'installd_dur_ns', IFNULL(
+          DUR_OF_PROCESS_RUNNING_CONCURRENT_TO_LAUNCH(launches.id, '*installd'), 0
+        ),
+        'dex2oat_dur_ns', IFNULL(
+          DUR_OF_PROCESS_RUNNING_CONCURRENT_TO_LAUNCH(launches.id, '*dex2oat64'), 0
         )
-
       ),
       'mcycles_by_core_type', NULL_IF_EMPTY(AndroidStartupMetric_McyclesByCoreType(
         'little', MCYCLES_FOR_LAUNCH_AND_CORE_TYPE(launches.id, 'little'),

@@ -12,6 +12,8 @@ android_startup {
         interruptible_sleep_dur_ns: 0
         uninterruptible_io_sleep_dur_ns: 0
         uninterruptible_non_io_sleep_dur_ns: 0
+        installd_dur_ns: 0
+        dex2oat_dur_ns: 0
       }
       other_processes_spawned_count: 0
       dur_ms: 0.0001
@@ -41,6 +43,8 @@ android_startup {
         interruptible_sleep_dur_ns: 0
         uninterruptible_io_sleep_dur_ns: 0
         uninterruptible_non_io_sleep_dur_ns: 0
+        installd_dur_ns: 0
+        dex2oat_dur_ns: 5
       }
       other_processes_spawned_count: 0
       dur_ms: 0.0001
@@ -71,6 +75,8 @@ android_startup {
         interruptible_sleep_dur_ns: 0
         uninterruptible_io_sleep_dur_ns: 0
         uninterruptible_non_io_sleep_dur_ns: 0
+        installd_dur_ns: 5
+        dex2oat_dur_ns: 0
       }
       other_processes_spawned_count: 0
       dur_ms: 0.0001
@@ -101,6 +107,8 @@ android_startup {
         interruptible_sleep_dur_ns: 0
         uninterruptible_io_sleep_dur_ns: 0
         uninterruptible_non_io_sleep_dur_ns: 0
+        installd_dur_ns: 5
+        dex2oat_dur_ns: 5
       }
       other_processes_spawned_count: 0
       dur_ms: 0.0001
