@@ -22,6 +22,30 @@
       },
       "revId": "2344eee47efb8752f021544b4e264d093f5ed7bb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efb00e90_3ba03ccc",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2022-10-12T13:38:41Z",
+      "side": 1,
+      "message": "_wfopen is a Microsoft extension because fopen on windows only takes ANSI or OEM codepages (AFAICT for backwards compatibility reasons) [1].\n\nI am no expert at all here, but from a quick read it seems that the encoding of the filename param for fopen depends on various things on linux, system encoding (usually UTF-8) encoding specified while mounting the filesystem, it gets really complicated real quick :S. \n\nLooking at the existing ExportJson function we just used fopen, so I wonder if we are over engineering things here. I think it might sense to use _wfopen on Windows and fopen for the rest. Joseph do you have any other suggestion?\n\nAs for the function we could have\nbase::ScopedFstream OpenFStreamFromSqliteString(sqlite3_value*)\n\nwe could probably reuse it in ExportJson\n\nWDYT?\n\n[1] https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/fopen-wfopen",
+      "parentUuid": "90cf67bb_f5426e00",
+      "range": {
+        "startLine": 490,
+        "startChar": 0,
+        "endLine": 504,
+        "endChar": 0
+      },
+      "revId": "2344eee47efb8752f021544b4e264d093f5ed7bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
