@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90c0d10f_9f744368",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank.sql",
+        "patchSetId": 17
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-10-12T16:59:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ab1efa2_bd1281fd",
+      "revId": "decebaabd57465893331e58000e0126e727d2d4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8245f44a_51e5dd12",
@@ -41,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cc10ca1_ed22bef8",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank.sql",
+        "patchSetId": 17
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-10-12T16:59:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8245f44a_51e5dd12",
+      "range": {
+        "startLine": 49,
+        "startChar": 3,
+        "endLine": 49,
+        "endChar": 50
+      },
+      "revId": "decebaabd57465893331e58000e0126e727d2d4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0cf21679_3b2cd0a3",
@@ -54,6 +96,30 @@
       "writtenOn": "2022-10-12T01:28:12Z",
       "side": 1,
       "message": "nit: remove extra spaces here and below.",
+      "range": {
+        "startLine": 22,
+        "startChar": 75,
+        "endLine": 22,
+        "endChar": 76
+      },
+      "revId": "decebaabd57465893331e58000e0126e727d2d4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "494dac19_84641238",
+        "filename": "src/trace_processor/metrics/sql/chrome/vsync_intervals.sql",
+        "patchSetId": 17
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-10-12T16:59:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cf21679_3b2cd0a3",
       "range": {
         "startLine": 22,
         "startChar": 75,
