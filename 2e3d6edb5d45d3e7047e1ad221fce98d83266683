@@ -16,6 +16,40 @@
       "message": "LAST_NON_NULL seems to be broken. AFAICT my new test should pass, right? Issue is in the LastNonNullInverse function. Happy to send a patch if we agree this is indeed a bug.",
       "revId": "2e3d6edb5d45d3e7047e1ad221fce98d83266683",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c106bcad_f87d22e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078923
+      },
+      "writtenOn": "2022-10-12T10:08:12Z",
+      "side": 1,
+      "message": "To \"fix\" this issue you would need to keep track of the value for every row in the window in the aggregation context. This was too expensive for the problem this function was solving: fill in null values with the most recent previous row\u0027s value, where the value was not null.\nWhat is the problem you wish to use this function for?",
+      "revId": "2e3d6edb5d45d3e7047e1ad221fce98d83266683",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ff3828f_7312fa96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078923
+      },
+      "writtenOn": "2022-10-12T10:08:12Z",
+      "side": 1,
+      "message": "The name of the function may have been a poor choice. It is \"last\" as in \"most recent\", not as in \"final\". It is intended to fill NULLs in rows with the value of the \"most recent\" row containing a non-null value. So, it doesn\u0027t really make sense to use it in a forward-looking window.",
+      "revId": "2e3d6edb5d45d3e7047e1ad221fce98d83266683",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
