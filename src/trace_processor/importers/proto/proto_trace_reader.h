@@ -59,6 +59,7 @@ class ProtoTraceReader : public ChunkedTraceReader {
   // ChunkedTraceReader implementation.
   util::Status Parse(TraceBlobView) override;
   void NotifyEndOfFile() override;
+  void Flush() override;
 
  private:
   using ConstBytes = protozero::ConstBytes;
@@ -88,6 +89,7 @@ class ProtoTraceReader : public ChunkedTraceReader {
   TraceProcessorContext* context_;
 
   ProtoTraceTokenizer tokenizer_;
+  std::unique_ptr<TraceSorter> sorter_;
 
   // Temporary. Currently trace packets do not have a timestamp, so the
   // timestamp given is latest_timestamp_.

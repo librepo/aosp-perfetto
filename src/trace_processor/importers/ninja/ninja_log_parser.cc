@@ -176,6 +176,7 @@ void NinjaLogParser::NotifyEndOfFile() {
                                 name_id, dur_ns);
   }
 }
+void NinjaLogParser::Flush() {}
 
 }  // namespace trace_processor
 }  // namespace perfetto

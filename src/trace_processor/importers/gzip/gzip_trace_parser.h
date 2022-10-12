@@ -34,6 +34,7 @@ class GzipTraceParser : public ChunkedTraceReader {
   // ChunkedTraceReader implementation
   util::Status Parse(TraceBlobView) override;
   void NotifyEndOfFile() override;
+  void Flush() override;
 
   util::Status ParseUnowned(const uint8_t*, size_t);
 

@@ -44,6 +44,8 @@ class ChunkedTraceReader {
 
   // Called after the last Parse() call.
   virtual void NotifyEndOfFile() = 0;
+
+  virtual void Flush() = 0;
 };
 
 }  // namespace trace_processor

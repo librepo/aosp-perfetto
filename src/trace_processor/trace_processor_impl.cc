@@ -972,20 +972,21 @@ void TraceProcessorImpl::RegisterView(const View& view) {
 
 TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
     : TraceProcessorStorageImpl(cfg) {
-  context_.fuchsia_trace_tokenizer.reset(new FuchsiaTraceTokenizer(&context_));
-  context_.fuchsia_trace_parser.reset(new FuchsiaTraceParser(&context_));
+  context_.fuchsia_trace_tokenizer =
+      std::make_shared<FuchsiaTraceTokenizer>(&context_);
 
-  context_.systrace_trace_parser.reset(new SystraceTraceParser(&context_));
+  context_.systrace_trace_parser =
+      std::make_shared<SystraceTraceParser>(&context_);
 
   if (util::IsGzipSupported()) {
-    context_.gzip_trace_parser.reset(new GzipTraceParser(&context_));
-    context_.android_bugreport_parser.reset(
-        new AndroidBugreportParser(&context_));
+    context_.gzip_trace_parser = std::make_shared<GzipTraceParser>(&context_);
+    context_.android_bugreport_parser =
+        std::make_shared<AndroidBugreportParser>(&context_);
   }
 
   if (json::IsJsonSupported()) {
-    context_.json_trace_tokenizer.reset(new JsonTraceTokenizer(&context_));
-    context_.json_trace_parser.reset(new JsonTraceParser(&context_));
+    context_.json_trace_tokenizer =
+        std::make_shared<JsonTraceTokenizer>(&context_);
   }
 
   RegisterAdditionalModules(&context_);

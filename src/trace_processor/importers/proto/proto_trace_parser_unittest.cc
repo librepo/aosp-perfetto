@@ -245,8 +245,6 @@ class ProtoTraceParserTest : public ::testing::Test {
     clock_ = new ClockTracker(context_.storage.get());
     context_.clock_tracker.reset(clock_);
     context_.flow_tracker.reset(new FlowTracker(&context_));
-    context_.sorter.reset(new TraceSorter(&context_, CreateParser(),
-                                          TraceSorter::SortingMode::kFullSort));
     context_.descriptor_pool_.reset(new DescriptorPool());
 
     RegisterDefaultModules(&context_);
@@ -326,7 +324,7 @@ TEST_F(ProtoTraceParserTest, LoadSingleEvent) {
               PushSchedSwitch(10, 1000, 10, base::StringView(kProc2Name), 256,
                               32, 100, base::StringView(kProc1Name), 1024));
   Tokenize();
-  context_.sorter->ExtractEventsForced();
+  context_.chunk_reader->Flush();
 }
 
 TEST_F(ProtoTraceParserTest, LoadEventsIntoRaw) {
@@ -358,7 +356,7 @@ TEST_F(ProtoTraceParserTest, LoadEventsIntoRaw) {
   EXPECT_CALL(*process_, GetOrCreateProcess(123));
 
   Tokenize();
-  context_.sorter->ExtractEventsForced();
+  context_.chunk_reader->Flush();
 
   const auto& raw = context_.storage->raw_table();
   ASSERT_EQ(raw.row_count(), 2u);
@@ -409,7 +407,7 @@ TEST_F(ProtoTraceParserTest, LoadGenericFtrace) {
   field->set_uint_value(3);
 
   Tokenize();
-  context_.sorter->ExtractEventsForced();
+  context_.chunk_reader->Flush();
 
   const auto& raw = storage_->raw_table();
 
@@ -477,7 +475,7 @@ TEST_F(ProtoTraceParserTest, LoadMultipleEvents) {
                               32, 10, base::StringView(kProcName2), 512));
 
   Tokenize();
-  context_.sorter->ExtractEventsForced();
+  context_.chunk_reader->Flush();
 }
 
 TEST_F(ProtoTraceParserTest, LoadMultiplePackets) {
@@ -523,7 +521,7 @@ TEST_F(ProtoTraceParserTest, LoadMultiplePackets) {
               PushSchedSwitch(10, 1001, 100, base::StringView(kProcName1), 256,
                               32, 10, base::StringView(kProcName2), 512));
   Tokenize();
-  context_.sorter->ExtractEventsForced();
+  context_.chunk_reader->Flush();
 }
 
 TEST_F(ProtoTraceParserTest, RepeatedLoadSinglePacket) {
@@ -546,7 +544,7 @@ TEST_F(ProtoTraceParserTest, RepeatedLoadSinglePacket) {
               PushSchedSwitch(10, 1000, 10, base::StringView(kProcName2), 256,
                               32, 100, base::StringView(kProcName1), 1024));
   Tokenize();
-  context_.sorter->ExtractEventsForced();
+  context_.chunk_reader->Flush();
 
   bundle = trace_->add_packet()->set_ftrace_events();
   bundle->set_cpu(10);
@@ -566,7 +564,7 @@ TEST_F(ProtoTraceParserTest, RepeatedLoadSinglePacket) {
               PushSchedSwitch(10, 1001, 100, base::StringView(kProcName1), 256,
                               32, 10, base::StringView(kProcName2), 512));
   Tokenize();
-  context_.sorter->ExtractEventsForced();
+  context_.chunk_reader->Flush();
 }
 
 TEST_F(ProtoTraceParserTest, LoadCpuFreq) {
@@ -581,7 +579,7 @@ TEST_F(ProtoTraceParserTest, LoadCpuFreq) {
 
   EXPECT_CALL(*event_, PushCounter(1000, DoubleEq(2000), TrackId{0}));
   Tokenize();
-  context_.sorter->ExtractEventsForced();
+  context_.chunk_reader->Flush();
 
   EXPECT_EQ(context_.storage->cpu_counter_track_table().cpu()[0], 10u);
 }
@@ -599,7 +597,7 @@ TEST_F(ProtoTraceParserTest, LoadCpuFreqKHz) {
   EXPECT_CALL(*event_, PushCounter(static_cast<int64_t>(ts), DoubleEq(3698200u),
                                    TrackId{1u}));
   Tokenize();
-  context_.sorter->ExtractEventsForced();
+  context_.chunk_reader->Flush();
 
   EXPECT_EQ(context_.storage->track_table().row_count(), 2u);
   EXPECT_EQ(context_.storage->track_table().name().GetString(0),
@@ -621,7 +619,7 @@ TEST_F(ProtoTraceParserTest, LoadMemInfo) {
   EXPECT_CALL(*event_, PushCounter(static_cast<int64_t>(ts),
                                    DoubleEq(value * 1024.0), TrackId{0u}));
   Tokenize();
-  context_.sorter->ExtractEventsForced();
+  context_.chunk_reader->Flush();
 
   EXPECT_EQ(context_.storage->track_table().row_count(), 1u);
 }
@@ -639,7 +637,7 @@ TEST_F(ProtoTraceParserTest, LoadVmStats) {
   EXPECT_CALL(*event_, PushCounter(static_cast<int64_t>(ts), DoubleEq(value),
                                    TrackId{0u}));
   Tokenize();
-  context_.sorter->ExtractEventsForced();
+  context_.chunk_reader->Flush();
 
   EXPECT_EQ(context_.storage->track_table().row_count(), 1u);
 }
@@ -657,7 +655,7 @@ TEST_F(ProtoTraceParserTest, LoadProcessPacket) {
               SetProcessMetadata(1, Eq(3u), base::StringView(kProcName1),
                                  base::StringView(kProcName1)));
   Tokenize();
-  context_.sorter->ExtractEventsForced();
+  context_.chunk_reader->Flush();
 }
 
 TEST_F(ProtoTraceParserTest, LoadProcessPacket_FirstCmdline) {
@@ -675,7 +673,7 @@ TEST_F(ProtoTraceParserTest, LoadProcessPacket_FirstCmdline) {
               SetProcessMetadata(1, Eq(3u), base::StringView(kProcName1),
                                  base::StringView("proc1 proc2")));
   Tokenize();
-  context_.sorter->ExtractEventsForced();
+  context_.chunk_reader->Flush();
 }
 
 TEST_F(ProtoTraceParserTest, LoadThreadPacket) {
@@ -686,7 +684,7 @@ TEST_F(ProtoTraceParserTest, LoadThreadPacket) {
 
   EXPECT_CALL(*process_, UpdateThread(1, 2));
   Tokenize();
-  context_.sorter->ExtractEventsForced();
+  context_.chunk_reader->Flush();
 }
 
 TEST_F(ProtoTraceParserTest, ProcessNameFromProcessDescriptor) {
@@ -729,7 +727,7 @@ TEST_F(ProtoTraceParserTest, ProcessNameFromProcessDescriptor) {
                   2u, storage_->InternString("DifferentProcessName")));
 
   Tokenize();
-  context_.sorter->ExtractEventsForced();
+  context_.chunk_reader->Flush();
 }
 
 TEST_F(ProtoTraceParserTest, ThreadNameFromThreadDescriptor) {
@@ -783,7 +781,7 @@ TEST_F(ProtoTraceParserTest, ThreadNameFromThreadDescriptor) {
                              ThreadNamePriority::kTrackDescriptor));
 
   Tokenize();
-  context_.sorter->ExtractEventsForced();
+  context_.chunk_reader->Flush();
 }
 
 TEST_F(ProtoTraceParserTest, TrackEventWithoutInternedData) {
@@ -866,7 +864,7 @@ TEST_F(ProtoTraceParserTest, TrackEventWithoutInternedData) {
   EXPECT_CALL(*slice_, End(1020000, track, unknown_cat, kNullStringId, _))
       .WillOnce(DoAll(InvokeArgument<4>(&inserter), Return(SliceId(1u))));
 
-  context_.sorter->ExtractEventsForced();
+  context_.chunk_reader->Flush();
 
   EXPECT_EQ(storage_->slice_table().row_count(), 2u);
   auto id_0 = storage_->slice_table().id().IndexOf(SliceId(0u));
@@ -955,7 +953,7 @@ TEST_F(ProtoTraceParserTest, TrackEventWithoutInternedDataWithTypes) {
   EXPECT_CALL(*slice_, End(1020000, track, unknown_cat1, kNullStringId, _))
       .WillOnce(DoAll(InvokeArgument<4>(&inserter), Return(SliceId(0u))));
 
-  context_.sorter->ExtractEventsForced();
+  context_.chunk_reader->Flush();
 
   EXPECT_EQ(storage_->slice_table().row_count(), 2u);
   auto id_0 = storage_->slice_table().id().IndexOf(SliceId(0u));
@@ -1154,7 +1152,7 @@ TEST_F(ProtoTraceParserTest, TrackEventWithInternedData) {
   // Second slice should have a legacy_event.passthrough_utid arg.
   EXPECT_CALL(inserter, AddArg(_, _, Variadic::UnsignedInteger(1u), _));
 
-  context_.sorter->ExtractEventsForced();
+  context_.chunk_reader->Flush();
 
   EXPECT_EQ(storage_->slice_table().row_count(), 3u);
   auto id_0 = storage_->slice_table().id().IndexOf(SliceId(0u));
@@ -1305,7 +1303,7 @@ TEST_F(ProtoTraceParserTest, TrackEventAsyncEvents) {
       .WillOnce(Return(SliceId(SliceId(0u))));
   EXPECT_CALL(*slice_, Scoped(1030000, TrackId{5}, cat_2, ev_2, 0, _));
 
-  context_.sorter->ExtractEventsForced();
+  context_.chunk_reader->Flush();
 
   // First track is for the thread; second first async, third and fourth for
   // thread time and instruction count, others are the async event tracks.
@@ -1491,7 +1489,7 @@ TEST_F(ProtoTraceParserTest, TrackEventWithTrackDescriptors) {
               End(1020000, TrackId{1}, kNullStringId, kNullStringId, _))
       .WillOnce(Return(SliceId(2u)));
 
-  context_.sorter->ExtractEventsForced();
+  context_.chunk_reader->Flush();
 
   // First track is "Thread track 1"; second is "Async track 1", third is global
   // default track (parent of async track), fourth is "Thread track 2", fifth &
@@ -1614,7 +1612,7 @@ TEST_F(ProtoTraceParserTest, TrackEventWithResortedCounterDescriptor) {
               UpdateThreadNameByUtid(1u, storage_->InternString("t1"),
                                      ThreadNamePriority::kTrackDescriptor));
 
-  context_.sorter->ExtractEventsForced();
+  context_.chunk_reader->Flush();
 
   // First track is thread time track, second is "t1".
   EXPECT_EQ(storage_->track_table().row_count(), 2u);
@@ -1684,7 +1682,7 @@ TEST_F(ProtoTraceParserTest, TrackEventWithoutIncrementalStateReset) {
 
   EXPECT_CALL(*slice_, Scoped(2100000, TrackId{0}, cat1, ev2, 0, _))
       .WillOnce(Return(SliceId(0u)));
-  context_.sorter->ExtractEventsForced();
+  context_.chunk_reader->Flush();
 }
 
 TEST_F(ProtoTraceParserTest, TrackEventWithoutThreadDescriptor) {
@@ -1723,7 +1721,7 @@ TEST_F(ProtoTraceParserTest, TrackEventWithoutThreadDescriptor) {
 
   EXPECT_CALL(*slice_, Scoped(2000000, TrackId{0}, cat1, ev1, 0, _))
       .WillOnce(Return(SliceId(0u)));
-  context_.sorter->ExtractEventsForced();
+  context_.chunk_reader->Flush();
 }
 
 TEST_F(ProtoTraceParserTest, TrackEventWithDataLoss) {
@@ -1814,7 +1812,7 @@ TEST_F(ProtoTraceParserTest, TrackEventWithDataLoss) {
   EXPECT_CALL(*slice_, StartSlice(1010000, track, _, _));
   EXPECT_CALL(*slice_, End(2010000, track, unknown_cat, kNullStringId, _));
 
-  context_.sorter->ExtractEventsForced();
+  context_.chunk_reader->Flush();
 }
 
 TEST_F(ProtoTraceParserTest, TrackEventMultipleSequences) {
@@ -1919,7 +1917,7 @@ TEST_F(ProtoTraceParserTest, TrackEventMultipleSequences) {
   EXPECT_CALL(*slice_, End(1015000, thread_2_track, cat_1, ev_2, _));
   EXPECT_CALL(*slice_, End(1020000, thread_1_track, cat_1, ev_1, _));
 
-  context_.sorter->ExtractEventsForced();
+  context_.chunk_reader->Flush();
 }
 
 TEST_F(ProtoTraceParserTest, TrackEventWithDebugAnnotations) {
@@ -2120,7 +2118,7 @@ TEST_F(ProtoTraceParserTest, TrackEventWithDebugAnnotations) {
   EXPECT_CALL(inserter,
               AddArg(debug_an_8_foo, debug_an_8_foo, Variadic::Integer(15), _));
 
-  context_.sorter->ExtractEventsForced();
+  context_.chunk_reader->Flush();
 }
 
 TEST_F(ProtoTraceParserTest, TrackEventWithTaskExecution) {
@@ -2182,7 +2180,7 @@ TEST_F(ProtoTraceParserTest, TrackEventWithTaskExecution) {
   EXPECT_CALL(inserter, AddArg(_, _, Variadic::String(func_1), _));
   EXPECT_CALL(inserter, AddArg(_, _, Variadic::UnsignedInteger(42), _));
 
-  context_.sorter->ExtractEventsForced();
+  context_.chunk_reader->Flush();
 }
 
 TEST_F(ProtoTraceParserTest, TrackEventWithLogMessage) {
@@ -2257,7 +2255,7 @@ TEST_F(ProtoTraceParserTest, TrackEventWithLogMessage) {
   EXPECT_CALL(inserter, AddArg(_, _, Variadic::String(func_1), _));
   EXPECT_CALL(inserter, AddArg(_, _, Variadic::Integer(1), _));
 
-  context_.sorter->ExtractEventsForced();
+  context_.chunk_reader->Flush();
 
   EXPECT_GT(context_.storage->android_log_table().row_count(), 0u);
   EXPECT_EQ(context_.storage->android_log_table().ts()[0], 1010000);
@@ -2327,7 +2325,7 @@ TEST_F(ProtoTraceParserTest, TrackEventParseLegacyEventIntoRawTable) {
   StringId question = storage_->InternString("?");
   StringId debug_an_1 = storage_->InternString("debug.an1");
 
-  context_.sorter->ExtractEventsForced();
+  context_.chunk_reader->Flush();
 
   ::testing::Mock::VerifyAndClearExpectations(storage_);
 
@@ -2404,7 +2402,7 @@ TEST_F(ProtoTraceParserTest, TrackEventLegacyTimestampsWithClockSnapshot) {
   // Timestamp should be adjusted to trace time (BOOTTIME).
   EXPECT_CALL(*slice_, StartSlice(10000, track, _, _));
 
-  context_.sorter->ExtractEventsForced();
+  context_.chunk_reader->Flush();
 }
 
 TEST_F(ProtoTraceParserTest, ParseEventWithClockIdButWithoutClockSnapshot) {
@@ -2421,7 +2419,7 @@ TEST_F(ProtoTraceParserTest, ParseEventWithClockIdButWithoutClockSnapshot) {
 
   util::Status status = Tokenize();
   EXPECT_TRUE(status.ok());
-  context_.sorter->ExtractEventsForced();
+  context_.chunk_reader->Flush();
 
   // Metadata should have created a raw event.
   const auto& raw_table = storage_->raw_table();
@@ -2449,7 +2447,7 @@ TEST_F(ProtoTraceParserTest, ParseChromeMetadataEventIntoRawTable) {
   }
 
   Tokenize();
-  context_.sorter->ExtractEventsForced();
+  context_.chunk_reader->Flush();
 
   // Verify raw_table and args contents.
   const auto& raw_table = storage_->raw_table();
@@ -2480,7 +2478,7 @@ TEST_F(ProtoTraceParserTest, ParseChromeLegacyFtraceIntoRawTable) {
 
   Tokenize();
 
-  context_.sorter->ExtractEventsForced();
+  context_.chunk_reader->Flush();
 
   // Verify raw_table and args contents.
   const auto& raw_table = storage_->raw_table();
@@ -2508,7 +2506,7 @@ TEST_F(ProtoTraceParserTest, ParseChromeLegacyJsonIntoRawTable) {
 
   Tokenize();
 
-  context_.sorter->ExtractEventsForced();
+  context_.chunk_reader->Flush();
 
   // Verify raw_table and args contents.
   const auto& raw_table = storage_->raw_table();
@@ -2538,7 +2536,7 @@ TEST_F(ProtoTraceParserTest, LoadChromeBenchmarkMetadata) {
   base::StringView benchmark = metadata::kNames[metadata::benchmark_name];
   base::StringView tags = metadata::kNames[metadata::benchmark_story_tags];
 
-  context_.sorter->ExtractEventsForced();
+  context_.chunk_reader->Flush();
 
   const auto& meta_keys = storage_->metadata_table().name();
   const auto& meta_values = storage_->metadata_table().str_value();
@@ -2582,7 +2580,7 @@ TEST_F(ProtoTraceParserTest, LoadChromeMetadata) {
   }
 
   Tokenize();
-  context_.sorter->ExtractEventsForced();
+  context_.chunk_reader->Flush();
 
   const auto& metadata = storage_->metadata_table();
 
@@ -2623,7 +2621,7 @@ TEST_F(ProtoTraceParserTest, AndroidPackagesList) {
   }
 
   Tokenize();
-  context_.sorter->ExtractEventsForced();
+  context_.chunk_reader->Flush();
 
   // Packet-level errors reflected in stats storage.
   const auto& stats = context_.storage->stats();
@@ -2676,7 +2674,7 @@ TEST_F(ProtoTraceParserTest, AndroidPackagesListDuplicate) {
   }
 
   Tokenize();
-  context_.sorter->ExtractEventsForced();
+  context_.chunk_reader->Flush();
 
   // Packet-level errors reflected in stats storage.
   const auto& stats = context_.storage->stats();
@@ -2765,7 +2763,7 @@ TEST_F(ProtoTraceParserTest, ParseCPUProfileSamplesIntoTable) {
   EXPECT_CALL(*process_, UpdateThread(16, 15)).WillRepeatedly(Return(1u));
 
   Tokenize();
-  context_.sorter->ExtractEventsForced();
+  context_.chunk_reader->Flush();
 
   // Verify cpu_profile_samples.
   const auto& samples = storage_->cpu_profile_stack_sample_table();
@@ -2852,7 +2850,7 @@ TEST_F(ProtoTraceParserTest, CPUProfileSamplesTimestampsAreClockMonotonic) {
   EXPECT_CALL(*process_, UpdateThread(16, 15)).WillRepeatedly(Return(1u));
 
   Tokenize();
-  context_.sorter->ExtractEventsForced();
+  context_.chunk_reader->Flush();
 
   const auto& samples = storage_->cpu_profile_stack_sample_table();
   EXPECT_EQ(samples.row_count(), 1u);
@@ -2869,7 +2867,7 @@ TEST_F(ProtoTraceParserTest, ConfigUuid) {
   config->set_trace_uuid_msb(2);
 
   ASSERT_TRUE(Tokenize().ok());
-  context_.sorter->ExtractEventsForced();
+  context_.chunk_reader->Flush();
 
   SqlValue value = context_.metadata_tracker->GetMetadata(metadata::trace_uuid);
   EXPECT_STREQ(value.string_value, "00000000-0000-0002-0000-000000000001");
@@ -2881,7 +2879,7 @@ TEST_F(ProtoTraceParserTest, ConfigPbtxt) {
   config->add_buffers()->set_size_kb(42);
 
   ASSERT_TRUE(Tokenize().ok());
-  context_.sorter->ExtractEventsForced();
+  context_.chunk_reader->Flush();
 
   SqlValue value =
       context_.metadata_tracker->GetMetadata(metadata::trace_config_pbtxt);

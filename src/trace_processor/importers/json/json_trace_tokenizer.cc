@@ -22,6 +22,7 @@
 #include "perfetto/ext/base/string_utils.h"
 
 #include "perfetto/trace_processor/trace_blob_view.h"
+#include "src/trace_processor/importers/json/json_trace_parser.h"
 #include "src/trace_processor/importers/json/json_utils.h"
 #include "src/trace_processor/storage/stats.h"
 #include "src/trace_processor/trace_sorter.h"
@@ -366,7 +367,12 @@ ReadSystemLineRes ReadOneSystemTraceLine(const char* start,
 }
 
 JsonTraceTokenizer::JsonTraceTokenizer(TraceProcessorContext* ctx)
-    : context_(ctx) {}
+    : context_(ctx),
+      sorter_(new TraceSorter(
+          context_,
+          std::unique_ptr<JsonTraceParser>(new JsonTraceParser(ctx)),
+          TraceSorter::SortingMode::kFullSort)) {}
+
 JsonTraceTokenizer::~JsonTraceTokenizer() = default;
 
 util::Status JsonTraceTokenizer::Parse(TraceBlobView blob) {
@@ -420,7 +426,6 @@ util::Status JsonTraceTokenizer::ParseInternal(const char* start,
                                                const char* end,
                                                const char** out) {
   PERFETTO_DCHECK(json::IsJsonSupported());
-  auto* trace_sorter = context_->sorter.get();
 
   const char* next = start;
   switch (position_) {
@@ -539,7 +544,7 @@ util::Status JsonTraceTokenizer::ParseInternal(const char* start,
 
         SystraceLine line;
         RETURN_IF_ERROR(systrace_line_tokenizer_.Tokenize(raw_line, &line));
-        trace_sorter->PushSystraceLine(std::move(line));
+        sorter_->PushSystraceLine(std::move(line));
       }
       break;
     }
@@ -575,7 +580,7 @@ util::Status JsonTraceTokenizer::ParseInternal(const char* start,
             continue;
           }
         }
-        trace_sorter->PushJsonValue(ts, unparsed.ToStdString());
+        sorter_->PushJsonValue(ts, unparsed.ToStdString());
       }
       break;
     }
@@ -588,6 +593,9 @@ util::Status JsonTraceTokenizer::ParseInternal(const char* start,
 }
 
 void JsonTraceTokenizer::NotifyEndOfFile() {}
+void JsonTraceTokenizer::Flush() {
+  sorter_->ExtractEventsForced();
+}
 
 }  // namespace trace_processor
 }  // namespace perfetto
