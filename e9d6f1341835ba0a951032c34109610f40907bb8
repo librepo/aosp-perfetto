@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0906311_a8dcddaa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-13T10:02:17Z",
+      "side": 1,
+      "message": "Great thanks for the contribution! Overall looks good but a few comments below.",
+      "revId": "e9d6f1341835ba0a951032c34109610f40907bb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "396ba0d6_c8dee805",
@@ -19,6 +36,53 @@
         "startChar": 10,
         "endLine": 309,
         "endChar": 21
+      },
+      "revId": "e9d6f1341835ba0a951032c34109610f40907bb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "191199ac_acd35cf9",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-13T10:02:17Z",
+      "side": 1,
+      "message": "Sadly we are in C++11 not C++17 so we do not have std::string_view. However we do have base::StringView which is a Perfetto equivalent.",
+      "parentUuid": "396ba0d6_c8dee805",
+      "range": {
+        "startLine": 309,
+        "startChar": 10,
+        "endLine": 309,
+        "endChar": 21
+      },
+      "revId": "e9d6f1341835ba0a951032c34109610f40907bb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c25e07bd_2ed371ac",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-13T10:02:17Z",
+      "side": 1,
+      "message": "Instead of having this array and an ugly find, I\u0027d make this just function which currently looks like this:\n```\nbool IsSupportedDiskStatDevice(base::StringView device_name) {\n  if (device_name \u003d\u003d \"sda\") {\n    return true;\n  }\n  return false;\n}\n```\n\nWe can modify this function in the future if the array ends up being necesary - no need to add machinery we may not need here",
+      "range": {
+        "startLine": 308,
+        "startChar": 51,
+        "endLine": 309,
+        "endChar": 39
       },
       "revId": "e9d6f1341835ba0a951032c34109610f40907bb8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
@@ -72,6 +136,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a874fbbc_276f414c",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-13T10:02:17Z",
+      "side": 1,
+      "message": "Please do not use stringstream - it massively increases binary size and is banned inside Perfetto.\n\nInstead please use base::StackString.",
+      "parentUuid": "7a49cb87_a5e9a597",
+      "range": {
+        "startLine": 320,
+        "startChar": 54,
+        "endLine": 320,
+        "endChar": 55
+      },
+      "revId": "e9d6f1341835ba0a951032c34109610f40907bb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8930dcf7_4c1ec630",
         "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
         "patchSetId": 1
@@ -95,6 +183,53 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f355df04_6c2ed1a0",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-13T10:02:17Z",
+      "side": 1,
+      "message": "base::StringView.",
+      "parentUuid": "8930dcf7_4c1ec630",
+      "range": {
+        "startLine": 321,
+        "startChar": 47,
+        "endLine": 321,
+        "endChar": 58
+      },
+      "revId": "e9d6f1341835ba0a951032c34109610f40907bb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30e8b951_952649f4",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-13T10:02:17Z",
+      "side": 1,
+      "message": "This should be base::StackString.",
+      "range": {
+        "startLine": 322,
+        "startChar": 62,
+        "endLine": 323,
+        "endChar": 76
+      },
+      "revId": "e9d6f1341835ba0a951032c34109610f40907bb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "db9c07be_d1401756",
         "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
         "patchSetId": 1
@@ -111,6 +246,53 @@
         "startChar": 68,
         "endLine": 341,
         "endChar": 74
+      },
+      "revId": "e9d6f1341835ba0a951032c34109610f40907bb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5439f75f_1ea58d07",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-13T10:02:17Z",
+      "side": 1,
+      "message": "Also this should really be a named constant.",
+      "parentUuid": "db9c07be_d1401756",
+      "range": {
+        "startLine": 341,
+        "startChar": 68,
+        "endLine": 341,
+        "endChar": 74
+      },
+      "revId": "e9d6f1341835ba0a951032c34109610f40907bb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02cb6ffe_936a7189",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-13T10:02:17Z",
+      "side": 1,
+      "message": "Please use base::CStringToUInt64 (https://source.corp.google.com/aosp-master/external/perfetto/include/perfetto/ext/base/string_utils.h;l\u003d61?q\u003dstrtoull%20f:perfetto)",
+      "range": {
+        "startLine": 257,
+        "startChar": 34,
+        "endLine": 257,
+        "endChar": 42
       },
       "revId": "e9d6f1341835ba0a951032c34109610f40907bb8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
