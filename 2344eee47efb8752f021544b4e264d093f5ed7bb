@@ -94,6 +94,30 @@
       },
       "revId": "2344eee47efb8752f021544b4e264d093f5ed7bb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f84bc351_f2972d5a",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-13T09:32:03Z",
+      "side": 1,
+      "message": "Sorry I misspoke in my original comment. What I meant was:\n\"I was thinking about making this ifdef into a function - it\u0027s not really specific to trace processor right?\"\n\nI was thinking about something like base::FOpenFile or similar so people don\u0027t need to reinvent this in other places.",
+      "parentUuid": "fd24e5a9_f29a648b",
+      "range": {
+        "startLine": 490,
+        "startChar": 0,
+        "endLine": 504,
+        "endChar": 0
+      },
+      "revId": "2344eee47efb8752f021544b4e264d093f5ed7bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
