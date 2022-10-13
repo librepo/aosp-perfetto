@@ -35,6 +35,21 @@
 
 namespace perfetto {
 
+namespace {
+
+class StopArgsImpl : public DataSourceBase::StopArgs {
+ public:
+  std::function<void()> HandleStopAsynchronously() const override {
+    auto closure = std::move(async_stop_closure);
+    async_stop_closure = std::function<void()>();
+    return closure;
+  }
+
+  mutable std::function<void()> async_stop_closure;
+};
+
+}  // namespace
+
 // A function for converting an abstract timestamp into a
 // perfetto::TraceTimestamp struct. By specialising this template and defining
 // static ConvertTimestampToTraceTimeNs function in it the user can register
@@ -203,7 +218,22 @@ class TrackEventDataSource
   }
 
   void OnStop(const DataSourceBase::StopArgs& args) override {
-    TrackEventInternal::DisableTracing(*Registry, args);
+    auto old_stop_closure = args.HandleStopAsynchronously();
+    StopArgsImpl new_stop_args{};
+    uint32_t internal_instance_index = args.internal_instance_index;
+    new_stop_args.internal_instance_index = internal_instance_index;
+    new_stop_args.async_stop_closure = [internal_instance_index,
+                                        old_stop_closure] {
+      TrackEventInternal::DisableTracing(*Registry, internal_instance_index);
+      old_stop_closure();
+    };
+
+    TrackEventInternal::OnStop(*Registry, new_stop_args);
+
+    // If new_stop_args.HandleStopAsynchronously() hasn't been called, run the
+    // async closure here.
+    if (new_stop_args.async_stop_closure)
+      std::move(new_stop_args.async_stop_closure)();
   }
 
   void WillClearIncrementalState(
