@@ -69,6 +69,42 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "357a2515_c1ce3189",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2022-10-13T09:10:08Z",
+      "side": 1,
+      "message": "Same would happen with a back looking window, just depends on how big your window is. So 2 PRECEEDING would also give you unexpected results.",
+      "parentUuid": "0ff3828f_7312fa96",
+      "revId": "2e3d6edb5d45d3e7047e1ad221fce98d83266683",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e92ec79_3e117cc7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2022-10-13T09:10:08Z",
+      "side": 1,
+      "message": "I was not trying to fix anything nor do need this function at all. I was working on an unrelated fix and by chance saw the Inverse function implementation and noticed that despite this being a window function it was not respecting the window. It looked like a bug to me so I figured I just asked if others agree.\n\nIf I understood the function correctly you do not really need to keep track of all the values, just the latest that entered the window, and keep track of the window size and the position of that value within the window. I gave it a try. \n\nI don\u0027t know if existing scripts rely on this strange behaviour. I did a quick search and the only use I could find was using it as an aggregation function (small derail: I think this use is tricky because the function depends on the ordering of input rows and I don\u0027t know what exactly SQL guarantees in this case).\n\nAnyway, LMKWYT.",
+      "parentUuid": "c106bcad_f87d22e5",
+      "revId": "2e3d6edb5d45d3e7047e1ad221fce98d83266683",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2ac0d99_201b88ab",
@@ -82,6 +118,30 @@
       "writtenOn": "2022-10-12T11:27:09Z",
       "side": 1,
       "message": "Can we suffix with textproto instead? And put in common?",
+      "range": {
+        "startLine": 1,
+        "startChar": 6,
+        "endLine": 1,
+        "endChar": 8
+      },
+      "revId": "2e3d6edb5d45d3e7047e1ad221fce98d83266683",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bf267fa_be0bcf89",
+        "filename": "test/trace_processor/functions/index",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2022-10-13T09:10:08Z",
+      "side": 1,
+      "message": "Actually there already is an empty proto there. Fixed.",
+      "parentUuid": "d2ac0d99_201b88ab",
       "range": {
         "startLine": 1,
         "startChar": 6,
