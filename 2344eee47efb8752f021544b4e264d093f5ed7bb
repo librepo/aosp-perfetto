@@ -142,6 +142,30 @@
       },
       "revId": "2344eee47efb8752f021544b4e264d093f5ed7bb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d07957ff_a5d90122",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1961723
+      },
+      "writtenOn": "2022-10-13T14:51:32Z",
+      "side": 1,
+      "message": "@carlscab@google.com: indeed, I had misread the documentation: the \"ccs\" parameter affects file contents, not the interpretation of the filename parameter itself.",
+      "parentUuid": "d6b634bd_cc8a223e",
+      "range": {
+        "startLine": 490,
+        "startChar": 0,
+        "endLine": 504,
+        "endChar": 0
+      },
+      "revId": "2344eee47efb8752f021544b4e264d093f5ed7bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
