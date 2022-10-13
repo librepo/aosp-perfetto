@@ -70,6 +70,30 @@
       },
       "revId": "2344eee47efb8752f021544b4e264d093f5ed7bb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd24e5a9_f29a648b",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2022-10-13T09:12:45Z",
+      "side": 1,
+      "message": "AFAICT ccs affects the encoding of the file contents, not the params passed to fopen.",
+      "parentUuid": "5359d8c2_830a2c58",
+      "range": {
+        "startLine": 490,
+        "startChar": 0,
+        "endLine": 504,
+        "endChar": 0
+      },
+      "revId": "2344eee47efb8752f021544b4e264d093f5ed7bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
