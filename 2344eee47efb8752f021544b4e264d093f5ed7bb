@@ -118,6 +118,30 @@
       },
       "revId": "2344eee47efb8752f021544b4e264d093f5ed7bb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6b634bd_cc8a223e",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2022-10-13T09:46:45Z",
+      "side": 1,
+      "message": "In order for this to work we would need to require that callers to base::FOpenFile pass a UTF-8 encoded filename. (if we had c++20 we could pass it as a char8_t, but I doubt we want to wait for that :D)). And then we would either pass it directly to fopen in linux (assuming your mounted filesystem takes utf-8 names), or, in Windows, convert it to UTF-16 and pass it to _wfopen. I think Windows provides MultiByteToWideChar for that, so yeah, we could do that. Will update the patch.",
+      "parentUuid": "f84bc351_f2972d5a",
+      "range": {
+        "startLine": 490,
+        "startChar": 0,
+        "endLine": 504,
+        "endChar": 0
+      },
+      "revId": "2344eee47efb8752f021544b4e264d093f5ed7bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
