@@ -105,6 +105,42 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb7ce1bb_bb71124a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078923
+      },
+      "writtenOn": "2022-10-13T10:37:23Z",
+      "side": 1,
+      "message": "I agree. Sorry, this comment wasn\u0027t meant to be published, I thought I had deleted it, but I guess I\u0027m not holding gerrit correctly. It took a bit of warm-up for me to remember the details...",
+      "parentUuid": "357a2515_c1ce3189",
+      "revId": "2e3d6edb5d45d3e7047e1ad221fce98d83266683",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b2ed207_c36d4553",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078923
+      },
+      "writtenOn": "2022-10-13T10:37:23Z",
+      "side": 1,
+      "message": "I suppose you\u0027re solution should work and for row limited windows it now emits nulls when a full window of nulls has been reached. AGI is the only user of this, and doesn\u0027t need that behaviour (all queries using it don\u0027t limit the window rows).\n\nHowever, I\u0027d argue that it doesn\u0027t do the right thing for forward looking windows. For forward looking windows it should return the next non-null value in the window rather than the very last value in the window. This is to mirror the behavior for backwards looking windows, where it returns the most recent non-null, not the very first non-null value. This is why I said it would need to keep track of every value in the window.\n\nSince this has the same behavior, aside from the nulls, as the current version, I\u0027d be OK to submit this if you think it\u0027s important to support the null emission for row limited windows. However, can you please expand the test case to also include a backwards looking window, especially since that is the canonical way to use this?",
+      "parentUuid": "6e92ec79_3e117cc7",
+      "revId": "2e3d6edb5d45d3e7047e1ad221fce98d83266683",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2ac0d99_201b88ab",
