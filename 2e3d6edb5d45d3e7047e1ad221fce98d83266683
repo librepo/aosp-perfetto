@@ -143,6 +143,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6bb5dc11_e22a07f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2022-10-13T13:52:21Z",
+      "side": 1,
+      "message": "I don\u0027t think forward looking makes any difference, what about forward and backwards looking? last implies there is an ordering in the input rowset to the function and we just take the last non null in that set. \n\nI think the key in this discussion is what is the set of rows this function applies to. Let me give some examples\n\n```markdown\nTEST table\n idx | value\n -----------\n 1   | 1\n 2   | NULL\n 3   | 3\n 4   | 4\n 5   | NULL\n 6   | NULL\n 7   | NULL\n```\n\nFor example ROW_NUMBER applies to the partition so in my example the frame spec has no effect\n\n```\nSELECT\n  i,\n  ROW_NUMBER() OVER (ORDER BY i ROWS BETWEEN CURRENT ROW AND 2 FOLLOWING) AS n\nFROM TEST\nORDER BY i ASC\n i   | n\n -----------\n 1   | 1\n 2   | 2\n 3   | 3\n 4   | 4\n 5   | 5\n 6   | 6\n 7   | 7\n\n```\n\nBut this is a builtin window function (it is not even called aggregate window function) and the Sqlite documentation already says that they are \"special\" in that most of these ignore the frame spec [1]\n\n\nBut last_value (also builtin) does use the frame spec\n\n```\nSELECT\n  i,\n  LAST_VALUE(v) OVER (ORDER BY i ROWS BETWEEN CURRENT ROW AND 2 FOLLOWING) AS v\nFROM TEST\nORDER BY i ASC\n i   | v\n -----------\n 1   | 3\n 2   | 4\n 3   | NULL\n 4   | NULL\n 5   | NULL\n 6   | NULL\n 7   | NULL\n\n```\n\nWhich is more in line with Sqlite definition of an aggregate window function [2]. Quoting from there: \u0027for each row the result of the aggregate window function is as if the corresponding aggregate were run over all rows in the \"window frame\" specified by the OVER clause.\u0027\n\nFor me the LAST_ bit in the function name makes my intuition think that LAST_NON_NULL will behave similarly to LAST_VALUE. BTW if you specify no frame spec, the default behaviour is what the LAST_NON_NULL currently does. But if you specify one it is just ignored, which I find surprising. \n\nYou could argue that this modifies existing behaviour, but as I said, the default frame spec (if you do not specify on in your SQL) is not changed. And if your query already specifies a \"strange\" spec you would have probably already opened a bug about it being ignored.\n\n[1] https://www.sqlite.org/windowfunctions.html#built_in_window_functions\n[2] https://www.sqlite.org/windowfunctions.html#aggregate_window_functions\n\nOk these are all my arguments and I promise I won\u0027t bother you more with this 😊. I don\u0027t need this function and as you say, I don\u0027t think anyone will ever use it with strange frame specs. This is more about nit picking than any practical issue, so I\u0027ll leave it up to you and Lalit as OWNER of the code to decide what makes the most sense. Thanks and sorry for starting such a long discussion over this little nit.\n\nP.S. Replaying to your suggestion, yes, if we decide this is the way to go I\u0027ll add some more tests and definitely one with no spec to reflect the expected way of using this.",
+      "parentUuid": "7b2ed207_c36d4553",
+      "revId": "2e3d6edb5d45d3e7047e1ad221fce98d83266683",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d2ac0d99_201b88ab",
         "filename": "test/trace_processor/functions/index",
         "patchSetId": 1
