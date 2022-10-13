@@ -25,6 +25,12 @@ namespace perfetto {
 namespace trace_processor {
 namespace trace_sorter_internal {
 
+struct PtrAndCompressed {
+  char* ptr;
+  bool tbv_compressed;
+  bool seq_compressed;
+};
+
 // Moves object to the specified pointer and returns the pointer to the space
 // behind it.
 template <typename T>
@@ -120,18 +126,183 @@ struct TrackEventDataDescriptor {
   uint64_t packed_value_ = 0;
 };
 
+// Stores values used to construct TraceBlobView: offset into TraceBlob,
+// length of TraceBlobView and index to vector of pointers to TraceBlobs. Offset
+// and lenght both take at most 28 bits and index 8 bits.
+struct TraceBlobViewDescriptor {
+ public:
+  // Most rightmost 28 bits are used to store lenght, next are 28 bits for
+  // offset and the left 8 bits are for index.
+  static constexpr uint64_t kBitsForOffsetAndLength = 28;
+  static constexpr uint64_t kBitsForIndex = 8;
+  static constexpr uint64_t kLenghtMask = (1lu << kBitsForOffsetAndLength) - 1;
+  static constexpr uint64_t kOffsetMask = kLenghtMask
+                                          << kBitsForOffsetAndLength;
+
+  TraceBlobViewDescriptor(uint64_t blob_index, uint64_t offset, uint64_t length)
+      : packed_value_((blob_index << (2 * kBitsForOffsetAndLength)) |
+                      (offset << kBitsForOffsetAndLength) | length) {
+    PERFETTO_DCHECK(blob_index <= (1 << kBitsForIndex));
+    PERFETTO_DCHECK(offset <= (1 << kBitsForOffsetAndLength));
+    PERFETTO_DCHECK(length <= (1 << kBitsForOffsetAndLength));
+  }
+
+  TraceBlobViewDescriptor(uint64_t blob_index, const TraceBlobView& tbv)
+      : TraceBlobViewDescriptor(blob_index, tbv.offset(), tbv.length()) {}
+
+  uint64_t blob_index() const {
+    return packed_value_ >> 2 * kBitsForOffsetAndLength;
+  }
+
+  uint64_t length() const { return packed_value_ & kLenghtMask; }
+
+  uint64_t offset() const {
+    return (packed_value_ & kOffsetMask) >> kBitsForOffsetAndLength;
+  }
+
+ private:
+  uint64_t packed_value_ = 0;
+};
+
 // Adds and removes object of the type from queue memory. Can be overriden
 // for more specific functionality related to a type. All child classes
 // should implement the same interface.
 template <typename T>
 class TypedMemoryAccessor {
  public:
-  static char* Append(char* ptr, T value) {
-    return AppendUnchecked(ptr, std::move(value));
+  static PtrAndCompressed Append(char* ptr,
+                                 T value,
+                                 std::vector<RefPtr<TraceBlob>>*) {
+    return {AppendUnchecked(ptr, std::move(value)), false, false};
   }
-  static T Evict(char* ptr) { return EvictUnchecked<T>(&ptr); }
-  static uint64_t AppendSize(const T&) {
+  static T Evict(PtrAndCompressed* ptr_and_comp,
+                 std::vector<RefPtr<TraceBlob>>*) {
+    return EvictUnchecked<T>(&ptr_and_comp->ptr);
+  }
+  static uint64_t AppendSize(const T&,
+                             base::Optional<bool>,
+                             std::vector<RefPtr<TraceBlob>>*) {
     return static_cast<uint64_t>(sizeof(T));
+  }
+};
+
+template <>
+class TypedMemoryAccessor<TraceBlobView> {
+ public:
+  static PtrAndCompressed Append(char* ptr,
+                                 TraceBlobView tbv,
+                                 std::vector<RefPtr<TraceBlob>>* blobs) {
+    if (!TypedMemoryAccessor<TraceBlobView>::TraceBlobViewCompressed(blobs)) {
+      return {AppendUnchecked(ptr, std::move(tbv)), false, false};
+    }
+    return {AppendUnchecked(ptr, TraceBlobViewDescriptor(
+                                     FindBlobIndex(tbv.blob(), blobs), tbv)),
+            true, false};
+  }
+  static TraceBlobView Evict(PtrAndCompressed* ptr_and_comp,
+                             std::vector<RefPtr<TraceBlob>>* blobs) {
+    if (!ptr_and_comp->tbv_compressed) {
+      PERFETTO_DCHECK(
+          !TypedMemoryAccessor<TraceBlobView>::TraceBlobViewCompressed(blobs));
+      return EvictUnchecked<TraceBlobView>(&ptr_and_comp->ptr);
+    }
+    auto tbc_desc = EvictUnchecked<TraceBlobViewDescriptor>(&ptr_and_comp->ptr);
+    RefPtr<TraceBlob> blob =
+        blobs->at(static_cast<size_t>(tbc_desc.blob_index()));
+    if (!blob) {
+      return TraceBlobView();
+    }
+    return TraceBlobView(blob, static_cast<uint32_t>(tbc_desc.offset()),
+                         static_cast<uint32_t>(tbc_desc.length()));
+  }
+  static uint64_t AppendSize(const TraceBlobView&,
+                             base::Optional<bool> tbv_compressed,
+                             std::vector<RefPtr<TraceBlob>>* blobs) {
+    if (tbv_compressed.has_value()) {
+      if (tbv_compressed.value()) {
+        return static_cast<uint64_t>(sizeof(TraceBlobViewDescriptor));
+      }
+      return static_cast<uint64_t>(sizeof(TraceBlobView));
+    }
+    if (PERFETTO_UNLIKELY(
+            !TypedMemoryAccessor<TraceBlobView>::TraceBlobViewCompressed(
+                blobs))) {
+      return static_cast<uint64_t>(sizeof(TraceBlobView));
+    }
+    return static_cast<uint64_t>(sizeof(TrackEventDataDescriptor));
+  }
+
+  static bool TraceBlobViewCompressed(std::vector<RefPtr<TraceBlob>>* blobs) {
+    return !PERFETTO_UNLIKELY(blobs->size() > kMaxBlobsSize);
+  }
+
+ private:
+  static constexpr uint32_t kMaxBlobsSize = 255;
+  static uint64_t FindBlobIndex(RefPtr<TraceBlob> blob,
+                                std::vector<RefPtr<TraceBlob>>* blobs) {
+    if (!blobs->empty() && blobs->back() == blob) {
+      return blobs->size() - 1;
+    }
+    blobs->insert(blobs->end(), blob);
+    return blobs->size() - 1;
+  }
+};
+
+template <>
+class TypedMemoryAccessor<TracePacketData> {
+ public:
+  static PtrAndCompressed Append(char* ptr,
+                                 TracePacketData value,
+                                 std::vector<RefPtr<TraceBlob>>* blobs) {
+    ptr = AppendUnchecked(ptr, value.sequence_state);
+    return TypedMemoryAccessor<TraceBlobView>::Append(
+        ptr, std::move(value.packet), blobs);
+  }
+
+  static TracePacketData Evict(PtrAndCompressed* ptr_and_comp,
+                               std::vector<RefPtr<TraceBlob>>* blobs) {
+    auto seq_state = EvictUnchecked<RefPtr<PacketSequenceStateGeneration>>(
+        &ptr_and_comp->ptr);
+    return {TypedMemoryAccessor<TraceBlobView>::Evict(ptr_and_comp, blobs),
+            seq_state};
+  }
+
+  static uint64_t AppendSize(const TracePacketData& tpd,
+                             base::Optional<bool> tbv_compressed,
+                             std::vector<RefPtr<TraceBlob>>* blobs) {
+    return static_cast<uint64_t>(
+               sizeof(RefPtr<PacketSequenceStateGeneration>)) +
+           TypedMemoryAccessor<TraceBlobView>::AppendSize(
+               tpd.packet, tbv_compressed, blobs);
+  }
+};
+
+template <>
+class TypedMemoryAccessor<FtraceEventData> {
+ public:
+  static PtrAndCompressed Append(char* ptr,
+                                 FtraceEventData value,
+                                 std::vector<RefPtr<TraceBlob>>* blobs) {
+    ptr = AppendUnchecked(ptr, value.sequence_state);
+    return TypedMemoryAccessor<TraceBlobView>::Append(
+        ptr, std::move(value.event), blobs);
+  }
+
+  static FtraceEventData Evict(PtrAndCompressed* ptr_and_comp,
+                               std::vector<RefPtr<TraceBlob>>* blobs) {
+    auto seq_state = EvictUnchecked<RefPtr<PacketSequenceStateGeneration>>(
+        &ptr_and_comp->ptr);
+    return {TypedMemoryAccessor<TraceBlobView>::Evict(ptr_and_comp, blobs),
+            seq_state};
+  }
+
+  static uint64_t AppendSize(const FtraceEventData& tpd,
+                             base::Optional<bool> tbv_compressed,
+                             std::vector<RefPtr<TraceBlob>>* blobs) {
+    return static_cast<uint64_t>(
+               sizeof(RefPtr<PacketSequenceStateGeneration>)) +
+           TypedMemoryAccessor<TraceBlobView>::AppendSize(
+               tpd.event, tbv_compressed, blobs);
   }
 };
 
@@ -141,12 +312,14 @@ class TypedMemoryAccessor {
 template <>
 class TypedMemoryAccessor<TrackEventData> {
  public:
-  static char* Append(char* ptr, TrackEventData ted) {
+  static PtrAndCompressed Append(char* ptr,
+                                 TrackEventData ted,
+                                 std::vector<RefPtr<TraceBlob>>* blobs) {
     auto ted_desc = TrackEventDataDescriptor(ted);
     ptr = AppendUnchecked(ptr, ted_desc);
-    ptr = AppendUnchecked(ptr, TracePacketData{std::move(ted.packet),
-                                               std::move(ted.sequence_state)});
-    ptr = AppendUnchecked(ptr, ted.counter_value);
+    auto ptr_and_comp = TypedMemoryAccessor<TracePacketData>::Append(
+        ptr, {std::move(ted.packet), std::move(ted.sequence_state)}, blobs);
+    ptr = AppendUnchecked(ptr_and_comp.ptr, ted.counter_value);
     if (ted_desc.HasThreadTimestamp()) {
       ptr = AppendUnchecked(ptr, ted.thread_timestamp.value());
     }
@@ -156,26 +329,34 @@ class TypedMemoryAccessor<TrackEventData> {
     for (uint32_t i = 0; i < ted_desc.NumberOfCounterValues(); i++) {
       ptr = AppendUnchecked(ptr, ted.extra_counter_values[i]);
     }
-    return ptr;
+    return {ptr, ptr_and_comp.tbv_compressed, ptr_and_comp.seq_compressed};
   }
 
-  static TrackEventData Evict(char* ptr) {
-    auto ted_desc = EvictUnchecked<TrackEventDataDescriptor>(&ptr);
-    TrackEventData ted(EvictUnchecked<TracePacketData>(&ptr));
-    ted.counter_value = EvictUnchecked<double>(&ptr);
+  static TrackEventData Evict(PtrAndCompressed* ptr_and_comp,
+                              std::vector<RefPtr<TraceBlob>>* blobs) {
+    auto ted_desc =
+        EvictUnchecked<TrackEventDataDescriptor>(&ptr_and_comp->ptr);
+    auto tpd = TypedMemoryAccessor<TracePacketData>::Evict(ptr_and_comp, blobs);
+    TrackEventData ted(std::move(tpd));
+    ted.counter_value = EvictUnchecked<double>(&ptr_and_comp->ptr);
     if (ted_desc.HasThreadTimestamp()) {
-      ted.thread_timestamp = EvictUnchecked<int64_t>(&ptr);
+      ted.thread_timestamp = EvictUnchecked<int64_t>(&ptr_and_comp->ptr);
     }
     if (ted_desc.HasThreadInstructionCount()) {
-      ted.thread_instruction_count = EvictUnchecked<int64_t>(&ptr);
+      ted.thread_instruction_count =
+          EvictUnchecked<int64_t>(&ptr_and_comp->ptr);
     }
     for (uint32_t i = 0; i < ted_desc.NumberOfCounterValues(); i++) {
-      ted.extra_counter_values[i] = EvictUnchecked<double>(&ptr);
+      ted.extra_counter_values[i] = EvictUnchecked<double>(&ptr_and_comp->ptr);
     }
     return ted;
   }
 
-  static uint64_t AppendSize(const TrackEventData& value) {
+  static uint64_t AppendSize(const TrackEventData& value,
+                             base::Optional<bool>,
+                             std::vector<RefPtr<TraceBlob>>*) {
+    // TODO(fix. Current definition doesn't cover the compression of trace
+    // packet data)
     return static_cast<uint64_t>(sizeof(TrackEventDataDescriptor)) +
            TrackEventDataDescriptor(value).AppendedSize();
   }
