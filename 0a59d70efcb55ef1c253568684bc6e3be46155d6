@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b6569ae_bcb1d198",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-10-13T22:56:36Z",
+      "side": 1,
+      "message": "Thanks a lot, Andrew!\n\nA few high-level thoughts here:\n- We should make the rendering more compact. The current font is too big for query history and the margins are huge too.\n- We should crop the long queries here, otherwise they quickly become too unwieldy. We can probably add an \u0027expand\u0027 button, but the query should not more than a few rows by default.\n- 10 seems like too low of a limit — we should go up, maybe to 50 or 100?\n\n- We probably should support \"starring\" a query and pinning it to the top. It should be relatively easy to implement, so I would recommend doing it now — it\u0027s going to be a key use case (folks have a specific query that they will want to re-run).\n\n\nQ: do we want to support history for the queries entered via omnibox rather than a dedicated page? (I\u0027d probably say yes).\n\nQ: currently one has to close the query results to access query history, especially when it\u0027s long. Should we make \"query results\" collapsable?\n\nQ: do we want to support running an old query in a new \"tab\" so folks can look at the result side-by-side?",
+      "revId": "0a59d70efcb55ef1c253568684bc6e3be46155d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec98ebe8_94304048",
+        "filename": "ui/src/frontend/query_history.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-10-13T22:56:36Z",
+      "side": 1,
+      "message": "Let\u0027s use explicit index here to remove the query.",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 52
+      },
+      "revId": "0a59d70efcb55ef1c253568684bc6e3be46155d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a2a4885_741e10c0",
+        "filename": "ui/src/frontend/query_history.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-10-13T22:56:36Z",
+      "side": 1,
+      "message": "We probably want to save here.",
+      "revId": "0a59d70efcb55ef1c253568684bc6e3be46155d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
