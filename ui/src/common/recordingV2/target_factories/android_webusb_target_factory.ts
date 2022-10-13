@@ -101,6 +101,15 @@ export class AndroidWebusbTargetFactory implements TargetFactory {
 
     this.usb.addEventListener('connect', (ev: USBConnectionEvent) => {
       if (this.checkDeviceValidity(ev.device).isValid) {
+        const serialNumber = ev.device.serialNumber;
+        const existingTarget = this.targets.get(assertExists(serialNumber));
+        console.log('receiving connect');
+        if (existingTarget && existingTarget.isResetting()) {
+          console.log('marking connect and sending device');
+          existingTarget.markConnect(ev.device);
+          return;
+        }
+
         this.targets.set(
             assertExists(ev.device.serialNumber),
             new AndroidWebusbTarget(
@@ -113,6 +122,14 @@ export class AndroidWebusbTargetFactory implements TargetFactory {
       // We don't check device validity when disconnecting because if the device
       // is invalid we would not have connected in the first place.
       const serialNumber = assertExists(ev.device.serialNumber);
+      const target: AndroidWebusbTarget|undefined =
+          this.targets.get(serialNumber);
+      console.log('receiving disconnect');
+      if (target && target.isResetting()) {
+        console.log('ignoring disconnect');
+        return;
+      }
+
       await assertExists(this.targets.get(serialNumber))
           .disconnect(`Device with serial ${serialNumber} was disconnected.`);
       this.targets.delete(serialNumber);

@@ -89,6 +89,8 @@ export const CUSTOM_TRACED_CONSUMER_SOCKET_PATH =
 // Begin Webusb ///////////////////////////////////////////////////////////
 
 export const NO_DEVICE_SELECTED = 'No device selected.';
+export const COULD_NOT_OBTAIN_WEBUSB_INTERFACE =
+    'An error occurred while trying to obtain the WebUSB device interface.';
 
 export interface UsbInterfaceAndEndpoint {
   readonly configurationValue: number;

@@ -16,7 +16,10 @@ import * as m from 'mithril';
 
 import {assertExists} from '../base/logging';
 import {RECORDING_V2_FLAG} from '../common/feature_flags';
-import {EXTENSION_URL} from '../common/recordingV2/recording_utils';
+import {
+  COULD_NOT_OBTAIN_WEBUSB_INTERFACE,
+  EXTENSION_URL,
+} from '../common/recordingV2/recording_utils';
 import {TraceUrlSource} from '../common/state';
 import {saveTrace} from '../common/upload_utils';
 
@@ -356,11 +359,32 @@ export function showWebsocketConnectionIssue(message: string): void {
   });
 }
 
+export function showIssueObtainingWebusbInterface(message: string): void {
+  showModal({
+    title: COULD_NOT_OBTAIN_WEBUSB_INTERFACE,
+    content: m(
+        'div',
+        m('span', message),
+        m('br'),
+        m('span', `Is adb already running on the host?
+       Run this command and try again.`),
+        m('br'),
+        m('.modal-bash', '> adb kill-server'),
+        m('br'),
+        ),
+    buttons: [],
+  });
+}
+
 export function showIssueParsingTheTracedResponse(message: string): void {
   showModal({
     title: 'A problem was encountered while connecting to' +
         ' the Perfetto tracing service',
-    content: m('div', m('span', message), m('br')),
+    content: m(
+        'div',
+        m('span', message),
+        m('br'),
+        ),
     buttons: [],
   });
 }

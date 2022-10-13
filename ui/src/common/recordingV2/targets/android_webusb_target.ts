@@ -39,4 +39,14 @@ export class AndroidWebusbTarget extends AndroidTarget {
       name,
     };
   }
+
+  isResetting(): boolean {
+    // TODO: try to avoid this cast
+    return (this.adbConnection as AdbConnectionOverWebusb).isResetting();
+  }
+
+  markConnect(device: USBDevice): void {
+    // TODO: try to avoid this cast
+    (this.adbConnection as AdbConnectionOverWebusb).markConnect(device);
+  }
 }
