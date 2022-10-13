@@ -21,3 +21,7 @@ connected_flow_data.json connected_flow_test.sql connected_flow.out
 # ABS_TIME_STR function
 various_clocks.textproto abs_time_str_test.sql various_clocks_abs_time_str.out
 ../common/empty.textproto abs_time_str_test.sql empty_abs_time_str.out
+
+# CONVERT_BOOT_TO_MONOTONIC function
+various_clocks.textproto convert_boot_to_monotonic.sql various_clocks_convert_boot_to_monotonic.out
+../common/empty.textproto convert_boot_to_monotonic.sql empty_convert_boot_to_monotonic.out
