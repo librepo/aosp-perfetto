@@ -46,6 +46,30 @@
       },
       "revId": "2344eee47efb8752f021544b4e264d093f5ed7bb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5359d8c2_830a2c58",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1961723
+      },
+      "writtenOn": "2022-10-13T09:06:10Z",
+      "side": 1,
+      "message": "I would suggest a portability shim (say, `base::OpenFile()`?) that takes a UTF-8 encoded pathname returns a Posix `FILE *` on all platforms.  On Windows this would call `fopen()` with \"ccs\u003dUTF-8\" added to the mode string:\n\n  https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/fopen-wfopen?view\u003dmsvc-170\n\nBut this could be added in a separate changeset; a TODO would suffice for now.",
+      "parentUuid": "efb00e90_3ba03ccc",
+      "range": {
+        "startLine": 490,
+        "startChar": 0,
+        "endLine": 504,
+        "endChar": 0
+      },
+      "revId": "2344eee47efb8752f021544b4e264d093f5ed7bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
