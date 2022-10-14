@@ -16,6 +16,24 @@
       "message": "Thanks a lot!\n\nDo we need to update the screenshots here?",
       "revId": "3a9659103cd2c828c2c9d72a7a8585825fa39512",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc3ab2bd_f1ee2b95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-10-14T11:03:03Z",
+      "side": 1,
+      "message": "Yup I\u0027ll wait for Perfetto CI to regenerate those and update the CL",
+      "parentUuid": "3b116647_3f341624",
+      "revId": "3a9659103cd2c828c2c9d72a7a8585825fa39512",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
