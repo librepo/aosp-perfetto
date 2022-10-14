@@ -39,4 +39,18 @@ export class AndroidWebusbTarget extends AndroidTarget {
       name,
     };
   }
+
+  isResetting(): boolean {
+    // We know that `adbConnection` in the superclass is of type
+    // `AdbConnectionOverWebusb` because it has been instantiated in the
+    // constructor above.
+    return (this.adbConnection as AdbConnectionOverWebusb).isResetting();
+  }
+
+  markConnect(): void {
+    // We know that `adbConnection` in the superclass is of type
+    // `AdbConnectionOverWebusb` because it has been instantiated in the
+    // constructor above.
+    (this.adbConnection as AdbConnectionOverWebusb).markConnect();
+  }
 }
