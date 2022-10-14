@@ -141,6 +141,30 @@
       },
       "revId": "7d4bc527facb575293d01206aecb85c983689ae5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90d82078_92e9fd08",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1175,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-10-14T01:59:05Z",
+      "side": 1,
+      "message": "I think that\u0027s absolutely right. This is Hyrum\u0027s law in action -- we didn\u0027t really intend the internal lock to be used this way, but we didn\u0027t prevent it either, so here we are :)\n\nI can think of two ways to fix this:\n\n1) Add a new flag to DataSource::Register() which says OnSetup/OnStart/etc. will be called without locking the data source.\n\n2) Add a method to OnSetup/OnStart/etc. args that lets the embedder drop the lock when needed.\n\nI think #1 is overall more efficient and less hacky, so maybe that\u0027s the way to go. WDYT?",
+      "parentUuid": "5b023b93_7c5878a1",
+      "range": {
+        "startLine": 1175,
+        "startChar": 17,
+        "endLine": 1175,
+        "endChar": 24
+      },
+      "revId": "7d4bc527facb575293d01206aecb85c983689ae5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
