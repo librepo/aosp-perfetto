@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b116647_3f341624",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-10-14T10:59:01Z",
+      "side": 1,
+      "message": "Thanks a lot!\n\nDo we need to update the screenshots here?",
+      "revId": "3a9659103cd2c828c2c9d72a7a8585825fa39512",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
