@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aec35a9_98da8f91",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_descriptors.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3558,
+      "author": {
+        "id": 1323232
+      },
+      "writtenOn": "2022-10-14T08:31:10Z",
+      "side": 1,
+      "message": "Ah, I used tools/run_ftrace_proto_gen and tools/gen_all out/android to generate it. However, don\u0027t know why it was there. Anyways, I re-applied the change and ran all steps. Now, it\u0027s gone. Thanks for catching this.",
+      "parentUuid": "baced740_1a5dcc23",
+      "range": {
+        "startLine": 3550,
+        "startChar": 5,
+        "endLine": 3558,
+        "endChar": 6
+      },
+      "revId": "e2ec87a5acc3cf9aa8b5884c41e6e93effbc3118",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd50adda_84abfab0",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27570b40_44d322e9",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1702,
+      "author": {
+        "id": 1323232
+      },
+      "writtenOn": "2022-10-14T08:31:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd50adda_84abfab0",
+      "range": {
+        "startLine": 1701,
+        "startChar": 28,
+        "endLine": 1702,
+        "endChar": 78
+      },
+      "revId": "e2ec87a5acc3cf9aa8b5884c41e6e93effbc3118",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4b784a3_60e33458",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-10-13T09:36:43Z",
       "side": 1,
       "message": "Q: is it guaranteed that the thread will not run while this is happening? (i.e. is the shrink_slab function synchronous?",
+      "range": {
+        "startLine": 1706,
+        "startChar": 0,
+        "endLine": 1709,
+        "endChar": 0
+      },
+      "revId": "e2ec87a5acc3cf9aa8b5884c41e6e93effbc3118",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0edbd8a6_e7be2304",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1709,
+      "author": {
+        "id": 1323232
+      },
+      "writtenOn": "2022-10-14T08:31:10Z",
+      "side": 1,
+      "message": "Yup, I thought it\u0027s synchronous. The thread needs to finish all do_shrink_slab stuff and then return. The trace point are in do_shrink_slab(). Hope I answer your question. Thanks.\n\nhttps://elixir.bootlin.com/linux/latest/source/mm/vmscan.c#L765",
+      "parentUuid": "a4b784a3_60e33458",
       "range": {
         "startLine": 1706,
         "startChar": 0,
