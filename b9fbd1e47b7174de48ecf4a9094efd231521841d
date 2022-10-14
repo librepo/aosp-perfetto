@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf8687f9_4352cdc1",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 10533,
+      "author": {
+        "id": 1869780
+      },
+      "writtenOn": "2022-10-14T17:30:20Z",
+      "side": 1,
+      "message": "Counter -\u003e Counters?",
+      "range": {
+        "startLine": 10533,
+        "startChar": 5,
+        "endLine": 10533,
+        "endChar": 12
+      },
+      "revId": "b9fbd1e47b7174de48ecf4a9094efd231521841d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6aba2e45_b0f6f4ee",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 10545,
+      "author": {
+        "id": 1869780
+      },
+      "writtenOn": "2022-10-14T17:30:20Z",
+      "side": 1,
+      "message": "Consider changing this comment into \"One entry per disk\". I think that from a grammatical point of view the word \"each\" should not occur in this comment.",
+      "range": {
+        "startLine": 10545,
+        "startChar": 19,
+        "endLine": 10545,
+        "endChar": 23
+      },
+      "revId": "b9fbd1e47b7174de48ecf4a9094efd231521841d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec2f8442_04bded07",
+        "filename": "protos/perfetto/trace/sys_stats/sys_stats.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1869780
+      },
+      "writtenOn": "2022-10-14T17:30:20Z",
+      "side": 1,
+      "message": "Counter -\u003e Counters?",
+      "range": {
+        "startLine": 120,
+        "startChar": 5,
+        "endLine": 120,
+        "endChar": 12
+      },
+      "revId": "b9fbd1e47b7174de48ecf4a9094efd231521841d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d16a50d_565ed774",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1869780
+      },
+      "writtenOn": "2022-10-14T17:30:20Z",
+      "side": 1,
+      "message": "How about simplifying this code as follows?\n\nreturn device_name \u003d\u003d \"sda\";",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 15
+      },
+      "revId": "b9fbd1e47b7174de48ecf4a9094efd231521841d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4a5e9df_ae51128f",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1869780
+      },
+      "writtenOn": "2022-10-14T17:30:20Z",
+      "side": 1,
+      "message": "Please use an explicit type instead of \u0027auto\u0027. From https://engdoc.corp.google.com/eng/doc/devguide/cpp/styleguide.md?cl\u003dhead#Type_deduction: \"use type deduction only to make the code clearer or safer, and do not use it merely to avoid the inconvenience of writing an explicit type\".",
+      "range": {
+        "startLine": 316,
+        "startChar": 7,
+        "endLine": 316,
+        "endChar": 11
+      },
+      "revId": "b9fbd1e47b7174de48ecf4a9094efd231521841d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbcf2a27_f889c513",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1869780
+      },
+      "writtenOn": "2022-10-14T17:30:20Z",
+      "side": 1,
+      "message": "Since the body of this for-loop is long, consider moving it into a new function to improve code readability.",
+      "range": {
+        "startLine": 317,
+        "startChar": 4,
+        "endLine": 317,
+        "endChar": 41
+      },
+      "revId": "b9fbd1e47b7174de48ecf4a9094efd231521841d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3a88eef_ac3011ed",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1869780
+      },
+      "writtenOn": "2022-10-14T17:30:20Z",
+      "side": 1,
+      "message": "Did a reviewer request not to use stringstreams?",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 18
+      },
+      "revId": "b9fbd1e47b7174de48ecf4a9094efd231521841d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb4ede5e_05f2661b",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1869780
+      },
+      "writtenOn": "2022-10-14T17:30:20Z",
+      "side": 1,
+      "message": "Has it been considered to use a switch/case statement here?",
+      "range": {
+        "startLine": 253,
+        "startChar": 0,
+        "endLine": 276,
+        "endChar": 9
+      },
+      "revId": "b9fbd1e47b7174de48ecf4a9094efd231521841d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
