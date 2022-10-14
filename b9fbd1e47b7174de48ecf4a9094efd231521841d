@@ -140,6 +140,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38da0548_570bbb58",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1869780
+      },
+      "writtenOn": "2022-10-14T21:14:42Z",
+      "side": 1,
+      "message": "Let\u0027s keep \u0027auto\u0027 since \u0027it\u0027 is an iterator.",
+      "parentUuid": "4f7140ab_b1a05225",
+      "range": {
+        "startLine": 316,
+        "startChar": 7,
+        "endLine": 316,
+        "endChar": 11
+      },
+      "revId": "b9fbd1e47b7174de48ecf4a9094efd231521841d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fbcf2a27_f889c513",
