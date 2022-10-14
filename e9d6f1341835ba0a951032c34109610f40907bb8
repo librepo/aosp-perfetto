@@ -254,6 +254,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cde91228_f3a1a8e3",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-14T09:52:50Z",
+      "side": 1,
+      "message": "Using std::string for device_name makes sense but you can use const char* for counter_name.",
+      "parentUuid": "56204d5a_0d1c81f7",
+      "range": {
+        "startLine": 322,
+        "startChar": 62,
+        "endLine": 323,
+        "endChar": 76
+      },
+      "revId": "e9d6f1341835ba0a951032c34109610f40907bb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "db9c07be_d1401756",
         "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
         "patchSetId": 1
