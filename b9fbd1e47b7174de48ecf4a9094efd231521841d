@@ -118,6 +118,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4f7140ab_b1a05225",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1651802
+      },
+      "writtenOn": "2022-10-14T21:01:00Z",
+      "side": 1,
+      "message": "I just followed a convention what other stats are following in this source code and I have no clue of which type I can use instead of this. Do you happen to know any suggestion?",
+      "parentUuid": "e4a5e9df_ae51128f",
+      "range": {
+        "startLine": 316,
+        "startChar": 7,
+        "endLine": 316,
+        "endChar": 11
+      },
+      "revId": "b9fbd1e47b7174de48ecf4a9094efd231521841d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fbcf2a27_f889c513",
         "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
         "patchSetId": 2
