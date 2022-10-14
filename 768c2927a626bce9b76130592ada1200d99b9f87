@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79d45704_16a140ca",
+        "filename": "src/trace_processor/sqlite/sqlite_utils.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-14T18:43:21Z",
+      "side": 1,
+      "message": "Please use ExpandedSqlForStmt not manual sqlite3_free.",
+      "range": {
+        "startLine": 166,
+        "startChar": 45,
+        "endLine": 168,
+        "endChar": 41
+      },
+      "revId": "768c2927a626bce9b76130592ada1200d99b9f87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
