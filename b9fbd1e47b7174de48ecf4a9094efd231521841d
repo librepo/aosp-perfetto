@@ -212,6 +212,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a00453ea_cc98239b",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1651802
+      },
+      "writtenOn": "2022-10-14T22:18:20Z",
+      "side": 1,
+      "message": "Yes, Lalit suggested below.\n\"Please do not use stringstream - it massively increases binary size and is banned inside Perfetto.\n\nInstead please use base::StackString.\"",
+      "parentUuid": "a3a88eef_ac3011ed",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 18
+      },
+      "revId": "b9fbd1e47b7174de48ecf4a9094efd231521841d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eb4ede5e_05f2661b",
         "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
         "patchSetId": 2
