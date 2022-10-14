@@ -67,7 +67,7 @@ util::Status ReadTraceUsingRead(
     }
 
     *file_size += static_cast<uint64_t>(rsize);
-    TraceBlobView blob_view(std::move(blob), 0, static_cast<size_t>(rsize));
+    TraceBlobView blob_view(std::move(blob), 0, static_cast<uint32_t>(rsize));
     RETURN_IF_ERROR(tp->Parse(std::move(blob_view)));
   }
   return util::OkStatus();
