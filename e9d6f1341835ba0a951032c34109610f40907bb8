@@ -88,6 +88,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "782362f2_212ec089",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1651802
+      },
+      "writtenOn": "2022-10-14T16:28:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "191199ac_acd35cf9",
+      "range": {
+        "startLine": 309,
+        "startChar": 10,
+        "endLine": 309,
+        "endChar": 21
+      },
+      "revId": "e9d6f1341835ba0a951032c34109610f40907bb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17678575_af6cc512",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1651802
+      },
+      "writtenOn": "2022-10-14T16:28:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c25e07bd_2ed371ac",
+      "range": {
+        "startLine": 308,
+        "startChar": 51,
+        "endLine": 309,
+        "endChar": 39
+      },
+      "revId": "e9d6f1341835ba0a951032c34109610f40907bb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d77695c8_8e35602e",
@@ -101,6 +149,30 @@
       "writtenOn": "2022-10-11T21:43:59Z",
       "side": 1,
       "message": "Please add a comment that explains where this hardcoded device name comes from.",
+      "range": {
+        "startLine": 310,
+        "startChar": 8,
+        "endLine": 310,
+        "endChar": 13
+      },
+      "revId": "e9d6f1341835ba0a951032c34109610f40907bb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b676c2a0_61558365",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1651802
+      },
+      "writtenOn": "2022-10-14T16:28:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d77695c8_8e35602e",
       "range": {
         "startLine": 310,
         "startChar": 8,
@@ -158,6 +230,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8172445e_512e9e41",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1651802
+      },
+      "writtenOn": "2022-10-14T16:28:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a874fbbc_276f414c",
+      "range": {
+        "startLine": 320,
+        "startChar": 54,
+        "endLine": 320,
+        "endChar": 55
+      },
+      "revId": "e9d6f1341835ba0a951032c34109610f40907bb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8930dcf7_4c1ec630",
@@ -195,6 +291,30 @@
       "side": 1,
       "message": "base::StringView.",
       "parentUuid": "8930dcf7_4c1ec630",
+      "range": {
+        "startLine": 321,
+        "startChar": 47,
+        "endLine": 321,
+        "endChar": 58
+      },
+      "revId": "e9d6f1341835ba0a951032c34109610f40907bb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3494f58_a5a5d3d8",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1651802
+      },
+      "writtenOn": "2022-10-14T16:28:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f355df04_6c2ed1a0",
       "range": {
         "startLine": 321,
         "startChar": 47,
@@ -276,6 +396,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31b56028_38eb263d",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1651802
+      },
+      "writtenOn": "2022-10-14T16:28:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cde91228_f3a1a8e3",
+      "range": {
+        "startLine": 322,
+        "startChar": 62,
+        "endLine": 323,
+        "endChar": 76
+      },
+      "revId": "e9d6f1341835ba0a951032c34109610f40907bb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db9c07be_d1401756",
@@ -323,6 +467,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20d05022_e4071a83",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1651802
+      },
+      "writtenOn": "2022-10-14T16:28:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5439f75f_1ea58d07",
+      "range": {
+        "startLine": 341,
+        "startChar": 68,
+        "endLine": 341,
+        "endChar": 74
+      },
+      "revId": "e9d6f1341835ba0a951032c34109610f40907bb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02cb6ffe_936a7189",
@@ -336,6 +504,30 @@
       "writtenOn": "2022-10-13T10:02:17Z",
       "side": 1,
       "message": "Please use base::CStringToUInt64 (https://source.corp.google.com/aosp-master/external/perfetto/include/perfetto/ext/base/string_utils.h;l\u003d61?q\u003dstrtoull%20f:perfetto)",
+      "range": {
+        "startLine": 257,
+        "startChar": 34,
+        "endLine": 257,
+        "endChar": 42
+      },
+      "revId": "e9d6f1341835ba0a951032c34109610f40907bb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "032aaf2f_d9211925",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1651802
+      },
+      "writtenOn": "2022-10-14T16:28:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "02cb6ffe_936a7189",
       "range": {
         "startLine": 257,
         "startChar": 34,
