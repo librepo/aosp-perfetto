@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e68c65c_ee82c17a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-10-14T09:07:10Z",
+      "side": 1,
+      "message": "Got a bit too excited to get LGTM on last CL that I forgot to check that Perfetto CI had a screenshot diff, fixed here. Change: https://storage.googleapis.com/perfetto-ci-artifacts/20221003152321--cls-2240693-2--ui-clang-x86_64-release/ui-test-artifacts/index.html",
+      "revId": "c51d4af27844f03abeff33dad049931b6255fffe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
