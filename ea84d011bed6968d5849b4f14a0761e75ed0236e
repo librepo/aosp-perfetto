@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c0fc2ad_68ae9d9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-14T09:51:33Z",
+      "side": 1,
+      "message": "LGTM % one last nit - thanks a lot for the great work here.",
+      "revId": "ea84d011bed6968d5849b4f14a0761e75ed0236e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc0e076d_9a3c10d7",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-14T09:51:33Z",
+      "side": 1,
+      "message": "Shouldn\u0027t be needed.",
+      "range": {
+        "startLine": 19,
+        "startChar": 20,
+        "endLine": 22,
+        "endChar": 18
+      },
+      "revId": "ea84d011bed6968d5849b4f14a0761e75ed0236e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
