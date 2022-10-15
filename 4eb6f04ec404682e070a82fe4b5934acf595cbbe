@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee376f8e_c3d4a3ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-15T22:06:23Z",
+      "side": 1,
+      "message": "(+Primiano just FYI) LGTM % nits.",
+      "revId": "4eb6f04ec404682e070a82fe4b5934acf595cbbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "841d1c97_33e9cc25",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-15T22:06:23Z",
+      "side": 1,
+      "message": "nit: just ConstBytes - it is designed to be passed by value not by reference.",
+      "range": {
+        "startLine": 158,
+        "startChar": 52,
+        "endLine": 158,
+        "endChar": 62
+      },
+      "revId": "4eb6f04ec404682e070a82fe4b5934acf595cbbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4485d54b_444a9189",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-15T22:06:23Z",
+      "side": 1,
+      "message": "Feels like there should be a lambda like calculate_throughput(amount, diff) or similar to make this code and below a bit less ugly.",
+      "range": {
+        "startLine": 205,
+        "startChar": 22,
+        "endLine": 208,
+        "endChar": 77
+      },
+      "revId": "4eb6f04ec404682e070a82fe4b5934acf595cbbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99b59404_219e2d4c",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-15T22:06:23Z",
+      "side": 1,
+      "message": "nit: not necessary. You can just pass *it",
+      "range": {
+        "startLine": 399,
+        "startChar": 51,
+        "endLine": 400,
+        "endChar": 27
+      },
+      "revId": "4eb6f04ec404682e070a82fe4b5934acf595cbbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
