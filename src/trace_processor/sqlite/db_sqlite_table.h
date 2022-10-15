@@ -130,13 +130,16 @@ class DbSqliteTable : public SqliteTable {
                             QueryCache* cache,
                             std::unique_ptr<DynamicTableGenerator> generator);
 
-  DbSqliteTable(sqlite3*, Context context);
+  DbSqliteTable(std::string name, Schema schema, Context context);
   virtual ~DbSqliteTable() override;
 
   // Table implementation.
-  base::Status Init(int,
-                    const char* const*,
-                    SqliteTable::Schema*) override final;
+  static base::Status Create(sqlite3* db,
+                             std::string name,
+                             Context context,
+                             int argc,
+                             const char* const* argv,
+                             std::unique_ptr<DbSqliteTable>&);
   std::unique_ptr<SqliteTable::Cursor> CreateCursor() override;
   int ModifyConstraints(QueryConstraints*) override final;
   int BestIndex(const QueryConstraints&, BestIndexInfo*) override final;

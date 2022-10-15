@@ -101,8 +101,9 @@ BitVector ColsUsedBitVector(uint64_t sqlite_cols_used, size_t col_count) {
 
 }  // namespace
 
-DbSqliteTable::DbSqliteTable(sqlite3*, Context context)
-    : cache_(context.cache),
+DbSqliteTable::DbSqliteTable(std::string name, Schema schema, Context context)
+    : SqliteTable(std::move(name), std::move(schema)),
+      cache_(context.cache),
       schema_(std::move(context.schema)),
       computation_(context.computation),
       static_table_(context.static_table),
@@ -137,8 +138,15 @@ void DbSqliteTable::RegisterTable(
                                                 false, requires_args);
 }
 
-base::Status DbSqliteTable::Init(int, const char* const*, Schema* schema) {
-  *schema = ComputeSchema(schema_, name().c_str());
+base::Status DbSqliteTable::Create(sqlite3*,
+                                   std::string name,
+                                   Context context,
+                                   int,
+                                   const char* const*,
+                                   std::unique_ptr<DbSqliteTable>& table) {
+  Schema schema = ComputeSchema(context.schema, name.c_str());
+  table.reset(new DbSqliteTable(std::move(name), std::move(schema),
+                                std::move(context)));
   return base::OkStatus();
 }
 

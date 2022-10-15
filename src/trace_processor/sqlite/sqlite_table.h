@@ -41,10 +41,6 @@ class TraceStorage;
 // implement a friendlier API than that required by SQLite.
 class SqliteTable : public sqlite3_vtab {
  public:
-  template <typename Context>
-  using Factory =
-      std::function<std::unique_ptr<SqliteTable>(sqlite3*, Context)>;
-
   // Describes a column of this table.
   class Column {
    public:
@@ -180,13 +176,12 @@ class SqliteTable : public sqlite3_vtab {
 
   template <typename Context>
   struct TableDescriptor {
-    SqliteTable::Factory<Context> factory;
     Context context;
     std::string name;
     sqlite3_module module = {};
   };
 
-  SqliteTable();
+  SqliteTable(std::string table_name, Schema schema);
 
   // Called by derived classes to register themselves with the SQLite db.
   // |read_write| specifies whether the table can also be written to.
@@ -205,7 +200,6 @@ class SqliteTable : public sqlite3_vtab {
     std::unique_ptr<TableDescriptor<Context>> desc(
         new TableDescriptor<Context>());
     desc->context = std::move(ctx);
-    desc->factory = GetFactory<TTable, Context>();
     desc->name = table_name;
     sqlite3_module* module = &desc->module;
     memset(module, 0, sizeof(*module));
@@ -214,17 +208,17 @@ class SqliteTable : public sqlite3_vtab {
                         const char* const* argv, sqlite3_vtab** tab,
                         char** pzErr) {
       auto* xdesc = static_cast<TableDescriptor<Context>*>(arg);
-      auto table = xdesc->factory(xdb, std::move(xdesc->context));
-      table->name_ = xdesc->name;
 
-      Schema schema;
-      base::Status status = table->Init(argc, argv, &schema);
+      std::unique_ptr<TTable> table;
+      base::Status status = TTable::Create(
+          xdb, xdesc->name, std::move(xdesc->context), argc, argv, table);
       if (!status.ok()) {
         *pzErr = sqlite3_mprintf("%s", status.c_message());
         return SQLITE_ERROR;
       }
+      PERFETTO_CHECK(table);
 
-      auto create_stmt = schema.ToCreateTableStmt();
+      auto create_stmt = table->schema().ToCreateTableStmt();
       PERFETTO_DLOG("Create table statement: %s", create_stmt.c_str());
 
       int res = sqlite3_declare_vtab(xdb, create_stmt.c_str());
@@ -232,7 +226,6 @@ class SqliteTable : public sqlite3_vtab {
         return res;
 
       // Freed in xDisconnect().
-      table->schema_ = std::move(schema);
       *tab = table.release();
 
       return SQLITE_OK;
@@ -313,9 +306,23 @@ class SqliteTable : public sqlite3_vtab {
   }
 
   // Methods to be implemented by derived table classes.
-  virtual base::Status Init(int argc, const char* const* argv, Schema*) = 0;
   virtual std::unique_ptr<Cursor> CreateCursor() = 0;
   virtual int BestIndex(const QueryConstraints& qc, BestIndexInfo* info) = 0;
+
+  // This function is intentionally declared but not defined as subclasses
+  // are required to implement this method. If you get linked errors, please
+  // define the appropriate method (without templates) in the subclass.
+  //
+  // We do this instead of having an init method because initializing tables
+  // can be quite subtle. However, we also need a base::Status return value so
+  // cannot simply use a constructor as would be ideal.
+  template <typename TTable, typename Context>
+  static base::Status Create(sqlite3* db,
+                             std::string name,
+                             Context context,
+                             int argc,
+                             const char* const* argv,
+                             std::unique_ptr<TTable>&);
 
   // Optional metods to implement.
   using FindFunctionFn = void (*)(sqlite3_context*, int, sqlite3_value**);
@@ -334,13 +341,6 @@ class SqliteTable : public sqlite3_vtab {
   const std::string& name() const { return name_; }
 
  private:
-  template <typename TableType, typename Context>
-  static Factory<Context> GetFactory() {
-    return [](sqlite3* db, Context ctx) {
-      return std::unique_ptr<SqliteTable>(new TableType(db, std::move(ctx)));
-    };
-  }
-
   bool ReadConstraints(int idxNum, const char* idxStr, int argc);
 
   // Overriden functions from sqlite3_vtab.

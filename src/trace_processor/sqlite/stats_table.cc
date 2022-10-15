@@ -21,15 +21,23 @@
 namespace perfetto {
 namespace trace_processor {
 
-StatsTable::StatsTable(sqlite3*, const TraceStorage* storage)
-    : storage_(storage) {}
+StatsTable::StatsTable(std::string table_name,
+                       Schema schema,
+                       const TraceStorage* storage)
+    : SqliteTable(std::move(table_name), std::move(schema)),
+      storage_(storage) {}
 
 void StatsTable::RegisterTable(sqlite3* db, const TraceStorage* storage) {
   SqliteTable::Register<StatsTable>(db, storage, "stats");
 }
 
-util::Status StatsTable::Init(int, const char* const*, Schema* schema) {
-  *schema = Schema(
+base::Status StatsTable::Create(sqlite3*,
+                                std::string table_name,
+                                const TraceStorage* storage,
+                                int,
+                                const char* const*,
+                                std::unique_ptr<StatsTable>& table) {
+  Schema schema(
       {
           SqliteTable::Column(Column::kName, "name", SqlValue::Type::kString),
           // Calling a column "index" causes sqlite to silently fail, hence idx.
@@ -43,7 +51,9 @@ util::Status StatsTable::Init(int, const char* const*, Schema* schema) {
                               SqlValue::Type::kString),
       },
       {Column::kName});
-  return util::OkStatus();
+  table.reset(
+      new StatsTable(std::move(table_name), std::move(schema), storage));
+  return base::OkStatus();
 }
 
 std::unique_ptr<SqliteTable::Cursor> StatsTable::CreateCursor() {
