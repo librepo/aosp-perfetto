@@ -28,15 +28,23 @@
 namespace perfetto {
 namespace trace_processor {
 
-SqlStatsTable::SqlStatsTable(sqlite3*, const TraceStorage* storage)
-    : storage_(storage) {}
+SqlStatsTable::SqlStatsTable(std::string table_name,
+                             Schema schema,
+                             const TraceStorage* storage)
+    : SqliteTable(std::move(table_name), std::move(schema)),
+      storage_(storage) {}
 
 void SqlStatsTable::RegisterTable(sqlite3* db, const TraceStorage* storage) {
   SqliteTable::Register<SqlStatsTable>(db, storage, "sqlstats");
 }
 
-base::Status SqlStatsTable::Init(int, const char* const*, Schema* schema) {
-  *schema = Schema(
+base::Status SqlStatsTable::Create(sqlite3*,
+                                   std::string table_name,
+                                   const TraceStorage* storage,
+                                   int,
+                                   const char* const*,
+                                   std::unique_ptr<SqlStatsTable>& table) {
+  Schema schema(
       {
           SqliteTable::Column(Column::kQuery, "query", SqlValue::Type::kString),
           SqliteTable::Column(Column::kTimeStarted, "started",
@@ -47,7 +55,9 @@ base::Status SqlStatsTable::Init(int, const char* const*, Schema* schema) {
                               SqlValue::Type::kLong),
       },
       {Column::kTimeStarted});
-  return util::OkStatus();
+  table.reset(
+      new SqlStatsTable(std::move(table_name), std::move(schema), storage));
+  return base::OkStatus();
 }
 
 std::unique_ptr<SqliteTable::Cursor> SqlStatsTable::CreateCursor() {

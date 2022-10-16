@@ -55,20 +55,151 @@ class CreatedViewFunction : public SqliteTable {
     bool is_eof_ = false;
   };
 
-  CreatedViewFunction(sqlite3*, void*);
+  CreatedViewFunction(sqlite3* db,
+                      std::string table_name,
+                      Schema schema,
+                      Prototype prototype,
+                      std::vector<Prototype::Argument> return_values,
+                      std::string prototype_str,
+                      std::string sql_defn_str);
   ~CreatedViewFunction() override;
 
-  base::Status Init(int argc, const char* const* argv, Schema*) override;
   std::unique_ptr<SqliteTable::Cursor> CreateCursor() override;
   int BestIndex(const QueryConstraints& qc, BestIndexInfo* info) override;
 
+  static base::Status Create(sqlite3* db,
+                             std::string table_name,
+                             std::nullptr_t,
+                             int argc,
+                             const char* const* argv,
+                             std::unique_ptr<CreatedViewFunction>& table) {
+    // The first three args are SQLite ones which we ignore.
+    PERFETTO_CHECK(argc == 6);
+
+    std::string prototype_str = argv[3];
+    std::string return_prototype_str = argv[4];
+    std::string sql_defn_str = argv[5];
+
+    // SQLite gives us strings with quotes included (i.e. 'string'). Strip these
+    // from the front and back.
+    prototype_str = prototype_str.substr(1, prototype_str.size() - 2);
+    return_prototype_str =
+        return_prototype_str.substr(1, return_prototype_str.size() - 2);
+    sql_defn_str = sql_defn_str.substr(1, sql_defn_str.size() - 2);
+
+    // Parse all the arguments into a more friendly form.
+    Prototype prototype;
+    base::Status status =
+        ParsePrototype(base::StringView(prototype_str), prototype);
+    if (!status.ok()) {
+      return base::ErrStatus("CREATE_VIEW_FUNCTION[prototype=%s]: %s",
+                             prototype_str.c_str(), status.c_message());
+    }
+
+    // Parse the return type into a enum format.
+    std::vector<Prototype::Argument> return_values;
+    status = ParseArgs(return_prototype_str, return_values);
+    if (!status.ok()) {
+      return base::ErrStatus(
+          "CREATE_VIEW_FUNCTION[prototype=%s, return=%s]: unknown return type "
+          "specified",
+          prototype_str.c_str(), return_prototype_str.c_str());
+    }
+
+    // Verify that the provided SQL prepares to a statement correctly.
+    ScopedStmt stmt;
+    sqlite3_stmt* raw_stmt = nullptr;
+    int ret = sqlite3_prepare_v2(db, sql_defn_str.data(),
+                                 static_cast<int>(sql_defn_str.size()),
+                                 &raw_stmt, nullptr);
+    stmt.reset(raw_stmt);
+    if (ret != SQLITE_OK) {
+      return base::ErrStatus(
+          "%s: Failed to prepare SQL statement for function. "
+          "Check the SQL defintion this function for syntax errors. "
+          "(SQLite error: %s).",
+          prototype.function_name.c_str(), sqlite3_errmsg(db));
+    }
+
+    // Verify that every argument name in the function appears in the
+    // argument list.
+    //
+    // We intentionally loop from 1 to |used_param_count| because SQL
+    // parameters are 1-indexed *not* 0-indexed.
+    int used_param_count = sqlite3_bind_parameter_count(stmt.get());
+    for (int i = 1; i <= used_param_count; ++i) {
+      const char* param_name = sqlite3_bind_parameter_name(stmt.get(), i);
+
+      if (!param_name) {
+        return base::ErrStatus(
+            "%s: \"Nameless\" SQL parameters cannot be used in the SQL "
+            "statements of view functions.",
+            prototype.function_name.c_str());
+      }
+
+      if (!base::StringView(param_name).StartsWith("$")) {
+        return base::ErrStatus(
+            "%s: invalid parameter name %s used in the SQL definition of "
+            "the view function: all parameters must be prefixed with '$' not "
+            "':' "
+            "or '@'.",
+            prototype.function_name.c_str(), param_name);
+      }
+
+      auto it =
+          std::find_if(prototype.arguments.begin(), prototype.arguments.end(),
+                       [param_name](const Prototype::Argument& arg) {
+                         return arg.dollar_name == param_name;
+                       });
+      if (it == prototype.arguments.end()) {
+        return base::ErrStatus(
+            "%s: parameter %s does not appear in the list of arguments in the "
+            "prototype of the view function.",
+            prototype.function_name.c_str(), param_name);
+      }
+    }
+
+    // Verify that the prepared statement column count matches the return
+    // count.
+    uint32_t col_count =
+        static_cast<uint32_t>(sqlite3_column_count(stmt.get()));
+    if (col_count != return_values.size()) {
+      return base::ErrStatus(
+          "%s: number of return values %u does not match SQL statement column "
+          "count %zu.",
+          prototype.function_name.c_str(), col_count, return_values.size());
+    }
+
+    // Verify that the return names matches the prepared statment column names.
+    for (uint32_t i = 0; i < col_count; ++i) {
+      const char* name = sqlite3_column_name(stmt.get(), static_cast<int>(i));
+      if (name != return_values[i].name) {
+        return base::ErrStatus(
+            "%s: column %s at index %u does not match return value name %s.",
+            prototype.function_name.c_str(), name, i,
+            return_values[i].name.c_str());
+      }
+    }
+
+    // Now we've parsed prototype and return values, create the table.
+    Schema schema = CreateSchema(prototype, return_values);
+    table.reset(new CreatedViewFunction(
+        db, std::move(table_name), std::move(schema), std::move(prototype),
+        std::move(return_values), std::move(prototype_str),
+        std::move(sql_defn_str)));
+
+    return base::OkStatus();
+  }
+
   static void Register(sqlite3* db) {
-    SqliteTable::Register<CreatedViewFunction>(
+    SqliteTable::Register<CreatedViewFunction, std::nullptr_t>(
         db, nullptr, "internal_view_function_impl", false, true);
   }
 
  private:
-  Schema CreateSchema();
+  static Schema CreateSchema(
+      const Prototype& prototype,
+      const std::vector<Prototype::Argument>& return_values);
 
   sqlite3* db_ = nullptr;
 
@@ -79,137 +210,39 @@ class CreatedViewFunction : public SqliteTable {
   std::string sql_defn_str_;
 };
 
-CreatedViewFunction::CreatedViewFunction(sqlite3* db, void*) : db_(db) {}
+CreatedViewFunction::CreatedViewFunction(
+    sqlite3* db,
+    std::string table_name,
+    Schema schema,
+    Prototype prototype,
+    std::vector<Prototype::Argument> return_values,
+    std::string prototype_str,
+    std::string sql_defn_str)
+    : SqliteTable(std::move(table_name), std::move(schema)),
+      db_(db),
+      prototype_(std::move(prototype)),
+      return_values_(std::move(return_values)),
+      prototype_str_(std::move(prototype_str)),
+      sql_defn_str_(std::move(sql_defn_str)) {}
 CreatedViewFunction::~CreatedViewFunction() = default;
 
-base::Status CreatedViewFunction::Init(int argc,
-                                       const char* const* argv,
-                                       Schema* schema) {
-  // The first three args are SQLite ones which we ignore.
-  PERFETTO_CHECK(argc == 6);
-
-  prototype_str_ = argv[3];
-  std::string return_prototype_str = argv[4];
-  sql_defn_str_ = argv[5];
-
-  // SQLite gives us strings with quotes included (i.e. 'string'). Strip these
-  // from the front and back.
-  prototype_str_ = prototype_str_.substr(1, prototype_str_.size() - 2);
-  return_prototype_str =
-      return_prototype_str.substr(1, return_prototype_str.size() - 2);
-  sql_defn_str_ = sql_defn_str_.substr(1, sql_defn_str_.size() - 2);
-
-  // Parse all the arguments into a more friendly form.
-  base::Status status =
-      ParsePrototype(base::StringView(prototype_str_), prototype_);
-  if (!status.ok()) {
-    return base::ErrStatus("CREATE_VIEW_FUNCTION[prototype=%s]: %s",
-                           prototype_str_.c_str(), status.c_message());
-  }
-
-  // Parse the return type into a enum format.
-  status = ParseArgs(return_prototype_str, return_values_);
-  if (!status.ok()) {
-    return base::ErrStatus(
-        "CREATE_VIEW_FUNCTION[prototype=%s, return=%s]: unknown return type "
-        "specified",
-        prototype_str_.c_str(), return_prototype_str.c_str());
-  }
-
-  // Verify that the provided SQL prepares to a statement correctly.
-  ScopedStmt stmt;
-  sqlite3_stmt* raw_stmt = nullptr;
-  int ret = sqlite3_prepare_v2(db_, sql_defn_str_.data(),
-                               static_cast<int>(sql_defn_str_.size()),
-                               &raw_stmt, nullptr);
-  stmt.reset(raw_stmt);
-  if (ret != SQLITE_OK) {
-    return base::ErrStatus(
-        "%s: Failed to prepare SQL statement for function. "
-        "Check the SQL defintion this function for syntax errors. "
-        "(SQLite error: %s).",
-        prototype_.function_name.c_str(), sqlite3_errmsg(db_));
-  }
-
-  // Verify that every argument name in the function appears in the
-  // argument list.
-  //
-  // We intentionally loop from 1 to |used_param_count| because SQL
-  // parameters are 1-indexed *not* 0-indexed.
-  int used_param_count = sqlite3_bind_parameter_count(stmt.get());
-  for (int i = 1; i <= used_param_count; ++i) {
-    const char* name = sqlite3_bind_parameter_name(stmt.get(), i);
-
-    if (!name) {
-      return base::ErrStatus(
-          "%s: \"Nameless\" SQL parameters cannot be used in the SQL "
-          "statements of view functions.",
-          prototype_.function_name.c_str());
-    }
-
-    if (!base::StringView(name).StartsWith("$")) {
-      return base::ErrStatus(
-          "%s: invalid parameter name %s used in the SQL definition of "
-          "the view function: all parameters must be prefixed with '$' not ':' "
-          "or '@'.",
-          prototype_.function_name.c_str(), name);
-    }
-
-    auto it =
-        std::find_if(prototype_.arguments.begin(), prototype_.arguments.end(),
-                     [name](const Prototype::Argument& arg) {
-                       return arg.dollar_name == name;
-                     });
-    if (it == prototype_.arguments.end()) {
-      return base::ErrStatus(
-          "%s: parameter %s does not appear in the list of arguments in the "
-          "prototype of the view function.",
-          prototype_.function_name.c_str(), name);
-    }
-  }
-
-  // Verify that the prepared statement column count matches the return
-  // count.
-  uint32_t col_count = static_cast<uint32_t>(sqlite3_column_count(stmt.get()));
-  if (col_count != return_values_.size()) {
-    return base::ErrStatus(
-        "%s: number of return values %u does not match SQL statement column "
-        "count %zu.",
-        prototype_.function_name.c_str(), col_count, return_values_.size());
-  }
-
-  // Verify that the return names matches the prepared statment column names.
-  for (uint32_t i = 0; i < col_count; ++i) {
-    const char* name = sqlite3_column_name(stmt.get(), static_cast<int>(i));
-    if (name != return_values_[i].name) {
-      return base::ErrStatus(
-          "%s: column %s at index %u does not match return value name %s.",
-          prototype_.function_name.c_str(), name, i,
-          return_values_[i].name.c_str());
-    }
-  }
-
-  // Now we've parsed prototype and return values, create the schema.
-  *schema = CreateSchema();
-
-  return base::OkStatus();
-}
-
-SqliteTable::Schema CreatedViewFunction::CreateSchema() {
+SqliteTable::Schema CreatedViewFunction::CreateSchema(
+    const Prototype& prototype,
+    const std::vector<Prototype::Argument>& return_values) {
   std::vector<Column> columns;
-  for (size_t i = 0; i < return_values_.size(); ++i) {
-    const auto& ret = return_values_[i];
+  for (size_t i = 0; i < return_values.size(); ++i) {
+    const auto& ret = return_values[i];
     columns.push_back(Column(columns.size(), ret.name, ret.type));
   }
-  for (size_t i = 0; i < prototype_.arguments.size(); ++i) {
-    const auto& arg = prototype_.arguments[i];
+  for (size_t i = 0; i < prototype.arguments.size(); ++i) {
+    const auto& arg = prototype.arguments[i];
 
     // Add the "in_" prefix to every argument param to avoid clashes between the
     // output and input parameters.
     columns.push_back(Column(columns.size(), "in_" + arg.name, arg.type, true));
   }
 
-  std::vector<size_t> primary_keys(return_values_.size());
+  std::vector<size_t> primary_keys(return_values.size());
   std::iota(primary_keys.begin(), primary_keys.end(), 0);
 
   return SqliteTable::Schema(std::move(columns), std::move(primary_keys));

@@ -134,6 +134,12 @@ class SpanJoinOperatorTable : public SqliteTable {
     uint32_t partition_idx_ = std::numeric_limits<uint32_t>::max();
   };
 
+  // Identifier for a column by index in a given table.
+  struct ColumnLocator {
+    const TableDefinition* defn;
+    size_t col_index;
+  };
+
   // Stores information about a single subquery into one of the two child
   // tables.
   //
@@ -171,18 +177,18 @@ class SpanJoinOperatorTable : public SqliteTable {
     };
 
     // Initializes the query with the given constraints and query parameters.
-    util::Status Initialize(
+    base::Status Initialize(
         const QueryConstraints& qc,
         sqlite3_value** argv,
         InitialEofBehavior eof_behavior = InitialEofBehavior::kTreatAsEof);
 
     // Forwards the query to the next valid slice.
-    util::Status Next();
+    base::Status Next();
 
     // Rewinds the query to the first valid slice
     // This is used in the mixed partitioning case where the query with no
     // partitions is rewound to the start on every new partition.
-    util::Status Rewind();
+    base::Status Rewind();
 
     // Reports the column at the given index to given context.
     void ReportSqliteResult(sqlite3_context* context, size_t index);
@@ -244,13 +250,13 @@ class SpanJoinOperatorTable : public SqliteTable {
     bool IsValidSlice();
 
     // Forwards the query to the next valid slice.
-    util::Status FindNextValidSlice();
+    base::Status FindNextValidSlice();
 
     // Advances the query state machine by one slice.
-    util::Status NextSliceState();
+    base::Status NextSliceState();
 
     // Forwards the cursor to point to the next real slice.
-    util::Status CursorNext();
+    base::Status CursorNext();
 
     // Creates an SQL query from the given set of constraint strings.
     std::string CreateSqlQuery(const std::vector<std::string>& cs) const;
@@ -355,7 +361,7 @@ class SpanJoinOperatorTable : public SqliteTable {
 
     base::Status NextInner();
     base::Status FilterInner(const QueryConstraints& qc, sqlite3_value** argv);
-    util::Status FindOverlappingSpan();
+    base::Status FindOverlappingSpan();
 
     Query* FindEarliestFinishQuery();
 
@@ -370,15 +376,27 @@ class SpanJoinOperatorTable : public SqliteTable {
     SpanJoinOperatorTable* table_;
   };
 
-  SpanJoinOperatorTable(sqlite3*, const TraceStorage*);
+  SpanJoinOperatorTable(
+      sqlite3*,
+      std::string table_name,
+      Schema,
+      TableDefinition t1_defn,
+      TableDefinition t2_defn,
+      base::FlatHashMap<size_t, ColumnLocator> global_index_to_column_locator);
 
-  static void RegisterTable(sqlite3* db, const TraceStorage* storage);
+  static void RegisterTable(sqlite3* db);
 
   // Table implementation.
-  util::Status Init(int, const char* const*, SqliteTable::Schema*) override;
   std::unique_ptr<SqliteTable::Cursor> CreateCursor() override;
   int BestIndex(const QueryConstraints& qc, BestIndexInfo* info) override;
   int FindFunction(const char* name, FindFunctionFn* fn, void** args) override;
+
+  static base::Status Create(sqlite3*,
+                             std::string name,
+                             std::nullptr_t context,
+                             int,
+                             const char* const*,
+                             std::unique_ptr<SpanJoinOperatorTable>& table);
 
  private:
   // Columns of the span operator table.
@@ -403,7 +421,7 @@ class SpanJoinOperatorTable : public SqliteTable {
 
   // Parsed version of a table descriptor.
   struct TableDescriptor {
-    static util::Status Parse(const std::string& raw_descriptor,
+    static base::Status Parse(const std::string& raw_descriptor,
                               TableDescriptor* descriptor);
 
     bool IsPartitioned() const { return !partition_col.empty(); }
@@ -412,21 +430,23 @@ class SpanJoinOperatorTable : public SqliteTable {
     std::string partition_col;
   };
 
-  // Identifier for a column by index in a given table.
-  struct ColumnLocator {
-    const TableDefinition* defn;
-    size_t col_index;
-  };
+  static bool IsLeftJoin(const std::string& table_name) {
+    return table_name == "span_left_join";
+  }
+  bool IsLeftJoin() const { return IsLeftJoin(name()); }
 
-  bool IsLeftJoin() const { return name() == "span_left_join"; }
-  bool IsOuterJoin() const { return name() == "span_outer_join"; }
+  static bool IsOuterJoin(const std::string& table_name) {
+    return table_name == "span_outer_join";
+  }
+  bool IsOuterJoin() const { return IsOuterJoin(name()); }
 
   const std::string& partition_col() const {
     return t1_defn_.IsPartitioned() ? t1_defn_.partition_col()
                                     : t2_defn_.partition_col();
   }
 
-  util::Status CreateTableDefinition(
+  static base::Status CreateTableDefinition(
+      sqlite3* db,
       const TableDescriptor& desc,
       EmitShadowType emit_shadow_type,
       SpanJoinOperatorTable::TableDefinition* defn);
@@ -439,8 +459,10 @@ class SpanJoinOperatorTable : public SqliteTable {
   std::string GetNameForGlobalColumnIndex(const TableDefinition& defn,
                                           int global_column);
 
-  void CreateSchemaColsForDefn(const TableDefinition& defn,
-                               std::vector<SqliteTable::Column>* cols);
+  static void CreateSchemaColsForDefn(
+      const TableDefinition& defn,
+      std::vector<SqliteTable::Column>& cols,
+      base::FlatHashMap<size_t, ColumnLocator>& global_index_to_column_locator);
 
   TableDefinition t1_defn_;
   TableDefinition t2_defn_;
