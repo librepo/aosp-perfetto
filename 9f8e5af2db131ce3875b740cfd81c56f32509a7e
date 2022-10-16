@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3df4049b_a45ad5e4",
+        "filename": "include/perfetto/trace_processor/trace_blob_view.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-16T13:27:03Z",
+      "side": 1,
+      "message": "base::Optional\u003cuint32_t\u003e - it\u0027s not well defined to have a offset for a nullptr.",
+      "range": {
+        "startLine": 122,
+        "startChar": 2,
+        "endLine": 122,
+        "endChar": 10
+      },
+      "revId": "9f8e5af2db131ce3875b740cfd81c56f32509a7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1c61324_f3ca5fec",
+        "filename": "include/perfetto/trace_processor/trace_blob_view.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-16T13:27:03Z",
+      "side": 1,
+      "message": "This is going to make a copy every time you call this. Not sure you want this.",
+      "range": {
+        "startLine": 128,
+        "startChar": 2,
+        "endLine": 128,
+        "endChar": 19
+      },
+      "revId": "9f8e5af2db131ce3875b740cfd81c56f32509a7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bc26983_6dda9590",
+        "filename": "src/trace_processor/trace_sorter.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-16T13:27:03Z",
+      "side": 1,
+      "message": "I would flip this and store offset at the bottom and everything else at the top. That way the masking will be easier to understand IMO.",
+      "range": {
+        "startLine": 214,
+        "startChar": 9,
+        "endLine": 217,
+        "endChar": 74
+      },
+      "revId": "9f8e5af2db131ce3875b740cfd81c56f32509a7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5645838f_64029045",
+        "filename": "src/trace_processor/trace_sorter.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-16T13:27:03Z",
+      "side": 1,
+      "message": "This should be a constant",
+      "range": {
+        "startLine": 237,
+        "startChar": 66,
+        "endLine": 237,
+        "endChar": 67
+      },
+      "revId": "9f8e5af2db131ce3875b740cfd81c56f32509a7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7967c4d1_4fbd2a16",
+        "filename": "src/trace_processor/trace_sorter.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-16T13:27:03Z",
+      "side": 1,
+      "message": "const \u0026",
+      "range": {
+        "startLine": 343,
+        "startChar": 17,
+        "endLine": 344,
+        "endChar": 66
+      },
+      "revId": "9f8e5af2db131ce3875b740cfd81c56f32509a7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79766645_b5719a01",
+        "filename": "src/trace_processor/trace_sorter_internal.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-16T13:27:03Z",
+      "side": 1,
+      "message": "You don\u0027t want this struct at all.",
+      "range": {
+        "startLine": 39,
+        "startChar": 7,
+        "endLine": 39,
+        "endChar": 18
+      },
+      "revId": "9f8e5af2db131ce3875b740cfd81c56f32509a7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
