@@ -975,6 +975,19 @@ export const StateActions = {
     state.focusedFlowIdLeft = args.flowId;
   },
 
+  setFavoriteSlice(
+      state: StateDraft, args: {sliceId: number, isFavorite: boolean}) {
+    if (args.isFavorite) {
+      // @ts-ignore
+      state.nonSerializableState.favoriteSlices.set(args.sliceId, {
+        selection: globals.state.currentSelection,
+        slice: globals.sliceDetails,
+      });
+    } else {
+      state.nonSerializableState.favoriteSlices.delete(args.sliceId);
+    }
+  },
+
   setHighlightedFlowRightId(state: StateDraft, args: {flowId: number}) {
     state.focusedFlowIdRight = args.flowId;
   },
