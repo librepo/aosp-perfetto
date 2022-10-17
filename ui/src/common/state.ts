@@ -13,6 +13,7 @@
 // limitations under the License.
 
 import {RecordConfig} from '../controller/record_config_types';
+import {SliceDetails} from '../frontend/globals';
 import {
   Aggregation,
   PivotTree,
@@ -353,7 +354,7 @@ export interface LogSelection {
   trackId: string;
 }
 
-type Selection =
+export type Selection =
     (NoteSelection|SliceSelection|CounterSelection|HeapProfileSelection|
      CpuProfileSampleSelection|ChromeSliceSelection|ThreadStateSelection|
      AreaSelection|PerfSamplesSelection|LogSelection)&{trackId?: string};
@@ -470,8 +471,14 @@ export interface LoadedConfigNamed {
 export type LoadedConfig =
     LoadedConfigNone|LoadedConfigAutomatic|LoadedConfigNamed;
 
+export interface FavoriteSliceInfo {
+  selection: Selection|null;
+  slice: SliceDetails;
+}
+
 export interface NonSerializableState {
   pivotTableRedux: PivotTableReduxState;
+  favoriteSlices: Map<number, FavoriteSliceInfo>;
 }
 
 export interface State {

@@ -975,6 +975,22 @@ export const StateActions = {
     state.focusedFlowIdLeft = args.flowId;
   },
 
+  setFavoriteSlice(
+      state: StateDraft, args: {sliceId: number, isFavorite: boolean}) {
+    if (args.isFavorite) {
+      // TypeScript compiler gives "Type instantiation is excessively deep"
+      // error on the following line, which seems to be a bug in Immer's type
+      // definitions. Just ignore it.
+      // @ts-ignore
+      state.nonSerializableState.favoriteSlices.set(args.sliceId, {
+        selection: globals.state.currentSelection,
+        slice: globals.sliceDetails,
+      });
+    } else {
+      state.nonSerializableState.favoriteSlices.delete(args.sliceId);
+    }
+  },
+
   setHighlightedFlowRightId(state: StateDraft, args: {flowId: number}) {
     state.focusedFlowIdRight = args.flowId;
   },
