@@ -285,6 +285,21 @@ WITH
       id
     FROM chrome_mojo_slices_tbl
   ),
+  mojo_slices_split_by_frametype AS (
+    SELECT
+      printf('%s %s (hash=%d) %s',
+        interface_name, message_type, ipc_hash, frame_type) as full_name,
+      "mojo" as task_type,
+      parent_id as id
+    FROM (
+      SELECT EXTRACT_ARG(arg_set_id, "render_frame_host.frame_type") as frame_type, *
+      FROM (SELECT t2.id as parent_id, * FROM descendant_slice(t2.id) t1
+      JOIN (SELECT * FROM chrome_mojo_slices_tbl WHERE interface_name GLOB '*FrameHost*') t2
+      WHERE t1.name IN ('RenderFrameHostImpl::BeginNavigation',
+        'RenderFrameHostImpl::RenderFrameHostImpl::DidCommitProvisionalLoad',
+        'RenderFrameHostImpl::DidCommitSameDocumentNavigation',
+        'RenderFrameHostImpl::DidStopLoading')))
+  ),
   -- Generate full names for tasks with java views.
   java_views_tasks AS (
     SELECT
@@ -302,9 +317,10 @@ WITH
   -- tasks due to sync mojo events, which also emit similar events.
   scheduler_tasks_with_mojo AS (
     SELECT
-      (SELECT s3.full_name
+      (SELECT COALESCE(s4.full_name, s3.full_name)
         FROM descendant_slice(s1.id) s2
         JOIN mojo_slices s3 USING (id)
+        LEFT JOIN mojo_slices_split_by_frametype s4 USING (id)
         ORDER BY s2.depth LIMIT 1) as full_name,
       "mojo" as task_type,
       s1.id
@@ -320,13 +336,14 @@ WITH
   -- the "toplevel" category, with mojo ones taking precedence.
   non_embedded_toplevel_slices_with_full_name AS (
     SELECT
-       COALESCE(s4.full_name, s2.full_name, s3.full_name, s1.name) AS full_name,
-       COALESCE(s4.task_type, s2.task_type, s3.task_type, "other") as task_type,
+       COALESCE(s5.full_name, s4.full_name, s2.full_name, s3.full_name, s1.name) AS full_name,
+       COALESCE(s5.task_type, s4.task_type, s2.task_type, s3.task_type, "other") as task_type,
        s1.id as id
     FROM non_embedded_toplevel_slices s1
     LEFT JOIN scheduler_tasks_with_mojo s2 ON s2.id=s1.id
     LEFT JOIN scheduler_tasks_with_full_names s3 ON s3.id=s1.id
     LEFT JOIN java_views_tasks s4 ON s4.id=s1.id
+    LEFT JOIN mojo_slices_split_by_frametype s5 ON s5.id=s1.id
   )
 -- Merge slices from toplevel and Java categories.
 SELECT * from non_embedded_toplevel_slices_with_full_name
@@ -344,7 +361,7 @@ SELECT
   thread.upid,
   ts.*
 FROM chrome_tasks_internal cti
-JOIN {{slice_table_name}} ts USING (id)
+JOIN slice ts USING (id)
 JOIN thread_track tt ON ts.track_id=tt.id
 JOIN thread USING (utid)
 JOIN process USING (upid);
