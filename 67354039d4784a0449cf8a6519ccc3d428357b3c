@@ -54,6 +54,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "87557e7d_33b7b5a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-10-17T18:46:44Z",
+      "side": 1,
+      "message": "Yeah, will split before landing — just wanted to get something out there first to ensure that it actually works.",
+      "parentUuid": "53010502_dca911f0",
+      "revId": "67354039d4784a0449cf8a6519ccc3d428357b3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e884454c_fabf4a65",
         "filename": "include/perfetto/ext/base/hash.h",
         "patchSetId": 1
@@ -65,6 +83,30 @@
       "writtenOn": "2022-10-17T12:20:33Z",
       "side": 1,
       "message": "out of curiosity why this is not pulled in the struct Template rather than on a per-method basis? I am pretty sure there is a good reason for that as you know template stuff way more than me, just curious",
+      "range": {
+        "startLine": 114,
+        "startChar": 5,
+        "endLine": 114,
+        "endChar": 78
+      },
+      "revId": "67354039d4784a0449cf8a6519ccc3d428357b3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba1f7d3c_4cb99c4d",
+        "filename": "include/perfetto/ext/base/hash.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-10-17T18:46:44Z",
+      "side": 1,
+      "message": "There is no definite reason, it\u0027s more about a style choice — I find per-method more elegant than the following:\n\n```\ntemplate \u003ctypename T, typename Check\u003dvoid\u003e\nstruct Hash;\n\ntemplate \u003ctypename T, typename Check\u003dtypename std::enable_if\u003cstd::is_arithmetic\u003cU\u003e::value, bool\u003e::type\u003e \nstruct Hash {\n  ...;\n}\n\n\ntemplate \u003ctypename T, typename Check\u003dtypename std::enable_if\u003c!std::is_arithmetic\u003cU\u003e::value, bool\u003e::type\u003e \nstruct Hash {\n  ...;\n}\n```\n\nIn the Modern C++ we wouldn\u0027t need to use SFINAE at all and I would just write:\n\n```\nsize_t operator()(const T\u0026 x) const {\n  if constexpr (std::is_arithmetic_v\u003cT\u003e) {\n    ...;\n  } else {\n    ...;\n  }\n}\n\n``` \n\n(and I kinda think that two methods on a struct is closer to that than two structs)",
+      "parentUuid": "e884454c_fabf4a65",
       "range": {
         "startLine": 114,
         "startChar": 5,
