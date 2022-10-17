@@ -16,6 +16,47 @@
       "message": "I tested this locally and everything is ok, but there are tests in place to make sure I don\u0027t break anything right?",
       "revId": "7c215dd07563f691d7b639b5a8f646fc16a94bbe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8b8180b_1ddab27b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-10-17T16:20:52Z",
+      "side": 1,
+      "message": "There are difftests that you might need to update, but overall nothing should rely on the specific text here.",
+      "parentUuid": "144ee41e_2ebfd7c6",
+      "revId": "7c215dd07563f691d7b639b5a8f646fc16a94bbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e10f6d3e_eb1c47ec",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks_template.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-10-17T16:20:52Z",
+      "side": 1,
+      "message": "I would recommend being a bit more specific and overall think about this as \"custom names for navigation tasks\" rather than just splitting tasks.\n\nSo my recommendation would be to:\n- Add a \"navigation_tasks\" (probably it would be best to add it after scheduler_tasks_with_mojo — then we can reuse full_name from scheduler_tasks_with_mojo to narrow down to specific slices).\n- Filter scheduler_tasks_with_mojo down to specific events we are interested (e.g. \"content.mojom.FrameHost message (hash\u003d2168461044)\" and \"content.mojom.FrameHost message (hash\u003d1421450774)\".\n- Let\u0027s generate new specific names for these tasks (e.g. \"FrameHost::BeginNavigation (main frame)\" or \"FrameHost::DidCommitSameDocumentNavigation (subframe)\")).",
+      "range": {
+        "startLine": 288,
+        "startChar": 0,
+        "endLine": 303,
+        "endChar": 0
+      },
+      "revId": "7c215dd07563f691d7b639b5a8f646fc16a94bbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
