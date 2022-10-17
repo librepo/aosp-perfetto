@@ -33,6 +33,46 @@
       "message": "I would ask Primiano to review this since it\u0027s FHM which he wrote.",
       "revId": "67354039d4784a0449cf8a6519ccc3d428357b3c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53010502_dca911f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-10-17T12:20:33Z",
+      "side": 1,
+      "message": "LGTM although I would have probably split it into \n1. renaming base::hash -\u003e hasher\n2. THe actual changing of the default\n\njust to deal with revert/reland.\nYou know how this works. right? Something somewhere will break because some metric will happen to depend on some order defined by hashing :P",
+      "revId": "67354039d4784a0449cf8a6519ccc3d428357b3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e884454c_fabf4a65",
+        "filename": "include/perfetto/ext/base/hash.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-10-17T12:20:33Z",
+      "side": 1,
+      "message": "out of curiosity why this is not pulled in the struct Template rather than on a per-method basis? I am pretty sure there is a good reason for that as you know template stuff way more than me, just curious",
+      "range": {
+        "startLine": 114,
+        "startChar": 5,
+        "endLine": 114,
+        "endChar": 78
+      },
+      "revId": "67354039d4784a0449cf8a6519ccc3d428357b3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
