@@ -25,6 +25,7 @@ import {CounterDetailsPanel} from './counter_panel';
 import {CpuProfileDetailsPanel} from './cpu_profile_panel';
 import {DEFAULT_DETAILS_CONTENT_HEIGHT} from './css_constants';
 import {DragGestureHandler} from './drag_gesture_handler';
+import {FavoriteSlicesPanel} from './favorite_slices_panel';
 import {FlamegraphDetailsPanel} from './flamegraph_panel';
 import {
   FlowEventsAreaSelectedPanel,
@@ -359,6 +360,14 @@ export class DetailsPanel implements m.ClassComponent {
         key: 'selected_flows',
         name: 'Flow Events',
         vnode: m(FlowEventsAreaSelectedPanel, {key: 'flow_events_area'}),
+      });
+    }
+
+    if (globals.state.nonSerializableState.favoriteSlices.size > 0) {
+      detailsPanels.push({
+        key: 'favorite_slices',
+        name: 'Favorite slices',
+        vnode: m(FavoriteSlicesPanel, {key: 'favorite_slices_panel'}),
       });
     }
 
