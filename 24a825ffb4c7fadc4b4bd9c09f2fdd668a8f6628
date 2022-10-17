@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "837eb746_0b7377fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-17T16:27:49Z",
+      "side": 1,
+      "message": "LGTM but please check there\u0027s no other uses of sqlite3_prepare, sqlite3_step and sqlite3_next which has been missed.",
+      "revId": "24a825ffb4c7fadc4b4bd9c09f2fdd668a8f6628",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
