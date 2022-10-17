@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ef7176c_bec95fd1",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1651802
+      },
+      "writtenOn": "2022-10-17T16:23:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "841d1c97_33e9cc25",
+      "range": {
+        "startLine": 158,
+        "startChar": 52,
+        "endLine": 158,
+        "endChar": 62
+      },
+      "revId": "4eb6f04ec404682e070a82fe4b5934acf595cbbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4485d54b_444a9189",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79e792ed_c157b990",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1651802
+      },
+      "writtenOn": "2022-10-17T16:23:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4485d54b_444a9189",
+      "range": {
+        "startLine": 205,
+        "startChar": 22,
+        "endLine": 208,
+        "endChar": 77
+      },
+      "revId": "4eb6f04ec404682e070a82fe4b5934acf595cbbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99b59404_219e2d4c",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-10-15T22:06:23Z",
       "side": 1,
       "message": "nit: not necessary. You can just pass *it",
+      "range": {
+        "startLine": 399,
+        "startChar": 51,
+        "endLine": 400,
+        "endChar": 27
+      },
+      "revId": "4eb6f04ec404682e070a82fe4b5934acf595cbbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29bd1469_84dd46ed",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1651802
+      },
+      "writtenOn": "2022-10-17T16:23:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "99b59404_219e2d4c",
       "range": {
         "startLine": 399,
         "startChar": 51,
