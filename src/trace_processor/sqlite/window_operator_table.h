@@ -72,12 +72,17 @@ class WindowOperatorTable : public SqliteTable {
     WindowOperatorTable* table_ = nullptr;
   };
 
-  static void RegisterTable(sqlite3* db, const TraceStorage* storage);
+  static void RegisterTable(sqlite3* db);
 
-  WindowOperatorTable(sqlite3*, const TraceStorage*);
+  WindowOperatorTable(std::string table_name, Schema schema);
 
   // Table implementation.
-  base::Status Init(int, const char* const*, Schema* schema) override;
+  static base::Status Create(sqlite3* db,
+                             std::string table_name,
+                             std::nullptr_t,
+                             int argc,
+                             const char* const* argv,
+                             std::unique_ptr<WindowOperatorTable>& table);
   std::unique_ptr<SqliteTable::Cursor> CreateCursor() override;
   int BestIndex(const QueryConstraints&, BestIndexInfo*) override;
   int ModifyConstraints(QueryConstraints* qc) override;

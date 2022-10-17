@@ -30,7 +30,7 @@ class SpanJoinOperatorTableTest : public ::testing::Test {
     PERFETTO_CHECK(sqlite3_open(":memory:", &db) == SQLITE_OK);
     db_.reset(db);
 
-    SpanJoinOperatorTable::RegisterTable(db_.get(), nullptr);
+    SpanJoinOperatorTable::RegisterTable(db_.get());
   }
 
   void PrepareValidStatement(const std::string& sql) {
