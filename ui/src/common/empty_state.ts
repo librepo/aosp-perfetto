@@ -80,6 +80,7 @@ export function createEmptyNonSerializableState(): NonSerializableState {
         order: 'DESC',
       },
     },
+    favoriteSlices: new Map(),
   };
 }
 
