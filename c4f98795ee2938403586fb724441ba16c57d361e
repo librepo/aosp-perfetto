@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0431c929_6a313d93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-10-17T12:20:29Z",
+      "side": 1,
+      "message": "Looks like I\u0027ve accidenatally uploaded wrong CL with this description - fixed now",
+      "revId": "c4f98795ee2938403586fb724441ba16c57d361e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
