@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e59ad4bd_a6c74546",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-10-17T10:30:11Z",
+      "side": 1,
+      "message": "I\u0027ve addressed the points in the bullet list. Rest of questions should go as follow-up feature requests IMO",
+      "parentUuid": "9b6569ae_bcb1d198",
+      "revId": "0a59d70efcb55ef1c253568684bc6e3be46155d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec98ebe8_94304048",
@@ -41,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6801f01f_aeab9d82",
+        "filename": "ui/src/frontend/query_history.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-10-17T10:30:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec98ebe8_94304048",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 52
+      },
+      "revId": "0a59d70efcb55ef1c253568684bc6e3be46155d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a2a4885_741e10c0",
@@ -54,6 +96,24 @@
       "writtenOn": "2022-10-13T22:56:36Z",
       "side": 1,
       "message": "We probably want to save here.",
+      "revId": "0a59d70efcb55ef1c253568684bc6e3be46155d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e22878ab_24c59eb4",
+        "filename": "ui/src/frontend/query_history.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-10-17T10:30:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a2a4885_741e10c0",
       "revId": "0a59d70efcb55ef1c253568684bc6e3be46155d6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
