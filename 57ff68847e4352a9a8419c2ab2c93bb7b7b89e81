@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9726380a_94c453cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-10-17T19:42:49Z",
+      "side": 1,
+      "message": "Thanks! A couple of minor nits, otherwise lgtm:\n\n- Nested scrolling doesn\u0027t seem to work: https://screenshot.googleplex.com/USMiGPbF8eCjLYN. I would recommend not bothering with nested scrolling and would just implement \"expand\" / \"collapse\" options.\n\n- Also let\u0027s add a \"copy to clipboard button\" as often you want to copy and tweak the oldest query.\n\n- Do we want to show queries in the \"newest-at-the-top\" or \"oldest-at-the-top\" order? Given that the input field is above the query history \"newest-at-the-top\" would probably make more sense.\n\nAlso, an interesting idea for the future to tackle the long-query-result problem: we could move the query history _above_ the query entry field (to make it more like a console). We definitely would need to implement some kind of \"query history\" folding for that.",
+      "revId": "57ff68847e4352a9a8419c2ab2c93bb7b7b89e81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "669cf1e1_415132f3",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 3
+      },
+      "lineNbr": 841,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-10-17T19:42:49Z",
+      "side": 1,
+      "message": "I\u0027d probably drop this to 0.25em to make it more compact.",
+      "range": {
+        "startLine": 841,
+        "startChar": 11,
+        "endLine": 841,
+        "endChar": 16
+      },
+      "revId": "57ff68847e4352a9a8419c2ab2c93bb7b7b89e81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1862d18c_c2abf3e7",
+        "filename": "ui/src/frontend/query_history.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-10-17T19:42:49Z",
+      "side": 1,
+      "message": "We probably can output Query history (%d queries) here to make it visually easier to spot when we have added a new query.",
+      "range": {
+        "startLine": 43,
+        "startChar": 30,
+        "endLine": 43,
+        "endChar": 43
+      },
+      "revId": "57ff68847e4352a9a8419c2ab2c93bb7b7b89e81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
