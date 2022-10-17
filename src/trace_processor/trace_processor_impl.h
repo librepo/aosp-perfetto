@@ -32,6 +32,7 @@
 #include "src/trace_processor/sqlite/create_function.h"
 #include "src/trace_processor/sqlite/create_view_function.h"
 #include "src/trace_processor/sqlite/db_sqlite_table.h"
+#include "src/trace_processor/sqlite/extend_table.h"
 #include "src/trace_processor/sqlite/query_cache.h"
 #include "src/trace_processor/sqlite/scoped_db.h"
 #include "src/trace_processor/trace_processor_storage_impl.h"
@@ -104,6 +105,7 @@ class TraceProcessorImpl : public TraceProcessor,
   void RegisterDbTable(const Table& table) {
     DbSqliteTable::RegisterTable(*db_, query_cache_.get(), Table::Schema(),
                                  &table, Table::Name());
+    sql_table_name_to_table_.Insert(Table::Name(), &table);
   }
 
   void RegisterDynamicTable(std::unique_ptr<DynamicTableGenerator> generator) {
@@ -123,6 +125,10 @@ class TraceProcessorImpl : public TraceProcessor,
   // State necessary for CREATE_FUNCTION invocations. We store this here as we
   // need to finalize any prepared statements *before* we destroy the database.
   CreateFunction::State create_function_state_;
+
+  // Map which stores the link between the SQL table name and the C++ table it
+  // maps to.
+  base::FlatHashMap<std::string, const Table*> sql_table_name_to_table_;
 
   std::unique_ptr<QueryCache> query_cache_;
 

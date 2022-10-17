@@ -34,6 +34,8 @@ class DbSqliteTable : public SqliteTable {
     // time).
     kStatic,
 
+    kOwned,
+
     // Mode when table is dynamically computed at filter time.
     kDynamic,
   };
@@ -116,6 +118,9 @@ class DbSqliteTable : public SqliteTable {
     // Only valid when computation == TableComputation::kStatic.
     const Table* static_table;
 
+    // Only valid when computation_ == TableComputation::kOwned.
+    std::unique_ptr<Table> owned_table;
+
     // Only valid when computation == TableComputation::kDynamic.
     std::unique_ptr<DynamicTableGenerator> generator;
   };
@@ -167,6 +172,9 @@ class DbSqliteTable : public SqliteTable {
 
   // Only valid when computation_ == TableComputation::kStatic.
   const Table* static_table_ = nullptr;
+
+  // Only valid when computation_ == TableComputation::kOwned.
+  std::unique_ptr<Table> owned_table_;
 
   // Only valid when computation_ == TableComputation::kDynamic.
   std::unique_ptr<DynamicTableGenerator> generator_;

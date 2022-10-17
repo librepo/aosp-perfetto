@@ -22,6 +22,25 @@ SELECT CREATE_FUNCTION('STARTUP_SLICE_PROTO(dur INT)', 'PROTO', '
   )
 ');
 
+--
+DROP TABLE IF EXISTS slices_intersecting_launches;
+CREATE VIRTUAL TABLE slices_intersecting_launches USING EXTEND_TABLE(
+  'internal_slice',
+  'TODO',
+  '
+    SELECT slice.id
+    FROM launch_threads launches
+    JOIN thread_track USING (utid)
+    JOIN slice ON thread_track.id = slice.track_id
+    WHERE
+      slice.ts <= launches.ts + launches.dur AND
+      (
+        slice.ts >= launches.ts OR
+        slice.ts + slice.dur >= launches.ts
+      );
+  '
+);
+
 -- View containing all the slices for all launches. Generally, this view
 -- should not be used. Instead, one of the helper functions below which wrap
 -- this view should be used.
@@ -40,8 +59,7 @@ SELECT
   slice.dur AS slice_dur
 FROM launch_threads
 JOIN thread_track USING (utid)
-JOIN slice ON (slice.track_id = thread_track.id)
-WHERE slice.ts BETWEEN launch_threads.ts AND launch_threads.ts + launch_threads.dur;
+JOIN slices_intersecting_launches slice ON slice.track_id = thread_track.id;
 
 -- Given a launch id and GLOB for a slice name, returns columns for matching slices.
 SELECT CREATE_VIEW_FUNCTION(

@@ -189,7 +189,7 @@ class SqliteTable : public sqlite3_vtab {
   // be instantiated.
   // Note: this function is inlined here because we use the TTable template to
   // devirtualise the function calls.
-  template <typename TTable, typename Context = const TraceStorage*>
+  template <typename TTable, typename Context>
   static void Register(sqlite3* db,
                        Context ctx,
                        const std::string& table_name,

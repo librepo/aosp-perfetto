@@ -47,8 +47,9 @@ SELECT CREATE_VIEW_FUNCTION(
   '
     SELECT slice.ts, slice.dur
     FROM launches
-    JOIN slice ON (
+    JOIN slices_intersecting_launches slice ON (
       launches.ts < slice.ts AND
+      slice.ts < launches.ts_end AND
       slice.ts + slice.dur < launches.ts_end AND
       STR_SPLIT(slice.name, ": ", 1) = launches.package
     )
@@ -65,18 +66,14 @@ SELECT CREATE_FUNCTION(
       STARTUP_SLICE_PROTO(report_fully_drawn_ts - launch_ts)
     FROM (
       SELECT
-        launches.ts AS launch_ts,
-        min(slice.ts) AS report_fully_drawn_ts
-      FROM launches
-      JOIN launch_processes ON (launches.id = launch_processes.launch_id)
-      JOIN thread USING (upid)
-      JOIN thread_track USING (utid)
-      JOIN slice ON (slice.track_id = thread_track.id)
+        launch_ts,
+        min(slice_ts) AS report_fully_drawn_ts
+      FROM thread_slices_for_all_launches
       WHERE
-        slice.name GLOB "reportFullyDrawn*" AND
-        slice.ts >= launches.ts AND
-        launches.id = $launch_id
-    )
+        slice_name GLOB "reportFullyDrawn*" AND
+        slice_ts >= launch_ts AND
+        launch_id = $launch_id
+    );
   '
 );
 

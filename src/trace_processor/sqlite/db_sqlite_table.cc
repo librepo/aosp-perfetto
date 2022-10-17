@@ -107,6 +107,7 @@ DbSqliteTable::DbSqliteTable(std::string name, Schema schema, Context context)
       schema_(std::move(context.schema)),
       computation_(context.computation),
       static_table_(context.static_table),
+      owned_table_(std::move(context.owned_table)),
       generator_(std::move(context.generator)) {}
 DbSqliteTable::~DbSqliteTable() = default;
 
@@ -115,7 +116,8 @@ void DbSqliteTable::RegisterTable(sqlite3* db,
                                   Table::Schema schema,
                                   const Table* table,
                                   const std::string& name) {
-  Context context{cache, schema, TableComputation::kStatic, table, nullptr};
+  Context context{cache, schema,  TableComputation::kStatic,
+                  table, nullptr, nullptr};
   SqliteTable::Register<DbSqliteTable, Context>(db, std::move(context), name);
 }
 
@@ -132,8 +134,8 @@ void DbSqliteTable::RegisterTable(
       QueryConstraints(std::numeric_limits<uint64_t>::max()));
   bool requires_args = !status.ok();
 
-  Context context{cache, std::move(schema), TableComputation::kDynamic, nullptr,
-                  std::move(generator)};
+  Context context{cache,   std::move(schema), TableComputation::kDynamic,
+                  nullptr, nullptr,           std::move(generator)};
   SqliteTable::Register<DbSqliteTable, Context>(db, std::move(context), name,
                                                 false, requires_args);
 }
@@ -179,6 +181,9 @@ int DbSqliteTable::BestIndex(const QueryConstraints& qc, BestIndexInfo* info) {
   switch (computation_) {
     case TableComputation::kStatic:
       BestIndex(schema_, static_table_->row_count(), qc, info);
+      break;
+    case TableComputation::kOwned:
+      BestIndex(schema_, owned_table_->row_count(), qc, info);
       break;
     case TableComputation::kDynamic:
       base::Status status = generator_->ValidateConstraints(qc);
@@ -476,6 +481,15 @@ int DbSqliteTable::Cursor::Filter(const QueryConstraints& qc,
       // filters below.
       TryCacheCreateSortedTable(qc, history);
       break;
+    case TableComputation::kOwned:
+      // If we have a owned table, just set the upstream table to be the owned
+      // table.
+      upstream_table_ = db_sqlite_table_->owned_table_.get();
+
+      // Tries to create a sorted cached table which can be used to speed up
+      // filters below.
+      TryCacheCreateSortedTable(qc, history);
+      break;
     case TableComputation::kDynamic: {
       PERFETTO_TP_TRACE(metatrace::Category::QUERY, "DYNAMIC_TABLE_GENERATE",
                         [this](metatrace::Record* r) {
@@ -502,75 +516,75 @@ int DbSqliteTable::Cursor::Filter(const QueryConstraints& qc,
     }
   }
 
-  PERFETTO_TP_TRACE(
-      metatrace::Category::QUERY, "DB_TABLE_FILTER_AND_SORT",
-      [this](metatrace::Record* r) {
-        const Table* source = SourceTable();
-        char buffer[2048];
-        for (const Constraint& c : constraints_) {
-          base::StringWriter writer(buffer, sizeof(buffer));
-          writer.AppendString(source->GetColumn(c.col_idx).name());
+  // PERFETTO_TP_TRACE(
+  //     metatrace::Category::QUERY, "DB_TABLE_FILTER_AND_SORT",
+  //     [this](metatrace::Record* r) {
+  //       const Table* source = SourceTable();
+  //       char buffer[2048];
+  //       for (const Constraint& c : constraints_) {
+  //         base::StringWriter writer(buffer, sizeof(buffer));
+  //         writer.AppendString(source->GetColumn(c.col_idx).name());
 
-          writer.AppendChar(' ');
-          switch (c.op) {
-            case FilterOp::kEq:
-              writer.AppendString("=");
-              break;
-            case FilterOp::kGe:
-              writer.AppendString(">=");
-              break;
-            case FilterOp::kGt:
-              writer.AppendString(">");
-              break;
-            case FilterOp::kLe:
-              writer.AppendString("<=");
-              break;
-            case FilterOp::kLt:
-              writer.AppendString("<");
-              break;
-            case FilterOp::kNe:
-              writer.AppendString("!=");
-              break;
-            case FilterOp::kIsNull:
-              writer.AppendString("IS");
-              break;
-            case FilterOp::kIsNotNull:
-              writer.AppendString("IS NOT");
-              break;
-          }
-          writer.AppendChar(' ');
+  //         writer.AppendChar(' ');
+  //         switch (c.op) {
+  //           case FilterOp::kEq:
+  //             writer.AppendString("=");
+  //             break;
+  //           case FilterOp::kGe:
+  //             writer.AppendString(">=");
+  //             break;
+  //           case FilterOp::kGt:
+  //             writer.AppendString(">");
+  //             break;
+  //           case FilterOp::kLe:
+  //             writer.AppendString("<=");
+  //             break;
+  //           case FilterOp::kLt:
+  //             writer.AppendString("<");
+  //             break;
+  //           case FilterOp::kNe:
+  //             writer.AppendString("!=");
+  //             break;
+  //           case FilterOp::kIsNull:
+  //             writer.AppendString("IS");
+  //             break;
+  //           case FilterOp::kIsNotNull:
+  //             writer.AppendString("IS NOT");
+  //             break;
+  //         }
+  //         writer.AppendChar(' ');
 
-          switch (c.value.type) {
-            case SqlValue::kString:
-              writer.AppendString(c.value.AsString());
-              break;
-            case SqlValue::kBytes:
-              writer.AppendString("<bytes>");
-              break;
-            case SqlValue::kNull:
-              writer.AppendString("<null>");
-              break;
-            case SqlValue::kDouble: {
-              writer.AppendDouble(c.value.AsDouble());
-              break;
-            }
-            case SqlValue::kLong: {
-              writer.AppendInt(c.value.AsLong());
-              break;
-            }
-          }
-          r->AddArg("Table", db_sqlite_table_->name());
-          r->AddArg("Constraint", writer.GetStringView());
-        }
+  //         switch (c.value.type) {
+  //           case SqlValue::kString:
+  //             writer.AppendString(c.value.AsString());
+  //             break;
+  //           case SqlValue::kBytes:
+  //             writer.AppendString("<bytes>");
+  //             break;
+  //           case SqlValue::kNull:
+  //             writer.AppendString("<null>");
+  //             break;
+  //           case SqlValue::kDouble: {
+  //             writer.AppendDouble(c.value.AsDouble());
+  //             break;
+  //           }
+  //           case SqlValue::kLong: {
+  //             writer.AppendInt(c.value.AsLong());
+  //             break;
+  //           }
+  //         }
+  //         r->AddArg("Table", db_sqlite_table_->name());
+  //         r->AddArg("Constraint", writer.GetStringView());
+  //       }
 
-        for (const auto& o : orders_) {
-          base::StringWriter writer(buffer, sizeof(buffer));
-          writer.AppendString(source->GetColumn(o.col_idx).name());
-          if (o.desc)
-            writer.AppendString(" desc");
-          r->AddArg("Order by", writer.GetStringView());
-        }
-      });
+  //       for (const auto& o : orders_) {
+  //         base::StringWriter writer(buffer, sizeof(buffer));
+  //         writer.AppendString(source->GetColumn(o.col_idx).name());
+  //         if (o.desc)
+  //           writer.AppendString(" desc");
+  //         r->AddArg("Order by", writer.GetStringView());
+  //       }
+  //     });
 
   // Attempt to filter into a RowMap first - weall figure out whether to apply
   // this to the table or we should use the RowMap directly. Also, if we are

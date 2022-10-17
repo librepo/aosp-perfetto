@@ -14,6 +14,23 @@
 -- limitations under the License.
 --
 
+
+DROP TABLE IF EXISTS thread_state_intersecting_launches;
+CREATE VIRTUAL TABLE thread_state_intersecting_launches USING EXTEND_TABLE(
+  'thread_state',
+  'TODO',
+  '
+    SELECT thread_state.id
+    FROM launch_threads launches
+    JOIN thread_state USING (utid)
+    WHERE (
+      thread_state.ts BETWEEN launches.ts AND launches.ts + launches.dur
+    ) OR (
+      launches.ts BETWEEN thread_state.ts AND thread_state.ts + thread_state.dur
+    );
+  '
+);
+
 DROP VIEW IF EXISTS thread_state_extended;
 CREATE VIEW thread_state_extended AS
 SELECT
@@ -22,7 +39,7 @@ SELECT
   utid,
   state,
   io_wait
-FROM thread_state;
+FROM thread_state_intersecting_launches;
 
 DROP TABLE IF EXISTS launch_threads_by_thread_state;
 CREATE VIRTUAL TABLE launch_threads_by_thread_state
@@ -58,7 +75,7 @@ SELECT CREATE_FUNCTION(
   'MAIN_THREAD_TIME_FOR_LAUNCH_AND_STATE(launch_id INT, state STRING)',
   'INT',
   '
-    SELECT SUM(dur)
+    SELECT dur
     FROM launch_thread_state_dur_sum l
     WHERE l.launch_id = $launch_id AND state GLOB $state AND is_main_thread;
   '
@@ -70,7 +87,7 @@ SELECT CREATE_FUNCTION(
   'MAIN_THREAD_TIME_FOR_LAUNCH_STATE_AND_IO_WAIT(launch_id INT, state STRING, io_wait BOOL)',
   'INT',
   '
-    SELECT SUM(dur)
+    SELECT dur
     FROM launch_thread_state_io_wait_dur_sum l
     WHERE l.launch_id = $launch_id AND state GLOB $state
       AND is_main_thread AND l.io_wait = $io_wait;
@@ -86,7 +103,7 @@ SELECT CREATE_FUNCTION(
   'THREAD_TIME_FOR_LAUNCH_STATE_AND_THREAD(launch_id INT, state STRING, thread_name STRING)',
   'INT',
   '
-    SELECT SUM(dur)
+    SELECT dur
     FROM launch_thread_state_dur_sum l
     WHERE l.launch_id = $launch_id AND state GLOB $state AND thread_name = $thread_name;
   '

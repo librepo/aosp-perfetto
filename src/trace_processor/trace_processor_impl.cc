@@ -1044,11 +1044,6 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
   SqlStatsTable::RegisterTable(*db_, storage);
   StatsTable::RegisterTable(*db_, storage);
 
-  // Operator tables.
-  SpanJoinOperatorTable::RegisterTable(*db_);
-  WindowOperatorTable::RegisterTable(*db_);
-  CreateViewFunction::RegisterTable(*db_);
-
   // New style tables but with some custom logic.
   SqliteRawTable::RegisterTable(*db_, query_cache_.get(), &context_);
 
@@ -1168,6 +1163,15 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
   RegisterDbTable(storage->experimental_proto_content_table());
 
   RegisterDbTable(storage->experimental_missing_chrome_processes_table());
+
+  // Operator tables.
+  // NOTE: keep this *after* all db table registration as |ExtendedTable| relies
+  // on |RegisterDbTable| having been called so |sql_table_name_to_table_| is
+  // filled.
+  SpanJoinOperatorTable::RegisterTable(*db_);
+  WindowOperatorTable::RegisterTable(*db_);
+  CreateViewFunction::RegisterTable(*db_);
+  ExtendTable::RegisterTable(db, this, sql_table_name_to_table_);
 }
 
 TraceProcessorImpl::~TraceProcessorImpl() = default;

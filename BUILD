@@ -1444,6 +1444,8 @@ perfetto_filegroup(
         "src/trace_processor/sqlite/create_view_function.h",
         "src/trace_processor/sqlite/db_sqlite_table.cc",
         "src/trace_processor/sqlite/db_sqlite_table.h",
+        "src/trace_processor/sqlite/extend_table.cc",
+        "src/trace_processor/sqlite/extend_table.h",
         "src/trace_processor/sqlite/pprof_functions.cc",
         "src/trace_processor/sqlite/pprof_functions.h",
         "src/trace_processor/sqlite/query_cache.h",

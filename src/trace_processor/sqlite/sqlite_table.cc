@@ -72,13 +72,13 @@ std::string OpToDebugString(int op) {
     case SQLITE_INDEX_CONSTRAINT_OFFSET:
       return "offset";
     default:
-      PERFETTO_FATAL("Operator to string conversion not impemented for %d", op);
+      return std::to_string(op);
   }
 }
 
-void ConstraintsToString(const QueryConstraints& qc,
-                         const SqliteTable::Schema& schema,
-                         std::string& out) {
+void ConstraintsToDebugString(const QueryConstraints& qc,
+                              const SqliteTable::Schema& schema,
+                              std::string& out) {
   bool is_first = true;
   for (const auto& cs : qc.constraints()) {
     if (!is_first) {
@@ -114,7 +114,7 @@ std::string QcDebugStr(const QueryConstraints& qc,
   str_result.append("C");
   str_result.append(std::to_string(qc.constraints().size()));
   str_result.append(",");
-  ConstraintsToString(qc, schema, str_result);
+  ConstraintsToDebugString(qc, schema, str_result);
   str_result.append(";");
 
   str_result.append("O");
@@ -134,7 +134,7 @@ void WriteQueryConstraintsToMetatrace(metatrace::Record* r,
                                       const SqliteTable::Schema& schema) {
   r->AddArg("constraint_count", std::to_string(qc.constraints().size()));
   std::string constraints;
-  ConstraintsToString(qc, schema, constraints);
+  ConstraintsToDebugString(qc, schema, constraints);
   r->AddArg("constraints", constraints);
   r->AddArg("order_by_count", std::to_string(qc.order_by().size()));
   std::string order_by;
@@ -249,18 +249,18 @@ int SqliteTable::Update(int, sqlite3_value**, sqlite3_int64*) {
 bool SqliteTable::ReadConstraints(int idxNum, const char* idxStr, int argc) {
   bool cache_hit = true;
   if (idxNum != qc_hash_) {
+    PERFETTO_TP_TRACE(metatrace::Category::QUERY,
+                      "SQLITE_TABLE_READ_CONSTRAINTS",
+                      [&](metatrace::Record* r) {
+                        r->AddArg("cache_hit", std::to_string(cache_hit));
+                        r->AddArg("name", name_);
+                        WriteQueryConstraintsToMetatrace(r, qc_cache_, schema_);
+                        r->AddArg("argc", std::to_string(argc));
+                      });
     qc_cache_ = QueryConstraints::FromString(idxStr);
     qc_hash_ = idxNum;
     cache_hit = false;
   }
-
-  PERFETTO_TP_TRACE(metatrace::Category::QUERY, "SQLITE_TABLE_READ_CONSTRAINTS",
-                    [&](metatrace::Record* r) {
-                      r->AddArg("cache_hit", std::to_string(cache_hit));
-                      r->AddArg("name", name_);
-                      WriteQueryConstraintsToMetatrace(r, qc_cache_, schema_);
-                      r->AddArg("argc", std::to_string(argc));
-                    });
 
   // Logging this every ReadConstraints just leads to log spam on joins making
   // it unusable. Instead, only print this out when we miss the cache (which
