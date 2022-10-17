@@ -66,14 +66,22 @@ class SqlStatsTable : public SqliteTable {
     SqlStatsTable* table_ = nullptr;
   };
 
-  SqlStatsTable(sqlite3*, const TraceStorage* storage);
+  SqlStatsTable(std::string table_name,
+                Schema schema,
+                const TraceStorage* storage);
 
   static void RegisterTable(sqlite3* db, const TraceStorage* storage);
 
   // Table implementation.
-  base::Status Init(int, const char* const*, Schema*) override;
   std::unique_ptr<SqliteTable::Cursor> CreateCursor() override;
   int BestIndex(const QueryConstraints&, BestIndexInfo*) override;
+
+  static base::Status Create(sqlite3* db,
+                             std::string table_name,
+                             const TraceStorage*,
+                             int argc,
+                             const char* const* argv,
+                             std::unique_ptr<SqlStatsTable>& table);
 
  private:
   const TraceStorage* const storage_;

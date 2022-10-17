@@ -1045,8 +1045,8 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
   StatsTable::RegisterTable(*db_, storage);
 
   // Operator tables.
-  SpanJoinOperatorTable::RegisterTable(*db_, storage);
-  WindowOperatorTable::RegisterTable(*db_, storage);
+  SpanJoinOperatorTable::RegisterTable(*db_);
+  WindowOperatorTable::RegisterTable(*db_);
   CreateViewFunction::RegisterTable(*db_);
 
   // New style tables but with some custom logic.
