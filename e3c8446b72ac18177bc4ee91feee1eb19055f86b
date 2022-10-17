@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1098a273_7f1e5165",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-10-17T16:31:45Z",
+      "side": 1,
+      "message": "\\o/",
+      "revId": "e3c8446b72ac18177bc4ee91feee1eb19055f86b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c00c5d1a_87655571",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-10-17T16:31:45Z",
+      "side": 1,
+      "message": "\\o/",
+      "revId": "e3c8446b72ac18177bc4ee91feee1eb19055f86b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0229382_da28e0b9",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 994,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-10-17T16:31:45Z",
+      "side": 1,
+      "message": "If it\u0027s non-serialisable, do we need to add an action for that?\nHopefully we won\u0027t add a new controller for it.\n\nWe probably can just have the source of truth in a SQL table and have the component insert/delete new rows into it directly.",
+      "range": {
+        "startLine": 978,
+        "startChar": 0,
+        "endLine": 994,
+        "endChar": 0
+      },
+      "revId": "e3c8446b72ac18177bc4ee91feee1eb19055f86b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f14d08ee_8b9d3aa0",
+        "filename": "ui/src/frontend/details_panel.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-10-17T16:31:45Z",
+      "side": 1,
+      "message": "Would be great to avoid adding a new old-style panel and use the panels v2 (from aosp/2181635) here — it should also make it substantially easier as we won\u0027t need a controller.",
+      "range": {
+        "startLine": 366,
+        "startChar": 0,
+        "endLine": 373,
+        "endChar": 0
+      },
+      "revId": "e3c8446b72ac18177bc4ee91feee1eb19055f86b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
