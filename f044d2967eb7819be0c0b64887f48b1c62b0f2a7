@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2656f77a_d88c0c93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-10-17T03:31:00Z",
+      "side": 1,
+      "message": "Nice, thanks!",
+      "revId": "f044d2967eb7819be0c0b64887f48b1c62b0f2a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "770ae3ac_9269b275",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1425,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-10-17T03:31:00Z",
+      "side": 1,
+      "message": "This works, but just to throw an alternative out there which doesn\u0027t require repeating the critical section code:\n\n    {\n      std::unique_lock\u003cstd::recursive_mutex\u003e lock;\n      if (ds.requires_callbacks_under_lock)\n        lock \u003d std::unique_lock\u003cstd::recursive_mutex\u003e(ds.internal_state-\u003elock);\n      ds.internal_state-\u003edata_source-\u003eWillClearIncrementalState(\n          clear_incremental_state_args);\n    }",
+      "range": {
+        "startLine": 1425,
+        "startChar": 9,
+        "endLine": 1425,
+        "endChar": 38
+      },
+      "revId": "f044d2967eb7819be0c0b64887f48b1c62b0f2a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
