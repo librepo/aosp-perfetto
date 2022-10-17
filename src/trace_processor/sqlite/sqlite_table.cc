@@ -148,7 +148,8 @@ void WriteQueryConstraintsToMetatrace(metatrace::Record* r,
 // static
 bool SqliteTable::debug = false;
 
-SqliteTable::SqliteTable() = default;
+SqliteTable::SqliteTable(std::string name, Schema schema)
+    : name_(std::move(name)), schema_(std::move(schema)) {}
 SqliteTable::~SqliteTable() = default;
 
 int SqliteTable::OpenInternal(sqlite3_vtab_cursor** ppCursor) {
