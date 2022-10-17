@@ -54,10 +54,19 @@ class SqliteRawTable : public DbSqliteTable {
     TraceProcessorContext* context;
   };
 
-  SqliteRawTable(sqlite3*, Context);
+  SqliteRawTable(sqlite3* db,
+                 std::string table_name,
+                 Schema schema,
+                 Context context);
   ~SqliteRawTable() override;
 
   static void RegisterTable(sqlite3* db, QueryCache*, TraceProcessorContext*);
+  static base::Status Create(sqlite3* db,
+                             std::string table_name,
+                             SqliteRawTable::Context context,
+                             int argc,
+                             const char* const* argv,
+                             std::unique_ptr<SqliteRawTable>& table);
 
  private:
   void ToSystrace(sqlite3_context* ctx, int argc, sqlite3_value** argv);
