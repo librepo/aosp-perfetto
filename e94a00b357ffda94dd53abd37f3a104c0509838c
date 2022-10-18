@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61d74564_7389ab5d",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 963,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-10-18T09:59:31Z",
+      "side": 1,
+      "message": "I\u0027ve tested this on my Chrome trace and unfortunately it\u0027s still slow: the problem is that every call to `experimental_slice_layout` [ends up](https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/src/trace_processor/dynamic/experimental_slice_layout_generator.cc;l\u003d112;drc\u003d0fc854399d1b817841aaa2e6362452ac16d01d8b) iterating over the entire `slice` table, which is slow.\n\nMaybe we can apply some of your signature magic where trace processor automatically sorts a table by a column if it sees repeated filters on that column?\n\nIn the meantime, the following small update includes the core logic from aosp/2245201 — maybe we can just include that? \n\n```\nwith\nprocess_async_tracks as materialized (\n  select\n    process_track.upid as upid,\n    process_track.name as trackName,\n    process.name as processName,\n    process.pid as pid,\n    min(process_track.id) as minTrackId,\n    group_concat(distinct process_track.id) as trackIds,\n    count(distinct process_track.id) as trackCount,\n    max(slice.depth) as maxDepth\n  from process_track\n  left join process using(upid)\n  join slice on slice.track_id\u003dprocess_track.id\n  where\n      process_track.name is null or\n      process_track.name not like \"% Timeline\"\n  group by\n    process_track.upid,\n    process_track.name\n)\nselect\n  t.upid,\n  t.trackName,\n  t.processName,\n  t.pid,\n  t.trackIds,\n  IIF(trackCount\u003d1, maxDepth,\n    (select\n      IFNULL(MAX(layout_depth), 0)\n    from experimental_slice_layout(t.trackIds))\n  ) as maxDepth\nfrom process_async_tracks t\n```",
+      "range": {
+        "startLine": 938,
+        "startChar": 0,
+        "endLine": 963,
+        "endChar": 0
+      },
+      "revId": "e94a00b357ffda94dd53abd37f3a104c0509838c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
