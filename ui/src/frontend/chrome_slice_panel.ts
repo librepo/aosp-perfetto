@@ -75,9 +75,6 @@ class TableBuilder {
   rows: Row[] = [];
   indentLevel = 0;
 
-  // Maximum indent level of a key, used to determine total number of columns
-  maxIndent = 0;
-
   // Add a key-value pair into the table
   add(key: string, value: Arg) {
     this.rows.push({
@@ -161,6 +158,76 @@ class TableBuilder {
         tooltip: completePrefix,
       });
     }
+  }
+}
+
+export interface DetailsTableAttrs {
+  rows: Row[];
+  additionalClasses: string;
+  contextMenu: (contents: TableRow) => PopupMenuItem[]
+}
+
+export class DetailsTable implements m.ClassComponent<DetailsTableAttrs> {
+  view(vnode: m.Vnode<DetailsTableAttrs>): m.Child {
+    const rows: m.Vnode[] = [];
+    for (const row of vnode.attrs.rows) {
+      const renderedRow: m.Vnode[] = [];
+      const paddingLeft = `${row.indentLevel * 20}px`;
+      if (isTableHeader(row.contents)) {
+        renderedRow.push(
+            m('th',
+              {
+                colspan: 2,
+                title: row.tooltip,
+                style: {'padding-left': paddingLeft},
+              },
+              row.contents.header));
+      } else {
+        const contents: any[] = [row.contents.key];
+        if (row.contents.isArg) {
+          contents.push(
+              m('span.context-wrapper', m.trust('&nbsp;'), m(PopupMenuButton, {
+                  icon: 'arrow_drop_down',
+                  items: vnode.attrs.contextMenu(row.contents),
+                })));
+        }
+
+        renderedRow.push(
+            m('th',
+              {title: row.tooltip, style: {'padding-left': paddingLeft}},
+              contents));
+        const value = row.contents.value;
+        if (typeof value === 'string') {
+          renderedRow.push(m('td.value', value));
+        } else {
+          // Type of value being a record is not propagated into the callback
+          // for some reason, extracting necessary parts as constants instead.
+          const sliceId = value.sliceId;
+          const trackId = value.trackId;
+          renderedRow.push(
+              m('td',
+                m('i.material-icons.grey',
+                  {
+                    onclick: () => {
+                      globals.makeSelection(Actions.selectChromeSlice(
+                          {id: sliceId, trackId, table: 'slice'}));
+                      // Ideally we want to have a callback to
+                      // findCurrentSelection after this selection has been
+                      // made. Here we do not have the info for horizontally
+                      // scrolling to ts.
+                      verticalScrollToTrack(trackId, true);
+                    },
+                    title: 'Go to destination slice',
+                  },
+                  'call_made'),
+                value.description));
+        }
+      }
+
+      rows.push(m('tr', renderedRow));
+    }
+
+    return m(`table.auto-layout${vnode.attrs.additionalClasses}`, rows);
   }
 }
 
@@ -353,7 +420,7 @@ export class ChromeSliceDetailsPanel extends SlicePanel {
   renderTables(
       builders: Map<string, TableBuilder>,
       additionalClasses: string = ''): m.Vnode {
-    const rows: m.Vnode[] = [];
+    const rows: m.Child[] = [];
     for (const [name, builder] of builders) {
       rows.push(m('h3', name));
       rows.push(this.renderTable(builder));
@@ -361,65 +428,11 @@ export class ChromeSliceDetailsPanel extends SlicePanel {
     return m(`div${additionalClasses}`, rows);
   }
 
-  renderTable(builder: TableBuilder, additionalClasses: string = ''): m.Vnode {
-    const rows: m.Vnode[] = [];
-    for (const row of builder.rows) {
-      const renderedRow: m.Vnode[] = [];
-      const paddingLeft = `${row.indentLevel * 20}px`;
-      if (isTableHeader(row.contents)) {
-        renderedRow.push(
-            m('th',
-              {
-                colspan: 2,
-                title: row.tooltip,
-                style: {'padding-left': paddingLeft},
-              },
-              row.contents.header));
-      } else {
-        const contents: any[] = [row.contents.key];
-        if (row.contents.isArg) {
-          contents.push(
-              m('span.context-wrapper', m.trust('&nbsp;'), m(PopupMenuButton, {
-                  icon: 'arrow_drop_down',
-                  items: this.getArgumentContextMenuItems(row.contents),
-                })));
-        }
-
-        renderedRow.push(
-            m('th',
-              {title: row.tooltip, style: {'padding-left': paddingLeft}},
-              contents));
-        const value = row.contents.value;
-        if (typeof value === 'string') {
-          renderedRow.push(m('td.value', value));
-        } else {
-          // Type of value being a record is not propagated into the callback
-          // for some reason, extracting necessary parts as constants instead.
-          const sliceId = value.sliceId;
-          const trackId = value.trackId;
-          renderedRow.push(
-              m('td',
-                m('i.material-icons.grey',
-                  {
-                    onclick: () => {
-                      globals.makeSelection(Actions.selectChromeSlice(
-                          {id: sliceId, trackId, table: 'slice'}));
-                      // Ideally we want to have a callback to
-                      // findCurrentSelection after this selection has been
-                      // made. Here we do not have the info for horizontally
-                      // scrolling to ts.
-                      verticalScrollToTrack(trackId, true);
-                    },
-                    title: 'Go to destination slice',
-                  },
-                  'call_made'),
-                value.description));
-        }
-      }
-
-      rows.push(m('tr', renderedRow));
-    }
-
-    return m(`table.auto-layout${additionalClasses}`, rows);
+  renderTable(builder: TableBuilder, additionalClasses: string = ''): m.Child {
+    return m(DetailsTable, {
+      rows: builder.rows,
+      additionalClasses: additionalClasses,
+      contextMenu: this.getArgumentContextMenuItems.bind(this),
+    });
   }
 }
