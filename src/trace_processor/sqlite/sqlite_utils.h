@@ -168,6 +168,10 @@ inline base::Status FormatErrorMessage(base::StringView sql,
 inline base::Status FormatErrorMessage(sqlite3_stmt* stmt,
                                        sqlite3* db,
                                        int error_code) {
+  if (!stmt) {
+    return base::ErrStatus("Couldn't fetch the statement.\n%s (errcode: %d)",
+                           sqlite3_errmsg(db), error_code);
+  }
   PERFETTO_CHECK(stmt);
   auto sql = ExpandedSqlForStmt(stmt);
   PERFETTO_CHECK(sql);
