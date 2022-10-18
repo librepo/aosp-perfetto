@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "151fde67_3a4f1c82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-10-18T15:53:49Z",
+      "side": 1,
+      "message": "I\u0027ve fixed nested scrolling. The fix has a problem that scrollbars make the buttons appear in inconsistent location, which I\u0027ve somewhat mitigated by making the buttons appear only on hover.\n\nChanged the order to be newest first. \"Copy button\" is not a nit due do how the components are structured and would require a bit of plumbing; I\u0027d consider this a separate feature request (file an issue if you want this to be tracked)",
+      "parentUuid": "9726380a_94c453cf",
+      "revId": "57ff68847e4352a9a8419c2ab2c93bb7b7b89e81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "669cf1e1_415132f3",
@@ -41,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa87e589_14766910",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 3
+      },
+      "lineNbr": 841,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-10-18T15:53:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "669cf1e1_415132f3",
+      "range": {
+        "startLine": 841,
+        "startChar": 11,
+        "endLine": 841,
+        "endChar": 16
+      },
+      "revId": "57ff68847e4352a9a8419c2ab2c93bb7b7b89e81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1862d18c_c2abf3e7",
@@ -54,6 +96,30 @@
       "writtenOn": "2022-10-17T19:42:49Z",
       "side": 1,
       "message": "We probably can output Query history (%d queries) here to make it visually easier to spot when we have added a new query.",
+      "range": {
+        "startLine": 43,
+        "startChar": 30,
+        "endLine": 43,
+        "endChar": 43
+      },
+      "revId": "57ff68847e4352a9a8419c2ab2c93bb7b7b89e81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fdb979a_32d9d270",
+        "filename": "ui/src/frontend/query_history.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-10-18T15:53:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1862d18c_c2abf3e7",
       "range": {
         "startLine": 43,
         "startChar": 30,
