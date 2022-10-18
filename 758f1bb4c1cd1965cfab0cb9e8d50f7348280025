@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18591b6c_aa86b1fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-10-18T17:47:24Z",
+      "side": 1,
+      "message": "Want to clarify - is that sufficient as an API boundary? As in the component accepts a list of Row objects, not a structured tree (TreeBuilder can be used in order to build an array with a tree structure)",
+      "revId": "758f1bb4c1cd1965cfab0cb9e8d50f7348280025",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
