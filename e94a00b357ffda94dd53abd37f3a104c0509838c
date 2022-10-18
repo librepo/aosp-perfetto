@@ -22,6 +22,30 @@
       },
       "revId": "e94a00b357ffda94dd53abd37f3a104c0509838c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bea247fb_a4842af8",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 963,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-18T13:32:22Z",
+      "side": 1,
+      "message": "Implemented essentially the equivalent of this with functions. PTAL - it is much better than 12s now but still not instant.",
+      "parentUuid": "61d74564_7389ab5d",
+      "range": {
+        "startLine": 938,
+        "startChar": 0,
+        "endLine": 963,
+        "endChar": 0
+      },
+      "revId": "e94a00b357ffda94dd53abd37f3a104c0509838c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
