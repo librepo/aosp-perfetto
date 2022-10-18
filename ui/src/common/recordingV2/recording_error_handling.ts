@@ -17,6 +17,7 @@ import {
   showConnectionLostError,
   showExtensionNotInstalled,
   showFailedToPushBinary,
+  showIssueObtainingWebusbInterface,
   showIssueParsingTheTracedResponse,
   showNoDeviceSelected,
   showWebsocketConnectionIssue,
@@ -29,6 +30,7 @@ import {
   ALLOW_USB_DEBUGGING,
   BINARY_PUSH_FAILURE,
   BINARY_PUSH_UNKNOWN_RESPONSE,
+  COULD_NOT_OBTAIN_WEBUSB_INTERFACE,
   EXTENSION_NOT_INSTALLED,
   NO_DEVICE_SELECTED,
   PARSING_UNABLE_TO_DECODE_METHOD,
@@ -108,6 +110,9 @@ export function showRecordingModal(message: string): void {
                PARSING_UNRECOGNIZED_MESSAGE,
              ])) {
     showIssueParsingTheTracedResponse(message);
+  } else if (message.includes(COULD_NOT_OBTAIN_WEBUSB_INTERFACE)) {
+    showIssueObtainingWebusbInterface(
+        message.replace(COULD_NOT_OBTAIN_WEBUSB_INTERFACE, ''));
   } else {
     throw new Error(`${message}`);
   }
