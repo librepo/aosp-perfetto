@@ -547,9 +547,13 @@ void ArgsSerializer::WriteValue(const Variadic& value) {
 
 }  // namespace
 
-SqliteRawTable::SqliteRawTable(sqlite3* db, Context context)
+SqliteRawTable::SqliteRawTable(sqlite3* db,
+                               std::string table_name,
+                               Schema schema,
+                               Context context)
     : DbSqliteTable(
-          db,
+          std::move(table_name),
+          std::move(schema),
           {context.cache, tables::RawTable::Schema(), TableComputation::kStatic,
            &context.context->storage->raw_table(), nullptr}),
       serializer_(context.context) {
@@ -569,6 +573,18 @@ void SqliteRawTable::RegisterTable(sqlite3* db,
                                    TraceProcessorContext* context) {
   SqliteTable::Register<SqliteRawTable, Context>(db, Context{cache, context},
                                                  "raw");
+}
+
+base::Status SqliteRawTable::Create(sqlite3* db,
+                                    std::string table_name,
+                                    SqliteRawTable::Context context,
+                                    int,
+                                    const char* const*,
+                                    std::unique_ptr<SqliteRawTable>& table) {
+  Schema schema = ComputeSchema(tables::RawTable::Schema(), table_name.c_str());
+  table.reset(new SqliteRawTable(db, std::move(table_name), std::move(schema),
+                                 std::move(context)));
+  return base::OkStatus();
 }
 
 void SqliteRawTable::ToSystrace(sqlite3_context* ctx,

@@ -25,18 +25,23 @@ namespace {
 using namespace sqlite_utils;
 }  // namespace
 
-WindowOperatorTable::WindowOperatorTable(sqlite3*, const TraceStorage*) {}
+WindowOperatorTable::WindowOperatorTable(std::string table_name, Schema schema)
+    : SqliteTable(std::move(table_name), std::move(schema)) {}
 
-void WindowOperatorTable::RegisterTable(sqlite3* db,
-                                        const TraceStorage* storage) {
-  SqliteTable::Register<WindowOperatorTable>(db, storage, "window", true);
+void WindowOperatorTable::RegisterTable(sqlite3* db) {
+  SqliteTable::Register<WindowOperatorTable, std::nullptr_t>(db, nullptr,
+                                                             "window", true);
 }
 
-base::Status WindowOperatorTable::Init(int,
-                                       const char* const*,
-                                       Schema* schema) {
-  const bool kHidden = true;
-  *schema = Schema(
+base::Status WindowOperatorTable::Create(
+    sqlite3*,
+    std::string table_name,
+    std::nullptr_t,
+    int,
+    const char* const*,
+    std::unique_ptr<WindowOperatorTable>& table) {
+  static constexpr bool kHidden = true;
+  Schema schema(
       {
           // These are the operator columns:
           SqliteTable::Column(Column::kRowId, "rowid", SqlValue::Type::kLong,
@@ -54,6 +59,7 @@ base::Status WindowOperatorTable::Init(int,
                               SqlValue::Type::kLong),
       },
       {Column::kRowId});
+  table.reset(new WindowOperatorTable(table_name, schema));
   return base::OkStatus();
 }
 
