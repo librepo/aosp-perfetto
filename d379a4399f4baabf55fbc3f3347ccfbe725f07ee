@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87a22510_23f2fa6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1962678
+      },
+      "writtenOn": "2022-10-18T18:42:21Z",
+      "side": 1,
+      "message": "Based on feedback from @mayzner, TraceSorter is required to have a single global instance, so having it per trace type won\u0027t work.\n\nI\u0027ve reverted to an earlier version where we embed a ProtoParser inside the Fuchsia one. This is similar to how the JSON parser forwards to systrace with the caveat that we instead delay our forwarding to the end so we don\u0027t forward partial protos.",
+      "revId": "d379a4399f4baabf55fbc3f3347ccfbe725f07ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
