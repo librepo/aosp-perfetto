@@ -16,6 +16,92 @@
       "message": "Based on feedback from @mayzner, TraceSorter is required to have a single global instance, so having it per trace type won\u0027t work.\n\nI\u0027ve reverted to an earlier version where we embed a ProtoParser inside the Fuchsia one. This is similar to how the JSON parser forwards to systrace with the caveat that we instead delay our forwarding to the end so we don\u0027t forward partial protos.",
       "revId": "d379a4399f4baabf55fbc3f3347ccfbe725f07ee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62202394_2b1a325f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-10-18T18:53:31Z",
+      "side": 1,
+      "message": "Looks good at the first glance! I\u0027ll take a look again tomorrow.",
+      "revId": "d379a4399f4baabf55fbc3f3347ccfbe725f07ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "393d3163_69153131",
+        "filename": "src/trace_processor/importers/fuchsia/fuchsia_trace_parser.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-10-18T18:53:31Z",
+      "side": 1,
+      "message": "Are all of those parsers used? If not, we shouldn\u0027t implement them to keep the functionality clear",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 41
+      },
+      "revId": "d379a4399f4baabf55fbc3f3347ccfbe725f07ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ed0f1f2_9f0c1fe2",
+        "filename": "src/trace_processor/importers/fuchsia/fuchsia_trace_tokenizer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-10-18T18:53:31Z",
+      "side": 1,
+      "message": "What are those numbers? Can you hardcode them somewhere or comment? If they are obvious for Fuchsia people just tell me :)",
+      "range": {
+        "startLine": 377,
+        "startChar": 59,
+        "endLine": 377,
+        "endChar": 61
+      },
+      "revId": "d379a4399f4baabf55fbc3f3347ccfbe725f07ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de8699d3_bb5661c5",
+        "filename": "src/trace_processor/importers/fuchsia/fuchsia_trace_tokenizer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-10-18T18:53:31Z",
+      "side": 1,
+      "message": "It\u0027s not obvious from me what this vector is. Can you make a name clearer or add a comment?",
+      "range": {
+        "startLine": 60,
+        "startChar": 23,
+        "endLine": 60,
+        "endChar": 38
+      },
+      "revId": "d379a4399f4baabf55fbc3f3347ccfbe725f07ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
