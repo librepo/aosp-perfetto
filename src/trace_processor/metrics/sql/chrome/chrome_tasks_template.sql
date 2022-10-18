@@ -13,9 +13,7 @@
 -- See the License for the specific language governing permissions and
 -- limitations under the License.
 --
-
 SELECT RUN_METRIC("common/parent_slice.sql");
-
 SELECT CREATE_FUNCTION(
   '{{function_prefix}}EXTRACT_MOJO_IPC_HASH(slice_id INT)',
   'INT',
@@ -24,6 +22,20 @@ SELECT CREATE_FUNCTION(
     FROM descendant_slice($slice_id) s2
     WHERE s2.name="ScopedSetIpcHash"
     ORDER BY s2.id
+    LIMIT 1
+  '
+);
+
+SELECT CREATE_FUNCTION(
+  '{{function_prefix}}EXTRACT_FRAME_TYPE(slice_id INT)',
+  'INT',
+  '
+    SELECT EXTRACT_ARG(descendants.arg_set_id, "render_frame_host.frame_type")
+    FROM descendant_slice($slice_id) descendants
+    WHERE descendants.name IN ("RenderFrameHostImpl::BeginNavigation",
+        "RenderFrameHostImpl::RenderFrameHostImpl::DidCommitProvisionalLoad",
+        "RenderFrameHostImpl::DidCommitSameDocumentNavigation",
+        "RenderFrameHostImpl::DidStopLoading")
     LIMIT 1
   '
 );
@@ -316,23 +328,42 @@ WITH
         "mojo/public/cpp/bindings/lib/connector.cc:PostDispatchNextMessageFromPipe",
         "ipc/ipc_mojo_bootstrap.cc:Accept")
   ),
+  navigation_tasks AS (
+  SELECT
+    printf("%s (%s)",
+      CASE
+        WHEN full_name GLOB '*FrameHost*2168461044*' THEN 'FrameHost::BeginNavigation'
+        WHEN full_name GLOB '*FrameHost*3561497419*' THEN 'FrameHost::DidCommitProvisionalLoad'
+        WHEN full_name GLOB '*FrameHost*1421450774*' THEN 'FrameHost::DidCommitSameDocumentNavigation'
+        WHEN full_name GLOB '*FrameHost*368650583*' THEN 'FrameHost::DidStopLoading'
+      END,
+      {{function_prefix}}EXTRACT_FRAME_TYPE(id)) as full_name,
+      task_type,
+      id
+  FROM (
+    SELECT * from scheduler_tasks_with_mojo
+    WHERE full_name GLOB '*FrameHost*2168461044*'
+    OR full_name GLOB '*FrameHost*3561497419*'
+    OR full_name GLOB '*FrameHost*1421450774*'
+    OR full_name GLOB '*FrameHost*368650583*')
+  ),
   -- Add scheduler and mojo full names to non-embedded slices from
   -- the "toplevel" category, with mojo ones taking precedence.
   non_embedded_toplevel_slices_with_full_name AS (
     SELECT
-       COALESCE(s4.full_name, s2.full_name, s3.full_name, s1.name) AS full_name,
-       COALESCE(s4.task_type, s2.task_type, s3.task_type, "other") as task_type,
+       COALESCE(s5.full_name, s4.full_name, s2.full_name, s3.full_name, s1.name) AS full_name,
+       COALESCE(s5.task_type, s4.task_type, s2.task_type, s3.task_type, "other") as task_type,
        s1.id as id
     FROM non_embedded_toplevel_slices s1
     LEFT JOIN scheduler_tasks_with_mojo s2 ON s2.id=s1.id
     LEFT JOIN scheduler_tasks_with_full_names s3 ON s3.id=s1.id
     LEFT JOIN java_views_tasks s4 ON s4.id=s1.id
+    LEFT JOIN navigation_tasks s5 ON s5.id=s1.id
   )
 -- Merge slices from toplevel and Java categories.
 SELECT * from non_embedded_toplevel_slices_with_full_name
 UNION ALL
 SELECT * from non_embedded_java_slices;
-
 DROP VIEW IF EXISTS chrome_tasks;
 CREATE VIEW chrome_tasks AS
 SELECT
@@ -348,7 +379,6 @@ JOIN {{slice_table_name}} ts USING (id)
 JOIN thread_track tt ON ts.track_id=tt.id
 JOIN thread USING (utid)
 JOIN process USING (upid);
-
 -- A helper view into Chrome thread slices which don't have a parent task. 
 -- TODO(altimin): Use chrome_thread here once it's reliable.
 DROP VIEW IF EXISTS chrome_slices_without_parent_task;
