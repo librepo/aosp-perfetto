@@ -1,0 +1,515 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5ca786f_216c62f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-10-18T11:30:39Z",
+      "side": 1,
+      "message": "Please fix",
+      "revId": "feaa200d623dd57010f3bc2a58c0c5639dbd5f8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d9142dc_ae7925be",
+        "filename": "src/trace_processor/util/glob.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-10-18T11:30:39Z",
+      "side": 1,
+      "message": "is the word \"matched\" alright? We are not \"matching\" anything yet. Idk",
+      "range": {
+        "startLine": 72,
+        "startChar": 12,
+        "endLine": 72,
+        "endChar": 25
+      },
+      "revId": "feaa200d623dd57010f3bc2a58c0c5639dbd5f8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "447627f6_dbf386f5",
+        "filename": "src/trace_processor/util/glob.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-10-18T11:30:39Z",
+      "side": 1,
+      "message": "b)",
+      "range": {
+        "startLine": 85,
+        "startChar": 5,
+        "endLine": 85,
+        "endChar": 6
+      },
+      "revId": "feaa200d623dd57010f3bc2a58c0c5639dbd5f8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4de6e477_00d9c7d2",
+        "filename": "src/trace_processor/util/glob.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-10-18T11:30:39Z",
+      "side": 1,
+      "message": "not needed",
+      "range": {
+        "startLine": 91,
+        "startChar": 46,
+        "endLine": 91,
+        "endChar": 47
+      },
+      "revId": "feaa200d623dd57010f3bc2a58c0c5639dbd5f8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a772fd50_25c6cbdd",
+        "filename": "src/trace_processor/util/glob.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-10-18T11:30:39Z",
+      "side": 1,
+      "message": "an",
+      "range": {
+        "startLine": 91,
+        "startChar": 56,
+        "endLine": 91,
+        "endChar": 57
+      },
+      "revId": "feaa200d623dd57010f3bc2a58c0c5639dbd5f8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42954abe_678d1540",
+        "filename": "src/trace_processor/util/glob.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-10-18T11:30:39Z",
+      "side": 1,
+      "message": "We *can* however use ..",
+      "range": {
+        "startLine": 93,
+        "startChar": 15,
+        "endLine": 93,
+        "endChar": 32
+      },
+      "revId": "feaa200d623dd57010f3bc2a58c0c5639dbd5f8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4baf5002_0fd9c690",
+        "filename": "src/trace_processor/util/glob.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-10-18T11:30:39Z",
+      "side": 1,
+      "message": "dot at the end",
+      "range": {
+        "startLine": 117,
+        "startChar": 17,
+        "endLine": 117,
+        "endChar": 21
+      },
+      "revId": "feaa200d623dd57010f3bc2a58c0c5639dbd5f8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b775de5_e7db67f0",
+        "filename": "src/trace_processor/util/glob.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-10-18T11:30:39Z",
+      "side": 1,
+      "message": "do you need it here?",
+      "range": {
+        "startLine": 42,
+        "startChar": 44,
+        "endLine": 42,
+        "endChar": 47
+      },
+      "revId": "feaa200d623dd57010f3bc2a58c0c5639dbd5f8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a46086f_f28d4553",
+        "filename": "src/trace_processor/util/glob.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-10-18T11:30:39Z",
+      "side": 1,
+      "message": ".. is \"a\" class ..",
+      "range": {
+        "startLine": 42,
+        "startChar": 10,
+        "endLine": 42,
+        "endChar": 11
+      },
+      "revId": "feaa200d623dd57010f3bc2a58c0c5639dbd5f8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28f3f40b_c9bad635",
+        "filename": "src/trace_processor/util/glob.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-10-18T11:30:39Z",
+      "side": 1,
+      "message": "typo",
+      "revId": "feaa200d623dd57010f3bc2a58c0c5639dbd5f8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c1c1863_74ed3914",
+        "filename": "src/trace_processor/util/glob.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-10-18T11:30:39Z",
+      "side": 1,
+      "message": "You don\u0027t need this word here. It is a documentation, not an essay. It doesn\u0027t add to the readability IMO",
+      "range": {
+        "startLine": 51,
+        "startChar": 3,
+        "endLine": 51,
+        "endChar": 15
+      },
+      "revId": "feaa200d623dd57010f3bc2a58c0c5639dbd5f8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "914185e0_90463bb3",
+        "filename": "src/trace_processor/util/glob.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-10-18T11:30:39Z",
+      "side": 1,
+      "message": "if",
+      "range": {
+        "startLine": 55,
+        "startChar": 59,
+        "endLine": 55,
+        "endChar": 60
+      },
+      "revId": "feaa200d623dd57010f3bc2a58c0c5639dbd5f8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ddfee64_e6dffa64",
+        "filename": "src/trace_processor/util/glob.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-10-18T11:30:39Z",
+      "side": 1,
+      "message": "(not sure) of?",
+      "range": {
+        "startLine": 58,
+        "startChar": 29,
+        "endLine": 58,
+        "endChar": 31
+      },
+      "revId": "feaa200d623dd57010f3bc2a58c0c5639dbd5f8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e385d5d3_34c859d9",
+        "filename": "src/trace_processor/util/glob.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-10-18T11:30:39Z",
+      "side": 1,
+      "message": "you don\u0027t need this word. https://www.youtube.com/watch?v\u003dVvPaEsuz-tY",
+      "range": {
+        "startLine": 61,
+        "startChar": 7,
+        "endLine": 61,
+        "endChar": 11
+      },
+      "revId": "feaa200d623dd57010f3bc2a58c0c5639dbd5f8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9590cae_cea6bdc3",
+        "filename": "src/trace_processor/util/glob.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-10-18T11:30:39Z",
+      "side": 1,
+      "message": "in between, according to grammarly",
+      "revId": "feaa200d623dd57010f3bc2a58c0c5639dbd5f8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d51a798b_c43786c9",
+        "filename": "src/trace_processor/util/glob.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-10-18T11:30:39Z",
+      "side": 1,
+      "message": "match or try to match?",
+      "range": {
+        "startLine": 88,
+        "startChar": 72,
+        "endLine": 88,
+        "endChar": 77
+      },
+      "revId": "feaa200d623dd57010f3bc2a58c0c5639dbd5f8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7453846_14ecefaa",
+        "filename": "src/trace_processor/util/glob.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-10-18T11:30:39Z",
+      "side": 1,
+      "message": "I don\u0027t like the naming. It\u0027s too vague IMO",
+      "range": {
+        "startLine": 96,
+        "startChar": 35,
+        "endLine": 96,
+        "endChar": 37
+      },
+      "revId": "feaa200d623dd57010f3bc2a58c0c5639dbd5f8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5edf8cd_a8794559",
+        "filename": "src/trace_processor/util/glob.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-10-18T11:30:39Z",
+      "side": 1,
+      "message": "naming. There is no str in this function",
+      "range": {
+        "startLine": 103,
+        "startChar": 21,
+        "endLine": 103,
+        "endChar": 26
+      },
+      "revId": "feaa200d623dd57010f3bc2a58c0c5639dbd5f8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3aa4057c_c40733c4",
+        "filename": "src/trace_processor/util/glob.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-10-18T11:30:39Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 115,
+        "startChar": 71,
+        "endLine": 115,
+        "endChar": 74
+      },
+      "revId": "feaa200d623dd57010f3bc2a58c0c5639dbd5f8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d83ef75c_55c6dc4f",
+        "filename": "src/trace_processor/util/glob.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-10-18T11:30:39Z",
+      "side": 1,
+      "message": "This sentence doesn\u0027t work. Can you write it in simple english?",
+      "range": {
+        "startLine": 114,
+        "startChar": 5,
+        "endLine": 115,
+        "endChar": 35
+      },
+      "revId": "feaa200d623dd57010f3bc2a58c0c5639dbd5f8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03e1b46d_88915ad7",
+        "filename": "src/trace_processor/util/glob.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-10-18T11:30:39Z",
+      "side": 1,
+      "message": "Naming of the variables. Vague names are adding unnecessary complexity to quite simple functions. This applies to most of variable names in this file (short functions).",
+      "range": {
+        "startLine": 117,
+        "startChar": 14,
+        "endLine": 117,
+        "endChar": 71
+      },
+      "revId": "feaa200d623dd57010f3bc2a58c0c5639dbd5f8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44adcd75_30b1f77b",
+        "filename": "src/trace_processor/util/glob.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-10-18T11:30:39Z",
+      "side": 1,
+      "message": ".. \"if\" no character ...",
+      "range": {
+        "startLine": 131,
+        "startChar": 4,
+        "endLine": 131,
+        "endChar": 5
+      },
+      "revId": "feaa200d623dd57010f3bc2a58c0c5639dbd5f8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ee546b3_813966bb",
+        "filename": "src/trace_processor/util/glob.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-10-18T11:30:39Z",
+      "side": 1,
+      "message": "why 8?",
+      "range": {
+        "startLine": 147,
+        "startChar": 29,
+        "endLine": 147,
+        "endChar": 30
+      },
+      "revId": "feaa200d623dd57010f3bc2a58c0c5639dbd5f8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
