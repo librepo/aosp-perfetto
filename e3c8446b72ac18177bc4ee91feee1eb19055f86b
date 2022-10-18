@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "da0464b9_d28486d4",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 994,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-10-18T12:35:00Z",
+      "side": 1,
+      "message": "Hmm good question. I think I would prefer to leave the action for the sake of consistency for now.",
+      "parentUuid": "a0229382_da28e0b9",
+      "range": {
+        "startLine": 978,
+        "startChar": 0,
+        "endLine": 994,
+        "endChar": 0
+      },
+      "revId": "e3c8446b72ac18177bc4ee91feee1eb19055f86b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f14d08ee_8b9d3aa0",
         "filename": "ui/src/frontend/details_panel.ts",
         "patchSetId": 15
@@ -71,6 +95,30 @@
       "writtenOn": "2022-10-17T16:31:45Z",
       "side": 1,
       "message": "Would be great to avoid adding a new old-style panel and use the panels v2 (from aosp/2181635) here — it should also make it substantially easier as we won\u0027t need a controller.",
+      "range": {
+        "startLine": 366,
+        "startChar": 0,
+        "endLine": 373,
+        "endChar": 0
+      },
+      "revId": "e3c8446b72ac18177bc4ee91feee1eb19055f86b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e78d6ef9_6ba95dfd",
+        "filename": "ui/src/frontend/details_panel.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-10-18T12:35:00Z",
+      "side": 1,
+      "message": "If I understand correctly this CL contains the API itself - do you need to merge it first? In this case I\u0027d prefer to use the first version here and migrate it to the new API when it\u0027s going to be in",
+      "parentUuid": "f14d08ee_8b9d3aa0",
       "range": {
         "startLine": 366,
         "startChar": 0,
