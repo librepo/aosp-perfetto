@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bcd0fe9b_35c30f05",
+        "filename": "src/trace_processor/importers/fuchsia/fuchsia_trace_parser.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1962678
+      },
+      "writtenOn": "2022-10-18T20:46:55Z",
+      "side": 1,
+      "message": "I don\u0027t actually know. I\u0027ve forwarded every type of event the prototrace can handle with the assumption that if the prototrace parser implements it, then one might expect to see it produced by a perfetto tracing producer. Would it be correct to say that if I wanted to correctly handle data produced by chrome, or any generalized perfetto producing app, I need to implement all of these?",
+      "parentUuid": "393d3163_69153131",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 41
+      },
+      "revId": "d379a4399f4baabf55fbc3f3347ccfbe725f07ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4ed0f1f2_9f0c1fe2",
         "filename": "src/trace_processor/importers/fuchsia/fuchsia_trace_tokenizer.cc",
         "patchSetId": 10
@@ -71,6 +95,30 @@
       "writtenOn": "2022-10-18T18:53:31Z",
       "side": 1,
       "message": "What are those numbers? Can you hardcode them somewhere or comment? If they are obvious for Fuchsia people just tell me :)",
+      "range": {
+        "startLine": 377,
+        "startChar": 59,
+        "endLine": 377,
+        "endChar": 61
+      },
+      "revId": "d379a4399f4baabf55fbc3f3347ccfbe725f07ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85947f3c_e7e6c6c2",
+        "filename": "src/trace_processor/importers/fuchsia/fuchsia_trace_tokenizer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1962678
+      },
+      "writtenOn": "2022-10-18T20:46:55Z",
+      "side": 1,
+      "message": "They\u0027re the offsets of bitfields within the fxt header word. For example, in the fxt reference [0] for blobs, the blob type is in bits [48 .. 55] of the first word in the record.\n\n[0] https://fuchsia.dev/fuchsia-src/reference/tracing/trace-format#blob-record",
+      "parentUuid": "4ed0f1f2_9f0c1fe2",
       "range": {
         "startLine": 377,
         "startChar": 59,
@@ -94,6 +142,30 @@
       "writtenOn": "2022-10-18T18:53:31Z",
       "side": 1,
       "message": "It\u0027s not obvious from me what this vector is. Can you make a name clearer or add a comment?",
+      "range": {
+        "startLine": 60,
+        "startChar": 23,
+        "endLine": 60,
+        "endChar": 38
+      },
+      "revId": "d379a4399f4baabf55fbc3f3347ccfbe725f07ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfe10604_b09931e5",
+        "filename": "src/trace_processor/importers/fuchsia/fuchsia_trace_tokenizer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1962678
+      },
+      "writtenOn": "2022-10-18T20:46:55Z",
+      "side": 1,
+      "message": "Renamed to proto_trace_data_.",
+      "parentUuid": "de8699d3_bb5661c5",
       "range": {
         "startLine": 60,
         "startChar": 23,
