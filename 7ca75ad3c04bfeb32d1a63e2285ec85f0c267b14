@@ -35,6 +35,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb8e717b_4106b91c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-10-19T15:49:03Z",
+      "side": 1,
+      "message": "\u003e R\u003dDaniele due to prior context\n\nLGTM, but I don\u0027t have much context, I think Hector reviewed the previous CL.",
+      "revId": "7ca75ad3c04bfeb32d1a63e2285ec85f0c267b14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b225582_22a2d328",
@@ -48,6 +65,30 @@
       "writtenOn": "2022-10-19T15:26:58Z",
       "side": 1,
       "message": "I\u0027d just make this `version \u003d\u003d VersionNumber{4, 14}` for more clarity.",
+      "range": {
+        "startLine": 93,
+        "startChar": 25,
+        "endLine": 94,
+        "endChar": 56
+      },
+      "revId": "7ca75ad3c04bfeb32d1a63e2285ec85f0c267b14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "820e5142_79be7c93",
+        "filename": "src/trace_processor/types/task_state.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-10-19T15:49:03Z",
+      "side": 1,
+      "message": "+1\n\nAlso, extra parentheses",
+      "parentUuid": "6b225582_22a2d328",
       "range": {
         "startLine": 93,
         "startChar": 25,
