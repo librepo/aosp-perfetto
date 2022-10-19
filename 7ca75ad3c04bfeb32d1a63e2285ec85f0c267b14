@@ -52,6 +52,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5031fe63_0461ed21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-10-19T16:03:04Z",
+      "side": 1,
+      "message": "Oops, sorry for the mixup :--)",
+      "parentUuid": "bb8e717b_4106b91c",
+      "revId": "7ca75ad3c04bfeb32d1a63e2285ec85f0c267b14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b225582_22a2d328",
@@ -89,6 +107,30 @@
       "side": 1,
       "message": "+1\n\nAlso, extra parentheses",
       "parentUuid": "6b225582_22a2d328",
+      "range": {
+        "startLine": 93,
+        "startChar": 25,
+        "endLine": 94,
+        "endChar": 56
+      },
+      "revId": "7ca75ad3c04bfeb32d1a63e2285ec85f0c267b14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8792a2f9_b7c39b19",
+        "filename": "src/trace_processor/types/task_state.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-10-19T16:03:04Z",
+      "side": 1,
+      "message": "operator\u003d\u003d -\u003e done\nparens -\u003e necessary if using braced-init-list (and I\u0027m keeping syntxa consistent throughout the file as far as this patch goes):\n\n```\n../../src/trace_processor/types/task_state.cc:94:7: note: parentheses are required around macro argument containing braced initializer list\n      PERFETTO_DCHECK(version \u003d\u003d VersionNumber{4, 14});\n      ^\n                      (                              )\n1 error generated.\n```",
+      "parentUuid": "820e5142_79be7c93",
       "range": {
         "startLine": 93,
         "startChar": 25,
