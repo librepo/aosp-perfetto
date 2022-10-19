@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a29943ed_413a299a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-10-19T14:02:36Z",
+      "side": 1,
+      "message": "lgtm I think you need to update the screen shot tests though before landing.\n\nThis link in the \u0027Perfetto CI\u0027 comment shows the before/after:\n- https://storage.googleapis.com/perfetto-ci-artifacts/20221018211415--cls-2257633-4--ui-clang-x86_64-release/ui-test-artifacts/index.html\n\nand also shows the command to run to update them:\n- tools/download_changed_screenshots.py 20221018211415--cls-2257633-4--ui-clang-x86_64-release\n\nIf that doesn\u0027t work for you let me know and I can run it.\nThanks!",
+      "revId": "3f92514649857a00c03b42e5ece8d0bac170d117",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
