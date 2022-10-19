@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d64515f5_9b16e731",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 994,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-10-19T11:35:48Z",
+      "side": 1,
+      "message": "This is not the consistency we are looking for — the actions in present form exist due to frontent / controller split which doesn\u0027t really exist or make sense now, so we should try getting rid of actions, not add a new one.",
+      "parentUuid": "da0464b9_d28486d4",
+      "range": {
+        "startLine": 978,
+        "startChar": 0,
+        "endLine": 994,
+        "endChar": 0
+      },
+      "revId": "e3c8446b72ac18177bc4ee91feee1eb19055f86b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f14d08ee_8b9d3aa0",
         "filename": "ui/src/frontend/details_panel.ts",
         "patchSetId": 15
@@ -119,6 +143,30 @@
       "side": 1,
       "message": "If I understand correctly this CL contains the API itself - do you need to merge it first? In this case I\u0027d prefer to use the first version here and migrate it to the new API when it\u0027s going to be in",
       "parentUuid": "f14d08ee_8b9d3aa0",
+      "range": {
+        "startLine": 366,
+        "startChar": 0,
+        "endLine": 373,
+        "endChar": 0
+      },
+      "revId": "e3c8446b72ac18177bc4ee91feee1eb19055f86b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd6794e6_6a82601f",
+        "filename": "ui/src/frontend/details_panel.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-10-19T11:35:48Z",
+      "side": 1,
+      "message": "Yes, it needs to be rebased and landed (the actual usage also needs to be copied from [here](https://android-review.googlesource.com/c/platform/external/perfetto/+/2183800/3/ui/src/frontend/details_panel.ts)).\n\nI strongly recommend to prototype your changes (especially when it comes to fetching data from the trace processor) on top of the V2 API, as it\u0027s actually a) should make code easier and b) avoid the churn.",
+      "parentUuid": "e78d6ef9_6ba95dfd",
       "range": {
         "startLine": 366,
         "startChar": 0,
