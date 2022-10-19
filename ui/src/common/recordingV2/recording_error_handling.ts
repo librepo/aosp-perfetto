@@ -17,6 +17,7 @@ import {
   showConnectionLostError,
   showExtensionNotInstalled,
   showFailedToPushBinary,
+  showIssueObtainingWebusbInterface,
   showIssueParsingTheTracedResponse,
   showNoDeviceSelected,
   showWebsocketConnectionIssue,
@@ -29,6 +30,7 @@ import {
   ALLOW_USB_DEBUGGING,
   BINARY_PUSH_FAILURE,
   BINARY_PUSH_UNKNOWN_RESPONSE,
+  COULD_NOT_OBTAIN_WEBUSB_INTERFACE,
   EXTENSION_NOT_INSTALLED,
   NO_DEVICE_SELECTED,
   PARSING_UNABLE_TO_DECODE_METHOD,
@@ -73,13 +75,16 @@ export async function wrapRecordingError<T>(
 // In this way, errors occuring at different levels of the recording process
 // can be handled in a central location.
 export function showRecordingModal(message: string): void {
-  if ([
-        'Unable to claim interface.',
-        'The specified endpoint is not part of a claimed and selected ' +
-            'alternate interface.',
-        // thrown when calling the 'reset' method on a WebUSB device.
-        'Unable to reset the device.',
-      ].some((partOfMessage) => message.includes(partOfMessage))) {
+  if (message.includes(COULD_NOT_OBTAIN_WEBUSB_INTERFACE)) {
+    showIssueObtainingWebusbInterface(
+        message.replace(COULD_NOT_OBTAIN_WEBUSB_INTERFACE, ''));
+  } else if ([
+               'Unable to claim interface.',
+               'The specified endpoint is not part of a claimed and selected ' +
+                   'alternate interface.',
+               // thrown when calling the 'reset' method on a WebUSB device.
+               'Unable to reset the device.',
+             ].some((partOfMessage) => message.includes(partOfMessage))) {
     showWebUSBErrorV2();
   } else if (
       [
