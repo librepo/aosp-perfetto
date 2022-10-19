@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a1d70744_fbc51d13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-10-19T09:59:50Z",
+      "side": 1,
+      "message": "Re: scrolling: I played with it a bit more and I still not sure if I like the UX around nested scrolling (especially when you have multiple nested queries) — once we have \"copy\", it would be great to try to switch to collapse / expand buttons.\n\nRe: copy: Our of curiosity, can\u0027t we just copy `query` into the clipboard?\nI don\u0027t see a big difference between copying it to the clipboard vs using it to run query.",
+      "parentUuid": "151fde67_3a4f1c82",
+      "revId": "57ff68847e4352a9a8419c2ab2c93bb7b7b89e81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "669cf1e1_415132f3",
         "filename": "ui/src/assets/common.scss",
         "patchSetId": 3

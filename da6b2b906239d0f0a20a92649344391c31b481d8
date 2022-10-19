@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a96700f_6607f6a8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-10-19T09:59:50Z",
+      "side": 1,
+      "message": "nit: update?",
+      "range": {
+        "startLine": 11,
+        "startChar": 11,
+        "endLine": 11,
+        "endChar": 13
+      },
+      "revId": "da6b2b906239d0f0a20a92649344391c31b481d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47632dec_869ec6b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-10-19T09:59:50Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "da6b2b906239d0f0a20a92649344391c31b481d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0f1cd6a_95acd4c4",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 4
+      },
+      "lineNbr": 841,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-10-19T09:59:50Z",
+      "side": 1,
+      "message": "Now padding-left looks a bit weird :). \n\nCould we bump the left padding to 0.5em, while keeping the rest the same?",
+      "range": {
+        "startLine": 841,
+        "startChar": 0,
+        "endLine": 841,
+        "endChar": 18
+      },
+      "revId": "da6b2b906239d0f0a20a92649344391c31b481d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
