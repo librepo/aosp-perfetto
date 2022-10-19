@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57540efc_1eb62bc7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-19T17:05:14Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "a6bcab418aaa8c72e24e2c1f4bfb0a53021fe0db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c03f823_84b3d530",
+        "filename": "ui/build.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-19T17:05:14Z",
+      "side": 1,
+      "message": "nit: bearing",
+      "range": {
+        "startLine": 349,
+        "startChar": 58,
+        "endLine": 349,
+        "endChar": 64
+      },
+      "revId": "a6bcab418aaa8c72e24e2c1f4bfb0a53021fe0db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
