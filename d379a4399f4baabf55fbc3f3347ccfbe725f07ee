@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "04b0a68a_fa25cc89",
+        "filename": "src/trace_processor/importers/fuchsia/fuchsia_trace_parser.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-10-19T16:10:43Z",
+      "side": 1,
+      "message": "If some type of data is not going to be saved to a Fuchsia trace (which might be a case, as it is a case with different trace types) there should not be a parser for it. Can you ask somebody responsible for Fuchsia tracing whether all of this data can be expected? I have no idea, and I don\u0027t think Perfetto is knowledgeable enough.",
+      "parentUuid": "bcd0fe9b_35c30f05",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 41
+      },
+      "revId": "d379a4399f4baabf55fbc3f3347ccfbe725f07ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4ed0f1f2_9f0c1fe2",
         "filename": "src/trace_processor/importers/fuchsia/fuchsia_trace_tokenizer.cc",
         "patchSetId": 10
