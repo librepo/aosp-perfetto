@@ -16,6 +16,24 @@
       "message": "Some files seem to have disappeared?",
       "revId": "3826a6c0ea49441dd72b4e7ec31b6e0e04ed9480",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4a29f3b_abb9bbf7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2022-10-19T17:13:03Z",
+      "side": 1,
+      "message": "Oops. fixed",
+      "parentUuid": "674c3180_529a53a5",
+      "revId": "3826a6c0ea49441dd72b4e7ec31b6e0e04ed9480",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
