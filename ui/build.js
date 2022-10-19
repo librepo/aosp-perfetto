@@ -347,6 +347,8 @@ function compileProtos() {
     'protos/perfetto/trace_processor/trace_processor.proto',
   ];
   const pbjsArgs = [
+    '--no-comments',
+    '--no-beautify',
     '--force-number',
     '-t',
     'static-module',
