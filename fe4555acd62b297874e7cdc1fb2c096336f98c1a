@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68091768_57acc108",
+        "filename": "src/trace_processor/sqlite/sqlite_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-19T17:32:56Z",
+      "side": 1,
+      "message": "CI is compiling but this semi-colon.",
+      "range": {
+        "startLine": 179,
+        "startChar": 1,
+        "endLine": 179,
+        "endChar": 2
+      },
+      "revId": "fe4555acd62b297874e7cdc1fb2c096336f98c1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
