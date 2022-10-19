@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9b29fd3_4dbec6c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-19T13:15:35Z",
+      "side": 1,
+      "message": "Overall LGTM but a small comment.",
+      "revId": "bd6e2353edde2ddeebd8b7612b12d15368fe5cb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bc79402_e39002d9",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 768,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-19T13:15:35Z",
+      "side": 1,
+      "message": "I\u0027d actually change this function to `ToMonotonic` instead of forcing it to be boottime. What you really want is to change \"trace clock\" timestamps to MONOTONIC: usually trace clock \u003d\u003d BOOTTIME but there are rare traces where this is not the case: you don\u0027t really want the user to think about that - it should just work.",
+      "range": {
+        "startLine": 768,
+        "startChar": 7,
+        "endLine": 768,
+        "endChar": 29
+      },
+      "revId": "bd6e2353edde2ddeebd8b7612b12d15368fe5cb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c02eb9c6_e01649f2",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-19T13:15:35Z",
+      "side": 1,
+      "message": "I\u0027d use `FromTraceTime` instead and use `to_clock_id` \u003d\u003d `CLOCK_MONOTONIC` and rely on timestamp being in trace time (which is essentially always BOOTTIME for android traces).",
+      "range": {
+        "startLine": 797,
+        "startChar": 15,
+        "endLine": 797,
+        "endChar": 22
+      },
+      "revId": "bd6e2353edde2ddeebd8b7612b12d15368fe5cb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
