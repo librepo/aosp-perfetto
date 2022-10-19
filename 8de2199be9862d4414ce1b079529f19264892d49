@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "399893d8_ead4b822",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1962678
+      },
+      "writtenOn": "2022-10-19T16:19:43Z",
+      "side": 1,
+      "message": "By \"I don\u0027t know\", I mean the union of \"whatever chromium is capable of producing\" and \"whatever arbitrary tracing can be reasonably produced by using the perfetto tracing sdk\".\n\nThis change is working towards enabling system wide perfetto tracing on fuchsia from (possibly third party) programs.",
+      "tag": "mailMessageId\u003d\u003cCAPhZi3y9HAUg5fZZnuF+oc\u003dxKAh-nQZVSVi+VX3aF+t_46f8Lw@mail.gmail.com\u003e",
+      "revId": "8de2199be9862d4414ce1b079529f19264892d49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
