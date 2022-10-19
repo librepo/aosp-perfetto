@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d25dfe1_4b02ba20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-19T17:17:07Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "b4ab5e9e8990693fe7c73aaad7ee41410054d075",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4845b98b_d79357c9",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-19T17:17:07Z",
+      "side": 1,
+      "message": "I\u0027m debating whether we should throw an error here. At the least we should have a comment saying this means we will return null.",
+      "range": {
+        "startLine": 740,
+        "startChar": 31,
+        "endLine": 741,
+        "endChar": 28
+      },
+      "revId": "b4ab5e9e8990693fe7c73aaad7ee41410054d075",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6f2300f_439ad5c1",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-19T17:17:07Z",
+      "side": 1,
+      "message": "don\u0027t need this.",
+      "range": {
+        "startLine": 743,
+        "startChar": 0,
+        "endLine": 744,
+        "endChar": 39
+      },
+      "revId": "b4ab5e9e8990693fe7c73aaad7ee41410054d075",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
