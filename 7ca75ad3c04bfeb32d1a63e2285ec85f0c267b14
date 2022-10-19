@@ -16,6 +16,46 @@
       "message": "R\u003dLalit because I\u0027m touching destruction of TraceProcessorContext\nR\u003dDaniele due to prior context\n\nCI ui difftest failures are unrelated",
       "revId": "7ca75ad3c04bfeb32d1a63e2285ec85f0c267b14",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbeb6e60_00f259c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-19T15:26:58Z",
+      "side": 1,
+      "message": "LGTM (% a small nit) - thanks for the great work debugging a very subtle situation!",
+      "revId": "7ca75ad3c04bfeb32d1a63e2285ec85f0c267b14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b225582_22a2d328",
+        "filename": "src/trace_processor/types/task_state.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-19T15:26:58Z",
+      "side": 1,
+      "message": "I\u0027d just make this `version \u003d\u003d VersionNumber{4, 14}` for more clarity.",
+      "range": {
+        "startLine": 93,
+        "startChar": 25,
+        "endLine": 94,
+        "endChar": 56
+      },
+      "revId": "7ca75ad3c04bfeb32d1a63e2285ec85f0c267b14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
