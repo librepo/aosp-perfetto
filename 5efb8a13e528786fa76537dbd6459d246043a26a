@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcf35fa5_36b998ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-10-19T13:31:14Z",
+      "side": 1,
+      "message": "Seems like a flake on the CI. You can trigger a new CI run by uploading a new patchset (an easy way to do that is to edit the change description in gerrit). Or we could just submit this bypassing the CI stamp. Seems low risk :P",
+      "revId": "5efb8a13e528786fa76537dbd6459d246043a26a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
