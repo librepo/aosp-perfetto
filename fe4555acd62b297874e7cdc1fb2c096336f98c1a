@@ -22,6 +22,30 @@
       },
       "revId": "fe4555acd62b297874e7cdc1fb2c096336f98c1a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35cc92bc_1aa332cb",
+        "filename": "src/trace_processor/sqlite/sqlite_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-10-20T09:15:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68091768_57acc108",
+      "range": {
+        "startLine": 179,
+        "startChar": 1,
+        "endLine": 179,
+        "endChar": 2
+      },
+      "revId": "fe4555acd62b297874e7cdc1fb2c096336f98c1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
