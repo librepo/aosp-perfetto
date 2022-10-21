@@ -178,6 +178,7 @@ export class AdbConnectionOverWebusb extends AdbConnectionImpl {
       const usbInterfaceNumber = await this.setupUsbInterface();
       if (!(await this.canConnectWithoutContention())) {
         this.state = AdbState.RESETTING;
+        this.onReset();
         await this.attemptReset(usbInterfaceNumber);
       } else {
         await this.device.open();
@@ -245,8 +246,9 @@ export class AdbConnectionOverWebusb extends AdbConnectionImpl {
         }
       }
     }
-    throw new RecordingError(
-        COULD_NOT_OBTAIN_WEBUSB_INTERFACE + latestErrorMessage);
+    await this.onError(
+        COULD_NOT_OBTAIN_WEBUSB_INTERFACE + latestErrorMessage,
+        /* isConnectionBroken */ true);
   }
 
   private async setupUsbInterface(): Promise<number> {
@@ -359,6 +361,7 @@ export class AdbConnectionOverWebusb extends AdbConnectionImpl {
     await this.sendMessage('CNXN', VERSION, this.maxPayload, 'host:1:UsbADB');
     // Set the state after the first successful write.
     this.state = AdbState.AUTH_STARTED;
+    this.onAuth();
   }
 
   private findEndpointNumber(
