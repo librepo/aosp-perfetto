@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "209ed12e_f05b956b",
+        "filename": "src/trace_processor/importers/json/json_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-21T14:04:38Z",
+      "side": 1,
+      "message": "kNullStringId is simpler",
+      "range": {
+        "startLine": 112,
+        "startChar": 36,
+        "endLine": 112,
+        "endChar": 77
+      },
+      "revId": "861930d4b042e551b8793d8416d7aee7439641d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
