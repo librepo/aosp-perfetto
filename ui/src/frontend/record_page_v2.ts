@@ -136,7 +136,7 @@ export function targetSelection(): m.Vnode|undefined {
   const targetNames = [];
   const targetInfo = controller.getTargetInfo();
   if (!targetInfo) {
-    targetNames.push(m('option', 'PLEASE_SELECT_TARGET'));
+    targetNames.push(m('option', 'PLEASE SELECT TARGET'));
   }
 
   let selectedIndex = 0;
@@ -496,6 +496,13 @@ function getRecordContainer(subpage?: string): m.Vnode<any, any> {
           'Can not access the device without resetting the ' +
               `connection. Please refresh the page, then click ` +
               `'${FORCE_RESET_MESSAGE}.'`));
+    return m('.record-container', components);
+  } else if (
+      controller.getState() === RecordingState.RESETTING_P1 ||
+      controller.getState() === RecordingState.RESETTING_P2) {
+    components.push(
+        m('.full-centered',
+          'Resetting the connection to the device. Please wait.'));
     return m('.record-container', components);
   } else if (controller.getState() === RecordingState.AUTH_P1) {
     components.push(
