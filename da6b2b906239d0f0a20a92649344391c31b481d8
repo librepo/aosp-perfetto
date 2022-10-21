@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7a965af0_0dd16664",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-10-21T11:22:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a96700f_6607f6a8",
+      "range": {
+        "startLine": 11,
+        "startChar": 11,
+        "endLine": 11,
+        "endChar": 13
+      },
+      "revId": "da6b2b906239d0f0a20a92649344391c31b481d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "47632dec_869ec6b6",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -54,6 +78,30 @@
       "writtenOn": "2022-10-19T09:59:50Z",
       "side": 1,
       "message": "Now padding-left looks a bit weird :). \n\nCould we bump the left padding to 0.5em, while keeping the rest the same?",
+      "range": {
+        "startLine": 841,
+        "startChar": 0,
+        "endLine": 841,
+        "endChar": 18
+      },
+      "revId": "da6b2b906239d0f0a20a92649344391c31b481d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "780f106c_3968ad8f",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 4
+      },
+      "lineNbr": 841,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-10-21T11:22:01Z",
+      "side": 1,
+      "message": "Done, but next time you request a particular value on code review please make sure that it actually looks exactly how you want it to be in devtools inspector to avoid taking several rounds to tweak it",
+      "parentUuid": "a0f1cd6a_95acd4c4",
       "range": {
         "startLine": 841,
         "startChar": 0,

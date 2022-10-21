@@ -54,6 +54,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "864050e4_7385b85c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-10-21T11:22:01Z",
+      "side": 1,
+      "message": "As discussed offline, I don\u0027t think that `copy` is that useful: most of the times we\u0027d probably want \"edit\" button that would change the contents of the query editor instead. And that one requires a bit of plumbing to get necessary event listeners through.",
+      "parentUuid": "a1d70744_fbc51d13",
+      "revId": "57ff68847e4352a9a8419c2ab2c93bb7b7b89e81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "669cf1e1_415132f3",
