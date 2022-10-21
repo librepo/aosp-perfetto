@@ -65,6 +65,8 @@ export abstract class AndroidTarget implements RecordingTargetV2 {
       Promise<TracingSession> {
     this.adbConnection.onStatus = tracingSessionListener.onStatus;
     this.adbConnection.onDisconnect = tracingSessionListener.onDisconnect;
+    this.adbConnection.onReset = tracingSessionListener.onReset;
+    this.adbConnection.onAuth = tracingSessionListener.onAuth;
 
     if (!this.androidApiLevel) {
       // 1. Fetch the API version from the device.

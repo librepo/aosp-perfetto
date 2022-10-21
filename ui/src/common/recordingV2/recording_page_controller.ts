@@ -68,14 +68,16 @@ export enum RecordingState {
   // P1 stands for 'Part 1', where we first connect to the device in order to
   // obtain target information.
   ASK_TO_FORCE_P1 = 2,
-  AUTH_P1 = 3,
-  TARGET_INFO_DISPLAYED = 4,
+  RESETTING_P1 = 3,
+  AUTH_P1 = 4,
+  TARGET_INFO_DISPLAYED = 5,
   // P2 stands for 'Part 2', where we connect to device for the 2nd+ times, to
   // record a tracing session.
-  ASK_TO_FORCE_P2 = 5,
-  AUTH_P2 = 6,
-  RECORDING = 7,
-  WAITING_FOR_TRACE_DISPLAY = 8,
+  ASK_TO_FORCE_P2 = 6,
+  RESETTING_P2 = 7,
+  AUTH_P2 = 8,
+  RECORDING = 9,
+  WAITING_FOR_TRACE_DISPLAY = 10,
 }
 
 // Wraps a tracing session promise while the promise is being resolved (e.g.
@@ -95,6 +97,9 @@ class TracingSessionWrapper {
         this.controller.maybeOnDisconnect(this, errorMessage),
     onError: (errorMessage: string) =>
         this.controller.maybeOnError(this, errorMessage),
+    // The callbacks below will be updated before being passed to the target.
+    onReset: () => {},
+    onAuth: () => {},
   };
 
   private target: RecordingTargetV2;
@@ -106,12 +111,19 @@ class TracingSessionWrapper {
   }
 
   async start(traceConfig: TraceConfig) {
-    let stateGeneratioNr = this.controller.getStateGeneration();
+    let stateGenerationNr = this.controller.getStateGeneration();
     const createSession = async () => {
       try {
-        this.controller.maybeSetState(
-            this, RecordingState.AUTH_P2, stateGeneratioNr);
-        stateGeneratioNr += 1;
+        this.tracingSessionListener.onReset = () => {
+          this.controller.maybeSetState(
+              this, RecordingState.RESETTING_P2, stateGenerationNr);
+          stateGenerationNr += 1;
+        };
+        this.tracingSessionListener.onAuth = () => {
+          this.controller.maybeSetState(
+              this, RecordingState.AUTH_P2, stateGenerationNr);
+          stateGenerationNr += 1;
+        };
 
         const session =
             await this.target.createTracingSession(this.tracingSessionListener);
@@ -125,7 +137,7 @@ class TracingSessionWrapper {
 
         this.tracingSession = session;
         this.controller.maybeSetState(
-            this, RecordingState.RECORDING, stateGeneratioNr);
+            this, RecordingState.RECORDING, stateGenerationNr);
         // When the session is resolved, the traceConfig has been instantiated.
         this.tracingSession.start(assertExists(traceConfig));
       } catch (e) {
@@ -139,23 +151,31 @@ class TracingSessionWrapper {
       // If we need to reset the connection to be able to connect, we ask
       // the user if they want to reset the connection.
       this.controller.maybeSetState(
-          this, RecordingState.ASK_TO_FORCE_P2, stateGeneratioNr);
-      stateGeneratioNr += 1;
+          this, RecordingState.ASK_TO_FORCE_P2, stateGenerationNr);
+      stateGenerationNr += 1;
       couldNotClaimInterface(
           createSession, () => this.controller.maybeClearRecordingState(this));
     }
   }
 
   async fetchTargetInfo() {
-    let stateGeneratioNr = this.controller.getStateGeneration();
+    let stateGenerationNr = this.controller.getStateGeneration();
     const createSession = async () => {
       try {
-        this.controller.maybeSetState(
-            this, RecordingState.AUTH_P1, stateGeneratioNr);
-        stateGeneratioNr += 1;
+        this.tracingSessionListener.onReset = () => {
+          this.controller.maybeSetState(
+              this, RecordingState.RESETTING_P1, stateGenerationNr);
+          stateGenerationNr += 1;
+        };
+        this.tracingSessionListener.onAuth = () => {
+          this.controller.maybeSetState(
+              this, RecordingState.AUTH_P1, stateGenerationNr);
+          stateGenerationNr += 1;
+        };
+
         await this.target.fetchTargetInfo(this.tracingSessionListener);
         this.controller.maybeSetState(
-            this, RecordingState.TARGET_INFO_DISPLAYED, stateGeneratioNr);
+            this, RecordingState.TARGET_INFO_DISPLAYED, stateGenerationNr);
       } catch (e) {
         this.tracingSessionListener.onError(e.message);
       }
@@ -167,12 +187,12 @@ class TracingSessionWrapper {
       // If we need to reset the connection to be able to connect, we ask
       // the user if they want to reset the connection.
       this.controller.maybeSetState(
-          this, RecordingState.ASK_TO_FORCE_P1, stateGeneratioNr);
-      stateGeneratioNr += 1;
+          this, RecordingState.ASK_TO_FORCE_P1, stateGenerationNr);
+      stateGenerationNr += 1;
       couldNotClaimInterface(
           createSession,
           () => this.controller.maybeSetState(
-              this, RecordingState.TARGET_SELECTED, stateGeneratioNr));
+              this, RecordingState.TARGET_SELECTED, stateGenerationNr));
     }
   }
 
@@ -316,6 +336,15 @@ export class RecordingPageController {
   }
 
   maybeOnError(
+      tracingSessionWrapper: TracingSessionWrapper, errorMessage: string) {
+    if (this.tracingSessionWrapper !== tracingSessionWrapper) {
+      return;
+    }
+    showRecordingModal(errorMessage);
+    this.clearRecordingState();
+  }
+
+  maybeOnReset(
       tracingSessionWrapper: TracingSessionWrapper, errorMessage: string) {
     if (this.tracingSessionWrapper !== tracingSessionWrapper) {
       return;

@@ -176,6 +176,11 @@ export interface ByteStream {
   closeAndWaitForTeardown(): Promise<void>;
 }
 
+// Called to signal stages in the connection, such as resetting and auth.
+export interface OnStateChangeCallback {
+  (): void;
+}
+
 // Handles binary messages received over the ByteStream.
 export interface OnStreamDataCallback {
   (data: Uint8Array): void;
@@ -220,4 +225,6 @@ export interface TracingSessionListener {
   onStatus: OnMessageCallback;
   onDisconnect: OnDisconnectCallback;
   onError: OnMessageCallback;
+  onReset: OnStateChangeCallback;
+  onAuth: OnStateChangeCallback;
 }
