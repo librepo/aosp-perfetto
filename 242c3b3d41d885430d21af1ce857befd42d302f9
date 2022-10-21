@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb353bc2_6ce7e53c",
+        "filename": "docs/data-sources/native-heap-profiler.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-10-21T09:01:17Z",
+      "side": 1,
+      "message": "Good idea, done thanks!",
+      "parentUuid": "86b06633_4ec2e0af",
+      "revId": "242c3b3d41d885430d21af1ce857befd42d302f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5939fa1b_1a14c366",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-10-20T19:28:25Z",
       "side": 1,
       "message": "In this example, correct me if I\u0027m wrong, but I think you are missing the filename field.\n\nShouldn\u0027t this be\nPERFETTO_PROGUARD_MAP\u003dcom.example.pkg\u003dfoo.txt tools/traceconv ....",
+      "range": {
+        "startLine": 313,
+        "startChar": 22,
+        "endLine": 313,
+        "endChar": 37
+      },
+      "revId": "242c3b3d41d885430d21af1ce857befd42d302f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "203a86c8_d9fa1153",
+        "filename": "docs/data-sources/native-heap-profiler.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-10-21T09:01:17Z",
+      "side": 1,
+      "message": "Good catch, thanks for your help!",
+      "parentUuid": "5939fa1b_1a14c366",
       "range": {
         "startLine": 313,
         "startChar": 22,
