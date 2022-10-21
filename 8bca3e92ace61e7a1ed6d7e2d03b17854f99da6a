@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "575d86ca_28759e96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-10-21T13:10:17Z",
+      "side": 1,
+      "message": "(perfetto-ci failures for out-of-tree builds are WAI, I\u0027ll need to update the pinned revision of libunwindstack once this topic lands)",
+      "parentUuid": "d59866a9_2c438b47",
+      "revId": "8bca3e92ace61e7a1ed6d7e2d03b17854f99da6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "318d5cf1_2d8fdb79",
         "filename": "src/profiling/memory/unwinding.cc",
         "patchSetId": 1
