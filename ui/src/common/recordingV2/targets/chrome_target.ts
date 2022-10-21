@@ -56,6 +56,7 @@ export class ChromeTarget implements RecordingTargetV2 {
       }
     }
 
+    tracingSessionListener.onTracingSessionCreated();
     return tracingSession;
   }
 

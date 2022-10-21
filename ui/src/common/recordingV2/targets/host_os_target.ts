@@ -87,6 +87,7 @@ export class HostOsTarget implements RecordingTargetV2 {
       this.dataSources = await tracingSession.queryServiceState();
       this.onTargetChange();
     }
+    tracingSessionListener.onTracingSessionCreated();
     return tracingSession;
   }
 

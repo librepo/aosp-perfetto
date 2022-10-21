@@ -227,4 +227,5 @@ export interface TracingSessionListener {
   onError: OnMessageCallback;
   onReset: OnStateChangeCallback;
   onAuth: OnStateChangeCallback;
+  onTracingSessionCreated: OnStateChangeCallback;
 }

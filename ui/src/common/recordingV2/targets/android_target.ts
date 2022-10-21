@@ -99,9 +99,9 @@ export abstract class AndroidTarget implements RecordingTargetV2 {
     if (!this.dataSources) {
       // 4. Fetch dataSources from QueryServiceState.
       this.dataSources = await tracingSession.queryServiceState();
-
       this.onTargetChange();
     }
+    tracingSessionListener.onTracingSessionCreated();
     return tracingSession;
   }
 

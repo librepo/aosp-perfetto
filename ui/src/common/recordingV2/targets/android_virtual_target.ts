@@ -40,8 +40,10 @@ export class AndroidVirtualTarget implements RecordingTargetV2 {
     throw new RecordingError('Can not disconnect from a virtual target');
   }
 
-  fetchTargetInfo(_: TracingSessionListener): Promise<void> {
-    return Promise.resolve();
+  async fetchTargetInfo(tracingSessionListener: TracingSessionListener):
+      Promise<void> {
+    tracingSessionListener.onTracingSessionCreated();
+    return;
   }
 
   getInfo(): TargetInfo {

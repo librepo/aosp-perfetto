@@ -100,6 +100,7 @@ class TracingSessionWrapper {
     // The callbacks below will be updated before being passed to the target.
     onReset: () => {},
     onAuth: () => {},
+    onTracingSessionCreated: () => {},
   };
 
   private target: RecordingTargetV2;
@@ -124,6 +125,10 @@ class TracingSessionWrapper {
               this, RecordingState.AUTH_P2, stateGenerationNr);
           stateGenerationNr += 1;
         };
+        this.tracingSessionListener.onTracingSessionCreated = () => {
+          this.controller.maybeSetState(
+              this, RecordingState.RECORDING, stateGenerationNr);
+        };
 
         const session =
             await this.target.createTracingSession(this.tracingSessionListener);
@@ -136,8 +141,6 @@ class TracingSessionWrapper {
         }
 
         this.tracingSession = session;
-        this.controller.maybeSetState(
-            this, RecordingState.RECORDING, stateGenerationNr);
         // When the session is resolved, the traceConfig has been instantiated.
         this.tracingSession.start(assertExists(traceConfig));
       } catch (e) {
@@ -172,10 +175,13 @@ class TracingSessionWrapper {
               this, RecordingState.AUTH_P1, stateGenerationNr);
           stateGenerationNr += 1;
         };
+        this.tracingSessionListener.onTracingSessionCreated = () => {
+          this.controller.maybeSetState(
+              this, RecordingState.TARGET_INFO_DISPLAYED, stateGenerationNr);
+          stateGenerationNr += 1;
+        };
 
         await this.target.fetchTargetInfo(this.tracingSessionListener);
-        this.controller.maybeSetState(
-            this, RecordingState.TARGET_INFO_DISPLAYED, stateGenerationNr);
       } catch (e) {
         this.tracingSessionListener.onError(e.message);
       }
