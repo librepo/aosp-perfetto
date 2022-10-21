@@ -112,6 +112,9 @@ export class AdbConnectionOverWebusb extends AdbConnectionImpl {
   // when the device is connected again.
   private pendingConnectOnReset!: Deferred<void>;
 
+  // TODO: add description
+  private obtainDeviceConnection!: Deferred<void>;
+
   // We use a key pair for authenticating with the device, which we do in
   // two ways:
   // - Firstly, signing with the private key.
@@ -149,6 +152,13 @@ export class AdbConnectionOverWebusb extends AdbConnectionImpl {
     return this.state === AdbState.RESETTING;
   }
 
+  async captureConnection(): Promise<void> {
+    if (this.state === AdbState.RESETTING) {
+      return this.obtainDeviceConnection;
+    }
+    return;
+  }
+
   // Signals that the device has been connected.
   markConnect(device: USBDevice): void {
     // We update the device object to the one referenced in the last event. The
@@ -178,6 +188,7 @@ export class AdbConnectionOverWebusb extends AdbConnectionImpl {
       const usbInterfaceNumber = await this.setupUsbInterface();
       if (!(await this.canConnectWithoutContention())) {
         this.state = AdbState.RESETTING;
+        this.onReset();
         await this.attemptReset(usbInterfaceNumber);
       } else {
         await this.device.open();
@@ -208,6 +219,7 @@ export class AdbConnectionOverWebusb extends AdbConnectionImpl {
   // Tries multiple times to reset the device, then to open it, claim its
   // interface and write to it (writing is part of the authentication process).
   private async attemptReset(usbInterfaceNumber: number): Promise<void> {
+    this.obtainDeviceConnection = defer<void>();
     let latestErrorMessage = '';
     // We retry multiple times, in case the reset takes too long and we miss
     // the connection event.
@@ -231,6 +243,7 @@ export class AdbConnectionOverWebusb extends AdbConnectionImpl {
         // We start the authentication process so we can do the first write to
         // the device.
         await this.startAdbAuth();
+        this.obtainDeviceConnection.resolve();
         return;
       } catch (e) {
         latestErrorMessage = getErrorMessage(e);
@@ -245,7 +258,7 @@ export class AdbConnectionOverWebusb extends AdbConnectionImpl {
         }
       }
     }
-    throw new RecordingError(
+    await this.disconnect(
         COULD_NOT_OBTAIN_WEBUSB_INTERFACE + latestErrorMessage);
   }
 
@@ -359,6 +372,7 @@ export class AdbConnectionOverWebusb extends AdbConnectionImpl {
     await this.sendMessage('CNXN', VERSION, this.maxPayload, 'host:1:UsbADB');
     // Set the state after the first successful write.
     this.state = AdbState.AUTH_STARTED;
+    this.onAuth();
   }
 
   private findEndpointNumber(

@@ -23,6 +23,7 @@ import {
   ByteStream,
   OnDisconnectCallback,
   OnMessageCallback,
+  OnStateChangeCallback,
 } from './recording_interfaces_v2';
 
 const textDecoder = new _TextDecoder();
@@ -33,6 +34,9 @@ export abstract class AdbConnectionImpl implements AdbConnection {
   // them with callbacks passed from the UI.
   onStatus: OnMessageCallback = () => {};
   onDisconnect: OnDisconnectCallback = (_) => {};
+  // TODO: add description
+  onReset: OnStateChangeCallback = () => {};
+  onAuth: OnStateChangeCallback = () => {};
 
   // Starts a shell command, and returns a promise resolved when the command
   // completes.
