@@ -176,6 +176,11 @@ export interface ByteStream {
   closeAndWaitForTeardown(): Promise<void>;
 }
 
+// Called to signal stages in the connection, such as resetting and auth.
+export interface OnStateChangeCallback {
+  (): void;
+}
+
 // Handles binary messages received over the ByteStream.
 export interface OnStreamDataCallback {
   (data: Uint8Array): void;
@@ -193,10 +198,15 @@ export interface OnTraceDataCallback {
 }
 
 // Handles messages that are useful in the UI and that occur at any layer of the
-// recording (trace, connection). The messages includes both status messages and
-// error messages.
+// recording (trace, connection).
 export interface OnMessageCallback {
   (message: string): void;
+}
+
+// Handles error messages that are useful in the UI and that occur at any layer
+// of the recording (trace, connection).
+export interface OnErrorCallback {
+  (message: string, isConnectionBroken?: boolean): void;
 }
 
 // Handles the loss of the connection at the connection layer (used by the
@@ -219,5 +229,7 @@ export interface TracingSessionListener {
   onTraceData: OnTraceDataCallback;
   onStatus: OnMessageCallback;
   onDisconnect: OnDisconnectCallback;
-  onError: OnMessageCallback;
+  onError: OnErrorCallback;
+  onReset: OnStateChangeCallback;
+  onAuth: OnStateChangeCallback;
 }

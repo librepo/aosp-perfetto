@@ -23,8 +23,8 @@ import {
 export class AndroidVirtualTarget implements RecordingTargetV2 {
   constructor(private name: string, private androidApiLevel: number) {}
 
-  canConnectWithoutContention(): Promise<boolean> {
-    return Promise.resolve(true);
+  async canConnectWithoutContention(): Promise<boolean> {
+    return true;
   }
 
   canCreateTracingSession(): boolean {
