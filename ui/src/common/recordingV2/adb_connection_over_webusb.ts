@@ -17,6 +17,7 @@ import {_TextDecoder, _TextEncoder} from 'custom_utils';
 import {defer, Deferred} from '../../base/deferred';
 import {assertExists, assertFalse, assertTrue} from '../../base/logging';
 import {CmdType} from '../../controller/adb_interfaces';
+import {getErrorMessage} from '../errors';
 
 import {AdbConnectionImpl} from './adb_connection_impl';
 import {AdbKeyManager, maybeStoreKey} from './auth/adb_key_manager';
@@ -29,7 +30,11 @@ import {
   OnStreamCloseCallback,
   OnStreamDataCallback,
 } from './recording_interfaces_v2';
-import {ALLOW_USB_DEBUGGING, findInterfaceAndEndpoint} from './recording_utils';
+import {
+  ALLOW_USB_DEBUGGING,
+  COULD_NOT_OBTAIN_WEBUSB_INTERFACE,
+  findInterfaceAndEndpoint,
+} from './recording_utils';
 
 const textEncoder = new _TextEncoder();
 const textDecoder = new _TextDecoder();
@@ -38,20 +43,36 @@ export const VERSION_WITH_CHECKSUM = 0x01000000;
 export const VERSION_NO_CHECKSUM = 0x01000001;
 export const DEFAULT_MAX_PAYLOAD_BYTES = 256 * 1024;
 
+// Use a large variable timeout because on some platforms the reset is (almost)
+// immediate(MacOS) while on some it takes longer
+// (roughly 1 second on a ChromeOS).
+const ADB_RESET_VARIABLE_TIMEOUT = 2500;
+const ADB_CLAIM_POLLING_MAX_TRIES = 10;
+
 export enum AdbState {
   DISCONNECTED = 0,
-  // Authentication steps, see AdbConnectionOverWebUsb's handleAuthentication().
-  AUTH_STARTED = 1,
-  AUTH_WITH_PRIVATE = 2,
-  AUTH_WITH_PUBLIC = 3,
 
-  CONNECTED = 4,
+  // Resetting the device interface, in order to obtain the connection.
+  RESETTING = 1,
+
+  // Authentication steps, see AdbConnectionOverWebUsb's handleAuthentication().
+  AUTH_STARTED = 2,
+  AUTH_WITH_PRIVATE = 3,
+  AUTH_WITH_PUBLIC = 4,
+
+  CONNECTED = 5,
 }
 
 enum AuthCmd {
   TOKEN = 1,
   SIGNATURE = 2,
   RSAPUBLICKEY = 3,
+}
+
+function getResetTimeout() {
+  // Wait for variable lengths of time because the time it takes to reset the
+  // connection varies by platform.
+  return ADB_RESET_VARIABLE_TIMEOUT * Math.random();
 }
 
 function generateChecksum(data: Uint8Array): number {
@@ -87,6 +108,10 @@ export class AdbConnectionOverWebusb extends AdbConnectionImpl {
 
   private pendingConnPromises: Array<Deferred<void>> = [];
 
+  // This promise is instantiated after the device is resetted. It is resolved
+  // when the device is connected again.
+  private pendingConnectOnReset!: Deferred<void>;
+
   // We use a key pair for authenticating with the device, which we do in
   // two ways:
   // - Firstly, signing with the private key.
@@ -120,6 +145,18 @@ export class AdbConnectionOverWebusb extends AdbConnectionImpl {
     }
   }
 
+  isResetting(): boolean {
+    return this.state === AdbState.RESETTING;
+  }
+
+  // Signals that the device has been connected.
+  markConnect(device: USBDevice): void {
+    // We update the device object to the one referenced in the last event. The
+    // previous device object will appear as 'disconnected'.
+    this.device = device;
+    this.pendingConnectOnReset.resolve();
+  }
+
   protected async openStream(destination: string):
       Promise<AdbOverWebusbStream> {
     const streamId = ++this.lastStreamId;
@@ -138,21 +175,78 @@ export class AdbConnectionOverWebusb extends AdbConnectionImpl {
     }
 
     if (this.state === AdbState.DISCONNECTED) {
-      await this.device.open();
-      if (!(await this.canConnectWithoutContention())) {
-        await this.device.reset();
-      }
       const usbInterfaceNumber = await this.setupUsbInterface();
-      await this.device.claimInterface(usbInterfaceNumber);
+      if (!(await this.canConnectWithoutContention())) {
+        this.state = AdbState.RESETTING;
+        await this.attemptReset(usbInterfaceNumber);
+      } else {
+        await this.device.open();
+        await this.device.claimInterface(usbInterfaceNumber);
+        await this.startAdbAuth();
+      }
     }
 
-    await this.startAdbAuth();
     if (!this.isUsbReceiveLoopRunning) {
       this.usbReceiveLoop();
     }
     const connPromise = defer<void>();
     this.pendingConnPromises.push(connPromise);
     await connPromise;
+  }
+
+  // This method will return either when the connection to the device is
+  // established or when a timout occurs.
+  private async waitForConnectionAfterReset() {
+    const timeout = setTimeout(
+        () => this.pendingConnectOnReset.resolve(), getResetTimeout());
+    // We are waiting for the connection to be re-established after we
+    // reset.
+    await this.pendingConnectOnReset;
+    clearTimeout(timeout);
+  }
+
+  // Tries multiple times to reset the device, then to open it, claim its
+  // interface and write to it (writing is part of the authentication process).
+  private async attemptReset(usbInterfaceNumber: number): Promise<void> {
+    let latestErrorMessage = '';
+    // We retry multiple times, in case the reset takes too long and we miss
+    // the connection event.
+    for (let tries = 0; tries < ADB_CLAIM_POLLING_MAX_TRIES; tries++) {
+      let hasWaitedAfterReset = false;
+      try {
+        this.pendingConnectOnReset = defer<void>();
+        await this.device.open();
+        await this.device.reset();
+
+        // For the first try, we try to open the device directly after the
+        // reset. This is because on some platforms like MacOS it's possible to
+        // claim the interface immediately after reset.
+        if (tries > 0) {
+          await this.waitForConnectionAfterReset();
+          hasWaitedAfterReset = true;
+        }
+
+        await this.device.open();
+        await this.device.claimInterface(usbInterfaceNumber);
+        // We start the authentication process so we can do the first write to
+        // the device.
+        await this.startAdbAuth();
+        return;
+      } catch (e) {
+        latestErrorMessage = getErrorMessage(e);
+        // We always wait after a reset, to avoid the case:
+        // 1. We fail to reset the device. (the first time)
+        // 2. We fail to open the device and we continue to the next iteration
+        // without waiting. (all subsequent times)
+        // 3. We receive a connection event from the device but it's too late
+        // because we executed all the retries already.
+        if (!hasWaitedAfterReset) {
+          await this.waitForConnectionAfterReset();
+        }
+      }
+    }
+    throw new RecordingError(
+        COULD_NOT_OBTAIN_WEBUSB_INTERFACE + latestErrorMessage);
   }
 
   private async setupUsbInterface(): Promise<number> {
@@ -202,7 +296,8 @@ export class AdbConnectionOverWebusb extends AdbConnectionImpl {
       return;
     }
     this.writeInProgress = true;
-    this.sendMessage('WRTE', stream.localStreamId, stream.remoteStreamId, raw);
+    this.wrapUsb(this.sendMessage(
+        'WRTE', stream.localStreamId, stream.remoteStreamId, raw));
   }
 
   // We disconnect in 2 cases:
@@ -261,8 +356,9 @@ export class AdbConnectionOverWebusb extends AdbConnectionImpl {
   private async startAdbAuth(): Promise<void> {
     const VERSION =
         this.useChecksum ? VERSION_WITH_CHECKSUM : VERSION_NO_CHECKSUM;
-    this.state = AdbState.AUTH_STARTED;
     await this.sendMessage('CNXN', VERSION, this.maxPayload, 'host:1:UsbADB');
+    // Set the state after the first successful write.
+    this.state = AdbState.AUTH_STARTED;
   }
 
   private findEndpointNumber(
@@ -342,14 +438,14 @@ export class AdbConnectionOverWebusb extends AdbConnectionImpl {
           // the dialog asking for user confirmation will not be displayed on
           // the device.
           this.state = AdbState.AUTH_WITH_PRIVATE;
-          await this.sendMessage(
-              'AUTH', AuthCmd.SIGNATURE, 0, key.sign(msg.data));
+          await this.wrapUsb(this.sendMessage(
+              'AUTH', AuthCmd.SIGNATURE, 0, key.sign(msg.data)));
         } else {
           // If our signature with the private key is not accepted by the
           // device, we generate a new keypair and send the public key.
           this.state = AdbState.AUTH_WITH_PUBLIC;
-          await this.sendMessage(
-              'AUTH', AuthCmd.RSAPUBLICKEY, 0, key.getPublicKey() + '\0');
+          await this.wrapUsb(this.sendMessage(
+              'AUTH', AuthCmd.RSAPUBLICKEY, 0, key.getPublicKey() + '\0'));
           this.onStatus(ALLOW_USB_DEBUGGING);
           await maybeStoreKey(key);
         }
@@ -399,8 +495,8 @@ export class AdbConnectionOverWebusb extends AdbConnectionImpl {
         }
       } else if (msg.cmd === 'WRTE') {
         const stream = assertExists(this.getStreamForLocalStreamId(msg.arg1));
-        await this.sendMessage(
-            'OKAY', stream.localStreamId, stream.remoteStreamId);
+        await this.wrapUsb(this.sendMessage(
+            'OKAY', stream.localStreamId, stream.remoteStreamId));
         stream.signalStreamData(msg.data);
       } else {
         this.isUsbReceiveLoopRunning = false;
@@ -437,11 +533,11 @@ export class AdbConnectionOverWebusb extends AdbConnectionImpl {
         msgHeader.length <= this.maxPayload &&
         msgData.length <= this.maxPayload);
 
-    const sendPromises = [this.wrapUsb(
-        this.device.transferOut(this.usbWriteEpEndpoint, msgHeader.buffer))];
+    const sendPromises =
+        [this.device.transferOut(this.usbWriteEpEndpoint, msgHeader.buffer)];
     if (msg.data.length > 0) {
-      sendPromises.push(this.wrapUsb(
-          this.device.transferOut(this.usbWriteEpEndpoint, msgData.buffer)));
+      sendPromises.push(
+          this.device.transferOut(this.usbWriteEpEndpoint, msgData.buffer));
     }
     await Promise.all(sendPromises);
   }
