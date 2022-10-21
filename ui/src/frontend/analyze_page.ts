@@ -30,7 +30,12 @@ const TAB_SPACES = 2;
 const TAB_SPACES_STRING = ' '.repeat(TAB_SPACES);
 const QUERY_ID = 'analyze-page-query';
 
-class QueryInput implements m.ClassComponent {
+interface QueryInputAttrs {
+  query: string;
+  setQuery: (newQuery: string) => void;
+}
+
+class QueryInput implements m.ClassComponent<QueryInputAttrs> {
   // How many lines to display if the user hasn't resized the input box.
   displayLines = INPUT_MIN_LINES;
 
@@ -118,8 +123,8 @@ class QueryInput implements m.ClassComponent {
     globals.rafScheduler.scheduleFullRedraw();
   }
 
-  // This method exists because unfortunatley setting custom properties on an
-  // element's inline style attribue doesn't seem to work in mithril, even
+  // This method exists because unfortunately setting custom properties on an
+  // element's inline style attribute doesn't seem to work in mithril, even
   // though the docs claim so.
   setHeightBeforeResize(node: HTMLElement) {
     // +2em for some extra breathing space to account for padding.
@@ -132,7 +137,7 @@ class QueryInput implements m.ClassComponent {
     // page and comes back.
   }
 
-  oncreate(vnode: m.VnodeDOM) {
+  oncreate(vnode: m.VnodeDOM<QueryInputAttrs>) {
     // This makes sure query persists if user navigates to other pages and comes
     // back to analyze page.
     const existingQuery = globals.state.analyzePageQuery;
@@ -145,27 +150,42 @@ class QueryInput implements m.ClassComponent {
     this.setHeightBeforeResize(textarea);
   }
 
-  onupdate(vnode: m.VnodeDOM) {
+  onupdate(vnode: m.VnodeDOM<QueryInputAttrs>) {
     this.setHeightBeforeResize(vnode.dom as HTMLElement);
   }
 
-  view() {
-    return m('textarea.query-input', {
-      placeholder: INPUT_PLACEHOLDER,
-      onkeydown: (e: Event) => QueryInput.onKeyDown(e),
-      oninput: (e: Event) =>
-          this.onInput((e.target as HTMLTextAreaElement).value),
-    });
+  view(vnode: m.Vnode<QueryInputAttrs>) {
+    return m(
+        'textarea.query-input',
+        {
+          placeholder: INPUT_PLACEHOLDER,
+          onkeydown: (e: Event) => QueryInput.onKeyDown(e),
+          oninput: (e: Event) =>
+              this.onInput((e.target as HTMLTextAreaElement).value),
+        },
+        vnode.attrs.query);
   }
 }
 
+class AnalyzePageComponent implements m.ClassComponent {
+  query: string = globals.state.analyzePageQuery ?? '';
 
-export const AnalyzePage = createPage({
   view() {
     return m(
         '.analyze-page',
-        m(QueryInput),
+        m(QueryInput, {
+          query: this.query,
+          setQuery: (newQuery: string) => {
+            this.query = newQuery;
+          },
+        }),
         m(QueryTable, {queryId: QUERY_ID}),
-        m(QueryHistoryComponent));
-  },
-});
+        m(QueryHistoryComponent, {
+          editHistoryCallback: (query: string) => {
+            this.query = query;
+          },
+        }));
+  }
+}
+
+export const AnalyzePage = createPage(AnalyzePageComponent);

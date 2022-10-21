@@ -29,14 +29,25 @@ import {assertTrue} from '../base/logging';
 
 const QUERY_HISTORY_KEY = 'queryHistory';
 
-export class QueryHistoryComponent implements m.ClassComponent {
-  view(): m.Child {
+type EditHistoryCallback = (query: string) => void;
+
+interface QueryHistoryComponentAttrs {
+  editHistoryCallback: EditHistoryCallback
+}
+
+export class QueryHistoryComponent implements
+    m.ClassComponent<QueryHistoryComponentAttrs> {
+  view(vnode: m.Vnode<QueryHistoryComponentAttrs>): m.Child {
     const unstarred: HistoryItemComponentAttrs[] = [];
     const starred: HistoryItemComponentAttrs[] = [];
     for (let i = queryHistoryStorage.data.length - 1; i >= 0; i--) {
       const entry = queryHistoryStorage.data[i];
       const arr = entry.starred ? starred : unstarred;
-      arr.push({index: i, entry});
+      arr.push({
+        index: i,
+        entry,
+        editHistoryCallback: vnode.attrs.editHistoryCallback,
+      });
     }
     return m(
         '.query-history',
@@ -50,6 +61,7 @@ export class QueryHistoryComponent implements m.ClassComponent {
 export interface HistoryItemComponentAttrs {
   index: number;
   entry: QueryHistoryEntry;
+  editHistoryCallback: EditHistoryCallback;
 }
 
 export class HistoryItemComponent implements
@@ -58,33 +70,43 @@ export class HistoryItemComponent implements
     const query = vnode.attrs.entry.query;
     return m(
         '.history-item',
-        m('.history-item-buttons',
-          m('button',
-            {
-              onclick: () => {
-                queryHistoryStorage.setStarred(
-                    vnode.attrs.index, !vnode.attrs.entry.starred);
-                globals.rafScheduler.scheduleFullRedraw();
+        m(
+            '.history-item-buttons',
+            m('button',
+              {
+                onclick: () => {
+                  vnode.attrs.editHistoryCallback(query);
+                  globals.rafScheduler.scheduleFullRedraw();
+                },
               },
-            },
-            m('i.material-icons',
-              vnode.attrs.entry.starred ? 'star' : 'star_outline')),
-          m('button',
-            {
-              onclick: () => {
-                globals.dispatch(Actions.executeQuery(
-                    {queryId: 'analyze-page-query', query}));
+              m('i.material-icons', 'edit')),
+            m('button',
+              {
+                onclick: () => {
+                  queryHistoryStorage.setStarred(
+                      vnode.attrs.index, !vnode.attrs.entry.starred);
+                  globals.rafScheduler.scheduleFullRedraw();
+                },
               },
-            },
-            m('i.material-icons', 'play_arrow')),
-          m('button',
-            {
-              onclick: () => {
-                queryHistoryStorage.remove(vnode.attrs.index);
-                globals.rafScheduler.scheduleFullRedraw();
+              m('i.material-icons',
+                vnode.attrs.entry.starred ? 'star' : 'star_outline')),
+            m('button',
+              {
+                onclick: () => {
+                  globals.dispatch(Actions.executeQuery(
+                      {queryId: 'analyze-page-query', query}));
+                },
               },
-            },
-            m('i.material-icons', 'delete'))),
+              m('i.material-icons', 'play_arrow')),
+            m('button',
+              {
+                onclick: () => {
+                  queryHistoryStorage.remove(vnode.attrs.index);
+                  globals.rafScheduler.scheduleFullRedraw();
+                },
+              },
+              m('i.material-icons', 'delete')),
+            ),
         m('pre', query));
   }
 }
