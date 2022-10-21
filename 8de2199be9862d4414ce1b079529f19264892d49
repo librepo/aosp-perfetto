@@ -40,6 +40,30 @@
       },
       "revId": "8de2199be9862d4414ce1b079529f19264892d49",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d59d52e_928f438f",
+        "filename": "src/trace_processor/importers/fuchsia/fuchsia_trace_utils.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1962678
+      },
+      "writtenOn": "2022-10-21T16:59:15Z",
+      "side": 1,
+      "message": "This computes the number of 64 bit (8 byte) words from the number of bytes while rounding up.\n\ne.g. \n16 bytes \u003d\u003e (16 + 7)/8 \u003d\u003e 23/8 \u003d\u003e 2 words\n17 bytes \u003d\u003e (17 + 7)/8 \u003d\u003e 24/8 \u003d\u003e 3 words",
+      "parentUuid": "59e84a65_84771c4b",
+      "range": {
+        "startLine": 179,
+        "startChar": 32,
+        "endLine": 179,
+        "endChar": 38
+      },
+      "revId": "8de2199be9862d4414ce1b079529f19264892d49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

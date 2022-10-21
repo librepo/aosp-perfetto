@@ -106,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96553d9f_5325ef37",
+        "filename": "src/trace_processor/importers/fuchsia/fuchsia_trace_parser.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1962678
+      },
+      "writtenOn": "2022-10-21T16:59:15Z",
+      "side": 1,
+      "message": "Copying from below since the comment didn\u0027t attach to the chain here:\n\nBy \"I don\u0027t know\", I mean the union of \"whatever chromium is capable of producing\" and \"whatever arbitrary tracing can be reasonably produced by using the perfetto tracing sdk\".\n\nThis change is working towards enabling system wide perfetto tracing on fuchsia from (possibly third party) programs.",
+      "parentUuid": "04b0a68a_fa25cc89",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 41
+      },
+      "revId": "d379a4399f4baabf55fbc3f3347ccfbe725f07ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ed0f1f2_9f0c1fe2",
