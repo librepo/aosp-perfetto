@@ -22,17 +22,22 @@ import {
   AdbConnection,
   ByteStream,
   OnDisconnectCallback,
+  OnErrorCallback,
   OnMessageCallback,
+  OnStateChangeCallback,
 } from './recording_interfaces_v2';
 
 const textDecoder = new _TextDecoder();
 
 export abstract class AdbConnectionImpl implements AdbConnection {
-  // onStatus and onDisconnect are set to callbacks passed from the caller.
-  // This happens for instance in the AndroidWebusbTarget, which instantiates
-  // them with callbacks passed from the UI.
+  // onStatus, onDisconnect, onError onReset, onAuth are set to callbacks passed
+  // from the caller. This happens for instance in the AndroidWebusbTarget,
+  // which instantiates them with callbacks passed from the UI.
   onStatus: OnMessageCallback = () => {};
   onDisconnect: OnDisconnectCallback = (_) => {};
+  onError: OnErrorCallback = () => {};
+  onReset: OnStateChangeCallback = () => {};
+  onAuth: OnStateChangeCallback = () => {};
 
   // Starts a shell command, and returns a promise resolved when the command
   // completes.
