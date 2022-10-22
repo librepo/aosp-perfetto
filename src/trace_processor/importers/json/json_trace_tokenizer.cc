@@ -110,6 +110,56 @@ ReadStringRes ReadOneJsonString(const char* start,
   return ReadStringRes::kNeedsMoreData;
 }
 
+enum class ReadNumberRes {
+  kEndOfNumber,
+  kNeedsMoreData,
+  kFatalError,
+};
+struct DoubleOrLong {
+  double double_value = 0;
+  int64_t long_value = 0;
+  bool is_double = false;
+};
+ReadNumberRes ReadOneJsonNumber(const char* start,
+                                const char* end,
+                                DoubleOrLong* value,
+                                const char** next) {
+  if (start == end) {
+    return ReadNumberRes::kNeedsMoreData;
+  }
+  if (!isdigit(*start)) {
+    return ReadNumberRes::kFatalError;
+  }
+
+  *value = DoubleOrLong{};
+  for (const char* s = start; s < end; s++) {
+    if (!isdigit(*s) && *s != '.') {
+      uint32_t len = static_cast<uint32_t>(s - start);
+      base::StringView res(start, len);
+      if (value->is_double) {
+        base::Optional<double> opt_double =
+            base::StringToDouble(res.ToStdString());
+        if (!opt_double) {
+          return ReadNumberRes::kFatalError;
+        }
+        value->double_value = *opt_double;
+      } else {
+        base::Optional<int64_t> opt_long =
+            base::StringToInt64(res.ToStdString());
+        if (!opt_long) {
+          return ReadNumberRes::kFatalError;
+        }
+        value->long_value = *opt_long;
+      }
+      *next = s;
+      return ReadNumberRes::kEndOfNumber;
+    }
+
+    value->is_double |= *s == '.';
+  }
+  return ReadNumberRes::kNeedsMoreData;
+}
+
 }  // namespace
 
 ReadDictRes ReadOneJsonDict(const char* start,
@@ -507,11 +557,22 @@ util::Status JsonTraceTokenizer::ParseInternal(const char* start,
         }
         return ParseInternal(next, end, out);
       }
-
-      // Otherwise, just jump to the end of the trace.
-      // TODO(lalitm): do something better here.
-      position_ = TracePosition::kEof;
-      break;
+      if (isdigit(*next)) {
+        DoubleOrLong ignored;
+        ReadNumberRes value_res = ReadOneJsonNumber(next, end, &ignored, &next);
+        if (value_res == ReadNumberRes::kFatalError) {
+          return util::ErrStatus(
+              "Failure parsing JSON: unable to read number for key %s",
+              key.c_str());
+        }
+        if (value_res == ReadNumberRes::kNeedsMoreData) {
+          break;
+        }
+        return ParseInternal(next, end, out);
+      }
+      return base::ErrStatus(
+          "Failure parsing JSON: unknown data type in trace file for key %s",
+          key.c_str());
     }
     case TracePosition::kInsideSystemTraceEventsString: {
       if (format_ != TraceFormat::kOuterDictionary) {
