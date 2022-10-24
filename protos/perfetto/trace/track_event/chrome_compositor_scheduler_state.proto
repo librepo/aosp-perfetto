@@ -17,6 +17,7 @@
 syntax = "proto2";
 
 import "protos/perfetto/trace/track_event/source_location.proto";
+import "protos/perfetto/trace/options.proto";
 
 package perfetto.protos;
 
@@ -208,7 +209,10 @@ message BeginFrameArgs {
   optional bool animate_only = 8;
   oneof created_from {
     // The interned SourceLocation.
-    uint64 source_location_iid = 9;
+    uint64 source_location_iid = 9 [
+      (perfetto).interned_type = INTERNED_TYPE_SOURCE_LOCATION,
+      (perfetto).interned_field_name = "created_from"
+    ];
     // The SourceLocation that this args was created from.
     // TODO(nuskos): Eventually we will support interning inside of
     // TypedArgument TraceEvents and then we shouldn't need this SourceLocation

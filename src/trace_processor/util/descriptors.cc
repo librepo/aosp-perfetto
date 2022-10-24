@@ -21,11 +21,17 @@
 #include "perfetto/protozero/field.h"
 #include "perfetto/protozero/scattered_heap_buffer.h"
 #include "protos/perfetto/common/descriptor.pbzero.h"
+#include "protos/perfetto/trace/options.pbzero.h"
 #include "protos/perfetto/trace_processor/trace_processor.pbzero.h"
 #include "src/trace_processor/util/status_macros.h"
 
 namespace perfetto {
 namespace trace_processor {
+
+// See https://github.com/protocolbuffers/protobuf/blob/main/docs/options.md.
+constexpr uint32_t kPerfettoOptionsFieldId = 1156;
+
+namespace {}  // namespace
 
 FieldDescriptor CreateFieldFromDecoder(
     const protos::pbzero::FieldDescriptorProto::Decoder& f_decoder,
@@ -40,10 +46,36 @@ FieldDescriptor CreateFieldFromDecoder(
       f_decoder.has_type()
           ? static_cast<uint32_t>(f_decoder.type())
           : static_cast<uint32_t>(FieldDescriptorProto::TYPE_MESSAGE);
+
+  base::Optional<protos::pbzero::InternedType> interned_type;
+  base::Optional<std::string> interned_field_name;
+
+  if (f_decoder.has_options()) {
+    protos::pbzero::FieldOptions_Decoder options(f_decoder.options());
+    options.Reset();
+    for (protozero::Field f = options.ReadField(); f.valid();
+         f = options.ReadField()) {
+      if (f.id() != kPerfettoOptionsFieldId)
+        continue;
+
+      protos::pbzero::PerfettoFieldOptions_Decoder perfetto_options(f.data(),
+                                                                    f.size());
+      if (perfetto_options.has_interned_type()) {
+        interned_type = static_cast<protos::pbzero::InternedType>(
+            perfetto_options.interned_type());
+      }
+      if (perfetto_options.has_interned_field_name()) {
+        interned_field_name =
+            perfetto_options.interned_field_name().ToStdString();
+      }
+    }
+  }
+
   return FieldDescriptor(
       base::StringView(f_decoder.name()).ToStdString(),
       static_cast<uint32_t>(f_decoder.number()), type, std::move(type_name),
-      f_decoder.label() == FieldDescriptorProto::LABEL_REPEATED, is_extension);
+      f_decoder.label() == FieldDescriptorProto::LABEL_REPEATED, is_extension,
+      interned_type, interned_field_name);
 }
 
 base::Optional<uint32_t> DescriptorPool::ResolveShortType(
@@ -324,18 +356,23 @@ ProtoDescriptor::ProtoDescriptor(std::string file_name,
       type_(type),
       parent_id_(parent_id) {}
 
-FieldDescriptor::FieldDescriptor(std::string name,
-                                 uint32_t number,
-                                 uint32_t type,
-                                 std::string raw_type_name,
-                                 bool is_repeated,
-                                 bool is_extension)
+FieldDescriptor::FieldDescriptor(
+    std::string name,
+    uint32_t number,
+    uint32_t type,
+    std::string raw_type_name,
+    bool is_repeated,
+    bool is_extension,
+    base::Optional<protos::pbzero::InternedType> interned_type,
+    base::Optional<std::string> interned_field_name)
     : name_(std::move(name)),
       number_(number),
       type_(type),
       raw_type_name_(std::move(raw_type_name)),
       is_repeated_(is_repeated),
-      is_extension_(is_extension) {}
+      is_extension_(is_extension),
+      interned_type_(interned_type),
+      interned_field_name_(interned_field_name) {}
 
 }  // namespace trace_processor
 }  // namespace perfetto

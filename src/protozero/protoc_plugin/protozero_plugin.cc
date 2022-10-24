@@ -325,6 +325,20 @@ class GeneratorJob {
     return "kRepeatedNotPacked";
   }
 
+  // Protozero supports custom options: they do not affect generated C++ code,
+  // but affect the generated descriptor and how TraceProcessor parses this
+  // message.
+  bool HasNonAllowlistedToplevelExtensions(const FileDescriptor* source) {
+    for (int i = 0; i < source->extension_count(); ++i) {
+      const FieldDescriptor* extension = source->extension(i);
+      if (extension->containing_type()->full_name() ==
+          "google.protobuf.FieldOptions")
+        continue;
+      return true;
+    }
+    return false;
+  }
+
   void CollectDescriptors() {
     // Collect message descriptors in DFS order.
     std::vector<const Descriptor*> stack;
@@ -368,14 +382,21 @@ class GeneratorJob {
     for (int i = 0; i < source_->enum_type_count(); ++i)
       enums_.push_back(source_->enum_type(i));
 
-    if (source_->extension_count() > 0)
+    if (HasNonAllowlistedToplevelExtensions(source_)) {
       Abort("top-level extension blocks are not supported");
+    }
 
     for (const Descriptor* message : messages_) {
       for (int i = 0; i < message->enum_type_count(); ++i) {
         enums_.push_back(message->enum_type(i));
       }
     }
+  }
+
+  // proto messages are allowed to import descriptor.proto to get access
+  // to custom options, but they do not affect generated protozero code.
+  bool IsIgnoredDependency(const FileDescriptor* file) const {
+    return file->name() == "google/protobuf/descriptor.proto";
   }
 
   void CollectDependencies() {
@@ -394,6 +415,9 @@ class GeneratorJob {
     std::vector<const FileDescriptor*> stack;
     for (int i = 0; i < source_->dependency_count(); ++i) {
       const FileDescriptor* import = source_->dependency(i);
+      if (IsIgnoredDependency(import)) {
+        continue;
+      }
       stack.push_back(import);
       if (public_imports_.count(import) == 0) {
         private_imports_.insert(import);
@@ -403,10 +427,14 @@ class GeneratorJob {
     while (!stack.empty()) {
       const FileDescriptor* import = stack.back();
       stack.pop_back();
+      if (IsIgnoredDependency(import)) {
+        continue;
+      }
       // Having imports under different packages leads to unnecessary
       // complexity with namespaces.
-      if (import->package() != package_)
+      if (import->package() != package_) {
         Abort("Imported proto must be in the same package.");
+      }
 
       for (int i = 0; i < import->public_dependency_count(); ++i) {
         stack.push_back(import->public_dependency(i));

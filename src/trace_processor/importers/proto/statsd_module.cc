@@ -132,11 +132,13 @@ class InserterDelegate : public util::ProtoToArgsParser::Delegate {
 
   PacketSequenceStateGeneration* seq_state() override { return nullptr; }
 
- protected:
-  InternedMessageView* GetInternedMessageView(uint32_t field_id,
-                                              uint64_t iid) override {
-    base::ignore_result(field_id);
-    base::ignore_result(iid);
+  base::Optional<base::Status> AddInternedMessage(const Key&,
+                                                  protos::pbzero::InternedType,
+                                                  uint64_t) override {
+    return base::ErrStatus("statsd does not support interned args");
+  }
+
+  InternedMessageView* GetInternedMessageView(uint32_t, uint64_t) override {
     return nullptr;
   }
 

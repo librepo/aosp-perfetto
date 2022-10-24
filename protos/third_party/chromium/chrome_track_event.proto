@@ -6,6 +6,7 @@ syntax = "proto2";
 
 import public "protos/perfetto/trace/track_event/track_event.proto";
 import public "protos/perfetto/trace/track_event/debug_annotation.proto";
+import public "protos/perfetto/trace/options.proto";
 
 package perfetto.protos;
 
@@ -24,7 +25,10 @@ message ChromeMemoryPressureNotification {
   optional MemoryPressureLevel level = 1;
 
   // ID of interned source location where MemoryPressureListener was created
-  optional uint64 creation_location_iid = 2;
+  optional uint64 creation_location_iid = 2 [
+    (perfetto).interned_type = INTERNED_TYPE_SOURCE_LOCATION,
+    (perfetto).interned_field_name = "created_from"
+  ];
 }
 
 message BlinkTaskScope {

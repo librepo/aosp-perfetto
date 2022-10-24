@@ -120,6 +120,17 @@ class DebugAnnotationParserTest : public ::testing::Test,
     return ++array_indices_[array_key];
   }
 
+  base::Optional<base::Status> AddInternedMessage(
+      const Key& key,
+      protos::pbzero::InternedType interned_type,
+      uint64_t iid) final {
+    std::stringstream ss;
+    ss << key.flat_key << " " << key.key << " ["
+       << protos::pbzero::InternedType_Name(interned_type) << "]" << iid;
+    args_.push_back(ss.str());
+    return base::OkStatus();
+  }
+
   InternedMessageView* GetInternedMessageView(uint32_t, uint64_t) override {
     return nullptr;
   }

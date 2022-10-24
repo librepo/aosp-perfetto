@@ -67,10 +67,11 @@ class ProtoToArgsParser {
     Key(const std::string& flat_key, const std::string& key);
     Key(const std::string& key);
     Key();
-    ~Key();
 
     std::string flat_key;
     std::string key;
+
+    Key Append(const std::string& value) const;
   };
 
   class Delegate {
@@ -96,6 +97,11 @@ class ProtoToArgsParser {
     virtual PacketSequenceStateGeneration* seq_state() = 0;
 
     virtual int64_t packet_timestamp() { return 0; }
+
+    virtual base::Optional<base::Status> AddInternedMessage(
+        const Key& key,
+        protos::pbzero::InternedType interned_type,
+        uint64_t iid) = 0;
 
     template <typename FieldMetadata>
     typename FieldMetadata::cpp_field_type::Decoder* GetInternedMessage(
@@ -178,35 +184,6 @@ class ProtoToArgsParser {
   ScopedNestedKeyContext EnterDictionary(const std::string& key);
   ScopedNestedKeyContext EnterArray(size_t index);
 
-  using ParsingOverrideForField =
-      std::function<base::Optional<base::Status>(const protozero::Field&,
-                                                 Delegate& delegate)>;
-
-  // Installs an override for the field at the specified path. We will invoke
-  // |parsing_override| when the field is encountered.
-  //
-  // The return value of |parsing_override| indicates whether the override
-  // parsed the sub-message and ProtoToArgsParser should skip it (base::nullopt)
-  // or the sub-message should continue to be parsed by ProtoToArgsParser using
-  // the descriptor (base::Status).
-  //
-  // Note |field_path| must be the full path separated by periods. I.E. in the
-  // proto
-  //
-  // message SubMessage {
-  //   optional int32 field = 1;
-  // }
-  // message MainMessage {
-  //   optional SubMessage field1 = 1;
-  //   optional SubMessage field2 = 2;
-  // }
-  //
-  // To override the handling of both SubMessage fields you must add two parsing
-  // overrides. One with a |field_path| == "field1.field" and another with
-  // "field2.field".
-  void AddParsingOverrideForField(const std::string& field_path,
-                                  ParsingOverrideForField parsing_override);
-
   using ParsingOverrideForType = std::function<base::Optional<base::Status>(
       ScopedNestedKeyContext& key,
       const protozero::ConstBytes& data,
@@ -248,6 +225,8 @@ class ProtoToArgsParser {
                           int* unknown_extensions);
 
   base::Optional<base::Status> MaybeApplyOverrideForField(
+      const std::string& field_name,
+      const FieldDescriptor& field_descriptor,
       const protozero::Field&,
       Delegate& delegate);
 
@@ -270,7 +249,6 @@ class ProtoToArgsParser {
                                 const protozero::Field& field,
                                 Delegate& delegate);
 
-  std::unordered_map<std::string, ParsingOverrideForField> field_overrides_;
   std::unordered_map<std::string, ParsingOverrideForType> type_overrides_;
   const DescriptorPool& pool_;
   Key key_prefix_;

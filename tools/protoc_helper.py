@@ -33,6 +33,9 @@ def main():
   parser.add_argument(
       '--protoc', default='protoc', help='Path to the protoc executable')
   parser.add_argument(
+      '--protobuf_src_dir',
+      default=os.path.join(ROOT_DIR, 'buildtools/protobuf/src'))
+  parser.add_argument(
       '--input',
       default='-',
       help='input file, or "-" for stdin (default: "-")')
@@ -46,6 +49,7 @@ def main():
       args.protoc,
       '--%s=perfetto.protos.%s' % (args.encode_or_decode, args.proto_name),
       '--proto_path=%s' % ROOT_DIR,
+      '--proto_path=%s' % args.protobuf_src_dir,
       os.path.join(ROOT_DIR, 'protos/perfetto/config/trace_config.proto'),
       os.path.join(ROOT_DIR, 'protos/perfetto/trace/trace.proto'),
   ]

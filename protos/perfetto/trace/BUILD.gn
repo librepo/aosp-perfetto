@@ -80,6 +80,51 @@ group("source_set") {
   ]
 }
 
+perfetto_proto_library("options_@TYPE@") {
+  proto_generators = [
+    "source_set",
+    "zero",
+  ]
+  sources = [ "options.proto" ]
+  deps = [ "interned_data:interned_type_@TYPE@" ]
+}
+
+# Options.proto is a compile-time-only file used to defined custom proto options for perfetto: it does not generate any code, but includes google/protobuf/descriptor.proto. As descriptor.pb.h is included in the libprotobuf headers, generate a dummy header for options.pb.h which does not add an include to descriptor.pb.h, as descriptor.pb.cc is included only in libprotobuf_full, but not in libprotobuf_lite.
+copy("copy_dummy_options") {
+  sources = [
+    "options.gen.h",
+    "options.pb.h",
+  ]
+
+  outputs = [ "$target_gen_dir/{{source_file_part}}" ]
+}
+
+source_set("dummy_options_lite") {
+  sources = [ "$target_gen_dir/options.pb.h" ]
+  deps = [ ":copy_dummy_options" ]
+}
+
+source_set("dummy_options_cpp") {
+  sources = [ "$target_gen_dir/options.gen.h" ]
+  deps = [ ":copy_dummy_options" ]
+}
+
+group("options_lite") {
+  public_deps = [
+    ":dummy_options_lite",
+    ":options_source_set",
+    "interned_data:interned_type_lite",
+  ]
+}
+
+group("options_cpp") {
+  public_deps = [
+    ":dummy_options_cpp",
+    ":options_source_set",
+    "interned_data:interned_type_cpp",
+  ]
+}
+
 perfetto_proto_library("non_minimal_@TYPE@") {
   proto_generators = [
     "cpp",
@@ -89,6 +134,7 @@ perfetto_proto_library("non_minimal_@TYPE@") {
   ]
   deps = [
     ":minimal_@TYPE@",
+    ":options_@TYPE@",
     "../config:@TYPE@",
     "android:@TYPE@",
     "chrome:@TYPE@",

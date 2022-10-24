@@ -22,3 +22,7 @@ perfetto_proto_library("@TYPE@") {
     "../track_event:@TYPE@",
   ]
 }
+
+perfetto_proto_library("interned_type_@TYPE@") {
+  sources = [ "interned_type.proto" ]
+}

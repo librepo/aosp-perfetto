@@ -68,6 +68,66 @@ using protozero::ConstBytes;
 constexpr int64_t kPendingThreadDuration = -1;
 constexpr int64_t kPendingThreadInstructionDelta = -1;
 
+// Paths on Windows use backslash rather than slash as a separator.
+// Normalise the paths by replacing backslashes with slashes to make it
+// easier to write cross-platform scripts.
+std::string NormalizePathSeparators(const protozero::ConstChars& path) {
+  std::string result(path.data, path.size);
+  for (char& c : result) {
+    if (c == '\\')
+      c = '/';
+  }
+  return result;
+}
+
+base::Optional<base::Status> MaybeParseUnsymbolizedSourceLocation(
+    const util::ProtoToArgsParser::Key& key,
+    util::ProtoToArgsParser::Delegate& delegate,
+    uint64_t iid) {
+  auto* decoder = delegate.GetInternedMessage(
+      protos::pbzero::InternedData::kUnsymbolizedSourceLocations, iid);
+  if (!decoder) {
+    // Lookup failed fall back on default behaviour which will just put
+    // the iid into the args table.
+    return base::nullopt;
+  }
+  // Interned mapping_id loses it's meaning when the sequence ends. So we need
+  // to get an id from stack_profile_mapping table.
+  ProfilePacketInternLookup intern_lookup(delegate.seq_state());
+  auto mapping_id =
+      delegate.seq_state()
+          ->state()
+          ->sequence_stack_profile_tracker()
+          .FindOrInsertMapping(decoder->mapping_id(), &intern_lookup);
+  if (!mapping_id) {
+    return base::nullopt;
+  }
+  delegate.AddUnsignedInteger(key.Append("mapping_id"), mapping_id->value);
+  delegate.AddUnsignedInteger(key.Append("rel_pc"), decoder->rel_pc());
+  return base::OkStatus();
+}
+
+base::Optional<base::Status> MaybeParseSourceLocation(
+    const util::ProtoToArgsParser::Key& key,
+    util::ProtoToArgsParser::Delegate& delegate,
+    uint64_t iid) {
+  auto* decoder = delegate.GetInternedMessage(
+      protos::pbzero::InternedData::kSourceLocations, iid);
+  if (!decoder) {
+    // Lookup failed fall back on default behaviour which will just put
+    // the source_location_iid into the args table.
+    return base::nullopt;
+  }
+
+  delegate.AddString(key.Append("file_name"),
+                     NormalizePathSeparators(decoder->file_name()));
+  delegate.AddString(key.Append("function_name"), decoder->function_name());
+  if (decoder->has_line_number()) {
+    delegate.AddInteger(key.Append("line_number"), decoder->line_number());
+  }
+  return base::OkStatus();
+}
+
 class TrackEventArgsParser : public util::ProtoToArgsParser::Delegate {
  public:
   TrackEventArgsParser(int64_t packet_timestamp,
@@ -143,6 +203,27 @@ class TrackEventArgsParser : public util::ProtoToArgsParser::Delegate {
         storage_.InternString(base::StringView(array_key)));
   }
 
+  base::Optional<base::Status> AddInternedMessage(
+      const Key& key,
+      protos::pbzero::InternedType interned_type,
+      uint64_t iid) override {
+    base::Optional<uint32_t> field_id =
+        InternedTypeToInternedDataFieldId(interned_type);
+    if (!field_id) {
+      return base::ErrStatus("Unknown interned type %d", interned_type);
+    }
+    switch (interned_type) {
+      case protos::pbzero::INTERNED_TYPE_SOURCE_LOCATION:
+        return MaybeParseSourceLocation(key, *this, iid);
+      case protos::pbzero::INTERNED_TYPE_UNSYMBOLIZED_SOURCE_LOCATION:
+        return MaybeParseUnsymbolizedSourceLocation(key, *this, iid);
+    }
+    if (interned_type ==
+        protos::pbzero::InternedType::INTERNED_TYPE_SOURCE_LOCATION) {
+    }
+    return base::OkStatus();
+  }
+
   InternedMessageView* GetInternedMessageView(uint32_t field_id,
                                               uint64_t iid) final {
     return sequence_state_.GetInternedMessageView(field_id, iid);
@@ -153,81 +234,30 @@ class TrackEventArgsParser : public util::ProtoToArgsParser::Delegate {
   PacketSequenceStateGeneration* seq_state() final { return &sequence_state_; }
 
  private:
+  base::Optional<uint32_t> InternedTypeToInternedDataFieldId(
+      protos::pbzero::InternedType interned_type) {
+    switch (interned_type) {
+      case protos::pbzero::InternedType::INTERNED_TYPE_SOURCE_LOCATION:
+        return static_cast<uint32_t>(
+            protos::pbzero::InternedData::kSourceLocationsFieldNumber);
+      case protos::pbzero::InternedType::
+          INTERNED_TYPE_UNSYMBOLIZED_SOURCE_LOCATION:
+        return static_cast<uint32_t>(
+            protos::pbzero::InternedData::
+                kUnsymbolizedSourceLocationsFieldNumber);
+    }
+    return base::nullopt;
+  }
+
   int64_t packet_timestamp_;
   BoundInserter& inserter_;
   TraceStorage& storage_;
   PacketSequenceStateGeneration& sequence_state_;
 };
 
-TrackEventArgsParser::~TrackEventArgsParser() = default;
-
-// Paths on Windows use backslash rather than slash as a separator.
-// Normalise the paths by replacing backslashes with slashes to make it
-// easier to write cross-platform scripts.
-std::string NormalizePathSeparators(const protozero::ConstChars& path) {
-  std::string result(path.data, path.size);
-  for (char& c : result) {
-    if (c == '\\')
-      c = '/';
-  }
-  return result;
-}
-
-base::Optional<base::Status> MaybeParseUnsymbolizedSourceLocation(
-    std::string prefix,
-    const protozero::Field& field,
-    util::ProtoToArgsParser::Delegate& delegate) {
-  auto* decoder = delegate.GetInternedMessage(
-      protos::pbzero::InternedData::kUnsymbolizedSourceLocations,
-      field.as_uint64());
-  if (!decoder) {
-    // Lookup failed fall back on default behaviour which will just put
-    // the iid into the args table.
-    return base::nullopt;
-  }
-  // Interned mapping_id loses it's meaning when the sequence ends. So we need
-  // to get an id from stack_profile_mapping table.
-  ProfilePacketInternLookup intern_lookup(delegate.seq_state());
-  auto mapping_id =
-      delegate.seq_state()
-          ->state()
-          ->sequence_stack_profile_tracker()
-          .FindOrInsertMapping(decoder->mapping_id(), &intern_lookup);
-  if (!mapping_id) {
-    return base::nullopt;
-  }
-  delegate.AddUnsignedInteger(
-      util::ProtoToArgsParser::Key(prefix + ".mapping_id"), mapping_id->value);
-  delegate.AddUnsignedInteger(util::ProtoToArgsParser::Key(prefix + ".rel_pc"),
-                              decoder->rel_pc());
-  return base::OkStatus();
-}
-
-base::Optional<base::Status> MaybeParseSourceLocation(
-    std::string prefix,
-    const protozero::Field& field,
-    util::ProtoToArgsParser::Delegate& delegate) {
-  auto* decoder = delegate.GetInternedMessage(
-      protos::pbzero::InternedData::kSourceLocations, field.as_uint64());
-  if (!decoder) {
-    // Lookup failed fall back on default behaviour which will just put
-    // the source_location_iid into the args table.
-    return base::nullopt;
-  }
-
-  delegate.AddString(util::ProtoToArgsParser::Key(prefix + ".file_name"),
-                     NormalizePathSeparators(decoder->file_name()));
-  delegate.AddString(util::ProtoToArgsParser::Key(prefix + ".function_name"),
-                     decoder->function_name());
-  if (decoder->has_line_number()) {
-    delegate.AddInteger(util::ProtoToArgsParser::Key(prefix + ".line_number"),
-                        decoder->line_number());
-  }
-
-  return base::OkStatus();
-}
-
 }  // namespace
+
+TrackEventArgsParser::~TrackEventArgsParser() = default;
 
 class TrackEventParser::EventImporter {
  public:
@@ -1167,10 +1197,6 @@ class TrackEventParser::EventImporter {
       PERFETTO_DLOG("ParseTrackEventArgs error: %s", status.c_message());
     };
 
-    if (event_.has_source_location_iid()) {
-      log_errors(AddSourceLocationArgs(event_.source_location_iid(), inserter));
-    }
-
     if (event_.has_task_execution()) {
       log_errors(ParseTaskExecutionArgs(event_.task_execution(), inserter));
     }
@@ -1474,45 +1500,6 @@ TrackEventParser::TrackEventParser(TraceProcessorContext* context,
                          context_->storage->InternString("count"),
                          context_->storage->InternString("bytes")}},
       active_chrome_processes_tracker_(context) {
-  args_parser_.AddParsingOverrideForField(
-      "chrome_mojo_event_info.mojo_interface_method_iid",
-      [](const protozero::Field& field,
-         util::ProtoToArgsParser::Delegate& delegate) {
-        return MaybeParseUnsymbolizedSourceLocation(
-            "chrome_mojo_event_info.mojo_interface_method.native_symbol", field,
-            delegate);
-      });
-  // Switch |source_location_iid| into its interned data variant.
-  args_parser_.AddParsingOverrideForField(
-      "begin_impl_frame_args.current_args.source_location_iid",
-      [](const protozero::Field& field,
-         util::ProtoToArgsParser::Delegate& delegate) {
-        return MaybeParseSourceLocation("begin_impl_frame_args.current_args",
-                                        field, delegate);
-      });
-  args_parser_.AddParsingOverrideForField(
-      "begin_impl_frame_args.last_args.source_location_iid",
-      [](const protozero::Field& field,
-         util::ProtoToArgsParser::Delegate& delegate) {
-        return MaybeParseSourceLocation("begin_impl_frame_args.last_args",
-                                        field, delegate);
-      });
-  args_parser_.AddParsingOverrideForField(
-      "begin_frame_observer_state.last_begin_frame_args.source_location_iid",
-      [](const protozero::Field& field,
-         util::ProtoToArgsParser::Delegate& delegate) {
-        return MaybeParseSourceLocation(
-            "begin_frame_observer_state.last_begin_frame_args", field,
-            delegate);
-      });
-  args_parser_.AddParsingOverrideForField(
-      "chrome_memory_pressure_notification.creation_location_iid",
-      [](const protozero::Field& field,
-         util::ProtoToArgsParser::Delegate& delegate) {
-        return MaybeParseSourceLocation("chrome_memory_pressure_notification",
-                                        field, delegate);
-      });
-
   // Parse DebugAnnotations.
   args_parser_.AddParsingOverrideForType(
       ".perfetto.protos.DebugAnnotation",
@@ -1523,17 +1510,6 @@ TrackEventParser::TrackEventParser(TraceProcessorContext* context,
         key.RemoveFieldSuffix();
         util::DebugAnnotationParser annotation_parser(args_parser_);
         return annotation_parser.Parse(data, delegate);
-      });
-
-  args_parser_.AddParsingOverrideForField(
-      "active_processes.pid", [&](const protozero::Field& field,
-                                  util::ProtoToArgsParser::Delegate& delegate) {
-        UniquePid upid = context_->process_tracker->GetOrCreateProcess(
-            static_cast<uint32_t>(field.as_int32()));
-        active_chrome_processes_tracker_.AddActiveProcessMetadata(
-            delegate.packet_timestamp(), upid);
-        // Fallthrough so that the parser adds pid as a regular arg.
-        return base::nullopt;
       });
 
   for (uint16_t index : kReflectFields) {

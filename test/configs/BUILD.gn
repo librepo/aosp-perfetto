@@ -13,6 +13,7 @@
 # limitations under the License.
 
 import("../../gn/perfetto.gni")
+import("../../gn/proto_library.gni")
 
 protoc_target = "../../gn:protoc($host_toolchain)"
 
@@ -61,6 +62,7 @@ action_foreach("configs") {
   args = [
     "encode",
     "--protoc=$protoc_rel_dir/protoc${protoc_ext}",
+    "--protobuf_src_dir=" + rebase_path(perfetto_protobuf_src_dir),
     "--input={{source}}",
     "--output={{source_file_part}}.protobuf",
   ]

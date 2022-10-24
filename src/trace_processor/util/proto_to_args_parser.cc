@@ -38,7 +38,11 @@ ProtoToArgsParser::Key::Key() = default;
 ProtoToArgsParser::Key::Key(const std::string& k) : flat_key(k), key(k) {}
 ProtoToArgsParser::Key::Key(const std::string& fk, const std::string& k)
     : flat_key(fk), key(k) {}
-ProtoToArgsParser::Key::~Key() = default;
+
+ProtoToArgsParser::Key ProtoToArgsParser::Key::Append(
+    const std::string& str) const {
+  return Key(flat_key + "." + str, key + "." + str);
+}
 
 ProtoToArgsParser::ScopedNestedKeyContext::ScopedNestedKeyContext(Key& key)
     : key_(key),
@@ -162,19 +166,19 @@ base::Status ProtoToArgsParser::ParseField(
     prefix_part.append("]");
   }
 
+  // If we have an override parser then use that instead and move onto the
+  // next loop.
+  if (base::Optional<base::Status> status = MaybeApplyOverrideForField(
+          field_descriptor.name(), field_descriptor, field, delegate)) {
+    return *status;
+  }
+
   // In the args table we build up message1.message2.field1 as the column
   // name. This will append the ".field1" suffix to |key_prefix| and then
   // remove it when it goes out of scope.
   ScopedNestedKeyContext key_context(key_prefix_);
   AppendProtoType(key_prefix_.flat_key, field_descriptor.name());
   AppendProtoType(key_prefix_.key, prefix_part);
-
-  // If we have an override parser then use that instead and move onto the
-  // next loop.
-  if (base::Optional<base::Status> status =
-          MaybeApplyOverrideForField(field, delegate)) {
-    return *status;
-  }
 
   // If this is not a message we can just immediately add the column name and
   // get the value out of |field|. However if it is a message we need to
@@ -189,24 +193,60 @@ base::Status ProtoToArgsParser::ParseField(
   return ParseSimpleField(field_descriptor, field, delegate);
 }
 
-void ProtoToArgsParser::AddParsingOverrideForField(
-    const std::string& field,
-    ParsingOverrideForField func) {
-  field_overrides_[field] = std::move(func);
-}
-
 void ProtoToArgsParser::AddParsingOverrideForType(const std::string& type,
                                                   ParsingOverrideForType func) {
   type_overrides_[type] = std::move(func);
 }
 
+namespace {
+
+base::Optional<uint64_t> SimpleFieldAsUnsignedInt(
+    const FieldDescriptor& descriptor,
+    const protozero::Field& field) {
+  using FieldDescriptorProto = protos::pbzero::FieldDescriptorProto;
+  switch (descriptor.type()) {
+    case FieldDescriptorProto::TYPE_INT32:
+    case FieldDescriptorProto::TYPE_SFIXED32:
+      return static_cast<uint64_t>(field.as_int32());
+    case FieldDescriptorProto::TYPE_SINT32:
+      return static_cast<uint64_t>(field.as_sint32());
+    case FieldDescriptorProto::TYPE_UINT32:
+    case FieldDescriptorProto::TYPE_FIXED32:
+      return field.as_uint32();
+    case FieldDescriptorProto::TYPE_UINT64:
+    case FieldDescriptorProto::TYPE_FIXED64:
+      return field.as_uint64();
+    default:
+      return base::nullopt;
+  }
+}
+
+}  // namespace
+
 base::Optional<base::Status> ProtoToArgsParser::MaybeApplyOverrideForField(
+    const std::string& field_name,
+    const FieldDescriptor& field_descriptor,
     const protozero::Field& field,
     Delegate& delegate) {
-  auto it = field_overrides_.find(key_prefix_.flat_key);
-  if (it == field_overrides_.end())
-    return base::nullopt;
-  return it->second(field, delegate);
+  if (field_descriptor.interned_type()) {
+    auto context = ScopedNestedKeyContext(key_prefix_);
+    std::string effective_field_name =
+        field_descriptor.interned_field_name().value_or(field_name);
+    AppendProtoType(key_prefix_.key, effective_field_name);
+    AppendProtoType(key_prefix_.flat_key, effective_field_name);
+
+    protos::pbzero::InternedType interned_type =
+        field_descriptor.interned_type().value();
+    base::Optional<uint64_t> value =
+        SimpleFieldAsUnsignedInt(field_descriptor, field);
+    if (!value)
+      return base::ErrStatus("interned field's value does not fit into uint64");
+    base::Optional<base::Status> status =
+        delegate.AddInternedMessage(context.key(), interned_type, *value);
+    if (status)
+      return *status;
+  }
+  return base::nullopt;
 }
 
 base::Optional<base::Status> ProtoToArgsParser::MaybeApplyOverrideForType(

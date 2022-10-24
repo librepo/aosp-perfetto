@@ -26,6 +26,7 @@
 #include "perfetto/base/status.h"
 #include "perfetto/ext/base/optional.h"
 #include "protos/perfetto/common/descriptor.pbzero.h"
+#include "protos/perfetto/trace/interned_data/interned_type.pbzero.h"
 
 namespace protozero {
 struct ConstBytes;
@@ -36,12 +37,16 @@ namespace trace_processor {
 
 class FieldDescriptor {
  public:
-  FieldDescriptor(std::string name,
-                  uint32_t number,
-                  uint32_t type,
-                  std::string raw_type_name,
-                  bool is_repeated,
-                  bool is_extension = false);
+  FieldDescriptor(
+      std::string name,
+      uint32_t number,
+      uint32_t type,
+      std::string raw_type_name,
+      bool is_repeated,
+      bool is_extension = false,
+      base::Optional<protos::pbzero::InternedType> interned_type =
+          base::nullopt,
+      base::Optional<std::string> interned_field_name = base::nullopt);
 
   const std::string& name() const { return name_; }
   uint32_t number() const { return number_; }
@@ -55,6 +60,14 @@ class FieldDescriptor {
     resolved_type_name_ = resolved_type_name;
   }
 
+  base::Optional<protos::pbzero::InternedType> interned_type() const {
+    return interned_type_;
+  }
+
+  const base::Optional<std::string>& interned_field_name() const {
+    return interned_field_name_;
+  }
+
  private:
   std::string name_;
   uint32_t number_;
@@ -63,6 +76,10 @@ class FieldDescriptor {
   std::string resolved_type_name_;
   bool is_repeated_;
   bool is_extension_;
+
+  // Proto options: please see trace/options.proto for more details.
+  base::Optional<protos::pbzero::InternedType> interned_type_;
+  base::Optional<std::string> interned_field_name_;
 };
 
 FieldDescriptor CreateFieldFromDecoder(

@@ -16,6 +16,8 @@
 
 syntax = "proto2";
 
+import "protos/perfetto/trace/options.proto";
+
 package perfetto.protos;
 
 // Contains information to identify mojo handling events. The trace events in
@@ -42,5 +44,8 @@ message ChromeMojoEventInfo {
   // reduce binary size - emitting file/function names as strings into the
   // trace requires storing them in the binary, which causes a significant
   // binary size bloat for Chromium.
-  optional uint64 mojo_interface_method_iid = 4;
+  optional uint64 mojo_interface_method_iid = 4 [
+    (perfetto).interned_type = INTERNED_TYPE_UNSYMBOLIZED_SOURCE_LOCATION,
+    (perfetto).interned_field_name = "mojo_interface_method.native_symbol"
+  ];
 }

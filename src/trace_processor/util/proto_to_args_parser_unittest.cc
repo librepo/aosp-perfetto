@@ -36,10 +36,6 @@ namespace {
 
 constexpr size_t kChunkSize = 42;
 
-protozero::ConstChars ToChars(const char* str) {
-  return protozero::ConstChars{str, strlen(str)};
-}
-
 class ProtoToArgsParserTest : public ::testing::Test,
                               public ProtoToArgsParser::Delegate {
  protected:
@@ -116,11 +112,19 @@ class ProtoToArgsParserTest : public ::testing::Test,
 
   size_t IncrementArrayEntryIndex(const std::string&) final { return 0; }
 
-  InternedMessageView* GetInternedMessageView(uint32_t field_id,
-                                              uint64_t iid) override {
-    if (field_id != protos::pbzero::InternedData::kSourceLocationsFieldNumber)
-      return nullptr;
-    return interned_source_locations_.at(iid).get();
+  base::Optional<base::Status> AddInternedMessage(
+      const Key& key,
+      protos::pbzero::InternedType interned_type,
+      uint64_t iid) final {
+    std::stringstream ss;
+    ss << key.flat_key << " " << key.key << " ["
+       << protos::pbzero::InternedType_Name(interned_type) << "]" << iid;
+    args_.push_back(ss.str());
+    return base::OkStatus();
+  }
+
+  InternedMessageView* GetInternedMessageView(uint32_t, uint64_t) final {
+    return nullptr;
   }
 
   PacketSequenceStateGeneration* seq_state() final { return nullptr; }
@@ -254,134 +258,6 @@ TEST_F(ProtoToArgsParserTest, CamelCaseFieldsProto) {
                                    "__bigBang __bigBang true"));
 }
 
-TEST_F(ProtoToArgsParserTest, NestedProtoParsingOverrideHandled) {
-  using namespace protozero::test::protos::pbzero;
-  protozero::HeapBuffered<NestedA> msg{kChunkSize, kChunkSize};
-  msg->set_super_nested()->set_value_c(3);
-
-  auto binary_proto = msg.SerializeAsArray();
-
-  DescriptorPool pool;
-  auto status = pool.AddFromFileDescriptorSet(kTestMessagesDescriptor.data(),
-                                              kTestMessagesDescriptor.size());
-  ProtoToArgsParser parser(pool);
-  ASSERT_TRUE(status.ok()) << "Failed to parse kTestMessagesDescriptor: "
-                           << status.message();
-
-  parser.AddParsingOverrideForField(
-      "super_nested.value_c",
-      [](const protozero::Field& field, ProtoToArgsParser::Delegate& writer) {
-        EXPECT_EQ(field.type(), protozero::proto_utils::ProtoWireType::kVarInt);
-        std::string key = "super_nested.value_b.replaced";
-        writer.AddInteger({key, key}, field.as_int32());
-        // We've handled this field by adding the desired args.
-        return base::OkStatus();
-      });
-
-  status = parser.ParseMessage(
-      protozero::ConstBytes{binary_proto.data(), binary_proto.size()},
-      ".protozero.test.protos.NestedA", nullptr, *this);
-  EXPECT_TRUE(status.ok())
-      << "InternProtoFieldsIntoArgsTable failed with error: "
-      << status.message();
-  EXPECT_THAT(
-      args(),
-      testing::ElementsAre(
-          "super_nested.value_b.replaced super_nested.value_b.replaced 3"));
-}
-
-TEST_F(ProtoToArgsParserTest, NestedProtoParsingOverrideSkipped) {
-  using namespace protozero::test::protos::pbzero;
-  protozero::HeapBuffered<NestedA> msg{kChunkSize, kChunkSize};
-  msg->set_super_nested()->set_value_c(3);
-
-  auto binary_proto = msg.SerializeAsArray();
-
-  DescriptorPool pool;
-  auto status = pool.AddFromFileDescriptorSet(kTestMessagesDescriptor.data(),
-                                              kTestMessagesDescriptor.size());
-  ProtoToArgsParser parser(pool);
-  ASSERT_TRUE(status.ok()) << "Failed to parse kTestMessagesDescriptor: "
-                           << status.message();
-
-  parser.AddParsingOverrideForField(
-      "super_nested.value_c",
-      [](const protozero::Field& field, ProtoToArgsParser::Delegate&) {
-        static int val = 0;
-        ++val;
-        EXPECT_EQ(1, val);
-        EXPECT_EQ(field.type(), protozero::proto_utils::ProtoWireType::kVarInt);
-        return base::nullopt;
-      });
-
-  status = parser.ParseMessage(
-      protozero::ConstBytes{binary_proto.data(), binary_proto.size()},
-      ".protozero.test.protos.NestedA", nullptr, *this);
-  EXPECT_TRUE(status.ok())
-      << "InternProtoFieldsIntoArgsTable failed with error: "
-      << status.message();
-  EXPECT_THAT(args(), testing::ElementsAre(
-                          "super_nested.value_c super_nested.value_c 3"));
-}
-
-TEST_F(ProtoToArgsParserTest, LookingUpInternedStateParsingOverride) {
-  using namespace protozero::test::protos::pbzero;
-  // The test proto, we will use |value_c| as the source_location iid.
-  protozero::HeapBuffered<NestedA> msg{kChunkSize, kChunkSize};
-  msg->set_super_nested()->set_value_c(3);
-  auto binary_proto = msg.SerializeAsArray();
-
-  // The interned source location.
-  protozero::HeapBuffered<protos::pbzero::SourceLocation> src_loc{kChunkSize,
-                                                                  kChunkSize};
-  const uint64_t kIid = 3;
-  src_loc->set_iid(kIid);
-  src_loc->set_file_name("test_file_name");
-  // We need to update sequence_state to point to it.
-  auto binary_data = src_loc.SerializeAsArray();
-  std::unique_ptr<uint8_t[]> buffer(new uint8_t[binary_data.size()]);
-  for (size_t i = 0; i < binary_data.size(); ++i) {
-    buffer.get()[i] = binary_data[i];
-  }
-  TraceBlob blob =
-      TraceBlob::TakeOwnership(std::move(buffer), binary_data.size());
-  AddInternedSourceLocation(kIid, TraceBlobView(std::move(blob)));
-
-  DescriptorPool pool;
-  auto status = pool.AddFromFileDescriptorSet(kTestMessagesDescriptor.data(),
-                                              kTestMessagesDescriptor.size());
-  ASSERT_TRUE(status.ok()) << "Failed to parse kTestMessagesDescriptor: "
-                           << status.message();
-
-  ProtoToArgsParser parser(pool);
-  // Now we override the behaviour of |value_c| so we can expand the iid into
-  // multiple args rows.
-  parser.AddParsingOverrideForField(
-      "super_nested.value_c",
-      [](const protozero::Field& field, ProtoToArgsParser::Delegate& delegate)
-          -> base::Optional<base::Status> {
-        auto* decoder = delegate.GetInternedMessage(
-            protos::pbzero::InternedData::kSourceLocations, field.as_uint64());
-        if (!decoder) {
-          // Lookup failed fall back on default behaviour.
-          return base::nullopt;
-        }
-        delegate.AddString(ProtoToArgsParser::Key("file_name"),
-                           protozero::ConstChars{"file", 4});
-        delegate.AddInteger(ProtoToArgsParser::Key("line_number"), 2);
-        return base::OkStatus();
-      });
-
-  status = parser.ParseMessage(
-      protozero::ConstBytes{binary_proto.data(), binary_proto.size()},
-      ".protozero.test.protos.NestedA", nullptr, *this);
-  EXPECT_TRUE(status.ok())
-      << "InternProtoFieldsIntoArgsTable failed with error: "
-      << status.message();
-  EXPECT_THAT(args(), testing::ElementsAre("file_name file_name file",
-                                           "line_number line_number 2"));
-}
-
 TEST_F(ProtoToArgsParserTest, OverrideForType) {
   using namespace protozero::test::protos::pbzero;
   protozero::HeapBuffered<NestedA> msg{kChunkSize, kChunkSize};
@@ -412,47 +288,6 @@ TEST_F(ProtoToArgsParserTest, OverrideForType) {
       << "InternProtoFieldsIntoArgsTable failed with error: "
       << status.message();
   EXPECT_THAT(args(), testing::ElementsAre("arg arg 42"));
-}
-
-TEST_F(ProtoToArgsParserTest, FieldOverrideTakesPrecedence) {
-  using namespace protozero::test::protos::pbzero;
-  protozero::HeapBuffered<NestedA> msg{kChunkSize, kChunkSize};
-  msg->set_super_nested()->set_value_c(3);
-
-  auto binary_proto = msg.SerializeAsArray();
-
-  DescriptorPool pool;
-  auto status = pool.AddFromFileDescriptorSet(kTestMessagesDescriptor.data(),
-                                              kTestMessagesDescriptor.size());
-  ASSERT_TRUE(status.ok()) << "Failed to parse kTestMessagesDescriptor: "
-                           << status.message();
-
-  ProtoToArgsParser parser(pool);
-
-  parser.AddParsingOverrideForField(
-      "super_nested",
-      [](const protozero::Field&, ProtoToArgsParser::Delegate& writer) {
-        writer.AddString(ProtoToArgsParser::Key("arg"),
-                         ToChars("override-for-field"));
-        return base::OkStatus();
-      });
-
-  parser.AddParsingOverrideForType(
-      ".protozero.test.protos.NestedA.NestedB.NestedC",
-      [](ProtoToArgsParser::ScopedNestedKeyContext&,
-         const protozero::ConstBytes&, Delegate& delegate) {
-        delegate.AddString(ProtoToArgsParser::Key("arg"),
-                           ToChars("override-for-type"));
-        return base::OkStatus();
-      });
-
-  status = parser.ParseMessage(
-      protozero::ConstBytes{binary_proto.data(), binary_proto.size()},
-      ".protozero.test.protos.NestedA", nullptr, *this);
-  EXPECT_TRUE(status.ok())
-      << "InternProtoFieldsIntoArgsTable failed with error: "
-      << status.message();
-  EXPECT_THAT(args(), testing::ElementsAre("arg arg override-for-field"));
 }
 
 TEST_F(ProtoToArgsParserTest, EmptyMessage) {
