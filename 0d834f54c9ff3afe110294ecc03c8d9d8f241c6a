@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "059c916f_9355a9d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-10-24T15:19:57Z",
+      "side": 1,
+      "message": "PTAL — this is not fully ready yet, but it seems in a reasonable shape to start the review (would very much appreciate the feedback).\n\nOnce it\u0027s closer to being landable, I\u0027ll split it into the \"infra\" and \"actual changes\".",
+      "revId": "0d834f54c9ff3afe110294ecc03c8d9d8f241c6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
