@@ -588,6 +588,7 @@ if (use_custom_libcxx) {
       "_LIBCXXABI_NO_EXCEPTIONS",
       "_LIBCPP_OVERRIDABLE_FUNC_VIS=__attribute__((__visibility__(\"default\")))",
     ]
+    include_dirs = [ "libcxx_config" ]
     cflags = [ "-fstrict-aliasing" ]
   }
 
@@ -608,7 +609,10 @@ if (use_custom_libcxx) {
       "libunwind/src/UnwindRegistersSave.S",
       "libunwind/src/libunwind.cpp",
     ]
-    include_dirs = [ "libunwind/include" ]
+    include_dirs = [
+      "libunwind/include",
+      "libunwind/src",
+    ]
     configs -= [
       "//gn/standalone:extra_warnings",
       "//gn/standalone:no_exceptions",
