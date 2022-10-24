@@ -22,6 +22,30 @@
       },
       "revId": "fef91194c6dc3c350292320f0794b9c2a9b2ac07",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f549bba7_19d1bfe7",
+        "filename": "src/trace_processor/importers/json/json_trace_tokenizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-24T15:18:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45954999_27f8041a",
+      "range": {
+        "startLine": 144,
+        "startChar": 6,
+        "endLine": 144,
+        "endChar": 16
+      },
+      "revId": "fef91194c6dc3c350292320f0794b9c2a9b2ac07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
