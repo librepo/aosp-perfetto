@@ -46,6 +46,30 @@
       },
       "revId": "1778a87298bfef8c1885027d3bee7a0e47a78735",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7525a8e_36291af5",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_reliable_range.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-10-24T15:50:03Z",
+      "side": 1,
+      "message": "I\u0027ve added `debug_limiting_{upid, utid}` columns.",
+      "parentUuid": "4a2280f0_df4fa832",
+      "range": {
+        "startLine": 114,
+        "startChar": 2,
+        "endLine": 117,
+        "endChar": 66
+      },
+      "revId": "1778a87298bfef8c1885027d3bee7a0e47a78735",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
