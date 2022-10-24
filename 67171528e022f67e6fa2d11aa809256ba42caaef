@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a39fded_924bfc60",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks_template.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-10-24T14:53:27Z",
+      "side": 1,
+      "message": "Could we use strict equality here?",
+      "range": {
+        "startLine": 335,
+        "startChar": 28,
+        "endLine": 335,
+        "endChar": 51
+      },
+      "revId": "67171528e022f67e6fa2d11aa809256ba42caaef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4553937_a2ed310b",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks_template.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-10-24T14:53:27Z",
+      "side": 1,
+      "message": "Let\u0027s use full_name in (\"...\", \"...\", \"...\") syntax here.",
+      "range": {
+        "startLine": 345,
+        "startChar": 10,
+        "endLine": 348,
+        "endChar": 45
+      },
+      "revId": "67171528e022f67e6fa2d11aa809256ba42caaef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
