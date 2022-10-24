@@ -134,6 +134,16 @@ SELECT *
 FROM launch_with_type
 WHERE launch_type IS NOT NULL;
 
+-- Checks if the duration of two launches overlap, given the start and end time stamps.
+SELECT CREATE_FUNCTION(
+  'IF_DURATION_OF_LAUNCHES_OVERLAP(l1_ts LONG, l1_ts_end LONG, l2_ts LONG, l2_ts_end LONG)',
+  'BOOL',
+  '
+    SELECT (IIF($l1_ts < $l2_ts, $l2_ts, $l1_ts)
+      < IIF($l1_ts_end < $l2_ts_end, $l1_ts_end, $l2_ts_end))
+  '
+);
+
 -- Tracks all main process threads.
 DROP VIEW IF EXISTS launch_threads;
 CREATE VIEW launch_threads AS
