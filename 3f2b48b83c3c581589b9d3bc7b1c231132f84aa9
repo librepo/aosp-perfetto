@@ -22,6 +22,30 @@
       },
       "revId": "3f2b48b83c3c581589b9d3bc7b1c231132f84aa9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cc618e7_1a52ad3e",
+        "filename": "test/trace_processor/chrome/chrome_scroll_jank_caused_by_scheduling_test.out",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-10-24T16:33:26Z",
+      "side": 1,
+      "message": "I should probably use a new trace with Yaron\u0027s navigation page and we\u0027re gonna get a bad trace, will do this in a separate CL as this will probably break multiple scripts.",
+      "parentUuid": "d04dce41_5010c2a1",
+      "range": {
+        "startLine": 3,
+        "startChar": 564,
+        "endLine": 3,
+        "endChar": 571
+      },
+      "revId": "3f2b48b83c3c581589b9d3bc7b1c231132f84aa9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
