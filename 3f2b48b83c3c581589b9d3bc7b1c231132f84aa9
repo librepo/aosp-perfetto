@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d04dce41_5010c2a1",
+        "filename": "test/trace_processor/chrome/chrome_scroll_jank_caused_by_scheduling_test.out",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-10-24T16:11:44Z",
+      "side": 1,
+      "message": "our example only has one type? bit sad lol",
+      "range": {
+        "startLine": 3,
+        "startChar": 564,
+        "endLine": 3,
+        "endChar": 571
+      },
+      "revId": "3f2b48b83c3c581589b9d3bc7b1c231132f84aa9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
