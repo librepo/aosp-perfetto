@@ -161,6 +161,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e1f0d7c1_804c98ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078923
+      },
+      "writtenOn": "2022-10-24T10:21:59Z",
+      "side": 1,
+      "message": "Sorry for the delay, I was OOO. Also, sorry if this wasn\u0027t clear, I\u0027m happy with the change as long as the test cases are expanded to cover the AGI use case, but you\u0027ll need an LGTM from someone on the trace processor team, as I\u0027m not part of Perfetto.\n\nReading over this again, what I was trying to say and may have been hung up on a bit, was that when I first introduced the function it\u0027s meaning was to provide the most recent non-null value, which for forward looking windows would mean the next non-null value, and for both forward \u0026 backwards looking windows the ... I suppose ... most closest to the current row non-null value? I know it didn\u0027t implement that, because of the memory overhead and the dubious usefulness of this definition for anything but strictly backwards looking windows.\n\nHowever, since there already is a \"last_value\" function, and for strictly backwards looking windows \"last as in latest\" and \"last as in most recent\" are the same, I\u0027m happy to \u0027redefine\u0027 (cough, cough - fix the definition of) it and make \"last_non_null\" act like \"last_value\" except for the null-skipping. Seems less surprising, too, anyways.\n\nIn summary, please add a test case that uses an unlimited, strictly backwards looking window, and I\u0027m happy. For reference, here\u0027s where it\u0027s used in AGI to create a view that contains values from multiple counter tracks (that each could have been sampling the counters at different times) on a shared timeline: https://github.com/google/agi/blob/969b12a37152209f7477ffb914b71c7c01826805/gapic/src/main/com/google/gapid/perfetto/models/CombinedCountersTrack.java#L68",
+      "parentUuid": "6bb5dc11_e22a07f6",
+      "revId": "2e3d6edb5d45d3e7047e1ad221fce98d83266683",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d2ac0d99_201b88ab",
         "filename": "test/trace_processor/functions/index",
         "patchSetId": 1
