@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3acc3c76_aa04b9ad",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks_template.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1971600
+      },
+      "writtenOn": "2022-10-24T14:46:04Z",
+      "side": 0,
+      "message": "Removing these lines was an accident, will fix soon, still need to add a difftest.",
+      "parentUuid": "0314f089_1600631d",
+      "revId": "d905018c08900932c36d228953cf1c0dc8fdf31f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "572edef6_211cf267",
         "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks_template.sql",
         "patchSetId": 2
