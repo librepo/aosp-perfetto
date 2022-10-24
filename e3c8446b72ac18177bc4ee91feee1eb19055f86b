@@ -223,6 +223,30 @@
       },
       "revId": "e3c8446b72ac18177bc4ee91feee1eb19055f86b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8dd7a17_698a87dc",
+        "filename": "ui/src/frontend/details_panel.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-10-24T15:11:20Z",
+      "side": 1,
+      "message": "Are you planning to land this patch in the present form — I assumed that you want to iterate on it for a bit?\n\nIn particular, the UI for the list of slices looks very rough and I think we should at least hide it behind a flag for now.",
+      "parentUuid": "e5a07250_b863bf9a",
+      "range": {
+        "startLine": 366,
+        "startChar": 0,
+        "endLine": 373,
+        "endChar": 0
+      },
+      "revId": "e3c8446b72ac18177bc4ee91feee1eb19055f86b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
