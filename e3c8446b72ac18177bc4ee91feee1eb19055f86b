@@ -106,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5601b1d6_4c556837",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 994,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-10-24T14:34:53Z",
+      "side": 1,
+      "message": "Changing global state instead directly now",
+      "parentUuid": "d64515f5_9b16e731",
+      "range": {
+        "startLine": 978,
+        "startChar": 0,
+        "endLine": 994,
+        "endChar": 0
+      },
+      "revId": "e3c8446b72ac18177bc4ee91feee1eb19055f86b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f14d08ee_8b9d3aa0",
@@ -167,6 +191,30 @@
       "side": 1,
       "message": "Yes, it needs to be rebased and landed (the actual usage also needs to be copied from [here](https://android-review.googlesource.com/c/platform/external/perfetto/+/2183800/3/ui/src/frontend/details_panel.ts)).\n\nI strongly recommend to prototype your changes (especially when it comes to fetching data from the trace processor) on top of the V2 API, as it\u0027s actually a) should make code easier and b) avoid the churn.",
       "parentUuid": "e78d6ef9_6ba95dfd",
+      "range": {
+        "startLine": 366,
+        "startChar": 0,
+        "endLine": 373,
+        "endChar": 0
+      },
+      "revId": "e3c8446b72ac18177bc4ee91feee1eb19055f86b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5a07250_b863bf9a",
+        "filename": "ui/src/frontend/details_panel.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-10-24T14:34:53Z",
+      "side": 1,
+      "message": "I\u0027ve had a look and I don\u0027t really understand the API in order to cherry-pick and land that CL easily. I would like to submit the current CL as is, as your point a) is not applicable and amount of churn in b) is significantly lower overhead than trying to figure how some new API is supposed to be working and finishing its implementation.\n\nWill be happy to migrate this panel to your API once you land it.",
+      "parentUuid": "dd6794e6_6a82601f",
       "range": {
         "startLine": 366,
         "startChar": 0,
