@@ -22,6 +22,30 @@
       },
       "revId": "1778a87298bfef8c1885027d3bee7a0e47a78735",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a2280f0_df4fa832",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_reliable_range.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-10-24T15:37:23Z",
+      "side": 1,
+      "message": "I like the idea of making this explicit columns — we can prefix them with \"debug_\" to make it clear that we don\u0027t offer any compat guarantees.",
+      "parentUuid": "b7d98a5f_9a80124f",
+      "range": {
+        "startLine": 114,
+        "startChar": 2,
+        "endLine": 117,
+        "endChar": 66
+      },
+      "revId": "1778a87298bfef8c1885027d3bee7a0e47a78735",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
