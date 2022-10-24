@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7d98a5f_9a80124f",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_reliable_range.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-10-24T15:18:48Z",
+      "side": 1,
+      "message": "I wonder if we should also expose limiting utid and upid explicitly as other two columns?\n\nPros:\n- Can be used programmatically to join with other tables for some automated analysis\n\nCons:\n- Makes evolving the reliable range definition harder: some of those columns may become meaningless or change their meaning over time",
+      "range": {
+        "startLine": 114,
+        "startChar": 2,
+        "endLine": 117,
+        "endChar": 66
+      },
+      "revId": "1778a87298bfef8c1885027d3bee7a0e47a78735",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
