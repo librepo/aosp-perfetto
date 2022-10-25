@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1550c73_3c843aea",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_reliable_range.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-10-25T08:40:58Z",
+      "side": 1,
+      "message": "Oh wow I didn\u0027t realize this was possible (selecting a value from the row with the max). Seems like it\u0027s supported since sqlite 3.7.11: http://www.sqlite.org/releaselog/3_7_11.html\n\n```Queries of the form: \"SELECT max(x), y FROM table\"\nreturns the value of y on the same row that\ncontains the maximum x value.```\n\nSeems encoded in SQLite docs, but with some exceptions: http://www.sqlite.org/lang_select.html#bareagg\n\nI\u0027m a bit unsure about relying on this (IIRC it\u0027s not SQL standard* and the \"no guarantees if the app provides custom min/max aggregators\" gives me some pause). I could be convinced either way. I guess the alternative would be sorting and selecting the first row. Dunno 😊\n\nProbably deserves a comment at least?\n\n\\* Most other engines would complain that `upid` isn\u0027t in the grouping columns.",
+      "range": {
+        "startLine": 105,
+        "startChar": 2,
+        "endLine": 105,
+        "endChar": 23
+      },
+      "revId": "bbc85e24410e58dfdfac193e395a9601ee78041b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
