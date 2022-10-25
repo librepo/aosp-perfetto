@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d31a5f06_3637756a",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-25T13:14:43Z",
+      "side": 1,
+      "message": "At the moment, I don\u0027t think this will work out of the box. b/254657154 shows that we don\u0027t handle concurrent startups correctly. We need to fix that issue first.",
+      "range": {
+        "startLine": 291,
+        "startChar": 6,
+        "endLine": 296,
+        "endChar": 6
+      },
+      "revId": "882f9c3e337c41ecddb76475cc8a98ce9efb3aed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
