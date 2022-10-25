@@ -54,6 +54,42 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c62b6ef1_961254fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-10-25T11:40:31Z",
+      "side": 1,
+      "message": "I haven\u0027t explicitly profiled Trace Processor parsing, but I would expect a small performance improvement here (as we don\u0027t do string comparison / map lookup for every parsed key for checking field overrides). \n\nProto descriptor size would go up a bit, but the cost of an annotation is comparable to adding a new field (so pretty small overall) and I don\u0027t think that we particularly care about the descriptor size.",
+      "parentUuid": "327735bf_7ce120fb",
+      "revId": "0d834f54c9ff3afe110294ecc03c8d9d8f241c6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55c4525f_44235866",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-10-25T11:40:31Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "0d00e66f_9c793d2b",
+      "revId": "0d834f54c9ff3afe110294ecc03c8d9d8f241c6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a25a79fd_c6fe8a17",
         "filename": "protos/perfetto/trace/options.proto",
         "patchSetId": 1
