@@ -73,9 +73,9 @@ inline PlatformThreadId GetThreadId() {
   return tid;
 }
 #elif PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
-using PlatformThreadId = uint64_t;
+using PlatformThreadId = uint32_t;
 inline PlatformThreadId GetThreadId() {
-  return static_cast<uint64_t>(GetCurrentThreadId());
+  return static_cast<uint32_t>(GetCurrentThreadId());
 }
 #elif PERFETTO_BUILDFLAG(PERFETTO_OS_NACL)
 using PlatformThreadId = pid_t;
