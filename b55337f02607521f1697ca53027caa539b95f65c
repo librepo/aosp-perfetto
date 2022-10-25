@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "620af7d7_b4a52ee2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-10-25T15:19:12Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "b55337f02607521f1697ca53027caa539b95f65c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d132edd_e64f17f9",
@@ -67,6 +84,53 @@
         "startChar": 2,
         "endLine": 562,
         "endChar": 18
+      },
+      "revId": "b55337f02607521f1697ca53027caa539b95f65c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e463df6f_30ddeba4",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-10-25T15:19:12Z",
+      "side": 1,
+      "message": "I like adding two more arguments with default values to addNote — mostly because addAutomaticNode doesn\u0027t seem to be an intuitive name to me.",
+      "parentUuid": "f8f879c0_29eceaf9",
+      "range": {
+        "startLine": 562,
+        "startChar": 2,
+        "endLine": 562,
+        "endChar": 18
+      },
+      "revId": "b55337f02607521f1697ca53027caa539b95f65c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8ce47eb_5bf5183c",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-10-25T15:19:12Z",
+      "side": 1,
+      "message": "Do we need two different flags here or is one enough?\n\nIn particular, I\u0027m not sure if anyone wants to have zoom, but not add this annotation.",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 3
       },
       "revId": "b55337f02607521f1697ca53027caa539b95f65c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
