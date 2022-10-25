@@ -74,6 +74,7 @@ ProtoTraceParser::~ProtoTraceParser() = default;
 void ProtoTraceParser::ParseTracePacket(int64_t ts, TracePacketData data) {
   const TraceBlobView& blob = data.packet;
   protos::pbzero::TracePacket::Decoder packet(blob.data(), blob.length());
+
   // TODO(eseckler): Propagate statuses from modules.
   auto& modules = context_->modules_by_field;
   for (uint32_t field_id = 1; field_id < modules.size(); ++field_id) {
@@ -454,6 +455,8 @@ void ProtoTraceParser::ParseTraceConfig(ConstBytes blob) {
   StringId id = context_->storage->InternString(base::StringView(text));
   context_->metadata_tracker->SetMetadata(metadata::trace_config_pbtxt,
                                           Variadic::String(id));
+  if (trace_config.boot_tracing())
+    context_->config.drop_ftrace_data_before = DropFtraceDataBefore::kNoDrop;
 }
 
 }  // namespace trace_processor
