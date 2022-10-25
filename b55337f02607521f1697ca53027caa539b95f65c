@@ -134,6 +134,30 @@
       },
       "revId": "b55337f02607521f1697ca53027caa539b95f65c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9414d05e_db0b0b19",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-10-25T15:33:43Z",
+      "side": 1,
+      "message": "My idea is:\n- The annotation is less intrusive than a zoom\n- So there might be users who\u0027d want the annotation only",
+      "parentUuid": "c8ce47eb_5bf5183c",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 3
+      },
+      "revId": "b55337f02607521f1697ca53027caa539b95f65c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
