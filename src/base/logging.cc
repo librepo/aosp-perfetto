@@ -27,6 +27,7 @@
 #include <memory>
 
 #include "perfetto/base/build_config.h"
+#include "perfetto/base/compiler.h"
 #include "perfetto/base/time.h"
 #include "perfetto/ext/base/crash_keys.h"
 #include "perfetto/ext/base/string_utils.h"
@@ -53,7 +54,7 @@ std::atomic<LogMessageCallback> g_log_callback{};
 #if PERFETTO_BUILDFLAG(PERFETTO_STDERR_CRASH_DUMP)
 // __attribute__((constructor)) causes a static initializer that automagically
 // early runs this function before the main().
-void PERFETTO_EXPORT_COMPONENT __attribute__((constructor))
+void PERFETTO_EXPORT_COMPONENT PERFETTO_RUN_AT_STARTUP
 InitDebugCrashReporter() {
   // This function is defined in debug_crash_stack_trace.cc.
   // The dynamic initializer is in logging.cc because logging.cc is included

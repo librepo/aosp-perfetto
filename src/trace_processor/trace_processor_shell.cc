@@ -39,6 +39,7 @@
 #include "perfetto/ext/base/scoped_file.h"
 #include "perfetto/ext/base/string_splitter.h"
 #include "perfetto/ext/base/string_utils.h"
+#include "perfetto/ext/base/utils.h"
 #include "perfetto/ext/base/version.h"
 
 #include "perfetto/trace_processor/read_trace.h"
@@ -1295,6 +1296,13 @@ base::Status StartInteractiveShell(const InteractiveOptions& options) {
 }
 
 base::Status TraceProcessorMain(int argc, char** argv) {
+#if PERFETTO_BUILDFLAG(PERFETTO_X64_CPU_OPT)
+  // Exit with error if the CPU doesn't have the vector instructions we need.
+  // Normally this is run before main using PERFETTO_RUN_AT_STARTUP
+  // (aka __attribute__((constructor)) but that doesn't work on MSVC.
+  CheckCpuOptimizations();
+#endif
+
   CommandLineOptions options = ParseCommandLineOptions(argc, argv);
 
   Config config;

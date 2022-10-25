@@ -75,6 +75,13 @@
 #define PERFETTO_PRINTF_FORMAT(x, y)
 #endif
 
+// MSVC has no easy equivalent to this.
+#if defined(__GNUC__) || defined(__clang__)
+#define PERFETTO_RUN_AT_STARTUP __attribute__((constructor))
+#else
+#define PERFETTO_RUN_AT_STARTUP
+#endif
+
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_IOS)
 // TODO(b/158814068): For iOS builds, thread_local is only supported since iOS
 // 8. We'd have to use pthread for thread local data instead here. For now, just
