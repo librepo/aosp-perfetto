@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6e46be7_2c1d9fa5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-10-25T11:44:20Z",
+      "side": 1,
+      "message": "(please ignore — wanted to write that in the latest patch it doesn\u0027t seem to work, but then realised that it\u0027s just the \"star\" button that is showing even with the flag disabled).",
+      "parentUuid": "54242552_a56c232d",
+      "revId": "b362cf02d4b41576198e3c02257a26a3dc05587f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20b80571_a843e6d7",
