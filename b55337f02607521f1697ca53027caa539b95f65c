@@ -46,6 +46,30 @@
       },
       "revId": "b55337f02607521f1697ca53027caa539b95f65c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8f879c0_29eceaf9",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-10-25T12:54:51Z",
+      "side": 1,
+      "message": "Oh missed the part about selection. Adding new action is fine by me then.",
+      "parentUuid": "869584e3_f4f09884",
+      "range": {
+        "startLine": 562,
+        "startChar": 2,
+        "endLine": 562,
+        "endChar": 18
+      },
+      "revId": "b55337f02607521f1697ca53027caa539b95f65c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
