@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9deaf71_0d07cdc9",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks_template.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1971600
+      },
+      "writtenOn": "2022-10-25T16:08:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a39fded_924bfc60",
+      "range": {
+        "startLine": 335,
+        "startChar": 28,
+        "endLine": 335,
+        "endChar": 51
+      },
+      "revId": "67171528e022f67e6fa2d11aa809256ba42caaef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4553937_a2ed310b",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-10-24T14:53:27Z",
       "side": 1,
       "message": "Let\u0027s use full_name in (\"...\", \"...\", \"...\") syntax here.",
+      "range": {
+        "startLine": 345,
+        "startChar": 10,
+        "endLine": 348,
+        "endChar": 45
+      },
+      "revId": "67171528e022f67e6fa2d11aa809256ba42caaef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36297482_1d7f47e8",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks_template.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1971600
+      },
+      "writtenOn": "2022-10-25T16:08:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4553937_a2ed310b",
       "range": {
         "startLine": 345,
         "startChar": 10,

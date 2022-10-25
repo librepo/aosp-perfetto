@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a699824_cd4ceba8",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks_template.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1971600
+      },
+      "writtenOn": "2022-10-25T16:08:11Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "3acc3c76_aa04b9ad",
+      "revId": "d905018c08900932c36d228953cf1c0dc8fdf31f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "572edef6_211cf267",
@@ -49,6 +67,24 @@
       "writtenOn": "2022-10-24T13:13:11Z",
       "side": 0,
       "message": "I prefer this line here, was there a reason to remove it?",
+      "revId": "d905018c08900932c36d228953cf1c0dc8fdf31f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3567e268_9effaf73",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks_template.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1971600
+      },
+      "writtenOn": "2022-10-25T16:08:11Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "572edef6_211cf267",
       "revId": "d905018c08900932c36d228953cf1c0dc8fdf31f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

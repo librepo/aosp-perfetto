@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15e35755_b787bd36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1971600
+      },
+      "writtenOn": "2022-10-25T16:08:11Z",
+      "side": 1,
+      "message": "I added a test, but it takes almost a minute for it to run. I only enabled toplevel and navigation trace categories but still couldn\u0027t manage to get a small enough trace that contains all the navigation events. Is this ok?",
+      "revId": "35ea298fa255c1bf790200fc2691ea677eadaeb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
