@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c74810f4_c65684de",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1538,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-25T14:03:35Z",
+      "side": 0,
+      "message": "I think this needs to be kept until Igor\u0027s patch is rolled and Chrome changes.",
+      "range": {
+        "startLine": 1526,
+        "startChar": 9,
+        "endLine": 1538,
+        "endChar": 0
+      },
+      "revId": "0615dc98e69734173a23d224a6cf8e3bab7fa998",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

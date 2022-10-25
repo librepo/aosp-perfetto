@@ -88,6 +88,80 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbc658f8_f07be023",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-25T14:03:35Z",
+      "side": 1,
+      "message": "Overall looks good. Some comments.",
+      "revId": "0d834f54c9ff3afe110294ecc03c8d9d8f241c6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1fcbabb_adea5c5c",
+        "filename": "protos/perfetto/trace/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-25T14:03:35Z",
+      "side": 1,
+      "message": "Can we format this properly instead of a multi-hundred line?",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 409
+      },
+      "revId": "0d834f54c9ff3afe110294ecc03c8d9d8f241c6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c358b4f_4d18ea49",
+        "filename": "protos/perfetto/trace/options.gen.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-25T14:03:35Z",
+      "side": 1,
+      "message": "We need to have a comment here.",
+      "revId": "0d834f54c9ff3afe110294ecc03c8d9d8f241c6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49e00389_ddb51cf9",
+        "filename": "protos/perfetto/trace/options.pb.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-25T14:03:35Z",
+      "side": 1,
+      "message": "Need a comment here.",
+      "revId": "0d834f54c9ff3afe110294ecc03c8d9d8f241c6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a25a79fd_c6fe8a17",
@@ -106,6 +180,122 @@
         "startChar": 2,
         "endLine": 29,
         "endChar": 42
+      },
+      "revId": "0d834f54c9ff3afe110294ecc03c8d9d8f241c6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46deb41b_16b0da41",
+        "filename": "protos/perfetto/trace/options.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-25T14:03:35Z",
+      "side": 1,
+      "message": "I don\u0027t understand this field at all - like not even the meaning of it and the comment does not help.",
+      "parentUuid": "a25a79fd_c6fe8a17",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 42
+      },
+      "revId": "0d834f54c9ff3afe110294ecc03c8d9d8f241c6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ac28fff_7d0ec0ec",
+        "filename": "protos/perfetto/trace/track_event/chrome_compositor_scheduler_state.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-25T14:03:35Z",
+      "side": 1,
+      "message": "This is so much nicer than before 😊",
+      "range": {
+        "startLine": 211,
+        "startChar": 35,
+        "endLine": 215,
+        "endChar": 6
+      },
+      "revId": "0d834f54c9ff3afe110294ecc03c8d9d8f241c6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d48d343_9ad60003",
+        "filename": "src/protozero/protoc_plugin/cppgen_plugin.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-25T14:03:35Z",
+      "side": 1,
+      "message": "Is this some way to ensure that we don\u0027t use anything inside the descriptor proto (i.e. import FieldDescriptorSet). Or should a more obvious error if we accidentally do this.",
+      "range": {
+        "startLine": 199,
+        "startChar": 53,
+        "endLine": 203,
+        "endChar": 7
+      },
+      "revId": "0d834f54c9ff3afe110294ecc03c8d9d8f241c6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef3687db_87524da2",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-25T14:03:35Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 417,
+        "startChar": 60,
+        "endLine": 420,
+        "endChar": 7
+      },
+      "revId": "0d834f54c9ff3afe110294ecc03c8d9d8f241c6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27abc4fe_d60b95b5",
+        "filename": "src/trace_processor/importers/proto/statsd_module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-25T14:03:35Z",
+      "side": 1,
+      "message": "Should we have a default implementation in the parent module which does this?",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 3
       },
       "revId": "0d834f54c9ff3afe110294ecc03c8d9d8f241c6a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
@@ -136,6 +326,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ef10e670_7d41d12d",
+        "filename": "src/trace_processor/util/descriptors.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-25T14:03:35Z",
+      "side": 1,
+      "message": "This should be inside anon namespace.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 50
+      },
+      "revId": "0d834f54c9ff3afe110294ecc03c8d9d8f241c6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "98422c49_944a6e65",
         "filename": "src/trace_processor/util/descriptors.cc",
         "patchSetId": 1
@@ -152,6 +365,75 @@
         "startChar": 0,
         "endLine": 34,
         "endChar": 26
+      },
+      "revId": "0d834f54c9ff3afe110294ecc03c8d9d8f241c6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "384a3f97_14c87486",
+        "filename": "src/trace_processor/util/proto_to_args_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-25T14:03:35Z",
+      "side": 1,
+      "message": "nit: invert this if condition.",
+      "range": {
+        "startLine": 230,
+        "startChar": 25,
+        "endLine": 231,
+        "endChar": 41
+      },
+      "revId": "0d834f54c9ff3afe110294ecc03c8d9d8f241c6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ef907f5_2c49cf64",
+        "filename": "src/trace_processor/util/proto_to_args_parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-25T14:03:35Z",
+      "side": 1,
+      "message": "Can we add a comment here. Not clear to me what this function is doing.",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 47
+      },
+      "revId": "0d834f54c9ff3afe110294ecc03c8d9d8f241c6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c69b785c_2888043b",
+        "filename": "src/trace_processor/util/proto_to_args_parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-25T14:03:35Z",
+      "side": 1,
+      "message": "Should this have a default implementation?",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 0
       },
       "revId": "0d834f54c9ff3afe110294ecc03c8d9d8f241c6a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
