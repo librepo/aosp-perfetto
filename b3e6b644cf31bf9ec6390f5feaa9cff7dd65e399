@@ -16,6 +16,23 @@
       "message": "ptal, thanks!",
       "revId": "b3e6b644cf31bf9ec6390f5feaa9cff7dd65e399",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6418de4a_bd9feb1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-25T12:52:31Z",
+      "side": 1,
+      "message": "LGTM thanks!",
+      "revId": "b3e6b644cf31bf9ec6390f5feaa9cff7dd65e399",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
