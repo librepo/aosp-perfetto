@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d132edd_e64f17f9",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-10-25T12:18:03Z",
+      "side": 1,
+      "message": "This action seems to duplicate a bunch of code `addNote` below, how about adding `text?: string` argument to the existing one? Then you can use `args.text ?? \u0027\u0027` in order to get the default value to empty string without having to change existing usages.",
+      "range": {
+        "startLine": 562,
+        "startChar": 2,
+        "endLine": 562,
+        "endChar": 18
+      },
+      "revId": "b55337f02607521f1697ca53027caa539b95f65c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
