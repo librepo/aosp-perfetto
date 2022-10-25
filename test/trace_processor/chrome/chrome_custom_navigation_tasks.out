@@ -1,0 +1,6 @@
+
+"full_name","task_type","count"
+"FrameHost::BeginNavigation (SUBFRAME)","mojo",5
+"FrameHost::DidStopLoading (SUBFRAME)","mojo",3
+"FrameHost::BeginNavigation (PRIMARY_MAIN_FRAME)","mojo",1
+"FrameHost::DidCommitProvisionalLoad (SUBFRAME)","mojo",1
