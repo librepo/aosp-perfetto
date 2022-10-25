@@ -56,6 +56,30 @@
       },
       "revId": "ebf486060b7e1567628399d6eca5b1f836b1284c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b419af0b_fd58f322",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1543,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-10-25T12:56:28Z",
+      "side": 1,
+      "message": "Not yet - we still have the old extension field in traces.\n\nWe need this change to roll into chromium, then chromium can start filling the new proto field, and then we can delete this.",
+      "parentUuid": "4f84f327_0e2ec6fd",
+      "range": {
+        "startLine": 1536,
+        "startChar": 0,
+        "endLine": 1543,
+        "endChar": 9
+      },
+      "revId": "ebf486060b7e1567628399d6eca5b1f836b1284c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
