@@ -37,6 +37,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0d00e66f_9c793d2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-10-25T10:32:30Z",
+      "side": 1,
+      "message": "aosp/2267930 addresses the `active_processes.pid` part (but removing the existing parsing override is a separate step).",
+      "revId": "0d834f54c9ff3afe110294ecc03c8d9d8f241c6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a25a79fd_c6fe8a17",
         "filename": "protos/perfetto/trace/options.proto",
         "patchSetId": 1
