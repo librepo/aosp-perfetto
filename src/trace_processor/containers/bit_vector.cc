@@ -42,8 +42,12 @@ uint64_t PdepSlow(uint64_t word, uint64_t mask) {
   // one among those tested when writing this function.
   uint64_t result = 0;
   for (uint64_t bb = 1; mask; bb += bb) {
-    if (word & bb)
-      result |= mask & -mask;
+    if (word & bb) {
+      // ~mask + 1 == -mask but MSVC complains about negating an unsigned
+      // number so use this form instead - any reasonably compiler should
+      // compile both operations to the same thing.
+      result |= mask & (~mask + 1);
+    }
     mask &= mask - 1;
   }
   return result;

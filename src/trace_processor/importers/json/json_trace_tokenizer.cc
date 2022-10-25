@@ -142,7 +142,7 @@ SkipValueRes SkipOneJsonValue(const char* start,
       // If we're at the outermost level and we see a comma or a closing brace,
       // we've hit the end of the value.
       // +1 so we skip the closing comma/brace itself.
-      *next = s + 1;
+      *next = *s == ',' ? s + 1 : s;
       return SkipValueRes::kEndOfValue;
     }
     if (*s == '[') {
@@ -501,8 +501,12 @@ util::Status JsonTraceTokenizer::ParseInternal(const char* start,
             "Failure parsing JSON: encountered fatal error while parsing key");
       }
 
-      if (res == ReadKeyRes::kEndOfDictionary ||
-          res == ReadKeyRes::kNeedsMoreData) {
+      if (res == ReadKeyRes::kEndOfDictionary) {
+        position_ = TracePosition::kEof;
+        break;
+      }
+
+      if (res == ReadKeyRes::kNeedsMoreData) {
         break;
       }
 
@@ -590,7 +594,10 @@ util::Status JsonTraceTokenizer::ParseInternal(const char* start,
     case TracePosition::kInsideTraceEventsArray: {
       while (next < end) {
         base::StringView unparsed;
-        const auto res = ReadOneJsonDict(next, end, &unparsed, &next);
+        switch (ReadOneJsonDict(next, end, &unparsed, &next)) {
+          case ReadDictRes::kEndOfArray:
+        }
+        const auto res = ;
         if (res == ReadDictRes::kEndOfTrace ||
             res == ReadDictRes::kNeedsMoreData) {
           break;
@@ -631,7 +638,10 @@ util::Status JsonTraceTokenizer::ParseInternal(const char* start,
   return util::OkStatus();
 }
 
-void JsonTraceTokenizer::NotifyEndOfFile() {}
+void JsonTraceTokenizer::NotifyEndOfFile() {
+  PERFETTO_ELOG("%u", static_cast<uint32_t>(position_));
+  PERFETTO_CHECK(position_ == TracePosition::kEof);
+}
 
 }  // namespace trace_processor
 }  // namespace perfetto
