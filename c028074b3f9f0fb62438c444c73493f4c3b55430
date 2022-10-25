@@ -16,6 +16,24 @@
       "message": "Is there a good reason we\u0027re not using the latest patchset from aosp/2253295?",
       "revId": "c028074b3f9f0fb62438c444c73493f4c3b55430",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adfe8e46_b321085f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-10-25T13:43:32Z",
+      "side": 1,
+      "message": "unresolving for visibility",
+      "parentUuid": "c3243471_6ae05403",
+      "revId": "c028074b3f9f0fb62438c444c73493f4c3b55430",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
