@@ -915,7 +915,7 @@ cc_library_static {
         "com.android.art",
         "com.android.art.debug",
     ],
-    min_sdk_version: "S",
+    min_sdk_version: "30",
 }
 
 // GN: //src/perfetto_cmd:perfetto
