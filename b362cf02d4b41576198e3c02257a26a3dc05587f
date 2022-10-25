@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54242552_a56c232d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-10-25T11:43:15Z",
+      "side": 1,
+      "message": "The lates",
+      "revId": "b362cf02d4b41576198e3c02257a26a3dc05587f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20b80571_a843e6d7",
+        "filename": "ui/src/frontend/chrome_slice_panel.ts",
+        "patchSetId": 17
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-10-25T11:43:15Z",
+      "side": 1,
+      "message": "This button seems to be out of alignment with the \"slice details\" text — could you tweak it to ensure that it doesn\u0027t feel out of place?\n\n(maybe we could bring it within h2?)",
+      "range": {
+        "startLine": 254,
+        "startChar": 0,
+        "endLine": 254,
+        "endChar": 55
+      },
+      "revId": "b362cf02d4b41576198e3c02257a26a3dc05587f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51056f31_b3a3d44b",
+        "filename": "ui/src/frontend/chrome_slice_panel.ts",
+        "patchSetId": 17
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-10-25T11:43:15Z",
+      "side": 1,
+      "message": "We probably shouldn\u0027t show this button when the flag is disabled.",
+      "range": {
+        "startLine": 254,
+        "startChar": 0,
+        "endLine": 254,
+        "endChar": 55
+      },
+      "revId": "b362cf02d4b41576198e3c02257a26a3dc05587f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
