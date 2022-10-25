@@ -33,6 +33,23 @@
       "message": "LGTM thanks!",
       "revId": "b3e6b644cf31bf9ec6390f5feaa9cff7dd65e399",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dcdb231_15a7b277",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-25T15:00:44Z",
+      "side": 1,
+      "message": "Primiano had an alternative suggestion which might be worth considering: https://github.com/google/perfetto/issues/368",
+      "revId": "b3e6b644cf31bf9ec6390f5feaa9cff7dd65e399",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
