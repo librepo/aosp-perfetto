@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e91066bc_27659cb0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2022-10-25T11:41:46Z",
+      "side": 1,
+      "message": "Actually, ignore this change. Things seem more complicated than this.",
+      "revId": "201b26469ccad9eb800b5406b5874ec0e9314708",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
