@@ -22,6 +22,30 @@
       },
       "revId": "b55337f02607521f1697ca53027caa539b95f65c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "869584e3_f4f09884",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-10-25T12:53:05Z",
+      "side": 1,
+      "message": "It\u0027s not just an extra arg: `addNote` also calls `selectNote` in the end, but this one doesn\u0027t.\n\nI guess we could factor the\n```\nstate.notes[id] \u003d {\n      noteType: \u0027DEFAULT\u0027,\n      id,\n      timestamp: args.timestamp,\n      color: args.color,\n      text: args.text,\n    };\n```\npart out into a separate helper method, but not sure if it\u0027s worth it?",
+      "parentUuid": "1d132edd_e64f17f9",
+      "range": {
+        "startLine": 562,
+        "startChar": 2,
+        "endLine": 562,
+        "endChar": 18
+      },
+      "revId": "b55337f02607521f1697ca53027caa539b95f65c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
