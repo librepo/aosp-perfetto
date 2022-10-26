@@ -16,6 +16,23 @@
       "message": "I\u0027m hoping this is the last I will have to touch this code in some time. PTAL 😊",
       "revId": "20cd1c2b81ff96e890e312dca90da76192d4c343",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6676741b_01838a79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-10-26T19:20:08Z",
+      "side": 1,
+      "message": "Thanks. Looks good at a glance.",
+      "revId": "20cd1c2b81ff96e890e312dca90da76192d4c343",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
