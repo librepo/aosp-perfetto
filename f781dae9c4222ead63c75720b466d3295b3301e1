@@ -62,6 +62,30 @@
       },
       "revId": "f781dae9c4222ead63c75720b466d3295b3301e1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65f1668a_0d9d36c2",
+        "filename": "protos/perfetto/config/ftrace/ftrace_config.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-10-26T04:03:25Z",
+      "side": 1,
+      "message": "TraceConfig is used in the tracing service. Producers typically don\u0027t (can\u0027t) read settings in TraceConfig. We\u0027ll need traced to parse this field, but doesn\u0027t act on it but instead send |boot_tracing| over the producer socket to traced_probes. If traced doesn\u0027t (yet) act on this, boot_tracing should not belong to TraceConfig.",
+      "parentUuid": "72265b5c_a3d0cfd6",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 44
+      },
+      "revId": "f781dae9c4222ead63c75720b466d3295b3301e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
