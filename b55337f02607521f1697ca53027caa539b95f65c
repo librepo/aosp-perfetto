@@ -182,6 +182,30 @@
       },
       "revId": "b55337f02607521f1697ca53027caa539b95f65c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9484882_4a929dff",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-10-26T12:52:49Z",
+      "side": 1,
+      "message": "Yep, sgtm.",
+      "parentUuid": "5e66b49a_058c5d07",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 3
+      },
+      "revId": "b55337f02607521f1697ca53027caa539b95f65c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
