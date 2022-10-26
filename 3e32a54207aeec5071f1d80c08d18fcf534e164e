@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90d994e1_b3edb58a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-10-26T21:21:12Z",
+      "side": 1,
+      "message": "I will edit the commit message and add credit to the original author.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 20
+      },
+      "revId": "3e32a54207aeec5071f1d80c08d18fcf534e164e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "add77c68_9c9a057e",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-10-26T21:21:12Z",
+      "side": 1,
+      "message": "For moving the flag to the top, ddiproietto@ suggests that to keep the flag here, and if the flag is enabled, the ftrace data source could emit a special value in the first packet that alerts TraceProcessor (so that trace processor doesn\u0027t have to do the config parsing)\nCan you elaborate more or show me an example how to do this?",
+      "range": {
+        "startLine": 606,
+        "startChar": 0,
+        "endLine": 606,
+        "endChar": 44
+      },
+      "revId": "3e32a54207aeec5071f1d80c08d18fcf534e164e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
