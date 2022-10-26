@@ -51,6 +51,24 @@
       "parentUuid": "b2601636_1f2a3bfa",
       "revId": "f8db27afe8dce83f71705c3d3164c9f13f7fe332",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "399ecdf4_a3353560",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-10-26T14:42:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "aaf23b9d_9585a4d0",
+      "revId": "f8db27afe8dce83f71705c3d3164c9f13f7fe332",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
