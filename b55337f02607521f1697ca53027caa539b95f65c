@@ -158,6 +158,30 @@
       },
       "revId": "b55337f02607521f1697ca53027caa539b95f65c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e66b49a_058c5d07",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-10-26T12:52:16Z",
+      "side": 1,
+      "message": "Let\u0027s go with 2 flags for the reasons above - it\u0027s very easy to change this decision later if we choose to.",
+      "parentUuid": "9414d05e_db0b0b19",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 3
+      },
+      "revId": "b55337f02607521f1697ca53027caa539b95f65c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
