@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ea2d39e_dd4e4b4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-26T19:42:17Z",
+      "side": 1,
+      "message": "LGTM except for build file.",
+      "revId": "fdb8523b210f11bfd55887313a668d79e66b2688",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "642ae179_dd787a3b",
+        "filename": "src/trace_processor/sqlite/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-26T19:42:17Z",
+      "side": 1,
+      "message": "We should create a new build.gn file inside functions instead of doing this.",
+      "range": {
+        "startLine": 21,
+        "startChar": 26,
+        "endLine": 31,
+        "endChar": 38
+      },
+      "revId": "fdb8523b210f11bfd55887313a668d79e66b2688",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
