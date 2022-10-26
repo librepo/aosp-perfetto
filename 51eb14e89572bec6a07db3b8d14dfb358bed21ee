@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4790e488_d8187f24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-10-26T21:15:20Z",
+      "side": 1,
+      "message": "Hi Lalit/Daniele/Ching-lin, please help me to review this CL, which I rebased asop/1988466 and fixed some nits. For moving `preserve_ftace_buffer` to top level, please see my comment.",
+      "revId": "51eb14e89572bec6a07db3b8d14dfb358bed21ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
