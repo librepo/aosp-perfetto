@@ -132,6 +132,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5785923c_127c6448",
+        "filename": "src/trace_processor/importers/fuchsia/fuchsia_trace_parser.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-10-26T14:01:09Z",
+      "side": 1,
+      "message": "So you can enable system wide perfetto tracing when it will be implemented. Now, it would be best to follow practices of other parsers and only parse the data that might fall into the parser. It will most likely only be FuchsiaRecord and TrackEventData, maybe TracePacketData",
+      "parentUuid": "96553d9f_5325ef37",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 41
+      },
+      "revId": "d379a4399f4baabf55fbc3f3347ccfbe725f07ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4ed0f1f2_9f0c1fe2",
         "filename": "src/trace_processor/importers/fuchsia/fuchsia_trace_tokenizer.cc",
         "patchSetId": 10
