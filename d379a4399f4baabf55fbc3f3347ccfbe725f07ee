@@ -154,6 +154,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4aaed0cd_9446860f",
+        "filename": "src/trace_processor/importers/fuchsia/fuchsia_trace_parser.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1962678
+      },
+      "writtenOn": "2022-10-27T21:10:43Z",
+      "side": 1,
+      "message": "Removed them and updated to only use FuchsiaRecords, TrackEventData and TrackPacketData. Then updated the test to reflect that.",
+      "parentUuid": "5785923c_127c6448",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 41
+      },
+      "revId": "d379a4399f4baabf55fbc3f3347ccfbe725f07ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ed0f1f2_9f0c1fe2",
