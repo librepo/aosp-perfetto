@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11cd1768_d686435a",
+        "filename": "src/trace_processor/metrics/metrics.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-10-27T16:05:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51211d44_5c4d9407",
+      "range": {
+        "startLine": 29,
+        "startChar": 53,
+        "endLine": 30,
+        "endChar": 67
+      },
+      "revId": "2981afeb6e24690beae4f2c76fb18e27e557f88f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6e9ad45_fce06564",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-10-27T16:00:03Z",
       "side": 1,
       "message": "I actually don\u0027t think you need this anymore.",
+      "range": {
+        "startLine": 50,
+        "startChar": 32,
+        "endLine": 51,
+        "endChar": 18
+      },
+      "revId": "2981afeb6e24690beae4f2c76fb18e27e557f88f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18ad08a8_8dbbd88f",
+        "filename": "src/trace_processor/sqlite/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-10-27T16:05:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6e9ad45_fce06564",
       "range": {
         "startLine": 50,
         "startChar": 32,
