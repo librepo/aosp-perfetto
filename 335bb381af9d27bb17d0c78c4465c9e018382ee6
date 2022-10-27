@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ffb769b_69017f65",
+        "filename": "src/trace_processor/sqlite/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-27T14:25:26Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be here anymore?",
+      "range": {
+        "startLine": 21,
+        "startChar": 26,
+        "endLine": 31,
+        "endChar": 38
+      },
+      "revId": "335bb381af9d27bb17d0c78c4465c9e018382ee6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
