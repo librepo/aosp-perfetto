@@ -20,6 +20,7 @@
 #include <algorithm>
 #include <vector>
 
+#include "perfetto/base/flat_set.h"
 #include "perfetto/ext/base/flat_hash_map.h"
 
 #include "perfetto/protozero/field.h"
@@ -49,7 +50,8 @@ class SizeProfileComputer {
   using PathToSamplesMap =
       base::FlatHashMap<FieldPath, SizeSamples, FieldPathHasher>;
 
-  explicit SizeProfileComputer(DescriptorPool* pool);
+  explicit SizeProfileComputer(DescriptorPool* pool,
+                               std::vector<std::string> message_type_filter);
 
   // Returns a list of samples (i.e. all encountered field sizes) for each
   // field path in trace proto.
@@ -78,6 +80,8 @@ class SizeProfileComputer {
 
   // Information about each field path seen.
   PathToSamplesMap path_to_samples_;
+
+  base::FlatSet<uint32_t> ignore_message_types_;
 };
 
 }  // namespace util

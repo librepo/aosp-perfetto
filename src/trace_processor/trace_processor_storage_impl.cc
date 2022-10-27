@@ -16,6 +16,7 @@
 
 #include "src/trace_processor/trace_processor_storage_impl.h"
 
+#include <iostream>
 #include "perfetto/base/logging.h"
 #include "perfetto/ext/base/uuid.h"
 #include "src/trace_processor/forwarding_trace_parser.h"
@@ -119,6 +120,7 @@ util::Status TraceProcessorStorageImpl::Parse(TraceBlobView blob) {
 }
 
 void TraceProcessorStorageImpl::Flush() {
+  // PERFETTO_LOG("Flush");
   if (unrecoverable_parse_error_)
     return;
 

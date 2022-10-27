@@ -81,7 +81,7 @@ std::string PprofProfileComputer::Compute(
     trace_processor::DescriptorPool* pool) {
   PERFETTO_CHECK(InternString("") == 0);
 
-  trace_processor::util::SizeProfileComputer computer(pool);
+  trace_processor::util::SizeProfileComputer computer(pool, {});
   auto field_path_to_samples = computer.Compute(ptr, size, message_type);
 
   protozero::HeapBuffered<third_party::perftools::profiles::pbzero::Profile>

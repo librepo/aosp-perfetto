@@ -19,6 +19,7 @@
 
 #include "perfetto/trace_processor/trace_blob_view.h"
 #include "src/trace_processor/importers/proto/proto_importer_module.h"
+#include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/types/trace_processor_context.h"
 #include "src/trace_processor/util/proto_profiler.h"
 
@@ -29,6 +30,8 @@ namespace trace_processor {
 // an SQL table.
 class ContentAnalyzerModule : public ProtoImporterModule {
  public:
+  using SampleAnnotation = std::vector<std::pair<std::string, StringId>>;
+
   explicit ContentAnalyzerModule(TraceProcessorContext* context);
 
   ~ContentAnalyzerModule() override = default;
@@ -38,6 +41,10 @@ class ContentAnalyzerModule : public ProtoImporterModule {
                               int64_t packet_timestamp,
                               PacketSequenceState*,
                               uint32_t field_id) override;
+
+  ModuleResult ProcessPacket(const TraceBlobView& packet,
+                             const std::string& message_type,
+                             const SampleAnnotation& annotation);
 
   void NotifyEndOfFile() override;
 

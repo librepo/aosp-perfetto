@@ -16,6 +16,7 @@
 
 #include "src/trace_processor/util/proto_profiler.h"
 
+#include <iostream>
 #include "perfetto/ext/base/string_utils.h"
 #include "perfetto/protozero/packed_repeated_fields.h"
 #include "perfetto/protozero/proto_decoder.h"
@@ -47,7 +48,19 @@ std::string GetLeafTypeName(uint32_t type_id) {
 
 }  // namespace
 
-SizeProfileComputer::SizeProfileComputer(DescriptorPool* pool) : pool_(pool) {}
+SizeProfileComputer::SizeProfileComputer(
+    DescriptorPool* pool,
+    std::vector<std::string> message_type_filter)
+    : pool_(pool) {
+  for (const auto& message_type : message_type_filter) {
+    auto idx = pool_->FindDescriptorIdx(message_type);
+    if (!idx) {
+      PERFETTO_ELOG("Cannot find descriptor for type %s", message_type.c_str());
+      continue;
+    }
+    ignore_message_types_.insert(*idx);
+  }
+}
 
 SizeProfileComputer::PathToSamplesMap SizeProfileComputer::Compute(
     const uint8_t* ptr,
@@ -85,6 +98,13 @@ void SizeProfileComputer::ComputeInner(const uint8_t* ptr,
     PERFETTO_ELOG("Cannot find descriptor for type %s", message_type.c_str());
     return;
   }
+  if (ignore_message_types_.count(*idx)) {
+    std::cout << "ignoring field type: " << message_type << " / " << int(*idx)
+              << std::endl;
+    return;
+  }
+  std::cout << "Field type: " << message_type << " / " << int(*idx)
+            << std::endl;
   const ProtoDescriptor& descriptor = pool_->descriptors()[*idx];
 
   stack_.push_back(GetFieldTypeName(message_type));
@@ -111,6 +131,8 @@ void SizeProfileComputer::ComputeInner(const uint8_t* ptr,
       continue;
     }
 
+    std::cout << "Field name: " << field_descriptor->name() << " / "
+              << field.id() << std::endl;
     stack_.push_back("#" + field_descriptor->name());
     bool is_message_type =
         field_descriptor->type() == FieldDescriptorProto::TYPE_MESSAGE;

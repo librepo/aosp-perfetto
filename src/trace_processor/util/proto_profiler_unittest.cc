@@ -41,7 +41,7 @@ TEST(ProtoProfiler, TestMessage) {
   DescriptorPool pool;
   pool.AddFromFileDescriptorSet(kTestMessagesDescriptor.data(),
                                 kTestMessagesDescriptor.size());
-  SizeProfileComputer computer(&pool);
+  SizeProfileComputer computer(&pool, {});
   const auto got_map = computer.Compute(bytes.data(), bytes.size(),
                                         ".protozero.test.protos.NestedA");
 

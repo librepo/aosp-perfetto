@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+#include <iostream>
 #include <numeric>
 #include <utility>
 
@@ -42,7 +43,8 @@ ModuleResult ContentAnalyzerModule::TokenizePacket(
     int64_t /*packet_timestamp*/,
     PacketSequenceState*,
     uint32_t /*field_id*/) {
-  util::SizeProfileComputer computer(&pool_);
+  util::SizeProfileComputer computer(&pool_, {".perfetto.protos.TrackEvent"});
+  // std::cout << size_t(packet->data()) << " TokenizePacket" << std::endl;
   auto packet_samples = computer.Compute(packet->data(), packet->length(),
                                          ".perfetto.protos.TracePacket");
   for (auto it = packet_samples.GetIterator(); it; ++it) {
@@ -50,6 +52,27 @@ ModuleResult ContentAnalyzerModule::TokenizePacket(
     aggregated_samples_for_path.insert(aggregated_samples_for_path.end(),
                                        it.value().begin(), it.value().end());
   }
+  return ModuleResult::Ignored();
+}
+
+ModuleResult ContentAnalyzerModule::ProcessPacket(
+    const TraceBlobView& packet,
+    const std::string& message_type,
+    const SampleAnnotation& annotations) {
+  util::SizeProfileComputer computer(&pool_, {});
+  for (const auto& ann : annotations) {
+    std::cout << ann.first << ": "
+              << context_->storage->GetString(ann.second).ToStdString()
+              << std::endl;
+  }
+  auto packet_samples =
+      computer.Compute(packet.data(), packet.length(), message_type);
+  for (auto it = packet_samples.GetIterator(); it; ++it) {
+    auto& aggregated_samples_for_path = aggregated_samples_[it.key()];
+    aggregated_samples_for_path.insert(aggregated_samples_for_path.end(),
+                                       it.value().begin(), it.value().end());
+  }
+
   return ModuleResult::Ignored();
 }
 

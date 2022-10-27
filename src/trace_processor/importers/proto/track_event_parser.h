@@ -27,6 +27,7 @@
 #include "src/trace_processor/importers/common/trace_parser.h"
 #include "src/trace_processor/importers/proto/active_chrome_processes_tracker.h"
 #include "src/trace_processor/importers/proto/chrome_string_lookup.h"
+#include "src/trace_processor/importers/proto/content_analyzer.h"
 #include "src/trace_processor/parser_types.h"
 #include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/util/proto_to_args_parser.h"
@@ -129,6 +130,7 @@ class TrackEventParser {
 
   std::vector<uint16_t> reflect_fields_;
 
+  ContentAnalyzerModule content_analyzer_;
   ActiveChromeProcessesTracker active_chrome_processes_tracker_;
 };
 
