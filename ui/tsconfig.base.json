@@ -24,5 +24,6 @@
     "noImplicitReturns": true,             // Report error when not all code paths in function return a value.
     "noFallthroughCasesInSwitch": true,    // Report errors for fallthrough cases in switch statement.
     "useUnknownInCatchVariables": false,   // Use any for excpetions. TODO(hjd): Remove and typecheck uses.
+    "noUncheckedIndexedAccess": true,      // Report errors for unchecked access when using index signatures.
   }
 }
