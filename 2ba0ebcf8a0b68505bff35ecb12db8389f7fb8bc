@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0487d912_1ea7169f",
+        "filename": "ui/src/frontend/post_message_handler.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-10-27T16:20:00Z",
+      "side": 1,
+      "message": "The number of messages we have to handle here seems set to expand a bunch, can we can up with a quick plan for that? Happy to have a call to discuss. (Or if you have something in mind maybe put it in a one page doc)",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 1
+      },
+      "revId": "2ba0ebcf8a0b68505bff35ecb12db8389f7fb8bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f9133e2_88349f8c",
+        "filename": "ui/src/frontend/post_message_handler.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-10-27T16:20:00Z",
+      "side": 1,
+      "message": "nit: return type here",
+      "range": {
+        "startLine": 177,
+        "startChar": 28,
+        "endLine": 177,
+        "endChar": 29
+      },
+      "revId": "2ba0ebcf8a0b68505bff35ecb12db8389f7fb8bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffb135fd_32713010",
+        "filename": "ui/src/frontend/post_message_handler.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-10-27T16:20:00Z",
+      "side": 1,
+      "message": "nit: `return !!(globals.getCurrentEngine()?.ready);`",
+      "range": {
+        "startLine": 178,
+        "startChar": 9,
+        "endLine": 178,
+        "endChar": 55
+      },
+      "revId": "2ba0ebcf8a0b68505bff35ecb12db8389f7fb8bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4901fd4_1b5a5b50",
+        "filename": "ui/src/frontend/post_message_handler.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-10-27T16:20:00Z",
+      "side": 1,
+      "message": "Does `focusHorizontalRange` take micros? I would expect it to be either nanos or seconds.",
+      "range": {
+        "startLine": 196,
+        "startChar": 37,
+        "endLine": 196,
+        "endChar": 43
+      },
+      "revId": "2ba0ebcf8a0b68505bff35ecb12db8389f7fb8bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd5394da_2f9ca008",
+        "filename": "ui/src/frontend/post_message_handler.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-10-27T16:20:00Z",
+      "side": 1,
+      "message": "nit: `unknown`",
+      "range": {
+        "startLine": 202,
+        "startChar": 36,
+        "endLine": 202,
+        "endChar": 39
+      },
+      "revId": "2ba0ebcf8a0b68505bff35ecb12db8389f7fb8bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc4d39d4_80be8102",
+        "filename": "ui/src/frontend/scroll_helper.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-10-27T16:20:00Z",
+      "side": 1,
+      "message": "Whats the use case for this? Maybe it could make sense for |viewPercentage| to override this rather than being a whole new code path.",
+      "range": {
+        "startLine": 43,
+        "startChar": 18,
+        "endLine": 43,
+        "endChar": 21
+      },
+      "revId": "2ba0ebcf8a0b68505bff35ecb12db8389f7fb8bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
