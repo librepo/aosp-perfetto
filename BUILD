@@ -1448,6 +1448,7 @@ perfetto_filegroup(
         "src/trace_processor/sqlite/functions/register_function.h",
         "src/trace_processor/sqlite/functions/sqlite3_str_split.cc",
         "src/trace_processor/sqlite/functions/sqlite3_str_split.h",
+        "src/trace_processor/sqlite/functions/trace_processor_impl_functions.h",
     ],
 )
 
