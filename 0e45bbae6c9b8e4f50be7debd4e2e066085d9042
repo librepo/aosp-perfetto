@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d6d50cb_7ca2d722",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-10-28T11:44:41Z",
+      "side": 1,
+      "message": "Thanks, this looks reasonable. We can submit if there are no issues at treehugger presubmit tests.",
+      "revId": "0e45bbae6c9b8e4f50be7debd4e2e066085d9042",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
