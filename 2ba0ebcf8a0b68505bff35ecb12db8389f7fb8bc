@@ -47,6 +47,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "439487dd_6c30bacc",
+        "filename": "ui/src/frontend/post_message_handler.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1951250
+      },
+      "writtenOn": "2022-10-28T19:29:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f9133e2_88349f8c",
+      "range": {
+        "startLine": 177,
+        "startChar": 28,
+        "endLine": 177,
+        "endChar": 29
+      },
+      "revId": "2ba0ebcf8a0b68505bff35ecb12db8389f7fb8bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ffb135fd_32713010",
@@ -60,6 +84,30 @@
       "writtenOn": "2022-10-27T16:20:00Z",
       "side": 1,
       "message": "nit: `return !!(globals.getCurrentEngine()?.ready);`",
+      "range": {
+        "startLine": 178,
+        "startChar": 9,
+        "endLine": 178,
+        "endChar": 55
+      },
+      "revId": "2ba0ebcf8a0b68505bff35ecb12db8389f7fb8bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbce1b10_03cc619c",
+        "filename": "ui/src/frontend/post_message_handler.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1951250
+      },
+      "writtenOn": "2022-10-28T19:29:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffb135fd_32713010",
       "range": {
         "startLine": 178,
         "startChar": 9,
@@ -93,6 +141,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8f7ac45_774bce99",
+        "filename": "ui/src/frontend/post_message_handler.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1951250
+      },
+      "writtenOn": "2022-10-28T19:29:42Z",
+      "side": 1,
+      "message": "good catch. renamed to timeStart and timeEnd. It takes seconds.",
+      "parentUuid": "d4901fd4_1b5a5b50",
+      "range": {
+        "startLine": 196,
+        "startChar": 37,
+        "endLine": 196,
+        "endChar": 43
+      },
+      "revId": "2ba0ebcf8a0b68505bff35ecb12db8389f7fb8bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd5394da_2f9ca008",
@@ -116,6 +188,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32009305_189184b9",
+        "filename": "ui/src/frontend/post_message_handler.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1951250
+      },
+      "writtenOn": "2022-10-28T19:29:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd5394da_2f9ca008",
+      "range": {
+        "startLine": 202,
+        "startChar": 36,
+        "endLine": 202,
+        "endChar": 39
+      },
+      "revId": "2ba0ebcf8a0b68505bff35ecb12db8389f7fb8bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc4d39d4_80be8102",
@@ -129,6 +225,30 @@
       "writtenOn": "2022-10-27T16:20:00Z",
       "side": 1,
       "message": "Whats the use case for this? Maybe it could make sense for |viewPercentage| to override this rather than being a whole new code path.",
+      "range": {
+        "startLine": 43,
+        "startChar": 18,
+        "endLine": 43,
+        "endChar": 21
+      },
+      "revId": "2ba0ebcf8a0b68505bff35ecb12db8389f7fb8bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb21dd02_741ae732",
+        "filename": "ui/src/frontend/scroll_helper.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1951250
+      },
+      "writtenOn": "2022-10-28T19:29:42Z",
+      "side": 1,
+      "message": "I don\u0027t have any context on the existing zoom logic, but it appears it tries to use heuristics to determine whether we need to adjust the current zoom or not. In the case of `viewPercentage`, we don\u0027t want to do any guessing - we want to zoom the time range to be that exact percentage of the view. \n\nSo it appears there are two use cases: a) focusHorizontalRange should determine whether we should change the zoom (existing functionality), and b) the caller determines whether we should change the zoom (my changes with viewPercentage)",
+      "parentUuid": "fc4d39d4_80be8102",
       "range": {
         "startLine": 43,
         "startChar": 18,
