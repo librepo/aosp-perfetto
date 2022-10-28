@@ -16,6 +16,24 @@
       "message": "Want to clarify - is that sufficient as an API boundary? As in the component accepts a list of Row objects, not a structured tree (TreeBuilder can be used in order to build an array with a tree structure)",
       "revId": "758f1bb4c1cd1965cfab0cb9e8d50f7348280025",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ef0e50f_1c7f9cd9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-10-28T13:14:36Z",
+      "side": 1,
+      "message": "The overall result we want is to make it easier to render a custom tree of values, something akin to:\n\n\n```\nview() {\n  return renderArgs({foo: \u0027bar\u0027, a: [1, 2, 3]});\n}\n```\n\nor (in practice it would require a bit more involvement for handling the async stuff, but overall it should stay the same):\n\n```\nview() {\n  const args \u003d await getArgSet(arg_set_id);\n  args[\u0027foo\u0027] \u003d \u0027bar\u0027;\n  return renderArgs(args);\n}\n```\n\n(In practice, we would want to support menus as well, so it would a bit more verbose, but the principle of \"we don\u0027t want to have the user care about the things like depth\" very much apply).",
+      "parentUuid": "18591b6c_aa86b1fa",
+      "revId": "758f1bb4c1cd1965cfab0cb9e8d50f7348280025",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
