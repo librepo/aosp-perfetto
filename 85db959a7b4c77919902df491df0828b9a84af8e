@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba47fe46_da21793d",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2385,
+      "author": {
+        "id": 1958229
+      },
+      "writtenOn": "2022-10-28T06:24:29Z",
+      "side": 1,
+      "message": "Done. Yes, we use gn+ninja for build. I have ensured the types match with trusty.pbzero.h. Used static_cast for size_t variable. Ensured use of fixed width specifiers mostly in the newly added code where it was missed out.\nIn addition, I have added few more slices to capture retrun value in 2 of the APIs.",
+      "parentUuid": "a9b38688_5caeb117",
+      "range": {
+        "startLine": 2385,
+        "startChar": 41,
+        "endLine": 2385,
+        "endChar": 46
+      },
+      "revId": "85db959a7b4c77919902df491df0828b9a84af8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c177cb9c_4e2b6c8e",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-10-21T16:55:16Z",
       "side": 1,
       "message": "evt.ret() is unsigned so this is always false",
+      "range": {
+        "startLine": 2436,
+        "startChar": 1,
+        "endLine": 2436,
+        "endChar": 22
+      },
+      "revId": "85db959a7b4c77919902df491df0828b9a84af8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83f3c809_e67f9fa1",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2436,
+      "author": {
+        "id": 1958229
+      },
+      "writtenOn": "2022-10-28T06:24:29Z",
+      "side": 1,
+      "message": "Done. Changed ret to int type in the format file",
+      "parentUuid": "c177cb9c_4e2b6c8e",
       "range": {
         "startLine": 2436,
         "startChar": 1,
