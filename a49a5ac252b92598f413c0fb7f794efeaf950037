@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f3d9fa3_9cd1df10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-28T11:36:30Z",
+      "side": 1,
+      "message": "LGTM % one nit",
+      "revId": "a49a5ac252b92598f413c0fb7f794efeaf950037",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ce060cd_19cf3c2b",
+        "filename": "src/trace_processor/importers/fuchsia/fuchsia_trace_tokenizer.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-28T11:36:30Z",
+      "side": 1,
+      "message": "nit: proto_reader_",
+      "range": {
+        "startLine": 64,
+        "startChar": 19,
+        "endLine": 64,
+        "endChar": 31
+      },
+      "revId": "a49a5ac252b92598f413c0fb7f794efeaf950037",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
