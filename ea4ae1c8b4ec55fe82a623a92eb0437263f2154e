@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e45387d2_9fa2f336",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-10-28T13:08:59Z",
+      "side": 1,
+      "message": "Could you link a bug here?",
+      "revId": "ea4ae1c8b4ec55fe82a623a92eb0437263f2154e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46c7380f_30ab6ca6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-10-28T13:08:59Z",
+      "side": 1,
+      "message": "There seems to be a bug with clicking the \"edit\" button after entering anything into the SQL entry field: I click it and it does nothing (it works if I reload the page).\n\nOverall thoughts:\n- The \"edit\" part seems a bit unintuitive: it\u0027s not clear to me whether it will actually edit the item in the session history when I click \"enter\". \n- I\u0027m also worried about the \"user edits the query, but does not run it\", \"clicks edit button in the history\" and loses the non-runned edits in the query window. I wonder if a more explicit \"copy to the edit window\" would work better here? \nE.g. [Open in New](https://fonts.google.com/icons?selected\u003dMaterial%20Symbols%20Outlined%3Aopen_in_new%3AFILL%400%3Bwght%40400%3BGRAD%400%3Bopsz%4048) or [File Open](https://fonts.google.com/icons?selected\u003dMaterial%20Symbols%20Outlined%3Afile_open%3AFILL%400%3Bwght%40400%3BGRAD%400%3Bopsz%4048) or [Publish](https://fonts.google.com/icons?selected\u003dMaterial%20Symbols%20Outlined%3Apublish%3AFILL%400%3Bwght%40400%3BGRAD%400%3Bopsz%4048) icons would be a good fit? \n\nOther thoughts (not for this patch, but I think that we should address them sooner rather than later):\n- As discussed earlier, nested scrolling is a bit of a pain as one can randomly switch from scrolling the container to scrolling the overall div — let\u0027s move the to \"collapse / expand\" model?\n- Copy button is still going to be helpful (e.g. share the query via pastebin or paste it into the editor).\n- When I have a long history, the default height of the query edit window is very small — we should consider increasing it.\n- Starred history item should always display the \"star\" icon to make it clear which queries are starred and which are not (similar to how starred tracks do it).",
+      "revId": "ea4ae1c8b4ec55fe82a623a92eb0437263f2154e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
