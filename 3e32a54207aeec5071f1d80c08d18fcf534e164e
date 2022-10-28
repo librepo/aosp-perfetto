@@ -45,6 +45,30 @@
       },
       "revId": "3e32a54207aeec5071f1d80c08d18fcf534e164e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c738b54_6d06d9fc",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-10-28T13:44:20Z",
+      "side": 1,
+      "message": "So, I would add a new field (optional bool preserve_ftrace_buffer) in FtraceStats https://cs.android.com/android/platform/superproject/+/master:external/perfetto/protos/perfetto/trace/ftrace/ftrace_stats.proto;l\u003d59;drc\u003d3167ea06138a09f92b16813fe0cccb633984f16c\n\nWhen starting, the ftrace data sources emits the stats (https://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/traced/probes/ftrace/ftrace_data_source.cc;l\u003d113;drc\u003db45a2ea782074944f79fc388df20b06e01f265f7). It should also emit this new field, copying it from the config it receives.\n\nLastly, we should remove from this CL FtraceModuleImpl::ParseTraceConfig() altogether. We should instead change FtraceParser::ParseFtraceStats() to set FtraceParser::preserve_ftrace_buffer_ \u003d true if the received field from FtraceStats is true (and if is_start \u003d\u003d true)\n\nPlease let me know if you have any other question.\n\nThanks for doing this!",
+      "parentUuid": "add77c68_9c9a057e",
+      "range": {
+        "startLine": 606,
+        "startChar": 0,
+        "endLine": 606,
+        "endChar": 44
+      },
+      "revId": "3e32a54207aeec5071f1d80c08d18fcf534e164e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
