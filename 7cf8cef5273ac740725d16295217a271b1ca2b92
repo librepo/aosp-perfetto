@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad78685a_708a52cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-28T13:42:39Z",
+      "side": 1,
+      "message": "LGTM but a) merge conflicts and b) CI needs to run",
+      "revId": "7cf8cef5273ac740725d16295217a271b1ca2b92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
