@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65ac5687_56deb93f",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks_template.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1971600
+      },
+      "writtenOn": "2022-10-28T18:08:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2227fc9a_581d31f0",
+      "range": {
+        "startLine": 342,
+        "startChar": 7,
+        "endLine": 342,
+        "endChar": 47
+      },
+      "revId": "35ea298fa255c1bf790200fc2691ea677eadaeb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f296efb_c4a5d258",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-10-27T22:15:39Z",
       "side": 1,
       "message": "Could we use \"navigation_task\" as task_type here?",
+      "range": {
+        "startLine": 343,
+        "startChar": 6,
+        "endLine": 343,
+        "endChar": 15
+      },
+      "revId": "35ea298fa255c1bf790200fc2691ea677eadaeb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "238553b2_7563ac98",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks_template.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1971600
+      },
+      "writtenOn": "2022-10-28T18:08:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f296efb_c4a5d258",
       "range": {
         "startLine": 343,
         "startChar": 6,
