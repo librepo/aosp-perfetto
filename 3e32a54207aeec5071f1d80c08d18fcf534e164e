@@ -69,6 +69,30 @@
       },
       "revId": "3e32a54207aeec5071f1d80c08d18fcf534e164e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50d88ce7_0f0f21a2",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-10-29T00:27:00Z",
+      "side": 1,
+      "message": "Thanks for your reply! I have a question, hopefully it is not dumb. At the end the `FtraceController::DumpFtraceStats` will be called [1], and looks like the function parses the data from procfs and kernel symbol map, not through `TracePacket-\u003eFtraceStats`, and the structure in proto looks a little be different with struct FtraceStats in ftrace_stats.h. Can you help to understand how does it work?\n\n[1] https://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/traced/probes/ftrace/ftrace_controller.cc;drc\u003db45a2ea782074944f79fc388df20b06e01f265f7;l\u003d469",
+      "parentUuid": "9c738b54_6d06d9fc",
+      "range": {
+        "startLine": 606,
+        "startChar": 0,
+        "endLine": 606,
+        "endChar": 44
+      },
+      "revId": "3e32a54207aeec5071f1d80c08d18fcf534e164e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
