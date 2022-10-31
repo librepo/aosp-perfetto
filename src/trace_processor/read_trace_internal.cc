@@ -57,7 +57,7 @@ util::Status ReadTraceUsingRead(
       progress_callback(*file_size);
 
     TraceBlob blob = TraceBlob::Allocate(kChunkSize);
-    auto rsize = base::Read(fd, blob.data(), blob.size());
+    int64_t rsize = base::Read(fd, blob.data(), blob.size());
     if (rsize == 0)
       break;
 
@@ -66,8 +66,11 @@ util::Status ReadTraceUsingRead(
                              strerror(errno));
     }
 
+
+    PERFETTO_ELOG("%d %p %ld", i, static_cast<void*>(blob.data()), rsize);
+
     *file_size += static_cast<uint64_t>(rsize);
-    TraceBlobView blob_view(std::move(blob), 0, static_cast<size_t>(rsize));
+    TraceBlobView blob_view(std::move(blob), 0, static_cast<uint32_t>(rsize));
     RETURN_IF_ERROR(tp->Parse(std::move(blob_view)));
   }
   return util::OkStatus();

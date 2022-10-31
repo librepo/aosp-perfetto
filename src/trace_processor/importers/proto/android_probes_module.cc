@@ -99,7 +99,7 @@ ModuleResult AndroidProbesModule::TokenizePacket(
     const protos::pbzero::TracePacket_Decoder&,
     TraceBlobView* packet,
     int64_t packet_timestamp,
-    PacketSequenceState* state,
+    PacketSequenceState*,
     uint32_t field_id) {
   protos::pbzero::TracePacket::Decoder decoder(packet->data(),
                                                packet->length());
@@ -178,8 +178,8 @@ ModuleResult AndroidProbesModule::TokenizePacket(
 
     std::vector<uint8_t> vec = data_packet.SerializeAsArray();
     TraceBlob blob = TraceBlob::CopyFrom(vec.data(), vec.size());
-    context_->sorter->PushTracePacket(actual_ts, state,
-                                      TraceBlobView(std::move(blob)));
+    // context_->sorter->PushTracePacket(actual_ts, state,
+    //                                   TraceBlobView(std::move(blob)));
   }
 
   return ModuleResult::Handled();

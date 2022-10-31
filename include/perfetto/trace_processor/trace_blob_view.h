@@ -48,20 +48,31 @@ namespace trace_processor {
 class TraceBlobView {
  public:
   // Takes ownership of the passed |blob|.
-  static constexpr size_t kWholeBlob = std::numeric_limits<size_t>::max();
+  static constexpr uint32_t kWholeBlob = std::numeric_limits<uint32_t>::max();
   explicit TraceBlobView(TraceBlob blob,
-                         size_t offset = 0,
-                         size_t length = kWholeBlob) {
+                         uint32_t offset = 0,
+                         uint32_t length = kWholeBlob) {
     PERFETTO_DCHECK(offset <= std::numeric_limits<uint32_t>::max());
     data_ = blob.data() + offset;
     if (length == kWholeBlob) {
       length_ = static_cast<uint32_t>(blob.size() - offset);
     } else {
-      PERFETTO_DCHECK(length <= std::numeric_limits<uint32_t>::max());
       PERFETTO_DCHECK(offset + length_ <= blob.size());
-      length_ = static_cast<uint32_t>(length);
+      length_ = length;
     }
     blob_.reset(new TraceBlob(std::move(blob)));
+  }
+
+  TraceBlobView(RefPtr<TraceBlob> blob_ptr, uint32_t offset, uint32_t length) {
+    PERFETTO_DCHECK(offset <= std::numeric_limits<uint32_t>::max());
+    data_ = blob_ptr->data() + offset;
+    if (length == kWholeBlob) {
+      length_ = static_cast<uint32_t>(blob_ptr->size() - offset);
+    } else {
+      PERFETTO_DCHECK(offset + length_ <= blob_ptr->size());
+      length_ = length;
+    }
+    blob_ = blob_ptr;
   }
 
   // Trivial empty ctor.
@@ -106,8 +117,15 @@ class TraceBlobView {
 
   const uint8_t* data() const { return data_; }
   // TODO(primiano): normalize length() vs size() usage.
-  size_t length() const { return length_; }
+  uint32_t length() const { return length_; }
   size_t size() const { return length_; }
+  uint32_t offset() const {
+    if (data_ != nullptr) {
+      return static_cast<uint32_t>(data_ - blob_->data());
+    }
+    return 0u;
+  }
+  RefPtr<TraceBlob> blob() const { return blob_; }
 
  private:
   TraceBlobView(const uint8_t* data, uint32_t length, RefPtr<TraceBlob> blob)
