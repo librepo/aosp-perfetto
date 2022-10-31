@@ -117,6 +117,30 @@
       },
       "revId": "3e32a54207aeec5071f1d80c08d18fcf534e164e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83a3753e_67789920",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-10-31T22:23:28Z",
+      "side": 1,
+      "message": "Thanks for your reply! I was confused myself which try to remove `preserve_ftrace_buffer` in `FtraceConfig`. Can you check if the latest patchset is good to you?",
+      "parentUuid": "a6f01b2e_7f98d0d3",
+      "range": {
+        "startLine": 606,
+        "startChar": 0,
+        "endLine": 606,
+        "endChar": 44
+      },
+      "revId": "3e32a54207aeec5071f1d80c08d18fcf534e164e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
