@@ -108,6 +108,7 @@ export class PopupMenuButton implements m.ClassComponent<PopupMenuButtonAttrs> {
   renderItem(item: PopupMenuItem): m.Child {
     switch (item.itemType) {
       case 'regular':
+        console.log('rendering regular item');
         return m(
             'button.open-menu',
             {

@@ -26,11 +26,38 @@ import {formatTimestamp} from '../common/time';
 import {TimeSpan} from '../common/time';
 
 import {globals} from './globals';
+import {LOG_PRIORITIES, LogsFilters} from './logs_filters';
 import {Panel} from './panel';
 
 const ROW_H = 20;
 
-const PRIO_TO_LETTER = ['-', '-', 'V', 'D', 'I', 'W', 'E', 'F'];
+// timestamps: number[];
+// priorities: number[];
+// tags: string[];
+// messages: string[];
+
+// TODO: remove this in case I'm doing the filtering in the SQL query.
+// function filterLogEntries(): LogEntries | undefined {
+//   const rawEntries = globals.trackDataStore.get(LogEntriesKey) as LogEntries;
+//   if (!rawEntries) {
+//     return rawEntries;
+//   }
+//   const filteredEntries: LogEntries = {offset: rawEntries.offset,
+//     timestamps: [], priorities: [], tags: [], messages: []};
+//   let selectedIndex = -1;
+//   // console.log('raw entries: ' + rawEntries.priorities.length);
+//   // console.log('global logLevel: ' + globals.state.logLevel);
+//   for (let i = 0 ; i < rawEntries.tags.length ; i++) {
+//     if (rawEntries.priorities[i] >= globals.state.logLevel) {
+//       filteredEntries.priorities[++selectedIndex] = rawEntries.priorities[i]
+//       filteredEntries.tags[selectedIndex] = rawEntries.tags[i]
+//       filteredEntries.messages[selectedIndex] = rawEntries.messages[i]
+//       filteredEntries.timestamps[selectedIndex] = rawEntries.timestamps[i]
+//     }
+//   }
+//   // console.log('filtered entries to: ' +
+//   filteredEntries.priorities.length); return filteredEntries;
+// }
 
 export class LogPanel extends Panel<{}> {
   private scrollContainer?: HTMLElement;
@@ -116,7 +143,7 @@ export class LogPanel extends Panel<{}> {
       const tags = this.entries.tags;
       const messages = this.entries.messages;
       for (let i = 0; i < this.entries.timestamps.length; i++) {
-        const priorityLetter = PRIO_TO_LETTER[priorities[i]];
+        const priorityLetter = LOG_PRIORITIES[priorities[i]];
         const ts = timestamps[i];
         const prioClass = priorityLetter || '';
         rows.push(
@@ -142,7 +169,10 @@ export class LogPanel extends Panel<{}> {
           {
             'class': isStale ? 'stale' : '',
           },
-          `Logs rows [${offset}, ${offset + count}] / ${total}`),
+          [
+            `Logs rows [${offset}, ${offset + count}] / ${total}`,
+            m(LogsFilters),
+          ]),
         m('.rows', {style: {height: `${total * ROW_H}px`}}, rows));
   }
 
