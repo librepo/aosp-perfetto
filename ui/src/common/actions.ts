@@ -1118,6 +1118,10 @@ export const StateActions = {
         args.to,
         args.direction);
   },
+
+  setLogLevel(state: StateDraft, args: {logLevel: number}) {
+    state.logLevel = args.logLevel;
+  },
 };
 
 // Move element at `from` index to `direction` of `to` element.

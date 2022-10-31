@@ -25,19 +25,21 @@ import {fromNs, TimeSpan, toNsCeil, toNsFloor} from '../common/time';
 import {publishTrackData} from '../frontend/publish';
 
 import {Controller} from './controller';
-import {App} from './globals';
+import {App, globals} from './globals';
 
 async function updateLogBounds(
     engine: Engine, span: TimeSpan): Promise<LogBounds> {
   const vizStartNs = toNsFloor(span.start);
   const vizEndNs = toNsCeil(span.end);
 
-  const countResult = await engine.query(`
-     select
+  const countResult = await engine.query(`select
       ifnull(min(ts), 0) as minTs,
       ifnull(max(ts), 0) as maxTs,
       count(ts) as countTs
-     from android_logs where ts >= ${vizStartNs} and ts <= ${vizEndNs}`);
+     from android_logs
+        where ts >= ${vizStartNs}
+        and ts <= ${vizEndNs}
+        and prio >= ${globals.state.logLevel}`);
 
   const countRow = countResult.firstRow({minTs: NUM, maxTs: NUM, countTs: NUM});
 
@@ -47,12 +49,12 @@ async function updateLogBounds(
 
   const minResult = await engine.query(`
      select ifnull(max(ts), 0) as maxTs from android_logs where ts < ${
-      vizStartNs}`);
+      vizStartNs} and prio >= ${globals.state.logLevel}`);
   const startNs = minResult.firstRow({maxTs: NUM}).maxTs;
 
   const maxResult = await engine.query(`
      select ifnull(min(ts), 0) as minTs from android_logs where ts > ${
-      vizEndNs}`);
+      vizEndNs} and prio >= ${globals.state.logLevel}`);
   const endNs = maxResult.firstRow({minTs: NUM}).minTs;
 
   const startTs = startNs ? fromNs(startNs) : 0;
@@ -83,6 +85,7 @@ async function updateLogEntries(
           ifnull(msg, '[NULL]') as msg
         from android_logs
         where ${vizSqlBounds}
+        and prio >= ${globals.state.logLevel}
         order by ts
         limit ${pagination.start}, ${pagination.count}
     `);
@@ -160,6 +163,7 @@ export class LogsController extends Controller<'main'> {
   private span: TimeSpan;
   private pagination: Pagination;
   private hasLogs = false;
+  private logLevel = 0;
 
   constructor(args: LogsControllerArgs) {
     super('main');
@@ -207,10 +211,13 @@ export class LogsController extends Controller<'main'> {
     const needSpanUpdate = !oldSpan.equals(newSpan);
     const needPaginationUpdate = !oldPagination.contains(requestedPagination);
 
+    const newLogLevelUpdate = this.logLevel !== globals.state.logLevel;
+
     // TODO(hjd): We could waste a lot of time queueing useless updates here.
     // We should avoid enqueuing a request when one is in progress.
-    if (needSpanUpdate) {
+    if (needSpanUpdate || newLogLevelUpdate) {
       this.span = newSpan;
+      this.logLevel = globals.state.logLevel;
       updateLogBounds(this.engine, newSpan).then((data) => {
         if (!newSpan.equals(this.span)) return;
         publishTrackData({
@@ -222,7 +229,7 @@ export class LogsController extends Controller<'main'> {
 
     // TODO(hjd): We could waste a lot of time queueing useless updates here.
     // We should avoid enqueuing a request when one is in progress.
-    if (needSpanUpdate || needPaginationUpdate) {
+    if (needSpanUpdate || newLogLevelUpdate || needPaginationUpdate) {
       this.pagination = requestedPagination.grow(100);
 
       updateLogEntries(this.engine, newSpan, this.pagination).then((data) => {
