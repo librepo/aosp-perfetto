@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b320529c_34063ef9",
+        "filename": "tools/gen_amalgamated_sql_metrics.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-31T14:21:13Z",
+      "side": 0,
+      "message": "If you\u0027re going to reuse this script for stdlib, please rename it to be reflect that it\u0027s not used just for metrics.",
+      "revId": "6d1d8203f5a2464fceaa6a216c5914fcadbd3fbc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

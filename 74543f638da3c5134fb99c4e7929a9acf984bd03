@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f52a0fc_bacea871",
+        "filename": "src/trace_processor/stdlib/android/binder.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-31T14:21:13Z",
+      "side": 1,
+      "message": "Why is this view here? This is a metrics-only concept. Putting this here makes no sense.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 2
+      },
+      "revId": "74543f638da3c5134fb99c4e7929a9acf984bd03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66ca525b_bc46cac8",
+        "filename": "tools/gen_amalgamated_sql_metrics.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-31T14:21:13Z",
+      "side": 1,
+      "message": "End should come after begin 😊",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 3
+      },
+      "revId": "74543f638da3c5134fb99c4e7929a9acf984bd03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bc3545b_8f74bf39",
+        "filename": "tools/gen_amalgamated_sql_metrics.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-31T14:21:13Z",
+      "side": 1,
+      "message": "Are we just trying to get rid of the extensions here? If so, why are we stripping after / instead of .",
+      "range": {
+        "startLine": 94,
+        "startChar": 25,
+        "endLine": 97,
+        "endChar": 0
+      },
+      "revId": "74543f638da3c5134fb99c4e7929a9acf984bd03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dcc6c41_9e2089f4",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-31T14:21:13Z",
+      "side": 1,
+      "message": "Don\u0027t we need an equivalent change in gen_build?",
+      "range": {
+        "startLine": 777,
+        "startChar": 57,
+        "endLine": 778,
+        "endChar": 23
+      },
+      "revId": "74543f638da3c5134fb99c4e7929a9acf984bd03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
