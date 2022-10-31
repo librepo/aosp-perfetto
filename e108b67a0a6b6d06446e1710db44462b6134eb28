@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03124f92_9f134f46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-10-31T20:25:31Z",
+      "side": 1,
+      "message": "PTAL - all tests pass but the code is definitely not optimal in naming/organization so please do be through 😊",
+      "revId": "e108b67a0a6b6d06446e1710db44462b6134eb28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
