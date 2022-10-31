@@ -16,6 +16,24 @@
       "message": "If you\u0027re going to reuse this script for stdlib, please rename it to be reflect that it\u0027s not used just for metrics.",
       "revId": "6d1d8203f5a2464fceaa6a216c5914fcadbd3fbc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fc1a68e_bea10833",
+        "filename": "tools/gen_amalgamated_sql_metrics.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-10-31T15:25:08Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "b320529c_34063ef9",
+      "revId": "6d1d8203f5a2464fceaa6a216c5914fcadbd3fbc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

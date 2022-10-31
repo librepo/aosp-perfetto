@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f3dfac0_32d1ed2b",
+        "filename": "src/trace_processor/stdlib/android/binder.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-10-31T15:25:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f52a0fc_bacea871",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 2
+      },
+      "revId": "74543f638da3c5134fb99c4e7929a9acf984bd03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66ca525b_bc46cac8",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-10-31T14:21:13Z",
       "side": 1,
       "message": "End should come after begin 😊",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 3
+      },
+      "revId": "74543f638da3c5134fb99c4e7929a9acf984bd03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7328609a_b017d039",
+        "filename": "tools/gen_amalgamated_sql_metrics.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-10-31T15:25:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66ca525b_bc46cac8",
       "range": {
         "startLine": 59,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "781d50df_9c551ba6",
+        "filename": "tools/gen_amalgamated_sql_metrics.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-10-31T15:25:08Z",
+      "side": 1,
+      "message": "We are trying to only get directories, not a filename, this way name will be generated on filename.",
+      "parentUuid": "5bc3545b_8f74bf39",
+      "range": {
+        "startLine": 94,
+        "startChar": 25,
+        "endLine": 97,
+        "endChar": 0
+      },
+      "revId": "74543f638da3c5134fb99c4e7929a9acf984bd03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1dcc6c41_9e2089f4",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-10-31T14:21:13Z",
       "side": 1,
       "message": "Don\u0027t we need an equivalent change in gen_build?",
+      "range": {
+        "startLine": 777,
+        "startChar": 57,
+        "endLine": 778,
+        "endChar": 23
+      },
+      "revId": "74543f638da3c5134fb99c4e7929a9acf984bd03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c618e13_d324db62",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-10-31T15:25:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1dcc6c41_9e2089f4",
       "range": {
         "startLine": 777,
         "startChar": 57,
