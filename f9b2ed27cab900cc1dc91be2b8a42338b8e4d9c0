@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83f93719_131070ec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-10-31T20:03:58Z",
+      "side": 1,
+      "message": "nit: missing newline",
+      "revId": "f9b2ed27cab900cc1dc91be2b8a42338b8e4d9c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "294250f5_45d8b5f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-10-31T20:03:58Z",
+      "side": 1,
+      "message": "lgtm % nit",
+      "revId": "f9b2ed27cab900cc1dc91be2b8a42338b8e4d9c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
