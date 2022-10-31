@@ -16,6 +16,23 @@
       "message": "Thanks, this looks reasonable. We can submit if there are no issues at treehugger presubmit tests.",
       "revId": "0e45bbae6c9b8e4f50be7debd4e2e066085d9042",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15a39b6b_afe6fe7b",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2349,
+      "author": {
+        "id": 1000205
+      },
+      "writtenOn": "2022-10-31T16:53:01Z",
+      "side": 1,
+      "message": "These are mostly small 32 bit negative numbers. So this will probably be difficult to read. (See https://android-review.googlesource.com/c/kernel/common/+/1990690/comment/b08ca2aa_6da3aed4/)",
+      "revId": "0e45bbae6c9b8e4f50be7debd4e2e066085d9042",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
