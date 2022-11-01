@@ -74,6 +74,10 @@ ProtoTraceParser::~ProtoTraceParser() = default;
 void ProtoTraceParser::ParseTracePacket(int64_t ts, TracePacketData data) {
   const TraceBlobView& blob = data.packet;
   protos::pbzero::TracePacket::Decoder packet(blob.data(), blob.length());
+
+  if (packet.has_trace_stats())
+    ParseTraceStats(packet.trace_stats());
+
   // TODO(eseckler): Propagate statuses from modules.
   auto& modules = context_->modules_by_field;
   for (uint32_t field_id = 1; field_id < modules.size(); ++field_id) {
@@ -87,9 +91,6 @@ void ProtoTraceParser::ParseTracePacket(int64_t ts, TracePacketData data) {
       return;
     }
   }
-
-  if (packet.has_trace_stats())
-    ParseTraceStats(packet.trace_stats());
 
   if (packet.has_chrome_events()) {
     ParseChromeEvents(ts, packet.chrome_events());
