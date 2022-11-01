@@ -300,7 +300,7 @@ SharedMemoryABI::Chunk::Chunk(Chunk&& o) noexcept {
   *this = std::move(o);
 }
 
-SharedMemoryABI::Chunk& SharedMemoryABI::Chunk::operator=(Chunk&& o) {
+SharedMemoryABI::Chunk& SharedMemoryABI::Chunk::operator=(Chunk&& o) noexcept {
   begin_ = o.begin_;
   size_ = o.size_;
   chunk_idx_ = o.chunk_idx_;

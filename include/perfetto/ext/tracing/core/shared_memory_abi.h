@@ -351,7 +351,7 @@ class SharedMemoryABI {
     Chunk(const Chunk&) = delete;
     Chunk operator=(const Chunk&) = delete;
     Chunk(Chunk&&) noexcept;
-    Chunk& operator=(Chunk&&);
+    Chunk& operator=(Chunk&&) noexcept;
 
     uint8_t* begin() const { return begin_; }
     uint8_t* end() const { return begin_ + size_; }
@@ -371,14 +371,16 @@ class SharedMemoryABI {
     // Index of the chunk within the page [0..13] (13 comes from kPageDiv14).
     uint8_t chunk_idx() const { return chunk_idx_; }
 
-    ChunkHeader* header() { return reinterpret_cast<ChunkHeader*>(begin_); }
+    ChunkHeader* header() const {
+      return reinterpret_cast<ChunkHeader*>(begin_);
+    }
 
-    uint16_t writer_id() {
+    uint16_t writer_id() const {
       return header()->writer_id.load(std::memory_order_relaxed);
     }
 
     // Returns the count of packets and the flags with acquire-load semantics.
-    std::pair<uint16_t, uint8_t> GetPacketCountAndFlags() {
+    std::pair<uint16_t, uint8_t> GetPacketCountAndFlags() const {
       auto packets = header()->packets.load(std::memory_order_acquire);
       const uint16_t packets_count = packets.count;
       const uint8_t packets_flags = packets.flags;
@@ -456,7 +458,7 @@ class SharedMemoryABI {
   size_t size() const { return size_; }
   size_t page_size() const { return page_size_; }
   size_t num_pages() const { return num_pages_; }
-  bool is_valid() { return num_pages() > 0; }
+  bool is_valid() const { return num_pages() > 0; }
 
   uint8_t* page_start(size_t page_idx) {
     PERFETTO_DCHECK(page_idx < num_pages_);
