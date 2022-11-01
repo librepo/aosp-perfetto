@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e138597_32392336",
+        "filename": "ui/package-lock.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-11-01T10:04:47Z",
+      "side": 0,
+      "message": "I see the version of `protobufjs` was changed. Is that causing the CI error?",
+      "revId": "63945ab95fbd9edc22442875e724b44f4b3e7025",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
