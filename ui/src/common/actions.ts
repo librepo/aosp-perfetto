@@ -924,7 +924,9 @@ export const StateActions = {
   },
 
   setVisibleTraceTime(state: StateDraft, args: VisibleState): void {
+    console.trace("setVisibleTraceTime");
     state.frontendLocalState.visibleState = {...args};
+    console.log(`${state.frontendLocalState.visibleState.startSec} - ${state.frontendLocalState.visibleState.endSec}`);
   },
 
   setChromeCategories(state: StateDraft, args: {categories: string[]}): void {

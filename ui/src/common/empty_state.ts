@@ -84,6 +84,7 @@ export function createEmptyNonSerializableState(): NonSerializableState {
 }
 
 export function createEmptyState(): State {
+  console.log("createEmptyState");
   return {
     version: STATE_VERSION,
     currentEngineId: undefined,

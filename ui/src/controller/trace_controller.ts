@@ -430,6 +430,8 @@ export class TraceController extends Controller<States> {
       Actions.setTraceTime(traceTimeState),
     ];
 
+    console.log(`trace bound ${startSec} - ${endSec}`);
+
     const [startVisibleTime, endVisibleTime] =
         await computeVisibleTime(startSec, endSec, this.engine);
     // We don't know the resolution at this point. However this will be
@@ -441,6 +443,7 @@ export class TraceController extends Controller<States> {
       lastUpdate: Date.now() / 1000,
       resolution,
     }));
+    console.log(`visiable time: ${startVisibleTime} - ${endVisibleTime}`)
 
     globals.dispatchMultiple(actions);
     Router.navigate(`#!/viewer?local_cache_key=${traceUuid}`);
@@ -871,10 +874,9 @@ async function computeVisibleTime(
     Promise<[number, number]> {
   // if we have non-default visible state, update the visible time to it
   const previousVisibleState = globals.state.frontendLocalState.visibleState;
+  console.log(`previousVisibleTime ${previousVisibleState.startSec} - ${previousVisibleState.endSec}`);
   if (!(previousVisibleState.startSec === defaultTraceTime.startSec &&
-        previousVisibleState.endSec === defaultTraceTime.endSec) &&
-        (previousVisibleState.startSec >= traceStartSec &&
-        previousVisibleState.endSec <= traceEndSec)) {
+        previousVisibleState.endSec === defaultTraceTime.endSec)) {
     return [previousVisibleState.startSec, previousVisibleState.endSec];
   }
 
