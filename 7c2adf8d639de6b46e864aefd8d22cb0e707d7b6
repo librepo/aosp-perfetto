@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36883d05_3baee2e0",
+        "filename": "ui/src/common/query_result.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-01T13:42:25Z",
+      "side": 0,
+      "message": "errr. I swear that next CL was about to come anytime soon. XD",
+      "range": {
+        "startLine": 198,
+        "startChar": 20,
+        "endLine": 198,
+        "endChar": 29
+      },
+      "revId": "7c2adf8d639de6b46e864aefd8d22cb0e707d7b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
