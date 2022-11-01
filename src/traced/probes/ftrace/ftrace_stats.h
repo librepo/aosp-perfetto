@@ -55,6 +55,7 @@ struct FtraceStats {
   FtraceSetupErrors setup_errors;
   uint32_t kernel_symbols_parsed = 0;
   uint32_t kernel_symbols_mem_kb = 0;
+  bool preserve_ftrace_buffer = false;
 
   void Write(protos::pbzero::FtraceStats*) const;
 };
