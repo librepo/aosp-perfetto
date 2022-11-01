@@ -1,0 +1,6 @@
+
+"breakdown_name","cnt"
+"BrowserMainToRendererCompositor",1
+"EndActivateToSubmitCompositorFrame",1
+"RendererCompositorFinishedToEndActivate",1
+"RendererCompositorProcessing",1
