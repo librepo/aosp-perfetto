@@ -21,23 +21,41 @@ import {
   LogExistsKey,
 } from '../common/logs';
 import {NUM, STR} from '../common/query_result';
+import {LogFilteringCriteria} from '../common/state';
 import {fromNs, TimeSpan, toNsCeil, toNsFloor} from '../common/time';
 import {publishTrackData} from '../frontend/publish';
 
 import {Controller} from './controller';
-import {App} from './globals';
+import {App, globals} from './globals';
+
+async function constructFilteredLogs(
+    engine: Engine, logFilters: LogFilteringCriteria): Promise<void> {
+  await engine.query(`
+     begin transaction;
+
+     drop view if exists filtered_logs;
+
+     create view filtered_logs as
+     select *
+     from android_logs
+     where prio >= ${logFilters.minimumLevel};
+
+     commit;
+  `);
+}
 
 async function updateLogBounds(
     engine: Engine, span: TimeSpan): Promise<LogBounds> {
   const vizStartNs = toNsFloor(span.start);
   const vizEndNs = toNsCeil(span.end);
 
-  const countResult = await engine.query(`
-     select
+  const countResult = await engine.query(`select
       ifnull(min(ts), 0) as minTs,
       ifnull(max(ts), 0) as maxTs,
       count(ts) as countTs
-     from android_logs where ts >= ${vizStartNs} and ts <= ${vizEndNs}`);
+     from filtered_logs
+        where ts >= ${vizStartNs}
+        and ts <= ${vizEndNs}`);
 
   const countRow = countResult.firstRow({minTs: NUM, maxTs: NUM, countTs: NUM});
 
@@ -46,12 +64,12 @@ async function updateLogBounds(
   const total = countRow.countTs;
 
   const minResult = await engine.query(`
-     select ifnull(max(ts), 0) as maxTs from android_logs where ts < ${
+     select ifnull(max(ts), 0) as maxTs from filtered_logs where ts < ${
       vizStartNs}`);
   const startNs = minResult.firstRow({maxTs: NUM}).maxTs;
 
   const maxResult = await engine.query(`
-     select ifnull(min(ts), 0) as minTs from android_logs where ts > ${
+     select ifnull(min(ts), 0) as minTs from filtered_logs where ts > ${
       vizEndNs}`);
   const endNs = maxResult.firstRow({minTs: NUM}).minTs;
 
@@ -81,7 +99,7 @@ async function updateLogEntries(
           prio,
           ifnull(tag, '[NULL]') as tag,
           ifnull(msg, '[NULL]') as msg
-        from android_logs
+        from filtered_logs
         where ${vizSqlBounds}
         order by ts
         limit ${pagination.start}, ${pagination.count}
@@ -160,6 +178,8 @@ export class LogsController extends Controller<'main'> {
   private span: TimeSpan;
   private pagination: Pagination;
   private hasLogs = false;
+  private logFilteringCriteria:
+      LogFilteringCriteria = {minimumLevel: 0, tags: []};
 
   constructor(args: LogsControllerArgs) {
     super('main');
@@ -204,13 +224,13 @@ export class LogsController extends Controller<'main'> {
     const requestedPagination = new Pagination(offset, count);
     const oldPagination = this.pagination;
 
-    const needSpanUpdate = !oldSpan.equals(newSpan);
-    const needPaginationUpdate = !oldPagination.contains(requestedPagination);
+    const needBoundsUpdate = !oldSpan.equals(newSpan);
+    const needEntriesUpdate = !oldSpan.equals(newSpan) ||
+        !oldPagination.contains(requestedPagination);
 
-    // TODO(hjd): We could waste a lot of time queueing useless updates here.
-    // We should avoid enqueuing a request when one is in progress.
-    if (needSpanUpdate) {
+    const updateEntries = () => {
       this.span = newSpan;
+
       updateLogBounds(this.engine, newSpan).then((data) => {
         if (!newSpan.equals(this.span)) return;
         publishTrackData({
@@ -218,11 +238,10 @@ export class LogsController extends Controller<'main'> {
           data,
         });
       });
-    }
+    };
 
-    // TODO(hjd): We could waste a lot of time queueing useless updates here.
-    // We should avoid enqueuing a request when one is in progress.
-    if (needSpanUpdate || needPaginationUpdate) {
+    const updateBounds = () => {
+      this.span = newSpan;
       this.pagination = requestedPagination.grow(100);
 
       updateLogEntries(this.engine, newSpan, this.pagination).then((data) => {
@@ -232,8 +251,24 @@ export class LogsController extends Controller<'main'> {
           data,
         });
       });
-    }
+    };
 
-    return [];
+    const newFilteringCriteria =
+        this.logFilteringCriteria !== globals.state.logFilteringCriteria;
+
+    if (newFilteringCriteria) {
+      this.logFilteringCriteria = globals.state.logFilteringCriteria;
+      constructFilteredLogs(this.engine, this.logFilteringCriteria).then(() => {
+        updateEntries();
+        updateBounds();
+      });
+    } else {
+      if (needEntriesUpdate) {
+        updateEntries();
+      }
+      if (needBoundsUpdate) {
+        updateBounds();
+      }
+    }
   }
 }

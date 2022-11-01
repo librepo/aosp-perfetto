@@ -85,7 +85,7 @@ export const MAX_TIME = 180;
 // 19: Added visualisedArgs state.
 // 20: Refactored thread sorting order.
 // 21: Updated perf sample selection to include a ts range instead of single ts
-// 22: Add log selection kind.
+// 22. Add log filtering criteria for Android log entries.
 export const STATE_VERSION = 22;
 
 export const SCROLLING_TRACK_GROUP = 'ScrollingTracks';
@@ -474,6 +474,12 @@ export interface NonSerializableState {
   pivotTableRedux: PivotTableReduxState;
 }
 
+export interface LogFilteringCriteria {
+  minimumLevel: number;
+  text?: string;
+  tags: string[];
+}
+
 export interface State {
   version: number;
   currentEngineId?: string;
@@ -562,6 +568,9 @@ export interface State {
   // using permalink. Can be used to store those parts of the state that can't
   // be serialized at the moment, such as ES6 Set and Map.
   nonSerializableState: NonSerializableState;
+
+  // Android logs filtering state.
+  logFilteringCriteria: LogFilteringCriteria;
 }
 
 export const defaultTraceTime = {
