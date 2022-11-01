@@ -138,9 +138,10 @@ bool HardResetFtraceState() {
 // static
 std::unique_ptr<FtraceController> FtraceController::Create(
     base::TaskRunner* runner,
-    Observer* observer) {
+    Observer* observer,
+    bool preserve_ftrace_buffer) {
   std::unique_ptr<FtraceProcfs> ftrace_procfs =
-      FtraceProcfs::CreateGuessingMountPoint();
+      FtraceProcfs::CreateGuessingMountPoint("", preserve_ftrace_buffer);
 
   if (!ftrace_procfs)
     return nullptr;
@@ -171,16 +172,17 @@ std::unique_ptr<FtraceController> FtraceController::Create(
   std::unique_ptr<FtraceConfigMuxer> model =
       std::unique_ptr<FtraceConfigMuxer>(new FtraceConfigMuxer(
           ftrace_procfs.get(), table.get(), std::move(syscalls), vendor_evts));
-  return std::unique_ptr<FtraceController>(
-      new FtraceController(std::move(ftrace_procfs), std::move(table),
-                           std::move(model), runner, observer));
+  return std::unique_ptr<FtraceController>(new FtraceController(
+      std::move(ftrace_procfs), std::move(table), std::move(model), runner,
+      observer, preserve_ftrace_buffer));
 }
 
 FtraceController::FtraceController(std::unique_ptr<FtraceProcfs> ftrace_procfs,
                                    std::unique_ptr<ProtoTranslationTable> table,
                                    std::unique_ptr<FtraceConfigMuxer> model,
                                    base::TaskRunner* task_runner,
-                                   Observer* observer)
+                                   Observer* observer,
+                                   bool preserve_ftrace_buffer)
     : task_runner_(task_runner),
       observer_(observer),
       symbolizer_(new LazyKernelSymbolizer()),
@@ -188,6 +190,7 @@ FtraceController::FtraceController(std::unique_ptr<FtraceProcfs> ftrace_procfs,
       table_(std::move(table)),
       ftrace_config_muxer_(std::move(model)),
       ftrace_clock_snapshot_(new FtraceClockSnapshot()),
+      preserve_ftrace_buffer_(preserve_ftrace_buffer),
       weak_factory_(this) {}
 
 FtraceController::~FtraceController() {
@@ -475,6 +478,7 @@ void FtraceController::DumpFtraceStats(FtraceStats* stats) {
     stats->kernel_symbols_mem_kb =
         static_cast<uint32_t>(symbol_map->size_bytes() / 1024);
   }
+  stats->preserve_ftrace_buffer = preserve_ftrace_buffer_;
 }
 
 void FtraceController::MaybeSnapshotFtraceClock() {

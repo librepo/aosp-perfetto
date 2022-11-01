@@ -18,7 +18,7 @@ syntax = "proto2";
 
 package perfetto.protos;
 
-// Next id: 23.
+// Next id: 24.
 message FtraceConfig {
   repeated string ftrace_events = 1;
   repeated string atrace_categories = 2;
@@ -152,4 +152,8 @@ message FtraceConfig {
   // * Available only on debuggable builds.
   // * Introduced in: Android U.
   repeated string function_graph_roots = 21;
+
+  // Does not clear ftrace buffers before the start of the program, can be
+  // useful gathering boot traces.
+  optional bool preserve_ftrace_buffer = 23;
 }
