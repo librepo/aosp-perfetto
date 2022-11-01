@@ -33,6 +33,24 @@
       "message": "Makes sense, thanks. Did this cause flakes? 😊",
       "revId": "448bf71741a109615281ae6853f380e13ccb0ccc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "254056ce_7374f066",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2022-11-01T17:14:12Z",
+      "side": 1,
+      "message": "I discovered this while debugging background tracing. Not sure if some of the test flakes might have the same reason.\n\nThe problem is with two track_event datasources in different namespaces (Chrome and V8). When they have the same config, everything works fine. But if one of the sessions was adopted from startup session, and the other wasn\u0027t, their configs differ and the second datasource is left in some kind of unconfigured state.",
+      "parentUuid": "e411adde_957abd6c",
+      "revId": "448bf71741a109615281ae6853f380e13ccb0ccc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
