@@ -50,6 +50,29 @@
       "message": "ptal, thanks!",
       "revId": "561f58f086c91d73ca3939ef91a58e12dd465cc5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc156927_fd3fa563",
+        "filename": "ui/src/common/query_result.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-01T13:29:49Z",
+      "side": 1,
+      "message": "What is the use case you have in mind?\n\nI wonder if it will be less confusing to have an async iterator which will transparently handle waiting for the next row rather than having to stitch multiple waitMoreRows() manually?",
+      "range": {
+        "startLine": 186,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 0
+      },
+      "revId": "561f58f086c91d73ca3939ef91a58e12dd465cc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
