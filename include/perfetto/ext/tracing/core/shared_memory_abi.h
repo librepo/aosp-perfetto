@@ -351,7 +351,7 @@ class SharedMemoryABI {
     Chunk(const Chunk&) = delete;
     Chunk operator=(const Chunk&) = delete;
     Chunk(Chunk&&) noexcept;
-    Chunk& operator=(Chunk&&);
+    Chunk& operator=(Chunk&&) noexcept;
 
     uint8_t* begin() const { return begin_; }
     uint8_t* end() const { return begin_ + size_; }
@@ -456,7 +456,7 @@ class SharedMemoryABI {
   size_t size() const { return size_; }
   size_t page_size() const { return page_size_; }
   size_t num_pages() const { return num_pages_; }
-  bool is_valid() { return num_pages() > 0; }
+  bool is_valid() const { return num_pages() > 0; }
 
   uint8_t* page_start(size_t page_idx) {
     PERFETTO_DCHECK(page_idx < num_pages_);
