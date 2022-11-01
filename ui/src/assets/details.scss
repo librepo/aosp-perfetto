@@ -411,6 +411,17 @@
     background-color: white;
     color: #3c4b5d;
     padding: 5px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .log-filters {
+    display: flex;
+    justify-content: left;
+
+    .log-label {
+      padding-right: 0.35rem;
+    }
   }
 
   header.stale {
