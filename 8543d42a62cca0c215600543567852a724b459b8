@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df621d58_f1e0fd54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-01T10:58:52Z",
+      "side": 1,
+      "message": "Thanks! Left a few comments :)",
+      "revId": "8543d42a62cca0c215600543567852a724b459b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c295098d_dd50c57b",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-01T10:58:52Z",
+      "side": 1,
+      "message": "We have to bump this every-time we edit the state interface unfortunately.",
+      "range": {
+        "startLine": 89,
+        "startChar": 13,
+        "endLine": 89,
+        "endChar": 31
+      },
+      "revId": "8543d42a62cca0c215600543567852a724b459b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61024ea9_3d32c6fe",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-01T10:58:52Z",
+      "side": 1,
+      "message": "It seems like we\u0027re going to add a bunch of extra filtering state and options (e.g. the regex filtering etc). Maybe we should anticipate that here at least in state definition to avoid a lot of churn as we implement those features.",
+      "range": {
+        "startLine": 566,
+        "startChar": 0,
+        "endLine": 567,
+        "endChar": 19
+      },
+      "revId": "8543d42a62cca0c215600543567852a724b459b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af510329_d68bb41b",
+        "filename": "ui/src/controller/logs_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-01T10:58:52Z",
+      "side": 1,
+      "message": "Can we pass `logLevel` into this function rather than accessing globals directly?\n\nBeyond the code health issue of avoiding global variables ending up coupling everything together (more than they already do) - there is a problem using global variables in async functions.\n\nThe issue is that if you do something like:\n\n```\nconsole.log(globals.foo);\nawait somethingThatTakesALongTime();\nconsole.log(globals.foo);\n```\n\n`globals.foo` can be changed while we\u0027re waiting for `somethingThatTakesALongTime`. This makes the code hard to reason about and debug.",
+      "range": {
+        "startLine": 42,
+        "startChar": 22,
+        "endLine": 42,
+        "endChar": 44
+      },
+      "revId": "8543d42a62cca0c215600543567852a724b459b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e7969fb_05016479",
+        "filename": "ui/src/controller/logs_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-01T10:58:52Z",
+      "side": 1,
+      "message": "dito here",
+      "range": {
+        "startLine": 88,
+        "startChar": 22,
+        "endLine": 88,
+        "endChar": 44
+      },
+      "revId": "8543d42a62cca0c215600543567852a724b459b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f401cd6_cd9e6d0a",
+        "filename": "ui/src/controller/logs_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-01T10:58:52Z",
+      "side": 1,
+      "message": "Keeping the conditions here and above in sync will get harder as we add more conditions here. Maybe we should extract a view for this?",
+      "revId": "8543d42a62cca0c215600543567852a724b459b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55f0a848_85efd19a",
+        "filename": "ui/src/controller/logs_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-01T10:58:52Z",
+      "side": 1,
+      "message": "Rather than continuing to grow these boolean expression maybe we could change it so that there is just one boolean for each of the ifs.\n\nFor example `needEntriesUpdate` and `needBoundsUpdate`. Then these could be computed at the top which would be easier to read.",
+      "range": {
+        "startLine": 232,
+        "startChar": 8,
+        "endLine": 232,
+        "endChar": 67
+      },
+      "revId": "8543d42a62cca0c215600543567852a724b459b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

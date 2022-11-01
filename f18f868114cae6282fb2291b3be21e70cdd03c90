@@ -16,6 +16,29 @@
       "message": "Please take a look.",
       "revId": "f18f868114cae6282fb2291b3be21e70cdd03c90",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d19a73e_bfc3a6ee",
+        "filename": "ui/src/frontend/logs_filters.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-01T10:58:52Z",
+      "side": 1,
+      "message": "nit: 2022",
+      "range": {
+        "startLine": 1,
+        "startChar": 21,
+        "endLine": 1,
+        "endChar": 22
+      },
+      "revId": "f18f868114cae6282fb2291b3be21e70cdd03c90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
