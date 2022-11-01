@@ -18,6 +18,7 @@
 
 #include <stdlib.h>
 
+#include "perfetto/base/logging.h"
 #include "perfetto/base/task_runner.h"
 #include "perfetto/base/time.h"
 #include "perfetto/ext/base/string_utils.h"
@@ -29,6 +30,11 @@
 #include "protos/perfetto/trace/statsd/statsd_atom.pbzero.h"
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
 #include "protos/third_party/statsd/shell_config.pbzero.h"
+
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID) && \
+    PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD)
+#include "src/traced/probes/statsd_client/statsd_binder_backend.h"
+#endif
 
 using ::perfetto::protos::pbzero::StatsdPullAtomConfig;
 using ::perfetto::protos::pbzero::StatsdShellSubscription;
@@ -71,7 +77,7 @@ void AddPushAtoms(protozero::RepeatedFieldIterator<int32_t> it,
 
 // Exec "cmd stats data-subscribe" and read/write stdin/stdout. This is
 // the only way to make this work when side loading but for in tree
-// builds this causes to many denials:
+// builds this causes too many denials:
 // avc: denied { execute_no_trans } for comm="traced_probes"
 // path="/system/bin/cmd" dev="dm-0" ino=200 scontext=u:r:traced_probes:s0
 // tcontext=u:object_r:system_file:s0 tclass=file permissive=1 avc: denied {
@@ -102,8 +108,8 @@ ExecStatsdBackend::ExecStatsdBackend(std::string input,
   subprocess_.args.stdin_mode = base::Subprocess::InputMode::kBuffer;
   subprocess_.args.stdout_mode = base::Subprocess::OutputMode::kFd;
   subprocess_.args.stderr_mode = base::Subprocess::OutputMode::kInherit;
-  subprocess_.args.input = std::move(input_);
-  subprocess_.args.out_fd = std::move(output_wr_);
+  subprocess_.args.input = input;
+  subprocess_.args.out_fd = TakeOutput();
   subprocess_.Start();
   // Have to Poll at least once so the subprocess has a chance to
   // consume the input.
@@ -118,16 +124,19 @@ ExecStatsdBackend::~ExecStatsdBackend() = default;
 
 std::unique_ptr<StatsdBackend> GetStatsdBackend(std::string in,
                                                 base::ScopedFile&& out) {
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID) && \
+    PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD)
+  PERFETTO_ELOG("BinderStatsdBackend");
+  return std::unique_ptr<StatsdBackend>(
+      new BinderStatsdBackend(std::move(in), std::move(out)));
+#else
+  PERFETTO_ELOG("ExecStatsdBackend");
   return std::unique_ptr<StatsdBackend>(
       new ExecStatsdBackend(std::move(in), std::move(out)));
+#endif
 }
 
 }  // namespace
-
-StatsdBackend::StatsdBackend(std::string input, base::ScopedFile output_wr)
-    : input_(std::move(input)), output_wr_(std::move(output_wr)) {}
-
-StatsdBackend::~StatsdBackend() = default;
 
 SizetPrefixedMessageReader::SizetPrefixedMessageReader()
     : RingBufferMessageReader() {}
@@ -173,12 +182,14 @@ StatsdDataSource::StatsdDataSource(base::TaskRunner* task_runner,
       weak_factory_(this) {}
 
 StatsdDataSource::~StatsdDataSource() {
+  PERFETTO_ELOG("StatsdDataSource::~StatsdDataSource");
   if (output_.rd) {
     task_runner_->RemoveFileDescriptorWatch(output_.rd.get());
   }
 }
 
 void StatsdDataSource::Start() {
+  PERFETTO_ELOG("StatsdDataSource::Start");
   // Don't bother actually connecting to statsd if no pull/push atoms
   // were configured:
   if (shell_subscription_.empty()) {
@@ -196,8 +207,6 @@ void StatsdDataSource::Start() {
   memcpy(&input[0], &size, sizeof(size));
   memcpy(&input[0] + sizeof(size), body.data(), size);
 
-  backend_ = GetStatsdBackend(std::move(input), std::move(output_.wr));
-
   // Watch is removed on destruction.
   auto weak_this = weak_factory_.GetWeakPtr();
   task_runner_->AddFileDescriptorWatch(output_.rd.get(), [weak_this] {
@@ -205,6 +214,8 @@ void StatsdDataSource::Start() {
       weak_this->OnStatsdWakeup();
     }
   });
+
+  backend_ = GetStatsdBackend(std::move(input), std::move(output_.wr));
 }
 
 // Once the pipe is available to read we want to drain it but we need
@@ -219,6 +230,8 @@ void StatsdDataSource::Start() {
 //    - No data = we're finished so unset read_in_progress_
 //    - Some data so PostTask another DoRead.
 void StatsdDataSource::OnStatsdWakeup() {
+  PERFETTO_ELOG("StatsdDataSource::OnStatsdWakeup() read_in_progress_=%d",
+                read_in_progress_);
   if (read_in_progress_) {
     return;
   }
@@ -229,7 +242,9 @@ void StatsdDataSource::OnStatsdWakeup() {
 // Do a single read. If there is potentially more data to read schedule
 // another DoRead.
 void StatsdDataSource::DoRead() {
+  PERFETTO_ELOG("DoRead");
   PERFETTO_CHECK(read_in_progress_);
+  PERFETTO_CHECK(output_.rd);
 
   uint8_t data[4098];
   // Read into the static buffer
@@ -242,10 +257,12 @@ void StatsdDataSource::DoRead() {
     read_in_progress_ = false;
     return;
   } else if (rd == 0) {
+    PERFETTO_ELOG("StatsdDataSource::DoRead() EOF");
     // EOF so clean everything up.
     read_in_progress_ = false;
     task_runner_->RemoveFileDescriptorWatch(output_.rd.get());
     backend_.reset();
+    return;
   }
 
   buffer_.Append(data, static_cast<size_t>(rd));
