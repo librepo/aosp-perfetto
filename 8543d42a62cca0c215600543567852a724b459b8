@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e65eb3e7_32c0a6a8",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-11-01T16:24:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c295098d_dd50c57b",
+      "range": {
+        "startLine": 89,
+        "startChar": 13,
+        "endLine": 89,
+        "endChar": 31
+      },
+      "revId": "8543d42a62cca0c215600543567852a724b459b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61024ea9_3d32c6fe",
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "141e122f_f9aaa9f6",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-11-01T16:24:08Z",
+      "side": 1,
+      "message": "I\u0027ve added an interface `LogFilteringCriteria` which will contain all filters.",
+      "parentUuid": "61024ea9_3d32c6fe",
+      "range": {
+        "startLine": 566,
+        "startChar": 0,
+        "endLine": 567,
+        "endChar": 19
+      },
+      "revId": "8543d42a62cca0c215600543567852a724b459b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "af510329_d68bb41b",
         "filename": "ui/src/controller/logs_controller.ts",
         "patchSetId": 4
@@ -77,6 +125,30 @@
       "writtenOn": "2022-11-01T10:58:52Z",
       "side": 1,
       "message": "Can we pass `logLevel` into this function rather than accessing globals directly?\n\nBeyond the code health issue of avoiding global variables ending up coupling everything together (more than they already do) - there is a problem using global variables in async functions.\n\nThe issue is that if you do something like:\n\n```\nconsole.log(globals.foo);\nawait somethingThatTakesALongTime();\nconsole.log(globals.foo);\n```\n\n`globals.foo` can be changed while we\u0027re waiting for `somethingThatTakesALongTime`. This makes the code hard to reason about and debug.",
+      "range": {
+        "startLine": 42,
+        "startChar": 22,
+        "endLine": 42,
+        "endChar": 44
+      },
+      "revId": "8543d42a62cca0c215600543567852a724b459b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "979dc7bc_d68a6e98",
+        "filename": "ui/src/controller/logs_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-11-01T16:24:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af510329_d68bb41b",
       "range": {
         "startLine": 42,
         "startChar": 22,
@@ -129,6 +201,48 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "817d872c_01e0b729",
+        "filename": "ui/src/controller/logs_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-11-01T16:24:08Z",
+      "side": 1,
+      "message": "Extracted a view that filters log entries.",
+      "parentUuid": "7f401cd6_cd9e6d0a",
+      "revId": "8543d42a62cca0c215600543567852a724b459b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0204ba56_5d0e1127",
+        "filename": "ui/src/controller/logs_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-11-01T16:24:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e7969fb_05016479",
+      "range": {
+        "startLine": 88,
+        "startChar": 22,
+        "endLine": 88,
+        "endChar": 44
+      },
+      "revId": "8543d42a62cca0c215600543567852a724b459b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "55f0a848_85efd19a",
         "filename": "ui/src/controller/logs_controller.ts",
         "patchSetId": 4
@@ -140,6 +254,30 @@
       "writtenOn": "2022-11-01T10:58:52Z",
       "side": 1,
       "message": "Rather than continuing to grow these boolean expression maybe we could change it so that there is just one boolean for each of the ifs.\n\nFor example `needEntriesUpdate` and `needBoundsUpdate`. Then these could be computed at the top which would be easier to read.",
+      "range": {
+        "startLine": 232,
+        "startChar": 8,
+        "endLine": 232,
+        "endChar": 67
+      },
+      "revId": "8543d42a62cca0c215600543567852a724b459b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d60e673_ecab1345",
+        "filename": "ui/src/controller/logs_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-11-01T16:24:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55f0a848_85efd19a",
       "range": {
         "startLine": 232,
         "startChar": 8,
