@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa448a39_ab1e327d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-02T20:29:52Z",
+      "side": 1,
+      "message": "Some initial comments.",
+      "revId": "6b3cb11fbb8ad965a7822754884cf1df229f06b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1af6be87_4db1f993",
+        "filename": "src/trace_processor/sqlite/functions/import.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-02T20:29:52Z",
+      "side": 1,
+      "message": "Don\u0027t we need to replace all / with . instead?",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 0
+      },
+      "revId": "6b3cb11fbb8ad965a7822754884cf1df229f06b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bfede11_7207c93d",
+        "filename": "src/trace_processor/sqlite/functions/import.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-02T20:29:52Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be a check: we should return an error instead.",
+      "range": {
+        "startLine": 71,
+        "startChar": 44,
+        "endLine": 72,
+        "endChar": 35
+      },
+      "revId": "6b3cb11fbb8ad965a7822754884cf1df229f06b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be0946ca_8082a7f6",
+        "filename": "src/trace_processor/stdlib/android/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-02T20:29:52Z",
+      "side": 1,
+      "message": "Seems like there\u0027s some mixing of stuff across CLs which needs to be fixed.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 1
+      },
+      "revId": "6b3cb11fbb8ad965a7822754884cf1df229f06b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "007852ac_fad3c36f",
+        "filename": "src/trace_processor/stdlib/utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-02T20:29:52Z",
+      "side": 1,
+      "message": "Please create an stdlib namespace.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 27
+      },
+      "revId": "6b3cb11fbb8ad965a7822754884cf1df229f06b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c94adb20_dee8c14a",
+        "filename": "src/trace_processor/stdlib/utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-02T20:29:52Z",
+      "side": 1,
+      "message": "nit: remove?",
+      "range": {
+        "startLine": 43,
+        "startChar": 54,
+        "endLine": 45,
+        "endChar": 77
+      },
+      "revId": "6b3cb11fbb8ad965a7822754884cf1df229f06b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e52902f0_3fbd5c0c",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-02T20:29:52Z",
+      "side": 1,
+      "message": "I don\u0027t understand this. Don\u0027t you need a new RegisterLibrary function instead of using metrics?",
+      "range": {
+        "startLine": 727,
+        "startChar": 0,
+        "endLine": 730,
+        "endChar": 3
+      },
+      "revId": "6b3cb11fbb8ad965a7822754884cf1df229f06b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
