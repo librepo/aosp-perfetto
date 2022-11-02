@@ -1274,6 +1274,8 @@ perfetto_filegroup(
         "src/trace_processor/sqlite/functions/create_function_internal.h",
         "src/trace_processor/sqlite/functions/create_view_function.cc",
         "src/trace_processor/sqlite/functions/create_view_function.h",
+        "src/trace_processor/sqlite/functions/import.cc",
+        "src/trace_processor/sqlite/functions/import.h",
         "src/trace_processor/sqlite/functions/pprof_functions.cc",
         "src/trace_processor/sqlite/functions/pprof_functions.h",
         "src/trace_processor/sqlite/functions/register_function.cc",
@@ -1323,6 +1325,9 @@ perfetto_filegroup(
 # GN target: //src/trace_processor/stdlib:stdlib
 perfetto_filegroup(
     name = "src_trace_processor_stdlib_stdlib",
+    srcs = [
+        "src/trace_processor/stdlib/utils.h",
+    ],
 )
 
 # GN target: //src/trace_processor/storage:storage

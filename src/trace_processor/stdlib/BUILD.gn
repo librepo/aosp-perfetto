@@ -15,6 +15,7 @@
 import("../../../gn/perfetto.gni")
 
 if (enable_perfetto_trace_processor_sqlite) {
+  sources = [ "utils.h" ]
   source_set("stdlib") {
     deps = [ "android:gen_amalgamated_lib" ]
   }
