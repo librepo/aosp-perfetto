@@ -39,6 +39,30 @@
       },
       "revId": "c08ca908889b9282407ce4f849e8870cdbe39b92",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d0e5102_8b15b888",
+        "filename": "ui/src/frontend/perf.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-11-02T16:03:47Z",
+      "side": 1,
+      "message": "I\u0027m not sure it matters that much, but since it\u0027s a somewhat hot path, I prefer to have if and subtraction since modulo might be more expensive",
+      "parentUuid": "ecb4c06e_71ea20b9",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 7
+      },
+      "revId": "c08ca908889b9282407ce4f849e8870cdbe39b92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
