@@ -16,6 +16,138 @@
       "message": "Ptal.",
       "revId": "e0aa4b4fb8bcf7ecdf4dffc5876baf711c70c793",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2360e3c2_039f1375",
+        "filename": "ui/src/assets/details.scss",
+        "patchSetId": 7
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-02T15:29:07Z",
+      "side": 1,
+      "message": "The layout looks a bit odd: https://screenshot.googleplex.com/7vRFzpcKBHfSRqW\n\nCould we have it so that this (and all future widgets) are in a \u0027right aligned\u0027 section? So title is on the left and filters on the right a bit like this: https://screenshot.googleplex.com/knpEyPRLHxvSjdS",
+      "range": {
+        "startLine": 414,
+        "startChar": 0,
+        "endLine": 416,
+        "endChar": 0
+      },
+      "revId": "e0aa4b4fb8bcf7ecdf4dffc5876baf711c70c793",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e25fd5ea_cf755d3b",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-02T15:29:07Z",
+      "side": 1,
+      "message": "22 is the current state version: https://source.corp.google.com/android/external/perfetto/ui/src/common/state.ts;l\u003d88?q\u003d%22Updated%20perf%20sample%20selection%20to%20include%20a%20ts%20range%20instead%20of%20s%22\u0026sq\u003dpackage:android$%20f:external%2Fperfetto\n\nWe need to increment it and add the line rather than editing the current one",
+      "range": {
+        "startLine": 89,
+        "startChar": 29,
+        "endLine": 89,
+        "endChar": 31
+      },
+      "revId": "e0aa4b4fb8bcf7ecdf4dffc5876baf711c70c793",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5106af15_9bd1e704",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-02T15:29:07Z",
+      "side": 1,
+      "message": "Thanks for making the interface!\n\nsmall nit: Can leave the other actual *keys* for that interface till later CLs in case they change?",
+      "range": {
+        "startLine": 479,
+        "startChar": 0,
+        "endLine": 480,
+        "endChar": 17
+      },
+      "revId": "e0aa4b4fb8bcf7ecdf4dffc5876baf711c70c793",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49a17464_7fce0c18",
+        "filename": "ui/src/controller/logs_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-02T15:29:07Z",
+      "side": 1,
+      "message": "As discussed in meeting lets not do this here because\n- we don\u0027t do it anywhere else\n- queries are naturally serialised since they are singled threaded",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 23
+      },
+      "revId": "e0aa4b4fb8bcf7ecdf4dffc5876baf711c70c793",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cea0105_07d16674",
+        "filename": "ui/src/controller/logs_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-02T15:29:07Z",
+      "side": 1,
+      "message": "nit: update this comment",
+      "revId": "e0aa4b4fb8bcf7ecdf4dffc5876baf711c70c793",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "346853e7_4566b94c",
+        "filename": "ui/src/controller/logs_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-02T15:29:07Z",
+      "side": 1,
+      "message": "As mentioned in the meeting could we move this into an async method so we have to chain the thens()",
+      "range": {
+        "startLine": 261,
+        "startChar": 6,
+        "endLine": 261,
+        "endChar": 27
+      },
+      "revId": "e0aa4b4fb8bcf7ecdf4dffc5876baf711c70c793",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

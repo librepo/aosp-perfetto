@@ -241,6 +241,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab3709a3_09a6ed6c",
+        "filename": "ui/src/controller/logs_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-02T15:29:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "817d872c_01e0b729",
+      "revId": "8543d42a62cca0c215600543567852a724b459b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55f0a848_85efd19a",

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d42c20cb_bf192222",
+        "filename": "ui/src/controller/logs_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-02T15:29:07Z",
+      "side": 0,
+      "message": "I think unless I misunderstand something the new code does not fix this todo? It seems like you could still queue queries arbitrarily",
+      "range": {
+        "startLine": 222,
+        "startChar": 0,
+        "endLine": 224,
+        "endChar": 67
+      },
+      "revId": "60ed92afbe2064939e1f17533a072d0784b72254",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
