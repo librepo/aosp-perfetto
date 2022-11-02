@@ -63,6 +63,30 @@
       },
       "revId": "c08ca908889b9282407ce4f849e8870cdbe39b92",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d9711f1_3ec56855",
+        "filename": "ui/src/frontend/perf.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-02T17:16:40Z",
+      "side": 1,
+      "message": "heh in C++ I would have said modulo would be cheaper which is why I suggested it.\n\n```\nhjd@hjd-macbookpro3 ~/s/2022-11-02-mod\u003e node bench.js\nmodulo x 155,647,299 ops/sec ±0.14% (102 runs sampled)\nbranch x 154,469,204 ops/sec ±0.44% (101 runs sampled)\nFastest is modulo\nhjd@hjd-macbookpro3 ~/s/2022-11-02-mod\u003e cat bench.js\nvar Benchmark \u003d require(\u0027benchmark\u0027);\nvar suite \u003d new Benchmark.Suite;\n\nlet a1 \u003d [1, 2, 3, 4, 5, 6, 7, 9, 0];\nlet a2 \u003d [1, 2, 3, 4, 5, 6, 7, 9, 0];\nlet i1 \u003d 0;\nlet i2 \u003d 0;\n\n// add tests\nsuite\n.add(\u0027modulo\u0027, function() {\n  a1[i1] \u003d i1\n  i1 \u003d (i1 + 1) % a1.length;\n})\n.add(\u0027branch\u0027, function() {\n  a2[i2++] \u003d i2\n  if (i2 \u003e\u003d a2.length) {\n    i2 \u003d 0;\n  }\n})\n.on(\u0027cycle\u0027, function(event) {\n  console.log(String(event.target));\n})\n.on(\u0027complete\u0027, function() {\n  console.log(\u0027Fastest is \u0027 + this.filter(\u0027fastest\u0027).map(\u0027name\u0027));\n})\n// run async\n.run({ \u0027async\u0027: true });\n```\n...turns out in V8 they are basically the same :P\n\nanyway either way is fine",
+      "parentUuid": "5d0e5102_8b15b888",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 7
+      },
+      "revId": "c08ca908889b9282407ce4f849e8870cdbe39b92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
