@@ -166,6 +166,13 @@ custom_actions = {
         gen_amalgamated_stdlib,
 }
 
+custom_actions = {
+    gn_utils.GEN_VERSION_TARGET:
+        gen_version_header,
+    '//src/trace_processor/stdlib:gen_amalgamated_stdlib':
+        gen_amalgamated_stdlib,
+}
+
 # ------------------------------------------------------------------------------
 # End of configuration.
 # ------------------------------------------------------------------------------
