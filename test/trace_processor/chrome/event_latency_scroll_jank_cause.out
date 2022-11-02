@@ -1,0 +1,6 @@
+
+"event_type","ts","dur","jank","next_jank","next_jank_delta_durs_ns","next_jank_delta_dur_pct","next_jank_causes","next_jank_causing_breakdown_ts","next_jank_causing_breakdown_durs","next_jank_delta_durs_ns","prev_jank","prev_jank_delta_dur_pct","prev_jank_causes","prev_jank_causing_breakdown_ts","prev_jank_causing_breakdown_durs","prev_jank_delta_durs_ns"
+"GESTURE_SCROLL_UPDATE",3107578535792897,39440000,1,1,"4239000",88.867925,"BrowserMainToRendererCompositor","3107578540612897","531000","4239000","[NULL]","[NULL]","[NULL]","[NULL]","[NULL]","[NULL]"
+"INERTIAL_GESTURE_SCROLL_UPDATE",3107579191373897,35485000,1,"[NULL]","[NULL]","[NULL]","[NULL]","[NULL]","[NULL]","[NULL]",1,43.298969,"RendererCompositorFinishedToEndActivate","3107579201360897","385000","294000"
+"INERTIAL_GESTURE_SCROLL_UPDATE",3107579600751897,43838000,1,"[NULL]","[NULL]","[NULL]","[NULL]","[NULL]","[NULL]","[NULL]",1,27.853881,"EndActivateToSubmitCompositorFrame","3107579610964897","158000","61000"
+"INERTIAL_GESTURE_SCROLL_UPDATE",3107580143766897,35454000,1,"[NULL]","[NULL]","[NULL]","[NULL]","[NULL]","[NULL]","[NULL]",1,67.307692,"RendererCompositorProcessing","3107580153761897","119000","245000"
