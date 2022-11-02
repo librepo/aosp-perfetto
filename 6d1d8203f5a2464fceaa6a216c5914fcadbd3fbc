@@ -3,6 +3,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "31694bec_c91d629c",
+        "filename": "BUILD",
+        "patchSetId": 3
+      },
+      "lineNbr": 1219,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-02T11:45:29Z",
+      "side": 0,
+      "message": "This disappearing doesn\u0027t seem right?",
+      "range": {
+        "startLine": 1219,
+        "startChar": 12,
+        "endLine": 1219,
+        "endChar": 71
+      },
+      "revId": "6d1d8203f5a2464fceaa6a216c5914fcadbd3fbc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1eb8837_e5385468",
+        "filename": "tools/gen_amalgamated_sql_files.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-02T11:45:29Z",
+      "side": 0,
+      "message": "I would actually call this gen_amalgameted_sql - the files is misleading as you\u0027re actually just producing a single file.",
+      "revId": "6d1d8203f5a2464fceaa6a216c5914fcadbd3fbc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b320529c_34063ef9",
         "filename": "tools/gen_amalgamated_sql_metrics.py",
         "patchSetId": 2
