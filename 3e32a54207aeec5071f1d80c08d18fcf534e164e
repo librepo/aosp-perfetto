@@ -165,6 +165,30 @@
       },
       "revId": "3e32a54207aeec5071f1d80c08d18fcf534e164e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "659d1bb9_b68272b6",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-11-02T13:44:00Z",
+      "side": 1,
+      "message": "Yes, thanks for the analysis. You\u0027re right, FtraceStats today are parsed with the rest of the ftrace packets, after begin sorted, so they might be parsed after the first \"boot\" packet.\n\nI consulted Lalit (the trace processor expert in our team) and it looks like processing FtraceStats should be done before sorting (it just makes sense for other reasons as well).\n\nWith https://r.android.com/2281451 (we\u0027re going to submit this today), FtraceStats should be parsed immediately, so the current approach you\u0027re having should work.",
+      "parentUuid": "81ede4f5_2f569281",
+      "range": {
+        "startLine": 606,
+        "startChar": 0,
+        "endLine": 606,
+        "endChar": 44
+      },
+      "revId": "3e32a54207aeec5071f1d80c08d18fcf534e164e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
