@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f93bf635_10c43338",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-02T14:43:52Z",
+      "side": 1,
+      "message": "Thanks for fixing this and adding tests!",
+      "revId": "c08ca908889b9282407ce4f849e8870cdbe39b92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecb4c06e_71ea20b9",
+        "filename": "ui/src/frontend/perf.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-02T14:43:52Z",
+      "side": 1,
+      "message": "nit: `this._ptr \u003d this._ptr % this.buffer.length;`\n(or `this._ptr \u003d (this._ptr + 1) % this.buffer.length;`)\ncan save on an `if`.\n\nIf you like but up to you.",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 7
+      },
+      "revId": "c08ca908889b9282407ce4f849e8870cdbe39b92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
