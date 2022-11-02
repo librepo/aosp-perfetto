@@ -175,7 +175,8 @@ int BusyThreadsMain(int argc, char** argv) {
 
   int64_t tstart = base::GetWallTimeNs().count();
   for (int i = 0; i < num_threads; i++) {
-    std::thread th(BusyWait, tstart, period_us, busy_us, thread_name_count);
+    std::thread th(BusyWait, std::ref(tstart), std::ref(period_us),
+                   std::ref(busy_us), std::ref(thread_name_count));
     th.detach();
   }
   PERFETTO_LOG("Threads spawned, Ctrl-C to stop.");
