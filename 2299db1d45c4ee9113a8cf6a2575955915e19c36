@@ -16,6 +16,87 @@
       "message": "pta(nother)l, thanks!",
       "revId": "2299db1d45c4ee9113a8cf6a2575955915e19c36",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96d8250b_52751a4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-11-02T18:36:14Z",
+      "side": 1,
+      "message": "Treehugger is failing to build, but other than that and a couple of minor comments, LGTM, thanks!",
+      "parentUuid": "c80c425b_1806f804",
+      "revId": "2299db1d45c4ee9113a8cf6a2575955915e19c36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd18de0e_60ce0f72",
+        "filename": "src/android_internal/statsd_cmd.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-11-02T18:36:14Z",
+      "side": 1,
+      "message": "It\u0027s a little bit unclear to me when this function takes ownership of the `in` and `out` fds.\n\nIn the first `return false;`, the function doesn\u0027t take ownership of the fds (but the caller doesn\u0027t handle that, if I\u0027m not mistaken).\n\nIn the second `return false;`, I\u0027m not sure.\n\nIn any case, would you mind adding a comment on the function declaration to clarify what\u0027s happening?\n\nThanks!",
+      "revId": "2299db1d45c4ee9113a8cf6a2575955915e19c36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "875cdc16_3c7d573f",
+        "filename": "src/traced/probes/statsd_client/statsd_backend.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-11-02T18:36:14Z",
+      "side": 1,
+      "message": "const std::string\u0026",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 13
+      },
+      "revId": "2299db1d45c4ee9113a8cf6a2575955915e19c36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "262dd946_c9002fef",
+        "filename": "src/traced/probes/statsd_client/statsd_backend.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-11-02T18:36:14Z",
+      "side": 1,
+      "message": "My personal preference would be to move these in the derived class, if needed.\n\nIt looks like input_ is not needed in any of the derived classes (the param is only used in the constructors), for example.\n\nDerived classes constructors can take different params than the base class.\n\nBut that\u0027s just my personal preference, also fine as it is.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 30
+      },
+      "revId": "2299db1d45c4ee9113a8cf6a2575955915e19c36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
