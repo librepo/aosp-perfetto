@@ -22,6 +22,30 @@
       },
       "revId": "d5723164ab5808b6e4054fdb0c22285a0d131741",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c660ee0_2843ef49",
+        "filename": "src/trace_processor/stdlib/android/BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-02T16:17:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ddc4b58_7db66663",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 0
+      },
+      "revId": "d5723164ab5808b6e4054fdb0c22285a0d131741",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
