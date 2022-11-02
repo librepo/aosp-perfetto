@@ -16,6 +16,23 @@
       "message": "ptal, thanks!",
       "revId": "b8464c770725b4443cff026b6b7fe318a8f29d85",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5042b54_5b00fccd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-11-02T13:57:42Z",
+      "side": 1,
+      "message": "Thanks. We probably won\u0027t have access to a group-level filter file on \"user\" builds, but we don\u0027t yet support raw_syscalls there anyway. Hence this makes sense for now.",
+      "revId": "b8464c770725b4443cff026b6b7fe318a8f29d85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
