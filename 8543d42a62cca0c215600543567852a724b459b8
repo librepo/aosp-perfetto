@@ -112,6 +112,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7b8be4f_74433878",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-11-03T17:14:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "141e122f_f9aaa9f6",
+      "range": {
+        "startLine": 566,
+        "startChar": 0,
+        "endLine": 567,
+        "endChar": 19
+      },
+      "revId": "8543d42a62cca0c215600543567852a724b459b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af510329_d68bb41b",

@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "539706d1_70edaf2d",
+        "filename": "ui/src/assets/details.scss",
+        "patchSetId": 7
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-11-03T17:14:42Z",
+      "side": 1,
+      "message": "Ok. I can do this with `justify-content: right;` on `.log-filters`.",
+      "parentUuid": "2360e3c2_039f1375",
+      "range": {
+        "startLine": 414,
+        "startChar": 0,
+        "endLine": 416,
+        "endChar": 0
+      },
+      "revId": "e0aa4b4fb8bcf7ecdf4dffc5876baf711c70c793",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e25fd5ea_cf755d3b",
         "filename": "ui/src/common/state.ts",
         "patchSetId": 7
@@ -54,6 +78,30 @@
       "writtenOn": "2022-11-02T15:29:07Z",
       "side": 1,
       "message": "22 is the current state version: https://source.corp.google.com/android/external/perfetto/ui/src/common/state.ts;l\u003d88?q\u003d%22Updated%20perf%20sample%20selection%20to%20include%20a%20ts%20range%20instead%20of%20s%22\u0026sq\u003dpackage:android$%20f:external%2Fperfetto\n\nWe need to increment it and add the line rather than editing the current one",
+      "range": {
+        "startLine": 89,
+        "startChar": 29,
+        "endLine": 89,
+        "endChar": 31
+      },
+      "revId": "e0aa4b4fb8bcf7ecdf4dffc5876baf711c70c793",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1ae2047_860d6123",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-11-03T17:14:42Z",
+      "side": 1,
+      "message": "Oh sorry, I thought I was seeing a diff between revisions because it had the word \u0027log\u0027 in it.",
+      "parentUuid": "e25fd5ea_cf755d3b",
       "range": {
         "startLine": 89,
         "startChar": 29,
@@ -89,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "94a8e9d8_ea51ae85",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-11-03T17:14:42Z",
+      "side": 1,
+      "message": "Ok, but then I will have to update the state version again, no?\n\nI think your initial concern was to avoid churn?(which I interpreted as changing the state version).",
+      "parentUuid": "5106af15_9bd1e704",
+      "range": {
+        "startLine": 479,
+        "startChar": 0,
+        "endLine": 480,
+        "endChar": 17
+      },
+      "revId": "e0aa4b4fb8bcf7ecdf4dffc5876baf711c70c793",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "49a17464_7fce0c18",
         "filename": "ui/src/controller/logs_controller.ts",
         "patchSetId": 7
@@ -100,6 +172,30 @@
       "writtenOn": "2022-11-02T15:29:07Z",
       "side": 1,
       "message": "As discussed in meeting lets not do this here because\n- we don\u0027t do it anywhere else\n- queries are naturally serialised since they are singled threaded",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 23
+      },
+      "revId": "e0aa4b4fb8bcf7ecdf4dffc5876baf711c70c793",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71502745_e770b02c",
+        "filename": "ui/src/controller/logs_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-11-03T17:14:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49a17464_7fce0c18",
       "range": {
         "startLine": 34,
         "startChar": 0,
@@ -127,6 +223,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d36ebee4_79c5a67e",
+        "filename": "ui/src/controller/logs_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-11-03T17:14:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cea0105_07d16674",
+      "revId": "e0aa4b4fb8bcf7ecdf4dffc5876baf711c70c793",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "346853e7_4566b94c",
@@ -140,6 +254,30 @@
       "writtenOn": "2022-11-02T15:29:07Z",
       "side": 1,
       "message": "As mentioned in the meeting could we move this into an async method so we have to chain the thens()",
+      "range": {
+        "startLine": 261,
+        "startChar": 6,
+        "endLine": 261,
+        "endChar": 27
+      },
+      "revId": "e0aa4b4fb8bcf7ecdf4dffc5876baf711c70c793",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5e87990_ca808ef2",
+        "filename": "ui/src/controller/logs_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-11-03T17:14:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "346853e7_4566b94c",
       "range": {
         "startLine": 261,
         "startChar": 6,
