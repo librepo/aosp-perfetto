@@ -16,6 +16,23 @@
       "message": "Thanks!",
       "revId": "444a8c76acb7d163192f44229155ec8425ba0dc5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fef109aa_42a1a6a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-03T15:51:29Z",
+      "side": 1,
+      "message": "Coudln\u0027t find any other solution for the #ifdef blocks other than -Wno-deprecated.\nHopefully we can remove those definitions once we switch.",
+      "revId": "444a8c76acb7d163192f44229155ec8425ba0dc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
