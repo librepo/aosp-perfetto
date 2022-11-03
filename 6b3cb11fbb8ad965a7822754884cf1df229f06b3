@@ -208,6 +208,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ef52d35b_2dd88b97",
+        "filename": "src/trace_processor/stdlib/utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-03T17:16:47Z",
+      "side": 1,
+      "message": "namespaces are useful whenever you want to separate different structs/functions. In this case, there will be enough stuff in the stdlib namespace that it\u0027s worth separating.",
+      "parentUuid": "e634d1d6_1589aaa5",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 27
+      },
+      "revId": "6b3cb11fbb8ad965a7822754884cf1df229f06b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c94adb20_dee8c14a",
         "filename": "src/trace_processor/stdlib/utils.h",
         "patchSetId": 2
