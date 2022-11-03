@@ -16,6 +16,75 @@
       "message": "Thanks!",
       "revId": "1451aa5739ee18395a4f49cd9bb349c299ba19d7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d597fa9_31045023",
+        "filename": "ui/src/common/plugin_api.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-03T17:57:37Z",
+      "side": 1,
+      "message": "How do you feel about this opportunity to add a trace-scoped plugin object?\n\nThere will be many things that we would want plugins to react to (e.g. selection, etc) and a bunch of track providers won\u0027t scale well.\n\nHow do you feel about splitting this into two parts:\n\n\"registerTracePlugin(provider: (engine) \u003d\u003e TracePlugin\" and then having interface TracePlugin with decideTracks method?",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 74
+      },
+      "revId": "1451aa5739ee18395a4f49cd9bb349c299ba19d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b29abe7_3f9107ed",
+        "filename": "ui/src/common/plugins.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-03T17:57:37Z",
+      "side": 1,
+      "message": "I would really like at least some of this to be more explicitly trace-scoped, otherwise we\u0027d run a lot of problems when switching between traces.",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 42
+      },
+      "revId": "1451aa5739ee18395a4f49cd9bb349c299ba19d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7177c2d7_c8b97ce1",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 1721,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-03T17:57:37Z",
+      "side": 1,
+      "message": "Should we try to resolve this TODO now? :).",
+      "range": {
+        "startLine": 1721,
+        "startChar": 0,
+        "endLine": 1721,
+        "endChar": 39
+      },
+      "revId": "1451aa5739ee18395a4f49cd9bb349c299ba19d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

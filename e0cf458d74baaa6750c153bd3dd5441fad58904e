@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2a6bf7f7_adf1f45b",
+        "filename": "ui/src/common/plugin_api.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-03T17:57:37Z",
+      "side": 1,
+      "message": "\u003e\u003e A hard API boundary (e.g. plugins can only import things exposed by plugins_api/*)\n\nI do want to have a substantial number of various helpers that plugins will be able to use (e.g. renderTable(...) / renderArgs(...) / getArgs(engine, arg_set_id) / getSliceDetails(engine, slice_id) and many more in that vein) — I don\u0027t think that a single file would work here.\n\nI wonder if we should take this opportunity to rethink the directory structure in the ui/src/ a bit (given that `frontend` and `controller` distinction doesn\u0027t really make sense).\n\nI wonder what you think about something like that:\n- core/public/ (API exposed to the plugins)\n- core/ (internal implementation)\n- plugins/.../",
+      "parentUuid": "1b71b798_edd6c56b",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 6
+      },
+      "revId": "e0cf458d74baaa6750c153bd3dd5441fad58904e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a9933375_67a8c40e",
         "filename": "ui/src/common/plugin_api.ts",
         "patchSetId": 4
@@ -256,6 +280,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3bb7acb7_e7d6f37f",
+        "filename": "ui/src/common/plugins.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-03T17:57:37Z",
+      "side": 1,
+      "message": "I think we do want to support the notion of \"disabling a plugin\", but it would be good to handle this within core/ — I share some of Primiano\u0027s concerns that we can\u0027t rely on plugins doing the right thing.\n\nIn particular, I would expect core/ to track which plugin generated a track and just remove / hide these tracks when the plugin is disabled.\n\nOne potential reason for supporting \"revoke\" API is the case when plugin generates SQL views / tables on creation and when doing this the second time will fail.",
+      "parentUuid": "bf21a106_5e21b747",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 8
+      },
+      "revId": "e0cf458d74baaa6750c153bd3dd5441fad58904e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "85b1cdbe_c3f2e5bb",
         "filename": "ui/src/controller/track_decider.ts",
         "patchSetId": 4
@@ -314,6 +362,30 @@
       "writtenOn": "2022-11-03T17:54:05Z",
       "side": 1,
       "message": "Ack",
+      "parentUuid": "c33ea6db_83bd7136",
+      "range": {
+        "startLine": 1642,
+        "startChar": 44,
+        "endLine": 1642,
+        "endChar": 57
+      },
+      "revId": "e0cf458d74baaa6750c153bd3dd5441fad58904e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4277137b_0435ed2f",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 1642,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-03T17:57:37Z",
+      "side": 1,
+      "message": "Hm, I do want for the plugins to be able to customise trackSortKey, specifically to specify which thread they belong to – the existing chrome_scroll_jank plugin already leverages that :).",
       "parentUuid": "c33ea6db_83bd7136",
       "range": {
         "startLine": 1642,
