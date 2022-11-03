@@ -16,6 +16,115 @@
       "message": "Ptal",
       "revId": "1b9a11a8711d567196f164b533599e36b103589f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96ac24a6_078809f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-03T19:06:21Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "1b9a11a8711d567196f164b533599e36b103589f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaa53bec_2534c129",
+        "filename": "ui/src/controller/logs_controller.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-03T19:06:21Z",
+      "side": 1,
+      "message": "The log filtering criteria is not published. It\u0027s part of the state that we look at. You could put a note that it keeps the filtered_logs view up to date but up to you.",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 33
+      },
+      "revId": "1b9a11a8711d567196f164b533599e36b103589f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb03b4ba_8aeddb01",
+        "filename": "ui/src/controller/logs_controller.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-03T19:06:21Z",
+      "side": 1,
+      "message": "did you figure out why we do this? I know it was there before but it\u0027s not immediately obvious to me if we still need it and if so why.",
+      "range": {
+        "startLine": 252,
+        "startChar": 6,
+        "endLine": 252,
+        "endChar": 54
+      },
+      "revId": "1b9a11a8711d567196f164b533599e36b103589f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7779dab5_1e72a568",
+        "filename": "ui/src/frontend/logs_filters.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-03T19:06:21Z",
+      "side": 1,
+      "message": "Rather than just V/W/E etc could we put the full names as in ABT: https://screenshot.googleplex.com/3PpiejycutBMSyH",
+      "range": {
+        "startLine": 36,
+        "startChar": 23,
+        "endLine": 36,
+        "endChar": 28
+      },
+      "revId": "1b9a11a8711d567196f164b533599e36b103589f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8c7766f_cb771c66",
+        "filename": "ui/src/frontend/logs_filters.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-03T19:06:21Z",
+      "side": 1,
+      "message": "I think you want to read this back from the state, otherwise it won\u0027t be set right when you load a permalink",
+      "range": {
+        "startLine": 58,
+        "startChar": 25,
+        "endLine": 58,
+        "endChar": 43
+      },
+      "revId": "1b9a11a8711d567196f164b533599e36b103589f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c11f6530_c449f08d",
+        "filename": "ui/src/assets/details.scss",
+        "patchSetId": 7
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-03T19:06:21Z",
+      "side": 1,
+      "message": "I think this is not quite correct.\n\nThe `1fr 1fr` divides the space into two equal parts:\nhttps://screenshot.googleplex.com/8VimFyCDcKPbLjL\n\nYou can see the effect if one of the sides becomes much larger than the other: https://screenshot.googleplex.com/4zyP343q8EdyesP\n\nHere there is enough space for both elements but since the two sides have to be equally large the max size for each side is limited to max 50% of the width before breaking over two lines.\n\nI think we want something like:\n```\njustify-content: space-between;\ngrid-template-columns: auto auto;\n```\nhttps://screenshot.googleplex.com/A5qXtv3nibp8NBs",
+      "parentUuid": "539706d1_70edaf2d",
+      "range": {
+        "startLine": 414,
+        "startChar": 0,
+        "endLine": 416,
+        "endChar": 0
+      },
+      "revId": "e0aa4b4fb8bcf7ecdf4dffc5876baf711c70c793",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e25fd5ea_cf755d3b",
         "filename": "ui/src/common/state.ts",
         "patchSetId": 7
