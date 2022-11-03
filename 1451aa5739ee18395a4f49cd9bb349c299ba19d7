@@ -138,6 +138,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "63fa945b_666b2653",
+        "filename": "ui/src/common/plugins.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-03T19:04:58Z",
+      "side": 1,
+      "message": "\u003e In general I don\u0027t want plugins to be restricted to running only in the context of traces.\n\u003e This is because some plugins want to do things without any trace involved at all (e.g. add new recording targets).\n\u003e \n\u003e \u003e I seriously think that we should deal with switching traces as a window.open() + close current window.\n\n\u003e I do not agree. It is possible to get this correct and we should do so. If I had to restart vim everytime I had to edit a new file I would go insane.\n\u003e \n\nI think it is indeed possible to handle. My theory is that it\u0027s expensive and complex  (in terms of code readability) because we have to plumb thi strace context everywhere, and still hope that people don\u0027t store it somewhere.\nThen somebody needs to explain me what will happen when people pass this trace context in a future (a promise, a timer) and the trace is gone meanwhile because we opened a new one.\n\n\n\u003e \u003e I would really like at least some of this to be more explicitly trace-scoped, otherwise we\u0027d run a lot of problems when switching between traces.\n\u003e Some stuff is already explicitly trace scoped. For example: Tracks\n\u003e I have no objection to adding more trace scoped things.",
+      "parentUuid": "7cca9505_8fa6f9ae",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 42
+      },
+      "revId": "1451aa5739ee18395a4f49cd9bb349c299ba19d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7177c2d7_c8b97ce1",
         "filename": "ui/src/controller/track_decider.ts",
         "patchSetId": 5

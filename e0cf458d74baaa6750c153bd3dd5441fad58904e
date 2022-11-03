@@ -163,6 +163,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b2c3843c_854720d8",
+        "filename": "ui/src/common/plugin_api.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-03T19:04:58Z",
+      "side": 1,
+      "message": "\u003e Re onefile vs. multiple files:\n\u003e - vscode takes the one import approach for extensions example: https://github.com/microsoft/vscode-extension-samples/blob/main/configuration-sample/src/extension.ts#L1\n\nFair but can we namesapce things at least.\nI can buy the one file (Because as yo say can be split later internally).\nBut leaking everything into one global namespace seems a bit weird.\n\nI can be fine with one file as long as we namespace things a bit better. otherwise go figure autocompletion.\n\n\u003e That doesn\u0027t mean the *implementation* has to be one file but if plugins import everything from some single place we lose some of the benefits of splitting it.\n\u003e \n\u003e Re: directory layout\n\u003e - Yes would to rationalise the directory a bit.\n\u003e \n\u003e Happy to discuss both of those but let\u0027s not block this CL on that discussion. \n\n+1\n\nI\u0027ve put some sections in the doc:\n\u003e https://docs.google.com/document/d/1nuEv2GTBB3_H8HJoHnl65iALHhwYbkzVbWmqs5W5wjg/edit#heading\u003dh.grb4mdibc7sb where we can put the options.",
+      "parentUuid": "d1d0fccb_5bcdb8b4",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 6
+      },
+      "revId": "e0cf458d74baaa6750c153bd3dd5441fad58904e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a9933375_67a8c40e",
         "filename": "ui/src/common/plugin_api.ts",
         "patchSetId": 4
@@ -412,6 +436,30 @@
       "side": 1,
       "message": "\u003e I think we do want to support the notion of \"disabling a plugin\", but it would be good to handle this within core/ \nI\u0027m confused, this wouldn\u0027t rely on plugins doing the right thing.\n\n\u003e Currently the thing is called \"revoke\", \"disabled\" would also be fine. I not sure having to check if a plugin is disabled before you call a method is much better than removing them from the maps where you look up what method you are going to call but either way.",
       "parentUuid": "fda9d482_34ad7ece",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 8
+      },
+      "revId": "e0cf458d74baaa6750c153bd3dd5441fad58904e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cc0b1be_efc5c875",
+        "filename": "ui/src/common/plugins.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-03T19:04:58Z",
+      "side": 1,
+      "message": "Removing form a map is fine, my worry is running plugin-specific code where it tries to handle its own cleanup.\nLet\u0027s figure this out later, I feel we don\u0027t know enough of how this should work  to have strong opinions 😊",
+      "parentUuid": "a08ddbe6_974e93a1",
       "range": {
         "startLine": 67,
         "startChar": 2,
