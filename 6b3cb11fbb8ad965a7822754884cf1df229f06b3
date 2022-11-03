@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01cff65b_d55aad67",
+        "filename": "src/trace_processor/sqlite/functions/import.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-03T17:12:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1af6be87_4db1f993",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 0
+      },
+      "revId": "6b3cb11fbb8ad965a7822754884cf1df229f06b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9bfede11_7207c93d",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8c1e0e9_a1996526",
+        "filename": "src/trace_processor/sqlite/functions/import.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-03T17:12:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bfede11_7207c93d",
+      "range": {
+        "startLine": 71,
+        "startChar": 44,
+        "endLine": 72,
+        "endChar": 35
+      },
+      "revId": "6b3cb11fbb8ad965a7822754884cf1df229f06b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be0946ca_8082a7f6",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-11-02T20:29:52Z",
       "side": 1,
       "message": "Seems like there\u0027s some mixing of stuff across CLs which needs to be fixed.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 1
+      },
+      "revId": "6b3cb11fbb8ad965a7822754884cf1df229f06b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8f2b03e_4d2b42b1",
+        "filename": "src/trace_processor/stdlib/android/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-03T17:12:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be0946ca_8082a7f6",
       "range": {
         "startLine": 19,
         "startChar": 0,
@@ -112,6 +184,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e634d1d6_1589aaa5",
+        "filename": "src/trace_processor/stdlib/utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-03T17:12:27Z",
+      "side": 1,
+      "message": "I did it at first but then I decided I don\u0027t know why. We don\u0027t create many namespaces throughout the codebase, only for internal stuff.",
+      "parentUuid": "007852ac_fad3c36f",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 27
+      },
+      "revId": "6b3cb11fbb8ad965a7822754884cf1df229f06b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c94adb20_dee8c14a",
         "filename": "src/trace_processor/stdlib/utils.h",
         "patchSetId": 2
@@ -123,6 +219,30 @@
       "writtenOn": "2022-11-02T20:29:52Z",
       "side": 1,
       "message": "nit: remove?",
+      "range": {
+        "startLine": 43,
+        "startChar": 54,
+        "endLine": 45,
+        "endChar": 77
+      },
+      "revId": "6b3cb11fbb8ad965a7822754884cf1df229f06b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93903e39_d8ac0865",
+        "filename": "src/trace_processor/stdlib/utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-03T17:12:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c94adb20_dee8c14a",
       "range": {
         "startLine": 43,
         "startChar": 54,
@@ -146,6 +266,30 @@
       "writtenOn": "2022-11-02T20:29:52Z",
       "side": 1,
       "message": "I don\u0027t understand this. Don\u0027t you need a new RegisterLibrary function instead of using metrics?",
+      "range": {
+        "startLine": 727,
+        "startChar": 0,
+        "endLine": 730,
+        "endChar": 3
+      },
+      "revId": "6b3cb11fbb8ad965a7822754884cf1df229f06b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4eab0b8c_62a0a8a7",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-03T17:12:27Z",
+      "side": 1,
+      "message": "It was done for tests, forgot to remove it. Sorry",
+      "parentUuid": "e52902f0_3fbd5c0c",
       "range": {
         "startLine": 727,
         "startChar": 0,
