@@ -125,6 +125,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9d5202d2_14e2e0dc",
+        "filename": "ui/src/common/query_result.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-03T16:04:00Z",
+      "side": 1,
+      "message": "I\u0027d really like to keep that fastpath simple. I am not sure that return T|Promise will help, unless we plumb instanceof(promise) checks everywhere",
+      "parentUuid": "a8ab404b_320f1a06",
+      "range": {
+        "startLine": 186,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 0
+      },
+      "revId": "561f58f086c91d73ca3939ef91a58e12dd465cc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c4c03cbc_f1f83afc",
         "filename": "ui/src/common/query_result.ts",
         "patchSetId": 1
@@ -154,6 +178,24 @@
       "side": 1,
       "message": "I think they all get notified: https://jsfiddle.net/mg463sha/",
       "parentUuid": "c4c03cbc_f1f83afc",
+      "revId": "561f58f086c91d73ca3939ef91a58e12dd465cc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7923c481_f19b8a0f",
+        "filename": "ui/src/common/query_result.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-03T16:04:00Z",
+      "side": 1,
+      "message": "ah TIL.",
+      "parentUuid": "30c880bb_df303493",
       "revId": "561f58f086c91d73ca3939ef91a58e12dd465cc5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
