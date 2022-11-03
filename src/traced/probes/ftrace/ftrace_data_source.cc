@@ -158,6 +158,8 @@ void FtraceDataSource::WriteStats() {
     auto before_packet = writer_->NewTracePacket();
     auto out = before_packet->set_ftrace_stats();
     out->set_phase(protos::pbzero::FtraceStats::Phase::START_OF_TRACE);
+    if (config_.preserve_ftrace_buffer())
+      out->set_preserve_ftrace_buffer(true);
     stats_before_.Write(out);
   }
   {
