@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3cae888d_07099735",
+        "filename": "ui/src/common/plugin_api.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-03T17:54:05Z",
+      "side": 1,
+      "message": "Dunno, I feel we will slowly re-invent \u003cwindows.h\u003e, with all the downsides of windows.h 😊\n\nUnrelated: is there a way to prevent VScode auto-import to pick the wrong one depending on the context? (i.e. NOT use plugin for internal code, use pluging from plugin code)",
+      "parentUuid": "1b71b798_edd6c56b",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 6
+      },
+      "revId": "e0cf458d74baaa6750c153bd3dd5441fad58904e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a9933375_67a8c40e",
         "filename": "ui/src/common/plugin_api.ts",
         "patchSetId": 4
@@ -208,6 +232,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e8e42b95_47dcd270",
+        "filename": "ui/src/common/plugins.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-03T17:54:05Z",
+      "side": 1,
+      "message": "IMHO if a plugin crashes we should probably have an \"inactive\" boolean state (e.g. avoid invoking it in drawing calls) rather than trying to remove it (which might make things even worse)",
+      "parentUuid": "bf21a106_5e21b747",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 8
+      },
+      "revId": "e0cf458d74baaa6750c153bd3dd5441fad58904e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "85b1cdbe_c3f2e5bb",
         "filename": "ui/src/controller/track_decider.ts",
         "patchSetId": 4
@@ -243,6 +291,30 @@
       "side": 1,
       "message": "Yep. So this is a hack for now. I want to revamp sorting/grouping/ordering and separate them from construction. At the moment some of the sorting happens and construction and some happens after the fact which is awkward. In the end I want the sorting grouping to be driven by the core - not the plugins. That way the UI can have settings like \"I\u0027m working on memory so put all the memory counters right at the top.\"\n\nI\u0027ve left a TODO for that.",
       "parentUuid": "85b1cdbe_c3f2e5bb",
+      "range": {
+        "startLine": 1642,
+        "startChar": 44,
+        "endLine": 1642,
+        "endChar": 57
+      },
+      "revId": "e0cf458d74baaa6750c153bd3dd5441fad58904e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4975976f_9562528d",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 1642,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-03T17:54:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c33ea6db_83bd7136",
       "range": {
         "startLine": 1642,
         "startChar": 44,
@@ -290,6 +362,30 @@
       "side": 1,
       "message": "Replied above.",
       "parentUuid": "49af5f78_61f29896",
+      "range": {
+        "startLine": 27,
+        "startChar": 21,
+        "endLine": 27,
+        "endChar": 31
+      },
+      "revId": "e0cf458d74baaa6750c153bd3dd5441fad58904e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40c56dc9_a8ce6832",
+        "filename": "ui/src/tracks/counter/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-03T17:54:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "455d1ebd_f7138cb8",
       "range": {
         "startLine": 27,
         "startChar": 21,
