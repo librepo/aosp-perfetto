@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8793be78_2d4856da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-11-03T19:19:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3611ac69_40d48605",
+      "revId": "08723a3d7ef2e4482c9b0e18dc0f7e0253317fa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a37343a_5cfe820c",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-11-03T16:56:57Z",
       "side": 1,
       "message": "I would expand the comment a little bit, maybe like this:\n\n// It true, does not clear ftrace buffers before the start of the program. This makes sense only if this is the first ftrace data source instance created after the daemon has been started. Can be useful for gathering boot traces, if ftrace has been separately configured (e.g. via kernel commandline).",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 0
+      },
+      "revId": "08723a3d7ef2e4482c9b0e18dc0f7e0253317fa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3550eea_1a0c4dcd",
+        "filename": "protos/perfetto/config/ftrace/ftrace_config.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-11-03T19:19:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a37343a_5cfe820c",
       "range": {
         "startLine": 156,
         "startChar": 0,
@@ -81,6 +123,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30e43401_7cd7456d",
+        "filename": "protos/perfetto/trace/ftrace/ftrace_stats.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-11-03T19:19:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86a90b26_32105458",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 34
+      },
+      "revId": "08723a3d7ef2e4482c9b0e18dc0f7e0253317fa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27467c33_eccc40bd",
@@ -94,6 +160,30 @@
       "writtenOn": "2022-11-03T16:56:57Z",
       "side": 1,
       "message": "I tested this on android and I realized that calling SetupClock clears the ftrace buffers and I lose the initial trace.\n\nI think we should something like:\n\n// Changing clocks can reset the buffers, so skip it in case the user is interested in the buffers\nif (!request.preserve_ftrace_buffer()) {\n  SetupClock(request);\n}\n\nWith this, I can get boot traces on android as well!",
+      "range": {
+        "startLine": 582,
+        "startChar": 4,
+        "endLine": 582,
+        "endChar": 14
+      },
+      "revId": "08723a3d7ef2e4482c9b0e18dc0f7e0253317fa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaa57282_ef8e5ef9",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-11-03T19:19:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27467c33_eccc40bd",
       "range": {
         "startLine": 582,
         "startChar": 4,
@@ -141,6 +231,30 @@
       "side": 1,
       "message": "With this solution we shouldn\u0027t even need preserve_ftrace_buffer in [perfetto::FtraceStats](https://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/traced/probes/ftrace/ftrace_stats.h;l\u003d53;drc\u003d36fada3377c8ae9cadc15935802086d7a33343e5)",
       "parentUuid": "fea1b256_bae6f79f",
+      "range": {
+        "startLine": 482,
+        "startChar": 2,
+        "endLine": 482,
+        "endChar": 58
+      },
+      "revId": "08723a3d7ef2e4482c9b0e18dc0f7e0253317fa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80554547_1f195ca7",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-11-03T19:19:56Z",
+      "side": 1,
+      "message": "Done, I added the change in `FtraceDataSource::WriteStats()` which set preserve_ftrace_buffer in the original START_OF_TRACE packet, without creating a new one. I tested it and it works for me. \nThe original change you shared does not work for me, and I did not debug on why it does not work. Hopefully the change looks good to you, and thanks!",
+      "parentUuid": "0a229365_855ca580",
       "range": {
         "startLine": 482,
         "startChar": 2,
