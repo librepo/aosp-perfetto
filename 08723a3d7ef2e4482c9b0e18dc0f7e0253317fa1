@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3611ac69_40d48605",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-11-03T17:02:13Z",
+      "side": 1,
+      "message": "Also, perfetto CI failed to build in the fuzzer configuration:\n\nhttps://ci.perfetto.dev/#!/logs/20221102172639--cls-2180357-17--linux-clang-x86_64-libfuzzer\n\nCould you fix this, please? We just need the extra param in `src/traced/probes/ftrace/cpu_reader_fuzzer.cc`",
+      "revId": "08723a3d7ef2e4482c9b0e18dc0f7e0253317fa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1a37343a_5cfe820c",
         "filename": "protos/perfetto/config/ftrace/ftrace_config.proto",
         "patchSetId": 17
@@ -100,6 +117,30 @@
       "writtenOn": "2022-11-03T16:56:57Z",
       "side": 1,
       "message": "Apologies for all the changes I requested here, I had to test this manually to understand what was happening.\n\nThere are two problems with this:\n\nProblem 1\n\nAn FtraceController is shared among all the data sources. FtraceController::preserve_ftrace_buffer_ is persisted for the lifetime of the `traced_probes` process.\n\nWe don\u0027t want later data source instantiations (configured without the preserve_ftrace_buffer) to have this flag set in their stats. I think this field should just be based on the config, as discussed earlier.\n\nProblem 2\n\nFtraceDataSource::DumpFtraceStats() doesn\u0027t really write a packet in the trace, it just saves some values in memory. FtraceDataSource::WriteStats() (called only at the end) actually writes the stats packets in the trace. This works for trace processor today because of the details of Tokenization/Sorting, but it\u0027s easy to change that in the future\n\nProposed solution:\n\nI would remove this code from here and have some code in FtraceDataSource::Start() like this:\n\n```\nif (config_.preserve_ftrace_buffer()) {\n  auto stats_packet \u003d writer_-\u003eNewTracePacket();\n  auto* stats \u003d stats_packet-\u003eset_ftrace_stats();\n  stats-\u003eset_phase(protos::pbzero::FtraceStats::Phase::START_OF_TRACE);\n  stats-\u003eset_preserve_ftrace_buffer(true);\n}\n```",
+      "range": {
+        "startLine": 482,
+        "startChar": 2,
+        "endLine": 482,
+        "endChar": 58
+      },
+      "revId": "08723a3d7ef2e4482c9b0e18dc0f7e0253317fa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a229365_855ca580",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-11-03T17:02:13Z",
+      "side": 1,
+      "message": "With this solution we shouldn\u0027t even need preserve_ftrace_buffer in [perfetto::FtraceStats](https://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/traced/probes/ftrace/ftrace_stats.h;l\u003d53;drc\u003d36fada3377c8ae9cadc15935802086d7a33343e5)",
+      "parentUuid": "fea1b256_bae6f79f",
       "range": {
         "startLine": 482,
         "startChar": 2,
