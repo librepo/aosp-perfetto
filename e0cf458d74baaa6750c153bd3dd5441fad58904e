@@ -400,6 +400,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a08ddbe6_974e93a1",
+        "filename": "ui/src/common/plugins.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-03T18:46:55Z",
+      "side": 1,
+      "message": "\u003e I think we do want to support the notion of \"disabling a plugin\", but it would be good to handle this within core/ \nI\u0027m confused, this wouldn\u0027t rely on plugins doing the right thing.\n\n\u003e Currently the thing is called \"revoke\", \"disabled\" would also be fine. I not sure having to check if a plugin is disabled before you call a method is much better than removing them from the maps where you look up what method you are going to call but either way.",
+      "parentUuid": "fda9d482_34ad7ece",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 8
+      },
+      "revId": "e0cf458d74baaa6750c153bd3dd5441fad58904e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "85b1cdbe_c3f2e5bb",
         "filename": "ui/src/controller/track_decider.ts",
         "patchSetId": 4
