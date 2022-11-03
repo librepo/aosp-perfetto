@@ -138,6 +138,24 @@
       "message": "should we \n    assertTrue(this.moreRowsPromise \u003d\u003d\u003d undefined) ?\n    \n If two things call waitMoreRows(), the 1st one will be unresolved forever.\n If there is a good reason for this to happen, moreROwsPromise needs to be an array.\n \n I don\u0027t think you can just return the same promise, I think only one waiter will be notified, not both.",
       "revId": "561f58f086c91d73ca3939ef91a58e12dd465cc5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30c880bb_df303493",
+        "filename": "ui/src/common/query_result.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-03T14:15:26Z",
+      "side": 1,
+      "message": "I think they all get notified: https://jsfiddle.net/mg463sha/",
+      "parentUuid": "c4c03cbc_f1f83afc",
+      "revId": "561f58f086c91d73ca3939ef91a58e12dd465cc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
