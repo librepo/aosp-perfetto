@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f36c63ad_e525ab0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-03T13:51:32Z",
+      "side": 1,
+      "message": "lgtm, thanks! release \u0026 debug both compile on Mac now",
+      "revId": "4e1484babfe440ca67efafcee926d59b21c4148c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
