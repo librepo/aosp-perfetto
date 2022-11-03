@@ -139,6 +139,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d1d0fccb_5bcdb8b4",
+        "filename": "ui/src/common/plugin_api.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-03T18:36:19Z",
+      "side": 1,
+      "message": "Re onefile vs. multiple files:\n- vscode takes the one import approach for extensions example: https://github.com/microsoft/vscode-extension-samples/blob/main/configuration-sample/src/extension.ts#L1\nThat doesn\u0027t mean the *implementation* has to be one file but if plugins import everything from some single place we lose some of the benefits of splitting it.\n\nRe: directory layout\n- Yes would to rationalise the directory a bit.\n\nHappy to discuss both of those but let\u0027s not block this CL on that discussion. I\u0027ve put some sections in the doc:\nhttps://docs.google.com/document/d/1nuEv2GTBB3_H8HJoHnl65iALHhwYbkzVbWmqs5W5wjg/edit#heading\u003dh.grb4mdibc7sb where we can put the options.",
+      "parentUuid": "2a6bf7f7_adf1f45b",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 6
+      },
+      "revId": "e0cf458d74baaa6750c153bd3dd5441fad58904e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a9933375_67a8c40e",
         "filename": "ui/src/common/plugin_api.ts",
         "patchSetId": 4
@@ -339,6 +363,30 @@
       "writtenOn": "2022-11-03T18:23:01Z",
       "side": 1,
       "message": "yeah I feel I\u0027d go more for a \"disabled\" rather than \"remove/teardown a plugin\".\nThe most reliable thing imho is to live it there, but not touch it.",
+      "parentUuid": "3bb7acb7_e7d6f37f",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 8
+      },
+      "revId": "e0cf458d74baaa6750c153bd3dd5441fad58904e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fda9d482_34ad7ece",
+        "filename": "ui/src/common/plugins.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-03T18:36:19Z",
+      "side": 1,
+      "message": "This wouldn\u0027t rely on",
       "parentUuid": "3bb7acb7_e7d6f37f",
       "range": {
         "startLine": 67,
