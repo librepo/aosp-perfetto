@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fefb33b_0edd7ed7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-03T13:54:17Z",
+      "side": 1,
+      "message": "LGTM % nits but please wait for treehugger.",
+      "revId": "979512b6eedc494da83b267195a9dc4059f6e74a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77f919db_bd292271",
+        "filename": "src/trace_processor/stdlib/android/SQL_FILES.gni",
+        "patchSetId": 12
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-03T13:54:17Z",
+      "side": 1,
+      "message": "Why is this file all capitalized? Only build.gn needs capitalization not gni files. I\u0027d just make this sql_files.gni.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 52
+      },
+      "revId": "979512b6eedc494da83b267195a9dc4059f6e74a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02b4f824_2dc72a98",
+        "filename": "src/trace_processor/stdlib/dummy.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-03T13:54:17Z",
+      "side": 1,
+      "message": "Can you leave a comment explaining why you are doing this and add a TODO to remove?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 0
+      },
+      "revId": "979512b6eedc494da83b267195a9dc4059f6e74a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
