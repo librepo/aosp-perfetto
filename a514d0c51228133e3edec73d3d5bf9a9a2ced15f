@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3ee7dbb_446ae6e3",
+        "filename": "buildtools/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-03T13:56:50Z",
+      "side": 1,
+      "message": "best variable name XD",
+      "range": {
+        "startLine": 709,
+        "startChar": 8,
+        "endLine": 709,
+        "endChar": 36
+      },
+      "revId": "a514d0c51228133e3edec73d3d5bf9a9a2ced15f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
