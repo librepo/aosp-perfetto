@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3448449_42fae488",
+        "filename": "bazel/rules.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-03T15:41:26Z",
+      "side": 1,
+      "message": "Well because we probably don\u0027t want to mess with Google3 flags here.",
+      "parentUuid": "9221d0f4_4c74dc6b",
+      "range": {
+        "startLine": 25,
+        "startChar": 17,
+        "endLine": 25,
+        "endChar": 46
+      },
+      "revId": "f25f441982208b02b3fedd6b8f8737f2cf546aad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa6827f6_40845471",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-11-03T15:29:09Z",
       "side": 1,
       "message": "I like the naming pattern but I\u0027d probably be a bit more relaxed and call it: untile_q1_2023 , to buy us some margin :)\n\nAlso I\u0027d call this perfetto_cpp11_until.... In the context of another project (imagine v8) it helps understanding what\u0027s going on.",
+      "range": {
+        "startLine": 712,
+        "startChar": 8,
+        "endLine": 712,
+        "endChar": 36
+      },
+      "revId": "f25f441982208b02b3fedd6b8f8737f2cf546aad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35175388_a16313dd",
+        "filename": "buildtools/BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-03T15:41:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa6827f6_40845471",
       "range": {
         "startLine": 712,
         "startChar": 8,
@@ -104,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5e39305_0483e5d9",
+        "filename": "gn/standalone/BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-03T15:41:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f083f4ad_72a81545",
+      "range": {
+        "startLine": 125,
+        "startChar": 39,
+        "endLine": 125,
+        "endChar": 48
+      },
+      "revId": "f25f441982208b02b3fedd6b8f8737f2cf546aad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c992e3b_d98564fb",
@@ -127,6 +199,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12cc0d33_ec7c7f25",
+        "filename": "include/perfetto/base/compiler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-03T15:41:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c992e3b_d98564fb",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 33,
+        "endChar": 8
+      },
+      "revId": "f25f441982208b02b3fedd6b8f8737f2cf546aad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6368db6_d1fa3ec7",
@@ -140,6 +236,30 @@
       "writtenOn": "2022-11-03T15:29:09Z",
       "side": 1,
       "message": "uuh why this?",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 33
+      },
+      "revId": "f25f441982208b02b3fedd6b8f8737f2cf546aad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50aadc1e_31e5960a",
+        "filename": "src/base/metatrace.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-03T15:41:26Z",
+      "side": 1,
+      "message": "Discussing this offline.",
+      "parentUuid": "b6368db6_d1fa3ec7",
       "range": {
         "startLine": 39,
         "startChar": 0,
