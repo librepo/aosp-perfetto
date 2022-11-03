@@ -115,6 +115,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e8d66049_04b324f7",
+        "filename": "ui/src/common/plugin_api.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-03T18:23:01Z",
+      "side": 1,
+      "message": "I quite like this structure... (although not sure I\u0027d do in this cl)",
+      "parentUuid": "2a6bf7f7_adf1f45b",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 6
+      },
+      "revId": "e0cf458d74baaa6750c153bd3dd5441fad58904e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a9933375_67a8c40e",
         "filename": "ui/src/common/plugin_api.ts",
         "patchSetId": 4
@@ -292,6 +316,30 @@
       "side": 1,
       "message": "I think we do want to support the notion of \"disabling a plugin\", but it would be good to handle this within core/ — I share some of Primiano\u0027s concerns that we can\u0027t rely on plugins doing the right thing.\n\nIn particular, I would expect core/ to track which plugin generated a track and just remove / hide these tracks when the plugin is disabled.\n\nOne potential reason for supporting \"revoke\" API is the case when plugin generates SQL views / tables on creation and when doing this the second time will fail.",
       "parentUuid": "bf21a106_5e21b747",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 8
+      },
+      "revId": "e0cf458d74baaa6750c153bd3dd5441fad58904e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac55feeb_50e64f67",
+        "filename": "ui/src/common/plugins.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-03T18:23:01Z",
+      "side": 1,
+      "message": "yeah I feel I\u0027d go more for a \"disabled\" rather than \"remove/teardown a plugin\".\nThe most reliable thing imho is to live it there, but not touch it.",
+      "parentUuid": "3bb7acb7_e7d6f37f",
       "range": {
         "startLine": 67,
         "startChar": 2,

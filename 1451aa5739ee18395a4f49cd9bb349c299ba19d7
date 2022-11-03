@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7e6b199e_4e3fbf3d",
+        "filename": "ui/src/common/plugin_api.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-03T18:23:01Z",
+      "side": 1,
+      "message": "see my other comment, I would forget about trace-scoped things, it\u0027s just too hard.",
+      "parentUuid": "5d597fa9_31045023",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 74
+      },
+      "revId": "1451aa5739ee18395a4f49cd9bb349c299ba19d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4b29abe7_3f9107ed",
         "filename": "ui/src/common/plugins.ts",
         "patchSetId": 5
@@ -54,6 +78,30 @@
       "writtenOn": "2022-11-03T17:57:37Z",
       "side": 1,
       "message": "I would really like at least some of this to be more explicitly trace-scoped, otherwise we\u0027d run a lot of problems when switching between traces.",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 42
+      },
+      "revId": "1451aa5739ee18395a4f49cd9bb349c299ba19d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14434a4c_b96b408a",
+        "filename": "ui/src/common/plugins.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-03T18:23:01Z",
+      "side": 1,
+      "message": "can we avoid trace-scoped and assume there is one trace globally? This is another hard problem.\n\nI seriously think that we should deal with switching traces as a window.open() + close current window.\nTrying to support trace swirching properly is a lot of work for a negligible benefit.\nI am not sure we\u0027ll want to deal with concurrently opening N traces anytime soon if I have to be realistic.",
+      "parentUuid": "4b29abe7_3f9107ed",
       "range": {
         "startLine": 74,
         "startChar": 0,
