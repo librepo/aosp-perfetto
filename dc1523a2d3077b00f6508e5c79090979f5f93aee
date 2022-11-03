@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e782749d_ea393d51",
+        "filename": "docs/contributing/build-instructions.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-03T13:34:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5003eaa7_6a74562e",
+      "range": {
+        "startLine": 331,
+        "startChar": 69,
+        "endLine": 331,
+        "endChar": 79
+      },
+      "revId": "dc1523a2d3077b00f6508e5c79090979f5f93aee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a307a06c_59f328c1",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-11-03T08:50:45Z",
       "side": 1,
       "message": "We might need and `is_linux` here somewhere, I think this fails to build on Mac:\n\n```\nFAILED: obj/src/base/base.ctrl_c_handler.o\nclang++ -MMD -MF obj/src/base/base.ctrl_c_handler.o.d -DNDEBUG -DPERFETTO_IMPLEMENTATION -I../.. -I../../src/profiling/memory/include -I../../include -Igen/build_config -Igen -fstrict-aliasing -Wformat -g -fPIC -fstack-protector-strong -Werror -fcolor-diagnostics -fdiagnostics-show-template-tree -fno-omit-frame-pointer -Wall -Wextra -Wpedantic -Weverything -Wno-c++98-compat-pedantic -Wno-c++98-compat -Wno-disabled-macro-expansion -Wno-documentation-unknown-command -Wno-gnu-include-next -Wno-gnu-statement-expression -Wno-gnu-zero-variadic-macro-arguments -Wno-padded -Wno-poison-system-directories -Wno-reserved-id-macro -Wno-reserved-identifier -Wno-unknown-sanitizers -Wno-unknown-warning-option -fvisibility\u003dhidden -O3 -fdata-sections -ffunction-sections -stdlib\u003dlibstdc++ -std\u003dc++11 -fno-exceptions -fno-rtti      -c ../../src/base/ctrl_c_handler.cc -o obj/src/base/base.ctrl_c_handler.o\nclang: error: include path for libstdc++ headers not found; pass \u0027-stdlib\u003dlibc++\u0027 on the command line to use the libc++ standard library instead [-Werror,-Wstdlibcxx-not-found]\nninja: build stopped: subcommand failed.```",
+      "range": {
+        "startLine": 235,
+        "startChar": 0,
+        "endLine": 239,
+        "endChar": 3
+      },
+      "revId": "dc1523a2d3077b00f6508e5c79090979f5f93aee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82c0cf13_22e04975",
+        "filename": "gn/standalone/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-03T13:34:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a307a06c_59f328c1",
       "range": {
         "startLine": 235,
         "startChar": 0,
