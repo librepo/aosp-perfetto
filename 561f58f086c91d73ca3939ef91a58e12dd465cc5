@@ -101,6 +101,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a8ab404b_320f1a06",
+        "filename": "ui/src/common/query_result.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-03T13:52:56Z",
+      "side": 1,
+      "message": "I wonder if we should add support for T | Promise\u003cT\u003e primitive?\n\n(Coincidentally, I was looking into something similar [here](https://android-review.googlesource.com/c/platform/external/perfetto/+/2240067/1/ui/src/base/lazy.ts) as I do want to allow plugins to return either a value or a promise to a value)",
+      "parentUuid": "37e63765_1561fd2e",
+      "range": {
+        "startLine": 186,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 0
+      },
+      "revId": "561f58f086c91d73ca3939ef91a58e12dd465cc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c4c03cbc_f1f83afc",
         "filename": "ui/src/common/query_result.ts",
         "patchSetId": 1
