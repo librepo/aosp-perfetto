@@ -16,6 +16,144 @@
       "message": "ptal, thanks!",
       "revId": "e0cf458d74baaa6750c153bd3dd5441fad58904e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "590d35af_cc2f2663",
+        "filename": "ui/src/common/plugin_api.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-03T13:14:24Z",
+      "side": 1,
+      "message": "out of curiosity, is the plan to export all possible types via plugin_api.ts?\nThis means in one year this will become a kitchen sink of all types, and will be hard to decouple post-facto.\nShouldn\u0027t instead have something like src/plugin_api/tracks.ts and the like so we can keep them contained?",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 6
+      },
+      "revId": "e0cf458d74baaa6750c153bd3dd5441fad58904e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9933375_67a8c40e",
+        "filename": "ui/src/common/plugin_api.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-03T13:14:24Z",
+      "side": 1,
+      "message": "comment on what are examples of possible types?",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 11
+      },
+      "revId": "e0cf458d74baaa6750c153bd3dd5441fad58904e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4188e7d9_8ddaff13",
+        "filename": "ui/src/common/plugin_api.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-03T13:14:24Z",
+      "side": 1,
+      "message": "at this point would be nice to have a comment that explains the difference between a TrackController, a TrackCreator and a TrackProvider.",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 2
+      },
+      "revId": "e0cf458d74baaa6750c153bd3dd5441fad58904e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51d0e2dc_99014589",
+        "filename": "ui/src/common/plugins.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-03T13:14:24Z",
+      "side": 1,
+      "message": "do we really want to ever support this? This feels the sort of thing that is nice in theory but is bound to never work correctly because: (1) the codepath will never be tested; (2) graceful teardown is generally a hard problem, especially in JS where other things can handle onto objects without too much trouble.",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 8
+      },
+      "revId": "e0cf458d74baaa6750c153bd3dd5441fad58904e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85b1cdbe_c3f2e5bb",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 1642,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-03T13:14:24Z",
+      "side": 1,
+      "message": "no idea what this does, but why are we hardcoding this to be COUNTER_TRACK? shouldn\u0027t it come from the plugin?",
+      "range": {
+        "startLine": 1642,
+        "startChar": 44,
+        "endLine": 1642,
+        "endChar": 57
+      },
+      "revId": "e0cf458d74baaa6750c153bd3dd5441fad58904e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49af5f78_61f29896",
+        "filename": "ui/src/tracks/counter/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-03T13:14:24Z",
+      "side": 1,
+      "message": "yeah this is the part I was wondering and questioning. Not sure I am ahuge fan of everything going through plugin_api.ts, this slowly becomes \"everything.ts\"",
+      "range": {
+        "startLine": 27,
+        "startChar": 21,
+        "endLine": 27,
+        "endChar": 31
+      },
+      "revId": "e0cf458d74baaa6750c153bd3dd5441fad58904e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
