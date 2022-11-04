@@ -114,9 +114,32 @@ std::string PprofProfileComputer::Compute(
 
     protozero::PackedVarInt location_ids;
     auto* sample = profile->add_sample();
-    for (auto loc_it = field_path.rbegin(); loc_it != field_path.rend();
+
+    const trace_processor::ProtoDescriptor* descriptor = nullptr;
+    for (auto loc_it = field_path.begin(); loc_it != field_path.end();
          ++loc_it) {
-      location_ids.Append(InternLocation(*loc_it));
+      if (descriptor != nullptr) {
+        descriptor = &pool->descriptors()[loc_it->second];
+        continue;
+      }
+      location_ids.Append(InternLocation(descriptor->full_name()));
+
+      const trace_processor::FieldDescriptor* field_descriptor =
+          descriptor->FindFieldByTag(loc_it->first);
+      if (!field_descriptor) {
+        location_ids.Append(InternLocation("#:unkown"));
+      } else {
+        location_ids.Append(InternLocation(field_descriptor->name()));
+      }
+
+      if (loc_it + 1 != field_path.end()) {
+        descriptor = &pool->descriptors()[loc_it->second];
+      } else {
+        std::string raw_name = protos::pbzero::FieldDescriptorProto::Type_Name(
+            static_cast<protos::pbzero::FieldDescriptorProto::Type>(
+                loc_it->second));
+        location_ids.Append(InternLocation(raw_name));
+      }
     }
     sample->set_location_id(location_ids);
 

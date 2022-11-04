@@ -20,7 +20,7 @@
 #include <algorithm>
 #include <vector>
 
-#include "perfetto/ext/base/flat_hash_map.h"
+#include <unordered_map>
 
 #include "perfetto/protozero/field.h"
 #include "src/trace_processor/util/descriptors.h"
@@ -31,23 +31,44 @@ namespace util {
 
 class SizeProfileComputer {
  public:
-  using FieldPath = std::vector<std::string>;
-  using SizeSamples = std::vector<size_t>;
+  struct Field {
+    Field(uint32_t field_idx_in,
+          const FieldDescriptor* field_descriptor_in,
+          uint32_t type_in,
+          const ProtoDescriptor* proto_descriptor_in)
+        : field_idx(field_idx_in),
+          field_descriptor(field_descriptor_in),
+          type(type_in),
+          proto_descriptor(proto_descriptor_in) {}
 
-  struct FieldPathHasher {
-    using argument_type = std::vector<std::string>;
-    using result_type = size_t;
+    uint32_t field_idx;
+    const FieldDescriptor* field_descriptor;
 
-    result_type operator()(const argument_type& p) const {
-      size_t h = 0u;
-      for (auto v : p)
-        h ^= std::hash<std::string>{}(v);
-      return h;
+    uint32_t type;
+    const ProtoDescriptor* proto_descriptor;
+
+    bool has_field_name() const {
+      return field_descriptor || field_idx == static_cast<uint32_t>(-1);
+    }
+
+    std::string field_name() const {
+      if (field_descriptor)
+        return field_descriptor->name();
+      return "#unknown";
+    }
+
+    std::string type_name() const {
+      if (proto_descriptor)
+        return proto_descriptor->full_name();
+      return protos::pbzero::FieldDescriptorProto::Type_Name(
+          static_cast<protos::pbzero::FieldDescriptorProto::Type>(type));
+    }
+
+    bool operator==(const Field& other) const {
+      return field_idx == other.field_idx && type == other.type;
     }
   };
-
-  using PathToSamplesMap =
-      base::FlatHashMap<FieldPath, SizeSamples, FieldPathHasher>;
+  using FieldPath = std::vector<Field>;
 
   explicit SizeProfileComputer(DescriptorPool* pool);
 
@@ -55,16 +76,22 @@ class SizeProfileComputer {
   // field path in trace proto.
   // TODO(kraskevich): consider switching to internal DescriptorPool.
 
-  PathToSamplesMap Compute(const uint8_t* ptr,
-                           size_t size,
-                           const std::string& message_type);
+  void Init(const uint8_t* ptr, size_t size, const std::string& message_type);
+
+  base::Optional<size_t> GetNext();
+  const FieldPath& GetPath() const { return field_path_; }
+
+  operator bool() const;
 
  private:
-  void ComputeInner(const uint8_t* ptr,
-                    size_t size,
-                    const std::string& message_type);
-  void Sample(size_t size);
   size_t GetFieldSize(const protozero::Field& f);
+
+  struct State {
+    const ProtoDescriptor* descriptor;
+    protozero::ProtoDecoder decoder;
+    size_t overhead;
+    size_t unknown;
+  };
 
   DescriptorPool* pool_;
   // The current 'stack' we're considering as we parse the protobuf.
@@ -74,10 +101,13 @@ class SizeProfileComputer {
   // We keep track of both the field names (#bar, #baz) and the field types
   // (Foo, Bar, int) as sometimes we are intrested in which fields are big
   // and sometimes which types are big.
-  std::vector<std::string> stack_;
+  FieldPath field_path_;
+
+  std::vector<State> state_stack_;
+  bool should_pop_ = false;
 
   // Information about each field path seen.
-  PathToSamplesMap path_to_samples_;
+  // PathToSamplesMap path_to_samples_;
 };
 
 }  // namespace util

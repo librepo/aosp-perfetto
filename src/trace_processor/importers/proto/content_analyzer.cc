@@ -43,12 +43,11 @@ ModuleResult ContentAnalyzerModule::TokenizePacket(
     PacketSequenceState*,
     uint32_t /*field_id*/) {
   util::SizeProfileComputer computer(&pool_);
-  auto packet_samples = computer.Compute(packet->data(), packet->length(),
-                                         ".perfetto.protos.TracePacket");
-  for (auto it = packet_samples.GetIterator(); it; ++it) {
-    auto& aggregated_samples_for_path = aggregated_samples_[it.key()];
-    aggregated_samples_for_path.insert(aggregated_samples_for_path.end(),
-                                       it.value().begin(), it.value().end());
+  computer.Init(packet->data(), packet->length(),
+                ".perfetto.protos.TracePacket");
+  for (auto sample = computer.GetNext(); sample.has_value();
+       sample = computer.GetNext()) {
+    aggregated_samples_[computer.GetPath()] += *sample;
   }
   return ModuleResult::Ignored();
 }
@@ -56,15 +55,23 @@ ModuleResult ContentAnalyzerModule::TokenizePacket(
 void ContentAnalyzerModule::NotifyEndOfFile() {
   // TODO(kraskevich): consider generating a flamegraph-compatable table once
   // Perfetto UI supports custom flamegraphs (b/227644078).
-  for (auto it = aggregated_samples_.GetIterator(); it; ++it) {
-    auto field_path = base::Join(it.key(), ".");
-    auto total_size = std::accumulate(it.value().begin(), it.value().end(), 0L);
+  for (auto sample = aggregated_samples_.begin();
+       sample != aggregated_samples_.end(); ++sample) {
+    std::string path_string;
+    for (auto loc_it = sample->first.begin(); loc_it != sample->first.end();
+         ++loc_it) {
+      if (loc_it->has_field_name()) {
+        path_string.append(loc_it->field_name());
+      }
+
+      path_string.append(loc_it->type_name());
+    }
     tables::ExperimentalProtoContentTable::Row row;
-    row.path = context_->storage->InternString(base::StringView(field_path));
-    row.total_size = total_size;
+    row.path = context_->storage->InternString(base::StringView(path_string));
+    row.total_size = static_cast<int64_t>(sample->second);
     context_->storage->mutable_experimental_proto_content_table()->Insert(row);
   }
-  aggregated_samples_.Clear();
+  aggregated_samples_.clear();
 }
 
 }  // namespace trace_processor
