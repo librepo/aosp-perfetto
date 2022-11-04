@@ -21,6 +21,7 @@
 #include <cinttypes>
 #include <functional>
 #include <iostream>
+#include <string>
 #include <unordered_set>
 #include <vector>
 
@@ -34,11 +35,13 @@
 #include "perfetto/base/status.h"
 #include "perfetto/base/time.h"
 #include "perfetto/ext/base/file_utils.h"
+#include "perfetto/ext/base/flat_hash_map.h"
 #include "perfetto/ext/base/getopt.h"
 #include "perfetto/ext/base/optional.h"
 #include "perfetto/ext/base/scoped_file.h"
 #include "perfetto/ext/base/string_splitter.h"
 #include "perfetto/ext/base/string_utils.h"
+#include "perfetto/ext/base/string_view.h"
 #include "perfetto/ext/base/version.h"
 
 #include "perfetto/trace_processor/read_trace.h"
@@ -661,6 +664,7 @@ struct CommandLineOptions {
   std::string metric_output;
   std::string trace_file_path;
   std::string port_number;
+  std::string stdlib;
   std::vector<std::string> raw_metric_extensions;
   bool launch_shell = false;
   bool enable_httpd = false;
@@ -726,6 +730,11 @@ Options:
                                       *should not* be enabled on production
                                       builds. The features behind this flag can
                                       break at any time without any warning.
+ --override-stdlib=[path_to_stdlib]   Allowed only in DEV mode. Last directory 
+                                      in the path must be named stdlib. Will 
+                                      override trace_processor/stdlib with 
+                                      passed contents. Metrics that depend on 
+                                      stdlib might not work.
  --no-ftrace-raw                      Prevents ingestion of typed ftrace events
                                       into the raw table. This significantly
                                       reduces the memory usage of trace
@@ -744,6 +753,7 @@ CommandLineOptions ParseCommandLineOptions(int argc, char** argv) {
     OPT_HTTP_PORT,
     OPT_METRIC_EXTENSION,
     OPT_DEV,
+    OPT_OVERRIDE_STDLIB,
     OPT_NO_FTRACE_RAW,
   };
 
@@ -765,6 +775,7 @@ CommandLineOptions ParseCommandLineOptions(int argc, char** argv) {
       {"http-port", required_argument, nullptr, OPT_HTTP_PORT},
       {"metric-extension", required_argument, nullptr, OPT_METRIC_EXTENSION},
       {"dev", no_argument, nullptr, OPT_DEV},
+      {"override-stdlib", required_argument, nullptr, OPT_OVERRIDE_STDLIB},
       {"no-ftrace-raw", no_argument, nullptr, OPT_NO_FTRACE_RAW},
       {nullptr, 0, nullptr, 0}};
 
@@ -859,6 +870,11 @@ CommandLineOptions ParseCommandLineOptions(int argc, char** argv) {
 
     if (option == OPT_DEV) {
       command_line_options.dev = true;
+      continue;
+    }
+
+    if (option == OPT_OVERRIDE_STDLIB) {
+      command_line_options.stdlib = optarg;
       continue;
     }
 
@@ -1038,6 +1054,44 @@ base::Status ParseMetricExtensionPaths(
                                                    metric_extensions.back()));
   }
   return CheckForDuplicateMetricExtension(metric_extensions);
+}
+
+base::Status LoadOverridenStdlib(std::string root) {
+  // Remove trailing slash
+  if (root.back() == '/')
+    root = root.substr(0, root.length() - 1);
+
+  {
+    base::StringView root_view(root);
+    size_t stdlib_pos = root_view.find("stdlib");
+    if (stdlib_pos == base::StringView::npos) {
+      return base::ErrStatus("Stdlib path has to contain string 'stdlib'");
+    }
+    if (stdlib_pos != root.length() - 6) {
+      return base::ErrStatus(
+          "Stdlib path has to point to directory called 'stdlib'");
+    }
+    if (!base::FileExists(root)) {
+      return base::ErrStatus("Directory %s does not exist.", root.c_str());
+    }
+  }
+
+  std::vector<std::string> paths;
+  RETURN_IF_ERROR(base::ListFilesRecursive(root, paths));
+
+  for (const auto& path : paths) {
+    if (base::GetFileExtension(path) != ".sql") {
+      continue;
+    }
+    std::string filename = root + "/" + path;
+    std::string file_contents;
+    if (!base::ReadFile(filename, &file_contents)) {
+      return base::ErrStatus("Cannot read file %s", filename.c_str());
+    }
+    g_tp->RegisterStdlib(path, file_contents);
+  }
+
+  return base::OkStatus();
 }
 
 base::Status LoadMetricExtensionProtos(const std::string& proto_root,
@@ -1317,6 +1371,14 @@ base::Status TraceProcessorMain(int argc, char** argv) {
 
   std::unique_ptr<TraceProcessor> tp = TraceProcessor::CreateInstance(config);
   g_tp = tp.get();
+
+  if (options.dev && !options.stdlib.empty()) {
+    config.override_stdlib = true;
+    auto status = LoadOverridenStdlib(options.stdlib);
+    if (!status.ok())
+      return base::ErrStatus("Couldn't override stdlib: %s",
+                             status.c_message());
+  }
 
   // Enable metatracing as soon as possible.
   if (!options.metatrace_path.empty()) {

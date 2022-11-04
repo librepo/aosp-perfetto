@@ -707,9 +707,13 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
       db, "CREATE_VIEW_FUNCTION", 3,
       std::unique_ptr<CreateViewFunction::Context>(
           new CreateViewFunction::Context{db_.get()}));
+  if (!cfg.enable_dev_features ||
+      (cfg.enable_dev_features && !cfg.override_stdlib)) {
+    stdlib_ = stdlib::SetupStdLib();
+  }
   RegisterFunction<Import>(db, "IMPORT", 1,
-                           std::unique_ptr<Import::Context>(new Import::Context{
-                               db_.get(), this, stdlib::SetupStdLib()}));
+                           std::unique_ptr<Import::Context>(
+                               new Import::Context{db_.get(), this, &stdlib_}));
 
   // Old style function registration.
   // TODO(lalitm): migrate this over to using RegisterFunction once aggregate
@@ -994,6 +998,13 @@ bool TraceProcessorImpl::IsRootMetricField(const std::string& metric_name) {
     return false;
   auto field_idx = pool_.descriptors()[*desc_idx].FindFieldByName(metric_name);
   return field_idx != nullptr;
+}
+
+base::Status TraceProcessorImpl::RegisterStdlib(const std::string& path,
+                                                const std::string& sql) {
+  std::string path_no_extension = path.substr(0, path.rfind('.'));
+  stdlib_.Insert(stdlib::ReplaceSlashWithDot(path_no_extension), {sql, false});
+  return base::OkStatus();
 }
 
 base::Status TraceProcessorImpl::RegisterMetric(const std::string& path,
