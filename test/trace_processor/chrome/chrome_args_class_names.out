@@ -1,0 +1,6 @@
+[perfetto.protos.chrome_args_class_names] {
+  obfuscated_class_name: "abc"
+  obfuscated_class_name: "def"
+  obfuscated_class_name: "ghi"
+  obfuscated_class_name: "jkl"
+}
