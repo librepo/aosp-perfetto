@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e59b38e0_780a7487",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-04T21:41:13Z",
+      "side": 1,
+      "message": "Let\u0027s discuss on Monday. Seems some disconnect between what I was expecting and what is implemented here. It\u0027s not a million miles off but the UX could be improved I think.",
+      "revId": "1265a4315017d026c12dc42ea5585d70ef33de60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bae97b61_e71ee285",
+        "filename": "include/perfetto/trace_processor/basic_types.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-04T21:41:13Z",
+      "side": 1,
+      "message": "Haven\u0027t looked at the rest of the CL but IMO we should not need this.",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 31
+      },
+      "revId": "1265a4315017d026c12dc42ea5585d70ef33de60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c12a7ee7_4a36cf3a",
+        "filename": "include/perfetto/trace_processor/trace_processor.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-04T21:41:13Z",
+      "side": 1,
+      "message": "RegisterLibraryFiles - this will be used for normal user-defined libraries as well. No reason to restrict this to just standard library.",
+      "range": {
+        "startLine": 58,
+        "startChar": 23,
+        "endLine": 58,
+        "endChar": 37
+      },
+      "revId": "1265a4315017d026c12dc42ea5585d70ef33de60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06b10299_ae7cc6f8",
+        "filename": "include/perfetto/trace_processor/trace_processor.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-04T21:41:13Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be a std::unordered_map or similar? Why does the caller need to loop through all the files?",
+      "range": {
+        "startLine": 58,
+        "startChar": 38,
+        "endLine": 59,
+        "endChar": 60
+      },
+      "revId": "1265a4315017d026c12dc42ea5585d70ef33de60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69d2d23a_d6115f26",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-04T21:41:13Z",
+      "side": 1,
+      "message": "Why are we preventing the stdlib from being registered? This check should be in RegisterLibrary not here.",
+      "range": {
+        "startLine": 709,
+        "startChar": 55,
+        "endLine": 713,
+        "endChar": 3
+      },
+      "revId": "1265a4315017d026c12dc42ea5585d70ef33de60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12c2a322_af3446dd",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1006,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-04T21:41:13Z",
+      "side": 1,
+      "message": "Insert doesn\u0027t do anything if the value is already in the map so I don\u0027t think this is what you want.",
+      "range": {
+        "startLine": 1005,
+        "startChar": 66,
+        "endLine": 1006,
+        "endChar": 79
+      },
+      "revId": "1265a4315017d026c12dc42ea5585d70ef33de60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5821fd9_69f7745e",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-04T21:41:13Z",
+      "side": 1,
+      "message": "nit: whitespace",
+      "range": {
+        "startLine": 733,
+        "startChar": 78,
+        "endLine": 733,
+        "endChar": 79
+      },
+      "revId": "1265a4315017d026c12dc42ea5585d70ef33de60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95230b6e_ef4890f7",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-04T21:41:13Z",
+      "side": 1,
+      "message": "No need to say this - any user of this already knows these are \"dangerous\".",
+      "range": {
+        "startLine": 736,
+        "startChar": 55,
+        "endLine": 737,
+        "endChar": 60
+      },
+      "revId": "1265a4315017d026c12dc42ea5585d70ef33de60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0c1ab36_1037996e",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-04T21:41:13Z",
+      "side": 1,
+      "message": "The order of the help text is the wrong way round. Usually you want a) describe what the flag is doing, b) list any preconditions c) list any hard requirements.",
+      "range": {
+        "startLine": 733,
+        "startChar": 38,
+        "endLine": 737,
+        "endChar": 60
+      },
+      "revId": "1265a4315017d026c12dc42ea5585d70ef33de60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "924ac807_2b262670",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-04T21:41:13Z",
+      "side": 1,
+      "message": "override_stdlib_path or similar",
+      "range": {
+        "startLine": 877,
+        "startChar": 27,
+        "endLine": 877,
+        "endChar": 33
+      },
+      "revId": "1265a4315017d026c12dc42ea5585d70ef33de60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cd6e5c6_c3f10da6",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1092,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-04T21:41:13Z",
+      "side": 1,
+      "message": "We should make a std::map and pass it in one shot instead.",
+      "range": {
+        "startLine": 1078,
+        "startChar": 0,
+        "endLine": 1092,
+        "endChar": 3
+      },
+      "revId": "1265a4315017d026c12dc42ea5585d70ef33de60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
