@@ -311,6 +311,30 @@
       },
       "revId": "08723a3d7ef2e4482c9b0e18dc0f7e0253317fa1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bb5a06e_15e69509",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-11-04T17:10:09Z",
+      "side": 1,
+      "message": "Oh, because WritesStats() is only called by FtraceDataSource::OnFtraceFlushComplete(), which normally happens at the end of the trace, after all the ftrace packets have been emitted.\n\nThis works on today\u0027s trace processor, because the stats packets are processed at tokenization (early), while the data packets are processed after sorting (later), but I feel like relying on this is not very robust. I really want the first packet emitted in the trace to contain the preserve_ftrace_buffer flag.\n\nThanks for your patience on this!",
+      "parentUuid": "995b06ee_3a967b28",
+      "range": {
+        "startLine": 482,
+        "startChar": 2,
+        "endLine": 482,
+        "endChar": 58
+      },
+      "revId": "08723a3d7ef2e4482c9b0e18dc0f7e0253317fa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
