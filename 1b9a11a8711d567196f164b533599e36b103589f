@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67f97658_36ede991",
+        "filename": "ui/src/controller/logs_controller.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-11-04T12:40:27Z",
+      "side": 1,
+      "message": "I meant it keeps `logFilteringCriteria` up to date because it is a field in this class. But yeah, reading again I realised the subject was `published` information.",
+      "parentUuid": "eaa53bec_2534c129",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 33
+      },
+      "revId": "1b9a11a8711d567196f164b533599e36b103589f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb03b4ba_8aeddb01",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-11-03T19:06:21Z",
       "side": 1,
       "message": "did you figure out why we do this? I know it was there before but it\u0027s not immediately obvious to me if we still need it and if so why.",
+      "range": {
+        "startLine": 252,
+        "startChar": 6,
+        "endLine": 252,
+        "endChar": 54
+      },
+      "revId": "1b9a11a8711d567196f164b533599e36b103589f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "503e8802_f856612e",
+        "filename": "ui/src/controller/logs_controller.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-11-04T12:40:27Z",
+      "side": 1,
+      "message": "The `grow` method is not strictly necessary, but it reduces the number of SQL queries we make.\n\nThe pagination is used to query for log entries: https://source.corp.google.com/android/external/perfetto/ui/src/controller/logs_controller.ts;l\u003d87.\n\nWhenever we reach the end of the current entries (let\u0027s say we show 15 entries), then we query the for 115 entries around the current start. This avoids querying when the user scrolls a few rows.",
+      "parentUuid": "fb03b4ba_8aeddb01",
       "range": {
         "startLine": 252,
         "startChar": 6,
@@ -104,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28e78bc3_e71ac21a",
+        "filename": "ui/src/frontend/logs_filters.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-11-04T12:40:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7779dab5_1e72a568",
+      "range": {
+        "startLine": 36,
+        "startChar": 23,
+        "endLine": 36,
+        "endChar": 28
+      },
+      "revId": "1b9a11a8711d567196f164b533599e36b103589f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8c7766f_cb771c66",
@@ -117,6 +189,30 @@
       "writtenOn": "2022-11-03T19:06:21Z",
       "side": 1,
       "message": "I think you want to read this back from the state, otherwise it won\u0027t be set right when you load a permalink",
+      "range": {
+        "startLine": 58,
+        "startChar": 25,
+        "endLine": 58,
+        "endChar": 43
+      },
+      "revId": "1b9a11a8711d567196f164b533599e36b103589f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81212d36_dd89a548",
+        "filename": "ui/src/frontend/logs_filters.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-11-04T12:40:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8c7766f_cb771c66",
       "range": {
         "startLine": 58,
         "startChar": 25,
