@@ -178,13 +178,12 @@ export class TraceController extends Controller<States> {
   }
 
   run() {
-    const engineCfg = assertExists(globals.state.engines[this.engineId]);
+    const engineCfg = assertExists(globals.state.engine);
     switch (this.state) {
       case 'init':
         this.loadTrace()
             .then((mode) => {
               globals.dispatch(Actions.setEngineReady({
-                engineId: this.engineId,
                 ready: true,
                 mode,
               }));
@@ -225,8 +224,7 @@ export class TraceController extends Controller<States> {
           // assume it's `state.currentEngineId`. The engineId is not specified
           // for instances with queries created prior to the creation of the
           // first engine.
-          const expectedEngineId = globals.state.queries[queryId].engineId ||
-              frontendGlobals.state.currentEngineId;
+          const expectedEngineId = globals.state.engine?.id;
           // Check that we are executing the query on the correct engine.
           if (expectedEngineId !== engine.id) {
             continue;
@@ -346,11 +344,10 @@ export class TraceController extends Controller<States> {
 
     frontendGlobals.engines.set(this.engineId, engine);
     globals.dispatch(Actions.setEngineReady({
-      engineId: this.engineId,
       ready: false,
       mode: engineMode,
     }));
-    const engineCfg = assertExists(globals.state.engines[this.engineId]);
+    const engineCfg = assertExists(globals.state.engine);
     let traceStream: TraceStream | undefined;
     if (engineCfg.source.type === 'FILE') {
       traceStream = new TraceFileStream(engineCfg.source.file);
@@ -662,7 +659,7 @@ export class TraceController extends Controller<States> {
       return '';
     }
     const traceUuid = result.firstRow({uuid: STR}).uuid;
-    const engineConfig = assertExists(globals.state.engines[engine.id]);
+    const engineConfig = assertExists(globals.state.engine);
     if (!(await cacheTrace(engineConfig.source, traceUuid))) {
       // If the trace is not cacheable (cacheable means it has been opened from
       // URL or RPC) only append '?local_cache_key' to the URL, without the
