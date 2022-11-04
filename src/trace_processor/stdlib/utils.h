@@ -58,6 +58,15 @@ inline base::FlatHashMap<std::string, LibFile> SetupStdLib() {
   return lib_files;
 }
 
+inline base::FlatHashMap<std::string, LibFile> SetupOverridenStdLib(
+    const base::FlatHashMap<std::string, std::string>& stdlib_files) {
+  base::FlatHashMap<std::string, LibFile> lib_files;
+  for (auto it = stdlib_files.GetIterator(); it; ++it) {
+    lib_files.Insert(ReplaceSlashWithDot(it.key()), {it.value(), false});
+  }
+  return lib_files;
+}
+
 }  // namespace stdlib
 }  // namespace trace_processor
 }  // namespace perfetto
