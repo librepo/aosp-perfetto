@@ -134,6 +134,7 @@ chrome_sql_files = [
   "chrome/chrome_scroll_inputs_per_frame.sql",
   "chrome/chrome_slice_names.sql",
   "chrome/chrome_stack_samples_for_task.sql",
+  "chrome/chrome_args_class_names.sql",
   "chrome/chrome_unsymbolized_args.sql",
   "chrome/chrome_tasks_template.sql",
   "chrome/chrome_tasks.sql",
