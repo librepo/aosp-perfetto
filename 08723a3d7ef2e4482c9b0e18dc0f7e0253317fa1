@@ -287,6 +287,30 @@
       },
       "revId": "08723a3d7ef2e4482c9b0e18dc0f7e0253317fa1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "995b06ee_3a967b28",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-11-04T17:00:20Z",
+      "side": 1,
+      "message": "Done, thanks for your suggestion! I don\u0027t fully understand why directly modify WriteStats() would not solve \"problem 2\", since the packet in writer_ is directly modified if config_.preserve_ftrace_buffer() \u003d\u003d true, and the packet will be consumed in trace_processor.",
+      "parentUuid": "78ebbfe6_0d08f8ec",
+      "range": {
+        "startLine": 482,
+        "startChar": 2,
+        "endLine": 482,
+        "endChar": 58
+      },
+      "revId": "08723a3d7ef2e4482c9b0e18dc0f7e0253317fa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
