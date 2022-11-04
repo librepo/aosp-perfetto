@@ -58,7 +58,7 @@ base::Status Import::Run(Import::Context* ctx,
   const char* path =
       reinterpret_cast<const char*>(sqlite3_value_text(path_val));
 
-  auto lib_file = ctx->path_to_lib_file.Find(std::string(path));
+  auto lib_file = ctx->stdlib->Find(std::string(path));
   if (!lib_file) {
     return base::ErrStatus("IMPORT: Unknown filename provided - %s", path);
   }

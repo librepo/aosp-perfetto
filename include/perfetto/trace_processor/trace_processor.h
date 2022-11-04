@@ -54,6 +54,10 @@ class PERFETTO_EXPORT_COMPONENT TraceProcessor : public TraceProcessorStorage {
   // the returned iterator.
   virtual Iterator ExecuteQuery(const std::string& sql) = 0;
 
+  // Registers a stdlib file at the given path which will run the specified SQL.
+  virtual base::Status RegisterStdlib(const std::string& path,
+                                      const std::string& sql) = 0;
+
   // Registers a metric at the given path which will run the specified SQL.
   virtual base::Status RegisterMetric(const std::string& path,
                                       const std::string& sql) = 0;

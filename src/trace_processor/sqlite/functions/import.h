@@ -33,7 +33,7 @@ struct Import : public SqlFunction {
   struct Context {
     sqlite3* db;
     TraceProcessor* tp;
-    base::FlatHashMap<std::string, stdlib::LibFile> path_to_lib_file;
+    base::FlatHashMap<std::string, stdlib::LibFile>* stdlib;
   };
 
   static constexpr bool kVoidReturn = true;
