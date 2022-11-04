@@ -263,6 +263,30 @@
       },
       "revId": "08723a3d7ef2e4482c9b0e18dc0f7e0253317fa1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78ebbfe6_0d08f8ec",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-11-04T10:50:45Z",
+      "side": 1,
+      "message": "The current CL doesn\u0027t solve \"problem 2\" I mentioned above.\n\nYou\u0027re right, the change I suggested alone was not enough, we also need a corresponding change in trace processor.\n\nWith this incremental on top of the latest patchset, everything appears to work:\n\n```\ndiff --git a/src/trace_processor/importers/ftrace/ftrace_parser.cc b/src/trace_processor/importers/ftrace/ftrace_parser.cc\nindex 7b7143396..766c34536 100644\n--- a/src/trace_processor/importers/ftrace/ftrace_parser.cc\n+++ b/src/trace_processor/importers/ftrace/ftrace_parser.cc\n@@ -502,7 +502,9 @@ void FtraceParser::ParseFtraceStats(ConstBytes blob) {\n     auto error_str_id \u003d storage-\u003eInternString(base::StringView(error_str));\n     context_-\u003emetadata_tracker-\u003eSetMetadata(metadata::ftrace_setup_errors,\n                                             Variadic::String(error_str_id));\n-    preserve_ftrace_buffer_ \u003d evt.preserve_ftrace_buffer();\n+    if (evt.preserve_ftrace_buffer()) {\n+      preserve_ftrace_buffer_ \u003d true;\n+    }\n   }\n }\n \ndiff --git a/src/traced/probes/ftrace/ftrace_data_source.cc b/src/traced/probes/ftrace/ftrace_data_source.cc\nindex 67cf707e0..7c051fbb7 100644\n--- a/src/traced/probes/ftrace/ftrace_data_source.cc\n+++ b/src/traced/probes/ftrace/ftrace_data_source.cc\n@@ -112,6 +112,13 @@ void FtraceDataSource::Start() {\n     return;\n   DumpFtraceStats(\u0026stats_before_);\n   setup_errors_ \u003d FtraceSetupErrors();  // Dump only on START_OF_TRACE.\n+\n+  if (config_.preserve_ftrace_buffer()) {\n+    auto stats_packet \u003d writer_-\u003eNewTracePacket();\n+    auto* stats \u003d stats_packet-\u003eset_ftrace_stats();\n+    stats-\u003eset_phase(protos::pbzero::FtraceStats::Phase::START_OF_TRACE);\n+    stats-\u003eset_preserve_ftrace_buffer(true);\n+  }\n }\n \n void FtraceDataSource::DumpFtraceStats(FtraceStats* stats) {\n@@ -158,8 +165,6 @@ void FtraceDataSource::WriteStats() {\n     auto before_packet \u003d writer_-\u003eNewTracePacket();\n     auto out \u003d before_packet-\u003eset_ftrace_stats();\n     out-\u003eset_phase(protos::pbzero::FtraceStats::Phase::START_OF_TRACE);\n-    if (config_.preserve_ftrace_buffer())\n-      out-\u003eset_preserve_ftrace_buffer(true);\n     stats_before_.Write(out);\n   }\n   {\n\n```\n\nThanks!",
+      "parentUuid": "80554547_1f195ca7",
+      "range": {
+        "startLine": 482,
+        "startChar": 2,
+        "endLine": 482,
+        "endChar": 58
+      },
+      "revId": "08723a3d7ef2e4482c9b0e18dc0f7e0253317fa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
