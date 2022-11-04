@@ -157,5 +157,7 @@ export function createEmptyState(): State {
     fetchChromeCategories: false,
     chromeCategories: undefined,
     nonSerializableState: createEmptyNonSerializableState(),
+
+    logFilteringCriteria: {minimumLevel: 0},
   };
 }
