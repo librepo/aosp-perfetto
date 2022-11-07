@@ -16,6 +16,23 @@
       "message": "PTAL thanks!",
       "revId": "f7ee76913cbcd0493aa02f7f7dd489acfd12fcb1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0c4c148_2e139a91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-07T10:30:23Z",
+      "side": 1,
+      "message": "Is there a reason why this change is not in a part of the CL in which you implemented this?",
+      "revId": "f7ee76913cbcd0493aa02f7f7dd489acfd12fcb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
