@@ -132,6 +132,10 @@ struct PERFETTO_EXPORT_COMPONENT Config {
   // When set to true, trace processor will be augmented with a bunch of helpful
   // features for local development such as extra SQL fuctions.
   bool enable_dev_features = false;
+
+  // When set to true, the passed stdlib would be treated as the only stdlib.
+  // Contents of trace_processor/stdlib would be ignored.
+  bool override_stdlib = false;
 };
 
 // Represents a dynamically typed value returned by SQL.
