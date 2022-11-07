@@ -47,8 +47,7 @@ def handle_report(report: str, run: str):
     output_path = path.join('test', 'data', 'ui-screenshots', screenshot_name)
     print(f'Downloading {url}')
     urllib.request.urlretrieve(url, output_path)
-  print('Done. Now run:')
-  print('./tools/test_data upload')
+  print('All done!')
 
 
 if __name__ == "__main__":
