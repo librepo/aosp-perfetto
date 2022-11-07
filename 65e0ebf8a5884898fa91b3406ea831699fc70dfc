@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec8ecce8_ee38ffed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-07T18:26:04Z",
+      "side": 1,
+      "message": "I submit a self-nomination in a form of a code review :).",
+      "revId": "65e0ebf8a5884898fa91b3406ea831699fc70dfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
