@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ea79cb0_4de6a551",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-11-07T15:26:22Z",
+      "side": 1,
+      "message": "Its also good to include an example trace if you can, I\u0027m curious to play around with this because the package list arg_set_id doesn\u0027t have to be the same as the arg_set_id of the slice that has the class_name in it. Do you have an example where its not null on the LEFT JOIN? Perhaps include this in the diff test as well.",
+      "parentUuid": "444902ff_30ca04bc",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 74
+      },
+      "revId": "45c44c8d2d5bc634ea87ee0016341b5d20285488",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b3ec274f_debed03c",
