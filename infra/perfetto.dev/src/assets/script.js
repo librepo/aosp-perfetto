@@ -253,6 +253,47 @@ function initMermaid() {
   document.body.appendChild(script);
 }
 
+function setupSearch() {
+  const URL =
+      'https://www.googleapis.com/customsearch/v1?key=AIzaSyBTD2XJkQkkuvDn76LSftsgWOkdBz9Gfwo&cx=007128963598137843411:8suis14kcmy&q='
+  const searchBox = document.getElementById('search-box');
+  const searchRes = document.getElementById('search-res')
+  if (!searchBox || !searchRes) return;
+  let timerId = -1;
+
+  const doSearch = async () => {
+    timerId = -1;
+    searchRes.style.width = `${searchBox.offsetWidth}px`;
+    const f = await fetch(URL + encodeURIComponent(searchBox.value));
+    const jsonRes = await f.json();
+    const results = jsonRes['items'];
+    searchRes.innerHTML = '';
+    if (results === undefined) {
+      return;
+    }
+    let numRes = 0;
+    for (const res of results) {
+      const titleLink = document.createElement('a');
+      titleLink.href = res.link;
+      const title = document.createElement('div');
+      title.innerHTML = res.htmlTitle;
+      titleLink.appendChild(title);
+
+      const snippet = document.createElement('div');
+      snippet.innerHTML = res.htmlSnippet;
+      const div = document.createElement('div');
+      div.appendChild(titleLink);
+      div.appendChild(snippet);
+      searchRes.appendChild(div);
+    }
+  };
+
+  searchBox.addEventListener('keyup', () => {
+    if (timerId >= 0) return;
+    timerId = setTimeout(doSearch, 200);
+  });
+}
+
 window.addEventListener('DOMContentLoaded', () => {
   updateNav();
   updateTOC();
@@ -275,6 +316,7 @@ window.addEventListener('load', () => {
   }
 
   updateTOC();
+  setupSearch();
 
   // Enable animations only after the load event. This is to prevent glitches
   // when switching pages.
