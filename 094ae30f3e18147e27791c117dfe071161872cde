@@ -16,6 +16,23 @@
       "message": "This change is ready for review.",
       "revId": "094ae30f3e18147e27791c117dfe071161872cde",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c62e46ec_3aebacc5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-07T17:17:46Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "094ae30f3e18147e27791c117dfe071161872cde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
