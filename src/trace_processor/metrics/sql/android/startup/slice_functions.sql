@@ -54,6 +54,17 @@ SELECT CREATE_VIEW_FUNCTION(
   '
 );
 
+-- Given a launch id, returns columns for matching slices.
+SELECT CREATE_VIEW_FUNCTION(
+  'SLICES_FOR_LAUNCH(launch_id INT)',
+  'slice_name STRING, slice_ts LONG, utid INT',
+  '
+    SELECT slice_name, slice_ts, utid
+    FROM thread_slices_for_all_launches
+    WHERE launch_id = $launch_id
+  '
+);
+
 -- Given a launch id and GLOB for a slice name,
 -- summing the slice durations across the whole startup.
 SELECT CREATE_FUNCTION(

@@ -38,6 +38,96 @@ SELECT CREATE_FUNCTION(
   '
 );
 
+-- Find the ts of the first wakeup before the slice
+SELECT CREATE_VIEW_FUNCTION(
+  'FIRST_WAKEUP_BEFORE_THE_SLICE(utid INT, ts LONG)',
+  'wakeup_ts LONG, waker_utid INT',
+  '
+    SELECT ts AS wakeup_ts, waker_utid
+    FROM thread_state
+    WHERE utid = $utid and ts < $ts and state = "R"
+    ORDER BY ts DESC
+    LIMIT 1
+  '
+);
+
+
+-- Find the previous sched slice for the current utid.
+SELECT CREATE_FUNCTION(
+  'PREVIOUS_SCHED_SLICE_TS_FOR_UTID(utid INT, ts LONG)',
+  'LONG',
+  '
+    SELECT ts
+    FROM sched
+    WHERE utid = $utid and ts < $ts
+    ORDER BY ts DESC
+    LIMIT 1
+  '
+);
+
+--Is there previous sched slice for the current utid.
+SELECT CREATE_FUNCTION(
+  'IS_THERE_PREVIOUS_SCHED_SLICE_TS_FOR_UTID(utid INT, ts LONG)',
+  'BOOL',
+  '
+    SELECT EXISTS(
+      SELECT ts
+      FROM sched
+      WHERE utid = $utid and ts < $ts
+      ORDER BY ts DESC
+    )
+  '
+);
+
+-- Find the sched slice with the utid of the waker running when the
+-- sched wakeup occurred. This is the waker.
+SELECT CREATE_FUNCTION(
+  'WAKER_CPU_FOR_WAKER_UTID_AND_WAKEUP_TS(waker_utid INT, wakeup_ts INT)',
+  'STRING',
+  '
+    SELECT CAST(cpu AS STRING)
+    FROM sched
+    WHERE
+      utid = $waker_utid AND
+      ts < $wakeup_ts AND
+      ts + dur >= $wakeup_ts
+    LIMIT 1
+  '
+);
+
+SELECT CREATE_FUNCTION(
+  'LAUNCH_WAKER_CPU_FOR_SLICE(utid INT, ts LONG)',
+  'STRING',
+  '
+    SELECT WAKER_CPU_FOR_WAKER_UTID_AND_WAKEUP_TS(waker_utid, wakeup_ts)
+    FROM FIRST_WAKEUP_BEFORE_THE_SLICE($utid, $ts)
+    WHERE 
+      EXISTS(
+          SELECT launch_id, utid
+          FROM launch_threads 
+	  WHERE utid = waker_utid
+      )
+      AND IS_THERE_PREVIOUS_SCHED_SLICE_TS_FOR_UTID($utid, $ts)
+      AND wakeup_ts < PREVIOUS_SCHED_SLICE_TS_FOR_UTID($utid, $ts)
+      AND WAKER_CPU_FOR_WAKER_UTID_AND_WAKEUP_TS(waker_utid, wakeup_ts) IS NOT NULL
+   LIMIT 1
+  '
+);
+
+SELECT CREATE_FUNCTION(
+  'LAUNCH_BLOCKED_BY_ANOTHER(launch_id INT)',
+  'BOOL',
+  '
+    SELECT EXISTS(
+      SELECT slice_name
+      FROM SLICES_FOR_LAUNCH($launch_id)
+      WHERE LAUNCH_WAKER_CPU_FOR_SLICE(utid, slice_ts) IS NOT NULL
+    )
+  '
+);
+
+
+
 -- Given a launch id and slice name glob, returns the number of slices with that
 -- name which start concurrent to that launch.
 SELECT CREATE_FUNCTION(
