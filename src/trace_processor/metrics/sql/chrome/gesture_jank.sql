@@ -44,9 +44,14 @@ CREATE VIEW {{prefix}}_begin_and_end AS
     slice.ts,
     slice.dur,
     slice.track_id,
-    EXTRACT_ARG(arg_set_id, 'chrome_latency_info.{{id_field}}')
+    COALESCE(
+      EXTRACT_ARG(arg_set_id, 'chrome_latency_info.{{id_field}}'),
+      EXTRACT_ARG(arg_set_id, 'args.chrome_latency_info.{{id_field}}'))
         AS {{id_field}},
-    EXTRACT_ARG(arg_set_id, "chrome_latency_info.trace_id") AS trace_id
+    COALESCE(
+      EXTRACT_ARG(arg_set_id, "chrome_latency_info.trace_id"),
+      EXTRACT_ARG(arg_set_id, "args.chrome_latency_info.trace_id"))
+    AS trace_id
   FROM
     slice
   WHERE
@@ -99,8 +104,13 @@ CREATE VIEW joined_{{prefix}}_begin_and_end AS
 DROP VIEW IF EXISTS gesture_update;
 CREATE VIEW gesture_update AS
   SELECT
-      EXTRACT_ARG(arg_set_id, "chrome_latency_info.trace_id") AS trace_id,
-      EXTRACT_ARG(arg_set_id, 'chrome_latency_info.{{id_field}}')
+      COALESCE(
+        EXTRACT_ARG(arg_set_id, "chrome_latency_info.trace_id"),
+        EXTRACT_ARG(arg_set_id, "args.chrome_latency_info.trace_id"))
+      AS trace_id,
+      COALESCE(
+        EXTRACT_ARG(arg_set_id, 'chrome_latency_info.{{id_field}}'),
+        EXTRACT_ARG(arg_set_id, 'args.chrome_latency_info.{{id_field}}'))
           AS {{id_field}},
       *
   FROM
@@ -110,12 +120,16 @@ CREATE VIEW gesture_update AS
     slice.dur != -1 AND
     NOT COALESCE(
             EXTRACT_ARG(arg_set_id, "chrome_latency_info.is_coalesced"),
+            EXTRACT_ARG(arg_set_id, "args.chrome_latency_info.is_coalesced"),
             TRUE)
     AND slice.arg_set_id IN (
       SELECT arg_set_id
       FROM args
       WHERE args.arg_set_id = slice.arg_set_id
-      AND flat_key = 'chrome_latency_info.component_info.component_type'
+      AND (
+        flat_key = 'chrome_latency_info.component_info.component_type' OR
+        flat_key = 'args.chrome_latency_info.component_info.component_type'
+      )
       AND string_value = 'COMPONENT_INPUT_EVENT_GPU_SWAP_BUFFER'
     );
 

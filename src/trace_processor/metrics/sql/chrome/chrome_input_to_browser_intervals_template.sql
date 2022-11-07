@@ -79,8 +79,10 @@ CREATE VIEW chrome_valid_gesture_updates
 AS
 SELECT
   name,
-  EXTRACT_ARG(
-    arg_set_id, 'chrome_latency_info.trace_id') AS trace_id,
+  COALESCE(
+    EXTRACT_ARG(arg_set_id, 'chrome_latency_info.trace_id'),
+    EXTRACT_ARG(arg_set_id, 'args.chrome_latency_info.trace_id'))
+  AS trace_id,
   ts,
   id,
   dur
@@ -88,8 +90,10 @@ FROM
   {{slice_table_name}}
 WHERE
   name = 'InputLatency::GestureScrollUpdate'
-  AND EXTRACT_ARG(
-    arg_set_id, "chrome_latency_info.is_coalesced")
+  AND
+    COALESCE(
+      EXTRACT_ARG(arg_set_id, "chrome_latency_info.is_coalesced"),
+      EXTRACT_ARG(arg_set_id, "args.chrome_latency_info.is_coalesced"))
     = 0
 ORDER BY trace_id;
 
@@ -101,8 +105,10 @@ CREATE VIEW chrome_flow_slices_for_gestures
 AS
 SELECT
   s.ts,
-  EXTRACT_ARG(
-    s.arg_set_id, 'chrome_latency_info.trace_id') AS trace_id,
+  COALESCE(
+    EXTRACT_ARG(s.arg_set_id, 'chrome_latency_info.trace_id'),
+    EXTRACT_ARG(s.arg_set_id, 'args.chrome_latency_info.trace_id'))
+  AS trace_id,
   s.arg_set_id,
   s.id,
   s.track_id,
@@ -111,8 +117,10 @@ FROM
   {{slice_table_name}} s
 JOIN chrome_valid_gesture_updates
   ON
-    chrome_valid_gesture_updates.trace_id = EXTRACT_ARG(
-    s.arg_set_id, 'chrome_latency_info.trace_id')
+    chrome_valid_gesture_updates.trace_id =
+    COALESCE(
+      EXTRACT_ARG(s.arg_set_id, 'chrome_latency_info.trace_id'),
+      EXTRACT_ARG(s.arg_set_id, 'args.chrome_latency_info.trace_id'))
     AND s.ts >= chrome_valid_gesture_updates.ts
     AND s.ts + s.dur <=
       chrome_valid_gesture_updates.ts + chrome_valid_gesture_updates.dur
