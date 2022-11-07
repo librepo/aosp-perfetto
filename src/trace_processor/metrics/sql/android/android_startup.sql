@@ -414,7 +414,11 @@ SELECT
 
         UNION ALL
         SELECT 'No baseline or cloud profiles'
-        Where MISSING_BASELINE_PROFILE_FOR_LAUNCH(launches.id, launches.package)
+        WHERE MISSING_BASELINE_PROFILE_FOR_LAUNCH(launches.id, launches.package)
+
+        UNION ALL
+        SELECT 'Launch blocked by another'
+        WHERE LAUNCH_BLOCKED_BY_ANOTHER(launches.id)
 
       )
     )
