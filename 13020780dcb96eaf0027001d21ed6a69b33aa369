@@ -16,6 +16,69 @@
       "message": "PTAL",
       "revId": "13020780dcb96eaf0027001d21ed6a69b33aa369",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0834c819_b8dfa9c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-11-07T10:32:19Z",
+      "side": 1,
+      "message": "Overall looks good to me.\n\nA few high-level comments:\n1. Let\u0027s add the overall performance gain we\u0027re seeing to the CL description - I can see only 10% for FlatHashMap -\u003e std::unordered_map, but not the overall change. (I remember that we discussed it on chat, but let\u0027s have it here for history, too).\n2. The custom iterator in `SizeProfileComputer` looks quite complex, especially the `should_pop_field_` part. WDYT about changing the `SizeProfileComputer::Compute` API to take the aggregated map as an output parameter, and fill it directly instead? This way, we can keep the control flow as is (i.e. simpler), but eliminate the intermediate containers.\n3. The FlatHashMap -\u003e std::unordered_map speedup is surprising. IIRC, there was an unordered_map -\u003e FlatHashMap migration to make Trace Processor faster a while ago. But as long as OWNERs are OK with this and it indeed makes SizeProfileComputer faster, I\u0027m obviously OK with this, too.\n4. I don\u0027t have OWNERs for this code, so you\u0027d also need someone with OWNERs to review this. I suggest Hector (who reviewed my initial SizeProfileComputer changes), or Lalit.",
+      "revId": "13020780dcb96eaf0027001d21ed6a69b33aa369",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d076514_3c5ef989",
+        "filename": "src/tools/protoprofile/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-11-07T10:32:19Z",
+      "side": 1,
+      "message": "Do we need a copy here? It used to be a reference to it.value() - why not keep it this way?",
+      "range": {
+        "startLine": 127,
+        "startChar": 4,
+        "endLine": 127,
+        "endChar": 23
+      },
+      "revId": "13020780dcb96eaf0027001d21ed6a69b33aa369",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc245a20_2760ea46",
+        "filename": "src/trace_processor/util/proto_profiler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-11-07T10:32:19Z",
+      "side": 1,
+      "message": "I wonder if xor\u0027ing field types could generate many collisions - I\u0027d imagine that many fields have the same type, and then we get X^X \u003d 0. Maybe try a polynomial hash and check if trace processor gets faster?\n\nOr is the type different for each nested path - say I have two int fields in different parts of the message - is there `v.type` different? If so, xor should be OK.",
+      "range": {
+        "startLine": 66,
+        "startChar": 50,
+        "endLine": 66,
+        "endChar": 79
+      },
+      "revId": "13020780dcb96eaf0027001d21ed6a69b33aa369",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
