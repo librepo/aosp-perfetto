@@ -24,6 +24,9 @@ oysteine@google.com
 # Most Android-related metrics.
 ilkos@google.com
 
+# UI, Chromium-related metrics and simpler trace processor changes.
+altimin@google.com
+
 # fmayer@ left the team. Please try first rsavitski@, ddiproietto@ or primiano@
 # and leave fmayer@ as an emergency-only escalation on profilers.
 fmayer@google.com
