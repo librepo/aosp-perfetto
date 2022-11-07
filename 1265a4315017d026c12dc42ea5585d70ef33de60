@@ -64,6 +64,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12d51f67_7f221026",
+        "filename": "include/perfetto/trace_processor/trace_processor.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-07T10:03:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c12a7ee7_4a36cf3a",
+      "range": {
+        "startLine": 58,
+        "startChar": 23,
+        "endLine": 58,
+        "endChar": 37
+      },
+      "revId": "1265a4315017d026c12dc42ea5585d70ef33de60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06b10299_ae7cc6f8",
@@ -87,6 +111,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8be4428c_ad34f392",
+        "filename": "include/perfetto/trace_processor/trace_processor.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-07T10:03:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06b10299_ae7cc6f8",
+      "range": {
+        "startLine": 58,
+        "startChar": 38,
+        "endLine": 59,
+        "endChar": 60
+      },
+      "revId": "1265a4315017d026c12dc42ea5585d70ef33de60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69d2d23a_d6115f26",
@@ -100,6 +148,30 @@
       "writtenOn": "2022-11-04T21:41:13Z",
       "side": 1,
       "message": "Why are we preventing the stdlib from being registered? This check should be in RegisterLibrary not here.",
+      "range": {
+        "startLine": 709,
+        "startChar": 55,
+        "endLine": 713,
+        "endChar": 3
+      },
+      "revId": "1265a4315017d026c12dc42ea5585d70ef33de60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "289043b7_6046ee9c",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-07T10:03:04Z",
+      "side": 1,
+      "message": "RegisterLibrary (after removing \"override_stdlib\", as you wanted) can\u0027t verify if we should override it or not. I can pass a bool here, but I don\u0027t understand why is it better than bool in the config.",
+      "parentUuid": "69d2d23a_d6115f26",
       "range": {
         "startLine": 709,
         "startChar": 55,
@@ -156,6 +228,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c71cbffb_9ed01942",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-07T10:03:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5821fd9_69f7745e",
+      "range": {
+        "startLine": 733,
+        "startChar": 78,
+        "endLine": 733,
+        "endChar": 79
+      },
+      "revId": "1265a4315017d026c12dc42ea5585d70ef33de60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95230b6e_ef4890f7",
@@ -202,6 +298,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f49204c1_154e0243",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-07T10:03:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0c1ab36_1037996e",
+      "range": {
+        "startLine": 733,
+        "startChar": 38,
+        "endLine": 737,
+        "endChar": 60
+      },
+      "revId": "1265a4315017d026c12dc42ea5585d70ef33de60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fdd19f2_5fa50036",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-07T10:03:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95230b6e_ef4890f7",
+      "range": {
+        "startLine": 736,
+        "startChar": 55,
+        "endLine": 737,
+        "endChar": 60
+      },
+      "revId": "1265a4315017d026c12dc42ea5585d70ef33de60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "924ac807_2b262670",
@@ -225,6 +369,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49285753_6f181426",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-07T10:03:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "924ac807_2b262670",
+      "range": {
+        "startLine": 877,
+        "startChar": 27,
+        "endLine": 877,
+        "endChar": 33
+      },
+      "revId": "1265a4315017d026c12dc42ea5585d70ef33de60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7cd6e5c6_c3f10da6",
@@ -238,6 +406,30 @@
       "writtenOn": "2022-11-04T21:41:13Z",
       "side": 1,
       "message": "We should make a std::map and pass it in one shot instead.",
+      "range": {
+        "startLine": 1078,
+        "startChar": 0,
+        "endLine": 1092,
+        "endChar": 3
+      },
+      "revId": "1265a4315017d026c12dc42ea5585d70ef33de60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd306c4c_d65d4546",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1092,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-07T10:03:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cd6e5c6_c3f10da6",
       "range": {
         "startLine": 1078,
         "startChar": 0,
