@@ -16,6 +16,138 @@
       "message": "A few misc improvements to metatracing — PTAL!",
       "revId": "790cc344c1558d88df3291dc8366623e378f68a6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3ee87a2_69cd0eb1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-08T22:38:34Z",
+      "side": 1,
+      "message": "Over LG. Some comments.",
+      "revId": "790cc344c1558d88df3291dc8366623e378f68a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be0f846b_68cfa710",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 9805,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-08T22:38:34Z",
+      "side": 1,
+      "message": "oneof?",
+      "range": {
+        "startLine": 9802,
+        "startChar": 39,
+        "endLine": 9805,
+        "endChar": 0
+      },
+      "revId": "790cc344c1558d88df3291dc8366623e378f68a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea9de56f_e62abb4e",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 9840,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-08T22:38:34Z",
+      "side": 1,
+      "message": "I think we should use InterendString from the InternedData struct.",
+      "range": {
+        "startLine": 9836,
+        "startChar": 23,
+        "endLine": 9840,
+        "endChar": 4
+      },
+      "revId": "790cc344c1558d88df3291dc8366623e378f68a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5ea7ae6_df2e7657",
+        "filename": "src/trace_processor/tp_metatrace.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-08T22:38:34Z",
+      "side": 1,
+      "message": "Add a comment about this field?",
+      "range": {
+        "startLine": 65,
+        "startChar": 32,
+        "endLine": 67,
+        "endChar": 19
+      },
+      "revId": "790cc344c1558d88df3291dc8366623e378f68a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aeada481_7145bc4c",
+        "filename": "src/trace_processor/tp_metatrace.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-08T22:38:34Z",
+      "side": 1,
+      "message": "This is an extra layer of indirection now which could affect perf. Not sure what the best way to solve this is but ideally we wouldn\u0027t have another hop here.",
+      "range": {
+        "startLine": 147,
+        "startChar": 26,
+        "endLine": 148,
+        "endChar": 28
+      },
+      "revId": "790cc344c1558d88df3291dc8366623e378f68a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1734bd27_cf9ce1a4",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-08T22:38:34Z",
+      "side": 1,
+      "message": "nit: whitespace",
+      "range": {
+        "startLine": 746,
+        "startChar": 73,
+        "endLine": 746,
+        "endChar": 74
+      },
+      "revId": "790cc344c1558d88df3291dc8366623e378f68a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
