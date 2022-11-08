@@ -16,6 +16,63 @@
       "message": "I submit a self-nomination in a form of a code review :).",
       "revId": "65e0ebf8a5884898fa91b3406ea831699fc70dfc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "006c5309_4a930fee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-08T14:52:26Z",
+      "side": 1,
+      "message": "Makes sense. Welcome to the club ;)\nJust, remember that my default disposition to any form of complexity is \"do we really need this?\" so don\u0027t get too wild...  `(╭ರ ᴥ•́ )`  ;)",
+      "revId": "65e0ebf8a5884898fa91b3406ea831699fc70dfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dd97166_7338486f",
+        "filename": "OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-08T14:52:26Z",
+      "side": 1,
+      "message": "move up before ilkos so chromium peeople stay compact.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 0
+      },
+      "revId": "65e0ebf8a5884898fa91b3406ea831699fc70dfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a20066bb_a8be9a4e",
+        "filename": "OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-08T14:52:26Z",
+      "side": 1,
+      "message": "add yourself also here as @chromium.org  , can be useful for DEPS roll",
+      "revId": "65e0ebf8a5884898fa91b3406ea831699fc70dfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
