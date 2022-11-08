@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b01e46c6_391492d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1945881
+      },
+      "writtenOn": "2022-11-08T02:14:30Z",
+      "side": 1,
+      "message": "hector: since this change has a dependent change and has been deleted, it cannot be automatically committed.\n I have performed a rebase operation, so I need your help with code review + 2 and help with submit, thanks!",
+      "revId": "c2e79a8ef5ad78370d50f96063a1a5c6304aa697",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
