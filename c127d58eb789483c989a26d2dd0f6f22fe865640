@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ccc47e8_bf6e8b29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-08T15:10:20Z",
+      "side": 1,
+      "message": "Ioannis: can I ask you to double check my understanding here?",
+      "revId": "c127d58eb789483c989a26d2dd0f6f22fe865640",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cce7b2a6_af27bc94",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-08T15:10:20Z",
+      "side": 1,
+      "message": "By another process? Or another launch? This is quite confusing as currently written IMO.",
+      "range": {
+        "startLine": 420,
+        "startChar": 15,
+        "endLine": 420,
+        "endChar": 42
+      },
+      "revId": "c127d58eb789483c989a26d2dd0f6f22fe865640",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26009a03_b71c3474",
+        "filename": "src/trace_processor/metrics/sql/android/startup/system_state.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-08T15:10:20Z",
+      "side": 1,
+      "message": "This is going to be extremely inefficient ; you are basically doing an n^2 algorithm here: for each launch slice, you are going through even slice in another process and seeing if it is blocked by a launch. This is going to massively slow performance.\n\nCan we discuss offline a better way to do this? Specifically, I need to understand conceptually how given a launch, you can find if another launch is blocking it.",
+      "range": {
+        "startLine": 123,
+        "startChar": 18,
+        "endLine": 126,
+        "endChar": 66
+      },
+      "revId": "c127d58eb789483c989a26d2dd0f6f22fe865640",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
