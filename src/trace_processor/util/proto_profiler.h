@@ -22,6 +22,7 @@
 
 #include <unordered_map>
 
+#include "perfetto/base/flat_set.h"
 #include "perfetto/protozero/field.h"
 #include "src/trace_processor/util/descriptors.h"
 
@@ -68,7 +69,8 @@ class SizeProfileComputer {
     }
   };
 
-  explicit SizeProfileComputer(DescriptorPool* pool);
+  explicit SizeProfileComputer(DescriptorPool* pool,
+                               std::vector<std::string> message_type_filter);
 
   // Initializes the computer to iterate over samples (i.e. all encountered
   // field sizes) for each field path in trace proto.
@@ -110,8 +112,7 @@ class SizeProfileComputer {
   // Indicates the next call to GetNext() should pop |field_path_|.
   bool should_pop_field_ = false;
 
-  // Information about each field path seen.
-  // PathToSamplesMap path_to_samples_;
+  base::FlatSet<uint32_t> ignore_message_types_;
 };
 
 }  // namespace util

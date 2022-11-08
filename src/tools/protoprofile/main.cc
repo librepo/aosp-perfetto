@@ -81,7 +81,7 @@ std::string PprofProfileComputer::Compute(
     trace_processor::DescriptorPool* pool) {
   PERFETTO_CHECK(InternString("") == 0);
 
-  trace_processor::util::SizeProfileComputer computer(pool);
+  trace_processor::util::SizeProfileComputer computer(pool, {});
   computer.Init(ptr, size, message_type);
 
   using PathToSamplesMap = std::unordered_map<

@@ -263,6 +263,17 @@ class TrackEventParser::EventImporter {
     category_id_ = ParseTrackEventCategory();
     name_id_ = ParseTrackEventName();
 
+    ContentAnalyzerModule::SampleAnnotation annotation;
+    annotation.push_back(
+        {storage_->InternString("event_category"), category_id_});
+    annotation.push_back({storage_->InternString("event_name"), name_id_});
+    parser_->content_analyzer_.ProcessPacket(
+        event_data_->trace_packet_data.packet, ".perfetto.protos.TracePacket",
+        annotation);
+    // std::cout << size_t(event_data_->packet.data()) << " " <<
+    // storage_->GetString(category_id_).ToStdString() << " " <<
+    // storage_->GetString(name_id_).ToStdString() << std::endl;
+
     RETURN_IF_ERROR(ParseTrackAssociation());
 
     // Counter-type events don't support arguments (those are on the
@@ -1482,6 +1493,7 @@ TrackEventParser::TrackEventParser(TraceProcessorContext* context,
       counter_unit_ids_{{kNullStringId, context_->storage->InternString("ns"),
                          context_->storage->InternString("count"),
                          context_->storage->InternString("bytes")}},
+      content_analyzer_(context),
       active_chrome_processes_tracker_(context) {
   args_parser_.AddParsingOverrideForField(
       "chrome_mojo_event_info.mojo_interface_method_iid",
@@ -1733,6 +1745,7 @@ void TrackEventParser::AddActiveProcess(int64_t packet_timestamp, int32_t pid) {
 
 void TrackEventParser::NotifyEndOfFile() {
   active_chrome_processes_tracker_.NotifyEndOfFile();
+  content_analyzer_.NotifyEndOfFile();
 }
 
 }  // namespace trace_processor
