@@ -41,6 +41,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b3e1039_154a6374",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-11-08T11:56:29Z",
+      "side": 1,
+      "message": "Small usability request: would be nice if clicking anywhere in the result row rectangle would act as a link, right now you have to click exactly the title of the page.",
+      "revId": "953a0569d42bd62f7db9fbf6946094a78a3b8788",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16c35374_54f04577",
