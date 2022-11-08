@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a4de2e6_b4130bce",
+        "filename": "OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-08T19:08:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9dd97166_7338486f",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 0
+      },
+      "revId": "65e0ebf8a5884898fa91b3406ea831699fc70dfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a20066bb_a8be9a4e",
@@ -71,6 +95,24 @@
       "writtenOn": "2022-11-08T14:52:26Z",
       "side": 1,
       "message": "add yourself also here as @chromium.org  , can be useful for DEPS roll",
+      "revId": "65e0ebf8a5884898fa91b3406ea831699fc70dfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0034c64e_75348049",
+        "filename": "OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-08T19:08:24Z",
+      "side": 1,
+      "message": "I actually tried and failed — there is a rule nowadays restricting OWNERS to @google.com and @android.com emails:\n\n ! [remote rejected]     2c44fb4e18e36c2e5769df450a9d4a0c7106c9e3 -\u003e refs/for/refs/heads/master%notify\u003dNONE,m\u003dAdd_myself_to_OWNERS,r\u003dhjd@google.com,r\u003dlalitm@google.com,r\u003dprimiano@google.com (commit 2c44fb4: [code-owners] invalid code owner config files (see https://android-review.googlesource.com/plugins/code-owners/Documentation/validation.html#validation-checks-for-code-owner-config-files for help))\nerror: failed to push some refs to \u0027https://android.googlesource.com/platform/external/perfetto/\u0027",
+      "parentUuid": "a20066bb_a8be9a4e",
       "revId": "65e0ebf8a5884898fa91b3406ea831699fc70dfc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
