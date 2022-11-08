@@ -29,6 +29,11 @@ namespace trace_processor {
 // an SQL table.
 class ContentAnalyzerModule : public ProtoImporterModule {
  public:
+  using PathToSamplesMap =
+      std::unordered_map<util::SizeProfileComputer::FieldPath,
+                         size_t,
+                         util::SizeProfileComputer::FieldPathHasher>;
+
   explicit ContentAnalyzerModule(TraceProcessorContext* context);
 
   ~ContentAnalyzerModule() override = default;
@@ -44,7 +49,8 @@ class ContentAnalyzerModule : public ProtoImporterModule {
  private:
   TraceProcessorContext* context_;
   DescriptorPool pool_;
-  util::SizeProfileComputer::PathToSamplesMap aggregated_samples_;
+  util::SizeProfileComputer computer_;
+  PathToSamplesMap aggregated_samples_;
 };
 
 }  // namespace trace_processor
