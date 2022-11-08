@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a5584ed_2af6b94e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-11-08T18:30:48Z",
+      "side": 1,
+      "message": "Here\u0027s an extremely quick attempt at making the doc build in parallel.\n\nI haven\u0027t touched nodejs code in years, so, I appreciate comments.\n\nAlso, if you think we should use a real build system instead of reinventing the wheel here, I\u0027ll be happy to do that instead. I\u0027m not up to date on what\u0027s trendy in npm right now.",
+      "revId": "0b8f1625430d5fdf3dd787cc0b5f7ed441f7fd64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
