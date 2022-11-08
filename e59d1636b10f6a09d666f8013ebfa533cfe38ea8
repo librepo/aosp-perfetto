@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afbbecc7_e430bf52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-08T21:03:39Z",
+      "side": 1,
+      "message": "Hector, Lalit — could you please take a look and check if you are happy with the phrasing of the comment?\n\nHappy to move myself to a lower-level directory (e.g. src/trace_processor/metrics/OWNERS) if you feel that it\u0027s going to be more appropriate.",
+      "revId": "e59d1636b10f6a09d666f8013ebfa533cfe38ea8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
