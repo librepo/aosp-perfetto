@@ -159,6 +159,6 @@ export function createEmptyState(): State {
     nonSerializableState: createEmptyNonSerializableState(),
 
     // The first two log priorities are ignored.
-    logFilteringCriteria: {minimumLevel: 2},
+    logFilteringCriteria: {minimumLevel: 2, tags: []},
   };
 }
