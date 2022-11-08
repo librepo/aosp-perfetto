@@ -16,6 +16,161 @@
       "message": "Please take a look.",
       "revId": "8205ce695aa6a469ad45b4f390aefd4e91ca8450",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17400727_ff2e28cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-08T15:44:04Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "8205ce695aa6a469ad45b4f390aefd4e91ca8450",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c80011a0_01086f33",
+        "filename": "ui/src/controller/logs_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-08T15:44:04Z",
+      "side": 1,
+      "message": "upid -\u003e tag here and below?",
+      "range": {
+        "startLine": 271,
+        "startChar": 31,
+        "endLine": 271,
+        "endChar": 36
+      },
+      "revId": "8205ce695aa6a469ad45b4f390aefd4e91ca8450",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3a5977d_268a8d26",
+        "filename": "ui/src/controller/logs_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-08T15:44:04Z",
+      "side": 1,
+      "message": "We should probably escape these the same way as the search queries to avoid a repeat of all the bugs we\u0027ve had there.",
+      "range": {
+        "startLine": 272,
+        "startChar": 33,
+        "endLine": 272,
+        "endChar": 40
+      },
+      "revId": "8205ce695aa6a469ad45b4f390aefd4e91ca8450",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dda42455_b706b152",
+        "filename": "ui/src/frontend/logs_filters.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-08T15:44:04Z",
+      "side": 1,
+      "message": "Since we have this object that encapsulates all the data we need it might be better to pass it down from `LogsFilters` rather than everyone accessing globals themselves.",
+      "range": {
+        "startLine": 81,
+        "startChar": 25,
+        "endLine": 81,
+        "endChar": 59
+      },
+      "revId": "8205ce695aa6a469ad45b4f390aefd4e91ca8450",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af651d11_8606e002",
+        "filename": "ui/src/frontend/logs_filters.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-08T15:44:04Z",
+      "side": 1,
+      "message": "```\ntags.map(tag \u003d\u003e m(LogTagChip, {\n  name: tag,\n  removeTag: this.removeTag.bind(this),\n})),\n```\n\nMight be a bit simpler but up to you",
+      "range": {
+        "startLine": 90,
+        "startChar": 20,
+        "endLine": 90,
+        "endChar": 31
+      },
+      "revId": "8205ce695aa6a469ad45b4f390aefd4e91ca8450",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe48f02c_573eb85a",
+        "filename": "ui/src/frontend/logs_filters.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-08T15:44:04Z",
+      "side": 1,
+      "message": "rather than this can we use `onkeydown` (like `oninput` below)",
+      "range": {
+        "startLine": 93,
+        "startChar": 10,
+        "endLine": 93,
+        "endChar": 70
+      },
+      "revId": "8205ce695aa6a469ad45b4f390aefd4e91ca8450",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80ed34b4_2c38a951",
+        "filename": "ui/src/frontend/logs_filters.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-08T15:44:04Z",
+      "side": 1,
+      "message": "Is the partial tag stuff needed? or could we here do:\n\n`(e.target as HTMLInputElement).value`",
+      "range": {
+        "startLine": 99,
+        "startChar": 14,
+        "endLine": 99,
+        "endChar": 35
+      },
+      "revId": "8205ce695aa6a469ad45b4f390aefd4e91ca8450",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
