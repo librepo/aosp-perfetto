@@ -16,6 +16,24 @@
       "message": "WDYT about also showing a permanent hint somewhere even after showing this warning once? I think one of the main purposes of showing this warning is to highlight that the trace you\u0027re looking at isn\u0027t full-fidelity.",
       "revId": "05d0e2164e4bf2205da5f2b268a78c1ce51c14e1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eeb140ea_20393c65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-11-08T17:35:49Z",
+      "side": 1,
+      "message": "Alternatively, I\u0027d be happy if we limit the warning to Chrome-emitted JSON traces only (e.g. check for a chrome metadata key or similar).",
+      "parentUuid": "9a5d0831_3a111ad8",
+      "revId": "05d0e2164e4bf2205da5f2b268a78c1ce51c14e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
