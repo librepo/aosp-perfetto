@@ -21,7 +21,6 @@ import {
   PluginContext,
 } from '../../common/plugin_api';
 import {NUM} from '../../common/query_result';
-import {InThreadTrackSortKey} from '../../common/state';
 import {globals} from '../../frontend/globals';
 import {
   NamedSliceTrack,
@@ -96,10 +95,6 @@ export async function decideTracks(
     id: uuidv4(),
     engineId: engine.id,
     kind: ChromeScrollJankTrack.kind,
-    trackSortKey: {
-      utid: it.utid,
-      priority: InThreadTrackSortKey.ORDINARY,
-    },
     name: 'Scroll Jank causes - long tasks',
     config: {},
     trackGroup: getTrackGroupUuid(it.utid, it.upid),

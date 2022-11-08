@@ -92,7 +92,8 @@ export const MAX_TIME = 180;
 // 20: Refactored thread sorting order.
 // 21: Updated perf sample selection to include a ts range instead of single ts
 // 22: Add log selection kind.
-export const STATE_VERSION = 22;
+// 23: Update track sorting/ordering.
+export const STATE_VERSION = 23;
 
 export const SCROLLING_TRACK_GROUP = 'ScrollingTracks';
 
@@ -222,7 +223,6 @@ export interface TrackState {
   kind: string;
   name: string;
   labels?: string[];
-  trackSortKey: TrackSortKey;
   trackGroup?: string;
   config: {
     trackId?: number;
