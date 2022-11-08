@@ -41,7 +41,7 @@ TEST(ProtoProfiler, TestMessage) {
   DescriptorPool pool;
   pool.AddFromFileDescriptorSet(kTestMessagesDescriptor.data(),
                                 kTestMessagesDescriptor.size());
-  SizeProfileComputer computer(&pool, ".protozero.test.protos.NestedA");
+  SizeProfileComputer computer(&pool, ".protozero.test.protos.NestedA", {});
   computer.Reset(bytes.data(), bytes.size());
 
   // Convert to vector for test matcher.

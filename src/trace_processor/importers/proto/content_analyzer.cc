@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+#include <iostream>
 #include <numeric>
 #include <utility>
 
@@ -26,7 +27,11 @@ namespace perfetto {
 namespace trace_processor {
 
 ContentAnalyzerModule::ContentAnalyzerModule(TraceProcessorContext* context)
-    : context_(context), computer_(&pool_, ".perfetto.protos.TracePacket") {
+    : context_(context),
+      packet_computer_(&pool_,
+                       ".perfetto.protos.TracePacket",
+                       {".perfetto.protos.TrackEvent"}),
+      event_computer_(&pool_, ".perfetto.protos.TrackEvent", {}) {
   base::Status status = pool_.AddFromFileDescriptorSet(kTraceDescriptor.data(),
                                                        kTraceDescriptor.size());
   if (!status.ok()) {
@@ -42,29 +47,52 @@ ModuleResult ContentAnalyzerModule::TokenizePacket(
     int64_t /*packet_timestamp*/,
     PacketSequenceState*,
     uint32_t /*field_id*/) {
-  computer_.Reset(packet->data(), packet->length());
-  for (auto sample = computer_.GetNext(); sample.has_value();
-       sample = computer_.GetNext()) {
-    aggregated_samples_[computer_.GetPath()] += *sample;
+  auto& map = aggregated_samples_[{}];
+  packet_computer_.Reset(packet->data(), packet->length());
+  for (auto sample = packet_computer_.GetNext(); sample.has_value();
+       sample = packet_computer_.GetNext()) {
+    map[packet_computer_.GetPath()] += *sample;
   }
+  return ModuleResult::Ignored();
+}
+
+ModuleResult ContentAnalyzerModule::ProcessPacket(
+    const TraceBlobView& packet,
+    const SampleAnnotation& annotations) {
+  auto& map = aggregated_samples_[annotations];
+  event_computer_.Reset(packet.data(), packet.length());
+  for (auto sample = event_computer_.GetNext(); sample.has_value();
+       sample = event_computer_.GetNext()) {
+    map[event_computer_.GetPath()] += *sample;
+  }
+
   return ModuleResult::Ignored();
 }
 
 void ContentAnalyzerModule::NotifyEndOfFile() {
   // TODO(kraskevich): consider generating a flamegraph-compatable table once
   // Perfetto UI supports custom flamegraphs (b/227644078).
-  for (auto sample = aggregated_samples_.begin();
-       sample != aggregated_samples_.end(); ++sample) {
-    std::string path_string;
-    for (auto& field : sample->first) {
-      if (field.has_field_name())
-        path_string.append(field.field_name());
-      path_string.append(field.type_name());
+  for (const auto& annotated_map : aggregated_samples_) {
+    std::string annotation_string;
+    for (auto& annotation : annotated_map.first) {
+      annotation_string.append(
+          context_->storage->GetString(annotation.first).ToStdString());
+      annotation_string.append(
+          context_->storage->GetString(annotation.second).ToStdString());
     }
-    tables::ExperimentalProtoContentTable::Row row;
-    row.path = context_->storage->InternString(base::StringView(path_string));
-    row.total_size = static_cast<int64_t>(sample->second);
-    context_->storage->mutable_experimental_proto_content_table()->Insert(row);
+    for (const auto& sample : annotated_map.second) {
+      std::string path_string;
+      for (auto& field : sample.first) {
+        if (field.has_field_name())
+          path_string.append(field.field_name());
+        path_string.append(field.type_name());
+      }
+      tables::ExperimentalProtoContentTable::Row row;
+      row.path = context_->storage->InternString(base::StringView(path_string));
+      row.total_size = static_cast<int64_t>(sample.second);
+      context_->storage->mutable_experimental_proto_content_table()->Insert(
+          row);
+    }
   }
   aggregated_samples_.clear();
 }
