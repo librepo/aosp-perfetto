@@ -16,6 +16,46 @@
       "message": "PTAL thanks!",
       "revId": "abd29d7907701e82b9cfdc5c768dc816e223720e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94ae36b7_f41a3b15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-08T10:39:54Z",
+      "side": 1,
+      "message": "great! :)",
+      "revId": "abd29d7907701e82b9cfdc5c768dc816e223720e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79f1b372_151ebd88",
+        "filename": "docs/faq.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-08T10:39:54Z",
+      "side": 1,
+      "message": "nit: answers",
+      "range": {
+        "startLine": 3,
+        "startChar": 10,
+        "endLine": 3,
+        "endChar": 17
+      },
+      "revId": "abd29d7907701e82b9cfdc5c768dc816e223720e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
