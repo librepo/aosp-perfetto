@@ -56,6 +56,30 @@
       },
       "revId": "abd29d7907701e82b9cfdc5c768dc816e223720e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c79b5e52_bf9827d4",
+        "filename": "docs/faq.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-08T15:24:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79f1b372_151ebd88",
+      "range": {
+        "startLine": 3,
+        "startChar": 10,
+        "endLine": 3,
+        "endChar": 17
+      },
+      "revId": "abd29d7907701e82b9cfdc5c768dc816e223720e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
