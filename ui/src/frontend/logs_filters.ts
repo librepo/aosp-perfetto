@@ -27,6 +27,11 @@ interface LogPriorityWidgetAttrs {
   onSelect: (id: number) => void;
 }
 
+interface LogTagChipAttrs {
+  name: string;
+  removeTag: (name: string) => void;
+}
+
 class LogPriorityWidget implements m.ClassComponent<LogPriorityWidgetAttrs> {
   view(vnode: m.Vnode<LogPriorityWidgetAttrs>) {
     const attrs = vnode.attrs;
@@ -49,15 +54,72 @@ class LogPriorityWidget implements m.ClassComponent<LogPriorityWidgetAttrs> {
   }
 }
 
+class LogTagChip implements m.ClassComponent<LogTagChipAttrs> {
+  view({attrs}: m.CVnode<LogTagChipAttrs>) {
+    return m(
+        '.chip',
+        m('.chip-text', attrs.name),
+        m('button.chip-button',
+          {
+            onclick: () => {
+              attrs.removeTag(attrs.name);
+            },
+          },
+          'x'));
+  }
+}
+
+class LogTagsWidget implements m.ClassComponent {
+  private partialTag: string = '';
+
+  removeTag(tag: string) {
+    globals.dispatch(Actions.removeLogTag({tag}));
+  }
+
+  view() {
+    const logTagChips = [];
+    for (const logTag of globals.state.logFilteringCriteria.tags) {
+      logTagChips.push(m(LogTagChip, {
+        name: logTag,
+        removeTag: this.removeTag.bind(this),
+      }));
+    }
+
+    return m(
+        '.tag-container',
+        m('.chips', logTagChips),
+        m('input.chip-input[placeholder=\'Add new tag\']', {
+          oncreate: (vnode: m.VnodeDOM) => {
+            (vnode.dom as HTMLInputElement).addEventListener('keydown', (e) => {
+              const event = e as KeyboardEvent;
+              if (event.key !== 'Enter') {
+                return;
+              }
+              globals.dispatch(Actions.addLogTag({tag: this.partialTag}));
+              this.partialTag = '';
+            });
+          },
+          oninput: (e: Event) => {
+            const input = e.target as HTMLInputElement;
+            this.partialTag = input.value;
+          },
+          value: this.partialTag,
+        }));
+  }
+}
+
 export class LogsFilters implements m.ClassComponent {
   view(_: m.CVnode<{}>) {
     return m(
-        '.log-filters', m('.log-label', 'Log Level'), m(LogPriorityWidget, {
+        '.log-filters',
+        m('.log-label', 'Log Level'),
+        m(LogPriorityWidget, {
           options: LOG_PRIORITIES,
           selectedIndex: globals.state.logFilteringCriteria.minimumLevel,
           onSelect: (minimumLevel) => {
             globals.dispatch(Actions.setMinimumLogLevel({minimumLevel}));
           },
-        }));
+        }),
+        m(LogTagsWidget));
   }
 }

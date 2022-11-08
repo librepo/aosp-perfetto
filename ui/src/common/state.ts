@@ -477,6 +477,7 @@ export interface NonSerializableState {
 
 export interface LogFilteringCriteria {
   minimumLevel: number;
+  tags: string[];
 }
 
 export interface State {
