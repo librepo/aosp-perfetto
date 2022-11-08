@@ -18,6 +18,7 @@
 
 const argparse = require('argparse');
 const child_process = require('child_process');
+const os = require('os');
 const fs = require('fs');
 const http = require('http');
 const path = require('path');
@@ -30,6 +31,7 @@ const cfg = {
   watch: false,
   verbose: false,
   startHttpServer: false,
+  jobs: 1,
 
   outDir: pjoin(ROOT_DIR, 'out/perfetto.dev'),
 };
@@ -54,22 +56,28 @@ const RULES = [
 ];
 
 let sqlTables = new Set();
-let tasks = [];
+let instructions = [];
 let tasksTot = 0, tasksRan = 0;
 let tStart = Date.now();
 
-function main() {
+async function main() {
   const parser = new argparse.ArgumentParser();
   parser.add_argument('--out', {help: 'Output directory'});
   parser.add_argument('--watch', '-w', {action: 'store_true'});
   parser.add_argument('--serve', '-s', {action: 'store_true'});
   parser.add_argument('--verbose', '-v', {action: 'store_true'});
+  parser.add_argument('--jobs', '-j', {
+    type: 'int',
+    help: 'Maximum number of concurrent jobs',
+    default: Math.max(os.cpus(), 32)
+  });
 
   const args = parser.parse_args();
   cfg.outDir = path.resolve(ensureDir(args.out || cfg.outDir, /*clean=*/ true));
   cfg.watch = !!args.watch;
   cfg.verbose = !!args.verbose;
   cfg.startHttpServer = args.serve;
+  cfg.jobs = args.jobs;
 
   // Check that deps are current before starting.
   const installBuildDeps = pjoin(ROOT_DIR, 'tools/install-build-deps');
@@ -78,7 +86,7 @@ function main() {
   // install-build-deps. It doesn't bother installing the full toolchains
   // because, unlike the Perfetto UI, it doesn't need Wasm.
   const depsArgs = ['--check-only=/dev/null', '--ui', '--filter=nodejs'];
-  exec(installBuildDeps, depsArgs);
+  await exec(installBuildDeps, depsArgs);
 
   console.log('Entering', cfg.outDir);
   process.chdir(cfg.outDir);
@@ -88,14 +96,16 @@ function main() {
       'infra/perfetto.dev/node_modules/highlight.js/styles/tomorrow-night.css');
   scanFile('infra/perfetto.dev/node_modules/mermaid/dist/mermaid.min.js');
   scanFile('docs/toc.md');
+  addWaitForAllTasks();
   genIndex();
   scanFile('src/trace_processor/storage/stats.h');
   scanDir('src/trace_processor/tables');
   scanDir('protos');
   genSqlTableReference();
   scanDir('docs');
+  await runTasks();
   if (args.serve) {
-    addTask(startServer);
+    startServer();
   }
 }
 
@@ -118,19 +128,52 @@ function compileScss() {
       ['node_modules/.bin/node-sass', ['--quiet', src, dst], {noErrCheck}]);
 }
 
-function md2html(src, dst, template) {
+async function md2html(src, dst, template) {
   const script = pjoin(__dirname, 'src/markdown_render.js');
   const args = ['-i', src, '--odir', cfg.outDir, '-o', dst];
   ensureDir(path.dirname(dst));
   if (template) args.push('-t', pjoin(__dirname, 'src', template));
-  execNode(script, args);
+  await execNode(script, args);
 }
 
-function proto2md(src, dst, protoRootType) {
+async function proto2md(src, dst, protoRootType) {
   const script = pjoin(__dirname, 'src/gen_proto_reference.js');
   const args = ['-i', src, '-p', protoRootType, '-o', dst];
   ensureDir(path.dirname(dst));
-  execNode(script, args);
+  await execNode(script, args);
+}
+
+async function doGenProtoReference(src, protoRootType) {
+  const fname = path.basename(src);
+  const dstFname = fname.replace(/[._]/g, '-');
+  const dstHtml = pjoin(cfg.outDir, 'docs/reference', dstFname);
+  const dstMd = dstHtml + '.md';
+  await proto2md(src, dstMd, protoRootType);
+  await md2html(dstMd, dstHtml, 'template_markdown.html');
+  await exec('rm', [dstMd]);
+}
+
+async function doGenSqlStatsReference(src) {
+  const dstDir = ensureDir(pjoin(cfg.outDir, 'docs/analysis'));
+  const dstHtml = pjoin(dstDir, 'sql-stats');
+  const dstMd = dstHtml + '.md';
+  const script = pjoin(__dirname, 'src/gen_stats_reference.js');
+  const args = ['-i', src, '-o', dstMd];
+  await execNode(script, args);
+  await md2html(dstMd, dstHtml, 'template_markdown.html');
+  await exec('rm', [dstMd]);
+}
+
+async function doGenSqlTableReference() {
+  const dstDir = ensureDir(pjoin(cfg.outDir, 'docs/analysis'));
+  const dstHtml = pjoin(dstDir, 'sql-tables');
+  const dstMd = dstHtml + '.md';
+  const script = pjoin(__dirname, 'src/gen_sql_tables_reference.js');
+  const args = ['-o', dstMd];
+  sqlTables.forEach(f => args.push('-i', f));
+  await execNode(script, args);
+  await md2html(dstMd, dstHtml, 'template_markdown.html');
+  await exec('rm', [dstMd]);
 }
 
 function genNav(src) {
@@ -151,36 +194,15 @@ function renderDoc(src) {
 }
 
 function genProtoReference(src, protoRootType) {
-  const fname = path.basename(src);
-  const dstFname = fname.replace(/[._]/g, '-');
-  const dstHtml = pjoin(cfg.outDir, 'docs/reference', dstFname);
-  const dstMd = dstHtml + '.md';
-  addTask(proto2md, [src, dstMd, protoRootType]);
-  addTask(md2html, [dstMd, dstHtml, 'template_markdown.html']);
-  addTask(exec, ['rm', [dstMd]]);
+  addTask(doGenProtoReference, [src, protoRootType]);
 }
 
 function genSqlStatsReference(src) {
-  const dstDir = ensureDir(pjoin(cfg.outDir, 'docs/analysis'));
-  const dstHtml = pjoin(dstDir, 'sql-stats');
-  const dstMd = dstHtml + '.md';
-  const script = pjoin(__dirname, 'src/gen_stats_reference.js');
-  const args = ['-i', src, '-o', dstMd];
-  addTask(execNode, [script, args]);
-  addTask(md2html, [dstMd, dstHtml, 'template_markdown.html']);
-  addTask(exec, ['rm', [dstMd]]);
+  addTask(doGenSqlStatsReference, [src]);
 }
 
 function genSqlTableReference() {
-  const dstDir = ensureDir(pjoin(cfg.outDir, 'docs/analysis'));
-  const dstHtml = pjoin(dstDir, 'sql-tables');
-  const dstMd = dstHtml + '.md';
-  const script = pjoin(__dirname, 'src/gen_sql_tables_reference.js');
-  const args = ['-o', dstMd];
-  sqlTables.forEach(f => args.push('-i', f));
-  addTask(execNode, [script, args]);
-  addTask(md2html, [dstMd, dstHtml, 'template_markdown.html']);
-  addTask(exec, ['rm', [dstMd]]);
+  addTask(doGenSqlTableReference);
 }
 
 function startServer() {
@@ -224,34 +246,95 @@ function startServer() {
       .listen(port, 'localhost');
 }
 
-
 // -----------------------
 // Task chaining functions
 // -----------------------
 
+function addWaitForAllTasks() {
+  instructions.push(new SerializationPoint);
+}
+
 function addTask(func, args) {
   const task = new Task(func, args);
-  for (const t of tasks) {
-    if (t.identity === task.identity) {
+  for (const t of instructions) {
+    if (t instanceof Task && t.identity === task.identity) {
       return;
     }
   }
-  tasks.push(task);
-  setTimeout(runTasks, 0);
+  instructions.push(task);
 }
 
-function runTasks() {
-  const snapTasks = tasks.splice(0);  // snap = std::move(tasks).
-  tasksTot += snapTasks.length;
-  for (const task of snapTasks) {
-    const DIM = '\u001b[2m';
-    const BRT = '\u001b[37m';
-    const RST = '\u001b[0m';
-    const ms = (new Date(Date.now() - tStart)).toISOString().slice(17, -1);
-    const ts = `[${DIM}${ms}${RST}]`;
-    const descr = task.description.substr(0, 80);
-    console.log(`${ts} ${BRT}${++tasksRan}/${tasksTot}${RST}\t${descr}`);
-    task.func.apply(/*this=*/ undefined, task.args);
+class RunningTask {
+  constructor(promise, descr) {
+    this.fulfilled = false;
+    this.promise = (async () => {
+      await promise;
+      this.fulfilled = true;
+      const DIM = '\u001b[2m';
+      const BRT = '\u001b[37m';
+      const RST = '\u001b[0m';
+      const ms = (new Date(Date.now() - tStart)).toISOString().slice(17, -1);
+      const ts = `[${DIM}${ms}${RST}]`;
+      console.log(`${ts} ${BRT}${++tasksRan}/${tasksTot}${RST}\t${descr}`);
+    })();
+  }
+}
+
+class RunningTasks {
+  constructor(parallelism) {
+    this.running_tasks = [];
+    this.parallelism = parallelism;
+    if (cfg.verbose) {
+      console.log('Running build with ', cfg.jobs, 'concurrent jobs')
+    }
+  }
+
+  removeFullfilled() {
+    this.running_tasks = this.running_tasks.filter((running_task) => {
+      return !running_task.fulfilled;
+    })
+  }
+
+  async runTask(promise, string) {
+    this.removeFullfilled();
+    while (this.running_tasks.length >= this.parallelism) {
+      await Promise.any(this.promise_iterator());
+      this.removeFullfilled();
+    }
+    this.running_tasks.push(new RunningTask(promise, string))
+  }
+
+  async waitForAll() {
+    await Promise.all(this.promise_iterator());
+  }
+
+  * promise_iterator() {
+    for (const running_task of this.running_tasks) {
+      yield running_task.promise;
+    }
+  }
+}
+
+async function runTasks() {
+  addWaitForAllTasks();
+  const snapInstr = instructions.splice(0);  // snap = std::move(tasks).
+  let numtasks = 0
+  for (const instr of snapInstr) {
+    if (instr instanceof Task) {
+      numtasks++;
+    }
+  }
+  tasksTot += numtasks;
+
+  let running_tasks = new RunningTasks(cfg.jobs);
+  for (const instr of snapInstr) {
+    if (instr instanceof Task) {
+      await running_tasks.runTask(
+          instr.func.apply(/*this=*/ undefined, instr.args),
+          instr.description.substr(0, 80));
+    } else if (instr instanceof SerializationPoint) {
+      await running_tasks.waitForAll()
+    }
   }
 }
 
@@ -277,7 +360,7 @@ function scanDir(dir, regex) {
   const absDir = path.isAbsolute(dir) ? dir : pjoin(ROOT_DIR, dir);
   // Add a fs watch if in watch mode.
   if (cfg.watch) {
-    fswatch(absDir, {recursive: true}, (_eventType, filePath) => {
+    fswatch(absDir, {recursive: true}, async (_eventType, filePath) => {
       if (!filterFn(filePath)) return;
       if (cfg.verbose) {
         console.log('File change detected', _eventType, filePath);
@@ -285,6 +368,7 @@ function scanDir(dir, regex) {
       if (fs.existsSync(filePath)) {
         scanFile(filePath, filterFn);
       }
+      await runTasks();
     });
   }
   walk(absDir, f => {
@@ -292,7 +376,7 @@ function scanDir(dir, regex) {
   });
 }
 
-function exec(cmd, args, opts) {
+async function exec(cmd, args, opts) {
   opts = opts || {};
   opts.stdout = opts.stdout || 'inherit';
   if (cfg.verbose) console.log(`${cmd} ${args.join(' ')}\n`);
@@ -304,21 +388,24 @@ function exec(cmd, args, opts) {
       process.exit(1);
     }
   };
-  const spawnRes = child_process.spawnSync(cmd, args, spwOpts);
+  const child = child_process.spawn(cmd, args, spwOpts);
+  const child_promise = new Promise((resolve, reject) => {
+    child.on(
+        'exit', (code, signal) => {resolve({status: code, signal: signal})});
+  });
+  const spawnRes = await child_promise;
   checkExitCode(spawnRes.status, spawnRes.signal);
   return spawnRes;
 }
 
-function execNode(script, args, opts) {
+async function execNode(script, args, opts) {
   const modPath = path.isAbsolute(script) ? script : pjoin(__dirname, script);
   const nodeBin = pjoin(ROOT_DIR, 'tools/node');
   args = [modPath].concat(args || []);
-  return exec(nodeBin, args, opts);
+  return await exec(nodeBin, args, opts);
 }
 
-// ------------------------------------------
-// File system & subprocess utility functions
-// ------------------------------------------
+class SerializationPoint {}
 
 class Task {
   constructor(func, args) {
@@ -343,6 +430,10 @@ class Task {
   }
 }
 
+// ------------------------------------------
+// File system & subprocess utility functions
+// ------------------------------------------
+
 function walk(dir, callback, skipRegex) {
   for (const child of fs.readdirSync(dir)) {
     const childPath = pjoin(dir, child);
@@ -366,7 +457,7 @@ function ensureDir(dirPath, clean) {
   return dirPath;
 }
 
-function cp(src, dst) {
+async function cp(src, dst) {
   ensureDir(path.dirname(dst));
   if (cfg.verbose) {
     console.log(
