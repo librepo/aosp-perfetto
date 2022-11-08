@@ -44,6 +44,7 @@ class AsyncTrackSetTracker;
 class AndroidProbesTracker;
 class ChunkedTraceReader;
 class ClockTracker;
+class DeobfuscationMappingTable;
 class EventTracker;
 class ForwardingTraceParser;
 class FtraceModule;
@@ -86,6 +87,8 @@ class TraceProcessorContext {
   std::unique_ptr<GlobalArgsTracker> global_args_tracker;
   std::unique_ptr<ArgsTracker> args_tracker;
   std::unique_ptr<ArgsTranslationTable> args_translation_table;
+
+  std::unique_ptr<DeobfuscationMappingTable> deobfuscation_mapping_table;
 
   std::unique_ptr<TrackTracker> track_tracker;
   std::unique_ptr<AsyncTrackSetTracker> async_track_set_tracker;
