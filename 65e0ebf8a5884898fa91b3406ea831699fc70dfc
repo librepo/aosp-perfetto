@@ -115,6 +115,24 @@
       "parentUuid": "a20066bb_a8be9a4e",
       "revId": "65e0ebf8a5884898fa91b3406ea831699fc70dfc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01c2a3f0_8ba50a27",
+        "filename": "OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-08T21:06:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0034c64e_75348049",
+      "revId": "65e0ebf8a5884898fa91b3406ea831699fc70dfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

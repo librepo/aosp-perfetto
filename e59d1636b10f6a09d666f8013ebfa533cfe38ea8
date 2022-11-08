@@ -16,6 +16,23 @@
       "message": "Hector, Lalit — could you please take a look and check if you are happy with the phrasing of the comment?\n\nHappy to move myself to a lower-level directory (e.g. src/trace_processor/metrics/OWNERS) if you feel that it\u0027s going to be more appropriate.",
       "revId": "e59d1636b10f6a09d666f8013ebfa533cfe38ea8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b43ea6cd_e2de1cd0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-08T21:06:13Z",
+      "side": 1,
+      "message": "LGTM. I think it\u0027s fine for you to have top level owners - some of the new table generation code will live outside the src/trace_processor folder 😊",
+      "revId": "e59d1636b10f6a09d666f8013ebfa533cfe38ea8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
