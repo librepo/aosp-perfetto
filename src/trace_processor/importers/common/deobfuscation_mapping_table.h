@@ -1,0 +1,90 @@
+/*
+ * Copyright (C) 2022 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+#ifndef SRC_TRACE_PROCESSOR_IMPORTERS_COMMON_DEOBFUSCATION_MAPPING_TABLE_H_
+#define SRC_TRACE_PROCESSOR_IMPORTERS_COMMON_DEOBFUSCATION_MAPPING_TABLE_H_
+
+#include <cstdint>
+#include <string>
+#include <vector>
+
+#include "perfetto/ext/base/flat_hash_map.h"
+#include "perfetto/ext/base/optional.h"
+#include "perfetto/ext/base/string_view.h"
+
+namespace perfetto {
+namespace trace_processor {
+
+class DeobfuscationMappingTable {
+ public:
+  struct PackageId {
+    std::string package_name;
+    int64_t version_code;
+
+    bool operator==(const PackageId& other) const {
+      return package_name == other.package_name &&
+             version_code == other.version_code;
+    }
+  };
+
+  bool AddClassTranslation(const PackageId& package,
+                           std::string obfuscated_class_name,
+                           std::string deobfuscated_class_name,
+                           base::FlatHashMap<std::string, std::string>
+                               obfuscated_to_deobfuscated_members);
+
+  base::Optional<base::StringView> TranslateClass(
+      const std::string& obfuscated_class_name) const;
+
+  base::Optional<base::StringView> TranslateClass(
+      const PackageId& package,
+      const std::string& obfuscated_class_name) const;
+
+  base::Optional<base::StringView> TranslateMember(
+      const PackageId& package,
+      const std::string& obfuscated_class_name,
+      const std::string& obfuscated_member) const;
+
+ private:
+  struct PackageIdHash {
+    std::size_t operator()(PackageId const& p) const noexcept {
+      return std::hash<std::string>{}(p.package_name) ^
+             std::hash<int64_t>{}(p.version_code);
+    }
+  };
+
+  using ObfuscatedToDeobfuscatedMembers =
+      base::FlatHashMap<std::string, std::string>;
+  struct ClassTranslation {
+    std::string deobfuscated_class_name;
+    ObfuscatedToDeobfuscatedMembers members;
+  };
+  using ObfuscatedClassesToMembers =
+      base::FlatHashMap<std::string, ClassTranslation>;
+
+  base::FlatHashMap<PackageId, ObfuscatedClassesToMembers, PackageIdHash>
+      class_per_package_translation;
+
+  // To translate entities which don't have a package id, will use
+  // |default_package_id|. |default_package_id| is a package id of the first
+  // inserted entity with a package id;
+  base::Optional<PackageId> default_package_id;
+};
+
+}  // namespace trace_processor
+}  // namespace perfetto
+
+#endif  // SRC_TRACE_PROCESSOR_IMPORTERS_COMMON_DEOBFUSCATION_MAPPING_TABLE_H_
