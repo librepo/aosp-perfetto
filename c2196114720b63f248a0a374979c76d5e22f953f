@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44df8a8d_1d18ff39",
+        "filename": "docs/contributing/getting-started.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-09T16:46:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e8cc131_bfa2714e",
+      "range": {
+        "startLine": 67,
+        "startChar": 3,
+        "endLine": 67,
+        "endChar": 26
+      },
+      "revId": "c2196114720b63f248a0a374979c76d5e22f953f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8a2a294_f4f43fda",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-11-09T15:51:18Z",
       "side": 1,
       "message": "Please rephrase a proper sentence.",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 0
+      },
+      "revId": "c2196114720b63f248a0a374979c76d5e22f953f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d01bb09_438f5474",
+        "filename": "docs/contributing/getting-started.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-09T16:46:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8a2a294_f4f43fda",
       "range": {
         "startLine": 68,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7a999b1_6be12c15",
+        "filename": "docs/contributing/getting-started.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-09T16:46:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d08f619_76fd3a9c",
+      "range": {
+        "startLine": 74,
+        "startChar": 7,
+        "endLine": 78,
+        "endChar": 26
+      },
+      "revId": "c2196114720b63f248a0a374979c76d5e22f953f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ddbabea_fab1a778",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-11-09T15:51:18Z",
       "side": 1,
       "message": "Can we just copy the instructions from there instead of guiding people to another place. This guide should be self contained.",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 167
+      },
+      "revId": "c2196114720b63f248a0a374979c76d5e22f953f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfd0b5f5_8dc476a5",
+        "filename": "docs/contributing/getting-started.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-09T16:46:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ddbabea_fab1a778",
       "range": {
         "startLine": 83,
         "startChar": 0,
