@@ -209,6 +209,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "790e6d5b_7cb02a7a",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-09T10:49:49Z",
+      "side": 1,
+      "message": "Yeah fair that is true, I was more thinking about the design of the logs_controller/filter classes",
+      "parentUuid": "94a8e9d8_ea51ae85",
+      "range": {
+        "startLine": 479,
+        "startChar": 0,
+        "endLine": 480,
+        "endChar": 17
+      },
+      "revId": "e0aa4b4fb8bcf7ecdf4dffc5876baf711c70c793",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "49a17464_7fce0c18",
         "filename": "ui/src/controller/logs_controller.ts",
         "patchSetId": 7
