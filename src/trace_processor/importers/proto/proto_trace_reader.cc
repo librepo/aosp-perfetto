@@ -18,6 +18,7 @@
 
 #include <string>
 
+#include <iostream>
 #include "perfetto/base/build_config.h"
 #include "perfetto/base/logging.h"
 #include "perfetto/ext/base/optional.h"
@@ -119,6 +120,7 @@ util::Status ProtoTraceReader::ParsePacket(TraceBlobView packet) {
   if (decoder.has_service_event()) {
     PERFETTO_DCHECK(decoder.has_timestamp());
     int64_t ts = static_cast<int64_t>(decoder.timestamp());
+    // std::cout << "ParseServiceEvent" << std::endl;
     return ParseServiceEvent(ts, decoder.service_event());
   }
 
