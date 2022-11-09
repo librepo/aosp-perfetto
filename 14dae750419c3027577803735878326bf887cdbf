@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1826aac4_da27f80a",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-09T10:45:10Z",
+      "side": 1,
+      "message": "nit: missing space",
+      "range": {
+        "startLine": 47,
+        "startChar": 12,
+        "endLine": 47,
+        "endChar": 13
+      },
+      "revId": "14dae750419c3027577803735878326bf887cdbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c452d0b_445629af",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-09T10:45:10Z",
+      "side": 1,
+      "message": "Rather than waiting a random amount of time maybe we could try with an exponential backoff?",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 52
+      },
+      "revId": "14dae750419c3027577803735878326bf887cdbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ce81e64_15f69040",
+        "filename": "ui/src/common/recordingV2/adb_connection_over_webusb.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-09T10:45:10Z",
+      "side": 1,
+      "message": "Can this be on the uses rather than global for the object?\nOtherwise people might edit the code assuming this can never be undefined which is not correct.",
+      "range": {
+        "startLine": 113,
+        "startChar": 31,
+        "endLine": 113,
+        "endChar": 32
+      },
+      "revId": "14dae750419c3027577803735878326bf887cdbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd87b6d2_c3a32e62",
+        "filename": "ui/src/common/recordingV2/recording_error_handling.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-09T10:45:10Z",
+      "side": 1,
+      "message": "nit: lets move this out into a constant",
+      "range": {
+        "startLine": 81,
+        "startChar": 13,
+        "endLine": 87,
+        "endChar": 14
+      },
+      "revId": "14dae750419c3027577803735878326bf887cdbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
