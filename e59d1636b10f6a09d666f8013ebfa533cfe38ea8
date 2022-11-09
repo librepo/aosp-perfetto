@@ -33,6 +33,23 @@
       "message": "LGTM. I think it\u0027s fine for you to have top level owners - some of the new table generation code will live outside the src/trace_processor folder 😊",
       "revId": "e59d1636b10f6a09d666f8013ebfa533cfe38ea8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd4ca641_7ed73c6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-09T09:16:24Z",
+      "side": 1,
+      "message": "lgtm 😊",
+      "revId": "e59d1636b10f6a09d666f8013ebfa533cfe38ea8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
