@@ -50,6 +50,23 @@
       "message": "I see the following output for `git cl presubmit --all`:\n```\nRunning Python 3 presubmit commit checks ...\nCheckPatchFormatted took \u003e0.5s (3.2s)\nCheckGNFormatted took \u003e0.5s (4.7s)\nCheckIncludeGuards took \u003e0.5s (0.67s)\nCheckBuild took \u003e0.5s (0.81s)\nCheckAndroidBlueprint took \u003e0.5s (5.1s)\nCheckChangeOnCommit from /usr/local/google/home/lalitm/perfetto/PRESUBMIT.py took 16.8s to run.\nCheckEslint took \u003e0.5s (8.0s)\nPresubmit checks took 25.9s to calculate.\nPython 3 presubmit checks passed.\n\nNo more presubmits to run - skipping Python 2 presubmits.\n```\nwhich I think means the migration was successful 😊",
       "revId": "86a053ef710ffb7a6cb2c16335e0c3fe68c95d0a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40216a0f_731a3648",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101329
+      },
+      "writtenOn": "2022-11-09T23:54:44Z",
+      "side": 1,
+      "message": "That output looks almost implausibly clean. I\u0027m used to the Chromium presubmits which take over an hour to run in --all mode, and spit out ~360 KB of warnings and what-not.",
+      "revId": "86a053ef710ffb7a6cb2c16335e0c3fe68c95d0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
