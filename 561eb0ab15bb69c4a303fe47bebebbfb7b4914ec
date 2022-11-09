@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4bd5c9a8_1ac16180",
+        "filename": "include/perfetto/trace_processor/metatrace_config.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-09T18:18:28Z",
+      "side": 1,
+      "message": "Hm, I\u0027m not sure we would want to expose the default buffer size constant in the public header?",
+      "parentUuid": "e4d76d88_e596467f",
+      "range": {
+        "startLine": 40,
+        "startChar": 23,
+        "endLine": 40,
+        "endChar": 24
+      },
+      "revId": "561eb0ab15bb69c4a303fe47bebebbfb7b4914ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5ea99f1d_364c5661",
         "filename": "protos/perfetto/trace/perfetto_trace.proto",
         "patchSetId": 4
@@ -37,6 +61,30 @@
       "writtenOn": "2022-11-09T15:04:21Z",
       "side": 1,
       "message": "oneof?",
+      "range": {
+        "startLine": 9802,
+        "startChar": 39,
+        "endLine": 9805,
+        "endChar": 0
+      },
+      "revId": "561eb0ab15bb69c4a303fe47bebebbfb7b4914ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74eff77c_36e8bb6a",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 9805,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-09T18:18:28Z",
+      "side": 1,
+      "message": "It\u0027s already a oneof — see line 9798 :).",
+      "parentUuid": "5ea99f1d_364c5661",
       "range": {
         "startLine": 9802,
         "startChar": 39,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "256ce497_d1133075",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1155,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-09T18:18:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f5ad01f_169fe5a2",
+      "range": {
+        "startLine": 1154,
+        "startChar": 0,
+        "endLine": 1155,
+        "endChar": 70
+      },
+      "revId": "561eb0ab15bb69c4a303fe47bebebbfb7b4914ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "199adaa9_f380b3f9",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-11-09T15:04:21Z",
       "side": 1,
       "message": "nit: MaybeWriteMetatrace",
+      "range": {
+        "startLine": 1347,
+        "startChar": 13,
+        "endLine": 1347,
+        "endChar": 35
+      },
+      "revId": "561eb0ab15bb69c4a303fe47bebebbfb7b4914ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7885ace6_d56ef833",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1347,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-09T18:18:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "199adaa9_f380b3f9",
       "range": {
         "startLine": 1347,
         "startChar": 13,

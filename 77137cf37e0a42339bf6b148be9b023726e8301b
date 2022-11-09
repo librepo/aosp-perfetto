@@ -22,6 +22,30 @@
       },
       "revId": "77137cf37e0a42339bf6b148be9b023726e8301b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef7d9369_3163ae95",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1316,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-09T18:18:28Z",
+      "side": 0,
+      "message": "Bad merge, fixed.",
+      "parentUuid": "94fddf4f_98909032",
+      "range": {
+        "startLine": 1312,
+        "startChar": 3,
+        "endLine": 1316,
+        "endChar": 3
+      },
+      "revId": "77137cf37e0a42339bf6b148be9b023726e8301b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
