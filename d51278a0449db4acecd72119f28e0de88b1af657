@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e013420_211a6b29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-09T15:18:21Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "d51278a0449db4acecd72119f28e0de88b1af657",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df22e60f_3424a187",
@@ -31,6 +48,30 @@
       "writtenOn": "2022-11-09T10:29:56Z",
       "side": 1,
       "message": "I don\u0027t think this depends on the template at all so you could have a single\n\n```\n  config(\"generated_headers_config\") {\n    include_dirs \u003d [ \"${root_gen_dir}/${perfetto_root_path}\" ]\n  }\n```",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 3
+      },
+      "revId": "d51278a0449db4acecd72119f28e0de88b1af657",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91234aca_bf1b861b",
+        "filename": "gn/perfetto_sql.gni",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-09T15:18:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df22e60f_3424a187",
       "range": {
         "startLine": 44,
         "startChar": 0,
@@ -64,6 +105,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83637874_5f5657b8",
+        "filename": "gn/perfetto_sql.gni",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-09T15:18:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5dc4639_4eadf20a",
+      "range": {
+        "startLine": 48,
+        "startChar": 9,
+        "endLine": 48,
+        "endChar": 12
+      },
+      "revId": "d51278a0449db4acecd72119f28e0de88b1af657",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3b1061d_caac5720",
@@ -77,6 +142,24 @@
       "writtenOn": "2022-11-09T10:29:56Z",
       "side": 1,
       "message": "nit: Error if we have both maybe? You know someone will try it one day.",
+      "revId": "d51278a0449db4acecd72119f28e0de88b1af657",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6819990b_9fa3e5c7",
+        "filename": "tools/gen_amalgamated_sql.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-09T15:18:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3b1061d_caac5720",
       "revId": "d51278a0449db4acecd72119f28e0de88b1af657",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
