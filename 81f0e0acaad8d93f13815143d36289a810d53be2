@@ -1,0 +1,349 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86bef611_dfb84531",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank_cause.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-11-09T10:33:20Z",
+      "side": 1,
+      "message": "each",
+      "range": {
+        "startLine": 16,
+        "startChar": 25,
+        "endLine": 16,
+        "endChar": 30
+      },
+      "revId": "81f0e0acaad8d93f13815143d36289a810d53be2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69ae72b8_d5a554f6",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank_cause.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-11-09T10:33:20Z",
+      "side": 1,
+      "message": "Do we need this view? Looks like it is just a Where clause we could ahve on the view below?\n\nOr perhaps a WITH clause?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 111
+      },
+      "revId": "81f0e0acaad8d93f13815143d36289a810d53be2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "346b51de_e819b0c4",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank_cause.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-11-09T10:33:20Z",
+      "side": 1,
+      "message": "nit: all of these tables should be perhaps event_latency_scroll instead of scroll_event_latency (to match the file better).",
+      "range": {
+        "startLine": 35,
+        "startChar": 20,
+        "endLine": 35,
+        "endChar": 56
+      },
+      "revId": "81f0e0acaad8d93f13815143d36289a810d53be2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40577b0c_6d11539b",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank_cause.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-11-09T10:33:20Z",
+      "side": 1,
+      "message": "I must have missed it in the previous CL but the final table we make in our metric should always (imo) have the same name as the file.\n\nI.e. scroll_event_latency_jank should be event_latency_scroll_jank\n\nDon\u0027t need to fix this in this CL, but could you send a follow up?",
+      "range": {
+        "startLine": 45,
+        "startChar": 31,
+        "endLine": 45,
+        "endChar": 56
+      },
+      "revId": "81f0e0acaad8d93f13815143d36289a810d53be2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "491f4e21_9b5f42d1",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank_cause.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-11-09T10:33:20Z",
+      "side": 1,
+      "message": "go/sqlstyle suggetss 80 character line limits (here and rest of file).",
+      "range": {
+        "startLine": 49,
+        "startChar": 3,
+        "endLine": 49,
+        "endChar": 111
+      },
+      "revId": "81f0e0acaad8d93f13815143d36289a810d53be2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a275e8a_7c9d199d",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank_cause.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-11-09T10:33:20Z",
+      "side": 1,
+      "message": "Comments should explain why we do something not just what we do.\n\nFor example\n\n\"For breakdowns that exist in the current EventLatency but not the next EventLatency we use a default of 0 so that the full duration is considered when looking for the maximum increase.\"",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 21
+      },
+      "revId": "81f0e0acaad8d93f13815143d36289a810d53be2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbcb774e_053d8589",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank_cause.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-11-09T10:33:20Z",
+      "side": 1,
+      "message": "Why are we using delta_dur_pct over delta_dur_ns? I don\u0027t see an explanation in the comments above.",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 142
+      },
+      "revId": "81f0e0acaad8d93f13815143d36289a810d53be2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fa57c48_4a983128",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank_cause.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-11-09T10:33:20Z",
+      "side": 1,
+      "message": "Is this really a join and not just a WHERE \n\nscroll_event_latency_breakdowns_next_jank_deltas.event_latency_id IN (SELECT id FROM next_max_delta_dur_pct_per_event_latency) AND\nscroll_event_latency_breakdowns_next_jank_deltas.delta_dur_pct IN (SELECT max_delta_dur_pct FROM next_max_delta_dur_pct_per_event_latency)\n\n?",
+      "range": {
+        "startLine": 91,
+        "startChar": 46,
+        "endLine": 93,
+        "endChar": 127
+      },
+      "revId": "81f0e0acaad8d93f13815143d36289a810d53be2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "409ec238_0987fd4e",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank_cause.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-11-09T10:33:20Z",
+      "side": 1,
+      "message": "Do we need this view?\n\nCould we just do a\n\nsource, name, COUNT(*)\nGROUP BY 1, 2\n\nWhere source is either \u0027next\u0027 or \u0027prev\u0027?",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 14
+      },
+      "revId": "81f0e0acaad8d93f13815143d36289a810d53be2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc578dfa_aa5c782f",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank_cause.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-11-09T10:33:20Z",
+      "side": 1,
+      "message": "Why do we need all the breakdown slice ids? If we have the EventLatencyId won\u0027t we know which causes are under it?\n\nI can see the argument for name, dur, next_dur, prev_dur so we debug metric choices, but ts, slice_id seem perhaps unneeded.",
+      "range": {
+        "startLine": 114,
+        "startChar": 33,
+        "endLine": 114,
+        "endChar": 59
+      },
+      "revId": "81f0e0acaad8d93f13815143d36289a810d53be2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "180648c8_3f500f3e",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank_cause.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-11-09T10:33:20Z",
+      "side": 1,
+      "message": "lets place event_latency_id, event_latency_ts, event_latency_dur, event_latency_track_id together, so its clear which event to jump to.\n\nAlso should we just rename them\n\nslice_id, ts, dur, (track_id is already there and is the same track_id as all the breakdowns).\n\nThis way jump to slice works out of the box.",
+      "range": {
+        "startLine": 129,
+        "startChar": 2,
+        "endLine": 129,
+        "endChar": 24
+      },
+      "revId": "81f0e0acaad8d93f13815143d36289a810d53be2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74aeeedf_f7a9896e",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank_cause.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-11-09T10:33:20Z",
+      "side": 1,
+      "message": "I wonder if we can perhaps refactor this a bit. \n\nEither with CREATE_FUNCTIONS, with clauses, or CREATE_VIEW_FUNCTIONS.\n\nBecause right now we are basically having two repeat logics that is bound to break as people update one and not the other.",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 2
+      },
+      "revId": "81f0e0acaad8d93f13815143d36289a810d53be2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6027a4d8_cb81b97e",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank_cause.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-11-09T10:33:20Z",
+      "side": 1,
+      "message": "Does this run the risk of potentially attributing two jank causes to one event?\n\nI.E.\n\n```\nEvent1: |-----|\nEvent2:     |--------------|\nEvent3:               |-----|\n```\n\nWhen comparing Event1 \u0026 2 we find that stage \u0027first\u0027 to be the maximum increase so say prev_jank cause is \u0027first\u0027\n\nWhen comparing Event2 \u0026 3 we find that stage \u0027second\u0027 is the maximum increase so we say next stage is \u0027second\u0027\n\nin this union we say \u0027first\u0027 \u0026 \u0027second\u0027 caused a jank for this EventLatency where we really ideally want to get a firm answer of a single one.\n\nAnd even if event2 \u0026 3 agreed and said first we\u0027d actually count it twice right?",
+      "range": {
+        "startLine": 228,
+        "startChar": 0,
+        "endLine": 232,
+        "endChar": 14
+      },
+      "revId": "81f0e0acaad8d93f13815143d36289a810d53be2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35442c72_05550dfa",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank_cause.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-11-09T10:33:20Z",
+      "side": 1,
+      "message": "this view should share the same name as the file.",
+      "range": {
+        "startLine": 235,
+        "startChar": 20,
+        "endLine": 235,
+        "endChar": 55
+      },
+      "revId": "81f0e0acaad8d93f13815143d36289a810d53be2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54a943a8_9d7d92f6",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank_cause.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-11-09T10:33:20Z",
+      "side": 1,
+      "message": "Don\u0027t think we need to specify a FULL join it is the default.",
+      "range": {
+        "startLine": 263,
+        "startChar": 46,
+        "endLine": 263,
+        "endChar": 50
+      },
+      "revId": "81f0e0acaad8d93f13815143d36289a810d53be2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
