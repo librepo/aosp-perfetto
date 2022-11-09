@@ -22,6 +22,30 @@
       },
       "revId": "e49fbbe2ea4e170be692ee139b39fd9bd6c3943e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05b275cf_2a34a1a7",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1467,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-09T21:54:52Z",
+      "side": 1,
+      "message": "Thanks for spotting — fixed.",
+      "parentUuid": "43c25079_51cdb744",
+      "range": {
+        "startLine": 1460,
+        "startChar": 0,
+        "endLine": 1467,
+        "endChar": 0
+      },
+      "revId": "e49fbbe2ea4e170be692ee139b39fd9bd6c3943e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
