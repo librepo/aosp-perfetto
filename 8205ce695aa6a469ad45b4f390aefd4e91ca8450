@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93d6eb9b_ad282f2d",
+        "filename": "ui/src/controller/logs_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-11-09T11:06:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c80011a0_01086f33",
+      "range": {
+        "startLine": 271,
+        "startChar": 31,
+        "endLine": 271,
+        "endChar": 36
+      },
+      "revId": "8205ce695aa6a469ad45b4f390aefd4e91ca8450",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3a5977d_268a8d26",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-11-08T15:44:04Z",
       "side": 1,
       "message": "We should probably escape these the same way as the search queries to avoid a repeat of all the bugs we\u0027ve had there.",
+      "range": {
+        "startLine": 272,
+        "startChar": 33,
+        "endLine": 272,
+        "endChar": 40
+      },
+      "revId": "8205ce695aa6a469ad45b4f390aefd4e91ca8450",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb86e976_d50f3ad4",
+        "filename": "ui/src/controller/logs_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-11-09T11:06:24Z",
+      "side": 1,
+      "message": "Are you referring to this:\n\nhttps://source.corp.google.com/android/external/perfetto/ui/src/frontend/analyze_page.ts;l\u003d37-69 ?",
+      "parentUuid": "b3a5977d_268a8d26",
       "range": {
         "startLine": 272,
         "startChar": 33,
@@ -104,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bbf24b4_def3ed58",
+        "filename": "ui/src/frontend/logs_filters.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-11-09T11:06:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dda42455_b706b152",
+      "range": {
+        "startLine": 81,
+        "startChar": 25,
+        "endLine": 81,
+        "endChar": 59
+      },
+      "revId": "8205ce695aa6a469ad45b4f390aefd4e91ca8450",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af651d11_8606e002",
@@ -117,6 +189,30 @@
       "writtenOn": "2022-11-08T15:44:04Z",
       "side": 1,
       "message": "```\ntags.map(tag \u003d\u003e m(LogTagChip, {\n  name: tag,\n  removeTag: this.removeTag.bind(this),\n})),\n```\n\nMight be a bit simpler but up to you",
+      "range": {
+        "startLine": 90,
+        "startChar": 20,
+        "endLine": 90,
+        "endChar": 31
+      },
+      "revId": "8205ce695aa6a469ad45b4f390aefd4e91ca8450",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45726736_03514cf2",
+        "filename": "ui/src/frontend/logs_filters.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-11-09T11:06:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af651d11_8606e002",
       "range": {
         "startLine": 90,
         "startChar": 20,
@@ -150,6 +246,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dea9447_6763b471",
+        "filename": "ui/src/frontend/logs_filters.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-11-09T11:06:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe48f02c_573eb85a",
+      "range": {
+        "startLine": 93,
+        "startChar": 10,
+        "endLine": 93,
+        "endChar": 70
+      },
+      "revId": "8205ce695aa6a469ad45b4f390aefd4e91ca8450",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80ed34b4_2c38a951",
@@ -163,6 +283,30 @@
       "writtenOn": "2022-11-08T15:44:04Z",
       "side": 1,
       "message": "Is the partial tag stuff needed? or could we here do:\n\n`(e.target as HTMLInputElement).value`",
+      "range": {
+        "startLine": 99,
+        "startChar": 14,
+        "endLine": 99,
+        "endChar": 35
+      },
+      "revId": "8205ce695aa6a469ad45b4f390aefd4e91ca8450",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57bcf89c_8aa214ff",
+        "filename": "ui/src/frontend/logs_filters.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-11-09T11:06:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80ed34b4_2c38a951",
       "range": {
         "startLine": 99,
         "startChar": 14,
