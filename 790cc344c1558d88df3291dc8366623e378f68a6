@@ -129,6 +129,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af100006_d27b9bdf",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 9840,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-09T15:04:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e444b183_74639846",
+      "range": {
+        "startLine": 9836,
+        "startChar": 23,
+        "endLine": 9840,
+        "endChar": 4
+      },
+      "revId": "790cc344c1558d88df3291dc8366623e378f68a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5ea7ae6_df2e7657",
@@ -213,6 +237,30 @@
       "side": 1,
       "message": "Weeeeell. I don\u0027t think that we should bother there, tbh.\n\nKeeping the buffer in the global variable memory will allow us to effectively address the memory directly without having to load the pointer, but given it\u0027s the same pointer for all accesses I think that the difference is going to be negligibility small and any alternatives will add a lot of complexity.",
       "parentUuid": "aeada481_7145bc4c",
+      "range": {
+        "startLine": 147,
+        "startChar": 26,
+        "endLine": 148,
+        "endChar": 28
+      },
+      "revId": "790cc344c1558d88df3291dc8366623e378f68a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ed05562_bc2b7971",
+        "filename": "src/trace_processor/tp_metatrace.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-09T15:04:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ddcd2d45_20ddbe05",
       "range": {
         "startLine": 147,
         "startChar": 26,
