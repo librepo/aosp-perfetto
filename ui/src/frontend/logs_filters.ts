@@ -27,13 +27,17 @@ interface LogPriorityWidgetAttrs {
   onSelect: (id: number) => void;
 }
 
-interface LogTagChipAttrs {
+interface LogChipAttrs {
   name: string;
-  removeTag: (name: string) => void;
+  removeChip: (name: string) => void;
 }
 
 interface LogTagsWidgetAttrs {
   tags: string[];
+}
+
+interface LogTextWidgetAttrs {
+  textEntries: string[];
 }
 
 class LogPriorityWidget implements m.ClassComponent<LogPriorityWidgetAttrs> {
@@ -58,15 +62,15 @@ class LogPriorityWidget implements m.ClassComponent<LogPriorityWidgetAttrs> {
   }
 }
 
-class LogTagChip implements m.ClassComponent<LogTagChipAttrs> {
-  view({attrs}: m.CVnode<LogTagChipAttrs>) {
+class LogChip implements m.ClassComponent<LogChipAttrs> {
+  view({attrs}: m.CVnode<LogChipAttrs>) {
     return m(
         '.chip',
         m('.chip-text', attrs.name),
         m('button.chip-button',
           {
             onclick: () => {
-              attrs.removeTag(attrs.name);
+              attrs.removeChip(attrs.name);
             },
           },
           'x'));
@@ -81,10 +85,11 @@ class LogTagsWidget implements m.ClassComponent<LogTagsWidgetAttrs> {
   view(vnode: m.Vnode<LogTagsWidgetAttrs>) {
     return m(
         '.tag-container',
-        m('.chips', vnode.attrs.tags.map((tag) => m(LogTagChip, {
-                                           name: tag,
-                                           removeTag: this.removeTag.bind(this),
-                                         }))),
+        m('.chips',
+          vnode.attrs.tags.map((tag) => m(LogChip, {
+                                 name: tag,
+                                 removeChip: this.removeTag.bind(this),
+                               }))),
         m('input.chip-input[placeholder=\'Add new tag\']', {
           onkeydown: (e: KeyboardEvent) => {
             if (e.key !== 'Enter') {
@@ -92,6 +97,34 @@ class LogTagsWidget implements m.ClassComponent<LogTagsWidgetAttrs> {
             }
             const htmlElement = e.target as HTMLInputElement;
             globals.dispatch(Actions.addLogTag({tag: htmlElement.value}));
+            htmlElement.value = '';
+          },
+        }));
+  }
+}
+
+class LogTextWidget implements m.ClassComponent<LogTextWidgetAttrs> {
+  removeTextEntry(textEntry: string) {
+    globals.dispatch(Actions.removeTextEntry({textEntry}));
+  }
+
+  view(vnode: m.Vnode<LogTextWidgetAttrs>) {
+    return m(
+        '.tag-container',
+        m('.chips',
+          vnode.attrs.textEntries.map(
+              (textEntry) => m(LogChip, {
+                name: textEntry,
+                removeChip: this.removeTextEntry.bind(this),
+              }))),
+        m('input.chip-input[placeholder=\'Search log text\']', {
+          onkeydown: (e: KeyboardEvent) => {
+            if (e.key !== 'Enter') {
+              return;
+            }
+            const htmlElement = e.target as HTMLInputElement;
+            globals.dispatch(
+                Actions.addTextEntry({textEntry: htmlElement.value}));
             htmlElement.value = '';
           },
         }));
@@ -110,6 +143,8 @@ export class LogsFilters implements m.ClassComponent {
             globals.dispatch(Actions.setMinimumLogLevel({minimumLevel}));
           },
         }),
-        m(LogTagsWidget, {tags: globals.state.logFilteringCriteria.tags}));
+        m(LogTagsWidget, {tags: globals.state.logFilteringCriteria.tags}),
+        m(LogTextWidget,
+          {textEntries: globals.state.logFilteringCriteria.textEntries}));
   }
 }
