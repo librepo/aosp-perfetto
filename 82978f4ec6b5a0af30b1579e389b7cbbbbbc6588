@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3615d4bb_ed9892b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2022-11-09T17:14:15Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "82978f4ec6b5a0af30b1579e389b7cbbbbbc6588",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f9c4a2d_8816491a",
+        "filename": "docs/data-sources/native-heap-profiler.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2022-11-09T17:14:15Z",
+      "side": 1,
+      "message": "While we\u0027re at it, can we document:\n\n1. What the ts of the marker corresponds to\n2. what the periodic dump semantics are (since beginning of the trace? since last marker?)",
+      "range": {
+        "startLine": 27,
+        "startChar": 9,
+        "endLine": 28,
+        "endChar": 43
+      },
+      "revId": "82978f4ec6b5a0af30b1579e389b7cbbbbbc6588",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
