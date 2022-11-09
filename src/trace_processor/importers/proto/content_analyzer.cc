@@ -53,18 +53,31 @@ ModuleResult ContentAnalyzerModule::TokenizePacket(
 void ContentAnalyzerModule::NotifyEndOfFile() {
   // TODO(kraskevich): consider generating a flamegraph-compatable table once
   // Perfetto UI supports custom flamegraphs (b/227644078).
+
   for (auto sample = aggregated_samples_.begin();
        sample != aggregated_samples_.end(); ++sample) {
     std::string path_string;
+    base::Optional<tables::ExperimentalProtoPathTable::Id> parent_id;
     for (auto& field : sample->first) {
-      if (field.has_field_name())
-        path_string.append(field.field_name());
-      path_string.append(field.type_name());
+      tables::ExperimentalProtoPathTable::Row path_row;
+      if (parent_id)
+        path_row.parent_id = *parent_id;
+      if (field.has_field_name()) {
+        path_row.field_name = context_->storage->InternString(
+            base::StringView(field.field_name()));
+      }
+      path_row.field_name =
+          context_->storage->InternString(base::StringView(field.type_name()));
+      // TODO add a cache
+      context_->storage->mutable_experimental_proto_path_table()->Insert(
+          path_row);
     }
-    tables::ExperimentalProtoContentTable::Row row;
-    row.path = context_->storage->InternString(base::StringView(path_string));
-    row.total_size = static_cast<int64_t>(sample->second);
-    context_->storage->mutable_experimental_proto_content_table()->Insert(row);
+
+    tables::ExperimentalProtoContentTable::Row content_row;
+    content_row.path = *parent_id;
+    content_row.total_size = static_cast<int64_t>(sample->second);
+    context_->storage->mutable_experimental_proto_content_table()->Insert(
+        content_row);
   }
   aggregated_samples_.clear();
 }
