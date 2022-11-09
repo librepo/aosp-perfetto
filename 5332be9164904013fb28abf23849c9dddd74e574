@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fe36618_58bc445d",
+        "filename": "include/perfetto/trace_processor/metatrace_config.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-09T23:47:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2366b5b9_c657068d",
+      "range": {
+        "startLine": 38,
+        "startChar": 32,
+        "endLine": 39,
+        "endChar": 38
+      },
+      "revId": "5332be9164904013fb28abf23849c9dddd74e574",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f025be99_069b3f49",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34d7a3b3_885ceaf0",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1155,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-09T23:47:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f025be99_069b3f49",
+      "range": {
+        "startLine": 1154,
+        "startChar": 0,
+        "endLine": 1155,
+        "endChar": 79
+      },
+      "revId": "5332be9164904013fb28abf23849c9dddd74e574",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a111dd98_928f1769",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-11-09T23:40:00Z",
       "side": 1,
       "message": "Shouldn\u0027t this only be in the enable_httpd branch?",
+      "range": {
+        "startLine": 1460,
+        "startChar": 3,
+        "endLine": 1466,
+        "endChar": 6
+      },
+      "revId": "5332be9164904013fb28abf23849c9dddd74e574",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc6dd6d7_b7f84011",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1466,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-09T23:47:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a111dd98_928f1769",
       "range": {
         "startLine": 1460,
         "startChar": 3,
