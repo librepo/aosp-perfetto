@@ -33,6 +33,23 @@
       "message": "I cam here to recommend testing with \"git cl presubmit --all\" but I guess there\u0027s no need!\n\nIt\u0027s worth scanning the presubmit --all output for \"Python 2 scripts were run\" since that will confirm/deny whether any child scripts were run under Python 2.\n\nThanks for the prompt work.",
       "revId": "86a053ef710ffb7a6cb2c16335e0c3fe68c95d0a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98611088_4b9adebc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-09T23:48:30Z",
+      "side": 1,
+      "message": "I see the following output for `git cl presubmit --all`:\n```\nRunning Python 3 presubmit commit checks ...\nCheckPatchFormatted took \u003e0.5s (3.2s)\nCheckGNFormatted took \u003e0.5s (4.7s)\nCheckIncludeGuards took \u003e0.5s (0.67s)\nCheckBuild took \u003e0.5s (0.81s)\nCheckAndroidBlueprint took \u003e0.5s (5.1s)\nCheckChangeOnCommit from /usr/local/google/home/lalitm/perfetto/PRESUBMIT.py took 16.8s to run.\nCheckEslint took \u003e0.5s (8.0s)\nPresubmit checks took 25.9s to calculate.\nPython 3 presubmit checks passed.\n\nNo more presubmits to run - skipping Python 2 presubmits.\n```\nwhich I think means the migration was successful 😊",
+      "revId": "86a053ef710ffb7a6cb2c16335e0c3fe68c95d0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
