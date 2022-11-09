@@ -16,6 +16,23 @@
       "message": "PTAL thanks!",
       "revId": "86a053ef710ffb7a6cb2c16335e0c3fe68c95d0a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a285ff7a_edc79339",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101329
+      },
+      "writtenOn": "2022-11-09T23:45:31Z",
+      "side": 1,
+      "message": "I cam here to recommend testing with \"git cl presubmit --all\" but I guess there\u0027s no need!\n\nIt\u0027s worth scanning the presubmit --all output for \"Python 2 scripts were run\" since that will confirm/deny whether any child scripts were run under Python 2.\n\nThanks for the prompt work.",
+      "revId": "86a053ef710ffb7a6cb2c16335e0c3fe68c95d0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
