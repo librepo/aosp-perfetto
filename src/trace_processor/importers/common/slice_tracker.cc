@@ -15,6 +15,7 @@
  */
 
 #include <limits>
+#include <memory>
 
 #include <stdint.h>
 
@@ -328,7 +329,8 @@ void SliceTracker::FlushPendingSlices() {
     auto bound_inserter =
         context_->args_tracker->AddArgsTo(translatable_arg.slice_id);
     context_->args_translation_table->TranslateArgs(
-        translatable_arg.compact_arg_set, bound_inserter);
+        translatable_arg.compact_arg_set,
+        *context_->deobfuscation_mapping_table, bound_inserter);
   }
   translatable_args_.clear();
 
