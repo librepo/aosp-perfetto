@@ -22,6 +22,30 @@
       },
       "revId": "b3f212da5bc8a3e3b6ca9dc57a6f340536442401",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e09db502_3dbbcdbd",
+        "filename": "docs/faq.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-09T15:05:47Z",
+      "side": 1,
+      "message": "VSCode does it automatically + this is the major functionality of FAQ, worth the pain (what pain?) to maintain",
+      "parentUuid": "eef1aa5c_93a76519",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 0
+      },
+      "revId": "b3f212da5bc8a3e3b6ca9dc57a6f340536442401",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
