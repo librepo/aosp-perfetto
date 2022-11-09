@@ -56,6 +56,30 @@
       },
       "revId": "7d7c6cf24c9bcafa8674ea50fc7ea5b6220fa16b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60f61924_1c0fff59",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2022-11-09T19:00:58Z",
+      "side": 1,
+      "message": "Ack. Sorry I didn\u0027t get to reply. To be fair I don\u0027t think the arm32 in-tree build matters much.",
+      "parentUuid": "6330fc2f_7eb71ad9",
+      "range": {
+        "startLine": 384,
+        "startChar": 74,
+        "endLine": 385,
+        "endChar": 20
+      },
+      "revId": "7d7c6cf24c9bcafa8674ea50fc7ea5b6220fa16b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
