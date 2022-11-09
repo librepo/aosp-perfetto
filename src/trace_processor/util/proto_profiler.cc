@@ -55,8 +55,8 @@ SizeProfileComputer::Field::Field(uint32_t field_idx_in,
                                   uint32_t type_in,
                                   const ProtoDescriptor* proto_descriptor_in)
     : field_idx(field_idx_in),
-      type(type_in),
       field_descriptor(field_descriptor_in),
+      type(type_in),
       proto_descriptor(proto_descriptor_in) {}
 
 std::string SizeProfileComputer::Field::field_name() const {
@@ -83,8 +83,7 @@ SizeProfileComputer::SizeProfileComputer(DescriptorPool* pool,
 }
 
 void SizeProfileComputer::Reset(const uint8_t* ptr, size_t size) {
-  state_stack_.clear();
-  field_path_.clear();
+  PERFETTO_DCHECK(state_stack_.empty());
   protozero::ProtoDecoder decoder(ptr, size);
   const ProtoDescriptor* descriptor = &pool_->descriptors()[root_message_idx_];
   state_stack_.push_back(State{descriptor, std::move(decoder), size, 0});
@@ -92,9 +91,8 @@ void SizeProfileComputer::Reset(const uint8_t* ptr, size_t size) {
 }
 
 base::Optional<size_t> SizeProfileComputer::GetNext() {
-  base::Optional<size_t> result;
   if (state_stack_.empty())
-    return result;
+    return base::nullopt;
 
   if (field_path_.size() > state_stack_.size()) {
     // The leaf path needs to be popped to continue iterating on the current
@@ -134,7 +132,7 @@ base::Optional<size_t> SizeProfileComputer::GetNext() {
       if (!message_idx) {
         PERFETTO_ELOG("Cannot find descriptor for type %s",
                       field_descriptor->resolved_type_name().c_str());
-        return result;
+        return base::nullopt;
       }
 
       protozero::ProtoDecoder decoder(field.data(), field.size());
@@ -147,20 +145,19 @@ base::Optional<size_t> SizeProfileComputer::GetNext() {
     } else {
       field_path_.emplace_back(field.id(), field_descriptor,
                                field_descriptor->type(), nullptr);
-      result.emplace(field_size);
-      return result;
+      return field_size;
     }
   }
   if (state.unknown) {
     field_path_.emplace_back(uint32_t(-1), nullptr, 0U, nullptr);
-    result.emplace(state.unknown);
+    size_t unknown = state.unknown;
     state.unknown = 0;
-    return result;
+    return unknown;
   }
 
-  result.emplace(state.overhead);
+  size_t overhead = state.overhead;
   state_stack_.pop_back();
-  return result;
+  return overhead;
 }
 
 size_t SizeProfileComputer::GetFieldSize(const protozero::Field& f) {

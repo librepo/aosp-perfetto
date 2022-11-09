@@ -20,7 +20,8 @@
 #include <algorithm>
 #include <vector>
 
-#include "perfetto/ext/base/hash.h"
+#include <unordered_map>
+
 #include "perfetto/protozero/field.h"
 #include "src/trace_processor/util/descriptors.h"
 
@@ -36,6 +37,12 @@ class SizeProfileComputer {
           uint32_t type_in,
           const ProtoDescriptor* proto_descriptor_in);
 
+    uint32_t field_idx;
+    const FieldDescriptor* field_descriptor;
+
+    uint32_t type;
+    const ProtoDescriptor* proto_descriptor;
+
     bool has_field_name() const {
       return field_descriptor || field_idx == static_cast<uint32_t>(-1);
     }
@@ -46,11 +53,6 @@ class SizeProfileComputer {
     bool operator==(const Field& other) const {
       return field_idx == other.field_idx && type == other.type;
     }
-
-    uint32_t field_idx;
-    uint32_t type;
-    const FieldDescriptor* field_descriptor;
-    const ProtoDescriptor* proto_descriptor;
   };
 
   using FieldPath = std::vector<Field>;
@@ -59,21 +61,21 @@ class SizeProfileComputer {
     using result_type = size_t;
 
     result_type operator()(const argument_type& p) const {
-      base::Hasher hash;
+      size_t h = 0u;
       for (auto v : p) {
-        hash.Update(v.field_idx);
-        hash.Update(v.type);
+        h ^= (std::hash<uint32_t>{}(v.field_idx) ^ std::hash<uint32_t>{}(v.type)
+                                                       << 1);
+        h <<= 2;
       }
-      return static_cast<size_t>(hash.digest());
+      return h;
     }
   };
 
   explicit SizeProfileComputer(DescriptorPool* pool,
                                const std::string& message_type);
 
-  // Re-initializes the computer to iterate over samples (i.e. all encountered
-  // field sizes) for each field path in trace proto contained in the given
-  // range.
+  // Initializes the computer to iterate over samples (i.e. all encountered
+  // field sizes) for each field path in trace proto.
   // TODO(kraskevich): consider switching to internal DescriptorPool.
   void Reset(const uint8_t* ptr, size_t size);
 
