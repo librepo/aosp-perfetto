@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "554f2038_ccf2afae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-09T10:04:06Z",
+      "side": 1,
+      "message": "Neat thanks! 👍 Couple of minor comments.",
+      "revId": "59a885423126ceeb960f93424b12e2475740f882",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d84bba1a_ffe62a0f",
+        "filename": "src/trace_processor/util/proto_profiler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-09T10:04:06Z",
+      "side": 1,
+      "message": "Maybe either a full CHECK or state_stack_.reset() would be better here. At the moment users might assume they can Reset a partially iterated `SizeProfileComputer` and it wont error in release builds and cause confusing bugs.",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 40
+      },
+      "revId": "59a885423126ceeb960f93424b12e2475740f882",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31a1e043_647bd235",
+        "filename": "src/trace_processor/util/proto_profiler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-09T10:04:06Z",
+      "side": 1,
+      "message": "`ssize_t` (and using -1 as the error condition) rather than `base::Optional` might be faster (since it will fit in one word) if this is on the hot path as the commit message suggests, up to you though.",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 23
+      },
+      "revId": "59a885423126ceeb960f93424b12e2475740f882",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f12a9b1_f9701aae",
+        "filename": "src/trace_processor/util/proto_profiler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-09T10:04:06Z",
+      "side": 1,
+      "message": "super-nit:\n\n```\nif (foo)\n  bar();\n```\n\nand\n\n```\nif (foo) {\n  bar();\n}\n```\n\nare both fine but we try to stick to one or the other within a single function",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 25
+      },
+      "revId": "59a885423126ceeb960f93424b12e2475740f882",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01c39f4f_9863e2e7",
+        "filename": "src/trace_processor/util/proto_profiler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-09T10:04:06Z",
+      "side": 1,
+      "message": "This pattern:\n\n```\nif (foo) {\n  return base::nullopt;\n}\nreturn base::Optional(bar);\n```\n\ndefeats NRVO in some situations\n\nIf it matters (which is very rarely but since you are looking at perf) you can do:\n\n```\nbase::Optional result;\nif (foo) {\n  return result;\n}\nresult.emplace(bar);\nreturn result\n```\ninstead.",
+      "range": {
+        "startLine": 135,
+        "startChar": 8,
+        "endLine": 135,
+        "endChar": 29
+      },
+      "revId": "59a885423126ceeb960f93424b12e2475740f882",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ec1559f_76c8634d",
+        "filename": "src/trace_processor/util/proto_profiler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-09T10:04:06Z",
+      "side": 1,
+      "message": "nit: Above we do `static_cast\u003cuint32_t\u003e(-1)` for the same thing, lets use the same everywhere.\n\n(Personally I prefer the `static_cast` spelling since the int constructors always look funny to me but whichever)",
+      "range": {
+        "startLine": 152,
+        "startChar": 29,
+        "endLine": 152,
+        "endChar": 41
+      },
+      "revId": "59a885423126ceeb960f93424b12e2475740f882",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f5f4ed5_a45f880e",
+        "filename": "src/trace_processor/util/proto_profiler.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-09T10:04:06Z",
+      "side": 1,
+      "message": "nit: members at the bottom:\nhttps://google.github.io/styleguide/cppguide.html#Declaration_Order",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 44
+      },
+      "revId": "59a885423126ceeb960f93424b12e2475740f882",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d67ba0a1_03567740",
+        "filename": "src/trace_processor/util/proto_profiler.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-09T10:04:06Z",
+      "side": 1,
+      "message": "nit: I think you\u0027ll get better layout if you put the uint32_t next to each other.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 0
+      },
+      "revId": "59a885423126ceeb960f93424b12e2475740f882",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a646dff0_c0790a8c",
+        "filename": "src/trace_processor/util/proto_profiler.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-09T10:04:06Z",
+      "side": 1,
+      "message": "Please use base::Hash [1] rather than std::hash as we have run into some weird issues with std::hash and int\u0027s in the past. (aosp/I7ec9f41b6960c6a0aed73f7d1d316fe7e98ca07e) - also that might be why the performance of `unordered_map` is better then FlatMap :)\n\n[1]: https://source.corp.google.com/android/external/perfetto/include/perfetto/ext/base/hash.h;l\u003d113?q\u003dbase::Hash\u0026sq\u003dpackage:android$%20f:external%2Fperfetto",
+      "range": {
+        "startLine": 66,
+        "startChar": 15,
+        "endLine": 66,
+        "endChar": 33
+      },
+      "revId": "59a885423126ceeb960f93424b12e2475740f882",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfe4317c_bd1a561a",
+        "filename": "src/trace_processor/util/proto_profiler.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-09T10:04:06Z",
+      "side": 1,
+      "message": "What does this method do? Normally I would expect `Reset` to clear the state of the object and not take any arguments (as with std::unique_ptr etc) here I think it is doing something else.\n\nEdit: Ah I see, thats probably fine, could do with a comment though.",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 46
+      },
+      "revId": "59a885423126ceeb960f93424b12e2475740f882",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
