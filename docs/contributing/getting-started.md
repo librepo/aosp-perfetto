@@ -64,6 +64,40 @@ For bugs affecting Chrome Tracing:
 
 * Use http://crbug.com `Component:Speed>Tracing label:Perfetto`.
 
+## Quickstart contributing
+
+Only available for Linux and Mac, as contributing on Windows is limited and mostly unsupported.
+
+Prerequisites: git and python3.
+   
+Compiling perfetto:
+```bash
+git clone https://android.googlesource.com/platform/external/perfetto/
+cd perfetto
+tools/install-build-deps
+tools/setup_all_configs.py
+tools/ninja -C out/linux_clang_release
+```
+
+### Contributing
+
+1. Set up depot tools as described [here](https://commondatastorage.googleapis.com/chrome-infra-docs/flat/depot_tools/docs/html/depot_tools_tutorial.html#_setting_up).
+2. Register at [android.googlesource.com](https://android.googlesource.com/)
+3. Create new branch:
+```bash
+git new-branch first-contribution
+```
+4. Make a change in the repo.
+5. Add and commit the change in your local git repo:
+```bash
+git add .
+git commit -m "My first contribution"
+```
+6. Upload the change to Gerrit. If suceeded this should return a link to the change.
+```bash
+git cl upload
+```
+
 ## Contributor License Agreement
 
 Contributions to this project must be accompanied by a Contributor License
