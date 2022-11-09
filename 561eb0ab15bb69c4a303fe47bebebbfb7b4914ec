@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cdbb5597_b8a9da2b",
+        "filename": "include/perfetto/trace_processor/metatrace_config.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-09T18:20:36Z",
+      "side": 1,
+      "message": "Well in that case we should call this override_buffer_size or similar. Right now it is pretty misleading to make a buffer size zero.",
+      "parentUuid": "4bd5c9a8_1ac16180",
+      "range": {
+        "startLine": 40,
+        "startChar": 23,
+        "endLine": 40,
+        "endChar": 24
+      },
+      "revId": "561eb0ab15bb69c4a303fe47bebebbfb7b4914ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5ea99f1d_364c5661",
         "filename": "protos/perfetto/trace/perfetto_trace.proto",
         "patchSetId": 4
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "It\u0027s already a oneof — see line 9798 :).",
       "parentUuid": "5ea99f1d_364c5661",
+      "range": {
+        "startLine": 9802,
+        "startChar": 39,
+        "endLine": 9805,
+        "endChar": 0
+      },
+      "revId": "561eb0ab15bb69c4a303fe47bebebbfb7b4914ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "757a382f_46ce23cf",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 9805,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-09T18:20:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "74eff77c_36e8bb6a",
       "range": {
         "startLine": 9802,
         "startChar": 39,
