@@ -43,6 +43,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6bc68360_6af0c6b7",
+        "filename": "docs/case-studies/memory.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1651277
+      },
+      "writtenOn": "2022-11-09T18:52:33Z",
+      "side": 1,
+      "message": "This file should be renamed to the correct name java-heap-dump.md. It is not a profiler it is a heap dump.",
+      "range": {
+        "startLine": 387,
+        "startChar": 25,
+        "endLine": 387,
+        "endChar": 46
+      },
+      "revId": "82978f4ec6b5a0af30b1579e389b7cbbbbbc6588",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3f9c4a2d_8816491a",
         "filename": "docs/data-sources/native-heap-profiler.md",
         "patchSetId": 1
@@ -83,6 +106,52 @@
         "startChar": 9,
         "endLine": 28,
         "endChar": 43
+      },
+      "revId": "82978f4ec6b5a0af30b1579e389b7cbbbbbc6588",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64a2f439_59841b41",
+        "filename": "docs/data-sources/native-heap-profiler.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1651277
+      },
+      "writtenOn": "2022-11-09T18:52:33Z",
+      "side": 1,
+      "message": "change \"sampling\" to \"profiling\" everywhere.",
+      "range": {
+        "startLine": 224,
+        "startChar": 35,
+        "endLine": 224,
+        "endChar": 43
+      },
+      "revId": "82978f4ec6b5a0af30b1579e389b7cbbbbbc6588",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f1ea21d_2c9631f4",
+        "filename": "docs/data-sources/native-heap-profiler.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1651277
+      },
+      "writtenOn": "2022-11-09T18:52:33Z",
+      "side": 1,
+      "message": "\"dump\" after previous change of filename.",
+      "range": {
+        "startLine": 229,
+        "startChar": 36,
+        "endLine": 229,
+        "endChar": 44
       },
       "revId": "82978f4ec6b5a0af30b1579e389b7cbbbbbc6588",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
