@@ -80,3 +80,48 @@ again.
 [google-cpp-style]: https://google.github.io/styleguide/cppguide.html
 [depot-tools]: https://dev.chromium.org/developers/how-tos/depottools
 [ci-example]: https://android-review.googlesource.com/c/platform/external/perfetto/+/1108253/3#message-09fd27fb92ca8357abade3ec725919ac3445f3af
+
+## Step by step contributing
+
+Quickstart to contributing on Linux.
+
+- Install git on your machine.
+- Install python3
+   
+Getting and compiling perfetto on linux:
+```bash
+git clone https://android.googlesource.com/platform/external/perfetto/
+cd perfetto
+tools/install-build-deps
+tools/setup_all_configs.py
+tools/ninja -C out/linux_clang_release
+```
+
+Contributing:
+1. Set up depot tools as described [here](https://commondatastorage.googleapis.com/chrome-infra-docs/flat/depot_tools/docs/html/depot_tools_tutorial.html#_setting_up).
+2. Register at [android.googlesource.com](android.googlesource.com)
+3. Create new branch
+```bash
+git new-branch first-contribution
+```
+4. Make a change in the repo
+5. Add and commit the change in your local git repo.
+```bash
+git add .
+git commit -m "My first contribution"
+```
+6. Upload the change to gerrit.
+```bash
+git cl upload
+```
+
+
+
+On Windows:
+```bash
+git clone https://android.googlesource.com/platform/external/perfetto/
+cd perfetto
+python tools/install-build-deps
+python tools/setup_all_configs.py
+python tools/ninja -C out/linux_clang_release
+```
