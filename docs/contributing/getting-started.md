@@ -1,5 +1,49 @@
 # Contributing to Perfetto
 
+## Quickstart
+
+Contributing in only available for Linux and Mac. For Windows it is mostly unsupported and requires more indepth setup. 
+
+Prerequisites: git and python3.
+
+Setup:
+```sh
+git clone https://android.googlesource.com/platform/external/perfetto/
+cd perfetto
+tools/install-build-deps
+tools/setup_all_configs.py
+```
+
+Compiling for production:
+```sh
+tools/ninja -C out/linux_clang_release
+```
+
+Compiling for debug:
+```sh
+tools/ninja -C out/linux_clang_debug
+```
+
+### Contributing
+
+1. Create an account at [android.googlesource.com](https://android.googlesource.com/).
+2. Run:
+```sh
+mkdir -p ~/.local/share
+cd ~/.local/share
+git clone https://chromium.googlesource.com/chromium/tools/depot_tools.git
+depot_path="$(realpath depot_tools)"
+export PATH=$depot_path:$PATH
+git new-branch first-contribution
+```
+3. Make change in the repo.
+4. Add and commit the change:
+```sh
+git add .
+git commit -m "My first contribution"
+git cl upload
+```
+
 ## Repository
 
 This project uses [Android AOSP Gerrit][perfetto-gerrit] for code reviews,
