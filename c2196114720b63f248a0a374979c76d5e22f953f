@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e8cc131_bfa2714e",
+        "filename": "docs/contributing/getting-started.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-09T15:51:18Z",
+      "side": 1,
+      "message": "Just quickstart. Also this should be moved to the top of this file if it\u0027s a real quickstart.",
+      "range": {
+        "startLine": 67,
+        "startChar": 3,
+        "endLine": 67,
+        "endChar": 26
+      },
+      "revId": "c2196114720b63f248a0a374979c76d5e22f953f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8a2a294_f4f43fda",
+        "filename": "docs/contributing/getting-started.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-09T15:51:18Z",
+      "side": 1,
+      "message": "Please rephrase a proper sentence.",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 0
+      },
+      "revId": "c2196114720b63f248a0a374979c76d5e22f953f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d08f619_76fd3a9c",
+        "filename": "docs/contributing/getting-started.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-09T15:51:18Z",
+      "side": 1,
+      "message": "These are the setup steps and should be treated differently from Ninja which is the actual building of Perfetto (and is run every time you make a source change).",
+      "range": {
+        "startLine": 74,
+        "startChar": 7,
+        "endLine": 78,
+        "endChar": 26
+      },
+      "revId": "c2196114720b63f248a0a374979c76d5e22f953f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ddbabea_fab1a778",
+        "filename": "docs/contributing/getting-started.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-09T15:51:18Z",
+      "side": 1,
+      "message": "Can we just copy the instructions from there instead of guiding people to another place. This guide should be self contained.",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 167
+      },
+      "revId": "c2196114720b63f248a0a374979c76d5e22f953f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
