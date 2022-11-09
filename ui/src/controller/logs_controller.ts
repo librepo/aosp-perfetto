@@ -245,6 +245,15 @@ export class LogsController extends Controller<'main'> {
             LogsController.serializeTags(this.logFilteringCriteria.tags)})`;
       }
 
+      const textEntries = this.logFilteringCriteria.textEntries;
+      for (let i = 0; i < textEntries.length; i++) {
+        filterQuery += i === 0 ? ' and ( ' : ' or ';
+        filterQuery += `msg glob '*${textEntries[i]}*' `;
+        if (i === textEntries.length - 1) {
+          filterQuery += `)`;
+        }
+      }
+
       await this.engine.query(filterQuery);
     }
 
