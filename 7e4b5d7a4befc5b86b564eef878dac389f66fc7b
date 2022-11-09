@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81205667_4563be5c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-11-09T14:37:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "454c4006_ff55d419",
+      "range": {
+        "startLine": 7,
+        "startChar": 47,
+        "endLine": 7,
+        "endChar": 51
+      },
+      "revId": "7e4b5d7a4befc5b86b564eef878dac389f66fc7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "478e7ff0_0fbb744d",
@@ -54,6 +78,48 @@
       "writtenOn": "2022-11-09T12:21:31Z",
       "side": 1,
       "message": "Nit.\n\ns/\"/\".\n\n(Please consistently terminate sentences with a period.)",
+      "range": {
+        "startLine": 9,
+        "startChar": 94,
+        "endLine": 9,
+        "endChar": 95
+      },
+      "revId": "7e4b5d7a4befc5b86b564eef878dac389f66fc7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e287d65c_4a72f684",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-11-09T14:37:55Z",
+      "side": 1,
+      "message": "No, to do this I have to provide DeobfuscationMapping to the TraceProcessor.\nDo you know how to do it? \nCan I run locally the Chrometto pipeline with cl/486221277 which append DeobfuscationMapping to the Trace and then run the TraceProcessor on the traces which Chrometto pipeline outputs?",
+      "parentUuid": "478e7ff0_0fbb744d",
+      "revId": "7e4b5d7a4befc5b86b564eef878dac389f66fc7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2985e624_1ac7b6cd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-11-09T14:37:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d5cf3b5_c7970f05",
       "range": {
         "startLine": 9,
         "startChar": 94,
@@ -104,6 +170,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "081b3403_44ae0e79",
+        "filename": "src/trace_processor/importers/common/args_translation_table.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-11-09T14:37:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26ac2cf2_1a519cb6",
+      "range": {
+        "startLine": 117,
+        "startChar": 22,
+        "endLine": 117,
+        "endChar": 43
+      },
+      "revId": "7e4b5d7a4befc5b86b564eef878dac389f66fc7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "beed1927_65762ab2",
@@ -117,6 +207,30 @@
       "writtenOn": "2022-11-09T12:21:31Z",
       "side": 1,
       "message": "If possible, I suggest making this the second argument for this function.\n\n\"inserter\" appears to be the output argument, and input args should ideally be present together at the beginning of the arguments, followed by output args.\n\nhttps://google.github.io/styleguide/cppguide.html#Inputs_and_Outputs\n\n\"When ordering function parameters, put all input-only parameters before any output parameters. In particular, do not add new parameters to the end of the function just because they are new; place new input-only parameters before the output parameters.\"",
+      "range": {
+        "startLine": 63,
+        "startChar": 6,
+        "endLine": 63,
+        "endChar": 66
+      },
+      "revId": "7e4b5d7a4befc5b86b564eef878dac389f66fc7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "081d1c1a_d6d646cc",
+        "filename": "src/trace_processor/importers/common/args_translation_table.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-11-09T14:37:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "beed1927_65762ab2",
       "range": {
         "startLine": 63,
         "startChar": 6,
@@ -152,6 +266,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "56e7076a_5d17946c",
+        "filename": "src/trace_processor/importers/common/args_translation_table.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-11-09T14:37:55Z",
+      "side": 1,
+      "message": "Yes, why not? We can\u0027t test private methods, but we don\u0027t want to do them public to don\u0027t confuse people which method to use (TranslateClassName or TranslateArgs)",
+      "parentUuid": "2d27078f_aa50aa30",
+      "range": {
+        "startLine": 102,
+        "startChar": 2,
+        "endLine": 107,
+        "endChar": 3
+      },
+      "revId": "7e4b5d7a4befc5b86b564eef878dac389f66fc7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6c48bd9f_dd57d561",
         "filename": "src/trace_processor/importers/common/args_translation_table.h",
         "patchSetId": 6
@@ -163,6 +301,30 @@
       "writtenOn": "2022-11-09T12:21:31Z",
       "side": 1,
       "message": "If possible, I suggest adding a brief explanatory comment for this about what this is, and why it is needed.",
+      "range": {
+        "startLine": 167,
+        "startChar": 11,
+        "endLine": 167,
+        "endChar": 61
+      },
+      "revId": "7e4b5d7a4befc5b86b564eef878dac389f66fc7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1be2517f_556565b5",
+        "filename": "src/trace_processor/importers/common/args_translation_table.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-11-09T14:37:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c48bd9f_dd57d561",
       "range": {
         "startLine": 167,
         "startChar": 11,
@@ -186,6 +348,30 @@
       "writtenOn": "2022-11-09T12:21:31Z",
       "side": 1,
       "message": "Let\u0027s add a brief comment here -- I realize other function in this file do not do this, but I still feel some documentation nevertheless does help a bit while reading code.\n\n\"Returns the deobfuscated name of a Java class.\"\n\nhttps://google.github.io/styleguide/cppguide.html#Function_Comments\n\n\"Almost every function declaration should have comments immediately preceding it that describe what the function does and how to use it.\"",
+      "range": {
+        "startLine": 193,
+        "startChar": 35,
+        "endLine": 193,
+        "endChar": 53
+      },
+      "revId": "7e4b5d7a4befc5b86b564eef878dac389f66fc7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a971298_ed5335bc",
+        "filename": "src/trace_processor/importers/common/args_translation_table.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-11-09T14:37:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b5e1013_020c1ece",
       "range": {
         "startLine": 193,
         "startChar": 35,
@@ -221,6 +407,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3839ca4e_46fbd2ca",
+        "filename": "src/trace_processor/importers/common/args_translation_table_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-11-09T14:37:55Z",
+      "side": 1,
+      "message": "yes, \"key\" and \"flat_key\" are the same in this case.\nHowever, I wanted to make sure, that only a \"key\" is used in the NeedsTranslation function for this string",
+      "parentUuid": "7065a464_67347aa7",
+      "range": {
+        "startLine": 105,
+        "startChar": 62,
+        "endLine": 105,
+        "endChar": 70
+      },
+      "revId": "7e4b5d7a4befc5b86b564eef878dac389f66fc7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "30e4567a_67406aa3",
         "filename": "src/trace_processor/importers/common/args_translation_table_unittest.cc",
         "patchSetId": 6
@@ -232,6 +442,30 @@
       "writtenOn": "2022-11-09T12:21:31Z",
       "side": 1,
       "message": "s/hrome_user_event/chrome_user_event ... ?",
+      "range": {
+        "startLine": 109,
+        "startChar": 28,
+        "endLine": 109,
+        "endChar": 33
+      },
+      "revId": "7e4b5d7a4befc5b86b564eef878dac389f66fc7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02a61b81_f5d6b6a7",
+        "filename": "src/trace_processor/importers/common/args_translation_table_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-11-09T14:37:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30e4567a_67406aa3",
       "range": {
         "startLine": 109,
         "startChar": 28,
@@ -284,6 +518,48 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5815578b_49a97efd",
+        "filename": "src/trace_processor/importers/common/args_translation_table_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-11-09T14:37:55Z",
+      "side": 1,
+      "message": "I am not sure that I understand what you mean :)\nI swapped \"key\" and \"flat_key\" to make sure, that only \"flat_key\" is used in the NeedsTranslation function for this string.",
+      "parentUuid": "029b1477_b52d727f",
+      "revId": "7e4b5d7a4befc5b86b564eef878dac389f66fc7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20ef6032_2638a76c",
+        "filename": "src/trace_processor/importers/common/args_translation_table_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-11-09T14:37:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f86ecae8_7af60172",
+      "range": {
+        "startLine": 136,
+        "startChar": 71,
+        "endLine": 136,
+        "endChar": 77
+      },
+      "revId": "7e4b5d7a4befc5b86b564eef878dac389f66fc7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "97d48582_4260e125",
         "filename": "src/trace_processor/importers/common/deobfuscation_mapping_table.cc",
         "patchSetId": 6
@@ -295,6 +571,24 @@
       "writtenOn": "2022-11-09T12:21:31Z",
       "side": 1,
       "message": "In general, for the functions below, please see the guideline about \"auto\" here. For some usages, it may be better to use the explicit type.\n\nhttps://google.github.io/styleguide/cppguide.html#Type_deduction\n\n\"Use type deduction only if it makes the code clearer to readers who aren\u0027t familiar with the project, or if it makes the code safer. Do not use it merely to avoid the inconvenience of writing an explicit type.\"",
+      "revId": "7e4b5d7a4befc5b86b564eef878dac389f66fc7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a951f4a6_52e895b0",
+        "filename": "src/trace_processor/importers/common/deobfuscation_mapping_table.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-11-09T14:37:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97d48582_4260e125",
       "revId": "7e4b5d7a4befc5b86b564eef878dac389f66fc7b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -312,6 +606,30 @@
       "writtenOn": "2022-11-09T12:21:31Z",
       "side": 1,
       "message": "If possible, please consider adding a line or two of documentation for this class here.\n\nhttps://google.github.io/styleguide/cppguide.html#Class_Comments\n\n\"Every non-obvious class or struct declaration should have an accompanying comment that describes what it is for and how it should be used.\"",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 33
+      },
+      "revId": "7e4b5d7a4befc5b86b564eef878dac389f66fc7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0999e5f9_6ec6f058",
+        "filename": "src/trace_processor/importers/common/deobfuscation_mapping_table.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-11-09T14:37:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a671fc56_780e4e89",
       "range": {
         "startLine": 31,
         "startChar": 0,
@@ -345,6 +663,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "308e38d5_21ac445d",
+        "filename": "src/trace_processor/importers/common/deobfuscation_mapping_table.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-11-09T14:37:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0210d402_58b88901",
+      "range": {
+        "startLine": 43,
+        "startChar": 7,
+        "endLine": 43,
+        "endChar": 26
+      },
+      "revId": "7e4b5d7a4befc5b86b564eef878dac389f66fc7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9e520ec_75613ea9",
@@ -368,6 +710,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e07842c9_8c54b543",
+        "filename": "src/trace_processor/importers/common/deobfuscation_mapping_table.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-11-09T14:37:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9e520ec_75613ea9",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 50
+      },
+      "revId": "7e4b5d7a4befc5b86b564eef878dac389f66fc7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d472ae7f_ed8a9b30",
@@ -381,6 +747,30 @@
       "writtenOn": "2022-11-09T12:21:31Z",
       "side": 1,
       "message": "Please change the names of all members here to end with a \"_\".\n\nhttps://google.github.io/styleguide/cppguide.html#Variable_Names\n\n\"Data members of classes (but not structs) additionally have trailing underscores. For instance: a_local_variable, a_struct_data_member, a_class_data_member_.\"",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 9
+      },
+      "revId": "7e4b5d7a4befc5b86b564eef878dac389f66fc7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2348aa58_5ddf8ac5",
+        "filename": "src/trace_processor/importers/common/deobfuscation_mapping_table.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-11-09T14:37:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d472ae7f_ed8a9b30",
       "range": {
         "startLine": 61,
         "startChar": 0,
@@ -416,6 +806,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ac36cba4_0f78ecd6",
+        "filename": "src/trace_processor/importers/common/deobfuscation_mapping_table.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-11-09T14:37:55Z",
+      "side": 1,
+      "message": "I don\u0027t see this function in the Perfetto code\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/include/perfetto/ext/base/hash.h",
+      "parentUuid": "5ecb2538_abf16769",
+      "range": {
+        "startLine": 64,
+        "startChar": 6,
+        "endLine": 65,
+        "endChar": 50
+      },
+      "revId": "7e4b5d7a4befc5b86b564eef878dac389f66fc7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fdb6b498_89382747",
         "filename": "src/trace_processor/importers/common/deobfuscation_mapping_table.h",
         "patchSetId": 6
@@ -427,6 +841,30 @@
       "writtenOn": "2022-11-09T12:21:31Z",
       "side": 1,
       "message": "Super Nit. Please add a blank line here, and maybe we should remove the blank line between this and the declaration of class_per_package_translation.",
+      "range": {
+        "startLine": 74,
+        "startChar": 2,
+        "endLine": 75,
+        "endChar": 7
+      },
+      "revId": "7e4b5d7a4befc5b86b564eef878dac389f66fc7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7381b64_66ec85a2",
+        "filename": "src/trace_processor/importers/common/deobfuscation_mapping_table.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-11-09T14:37:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdb6b498_89382747",
       "range": {
         "startLine": 74,
         "startChar": 2,
@@ -460,6 +898,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "187e6a87_092299b7",
+        "filename": "src/trace_processor/importers/common/deobfuscation_mapping_table.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-11-09T14:37:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb18cf7d_1bb7c6ee",
+      "range": {
+        "startLine": 81,
+        "startChar": 58,
+        "endLine": 81,
+        "endChar": 62
+      },
+      "revId": "7e4b5d7a4befc5b86b564eef878dac389f66fc7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3ffe6e8_17ff8036",
@@ -473,6 +935,30 @@
       "writtenOn": "2022-11-09T12:21:31Z",
       "side": 1,
       "message": "If possible, I suggest expanding this comment a bit by adding the rationale behind this choice.",
+      "range": {
+        "startLine": 81,
+        "startChar": 2,
+        "endLine": 83,
+        "endChar": 39
+      },
+      "revId": "7e4b5d7a4befc5b86b564eef878dac389f66fc7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e678007d_9e0fc8c7",
+        "filename": "src/trace_processor/importers/common/deobfuscation_mapping_table.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-11-09T14:37:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3ffe6e8_17ff8036",
       "range": {
         "startLine": 81,
         "startChar": 2,
@@ -525,6 +1011,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "11bd73cd_f29b20b1",
+        "filename": "src/trace_processor/importers/proto/profile_module.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-11-09T14:37:55Z",
+      "side": 1,
+      "message": "I also wanted to do emplace, but looks like the Perfetto\u0027s FlatHashMap doesn\u0027t have such functions\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/include/perfetto/ext/base/flat_hash_map.h",
+      "parentUuid": "e527f3d4_6b470a26",
+      "range": {
+        "startLine": 563,
+        "startChar": 6,
+        "endLine": 565,
+        "endChar": 51
+      },
+      "revId": "7e4b5d7a4befc5b86b564eef878dac389f66fc7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4a490703_c0d74978",
         "filename": "src/trace_processor/types/trace_processor_context.h",
         "patchSetId": 6
@@ -536,6 +1046,30 @@
       "writtenOn": "2022-11-09T12:21:31Z",
       "side": 1,
       "message": "Let\u0027s add a brief comment here -- I realize other members in this file do not do this, but I still feel some documentation nevertheless does help a bit while reading code.\n\n\"A mapping from ... to ... .\"\n\nhttps://google.github.io/styleguide/cppguide.html#Variable_Comments",
+      "range": {
+        "startLine": 91,
+        "startChar": 2,
+        "endLine": 91,
+        "endChar": 73
+      },
+      "revId": "7e4b5d7a4befc5b86b564eef878dac389f66fc7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6b3e2a5_4775c330",
+        "filename": "src/trace_processor/types/trace_processor_context.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-11-09T14:37:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a490703_c0d74978",
       "range": {
         "startLine": 91,
         "startChar": 2,
