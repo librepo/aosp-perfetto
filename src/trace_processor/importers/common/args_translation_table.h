@@ -53,10 +53,14 @@ class ArgsTranslationTable {
   explicit ArgsTranslationTable(TraceStorage* storage);
 
   // Returns true if an arg with the given key and type requires translation.
-  bool NeedsTranslation(StringId key_id, Variadic::Type type) const;
+  bool NeedsTranslation(StringId key_id,
+                        StringId flat_key_id,
+                        Variadic::Type type) const;
 
-  void TranslateArgs(const ArgsTracker::CompactArgSet& arg_set,
-                     ArgsTracker::BoundInserter& inserter) const;
+  void TranslateArgs(
+      const ArgsTracker::CompactArgSet& arg_set,
+      ArgsTracker::BoundInserter& inserter,
+      const DeobfuscationMappingTable& deobfuscation_mapping_table) const;
 
   void AddChromeHistogramTranslationRule(uint64_t hash, base::StringView name) {
     chrome_histogram_hash_to_name_.Insert(hash, name.ToStdString());
@@ -95,6 +99,12 @@ class ArgsTranslationTable {
   TranslateChromePerformanceMarkMarkHashForTesting(uint64_t hash) const {
     return TranslateChromePerformanceMarkMarkHash(hash);
   }
+  base::Optional<base::StringView> TranslateClassNameForTesting(
+      StringId obfuscated_class_name_id,
+      const DeobfuscationMappingTable& deobfuscation_mapping_table) const {
+    return TranslateClassName(obfuscated_class_name_id,
+                              deobfuscation_mapping_table);
+  }
 
  private:
   enum class KeyType {
@@ -104,6 +114,7 @@ class ArgsTranslationTable {
     kChromePerformanceMarkSiteHash = 3,
     kMojoMethodMappingId = 4,
     kMojoMethodRelPc = 5,
+    kClassName = 6,
   };
 
   static constexpr char kChromeHistogramHashKey[] =
@@ -135,6 +146,9 @@ class ArgsTranslationTable {
   static constexpr char kMojoIntefaceTagKey[] =
       "chrome_mojo_event_info.mojo_interface_tag";
 
+  static constexpr char kObfuscatedViewDumpClassNameFlatKey[] =
+      "android_view_dump.activity.view.class_name";
+
   TraceStorage* storage_;
   StringId interned_chrome_histogram_hash_key_;
   StringId interned_chrome_histogram_name_key_;
@@ -150,6 +164,8 @@ class ArgsTranslationTable {
   StringId interned_mojo_method_name_;
   StringId interned_mojo_interface_tag_;
 
+  StringId interned_obfuscated_view_dump_class_name_flat_key_;
+
   base::FlatHashMap<uint64_t, std::string> chrome_histogram_hash_to_name_;
   base::FlatHashMap<uint64_t, std::string> chrome_user_event_hash_to_action_;
   base::FlatHashMap<uint64_t, std::string>
@@ -161,6 +177,7 @@ class ArgsTranslationTable {
   // Returns the corresponding SupportedKey enum if the table knows how to
   // translate the argument with the given key and type, and nullopt otherwise.
   base::Optional<KeyType> KeyIdAndTypeToEnum(StringId key_id,
+                                             StringId flat_key_id,
                                              Variadic::Type type) const;
 
   base::Optional<base::StringView> TranslateChromeHistogramHash(
@@ -173,6 +190,9 @@ class ArgsTranslationTable {
       uint64_t hash) const;
   base::Optional<SourceLocation> TranslateNativeSymbol(MappingId mapping_id,
                                                        uint64_t rel_pc) const;
+  base::Optional<base::StringView> TranslateClassName(
+      StringId obfuscated_class_name_id,
+      const DeobfuscationMappingTable& deobfuscation_mapping_table) const;
 
   void EmitMojoMethodLocation(base::Optional<uint64_t> mapping_id,
                               base::Optional<uint64_t> rel_pc,
