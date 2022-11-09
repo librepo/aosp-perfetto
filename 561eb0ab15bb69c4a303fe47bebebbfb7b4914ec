@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2e55d21c_e60c32e9",
+        "filename": "include/perfetto/trace_processor/metatrace_config.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-09T19:09:39Z",
+      "side": 1,
+      "message": "Optional is not public in base",
+      "parentUuid": "db1b431e_34cb3b16",
+      "range": {
+        "startLine": 40,
+        "startChar": 23,
+        "endLine": 40,
+        "endChar": 24
+      },
+      "revId": "561eb0ab15bb69c4a303fe47bebebbfb7b4914ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5ea99f1d_364c5661",
         "filename": "protos/perfetto/trace/perfetto_trace.proto",
         "patchSetId": 4
