@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98da7454_00b33a58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-09T11:00:16Z",
+      "side": 1,
+      "message": "I think you\u0027ll need to update the UI screenshots though since the metric order changed or something: https://storage.googleapis.com/perfetto-ci-artifacts/20221104211233--cls-2288294-2--ui-clang-x86_64-release/ui-test-artifacts/index.html",
+      "revId": "0c72a241cdb653f7c23c7d7ff446d91222793375",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88d3c419_fff6ba57",
