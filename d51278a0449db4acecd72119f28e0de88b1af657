@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74d64207_a9a6efda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-09T10:29:56Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "d51278a0449db4acecd72119f28e0de88b1af657",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df22e60f_3424a187",
+        "filename": "gn/perfetto_sql.gni",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-09T10:29:56Z",
+      "side": 1,
+      "message": "I don\u0027t think this depends on the template at all so you could have a single\n\n```\n  config(\"generated_headers_config\") {\n    include_dirs \u003d [ \"${root_gen_dir}/${perfetto_root_path}\" ]\n  }\n```",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 3
+      },
+      "revId": "d51278a0449db4acecd72119f28e0de88b1af657",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5dc4639_4eadf20a",
+        "filename": "gn/perfetto_sql.gni",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-09T10:29:56Z",
+      "side": 1,
+      "message": "nit: you don\u0027t need the string interpolation here",
+      "range": {
+        "startLine": 48,
+        "startChar": 9,
+        "endLine": 48,
+        "endChar": 12
+      },
+      "revId": "d51278a0449db4acecd72119f28e0de88b1af657",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3b1061d_caac5720",
+        "filename": "tools/gen_amalgamated_sql.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-09T10:29:56Z",
+      "side": 1,
+      "message": "nit: Error if we have both maybe? You know someone will try it one day.",
+      "revId": "d51278a0449db4acecd72119f28e0de88b1af657",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
