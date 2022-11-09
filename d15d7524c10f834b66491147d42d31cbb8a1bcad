@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c730e28_39dda8c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2022-11-09T14:47:47Z",
+      "side": 1,
+      "message": "LGTM % nits.",
+      "revId": "d15d7524c10f834b66491147d42d31cbb8a1bcad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c4e3e8d_655d8c17",
+        "filename": "src/trace_processor/importers/common/args_translation_table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2022-11-09T14:47:47Z",
+      "side": 1,
+      "message": "s/traslated/deobfuscated",
+      "range": {
+        "startLine": 167,
+        "startChar": 70,
+        "endLine": 167,
+        "endChar": 79
+      },
+      "revId": "d15d7524c10f834b66491147d42d31cbb8a1bcad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1bcaff2_a4076353",
+        "filename": "src/trace_processor/importers/common/deobfuscation_mapping_table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2022-11-09T14:47:47Z",
+      "side": 1,
+      "message": "Nit. s/adds class and its members translation/adds translations of the class and its members/",
+      "range": {
+        "startLine": 44,
+        "startChar": 57,
+        "endLine": 45,
+        "endChar": 28
+      },
+      "revId": "d15d7524c10f834b66491147d42d31cbb8a1bcad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f86e7d49_3b5b5761",
+        "filename": "src/trace_processor/importers/common/deobfuscation_mapping_table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2022-11-09T14:47:47Z",
+      "side": 1,
+      "message": "s/transaltion/translation",
+      "range": {
+        "startLine": 59,
+        "startChar": 8,
+        "endLine": 59,
+        "endChar": 19
+      },
+      "revId": "d15d7524c10f834b66491147d42d31cbb8a1bcad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc051a13_f630a0c2",
+        "filename": "src/trace_processor/types/trace_processor_context.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2022-11-09T14:47:47Z",
+      "side": 1,
+      "message": "s/deobfuscated/obfuscated ... ?",
+      "range": {
+        "startLine": 91,
+        "startChar": 31,
+        "endLine": 91,
+        "endChar": 43
+      },
+      "revId": "d15d7524c10f834b66491147d42d31cbb8a1bcad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

@@ -288,6 +288,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "434fc2ff_472137c6",
+        "filename": "src/trace_processor/importers/common/args_translation_table.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2022-11-09T14:47:47Z",
+      "side": 1,
+      "message": "Indeed ... I see now that it\u0027s a private function -- completely missed that earlier. Thanks!",
+      "parentUuid": "56e7076a_5d17946c",
+      "range": {
+        "startLine": 102,
+        "startChar": 2,
+        "endLine": 107,
+        "endChar": 3
+      },
+      "revId": "7e4b5d7a4befc5b86b564eef878dac389f66fc7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c48bd9f_dd57d561",
@@ -1023,6 +1047,30 @@
       "side": 1,
       "message": "I also wanted to do emplace, but looks like the Perfetto\u0027s FlatHashMap doesn\u0027t have such functions\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/include/perfetto/ext/base/flat_hash_map.h",
       "parentUuid": "e527f3d4_6b470a26",
+      "range": {
+        "startLine": 563,
+        "startChar": 6,
+        "endLine": 565,
+        "endChar": 51
+      },
+      "revId": "7e4b5d7a4befc5b86b564eef878dac389f66fc7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec0e9942_21111721",
+        "filename": "src/trace_processor/importers/proto/profile_module.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2022-11-09T14:47:47Z",
+      "side": 1,
+      "message": "I see -- let\u0027s keep this as-is, then.",
+      "parentUuid": "11bd73cd_f29b20b1",
       "range": {
         "startLine": 563,
         "startChar": 6,
