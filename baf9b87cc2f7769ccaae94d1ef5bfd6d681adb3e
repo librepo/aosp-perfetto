@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed61930d_da1a7f2b",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-10T02:55:18Z",
+      "side": 1,
+      "message": "I just tested this in more detail and when I specify \"function,toplevel\" as the category, things don\u0027t seem to work. I wonder if it\u0027s because you\u0027re constantly static_casting to an enum when maybe we should just keep it as a uint32_t because there are no MetatraceCategories values for the bitwised or values.",
+      "range": {
+        "startLine": 660,
+        "startChar": 0,
+        "endLine": 662,
+        "endChar": 28
+      },
+      "revId": "baf9b87cc2f7769ccaae94d1ef5bfd6d681adb3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
