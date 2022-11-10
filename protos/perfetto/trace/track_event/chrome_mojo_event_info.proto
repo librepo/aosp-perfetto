@@ -43,4 +43,8 @@ message ChromeMojoEventInfo {
   // trace requires storing them in the binary, which causes a significant
   // binary size bloat for Chromium.
   optional uint64 mojo_interface_method_iid = 4;
+
+  // For cases where the name is not known, indicate whether this is a message
+  // or reply.
+  optional bool is_reply = 5;
 }
