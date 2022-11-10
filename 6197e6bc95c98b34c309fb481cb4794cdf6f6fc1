@@ -16,6 +16,23 @@
       "message": "PTAL thanks!",
       "revId": "6197e6bc95c98b34c309fb481cb4794cdf6f6fc1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a210f82_d5422371",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1777620
+      },
+      "writtenOn": "2022-11-10T14:58:46Z",
+      "side": 1,
+      "message": "lgtm (not sure my vote count for anything though)\n\nThank you for the quick fix!",
+      "revId": "6197e6bc95c98b34c309fb481cb4794cdf6f6fc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
