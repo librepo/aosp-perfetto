@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71560749_de2a521a",
+        "filename": "src/trace_processor/stdlib/experimental/android_broadcast.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-10T17:48:34Z",
+      "side": 1,
+      "message": "Do you think this is a good naming convention? I thought we would go more into - long names, very descriptive, no intro. So more like broadcasts_in_android_minsdk_u",
+      "range": {
+        "startLine": 24,
+        "startChar": 12,
+        "endLine": 24,
+        "endChar": 25
+      },
+      "revId": "df817367a72ba46d8b2e05146e43ea6da1e4e5e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
