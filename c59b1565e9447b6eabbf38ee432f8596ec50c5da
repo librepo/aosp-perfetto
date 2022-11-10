@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea401c2c_47c087d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1945881
+      },
+      "writtenOn": "2022-11-10T16:05:30Z",
+      "side": 1,
+      "message": "Thank you very much for your help, I will study some knowledge of Perfetto CI carefully",
+      "revId": "c59b1565e9447b6eabbf38ee432f8596ec50c5da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
