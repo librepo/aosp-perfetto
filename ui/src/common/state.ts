@@ -87,7 +87,8 @@ export const MAX_TIME = 180;
 // 21: Updated perf sample selection to include a ts range instead of single ts
 // 22: Add log selection kind.
 // 23: Add log filtering criteria for Android log entries.
-export const STATE_VERSION = 23;
+// 24: Add tags for filtering Android log entries.
+export const STATE_VERSION = 24;
 
 export const SCROLLING_TRACK_GROUP = 'ScrollingTracks';
 
@@ -477,6 +478,7 @@ export interface NonSerializableState {
 
 export interface LogFilteringCriteria {
   minimumLevel: number;
+  tags: string[];
 }
 
 export interface State {
