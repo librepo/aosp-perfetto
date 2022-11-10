@@ -47,6 +47,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3a9f67c_caa3976c",
+        "filename": "docs/contributing/getting-started.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-10T14:22:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e53a2352_8e6d340a",
+      "range": {
+        "startLine": 5,
+        "startChar": 119,
+        "endLine": 5,
+        "endChar": 120
+      },
+      "revId": "3a8e5344dc1ad1bf44d343fbc6e521f4d8136167",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb89a213_730107f9",
+        "filename": "docs/contributing/getting-started.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-10T14:22:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e52d6beb_02970ae2",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 119
+      },
+      "revId": "3a8e5344dc1ad1bf44d343fbc6e521f4d8136167",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e24fe54_5e1128c6",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-11-09T16:55:32Z",
       "side": 1,
       "message": "You need to also provide the equivalent Mac path.\n\nSomething like:\nBuilding on Linux for production:\n```\ntools/ninja -C out/linux_clang_release\n```\n\nBuilding on Mac for production:\n```\ntools/ninja -C out/mac_release\n```",
+      "range": {
+        "startLine": 19,
+        "startChar": 19,
+        "endLine": 19,
+        "endChar": 38
+      },
+      "revId": "3a8e5344dc1ad1bf44d343fbc6e521f4d8136167",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "684110b8_a474481f",
+        "filename": "docs/contributing/getting-started.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-10T14:22:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e24fe54_5e1128c6",
       "range": {
         "startLine": 19,
         "startChar": 19,
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a24a5ee1_cd1dd5df",
+        "filename": "docs/contributing/getting-started.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-10T14:22:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7bc7fa5_5a6c2f0e",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 3
+      },
+      "revId": "3a8e5344dc1ad1bf44d343fbc6e521f4d8136167",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0bb9e81_30d6b51a",
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "921fa611_50b31237",
+        "filename": "docs/contributing/getting-started.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-10T14:22:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0bb9e81_30d6b51a",
+      "range": {
+        "startLine": 31,
+        "startChar": 5,
+        "endLine": 34,
+        "endChar": 74
+      },
+      "revId": "3a8e5344dc1ad1bf44d343fbc6e521f4d8136167",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39eb3925_42fafc8b",
@@ -129,6 +249,30 @@
       "writtenOn": "2022-11-09T16:55:32Z",
       "side": 1,
       "message": "You need to separate this:\n3. Add depot_tools to your path.\n\nOn bash:\n```\nexport PATH\u003d$(realpath depot_tools):$PATH\n``\n\nOn Fish:\n```\nset fish_user_paths (realpath depot_tools) $fish_user_paths\n``",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 29
+      },
+      "revId": "3a8e5344dc1ad1bf44d343fbc6e521f4d8136167",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51d7baab_7167b5a7",
+        "filename": "docs/contributing/getting-started.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-10T14:22:39Z",
+      "side": 1,
+      "message": "No.",
+      "parentUuid": "39eb3925_42fafc8b",
       "range": {
         "startLine": 35,
         "startChar": 0,
