@@ -16,6 +16,115 @@
       "message": "Hey, as discussed offline, here\u0027s another attempt at parallelization, this time with gn.\n\nIt\u0027s not fully finished (there are a bit of TODOs left, I\u0027d appreciate suggestions on those), but it appears to produce a directory that\u0027s bit-by-bit identical to the previous script.\n\nI\u0027m not sure I like the fact that we have to list all the md files now.\n\nPTAL, thanks!",
       "revId": "37fe0cee29a75bc43790353fb852c8f49d0699ba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed7768bc_69de951c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-10T21:02:49Z",
+      "side": 1,
+      "message": "Thanks. some comments.\nMy main take is: I\u0027d use glob-ing if we got here. I am not a huge fan of glob in build systems, but for the sake of docs it\u0027s okay.\n\nTBH OTOH it feels some of the ergonomics will go back. I think incremental builds / watch mode are more difficult / awkward with this.\n\nNow I start recalling why we went with that build.js thing :)",
+      "revId": "37fe0cee29a75bc43790353fb852c8f49d0699ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2755ef47_7012f51a",
+        "filename": "docs/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-10T21:02:49Z",
+      "side": 1,
+      "message": "this is going to add quite some friction though, because now there is another place to update. \nCan we use the glob trick we used to do in the UI? [1]\n\nIt is not perfect because the globb-ing is done at GN time, not ninja time.\nWhich means that if you add a new file after you GN, it won\u0027t be picked up until you re-run GN. \nBut then I feel that\u0027s better than having to list files here. This is just annoying.\n\nSame goes for assets.\n\n[1] https://android.googlesource.com/platform/external/perfetto/+/940d4d1f465ba54efa20ec3edf118b11c645fb2a/ui/BUILD.gn#283",
+      "range": {
+        "startLine": 22,
+        "startChar": 2,
+        "endLine": 84,
+        "endChar": 41
+      },
+      "revId": "37fe0cee29a75bc43790353fb852c8f49d0699ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8177b22_909b62b6",
+        "filename": "docs/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-10T21:02:49Z",
+      "side": 1,
+      "message": "Same thing, I think we could just glob on trace_processor/tables/*.h",
+      "range": {
+        "startLine": 262,
+        "startChar": 0,
+        "endLine": 262,
+        "endChar": 48
+      },
+      "revId": "37fe0cee29a75bc43790353fb852c8f49d0699ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3538d1d_c5d0381a",
+        "filename": "docs/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-10T21:02:49Z",
+      "side": 1,
+      "message": "nah, I\u0027ve seen worse in GN. I think this is the way it is 😊",
+      "range": {
+        "startLine": 315,
+        "startChar": 20,
+        "endLine": 315,
+        "endChar": 65
+      },
+      "revId": "37fe0cee29a75bc43790353fb852c8f49d0699ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81941114_2a7144fd",
+        "filename": "infra/perfetto.dev/src/assets/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-10T21:02:49Z",
+      "side": 1,
+      "message": "ditto here. I\u0027d \n1) just move this in the one BUILD.gn so all the logic is one place\n2) Use glob for the png files",
+      "range": {
+        "startLine": 20,
+        "startChar": 6,
+        "endLine": 20,
+        "endChar": 12
+      },
+      "revId": "37fe0cee29a75bc43790353fb852c8f49d0699ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
