@@ -27,9 +27,9 @@ interface LogPriorityWidgetAttrs {
   onSelect: (id: number) => void;
 }
 
-interface LogTagChipAttrs {
+interface LogChipAttrs {
   name: string;
-  removeTag: (name: string) => void;
+  removeChip: (name: string) => void;
 }
 
 interface LogTagsWidgetAttrs {
@@ -58,15 +58,15 @@ class LogPriorityWidget implements m.ClassComponent<LogPriorityWidgetAttrs> {
   }
 }
 
-class LogTagChip implements m.ClassComponent<LogTagChipAttrs> {
-  view({attrs}: m.CVnode<LogTagChipAttrs>) {
+class LogChip implements m.ClassComponent<LogChipAttrs> {
+  view({attrs}: m.CVnode<LogChipAttrs>) {
     return m(
         '.chip',
         m('.chip-text', attrs.name),
         m('button.chip-button',
           {
             onclick: () => {
-              attrs.removeTag(attrs.name);
+              attrs.removeChip(attrs.name);
             },
           },
           'x'));
@@ -82,9 +82,9 @@ class LogTagsWidget implements m.ClassComponent<LogTagsWidgetAttrs> {
     const tags = vnode.attrs.tags;
     return m(
         '.tag-container',
-        m('.chips', tags.map((tag) => m(LogTagChip, {
+        m('.chips', tags.map((tag) => m(LogChip, {
                                name: tag,
-                               removeTag: this.removeTag.bind(this),
+                               removeChip: this.removeTag.bind(this),
                              }))),
         m('input.chip-input[placeholder=\'Add new tag\']', {
           onkeydown: (e: KeyboardEvent) => {
@@ -109,6 +109,20 @@ class LogTagsWidget implements m.ClassComponent<LogTagsWidgetAttrs> {
   }
 }
 
+class LogTextWidget implements m.ClassComponent {
+  view() {
+    return m(
+        '.tag-container',
+        m('input.chip-input[placeholder=\'Search log text\']', {
+          onkeyup: (e: KeyboardEvent) => {
+            const htmlElement = e.target as HTMLInputElement;
+            globals.dispatch(
+                Actions.updateTextEntry({textEntry: htmlElement.value}));
+          },
+        }));
+  }
+}
+
 export class LogsFilters implements m.ClassComponent {
   view(_: m.CVnode<{}>) {
     return m(
@@ -121,6 +135,8 @@ export class LogsFilters implements m.ClassComponent {
             globals.dispatch(Actions.setMinimumLogLevel({minimumLevel}));
           },
         }),
-        m(LogTagsWidget, {tags: globals.state.logFilteringCriteria.tags}));
+        m(LogTagsWidget, {tags: globals.state.logFilteringCriteria.tags}),
+        m(LogTextWidget,
+          {textEntries: globals.state.logFilteringCriteria.textEntry}));
   }
 }
