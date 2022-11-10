@@ -16,6 +16,29 @@
       "message": "Next step is using it in chrome after it rolls, and then adding it to the Google3 proto as well.",
       "revId": "e55ff98e5b7620de642455b1dad1292b7f01f54e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98cda3c9_e1951aea",
+        "filename": "protos/perfetto/trace/track_event/chrome_mojo_event_info.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-10T17:25:18Z",
+      "side": 1,
+      "message": "Hm, could we just always populate this for consistency?\n\n(otherwise, we\u0027ll also have to explain here when the name is known and when it\u0027s not).",
+      "range": {
+        "startLine": 47,
+        "startChar": 5,
+        "endLine": 48,
+        "endChar": 14
+      },
+      "revId": "e55ff98e5b7620de642455b1dad1292b7f01f54e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
