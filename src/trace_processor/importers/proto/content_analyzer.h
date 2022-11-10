@@ -17,8 +17,11 @@
 #ifndef SRC_TRACE_PROCESSOR_IMPORTERS_PROTO_CONTENT_ANALYZER_H_
 #define SRC_TRACE_PROCESSOR_IMPORTERS_PROTO_CONTENT_ANALYZER_H_
 
+#include <algorithm>
+
 #include "perfetto/trace_processor/trace_blob_view.h"
 #include "src/trace_processor/importers/proto/proto_importer_module.h"
+#include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/types/trace_processor_context.h"
 #include "src/trace_processor/util/proto_profiler.h"
 
@@ -33,6 +36,23 @@ class ContentAnalyzerModule : public ProtoImporterModule {
       std::unordered_map<util::SizeProfileComputer::FieldPath,
                          size_t,
                          util::SizeProfileComputer::FieldPathHasher>;
+  using SampleAnnotation = std::vector<std::pair<StringId, StringId>>;
+
+  struct SampleAnnotationHasher {
+    using argument_type = SampleAnnotation;
+    using result_type = size_t;
+
+    result_type operator()(const argument_type& p) const {
+      base::Hasher hash;
+      for (auto v : p) {
+        hash.Update(v.first.raw_id());
+        hash.Update(v.second.raw_id());
+      }
+      return static_cast<size_t>(hash.digest());
+    }
+  };
+  using AnnotatedSamplesMap = std::
+      unordered_map<SampleAnnotation, PathToSamplesMap, SampleAnnotationHasher>;
 
   explicit ContentAnalyzerModule(TraceProcessorContext* context);
 
@@ -44,13 +64,17 @@ class ContentAnalyzerModule : public ProtoImporterModule {
                               PacketSequenceState*,
                               uint32_t field_id) override;
 
+  ModuleResult ProcessPacket(const TraceBlobView& packet,
+                             const SampleAnnotation& annotation);
+
   void NotifyEndOfFile() override;
 
  private:
   TraceProcessorContext* context_;
   DescriptorPool pool_;
-  util::SizeProfileComputer computer_;
-  PathToSamplesMap aggregated_samples_;
+  util::SizeProfileComputer packet_computer_;
+  util::SizeProfileComputer event_computer_;
+  AnnotatedSamplesMap aggregated_samples_;
 };
 
 }  // namespace trace_processor
