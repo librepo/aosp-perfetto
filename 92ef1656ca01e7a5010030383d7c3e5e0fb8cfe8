@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a51a1667_6d9dd3a3",
+        "filename": "src/trace_processor/importers/proto/content_analyzer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2022-11-10T16:37:04Z",
+      "side": 1,
+      "message": "I did something very simple to figure out set_id. This wouldn\u0027t be valid if we have multiple ContentAnalyzerModule trying to write annotation.\nDo you think it\u0027s worth moving some logic to TraceProcessorContext to guaranty unique ids?",
+      "revId": "92ef1656ca01e7a5010030383d7c3e5e0fb8cfe8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
