@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a46407c_6e86c260",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-10T15:32:34Z",
+      "side": 1,
+      "message": "LGTM % nit - thanks!",
+      "revId": "0b51cc25e201a886648bc059e54e5eb7a9f72c60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c5549e6_0e8282e1",
+        "filename": "docs/contributing/getting-started.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-10T15:32:34Z",
+      "side": 1,
+      "message": "nit: whitespace",
+      "range": {
+        "startLine": 19,
+        "startChar": 13,
+        "endLine": 19,
+        "endChar": 14
+      },
+      "revId": "0b51cc25e201a886648bc059e54e5eb7a9f72c60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
