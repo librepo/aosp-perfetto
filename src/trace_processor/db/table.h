@@ -115,8 +115,23 @@ class Table {
   RowMap FilterToRowMap(
       const std::vector<Constraint>& cs,
       RowMap::OptimizeFor optimize_for = RowMap::OptimizeFor::kMemory) const {
+    size_t currently_used_sort_index = 0;
+
     RowMap rm(0, row_count_, optimize_for);
     for (const Constraint& c : cs) {
+      if (currently_used_sort_index < sorted_by_.size() &&
+          c.col_idx == sorted_by_[currently_used_sort_index].col_idx) {
+        if (c.op == FilterOp::kEq) {
+          ++currently_used_sort_index;
+        } else if (c.op == FilterOp::kGe || c.op == FilterOp::kGt ||
+                   c.op == FilterOp::kLe || c.op == FilterOp::kLt) {
+          columns_[c.col_idx].FilterIntoSortedUsingSecondarySortKey(
+              c.op, c.value, &rm);
+          continue;
+        }
+      } else {
+        currently_used_sort_index = sorted_by_.size();
+      }
       columns_[c.col_idx].FilterInto(c.op, c.value, &rm);
     }
     return rm;
@@ -228,6 +243,9 @@ class Table {
   friend class View;
 
   Table CopyExceptRowMaps() const;
+
+  // Non-empty only when the table was derived via Table::Sort().
+  std::vector<Order> sorted_by_;
 };
 
 }  // namespace trace_processor

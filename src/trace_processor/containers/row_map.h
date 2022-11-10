@@ -493,8 +493,19 @@ class RowMap {
   // Returns the iterator over the rows in this RowMap.
   Iterator IterateRows() const { return Iterator(this); }
 
+  // [begin, end) range.
+  struct Range {
+    OutputIndex begin;
+    OutputIndex end;
+  };
+
   // Returns if the RowMap is internally represented using a range.
   bool IsRange() const { return mode_ == Mode::kRange; }
+  base::Optional<Range> GetRange() const {
+    if (!IsRange())
+      return base::nullopt;
+    return Range{start_index_, end_index_};
+  }
 
  private:
   enum class Mode {

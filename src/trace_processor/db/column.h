@@ -531,14 +531,33 @@ class Column {
     return ToSqlValue(storage<T>().Get(idx));
   }
 
-  // Optimized filter method for sorted columns.
-  // Returns whether the constraint was handled by the method.
   bool FilterIntoSorted(FilterOp op, SqlValue value, RowMap* rm) const {
     PERFETTO_DCHECK(IsSorted());
+    return FilterIntoSortedImpl(op, value, rm);
+  }
+
+  // Called by Table in cases when the filter uses secondary sort key and there
+  // already has been a "primary_sort_key = N" filter operation applied to this
+  // RowMap, which guarantees that a) provided RowMap is a range and b) this
+  // column is sorted within that range.
+  bool FilterIntoSortedUsingSecondarySortKey(FilterOp op,
+                                             SqlValue value,
+                                             RowMap* rm) const {
+    PERFETTO_DCHECK(rm->IsRange());
+    return FilterIntoSortedImpl(op, value, rm);
+  }
+
+  // Optimized filter method for sorted columns.
+  // Returns whether the constraint was handled by the method.
+  bool FilterIntoSortedImpl(FilterOp op, SqlValue value, RowMap* rm) const {
     PERFETTO_DCHECK(value.type == type());
 
     Iterator b(this, 0);
     Iterator e(this, overlay().size());
+    if (base::Optional<RowMap::Range> range = rm->GetRange()) {
+      b = Iterator(this, range->begin);
+      e = Iterator(this, range->end);
+    }
     switch (op) {
       case FilterOp::kEq: {
         uint32_t beg = std::distance(

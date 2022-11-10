@@ -33,6 +33,7 @@ Table& Table::operator=(Table&& other) noexcept {
   for (Column& col : columns_) {
     col.table_ = this;
   }
+  sorted_by_ = std::move(other.sorted_by_);
   return *this;
 }
 
@@ -114,6 +115,7 @@ Table Table::Sort(const std::vector<Order>& od) const {
   // Return a copy of this table with the RowMaps using the computed ordered
   // RowMap.
   Table table = CopyExceptRowMaps();
+  table.sorted_by_ = od;
   RowMap rm(std::move(idx));
   for (const ColumnStorageOverlay& overlay : overlays_) {
     table.overlays_.emplace_back(overlay.SelectRows(rm));

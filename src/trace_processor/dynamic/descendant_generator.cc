@@ -62,6 +62,7 @@ std::unique_ptr<Table> ExtendWithStartId(
 
 base::Status GetDescendants(
     const tables::SliceTable& slices,
+    const Table& slices_sorted_by_track_id,
     SliceId starting_id,
     std::vector<tables::SliceTable::RowNumber>& row_numbers_accumulator) {
   auto start_ref = slices.FindById(starting_id);
@@ -73,9 +74,8 @@ base::Status GetDescendants(
 
   // All nested descendents must be on the same track, with a ts greater than
   // |start_ref.ts| and whose depth is larger than |start_ref|'s.
-  std::vector<Constraint> cs({slices.ts().ge(start_ref->ts()),
-                              slices.track_id().eq(start_ref->track_id().value),
-                              slices.depth().gt(start_ref->depth())});
+  std::vector<Constraint> cs({slices.track_id().eq(start_ref->track_id().value),
+                              slices.ts().ge(start_ref->ts())});
 
   // As an optimization, for any finished slices, we only need to consider
   // slices which started before the end of this slice (because slices on a
@@ -85,12 +85,14 @@ base::Status GetDescendants(
   if (start_ref->dur() >= 0) {
     cs.emplace_back(slices.ts().le(start_ref->ts() + start_ref->dur()));
   }
+  cs.emplace_back(slices.depth().gt(start_ref->depth()));
 
   // It's important we insert directly into |row_numbers_accumulator| and not
   // overwrite it because we expect the existing elements in
   // |row_numbers_accumulator| to be preserved.
-  for (auto it = slices.FilterToIterator(cs); it; ++it) {
-    row_numbers_accumulator.emplace_back(it.row_number());
+  RowMap row_map = slices_sorted_by_track_id.FilterToRowMap(cs);
+  for (auto it = row_map.IterateRows(); it; it.Next()) {
+    row_numbers_accumulator.emplace_back(it.row());
   }
   return base::OkStatus();
 }
@@ -122,6 +124,13 @@ base::Status DescendantGenerator::ComputeTable(
     std::unique_ptr<Table>& table_return) {
   const auto& slices = context_->storage->slice_table();
 
+  if (!slices_ordered_by_track_id_) {
+    slices_ordered_by_track_id_ = slices.Sort({
+        {slices.track_id().index_in_table(), false},
+        {slices.ts().index_in_table(), false},
+    });
+  }
+
   uint32_t column = tables::DescendantSliceTable::ColumnIndex::start_id;
   auto constraint_it =
       std::find_if(cs.begin(), cs.end(), [column](const Constraint& c) {
@@ -139,8 +148,9 @@ base::Status DescendantGenerator::ComputeTable(
     case Descendant::kSlice: {
       // Build up all the children row ids.
       uint32_t start_id_uint = static_cast<uint32_t>(start_id);
-      RETURN_IF_ERROR(GetDescendants(
-          slices, tables::SliceTable::Id(start_id_uint), descendants));
+      RETURN_IF_ERROR(GetDescendants(slices, *slices_ordered_by_track_id_,
+                                     tables::SliceTable::Id(start_id_uint),
+                                     descendants));
       table_return = ExtendWithStartId<tables::DescendantSliceTable>(
           start_id_uint, slices, std::move(descendants));
       break;
@@ -148,7 +158,8 @@ base::Status DescendantGenerator::ComputeTable(
     case Descendant::kSliceByStack: {
       auto sbs_cs = {slices.stack_id().eq(start_id)};
       for (auto it = slices.FilterToIterator(sbs_cs); it; ++it) {
-        RETURN_IF_ERROR(GetDescendants(slices, it.id(), descendants));
+        RETURN_IF_ERROR(GetDescendants(slices, *slices_ordered_by_track_id_,
+                                       it.id(), descendants));
       }
       table_return = ExtendWithStartId<tables::DescendantSliceByStackTable>(
           start_id, slices, std::move(descendants));
@@ -188,7 +199,7 @@ base::Optional<std::vector<tables::SliceTable::RowNumber>>
 DescendantGenerator::GetDescendantSlices(const tables::SliceTable& slices,
                                          SliceId slice_id) {
   std::vector<tables::SliceTable::RowNumber> ret;
-  auto status = GetDescendants(slices, slice_id, ret);
+  auto status = GetDescendants(slices, slices, slice_id, ret);
   if (!status.ok())
     return base::nullopt;
   return std::move(ret);

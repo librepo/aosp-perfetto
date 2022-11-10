@@ -53,6 +53,7 @@ class DescendantGenerator : public DynamicTableGenerator {
   GetDescendantSlices(const tables::SliceTable& slices, SliceId slice_id);
 
  private:
+  base::Optional<Table> slices_ordered_by_track_id_;
   Descendant type_;
   TraceProcessorContext* context_ = nullptr;
 };
