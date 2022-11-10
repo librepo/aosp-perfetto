@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87819f44_5b2457a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-11-10T19:37:55Z",
+      "side": 1,
+      "message": "Hey, as discussed offline, here\u0027s another attempt at parallelization, this time with gn.\n\nIt\u0027s not fully finished (there are a bit of TODOs left, I\u0027d appreciate suggestions on those), but it appears to produce a directory that\u0027s bit-by-bit identical to the previous script.\n\nI\u0027m not sure I like the fact that we have to list all the md files now.\n\nPTAL, thanks!",
+      "revId": "37fe0cee29a75bc43790353fb852c8f49d0699ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
