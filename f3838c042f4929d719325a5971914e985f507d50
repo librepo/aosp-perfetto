@@ -33,6 +33,24 @@
       "message": "Should not be necessary after aosp/2295225",
       "revId": "f3838c042f4929d719325a5971914e985f507d50",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff2a5b96_d434b8d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-10T16:08:38Z",
+      "side": 1,
+      "message": "I think that there might be still some benefit for doing something like this the UI code, but let me look into this separately.\n\nAgain, thanks a lot for putting aosp/2295225 together — this made my life a lot simpler!",
+      "parentUuid": "8abdec63_a786233f",
+      "revId": "f3838c042f4929d719325a5971914e985f507d50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
