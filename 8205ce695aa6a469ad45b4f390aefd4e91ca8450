@@ -129,6 +129,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c19f5e67_1f39fa76",
+        "filename": "ui/src/controller/logs_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-11-10T14:20:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb86e976_d50f3ad4",
+      "range": {
+        "startLine": 272,
+        "startChar": 33,
+        "endLine": 272,
+        "endChar": 40
+      },
+      "revId": "8205ce695aa6a469ad45b4f390aefd4e91ca8450",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dda42455_b706b152",
