@@ -33,6 +33,24 @@
       "message": "hector: I don\u0027t seem to find the reason for ci - 1",
       "revId": "b9e4880102304a47a6d3f89af34485f12623c59a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8d2b46e_f5ab8aa1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-10T15:00:02Z",
+      "side": 1,
+      "message": "Hey 😊\n\nIn this case it\u0027s because the screenshot diff tests \u0027failed\u0027 as the screenshots changed a bit (they now have the trace size next to the name, which is great!).\n\nIf you expand the comment by Perfetto CI bot you can open the link:\nhttps://storage.googleapis.com/perfetto-ci-artifacts/20221110133202--cls-2296778-2--ui-clang-x86_64-release/ui-test-artifacts/index.html\nwhich shows the screenshots after + the diff.\nIt also shows the command to update the screenshots.\n\nIn this case I\u0027ll do it for you since you might be missing some permissions you need.",
+      "parentUuid": "336c1ab4_5c2e40b4",
+      "revId": "b9e4880102304a47a6d3f89af34485f12623c59a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
