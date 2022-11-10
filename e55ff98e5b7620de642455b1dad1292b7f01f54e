@@ -39,6 +39,30 @@
       },
       "revId": "e55ff98e5b7620de642455b1dad1292b7f01f54e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd44419f_a1aa1c4a",
+        "filename": "protos/perfetto/trace/track_event/chrome_mojo_event_info.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2022-11-10T19:22:59Z",
+      "side": 1,
+      "message": "Removed the conditional part of the description.",
+      "parentUuid": "98cda3c9_e1951aea",
+      "range": {
+        "startLine": 47,
+        "startChar": 5,
+        "endLine": 48,
+        "endChar": 14
+      },
+      "revId": "e55ff98e5b7620de642455b1dad1292b7f01f54e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
