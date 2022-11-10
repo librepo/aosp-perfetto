@@ -143,6 +143,8 @@ source_set("storage_minimal") {
     "importers/proto/proto_trace_tokenizer.h",
 
     # XXX: is this the correct place
+    "importers/proto/content_analyzer.cc",
+    "importers/proto/content_analyzer.h",
     "importers/proto/statsd_module.cc",
     "importers/proto/statsd_module.h",
     "importers/proto/track_event_module.cc",
@@ -187,6 +189,7 @@ source_set("storage_minimal") {
     "util:descriptors",
     "util:gzip",
     "util:interned_message_view",
+    "util:proto_profiler",
     "util:proto_to_args_parser",
     "util:stack_traces_util",
     "views",
@@ -264,8 +267,6 @@ source_set("storage_full") {
     "importers/proto/android_probes_parser.h",
     "importers/proto/android_probes_tracker.cc",
     "importers/proto/android_probes_tracker.h",
-    "importers/proto/content_analyzer.cc",
-    "importers/proto/content_analyzer.h",
     "importers/proto/frame_timeline_event_parser.cc",
     "importers/proto/frame_timeline_event_parser.h",
     "importers/proto/gpu_event_parser.cc",
@@ -313,7 +314,6 @@ source_set("storage_full") {
     "types",
     "util",
     "util:gzip",
-    "util:proto_profiler",
     "views",
   ]
   if (enable_perfetto_trace_processor_json) {
