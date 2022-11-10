@@ -260,6 +260,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2da88878_7727d5ed",
+        "filename": "docs/contributing/getting-started.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-10T15:24:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f80d7022_2205dee8",
+      "range": {
+        "startLine": 31,
+        "startChar": 5,
+        "endLine": 34,
+        "endChar": 74
+      },
+      "revId": "3a8e5344dc1ad1bf44d343fbc6e521f4d8136167",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39eb3925_42fafc8b",
@@ -321,6 +345,30 @@
       "side": 1,
       "message": "Even if the fish part is not done, other suggestion has value.",
       "parentUuid": "51d7baab_7167b5a7",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 29
+      },
+      "revId": "3a8e5344dc1ad1bf44d343fbc6e521f4d8136167",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c8a5ea9_19f1330e",
+        "filename": "docs/contributing/getting-started.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-10T15:24:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "257e5899_599a57b0",
       "range": {
         "startLine": 35,
         "startChar": 0,
