@@ -1131,6 +1131,10 @@ export const StateActions = {
     state.logFilteringCriteria.tags =
         state.logFilteringCriteria.tags.filter((t) => t !== args.tag);
   },
+
+  updateTextEntry(state: StateDraft, args: {textEntry: string}) {
+    state.logFilteringCriteria.textEntry = args.textEntry;
+  },
 };
 
 // Move element at `from` index to `direction` of `to` element.
