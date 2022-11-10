@@ -22,6 +22,7 @@ import {createEmptyState} from '../common/empty_state';
 import {RECORDING_V2_FLAG} from '../common/feature_flags';
 import {initializeImmerJs} from '../common/immer_init';
 import {PluginContextImpl, pluginRegistry} from '../common/plugins';
+import {onSelectionChanged} from '../common/selection_observer';
 import {State} from '../common/state';
 import {initWasm} from '../common/wasm_engine_proxy';
 import {ControllerWorkerInitMessage} from '../common/worker_messages';
@@ -91,6 +92,12 @@ class FrontendApi {
         globals.rafScheduler.scheduleFullRedraw();
         break;
       }
+    }
+
+    if (this.state.currentSelection !== oldState.currentSelection) {
+      onSelectionChanged(
+          this.state.currentSelection || undefined,
+          oldState.currentSelection || undefined);
     }
 
     if (patches.length > 0) {
