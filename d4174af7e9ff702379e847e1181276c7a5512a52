@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80a098a6_c7ed0433",
+        "filename": "src/trace_processor/importers/proto/content_analyzer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2022-11-10T19:43:15Z",
+      "side": 1,
+      "message": "This one can\u0027t be const because it is reassigned while iterating.",
+      "parentUuid": "580d1842_574dd5f5",
+      "range": {
+        "startLine": 46,
+        "startChar": 6,
+        "endLine": 46,
+        "endChar": 8
+      },
+      "revId": "d4174af7e9ff702379e847e1181276c7a5512a52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "373ffbfa_7fedd888",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-11-10T15:38:20Z",
       "side": 1,
       "message": "nit: const",
+      "range": {
+        "startLine": 59,
+        "startChar": 9,
+        "endLine": 59,
+        "endChar": 10
+      },
+      "revId": "d4174af7e9ff702379e847e1181276c7a5512a52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "652c580c_1d97b842",
+        "filename": "src/trace_processor/importers/proto/content_analyzer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2022-11-10T19:43:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "373ffbfa_7fedd888",
       "range": {
         "startLine": 59,
         "startChar": 9,

@@ -444,6 +444,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8f4dad0e_1d2b625e",
+        "filename": "src/trace_processor/util/proto_profiler.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2022-11-10T19:43:15Z",
+      "side": 1,
+      "message": "Update: I figured that the cost of FlatHashMap is in key copy with operator [], which I got around by using Find().\nMeanwhile, there is quite a bit of different in the choice of hash function:\nbase::Hash: 6.15\nstd::hash: 5.92",
+      "parentUuid": "05ddda69_720f4755",
+      "range": {
+        "startLine": 66,
+        "startChar": 15,
+        "endLine": 66,
+        "endChar": 33
+      },
+      "revId": "59a885423126ceeb960f93424b12e2475740f882",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cfe4317c_bd1a561a",
         "filename": "src/trace_processor/util/proto_profiler.h",
         "patchSetId": 12
