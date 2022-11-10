@@ -1,0 +1,337 @@
+# Copyright (C) 2022 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+import("../gn/perfetto.gni")
+
+# TODO(ddiproietto): Does this make sense?
+# Prevent that this file is accidentally included in embedder builds.
+assert(enable_perfetto_docs)
+
+mdfiles = [
+  "instrumentation/tracing-sdk.md",
+  "instrumentation/track-events.md",
+  "instrumentation/heapprofd-api.md",
+  "instrumentation/interceptors.md",
+  "analysis/common-queries.md",
+  "analysis/batch-trace-processor.md",
+  "analysis/trace-processor.md",
+  "analysis/metrics.md",
+  "analysis/pivot-tables.md",
+  "concepts/config.md",
+  "concepts/service-model.md",
+  "concepts/clock-sync.md",
+  "concepts/buffers.md",
+  "concepts/detached-mode.md",
+  "reference/perfetto-cli.md",
+  "reference/heap_profile-cli.md",
+  "contributing/sdk-releasing.md",
+  "contributing/getting-started.md",
+  "contributing/perfetto-in-the-press.md",
+  "contributing/chrome-branches.md",
+  "contributing/common-tasks.md",
+  "contributing/ui-development.md",
+  "contributing/build-instructions.md",
+  "contributing/testing.md",
+  "contributing/embedding.md",
+  "data-sources/android-game-intervention-list.md",
+  "data-sources/system-log.md",
+  "data-sources/atrace.md",
+  "data-sources/memory-counters.md",
+  "data-sources/battery-counters.md",
+  "data-sources/cpu-scheduling.md",
+  "data-sources/cpu-freq.md",
+  "data-sources/android-log.md",
+  "data-sources/native-heap-profiler.md",
+  "data-sources/syscalls.md",
+  "data-sources/java-heap-profiler.md",
+  "data-sources/gpu.md",
+  "data-sources/frametimeline.md",
+  "visualization/large-traces.md",
+  "visualization/perfetto-ui-release-process.md",
+  "visualization/deep-linking-to-perfetto-ui.md",
+  "visualization/perfetto-ui.md",
+  "faq.md",
+  "quickstart/linux-tracing.md",
+  "quickstart/trace-analysis.md",
+  "quickstart/heap-profiling.md",
+  "quickstart/chrome-tracing.md",
+  "quickstart/callstack-sampling.md",
+  "quickstart/android-tracing.md",
+  "quickstart/traceconv.md",
+  "design-docs/life-of-a-tracing-session.md",
+  "design-docs/api-and-abi.md",
+  "design-docs/heapprofd-design.md",
+  "design-docs/continuous-integration.md",
+  "design-docs/checkpoint-atoms.md",
+  "design-docs/batch-trace-processor.md",
+  "design-docs/security-model.md",
+  "design-docs/protozero.md",
+  "design-docs/heapprofd-sampling.md",
+  "design-docs/heapprofd-wire-protocol.md",
+  "design-docs/extensions.md",
+  "case-studies/memory.md",
+  "case-studies/android-boot-tracing.md",
+  "_coverpage.md",
+]
+
+perfetto_website_out_dir = "$root_out_dir/perfetto.dev"
+
+nodejs_bin = rebase_path("//tools/node", root_build_dir)
+
+group("docs") {
+  deps = [
+    ":all_mdfiles",
+    ":gen_index",
+    ":gen_sql_stats_html",
+    ":gen_sql_tables_html",
+    ":gen_toc",
+    ":gen_trace_config_proto",
+    ":gen_trace_packet_proto",
+    ":readme",
+    ":style_scss",
+    "../infra/perfetto.dev:docs",
+  ]
+}
+
+template("nodejs_script") {
+  assert(defined(invoker.script), "Need script in $target_name")
+
+  action(target_name) {
+    if (defined(invoker.deps)) {
+      deps = invoker.deps
+    }
+    if (defined(invoker.depfile)) {
+      depfile = invoker.depfile
+    }
+    script = "../gn/standalone/build_tool_wrapper.py"
+    inputs = [ invoker.script ]
+    inputs += invoker.inputs
+    outputs = invoker.outputs
+    args = [
+      nodejs_bin,
+      rebase_path(invoker.script, root_build_dir),
+    ]
+    args += invoker.args
+  }
+}
+
+template("md2html") {
+  assert(defined(invoker.website_out_dir),
+         "Need website_out_dir in $target_name")
+
+  nodejs_script(target_name) {
+    if (defined(invoker.deps)) {
+      deps = invoker.deps
+    }
+    script = "../infra/perfetto.dev/src/markdown_render.js"
+    inputs = []
+    if (defined(invoker.inputs)) {
+      inputs += invoker.inputs
+    }
+    depfile = "${target_gen_dir}/$target_name.d"
+    if (defined(invoker.template)) {
+      inputs += [ invoker.template ]
+    }
+    outputs = [ "${invoker.website_out_dir}/${invoker.output}" ]
+    args = [
+      "--odir",
+      rebase_path(invoker.website_out_dir, root_build_dir),
+      "-o",
+      rebase_path("${invoker.website_out_dir}/${invoker.output}",
+                  root_build_dir),
+      "--depfile",
+      rebase_path(depfile, root_build_dir),
+    ]
+    if (defined(invoker.inputs)) {
+      list_of_inputs = invoker.inputs
+      args += [
+        "-i",
+        rebase_path(list_of_inputs[0], root_build_dir),
+      ]
+    }
+    if (defined(invoker.template)) {
+      args += [
+        "-t",
+        rebase_path(invoker.template, root_build_dir),
+      ]
+    }
+  }
+}
+
+md2html("gen_toc") {
+  inputs = [ "toc.md" ]
+  website_out_dir = perfetto_website_out_dir
+  output = "docs/_nav.html"
+}
+
+md2html("gen_index") {
+  template = "../infra/perfetto.dev/src/template_index.html"
+  website_out_dir = perfetto_website_out_dir
+  output = "index.html"
+  deps = [ ":gen_toc" ]
+}
+
+nodejs_script("style_scss") {
+  script = "../infra/perfetto.dev/node_modules/.bin/node-sass"
+  input = "../infra/perfetto.dev/src/assets/style.scss"
+  inputs = [ input ]
+  output = "${perfetto_website_out_dir}/assets/style.css"
+  outputs = [ output ]
+  args = [
+    "--quiet",
+    rebase_path(input, root_build_dir),
+    rebase_path(output, root_build_dir),
+  ]
+}
+
+nodejs_script("gen_sql_stats_md") {
+  script = "../infra/perfetto.dev/src/gen_stats_reference.js"
+  input = "../src/trace_processor/storage/stats.h"
+  inputs = [ input ]
+  output = "${target_gen_dir}/sql-stats.md"
+  outputs = [ output ]
+  args = [
+    "-i",
+    rebase_path(input, root_build_dir),
+    "-o",
+    rebase_path(output, root_build_dir),
+  ]
+}
+
+md2html("gen_sql_stats_html") {
+  inputs = get_target_outputs(":gen_sql_stats_md")
+  template = "../infra/perfetto.dev/src/template_markdown.html"
+  deps = [
+    ":gen_sql_stats_md",
+    ":gen_toc",
+  ]
+  website_out_dir = perfetto_website_out_dir
+  output = "docs/analysis/sql-stats"
+}
+
+template("proto_reference") {
+  nodejs_script("${target_name}_md") {
+    script = "../infra/perfetto.dev/src/gen_proto_reference.js"
+    inputs = [ invoker.input ]
+    output = "${target_gen_dir}/${target_name}.md"
+    outputs = [ output ]
+    args = [
+      "-i",
+      rebase_path(invoker.input, root_build_dir),
+      "-p",
+      invoker.message_name,
+      "-o",
+      rebase_path(output, root_build_dir),
+    ]
+  }
+
+  md2html(target_name) {
+    inputs = get_target_outputs(":${target_name}_md")
+    template = "../infra/perfetto.dev/src/template_markdown.html"
+    deps = [
+      ":${target_name}_md",
+      ":gen_toc",
+    ]
+    website_out_dir = invoker.website_out_dir
+    output = invoker.output
+  }
+}
+
+proto_reference("gen_trace_config_proto") {
+  input = "../protos/perfetto/config/trace_config.proto"
+  message_name = "perfetto.protos.TraceConfig"
+  website_out_dir = perfetto_website_out_dir
+  output = "docs/reference/trace-config-proto"
+}
+
+proto_reference("gen_trace_packet_proto") {
+  input = "../protos/perfetto/trace/trace_packet.proto"
+  message_name = "perfetto.protos.TracePacket"
+  website_out_dir = perfetto_website_out_dir
+  output = "docs/reference/trace-packet-proto"
+}
+
+# TODO(ddiproietto): These are already listed in
+# src/trace_processor/tables/BUILD.gn, we should reuse the list from there.
+sql_tables = [
+  "../src/trace_processor/tables/android_tables.h",
+  "../src/trace_processor/tables/counter_tables.h",
+  "../src/trace_processor/tables/flow_tables.h",
+  "../src/trace_processor/tables/macros.h",
+  "../src/trace_processor/tables/macros_internal.h",
+  "../src/trace_processor/tables/memory_tables.h",
+  "../src/trace_processor/tables/metadata_tables.h",
+  "../src/trace_processor/tables/profiler_tables.h",
+  "../src/trace_processor/tables/slice_tables.h",
+  "../src/trace_processor/tables/table_destructors.cc",
+  "../src/trace_processor/tables/trace_proto_tables.h",
+  "../src/trace_processor/tables/track_tables.h",
+]
+
+nodejs_script("gen_sql_tables_md") {
+  script = "../infra/perfetto.dev/src/gen_sql_tables_reference.js"
+  inputs = sql_tables
+  output = "${target_gen_dir}/sql-tables.md"
+  outputs = [ output ]
+  args = [
+    "-o",
+    rebase_path(output, root_build_dir),
+  ]
+  foreach(file, sql_tables) {
+    args += [
+      "-i",
+      rebase_path(file, root_build_dir),
+    ]
+  }
+}
+
+md2html("gen_sql_tables_html") {
+  inputs = get_target_outputs(":gen_sql_tables_md")
+  template = "../infra/perfetto.dev/src/template_markdown.html"
+  deps = [
+    ":gen_sql_tables_md",
+    ":gen_toc",
+  ]
+  website_out_dir = perfetto_website_out_dir
+  output = "docs/analysis/sql-tables"
+}
+
+md2html("readme") {
+  inputs = [ "README.md" ]
+  template = "../infra/perfetto.dev/src/template_markdown.html"
+  website_out_dir = perfetto_website_out_dir
+  output = "docs/index.html"
+  deps = [ ":gen_toc" ]
+}
+
+#TODO(ddiproietto): This whole foreach is ugly. Can it be better?
+mdtargets = []
+
+foreach(file, mdfiles) {
+  filename_and_ext = []
+  filename_and_ext = string_split(file, ".")
+  filename = filename_and_ext[0]
+  md2html("mdfile_${file}") {
+    inputs = [ file ]
+    template = "../infra/perfetto.dev/src/template_markdown.html"
+    website_out_dir = perfetto_website_out_dir
+    output = "docs/${filename}"
+    deps = [ ":gen_toc" ]
+  }
+  mdtargets += [ ":mdfile_${file}" ]
+}
+
+group("all_mdfiles") {
+  deps = mdtargets
+}
