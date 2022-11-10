@@ -109,6 +109,20 @@ class LogTagsWidget implements m.ClassComponent<LogTagsWidgetAttrs> {
   }
 }
 
+class LogTextWidget implements m.ClassComponent {
+  view() {
+    return m(
+        '.tag-container',
+        m('input.chip-input[placeholder=\'Search log text\']', {
+          onkeyup: (e: KeyboardEvent) => {
+            const htmlElement = e.target as HTMLInputElement;
+            globals.dispatch(
+                Actions.updateTextEntry({textEntry: htmlElement.value}));
+          },
+        }));
+  }
+}
+
 export class LogsFilters implements m.ClassComponent {
   view(_: m.CVnode<{}>) {
     return m(
@@ -121,6 +135,7 @@ export class LogsFilters implements m.ClassComponent {
             globals.dispatch(Actions.setMinimumLogLevel({minimumLevel}));
           },
         }),
-        m(LogTagsWidget, {tags: globals.state.logFilteringCriteria.tags}));
+        m(LogTagsWidget, {tags: globals.state.logFilteringCriteria.tags}),
+        m(LogTextWidget));
   }
 }
