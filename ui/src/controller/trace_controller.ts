@@ -30,6 +30,7 @@ import {NUM, NUM_NULL, QueryError, STR, STR_NULL} from '../common/query_result';
 import {defaultTraceTime, EngineMode, ProfileType} from '../common/state';
 import {TimeSpan, toNs, toNsCeil, toNsFloor} from '../common/time';
 import {resetEngineWorker, WasmEngineProxy} from '../common/wasm_engine_proxy';
+import {BottomTabList} from '../frontend/bottom_tab';
 import {
   globals as frontendGlobals,
   QuantizedLoad,
@@ -343,6 +344,8 @@ export class TraceController extends Controller<States> {
       this.engine.enableMetatrace(
           assertExists(getEnabledMetatracingCategories()));
     }
+    frontendGlobals.frontendLocalState.bottomTabList =
+        new BottomTabList(engine.getProxy('BottomTabList'));
 
     frontendGlobals.engines.set(this.engineId, engine);
     globals.dispatch(Actions.setEngineReady({
