@@ -34,6 +34,24 @@
       "parentUuid": "9a5d0831_3a111ad8",
       "revId": "05d0e2164e4bf2205da5f2b268a78c1ce51c14e1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba33befd_107ecba9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-11-10T17:59:15Z",
+      "side": 1,
+      "message": "I\u0027ve started investigating the option for showing the notification for only Chrome traces; we currently don\u0027t parse metadata in JSON at all so it\u0027s not as easy unfortunately. Submitted this CL as an intermediate solution since Hector asked for something to be merged to avoid annoying all the JSON trace users.",
+      "parentUuid": "eeb140ea_20393c65",
+      "revId": "05d0e2164e4bf2205da5f2b268a78c1ce51c14e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
