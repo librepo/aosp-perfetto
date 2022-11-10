@@ -39,6 +39,30 @@
       },
       "revId": "0b51cc25e201a886648bc059e54e5eb7a9f72c60",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af41e3c4_967a6cdf",
+        "filename": "docs/contributing/getting-started.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-10T17:50:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c5549e6_0e8282e1",
+      "range": {
+        "startLine": 19,
+        "startChar": 13,
+        "endLine": 19,
+        "endChar": 14
+      },
+      "revId": "0b51cc25e201a886648bc059e54e5eb7a9f72c60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
