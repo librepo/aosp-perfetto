@@ -134,6 +134,30 @@
       },
       "revId": "c127d58eb789483c989a26d2dd0f6f22fe865640",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e7668c8_bf6bfe46",
+        "filename": "src/trace_processor/metrics/sql/android/startup/system_state.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2022-11-10T04:59:21Z",
+      "side": 1,
+      "message": "Hi Lalit, I took another look at the implementation and realized that we don\u0027t really need to know exactly which slice is blocking in order to check if a launch is blocked by another launch. FIRST_WAKEUP_BEFORE_THE_SLICE can be modified to get the waker utid and then, utid can be used to check again launch_theads.utid. The blocking slice info. is necessary to find out cpu info., which is not a must-have in our slow_start_reason details. We should be able to avoid the n^2 complexity by providing just the blocking launch information. Let\u0027s discuss more in the meeting tomorrow.",
+      "parentUuid": "67a9908c_6d7f96f8",
+      "range": {
+        "startLine": 123,
+        "startChar": 18,
+        "endLine": 126,
+        "endChar": 66
+      },
+      "revId": "c127d58eb789483c989a26d2dd0f6f22fe865640",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
