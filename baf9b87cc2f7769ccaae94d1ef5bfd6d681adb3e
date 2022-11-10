@@ -22,6 +22,30 @@
       },
       "revId": "baf9b87cc2f7769ccaae94d1ef5bfd6d681adb3e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2c2c52d_e3e4daf3",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-10T18:34:43Z",
+      "side": 1,
+      "message": "(will look into this separately — for now I just want to be able to view a bunch of metatraces I\u0027ve recently recorded on ui.perfetto.dev)",
+      "parentUuid": "ed61930d_da1a7f2b",
+      "range": {
+        "startLine": 660,
+        "startChar": 0,
+        "endLine": 662,
+        "endChar": 28
+      },
+      "revId": "baf9b87cc2f7769ccaae94d1ef5bfd6d681adb3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
