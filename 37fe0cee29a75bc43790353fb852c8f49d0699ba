@@ -35,6 +35,47 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d715cede_980f83b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-10T22:56:24Z",
+      "side": 1,
+      "message": "I like it better already :P\n\nRe incremental builds/watch mode: Maybe time to bring back serveit from the grave? aosp/2297878 :P\n\nWhat do you think is worse about the ergonomics now? (Other than having to list the files which seems solvable).\n\n\n`glob` -\u003e Yeah the glob thing was always a pain though :/ caused lots of weirdness with ninja.\nI was wondering about writing a script to keep .gni file with a list of files up to date. We could put it in presubmit and then you couldn\u0027t forget to add the file.",
+      "parentUuid": "ed7768bc_69de951c",
+      "revId": "37fe0cee29a75bc43790353fb852c8f49d0699ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23ae9bc7_f23049e5",
+        "filename": "docs/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-10T22:56:24Z",
+      "side": 1,
+      "message": "I like it better already! :)\n\nI think I can come up with some tips to make the gn a bit nicer, I\u0027ll review more and leave some comments in a bit.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 42
+      },
+      "revId": "37fe0cee29a75bc43790353fb852c8f49d0699ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2755ef47_7012f51a",
@@ -94,6 +135,30 @@
       "writtenOn": "2022-11-10T21:02:49Z",
       "side": 1,
       "message": "nah, I\u0027ve seen worse in GN. I think this is the way it is 😊",
+      "range": {
+        "startLine": 315,
+        "startChar": 20,
+        "endLine": 315,
+        "endChar": 65
+      },
+      "revId": "37fe0cee29a75bc43790353fb852c8f49d0699ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9d28610_698b02c9",
+        "filename": "docs/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-10T22:56:24Z",
+      "side": 1,
+      "message": "There is `action_foreach`. But the structure would have to be tweaked a bit to make use of it.\n\nhttps://gn.googlesource.com/gn/+/master/docs/reference.md#func_action_foreach",
+      "parentUuid": "f3538d1d_c5d0381a",
       "range": {
         "startLine": 315,
         "startChar": 20,
