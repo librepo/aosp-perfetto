@@ -31,3 +31,12 @@ test('escapeAndExpandQuery', () => {
   expect(escapeAndExpandQuery('*_*')).toEqual(`'*[*]_[*]*'`);
   expect(escapeAndExpandQuery('[]?')).toEqual(`'*[[]][?]*'`);
 });
+
+test('escapeGlob', () => {
+  expect(escapeAndExpandQuery(``)).toEqual(`'**'`);
+  expect(escapeAndExpandQuery(`'`)).toEqual(`'*''*'`);
+  expect(escapeAndExpandQuery(`hello`)).toEqual(`'*hello*'`);
+  expect(escapeAndExpandQuery('foo\'bar')).toEqual(`'*foo''bar*'`);
+  expect(escapeAndExpandQuery('*_*')).toEqual(`'**_**'`);
+  expect(escapeAndExpandQuery('[]?')).toEqual(`'*[]?*'`);
+});
