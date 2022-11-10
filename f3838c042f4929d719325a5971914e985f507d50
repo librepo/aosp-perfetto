@@ -16,6 +16,23 @@
       "message": "It\u0027s not that bad, right?",
       "revId": "f3838c042f4929d719325a5971914e985f507d50",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8abdec63_a786233f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-10T02:45:22Z",
+      "side": 1,
+      "message": "Should not be necessary after aosp/2295225",
+      "revId": "f3838c042f4929d719325a5971914e985f507d50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
