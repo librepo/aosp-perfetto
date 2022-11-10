@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9166911d_23a8431a",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank_cause.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-11-10T14:33:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86bef611_dfb84531",
+      "range": {
+        "startLine": 16,
+        "startChar": 25,
+        "endLine": 16,
+        "endChar": 30
+      },
+      "revId": "81f0e0acaad8d93f13815143d36289a810d53be2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69ae72b8_d5a554f6",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07a3ce17_01a84b15",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank_cause.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-11-10T14:33:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69ae72b8_d5a554f6",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 111
+      },
+      "revId": "81f0e0acaad8d93f13815143d36289a810d53be2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "346b51de_e819b0c4",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-11-09T10:33:20Z",
       "side": 1,
       "message": "nit: all of these tables should be perhaps event_latency_scroll instead of scroll_event_latency (to match the file better).",
+      "range": {
+        "startLine": 35,
+        "startChar": 20,
+        "endLine": 35,
+        "endChar": 56
+      },
+      "revId": "81f0e0acaad8d93f13815143d36289a810d53be2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bf8d242_329588a2",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank_cause.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-11-10T14:33:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "346b51de_e819b0c4",
       "range": {
         "startLine": 35,
         "startChar": 20,
@@ -116,6 +188,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6162697_741edbd8",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank_cause.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-11-10T14:33:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "491f4e21_9b5f42d1",
+      "range": {
+        "startLine": 49,
+        "startChar": 3,
+        "endLine": 49,
+        "endChar": 111
+      },
+      "revId": "81f0e0acaad8d93f13815143d36289a810d53be2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a275e8a_7c9d199d",
@@ -129,6 +225,30 @@
       "writtenOn": "2022-11-09T10:33:20Z",
       "side": 1,
       "message": "Comments should explain why we do something not just what we do.\n\nFor example\n\n\"For breakdowns that exist in the current EventLatency but not the next EventLatency we use a default of 0 so that the full duration is considered when looking for the maximum increase.\"",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 21
+      },
+      "revId": "81f0e0acaad8d93f13815143d36289a810d53be2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aae458fe_edc71a6f",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank_cause.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-11-10T14:33:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a275e8a_7c9d199d",
       "range": {
         "startLine": 54,
         "startChar": 0,
@@ -162,6 +282,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f98fadbc_b60c4aa7",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank_cause.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-11-10T14:33:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbcb774e_053d8589",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 142
+      },
+      "revId": "81f0e0acaad8d93f13815143d36289a810d53be2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9fa57c48_4a983128",
@@ -175,6 +319,30 @@
       "writtenOn": "2022-11-09T10:33:20Z",
       "side": 1,
       "message": "Is this really a join and not just a WHERE \n\nscroll_event_latency_breakdowns_next_jank_deltas.event_latency_id IN (SELECT id FROM next_max_delta_dur_pct_per_event_latency) AND\nscroll_event_latency_breakdowns_next_jank_deltas.delta_dur_pct IN (SELECT max_delta_dur_pct FROM next_max_delta_dur_pct_per_event_latency)\n\n?",
+      "range": {
+        "startLine": 91,
+        "startChar": 46,
+        "endLine": 93,
+        "endChar": 127
+      },
+      "revId": "81f0e0acaad8d93f13815143d36289a810d53be2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92c42482_4a0f4f8b",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank_cause.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-11-10T14:33:14Z",
+      "side": 1,
+      "message": "No\nevent_latency_id and max_delta_dur_pct have to be from the same row.\nIn you case it cane be like this:\n\nnext_max_delta_dur_pct_per_event_latency\nevent_latency_id | max_delta_dur_pct\n-----------------|------------------\n1                | 10%\n2                | 5 %\n\nscroll_event_latency_breakdowns_next_jank_deltas\nslice_id|event_latency_id | delta_dur_pct\n--------|-----------------|--------------\n123     | 1               | 5%\n456     | 1               | 10%\n789     | 1               | 10%\n1011    | 2               | 5%\n\nYou code will return 123, 456, 789, 1011\nBut it has to be 456, 789, 1011",
+      "parentUuid": "9fa57c48_4a983128",
       "range": {
         "startLine": 91,
         "startChar": 46,
@@ -231,6 +399,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95cc4cef_548bbab8",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank_cause.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-11-10T14:33:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc578dfa_aa5c782f",
+      "range": {
+        "startLine": 114,
+        "startChar": 33,
+        "endLine": 114,
+        "endChar": 59
+      },
+      "revId": "81f0e0acaad8d93f13815143d36289a810d53be2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "180648c8_3f500f3e",
@@ -254,6 +446,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee06d987_6be8a8f6",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank_cause.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-11-10T14:33:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "180648c8_3f500f3e",
+      "range": {
+        "startLine": 129,
+        "startChar": 2,
+        "endLine": 129,
+        "endChar": 24
+      },
+      "revId": "81f0e0acaad8d93f13815143d36289a810d53be2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74aeeedf_f7a9896e",
@@ -267,6 +483,30 @@
       "writtenOn": "2022-11-09T10:33:20Z",
       "side": 1,
       "message": "I wonder if we can perhaps refactor this a bit. \n\nEither with CREATE_FUNCTIONS, with clauses, or CREATE_VIEW_FUNCTIONS.\n\nBecause right now we are basically having two repeat logics that is bound to break as people update one and not the other.",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 2
+      },
+      "revId": "81f0e0acaad8d93f13815143d36289a810d53be2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf823415_0dda5b39",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank_cause.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-11-10T14:33:14Z",
+      "side": 1,
+      "message": "Moved it in a separate file, it did\u0027t work with CREATE_VIEW_FUNCTIONS :)",
+      "parentUuid": "74aeeedf_f7a9896e",
       "range": {
         "startLine": 134,
         "startChar": 0,
@@ -302,6 +542,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6ef6ebde_e6df5282",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank_cause.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-11-10T14:33:14Z",
+      "side": 1,
+      "message": "lol, it is feature not a bug :)\nI thought that it is better to have a next_jank_cause and prev_jank_cause separately, because this is different janks relatively different events.\n\nHow do you want to define a firm jank?\nAs max(next_jank_cause delta %, prev_jank_cause delta %)?",
+      "parentUuid": "6027a4d8_cb81b97e",
+      "range": {
+        "startLine": 228,
+        "startChar": 0,
+        "endLine": 232,
+        "endChar": 14
+      },
+      "revId": "81f0e0acaad8d93f13815143d36289a810d53be2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "35442c72_05550dfa",
         "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank_cause.sql",
         "patchSetId": 5
@@ -313,6 +577,30 @@
       "writtenOn": "2022-11-09T10:33:20Z",
       "side": 1,
       "message": "this view should share the same name as the file.",
+      "range": {
+        "startLine": 235,
+        "startChar": 20,
+        "endLine": 235,
+        "endChar": 55
+      },
+      "revId": "81f0e0acaad8d93f13815143d36289a810d53be2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c0fcc8e_d1e2f060",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank_cause.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-11-10T14:33:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35442c72_05550dfa",
       "range": {
         "startLine": 235,
         "startChar": 20,
@@ -336,6 +624,30 @@
       "writtenOn": "2022-11-09T10:33:20Z",
       "side": 1,
       "message": "Don\u0027t think we need to specify a FULL join it is the default.",
+      "range": {
+        "startLine": 263,
+        "startChar": 46,
+        "endLine": 263,
+        "endChar": 50
+      },
+      "revId": "81f0e0acaad8d93f13815143d36289a810d53be2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98b0856f_021817ee",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank_cause.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-11-10T14:33:14Z",
+      "side": 1,
+      "message": "INNER join is a default, but not FULL join",
+      "parentUuid": "54a943a8_9d7d92f6",
       "range": {
         "startLine": 263,
         "startChar": 46,
