@@ -602,6 +602,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "09d7a456_9f4274ac",
+        "filename": "src/trace_processor/importers/common/args_translation_table_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2022-11-10T08:56:49Z",
+      "side": 1,
+      "message": "Sorry, replied on the wrong comment (please ignore the above message).",
+      "parentUuid": "49ec9e0f_d563beb5",
+      "revId": "7e4b5d7a4befc5b86b564eef878dac389f66fc7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "97d48582_4260e125",
         "filename": "src/trace_processor/importers/common/deobfuscation_mapping_table.cc",
         "patchSetId": 6
@@ -860,6 +878,30 @@
       "side": 1,
       "message": "I don\u0027t see this function in the Perfetto code\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/include/perfetto/ext/base/hash.h",
       "parentUuid": "5ecb2538_abf16769",
+      "range": {
+        "startLine": 64,
+        "startChar": 6,
+        "endLine": 65,
+        "endChar": 50
+      },
+      "revId": "7e4b5d7a4befc5b86b564eef878dac389f66fc7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb9b16c2_ac46a921",
+        "filename": "src/trace_processor/importers/common/deobfuscation_mapping_table.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2022-11-10T08:56:49Z",
+      "side": 1,
+      "message": "Hmm ... that\u0027s unfortunate. I\u0027m quite uneasy xorring hashes here -- I\u0027m not very familiar with the internal implementation of std::hash for the datatypes here, but xorring can be quite bad for certain kinds of hashes. Just as one example, it\u0027s symmetrical, so AB produces the same hash as BA.\n\nI suggest copying over the implementation of the function from here into Perfetto for this: https://source.chromium.org/chromium/chromium/src/+/main:base/hash/hash.cc;l\u003d165-167;drc\u003de0dd0c51bb4256cff4ece2240b8e58729eb7bb9b, in a separate change, ideally.\n\nThe implementation there is fairly self contained.\n\nThen we can make that hash change a parent of this change.",
+      "parentUuid": "ac36cba4_0f78ecd6",
       "range": {
         "startLine": 64,
         "startChar": 6,
