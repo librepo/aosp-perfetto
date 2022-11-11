@@ -148,6 +148,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b2683ac_bfb9492d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-11-11T18:17:10Z",
+      "side": 1,
+      "message": "Sadly Mikhail\u0027s CL does not work for you because its metric side not ingestion side. You\u0027ll need to get an example trace and run it through the code to generate one, or to get one after all the code is in. It would be nice to verify a real live trace to catch issues.",
+      "parentUuid": "07670193_0dc56eea",
+      "revId": "7e4b5d7a4befc5b86b564eef878dac389f66fc7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "0c00bf45_08b1ae0e",
