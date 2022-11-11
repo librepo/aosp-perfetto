@@ -39,6 +39,30 @@
       },
       "revId": "7154fad260196943d30caafd781a1f86ead8348c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "065ea555_05764f99",
+        "filename": "docs/tracing-101.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-11T16:34:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f94d76a_41ff75a3",
+      "range": {
+        "startLine": 97,
+        "startChar": 19,
+        "endLine": 97,
+        "endChar": 20
+      },
+      "revId": "7154fad260196943d30caafd781a1f86ead8348c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
