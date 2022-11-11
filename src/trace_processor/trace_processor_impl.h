@@ -25,6 +25,7 @@
 #include <string>
 #include <vector>
 
+#include "perfetto/ext/base/flat_hash_map.h"
 #include "perfetto/ext/base/string_view.h"
 #include "perfetto/trace_processor/basic_types.h"
 #include "perfetto/trace_processor/status.h"
@@ -35,6 +36,7 @@
 #include "src/trace_processor/sqlite/functions/import.h"
 #include "src/trace_processor/sqlite/query_cache.h"
 #include "src/trace_processor/sqlite/scoped_db.h"
+#include "src/trace_processor/stdlib/utils.h"
 #include "src/trace_processor/trace_processor_storage_impl.h"
 
 #include "src/trace_processor/metrics/metrics.h"
@@ -68,6 +70,9 @@ class TraceProcessorImpl : public TraceProcessor,
 
   base::Status RegisterMetric(const std::string& path,
                               const std::string& sql) override;
+
+  base::Status RegisterLibraryFiles(
+      std::unordered_map<std::string, std::string> path_to_sql) override;
 
   base::Status ExtendMetricsProto(const uint8_t* data, size_t size) override;
 
@@ -128,6 +133,7 @@ class TraceProcessorImpl : public TraceProcessor,
   std::unique_ptr<QueryCache> query_cache_;
 
   DescriptorPool pool_;
+  base::FlatHashMap<std::string, stdlib::LibFile> stdlib_;
   std::vector<metrics::SqlMetricFile> sql_metrics_;
   std::unordered_map<std::string, std::string> proto_field_to_sql_metric_path_;
 

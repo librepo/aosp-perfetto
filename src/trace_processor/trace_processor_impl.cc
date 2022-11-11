@@ -19,11 +19,14 @@
 #include <algorithm>
 #include <cstdint>
 #include <memory>
+#include <string>
 #include <type_traits>
+#include <unordered_map>
 
 #include "perfetto/base/logging.h"
 #include "perfetto/base/status.h"
 #include "perfetto/base/time.h"
+#include "perfetto/ext/base/flat_hash_map.h"
 #include "perfetto/ext/base/scoped_file.h"
 #include "perfetto/ext/base/string_splitter.h"
 #include "perfetto/ext/base/string_utils.h"
@@ -657,6 +660,7 @@ void TraceProcessorImpl::RegisterView(const View& view) {
 
 TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
     : TraceProcessorStorageImpl(cfg) {
+  RegisterLibraryFiles(stdlib::SetupStdLib());
   context_.fuchsia_trace_tokenizer.reset(new FuchsiaTraceTokenizer(&context_));
   context_.fuchsia_trace_parser.reset(new FuchsiaTraceParser(&context_));
 
@@ -708,8 +712,8 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
       std::unique_ptr<CreateViewFunction::Context>(
           new CreateViewFunction::Context{db_.get()}));
   RegisterFunction<Import>(db, "IMPORT", 1,
-                           std::unique_ptr<Import::Context>(new Import::Context{
-                               db_.get(), this, stdlib::SetupStdLib()}));
+                           std::unique_ptr<Import::Context>(
+                               new Import::Context{db_.get(), this, &stdlib_}));
 
   // Old style function registration.
   // TODO(lalitm): migrate this over to using RegisterFunction once aggregate
@@ -994,6 +998,17 @@ bool TraceProcessorImpl::IsRootMetricField(const std::string& metric_name) {
     return false;
   auto field_idx = pool_.descriptors()[*desc_idx].FindFieldByName(metric_name);
   return field_idx != nullptr;
+}
+
+base::Status TraceProcessorImpl::RegisterLibraryFiles(
+    std::unordered_map<std::string, std::string> name_to_sql) {
+  base::FlatHashMap<std::string, stdlib::LibFile> new_stdlib;
+  for (auto const& [name, sql] : name_to_sql) {
+    PERFETTO_ELOG("Filename: %s", name.c_str());
+    new_stdlib.Insert(name, {sql, false});
+  }
+  stdlib_ = std::move(new_stdlib);
+  return base::OkStatus();
 }
 
 base::Status TraceProcessorImpl::RegisterMetric(const std::string& path,

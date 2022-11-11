@@ -18,6 +18,7 @@
 #define SRC_TRACE_PROCESSOR_STDLIB_UTILS_H_
 
 #include <string>
+#include <unordered_map>
 
 #include "perfetto/ext/base/flat_hash_map.h"
 #include "perfetto/ext/base/string_splitter.h"
@@ -48,10 +49,10 @@ inline std::string GetImportKey(std::string path) {
   return ReplaceSlashWithDot(path_no_extension.ToStdString());
 }
 
-inline base::FlatHashMap<std::string, LibFile> SetupStdLib() {
-  base::FlatHashMap<std::string, LibFile> lib_files;
+inline std::unordered_map<std::string, std::string> SetupStdLib() {
+  std::unordered_map<std::string, std::string> lib_files;
   for (const auto& file_to_sql : stdlib::kFileToSql) {
-    lib_files.Insert(GetImportKey(file_to_sql.path), {file_to_sql.sql, false});
+    lib_files.insert({GetImportKey(file_to_sql.path), file_to_sql.sql});
   }
   return lib_files;
 }
