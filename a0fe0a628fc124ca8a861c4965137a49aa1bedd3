@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d171e39_d364216a",
+        "filename": "ui/src/frontend/bottom_tab.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-11-11T17:23:47Z",
+      "side": 1,
+      "message": "Why is `void` an option here?",
+      "range": {
+        "startLine": 99,
+        "startChar": 22,
+        "endLine": 99,
+        "endChar": 26
+      },
+      "revId": "a0fe0a628fc124ca8a861c4965137a49aa1bedd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5188e11b_04d7a479",
+        "filename": "ui/src/frontend/bottom_tab.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-11-11T17:23:47Z",
+      "side": 1,
+      "message": "If the only thing you do with the result here is to pass into VDOM tree, you can use `m.Child` to avoid using `any` (which I think compiler should complain about?)",
+      "range": {
+        "startLine": 101,
+        "startChar": 22,
+        "endLine": 101,
+        "endChar": 39
+      },
+      "revId": "a0fe0a628fc124ca8a861c4965137a49aa1bedd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8352d973_7be46138",
+        "filename": "ui/src/frontend/bottom_tab.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-11-11T17:23:47Z",
+      "side": 1,
+      "message": "Nit: new line. `git cl format --js` should fix that if I\u0027m not mistaken",
+      "range": {
+        "startLine": 123,
+        "startChar": 16,
+        "endLine": 123,
+        "endChar": 27
+      },
+      "revId": "a0fe0a628fc124ca8a861c4965137a49aa1bedd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38a1ae9f_14d5f3ae",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-11-11T17:23:47Z",
+      "side": 1,
+      "message": "So a quick note is I believe that this check will not trigger when you change a set of available tracks via checkboxes.",
+      "range": {
+        "startLine": 97,
+        "startChar": 4,
+        "endLine": 101,
+        "endChar": 5
+      },
+      "revId": "a0fe0a628fc124ca8a861c4965137a49aa1bedd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
