@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64872bb7_53ca284a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-11T14:43:25Z",
+      "side": 1,
+      "message": "@lalitm@google.com: should we put this into stdlib — what\u0027s your recommendation here?",
+      "revId": "29464b011ece5c35b3aa1ea7e75fc4663e01d94d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
