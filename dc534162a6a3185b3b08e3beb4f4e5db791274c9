@@ -22,6 +22,30 @@
       },
       "revId": "dc534162a6a3185b3b08e3beb4f4e5db791274c9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25dffe9d_fe6ac9c5",
+        "filename": "test/trace_processor/memory/cma.out",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1323232
+      },
+      "writtenOn": "2022-11-11T08:26:02Z",
+      "side": 1,
+      "message": "Oops, update cma.textproto to make alloc/info pair. Thus, the output will be more reasonable. Thanks.",
+      "parentUuid": "bece9e3c_08af3a47",
+      "range": {
+        "startLine": 2,
+        "startChar": 15,
+        "endLine": 2,
+        "endChar": 17
+      },
+      "revId": "dc534162a6a3185b3b08e3beb4f4e5db791274c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
