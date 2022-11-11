@@ -33,6 +33,24 @@
       "message": "Does this simply copy/move the file from https://source.chromium.org/chromium/chromium/src/+/main:tools/perf/contrib/power/cpu_powerups.sql, or did you make modifications? 😊",
       "revId": "29464b011ece5c35b3aa1ea7e75fc4663e01d94d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba39595d_558e467e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-11T14:52:48Z",
+      "side": 1,
+      "message": "I think this should go into the stdlib. +Anna for guidance on how to adapt this stdlib",
+      "parentUuid": "64872bb7_53ca284a",
+      "revId": "29464b011ece5c35b3aa1ea7e75fc4663e01d94d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
