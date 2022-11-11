@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e82a4dcf_482078e8",
+        "filename": "include/perfetto/trace_processor/basic_types.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-11T10:45:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bae97b61_e71ee285",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 31
+      },
+      "revId": "1265a4315017d026c12dc42ea5585d70ef33de60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c12a7ee7_4a36cf3a",
@@ -182,6 +206,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9af95c7f_6ecd8dcd",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-11T10:45:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "289043b7_6046ee9c",
+      "range": {
+        "startLine": 709,
+        "startChar": 55,
+        "endLine": 713,
+        "endChar": 3
+      },
+      "revId": "1265a4315017d026c12dc42ea5585d70ef33de60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12c2a322_af3446dd",
@@ -195,6 +243,30 @@
       "writtenOn": "2022-11-04T21:41:13Z",
       "side": 1,
       "message": "Insert doesn\u0027t do anything if the value is already in the map so I don\u0027t think this is what you want.",
+      "range": {
+        "startLine": 1005,
+        "startChar": 66,
+        "endLine": 1006,
+        "endChar": 79
+      },
+      "revId": "1265a4315017d026c12dc42ea5585d70ef33de60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f967c271_6ae33708",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1006,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-11T10:45:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12c2a322_af3446dd",
       "range": {
         "startLine": 1005,
         "startChar": 66,
