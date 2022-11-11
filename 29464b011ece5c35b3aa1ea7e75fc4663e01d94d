@@ -68,6 +68,24 @@
       "message": "I think this can be added to stdlib. Take a look at aosp/2297578, and try to use similar naming and commenting conventions - in the future we will autogenerate documentation so this would help me a lot. You also need to create a new `chrome` directory under `trace_processor/stdlib`.\n\nThere is no documentation for it yet, but you can use the code with`SELECT IMPORT(\"chrome.cpu_powerups\")`.\n\nThank you for being our first external contributor!",
       "revId": "29464b011ece5c35b3aa1ea7e75fc4663e01d94d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2607b68f_f967f4e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1967915
+      },
+      "writtenOn": "2022-11-11T15:28:53Z",
+      "side": 1,
+      "message": "The (c) header was changed and there are small changes due to the differences between trace_processor\u0027s `.read` and `RUN_METRIC()` primitives.",
+      "parentUuid": "ac77f6c5_e213c720",
+      "revId": "29464b011ece5c35b3aa1ea7e75fc4663e01d94d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
