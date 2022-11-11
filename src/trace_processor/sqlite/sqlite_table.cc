@@ -72,7 +72,7 @@ std::string OpToDebugString(int op) {
     case SQLITE_INDEX_CONSTRAINT_OFFSET:
       return "offset";
     default:
-      PERFETTO_FATAL("Operator to string conversion not impemented for %d", op);
+      return "Unknown SQL op (" + std::to_string(op) + ")";
   }
 }
 
