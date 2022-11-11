@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18abde8a_1bc7c56f",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1969805
+      },
+      "writtenOn": "2022-11-11T19:35:55Z",
+      "side": 0,
+      "message": "this is removed, in other words. If you change your mind, let me know.",
+      "range": {
+        "startLine": 151,
+        "startChar": 10,
+        "endLine": 151,
+        "endChar": 21
+      },
+      "revId": "1bd20539da55df9a3984c3ebb09f4842d198b2f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
