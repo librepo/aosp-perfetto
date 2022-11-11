@@ -16,6 +16,29 @@
       "message": "With this change misspelt table names are reported as:\n\n```\n% ./out/Default/trace_processor_shell ~/TRACES/trace.pb\n\u003e create virtual table foo using span_join(x, y);\n[837.758] _processor_shell.cc:513 SQLite error: Error: Nonexistent table \u0027x\u0027 (errcode: 1)\n```\n\nWithout this change, the error message is misleading:\n\n```\n\u003e create virtual table foo using span_join(x, y);\n[968.192] _processor_shell.cc:513 SQLite error: Error: SPAN_JOIN: Missing one of columns {ts, dur} in table x (errcode: 1)\n```",
       "revId": "b249130328afed1c9d64f90d1e58929abe52026b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17486ad6_49298955",
+        "filename": "src/trace_processor/sqlite/sqlite_utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-11T19:51:27Z",
+      "side": 1,
+      "message": "\"Unknown table or view name \u0027%s\u0027.\" is more in style of other messages.",
+      "range": {
+        "startLine": 99,
+        "startChar": 27,
+        "endLine": 99,
+        "endChar": 45
+      },
+      "revId": "b249130328afed1c9d64f90d1e58929abe52026b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
