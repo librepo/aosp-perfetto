@@ -70,6 +70,30 @@
       },
       "revId": "8deb190c56c4342da2a525c49b9f14983ece06eb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1efda9cc_cb8c5782",
+        "filename": "src/trace_processor/importers/common/deobfuscation_mapping_table.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-11-11T14:43:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31cdc11f_8d67d13b",
+      "range": {
+        "startLine": 77,
+        "startChar": 13,
+        "endLine": 77,
+        "endChar": 32
+      },
+      "revId": "8deb190c56c4342da2a525c49b9f14983ece06eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
