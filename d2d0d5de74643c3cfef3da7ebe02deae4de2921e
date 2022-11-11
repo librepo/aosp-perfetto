@@ -16,6 +16,23 @@
       "message": "PTAL thanks!",
       "revId": "d2d0d5de74643c3cfef3da7ebe02deae4de2921e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c52b48e1_0bd7113b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-11T21:31:51Z",
+      "side": 1,
+      "message": "Thanks!\n\nI\u0027m not sure I fully understand where the performance difference is coming from and why the original query and the updated one are not equivalent.\n\nAlso it might be a good idea to add an explanation to the comment here as well.",
+      "revId": "d2d0d5de74643c3cfef3da7ebe02deae4de2921e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
