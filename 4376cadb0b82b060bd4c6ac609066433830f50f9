@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0db1e268_03d624a1",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank_cause_helper.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-11-11T18:40:35Z",
+      "side": 1,
+      "message": "nit: remove extra spaces here and below.",
+      "range": {
+        "startLine": 16,
+        "startChar": 105,
+        "endLine": 16,
+        "endChar": 106
+      },
+      "revId": "4376cadb0b82b060bd4c6ac609066433830f50f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ee6e2c2_11a309f5",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank_cause_helper.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-11-11T18:40:35Z",
+      "side": 1,
+      "message": "{{neighbor}} here and elsewhere",
+      "range": {
+        "startLine": 17,
+        "startChar": 21,
+        "endLine": 17,
+        "endChar": 30
+      },
+      "revId": "4376cadb0b82b060bd4c6ac609066433830f50f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a44b828_93003414",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank_cause_helper.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-11-11T18:40:35Z",
+      "side": 1,
+      "message": "Our final goal is to determine what caused the jank, which is based on a vsync interval so any absolute time increase could be the cause of jank if it makes us miss the interval even if another stage had a large increase?\n\nAlso for an event that appears it will also be the \"cause\" because its 100% increase by the math above, but its only the \"cause\" if that stage resulted in us taking an absolute amount of time more.\n\nI now understand the reasoning for percent, but I think we need to do some analysis here to see which one actually better picks causes of scroll jank. Do you have some results from your investigations into individual traces we can look at?\n\nWe might want to try both out in this case to really figure out which determines causes better. It\u0027s not clear to me that relative is the correct way. Absolute I can reason about but I can see the concern.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 88
+      },
+      "revId": "4376cadb0b82b060bd4c6ac609066433830f50f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

@@ -355,6 +355,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e8eec85a_b6caba1d",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank_cause.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-11-11T18:40:35Z",
+      "side": 1,
+      "message": "Ah I see you are trying to select just the rows that match the maximum. Could we make that explicit.\n\n```\nSELECT scroll_event_latency_breakdowns_next_jank_deltas.*\nFROM scroll_event_latency_breakdowns_next_jank_deltas breakdowns JOIN next_max_delta_dur_pct_per_event_latency maxs ON\n  breakdowns.event_latency_id \u003d maxs.event_latency_id\nWHERE breakdown.delta_dur_pct \u003d maxs.max_delta_dur_pct\n```\n\nFor example reads better to me because its clear you are just joining information and the filtering down to the set, not sure performance wise if it matters",
+      "parentUuid": "92c42482_4a0f4f8b",
+      "range": {
+        "startLine": 91,
+        "startChar": 46,
+        "endLine": 93,
+        "endChar": 127
+      },
+      "revId": "81f0e0acaad8d93f13815143d36289a810d53be2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "409ec238_0987fd4e",
         "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank_cause.sql",
         "patchSetId": 5
@@ -566,6 +590,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a21a1a15_88bb0d97",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank_cause.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-11-11T18:40:35Z",
+      "side": 1,
+      "message": "I think its fine to report them as separate causes in a table, but we need to pick one to determine the \"cause\" otherwise we\u0027re just making a rank list of issues, and double counting potentially when both next and prev jank is the same stage (overweighting).\n\nI\u0027m not sure I fully understand why we are using delta percent at all, but why not max(next_jank_cause_duration, prev_jank_cause_duration)?",
+      "parentUuid": "6ef6ebde_e6df5282",
+      "range": {
+        "startLine": 228,
+        "startChar": 0,
+        "endLine": 232,
+        "endChar": 14
+      },
+      "revId": "81f0e0acaad8d93f13815143d36289a810d53be2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "35442c72_05550dfa",
         "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank_cause.sql",
         "patchSetId": 5
@@ -648,6 +696,30 @@
       "side": 1,
       "message": "INNER join is a default, but not FULL join",
       "parentUuid": "54a943a8_9d7d92f6",
+      "range": {
+        "startLine": 263,
+        "startChar": 46,
+        "endLine": 263,
+        "endChar": 50
+      },
+      "revId": "81f0e0acaad8d93f13815143d36289a810d53be2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "befcd44e_65ea8542",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank_cause.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-11-11T18:40:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "98b0856f_021817ee",
       "range": {
         "startLine": 263,
         "startChar": 46,
