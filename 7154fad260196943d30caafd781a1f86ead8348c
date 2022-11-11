@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cec27cb7_2c676e56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-11T16:29:12Z",
+      "side": 1,
+      "message": "Very good intro!",
+      "revId": "7154fad260196943d30caafd781a1f86ead8348c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f94d76a_41ff75a3",
+        "filename": "docs/tracing-101.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-11T16:29:12Z",
+      "side": 1,
+      "message": "not needed. \"A single continuous session\"",
+      "range": {
+        "startLine": 97,
+        "startChar": 19,
+        "endLine": 97,
+        "endChar": 20
+      },
+      "revId": "7154fad260196943d30caafd781a1f86ead8348c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
