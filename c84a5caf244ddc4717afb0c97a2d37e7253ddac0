@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf909ce2_6f3ac9e1",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-11T20:09:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "810946f3_cdf4ab7c",
+      "range": {
+        "startLine": 428,
+        "startChar": 11,
+        "endLine": 453,
+        "endChar": 2
+      },
+      "revId": "c84a5caf244ddc4717afb0c97a2d37e7253ddac0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12aeb65b_226d342c",
@@ -81,6 +105,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b8ce1a7_f612f8b8",
+        "filename": "src/trace_processor/sqlite/sqlite_table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-11T20:09:26Z",
+      "side": 1,
+      "message": "(removed for now as your patch fixes that)",
+      "parentUuid": "12aeb65b_226d342c",
+      "range": {
+        "startLine": 73,
+        "startChar": 22,
+        "endLine": 75,
+        "endChar": 59
+      },
+      "revId": "c84a5caf244ddc4717afb0c97a2d37e7253ddac0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80c1deb6_260164ba",
@@ -94,6 +142,30 @@
       "writtenOn": "2022-11-11T18:41:28Z",
       "side": 1,
       "message": "Why not just the metatrace_path and also put this in the if branch? Will be clearer than putting here.",
+      "range": {
+        "startLine": 1367,
+        "startChar": 67,
+        "endLine": 1368,
+        "endChar": 50
+      },
+      "revId": "c84a5caf244ddc4717afb0c97a2d37e7253ddac0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa2f62e5_718288c4",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1368,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-11T20:09:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80c1deb6_260164ba",
       "range": {
         "startLine": 1367,
         "startChar": 67,
