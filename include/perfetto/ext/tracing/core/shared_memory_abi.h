@@ -351,7 +351,7 @@ class SharedMemoryABI {
     Chunk(const Chunk&) = delete;
     Chunk operator=(const Chunk&) = delete;
     Chunk(Chunk&&) noexcept;
-    Chunk& operator=(Chunk&&);
+    Chunk& operator=(Chunk&&) noexcept;
 
     uint8_t* begin() const { return begin_; }
     uint8_t* end() const { return begin_ + size_; }
@@ -371,14 +371,16 @@ class SharedMemoryABI {
     // Index of the chunk within the page [0..13] (13 comes from kPageDiv14).
     uint8_t chunk_idx() const { return chunk_idx_; }
 
-    ChunkHeader* header() { return reinterpret_cast<ChunkHeader*>(begin_); }
+    ChunkHeader* header() const {
+      return reinterpret_cast<ChunkHeader*>(begin_);
+    }
 
-    uint16_t writer_id() {
+    uint16_t writer_id() const {
       return header()->writer_id.load(std::memory_order_relaxed);
     }
 
     // Returns the count of packets and the flags with acquire-load semantics.
-    std::pair<uint16_t, uint8_t> GetPacketCountAndFlags() {
+    std::pair<uint16_t, uint8_t> GetPacketCountAndFlags() const {
       auto packets = header()->packets.load(std::memory_order_acquire);
       const uint16_t packets_count = packets.count;
       const uint8_t packets_flags = packets.flags;
@@ -456,14 +458,14 @@ class SharedMemoryABI {
   size_t size() const { return size_; }
   size_t page_size() const { return page_size_; }
   size_t num_pages() const { return num_pages_; }
-  bool is_valid() { return num_pages() > 0; }
+  bool is_valid() const { return num_pages() > 0; }
 
-  uint8_t* page_start(size_t page_idx) {
+  uint8_t* page_start(size_t page_idx) const {
     PERFETTO_DCHECK(page_idx < num_pages_);
     return start_ + page_size_ * page_idx;
   }
 
-  PageHeader* page_header(size_t page_idx) {
+  PageHeader* page_header(size_t page_idx) const {
     return reinterpret_cast<PageHeader*>(page_start(page_idx));
   }
 
@@ -471,14 +473,14 @@ class SharedMemoryABI {
   // The state of the page can change at any point after this returns (or even
   // before). The Producer should use this only as a hint to decide out whether
   // it should TryPartitionPage() or acquire an individual chunk.
-  bool is_page_free(size_t page_idx) {
+  bool is_page_free(size_t page_idx) const {
     return page_header(page_idx)->layout.load(std::memory_order_relaxed) == 0;
   }
 
   // Returns true if all chunks in the page are kChunkComplete. As above, this
   // is advisory only. The Service is supposed to use this only to decide
   // whether to TryAcquireAllChunksForReading() or not.
-  bool is_page_complete(size_t page_idx) {
+  bool is_page_complete(size_t page_idx) const {
     auto layout = page_header(page_idx)->layout.load(std::memory_order_relaxed);
     const uint32_t num_chunks = GetNumChunksForLayout(layout);
     if (num_chunks == 0)
@@ -498,14 +500,14 @@ class SharedMemoryABI {
   // acquire-load semantic to ensure a producer's writes corresponding to an
   // update of the layout (e.g. clearing a chunk's header) are observed
   // consistently.
-  uint32_t GetPageLayout(size_t page_idx) {
+  uint32_t GetPageLayout(size_t page_idx) const {
     return page_header(page_idx)->layout.load(std::memory_order_acquire);
   }
 
   // Returns a bitmap in which each bit is set if the corresponding Chunk exists
   // in the page (according to the page layout) and is free. If the page is not
   // partitioned it returns 0 (as if the page had no free chunks).
-  uint32_t GetFreeChunks(size_t page_idx);
+  uint32_t GetFreeChunks(size_t page_idx) const;
 
   // Tries to atomically partition a page with the given |layout|. Returns true
   // if the page was free and has been partitioned with the given |layout|,
@@ -546,13 +548,13 @@ class SharedMemoryABI {
     return ReleaseChunk(std::move(chunk), kChunkFree);
   }
 
-  ChunkState GetChunkState(size_t page_idx, size_t chunk_idx) {
+  ChunkState GetChunkState(size_t page_idx, size_t chunk_idx) const {
     PageHeader* phdr = page_header(page_idx);
     uint32_t layout = phdr->layout.load(std::memory_order_relaxed);
     return GetChunkStateFromLayout(layout, chunk_idx);
   }
 
-  std::pair<size_t, size_t> GetPageAndChunkIndex(const Chunk& chunk);
+  std::pair<size_t, size_t> GetPageAndChunkIndex(const Chunk& chunk) const;
 
   uint16_t GetChunkSizeForLayout(uint32_t page_layout) const {
     return chunk_sizes_[(page_layout & kLayoutMask) >> kLayoutShift];
