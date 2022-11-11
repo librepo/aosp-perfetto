@@ -22,6 +22,30 @@
       },
       "revId": "8deb190c56c4342da2a525c49b9f14983ece06eb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca5b3f52_69e865eb",
+        "filename": "src/trace_processor/importers/common/deobfuscation_mapping_table.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-11-11T14:16:56Z",
+      "side": 1,
+      "message": "It is not necessary, the cast can be implicit, but I decided to add the explicit one. Do you think it\u0027s better to delete it?",
+      "parentUuid": "82144c65_9db51ec3",
+      "range": {
+        "startLine": 77,
+        "startChar": 13,
+        "endLine": 77,
+        "endChar": 32
+      },
+      "revId": "8deb190c56c4342da2a525c49b9f14983ece06eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
