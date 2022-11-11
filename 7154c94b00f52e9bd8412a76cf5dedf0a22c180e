@@ -22,6 +22,53 @@
       },
       "revId": "7154c94b00f52e9bd8412a76cf5dedf0a22c180e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f530402_82a6cf63",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_descriptors.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5124,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-11T13:59:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cc3e3ece_dc13747a",
+      "range": {
+        "startLine": 4933,
+        "startChar": 0,
+        "endLine": 5124,
+        "endChar": 6
+      },
+      "revId": "7154c94b00f52e9bd8412a76cf5dedf0a22c180e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbfb7b23_b00d30ab",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1778,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-11T13:59:17Z",
+      "side": 1,
+      "message": "I don\u0027t think this is right.",
+      "range": {
+        "startLine": 1778,
+        "startChar": 18,
+        "endLine": 1778,
+        "endChar": 39
+      },
+      "revId": "7154c94b00f52e9bd8412a76cf5dedf0a22c180e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
