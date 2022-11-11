@@ -218,7 +218,7 @@ bool SharedMemoryABI::TryPartitionPage(size_t page_idx, PageLayout layout) {
   return true;
 }
 
-uint32_t SharedMemoryABI::GetFreeChunks(size_t page_idx) {
+uint32_t SharedMemoryABI::GetFreeChunks(size_t page_idx) const {
   uint32_t layout =
       page_header(page_idx)->layout.load(std::memory_order_relaxed);
   const uint32_t num_chunks = GetNumChunksForLayout(layout);
@@ -302,7 +302,7 @@ SharedMemoryABI::Chunk::Chunk(Chunk&& o) noexcept {
   *this = std::move(o);
 }
 
-SharedMemoryABI::Chunk& SharedMemoryABI::Chunk::operator=(Chunk&& o) {
+SharedMemoryABI::Chunk& SharedMemoryABI::Chunk::operator=(Chunk&& o) noexcept {
   begin_ = o.begin_;
   size_ = o.size_;
   chunk_idx_ = o.chunk_idx_;
@@ -313,7 +313,7 @@ SharedMemoryABI::Chunk& SharedMemoryABI::Chunk::operator=(Chunk&& o) {
 }
 
 std::pair<size_t, size_t> SharedMemoryABI::GetPageAndChunkIndex(
-    const Chunk& chunk) {
+    const Chunk& chunk) const {
   PERFETTO_DCHECK(chunk.is_valid());
   PERFETTO_DCHECK(chunk.begin() >= start_);
   PERFETTO_DCHECK(chunk.end() <= start_ + size_);
