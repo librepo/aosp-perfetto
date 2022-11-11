@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d863c956_8e08ad92",
+        "filename": "docs/tracing-101.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-11T02:12:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f19bd44_6b71f936",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 3
+      },
+      "revId": "09eab91a407f4b2e13d7df58de8e213df18d5f12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4960eae_0cacada3",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-11-09T14:56:59Z",
       "side": 1,
       "message": "Some note about how we support collecting both and call everything traces even when they are profiles might be nice",
+      "range": {
+        "startLine": 73,
+        "startChar": 11,
+        "endLine": 73,
+        "endChar": 12
+      },
+      "revId": "09eab91a407f4b2e13d7df58de8e213df18d5f12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3401a705_4e7f5066",
+        "filename": "docs/tracing-101.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-11T02:12:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4960eae_0cacada3",
       "range": {
         "startLine": 73,
         "startChar": 11,
