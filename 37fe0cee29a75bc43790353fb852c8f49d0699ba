@@ -55,6 +55,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "174c96e4_fd0af706",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-11T13:26:25Z",
+      "side": 1,
+      "message": "\u003e I like it better already :P\n\u003e \n\u003e Re incremental builds/watch mode: Maybe time to bring back serveit from the grave? aosp/2297878 :P\n\u003e \n\u003e What do you think is worse about the ergonomics now? (Other than having to list the files which seems solvable).\n\n\nThe fact that even using glob, if you add a new page, it won\u0027t work until you kill and restart dev-server, because GN needs to re-run.\n\n\u003e \n\u003e `glob` -\u003e Yeah the glob thing was always a pain though :/ caused lots of weirdness with ninja.\n\nIt\u0027s not that weird, it\u0027s just limited to the fact that the glob-ing is done at GN gime (one per .ninja geneartion) not at ninja-time.\n\n\u003e I was wondering about writing a script to keep .gni file with a list of files up to date. We could put it in presubmit and then you couldn\u0027t forget to add the file.\n\n\nNahhh this is getting just too complicated and increading the bar to write docs. It should be easy-peasy to add docs.",
+      "parentUuid": "d715cede_980f83b8",
+      "revId": "37fe0cee29a75bc43790353fb852c8f49d0699ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "23ae9bc7_f23049e5",
         "filename": "docs/BUILD.gn",
         "patchSetId": 3
