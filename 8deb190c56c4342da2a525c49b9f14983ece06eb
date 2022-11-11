@@ -118,6 +118,30 @@
       },
       "revId": "8deb190c56c4342da2a525c49b9f14983ece06eb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "497346bc_a167cb33",
+        "filename": "src/trace_processor/importers/common/deobfuscation_mapping_table.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2022-11-11T21:18:13Z",
+      "side": 1,
+      "message": "Indeed -- looking more carefully at this again, an explicit cast is exactly the right choice. An example from the hash library that we\u0027re using here: https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/aosp/external/perfetto/include/perfetto/ext/base/hash.h;l\u003d122;drc\u003dc2bb1b46f4539305424e6ff18c7c1238f41505f5.",
+      "parentUuid": "943dc8d9_1cf6e308",
+      "range": {
+        "startLine": 77,
+        "startChar": 13,
+        "endLine": 77,
+        "endChar": 32
+      },
+      "revId": "8deb190c56c4342da2a525c49b9f14983ece06eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
