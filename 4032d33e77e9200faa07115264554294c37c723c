@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d13914d2_8925b165",
+        "filename": "src/trace_processor/importers/common/deobfuscation_mapping_table.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-11-11T18:15:03Z",
+      "side": 1,
+      "message": "Why the first? Any reason?\n\nCould we just make this the last_package_id_ and always set it?\n\nIs there a known case where we don\u0027t have a package_id? When does that occur?",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 48
+      },
+      "revId": "4032d33e77e9200faa07115264554294c37c723c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

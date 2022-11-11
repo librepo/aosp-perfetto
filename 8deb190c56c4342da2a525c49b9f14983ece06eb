@@ -94,6 +94,30 @@
       },
       "revId": "8deb190c56c4342da2a525c49b9f14983ece06eb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "943dc8d9_1cf6e308",
+        "filename": "src/trace_processor/importers/common/deobfuscation_mapping_table.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-11-11T18:15:03Z",
+      "side": 1,
+      "message": "Its almost always better to be explicit when coming to type casts.\n\n```\n[00:02:43] In file included from ../../src/trace_processor/importers/proto/profile_module.cc:25:\n[00:02:43] ../../src/trace_processor/importers/common/deobfuscation_mapping_table.h:77:14: error: implicit conversion loses integer precision: \u0027uint64_t\u0027 (aka \u0027unsigned long long\u0027) to \u0027std::size_t\u0027 (aka \u0027unsigned int\u0027) [-Werror,-Wshorten-64-to-32]\n[00:02:43]       return base::Hasher::Combine(p.package_name, p.version_code);\n[00:02:43]       ~~~~~~ ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n[00:02:43] 1 error generated.\n```",
+      "parentUuid": "1efda9cc_cb8c5782",
+      "range": {
+        "startLine": 77,
+        "startChar": 13,
+        "endLine": 77,
+        "endChar": 32
+      },
+      "revId": "8deb190c56c4342da2a525c49b9f14983ece06eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
