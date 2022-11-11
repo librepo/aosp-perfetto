@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7df918e_b52ef374",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-11T18:35:04Z",
+      "side": 1,
+      "message": "From my perspective I don\u0027t have any objections to this change 😊 +Pascal JFYI.",
+      "revId": "ce262bda611669c485df5688236ea62fa238f329",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
