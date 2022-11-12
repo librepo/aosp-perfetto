@@ -263,7 +263,7 @@ class View {
       // The current RowMap which needs to be applied to |output| to accurately
       // join with the parent. Built by |FilterAndJoinRecursive| and applied
       // recursively downwards in |ApplyRowMapRecursive|
-      RowMap parent_join_rm;
+      std::vector<uint32_t> parent_join_rm;
     };
     using NodeStateMap = base::FlatHashMap<const TableNode*, NodeState>;
 

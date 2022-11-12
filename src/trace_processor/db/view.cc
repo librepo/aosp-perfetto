@@ -318,7 +318,7 @@ void View::QueryHelper::FilterAndJoinRecursive(TableNode* node) {
       right_rm_iv.emplace_back(*opt_idx);
       return true;
     });
-    child_state->parent_join_rm = RowMap(std::move(right_rm_iv));
+    child_state->parent_join_rm = std::move(right_rm_iv);
   }
   state.output = state.output.Apply(std::move(left_rm));
 }
@@ -331,8 +331,9 @@ void View::QueryHelper::ApplyRowMapRecursive(TableNode* node, RowMap rm) {
     // further.
     if (!child_state.is_used)
       break;
-    ApplyRowMapRecursive(child.get(),
-                         child_state.parent_join_rm.SelectRows(rm));
+
+    RowMap parent_join_rm(std::move(child_state.parent_join_rm));
+    ApplyRowMapRecursive(child.get(), parent_join_rm.SelectRows(rm));
   }
   state.output = state.output.Apply(std::move(rm));
 }
@@ -345,9 +346,8 @@ View::QueryHelper::NodeStateMap View::QueryHelper::BuildNodeStateMap(
   // Populate the map contains all the nodes in the tree.
   base::FlatHashMap<const TableNode*, QueryHelper::NodeState> node_state;
   PostOrderDfs(root_node, [&node_state](TableNode* node) {
-    node_state.Insert(node,
-                      QueryHelper::NodeState{
-                          {}, false, false, node->table->Copy(), RowMap()});
+    node_state.Insert(node, QueryHelper::NodeState{
+                                {}, false, false, node->table->Copy(), {}});
   });
 
   // For each constraint, add the translated constraint to the relevant table's
