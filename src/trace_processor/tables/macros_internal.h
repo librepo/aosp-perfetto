@@ -416,14 +416,6 @@ class AbstractConstRowReference {
 #define PERFETTO_TP_COLUMN_APPEND(type, name, ...) \
   mutable_##name()->Append(std::move(row.name));
 
-// Creates a schema entry for the corresponding column.
-#define PERFETTO_TP_COLUMN_SCHEMA(type, name, ...)               \
-  schema.columns.emplace_back(Table::Schema::Column{             \
-      #name, TypedColumn<type>::SqlValueType(), false,           \
-      static_cast<bool>(name##_flags() & Column::Flag::kSorted), \
-      static_cast<bool>(name##_flags() & Column::Flag::kHidden), \
-      static_cast<bool>(name##_flags() & Column::Flag::kSetId)});
-
 // Defines the immutable accessor for a column.
 #define PERFETTO_TP_TABLE_COL_GETTER(type, name, ...)                          \
   const TypedColumn<type>& name() const {                                      \
@@ -801,16 +793,6 @@ class AbstractConstRowReference {
       UpdateSelfOverlayAfterInsert();                                         \
       return {id, row_number, RowReference(this, row_number),                 \
               RowNumber(row_number)};                                         \
-    }                                                                         \
-                                                                              \
-    static Table::Schema Schema() {                                           \
-      Table::Schema schema;                                                   \
-      schema.columns.emplace_back(Table::Schema::Column{                      \
-          "id", SqlValue::Type::kLong, true, true, false, false});            \
-      schema.columns.emplace_back(Table::Schema::Column{                      \
-          "type", SqlValue::Type::kString, false, false, false, false});      \
-      PERFETTO_TP_ALL_COLUMNS(DEF, PERFETTO_TP_COLUMN_SCHEMA);                \
-      return schema;                                                          \
     }                                                                         \
                                                                               \
     void ShrinkToFit() {                                                      \
