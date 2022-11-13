@@ -30,6 +30,8 @@ bool IsValidName(base::StringView str) {
 base::Optional<Type> ParseType(base::StringView str) {
   if (str == "INT") {
     return Type::kInt;
+  } else if (str == "UINT") {
+    return Type::kUint;
   } else if (str == "LONG") {
     return Type::kLong;
   } else if (str == "BOOL") {
