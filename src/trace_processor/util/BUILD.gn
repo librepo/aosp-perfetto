@@ -150,6 +150,19 @@ source_set("glob") {
   ]
 }
 
+source_set("sql_argument") {
+  sources = [
+    "sql_argument.cc",
+    "sql_argument.h",
+  ]
+  deps = [
+    "../../../gn:default_deps",
+    "../../../include/perfetto/base",
+    "../../../include/perfetto/ext/base",
+    "../containers",
+  ]
+}
+
 source_set("proto_profiler") {
   sources = [
     "proto_profiler.cc",
@@ -178,7 +191,7 @@ source_set("profile_builder") {
     "../../../include/perfetto/protozero:protozero",
     "../../../protos/third_party/pprof:zero",
     "../../base",
-    "../containers:containers",
+    "../containers",
     "../storage",
     "../tables",
     "../types",
