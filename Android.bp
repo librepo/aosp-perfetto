@@ -9016,6 +9016,7 @@ cc_library_static {
 filegroup {
     name: "perfetto_src_trace_processor_dynamic_dynamic",
     srcs: [
+        "src/trace_processor/dynamic/ancestor_batch_generator.cc",
         "src/trace_processor/dynamic/ancestor_generator.cc",
         "src/trace_processor/dynamic/connected_flow_generator.cc",
         "src/trace_processor/dynamic/descendant_generator.cc",

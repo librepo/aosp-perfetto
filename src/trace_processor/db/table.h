@@ -199,6 +199,35 @@ class Table {
     return schema;
   }
 
+  Table Join(std::vector<uint32_t> left_vec,
+             const Table& right,
+             std::vector<uint32_t> right_vec,
+             const std::vector<const char*>& right_names) const {
+    Table table = CopyExceptRowMaps();
+    RowMap left_rm(std::move(left_vec));
+    for (const auto& overlay : overlays_) {
+      table.overlays_.emplace_back(overlay.SelectRows(left_rm));
+    }
+    RowMap right_rm(std::move(right_vec));
+    for (const auto& overlay : right.overlays_) {
+      table.overlays_.emplace_back(overlay.SelectRows(right_rm));
+    }
+
+    uint32_t right_added = 0;
+    for (uint32_t i = 0; i < right.columns_.size(); ++i) {
+      const Column& col = right.columns_[i];
+      if (right_names[i] == nullptr)
+        continue;
+      table.columns_.emplace_back(Column(
+          col, &table, right_added + static_cast<uint32_t>(columns_.size()),
+          col.overlay_index() + static_cast<uint32_t>(overlays_.size()),
+          right_names[i]));
+      right_added++;
+    }
+    table.row_count_ = left_rm.size();
+    return table;
+  }
+
   uint32_t row_count() const { return row_count_; }
   StringPool* string_pool() const { return string_pool_; }
   const std::vector<ColumnStorageOverlay>& overlays() const {

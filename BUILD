@@ -1060,6 +1060,8 @@ perfetto_filegroup(
 perfetto_filegroup(
     name = "src_trace_processor_dynamic_dynamic",
     srcs = [
+        "src/trace_processor/dynamic/ancestor_batch_generator.cc",
+        "src/trace_processor/dynamic/ancestor_batch_generator.h",
         "src/trace_processor/dynamic/ancestor_generator.cc",
         "src/trace_processor/dynamic/ancestor_generator.h",
         "src/trace_processor/dynamic/connected_flow_generator.cc",
