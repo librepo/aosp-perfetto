@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9155a902_4f32956b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-14T23:30:20Z",
+      "side": 1,
+      "message": "Let\u0027s rebase this patch on top of aosp/2181635 and start using the new API directly rather than kicking the can down the road.\n\nThis will also allow us to avoid a bunch of churn in the state.ts.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 0
+      },
+      "revId": "c18e9c0d4120295f7bbb8d07fc4818de6341f594",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98b03bd4_034a24b8",
+        "filename": "ui/src/frontend/pivot_table_details.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-14T23:30:20Z",
+      "side": 1,
+      "message": "Let\u0027s prioritise the reusability and having clean APIs here and refactor them into explicit helper functions as there are many very similar use cases beyond this one.\n\nI\u0027m particularly interested in having two explicit building blocks:\n- `getSlices(engine: Engine, tableName: string, filters?: Filter[], extraArgs?: string[])`\n- `renderTable` (probably in a form of `renderTable(columns: ColumnInfo[], data: Data[])`).\n\nOverall I expect `pivot_table_details.ts` to be pretty small, with just a few dozens lines of code calling helpers.",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 0
+      },
+      "revId": "c18e9c0d4120295f7bbb8d07fc4818de6341f594",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0a85ac8_769fc63b",
+        "filename": "ui/src/frontend/pivot_table_details.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-14T23:30:20Z",
+      "side": 1,
+      "message": "Let\u0027s ensure that we react to the user action immediately and not after waiting for the SQL to come back — in the meantime, let\u0027s user that we show \"loading\" or something similar.",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 27
+      },
+      "revId": "c18e9c0d4120295f7bbb8d07fc4818de6341f594",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "284946a4_4073b6fd",
+        "filename": "ui/src/frontend/pivot_table_details.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-14T23:30:20Z",
+      "side": 1,
+      "message": "Let\u0027s also use this opportunity to rethink UI a bit: could we draw the inspiration from the old selection panel rather than query table as it presents information in a denser and more useful way: https://screenshot.googleplex.com/8EUDQ3byqBcQWdD",
+      "range": {
+        "startLine": 125,
+        "startChar": 9,
+        "endLine": 125,
+        "endChar": 26
+      },
+      "revId": "c18e9c0d4120295f7bbb8d07fc4818de6341f594",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
